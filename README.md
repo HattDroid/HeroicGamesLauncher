@@ -4,8 +4,9 @@ A portable fork, currently for Windows, of
 [Heroic Games Launcher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher)
 that gets out of the way when you play.
 
-Same interface, same stores, same cloud save, cover art and Galaxy code. Less
-memory in use while you play, and nothing to install.
+Same interface, same stores, same cloud save, cover art and Galaxy code.
+
+Less memory in use while you play, TRULY nothing to install and extra fixes.
 
 **[Download the latest release](https://github.com/HattDroid/HeroicGamesLauncher/releases/latest)**
 
@@ -109,22 +110,12 @@ The script copies your Heroic logins, settings, library and playtime from
 
 ## Removed
 
-<details>
-<summary>Show the list</summary>
-
 - Installer and auto updater
 - `heroic://` links. New game shortcuts open `Heroic.exe` directly.
 - Linux, macOS and Windows ARM builds. They are not built right now, but will be
   eventually.
 
-</details>
-
 ## License
-
-<details>
-<summary>Show the license</summary>
 
 GPL-3.0, see [COPYING](COPYING). This is an unofficial fork, not affiliated with
 the Heroic team. Credit for Heroic goes to its contributors.
-
-</details>
