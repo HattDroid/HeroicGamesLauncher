@@ -64,3 +64,8 @@ export function countInFile(
     return 0
   }
 }
+
+export function toBackupPlatform(): 'linux' | 'darwin' | 'win32' {
+  const { platform } = process
+  return platform === 'darwin' || platform === 'win32' ? platform : 'linux'
+}

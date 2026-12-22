@@ -13,7 +13,7 @@ import { getWinePath, setupWineEnvVars, verifyWinePrefix } from './launcher'
 import { logDebug, LogPrefix, logInfo, logError, logWarning } from './logger'
 import { getShellPath } from './utils'
 import { GameConfig } from './game_config'
-import { getSavePathFingerprint } from './cloud_saves/fingerprint'
+import { getSavePathFingerprint } from 'common/utils'
 import {
   copyMissingSaveFiles,
   getSavePathMigrations,

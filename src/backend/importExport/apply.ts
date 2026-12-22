@@ -291,8 +291,7 @@ function applyPerGameSettings(
   options: HeroicApplyOptions,
   restore = false
 ): HeroicApplyStageResult {
-  const overrides = new Map<string, PerGamePathOverride>()
-  for (const o of options.perGameOverrides) overrides.set(o.appName, o)
+  const overrides = overridesOf(options)
 
   ensureDir(sourcePaths.gamesConfigDir())
 
@@ -418,167 +417,62 @@ interface QueuedGameDownload {
   installPath?: string
 }
 
-function entryPlatform(v: unknown, fallback: InstallPlatform): InstallPlatform {
-  return typeof v === 'string' ? (v as InstallPlatform) : fallback
-}
+type Entry = Record<string, unknown>
+type Overrides = Map<string, PerGamePathOverride>
 
-function patchLegendaryInstalled(
-  raw: Record<string, { install_path?: string; [k: string]: unknown }>,
-  overrides: Map<string, PerGamePathOverride>,
-  queuedDownloads: QueuedGameDownload[]
-): Record<string, unknown> {
-  const out: Record<string, unknown> = {}
-  for (const [appName, entry] of Object.entries(raw)) {
+const overridesOf = ({ perGameOverrides }: HeroicApplyOptions): Overrides =>
+  new Map(perGameOverrides.map((override) => [override.appName, override]))
+
+const asString = (value: unknown) => (typeof value === 'string' ? value : '')
+
+/**
+ * Applies the chosen install paths to a list of installed games. Skipped games
+ * are left out, as are those to download again, which get queued.
+ */
+function patchInstalled<T extends Entry>(
+  entries: [appName: string, entry: T][],
+  overrides: Overrides,
+  queue: (appName: string, entry: T, installPath?: string) => void,
+  withPath: (entry: T, installPath: string) => T,
+  whenRemoved?: (entry: T) => T
+): [string, T][] {
+  return entries.flatMap(([appName, entry]): [string, T][] => {
     const override = overrides.get(appName)
-    if (override?.skipInstallPath) continue
-    if (override?.installAfterImport) {
-      queuedDownloads.push({
+    if (override?.skipInstallPath || override?.installAfterImport) {
+      if (!override.skipInstallPath) queue(appName, entry, override.installPath)
+      return whenRemoved ? [[appName, whenRemoved(entry)]] : []
+    }
+    return [
+      [
         appName,
-        runner: 'legendary',
-        platform: entryPlatform(entry['platform'], 'Windows'),
-        installPath: override.installPath
-      })
-      continue
-    }
-    if (override?.installPath) {
-      out[appName] = { ...entry, install_path: override.installPath }
-    } else {
-      out[appName] = entry
-    }
+        override?.installPath ? withPath(entry, override.installPath) : entry
+      ]
+    ]
+  })
+}
+
+const listOf = (entries: unknown, key: string): [string, Entry][] =>
+  Array.isArray(entries)
+    ? entries.map((entry: Entry) => [asString(entry[key]), entry])
+    : []
+
+function patchItchioPath(entry: Entry, installPath: string): Entry {
+  const install = { ...((entry['install'] as Entry | undefined) ?? {}) }
+  const oldPath = asString(install['install_path'])
+  const executable = asString(install['executable'])
+  if (oldPath && executable.startsWith(oldPath)) {
+    install['executable'] = join(installPath, relative(oldPath, executable))
   }
-  return out
+  install['install_path'] = installPath
+  return { ...entry, install, folder_name: installPath }
 }
 
-function patchGogInstalled(
-  raw: { installed?: Array<Record<string, unknown>> },
-  overrides: Map<string, PerGamePathOverride>,
-  queuedDownloads: QueuedGameDownload[]
-): { installed: Array<Record<string, unknown>> } {
-  const list = Array.isArray(raw.installed) ? raw.installed : []
-  const patched: Array<Record<string, unknown>> = []
-  for (const entry of list) {
-    const appName = asStringKey(entry['appName'])
-    const override = overrides.get(appName)
-    if (override?.skipInstallPath) continue
-    if (override?.installAfterImport) {
-      queuedDownloads.push({
-        appName,
-        runner: 'gog',
-        platform: entryPlatform(entry['platform'], 'windows'),
-        installPath: override.installPath
-      })
-      continue
-    }
-    if (override?.installPath) {
-      patched.push({ ...entry, install_path: override.installPath })
-    } else {
-      patched.push(entry)
-    }
-  }
-  return { ...raw, installed: patched }
-}
-
-function asStringKey(v: unknown): string {
-  return typeof v === 'string' ? v : ''
-}
-
-function patchNileInstalled(
-  raw: Array<Record<string, unknown>>,
-  overrides: Map<string, PerGamePathOverride>,
-  queuedDownloads: QueuedGameDownload[]
-): Array<Record<string, unknown>> {
-  const patched: Array<Record<string, unknown>> = []
-  for (const entry of raw) {
-    const id = asStringKey(entry['id'])
-    const override = overrides.get(id)
-    if (override?.skipInstallPath) continue
-    if (override?.installAfterImport) {
-      queuedDownloads.push({
-        appName: id,
-        runner: 'nile',
-        platform: 'Windows',
-        installPath: override.installPath
-      })
-      continue
-    }
-    if (override?.installPath) {
-      patched.push({ ...entry, path: override.installPath })
-    } else {
-      patched.push(entry)
-    }
-  }
-  return patched
-}
-
-interface ItchioLibraryEntry extends Record<string, unknown> {
-  app_name?: unknown
-  is_installed?: boolean
-  folder_name?: string
-  caveId?: string
-  install?: Record<string, unknown>
-}
-
-function patchItchioLibrary(
-  raw: { library?: ItchioLibraryEntry[] } & Record<string, unknown>,
-  overrides: Map<string, PerGamePathOverride>,
-  queuedDownloads: QueuedGameDownload[]
-): { library: ItchioLibraryEntry[] } & Record<string, unknown> {
-  const list = Array.isArray(raw.library) ? raw.library : []
-  const patched: ItchioLibraryEntry[] = []
-  for (const entry of list) {
-    const appName = asStringKey(entry.app_name)
-    const override = overrides.get(appName)
-    if (!override) {
-      patched.push(entry)
-      continue
-    }
-
-    const install = { ...(entry.install ?? {}) }
-    if (override.skipInstallPath || override.installAfterImport) {
-      if (override.installAfterImport) {
-        queuedDownloads.push({
-          appName,
-          runner: 'itchio',
-          platform: entryPlatform(install['platform'], 'Windows')
-        })
-      }
-      // Keep the store entry so the game stays in the library, but drop the
-      // stale install data so Heroic doesn't try to launch a missing folder.
-      const rest: ItchioLibraryEntry = { ...entry }
-      delete rest.install
-      delete rest.caveId
-      delete rest.folder_name
-      patched.push({ ...rest, is_installed: false })
-      continue
-    }
-
-    if (override.installPath) {
-      const oldPath =
-        typeof install['install_path'] === 'string'
-          ? install['install_path']
-          : undefined
-      const executable =
-        typeof install['executable'] === 'string'
-          ? install['executable']
-          : undefined
-      if (oldPath && executable?.startsWith(oldPath)) {
-        install['executable'] = join(
-          override.installPath,
-          relative(oldPath, executable)
-        )
-      }
-      install['install_path'] = override.installPath
-      patched.push({
-        ...entry,
-        install,
-        folder_name: override.installPath
-      })
-      continue
-    }
-
-    patched.push(entry)
-  }
-  return { ...raw, library: patched }
+function removeItchioInstall(entry: Entry): Entry {
+  const rest = { ...entry }
+  delete rest['install']
+  delete rest['caveId']
+  delete rest['folder_name']
+  return { ...rest, is_installed: false }
 }
 
 function applyLibraryCache(
@@ -587,55 +481,97 @@ function applyLibraryCache(
   queuedDownloads: QueuedGameDownload[],
   restore = false
 ): HeroicApplyStageResult {
-  const overrides = new Map<string, PerGamePathOverride>()
-  for (const o of options.perGameOverrides) overrides.set(o.appName, o)
-
+  const overrides = overridesOf(options)
   const restoreOpts: WriteEntryOptions = { removeIfMissing: restore }
 
-  const legRaw = safeJsonFromEntry<
-    Record<string, { install_path?: string; [k: string]: unknown }>
-  >(zip, BACKUP_PATHS.libraryCache.legendaryInstalled)
-  if (legRaw) {
-    ensureDir(dirOf(legendaryInstalled))
-    const patched = patchLegendaryInstalled(legRaw, overrides, queuedDownloads)
-    writeFileSync(legendaryInstalled, JSON.stringify(patched, null, 2))
-  } else if (restore) {
-    rmSync(legendaryInstalled, { force: true })
+  /** Writes a file of the backup after `patch` changed its content */
+  const writePatched = <T>(
+    entryPath: string,
+    destination: string,
+    patch: (raw: T) => unknown
+  ) => {
+    const raw = safeJsonFromEntry<T>(zip, entryPath)
+    if (raw) {
+      ensureDir(dirOf(destination))
+      writeFileSync(destination, JSON.stringify(patch(raw), null, 2))
+    } else if (restore) {
+      rmSync(destination, { force: true })
+    }
   }
+  const queue =
+    (runner: Runner, fallback: InstallPlatform, info = (entry: Entry) => entry) =>
+    (appName: string, entry: Entry, installPath?: string) => {
+      const platform = info(entry)['platform']
+      queuedDownloads.push({
+        appName,
+        runner,
+        platform:
+          typeof platform === 'string' ? (platform as InstallPlatform) : fallback,
+        installPath
+      })
+    }
+  const withInstallPath = (entry: Entry, install_path: string): Entry => ({
+    ...entry,
+    install_path
+  })
 
-  const gogRaw = safeJsonFromEntry<{
-    installed?: Array<Record<string, unknown>>
-  }>(zip, BACKUP_PATHS.libraryCache.gogInstalled)
-  if (gogRaw) {
-    ensureDir(dirOf(gogInstalledConfigPath))
-    const patched = patchGogInstalled(gogRaw, overrides, queuedDownloads)
-    writeFileSync(gogInstalledConfigPath, JSON.stringify(patched, null, 2))
-  } else if (restore) {
-    rmSync(gogInstalledConfigPath, { force: true })
-  }
-
-  const nileRaw = safeJsonFromEntry<Array<Record<string, unknown>>>(
-    zip,
-    BACKUP_PATHS.libraryCache.nileInstalled
+  writePatched<Record<string, Entry>>(
+    BACKUP_PATHS.libraryCache.legendaryInstalled,
+    legendaryInstalled,
+    (raw) =>
+      Object.fromEntries(
+        patchInstalled(
+          Object.entries(raw),
+          overrides,
+          queue('legendary', 'Windows'),
+          withInstallPath
+        )
+      )
   )
-  if (nileRaw) {
-    ensureDir(dirOf(nileInstalled))
-    const patched = patchNileInstalled(nileRaw, overrides, queuedDownloads)
-    writeFileSync(nileInstalled, JSON.stringify(patched, null, 2))
-  } else if (restore) {
-    rmSync(nileInstalled, { force: true })
-  }
-
-  const itchioRaw = safeJsonFromEntry<
-    { library?: ItchioLibraryEntry[] } & Record<string, unknown>
-  >(zip, BACKUP_PATHS.libraryCache.itchioLibrary)
-  if (itchioRaw) {
-    ensureDir(dirOf(itchioLibraryStore.path))
-    const patched = patchItchioLibrary(itchioRaw, overrides, queuedDownloads)
-    writeFileSync(itchioLibraryStore.path, JSON.stringify(patched, null, 2))
-  } else if (restore) {
-    rmSync(itchioLibraryStore.path, { force: true })
-  }
+  writePatched<{ installed?: Entry[] }>(
+    BACKUP_PATHS.libraryCache.gogInstalled,
+    gogInstalledConfigPath,
+    (raw) => ({
+      ...raw,
+      installed: patchInstalled(
+        listOf(raw.installed, 'appName'),
+        overrides,
+        queue('gog', 'windows'),
+        withInstallPath
+      ).map(([, entry]) => entry)
+    })
+  )
+  writePatched<Entry[]>(
+    BACKUP_PATHS.libraryCache.nileInstalled,
+    nileInstalled,
+    (raw) =>
+      patchInstalled(
+        listOf(raw, 'id'),
+        overrides,
+        queue('nile', 'Windows', () => ({})),
+        (entry, path) => ({ ...entry, path })
+      ).map(([, entry]) => entry)
+  )
+  // Also the list of owned games, so none may be dropped
+  writePatched<{ library?: Entry[] }>(
+    BACKUP_PATHS.libraryCache.itchioLibrary,
+    itchioLibraryStore.path,
+    (raw) => ({
+      ...raw,
+      library: patchInstalled(
+        listOf(raw.library, 'app_name'),
+        overrides,
+        (appName, entry) =>
+          queue(
+            'itchio',
+            'Windows',
+            ({ install }) => (install as Entry | undefined) ?? {}
+          )(appName, entry),
+        patchItchioPath,
+        removeItchioInstall
+      ).map(([, entry]) => entry)
+    })
+  )
 
   for (const runner of Object.keys(libraryManagerMap) as Runner[]) {
     // itch.io's library file is patched above (installed games live in the
@@ -660,45 +596,29 @@ function applySideloadLibrary(
   queuedDownloads: QueuedGameDownload[],
   restore = false
 ): HeroicApplyStageResult {
-  const raw = safeJsonFromEntry<{
-    games?: Array<
-      { app_name?: string; install?: { install_path?: string } } & Record<
-        string,
-        unknown
-      >
-    >
-  }>(zip, BACKUP_PATHS.sideloadLibrary.library)
+  const raw = safeJsonFromEntry<{ games?: Entry[] }>(
+    zip,
+    BACKUP_PATHS.sideloadLibrary.library
+  )
   if (!raw) {
     if (restore) rmSync(sideloadLibraryPath, { force: true })
     return { stage: 'sideloadLibrary', ok: true, message: 'Not in backup' }
   }
 
-  const overrides = new Map<string, PerGamePathOverride>()
-  for (const o of options.perGameOverrides) overrides.set(o.appName, o)
-
-  const games = Array.isArray(raw.games) ? raw.games : []
-  const patched: Array<Record<string, unknown>> = []
-  for (const game of games) {
-    const appName = String(game.app_name ?? '')
-    const override = overrides.get(appName)
-    if (override?.skipInstallPath) continue
-    if (override?.installAfterImport) {
+  const patched = patchInstalled(
+    listOf(raw.games, 'app_name'),
+    overridesOf(options),
+    (appName) =>
       queuedDownloads.push({
         appName,
         runner: 'sideload',
         platform: 'Windows'
-      })
-      continue
-    }
-    if (override?.installPath) {
-      patched.push({
-        ...game,
-        install: { ...(game.install ?? {}), install_path: override.installPath }
-      })
-    } else {
-      patched.push(game)
-    }
-  }
+      }),
+    (game, install_path) => ({
+      ...game,
+      install: { ...(game['install'] as Entry | undefined), install_path }
+    })
+  ).map(([, game]) => game)
 
   ensureDir(dirOf(sideloadLibraryPath))
   writeFileSync(
@@ -869,6 +789,15 @@ interface ApplyInternalOptions {
   rollbackMode?: boolean
 }
 
+const failed = (error: string, warnings: string[] = []): HeroicApplyResult => ({
+  ok: false,
+  stages: [],
+  gamesQueuedForDownload: [],
+  wineVersionsQueuedForDownload: [],
+  warnings,
+  errors: [error]
+})
+
 let applyInProgress = false
 
 export async function applyHeroicBackup(
@@ -876,14 +805,7 @@ export async function applyHeroicBackup(
   internalOptions: ApplyInternalOptions = {}
 ): Promise<HeroicApplyResult> {
   if (applyInProgress) {
-    return {
-      ok: false,
-      stages: [],
-      gamesQueuedForDownload: [],
-      wineVersionsQueuedForDownload: [],
-      warnings: [],
-      errors: ['Another backup import is already in progress.']
-    }
+    return failed('Another backup import is already in progress.')
   }
   applyInProgress = true
   try {
@@ -906,14 +828,7 @@ async function doApplyHeroicBackup(
   try {
     zip = new AdmZip(options.sourcePath)
   } catch (err) {
-    return {
-      ok: false,
-      stages: [],
-      gamesQueuedForDownload: [],
-      wineVersionsQueuedForDownload: [],
-      warnings: [],
-      errors: [`Could not open archive: ${String(err)}`]
-    }
+    return failed(`Could not open archive: ${String(err)}`)
   }
 
   const manifest = safeJsonFromEntry<HeroicBackupManifest>(
@@ -925,32 +840,14 @@ async function doApplyHeroicBackup(
     !isHeroicBackupManifest(manifest) ||
     manifest.formatVersion > BACKUP_FORMAT_VERSION
   ) {
-    return {
-      ok: false,
-      stages: [],
-      gamesQueuedForDownload: [],
-      wineVersionsQueuedForDownload: [],
-      warnings: [],
-      errors: [
-        'Archive manifest missing or uses an unsupported format version.'
-      ]
-    }
+    return failed('Archive manifest missing or uses an unsupported format version.')
   }
 
   let snapshot: HeroicRollbackSnapshot | null = null
   if (!rollbackMode) {
     snapshot = await writePreApplySnapshot(options.stages)
     if (!snapshot) {
-      return {
-        ok: false,
-        stages: [],
-        gamesQueuedForDownload: [],
-        wineVersionsQueuedForDownload: [],
-        warnings,
-        errors: [
-          'Could not create a rollback snapshot. Import aborted; nothing was changed.'
-        ]
-      }
+      return failed('Could not create a rollback snapshot. Import aborted; nothing was changed.', warnings)
     }
   }
 
@@ -1090,14 +987,7 @@ export async function rollbackLastImport(): Promise<HeroicApplyResult> {
   const snapshot =
     importExportRollbackStore.get_nodefault('lastSnapshot') ?? undefined
   if (!snapshot || !existsSync(snapshot.archivePath)) {
-    return {
-      ok: false,
-      stages: [],
-      gamesQueuedForDownload: [],
-      wineVersionsQueuedForDownload: [],
-      warnings: [],
-      errors: ['No rollback snapshot available.']
-    }
+    return failed('No rollback snapshot available.')
   }
 
   const result = await applyHeroicBackup(

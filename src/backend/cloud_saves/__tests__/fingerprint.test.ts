@@ -1,4 +1,4 @@
-import { getSavePathFingerprint } from '../fingerprint'
+import { getSavePathFingerprint } from 'common/utils'
 
 const gameInfo = {
   install: { install_path: '/games/heroic/Game', platform: 'windows' }

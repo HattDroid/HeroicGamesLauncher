@@ -856,12 +856,6 @@ export interface SaveSyncArgs {
   runner: Runner
 }
 
-export interface RunWineCommandArgs {
-  appName: string
-  runner: Runner
-  commandParts: string[]
-}
-
 export interface ImportGameArgs {
   appName: string
   path: string

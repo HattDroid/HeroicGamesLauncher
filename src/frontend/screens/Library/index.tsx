@@ -52,7 +52,8 @@ function sortTitle(game: GameInfo): string {
   return title.toUpperCase().replace('THE ', '')
 }
 
-const { compare } = new Intl.Collator()
+const collator = new Intl.Collator()
+const compare = (a: string, b: string) => collator.compare(a, b)
 
 function sortByTitle(games: GameInfo[], descending = false): GameInfo[] {
   const direction = descending ? -1 : 1

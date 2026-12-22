@@ -17,7 +17,6 @@ import {
 } from 'backend/logger'
 import { launchCleanup } from 'backend/launcher'
 import { existsSync } from 'graceful-fs'
-import { t } from 'i18next'
 import { getWineFlagsArray } from 'backend/utils/compatibility_layers'
 import shlex from 'shlex'
 import { killPattern, sendGameStatusUpdate, shutdownWine } from 'backend/utils'
@@ -45,8 +44,11 @@ import type LogWriter from 'backend/logger/log_writer'
 export default class NileGameManager implements Game {
   private readonly id: string
 
+  private readonly progress: DownloadProgress
+
   constructor(id: string) {
     this.id = id
+    this.progress = new DownloadProgress(id, 'nile', LogPrefix.Nile)
   }
 
   async getSettings(): Promise<GameSettings> {
@@ -117,12 +119,6 @@ export default class NileGameManager implements Game {
 
     return res
   }
-
-  private readonly progress = new DownloadProgress(
-    this.id,
-    'nile',
-    LogPrefix.Nile
-  )
 
   onInstallOrUpdateOutput(action: 'installing' | 'updating', data: string) {
     this.progress.read(action, data, () => this.getGameInfo().title)

@@ -1,5 +1,4 @@
-import i18next from 'i18next'
-import { t } from 'i18next'
+import i18next, { t } from 'i18next'
 import * as SteamGridDB from './steamgrid/utils'
 import {
   encryptApiKey,

@@ -8,12 +8,15 @@ import { libraryManagerMap } from 'backend/storeManagers'
 import type { Runner } from 'common/types'
 import type {
   HeroicBackupManifest,
-  HeroicBackupPlatform,
   HeroicExportOptions,
   HeroicExportResult
 } from 'common/types/importExport'
 
-import { BACKUP_FORMAT_VERSION, BACKUP_PATHS } from './constants'
+import {
+  BACKUP_FORMAT_VERSION,
+  BACKUP_PATHS,
+  toBackupPlatform
+} from './constants'
 import { sourcePaths, countPlaytimeGames } from './paths'
 
 function addFileIfExists(
@@ -80,12 +83,6 @@ function countInstalledWineVersions(): number {
       typeof v === 'object' &&
       (v as Record<string, unknown>)['isInstalled'] === true
   ).length
-}
-
-function toBackupPlatform(): HeroicBackupPlatform {
-  if (process.platform === 'darwin') return 'darwin'
-  if (process.platform === 'win32') return 'win32'
-  return 'linux'
 }
 
 export async function exportHeroicBackup(

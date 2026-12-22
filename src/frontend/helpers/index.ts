@@ -1,6 +1,5 @@
 import { getIntlLocale } from './games'
 import type {
-  GameInfo,
   InstallProgress,
   Runner,
   GameSettings,
@@ -11,7 +10,6 @@ import type {
 
 import * as fileSize from 'filesize'
 
-const readFile = window.api.readConfig
 
 const writeConfig = window.api.writeConfig
 
@@ -48,21 +46,6 @@ const syncSaves = async (
     appName,
     runner
   })
-}
-
-const getLegendaryConfig = async (): Promise<{
-  library: GameInfo[]
-  user: string
-}> => {
-  // TODO: I'd say we should refactor this to be two different IPC calls, makes type annotations easier
-  const library: GameInfo[] = (await readFile('library')) as GameInfo[]
-  const user: string = (await readFile('user')) as string
-
-  if (!user) {
-    return { library: [], user: '' }
-  }
-
-  return { library, user }
 }
 
 const getGameInfo = async (appName: string, runner: Runner) => {
@@ -190,7 +173,6 @@ export {
   getGameSettings,
   getInstallInfo,
   getInstallInfoResult,
-  getLegendaryConfig,
   getProgress,
   handleQuit,
   loginPage,

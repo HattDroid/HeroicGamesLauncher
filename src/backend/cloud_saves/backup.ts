@@ -53,61 +53,38 @@ export const getBackupFolderName = (
 const fileHash = (path: string) =>
   createHash('md5').update(readFileSync(path)).digest('hex')
 
+const collectFileStats = (
+  root: string,
+  dir = root,
+  files: Record<string, FileState> = {}
+): Record<string, FileState> => {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const absolute = join(dir, entry.name)
+    if (entry.isDirectory()) {
+      collectFileStats(root, absolute, files)
+    } else if (entry.isFile()) {
+      const { size, mtimeMs } = statSync(absolute)
+      files[toPosixPath(relative(root, absolute))] = { size, mtimeMs }
+    }
+  }
+  return files
+}
+
+/** Only hashes files which changed since the previous backup */
 const collectFiles = (
   root: string,
   previous?: Record<string, FileState>
 ): Record<string, FileState> => {
-  const files: Record<string, FileState> = {}
-
-  const walk = (dir: string) => {
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      const absolute = join(dir, entry.name)
-      if (entry.isDirectory()) {
-        walk(absolute)
-      } else if (entry.isFile()) {
-        const stat = statSync(absolute)
-        const relativePath = toPosixPath(relative(root, absolute))
-        const previousFile = previous?.[relativePath]
-        files[relativePath] = {
-          size: stat.size,
-          mtimeMs: stat.mtimeMs,
-          hash:
-            previousFile &&
-            previousFile.size === stat.size &&
-            previousFile.mtimeMs === stat.mtimeMs &&
-            previousFile.hash
-              ? previousFile.hash
-              : fileHash(absolute)
-        }
-      }
-    }
+  const files = collectFileStats(root)
+  for (const [path, file] of Object.entries(files)) {
+    const known = previous?.[path]
+    file.hash =
+      known?.hash &&
+      known.size === file.size &&
+      known.mtimeMs === file.mtimeMs
+        ? known.hash
+        : fileHash(join(root, path))
   }
-
-  walk(root)
-  return files
-}
-
-const collectFileStats = (
-  root: string
-): Record<string, { size: number; mtimeMs: number }> => {
-  const files: Record<string, { size: number; mtimeMs: number }> = {}
-
-  const walk = (dir: string) => {
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      const absolute = join(dir, entry.name)
-      if (entry.isDirectory()) {
-        walk(absolute)
-      } else if (entry.isFile()) {
-        const stat = statSync(absolute)
-        files[toPosixPath(relative(root, absolute))] = {
-          size: stat.size,
-          mtimeMs: stat.mtimeMs
-        }
-      }
-    }
-  }
-
-  walk(root)
   return files
 }
 
@@ -161,18 +138,9 @@ const locationStateHash = (
   location: string,
   previous?: Record<string, FileState>
 ): string | undefined => {
-  if (!location || !existsSync(location)) {
+  if (!location || !isDirectory(location)) {
     return undefined
   }
-
-  try {
-    if (!statSync(location).isDirectory()) {
-      return undefined
-    }
-  } catch {
-    return undefined
-  }
-
   return stateHash(collectFiles(location, previous))
 }
 
@@ -215,6 +183,11 @@ const sumStoredSaveSize = (dir: string, insideFiles = false): number => {
   return total
 }
 
+const storedFiles = ({ carried = [], changed = [] }: SnapshotInfo) => [
+  ...carried,
+  ...changed
+]
+
 const appSnapshots = (appBackupRoot: string) => {
   const snapshots: {
     locationDir: string
@@ -244,10 +217,7 @@ const carrySnapshot = (
   const carried = new Set(target.snapshot.carried ?? [])
   const deleted = new Set(target.snapshot.deleted ?? [])
 
-  for (const file of [
-    ...(source.snapshot.carried ?? []),
-    ...(source.snapshot.changed ?? [])
-  ]) {
+  for (const file of storedFiles(source.snapshot)) {
     if (changed.has(file) || carried.has(file)) continue
     const sourceFile = join(source.dir, 'files', file)
     if (!existsSync(sourceFile)) continue
@@ -356,11 +326,7 @@ export const backupSaveLocations = ({
 
   for (const location of locations) {
     try {
-      if (
-        !location ||
-        !existsSync(location) ||
-        !statSync(location).isDirectory()
-      ) {
+      if (!location || !isDirectory(location)) {
         continue
       }
 
@@ -481,21 +447,15 @@ export const backupSaves = ({
   force?: boolean
 }): boolean => {
   try {
-    const {
-      backupSaves: enabled,
-      maxSaveBackupSize,
-      defaultInstallPath
-    } = GlobalConfig.get().getSettings()
-    if (!enabled && !force) {
+    if (!force && !GlobalConfig.get().getSettings().backupSaves) {
       return true
     }
-
     return backupSaveLocations({
       appName,
       title,
       locations,
-      backupRoot: join(defaultInstallPath, 'Saves_Backup'),
-      maxBytes: Math.max(maxSaveBackupSize || 1, 1) * GIGABYTE
+      backupRoot: getBackupRoot(),
+      maxBytes: getMaxBackupBytes()
     })
   } catch (error) {
     logWarning(
@@ -674,25 +634,28 @@ export const restoreSaveBackup = ({
   if (!target.location) {
     return undefined
   }
+  const result = (
+    extra: Partial<SaveBackupEntry> & {
+      alreadyCurrent?: boolean
+      error?: string
+    }
+  ) => ({
+    id: backupId,
+    createdAt: target.createdAt,
+    location: target.location,
+    changed: 0,
+    deleted: 0,
+    ...extra
+  })
 
   for (const { dir, snapshot } of snapshots.slice(0, targetIndex + 1)) {
-    for (const file of [
-      ...(snapshot.carried ?? []),
-      ...(snapshot.changed ?? [])
-    ]) {
+    for (const file of storedFiles(snapshot)) {
       if (!existsSync(join(dir, 'files', file))) {
         logWarning(
           ['Save backup is missing files, cannot restore', targetFolder],
           LogPrefix.Backend
         )
-        return {
-          id: backupId,
-          createdAt: target.createdAt,
-          location: target.location,
-          changed: 0,
-          deleted: 0,
-          error: 'backup-incomplete'
-        }
+        return result({ error: 'backup-incomplete' })
       }
     }
   }
@@ -709,14 +672,7 @@ export const restoreSaveBackup = ({
         LogPrefix.Backend
       )
     } else {
-      return {
-        id: backupId,
-        createdAt: target.createdAt,
-        location: target.location,
-        changed: 0,
-        deleted: 0,
-        error: 'location-changed'
-      }
+      return result({ error: 'location-changed' })
     }
   }
 
@@ -730,14 +686,7 @@ export const restoreSaveBackup = ({
     currentHash &&
     target.stateHash === currentHash
   ) {
-    return {
-      id: backupId,
-      createdAt: target.createdAt,
-      location: restoreLocation,
-      changed: 0,
-      deleted: 0,
-      alreadyCurrent: true
-    }
+    return result({ location: restoreLocation, alreadyCurrent: true })
   }
 
   const safetyBackup = backupSaveLocations({
@@ -752,14 +701,7 @@ export const restoreSaveBackup = ({
       ['Could not create a safety backup before restoring', targetFolder],
       LogPrefix.Backend
     )
-    return {
-      id: backupId,
-      createdAt: target.createdAt,
-      location: restoreLocation,
-      changed: 0,
-      deleted: 0,
-      error: 'backup-failed'
-    }
+    return result({ location: restoreLocation, error: 'backup-failed' })
   }
 
   const refreshed = readSnapshots(locationDir)
@@ -771,22 +713,12 @@ export const restoreSaveBackup = ({
       ['Save backup was pruned before it could be restored', targetFolder],
       LogPrefix.Backend
     )
-    return {
-      id: backupId,
-      createdAt: target.createdAt,
-      location: restoreLocation,
-      changed: 0,
-      deleted: 0,
-      error: 'backup-removed'
-    }
+    return result({ location: restoreLocation, error: 'backup-removed' })
   }
 
   const firstSeen = new Map<string, number>()
   refreshed.forEach(({ snapshot }, index) => {
-    for (const file of [
-      ...(snapshot.carried ?? []),
-      ...(snapshot.changed ?? [])
-    ]) {
+    for (const file of storedFiles(snapshot)) {
       if (!firstSeen.has(file)) {
         firstSeen.set(file, index)
       }
@@ -797,10 +729,7 @@ export const restoreSaveBackup = ({
   const deletedFiles = new Set<string>()
 
   for (const { dir, snapshot } of refreshed.slice(0, targetIndexAfter + 1)) {
-    for (const file of [
-      ...(snapshot.carried ?? []),
-      ...(snapshot.changed ?? [])
-    ]) {
+    for (const file of storedFiles(snapshot)) {
       const source = join(dir, 'files', file)
       if (!existsSync(source)) continue
       const destination = join(restoreLocation, file)
@@ -846,13 +775,11 @@ export const restoreSaveBackup = ({
     LogPrefix.Backend
   )
 
-  return {
-    id: backupId,
-    createdAt: target.createdAt,
+  return result({
     location: restoreLocation,
     changed: target.changed?.length ?? 0,
     deleted: target.deleted?.length ?? 0
-  }
+  })
 }
 
 export const getSaveBackups = (appName: string): SaveBackupEntry[] =>

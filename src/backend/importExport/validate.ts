@@ -5,7 +5,6 @@ import { z } from 'zod'
 import { logWarning, LogPrefix } from 'backend/logger'
 import type { Runner, WineVersionInfo } from 'common/types'
 import type {
-  CredentialPresence,
   CredentialValidation,
   HeroicBackupManifest,
   HeroicBackupValidationReport,
@@ -15,7 +14,11 @@ import type {
 } from 'common/types/importExport'
 import { wineDownloaderInfoStore } from 'backend/wine/manager/utils'
 
-import { BACKUP_FORMAT_VERSION, BACKUP_PATHS } from './constants'
+import {
+  BACKUP_FORMAT_VERSION,
+  BACKUP_PATHS,
+  toBackupPlatform
+} from './constants'
 
 const PER_GAME_DIR = BACKUP_PATHS.perGameSettings.dir
 
@@ -76,46 +79,24 @@ function readLibraryEntry(
   return Array.isArray(list) ? (list as ZipGameInfo[]) : []
 }
 
-function buildGameTitleMap(
-  zip: AdmZip
-): Record<string, { title: string; runner: Runner }> {
-  const out: Record<string, { title: string; runner: Runner }> = {}
-  const push = (games: ZipGameInfo[], runner: Runner) => {
-    for (const g of games) {
-      if (!g || typeof g.app_name !== 'string') continue
-      if (!out[g.app_name]) {
-        out[g.app_name] = { title: g.title ?? g.app_name, runner }
-      }
+type TitleMap = Record<string, { title: string; runner: Runner }>
+
+function buildGameTitleMap(zip: AdmZip): TitleMap {
+  const { libraryCache, sideloadLibrary } = BACKUP_PATHS
+  const libraries: [string, 'library' | 'games', Runner][] = [
+    [libraryCache.legendaryLibrary, 'library', 'legendary'],
+    [libraryCache.gogLibrary, 'games', 'gog'],
+    [libraryCache.nileLibrary, 'library', 'nile'],
+    [libraryCache.zoomLibrary, 'games', 'zoom'],
+    [libraryCache.itchioLibrary, 'library', 'itchio'],
+    [sideloadLibrary.library, 'games', 'sideload']
+  ]
+  const out: TitleMap = {}
+  for (const [path, key, runner] of libraries) {
+    for (const game of readLibraryEntry(zip, path, key)) {
+      if (typeof game?.app_name !== 'string') continue
+      out[game.app_name] ??= { title: game.title ?? game.app_name, runner }
     }
-  }
-  push(
-    readLibraryEntry(
-      zip,
-      BACKUP_PATHS.libraryCache.legendaryLibrary,
-      'library'
-    ),
-    'legendary'
-  )
-  push(
-    readLibraryEntry(zip, BACKUP_PATHS.libraryCache.gogLibrary, 'games'),
-    'gog'
-  )
-  push(
-    readLibraryEntry(zip, BACKUP_PATHS.libraryCache.nileLibrary, 'library'),
-    'nile'
-  )
-  push(
-    readLibraryEntry(zip, BACKUP_PATHS.libraryCache.zoomLibrary, 'games'),
-    'zoom'
-  )
-  push(
-    readLibraryEntry(zip, BACKUP_PATHS.libraryCache.itchioLibrary, 'library'),
-    'itchio'
-  )
-  const sideload = zip.getEntry(BACKUP_PATHS.sideloadLibrary.library)
-  if (sideload) {
-    const data = safeJsonParse<{ games?: ZipGameInfo[] }>(sideload.getData())
-    if (Array.isArray(data?.games)) push(data.games, 'sideload')
   }
   return out
 }
@@ -126,80 +107,50 @@ interface InstallInfo {
 }
 
 function buildInstallMap(zip: AdmZip): Record<string, InstallInfo> {
+  const { libraryCache, sideloadLibrary } = BACKUP_PATHS
   const out: Record<string, InstallInfo> = {}
+  const read = <T>(path: string) =>
+    safeJsonParse<T>(zip.getEntry(path)?.getData())
+  const add = (runner: Runner, appName?: string, installPath?: string) => {
+    if (appName && installPath) out[appName] = { runner, installPath }
+  }
 
-  const legInstalled = safeJsonParse<Record<string, { install_path?: string }>>(
-    zip.getEntry(BACKUP_PATHS.libraryCache.legendaryInstalled)?.getData()
+  for (const path of [
+    libraryCache.legendaryInstalled,
+    libraryCache.legendaryThirdParty
+  ]) {
+    const games = read<Record<string, { install_path?: string }>>(path) ?? {}
+    for (const [appName, info] of Object.entries(games)) {
+      add('legendary', appName, info?.install_path)
+    }
+  }
+
+  const gog = read<{
+    installed?: { appName?: string; install_path?: string }[]
+  }>(libraryCache.gogInstalled)
+  for (const game of gog?.installed ?? []) {
+    add('gog', game?.appName, game?.install_path)
+  }
+
+  const nile = read<{ id?: string; path?: string }[]>(
+    libraryCache.nileInstalled
   )
-  if (legInstalled) {
-    for (const [appName, info] of Object.entries(legInstalled)) {
-      if (info?.install_path) {
-        out[appName] = { runner: 'legendary', installPath: info.install_path }
-      }
-    }
+  if (Array.isArray(nile)) {
+    for (const game of nile) add('nile', game?.id, game?.path)
   }
 
-  const thirdParty = safeJsonParse<Record<string, { install_path?: string }>>(
-    zip.getEntry(BACKUP_PATHS.libraryCache.legendaryThirdParty)?.getData()
-  )
-  if (thirdParty) {
-    for (const [appName, info] of Object.entries(thirdParty)) {
-      if (info?.install_path) {
-        out[appName] = { runner: 'legendary', installPath: info.install_path }
-      }
-    }
-  }
-
-  const gogInstalled = safeJsonParse<{
-    installed?: Array<{ appName?: string; install_path?: string }>
-  }>(zip.getEntry(BACKUP_PATHS.libraryCache.gogInstalled)?.getData())
-  if (gogInstalled?.installed) {
-    for (const g of gogInstalled.installed) {
-      if (g?.appName && g.install_path) {
-        out[g.appName] = { runner: 'gog', installPath: g.install_path }
-      }
-    }
-  }
-
-  const nileInstalled = safeJsonParse<Array<{ id?: string; path?: string }>>(
-    zip.getEntry(BACKUP_PATHS.libraryCache.nileInstalled)?.getData()
-  )
-  if (Array.isArray(nileInstalled)) {
-    for (const g of nileInstalled) {
-      if (g?.id && g.path) {
-        out[g.id] = { runner: 'nile', installPath: g.path }
-      }
-    }
-  }
-
-  const itchio = readLibraryEntry(
+  for (const game of readLibraryEntry(
     zip,
-    BACKUP_PATHS.libraryCache.itchioLibrary,
+    libraryCache.itchioLibrary,
     'library'
-  )
-  for (const g of itchio) {
-    if (g?.is_installed && g.install?.install_path) {
-      out[g.app_name] = {
-        runner: 'itchio',
-        installPath: g.install.install_path
-      }
+  )) {
+    if (game?.is_installed) {
+      add('itchio', game.app_name, game.install?.install_path)
     }
   }
-
-  const sideload = safeJsonParse<{
-    games?: Array<{ app_name?: string; install?: { install_path?: string } }>
-  }>(zip.getEntry(BACKUP_PATHS.sideloadLibrary.library)?.getData())
-  if (sideload?.games) {
-    for (const g of sideload.games) {
-      if (g?.app_name && g.install?.install_path) {
-        out[g.app_name] = {
-          runner: 'sideload',
-          installPath: g.install.install_path
-        }
-      }
-    }
+  for (const game of readLibraryEntry(zip, sideloadLibrary.library, 'games')) {
+    add('sideload', game?.app_name, game?.install?.install_path)
   }
-
   return out
 }
 
@@ -226,89 +177,61 @@ function listPerGameAppNames(zip: AdmZip): string[] {
   return names
 }
 
+type Json = Record<string, unknown> | undefined
+
+/** Where each store keeps its login, and the name of the account in it */
+const credentialFiles: Record<
+  'legendary' | 'nile' | 'gog' | 'zoom' | 'itchio',
+  { path: string; name: (data: NonNullable<Json>) => unknown }
+> = {
+  legendary: {
+    path: BACKUP_PATHS.credentials.legendaryUser,
+    name: (data) => data['displayName']
+  },
+  nile: {
+    path: BACKUP_PATHS.credentials.nileUser,
+    name: (data) =>
+      ((data['extensions'] as Json)?.['customer_info'] as Json)?.['name']
+  },
+  gog: {
+    path: BACKUP_PATHS.credentials.gogConfig,
+    name: (data) => (data['userData'] as Json)?.['username']
+  },
+  zoom: {
+    path: BACKUP_PATHS.credentials.zoomConfig,
+    name: (data) => data['username']
+  },
+  itchio: {
+    path: BACKUP_PATHS.credentials.itchioConfig,
+    name: (data) => {
+      const user = data['userData'] as Json
+      return user?.['displayName'] ?? user?.['username']
+    }
+  }
+}
+
 function buildCredentialsReport(
   manifest: HeroicBackupManifest,
   zip: AdmZip
 ): CredentialValidation[] {
-  const present = manifest.counts.credentials ?? {
-    legendary: false,
-    gog: false,
-    nile: false,
-    zoom: false,
-    itchio: false
-  }
-  const entries: Array<{
-    runner: Runner
-    key: keyof CredentialPresence
-    path: string
-  }> = [
-    {
-      runner: 'legendary',
-      key: 'legendary',
-      path: BACKUP_PATHS.credentials.legendaryUser
-    },
-    { runner: 'nile', key: 'nile', path: BACKUP_PATHS.credentials.nileUser },
-    { runner: 'gog', key: 'gog', path: BACKUP_PATHS.credentials.gogConfig },
-    { runner: 'zoom', key: 'zoom', path: BACKUP_PATHS.credentials.zoomConfig },
-    {
-      runner: 'itchio',
-      key: 'itchio',
-      path: BACKUP_PATHS.credentials.itchioConfig
-    }
-  ]
-  return entries.map(({ runner, key, path }) => {
-    const inZip = !!zip.getEntry(path)
-    const declared = !!present[key]
+  const runners = Object.keys(credentialFiles) as (keyof typeof credentialFiles)[]
+  return runners.map((runner) => {
+    const { path, name } = credentialFiles[runner]
+    const entry = zip.getEntry(path)
+    const data = safeJsonParse<NonNullable<Json>>(entry?.getData())
+    const displayName = data ? name(data) : undefined
     return {
       runner,
-      present: inZip || declared,
-      status: inZip ? 'valid' : 'missing',
-      displayName: credentialDisplayName(zip, path, runner)
+      present: !!entry || !!manifest.counts.credentials?.[runner],
+      status: entry ? 'valid' : 'missing',
+      displayName: typeof displayName === 'string' ? displayName : undefined
     }
   })
 }
 
-function credentialDisplayName(
-  zip: AdmZip,
-  path: string,
-  runner: Runner
-): string | undefined {
-  const entry = zip.getEntry(path)
-  if (!entry) return undefined
-  const data = safeJsonParse<Record<string, unknown>>(entry.getData())
-  if (!data) return undefined
-  if (runner === 'legendary') {
-    const displayName = data['displayName']
-    return typeof displayName === 'string' ? displayName : undefined
-  }
-  if (runner === 'nile') {
-    const ext = data['extensions'] as Record<string, unknown> | undefined
-    const customer = ext?.['customer_info'] as
-      | Record<string, unknown>
-      | undefined
-    const name = customer?.['name']
-    return typeof name === 'string' ? name : undefined
-  }
-  if (runner === 'gog') {
-    const userData = data['userData'] as Record<string, unknown> | undefined
-    const name = userData?.['username']
-    return typeof name === 'string' ? name : undefined
-  }
-  if (runner === 'zoom') {
-    const username = data['username']
-    return typeof username === 'string' ? username : undefined
-  }
-  if (runner === 'itchio') {
-    const userData = data['userData'] as Record<string, unknown> | undefined
-    const name = userData?.['displayName'] ?? userData?.['username']
-    return typeof name === 'string' ? name : undefined
-  }
-  return undefined
-}
-
 function buildInstalledOK(
   installMap: Record<string, InstallInfo>,
-  titleMap: Record<string, { title: string; runner: Runner }>
+  titleMap: TitleMap
 ): InstalledGameSummary[] {
   const out: InstalledGameSummary[] = []
   for (const [appName, install] of Object.entries(installMap)) {
@@ -329,7 +252,7 @@ function buildPathIssues(
   zip: AdmZip,
   appNames: string[],
   installMap: Record<string, InstallInfo>,
-  titleMap: Record<string, { title: string; runner: Runner }>
+  titleMap: TitleMap
 ): PerGamePathIssue[] {
   const issues: PerGamePathIssue[] = []
   const candidates = new Set<string>([
@@ -450,12 +373,6 @@ export function validateHeroicBackup(
     errors,
     warnings
   }
-}
-
-function toBackupPlatform(): 'linux' | 'darwin' | 'win32' {
-  if (process.platform === 'darwin') return 'darwin'
-  if (process.platform === 'win32') return 'win32'
-  return 'linux'
 }
 
 function emptyReport(

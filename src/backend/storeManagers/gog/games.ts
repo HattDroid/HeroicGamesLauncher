@@ -118,8 +118,11 @@ const promptGogSaveConflict = async (
 export default class GOGGame implements Game {
   private readonly id: string
 
+  private readonly progress: DownloadProgress
+
   constructor(id: string) {
     this.id = id
+    this.progress = new DownloadProgress(id, 'gog', LogPrefix.Gog)
   }
 
   async getExtraInfo(): Promise<ExtraInfo> {
@@ -250,12 +253,6 @@ export default class GOGGame implements Game {
 
     return res
   }
-
-  private readonly progress = new DownloadProgress(
-    this.id,
-    'gog',
-    LogPrefix.Gog
-  )
 
   onInstallOrUpdateOutput(action: 'installing' | 'updating', data: string) {
     this.progress.read(action, data, () => this.getGameInfo().title)

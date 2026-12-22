@@ -1,4 +1,4 @@
-import './constants/portable'
+import { portableRoot } from './constants/portable'
 import './cli_version'
 import {
   initImagesCache,
@@ -128,7 +128,6 @@ import {
 import { initTrayIcon } from './tray_icon/tray_icon'
 import { createMainWindow, getMainWindow, isFrameless } from './main_window'
 import { initWindowSuspend, onInterfaceReady } from './window_suspend'
-import { portableRoot } from './constants/portable'
 
 import { playtimeSyncQueue } from './storeManagers/gog/electronStores'
 import {
@@ -988,15 +987,6 @@ addHandler('getAlternativeWine', async () =>
   GlobalConfig.get().getAlternativeWine()
 )
 
-addHandler('readConfig', async (event, configClass) => {
-  if (configClass === 'library') {
-    await libraryManagerMap['legendary'].refresh()
-    return libraryManagerMap['legendary'].getListOfGames()
-  }
-  const userInfo = LegendaryUser.getUserInfo()
-  return userInfo?.displayName ?? ''
-})
-
 addHandler('requestAppSettings', () => GlobalConfig.get().getSettings())
 addHandler(
   'requestGameSettings',
@@ -1150,7 +1140,7 @@ addHandler(
       })
     }
 
-    if (path.startsWith(install.install_path!)) {
+    if (path.startsWith(install.install_path)) {
       // we don't want to move a game in a subfolder of the current install directory
       // it will cause all game files to be deleted since moving moves all files to the
       // new directory and deletes the old one

@@ -2,7 +2,7 @@ import type { OpenDialogOptions, TitleBarOverlay } from 'electron'
 
 import type { SystemInformation } from 'backend/utils/systeminfo'
 
-import { ParsedProtonShorctut } from '.'
+import { ParsedProtonShorctut } from 'common/types'
 import type {
   AntiCheatInfo,
   AppSettings,
@@ -47,7 +47,7 @@ import type {
   WineInstallation,
   WineManagerStatus,
   WineVersionInfo
-} from '.'
+} from 'common/types'
 import type {
   MissingSideloadGame,
   ScannedSideloadGame
@@ -339,7 +339,6 @@ interface AsyncIPCFunctions {
   logoutHumble: () => Promise<void>
 
   getAlternativeWine: () => Promise<WineInstallation[]>
-  readConfig: (config_class: 'library' | 'user') => Promise<GameInfo[] | string>
   requestAppSettings: () => AppSettings
   requestGameSettings: (appName: string) => Promise<GameSettings>
   writeConfig: (args: { appName: string; config: Partial<AppSettings> }) => void

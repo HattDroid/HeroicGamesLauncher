@@ -58,8 +58,7 @@ import {
 } from './commands'
 import { isRetryableStatus } from './playtime'
 import { LegendaryUser } from './user'
-import thirdParty from './thirdParty'
-import { formatEpicTags } from './thirdParty'
+import thirdParty, { formatEpicTags } from './thirdParty'
 import { Path } from 'backend/schemas'
 import { mkdirSync } from 'fs'
 import { configStore } from 'backend/constants/key_value_stores'
@@ -89,8 +88,11 @@ function queuePlaytimeSession(
 export default class LegendaryGame implements Game {
   private readonly appName: LegendaryAppName
 
+  private readonly progress: DownloadProgress
+
   constructor(appName: LegendaryAppName) {
     this.appName = appName
+    this.progress = new DownloadProgress(appName, 'legendary', LogPrefix.Legendary)
   }
 
   /**
@@ -382,12 +384,6 @@ export default class LegendaryGame implements Game {
   setCurrentDownloadSize(size: number) {
     this.currentDownloadSize = size
   }
-
-  private readonly progress = new DownloadProgress(
-    this.appName,
-    'legendary',
-    LogPrefix.Legendary
-  )
 
   onInstallOrUpdateOutput(
     action: 'installing' | 'updating',

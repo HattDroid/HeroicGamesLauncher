@@ -110,7 +110,6 @@ export default {
   openWinePrefixFAQ: makeListenerCaller('openWinePrefixFAQ'),
   openCustomThemesWiki: makeListenerCaller('openCustomThemesWiki'),
   createNewWindow: makeListenerCaller('createNewWindow'),
-  readConfig: makeHandlerInvoker('readConfig'),
   isLoggedIn: makeHandlerInvoker('isLoggedIn'),
   writeConfig: makeHandlerInvoker('writeConfig'),
   kill: makeHandlerInvoker('kill'),
