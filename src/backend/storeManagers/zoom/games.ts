@@ -1,13 +1,10 @@
-import { GameConfig } from '../../game_config'
 import {
   errorHandler,
   getFileSize,
   spawnAsync,
   sendGameStatusUpdate,
   sendProgressUpdate,
-  shutdownWine,
-  moveOnUnix,
-  moveOnWindows
+  shutdownWine
 } from '../../utils'
 import { join, relative, dirname, basename, isAbsolute } from 'node:path'
 import * as fs from 'fs'
@@ -22,7 +19,6 @@ import {
   InstallArgs,
   InstalledInfo,
   LaunchOption,
-  InstallProgress,
   CloudSyncResult
 } from 'common/types'
 import { existsSync, rmSync } from 'graceful-fs'
@@ -35,17 +31,7 @@ import {
   createGameLogWriter,
   logDebug
 } from 'backend/logger'
-import {
-  prepareLaunch,
-  launchCleanup,
-  setupEnvVars,
-  setupWrapperEnvVars,
-  setupWrappers,
-  callRunner,
-  getKnownFixesEnvVariables,
-  prepareWineLaunch,
-  runWineCommand
-} from '../../launcher'
+import { launchCleanup, callRunner, runWineCommand } from '../../launcher'
 import {
   addShortcuts as addShortcutsUtil,
   removeShortcuts as removeShortcutsUtil
@@ -54,7 +40,6 @@ import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'
 import shlex from 'shlex'
 import { ZoomInstallPlatform } from 'common/types/zoom'
 import {
-  steamRuntimeForWrappers,
   applyLinuxGameFiles,
   missingInstallersError,
   resolveZoomInstallSelection
@@ -77,10 +62,14 @@ import { sendFrontendMessage } from '../../ipc'
 import { Game } from 'common/types/game_manager'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { libraryManagerMap } from '..'
-import { isUmuSupported } from 'backend/utils/compatibility_layers'
-import { getUmuId } from 'backend/wiki_game_info/umu/utils'
 import { getZoomScreenshots } from './screenshots'
 
+import {
+  getAppSettings,
+  missingGameInfo,
+  moveGameFiles,
+  prepareStoreLaunch
+} from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
 import { rm, writeFile } from 'node:fs/promises'
 
@@ -153,35 +142,14 @@ export default class ZoomGame implements Game {
   }
 
   getGameInfo(): GameInfo {
-    const info = libraryManagerMap['zoom'].getGameInfo(this.id)
-    if (!info) {
-      logError(
-        [
-          'Could not get game info for',
-          `${this.id},`,
-          'returning empty object. Something is probably gonna go wrong soon'
-        ],
-        LogPrefix.Zoom
-      )
-      return {
-        app_name: '',
-        runner: 'zoom',
-        art_cover: '',
-        art_square: '',
-        install: {},
-        is_installed: false,
-        title: '',
-        canRunOffline: false
-      }
-    }
-    return info
+    return (
+      libraryManagerMap['zoom'].getGameInfo(this.id) ??
+      missingGameInfo(this.id, 'zoom', LogPrefix.Zoom)
+    )
   }
 
   async getSettings(): Promise<GameSettings> {
-    return (
-      GameConfig.get(this.id).config ||
-      (await GameConfig.get(this.id).getSettings())
-    )
+    return getAppSettings(this.id)
   }
 
   async importGame(): Promise<ExecResult> {
@@ -195,46 +163,26 @@ export default class ZoomGame implements Game {
     return { stdout: '', stderr: 'Import not fully implemented' }
   }
 
-  private defaultTmpProgress = () => ({
-    bytes: undefined,
-    eta: '',
-    percent: undefined,
-    diskSpeed: undefined,
-    downSpeed: undefined
-  })
-  private tmpProgress: InstallProgress | undefined
-
   onInstallOrUpdateOutput(
     action: 'installing' | 'updating',
     data: string,
     total: number
   ) {
     if (data.length === 0) return
-
-    if (!this.tmpProgress) {
-      this.tmpProgress = this.defaultTmpProgress()
-    }
-    // This part needs to be adapted to parse output from the actual installer.
-    // For now, it's a placeholder.
     logDebug(
       `Installer output for ${this.id}: ${data}% (total: ${getFileSize(total)})`,
       LogPrefix.Zoom
     )
-
-    this.tmpProgress.percent = parseInt(data)
-    if (this.tmpProgress.percent > 100) {
-      this.tmpProgress.percent = 100
-    }
-    this.tmpProgress.bytes = undefined
-    this.tmpProgress.eta = 'N/A'
-    this.tmpProgress.downSpeed = 0
-    this.tmpProgress.diskSpeed = 0
-
     sendProgressUpdate({
       appName: this.id,
       runner: 'zoom',
       status: action,
-      progress: this.tmpProgress
+      progress: {
+        percent: Math.min(parseInt(data), 100),
+        eta: 'N/A',
+        downSpeed: 0,
+        diskSpeed: 0
+      }
     })
   }
 
@@ -717,42 +665,14 @@ export default class ZoomGame implements Game {
       return false
     }
 
-    const {
-      success: launchPrepSuccess,
-      failureReason: launchPrepFailReason,
-      rpcClient,
-      mangoHudCommand,
-      gameScopeCommand,
-      gameModeBin,
-      steamRuntime
-    } = await prepareLaunch(gameSettings, logWriter, gameInfo, this.isNative())
-    if (!launchPrepSuccess) {
-      logWriter.logError(['Launch aborted:', launchPrepFailReason])
-      launchCleanup(rpcClient)
-      showDialogBoxModalAuto({
-        title: t('box.error.launchAborted', 'Launch aborted'),
-        message: launchPrepFailReason!,
-        type: 'ERROR'
-      })
-      return false
-    }
-
-    const commandEnv = {
-      ...process.env,
-      ...setupWrapperEnvVars({ appName: this.id, appRunner: 'zoom' }),
-      ...(isWindows
-        ? {}
-        : setupEnvVars(gameSettings, gameInfo.install.install_path)),
-      ...getKnownFixesEnvVariables(this.id, 'zoom')
-    }
-
-    const wrappers = setupWrappers(
-      gameSettings,
-      mangoHudCommand,
-      gameModeBin,
-      gameScopeCommand,
-      steamRuntimeForWrappers(this.isNative(), steamRuntime)
+    const prepared = await prepareStoreLaunch(
+      this,
+      this.id,
+      'zoom',
+      logWriter
     )
+    if (!prepared) return false
+    const { rpcClient, env, wrappers, isNative } = prepared
 
     const launchArgumentsArgs =
       launchArguments &&
@@ -778,18 +698,17 @@ export default class ZoomGame implements Game {
       status: 'playing'
     })
 
-    if (this.isNative()) {
-      const isNativeDosbox = this.isNative() && gameInfo.install.isDosbox
+    if (isNative) {
       const { error, abort } = await callRunner(
         commandParts,
         {
           name: 'zoom',
           logPrefix: LogPrefix.Zoom,
           bin: gameInfo.install.executable,
-          dir: isNativeDosbox ? undefined : gameInfo.install.install_path
+          dir: gameInfo.install.isDosbox ? undefined : gameInfo.install.install_path
         },
         {
-          env: commandEnv,
+          env,
           wrappers,
           logMessagePrefix: `Launching ${gameInfo.title}`,
           logWriters: [logWriter],
@@ -810,23 +729,6 @@ export default class ZoomGame implements Game {
 
       return !error
     } else {
-      const {
-        success: wineLaunchPrepSuccess,
-        failureReason: wineLaunchPrepFailReason,
-        envVars
-      } = await prepareWineLaunch(this, logWriter)
-
-      if (!wineLaunchPrepSuccess) {
-        logWriter.logError(['Launch aborted:', wineLaunchPrepFailReason])
-        launchCleanup(rpcClient)
-        showDialogBoxModalAuto({
-          title: t('box.error.launchAborted', 'Launch aborted'),
-          message: wineLaunchPrepFailReason!,
-          type: 'ERROR'
-        })
-        return false
-      }
-
       let executable = gameSettings.targetExe || gameInfo.install.executable
       let batchArgs: string[] = []
       let batchFolder: string | undefined
@@ -894,15 +796,6 @@ export default class ZoomGame implements Game {
           ? dirname(executable)
           : dirname(join(gameInfo.install.install_path, executable)))
 
-      if (await isUmuSupported(gameSettings)) {
-        const gameId =
-          gameSettings.umuGameId?.trim() ||
-          (await getUmuId(gameInfo.app_name, gameInfo.runner))
-        if (gameId) {
-          commandEnv['GAMEID'] = gameId
-        }
-      }
-
       // A parsed launcher keeps its relative path so subfolders resolve. An
       // unparsed batch is handed to Wine as-is, never through cmd.
       const executableParts = batchFolder
@@ -917,7 +810,7 @@ export default class ZoomGame implements Game {
         protonVerb: 'waitforexitandrun',
         startFolder,
         options: {
-          env: { ...commandEnv, ...envVars },
+          env,
           wrappers,
           logMessagePrefix: `Launching ${gameInfo.title}`,
           logWriters: [logWriter],
@@ -941,24 +834,12 @@ export default class ZoomGame implements Game {
     newInstallPath: string
   ): Promise<{ status: 'done' } | { status: 'error'; error: string }> {
     const gameInfo = this.getGameInfo()
-    logInfo(`Moving ${gameInfo.title} to ${newInstallPath}`, LogPrefix.Zoom)
-
-    const moveImpl = isWindows ? moveOnWindows : moveOnUnix
-    const moveResult = await moveImpl(newInstallPath, gameInfo)
-
-    if (moveResult.status === 'error') {
-      logError(
-        [
-          'Error moving',
-          gameInfo.title,
-          'to',
-          newInstallPath,
-          moveResult.error
-        ],
-        LogPrefix.Zoom
-      )
-      return { status: 'error', error: moveResult.error }
-    }
+    const moveResult = await moveGameFiles(
+      gameInfo,
+      newInstallPath,
+      LogPrefix.Zoom
+    )
+    if (moveResult.status === 'error') return moveResult
 
     await libraryManagerMap['zoom'].changeGameInstallPath(
       this.id,
@@ -1056,10 +937,9 @@ export default class ZoomGame implements Game {
   }
 
   async isGameAvailable(): Promise<boolean> {
-    const info = this.getGameInfo()
-    if (!info || !info.is_installed || !info.install.install_path) {
-      return false
-    }
-    return existsSync(info.install.install_path)
+    const { is_installed, install } = this.getGameInfo()
+    return Boolean(
+      is_installed && install.install_path && existsSync(install.install_path)
+    )
   }
 }

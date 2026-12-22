@@ -4,7 +4,6 @@ import {
   GameInfo,
   GameSettings,
   InstallArgs,
-  InstallProgress,
   LaunchOption,
   CloudSyncResult
 } from 'common/types'
@@ -14,46 +13,33 @@ import {
   LogPrefix,
   logDebug,
   logError,
-  logInfo,
   createGameLogWriter
 } from 'backend/logger'
-import { GameConfig } from 'backend/game_config'
-import {
-  getKnownFixesEnvVariables,
-  launchCleanup,
-  prepareLaunch,
-  prepareWineLaunch,
-  setupEnvVars,
-  setupWrapperEnvVars,
-  setupWrappers
-} from 'backend/launcher'
+import { launchCleanup } from 'backend/launcher'
 import { existsSync } from 'graceful-fs'
-import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
 import { t } from 'i18next'
-import {
-  getWineFlagsArray,
-  isUmuSupported
-} from 'backend/utils/compatibility_layers'
+import { getWineFlagsArray } from 'backend/utils/compatibility_layers'
 import shlex from 'shlex'
-import {
-  killPattern,
-  moveOnUnix,
-  moveOnWindows,
-  sendGameStatusUpdate,
-  sendProgressUpdate,
-  shutdownWine
-} from 'backend/utils'
+import { killPattern, sendGameStatusUpdate, shutdownWine } from 'backend/utils'
 import { GlobalConfig } from 'backend/config'
 import {
   addShortcuts as addShortcutsUtil,
   removeShortcuts as removeShortcutsUtil
 } from '../../shortcuts/shortcuts/shortcuts'
-import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
+import {
+  removeNonSteamGame
+} from 'backend/shortcuts/nonesteamgame/nonesteamgame'
 import { sendFrontendMessage } from '../../ipc'
 import setup from './setup'
-import { getUmuId } from 'backend/wiki_game_info/umu/utils'
 import { isLinux, isWindows } from 'backend/constants/environment'
 
+import {
+  DownloadProgress,
+  getAppSettings,
+  missingGameInfo,
+  moveGameFiles,
+  prepareStoreLaunch
+} from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
 
 export default class NileGameManager implements Game {
@@ -64,33 +50,14 @@ export default class NileGameManager implements Game {
   }
 
   async getSettings(): Promise<GameSettings> {
-    const gameConfig = GameConfig.get(this.id)
-    return gameConfig.config || (await gameConfig.getSettings())
+    return getAppSettings(this.id)
   }
 
   getGameInfo(): GameInfo {
-    const info = libraryManagerMap['nile'].getGameInfo(this.id)
-    if (!info) {
-      logError(
-        [
-          'Could not get game info for',
-          `${this.id},`,
-          'returning empty object. Something is probably gonna go wrong soon'
-        ],
-        LogPrefix.Nile
-      )
-      return {
-        app_name: '',
-        runner: 'nile',
-        art_cover: '',
-        art_square: '',
-        install: {},
-        is_installed: false,
-        title: '',
-        canRunOffline: false
-      }
-    }
-    return info
+    return (
+      libraryManagerMap['nile'].getGameInfo(this.id) ??
+      missingGameInfo(this.id, 'nile', LogPrefix.Nile)
+    )
   }
 
   async getExtraInfo(): Promise<ExtraInfo> {
@@ -151,84 +118,14 @@ export default class NileGameManager implements Game {
     return res
   }
 
-  private defaultTmpProgress = () => ({
-    bytes: undefined,
-    eta: '',
-    percent: undefined,
-    diskSpeed: undefined,
-    downSpeed: undefined
-  })
-  private tmpProgress: InstallProgress | undefined = undefined
+  private readonly progress = new DownloadProgress(
+    this.id,
+    'nile',
+    LogPrefix.Nile
+  )
 
   onInstallOrUpdateOutput(action: 'installing' | 'updating', data: string) {
-    if (!this.tmpProgress) {
-      this.tmpProgress = this.defaultTmpProgress()
-    }
-    const progress = this.tmpProgress
-
-    // parse log for percent
-    if (!progress.percent) {
-      const percentMatch = data.match(/Progress: (\d+\.\d+) /m)
-
-      progress.percent = !Number.isNaN(Number(percentMatch?.at(1)))
-        ? Number(percentMatch?.at(1))
-        : undefined
-    }
-
-    // parse log for eta
-    if (progress.eta === '') {
-      const etaMatch = data.match(/ETA: (\d\d:\d\d:\d\d)/m)
-      progress.eta = etaMatch && etaMatch?.length >= 2 ? etaMatch[1] : ''
-    }
-
-    // parse log for game download progress
-    if (progress.bytes === undefined) {
-      const bytesMatch = data.match(/Downloaded: (\S+) MiB/m)
-      const bytes = Number(bytesMatch?.at(1))
-      progress.bytes = bytesMatch && !Number.isNaN(bytes) ? bytes : undefined
-    }
-
-    // parse log for download speed
-    if (!progress.downSpeed) {
-      const downSpeedMBytes = data.match(/Download\t- (\S+.) MiB/m)
-      progress.downSpeed = !Number.isNaN(Number(downSpeedMBytes?.at(1)))
-        ? Number(downSpeedMBytes?.at(1))
-        : undefined
-    }
-
-    // parse disk write speed
-    if (!progress.diskSpeed) {
-      const diskSpeedMBytes = data.match(/Disk\t- (\S+.) MiB/m)
-      progress.diskSpeed = !Number.isNaN(Number(diskSpeedMBytes?.at(1)))
-        ? Number(diskSpeedMBytes?.at(1))
-        : undefined
-    }
-
-    // only send to frontend if all values are updated
-    if (
-      Object.values(progress).every(
-        (value) => !(value === undefined || value === '')
-      )
-    ) {
-      logInfo(
-        [
-          `Progress for ${this.getGameInfo().title}:`,
-          `${progress.percent}%/${progress.bytes}/${progress.eta}`.trim(),
-          `Down: ${progress.downSpeed}MB/s / Disk: ${progress.diskSpeed}MB/s`
-        ],
-        LogPrefix.Nile
-      )
-
-      sendProgressUpdate({
-        appName: this.id,
-        runner: 'nile',
-        status: action,
-        progress
-      })
-
-      // reset
-      this.tmpProgress = this.defaultTmpProgress()
-    }
+    this.progress.read(action, data, () => this.getGameInfo().title)
   }
 
   async install({ path }: InstallArgs): Promise<InstallResult> {
@@ -303,29 +200,14 @@ export default class NileGameManager implements Game {
     launchArguments?: LaunchOption,
     args: string[] = []
   ): Promise<boolean> {
-    const gameSettings = await this.getSettings()
-    const gameInfo = this.getGameInfo()
-
-    const {
-      success: launchPrepSuccess,
-      failureReason: launchPrepFailReason,
-      rpcClient,
-      mangoHudCommand,
-      gameModeBin,
-      gameScopeCommand,
-      steamRuntime
-    } = await prepareLaunch(gameSettings, logWriter, gameInfo, this.isNative())
-
-    if (!launchPrepSuccess) {
-      logWriter.logError(['Launch aborted:', launchPrepFailReason])
-      launchCleanup()
-      showDialogBoxModalAuto({
-        title: t('box.error.launchAborted', 'Launch aborted'),
-        message: launchPrepFailReason!,
-        type: 'ERROR'
-      })
-      return false
-    }
+    const prepared = await prepareStoreLaunch(
+      this,
+      this.id,
+      'nile',
+      logWriter
+    )
+    if (!prepared) return false
+    const { gameSettings, gameInfo, rpcClient, env, wrappers } = prepared
 
     let exeOverrideFlag: string[] = []
     if (launchArguments?.type === 'altExe') {
@@ -334,65 +216,15 @@ export default class NileGameManager implements Game {
       exeOverrideFlag = ['--override-exe', gameSettings.targetExe]
     }
 
-    let commandEnv = {
-      ...process.env,
-      ...setupWrapperEnvVars({ appName: this.id, appRunner: 'nile' }),
-      ...(isWindows
-        ? {}
-        : setupEnvVars(gameSettings, gameInfo.install.install_path)),
-      ...getKnownFixesEnvVariables(this.id, 'nile')
-    }
-
-    const wrappers = setupWrappers(
-      gameSettings,
-      mangoHudCommand,
-      gameModeBin,
-      gameScopeCommand,
-      steamRuntime?.length ? [...steamRuntime] : undefined
-    )
-
-    let wineFlag: string[] = wrappers.length
-      ? ['--wrapper', shlex.join(wrappers)]
-      : []
-
-    if (!this.isNative()) {
-      // -> We're using Wine/Proton on Linux or CX on Mac
-      const {
-        success: wineLaunchPrepSuccess,
-        failureReason: wineLaunchPrepFailReason,
-        envVars: wineEnvVars
-      } = await prepareWineLaunch(this, logWriter)
-      if (!wineLaunchPrepSuccess) {
-        logWriter.logError(['Launch aborted:', wineLaunchPrepFailReason])
-        if (wineLaunchPrepFailReason) {
-          showDialogBoxModalAuto({
-            title: t('box.error.launchAborted', 'Launch aborted'),
-            message: wineLaunchPrepFailReason,
-            type: 'ERROR'
-          })
-        }
-        return false
-      }
-
-      commandEnv = {
-        ...commandEnv,
-        ...wineEnvVars
-      }
-
-      if (await isUmuSupported(gameSettings)) {
-        const gameId =
-          gameSettings.umuGameId?.trim() ||
-          (await getUmuId(gameInfo.app_name, gameInfo.runner))
-        if (gameId) {
-          commandEnv['GAMEID'] = gameId
-        }
-      }
-
+    let wineFlag: string[] = []
+    if (!prepared.isNative) {
       wineFlag = [
         ...(await getWineFlagsArray(gameSettings, shlex.join(wrappers))),
         '--wine-prefix',
         gameSettings.winePrefix
       ]
+    } else if (wrappers.length) {
+      wineFlag = ['--wrapper', shlex.join(wrappers)]
     }
 
     const launchArgumentsArgs =
@@ -421,7 +253,7 @@ export default class NileGameManager implements Game {
       commandParts,
       {
         abortId: this.id,
-        env: commandEnv,
+        env,
         wrappers,
         logMessagePrefix: `Launching ${gameInfo.title}`,
         logWriters: [logWriter]
@@ -439,19 +271,12 @@ export default class NileGameManager implements Game {
 
   async moveInstall(newInstallPath: string): Promise<InstallResult> {
     const gameInfo = this.getGameInfo()
-    logInfo(`Moving ${gameInfo.title} to ${newInstallPath}`, LogPrefix.Nile)
-
-    const moveImpl = isWindows ? moveOnWindows : moveOnUnix
-    const moveResult = await moveImpl(newInstallPath, gameInfo)
-
-    if (moveResult.status === 'error') {
-      const { error } = moveResult
-      logError(
-        ['Error moving', gameInfo.title, 'to', newInstallPath, error],
-        LogPrefix.Nile
-      )
-      return { status: 'error', error }
-    }
+    const moveResult = await moveGameFiles(
+      gameInfo,
+      newInstallPath,
+      LogPrefix.Nile
+    )
+    if (moveResult.status === 'error') return moveResult
 
     await libraryManagerMap['nile'].changeGameInstallPath(
       this.id,
@@ -579,15 +404,9 @@ export default class NileGameManager implements Game {
   }
 
   async isGameAvailable(): Promise<boolean> {
-    return new Promise((resolve) => {
-      const info = this.getGameInfo()
-      resolve(
-        Boolean(
-          info?.is_installed &&
-          info.install.install_path &&
-          existsSync(info.install.install_path)
-        )
-      )
-    })
+    const { is_installed, install } = this.getGameInfo()
+    return Boolean(
+      is_installed && install.install_path && existsSync(install.install_path)
+    )
   }
 }

@@ -1,11 +1,11 @@
-import { GameSettings } from 'common/types'
+import { GameInfo, GameSettings, InstallProgress, Runner } from 'common/types'
 import {
   getSideloadPreset,
   getSideloadPresetLaunchArgs,
   getSideloadPresetLaunchEnv
 } from 'common/sideload_presets'
 import { GameConfig } from '../../game_config'
-import { logInfo, LogPrefix, logWarning } from 'backend/logger'
+import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { basename, dirname } from 'path'
 import { constants as FS_CONSTANTS } from 'graceful-fs'
 import i18next from 'i18next'
@@ -28,7 +28,14 @@ import {
   deleteAbortController
 } from '../../utils/aborthandler/aborthandler'
 import { BrowserWindow, dialog, Menu, shell } from 'electron'
-import { sendGameStatusUpdate } from 'backend/utils'
+import {
+  moveOnUnix,
+  moveOnWindows,
+  sendGameStatusUpdate,
+  sendProgressUpdate
+} from 'backend/utils'
+import { isUmuSupported } from 'backend/utils/compatibility_layers'
+import { getUmuId } from 'backend/wiki_game_info/umu/utils'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { windowIcon } from 'backend/constants/paths'
 
@@ -40,6 +47,192 @@ export async function getAppSettings(appName: string): Promise<GameSettings> {
     GameConfig.get(appName).config ||
     (await GameConfig.get(appName).getSettings())
   )
+}
+
+/** What a store returns for a game which it does not know (anymore) */
+export function missingGameInfo(
+  appName: string,
+  runner: Runner,
+  logPrefix: LogPrefix
+): GameInfo {
+  logError(
+    [
+      'Could not get game info for',
+      `${appName},`,
+      'returning empty object. Something is probably gonna go wrong soon'
+    ],
+    logPrefix
+  )
+  return {
+    app_name: '',
+    runner,
+    art_cover: '',
+    art_square: '',
+    install: {},
+    is_installed: false,
+    title: '',
+    canRunOffline: false
+  }
+}
+
+export async function moveGameFiles(
+  gameInfo: GameInfo,
+  newInstallPath: string,
+  logPrefix: LogPrefix
+) {
+  logInfo(`Moving ${gameInfo.title} to ${newInstallPath}`, logPrefix)
+  const move = isWindows ? moveOnWindows : moveOnUnix
+  const result = await move(newInstallPath, gameInfo)
+  if (result.status === 'error') {
+    logError(
+      ['Error moving', gameInfo.title, 'to', newInstallPath, result.error],
+      logPrefix
+    )
+  }
+  return result
+}
+
+const readNumber = (data: string, pattern: RegExp) => {
+  const value = Number(data.match(pattern)?.[1])
+  return Number.isNaN(value) ? undefined : value
+}
+
+/**
+ * Collects the progress lines of a store's command line tool, and sends them
+ * to the interface each time all values are known
+ */
+export class DownloadProgress {
+  private progress: InstallProgress = { bytes: undefined, eta: '' }
+
+  constructor(
+    private readonly appName: string,
+    private readonly runner: Runner,
+    private readonly logPrefix: LogPrefix
+  ) {}
+
+  read(
+    status: 'installing' | 'updating',
+    data: string,
+    title: () => string,
+    percentOf?: (bytes: number) => number | undefined
+  ) {
+    const progress = this.progress
+    progress.eta ||= data.match(/ETA: (\d\d:\d\d:\d\d)/m)?.[1] ?? ''
+    progress.bytes ??= readNumber(data, /Downloaded: (\S+) MiB/m)
+    progress.downSpeed ||= readNumber(data, /Download\t- (\S+.) MiB/m)
+    progress.diskSpeed ||= readNumber(data, /Disk\t- (\S+.) MiB/m)
+    if (!percentOf) {
+      progress.percent ||= readNumber(data, /Progress: (\d+\.\d+) /m)
+    } else if (progress.bytes !== undefined) {
+      progress.percent = percentOf(progress.bytes)
+    }
+
+    const { percent, bytes, eta, downSpeed, diskSpeed } = progress
+    if (
+      !eta ||
+      [percent, bytes, downSpeed, diskSpeed].some(
+        (value) => value === undefined
+      )
+    ) {
+      return
+    }
+
+    logInfo(
+      [
+        `Progress for ${title()}:`,
+        `${percent}%/${bytes}/${eta}`,
+        `Down: ${downSpeed}MB/s / Disk: ${diskSpeed}MB/s`
+      ],
+      this.logPrefix
+    )
+    sendProgressUpdate({
+      appName: this.appName,
+      runner: this.runner,
+      status,
+      progress
+    })
+    this.progress = { bytes: undefined, eta: '' }
+  }
+}
+
+/**
+ * The part of a launch which is the same for all command line tools: checks,
+ * environment, wrappers and Wine. Returns undefined if the launch was aborted.
+ */
+export async function prepareStoreLaunch(
+  game: Game,
+  appName: string,
+  runner: Runner,
+  logWriter: LogWriter
+) {
+  const gameSettings = await game.getSettings()
+  const gameInfo = game.getGameInfo()
+  const isNative = game.isNative()
+
+  const prepared = await prepareLaunch(
+    gameSettings,
+    logWriter,
+    gameInfo,
+    isNative
+  )
+  const { rpcClient, steamRuntime, offlineMode } = prepared
+
+  const abort = (reason?: string) => {
+    logWriter.logError(['Launch aborted:', reason])
+    launchCleanup(rpcClient)
+    if (reason) {
+      showDialogBoxModalAuto({
+        title: i18next.t('box.error.launchAborted', 'Launch aborted'),
+        message: reason,
+        type: 'ERROR'
+      })
+    }
+    return undefined
+  }
+
+  if (!prepared.success) return abort(prepared.failureReason)
+
+  const env: NodeJS.ProcessEnv = {
+    ...process.env,
+    ...setupWrapperEnvVars({ appName, appRunner: runner }),
+    ...(isWindows && runner !== 'legendary'
+      ? {}
+      : setupEnvVars(gameSettings, gameInfo.install.install_path)),
+    ...getKnownFixesEnvVariables(appName, runner)
+  }
+
+  const wrappers = setupWrappers(
+    gameSettings,
+    prepared.mangoHudCommand,
+    prepared.gameModeBin,
+    prepared.gameScopeCommand,
+    // Zoom starts its Wine games with runWineCommand, which adds umu itself
+    steamRuntime?.length && (isNative || runner !== 'zoom')
+      ? [...steamRuntime]
+      : undefined
+  )
+
+  if (!isNative) {
+    const wine = await prepareWineLaunch(game, logWriter)
+    if (!wine.success) return abort(wine.failureReason)
+    Object.assign(env, wine.envVars)
+
+    if (await isUmuSupported(gameSettings)) {
+      const gameId =
+        gameSettings.umuGameId?.trim() || (await getUmuId(appName, runner))
+      if (gameId) env.GAMEID = gameId
+    }
+  }
+
+  return {
+    gameSettings,
+    gameInfo,
+    isNative,
+    rpcClient,
+    offlineMode,
+    env,
+    wrappers
+  }
 }
 
 type BrowserGameOptions = {

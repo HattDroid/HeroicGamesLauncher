@@ -3,7 +3,6 @@ import { dirname, join, normalize } from 'path'
 import { dialog } from 'electron'
 import { t } from 'i18next'
 import { split as splitArgs } from 'shlex'
-import { GameConfig } from '../../game_config'
 import {
   ExtraInfo,
   GameAchievement,
@@ -129,6 +128,7 @@ import type {
   SteamPendingDlcChange
 } from 'common/types/steam'
 
+import { getAppSettings, missingGameInfo } from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
 
 // Launches before a DLC change stops
@@ -148,35 +148,14 @@ export default class SteamGame implements Game {
   }
 
   getGameInfo(): GameInfo {
-    const info = libraryManagerMap['steam'].getGameInfo(this.id)
-    if (!info) {
-      logError(
-        [
-          'Could not get game info for',
-          `${this.id},`,
-          'returning empty object. Something is probably gonna go wrong soon'
-        ],
-        LogPrefix.Steam
-      )
-      return {
-        app_name: '',
-        runner: 'steam',
-        art_cover: '',
-        art_square: '',
-        install: {},
-        is_installed: false,
-        title: '',
-        canRunOffline: false
-      }
-    }
-    return info
+    return (
+      libraryManagerMap['steam'].getGameInfo(this.id) ??
+      missingGameInfo(this.id, 'steam', LogPrefix.Steam)
+    )
   }
 
   async getSettings(): Promise<GameSettings> {
-    return (
-      GameConfig.get(this.id).config ||
-      (await GameConfig.get(this.id).getSettings())
-    )
+    return getAppSettings(this.id)
   }
 
   /**

@@ -55,6 +55,7 @@ export class GOGUser {
       return { status: 'error' }
     }
     logInfo('Login Successful', LogPrefix.Gog)
+    this.credentials = undefined
     configStore.set('isLoggedIn', true)
     const userDetails = await this.getUserDetails()
     return { status: 'done', data: userDetails }
@@ -97,6 +98,11 @@ export class GOGUser {
 
     return data
   }
+  // Each request for the token starts gogdl, so requests which come shortly
+  // after each other share one answer
+  private static credentials?: Promise<GOGCredentials | undefined>
+  private static credentialsTime = 0
+
   /**
    * Loads user credentials from config
    * if needed refreshes token and returns new credentials
@@ -109,6 +115,21 @@ export class GOGUser {
       })
       return
     }
+    if (!this.credentials || Date.now() - this.credentialsTime > 60_000) {
+      const request = this.requestCredentials()
+      this.credentials = request
+      this.credentialsTime = Date.now()
+      const forgetFailure = (credentials?: GOGCredentials) => {
+        if (!credentials?.access_token && this.credentials === request) {
+          this.credentials = undefined
+        }
+      }
+      request.then(forgetFailure, () => forgetFailure())
+    }
+    return this.credentials
+  }
+
+  private static async requestCredentials() {
     const { stdout } = await libraryManagerMap['gog'].runRunnerCommand(
       ['auth'],
       {
@@ -125,6 +146,7 @@ export class GOGUser {
   }
 
   public static logout() {
+    this.credentials = undefined
     clearCache('gog')
     configStore.clear()
     if (existsSync(gogdlAuthConfig)) {

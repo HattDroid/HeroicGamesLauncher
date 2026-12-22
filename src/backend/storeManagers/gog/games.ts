@@ -6,10 +6,7 @@ import {
   errorHandler,
   getFileSize,
   spawnAsync,
-  moveOnUnix,
-  moveOnWindows,
   shutdownWine,
-  sendProgressUpdate,
   sendGameStatusUpdate,
   getPathDiskSize,
   getCometBin,
@@ -22,7 +19,6 @@ import {
   ExecResult,
   InstallArgs,
   InstalledInfo,
-  InstallProgress,
   LaunchOption,
   GOGAchievement,
   CloudSyncCounts,
@@ -51,18 +47,7 @@ import { GOGUser } from './user'
 import { toIntlLocale } from 'common/utils'
 import { parseGogdlOutput } from 'backend/cloud_saves/parse'
 import { backupSaves } from 'backend/cloud_saves/backup'
-import {
-  getKnownFixesEnvVariables,
-  getWinePath,
-  launchCleanup,
-  prepareLaunch,
-  prepareWineLaunch,
-  runWineCommand,
-  runWineCommand as runWineCommandUtil,
-  setupEnvVars,
-  setupWrapperEnvVars,
-  setupWrappers
-} from '../../launcher'
+import { getWinePath, launchCleanup, runWineCommand } from '../../launcher'
 import {
   addShortcuts as addShortcutsUtil,
   removeShortcuts as removeShortcutsUtil
@@ -81,21 +66,24 @@ import { showDialogBoxModalAuto } from '../../dialog/dialog'
 import { sendFrontendMessage } from '../../ipc'
 import { getGogScreenshots } from '../storeManagerCommon/screenshots'
 import { Game, RemoveArgs } from 'common/types/game_manager'
-import {
-  getWineFlagsArray,
-  isUmuSupported
-} from 'backend/utils/compatibility_layers'
+import { getWineFlagsArray } from 'backend/utils/compatibility_layers'
 import axios, { AxiosError, AxiosResponse } from 'axios'
 import { isOnline, runOnceWhenOnline } from 'backend/online_monitor'
 import { readdir, readFile } from 'fs/promises'
 import ini from 'ini'
 import { getRequiredRedistList, updateRedist } from './redist'
 import { spawn } from 'child_process'
-import { getUmuId } from 'backend/wiki_game_info/umu/utils'
 import { gogdlConfigPath, gogSupportPath } from './constants'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { installLanguageArgs } from './metadata'
 
+import {
+  DownloadProgress,
+  getAppSettings,
+  missingGameInfo,
+  moveGameFiles,
+  prepareStoreLaunch
+} from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
 
 const promptGogSaveConflict = async (
@@ -210,35 +198,14 @@ export default class GOGGame implements Game {
   }
 
   getGameInfo(): GameInfo {
-    const info = libraryManagerMap['gog'].getGameInfo(this.id)
-    if (!info) {
-      logError(
-        [
-          'Could not get game info for',
-          `${this.id},`,
-          'returning empty object. Something is probably gonna go wrong soon'
-        ],
-        LogPrefix.Gog
-      )
-      return {
-        app_name: '',
-        runner: 'gog',
-        art_cover: '',
-        art_square: '',
-        install: {},
-        is_installed: false,
-        title: '',
-        canRunOffline: false
-      }
-    }
-    return info
+    return (
+      libraryManagerMap['gog'].getGameInfo(this.id) ??
+      missingGameInfo(this.id, 'gog', LogPrefix.Gog)
+    )
   }
 
   async getSettings(): Promise<GameSettings> {
-    return (
-      GameConfig.get(this.id).config ||
-      (await GameConfig.get(this.id).getSettings())
-    )
+    return getAppSettings(this.id)
   }
 
   async importGame(folderPath: string): Promise<ExecResult> {
@@ -284,89 +251,14 @@ export default class GOGGame implements Game {
     return res
   }
 
-  private defaultTmpProgress = () => ({
-    bytes: undefined,
-    eta: '',
-    percent: undefined,
-    diskSpeed: undefined,
-    downSpeed: undefined
-  })
-  private tmpProgress: InstallProgress | undefined
+  private readonly progress = new DownloadProgress(
+    this.id,
+    'gog',
+    LogPrefix.Gog
+  )
 
-  onInstallOrUpdateOutput(
-    action: 'installing' | 'updating',
-    data: string,
-    /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
-    totalDownloadSize = -1
-  ) {
-    if (!this.tmpProgress) {
-      this.tmpProgress = this.defaultTmpProgress()
-    }
-    const progress = this.tmpProgress
-
-    // parse log for percent
-    if (!progress.percent) {
-      const percentMatch = data.match(/Progress: (\d+\.\d+) /m)
-
-      progress.percent = !Number.isNaN(Number(percentMatch?.at(1)))
-        ? Number(percentMatch?.at(1))
-        : undefined
-    }
-
-    // parse log for eta
-    if (progress.eta === '') {
-      const etaMatch = data.match(/ETA: (\d\d:\d\d:\d\d)/m)
-      progress.eta = etaMatch && etaMatch?.length >= 2 ? etaMatch[1] : ''
-    }
-
-    // parse log for game download progress
-    if (progress.bytes === undefined) {
-      const bytesMatch = data.match(/Downloaded: (\S+) MiB/m)
-      const bytes = Number(bytesMatch?.at(1))
-      progress.bytes = bytesMatch && !Number.isNaN(bytes) ? bytes : undefined
-    }
-
-    // parse log for download speed
-    if (!progress.downSpeed) {
-      const downSpeedMBytes = data.match(/Download\t- (\S+.) MiB/m)
-      progress.downSpeed = !Number.isNaN(Number(downSpeedMBytes?.at(1)))
-        ? Number(downSpeedMBytes?.at(1))
-        : undefined
-    }
-
-    // parse disk write speed
-    if (!progress.diskSpeed) {
-      const diskSpeedMBytes = data.match(/Disk\t- (\S+.) MiB/m)
-      progress.diskSpeed = !Number.isNaN(Number(diskSpeedMBytes?.at(1)))
-        ? Number(diskSpeedMBytes?.at(1))
-        : undefined
-    }
-
-    // only send to frontend if all values are updated
-    if (
-      Object.values(progress).every(
-        (value) => !(value === undefined || value === '')
-      )
-    ) {
-      logInfo(
-        [
-          `Progress for ${this.getGameInfo().title}:`,
-          `${progress.percent}%/${progress.bytes}/${progress.eta}`.trim(),
-          `Down: ${progress.downSpeed}MB/s / Disk: ${progress.diskSpeed}MB/s`
-        ],
-        LogPrefix.Gog
-      )
-
-      sendProgressUpdate({
-        appName: this.id,
-        runner: 'gog',
-        status: action,
-        progress: progress
-      })
-
-      // reset
-      this.tmpProgress = this.defaultTmpProgress()
-    }
+  onInstallOrUpdateOutput(action: 'installing' | 'updating', data: string) {
+    this.progress.read(action, data, () => this.getGameInfo().title)
   }
 
   async install({
@@ -596,25 +488,14 @@ export default class GOGGame implements Game {
       return false
     }
 
-    const {
-      success: launchPrepSuccess,
-      failureReason: launchPrepFailReason,
-      rpcClient,
-      mangoHudCommand,
-      gameScopeCommand,
-      gameModeBin,
-      steamRuntime
-    } = await prepareLaunch(gameSettings, logWriter, gameInfo, this.isNative())
-    if (!launchPrepSuccess) {
-      logWriter.logError(['Launch aborted:', launchPrepFailReason])
-      launchCleanup()
-      showDialogBoxModalAuto({
-        title: t('box.error.launchAborted', 'Launch aborted'),
-        message: launchPrepFailReason!,
-        type: 'ERROR'
-      })
-      return false
-    }
+    const prepared = await prepareStoreLaunch(
+      this,
+      this.id,
+      'gog',
+      logWriter
+    )
+    if (!prepared) return false
+    const { rpcClient, env, wrappers, isNative } = prepared
 
     let exeOverrideFlag: string[] = []
     if (launchArguments?.type === 'altExe') {
@@ -623,60 +504,11 @@ export default class GOGGame implements Game {
       exeOverrideFlag = ['--override-exe', gameSettings.targetExe]
     }
 
-    let commandEnv = {
-      ...process.env,
-      ...setupWrapperEnvVars({ appName: this.id, appRunner: 'gog' }),
-      ...(isWindows
-        ? {}
-        : setupEnvVars(gameSettings, gameInfo.install.install_path)),
-      ...getKnownFixesEnvVariables(this.id, 'gog')
-    }
-
-    const wrappers = setupWrappers(
-      gameSettings,
-      mangoHudCommand,
-      gameModeBin,
-      gameScopeCommand,
-      steamRuntime?.length ? [...steamRuntime] : undefined
-    )
-
-    let wineFlag: string[] = wrappers.length
-      ? ['--wrapper', shlex.join(wrappers)]
-      : []
-
-    if (!this.isNative()) {
-      const {
-        success: wineLaunchPrepSuccess,
-        failureReason: wineLaunchPrepFailReason,
-        envVars: wineEnvVars
-      } = await prepareWineLaunch(this, logWriter)
-      if (!wineLaunchPrepSuccess) {
-        logWriter.logError(['Launch aborted:', wineLaunchPrepFailReason])
-        if (wineLaunchPrepFailReason) {
-          showDialogBoxModalAuto({
-            title: t('box.error.launchAborted', 'Launch aborted'),
-            message: wineLaunchPrepFailReason,
-            type: 'ERROR'
-          })
-        }
-        return false
-      }
-
-      commandEnv = {
-        ...commandEnv,
-        ...wineEnvVars
-      }
-
-      if (await isUmuSupported(gameSettings)) {
-        const gameId =
-          gameSettings.umuGameId?.trim() ||
-          (await getUmuId(gameInfo.app_name, gameInfo.runner))
-        if (gameId) {
-          commandEnv['GAMEID'] = gameId
-        }
-      }
-
+    let wineFlag: string[] = []
+    if (!isNative) {
       wineFlag = await getWineFlagsArray(gameSettings, shlex.join(wrappers))
+    } else if (wrappers.length) {
+      wineFlag = ['--wrapper', shlex.join(wrappers)]
     }
 
     const launchArgumentsArgs =
@@ -752,7 +584,7 @@ export default class GOGGame implements Game {
           const [bin, ...args] = redModCommand
           result = await spawnAsync(bin, args, { cwd: startFolder })
         } else {
-          result = await runWineCommandUtil({
+          result = await runWineCommand({
             commandParts: redModCommand,
             wait: true,
             gameSettings,
@@ -814,7 +646,7 @@ export default class GOGGame implements Game {
       commandParts,
       {
         abortId: this.id,
-        env: commandEnv,
+        env,
         wrappers,
         logMessagePrefix: `Launching ${gameInfo.title}`,
         logWriters: [logWriter]
@@ -843,20 +675,12 @@ export default class GOGGame implements Game {
   ): Promise<{ status: 'done' } | { status: 'error'; error: string }> {
     const gameInfo = this.getGameInfo()
     const gameConfig = await this.getSettings()
-    logInfo(`Moving ${gameInfo.title} to ${newInstallPath}`, LogPrefix.Gog)
-
-    const moveImpl = isWindows ? moveOnWindows : moveOnUnix
-    const moveResult = await moveImpl(newInstallPath, gameInfo)
-
-    if (moveResult.status === 'error') {
-      const { error } = moveResult
-      logError(
-        ['Error moving', gameInfo.title, 'to', newInstallPath, error],
-        LogPrefix.Gog
-      )
-
-      return { status: 'error', error }
-    }
+    const moveResult = await moveGameFiles(
+      gameInfo,
+      newInstallPath,
+      LogPrefix.Gog
+    )
+    if (moveResult.status === 'error') return moveResult
 
     await libraryManagerMap['gog'].changeGameInstallPath(
       this.id,
@@ -1124,7 +948,7 @@ export default class GOGGame implements Game {
 
       if (!isWindows) {
         if (existsSync(gameSettings.winePrefix) && !shouldRemovePrefix) {
-          await runWineCommandUtil({
+          await runWineCommand({
             gameSettings,
             commandParts: command,
             wait: true
@@ -1472,20 +1296,10 @@ export default class GOGGame implements Game {
   }
 
   async isGameAvailable(): Promise<boolean> {
-    return new Promise((resolve) => {
-      const info = this.getGameInfo()
-      if (info && info.is_installed) {
-        if (
-          info.install.install_path &&
-          existsSync(info.install.install_path)
-        ) {
-          resolve(true)
-        } else {
-          resolve(false)
-        }
-      }
-      resolve(false)
-    })
+    const { is_installed, install } = this.getGameInfo()
+    return Boolean(
+      is_installed && install.install_path && existsSync(install.install_path)
+    )
   }
 
   async updateGOGPlaytime(startPlayingDate: Date, finishedPlayingDate: Date) {
@@ -1500,10 +1314,12 @@ export default class GOGGame implements Game {
       return
     }
 
-    const data = {
-      session_date: sessionDate,
-      time
-    }
+    const session = { session_date: sessionDate, time, appName: this.id }
+    const queueSession = (userId: string) =>
+      playtimeSyncQueue.set(userId, [
+        ...playtimeSyncQueue.get(userId, []),
+        session
+      ])
     const credentials = await GOGUser.getCredentials()
 
     if (!credentials) {
@@ -1517,25 +1333,18 @@ export default class GOGGame implements Game {
       logWarning(['App offline, unable to post new session at this time'], {
         prefix: LogPrefix.Gog
       })
-      const alreadySetData = playtimeSyncQueue.get(credentials.user_id, [])
-      alreadySetData.push({ ...data, appName: this.id })
-      playtimeSyncQueue.set(credentials.user_id, alreadySetData)
+      queueSession(credentials.user_id)
       runOnceWhenOnline(() => libraryManagerMap['gog'].syncQueuedPlaytime())
       return
     }
 
     const response = await libraryManagerMap['gog']
-      .postPlaytimeSession({
-        ...data,
-        appName: this.id
-      })
+      .postPlaytimeSession(session)
       .catch(() => null)
 
     if (!response || response.status !== 201) {
       logError('Failed to post session', { prefix: LogPrefix.Gog })
-      const alreadySetData = playtimeSyncQueue.get(credentials.user_id, [])
-      alreadySetData.push({ ...data, appName: this.id })
-      playtimeSyncQueue.set(credentials.user_id, alreadySetData)
+      queueSession(credentials.user_id)
       return
     }
 

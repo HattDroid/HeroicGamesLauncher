@@ -5,22 +5,18 @@ import {
   ExecResult,
   ExtraInfo,
   GameInfo,
+  GameSettings,
   InstallArgs,
   InstallPlatform,
-  InstallProgress,
   LaunchOption,
   CloudSyncResult
 } from 'common/types'
-import { GameConfig } from '../../game_config'
 import { GlobalConfig } from '../../config'
 import { libraryManagerMap } from '..'
 import {
   downloadFile,
   killPattern,
-  moveOnUnix,
-  moveOnWindows,
   sendGameStatusUpdate,
-  sendProgressUpdate,
   shutdownWine,
   spawnAsync
 } from '../../utils'
@@ -33,16 +29,7 @@ import {
   createGameLogWriter
 } from 'backend/logger'
 import { httpStatus, summarizeError } from 'backend/utils/error_summary'
-import {
-  prepareLaunch,
-  prepareWineLaunch,
-  setupEnvVars,
-  setupWrapperEnvVars,
-  setupWrappers,
-  launchCleanup,
-  getKnownFixesEnvVariables,
-  getWinePath
-} from '../../launcher'
+import { launchCleanup, getWinePath } from '../../launcher'
 import {
   addShortcuts as addShortcutsUtil,
   removeShortcuts as removeShortcutsUtil
@@ -51,9 +38,7 @@ import { join } from 'path'
 import { epicPlaytimeSyncQueue, gameInfoStore } from './electronStores'
 import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'
 import shlex from 'shlex'
-import { t } from 'i18next'
 import { isOnline, runOnceWhenOnline } from '../../online_monitor'
-import { showDialogBoxModalAuto } from '../../dialog/dialog'
 import { Catalog, Product } from 'common/types/epic-graphql'
 import { EpicPlaytimeSession } from 'common/types/legendary'
 import { sendFrontendMessage } from '../../ipc'
@@ -62,8 +47,7 @@ import { parseLegendaryOutput } from 'backend/cloud_saves/parse'
 import { backupSaves } from 'backend/cloud_saves/backup'
 import {
   AllowedWineFlags,
-  getWineFlags,
-  isUmuSupported
+  getWineFlags
 } from 'backend/utils/compatibility_layers'
 import {
   LegendaryAppName,
@@ -74,7 +58,6 @@ import {
 } from './commands'
 import { isRetryableStatus } from './playtime'
 import { LegendaryUser } from './user'
-import { getUmuId } from 'backend/wiki_game_info/umu/utils'
 import thirdParty from './thirdParty'
 import { formatEpicTags } from './thirdParty'
 import { Path } from 'backend/schemas'
@@ -85,6 +68,13 @@ import { getEpicScreenshots } from '../storeManagerCommon/screenshots'
 import { isCLINoGui, isMac, isWindows } from 'backend/constants/environment'
 import { fakeEpicExePath } from 'backend/constants/paths'
 
+import {
+  DownloadProgress,
+  getAppSettings,
+  missingGameInfo,
+  moveGameFiles,
+  prepareStoreLaunch
+} from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
 
 function queuePlaytimeSession(
@@ -109,28 +99,10 @@ export default class LegendaryGame implements Game {
    * @returns GameInfo
    */
   getGameInfo(): GameInfo {
-    const info = libraryManagerMap['legendary'].getGameInfo(this.appName)
-    if (!info) {
-      logError(
-        [
-          'Could not get game info for',
-          `${this.appName},`,
-          'returning empty object. Something is probably gonna go wrong soon'
-        ],
-        LogPrefix.Legendary
-      )
-      return {
-        app_name: '',
-        runner: 'legendary',
-        art_cover: '',
-        art_square: '',
-        install: {},
-        is_installed: false,
-        title: '',
-        canRunOffline: false
-      }
-    }
-    return info
+    return (
+      libraryManagerMap['legendary'].getGameInfo(this.appName) ??
+      missingGameInfo(this.appName, 'legendary', LogPrefix.Legendary)
+    )
   }
 
   private async getProductSlug(namespace: string, title: string) {
@@ -378,11 +350,8 @@ export default class LegendaryGame implements Game {
    *
    * @returns GameConfig
    */
-  async getSettings() {
-    return (
-      GameConfig.get(this.appName).config ||
-      (await GameConfig.get(this.appName).getSettings())
-    )
+  async getSettings(): Promise<GameSettings> {
+    return getAppSettings(this.appName)
   }
 
   /**
@@ -393,20 +362,12 @@ export default class LegendaryGame implements Game {
     newInstallPath: string
   ): Promise<{ status: 'done' } | { status: 'error'; error: string }> {
     const gameInfo = this.getGameInfo()
-    logInfo(`Moving ${gameInfo.title} to ${newInstallPath}`, LogPrefix.Gog)
-
-    const moveImpl = isWindows ? moveOnWindows : moveOnUnix
-    const moveResult = await moveImpl(newInstallPath, gameInfo)
-
-    if (moveResult.status === 'error') {
-      const { error } = moveResult
-      logError(
-        ['Error moving', gameInfo.title, 'to', newInstallPath, error],
-        LogPrefix.Legendary
-      )
-
-      return { status: 'error', error }
-    }
+    const moveResult = await moveGameFiles(
+      gameInfo,
+      newInstallPath,
+      LogPrefix.Legendary
+    )
+    if (moveResult.status === 'error') return moveResult
 
     await libraryManagerMap['legendary'].changeGameInstallPath(
       this.appName,
@@ -426,14 +387,11 @@ export default class LegendaryGame implements Game {
     this.currentDownloadSize = size
   }
 
-  private defaultTmpProgres = () => ({
-    bytes: undefined,
-    eta: '',
-    percent: undefined,
-    diskSpeed: undefined,
-    downSpeed: undefined
-  })
-  private tmpProgress: InstallProgress | undefined
+  private readonly progress = new DownloadProgress(
+    this.appName,
+    'legendary',
+    LogPrefix.Legendary
+  )
 
   onInstallOrUpdateOutput(
     action: 'installing' | 'updating',
@@ -441,87 +399,25 @@ export default class LegendaryGame implements Game {
     totalDownloadSize: number
   ) {
     const downloadSizeMatch = data.match(/Download size: ([\d.]+) MiB/)
-
     // store the download size, needed for correct calculation
     // when cancel/resume downloads
     if (downloadSizeMatch) {
       this.currentDownloadSize = parseFloat(downloadSizeMatch[1])
     }
 
-    if (!this.tmpProgress) {
-      this.tmpProgress = this.defaultTmpProgres()
-    }
-
-    const progress = this.tmpProgress
-
-    // parse log for eta
-    if (progress.eta === '') {
-      const etaMatch = data.match(/ETA: (\d\d:\d\d:\d\d)/m)
-      progress.eta = etaMatch && etaMatch?.length >= 2 ? etaMatch[1] : ''
-    }
-
-    // parse log for game download progress
-    if (progress.bytes === undefined) {
-      const bytesMatch = data.match(/Downloaded: (\S+.) MiB/m)
-      const bytes = Number(bytesMatch?.at(1))
-      progress.bytes = bytesMatch && !Number.isNaN(bytes) ? bytes : undefined
-    }
-
-    // parse log for download speed
-    if (!progress.downSpeed) {
-      const downSpeedMBytes = data.match(/Download\t- (\S+.) MiB/m)
-      progress.downSpeed = !Number.isNaN(Number(downSpeedMBytes?.at(1)))
-        ? Number(downSpeedMBytes?.at(1))
-        : undefined
-    }
-
-    // parse disk write speed
-    if (!progress.diskSpeed) {
-      const diskSpeedMBytes = data.match(/Disk\t- (\S+.) MiB/m)
-      progress.diskSpeed = !Number.isNaN(Number(diskSpeedMBytes?.at(1)))
-        ? Number(diskSpeedMBytes?.at(1))
-        : undefined
-    }
-
     // original is in bytes, convert to MiB with 2 decimals
-    totalDownloadSize =
-      Math.round((totalDownloadSize / 1024 / 1024) * 100) / 100
+    const total = Math.round((totalDownloadSize / 1024 / 1024) * 100) / 100
 
-    // calculate percentage
-    if (progress.bytes !== undefined) {
-      const downloaded = progress.bytes
-      const downloadCache = totalDownloadSize - (this.currentDownloadSize ?? 0)
-      const totalDownloaded = downloaded + downloadCache
-      const newPercent =
-        Math.round((totalDownloaded / totalDownloadSize) * 10000) / 100
-      progress.percent = newPercent >= 0 ? newPercent : undefined
-    }
-
-    // only send to frontend if all values are updated
-    if (
-      Object.values(progress).every(
-        (value) => !(value === undefined || value === '')
-      )
-    ) {
-      logInfo(
-        [
-          `Progress for ${this.getGameInfo().title}:`,
-          `${progress.percent}%/${progress.bytes}/${progress.eta}`.trim(),
-          `Down: ${progress.downSpeed}MB/s / Disk: ${progress.diskSpeed}MB/s`
-        ],
-        LogPrefix.Legendary
-      )
-
-      sendProgressUpdate({
-        appName: this.appName,
-        runner: 'legendary',
-        status: action,
-        progress: progress
-      })
-
-      // reset
-      this.tmpProgress = this.defaultTmpProgres()
-    }
+    this.progress.read(
+      action,
+      data,
+      () => this.getGameInfo().title,
+      (bytes) => {
+        const done = bytes + total - (this.currentDownloadSize ?? 0)
+        const percent = Math.round((done / total) * 10000) / 100
+        return percent >= 0 ? percent : undefined
+      }
+    )
   }
 
   /**
@@ -986,47 +882,25 @@ export default class LegendaryGame implements Game {
     args: string[] = [],
     skipVersionCheck = false
   ): Promise<boolean> {
-    const gameSettings = await this.getSettings()
-    const gameInfo = this.getGameInfo()
-
-    const {
-      success: launchPrepSuccess,
-      failureReason: launchPrepFailReason,
-      rpcClient,
-      mangoHudCommand,
-      gameModeBin,
-      gameScopeCommand,
-      steamRuntime,
-      offlineMode
-    } = await prepareLaunch(gameSettings, logWriter, gameInfo, this.isNative())
-    if (!launchPrepSuccess) {
-      logWriter.logError(['Launch aborted:', launchPrepFailReason])
-      launchCleanup()
-      showDialogBoxModalAuto({
-        title: t('box.error.launchAborted', 'Launch aborted'),
-        message: launchPrepFailReason!,
-        type: 'ERROR'
-      })
-      return false
-    }
+    const prepared = await prepareStoreLaunch(
+      this,
+      this.appName,
+      'legendary',
+      logWriter
+    )
+    if (!prepared) return false
+    const { gameSettings, gameInfo, rpcClient, offlineMode, env, wrappers } =
+      prepared
 
     const languageCode =
       gameSettings.language || configStore.get('language', '')
 
-    let commandEnv = {
-      ...process.env,
-      ...setupWrapperEnvVars({ appName: this.appName, appRunner: 'legendary' }),
-      ...setupEnvVars(gameSettings, gameInfo.install.install_path),
-      ...getKnownFixesEnvVariables(this.appName, 'legendary')
-    }
-
-    // Use the wrapper EXE to launch games.
     if (
-      ![undefined, '0', 'false'].includes(commandEnv['USE_FAKE_EPIC_EXE']) &&
+      ![undefined, '0', 'false'].includes(env['USE_FAKE_EPIC_EXE']) &&
       existsSync(fakeEpicExePath)
     ) {
       if (isWindows) {
-        commandEnv['LEGENDARY_WRAPPER_EXE'] = fakeEpicExePath
+        env['LEGENDARY_WRAPPER_EXE'] = fakeEpicExePath
       } else {
         // on linux and mac, we copy the fake exe
         const fakeExeWinPath = 'C:\\windows\\command\\EpicGamesLauncher.exe'
@@ -1039,56 +913,17 @@ export default class LegendaryGame implements Game {
         // we copy the file inside the prefix to avoid permission issues
         if (!existsSync(fakeEpicExePathInPrefix))
           copyFileSync(fakeEpicExePath, fakeEpicExePathInPrefix)
-        commandEnv['LEGENDARY_WRAPPER_EXE'] = fakeExeWinPath
+        env['LEGENDARY_WRAPPER_EXE'] = fakeExeWinPath
       }
     }
 
-    const wrappers = setupWrappers(
-      gameSettings,
-      mangoHudCommand,
-      gameModeBin,
-      gameScopeCommand,
-      steamRuntime?.length ? [...steamRuntime] : undefined
-    )
-
-    let wineFlags: AllowedWineFlags = wrappers.length
-      ? { '--wrapper': NonEmptyString.parse(shlex.join(wrappers)) }
-      : {}
-
-    if (!this.isNative()) {
-      // -> We're using Wine/Proton on Linux or CX on Mac
-      const {
-        success: wineLaunchPrepSuccess,
-        failureReason: wineLaunchPrepFailReason,
-        envVars: wineEnvVars
-      } = await prepareWineLaunch(this, logWriter)
-      if (!wineLaunchPrepSuccess) {
-        logWriter.logError(['Launch aborted:', wineLaunchPrepFailReason])
-        if (wineLaunchPrepFailReason) {
-          showDialogBoxModalAuto({
-            title: t('box.error.launchAborted', 'Launch aborted'),
-            message: wineLaunchPrepFailReason,
-            type: 'ERROR'
-          })
-        }
-        return false
-      }
-
-      commandEnv = {
-        ...commandEnv,
-        ...wineEnvVars
-      }
-
-      if (await isUmuSupported(gameSettings)) {
-        const gameId =
-          gameSettings.umuGameId?.trim() ||
-          (await getUmuId(gameInfo.app_name, gameInfo.runner))
-        if (gameId) {
-          commandEnv['GAMEID'] = gameId
-        }
-      }
-
+    let wineFlags: AllowedWineFlags = {}
+    if (!prepared.isNative) {
       wineFlags = await getWineFlags(gameSettings, shlex.join(wrappers))
+    } else if (wrappers.length) {
+      wineFlags = {
+        '--wrapper': NonEmptyString.parse(shlex.join(wrappers))
+      }
     }
 
     const appNameToLaunch =
@@ -1132,7 +967,7 @@ export default class LegendaryGame implements Game {
       command,
       {
         abortId: this.appName,
-        env: commandEnv,
+        env,
         wrappers: wrappers,
         logMessagePrefix: `Launching ${gameInfo.title}`,
         logWriters: gameSettings.verboseLogs ? [logWriter] : []
@@ -1202,11 +1037,10 @@ export default class LegendaryGame implements Game {
   }
 
   async isGameAvailable(): Promise<boolean> {
-    const info = this.getGameInfo()
-    if (!info.is_installed) return false
-    if (info.install.install_path && existsSync(info.install.install_path))
-      return true
-    return false
+    const { is_installed, install } = this.getGameInfo()
+    return Boolean(
+      is_installed && install.install_path && existsSync(install.install_path)
+    )
   }
 
   async updateEpicPlaytime(startPlayingDate: Date, finishedPlayingDate: Date) {

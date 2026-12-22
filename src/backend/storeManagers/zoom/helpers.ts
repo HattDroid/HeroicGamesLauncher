@@ -14,13 +14,6 @@ export function missingInstallersError(platform: string): string {
   return `No installers available for ${platform} on this product`
 }
 
-export function steamRuntimeForWrappers(
-  isNative: boolean,
-  steamRuntime: string[] | undefined
-): string[] | undefined {
-  return isNative && steamRuntime?.length ? [...steamRuntime] : undefined
-}
-
 // Files are selected by id in the install modal. Without a selection the
 // backend falls back to every game file, which keeps older callers working.
 export function resolveZoomInstallSelection(

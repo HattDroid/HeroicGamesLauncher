@@ -13,7 +13,6 @@ import { app, dialog, shell, Notification, BrowserWindow } from 'electron'
 import {
   type ChildProcess,
   exec,
-  execFile,
   spawn,
   SpawnOptions,
   spawnSync
@@ -110,7 +109,6 @@ import { isOnline } from './online_monitor'
 import type { Game } from 'common/types/game_manager'
 
 const execAsync = promisify(exec)
-const execFileAsync = promisify(execFile)
 
 function getGame(id: string, runner: Runner): Game {
   return libraryManagerMap[runner].getGame(id)
@@ -641,16 +639,22 @@ async function detectVCRedist(mainWindow: BrowserWindow) {
     `HKLM\\Software\\WOW6432Node\\${uninstallKey}`
   ]
   try {
-    const results = await Promise.all(
-      keys.map((key) =>
-        execFileAsync('reg', ['query', key, '/s', '/v', 'DisplayName'], {
-          windowsHide: true,
-          maxBuffer: 16 * 1024 * 1024
-        })
-      )
+    // The output of spawnAsync itself only has the last messages
+    const lists = await Promise.all(
+      keys.map(async (key) => {
+        let list = ''
+        const { code } = await spawnAsync(
+          'reg',
+          ['query', key, '/s', '/v', 'DisplayName'],
+          { windowsHide: true },
+          (data) => (list += data)
+        )
+        if (code) throw new Error(`reg query failed with code ${code}`)
+        return list
+      })
     )
-    const detectedVCRInstallations = results
-      .flatMap(({ stdout }) => stdout.split('\n'))
+    const detectedVCRInstallations = lists
+      .flatMap((list) => list.split('\n'))
       .filter((line) => line.includes('Microsoft Visual C++ 2022'))
     // VCR installers install both the "Minimal" and "Additional" runtime, and we have 2 installers (x86 and x64) -> 4 installations in total
     if (detectedVCRInstallations.length < 4) {
