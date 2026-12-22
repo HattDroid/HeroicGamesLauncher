@@ -66,6 +66,25 @@ export default class CachedStore extends Store<Content> {
     return value === defaultValue ? value : structuredClone(value)
   }
 
+  // Both change the kept content directly. Writing it drops it, so a failed
+  // change cannot be read back either.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  set(key: any, value?: unknown): void {
+    this.change(() => super.set(key, value))
+  }
+
+  delete(key: string): void {
+    this.change(() => super.delete(key))
+  }
+
+  private change(apply: () => void) {
+    try {
+      this.share(apply)
+    } finally {
+      this.parsed = undefined
+    }
+  }
+
   has(key: string): boolean {
     return this.share(() => super.has(key))
   }

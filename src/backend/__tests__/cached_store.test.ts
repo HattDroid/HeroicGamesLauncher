@@ -45,6 +45,15 @@ describe('CachedStore', () => {
     expect(store.get('games')).toEqual([{ title: 'one' }])
   })
 
+  test('keeps the old content after a failed write', () => {
+    const [store] = makeStore()
+    store.set('value', 1)
+    const circular: Record<string, unknown> = {}
+    circular.self = circular
+    expect(() => store.set('value', circular)).toThrow()
+    expect(store.get('value')).toBe(1)
+  })
+
   test('parses the file once for repeated reads', () => {
     const [store] = makeStore()
     store.set('value', 1)
