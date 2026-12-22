@@ -75,12 +75,38 @@ import type {
   LibraryManager,
   RunnerBackupPaths
 } from 'common/types/game_manager'
-import { libraryManagerMap } from '../index'
 import { readdir } from 'fs/promises'
 import { statSync } from 'fs'
 
 const library: Map<string, GameInfo> = new Map()
 const installedGames: Map<string, InstalledInfo> = new Map()
+
+const manifestPathOf = (appName: string) =>
+  join(gogdlConfigPath, 'manifests', appName)
+
+const formatImageUrl = (url: string | undefined, ext: 'webp' | 'jpg') =>
+  url?.replace('{formatter}', '').replace('{ext}', ext)
+
+const authHeaders = (accessToken?: string): Record<string, string> =>
+  accessToken ? { Authorization: `Bearer ${accessToken}` } : {}
+
+/** Writes changes of an installed game to disk and shows them */
+function updateInstalled(appName: string, changes: Partial<InstalledInfo>) {
+  const game = library.get(appName)
+  const installed = installedGames.get(appName)
+  if (!game || !installed) return
+
+  game.install = Object.assign(installed, changes)
+  installedGamesStore.set(
+    'installed',
+    installedGamesStore
+      .get('installed', [])
+      .map((entry) => (entry.appName === appName ? installed : entry))
+  )
+  sendFrontendMessage('pushGameToLibrary', game)
+}
+
+const CYBERPUNK_ID = '1423049311'
 
 const saveSyncClientIds = new Map<string, string>()
 const saveSyncLastKnown = new Map<string, GOGCloudSavesInfo>()
@@ -100,9 +126,7 @@ export default class GOGLibraryManager implements LibraryManager {
     logInfo('Checking for existing gog manifests', { prefix: LogPrefix.Gog })
     const installedGamesList = Array.from(installedGames.keys())
     const manifestDir = join(gogdlConfigPath, 'manifests')
-    if (!existsSync(manifestDir)) {
-      await mkdir(manifestDir, { recursive: true })
-    }
+    await mkdir(manifestDir, { recursive: true })
 
     runOnceWhenOnline(async () => {
       const credentials = await GOGUser.getCredentials()
@@ -126,9 +150,7 @@ export default class GOGLibraryManager implements LibraryManager {
     appName: string,
     credentials?: GOGCredentials
   ) {
-    const manifestDir = join(gogdlConfigPath, 'manifests')
-
-    const manifestPath = join(manifestDir, appName)
+    const manifestPath = manifestPathOf(appName)
     const installedData = installedGames.get(appName)! // It exists for sure
     if (existsSync(manifestPath) || installedData?.platform === 'linux') {
       return
@@ -156,10 +178,8 @@ export default class GOGLibraryManager implements LibraryManager {
       const currentBuild = importData.buildId
         ? buildItems.find((item) => item.build_id === importData.buildId)
         : buildItems.find((item) => !item.branch)
-      if (!currentBuild || !currentBuild.urls) {
-        logError(`Unable to get current build of ${appName}`, {
-          prefix: LogPrefix.Gog
-        })
+      if (!currentBuild?.urls) {
+        logError(`Unable to get current build of ${appName}`, LogPrefix.Gog)
         return
       }
 
@@ -179,12 +199,9 @@ export default class GOGLibraryManager implements LibraryManager {
       manifestData.HGLInstallLanguage = importData.installedLanguage
       manifestData.HGLdlcs = importData.dlcs.map((dlc) => ({ id: dlc }))
 
-      writeFileSync(manifestPath, JSON.stringify(manifestData), {
-        encoding: 'utf8'
-      })
+      writeFileSync(manifestPath, JSON.stringify(manifestData), 'utf8')
     } catch (e) {
       logError([`Unable to get data of ${appName}:`, e], LogPrefix.Gog)
-      return
     }
   }
 
@@ -194,9 +211,10 @@ export default class GOGLibraryManager implements LibraryManager {
     }
     const credentials = await GOGUser.getCredentials()
     if (!credentials) {
-      logError('Unable to syncQueued playtime, credentials not present', {
-        prefix: LogPrefix.Gog
-      })
+      logError(
+        'Unable to sync queued playtime, credentials not present',
+        LogPrefix.Gog
+      )
       return
     }
     const queue = playtimeSyncQueue.get(credentials.user_id, [])
@@ -214,7 +232,7 @@ export default class GOGLibraryManager implements LibraryManager {
       const response = await this.postPlaytimeSession(session)
 
       if (!response || response.status !== 201) {
-        logError('Failed to post session', { prefix: LogPrefix.Gog })
+        logError('Failed to post session', LogPrefix.Gog)
         failed.push(session)
       }
     }
@@ -226,9 +244,7 @@ export default class GOGLibraryManager implements LibraryManager {
         'failed:',
         failed.length
       ],
-      {
-        prefix: LogPrefix.Gog
-      }
+      LogPrefix.Gog
     )
   }
 
@@ -240,9 +256,10 @@ export default class GOGLibraryManager implements LibraryManager {
     const credentials = await GOGUser.getCredentials().catch(() => null)
 
     if (!credentials) {
-      logError("Couldn't fetch credentials, unable to post new session", {
-        prefix: LogPrefix.Gog
-      })
+      logError(
+        "Couldn't fetch credentials, unable to post new session",
+        LogPrefix.Gog
+      )
       return null
     }
 
@@ -250,16 +267,10 @@ export default class GOGLibraryManager implements LibraryManager {
       .post(
         `https://gameplay.gog.com/games/${appName}/users/${credentials.user_id}/sessions`,
         { session_date, time },
-        {
-          headers: {
-            Authorization: `Bearer ${credentials.access_token}`
-          }
-        }
+        { headers: authHeaders(credentials.access_token) }
       )
       .catch((e: AxiosError) => {
-        logDebug(['Failed to post session', e.toJSON()], {
-          prefix: LogPrefix.Gog
-        })
+        logDebug(['Failed to post session', e.toJSON()], LogPrefix.Gog)
         return null
       })
   }
@@ -271,7 +282,7 @@ export default class GOGLibraryManager implements LibraryManager {
     const syncPlatform = install.platform === 'osx' ? 'MacOS' : 'Windows'
 
     let clientId: string | undefined
-    const manifestPath = join(gogdlConfigPath, 'manifests', appName)
+    const manifestPath = manifestPathOf(appName)
     if (existsSync(manifestPath)) {
       try {
         const data: GOGv1Manifest | GOGv2Manifest = JSON.parse(
@@ -341,49 +352,35 @@ export default class GOGLibraryManager implements LibraryManager {
     stdout: ''
   }
 
-  private async getGalaxyLibrary(
-    page_token?: string
-  ): Promise<Array<GalaxyLibraryEntry>> {
+  private async getGalaxyLibrary(): Promise<GalaxyLibraryEntry[]> {
     const credentials = await GOGUser.getCredentials()
-    if (!credentials) {
-      return []
-    }
-    const headers = {
-      Authorization: `Bearer ${credentials.access_token}`
-    }
+    if (!credentials) return []
+
     const url = new URL(
       `https://galaxy-library.gog.com/users/${credentials.user_id}/releases`
     )
-    if (page_token) {
-      url.searchParams.set('page_token', page_token)
-    }
-    const objects: GalaxyLibraryEntry[] = []
-    const data = await axios
-      .get<Library>(url.toString(), { headers })
-      .then(({ data }) => data)
-      .catch((e: AxiosError) => {
+    const entries: GalaxyLibraryEntry[] = []
+    for (;;) {
+      try {
+        const { data } = await axios.get<Library>(url.toString(), {
+          headers: authHeaders(credentials.access_token)
+        })
+        // Half a library would look like games got removed
+        if (!data.items?.length && entries.length) return []
+        entries.push(...(data.items ?? []))
+        if (!data.next_page_token) return entries
+        url.searchParams.set('page_token', data.next_page_token)
+      } catch (error) {
         logError(
-          ['There was an error getting games library data', e.message],
+          [
+            'There was an error getting games library data',
+            (error as AxiosError).message
+          ],
           LogPrefix.Gog
         )
-        return null
-      })
-
-    const gamesItems = data?.items
-    if (gamesItems) {
-      objects.push(...gamesItems)
-    }
-
-    if (data?.next_page_token) {
-      const nextPageGames = await this.getGalaxyLibrary(data.next_page_token)
-      if (nextPageGames.length) {
-        objects.push(...nextPageGames)
-      } else {
         return []
       }
     }
-
-    return objects
   }
 
   private async loadLocalLibrary() {
@@ -419,38 +416,21 @@ export default class GOGLibraryManager implements LibraryManager {
     const dlcs = installedProducts
       .filter((product) => product !== appName)
       .sort()
-    const installedDLCs = (installedGame.installedDLCs || []).sort()
-    let dlcChanged = installedDLCs.length !== dlcs.length
+    const installedDLCs = [...(installedGame.installedDLCs ?? [])].sort()
 
-    if (!dlcChanged) {
-      for (const index in installedDLCs) {
-        dlcChanged = installedDLCs[index] !== dlcs[index]
-        if (dlcChanged) {
-          break
-        }
-      }
-    }
-
-    if (dlcChanged) {
+    if (installedDLCs.join() !== dlcs.join()) {
       installedGame.installedDLCs = dlcs
       // Update gogdl manifest
       try {
-        const manifestPath = join(gogdlConfigPath, 'manifests', appName)
+        const manifestPath = manifestPathOf(appName)
         if (existsSync(manifestPath)) {
-          const manifestDataRaw = await readFile(manifestPath, {
-            encoding: 'utf8'
-          })
-          const manifestData = JSON.parse(manifestDataRaw)
+          const manifestData = JSON.parse(await readFile(manifestPath, 'utf8'))
           manifestData['HGLdlcs'] = dlcs.map((dlc) => ({ id: dlc }))
-          const newData = JSON.stringify(manifestData)
-          await writeFile(manifestPath, newData, { encoding: 'utf8' })
+          await writeFile(manifestPath, JSON.stringify(manifestData), 'utf8')
         }
       } catch (e) {
-        logWarning(['Failed to update gogdl manifest', e], {
-          prefix: LogPrefix.Gog
-        })
+        logWarning(['Failed to update gogdl manifest', e], LogPrefix.Gog)
       }
-      installedGames.set(appName, installedGame)
     }
     // Check buildId
     const data = this.readInfoFile(appName)
@@ -461,15 +441,11 @@ export default class GOGLibraryManager implements LibraryManager {
     if (data.buildId !== installedGame.buildId) {
       // The game was updated, remove gogdl
       // manifest and re-import it
-      const manifestPath = join(gogdlConfigPath, 'manifests', appName)
-      if (existsSync(manifestPath)) {
-        rmSync(manifestPath)
-      }
+      rmSync(manifestPathOf(appName), { force: true })
       const credentials = await GOGUser.getCredentials()
       await this.createMissingGogdlManifest(appName, credentials)
       installedGame.buildId = data.buildId
     }
-    installedGames.set(appName, installedGame)
   }
 
   async refresh(): Promise<ExecResult> {
@@ -668,21 +644,13 @@ export default class GOGLibraryManager implements LibraryManager {
 
     const installInfoStoreKey = `${appName}_${installPlatform}_${branch}_${build}_${privateBranchPassword}`
 
-    if (installInfoStore.has(installInfoStoreKey)) {
-      const cache = installInfoStore.get(installInfoStoreKey)
-      if (cache) {
-        logInfo(
-          [
-            'Got install info from cache for',
-            appName,
-            'on',
-            installPlatform,
-            'platform'
-          ],
-          LogPrefix.Gog
-        )
-        return cache
-      }
+    const cache = installInfoStore.get(installInfoStoreKey)
+    if (cache) {
+      logInfo(
+        `Got install info from cache for ${appName} on ${installPlatform} platform`,
+        LogPrefix.Gog
+      )
+      return cache
     }
 
     if (!isOnline()) {
@@ -751,15 +719,11 @@ export default class GOGLibraryManager implements LibraryManager {
       return
     }
 
-    const errorMessage = (error: string) => {
+    if (res.error) {
       logError(
-        ['Failed to get game metadata for', `${appName}:`, error],
+        ['Failed to get game metadata for', `${appName}:`, res.error],
         LogPrefix.Gog
       )
-    }
-
-    if (res.error) {
-      errorMessage(res.error)
     }
 
     let gogInfo: GOGDLInstallInfo
@@ -773,84 +737,58 @@ export default class GOGLibraryManager implements LibraryManager {
       return
     }
 
-    let libraryArray = libraryStore.get('games', [])
-    let gameObjectIndex = libraryArray.findIndex(
-      (value) => value.app_name === appName
-    )
-
-    if (gameObjectIndex === -1) {
+    const findGame = () => {
+      const games = libraryStore.get('games', [])
+      return { games, entry: games.find((game) => game.app_name === appName) }
+    }
+    let { games, entry } = findGame()
+    if (!entry) {
       await this.refresh()
-      libraryArray = libraryStore.get('games', [])
-      gameObjectIndex = libraryArray.findIndex(
-        (value) => value.app_name === appName
+      ;({ games, entry } = findGame())
+    }
+    if (!entry) {
+      logWarning(
+        ['getInstallInfo:', appName, 'not found in libraryStore'],
+        LogPrefix.Gog
       )
-      if (gameObjectIndex === -1) {
-        logWarning(
-          ['getInstallInfo:', appName, 'not found in libraryStore'],
-          LogPrefix.Gog
-        )
-        return
-      }
+      return
     }
 
+    const installed = installedGames.get(appName)
     if (
-      !libraryArray[gameObjectIndex]?.gog_save_location &&
-      installedGames.get(appName) &&
-      installedGames.get(appName)?.platform !== 'linux'
+      !entry.gog_save_location &&
+      installed &&
+      installed.platform !== 'linux'
     ) {
-      const saveInfo = await this.getSaveSyncLocation(
-        appName,
-        installedGames.get(appName)!
-      )
+      const saveInfo = await this.getSaveSyncLocation(appName, installed)
       if (saveInfo) {
         gameData.cloud_save_enabled = saveInfo.enabled
         gameData.gog_save_location = saveInfo.locations
       }
     }
 
-    libraryArray[gameObjectIndex].folder_name = gogInfo.folder_name
-    libraryArray[gameObjectIndex].gog_save_location =
-      gameData?.gog_save_location
+    entry.folder_name = gogInfo.folder_name
+    entry.gog_save_location = gameData.gog_save_location
     gameData.folder_name = gogInfo.folder_name
-    libraryStore.set('games', libraryArray)
+    libraryStore.set('games', games)
     library.set(appName, gameData)
 
-    let language = gogInfo.languages[0]
-    const foundPreffered = i18next.languages.find((plang) =>
+    const preferred = i18next.languages.find((plang) =>
       gogInfo.languages.some((alang) => alang.startsWith(plang))
     )
-    if (foundPreffered) {
-      const foundAvailable = gogInfo.languages.find((alang) =>
-        alang.startsWith(foundPreffered)
-      )
-      if (foundAvailable) {
-        language = foundAvailable
-      }
-    }
+    const language =
+      (preferred &&
+        gogInfo.languages.find((alang) => alang.startsWith(preferred))) ||
+      gogInfo.languages[0]
 
-    // Calculate highest possible size (with DLCs) for display on game page
-    const download_size = gogInfo.download_size
-      ? gogInfo.download_size
-      : (gogInfo.size['*']?.download_size || 0) + // Universal depot
-        (gogInfo.size[language]?.download_size || 0) + // Language depot
-        gogInfo.dlcs.reduce(
-          (acc, dlc) =>
-            acc +
-            (dlc.size['*']?.download_size || 0) + // Universal
-            (dlc.size[language]?.download_size || 0), // Lanuage
-          0
-        )
-    const disk_size = gogInfo.disk_size
-      ? gogInfo.disk_size
-      : (gogInfo.size['*']?.disk_size || 0) +
-        (gogInfo.size[language]?.disk_size || 0) +
-        gogInfo.dlcs.reduce(
-          (acc, dlc) =>
-            acc +
-            (dlc.size['*']?.disk_size || 0) +
-            (dlc.size[language]?.disk_size || 0),
-          0
-        )
+    // Highest possible size (with DLCs) for display on game page: the parts
+    // for all languages plus the ones for this language
+    const sumSizes = (key: 'download_size' | 'disk_size') =>
+      [gogInfo, ...gogInfo.dlcs].reduce(
+        (sum, { size }) =>
+          sum + (size['*']?.[key] || 0) + (size[language]?.[key] || 0),
+        0
+      )
 
     const info: GogInstallInfo = {
       game: {
@@ -867,8 +805,8 @@ export default class GOGLibraryManager implements LibraryManager {
         buildId: gogInfo.buildId
       },
       manifest: {
-        download_size: download_size,
-        disk_size: disk_size,
+        download_size: gogInfo.download_size || sumSizes('download_size'),
+        disk_size: gogInfo.disk_size || sumSizes('disk_size'),
         perLangSize: gogInfo.size,
         app_name: appName,
         languages: gogInfo.languages,
@@ -885,24 +823,16 @@ export default class GOGLibraryManager implements LibraryManager {
    * Loads installed data and adds it into a Map
    */
   refreshInstalled() {
-    const installedArray = installedGamesStore.get('installed', [])
     installedGames.clear()
-    installedArray.forEach((value) => {
-      if (!value.appName) {
-        return
-      }
-      installedGames.set(value.appName, value)
-    })
+    for (const game of installedGamesStore.get('installed', [])) {
+      if (game.appName) installedGames.set(game.appName, game)
+    }
   }
 
   async changeGameInstallPath(appName: string, newInstallPath: string) {
     const cachedGameData = library.get(appName)
 
-    if (
-      !cachedGameData ||
-      !cachedGameData.install ||
-      !cachedGameData.folder_name
-    ) {
+    if (!cachedGameData?.install || !cachedGameData.folder_name) {
       logError(
         "Changing game install path failed: Game data couldn't be found",
         LogPrefix.Gog
@@ -950,7 +880,6 @@ export default class GOGLibraryManager implements LibraryManager {
     const gameData = library.get(data.appName)!
     gameData.install = installInfo
     gameData.is_installed = true
-    library.set(data.appName, gameData)
     installedGamesStore.set('installed', Array.from(installedGames.values()))
     this.refreshInstalled()
     await this.createMissingGogdlManifest(data.appName)
@@ -968,9 +897,7 @@ export default class GOGLibraryManager implements LibraryManager {
     const installed = Array.from(installedGames.values())
     const updateable: Array<string> = []
     await mapLimit(installed, 8, async (game) => {
-      if (!game.appName) {
-        return
-      }
+      if (!game.appName) return
 
       if (game.pinnedVersion) {
         logWarning(
@@ -980,42 +907,21 @@ export default class GOGLibraryManager implements LibraryManager {
         return
       }
       // use different check for linux games
-      if (game.platform === 'linux') {
-        if (
-          !(await this.checkForLinuxInstallerUpdate(game.appName, game.version))
-        )
-          updateable.push(game.appName)
-        return
-      }
-      const hasUpdate = await this.checkForGameUpdate(
-        game.appName,
-        game.platform,
-        game?.versionEtag,
-        credentials?.access_token
-      )
-      if (hasUpdate) {
-        updateable.push(game.appName)
-      }
+      const hasUpdate =
+        game.platform === 'linux'
+          ? await this.hasNewLinuxInstaller(game)
+          : await this.checkForGameUpdate(
+              game.appName,
+              game.platform,
+              game.versionEtag,
+              credentials?.access_token
+            )
+      if (hasUpdate) updateable.push(game.appName)
     })
     logInfo(`Found ${updateable.length} game(s) to update`, LogPrefix.Gog)
     return updateable
   }
 
-  async checkForLinuxInstallerUpdate(
-    appName: string,
-    version: string
-  ): Promise<boolean> {
-    const response = await this.getProductApi(appName, ['downloads'])
-    if (!response) return false
-
-    const installers = response.data?.downloads?.installers ?? []
-    for (const installer of installers) {
-      if (installer.os === 'linux') {
-        return installer.version === version
-      }
-    }
-    return false
-  }
 
   async getBuilds(appName: string, platform: string, access_token?: string) {
     const url = new URL(
@@ -1027,12 +933,9 @@ export default class GOGLibraryManager implements LibraryManager {
       url.searchParams.set('password', password)
     }
 
-    const headers: Record<string, string> = {}
-    if (access_token) {
-      headers.Authorization = `Bearer ${access_token}`
-    }
-
-    return axiosClient.get(url.toString(), { headers })
+    return axiosClient.get(url.toString(), {
+      headers: authHeaders(access_token)
+    })
   }
 
   async getMetaResponse(
@@ -1063,11 +966,8 @@ export default class GOGLibraryManager implements LibraryManager {
       } catch (e) {
         logDebug(
           `Failed to obtain manifest from CDN for ${appName}, ignoring ${e}`,
-          {
-            prefix: LogPrefix.Gog
-          }
+          LogPrefix.Gog
         )
-        continue
       }
     }
 
@@ -1103,48 +1003,38 @@ export default class GOGLibraryManager implements LibraryManager {
       // @ts-expect-error TODO: Handle this somehow
       return {}
     }
-    const background = info.game.background?.url_format
-      .replace('{formatter}', '')
-      .replace('{ext}', 'webp')
-
+    const { game } = info
+    const background = formatImageUrl(game.background?.url_format, 'webp')
     const art_cover =
-      info.game?.logo?.url_format
-        ?.replace('{formatter}', '')
-        .replace('{ext}', 'jpg') ?? background
+      formatImageUrl(game.logo?.url_format, 'jpg') ?? background
+    const icon = formatImageUrl(
+      game.square_icon?.url_format || game.icon?.url_format,
+      'jpg'
+    )
 
-    const icon = (
-      info.game?.square_icon?.url_format || info.game?.icon?.url_format
-    )
-      ?.replace('{formatter}', '')
-      .replace('{ext}', 'jpg')
-
-    const isMacNative = Boolean(
-      info.supported_operating_systems.find((os) => os.slug === 'osx')
-    )
-    const isLinuxNative = Boolean(
-      info.supported_operating_systems.find((os) => os.slug === 'linux')
-    )
+    const supports = (system: string) =>
+      info.supported_operating_systems.some(({ slug }) => slug === system)
+    const isMacNative = supports('osx')
+    const isLinuxNative = supports('linux')
     const availablePlatforms: InstallPlatform[] = []
     if (isLinuxNative) availablePlatforms.push('linux')
     if (isMacNative) availablePlatforms.push('Mac')
     availablePlatforms.push('Windows')
 
-    const object: GameInfo = {
+    return {
       runner: 'gog',
-      developer: info.game.developers.map((dev) => dev.name).join(', '),
+      developer: game.developers.map((dev) => dev.name).join(', '),
       app_name: String(info.external_id),
       art_cover,
       art_square:
-        info.game.vertical_cover?.url_format
-          .replace('{formatter}', '')
-          .replace('{ext}', 'jpg') || art_cover, // fallback to art_cover if undefined
+        formatImageUrl(game.vertical_cover?.url_format, 'jpg') || art_cover, // fallback to art_cover if undefined
       art_background: background,
       cloud_save_enabled: false,
       art_icon: icon,
       extra: {
         about: { description: info.summary['*'], shortDescription: '' },
         reqs: [],
-        genres: info.game.genres.map((genre) => genre.name['*'])
+        genres: game.genres.map((genre) => genre.name['*'])
       },
       folder_name: '',
       install: {
@@ -1152,15 +1042,13 @@ export default class GOGLibraryManager implements LibraryManager {
       },
       is_installed: false,
       save_folder: '',
-      title: ((info.title['*'] || info.game.title['*']) ?? '').trim(),
+      title: ((info.title['*'] || game.title['*']) ?? '').trim(),
       canRunOffline: true,
       is_mac_native: isMacNative,
       is_linux_native: isLinuxNative,
       availablePlatforms,
       thirdPartyManagedApp: undefined
     }
-
-    return object
   }
   /**
    * Fetches data from gog about game
@@ -1174,16 +1062,8 @@ export default class GOGLibraryManager implements LibraryManager {
       lang || 'en-US'
     }`
 
-    const response: AxiosResponse | null = await axiosClient
-      .get(url)
-      .catch(() => {
-        return null
-      })
-    if (!response) {
-      return null
-    }
-
-    return response.data
+    const response = await axiosClient.get(url).catch(() => null)
+    return response?.data ?? null
   }
   /**
    * Creates Array based on returned from API
@@ -1197,38 +1077,21 @@ export default class GOGLibraryManager implements LibraryManager {
     apiData: Awaited<ReturnType<GOGLibraryManager['getGamesData']>>,
     os: 'windows' | 'linux' | 'osx'
   ) {
-    if (!apiData) {
-      return []
-    }
-    const operatingSystems = apiData._embedded.supportedOperatingSystems
-    let requirements = operatingSystems.find(
+    const system = apiData?._embedded.supportedOperatingSystems.find(
       (value: { operatingSystem: { name: string } }) =>
         value.operatingSystem.name === os
     )
+    const [minimum, recommended] = system?.systemRequirements ?? []
+    if (!minimum) return []
 
-    if (!requirements) {
-      return []
-    } else {
-      requirements = requirements.systemRequirements
-    }
-    if (requirements.length === 0) {
-      return []
-    }
-    const minimum = requirements[0]
-    const recommended = requirements.length > 1 ? requirements[1] : null
-    const returnValue = []
-    for (let i = 0; i < minimum.requirements.length; i++) {
-      const object = {
-        title: minimum.requirements[i].name.replace(':', ''),
-        minimum: minimum.requirements[i].description,
+    type Requirement = { name: string; description: string }
+    return (minimum.requirements as Requirement[])
+      .map(({ name, description }, i) => ({
+        title: name.replace(':', ''),
+        minimum: description,
         recommended: recommended && recommended.requirements[i]?.description
-      }
-      if (!object.minimum) {
-        continue
-      }
-      returnValue.push(object)
-    }
-    return returnValue
+      }))
+      .filter((requirement) => requirement.minimum)
   }
 
   /* Get product ids installed in for given game
@@ -1247,14 +1110,9 @@ export default class GOGLibraryManager implements LibraryManager {
       return []
     }
 
-    const files = readdirSync(root)
-    return files.reduce((acc, file) => {
-      const matcher = file.match(/goggame-(\d+)\.info/)
-      if (matcher) {
-        acc.push(matcher[1])
-      }
-      return acc
-    }, [] as string[])
+    return readdirSync(root).flatMap(
+      (file) => file.match(/goggame-(\d+)\.info/)?.[1] ?? []
+    )
   }
 
   /**
@@ -1330,13 +1188,9 @@ export default class GOGLibraryManager implements LibraryManager {
     }
     const playTasks = jsonData.playTasks
 
-    let primary = playTasks.find((task) => task.isPrimary)
-
+    const primary = playTasks.find((task) => task.isPrimary) ?? playTasks[0]
     if (!primary) {
-      primary = playTasks[0]
-      if (!primary) {
-        throw new Error('No play tasks in game metadata')
-      }
+      throw new Error('No play tasks in game metadata')
     }
 
     if (primary.type === 'URLTask') {
@@ -1345,12 +1199,9 @@ export default class GOGLibraryManager implements LibraryManager {
       )
     }
 
-    const workingDir = primary.workingDir
-
-    if (workingDir) {
-      return join(workingDir, primary.path)
-    }
-    return primary.path
+    return primary.workingDir
+      ? join(primary.workingDir, primary.path)
+      : primary.path
   }
 
   /**
@@ -1376,14 +1227,14 @@ export default class GOGLibraryManager implements LibraryManager {
     }
     const pieceId = `${store}_${game_id}`
     const cachedData = !forceUpdate ? apiInfoCache.get(pieceId) : null
-    if (cachedData && cachedData?.id && !forceUpdate) {
-      return { isUpdated: false, data: apiInfoCache.get(pieceId) }
+    if (cachedData?.id) {
+      return { isUpdated: false, data: cachedData }
     }
     const url = `https://gamesdb.gog.com/platforms/${store}/external_releases/${game_id}`
     const headers = {
       ...(cachedData?.etag ? { 'If-None-Match': cachedData.etag } : {}),
       ...(certificate ? { 'X-GOG-Library-Cert': certificate } : {}),
-      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {})
+      ...authHeaders(accessToken)
     }
 
     const response = await axiosClient
@@ -1425,28 +1276,20 @@ export default class GOGLibraryManager implements LibraryManager {
    */
   async getProductApi(
     appName: string,
-    expand?: string[],
+    expand: string[] = [],
     accessToken?: string
   ): Promise<AxiosResponse<ProductsEndpointData> | null> {
-    expand = expand ?? []
-    const language = i18next.language
     const url = new URL(`https://api.gog.com/products/${appName}`)
-    url.searchParams.set('locale', language)
+    url.searchParams.set('locale', i18next.language)
     if (expand.length > 0) {
       url.searchParams.set('expand', expand.join(','))
     }
 
-    const headers: Record<string, string> = {}
-    if (accessToken) {
-      headers.Authorization = `Bearer ${accessToken}`
-    }
-
-    // `https://api.gog.com/products/${appName}?locale=${language}${expandString}`
-    const response = await axiosClient
-      .get<ProductsEndpointData>(url.toString(), { headers })
+    return axiosClient
+      .get<ProductsEndpointData>(url.toString(), {
+        headers: authHeaders(accessToken)
+      })
       .catch(() => null)
-
-    return response
   }
 
   /**
@@ -1454,25 +1297,19 @@ export default class GOGLibraryManager implements LibraryManager {
    * @param appName
    * @returns
    */
-  async getLinuxInstallerInfo(appName: string): Promise<
-    | {
-        version: string
-      }
-    | undefined
-  > {
-    const response = await this.getProductApi(appName, ['downloads'])
-    if (!response) {
-      return
-    }
-    const installers = response.data?.downloads?.installers ?? []
+  private async hasNewLinuxInstaller({ appName, version }: InstalledInfo) {
+    const installer = await this.getLinuxInstallerInfo(appName!)
+    return !!installer && installer.version !== version
+  }
 
-    for (const installer of installers) {
-      if (installer.os === 'linux')
-        return {
-          version: installer.version
-        }
-    }
-    return
+  async getLinuxInstallerInfo(
+    appName: string
+  ): Promise<{ version: string } | undefined> {
+    const response = await this.getProductApi(appName, ['downloads'])
+    const installer = response?.data?.downloads?.installers?.find(
+      ({ os }) => os === 'linux'
+    )
+    return installer && { version: installer.version }
   }
 
   /**
@@ -1482,17 +1319,12 @@ export default class GOGLibraryManager implements LibraryManager {
    */
   async runRunnerCommand(
     commandParts: string[],
-    options?: CallRunnerOptions
+    options: CallRunnerOptions = {}
   ): Promise<ExecResult> {
     const { dir, bin } = getGOGdlBin()
     const authConfig = join(userDataPath, 'gog_store', 'auth.json')
 
-    if (!options) {
-      options = {}
-    }
-    if (!options.env) {
-      options.env = {}
-    }
+    options.env ??= {}
     options.env.GOGDL_CONFIG_PATH = dirname(gogdlConfigPath)
 
     const res = await callRunner(
@@ -1538,87 +1370,38 @@ export default class GOGLibraryManager implements LibraryManager {
         })
       }
     })
-    if (newLaunchOptions.length < 2) {
-      return []
-    }
-
-    return newLaunchOptions
+    return newLaunchOptions.length < 2 ? [] : newLaunchOptions
   }
 
   changeVersionPinnedStatus(appName: string, status: boolean) {
-    const game = library.get(appName)
-    const installed = installedGames.get(appName)
-    if (!game || !installed) {
-      return
-    }
-    game.install.pinnedVersion = status
-    installed.pinnedVersion = status
-    library.set(appName, game)
-    installedGames.set(appName, installed)
-
-    const installedArray = installedGamesStore.get('installed', [])
-
-    const index = installedArray.findIndex((iGame) => iGame.appName === appName)
-
-    if (index > -1) {
-      installedArray.splice(index, 1, installed)
-    }
-    installedGamesStore.set('installed', installedArray)
-    sendFrontendMessage('pushGameToLibrary', game)
+    updateInstalled(appName, { pinnedVersion: status })
   }
 
   setCyberpunkModConfig(props: { enabled: boolean; modsToLoad: string[] }) {
-    const cpId = '1423049311'
-    const game = library.get(cpId)
-    const installed = installedGames.get(cpId)
-    if (!game || !installed) {
-      return
-    }
-
-    installed.cyberpunk = {
-      modsEnabled: props.enabled,
-      modsToLoad: props.modsToLoad
-    }
-
-    game.install = installed
-    const installedArray = installedGamesStore.get('installed', [])
-
-    const index = installedArray.findIndex((iGame) => iGame.appName === cpId)
-
-    if (index > -1) {
-      installedArray.splice(index, 1, installed)
-    }
-
-    library.set(cpId, game)
-    installedGames.set(cpId, installed)
-    installedGamesStore.set('installed', installedArray)
-    sendFrontendMessage('pushGameToLibrary', game)
+    updateInstalled(CYBERPUNK_ID, {
+      cyberpunk: { modsEnabled: props.enabled, modsToLoad: props.modsToLoad }
+    })
   }
 
   async getCyberpunkMods(): Promise<string[]> {
-    const gameInfo = libraryManagerMap['gog'].getGameInfo('1423049311')
-    if (!gameInfo || !gameInfo?.install?.install_path) {
-      return []
-    }
+    const gameInfo = this.getGameInfo(CYBERPUNK_ID)
+    if (!gameInfo?.install?.install_path) return []
 
     const modsPath = join(gameInfo.install.install_path, 'mods')
     if (!existsSync(modsPath)) {
       return []
     }
-    const modsPathContents = await readdir(modsPath)
-
-    return modsPathContents.reduce((acc, next) => {
-      const modPath = join(modsPath, next)
-      const infoFilePath = join(modPath, 'info.json')
-
-      const modStat = statSync(modPath)
-
-      if (modStat.isDirectory() && existsSync(infoFilePath)) {
-        acc.push(next)
-      }
-
-      return acc
-    }, [] as string[])
+    const entries = await readdir(modsPath, { withFileTypes: true })
+    return entries
+      .filter(({ name }) => {
+        const modPath = join(modsPath, name)
+        // Follows links, mods can be one
+        return (
+          existsSync(join(modPath, 'info.json')) &&
+          statSync(modPath).isDirectory()
+        )
+      })
+      .map(({ name }) => name)
   }
 
   getBackupPaths(): RunnerBackupPaths {

@@ -111,6 +111,8 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
 }) => {
   const game = libraryManagerMap[runner].getGame(appName)
   const gameInfo = game.getGameInfo()
+  const sendStatus = (status: 'done' | 'launching' | 'syncing-saves') =>
+    sendGameStatusUpdate({ appName, runner, status })
 
   if (
     gameInfo.install.install_path &&
@@ -118,11 +120,7 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
   ) {
     await askForceUninstall(game)
 
-    sendGameStatusUpdate({
-      appName,
-      runner,
-      status: 'done'
-    })
+    sendStatus('done')
 
     return { status: 'abort' }
   }
@@ -158,38 +156,38 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
 
   logInfo(`Launching ${title} (${appName})`, LogPrefix.Backend)
 
-  if (autoSyncSaves && isOnline()) {
+  const syncSaves = async (direction: 'download' | 'upload') => {
+    if (!autoSyncSaves || !isOnline()) return
     await refreshSavePaths()
 
-    sendGameStatusUpdate({
-      appName,
-      runner,
-      status: 'syncing-saves'
-    })
-    logInfo(`Downloading saves for ${title}`, LogPrefix.Backend)
+    // The game is over, uploading its saves is a separate step
+    if (direction === 'upload') sendStatus('done')
+    sendStatus('syncing-saves')
+    logInfo(`Starting to ${direction} saves for ${title}`, LogPrefix.Backend)
     try {
-      const result = await game.syncSaves('--skip-upload', savesPath, gogSaves)
-      if (result.state === 'ok') {
-        logInfo(`Saves for ${title} downloaded`, LogPrefix.Backend)
+      const { state, reason } = await game.syncSaves(
+        direction === 'download' ? '--skip-upload' : '--skip-download',
+        savesPath,
+        gogSaves
+      )
+      if (state === 'ok') {
+        logInfo(`Finished ${direction} of saves for ${title}`, LogPrefix.Backend)
       } else {
         logWarning(
-          `Could not download saves for ${title}: ${result.state}${result.reason ? ` (${result.reason})` : ''}`,
+          `Could not ${direction} saves for ${title}: ${state}${reason ? ` (${reason})` : ''}`,
           LogPrefix.Backend
         )
       }
     } catch (error) {
       logError(
-        `Error while downloading saves for ${title}. ${error}`,
+        `Could not ${direction} saves for ${title}. ${error}`,
         LogPrefix.Backend
       )
     }
   }
+  await syncSaves('download')
 
-  sendGameStatusUpdate({
-    appName,
-    runner,
-    status: 'launching'
-  })
+  sendStatus('launching')
 
   const mainWindow = getMainWindow()
   if (minimizeOnLaunch && !noTrayIcon && mainWindow?.isVisible()) {
@@ -230,11 +228,7 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
         LogPrefix.Backend
       )
 
-      sendGameStatusUpdate({
-        appName,
-        runner,
-        status: 'done'
-      })
+      sendStatus('done')
 
       await logWriter.close()
 
@@ -247,29 +241,28 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
     ? undefined
     : await releaseForGame()
 
-  await runBeforeLaunchScript(gameInfo, gameSettings, logWriter)
-
-  sendGameStatusUpdate({
-    appName,
-    runner,
-    status: 'launching'
-  })
-
-  const command = game.launch(
-    logWriter,
-    launchArguments,
-    args,
-    skipVersionCheck
-  )
-
-  if (runner === 'gog') {
-    gogPresence.setCurrentGame(appName)
-    await gogPresence.setPresence()
-  }
-
   let launchErrorMsg: string | undefined = undefined
 
-  const launchResult = await command
+  const launch = async () => {
+    await runLaunchScript(gameInfo, gameSettings, 'before', logWriter)
+
+    sendStatus('launching')
+
+    const command = game.launch(
+      logWriter,
+      launchArguments,
+      args,
+      skipVersionCheck
+    )
+
+    if (runner === 'gog') {
+      gogPresence.setCurrentGame(appName)
+      await gogPresence.setPresence()
+    }
+    return command
+  }
+
+  const launchResult = await launch()
     .catch(async (exception) => {
       logError(exception, LogPrefix.Backend)
       await logWriter.logError([
@@ -283,7 +276,9 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
     })
     .finally(async () => {
       restoreWindow?.()
-      await runAfterLaunchScript(gameInfo, gameSettings, logWriter)
+      await runLaunchScript(gameInfo, gameSettings, 'after', logWriter).catch(
+        (error) => logError(error, LogPrefix.Backend)
+      )
       await logWriter.close()
     })
 
@@ -327,49 +322,9 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
   }
   await addRecentGame(gameInfo)
 
-  if (autoSyncSaves && isOnline()) {
-    await refreshSavePaths()
+  await syncSaves('upload')
 
-    sendGameStatusUpdate({
-      appName,
-      runner,
-      status: 'done'
-    })
-
-    sendGameStatusUpdate({
-      appName,
-      runner,
-      status: 'syncing-saves'
-    })
-
-    logInfo(`Uploading saves for ${title}`, LogPrefix.Backend)
-    try {
-      const result = await game.syncSaves(
-        '--skip-download',
-        savesPath,
-        gogSaves
-      )
-      if (result.state === 'ok') {
-        logInfo(`Saves uploaded for ${title}`, LogPrefix.Backend)
-      } else {
-        logWarning(
-          `Could not upload saves for ${title}: ${result.state}${result.reason ? ` (${result.reason})` : ''}`,
-          LogPrefix.Backend
-        )
-      }
-    } catch (error) {
-      logError(
-        `Error uploading saves for ${title}. Error: ${error}`,
-        LogPrefix.Backend
-      )
-    }
-  }
-
-  sendGameStatusUpdate({
-    appName,
-    runner,
-    status: 'done'
-  })
+  sendStatus('done')
 
   // Exit if we've been launched without UI
   if (isCLINoGui) {
@@ -378,6 +333,108 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
   }
 
   return { status: launchResult ? 'done' : 'error', error: launchErrorMsg }
+}
+
+type SettingKeys = (keyof GameSettings)[]
+
+const WINE_ONLY_SETTINGS: SettingKeys = [
+  'wineVersion',
+  'winePrefix',
+  'autoInstallDxvk',
+  'autoInstallDxvkNvapi',
+  'autoInstallVkd3d',
+  'enableDXVKFpsLimit'
+]
+const LINUX_ONLY_SETTINGS: SettingKeys = [
+  'useGameMode',
+  'gamescope',
+  'nvidiaPrime',
+  'battlEyeRuntime',
+  'eacRuntime',
+  'enableFSR',
+  'enableWineWayland',
+  'enableHDR',
+  'enableWoW64',
+  'showMangohud',
+  'disableUMU',
+  'steamRuntime',
+  'enableFsync'
+]
+const MAC_ONLY_SETTINGS: SettingKeys = [
+  'enableMsync',
+  'wineCrossoverBottle',
+  'advertiseAvxForRosetta'
+]
+
+/** Settings that have no effect on this system or for this kind of game */
+function unusedSettings(
+  { wineVersion }: GameSettings,
+  notNative: boolean
+): SettingKeys {
+  if (isWindows) {
+    return [
+      ...WINE_ONLY_SETTINGS,
+      ...LINUX_ONLY_SETTINGS,
+      ...MAC_ONLY_SETTINGS,
+      'enableEsync',
+      'DXVKFpsCap',
+      'showFps',
+      'preferSystemLibs'
+    ]
+  }
+
+  if (isLinux) {
+    if (!notNative) {
+      return [
+        ...MAC_ONLY_SETTINGS,
+        ...WINE_ONLY_SETTINGS,
+        'enableFsync',
+        'enableEsync',
+        'enableFSR',
+        'enableWineWayland',
+        'enableHDR',
+        'enableWoW64',
+        'showFps',
+        'eacRuntime',
+        'battlEyeRuntime',
+        'useGameMode'
+      ]
+    }
+    const unused: SettingKeys = [...MAC_ONLY_SETTINGS, 'steamRuntime']
+    if (wineVersion?.type === 'proton') {
+      unused.push('autoInstallDxvk', 'autoInstallVkd3d')
+    }
+    if (isSteamDeck) unused.push('autoInstallDxvkNvapi')
+    return unused
+  }
+
+  if (!notNative) {
+    return [
+      ...LINUX_ONLY_SETTINGS,
+      ...WINE_ONLY_SETTINGS,
+      'wineCrossoverBottle',
+      'advertiseAvxForRosetta'
+    ]
+  }
+  const unused: SettingKeys = [
+    ...LINUX_ONLY_SETTINGS,
+    'preferSystemLibs',
+    'autoInstallVkd3d',
+    'autoInstallDxvkNvapi'
+  ]
+  switch (wineVersion?.type) {
+    case 'wine':
+      unused.push('wineCrossoverBottle', 'advertiseAvxForRosetta')
+      if (wineVersion.name?.includes('DXMT')) unused.push('autoInstallDxvk')
+      break
+    case 'toolkit':
+      unused.push('autoInstallDxvk', 'wineCrossoverBottle')
+      break
+    case 'crossover':
+      unused.push('autoInstallDxvk', 'winePrefix')
+      break
+  }
+  return unused
 }
 
 function filterGameSettingsForLog(
@@ -390,145 +447,23 @@ function filterGameSettingsForLog(
   // if this is visible, it means verboseLogs is true, no need to print it
   delete gameSettings.verboseLogs
 
-  // remove gamescope settings if it's disabled
-  if (gameSettings.gamescope) {
-    if (!gameSettings.gamescope.enableLimiter) {
-      delete gameSettings.gamescope.fpsLimiter
-      delete gameSettings.gamescope.fpsLimiterNoFocus
-    }
-    if (!gameSettings.gamescope.enableUpscaling) {
-      delete gameSettings.gamescope.upscaleMethod
-      delete gameSettings.gamescope.upscaleHeight
-      delete gameSettings.gamescope.upscaleWidth
-      delete gameSettings.gamescope.gameHeight
-      delete gameSettings.gamescope.gameWidth
-      delete gameSettings.gamescope.windowType
-    }
+  const { gamescope } = gameSettings
+  if (gamescope && !gamescope.enableLimiter) {
+    delete gamescope.fpsLimiter
+    delete gamescope.fpsLimiterNoFocus
+  }
+  if (gamescope && !gamescope.enableUpscaling) {
+    delete gamescope.upscaleMethod
+    delete gamescope.upscaleHeight
+    delete gamescope.upscaleWidth
+    delete gamescope.gameHeight
+    delete gamescope.gameWidth
+    delete gamescope.windowType
   }
 
-  // remove settings that are not used on Linux
-  if (isLinux) {
-    delete gameSettings.enableMsync
-    delete gameSettings.wineCrossoverBottle
-    delete gameSettings.advertiseAvxForRosetta
-
-    if (notNative) {
-      delete gameSettings.steamRuntime
-      const wineVersion = gameSettings.wineVersion
-      if (wineVersion) {
-        if (wineVersion.type === 'proton') {
-          delete gameSettings.autoInstallDxvk
-          delete gameSettings.autoInstallVkd3d
-        }
-      }
-
-      if (isSteamDeck) {
-        delete gameSettings.autoInstallDxvkNvapi
-      }
-    } else {
-      // remove settings that are not used on native Linux games
-      delete gameSettings.wineVersion
-      delete gameSettings.winePrefix
-      delete gameSettings.autoInstallDxvk
-      delete gameSettings.autoInstallDxvkNvapi
-      delete gameSettings.autoInstallVkd3d
-      delete gameSettings.enableFsync
-      delete gameSettings.enableEsync
-      delete gameSettings.enableFSR
-      delete gameSettings.enableWineWayland
-      delete gameSettings.enableHDR
-      delete gameSettings.enableWoW64
-      delete gameSettings.showFps
-      delete gameSettings.enableDXVKFpsLimit
-      delete gameSettings.eacRuntime
-      delete gameSettings.battlEyeRuntime
-      delete gameSettings.useGameMode
-    }
+  for (const key of unusedSettings(originalSettings, notNative)) {
+    delete gameSettings[key]
   }
-
-  // remove settings that are not used on Mac
-  if (isMac) {
-    delete gameSettings.useGameMode
-    delete gameSettings.gamescope
-    delete gameSettings.nvidiaPrime
-    delete gameSettings.battlEyeRuntime
-    delete gameSettings.eacRuntime
-    delete gameSettings.enableFSR
-    delete gameSettings.enableWineWayland
-    delete gameSettings.enableHDR
-    delete gameSettings.enableWoW64
-    delete gameSettings.showMangohud
-    delete gameSettings.disableUMU
-    delete gameSettings.steamRuntime
-    delete gameSettings.enableFsync
-
-    if (notNative) {
-      const wineType = gameSettings.wineVersion
-      delete gameSettings.preferSystemLibs
-      delete gameSettings.autoInstallVkd3d
-      delete gameSettings.autoInstallDxvkNvapi
-      if (wineType) {
-        if (wineType.type === 'wine') {
-          delete gameSettings.wineCrossoverBottle
-          delete gameSettings.advertiseAvxForRosetta
-          if (wineType.name?.includes('DXMT')) {
-            delete gameSettings.autoInstallDxvk
-          }
-        }
-
-        if (wineType.type === 'toolkit') {
-          delete gameSettings.autoInstallDxvk
-          delete gameSettings.wineCrossoverBottle
-        }
-
-        if (wineType.type === 'crossover') {
-          delete gameSettings.autoInstallDxvk
-          delete gameSettings.winePrefix
-        }
-      }
-    } else {
-      // remove settings that are not used on native Mac games
-      delete gameSettings.enableDXVKFpsLimit
-      delete gameSettings.wineVersion
-      delete gameSettings.winePrefix
-      delete gameSettings.wineCrossoverBottle
-      delete gameSettings.advertiseAvxForRosetta
-      delete gameSettings.autoInstallDxvk
-      delete gameSettings.autoInstallDxvkNvapi
-      delete gameSettings.autoInstallVkd3d
-    }
-  }
-
-  // remove settings that are not used on Windows
-  if (isWindows) {
-    delete gameSettings.enableMsync
-    delete gameSettings.enableFSR
-    delete gameSettings.enableEsync
-    delete gameSettings.enableFsync
-    delete gameSettings.enableWineWayland
-    delete gameSettings.enableHDR
-    delete gameSettings.enableWoW64
-    delete gameSettings.enableDXVKFpsLimit
-    delete gameSettings.DXVKFpsCap
-    delete gameSettings.autoInstallDxvk
-    delete gameSettings.autoInstallDxvkNvapi
-    delete gameSettings.autoInstallVkd3d
-    delete gameSettings.gamescope
-    delete gameSettings.useGameMode
-    delete gameSettings.showMangohud
-    delete gameSettings.showFps
-    delete gameSettings.preferSystemLibs
-    delete gameSettings.wineCrossoverBottle
-    delete gameSettings.winePrefix
-    delete gameSettings.wineVersion
-    delete gameSettings.battlEyeRuntime
-    delete gameSettings.eacRuntime
-    delete gameSettings.nvidiaPrime
-    delete gameSettings.disableUMU
-    delete gameSettings.advertiseAvxForRosetta
-    delete gameSettings.steamRuntime
-  }
-
   return gameSettings
 }
 
@@ -568,9 +503,8 @@ async function prepareLaunch(
     .isNative()
   await logWriter.logInfo(['Native?', native])
 
-  const isThirdPartyManagedApp = gameInfo && !!gameInfo.thirdPartyManagedApp
 
-  if (isThirdPartyManagedApp) {
+  if (gameInfo.thirdPartyManagedApp) {
     if (!isWindows) {
       let prefixOrBottleFolder: string | null = gameSettings.winePrefix
       if (isMac && gameSettings.wineVersion.type === 'crossover') {
@@ -681,93 +615,14 @@ async function prepareLaunch(
 
       logWarning(warningMessage)
     } else {
-      // Gamescope does not provide a version option and they changed
-      // cli options on version 3.12. So we do what lutris does.
-      let oldVersion = true // < 3.12
-      const { stderr } = spawnSync(gameScopeBin, ['--help'], {
-        encoding: 'utf-8'
-      })
-      if (stderr && stderr.includes('-F, --filter')) {
-        oldVersion = false
-      }
-
-      gameScopeCommand.push(gameScopeBin)
-
-      if (gamescopeSettings.enableUpscaling) {
-        // game res
-        if (gamescopeSettings.gameWidth) {
-          gameScopeCommand.push('-w', gamescopeSettings.gameWidth)
-        }
-        if (gamescopeSettings.gameHeight) {
-          gameScopeCommand.push('-h', gamescopeSettings.gameHeight)
-        }
-
-        // gamescope res
-        if (gamescopeSettings.upscaleWidth) {
-          gameScopeCommand.push('-W', gamescopeSettings.upscaleWidth)
-        }
-        if (gamescopeSettings.upscaleHeight) {
-          gameScopeCommand.push('-H', gamescopeSettings.upscaleHeight)
-        }
-
-        // upscale method
-        if (gamescopeSettings.upscaleMethod === 'fsr') {
-          if (oldVersion) gameScopeCommand.push('-U')
-          else gameScopeCommand.push('-F', 'fsr')
-        }
-        if (gamescopeSettings.upscaleMethod === 'nis') {
-          if (oldVersion) gameScopeCommand.push('-Y')
-          else gameScopeCommand.push('-F', 'nis')
-        }
-        if (gamescopeSettings.upscaleMethod === 'integer') {
-          if (oldVersion) gameScopeCommand.push('-i')
-          else gameScopeCommand.push('-S', 'integer')
-        }
-        // didn't find stretch in old version
-        if (gamescopeSettings.upscaleMethod === 'stretch' && !oldVersion) {
-          gameScopeCommand.push('-S', 'stretch')
-        }
-
-        // window type
-        if (gamescopeSettings.windowType === 'fullscreen') {
-          gameScopeCommand.push('-f')
-        }
-        if (gamescopeSettings.windowType === 'borderless') {
-          gameScopeCommand.push('-b')
-        }
-      }
-
-      if (gamescopeSettings.enableLimiter) {
-        if (gamescopeSettings.fpsLimiter) {
-          gameScopeCommand.push('-r', gamescopeSettings.fpsLimiter)
-        }
-        if (gamescopeSettings.fpsLimiterNoFocus) {
-          gameScopeCommand.push('-o', gamescopeSettings.fpsLimiterNoFocus)
-        }
-      }
-
-      if (gamescopeSettings.enableForceGrabCursor) {
-        gameScopeCommand.push('--force-grab-cursor')
-      }
-
-      if (gamescopeSettings.enableHDR && !oldVersion) {
-        gameScopeCommand.push('--hdr-enabled')
-      }
-
-      if (gamescopeSettings.enableAdaptiveSync && !oldVersion) {
-        gameScopeCommand.push('--adaptive-sync')
-      }
-
-      if (gameSettings.showMangohud) {
-        gameScopeCommand.push('--mangoapp')
-      }
-
       gameScopeCommand.push(
-        ...shlex.split(gamescopeSettings.additionalOptions ?? '')
+        gameScopeBin,
+        ...gamescopeArgs(gameScopeBin, gamescopeSettings),
+        ...(gameSettings.showMangohud ? ['--mangoapp'] : []),
+        ...shlex.split(gamescopeSettings.additionalOptions ?? ''),
+        // Has to be the last option
+        '--'
       )
-
-      // Note: needs to be the last option
-      gameScopeCommand.push('--')
     }
   }
 
@@ -782,9 +637,7 @@ async function prepareLaunch(
     await download('umu')
   }
 
-  if (useUmu) {
-    steamRuntime = [await getUmuPath()]
-  }
+  if (useUmu) steamRuntime = [await getUmuPath()]
 
   return {
     success: true,
@@ -797,30 +650,68 @@ async function prepareLaunch(
   }
 }
 
+function gamescopeArgs(
+  gameScopeBin: string,
+  settings: NonNullable<GameSettings['gamescope']>
+): string[] {
+  // Gamescope does not provide a version option and they changed
+  // cli options on version 3.12. So we do what lutris does.
+  const { stderr } = spawnSync(gameScopeBin, ['--help'], { encoding: 'utf-8' })
+  const oldVersion = !stderr?.includes('-F, --filter')
+
+  const args: string[] = []
+  const add = (flag: string, value?: string) => {
+    if (value) args.push(flag, value)
+  }
+
+  if (settings.enableUpscaling) {
+    add('-w', settings.gameWidth)
+    add('-h', settings.gameHeight)
+    add('-W', settings.upscaleWidth)
+    add('-H', settings.upscaleHeight)
+
+    // The old version has no known option for stretch
+    const methods: Record<string, { old: string[]; current: string[] }> = {
+      fsr: { old: ['-U'], current: ['-F', 'fsr'] },
+      nis: { old: ['-Y'], current: ['-F', 'nis'] },
+      integer: { old: ['-i'], current: ['-S', 'integer'] },
+      stretch: { old: [], current: ['-S', 'stretch'] }
+    }
+    const method = methods[settings.upscaleMethod]
+    if (method) args.push(...(oldVersion ? method.old : method.current))
+
+    if (settings.windowType === 'fullscreen') args.push('-f')
+    if (settings.windowType === 'borderless') args.push('-b')
+  }
+
+  if (settings.enableLimiter) {
+    add('-r', settings.fpsLimiter)
+    add('-o', settings.fpsLimiterNoFocus)
+  }
+  if (settings.enableForceGrabCursor) args.push('--force-grab-cursor')
+  if (settings.enableHDR && !oldVersion) args.push('--hdr-enabled')
+  if (settings.enableAdaptiveSync && !oldVersion) args.push('--adaptive-sync')
+  return args
+}
+
 // Use Crossover's verbose output to extract the path of the game's configured bottle
 async function getCrossoverBottleFolder(gameSettings: GameSettings) {
-  const command = runWineCommand({
-    commandParts: [
-      '--bottle',
-      gameSettings.wineCrossoverBottle,
-      '--verbose', // so it prints the WINEPREFIX env value
-      'whoami' // using whoami because we have to call a command
-    ],
-    gameSettings,
-    skipPrefixCheckIKnowWhatImDoing: true
-  })
-
-  return command
-    .then((result) => {
-      // match the `WINEPREFIX = .....` line to extract the bottle folder
-      const match = result.stderr.match(/WINEPREFIX = "(.*)"\n/)
-      if (match) return match[1]
-
-      return null
+  try {
+    const { stderr } = await runWineCommand({
+      commandParts: [
+        '--bottle',
+        gameSettings.wineCrossoverBottle,
+        '--verbose', // so it prints the WINEPREFIX env value
+        'whoami' // using whoami because we have to call a command
+      ],
+      gameSettings,
+      skipPrefixCheckIKnowWhatImDoing: true
     })
-    .catch(() => {
-      return null
-    })
+    // match the `WINEPREFIX = .....` line to extract the bottle folder
+    return stderr.match(/WINEPREFIX = "(.*)"\n/)?.[1] ?? null
+  } catch {
+    return null
+  }
 }
 
 async function prepareWineLaunch(
@@ -915,19 +806,14 @@ async function prepareWineLaunch(
   // properly, this path will be null
   if (prefixOrBottleFolder) {
     const appsNamesPath = join(prefixOrBottleFolder, 'installed_games')
-    if (!existsSync(appsNamesPath)) {
-      mkdirSync(prefixOrBottleFolder, { recursive: true })
-      writeFileSync(appsNamesPath, JSON.stringify([gameInfo.app_name]), 'utf-8')
+    mkdirSync(prefixOrBottleFolder, { recursive: true })
+    const installedGames: string[] = existsSync(appsNamesPath)
+      ? JSON.parse(readFileSync(appsNamesPath, 'utf-8'))
+      : []
+    if (!installedGames.includes(gameInfo.app_name)) {
+      installedGames.push(gameInfo.app_name)
+      writeFileSync(appsNamesPath, JSON.stringify(installedGames), 'utf-8')
       hasUpdated = true
-    } else {
-      const installedGames: string[] = JSON.parse(
-        readFileSync(appsNamesPath, 'utf-8')
-      )
-      if (!installedGames.includes(gameInfo.app_name)) {
-        installedGames.push(gameInfo.app_name)
-        writeFileSync(appsNamesPath, JSON.stringify(installedGames), 'utf-8')
-        hasUpdated = true
-      }
     }
   }
 
@@ -1126,46 +1012,31 @@ function setupEnvVars(gameSettings: GameSettings, installPath?: string) {
   return ret
 }
 
+// Values of HEROIC_APP_SOURCE and STORE
+const WRAPPER_SOURCES: Partial<Record<Runner, [string, string?]>> = {
+  gog: ['gog', 'gog'],
+  legendary: ['epic', 'egs'],
+  nile: ['amazon', 'amazon'],
+  sideload: ['sideload'],
+  itchio: ['itchio'],
+  zoom: ['zoom', 'zoomplatform'],
+  'humble-bundle': ['humble-bundle']
+}
+
 /**
  * Maps launcher info to environment variables for consumption by wrappers
  * @param wrapperEnv The info to be added into the environment variables
  * @returns Environment variables
  */
-function setupWrapperEnvVars(wrapperEnv: WrapperEnv) {
-  const ret: Record<string, string> = {}
-
-  ret.HEROIC_APP_NAME = wrapperEnv.appName
-  ret.HEROIC_APP_RUNNER = wrapperEnv.appRunner
-  ret.GAMEID = 'umu-0'
-
-  switch (wrapperEnv.appRunner) {
-    case 'gog':
-      ret.HEROIC_APP_SOURCE = 'gog'
-      ret.STORE = 'gog'
-      break
-    case 'legendary':
-      ret.HEROIC_APP_SOURCE = 'epic'
-      ret.STORE = 'egs'
-      break
-    case 'nile':
-      ret.HEROIC_APP_SOURCE = 'amazon'
-      ret.STORE = 'amazon'
-      break
-    case 'sideload':
-      ret.HEROIC_APP_SOURCE = 'sideload'
-      break
-    case 'itchio':
-      ret.HEROIC_APP_SOURCE = 'itchio'
-      break
-    case 'zoom':
-      ret.HEROIC_APP_SOURCE = 'zoom'
-      ret.STORE = 'zoomplatform'
-      break
-    case 'humble-bundle':
-      ret.HEROIC_APP_SOURCE = 'humble-bundle'
-      break
+function setupWrapperEnvVars({ appName, appRunner }: WrapperEnv) {
+  const ret: Record<string, string> = {
+    HEROIC_APP_NAME: appName,
+    HEROIC_APP_RUNNER: appRunner,
+    GAMEID: 'umu-0'
   }
-
+  const [source, store] = WRAPPER_SOURCES[appRunner] ?? []
+  if (source) ret.HEROIC_APP_SOURCE = source
+  if (store) ret.STORE = store
   return ret
 }
 
@@ -1498,22 +1369,16 @@ export async function validWine(
   // verify if necessary binaries exist
   const { bin, wineserver, type } = wineVersion
   const necessary = type === 'wine' ? [bin, wineserver] : [bin]
-  const haveAll = necessary.every((binary) => existsSync(binary as string))
 
-  if (isMac && type === 'toolkit') {
-    const isMacOSUpToDate = await isMacSonomaOrHigher()
-    const isGPTKCompatible: boolean = isMacOSUpToDate && !isIntelMac
-    if (!isGPTKCompatible) {
-      return false
-    }
-  }
-
-  // if wine version does not exist, use the default one
-  if (!haveAll) {
+  if (
+    isMac &&
+    type === 'toolkit' &&
+    (isIntelMac || !(await isMacSonomaOrHigher()))
+  ) {
     return false
   }
 
-  return true
+  return necessary.every((binary) => existsSync(binary as string))
 }
 
 /**
@@ -1526,13 +1391,7 @@ export async function verifyWinePrefix(
 ): Promise<{ res: ExecResult }> {
   const { winePrefix = sharedWinePrefix, wineVersion } = settings
 
-  const isValidWine = await validWine(wineVersion)
-
-  if (!isValidWine) {
-    return { res: { stdout: '', stderr: '' } }
-  }
-
-  if (wineVersion.type === 'crossover') {
+  if (!(await validWine(wineVersion)) || wineVersion.type === 'crossover') {
     return { res: { stdout: '', stderr: '' } }
   }
 
@@ -1547,24 +1406,21 @@ export async function verifyWinePrefix(
       : join(winePrefix, 'system.reg')
   const haveToWait = !existsSync(systemRegPath)
 
-  const command = runWineCommand({
-    commandParts: (await isUmuSupported(settings))
-      ? ['createprefix']
-      : ['wineboot', '--init'],
-    wait: haveToWait,
-    gameSettings: settings,
-    protonVerb: 'run',
-    skipPrefixCheckIKnowWhatImDoing: true
-  })
-
-  return command
-    .then((result) => {
-      return { res: result }
+  try {
+    const res = await runWineCommand({
+      commandParts: (await isUmuSupported(settings))
+        ? ['createprefix']
+        : ['wineboot', '--init'],
+      wait: haveToWait,
+      gameSettings: settings,
+      protonVerb: 'run',
+      skipPrefixCheckIKnowWhatImDoing: true
     })
-    .catch((error) => {
-      logError(['Unable to create Wineprefix: ', error], LogPrefix.Backend)
-      throw error
-    })
+    return { res }
+  } catch (error) {
+    logError(['Unable to create Wineprefix: ', error], LogPrefix.Backend)
+    throw error
+  }
 }
 
 function launchCleanup(rpcClient?: RpcClient) {
@@ -1590,9 +1446,7 @@ async function runWineCommand({
   stdout: string
   code?: number
 }> {
-  const settings = gameSettings
-    ? gameSettings
-    : GlobalConfig.get().getSettings()
+  const settings = gameSettings ?? GlobalConfig.get().getSettings()
   const { wineVersion, winePrefix } = settings
 
   if (!skipPrefixCheckIKnowWhatImDoing && wineVersion.type !== 'crossover') {
@@ -1675,36 +1529,24 @@ async function runWineCommand({
     child.stdout.setEncoding('utf-8')
     child.stderr.setEncoding('utf-8')
 
-    if (options?.logWriters) {
-      options.logWriters.forEach((writer) =>
-        writer.writeString(
-          `Wine Command: ${bin} ${commandParts.join(' ')}\n\nGame Log:\n`
-        )
+    options?.logWriters?.forEach((writer) =>
+      writer.writeString(
+        `Wine Command: ${bin} ${commandParts.join(' ')}\n\nGame Log:\n`
       )
-    }
+    )
 
     const stdout = memoryLog()
     const stderr = memoryLog()
 
-    child.stdout.on('data', (data: string) => {
-      options?.logWriters?.forEach((writer) => writer.writeString(data))
-
-      if (options?.onOutput) {
-        options.onOutput(data, child, 'stdout')
+    const collect =
+      (stream: 'stdout' | 'stderr', log: ReturnType<typeof memoryLog>) =>
+      (data: string) => {
+        options?.logWriters?.forEach((writer) => writer.writeString(data))
+        options?.onOutput?.(data, child, stream)
+        log.push(data)
       }
-
-      stdout.push(data)
-    })
-
-    child.stderr.on('data', (data: string) => {
-      options?.logWriters?.forEach((writer) => writer.writeString(data))
-
-      if (options?.onOutput) {
-        options.onOutput(data, child, 'stderr')
-      }
-
-      stderr.push(data)
-    })
+    child.stdout.on('data', collect('stdout', stdout))
+    child.stderr.on('data', collect('stderr', stderr))
 
     child.on('close', async (code) => {
       const response = {
@@ -1865,23 +1707,15 @@ async function callRunner(
   const prefix = `${options.logMessagePrefix ?? 'Running command'}:`
   logInfo([prefix, safeCommand], runner.logPrefix)
 
-  if (options?.logWriters) {
-    for (const writer of options.logWriters) {
-      await writer.logInfo(
-        [prefix, safeCommand, '\n\n'].filter(Boolean).join(' ')
-      )
-      if (appName) await writer.logInfo('Game Output:')
-    }
+  for (const writer of options.logWriters) {
+    await writer.logInfo(`${prefix} ${safeCommand} \n\n`)
+    if (appName) await writer.logInfo('Game Output:')
   }
 
   // check if the same command is currently running
   // if so, return the same promise instead of running it again
   const key = [runner.name, commandParts].join(' ')
-  const currentPromise = commandsRunning[key]
-
-  if (key in commandsRunning) {
-    return currentPromise
-  }
+  if (key in commandsRunning) return commandsRunning[key]
 
   const abortId = options?.abortId || appName || Math.random().toString()
   const abortController = createAbortController(abortId)
@@ -1897,35 +1731,20 @@ async function callRunner(
     const stdout = memoryLog(options?.fullOutput ? Infinity : undefined)
     const stderr = memoryLog()
 
+    const collect =
+      (stream: 'stdout' | 'stderr', log: ReturnType<typeof memoryLog>) =>
+      (data: string) => {
+        const stringToLog = options.logSanitizer?.(data) ?? data
+        options.logWriters?.forEach((writer) => writer.writeString(stringToLog))
+        options.onOutput?.(data, child, stream)
+        log.push(
+          options.fullOutput && stream === 'stdout' ? data : data.trim()
+        )
+      }
     child.stdout.setEncoding('utf-8')
-    child.stdout.on('data', (data: string) => {
-      const stringToLog = options?.logSanitizer
-        ? options.logSanitizer(data)
-        : data
-
-      options?.logWriters?.forEach((writer) => writer.writeString(stringToLog))
-
-      if (options?.onOutput) {
-        options.onOutput(data, child, 'stdout')
-      }
-
-      stdout.push(options?.fullOutput ? data : data.trim())
-    })
-
     child.stderr.setEncoding('utf-8')
-    child.stderr.on('data', (data: string) => {
-      const stringToLog = options?.logSanitizer
-        ? options.logSanitizer(data)
-        : data
-
-      options?.logWriters?.forEach((writer) => writer.writeString(stringToLog))
-
-      if (options?.onOutput) {
-        options.onOutput(data, child, 'stderr')
-      }
-
-      stderr.push(data.trim())
-    })
+    child.stdout.on('data', collect('stdout', stdout))
+    child.stderr.on('data', collect('stderr', stderr))
 
     child.on('close', (code, signal) => {
       errorHandler(
@@ -2038,16 +1857,10 @@ function getRunnerCallWithoutCredentials(
     }
   }
 
-  const formattedEnvVars: string[] = []
-  for (const [key, value] of Object.entries(env)) {
-    // Only add variables if they aren't already defined in our own env
-    if (key in process.env) {
-      if (value === process.env[key]) {
-        continue
-      }
-    }
-    formattedEnvVars.push(`${key}=${quoteIfNecessary(value ?? '')}`)
-  }
+  // Only add variables if they aren't already defined in our own env
+  const formattedEnvVars = Object.entries(env)
+    .filter(([key, value]) => !(key in process.env && value === process.env[key]))
+    .map(([key, value]) => `${key}=${quoteIfNecessary(value ?? '')}`)
 
   return [
     ...formattedEnvVars,
@@ -2103,36 +1916,6 @@ async function getWinePath({
   return result
 }
 
-async function runBeforeLaunchScript(
-  gameInfo: GameInfo,
-  gameSettings: GameSettings,
-  logWriter: LogWriter
-) {
-  if (!gameSettings.beforeLaunchScriptPath) {
-    return true
-  }
-
-  await logWriter.writeString(
-    `Running script before ${gameInfo.title} (${gameSettings.beforeLaunchScriptPath})\n`
-  )
-
-  return runScriptForGame(gameInfo, gameSettings, 'before', logWriter)
-}
-
-async function runAfterLaunchScript(
-  gameInfo: GameInfo,
-  gameSettings: GameSettings,
-  logWriter: LogWriter
-) {
-  if (!gameSettings.afterLaunchScriptPath) {
-    return true
-  }
-
-  await logWriter.writeString(
-    `Running script after ${gameInfo.title} (${gameSettings.afterLaunchScriptPath})\n`
-  )
-  return runScriptForGame(gameInfo, gameSettings, 'after', logWriter)
-}
 
 /* Execute script before launch/after exit, wait until the script
  * exits to continue
@@ -2156,14 +1939,20 @@ async function runAfterLaunchScript(
  * - Make sure any async process is not stuck running in the background forever,
  *   use the after script to kill any running process if that's the case
  */
-async function runScriptForGame(
+async function runLaunchScript(
   gameInfo: GameInfo,
   gameSettings: GameSettings,
   scriptStage: 'before' | 'after',
   logWriter: LogWriter
-): Promise<boolean | string> {
+): Promise<void> {
+  const scriptPath = gameSettings[`${scriptStage}LaunchScriptPath`]
+  if (!scriptPath) return
+
+  await logWriter.writeString(
+    `Running script ${scriptStage} ${gameInfo.title} (${scriptPath})\n`
+  )
+
   return new Promise((resolve, reject) => {
-    const scriptPath = gameSettings[`${scriptStage}LaunchScriptPath`]
     const scriptEnv = {
       HEROIC_GAME_APP_NAME: gameInfo.app_name,
       HEROIC_GAME_EXEC: gameInfo.install.executable,
@@ -2175,33 +1964,29 @@ async function runScriptForGame(
       HEROIC_GAME_INFO: JSON.stringify(gameInfo),
       ...process.env
     }
-    const child = spawn(scriptPath, {
+    // Windows can only start batch files through its command prompt
+    const isBatch = isWindows && /\.(bat|cmd)$/i.test(scriptPath)
+    const child = spawn(isBatch ? `"${scriptPath}"` : scriptPath, {
       cwd: gameInfo.install.install_path,
-      env: scriptEnv
+      env: scriptEnv,
+      shell: isBatch
     })
     child.stdout.setEncoding('utf-8')
     child.stderr.setEncoding('utf-8')
 
-    if (gameSettings.verboseLogs) {
-      child.stdout.on('data', (data: string) => {
-        logWriter.writeString(data)
-      })
-
-      child.stderr.on('data', (data: string) => {
-        logWriter.writeString(data)
-      })
+    // Always read, a script stops at some point when nobody takes its output
+    const log = (data: string) => {
+      if (gameSettings.verboseLogs) void logWriter.writeString(data)
     }
+    child.stdout.on('data', log)
+    child.stderr.on('data', log)
 
     child.on('error', (err) => {
-      if (gameSettings.verboseLogs) {
-        logWriter.logError(err)
-      }
+      if (gameSettings.verboseLogs) void logWriter.logError(err)
       reject(err)
     })
 
-    child.on('exit', () => {
-      resolve(true)
-    })
+    child.on('exit', () => resolve())
   })
 }
 

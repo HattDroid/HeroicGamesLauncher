@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readdirSync, rmSync } from 'graceful-fs'
+import { existsSync, mkdirSync, readdirSync, rmdirSync } from 'graceful-fs'
 import { basename, dirname, join, resolve } from 'path'
 
 import {
@@ -35,7 +35,8 @@ import {
 import { sendFrontendMessage } from '../../ipc'
 import {
   getAppSettings,
-  launchGame
+  launchGame,
+  missingGameInfo
 } from 'backend/storeManagers/storeManagerCommon/games'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { getMainWindow } from 'backend/main_window'
@@ -70,6 +71,16 @@ import {
 import type { ButlerdVerdict } from './executables'
 import { getItchioScreenshots } from './screenshots'
 import { withTimeout } from 'backend/utils/with_timeout'
+
+const warn = (message: string, err: unknown) =>
+  logWarning([message, (err as Error).message], LogPrefix.Itchio)
+
+/** Saves the install fields of a game and shows them */
+function saveInstallState(appName: string, installed: boolean) {
+  setLibraryInstallState(appName, installed)
+  const updated = getItchioLibraryGameInfo(appName)
+  if (updated) sendFrontendMessage('pushGameToLibrary', updated)
+}
 
 // The description comes from the library and should show right away. The
 // gallery needs an extra request to the game page, so wait only a moment for
@@ -170,20 +181,11 @@ async function adoptOrClearExistingCaves(
           LogPrefix.Itchio
         )
       } catch (err) {
-        logWarning(
-          [
-            `itch.io: failed to clear stale cave ${cave.id}:`,
-            (err as Error).message
-          ],
-          LogPrefix.Itchio
-        )
+        warn(`itch.io: failed to clear stale cave ${cave.id}:`, err)
       }
     }
   } catch (err) {
-    logWarning(
-      ['itch.io: Fetch.Caves failed:', (err as Error).message],
-      LogPrefix.Itchio
-    )
+    warn('itch.io: Fetch.Caves failed:', err)
   }
   return false
 }
@@ -216,10 +218,10 @@ function uploadInstalledPlatform(
   requested: InstallPlatform
 ): InstallPlatform {
   const key = butlerdPlatformKey(requested) ?? 'windows'
-  if (upload?.platforms?.[key]) return key
-  if (upload?.platforms?.osx) return 'osx'
-  if (upload?.platforms?.linux) return 'linux'
-  if (upload?.platforms?.windows) return 'windows'
+  const available = (['osx', 'linux', 'windows'] as const).filter(
+    (platform) => upload?.platforms?.[platform]
+  )
+  if (!available.includes(key)) return available[0] ?? key
   return key
 }
 
@@ -261,48 +263,49 @@ async function ensureInstallLocationId(path: string): Promise<string> {
   return added.installLocation.id
 }
 
-function getGameInfo(appName: string): GameInfo {
-  const info = getItchioLibraryGameInfo(appName)
-  if (info) return info
-
-  logError(
-    [
-      'Could not get game info for',
-      `${appName},`,
-      'returning empty object. itch.io support is not yet fully implemented.'
-    ],
-    LogPrefix.Itchio
-  )
+/** Install info of an upload that is already installed through butlerd */
+function caveInstallInfo(
+  info: GameInfo | undefined,
+  gameId: number,
+  cave: ButlerdCave,
+  upload: ItchioUpload
+): ItchioInstallInfo {
+  const download_size = upload.size ?? 0
+  const install_size = cave.installInfo?.installedSize ?? download_size
   return {
-    app_name: '',
-    runner: 'itchio',
-    art_cover: '',
-    art_square: '',
-    install: {},
-    is_installed: false,
-    title: '',
-    canRunOffline: false
+    game: { ...info, id: gameId, owned_dlc: [] } as unknown as ItchioGameData,
+    upload,
+    install_size,
+    download_size,
+    launch_options: [],
+    manifest: { disk_size: install_size, download_size }
   }
 }
 
-async function getExtraInfo(appName: string): Promise<ExtraInfo> {
-  const game = getItchioLibraryGameInfo(appName)
-  const screenshots = await withTimeout(
-    getItchioScreenshots(game?.store_url),
-    SCREENSHOTS_TIMEOUT_MS,
-    []
+/** Installs, updates or repairs through butlerd's queue */
+async function runInstallQueue(
+  appName: string,
+  client: Awaited<ReturnType<typeof getClient>>,
+  action: 'installing' | 'updating',
+  logWriter: LogWriter,
+  params: Record<string, unknown>
+): Promise<InstallQueueResult> {
+  const onProgress = createProgressEmitter(appName, action, logWriter)
+  const unsub = client.on('Progress', (progress) =>
+    onProgress(progress as ButlerdProgress)
   )
-
-  return {
-    about: {
-      description: game?.description ?? '',
-      shortDescription: game?.description ?? ''
-    },
-    reqs: [],
-    releaseDate: undefined,
-    storeUrl: game?.store_url,
-    changelog: undefined,
-    screenshots
+  try {
+    const queued = await client.call<InstallQueueResult>(
+      'Install.Queue',
+      params
+    )
+    await client.call('Install.Perform', {
+      id: queued.id,
+      stagingFolder: queued.stagingFolder
+    })
+    return queued
+  } finally {
+    unsub()
   }
 }
 
@@ -365,35 +368,20 @@ async function adoptCaveFromScan(
     const upload = cave.upload ?? installInfo?.upload
     if (!upload) return false
 
-    const info = getItchioLibraryGameInfo(appName)
-    const installedSize = cave.installInfo?.installedSize ?? upload.size ?? 0
-    const resolvedInstallInfo: ItchioInstallInfo = installInfo ?? {
-      game: { ...info, id: gameId, owned_dlc: [] } as unknown as ItchioGameData,
-      upload,
-      install_size: installedSize,
-      download_size: upload.size ?? 0,
-      launch_options: [],
-      manifest: { disk_size: installedSize, download_size: upload.size ?? 0 }
-    }
 
     await persistInstalledCave(
       appName,
       client,
       cave.id,
       cave.installInfo?.installFolder ?? path,
-      resolvedInstallInfo,
+      installInfo ??
+        caveInstallInfo(getItchioLibraryGameInfo(appName), gameId, cave, upload),
       platform
     )
     await addShortcuts(appName)
     return true
   } catch (err) {
-    logWarning(
-      [
-        `itch.io import ${appName}: butlerd scan adoption failed:`,
-        (err as Error).message
-      ],
-      LogPrefix.Itchio
-    )
+    warn(`itch.io import ${appName}: butlerd scan adoption failed:`, err)
     return false
   }
 }
@@ -446,18 +434,11 @@ async function importGame(
     platform
   )
 
-  let executable: string | undefined
-  if (
-    butlerdPlatformKey(installedPlatform) === 'osx' &&
-    path.endsWith('.app')
-  ) {
-    executable = resolveAppBundleExecutable(path)?.path
-  } else {
-    executable = scanForExecutable(
-      path,
-      butlerdPlatformKey(installedPlatform) ?? 'windows'
-    )
-  }
+  const platformKey = butlerdPlatformKey(installedPlatform) ?? 'windows'
+  const executable =
+    platformKey === 'osx' && path.endsWith('.app')
+      ? resolveAppBundleExecutable(path)?.path
+      : scanForExecutable(path, platformKey)
   if (!executable) {
     logWarning(
       `itch.io import ${appName}: no executable found in ${path}; set ` +
@@ -465,7 +446,7 @@ async function importGame(
       LogPrefix.Itchio
     )
   }
-  ensureExecutablePermission(executable, butlerdPlatformKey(installedPlatform))
+  ensureExecutablePermission(executable, platformKey)
 
   const installSize = await getPathDiskSize(path).catch(() => 0)
 
@@ -481,30 +462,11 @@ async function importGame(
   }
   info.is_installed = true
   info.folder_name = path
-  setLibraryInstallState(appName, true)
-
-  const updated = getItchioLibraryGameInfo(appName)
-  if (updated) sendFrontendMessage('pushGameToLibrary', updated)
+  saveInstallState(appName, true)
   await addShortcuts(appName)
   return { stdout: 'done', stderr: '' }
 }
 
-// butlerd uses JSON-RPC notifications, not stdout. This satisfies the
-// GameManager contract; actual progress is wired via `createProgressEmitter`.
-function onInstallOrUpdateOutput(
-  appName: string,
-  action: 'installing' | 'updating',
-  data: string,
-  totalDownloadSize: number
-): void {
-  logInfo(
-    [
-      `itch.io onInstallOrUpdateOutput passthrough (action=${action})`,
-      { appName, dataLength: data.length, totalDownloadSize }
-    ],
-    LogPrefix.Itchio
-  )
-}
 
 // Per-call closure-bound progress emitter. butlerd fires Progress
 // several times per second; throttle the log output (once per percent
@@ -574,19 +536,12 @@ async function persistInstalledCave(
 
   // Re-fetch the cave: butlerd may resolve to a different upload, and
   // the verdict/installFolder live there.
-  const caveResult = await client
+  const { cave } = await client
     .call<FetchCaveResult>('Fetch.Cave', { caveId })
-    .catch((err: Error) => {
-      logWarning(
-        [
-          'itch.io: Fetch.Cave after install failed (using queued values):',
-          err.message
-        ],
-        LogPrefix.Itchio
-      )
-      return { cave: undefined } as FetchCaveResult
+    .catch((err): FetchCaveResult => {
+      warn('itch.io: Fetch.Cave after install failed (using queued values):', err)
+      return {}
     })
-  const cave = caveResult.cave
   const installFolder =
     cave?.installInfo?.installFolder ?? fallbackInstallFolder
   const installedUpload = cave?.upload ?? installInfo.upload
@@ -594,23 +549,14 @@ async function persistInstalledCave(
     installedUpload,
     requestedPlatform
   )
-  const candidate = pickLaunchCandidate(
-    cave?.installInfo?.verdict,
-    butlerdPlatformKey(installedPlatform) ?? 'windows'
-  )
+  const platformKey = butlerdPlatformKey(installedPlatform) ?? 'windows'
+  const candidate = pickLaunchCandidate(cave?.installInfo?.verdict, platformKey)
   let executable = candidate ? join(installFolder, candidate.path) : ''
-  if (
-    executable &&
-    butlerdPlatformKey(installedPlatform) === 'osx' &&
-    executable.endsWith('.app')
-  ) {
+  if (platformKey === 'osx' && executable.endsWith('.app')) {
     executable = resolveAppBundleExecutable(executable)?.path ?? executable
   }
   if (!executable) {
-    const scanned = scanForExecutable(
-      installFolder,
-      butlerdPlatformKey(installedPlatform) ?? 'windows'
-    )
+    const scanned = scanForExecutable(installFolder, platformKey)
     if (scanned) {
       executable = scanned
       logInfo(
@@ -625,7 +571,7 @@ async function persistInstalledCave(
       )
     }
   }
-  ensureExecutablePermission(executable, butlerdPlatformKey(installedPlatform))
+  ensureExecutablePermission(executable, platformKey)
 
   const cachedInfo = getItchioLibraryGameInfo(appName)
   if (cachedInfo) {
@@ -644,10 +590,7 @@ async function persistInstalledCave(
     cachedInfo.caveId = caveId
   }
 
-  setLibraryInstallState(appName, true)
-
-  const updated = getItchioLibraryGameInfo(appName)
-  if (updated) sendFrontendMessage('pushGameToLibrary', updated)
+  saveInstallState(appName, true)
 }
 
 async function install(
@@ -696,14 +639,6 @@ async function install(
       }
     }
 
-    const onProgress = createProgressEmitter(
-      appName,
-      'installing',
-      installLogWriter
-    )
-    const unsub = client.on('Progress', (params) =>
-      onProgress(params as ButlerdProgress)
-    )
 
     // Create a `<path>/<Game Name>` wrapper and register IT as butlerd's
     // install location, so butlerd's `game-<id>` slug ends up nested
@@ -711,23 +646,18 @@ async function install(
     // working) while the file manager shows a friendly name.
     const wrapperFolder = ensureGameWrapperFolder(path, info.title, appName)
 
-    let queued: InstallQueueResult
-    try {
-      const installLocationId = await ensureInstallLocationId(wrapperFolder)
-      queued = await client.call<InstallQueueResult>('Install.Queue', {
+    const queued = await runInstallQueue(
+      appName,
+      client,
+      'installing',
+      installLogWriter,
+      {
         game: installInfo.game,
         upload: installInfo.upload,
-        installLocationId,
+        installLocationId: await ensureInstallLocationId(wrapperFolder),
         reason: 'install'
-      })
-
-      await client.call('Install.Perform', {
-        id: queued.id,
-        stagingFolder: queued.stagingFolder
-      })
-    } finally {
-      unsub()
-    }
+      }
+    )
 
     await persistInstalledCave(
       appName,
@@ -753,19 +683,12 @@ async function install(
 function isNative(appName: string): boolean {
   const platform = getItchioLibraryGameInfo(appName)?.install?.platform
   if (!platform) return false
-  if (isWindows) return true
   const key = butlerdPlatformKey(platform)
-  if (isMac && key === 'osx') return true
-  if (isLinux && key === 'linux') return true
-  return false
+  return isWindows || (isMac && key === 'osx') || (isLinux && key === 'linux')
 }
 
 function addShortcuts(appName: string, fromMenu?: boolean): Promise<void> {
   return addShortcutsUtil(new ItchioGame(appName), fromMenu)
-}
-
-function removeShortcuts(appName: string): Promise<void> {
-  return removeShortcutsUtil(new ItchioGame(appName))
 }
 
 // Installs recorded before the debug-symbol filter pointed at Unity's
@@ -778,10 +701,8 @@ function repairDebugSymbolExecutable(cached: GameInfo): void {
   if (!executable || !installPath) return
   if (!isDebugSymbolFile(executable)) return
 
-  const platformKey = cached.install.platform
-    ? butlerdPlatformKey(cached.install.platform)
-    : undefined
-  if (platformKey !== 'linux') return
+  const { platform } = cached.install
+  if (!platform || butlerdPlatformKey(platform) !== 'linux') return
 
   const scanned = scanForExecutable(installPath, 'linux')
   if (!scanned || isDebugSymbolFile(scanned)) return
@@ -801,7 +722,6 @@ function repairDebugSymbolExecutable(cached: GameInfo): void {
 async function launch(
   appName: string,
   logWriter: LogWriter,
-  _launchArguments?: LaunchOption,
   args: string[] = []
 ): Promise<boolean> {
   const cached = getItchioLibraryGameInfo(appName)
@@ -869,7 +789,7 @@ async function maybePrepareInstallerLaunch(
       ),
       message: i18next.t(
         'box.warning.itchio.installer.message',
-        'Zero detected that the executable for "{{title}}" is an installer ({{exe}}).\n\nHeroic will try to run it silently and install the game into:\n{{path}}\n\nIf the game does not launch afterwards, open the game settings > Advanced > Alternative exe and pick the actual game executable.\n\nContinue launching?',
+        'Zero detected that the executable for "{{title}}" is an installer ({{exe}}).\n\nZero will try to run it silently and install the game into:\n{{path}}\n\nIf the game does not launch afterwards, open the game settings > Advanced > Alternative exe and pick the actual game executable.\n\nContinue launching?',
         {
           title: cached.title,
           exe: basename(executable),
@@ -929,16 +849,8 @@ async function moveInstall(
   }
   const movedPath = moveResult.installPath
 
-  // Clean up the old wrapper folder, but only when it's now empty (see
-  // the equivalent guard in uninstall()).
-  const oldWrapper = dirname(oldPath)
-  try {
-    if (existsSync(oldWrapper) && readdirSync(oldWrapper).length === 0) {
-      rmSync(oldWrapper, { recursive: false, force: true })
-    }
-  } catch {
-    /* a leftover empty wrapper is harmless */
-  }
+  // Clean up the old wrapper folder
+  removeEmptyWrapper(dirname(oldPath))
 
   await changeGameInstallPath(appName, movedPath)
 
@@ -952,13 +864,7 @@ async function moveInstall(
       const client = await getClient()
       await client.call('Uninstall.Perform', { caveId, hard: true })
     } catch (err) {
-      logWarning(
-        [
-          `itch.io moveInstall(${appName}): failed to drop stale cave:`,
-          (err as Error).message
-        ],
-        LogPrefix.Itchio
-      )
+      warn(`itch.io moveInstall(${appName}): failed to drop stale cave:`, err)
     }
     delete cached.caveId
     setLibraryInstallState(appName, true)
@@ -1002,10 +908,9 @@ async function performCaveOperation(
     logWriter.logInfo(headline)
 
     const client = await getClient()
-    const caveResult = await client.call<FetchCaveResult>('Fetch.Cave', {
+    const { cave } = await client.call<FetchCaveResult>('Fetch.Cave', {
       caveId
     })
-    const cave = caveResult.cave
     const upload = cave?.upload
     if (!upload) {
       return {
@@ -1013,34 +918,11 @@ async function performCaveOperation(
         error: `could not resolve the installed upload for ${appName}`
       }
     }
-    const installedSize = cave.installInfo?.installedSize ?? upload.size ?? 0
-    const installInfo: ItchioInstallInfo = {
-      game: { ...info, id: gameId, owned_dlc: [] } as unknown as ItchioGameData,
-      upload,
-      install_size: installedSize,
-      download_size: upload.size ?? 0,
-      launch_options: [],
-      manifest: { disk_size: installedSize, download_size: upload.size ?? 0 }
-    }
 
-    const onProgress = createProgressEmitter(appName, action, logWriter)
-    const unsub = client.on('Progress', (params) =>
-      onProgress(params as ButlerdProgress)
-    )
-
-    let queued: InstallQueueResult
-    try {
-      queued = await client.call<InstallQueueResult>('Install.Queue', {
-        caveId,
-        reason
-      })
-      await client.call('Install.Perform', {
-        id: queued.id,
-        stagingFolder: queued.stagingFolder
-      })
-    } finally {
-      unsub()
-    }
+    const queued = await runInstallQueue(appName, client, action, logWriter, {
+      caveId,
+      reason
+    })
 
     // Re-resolve the executable/version from the cave afterwards: the
     // operation can change the upload's executable name or path, and
@@ -1050,7 +932,7 @@ async function performCaveOperation(
       client,
       queued.caveId,
       queued.installFolder,
-      installInfo,
+      caveInstallInfo(info, gameId, cave, upload),
       platform
     )
     return { status: 'done' }
@@ -1089,27 +971,25 @@ async function repair(appName: string): Promise<ExecResult> {
   }
 }
 
-// itch.io has no first-party save sync; intentional no-op.
-function syncSaves(
-  appName: string,
-  arg: string,
-  path: string
-): Promise<CloudSyncResult> {
-  logInfo(
-    `itch.io syncSaves no-op (appName=${appName}, arg=${arg}, path=${path})`,
-    LogPrefix.Itchio
-  )
-  return Promise.resolve({
-    appName,
-    runner: 'itchio',
-    state: 'failed',
-    reason: 'not-supported',
-    output: ''
-  })
-}
 
 function getCaveId(appName: string): string | undefined {
   return getItchioLibraryGameInfo(appName)?.caveId
+}
+
+/**
+ * butlerd removes its own `game-<id>` folder, the wrapper around it is ours.
+ * Never recursively delete a non-empty directory here: if butlerd installed
+ * without nesting (or the install was moved via changeGameInstallPath), this
+ * can be the user's install root with every other game in it.
+ */
+function removeEmptyWrapper(folder: string) {
+  try {
+    if (existsSync(folder) && readdirSync(folder).length === 0) {
+      rmdirSync(folder)
+    }
+  } catch (err) {
+    warn(`itch.io: failed to delete wrapper folder ${folder}:`, err)
+  }
 }
 
 async function uninstall(
@@ -1117,10 +997,13 @@ async function uninstall(
   { deleteFiles }: RemoveArgs
 ): Promise<ExecResult> {
   const caveId = getCaveId(appName)
-  if (!caveId) {
-    await removeShortcuts(appName)
+  const removeFromLibrary = async () => {
+    await removeShortcutsUtil(new ItchioGame(appName))
     await removeNonSteamGame(new ItchioGame(appName))
-    await forceUninstall(appName)
+    forceUninstall(appName)
+  }
+  if (!caveId) {
+    await removeFromLibrary()
     return { stdout: 'no cave', stderr: '' }
   }
   // butlerd installed into `<wrapper>/game-<id>/` and removes the slug
@@ -1128,38 +1011,14 @@ async function uninstall(
   // Capture the install path now so we can clean up the empty wrapper
   // ourselves after butlerd is done.
   const installPath = getItchioLibraryGameInfo(appName)?.install?.install_path
-  const wrapperFolder = installPath ? join(installPath, '..') : undefined
   const shouldDeleteFiles = deleteFiles ?? true
   try {
     const client = await getClient()
     await client.call('Uninstall.Perform', { caveId, hard: shouldDeleteFiles })
-    if (shouldDeleteFiles && wrapperFolder && existsSync(wrapperFolder)) {
-      try {
-        // butlerd removes its own `game-<id>` folder; we only clean up the
-        // wrapper we created, and only when it's now empty. Never recursively
-        // delete a non-empty directory here: if butlerd installed without
-        // nesting (or the install was moved via changeGameInstallPath), `..`
-        // can resolve to the user's install root, and a recursive force
-        // delete would wipe every other game in it.
-        if (readdirSync(wrapperFolder).length === 0) {
-          rmSync(wrapperFolder, { recursive: false, force: true })
-        }
-      } catch (err) {
-        logWarning(
-          [
-            `itch.io: failed to delete wrapper folder ${wrapperFolder}:`,
-            (err as Error).message
-          ],
-          LogPrefix.Itchio
-        )
-      }
+    if (shouldDeleteFiles && installPath) {
+      removeEmptyWrapper(dirname(installPath))
     }
-    await removeShortcuts(appName)
-    await removeNonSteamGame(new ItchioGame(appName))
-    installStore.delete(appName)
-    setLibraryInstallState(appName, false)
-    const updated = getItchioLibraryGameInfo(appName)
-    if (updated) sendFrontendMessage('pushGameToLibrary', updated)
+    await removeFromLibrary()
     return { stdout: 'done', stderr: '' }
   } catch (err) {
     logError(
@@ -1182,11 +1041,9 @@ async function update(appName: string): Promise<InstallResult> {
   return performCaveOperation(appName, caveId, 'update', 'updating')
 }
 
-async function forceUninstall(appName: string): Promise<void> {
+function forceUninstall(appName: string): void {
   installStore.delete(appName)
-  setLibraryInstallState(appName, false)
-  const updated = getItchioLibraryGameInfo(appName)
-  if (updated) sendFrontendMessage('pushGameToLibrary', updated)
+  saveInstallState(appName, false)
 }
 
 async function stop(appName: string): Promise<void> {
@@ -1199,12 +1056,8 @@ async function stop(appName: string): Promise<void> {
     )
     return
   }
-  const exeName = basename(executable)
-  killPattern(exeName)
-  if (!isNative(appName)) {
-    const settings = await getAppSettings(appName)
-    shutdownWine(settings)
-  }
+  killPattern(basename(executable))
+  if (!isNative(appName)) shutdownWine(await getAppSettings(appName))
 }
 
 async function isGameAvailable(appName: string): Promise<boolean> {
@@ -1217,16 +1070,13 @@ async function isGameAvailable(appName: string): Promise<boolean> {
   if (!caveId) return false
   try {
     const client = await getClient()
-    const result = await client.call<FetchCaveResult>('Fetch.Cave', {
+    const { cave } = await client.call<FetchCaveResult>('Fetch.Cave', {
       caveId
     })
-    const installFolder = result.cave?.installInfo?.installFolder
+    const installFolder = cave?.installInfo?.installFolder
     return Boolean(installFolder && existsSync(installFolder))
   } catch (err) {
-    logWarning(
-      ['itch.io isGameAvailable: Fetch.Cave failed:', (err as Error).message],
-      LogPrefix.Itchio
-    )
+    warn('itch.io isGameAvailable: Fetch.Cave failed:', err)
     return false
   }
 }
@@ -1242,23 +1092,37 @@ export default class ItchioGame implements Game {
   }
 
   getGameInfo(): GameInfo {
-    return getGameInfo(this.appName)
+    return (
+      getItchioLibraryGameInfo(this.appName) ??
+      missingGameInfo(this.appName, 'itchio', LogPrefix.Itchio)
+    )
   }
 
-  getExtraInfo(): Promise<ExtraInfo> {
-    return getExtraInfo(this.appName)
+  async getExtraInfo(): Promise<ExtraInfo> {
+    const game = getItchioLibraryGameInfo(this.appName)
+    const screenshots = await withTimeout(
+      getItchioScreenshots(game?.store_url),
+      SCREENSHOTS_TIMEOUT_MS,
+      []
+    )
+    const description = game?.description ?? ''
+    return {
+      about: { description, shortDescription: description },
+      reqs: [],
+      releaseDate: undefined,
+      storeUrl: game?.store_url,
+      changelog: undefined,
+      screenshots
+    }
   }
 
   importGame(path: string, platform: InstallPlatform): Promise<ExecResult> {
     return importGame(this.appName, path, platform)
   }
 
-  onInstallOrUpdateOutput(
-    action: 'installing' | 'updating',
-    data: string,
-    totalDownloadSize: number
-  ): void {
-    onInstallOrUpdateOutput(this.appName, action, data, totalDownloadSize)
+  // butlerd reports progress through JSON-RPC, see `createProgressEmitter`
+  onInstallOrUpdateOutput(): void {
+    return
   }
 
   install(args: InstallArgs): Promise<InstallResult> {
@@ -1274,15 +1138,15 @@ export default class ItchioGame implements Game {
   }
 
   removeShortcuts(): Promise<void> {
-    return removeShortcuts(this.appName)
+    return removeShortcutsUtil(this)
   }
 
   launch(
     logWriter: LogWriter,
-    launchArguments?: LaunchOption,
+    _launchArguments?: LaunchOption,
     args?: string[]
   ): Promise<boolean> {
-    return launch(this.appName, logWriter, launchArguments, args)
+    return launch(this.appName, logWriter, args)
   }
 
   moveInstall(newInstallPath: string): Promise<InstallResult> {
@@ -1293,8 +1157,15 @@ export default class ItchioGame implements Game {
     return repair(this.appName)
   }
 
-  syncSaves(arg: string, path: string): Promise<CloudSyncResult> {
-    return syncSaves(this.appName, arg, path)
+  // itch.io has no save sync
+  async syncSaves(): Promise<CloudSyncResult> {
+    return {
+      appName: this.appName,
+      runner: 'itchio',
+      state: 'failed',
+      reason: 'not-supported',
+      output: ''
+    }
   }
 
   uninstall(args: RemoveArgs): Promise<ExecResult> {
@@ -1305,8 +1176,8 @@ export default class ItchioGame implements Game {
     return update(this.appName)
   }
 
-  forceUninstall(): Promise<void> {
-    return forceUninstall(this.appName)
+  async forceUninstall(): Promise<void> {
+    forceUninstall(this.appName)
   }
 
   stop(): Promise<void> {

@@ -9,7 +9,7 @@ import {
   mkdirSync,
   readdirSync,
   renameSync,
-  unlinkSync,
+  rmSync,
   writeFileSync,
   readFileSync
 } from 'graceful-fs'
@@ -102,19 +102,80 @@ function showErrorInFrontend(props: {
   showDialogBoxModalAuto({ title, message: error, type: 'ERROR' })
 }
 
-/**
- * Opens a notify window in the frontend with given message
- * @param props
- */
-function notifyFrontend(props: { message: string; adding: boolean }) {
-  const title = props.adding
-    ? i18next.t('notify.finished.add.steam.title', 'Added to Steam')
-    : i18next.t('notify.finished.remove.steam.title', 'Removed from Steam')
+type SteamMessage =
+  | 'already'
+  | 'added'
+  | 'added-restart'
+  | 'added-partly'
+  | 'removed'
+  | 'removed-restart'
+  | 'removed-partly'
 
-  notify({
-    body: props.message,
-    title
-  })
+function notifyFrontend(kind: SteamMessage, game: string) {
+  const messages: Record<SteamMessage, () => string> = {
+    already: () =>
+      i18next.t('notify.finished.add.steam.already', {
+        defaultValue: '{{game}} is already added to Steam.',
+        game
+      }),
+    added: () =>
+      i18next.t('notify.finished.add.steam.success-no-restart', {
+        defaultValue: '{{game}} was successfully added to Steam.',
+        game
+      }),
+    'added-restart': () =>
+      i18next.t('notify.finished.add.steam.success', {
+        defaultValue:
+          '{{game}} was successfully added to Steam. A restart of Steam is required for changes to take effect.',
+        game
+      }),
+    'added-partly': () =>
+      i18next.t('notify.finished.add.steam.corrupt', {
+        defaultValue:
+          '{{game}} could not be added to all found Steam users. See logs for more info. A restart of Steam is required for changes to take effect.',
+        game
+      }),
+    removed: () =>
+      i18next.t('notify.finished.remove.steam.success-no-restart', {
+        defaultValue: '{{game}} was successfully removed from Steam.',
+        game
+      }),
+    'removed-restart': () =>
+      i18next.t('notify.finished.remove.steam.success', {
+        defaultValue:
+          '{{game}} was successfully removed from Steam. A restart of Steam is required for changes to take effect.',
+        game
+      }),
+    'removed-partly': () =>
+      i18next.t('notify.finished.remove.steam.corrupt', {
+        defaultValue:
+          '{{game}} could not be removed from all found Steam users. See logs for more info. A restart of Steam is required for changes to take effect.',
+        game
+      })
+  }
+  const title = kind.startsWith('removed')
+    ? i18next.t('notify.finished.remove.steam.title', 'Removed from Steam')
+    : i18next.t('notify.finished.add.steam.title', 'Added to Steam')
+
+  notify({ body: messages[kind](), title })
+}
+
+/** Path of the icon, undefined when the game has none */
+async function findIcon(gameInfo: GameInfo): Promise<string | undefined> {
+  try {
+    return await getIcon(gameInfo.app_name, gameInfo)
+  } catch (error) {
+    logWarning(
+      [`Couldn't find a icon for ${gameInfo.title} with:`, error],
+      LogPrefix.Shortcuts
+    )
+    return undefined
+  }
+}
+
+async function findSteamID(game: Game) {
+  const wikiInfo = await getWikiGameInfo(game)
+  return wikiInfo?.pcgamingwiki?.steamID ?? wikiInfo?.gamesdb?.steamID
 }
 
 /**
@@ -132,15 +193,11 @@ function checkSteamUserDataDir(steamUserdataDir: string): {
       error: `${steamUserdataDir} does not exist. Can't add/remove game to/from Steam!`
     }
   }
-  const ignoreFolders = ['ac']
-  const folders = readdirSync(steamUserdataDir, {
-    withFileTypes: true
-  })
-    .filter((dirent) => dirent.isDirectory())
-    .filter((dirent) => ignoreFolders.every((folder) => folder !== dirent.name))
+  const folders = readdirSync(steamUserdataDir, { withFileTypes: true })
+    .filter((dirent) => dirent.isDirectory() && dirent.name !== 'ac')
     .map((dirent) => dirent.name)
 
-  if (folders.length <= 0) {
+  if (!folders.length) {
     return {
       folders: [],
       error: `${steamUserdataDir} does not contain a valid user directory!`
@@ -184,73 +241,21 @@ function writeShortcutFile(
     renameSync(tmpFile, file)
     return
   } catch (error) {
-    if (existsSync(tmpFile)) {
-      try {
-        unlinkSync(tmpFile)
-      } catch (cleanupError) {
-        logWarning(
-          [`Failed to clean up ${tmpFile} with:`, cleanupError],
-          LogPrefix.Shortcuts
-        )
-      }
+    try {
+      rmSync(tmpFile, { force: true })
+    } catch (cleanupError) {
+      logWarning(
+        [`Failed to clean up ${tmpFile} with:`, cleanupError],
+        LogPrefix.Shortcuts
+      )
     }
     return `${error}`
   }
 }
 
-/** Check if key exist case insensitive
- * @param {Object} object
- * @param {string} key
- * @return bool value
- */
-function hasParameterCaseInsensitive(object: ShortcutEntry, key: string) {
-  const keyAsLowercase = key.toLowerCase()
-  return Object.keys(object).some((k) => k.toLowerCase() === keyAsLowercase)
-}
-
-/** Return AppName property case insensitive
- *  @param {Object} object
- *  @returns Title of Shortcut Entry
- */
-function getAppName(object: ShortcutEntry): string {
-  return Object.entries(object).find(
-    ([key]) => key.toLowerCase() === 'appname'
-  )?.[1]
-}
-
-/** Return LaunchOptions property case insensitive
- *  @param {Object} object
- *  @returns LaunchOptions of Shortcut Entry
- */
-function getLaunchOptions(object: ShortcutEntry): string {
-  return (
-    Object.entries(object).find(
-      ([key]) => key.toLowerCase() === 'launchoptions'
-    )?.[1] ?? ''
-  )
-}
-
-/** Return Exe property case insensitive
- *  @param {Object} object
- *  @returns Exe of Shortcut Entry
- */
-function getExe(object: ShortcutEntry): string {
-  return (
-    Object.entries(object).find(([key]) => key.toLowerCase() === 'exe')?.[1] ??
-    ''
-  )
-}
-
-/** Return ShortcutPath property case insensitive
- *  @param {Object} object
- *  @returns ShortcutPath of Shortcut Entry
- */
-function getShortcutPath(object: ShortcutEntry): string {
-  return (
-    Object.entries(object).find(
-      ([key]) => key.toLowerCase() === 'shortcutpath'
-    )?.[1] ?? ''
-  )
+/** Steam and other tools do not agree on the case of the property names */
+function getProperty(entry: ShortcutEntry, name: string) {
+  return Object.entries(entry).find(([key]) => key.toLowerCase() === name)?.[1]
 }
 
 /**
@@ -300,9 +305,9 @@ function isHeroicShortcutForGame(
 ): boolean {
   return matchesHeroicGame(
     {
-      launchOptions: getLaunchOptions(entry),
-      exe: getExe(entry),
-      shortcutPath: getShortcutPath(entry)
+      launchOptions: getProperty(entry, 'launchoptions') ?? '',
+      exe: getProperty(entry, 'exe') ?? '',
+      shortcutPath: getProperty(entry, 'shortcutpath') ?? ''
     },
     gameInfo
   )
@@ -348,19 +353,12 @@ async function buildShortcutEntryConfig(gameInfo: GameInfo): Promise<{
     startDir = `"${process.env.PORTABLE_EXECUTABLE_DIR}"`
   }
 
-  const args = []
-  args.push('--no-gui')
-  if (!isWindows) {
-    args.push('--no-sandbox')
-  }
-  args.push(
+  const launchOptions = [
+    ...(isFlatpak ? ['run', 'com.heroicgameslauncher.hgl'] : []),
+    '--no-gui',
+    ...(isWindows ? [] : ['--no-sandbox']),
     `"heroic://launch?appName=${gameInfo.app_name}&runner=${gameInfo.runner}"`
-  )
-
-  let launchOptions = args.join(' ')
-  if (isFlatpak) {
-    launchOptions = `run com.heroicgameslauncher.hgl ${launchOptions}`
-  }
+  ].join(' ')
 
   return { exe, startDir, launchOptions }
 }
@@ -415,51 +413,37 @@ function showSteamRunningError(props: {
 }
 
 /**
- * Check if the parsed object of a shortcuts.vdf is valid.
- * @param object @see Partial<ShortcutObject>
- * @returns @see ShortcutsResult
+ * Reads the shortcuts of a Steam user
+ * @returns The errors when Steam's file is damaged
  */
-function checkIfShortcutObjectIsValid(
-  object: Partial<ShortcutObject>
-): ShortcutsResult {
-  const checkResult: ShortcutsResult = { success: false, errors: [] }
-  if (!('shortcuts' in object)) {
-    checkResult.errors.push('Could not find entry "shortcuts"!')
-  } else if (!Array.isArray(object.shortcuts)) {
-    checkResult.errors.push('Entry "shortcuts" is not an array!')
-  } else {
-    checkResult.success = true
-    object.shortcuts.forEach((entry) => {
-      const keysToCheck = ['AppName', 'Exe']
-      keysToCheck.forEach((key: string) => {
-        if (!hasParameterCaseInsensitive(entry, key)) {
-          checkResult.errors.push(
-            `One of the game entries is missing the ${key} parameter!`
-          )
-          checkResult.success = false
-        }
-      })
-    })
+function readValidShortcuts(
+  file: string
+): { shortcuts: ShortcutEntry[]; content: Partial<ShortcutObject> } | string[] {
+  let content: Partial<ShortcutObject>
+  try {
+    content = readShortcutFile(file)
+  } catch (error) {
+    return [`${error}`]
   }
-
-  return checkResult
-}
-
-/**
- * Check if a game is already added.
- * @param object @see Partial<ShortcutObject>
- * @param gameInfo GameInfo of the game
- * @returns Index of the found entry, else if not found -1
- */
-function checkIfAlreadyAdded(
-  object: Partial<ShortcutObject>,
-  gameInfo: { app_name: string; runner?: string }
-) {
-  const shortcuts = object.shortcuts ?? []
-  return shortcuts.findIndex((entry) =>
-    isHeroicShortcutForGame(entry, gameInfo)
+  if (!('shortcuts' in content)) {
+    return ['Could not find entry "shortcuts"!']
+  }
+  const { shortcuts } = content
+  if (!Array.isArray(shortcuts)) {
+    return ['Entry "shortcuts" is not an array!']
+  }
+  const errors = shortcuts.flatMap((entry) =>
+    ['AppName', 'Exe']
+      .filter((name) => getProperty(entry, name.toLowerCase()) === undefined)
+      .map((name) => `One of the game entries is missing the ${name} parameter!`)
   )
+  return errors.length ? errors : { shortcuts, content }
 }
+
+const findShortcut = (
+  shortcuts: ShortcutEntry[],
+  gameInfo: { app_name: string; runner?: string }
+) => shortcuts.findIndex((entry) => isHeroicShortcutForGame(entry, gameInfo))
 
 /**
  * Derives the grid image ids used by Steam from the short app id
@@ -487,8 +471,7 @@ async function prepareImagesForAllUsers(props: {
   steamUserdataDir: string
   appID: { bigPictureAppID: string; otherGridAppID: string }
 }) {
-  const wikiInfo = await getWikiGameInfo(props.game)
-  const steamID = wikiInfo?.pcgamingwiki?.steamID ?? wikiInfo?.gamesdb?.steamID
+  const steamID = await findSteamID(props.game)
 
   const { folders, error } = checkSteamUserDataDir(props.steamUserdataDir)
   if (error) {
@@ -543,7 +526,7 @@ async function findWrapperShortcutAppId(
         continue
       }
       const entry = entries.find(
-        (shortcut) => getShortcutPath(shortcut) === wrapperFile
+        (shortcut) => getProperty(shortcut, 'shortcutpath') === wrapperFile
       )
       // appid is parsed as a boolean when its value is 0 or 1
       const appId = Number(entry?.appid)
@@ -579,22 +562,13 @@ async function addNonSteamGameViaSteamClient(props: {
       const { exe, startDir, launchOptions } =
         await buildShortcutEntryConfig(gameInfo)
 
-      let icon = undefined
-      await getIcon(gameInfo.app_name, gameInfo)
-        .then((path) => (icon = path))
-        .catch((error) =>
-          logWarning(
-            [`Couldn't find a icon for ${gameInfo.title} with:`, error],
-            LogPrefix.Shortcuts
-          )
-        )
 
       appId = await addShortcutViaSteamClient({
         name: gameInfo.title,
         exe,
         startDir,
         launchOptions,
-        icon
+        icon: await findIcon(gameInfo)
       })
 
       // appDetailsStore can briefly keep the pre-add state, so poll
@@ -661,16 +635,7 @@ async function addNonSteamGameViaSteamClient(props: {
         : `${gameInfo.title} was successfully added to Steam.`,
       LogPrefix.Shortcuts
     )
-    const message = alreadyAdded
-      ? i18next.t('notify.finished.add.steam.already', {
-          defaultValue: '{{game}} is already added to Steam.',
-          game: gameInfo.title
-        })
-      : i18next.t('notify.finished.add.steam.success-no-restart', {
-          defaultValue: '{{game}} was successfully added to Steam.',
-          game: gameInfo.title
-        })
-    notifyFrontend({ message, adding: true })
+    notifyFrontend(alreadyAdded ? 'already' : 'added', gameInfo.title)
     return true
   } catch (error) {
     logError(
@@ -708,22 +673,13 @@ async function addNonSteamGame(game: Game): Promise<boolean> {
       const { exe, startDir, launchOptions } =
         await buildShortcutEntryConfig(gameInfo)
 
-      let icon = undefined
-      await getIcon(gameInfo.app_name, gameInfo)
-        .then((path) => (icon = path))
-        .catch((error) =>
-          logWarning(
-            [`Couldn't find a icon for ${gameInfo.title} with:`, error],
-            LogPrefix.Shortcuts
-          )
-        )
 
       const addedViaUrlHandler = await addNonSteamGameViaUrlHandler({
         gameInfo,
         exe,
         startDir,
         launchOptions,
-        icon
+        icon: await findIcon(gameInfo)
       })
 
       if (!addedViaUrlHandler) {
@@ -757,21 +713,11 @@ async function addNonSteamGame(game: Game): Promise<boolean> {
       }
     }
 
-    const message = alreadyAdded
-      ? i18next.t('notify.finished.add.steam.already', {
-          defaultValue: '{{game}} is already added to Steam.',
-          game: gameInfo.title
-        })
-      : i18next.t('notify.finished.add.steam.success-no-restart', {
-          defaultValue: '{{game}} was successfully added to Steam.',
-          game: gameInfo.title
-        })
-    notifyFrontend({ message, adding: true })
+    notifyFrontend(alreadyAdded ? 'already' : 'added', gameInfo.title)
     return true
   }
 
-  const wikiInfo = await getWikiGameInfo(game)
-  const steamID = wikiInfo?.pcgamingwiki?.steamID ?? wikiInfo?.gamesdb?.steamID
+  const steamID = await findSteamID(game)
 
   const { folders, error } = checkSteamUserDataDir(steamUserdataDir)
 
@@ -792,37 +738,22 @@ async function addNonSteamGame(game: Game): Promise<boolean> {
     const configDir = join(steamUserdataDir, folder, 'config')
     const shortcutsFile = join(configDir, 'shortcuts.vdf')
 
-    if (!existsSync(configDir)) {
-      mkdirSync(configDir)
-    }
+    mkdirSync(configDir, { recursive: true })
 
     if (!existsSync(shortcutsFile)) {
       writeShortcutFile(shortcutsFile, { shortcuts: [] })
     }
 
-    // read file
-    let content: Partial<ShortcutObject>
-    try {
-      content = readShortcutFile(shortcutsFile)
-    } catch (error) {
+    const result = readValidShortcuts(shortcutsFile)
+    if (Array.isArray(result)) {
       errors.push(
         `Can't add "${gameInfo.title}" to Steam user "${folder}". "${shortcutsFile}" is corrupted!`,
-        `${error}`
-      )
-      continue
-    }
-    content.shortcuts = content.shortcuts ?? []
-
-    const checkResult = checkIfShortcutObjectIsValid(content)
-    if (!checkResult.success) {
-      errors.push(
-        `Can't add "${gameInfo.title}" to Steam user "${folder}". "${shortcutsFile}" is corrupted!`,
-        ...checkResult.errors
+        ...result
       )
       continue
     }
 
-    if (checkIfAlreadyAdded(content, gameInfo) > -1) {
+    if (findShortcut(result.shortcuts, gameInfo) > -1) {
       added = true
       continue
     }
@@ -832,51 +763,37 @@ async function addNonSteamGame(game: Game): Promise<boolean> {
     // add new Entry
     const { exe, startDir, launchOptions } =
       await buildShortcutEntryConfig(gameInfo)
-    const newEntry = {} as ShortcutEntry
-    newEntry.AppName = gameInfo.title
-    newEntry.Exe = exe
-    newEntry.StartDir = startDir
-
-    newEntry.appid = generateShortcutId(newEntry.Exe, newEntry.AppName)
-
-    await getIcon(gameInfo.app_name, gameInfo)
-      .then((path) => (newEntry.icon = path))
-      .catch((error) =>
-        logWarning(
-          [`Couldn't find a icon for ${gameInfo.title} with:`, error],
-          LogPrefix.Shortcuts
-        )
-      )
-
+    const appName = gameInfo.title
     await prepareImagesForSteam({
       steamUserConfigDir: configDir,
       appID: {
-        bigPictureAppID: generateAppId(newEntry.Exe, newEntry.AppName),
-        otherGridAppID: generateShortAppId(newEntry.Exe, newEntry.AppName)
+        bigPictureAppID: generateAppId(exe, appName),
+        otherGridAppID: generateShortAppId(exe, appName)
       },
       gameInfo,
-      steamID: steamID
+      steamID
     })
 
-    newEntry.LaunchOptions = launchOptions
-    newEntry.IsHidden = false
-    newEntry.AllowDesktopConfig = true
-    newEntry.AllowOverlay = true
-    newEntry.OpenVR = false
-    newEntry.Devkit = false
-    newEntry.DevkitOverrideAppID = false
-
+    const icon = await findIcon(gameInfo)
     const lastPlayed = tsStore.get_nodefault(`${gameInfo.app_name}.lastPlayed`)
-    if (lastPlayed) {
-      newEntry.LastPlayTime = new Date(lastPlayed)
-    } else {
-      newEntry.LastPlayTime = new Date()
-    }
-
-    content.shortcuts.push(newEntry)
+    result.shortcuts.push({
+      AppName: appName,
+      Exe: exe,
+      StartDir: startDir,
+      appid: generateShortcutId(exe, appName),
+      ...(icon && { icon }),
+      LaunchOptions: launchOptions,
+      IsHidden: false,
+      AllowDesktopConfig: true,
+      AllowOverlay: true,
+      OpenVR: false,
+      Devkit: false,
+      DevkitOverrideAppID: false,
+      LastPlayTime: lastPlayed ? new Date(lastPlayed) : new Date()
+    } as ShortcutEntry)
 
     // rewrite shortcuts.vdf
-    const writeError = writeShortcutFile(shortcutsFile, content)
+    const writeError = writeShortcutFile(shortcutsFile, result.content)
 
     if (writeError) {
       errors.push(writeError)
@@ -905,18 +822,7 @@ async function addNonSteamGame(game: Game): Promise<boolean> {
       LogPrefix.Shortcuts
     )
 
-    const message = alreadyAdded
-      ? i18next.t('notify.finished.add.steam.already', {
-          defaultValue: '{{game}} is already added to Steam.',
-          game: gameInfo.title
-        })
-      : i18next.t('notify.finished.add.steam.success', {
-          defaultValue:
-            '{{game}} was successfully added to Steam. A restart of Steam is required for changes to take effect.',
-          game: gameInfo.title
-        })
-    notifyFrontend({ message, adding: true })
-    return true
+    notifyFrontend(alreadyAdded ? 'already' : 'added-restart', gameInfo.title)
   } else {
     logWarning(
       `${gameInfo.title} could not be added to all found Steam users.`,
@@ -924,14 +830,9 @@ async function addNonSteamGame(game: Game): Promise<boolean> {
     )
     logError(errors.join('\n'), LogPrefix.Shortcuts)
 
-    const message = i18next.t('notify.finished.add.steam.corrupt', {
-      defaultValue:
-        '{{game}} could not be added to all found Steam users. See logs for more info. A restart of Steam is required for changes to take effect.',
-      game: gameInfo.title
-    })
-    notifyFrontend({ message, adding: true })
-    return true
+    notifyFrontend('added-partly', gameInfo.title)
   }
+  return true
 }
 
 /**
@@ -981,14 +882,7 @@ async function removeNonSteamGameViaSteamClient(props: {
       `${gameInfo.title} was successfully removed from Steam.`,
       LogPrefix.Shortcuts
     )
-    const message = i18next.t(
-      'notify.finished.remove.steam.success-no-restart',
-      {
-        defaultValue: '{{game}} was successfully removed from Steam.',
-        game: gameInfo.title
-      }
-    )
-    notifyFrontend({ message, adding: false })
+    notifyFrontend('removed', gameInfo.title)
     return true
   } catch (error) {
     logError(
@@ -1043,47 +937,30 @@ async function removeNonSteamGame(game: Game): Promise<boolean> {
     const configDir = join(steamUserdataDir, folder, 'config')
     const shortcutsFile = join(configDir, 'shortcuts.vdf')
 
-    if (!existsSync(configDir) || !existsSync(shortcutsFile)) {
+    if (!existsSync(shortcutsFile)) {
       continue
     }
 
-    // read file
-    let content: Partial<ShortcutObject>
-    try {
-      content = readShortcutFile(shortcutsFile)
-    } catch (error) {
+    const result = readValidShortcuts(shortcutsFile)
+    if (Array.isArray(result)) {
       errors.push(
         `Can't remove "${gameInfo.title}" from Steam user "${folder}". "${shortcutsFile}" is corrupted!`,
-        `${error}`
+        ...result
       )
       continue
     }
-    const checkResult = checkIfShortcutObjectIsValid(content)
-    if (!checkResult.success) {
-      errors.push(
-        `Can't remove "${gameInfo.title}" from Steam user "${folder}". "${shortcutsFile}" is corrupted!`,
-        ...checkResult.errors
-      )
-      continue
-    }
-    // This is just to make TS happy, in reality checkIfShortcutObjectIsValid already checks for this array
-    content.shortcuts = content.shortcuts || []
 
-    const index = checkIfAlreadyAdded(content, gameInfo)
-
+    const index = findShortcut(result.shortcuts, gameInfo)
     if (index < 0) {
       continue
     }
-    const shortcutObj = content.shortcuts.at(index)!
+    const [shortcutObj] = result.shortcuts.splice(index, 1)
 
-    const exe = shortcutObj.Exe
-    const appName = getAppName(shortcutObj)
-
-    // remove
-    content.shortcuts.splice(index, 1)
+    const exe = getProperty(shortcutObj, 'exe') ?? ''
+    const appName = getProperty(shortcutObj, 'appname') ?? ''
 
     // rewrite shortcuts.vdf
-    const writeError = writeShortcutFile(shortcutsFile, content)
+    const writeError = writeShortcutFile(shortcutsFile, result.content)
 
     if (writeError) {
       errors.push(writeError)
@@ -1121,12 +998,7 @@ async function removeNonSteamGame(game: Game): Promise<boolean> {
       LogPrefix.Shortcuts
     )
 
-    const message = i18next.t('notify.finished.remove.steam.success', {
-      defaultValue:
-        '{{game}} was successfully removed from Steam. A restart of Steam is required for changes to take effect.',
-      game: gameInfo.title
-    })
-    notifyFrontend({ message, adding: false })
+    notifyFrontend('removed-restart', gameInfo.title)
     return true
   } else {
     logWarning(
@@ -1135,12 +1007,7 @@ async function removeNonSteamGame(game: Game): Promise<boolean> {
     )
     logError(errors.join('\n'), LogPrefix.Shortcuts)
 
-    const message = i18next.t('notify.finished.remove.steam.corrupt', {
-      defaultValue:
-        '{{game}} could not be removed from all found Steam users. See logs for more info. A restart of Steam is required for changes to take effect.',
-      game: gameInfo.title
-    })
-    notifyFrontend({ message, adding: false })
+    notifyFrontend('removed-partly', gameInfo.title)
     return false
   }
 }
@@ -1167,47 +1034,18 @@ async function isAddedToSteam(game: Game): Promise<boolean> {
     }
   }
 
-  const { folders, error } = checkSteamUserDataDir(steamUserdataDir)
+  const { folders } = checkSteamUserDataDir(steamUserdataDir)
+  return folders.some((folder) => {
+    const file = join(steamUserdataDir, folder, 'config', 'shortcuts.vdf')
+    if (!existsSync(file)) return false
 
-  if (error) {
-    return false
-  }
-
-  let added = false
-  for (const folder of folders) {
-    const configDir = join(steamUserdataDir, folder, 'config')
-    const shortcutsFile = join(configDir, 'shortcuts.vdf')
-
-    if (!existsSync(configDir) || !existsSync(shortcutsFile)) {
-      continue
+    const result = readValidShortcuts(file)
+    if (Array.isArray(result)) {
+      logWarning([`Failed to read ${file} with:`, ...result], LogPrefix.Shortcuts)
+      return false
     }
-
-    // read file
-    let content: Partial<ShortcutObject>
-    try {
-      content = readShortcutFile(shortcutsFile)
-    } catch (error) {
-      logWarning(
-        [`Failed to read ${shortcutsFile} with:`, error],
-        LogPrefix.Shortcuts
-      )
-      continue
-    }
-    const checkResult = checkIfShortcutObjectIsValid(content)
-    if (!checkResult.success) {
-      continue
-    }
-
-    const index = checkIfAlreadyAdded(content, gameInfo)
-
-    if (index < 0) {
-      continue
-    }
-
-    added = true
-  }
-
-  return added
+    return findShortcut(result.shortcuts, gameInfo) > -1
+  })
 }
 
 export { addNonSteamGame, removeNonSteamGame, isAddedToSteam }
