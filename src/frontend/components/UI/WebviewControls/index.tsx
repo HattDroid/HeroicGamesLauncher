@@ -7,7 +7,7 @@ import {
   RotateCw
 } from 'lucide-react'
 import cx from 'classnames'
-import { SyntheticEvent, useCallback, useEffect, useState } from 'react'
+import { SyntheticEvent, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import SvgButton from '../SvgButton'
 import Icon from '../Icon'
@@ -43,88 +43,58 @@ export default function WebviewControls({
 }: WebviewControlsProps) {
   const [url, setUrl] = useState(initURL)
   const { t } = useTranslation()
-  const [webviewGoBack, setWebviewGoBack] = useState(false)
+  const [canGoBack, setCanGoBack] = useState(false)
   const [canGoForward, setCanGoForward] = useState(false)
 
   useEffect(() => {
-    if (webview) {
-      const eventCallback = () => setUrl(webview.getURL())
-      webview.addEventListener('did-navigate-in-page', eventCallback)
-      webview.addEventListener('did-navigate', eventCallback)
-      webview.addEventListener('did-navigate-in-page', () => {
-        setWebviewGoBack(webview.canGoBack())
-        setCanGoForward(webview.canGoForward())
-      })
-      webview.addEventListener('did-navigate', () => {
-        setWebviewGoBack(webview.canGoBack())
-        setCanGoForward(webview.canGoForward())
-      })
-      return () => {
-        webview.removeEventListener('did-navigate-in-page', eventCallback)
-        webview.removeEventListener('did-navigate', eventCallback)
-      }
+    if (!webview) return
+    const onNavigate = () => {
+      setUrl(webview.getURL())
+      setCanGoBack(webview.canGoBack())
+      setCanGoForward(webview.canGoForward())
     }
-    return
+    webview.addEventListener('did-navigate-in-page', onNavigate)
+    webview.addEventListener('did-navigate', onNavigate)
+    return () => {
+      webview.removeEventListener('did-navigate-in-page', onNavigate)
+      webview.removeEventListener('did-navigate', onNavigate)
+    }
   }, [webview])
 
-  const handleButtons = useCallback(
-    (event: 'reload' | 'back' | 'forward' | 'home') => {
-      try {
-        if (event === 'reload') {
-          return webview?.reload()
-        }
-        if (event === 'back') {
-          if (webviewGoBack) {
-            return webview?.goBack()
-          } else {
-            return history.back()
-          }
-        }
-        if (event === 'forward') {
-          return webview?.goForward()
-        }
-        if (event === 'home') {
-          return webview?.loadURL(initURL)
-        }
-      } catch (error) {
-        console.error(error)
-      }
+  const buttons = [
+    {
+      label: t('webview.controls.back'),
+      glyph: ArrowLeft,
+      onClick: () => (canGoBack ? webview?.goBack() : history.back())
     },
-    [webview, webviewGoBack, initURL]
-  )
+    {
+      label: t('webview.controls.forward'),
+      glyph: ArrowRight,
+      onClick: () => webview?.goForward(),
+      disabled: !canGoForward
+    },
+    { label: t('webview.controls.reload'), glyph: RotateCw, onClick: () => webview?.reload() },
+    {
+      label: t('webview.controls.home'),
+      glyph: House,
+      onClick: () => void webview?.loadURL(initURL).catch(console.error)
+    }
+  ]
 
   return (
     <div className="WebviewControls">
       <div className="WebviewControls__icons">
-        <SvgButton
-          className="WebviewControls__icon"
-          title={t('webview.controls.back')}
-          onClick={() => handleButtons('back')}
-        >
-          <Icon glyph={ArrowLeft} size="md" />
-        </SvgButton>
-        <SvgButton
-          className="WebviewControls__icon"
-          title={t('webview.controls.forward')}
-          onClick={() => handleButtons('forward')}
-          disabled={!canGoForward}
-        >
-          <Icon glyph={ArrowRight} size="md" />
-        </SvgButton>
-        <SvgButton
-          className="WebviewControls__icon"
-          title={t('webview.controls.reload')}
-          onClick={() => handleButtons('reload')}
-        >
-          <Icon glyph={RotateCw} size="md" />
-        </SvgButton>
-        <SvgButton
-          className="WebviewControls__icon"
-          title={t('webview.controls.home')}
-          onClick={() => handleButtons('home')}
-        >
-          <Icon glyph={House} size="md" />
-        </SvgButton>
+        {buttons.map(({ label, glyph, onClick, disabled }) => (
+          <SvgButton
+            key={label}
+            className="WebviewControls__icon"
+            title={label}
+            onClick={onClick}
+            disabled={disabled}
+          >
+            <Icon glyph={glyph} size="md" />
+          </SvgButton>
+        ))}
       </div>
       <span className="WebviewControls__url">
         {url && (

@@ -68,6 +68,17 @@ export function PathActionRow({
 }) {
   const { t } = useTranslation()
 
+  const labels: Record<PathAction, string> = {
+    browse: t('import-export.action.browse', 'Browse'),
+    ignore: t('import-export.action.ignore', 'Keep'),
+    skip: t('import-export.action.skip', 'Skip game'),
+    download: t('import-export.action.download', 'Download missing'),
+    'default-prefix': t(
+      'import-export.action.defaultPrefix',
+      'Use default prefix'
+    )
+  }
+
   async function pickPath() {
     const picked = await window.api.openDialog({
       properties: ['openDirectory'],
@@ -85,51 +96,16 @@ export function PathActionRow({
         <code>{override ?? currentPath}</code>
       </div>
       <div className="ImportExportWizard__pathActions">
-        {actions.includes('browse') && (
+        {actions.map((name) => (
           <Button
-            variant={action === 'browse' ? 'primary' : 'secondary'}
+            key={name}
+            variant={action === name ? 'primary' : 'secondary'}
             size="sm"
-            onClick={pickPath}
+            onClick={() => (name === 'browse' ? pickPath() : onAction(name))}
           >
-            {t('import-export.action.browse', 'Browse')}
+            {labels[name]}
           </Button>
-        )}
-        {actions.includes('ignore') && (
-          <Button
-            variant={action === 'ignore' ? 'primary' : 'secondary'}
-            size="sm"
-            onClick={() => onAction('ignore')}
-          >
-            {t('import-export.action.ignore', 'Keep')}
-          </Button>
-        )}
-        {actions.includes('skip') && (
-          <Button
-            variant={action === 'skip' ? 'primary' : 'secondary'}
-            size="sm"
-            onClick={() => onAction('skip')}
-          >
-            {t('import-export.action.skip', 'Skip game')}
-          </Button>
-        )}
-        {actions.includes('download') && (
-          <Button
-            variant={action === 'download' ? 'primary' : 'secondary'}
-            size="sm"
-            onClick={() => onAction('download')}
-          >
-            {t('import-export.action.download', 'Download missing')}
-          </Button>
-        )}
-        {actions.includes('default-prefix') && (
-          <Button
-            variant={action === 'default-prefix' ? 'primary' : 'secondary'}
-            size="sm"
-            onClick={() => onAction('default-prefix')}
-          >
-            {t('import-export.action.defaultPrefix', 'Use default prefix')}
-          </Button>
-        )}
+        ))}
       </div>
     </div>
   )

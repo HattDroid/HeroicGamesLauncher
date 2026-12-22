@@ -1,3 +1,4 @@
+import { pressable } from 'frontend/helpers/pressable'
 import './index.css'
 import { ClipboardPaste, Search, X } from 'lucide-react'
 import { GameInfo } from 'common/types'
@@ -70,17 +71,31 @@ export default function EditGameDialog({ gameInfo, backdropClick }: Props) {
 
   const hasOverride = Boolean(gameInfo.overrides)
 
-  async function handlePasteFromClipboard(target: 'cover' | 'square') {
+  async function handlePasteFromClipboard(set: (url: string) => void) {
     const text = (await navigator.clipboard.readText()).trim()
-    if (!text) return
-    if (target === 'cover') setArtCover(text)
-    else setArtSquare(text)
+    if (text) set(text)
   }
 
-  const openSgdbPicker = (target: 'cover' | 'square') => {
-    if (!hasSgdbKey) return
-    setSgdbTarget(target)
-  }
+  const artworks = [
+    {
+      target: 'cover' as const,
+      label: t('edit-game.info.cover', 'Cover Image'),
+      preview: t('edit-game.cover', 'Cover Art'),
+      className: 'appImage',
+      value: artCover,
+      set: setArtCover,
+      original: gameInfo.art_cover
+    },
+    {
+      target: 'square' as const,
+      label: t('edit-game.info.square', 'Square Image'),
+      preview: t('edit-game.square', 'Square Art'),
+      className: 'appImage square',
+      value: artSquare,
+      set: setArtSquare,
+      original: gameInfo.art_square || gameInfo.art_cover
+    }
+  ]
 
   return (
     <div className="EditGameDialog">
@@ -99,48 +114,23 @@ export default function EditGameDialog({ gameInfo, backdropClick }: Props) {
           />
           <details className="advancedFields">
             <summary>{t('edit-game.advanced', 'Advanced')}</summary>
-            <TextInputWithIconField
-              label={t('edit-game.info.cover', 'Cover Image')}
-              placeholder={t(
-                'edit-game.placeholder.image',
-                'Paste an image URL'
-              )}
-              onChange={setArtCover}
-              htmlId="edit-game-cover"
-              value={artCover}
-              icon={
-                artCover ? (
-                  <Icon glyph={X} size="sm" />
-                ) : (
-                  <Icon glyph={ClipboardPaste} size="sm" />
-                )
-              }
-              onIconClick={() =>
-                artCover ? setArtCover('') : handlePasteFromClipboard('cover')
-              }
-            />
-            <TextInputWithIconField
-              label={t('edit-game.info.square', 'Square Image')}
-              placeholder={t(
-                'edit-game.placeholder.image',
-                'Paste an image URL'
-              )}
-              onChange={setArtSquare}
-              htmlId="edit-game-square"
-              value={artSquare}
-              icon={
-                artSquare ? (
-                  <Icon glyph={X} size="sm" />
-                ) : (
-                  <Icon glyph={ClipboardPaste} size="sm" />
-                )
-              }
-              onIconClick={() =>
-                artSquare
-                  ? setArtSquare('')
-                  : handlePasteFromClipboard('square')
-              }
-            />
+            {artworks.map(({ target, label, value, set }) => (
+              <TextInputWithIconField
+                key={target}
+                label={label}
+                placeholder={t(
+                  'edit-game.placeholder.image',
+                  'Paste an image URL'
+                )}
+                onChange={set}
+                htmlId={`edit-game-${target}`}
+                value={value}
+                icon={<Icon glyph={value ? X : ClipboardPaste} size="sm" />}
+                onIconClick={() =>
+                  value ? set('') : handlePasteFromClipboard(set)
+                }
+              />
+            ))}
           </details>
           {!hasSgdbKey && (
             <Alert variant="warning">
@@ -173,73 +163,27 @@ export default function EditGameDialog({ gameInfo, backdropClick }: Props) {
           )}
         </div>
         <div className="imageIcons">
-          <div className="previewItem">
-            <span className="previewLabel">
-              {t('edit-game.cover', 'Cover Art')}
-            </span>
-            <div
-              className={classNames('appImageContainer', { hasSgdbKey })}
-              onClick={() => openSgdbPicker('cover')}
-              onKeyDown={
-                hasSgdbKey
-                  ? (event) => {
-                      if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault()
-                        openSgdbPicker('cover')
-                      }
-                    }
-                  : undefined
-              }
-              role={hasSgdbKey ? 'button' : undefined}
-              tabIndex={hasSgdbKey ? 0 : undefined}
-            >
-              <CachedImage
-                className={classNames('appImage')}
-                src={artCover || gameInfo.art_cover || fallbackImage}
-              />
-              {hasSgdbKey && (
-                <div className="imageHoverOverlay">
-                  <Icon glyph={Search} size="xl" />
-                </div>
-              )}
+          {artworks.map(({ target, preview, className, value, original }) => (
+            <div className="previewItem" key={target}>
+              <span className="previewLabel">{preview}</span>
+              <div
+                className={classNames('appImageContainer', { hasSgdbKey })}
+                {...pressable(
+                  hasSgdbKey ? () => setSgdbTarget(target) : undefined
+                )}
+              >
+                <CachedImage
+                  className={className}
+                  src={value || original || fallbackImage}
+                />
+                {hasSgdbKey && (
+                  <div className="imageHoverOverlay">
+                    <Icon glyph={Search} size="xl" />
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-          <div className="previewItem">
-            <span className="previewLabel">
-              {t('edit-game.square', 'Square Art')}
-            </span>
-            <div
-              className={classNames('appImageContainer', { hasSgdbKey })}
-              onClick={() => openSgdbPicker('square')}
-              onKeyDown={
-                hasSgdbKey
-                  ? (event) => {
-                      if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault()
-                        openSgdbPicker('square')
-                      }
-                    }
-                  : undefined
-              }
-              role={hasSgdbKey ? 'button' : undefined}
-              tabIndex={hasSgdbKey ? 0 : undefined}
-            >
-              <CachedImage
-                className={classNames('appImage square')}
-                src={
-                  artSquare ||
-                  gameInfo.art_square ||
-                  gameInfo.art_cover ||
-                  fallbackImage
-                }
-              />
-              {hasSgdbKey && (
-                <div className="imageHoverOverlay">
-                  <Icon glyph={Search} size="xl" />
-                </div>
-              )}
-            </div>
-          </div>
+          ))}
         </div>
       </div>
       <ModalFooter>

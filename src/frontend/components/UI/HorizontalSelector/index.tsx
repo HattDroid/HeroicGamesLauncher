@@ -1,4 +1,5 @@
-import { KeyboardEvent, ReactNode } from 'react'
+import { pressable } from 'frontend/helpers/pressable'
+import { ReactNode } from 'react'
 import Panel from 'frontend/components/UI/Panel'
 import './index.scss'
 
@@ -21,15 +22,7 @@ export default function HorizontalSelector({ options }: Props) {
           key={i}
           padding="lg"
           className="HorizontalSelector__option"
-          role="button"
-          tabIndex={0}
-          onClick={onClick}
-          onKeyDown={(e: KeyboardEvent<HTMLDivElement>) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault()
-              onClick()
-            }
-          }}
+          {...pressable(onClick)}
         >
           <span className="HorizontalSelector__icon">{icon}</span>
           <span className="HorizontalSelector__title">{title}</span>

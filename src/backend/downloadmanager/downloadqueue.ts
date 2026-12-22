@@ -8,6 +8,7 @@ import {
   DownloadManagerState,
   runnerCapabilities
 } from 'common/types'
+import type { LibraryManager } from 'common/types/game_manager'
 import { installQueueElement, updateQueueElement } from './utils'
 import { sendFrontendMessage } from '../ipc'
 import { callAbortController } from 'backend/utils/aborthandler/aborthandler'

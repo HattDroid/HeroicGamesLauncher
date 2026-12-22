@@ -21,15 +21,13 @@ import type {
 } from 'common/types/importExport'
 import type { Runner } from 'common/types'
 
-import {
-  StepCredentials,
-  StepDone,
-  StepGlobalSettings,
-  StepLibrarySystem,
-  StepPerGame,
-  StepPickFile,
-  StepSummary
-} from './steps'
+import StepCredentials from './steps/StepCredentials'
+import StepDone from './steps/StepDone'
+import StepGlobalSettings from './steps/StepGlobalSettings'
+import StepLibrarySystem from './steps/StepLibrarySystem'
+import StepPerGame from './steps/StepPerGame'
+import StepPickFile from './steps/StepPickFile'
+import StepSummary from './steps/StepSummary'
 import type { PathChoice } from './shared'
 
 type WizardStep = 0 | 1 | 2 | 3 | 4 | 5 | 6

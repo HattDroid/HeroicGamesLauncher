@@ -1,6 +1,7 @@
 import './index.css'
 
-import { useEffect, useRef, useState } from 'react'
+import { UIEvent, useEffect, useRef, useState } from 'react'
+import { lineTone } from '../LogPanel'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import { LinearProgress } from '@mui/material'
 import classNames from 'classnames'
@@ -16,35 +17,16 @@ export function ProgressDialog(props: {
   hideProgress?: boolean
 }) {
   const { t } = useTranslation()
-  const winetricksOutputBottomRef = useRef<HTMLDivElement>(null)
   const logRef = useRef<HTMLDivElement>(null)
   const [autoScroll, setAutoScroll] = useState(true)
 
-  const scrollToBottom = () => {
-    winetricksOutputBottomRef.current?.scrollIntoView({ behavior: 'auto' })
-  }
-
   useEffect(() => {
-    if (autoScroll) {
-      scrollToBottom()
-    }
+    const log = logRef.current
+    if (autoScroll && log) log.scrollTop = log.scrollHeight
   }, [props.progress, autoScroll])
 
-  const onLogScroll = (ev: Event) => {
-    const target = ev.target as HTMLDivElement
-
-    const atTheBottom =
-      target.scrollTop + target.getBoundingClientRect().height >=
-      target.scrollHeight
-
-    setAutoScroll(atTheBottom)
-  }
-
-  useEffect(() => {
-    if (logRef.current) {
-      logRef.current.addEventListener('scroll', onLogScroll)
-    }
-  }, [logRef.current])
+  const onLogScroll = ({ currentTarget: log }: UIEvent<HTMLDivElement>) =>
+    setAutoScroll(log.scrollTop + log.clientHeight >= log.scrollHeight - 1)
 
   return (
     <>
@@ -59,29 +41,16 @@ export function ProgressDialog(props: {
           <div className="progressDialog header">
             {t('progress', 'Progress')}:
           </div>
-          <div className="progressDialog log-box" ref={logRef}>
-            {props.progress.map((line, key) => {
-              if (line.toLowerCase().includes(' err')) {
-                return (
-                  <p key={key} className="progressDialog log-error">
-                    {line}
-                  </p>
-                )
-              } else if (line.toLowerCase().includes(' warn')) {
-                return (
-                  <p key={key} className="progressDialog log-warning">
-                    {line}
-                  </p>
-                )
-              } else {
-                return (
-                  <p key={key} className="progressDialog log-info">
-                    {line}
-                  </p>
-                )
-              }
-            })}
-            <div ref={winetricksOutputBottomRef} />
+          <div
+            className="progressDialog log-box"
+            ref={logRef}
+            onScroll={onLogScroll}
+          >
+            {props.progress.map((line, key) => (
+              <p key={key} className={`progressDialog log-${lineTone(line)}`}>
+                {line}
+              </p>
+            ))}
           </div>
           {!props.hideProgress && (
             <LinearProgress className="progressDialog linearProgress" />

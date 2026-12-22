@@ -1,3 +1,4 @@
+import { pressable } from 'frontend/helpers/pressable'
 import './index.scss'
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -162,15 +163,7 @@ export default function SteamGridDBPicker({
             {games.map((game) => (
               <li
                 key={game.id}
-                role="button"
-                tabIndex={0}
-                onClick={() => void handleSelectGame(game.id)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault()
-                    void handleSelectGame(game.id)
-                  }
-                }}
+                {...pressable(() => void handleSelectGame(game.id))}
               >
                 {game.name}
               </li>
@@ -185,15 +178,7 @@ export default function SteamGridDBPicker({
             <div
               key={grid.id}
               className="SteamGridDBPicker__grid-item"
-              role="button"
-              tabIndex={0}
-              onClick={() => onSelect(grid.url)}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                  event.preventDefault()
-                  onSelect(grid.url)
-                }
-              }}
+              {...pressable(() => onSelect(grid.url))}
             >
               <CachedImage src={grid.thumb} />
             </div>

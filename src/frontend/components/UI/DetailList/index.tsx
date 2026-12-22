@@ -1,3 +1,4 @@
+import { pressable } from 'frontend/helpers/pressable'
 import { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import classNames from 'classnames'
@@ -49,19 +50,7 @@ export default function DetailList({
           className={classNames('DetailList__row', {
             'DetailList__row--clickable': !!item.onClick
           })}
-          onClick={item.onClick}
-          onKeyDown={
-            item.onClick
-              ? (event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault()
-                    item.onClick?.()
-                  }
-                }
-              : undefined
-          }
-          role={item.onClick ? 'button' : undefined}
-          tabIndex={item.onClick ? 0 : undefined}
+          {...pressable(item.onClick)}
           title={item.title}
         >
           {hasIcons && (

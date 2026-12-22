@@ -12,7 +12,7 @@ interface LogPanelProps {
   className?: string
 }
 
-function lineTone(line: string): 'error' | 'warning' | 'info' {
+export function lineTone(line: string): 'error' | 'warning' | 'info' {
   const lower = line.toLowerCase()
   if (lower.includes(' err')) return 'error'
   if (lower.includes(' warn')) return 'warning'

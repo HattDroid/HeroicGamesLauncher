@@ -1,3 +1,5 @@
+import './index.css'
+
 import React, {
   ReactNode,
   useCallback,
@@ -9,7 +11,6 @@ import React, {
 import { Dialog as MuiDialog, IconButton } from '@mui/material'
 import { X } from 'lucide-react'
 import classNames from 'classnames'
-
 import Icon from 'frontend/components/UI/Icon'
 import ContextProvider from 'frontend/state/ContextProvider'
 
@@ -93,3 +94,54 @@ export const Modal: React.FC<ModalProps> = ({
     </MuiDialog>
   )
 }
+
+interface ModalContentProps {
+  children: ReactNode
+  className?: string
+}
+
+export const ModalContent: React.FC<ModalContentProps> = ({
+  children,
+  className
+}) => <div className={classNames('Modal__content', className)}>{children}</div>
+
+type ModalFooterLayout = 'inline' | 'stacked'
+
+interface ModalFooterProps {
+  children: ReactNode
+  layout?: ModalFooterLayout
+  className?: string
+}
+
+export const ModalFooter: React.FC<ModalFooterProps> = ({
+  children,
+  layout = 'inline',
+  className
+}) => (
+  <footer
+    className={classNames(
+      'Modal__footer',
+      `Modal__footer--${layout}`,
+      className
+    )}
+  >
+    {children}
+  </footer>
+)
+
+interface ModalHeaderProps {
+  children: ReactNode
+  className?: string
+  meta?: ReactNode
+}
+
+export const ModalHeader: React.FC<ModalHeaderProps> = ({
+  children,
+  className,
+  meta
+}) => (
+  <header className={classNames('Modal__header', className)}>
+    <h2 className="Modal__title">{children}</h2>
+    {meta && <div className="Modal__meta">{meta}</div>}
+  </header>
+)

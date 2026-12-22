@@ -1,3 +1,4 @@
+import { pressable } from 'frontend/helpers/pressable'
 import { useContext, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -37,30 +38,27 @@ export default function LibrarySearchBar() {
   const navigate = useNavigate()
   const { t } = useTranslation()
 
-  const normalizedFilterText = useMemo(
-    () => normalizeTitle(fixFilter(filterText)),
-    [filterText]
-  )
-
-  const list = useMemo(() => {
+  // Only shown while searching, so nothing to look for without a text
+  const found = useMemo(() => {
+    if (!filterText) return []
+    const text = normalizeTitle(fixFilter(filterText))
     return [
-      ...(epic.library ?? []),
-      ...(gog.library ?? []),
-      ...(sideloadedLibrary ?? []),
-      ...(amazon.library ?? []),
-      ...(zoom.library ?? []),
-      ...(itchio.library ?? []),
-      ...(steam.library ?? []),
-      ...(humbleBundle.library ?? [])
+      epic.library,
+      gog.library,
+      sideloadedLibrary,
+      amazon.library,
+      zoom.library,
+      itchio.library,
+      steam.library,
+      humbleBundle.library
     ]
-      .filter(Boolean)
-      .filter((el) => {
-        return (
-          !el.install.is_dlc &&
-          normalizeTitle(el.title).includes(normalizedFilterText)
-        )
-      })
+      .flatMap((library) => library ?? [])
+      .filter(
+        (game) =>
+          !game.install.is_dlc && normalizeTitle(game.title).includes(text)
+      )
       .sort((g1, g2) => (g1.title < g2.title ? -1 : 1))
+      .slice(0, 8)
   }, [
     amazon.library,
     epic.library,
@@ -70,7 +68,7 @@ export default function LibrarySearchBar() {
     itchio.library,
     steam.library,
     humbleBundle.library,
-    normalizedFilterText
+    filterText
   ])
 
   const handleClick = (game: GameInfo) => {
@@ -80,37 +78,23 @@ export default function LibrarySearchBar() {
     })
   }
 
-  const suggestions = list.slice(0, 8).map((game) => {
-    const select = () => handleClick(game)
-    return (
-      <li
-        role="option"
-        aria-selected={false}
-        tabIndex={0}
-        onClick={select}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault()
-            select()
-          }
-        }}
-        key={game.app_name}
-      >
-        {game.overrides?.title || game.title}{' '}
-        <span>({RUNNER_TO_STORE[game.runner] || game.runner})</span>
-      </li>
-    )
-  })
-
-  const onInputChanged = (text: string) => {
-    handleSearch(text)
-  }
+  const suggestions = found.map((game) => (
+    <li
+      aria-selected={false}
+      {...pressable(() => handleClick(game))}
+      role="option"
+      key={game.app_name}
+    >
+      {game.overrides?.title || game.title}{' '}
+      <span>({RUNNER_TO_STORE[game.runner] || game.runner})</span>
+    </li>
+  ))
 
   return (
     <div data-tour="library-search">
       <SearchBar
         suggestionsListItems={suggestions}
-        onInputChanged={onInputChanged}
+        onInputChanged={handleSearch}
         value={filterText}
         placeholder={t('search', 'Search for games')}
       />

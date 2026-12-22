@@ -8,28 +8,22 @@ import ItchioLogo from 'frontend/assets/itchio-logo.svg?react'
 import SteamLogo from 'frontend/assets/steam-logo.svg?react'
 import HumbleBundleLogo from 'frontend/assets/humble-bundle-logo.svg?react'
 
+const logos: Partial<Record<Runner, typeof EpicLogo>> = {
+  legendary: EpicLogo,
+  gog: GOGLogo,
+  nile: AmazonLogo,
+  zoom: ZoomLogo,
+  itchio: ItchioLogo,
+  steam: SteamLogo,
+  'humble-bundle': HumbleBundleLogo
+}
+
 type Props = { runner: Runner; className?: string }
 
 export default function StoreLogos({
   runner,
   className = 'store-icon'
 }: Props) {
-  switch (runner) {
-    case 'legendary':
-      return <EpicLogo className={className} />
-    case 'gog':
-      return <GOGLogo className={className} />
-    case 'nile':
-      return <AmazonLogo className={className} />
-    case 'zoom':
-      return <ZoomLogo className={className} />
-    case 'itchio':
-      return <ItchioLogo className={className} />
-    case 'steam':
-      return <SteamLogo className={className} />
-    case 'humble-bundle':
-      return <HumbleBundleLogo className={className} />
-    default:
-      return <SideLoad className={className} />
-  }
+  const Logo = logos[runner] ?? SideLoad
+  return <Logo className={className} />
 }

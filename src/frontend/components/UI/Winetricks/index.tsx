@@ -1,11 +1,55 @@
-import { useContext, useEffect, useState } from 'react'
+import { useEffect, useState, useContext } from 'react'
+import SearchBar from '../SearchBar'
+import { useTranslation } from 'react-i18next'
 import './index.scss'
 import { ProgressDialog } from '../ProgressDialog'
-import WinetricksSearchBar from './WinetricksSearch'
 import Button from '../Button'
-import { useTranslation } from 'react-i18next'
 import SettingsContext from 'frontend/screens/Settings/SettingsContext'
 import { Runner } from 'common/types'
+
+interface SearchProps {
+  allComponents: string[]
+  installed: string[]
+  onInstallClicked: (component: string) => void
+}
+
+function WinetricksSearch({
+  allComponents,
+  installed,
+  onInstallClicked
+}: SearchProps) {
+  const { t } = useTranslation()
+  const [search, setSearch] = useState('')
+
+  const found =
+    search.length < 2
+      ? []
+      : allComponents.filter(
+          (component) =>
+            component.includes(search) && !installed.includes(component)
+        )
+
+  const install = (component: string) => {
+    setSearch('')
+    onInstallClicked(component)
+  }
+
+  return (
+    <SearchBar
+      suggestionsListItems={found.map((component) => (
+        <li key={component}>
+          <span>{component}</span>
+          <Button variant="primary" onClick={() => install(component)}>
+            {t('winetricks.install', 'Install')}
+          </Button>
+        </li>
+      ))}
+      onInputChanged={setSearch}
+      value={search}
+      placeholder={t('winetricks.search', 'Search fonts or components')}
+    />
+  )
+}
 
 interface Props {
   onClose: () => void
@@ -128,7 +172,7 @@ export default function Winetricks({
         <div className="installWrapper">
           {!installing && allComponents.length !== 0 && (
             <div className="actions">
-              <WinetricksSearchBar
+              <WinetricksSearch
                 allComponents={allComponents}
                 installed={installed}
                 onInstallClicked={install}

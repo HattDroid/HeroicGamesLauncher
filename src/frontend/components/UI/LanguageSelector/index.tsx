@@ -8,17 +8,6 @@ import { MenuItem } from '@mui/material'
 const storage: Storage = window.localStorage
 
 // ts-prune-ignore-next
-export enum FlagPosition {
-  NONE = 'none',
-  PREPEND = 'prepend',
-  APPEND = 'append'
-}
-
-interface Props {
-  flagPossition?: FlagPosition
-  showWeblateLink?: boolean
-}
-
 const languageLabels: { [key: string]: string } = {
   ar: 'العربية',
   az: 'آذربایجان دیلی',
@@ -65,56 +54,7 @@ const languageLabels: { [key: string]: string } = {
   zh_Hant: '正體字'
 }
 
-const languageFlags: { [key: string]: string } = {
-  ar: '🇸🇦',
-  az: '🇦🇿',
-  be: '🇧🇾',
-  bg: '🇧🇬',
-  bs: '🇧🇦',
-  ca: '🇪🇸',
-  cs: '🇨🇿',
-  de: '🇩🇪',
-  el: '🇬🇷',
-  en: '🇬🇧',
-  es: '🇪🇸',
-  et: '🇪🇪',
-  eu: '🇪🇸',
-  fa: '🇮🇷',
-  fi: '🇫🇮',
-  fr: '🇫🇷',
-  ga: '🇮🇪',
-  gl: '🇪🇸',
-  he: '🇮🇱',
-  hu: '🇭🇺',
-  hr: '🇭🇷',
-  ja: '🇯🇵',
-  ko: '🇰🇷',
-  id: '🇮🇩',
-  it: '🇮🇹',
-  lt: '🇱🇹',
-  ml: '🇮🇳',
-  nb_NO: '🇳🇴',
-  nl: '🇳🇱',
-  pl: '🇵🇱',
-  pt: '🇵🇹',
-  pt_BR: '🇧🇷',
-  ro: '🇷🇴',
-  ru: '🇷🇺',
-  sr: '🇷🇸',
-  sk: '🇸🇰',
-  sv: '🇸🇪',
-  ta: '🇮🇳',
-  tr: '🇹🇷',
-  uk: '🇺🇦',
-  vi: '🇻🇳',
-  zh_Hans: '🇨🇳',
-  zh_Hant: '🇹🇼'
-}
-
-export default function LanguageSelector({
-  flagPossition = FlagPosition.NONE,
-  showWeblateLink = false
-}: Props) {
+export default function LanguageSelector() {
   const { t, i18n } = useTranslation()
   const { language, setLanguage } = useContext(ContextProvider)
   const currentLanguage = language || i18n.language || 'en'
@@ -127,48 +67,19 @@ export default function LanguageSelector({
     setLanguage(newLanguage)
   }
 
-  function handleWeblate() {
-    return window.api.openWeblate()
-  }
-
-  const renderOption = (lang: string) => {
-    const flag = languageFlags[lang]
-    let label = languageLabels[lang]
-    if (flagPossition === FlagPosition.PREPEND) label = `${flag} ${label}`
-    if (flagPossition === FlagPosition.APPEND) label = `${label} ${flag}`
-
-    return (
-      <MenuItem key={lang} value={lang}>
-        {label}
-      </MenuItem>
-    )
-  }
-
-  let afterSelect = null
-  if (showWeblateLink) {
-    afterSelect = (
-      <a
-        data-testid="buttonWeblate"
-        onClick={handleWeblate}
-        className="smallLink"
-      >
-        {t('other.weblate', 'Help Improve this translation.')}
-      </a>
-    )
-  }
-
   return (
-    <>
-      <SelectField
-        htmlId="languageSelector"
-        onChange={(event) => handleChangeLanguage(event.target.value)}
-        value={currentLanguage}
-        label={t('setting.language', 'Choose app language')}
-        extraClass="languageSelector"
-        afterSelect={afterSelect}
-      >
-        {Object.keys(languageLabels).map((lang) => renderOption(lang))}
-      </SelectField>
-    </>
+    <SelectField
+      htmlId="languageSelector"
+      onChange={(event) => handleChangeLanguage(event.target.value)}
+      value={currentLanguage}
+      label={t('setting.language', 'Choose app language')}
+      extraClass="languageSelector"
+    >
+      {Object.entries(languageLabels).map(([lang, label]) => (
+        <MenuItem key={lang} value={lang}>
+          {label}
+        </MenuItem>
+      ))}
+    </SelectField>
   )
 }

@@ -1,3 +1,4 @@
+import { pressable } from 'frontend/helpers/pressable'
 import { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import classNames from 'classnames'
@@ -34,19 +35,7 @@ export default function StatCard({
         'StatCard--clickable': !!onClick,
         'StatCard--bare': isBare
       })}
-      onClick={onClick}
-      onKeyDown={
-        onClick
-          ? (event) => {
-              if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault()
-                onClick()
-              }
-            }
-          : undefined
-      }
-      role={onClick ? 'button' : undefined}
-      tabIndex={onClick ? 0 : undefined}
+      {...pressable(onClick)}
       title={title}
     >
       <span className="StatCard__label">

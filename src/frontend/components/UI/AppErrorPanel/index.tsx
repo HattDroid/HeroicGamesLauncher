@@ -152,15 +152,8 @@ async function readSystemInfo(): Promise<string> {
   }
 }
 
-function reportFileName(date = new Date()): string {
-  const pad = (value: number) => String(value).padStart(2, '0')
-
-  return `heroic-error-report-${date.getFullYear()}${pad(
-    date.getMonth() + 1
-  )}${pad(date.getDate())}-${pad(date.getHours())}${pad(
-    date.getMinutes()
-  )}${pad(date.getSeconds())}.txt`
-}
+const reportFileName = () =>
+  `heroic-error-report-${new Date().toISOString().slice(0, 19).replace(/\D/g, '')}.txt`
 
 function downloadTextFile(text: string, filename: string) {
   const blob = new Blob([text], { type: 'text/plain;charset=utf-8' })
@@ -423,17 +416,29 @@ export default function AppErrorPanel({
     [technicalDetails]
   )
 
-  const handleCopyReport = async () => {
+  const sendReport = async (
+    send: (report: string) => void | Promise<void>,
+    done: (hasLog: boolean) => string,
+    failed: string
+  ) => {
     setBusy(true)
     setFeedback(null)
-
     try {
       const [log, systemInfo] = await Promise.all([loadLog(), readSystemInfo()])
-      await writeToClipboard(buildReport(log, systemInfo))
+      await send(buildReport(log, systemInfo))
+      setFeedback({ tone: 'success', message: done(!!log.trim()) })
+    } catch {
+      setFeedback({ tone: 'error', message: failed })
+    } finally {
+      setBusy(false)
+    }
+  }
 
-      setFeedback({
-        tone: 'success',
-        message: log.trim()
+  const handleCopyReport = async () =>
+    sendReport(
+      writeToClipboard,
+      (hasLog) =>
+        hasLog
           ? t(
               'error.report-copied',
               'Error report copied. Paste it into your issue on GitHub.'
@@ -441,47 +446,26 @@ export default function AppErrorPanel({
           : t(
               'error.report-copied-no-log',
               'Error report copied, without the Heroic log (none was found).'
-            )
-      })
-    } catch {
-      setFeedback({
-        tone: 'error',
-        message: t(
-          'error.copy-failed',
-          'Could not copy. Try again, or open the log folder.'
-        )
-      })
-    } finally {
-      setBusy(false)
-    }
-  }
+            ),
+      t(
+        'error.copy-failed',
+        'Could not copy. Try again, or open the log folder.'
+      )
+    )
 
-  const handleDownloadReport = async () => {
-    setBusy(true)
-    setFeedback(null)
-
-    try {
-      const [log, systemInfo] = await Promise.all([loadLog(), readSystemInfo()])
-      downloadTextFile(buildReport(log, systemInfo), reportFileName())
-      setFeedback({
-        tone: 'success',
-        message: t(
+  const handleDownloadReport = async () =>
+    sendReport(
+      (report) => downloadTextFile(report, reportFileName()),
+      () =>
+        t(
           'error.report-downloaded',
           'Error report downloaded. Attach it to your issue on GitHub.'
-        )
-      })
-    } catch {
-      setFeedback({
-        tone: 'error',
-        message: t(
-          'error.report-download-failed',
-          'Could not download the report. Try again.'
-        )
-      })
-    } finally {
-      setBusy(false)
-    }
-  }
+        ),
+      t(
+        'error.report-download-failed',
+        'Could not download the report. Try again.'
+      )
+    )
 
   const handleOpenLogFolder = () => {
     try {
@@ -558,32 +542,17 @@ export default function AppErrorPanel({
     setPrimaryBusy(true)
     setFeedback(null)
 
-    try {
-      await result
-      if (mountedRef.current) {
-        setFeedback({
-          tone: 'error',
-          message: t(
-            'error.install-info.still-unavailable',
-            'Still unavailable. Try Refresh library or Clear cache from More.'
-          )
-        })
-      }
-    } catch {
-      if (mountedRef.current) {
-        setFeedback({
-          tone: 'error',
-          message: t(
-            'error.install-info.still-unavailable',
-            'Still unavailable. Try Refresh library or Clear cache from More.'
-          )
-        })
-      }
-    } finally {
-      if (mountedRef.current) {
-        setPrimaryBusy(false)
-      }
-    }
+    // Either way the panel is still shown, so it did not help
+    await result.catch(() => undefined)
+    if (!mountedRef.current) return
+    setFeedback({
+      tone: 'error',
+      message: t(
+        'error.install-info.still-unavailable',
+        'Still unavailable. Try Refresh library or Clear cache from More.'
+      )
+    })
+    setPrimaryBusy(false)
   }
 
   const internalMenuActions: AppErrorMenuAction[] = [

@@ -62,145 +62,76 @@ export default React.memo(function ActionIcons({
     onToggleAlphabetFilter
   } = useContext(LibraryContext)
 
+  const isBusy = refreshing || spinning
+  const buttons = [
+    layout === 'grid'
+      ? {
+          tour: 'library-view-toggle',
+          label: t('library.toggleLayout.list', 'Toggle to a list layout'),
+          glyph: List,
+          onClick: () => handleLayout('list')
+        }
+      : {
+          tour: 'library-view-toggle',
+          label: t('library.toggleLayout.grid', 'Toggle to a grid layout'),
+          glyph: LayoutGrid,
+          onClick: () => handleLayout('grid')
+        },
+    {
+      tour: 'library-sort-az',
+      label: sortDescending
+        ? t('library.sortDescending', 'Sort descending')
+        : t('library.sortAscending', 'Sort ascending'),
+      glyph: sortDescending ? ArrowDownZA : ArrowDownAZ,
+      onClick: () => setSortDescending(!sortDescending)
+    },
+    {
+      tour: 'library-sort-installed',
+      label: t('library.sortByStatus', 'Sort by status'),
+      glyph: HardDrive,
+      onClick: () => setSortInstalled(!sortInstalled),
+      icon: sortInstalled
+        ? { strokeWidth: 2.25, fill: 'currentColor', fillOpacity: 0.15 }
+        : { fillOpacity: 0 }
+    },
+    {
+      tour: 'library-alphabet-toggle',
+      label: showAlphabetFilter
+        ? t('library.hideAlphabetFilter', 'Hide alphabet filter')
+        : t('library.showAlphabetFilter', 'Show alphabet filter'),
+      glyph: showAlphabetFilter ? FilterX : ListFilter,
+      onClick: onToggleAlphabetFilter
+    },
+    {
+      tour: 'library-refresh',
+      label: t('generic.library.refresh', 'Refresh library'),
+      glyph: RefreshCw,
+      onClick: handleRefresh,
+      active: isBusy
+    }
+  ]
+
   return (
     <div className="ActionIcons" data-tour={dataTour}>
       <FormControl segmented small>
-        {layout === 'grid' ? (
-          <Tooltip
-            content={t('library.toggleLayout.list', 'Toggle to a list layout')}
-            asChild
-          >
+        {buttons.map(({ tour, label, glyph, onClick, icon, active }) => (
+          <Tooltip key={tour} content={label} asChild>
             <button
-              aria-label={t(
-                'library.toggleLayout.list',
-                'Toggle to a list layout'
-              )}
-              className="FormControl__button"
-              data-tour="library-view-toggle"
-              onClick={() => handleLayout('list')}
-            >
-              <Icon glyph={List} className="FormControl__segmentedLucideIcon" />
-            </button>
-          </Tooltip>
-        ) : (
-          <Tooltip
-            content={t('library.toggleLayout.grid', 'Toggle to a grid layout')}
-            asChild
-          >
-            <button
-              aria-label={t(
-                'library.toggleLayout.grid',
-                'Toggle to a grid layout'
-              )}
-              className="FormControl__button"
-              data-tour="library-view-toggle"
-              onClick={() => handleLayout('grid')}
+              aria-label={label}
+              className={classNames('FormControl__button', { active })}
+              data-tour={tour}
+              onClick={onClick}
             >
               <Icon
-                glyph={LayoutGrid}
-                className="FormControl__segmentedLucideIcon"
+                glyph={glyph}
+                className={classNames('FormControl__segmentedLucideIcon', {
+                  'lucide-spin': active
+                })}
+                {...icon}
               />
             </button>
           </Tooltip>
-        )}
-        <Tooltip
-          content={
-            sortDescending
-              ? t('library.sortDescending', 'Sort descending')
-              : t('library.sortAscending', 'Sort ascending')
-          }
-          asChild
-        >
-          <button
-            aria-label={
-              sortDescending
-                ? t('library.sortDescending', 'Sort descending')
-                : t('library.sortAscending', 'Sort ascending')
-            }
-            className="FormControl__button"
-            data-tour="library-sort-az"
-            onClick={() => setSortDescending(!sortDescending)}
-          >
-            {sortDescending ? (
-              <Icon
-                glyph={ArrowDownZA}
-                className="FormControl__segmentedLucideIcon"
-              />
-            ) : (
-              <Icon
-                glyph={ArrowDownAZ}
-                className="FormControl__segmentedLucideIcon"
-              />
-            )}
-          </button>
-        </Tooltip>
-        <Tooltip content={t('library.sortByStatus', 'Sort by status')} asChild>
-          <button
-            aria-label={t('library.sortByStatus', 'Sort by status')}
-            className="FormControl__button"
-            data-tour="library-sort-installed"
-            onClick={() => setSortInstalled(!sortInstalled)}
-          >
-            <Icon
-              glyph={HardDrive}
-              className="FormControl__segmentedLucideIcon"
-              strokeWidth={sortInstalled ? 2.25 : undefined}
-              fill={sortInstalled ? 'currentColor' : 'none'}
-              fillOpacity={sortInstalled ? 0.15 : 0}
-            />
-          </button>
-        </Tooltip>
-        <Tooltip
-          content={
-            showAlphabetFilter
-              ? t('library.hideAlphabetFilter', 'Hide alphabet filter')
-              : t('library.showAlphabetFilter', 'Show alphabet filter')
-          }
-          asChild
-        >
-          <button
-            aria-label={
-              showAlphabetFilter
-                ? t('library.hideAlphabetFilter', 'Hide alphabet filter')
-                : t('library.showAlphabetFilter', 'Show alphabet filter')
-            }
-            className="FormControl__button"
-            data-tour="library-alphabet-toggle"
-            onClick={onToggleAlphabetFilter}
-          >
-            {showAlphabetFilter ? (
-              <Icon
-                glyph={FilterX}
-                className="FormControl__segmentedLucideIcon"
-              />
-            ) : (
-              <Icon
-                glyph={ListFilter}
-                className="FormControl__segmentedLucideIcon"
-              />
-            )}
-          </button>
-        </Tooltip>
-        <Tooltip
-          content={t('generic.library.refresh', 'Refresh library')}
-          asChild
-        >
-          <button
-            aria-label={t('generic.library.refresh', 'Refresh library')}
-            className={classNames('FormControl__button', {
-              active: refreshing || spinning
-            })}
-            data-tour="library-refresh"
-            onClick={handleRefresh}
-          >
-            <Icon
-              glyph={RefreshCw}
-              className={classNames('FormControl__segmentedLucideIcon', {
-                ['lucide-spin']: refreshing || spinning
-              })}
-            />
-          </button>
-        </Tooltip>
+        ))}
         <TourButton tourId={LIBRARY_TOUR_ID} className="library-tour-button" />
       </FormControl>
     </div>

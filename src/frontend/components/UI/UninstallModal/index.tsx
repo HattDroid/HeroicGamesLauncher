@@ -111,146 +111,119 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
   const showWineCheckbox = !isNative && !isDlc
 
   // disallow uninstalling epic games if an epic game is being installed
-  if (installingEpicGame && runner === 'legendary') {
+  if (!showUninstallModal) return null
+
+  const isBlocked = installingEpicGame && runner === 'legendary'
+  if (isBlocked || isGameRunning) {
     return (
-      <>
-        {showUninstallModal && (
-          <Modal
-            onClose={onClose}
-            showCloseButton
-            size="sm"
-            className="uninstall-modal"
-          >
-            <ModalHeader>{t('gamepage:box.uninstall.title')}</ModalHeader>
-            <ModalContent>
-              {t(
+      <Modal
+        onClose={onClose}
+        showCloseButton
+        size="sm"
+        className="uninstall-modal"
+      >
+        <ModalHeader>{t('gamepage:box.uninstall.title')}</ModalHeader>
+        <ModalContent>
+          {isBlocked
+            ? t(
                 'gamepage:box.uninstall.cannotUninstallEpic',
                 'Epic games cannot be uninstalled while another Epic game is being installed.'
-              )}
-            </ModalContent>
-            <ModalFooter>
-              <Button onClick={onClose}>{t('box.close', 'Close')}</Button>
-            </ModalFooter>
-          </Modal>
-        )}
-      </>
-    )
-  }
-
-  if (isGameRunning) {
-    return (
-      <>
-        {showUninstallModal && (
-          <Modal
-            onClose={onClose}
-            showCloseButton
-            size="sm"
-            className="uninstall-modal"
-          >
-            <ModalHeader>{t('gamepage:box.uninstall.title')}</ModalHeader>
-            <ModalContent>
-              {t('gamepage:box.uninstall.gameIsRunning', {
+              )
+            : t('gamepage:box.uninstall.gameIsRunning', {
                 defaultValue:
                   '{{title}} is running. Close the game to uninstall it.',
                 title: gameTitle
               })}
-            </ModalContent>
-            <ModalFooter>
-              <Button onClick={onClose}>{t('box.close', 'Close')}</Button>
-            </ModalFooter>
-          </Modal>
-        )}
-      </>
+        </ModalContent>
+        <ModalFooter>
+          <Button onClick={onClose}>{t('box.close', 'Close')}</Button>
+        </ModalFooter>
+      </Modal>
     )
   }
 
-  // normal dialog to uninstall a game
   return (
-    <>
-      {showUninstallModal && (
-        <Modal
-          onClose={onClose}
-          showCloseButton
-          size="sm"
-          tone="destructive"
-          className="uninstall-modal"
-        >
-          <ModalHeader>{t('gamepage:box.uninstall.title')}</ModalHeader>
-          <ModalContent>
-            <div className="uninstallModalMessage">
-              {isDlc
-                ? t('gamepage:box.uninstall.dlc', {
-                    defaultValue: 'Do you want to uninstall "{{title}}" (DLC)?',
-                    title: gameTitle
-                  })
-                : t('gamepage:box.uninstall.message', {
-                    defaultValue: 'Do you want to uninstall "{{title}}"?',
-                    title: gameTitle
-                  })}
-            </div>
-            {runner === 'steam' && (
-              <p className="default-wine-warning">
-                {t(
-                  'gamepage:box.uninstall.steam_restart',
-                  'Steam closes while the game is removed and starts again if it was running.'
+    <Modal
+      onClose={onClose}
+      showCloseButton
+      size="sm"
+      tone="destructive"
+      className="uninstall-modal"
+    >
+      <ModalHeader>{t('gamepage:box.uninstall.title')}</ModalHeader>
+      <ModalContent>
+        <div className="uninstallModalMessage">
+          {isDlc
+            ? t('gamepage:box.uninstall.dlc', {
+                defaultValue: 'Do you want to uninstall "{{title}}" (DLC)?',
+                title: gameTitle
+              })
+            : t('gamepage:box.uninstall.message', {
+                defaultValue: 'Do you want to uninstall "{{title}}"?',
+                title: gameTitle
+              })}
+        </div>
+        {runner === 'steam' && (
+          <p className="default-wine-warning">
+            {t(
+              'gamepage:box.uninstall.steam_restart',
+              'Steam closes while the game is removed and starts again if it was running.'
+            )}
+          </p>
+        )}
+        {showWineCheckbox && (
+          <ToggleSwitch
+            htmlId="uninstallCheckbox"
+            value={deletePrefixChecked}
+            title={t('gamepage:box.uninstall.checkbox', {
+              defaultValue:
+                "Remove prefix: {{prefix}}{{newLine}}Note: This can't be undone and will also remove not backed up save files.",
+              prefix: winePrefix,
+              newLine: '\n'
+            })}
+            disabled={disableDeleteWine}
+            handleChange={() => {
+              setDeletePrefixChecked(!deletePrefixChecked)
+            }}
+          />
+        )}
+        {disableDeleteWine && (
+          <p className="default-wine-warning">
+            {isScannedGame
+              ? t(
+                  'gamepage:box.uninstall.shared_prefix_warning',
+                  'This game uses the launcher prefix, which may be shared by other scanned games. Remove the launcher itself to delete that prefix.'
+                )
+              : t(
+                  'gamepage:box.uninstall.prefix_warning',
+                  'The Wine prefix for this game is the default prefix. If you really want to delete it, you have to do it manually.'
                 )}
-              </p>
-            )}
-            {showWineCheckbox && (
-              <ToggleSwitch
-                htmlId="uninstallCheckbox"
-                value={deletePrefixChecked}
-                title={t('gamepage:box.uninstall.checkbox', {
-                  defaultValue:
-                    "Remove prefix: {{prefix}}{{newLine}}Note: This can't be undone and will also remove not backed up save files.",
-                  prefix: winePrefix,
-                  newLine: '\n'
-                })}
-                disabled={disableDeleteWine}
-                handleChange={() => {
-                  setDeletePrefixChecked(!deletePrefixChecked)
-                }}
-              />
-            )}
-            {disableDeleteWine && (
-              <p className="default-wine-warning">
-                {isScannedGame
-                  ? t(
-                      'gamepage:box.uninstall.shared_prefix_warning',
-                      'This game uses the launcher prefix, which may be shared by other scanned games. Remove the launcher itself to delete that prefix.'
-                    )
-                  : t(
-                      'gamepage:box.uninstall.prefix_warning',
-                      'The Wine prefix for this game is the default prefix. If you really want to delete it, you have to do it manually.'
-                    )}
-              </p>
-            )}
-            {!isDlc && (
-              <ToggleSwitch
-                htmlId="uninstallsettingCheckbox"
-                value={deleteSettingsChecked}
-                title={t('gamepage:box.uninstall.settingcheckbox', {
-                  defaultValue:
-                    "Erase settings and remove log{{newLine}}Note: This can't be undone. Any modified settings will be forgotten and log will be deleted.",
-                  newLine: '\n'
-                })}
-                handleChange={() => {
-                  setDeleteSettingsChecked(!deleteSettingsChecked)
-                }}
-              />
-            )}
-          </ModalContent>
-          <ModalFooter>
-            <Button variant="dangerSubtle" onClick={uninstallGame}>
-              {t('box.yes')}
-            </Button>
-            <Button variant="secondary" onClick={onClose}>
-              {t('box.no')}
-            </Button>
-          </ModalFooter>
-        </Modal>
-      )}
-    </>
+          </p>
+        )}
+        {!isDlc && (
+          <ToggleSwitch
+            htmlId="uninstallsettingCheckbox"
+            value={deleteSettingsChecked}
+            title={t('gamepage:box.uninstall.settingcheckbox', {
+              defaultValue:
+                "Erase settings and remove log{{newLine}}Note: This can't be undone. Any modified settings will be forgotten and log will be deleted.",
+              newLine: '\n'
+            })}
+            handleChange={() => {
+              setDeleteSettingsChecked(!deleteSettingsChecked)
+            }}
+          />
+        )}
+      </ModalContent>
+      <ModalFooter>
+        <Button variant="dangerSubtle" onClick={uninstallGame}>
+          {t('box.yes')}
+        </Button>
+        <Button variant="secondary" onClick={onClose}>
+          {t('box.no')}
+        </Button>
+      </ModalFooter>
+    </Modal>
   )
 }
 
