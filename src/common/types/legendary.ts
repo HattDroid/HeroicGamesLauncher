@@ -68,6 +68,7 @@ export interface GameMetadataInner {
   developer: string
   dlcItemList?: GameMetadataInner[]
   id: string
+  keyImages: KeyImage[]
   mainGameItem?: GameMetadataInner
   shortDescription?: string
   namespace: string
@@ -172,28 +173,12 @@ interface TagInfo {
 }
 
 // types for the Legendary API https://heroic.legendary.gl/v1/version.json
-/* export type CxBottle = {
-  description: string
-  manifest: string
-  name: string
-  version: number
-}
-
 export type GameOverride = {
   sdl_config: Record<string, number>
 }
 
-/* export type ReleaseInfoLegendaryAPI = {
-  critical: boolean
-  downloads: Record<string, string>
-  name: string
-  summary: string
-  version: string
-} */
-
 export type ResponseDataLegendaryAPI = {
   game_overrides: GameOverride
-  // release_info: ReleaseInfoLegendaryAPI
   runtimes: unknown[]
 }
 
@@ -213,4 +198,11 @@ export interface EpicPlaytimeSession {
 export interface EpicPlaytimeQueueItem {
   session: EpicPlaytimeSession
   accountId?: string
+}
+
+interface KeyImage {
+  height: number
+  type: string
+  url: string
+  width: number
 }

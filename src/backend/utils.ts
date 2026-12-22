@@ -77,7 +77,7 @@ import {
   updateWineVersionInfos,
   wineDownloaderInfoStore
 } from './wine/manager/utils'
-import { readdir, lstat } from 'fs/promises'
+import { readdir, lstat, rm } from 'fs/promises'
 import { getHeroicVersion, getSystemInfo } from './utils/systeminfo'
 import { backendEvents } from './backend_events'
 import { wikiGameInfoStore } from './wiki_game_info/electronStore'
@@ -266,9 +266,7 @@ export async function askForceUninstall(game: Game) {
     buttons: [i18next.t('box.no'), i18next.t('box.yes')]
   })
 
-  if (response === 1) {
-    await game.forceUninstall()
-  }
+  if (response === 1) await game.forceUninstall()
   return response
 }
 
@@ -480,32 +478,15 @@ function getAureliaBin(): HelperBinary {
 }
 
 export function createNecessaryFolders() {
-  const defaultFolders = [gamesConfigPath, heroicIconFolder]
-
-  const necessaryFoldersByPlatform = {
-    win32: [...defaultFolders],
-    linux: [...defaultFolders, toolsPath],
-    darwin: [...defaultFolders, toolsPath]
-  }
-
-  necessaryFoldersByPlatform[process.platform].forEach((folder: string) => {
-    if (!existsSync(folder)) {
-      mkdirSync(folder)
-    }
-  })
+  const folders = [gamesConfigPath, heroicIconFolder]
+  if (!isWindows) folders.push(toolsPath)
+  folders.forEach((folder) => mkdirSync(folder, { recursive: true }))
 }
 
 function getFormattedOsName(): string {
-  switch (process.platform) {
-    case 'linux':
-      return 'Linux'
-    case 'win32':
-      return 'Windows'
-    case 'darwin':
-      return 'macOS'
-    default:
-      return 'Unknown OS'
-  }
+  if (isWindows) return 'Windows'
+  if (isMac) return 'macOS'
+  return isLinux ? 'Linux' : 'Unknown OS'
 }
 
 export async function getSteamLibraries(): Promise<string[]> {
@@ -591,29 +572,14 @@ const formatEpicStoreUrl = (title: string) => {
   return `${storeUrl}${cleanTitle(title)}`
 }
 
-function quoteIfNecessary(stringToQuote: string) {
-  const shouldQuote =
-    typeof stringToQuote === 'string' &&
-    !(stringToQuote.startsWith('"') && stringToQuote.endsWith('"')) &&
-    stringToQuote.includes(' ')
+const isQuoted = (text: string) => text.startsWith('"') && text.endsWith('"')
 
-  if (shouldQuote) {
-    return `"${stringToQuote}"`
-  }
-
-  return String(stringToQuote)
+function quoteIfNecessary(text: string) {
+  return text.includes(' ') && !isQuoted(text) ? `"${text}"` : text
 }
 
-function removeQuoteIfNecessary(stringToUnquote: string) {
-  if (
-    stringToUnquote &&
-    stringToUnquote.startsWith('"') &&
-    stringToUnquote.endsWith('"')
-  ) {
-    return stringToUnquote.replace(/^"+/, '').replace(/"+$/, '')
-  }
-
-  return String(stringToUnquote)
+function removeQuoteIfNecessary(text: string) {
+  return isQuoted(text) ? text.replace(/^"+|"+$/g, '') : text
 }
 
 /**
@@ -718,8 +684,7 @@ const getCurrentChangelog = async (): Promise<Release | null> => {
 function killPattern(pattern: string) {
   logInfo(['Trying to kill', pattern], LogPrefix.Backend)
   if (isWindows) {
-    // Scripts have no process of their own name
-    const image = /\.\w{3}$/.test(pattern) ? pattern : `${pattern}.exe`
+    const image = /\.exe$/i.test(pattern) ? pattern : `${pattern}.exe`
     spawnSync('taskkill', ['/F', '/IM', image])
   } else {
     spawnSync('pkill', ['-f', pattern])
@@ -754,23 +719,14 @@ export const spawnAsync = async (
   const stdout = memoryLog()
   const stderr = memoryLog()
 
-  if (child.stdout) {
-    child.stdout.on('data', (data) => {
-      if (onOutput) {
-        onOutput(data.toString())
-      }
-      stdout.push(data.toString())
-    })
-  }
-
-  if (child.stderr) {
-    child.stderr.on('data', (data) => {
-      if (onOutput) {
-        onOutput(data.toString())
-      }
-      stderr.push(data.toString())
-    })
-  }
+  child.stdout?.on('data', (data: Buffer) => {
+    onOutput?.(data.toString())
+    stdout.push(data.toString())
+  })
+  child.stderr?.on('data', (data: Buffer) => {
+    onOutput?.(data.toString())
+    stderr.push(data.toString())
+  })
 
   return new Promise((resolve, reject) => {
     child.on('error', reject)
@@ -811,23 +767,23 @@ export const startWindowsProcess = async (
   )
 }
 
-async function ContinueWithFoundWine(
+async function askToUseOtherWine(
   selectedWine: string,
   foundWine: string
-): Promise<{ response: number }> {
+): Promise<boolean> {
   const { response } = await dialog.showMessageBox({
     title: i18next.t('box.warning.wine-change.title', 'Wine not found!'),
     message: i18next.t('box.warning.wine-change.message', {
       defaultValue:
         'We could not find the selected wine version to launch this title ({{selectedWine}}). {{newline}} We found another one, do you want to continue launching using {{foundWine}} ?',
       newline: '\n',
-      selectedWine: selectedWine,
-      foundWine: foundWine
+      selectedWine,
+      foundWine
     }),
     buttons: [i18next.t('box.yes'), i18next.t('box.no')]
   })
-
-  return { response }
+  if (response !== 0) logInfo('User canceled the launch', LogPrefix.Backend)
+  return response === 0
 }
 
 export async function downloadDefaultWine() {
@@ -885,101 +841,87 @@ export async function checkWineBeforeLaunch(
   gameSettings: GameSettings,
   logWriter: LogWriter
 ): Promise<boolean> {
-  const wineIsValid = await validWine(gameSettings.wineVersion)
+  const selected = gameSettings.wineVersion
+  if (await validWine(selected)) return true
 
-  if (wineIsValid) {
-    return true
-  } else {
-    const { disableLogs } = GlobalConfig.get().getSettings()
-    if (!disableLogs) {
-      logError(
-        `Wine version ${gameSettings.wineVersion.name} is not valid, trying another one.`,
-        LogPrefix.Backend
-      )
-    }
+  const { disableLogs, wineVersion: defaultWine } =
+    GlobalConfig.get().getSettings()
+  if (!disableLogs) {
+    logError(
+      `Wine version ${selected.name} is not valid, trying another one.`,
+      LogPrefix.Backend
+    )
+  }
+  if (gameSettings.verboseLogs) {
+    void logWriter.logWarning([
+      'Wine version',
+      selected.name,
+      'is not valid, trying another one.\n'
+    ])
+  }
 
+  const useWine = (wine: WineInstallation) => {
+    logInfo(`Changing wine version to ${wine.name}`)
     if (gameSettings.verboseLogs) {
-      logWriter.logWarning([
-        'Wine version',
-        gameSettings.wineVersion.name,
-        'is not valid, trying another one.\n'
-      ])
+      void logWriter.logInfo(['Changing wine version to', wine.name, '\n'])
     }
+    gameSettings.wineVersion = wine
+    GameConfig.get(gameInfo.app_name).setSetting('wineVersion', wine)
+    return true
+  }
 
-    // check if the default wine is valid now
-    const { wineVersion: defaultwine } = GlobalConfig.get().getSettings()
-    const defaultWineIsValid = await validWine(defaultwine)
-    if (defaultWineIsValid) {
-      const { response } = await ContinueWithFoundWine(
-        gameSettings.wineVersion.name,
-        defaultwine.name
-      )
-
-      if (response === 0) {
-        logInfo(`Changing wine version to ${defaultwine.name}`)
-        if (gameSettings.verboseLogs) {
-          logWriter.logInfo([
-            'Changing wine version to',
-            defaultwine.name,
-            '\n'
-          ])
-        }
-        gameSettings.wineVersion = defaultwine
-        GameConfig.get(gameInfo.app_name).setSetting('wineVersion', defaultwine)
-        return true
-      } else {
-        logInfo('User canceled the launch', LogPrefix.Backend)
-        return false
-      }
-    } else {
-      const wineList = await GlobalConfig.get().getAlternativeWine()
-      const firstFoundWine = wineList[0]
-
-      const isValidWine = await validWine(firstFoundWine)
-
-      if (!wineList.length || !firstFoundWine || !isValidWine) {
-        const firstFoundWine = await downloadDefaultWine()
-        if (firstFoundWine) {
-          logInfo(`Changing wine version to ${firstFoundWine.name}`)
-          gameSettings.wineVersion = firstFoundWine
-          GameConfig.get(gameInfo.app_name).setSetting(
-            'wineVersion',
-            firstFoundWine
-          )
-          return true
-        }
-      }
-
-      if (firstFoundWine && isValidWine) {
-        const { response } = await ContinueWithFoundWine(
-          gameSettings.wineVersion.name,
-          firstFoundWine.name
-        )
-
-        if (response === 0) {
-          logInfo(`Changing wine version to ${firstFoundWine.name}`)
-          gameSettings.wineVersion = firstFoundWine
-          GameConfig.get(gameInfo.app_name).setSetting(
-            'wineVersion',
-            firstFoundWine
-          )
-          return true
-        } else {
-          logInfo('User canceled the launch', LogPrefix.Backend)
-          return false
-        }
-      }
+  // The default version comes first, then anything that is installed
+  let found: WineInstallation | undefined = defaultWine
+  if (!(await validWine(found))) {
+    found = (await GlobalConfig.get().getAlternativeWine()).at(0)
+    if (!found || !(await validWine(found))) {
+      const downloaded = await downloadDefaultWine()
+      return downloaded ? useWine(downloaded) : false
     }
   }
-  return false
+  return (await askToUseOtherWine(selected.name, found.name))
+    ? useWine(found)
+    : false
+}
+
+type MoveResult =
+  | { status: 'done'; installPath: string }
+  | { status: 'error'; error: string }
+
+/**
+ * Copying a folder into itself, or into one of its own subfolders, ends with
+ * the copy reporting success and the cleanup deleting the game (#6031). The
+ * comparison follows symlinks, because the same folder can be named twice on
+ * systems where /home is a symlink (Fedora Atomic, Bazzite).
+ * @returns Why the game can't be moved there, if it can't
+ */
+function findMoveProblem(source: string, destination: string) {
+  let from: string
+  let to: string
+  try {
+    from = realpathSync(source)
+    to = join(realpathSync(dirname(destination)), basename(destination))
+  } catch {
+    from = resolve(source)
+    to = resolve(destination)
+  }
+  if (isWindows) {
+    from = from.toLowerCase()
+    to = to.toLowerCase()
+  }
+  if (to === from) {
+    return 'The destination is the folder the game is already installed in'
+  }
+  if (to.startsWith(from + sep)) {
+    return 'The destination is inside the folder the game is installed in'
+  }
+  return
 }
 
 export async function moveOnWindows(
   newInstallPath: string,
   gameInfo: GameInfo
-): Promise<
-  { status: 'done'; installPath: string } | { status: 'error'; error: string }
-> {
+): Promise<MoveResult> {
   const {
     install: { install_path },
     title
@@ -989,14 +931,16 @@ export async function moveOnWindows(
     return { status: 'error', error: 'No install path found' }
   }
 
-  newInstallPath = join(newInstallPath, basename(install_path))
+  const destination = join(newInstallPath, basename(install_path))
+  const problem = findMoveProblem(install_path, destination)
+  if (problem) return { status: 'error', error: problem }
 
   let currentFile = ''
 
   // move using robocopy and show progress of the current file being copied
   const { code, stderr } = await spawnAsync(
     'robocopy',
-    [install_path, newInstallPath, '/MOVE', '/MIR', '/NJH', '/NJS', '/NDL'],
+    [install_path, destination, '/MOVE', '/E', '/NJH', '/NJS', '/NDL'],
     { stdio: 'pipe' },
     (data) => {
       let percent = 0
@@ -1021,20 +965,23 @@ export async function moveOnWindows(
       })
     }
   )
-  if (code !== 0) {
-    logInfo(`Finished Moving ${title}`, LogPrefix.Backend)
-  } else {
-    logError(`Error: ${stderr}`, LogPrefix.Backend)
+  // Robocopy uses the codes below 8 to tell what it did, all of them are fine
+  if (code === null || code >= 8) {
+    const reason = stderr.trim() || `robocopy exited with ${code ?? 'a signal'}`
+    logError([`Error moving ${title}`, reason], LogPrefix.Backend)
+    return {
+      status: 'error',
+      error: `${reason}. Some files may already be in ${destination}`
+    }
   }
-  return { status: 'done', installPath: newInstallPath }
+  logInfo(`Finished Moving ${title}`, LogPrefix.Backend)
+  return { status: 'done', installPath: destination }
 }
 
 export async function moveOnUnix(
   newInstallPath: string,
   gameInfo: GameInfo
-): Promise<
-  { status: 'done'; installPath: string } | { status: 'error'; error: string }
-> {
+): Promise<MoveResult> {
   const {
     install: { install_path },
     title
@@ -1045,34 +992,8 @@ export async function moveOnUnix(
 
   const destination = join(newInstallPath, basename(install_path))
 
-  // Copying a folder into itself, or into one of its own subfolders, ends with
-  // rsync reporting success and the cleanup deleting the game (#6031). The
-  // comparison follows symlinks, because the same folder can be named twice on
-  // systems where /home is a symlink (Fedora Atomic, Bazzite).
-  let resolvedInstall: string
-  let resolvedDestination: string
-  try {
-    resolvedInstall = realpathSync(install_path)
-    resolvedDestination = join(
-      realpathSync(dirname(destination)),
-      basename(destination)
-    )
-  } catch {
-    resolvedInstall = resolve(install_path)
-    resolvedDestination = resolve(destination)
-  }
-  if (resolvedDestination === resolvedInstall) {
-    return {
-      status: 'error',
-      error: 'The destination is the folder the game is already installed in'
-    }
-  }
-  if (resolvedDestination.startsWith(resolvedInstall + sep)) {
-    return {
-      status: 'error',
-      error: 'The destination is inside the folder the game is installed in'
-    }
-  }
+  const problem = findMoveProblem(install_path, destination)
+  if (problem) return { status: 'error', error: problem }
 
   let currentFile = ''
 
@@ -1187,8 +1108,6 @@ export async function moveOnUnix(
       logError([`Error moving ${title}`, reason], LogPrefix.Backend)
       return { status: 'error', error: reason }
     }
-
-    return { status: 'done', installPath: destination }
   }
   return { status: 'done', installPath: destination }
 }
@@ -1214,44 +1133,31 @@ const memoryLog = (limit = 50) => {
 }
 
 function removeFolder(path: string, folderName: string) {
-  if (path === 'default') {
-    const { defaultInstallPath } = GlobalConfig.get().getSettings()
-    const path = defaultInstallPath.replaceAll("'", '')
-    const folderToDelete = `${path}/${folderName}`
-    if (existsSync(folderToDelete)) {
-      return setTimeout(() => {
-        rmSync(folderToDelete, { recursive: true })
-      }, 5000)
-    }
-    return
-  }
+  // Would be the folder with all games
+  if (!folderName) return
 
-  const folderToDelete = `${path}/${folderName}`.replaceAll("'", '')
-  if (existsSync(folderToDelete)) {
-    return setTimeout(() => {
-      rmSync(folderToDelete, { recursive: true })
-    }, 2000)
-  }
-  return
+  const parent =
+    path === 'default'
+      ? GlobalConfig.get().getSettings().defaultInstallPath
+      : path
+  const folder = `${parent}/${folderName}`.replaceAll("'", '')
+  setTimeout(() => {
+    rm(folder, { recursive: true, force: true, maxRetries: 5 }).catch((error) =>
+      logError([`Failed to remove ${folder}:`, error], LogPrefix.Backend)
+    )
+  }, 2000)
 }
 
 async function getPathDiskSize(path: string): Promise<number> {
   const statData = await lstat(path)
+  if (statData.isSymbolicLink()) return 0
+  if (!statData.isDirectory()) return statData.size
+
   let size = 0
-  if (statData.isSymbolicLink()) {
-    return 0
+  for (const item of await readdir(path)) {
+    size += await getPathDiskSize(join(path, item))
   }
-  if (statData.isDirectory()) {
-    const contents = await readdir(path)
-
-    for (const item of contents) {
-      const itemPath = join(path, item)
-      size += await getPathDiskSize(itemPath)
-    }
-    return size
-  }
-
-  return statData.size
+  return size
 }
 
 export async function checkRosettaInstall() {
@@ -1474,40 +1380,23 @@ export async function downloadFile({
       logInfo(`Retrying download: ${retry}`, LogPrefix.Backend)
     })
 
-    const throttledProgressCallback = throttle(
-      (
-        bytes: number,
-        speed: number,
-        percentage: number,
-        writingSpeed: number
-      ) => {
-        if (progressCallback) {
-          logInfo(
-            `Downloaded: ${bytesToSize(bytes)} / ${bytesToSize(
-              fileSize
-            )}  @${bytesToSize(speed)}/s (${percentage.toFixed(2)}%)`,
-            LogPrefix.Backend
-          )
-          progressCallback(bytes, speed, percentage, writingSpeed)
-        }
-      },
-      1000
-    ) // Throttle progress reporting to 1 second
-
     dl.on('progress', ({ total }) => {
       const { bytes = 0, speed = 0, percentage = 0 } = total
       const currentTime = Date.now()
       const timeElapsed = currentTime - lastProgressUpdateTime
+      if (!progressCallback || timeElapsed < 1000) return
 
-      if (timeElapsed >= 1000) {
-        const bytesWrittenSinceLastUpdate = bytes - lastBytesWritten
-        const writingSpeed = bytesWrittenSinceLastUpdate / (timeElapsed / 1000) // Bytes per second
+      logInfo(
+        `Downloaded: ${bytesToSize(bytes)} / ${bytesToSize(
+          fileSize
+        )}  @${bytesToSize(speed)}/s (${percentage.toFixed(2)}%)`,
+        LogPrefix.Backend
+      )
+      const writingSpeed = (bytes - lastBytesWritten) / (timeElapsed / 1000) // Bytes per second
+      progressCallback(bytes, speed, percentage, writingSpeed)
 
-        throttledProgressCallback(bytes, speed, percentage, writingSpeed)
-
-        lastProgressUpdateTime = currentTime
-        lastBytesWritten = bytes
-      }
+      lastProgressUpdateTime = currentTime
+      lastBytesWritten = bytes
     })
 
     const downloaded = await dl.wait()
@@ -1537,21 +1426,6 @@ export async function downloadFile({
   }
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function throttle<T extends (...args: any[]) => any>(
-  callback: T,
-  limit: number
-): (...args: Parameters<T>) => void {
-  let lastCall = 0
-  return (...args: Parameters<T>) => {
-    const now = Date.now()
-    if (now - lastCall >= limit) {
-      lastCall = now
-      callback(...args)
-    }
-  }
-}
-
 function bytesToSize(bytes: number) {
   const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB']
   if (bytes === 0) return `0 ${sizes[0]}`
@@ -1561,22 +1435,12 @@ function bytesToSize(bytes: number) {
 
 function parseSize(size: string): number {
   const units = ['bytes', 'kb', 'mb', 'gb', 'tb', 'pb']
-  let unit_index = 0
   size = size.trim().toLowerCase()
-  for (const unit of units) {
-    if (size.endsWith(unit)) {
-      size = size.slice(0, -unit.length).trim()
-      break
-    }
-    unit_index += 1
-  }
-  try {
-    return Math.round(parseFloat(size) * 1024 ** unit_index)
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  } catch (error) {
-    logWarning(`Invalid size value '${size}'`, LogPrefix.Backend)
-    return 0
-  }
+  const exponent = units.findIndex((unit) => size.endsWith(unit))
+  const bytes = Math.round(parseFloat(size) * 1024 ** Math.max(exponent, 0))
+  if (Number.isFinite(bytes)) return bytes
+  logWarning(`Invalid size value '${size}'`, LogPrefix.Backend)
+  return 0
 }
 
 function formatTime(seconds: number): string {

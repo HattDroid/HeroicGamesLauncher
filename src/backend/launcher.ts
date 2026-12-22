@@ -1725,10 +1725,10 @@ async function callRunner(
     // running. Registered before `spawn` adds its own listener, as the children
     // can't be found anymore once PowerShell is gone. Steam's commands may
     // start the shared daemon, which has to stay.
-    let pid: number | undefined
     if (bin === 'powershell' && runner.name !== 'steam') {
       abortController.signal.addEventListener('abort', () => {
-        if (pid) spawnSync('taskkill', ['/F', '/T', '/PID', `${pid}`])
+        if (!child.pid) return
+        spawnSync('taskkill', ['/F', '/T', '/PID', `${child.pid}`])
       })
     }
 
@@ -1737,8 +1737,6 @@ async function callRunner(
       env: { ...process.env, ...options?.env },
       signal: abortController.signal
     })
-
-    pid = child.pid
 
     // JSON results must stay complete
     const stdout = memoryLog(options?.fullOutput ? Infinity : undefined)

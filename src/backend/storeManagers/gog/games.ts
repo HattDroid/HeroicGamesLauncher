@@ -22,7 +22,6 @@ import {
   InstalledInfo,
   LaunchOption,
   GOGAchievement,
-  CloudSyncCounts,
   CloudSyncReason,
   CloudSyncResult,
   CloudSyncState
@@ -129,14 +128,8 @@ export default class GOGGame implements Game {
   async getExtraInfo(): Promise<ExtraInfo> {
     const gameInfo = this.getGameInfo()
     let targetPlatform: GogInstallPlatform = 'windows'
-
-    if (isMac && gameInfo.is_mac_native) {
-      targetPlatform = 'osx'
-    } else if (isLinux && gameInfo.is_linux_native) {
-      targetPlatform = 'linux'
-    } else {
-      targetPlatform = 'windows'
-    }
+    if (isMac && gameInfo.is_mac_native) targetPlatform = 'osx'
+    else if (isLinux && gameInfo.is_linux_native) targetPlatform = 'linux'
 
     const [productInfo, gamesData] = await Promise.all([
       libraryManagerMap['gog'].getProductApi(this.id, ['changelog']),
@@ -238,15 +231,7 @@ export default class GOGGame implements Game {
       this.addShortcuts()
 
       if (isLinux && this.isNative()) {
-        const gameConfig = GameConfig.get(this.id)
-        const globalConfig = GlobalConfig.get()
-        const { defaultSteamRuntime } = globalConfig.getSettings()
-        gameConfig.setSetting(
-          'steamRuntime',
-          globalConfig.hasSetting('defaultSteamRuntime')
-            ? defaultSteamRuntime
-            : 'umu-scout'
-        )
+        this.useDefaultSteamRuntime()
       }
     } catch (error) {
       logError([`Failed to import ${this.id}:`, error], LogPrefix.Gog)
@@ -415,46 +400,42 @@ export default class GOGGame implements Game {
         )
       }
     } else if (isLinuxNative) {
-      const gameConfig = GameConfig.get(this.id)
-      const globalConfig = GlobalConfig.get()
-      const { defaultSteamRuntime } = globalConfig.getSettings()
-      gameConfig.setSetting(
-        'steamRuntime',
-        globalConfig.hasSetting('defaultSteamRuntime')
-          ? defaultSteamRuntime
-          : 'umu-scout'
-      )
-
-      const installer = join(install_path, 'support/postinst.sh')
-      if (existsSync(installer)) {
-        logInfo(`Running ${installer}`, LogPrefix.Gog)
-        await spawnAsync(installer, []).catch((err) =>
-          logError(
-            `Failed to run linux installer: ${installer} - ${err}`,
-            LogPrefix.Gog
-          )
-        )
-      }
+      this.useDefaultSteamRuntime()
+      await this.runLinuxInstaller(install_path)
     }
     this.addShortcuts()
     return { status: 'done' }
   }
 
   isNative(): boolean {
-    const gameInfo = this.getGameInfo()
-    if (isWindows) {
-      return true
-    }
+    const { platform } = this.getGameInfo().install
+    return (
+      isWindows ||
+      (isMac && platform === 'osx') ||
+      (isLinux && platform === 'linux')
+    )
+  }
 
-    if (isMac && gameInfo.install.platform === 'osx') {
-      return true
-    }
+  private useDefaultSteamRuntime() {
+    const globalConfig = GlobalConfig.get()
+    GameConfig.get(this.id).setSetting(
+      'steamRuntime',
+      globalConfig.hasSetting('defaultSteamRuntime')
+        ? globalConfig.getSettings().defaultSteamRuntime
+        : 'umu-scout'
+    )
+  }
 
-    if (isLinux && gameInfo.install.platform === 'linux') {
-      return true
-    }
-
-    return false
+  private async runLinuxInstaller(installPath: string) {
+    const installer = join(installPath, 'support/postinst.sh')
+    if (!existsSync(installer)) return
+    logInfo(`Running ${installer}`, LogPrefix.Gog)
+    await spawnAsync(installer, []).catch((err) =>
+      logError(
+        `Failed to run linux installer: ${installer} - ${err}`,
+        LogPrefix.Gog
+      )
+    )
   }
 
   async addShortcuts(fromMenu?: boolean) {
@@ -550,13 +531,9 @@ export default class GOGGame implements Game {
 
         const availableMods = await libraryManagerMap['gog'].getCyberpunkMods()
         const modsEnabledToLoad = gameInfo.install.cyberpunk.modsToLoad
-        const modsAbleToLoad: string[] = []
-
-        for (const mod of modsEnabledToLoad) {
-          if (availableMods.includes(mod)) {
-            modsAbleToLoad.push(mod)
-          }
-        }
+        const modsAbleToLoad = modsEnabledToLoad.filter((mod) =>
+          availableMods.includes(mod)
+        )
 
         if (!modsEnabledToLoad.length && !!availableMods.length) {
           logWarning(
@@ -801,12 +778,7 @@ export default class GOGGame implements Game {
       }
     }
 
-    const counts: CloudSyncCounts = {
-      local: 0,
-      cloud: 0,
-      deletedLocal: 0,
-      deletedCloud: 0
-    }
+    const counts = { local: 0, cloud: 0, deletedLocal: 0, deletedCloud: 0 }
     let output = ''
     let state: CloudSyncState = 'ok'
     let reason: CloudSyncReason | undefined
@@ -861,12 +833,9 @@ export default class GOGGame implements Game {
         syncStore.set(`${this.id}.${location.name}`, parsed.timestamp)
       }
 
-      counts.local = (counts.local ?? 0) + (parsed.counts?.local ?? 0)
-      counts.cloud = (counts.cloud ?? 0) + (parsed.counts?.cloud ?? 0)
-      counts.deletedLocal =
-        (counts.deletedLocal ?? 0) + (parsed.counts?.deletedLocal ?? 0)
-      counts.deletedCloud =
-        (counts.deletedCloud ?? 0) + (parsed.counts?.deletedCloud ?? 0)
+      for (const kind of Object.keys(counts) as (keyof typeof counts)[]) {
+        counts[kind] += parsed.counts?.[kind] ?? 0
+      }
 
       if (parsed.state === 'conflicts') {
         state = 'conflicts'
@@ -960,16 +929,13 @@ export default class GOGGame implements Game {
         )
       }
     }
-    if (existsSync(object.install_path)) {
-      rmSync(object.install_path, { recursive: true })
-    }
-    const manifestPath = join(gogdlConfigPath, 'manifests', this.id)
-    if (existsSync(manifestPath)) {
-      rmSync(manifestPath) // Delete manifest so gogdl won't try to patch the not installed game
-    }
-    const supportPath = join(gogSupportPath, this.id)
-    if (existsSync(supportPath)) {
-      rmSync(supportPath, { recursive: true }) // Remove unnecessary support dir
+    for (const path of [
+      object.install_path,
+      // gogdl would try to patch the not installed game
+      join(gogdlConfigPath, 'manifests', this.id),
+      join(gogSupportPath, this.id)
+    ]) {
+      rmSync(path, { recursive: true, force: true })
     }
     installedGamesStore.set('installed', array)
     libraryManagerMap['gog'].refreshInstalled()
@@ -1029,47 +995,44 @@ export default class GOGGame implements Game {
       ) {
         // Run uninstaller per DLC
         // Find uninstallers of dlcs we are looking for first
-        const listOfFiles = await readdir(gameData.install.install_path!)
-        const uninstallerIniList = listOfFiles.filter((file) =>
+        const installPath = gameData.install.install_path!
+        const uninstallerIniList = (await readdir(installPath)).filter((file) =>
           file.match(/unins\d{3}\.ini/)
         )
 
         for (const uninstallerFile of uninstallerIniList) {
           // Parse ini and find all uninstallers we need
           const rawData = await readFile(
-            join(gameData.install.install_path!, uninstallerFile),
+            join(installPath, uninstallerFile),
             { encoding: 'utf8' }
           )
           const parsedData = ini.parse(rawData)
           const productId = parsedData['InstallSettings']['productID']
-          if (removedDlcs.includes(productId)) {
-            // Run uninstall on DLC
-            const uninstallExeFile = uninstallerFile.replace('ini', 'exe')
-            if (isWindows) {
-              await startWindowsProcess(
-                join(gameData.install.install_path!, uninstallExeFile),
-                [
-                  `/ProductId=${productId}`,
-                  '/VERYSILENT',
-                  '/galaxyclient',
-                  '/KEEPSAVES'
-                ],
-                { asAdmin: true, cwd: gameData.install.install_path }
-              )
-            } else {
-              await runWineCommand({
-                gameSettings: gameConfig,
-                protonVerb: 'run',
-                commandParts: [
-                  uninstallExeFile,
-                  `/ProductId=${productId}`,
-                  '/VERYSILENT',
-                  '/galaxyclient',
-                  '/KEEPSAVES'
-                ],
-                startFolder: gameData.install.install_path!
-              })
-            }
+          if (!removedDlcs.includes(productId)) continue
+
+          // Run uninstall on DLC
+          const uninstaller = join(
+            installPath,
+            uninstallerFile.replace('ini', 'exe')
+          )
+          const args = [
+            `/ProductId=${productId}`,
+            '/VERYSILENT',
+            '/galaxyclient',
+            '/KEEPSAVES'
+          ]
+          if (isWindows) {
+            await startWindowsProcess(uninstaller, args, {
+              asAdmin: true,
+              cwd: installPath
+            })
+          } else {
+            await runWineCommand({
+              gameSettings: gameConfig,
+              protonVerb: 'run',
+              commandParts: [uninstaller, ...args],
+              startFolder: installPath
+            })
           }
         }
       }
@@ -1198,16 +1161,7 @@ export default class GOGGame implements Game {
     ) {
       await setup(this.id, gameObject, false)
     } else if (gameObject.platform === 'linux') {
-      const installer = join(gameObject.install_path, 'support/postinst.sh')
-      if (existsSync(installer)) {
-        logInfo(`Running ${installer}`, LogPrefix.Gog)
-        await spawnAsync(installer, []).catch((err) =>
-          logError(
-            `Failed to run linux installer: ${installer} - ${err}`,
-            LogPrefix.Gog
-          )
-        )
-      }
+      await this.runLinuxInstaller(gameObject.install_path)
     }
     sendGameStatusUpdate({
       appName: this.id,
