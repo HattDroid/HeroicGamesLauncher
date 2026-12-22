@@ -218,13 +218,6 @@ interface AsyncIPCFunctions {
     appName: string,
     runner: Runner
   ) => Promise<GameSettings | null>
-  getInstallInfo: (
-    appName: string,
-    runner: Runner,
-    installPlatform: InstallPlatform,
-    branch?: string,
-    build?: string
-  ) => Promise<InstallInfo | null>
   getInstallInfoResult: (
     appName: string,
     runner: Runner,

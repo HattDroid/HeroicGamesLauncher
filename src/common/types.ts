@@ -735,18 +735,6 @@ export type RemappableGamepadAction =
   | 'enter'
   | 'guide'
 
-export type GamepadActionStatus = Record<
-  ValidGamepadAction,
-  {
-    // handles basic repeat delay
-    triggeredAt: { [key: number]: number }
-    repeatDelay: false | number
-    // for initial post activation delay
-    activationDelay?: false | number
-    hasRepeated?: boolean
-  }
->
-
 export type ValidGamepadAction = GamepadActionArgs['action']
 
 export type GamepadActionArgs =

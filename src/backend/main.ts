@@ -12,11 +12,13 @@ import {
   GameStatus,
   MoveGameOutcome,
   StatusPromise,
+  ToolArgs,
+  ValidGamepadAction,
   WineInstallation,
   runnerCapabilities
 } from 'common/types'
 import { isDuplicateInstallError } from 'backend/storeManagers/steam/utils'
-import type { InstallResult } from 'common/types/game_manager'
+import type { InstallResult, LibraryManager } from 'common/types/game_manager'
 import * as path from 'path'
 import { join } from 'path'
 import {
@@ -858,41 +860,14 @@ addHandler('getGameSettings', async (event, appName, runner) => {
 })
 
 addHandler(
-  'getInstallInfo',
-  async (event, appName, runner, installPlatform, build, branch) => {
-    try {
-      const info = await libraryManagerMap[runner].getInstallInfo(
-        appName,
-        installPlatform,
-        {
-          branch,
-          build
-        }
-      )
-      if (info === undefined) return null
-      return info
-    } catch (error) {
-      logError(
-        error,
-        runner === 'legendary' ? LogPrefix.Legendary : LogPrefix.Gog
-      )
-      return null
-    }
-  }
-)
-
-addHandler(
   'getInstallInfoResult',
   async (event, appName, runner, installPlatform, build, branch) => {
+    const manager: LibraryManager = libraryManagerMap[runner]
     try {
-      const info = await libraryManagerMap[runner].getInstallInfo(
-        appName,
-        installPlatform,
-        {
-          branch,
-          build
-        }
-      )
+      const info = await manager.getInstallInfo(appName, installPlatform, {
+        branch,
+        build
+      })
       return { info: info ?? null }
     } catch (error) {
       logError(
@@ -993,29 +968,18 @@ addHandler(
   async (_e, appName) => await GameConfig.get(appName).getSettings()
 )
 
-addHandler('toggleDXVK', async (event, { appName, action }) =>
-  GameConfig.get(appName)
-    .getSettings()
-    .then(async (gameSettings) =>
-      DXVK.installRemove(gameSettings, 'dxvk', action)
+const toggleTool =
+  (tool: 'dxvk' | 'dxvk-nvapi' | 'vkd3d') =>
+  async (event: unknown, { appName, action }: ToolArgs) =>
+    DXVK.installRemove(
+      await GameConfig.get(appName).getSettings(),
+      tool,
+      action
     )
-)
 
-addHandler('toggleDXVKNVAPI', async (event, { appName, action }) =>
-  GameConfig.get(appName)
-    .getSettings()
-    .then(async (gameSettings) =>
-      DXVK.installRemove(gameSettings, 'dxvk-nvapi', action)
-    )
-)
-
-addHandler('toggleVKD3D', async (event, { appName, action }) =>
-  GameConfig.get(appName)
-    .getSettings()
-    .then(async (gameSettings) =>
-      DXVK.installRemove(gameSettings, 'vkd3d', action)
-    )
-)
+addHandler('toggleDXVK', toggleTool('dxvk'))
+addHandler('toggleDXVKNVAPI', toggleTool('dxvk-nvapi'))
+addHandler('toggleVKD3D', toggleTool('vkd3d'))
 
 addHandler('writeConfig', (event, { appName, config }) =>
   writeConfig(appName, config)
@@ -1029,16 +993,14 @@ addListener('setSetting', (event, { appName, key, value }) => {
   }
 })
 
-addHandler('refreshLibrary', async (e, library?) => {
-  if (library !== undefined && library !== 'all') {
+addHandler('refreshLibrary', async (e, library = 'all') => {
+  if (library !== 'all') {
     await libraryManagerMap[library].refresh()
-  } else {
-    const allRefreshPromises = []
-    for (const manager of Object.values(libraryManagerMap)) {
-      allRefreshPromises.push(manager.refresh())
-    }
-    await Promise.allSettled(allRefreshPromises)
+    return
   }
+  await Promise.allSettled(
+    Object.values(libraryManagerMap).map((manager) => manager.refresh())
+  )
 })
 
 // get pid/tid on launch and inject
@@ -1140,7 +1102,7 @@ addHandler(
       })
     }
 
-    if (path.startsWith(install.install_path)) {
+    if (install.install_path && path.startsWith(install.install_path)) {
       // we don't want to move a game in a subfolder of the current install directory
       // it will cause all game files to be deleted since moving moves all files to the
       // new directory and deletes the old one
@@ -1403,155 +1365,54 @@ addListener('cancelSavePathsDetection', (event, appName, runner) =>
 )
 
 // Simulate keyboard and mouse actions as if the real input device is used
-addHandler('gamepadAction', async (event, args) => {
+// Key codes: https://www.electronjs.org/docs/latest/api/accelerator
+const gamepadKeys: Partial<Record<ValidGamepadAction, string>> = {
+  prevPage: 'PageUp',
+  nextPage: 'PageDown',
+  padUp: 'Up',
+  padDown: 'Down',
+  padLeft: 'Left',
+  padRight: 'Right',
+  leftStickUp: 'Up',
+  leftStickDown: 'Down',
+  leftStickLeft: 'Left',
+  leftStickRight: 'Right',
+  esc: 'Esc',
+  tab: 'Tab',
+  shiftTab: 'Tab',
+  enter: 'Return'
+}
+
+addHandler('gamepadAction', async (event, { action, metadata }) => {
   // we can only receive gamepad events if the main window exists
   const mainWindow = getMainWindow()!
+  const { webContents } = mainWindow
 
-  const { action, metadata } = args
-
-  // `metadata` comes from getBoundingClientRect() (CSS pixels) while
-  // sendInputEvent expects window coordinates, so a zoomed UI would click
-  // somewhere else entirely.
-  const zoomFactor = mainWindow.webContents.zoomFactor || 1
-  const clickX = metadata ? Math.round(metadata.x * zoomFactor) : 0
-  const clickY = metadata ? Math.round(metadata.y * zoomFactor) : 0
-
-  const inputEvents: (
-    | Electron.MouseInputEvent
-    | Electron.MouseWheelInputEvent
-    | Electron.KeyboardInputEvent
-  )[] = []
-
-  /*
-   * How to extend:
-   *
-   * Valid values for type are 'keyDown', 'keyUp' and 'char'
-   * Valid values for keyCode are defined here:
-   * https://www.electronjs.org/docs/latest/api/accelerator#available-key-codes
-   *
-   */
-  switch (action) {
-    case 'rightStickUp':
-      inputEvents.push({
-        type: 'mouseWheel',
-        deltaY: 50,
-        x: mainWindow.getBounds().width / 2,
-        y: mainWindow.getBounds().height / 2
-      })
-      break
-    case 'rightStickDown':
-      inputEvents.push({
-        type: 'mouseWheel',
-        deltaY: -50,
-        x: mainWindow.getBounds().width / 2,
-        y: mainWindow.getBounds().height / 2
-      })
-      break
-    case 'prevPage':
-      inputEvents.push({
-        type: 'keyDown',
-        keyCode: 'PageUp'
-      })
-      inputEvents.push({
-        type: 'keyUp',
-        keyCode: 'PageUp'
-      })
-      break
-    case 'nextPage':
-      inputEvents.push({
-        type: 'keyDown',
-        keyCode: 'PageDown'
-      })
-      inputEvents.push({
-        type: 'keyUp',
-        keyCode: 'PageDown'
-      })
-      break
-    case 'leftStickUp':
-    case 'leftStickDown':
-    case 'leftStickLeft':
-    case 'leftStickRight':
-    case 'padUp':
-    case 'padDown':
-    case 'padLeft':
-    case 'padRight':
-      // spatial navigation
-      inputEvents.push({
-        type: 'keyDown',
-        keyCode: action.replace(/pad|leftStick/, '')
-      })
-      inputEvents.push({
-        type: 'keyUp',
-        keyCode: action.replace(/pad|leftStick/, '')
-      })
-      break
-    case 'rightClick':
-      inputEvents.push({
-        type: 'mouseDown',
-        button: 'right',
-        x: clickX,
-        y: clickY
-      })
-      inputEvents.push({
-        type: 'mouseUp',
-        button: 'right',
-        x: clickX,
-        y: clickY
-      })
-      break
-    case 'back':
-      mainWindow.webContents.goBack()
-      break
-    case 'esc':
-      inputEvents.push({
-        type: 'keyDown',
-        keyCode: 'Esc'
-      })
-      inputEvents.push({
-        type: 'keyUp',
-        keyCode: 'Esc'
-      })
-      break
-    case 'tab':
-      inputEvents.push(
-        {
-          type: 'keyDown',
-          keyCode: 'Tab'
-        },
-        {
-          type: 'keyUp',
-          keyCode: 'Tab'
-        }
-      )
-      break
-    case 'shiftTab':
-      inputEvents.push(
-        {
-          type: 'keyDown',
-          keyCode: 'Tab',
-          modifiers: ['shift']
-        },
-        {
-          type: 'keyUp',
-          keyCode: 'Tab',
-          modifiers: ['shift']
-        }
-      )
-      break
-    case 'enter':
-      inputEvents.push({
-        type: 'keyDown',
-        keyCode: 'Return'
-      })
-      inputEvents.push({
-        type: 'keyUp',
-        keyCode: 'Return'
-      })
-      break
-  }
-
-  if (inputEvents.length) {
-    inputEvents.forEach((event) => mainWindow.webContents.sendInputEvent(event))
+  const keyCode = gamepadKeys[action]
+  if (keyCode) {
+    const modifiers: Electron.KeyboardInputEvent['modifiers'] =
+      action === 'shiftTab' ? ['shift'] : []
+    webContents.sendInputEvent({ type: 'keyDown', keyCode, modifiers })
+    webContents.sendInputEvent({ type: 'keyUp', keyCode, modifiers })
+  } else if (action === 'rightStickUp' || action === 'rightStickDown') {
+    const { width, height } = mainWindow.getBounds()
+    webContents.sendInputEvent({
+      type: 'mouseWheel',
+      deltaY: action === 'rightStickUp' ? 50 : -50,
+      x: width / 2,
+      y: height / 2
+    })
+  } else if (action === 'rightClick') {
+    // `metadata` comes from getBoundingClientRect() (CSS pixels) while
+    // sendInputEvent expects window coordinates, so a zoomed UI would click
+    // somewhere else entirely.
+    const zoomFactor = webContents.zoomFactor || 1
+    const x = Math.round(metadata.x * zoomFactor)
+    const y = Math.round(metadata.y * zoomFactor)
+    webContents.sendInputEvent({ type: 'mouseDown', button: 'right', x, y })
+    webContents.sendInputEvent({ type: 'mouseUp', button: 'right', x, y })
+  } else if (action === 'back') {
+    webContents.goBack()
   }
 })
 

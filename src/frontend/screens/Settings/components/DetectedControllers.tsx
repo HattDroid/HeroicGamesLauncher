@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button, SettingRow } from 'frontend/components/UI'
-import { detectGamepadLayout } from 'frontend/helpers/gamepad'
-import type { GamepadLayout } from 'frontend/helpers/gamepad'
+import {
+  detectGamepadLayout,
+  type GamepadLayout
+} from 'frontend/helpers/gamepadLayouts'
 import { useControllerBattery } from 'frontend/hooks/useControllerBattery'
 import './DetectedControllers.css'
 

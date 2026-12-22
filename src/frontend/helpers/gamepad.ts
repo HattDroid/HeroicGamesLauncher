@@ -1,17 +1,14 @@
 import {
   AppSettings,
-  GamepadActionStatus,
   RemappableGamepadAction,
   ValidGamepadAction
 } from 'common/types'
 import {
-  checkGameCube,
-  checkPS3Clone1,
-  checkStandard,
-  checkN64Clone1,
-  checkGenius1,
-  checkNintendo
-} from './gamepad_layouts'
+  ButtonMapping,
+  detectGamepadLayout,
+  getMappedButtonFrom,
+  readGamepad
+} from './gamepadLayouts'
 import { VirtualKeyboardController } from './virtualKeyboard'
 import {
   clearGamepadRowFocus,
@@ -23,7 +20,6 @@ import {
   moveSettingsFocusHorizontal,
   MODAL_SELECTOR
 } from './settingsFocus'
-import { DEFAULT_GAMEPAD_BUTTONS, getMappedButtonFrom } from './gamepadMapping'
 
 const SCROLL_REPEAT_DELAY = 50
 
@@ -96,9 +92,7 @@ export const setWebviewInputTarget = (target: WebviewInputTarget | null) => {
   webviewTarget = target
 }
 
-// Actions that can hand control to a store webview when it isn't driving yet.
-const ENTER_WEBVIEW_ACTIONS: ValidGamepadAction[] = [
-  'mainAction',
+const NAVIGATION_ACTIONS: ValidGamepadAction[] = [
   'padUp',
   'padDown',
   'padLeft',
@@ -125,7 +119,10 @@ function isSidebarStoreLink(el: Element | null | undefined): boolean {
  */
 function shouldEnterWebview(action: ValidGamepadAction): boolean {
   if (!webviewTarget || webviewHasFocus) return false
-  if (!ENTER_WEBVIEW_ACTIONS.includes(action)) return false
+  // Actions that can hand control to a store webview when it isn't driving yet
+  if (action !== 'mainAction' && !NAVIGATION_ACTIONS.includes(action)) {
+    return false
+  }
   const el = document.querySelector<HTMLElement>(':focus')
   if (!el || el === document.body || el.tagName === 'WEBVIEW') return true
   if (action === 'mainAction' && isSidebarStoreLink(el)) return true
@@ -140,112 +137,59 @@ function enterWebview() {
   webviewTarget.send({ type: 'enter' })
 }
 
-/**
- * Translates a `ValidGamepadAction` into a command for the focused webview.
- * Returns `false` for actions the host must keep handling itself (e.g.
- * `guide` toggles Console Mode in the host) so the caller can fall through.
- */
-function handleWebviewAction(action: ValidGamepadAction): boolean {
-  if (!webviewTarget) return false
-  switch (action) {
-    case 'guide':
-      // Host keeps ownership of the guide button (Console Mode toggle).
-      return false
-    case 'rightClick':
-      // X focuses the URL bar, which lives in the host's WebviewControls.
-      webviewTarget.focusUrlBar()
-      return true
-    case 'back':
-      // B leaves the webview and hands control back to the host sidebar.
-      // Page history stays on L1/R1 (prevPage/nextPage).
-      webviewTarget.exit()
-      return true
-    case 'mainAction':
-    case 'enter':
-      webviewTarget.send({ type: 'click' })
-      return true
-    case 'altAction':
-      webviewTarget.send({ type: 'focusSearch' })
-      return true
-    case 'prevPage':
-      webviewTarget.send({ type: 'goBack' })
-      return true
-    case 'nextPage':
-      webviewTarget.send({ type: 'goForward' })
-      return true
-    case 'padUp':
-    case 'leftStickUp':
-      webviewTarget.send({ type: 'navigate', direction: 'up' })
-      return true
-    case 'padDown':
-    case 'leftStickDown':
-      webviewTarget.send({ type: 'navigate', direction: 'down' })
-      return true
-    case 'padLeft':
-    case 'leftStickLeft':
-      webviewTarget.send({ type: 'navigate', direction: 'left' })
-      return true
-    case 'padRight':
-    case 'leftStickRight':
-      webviewTarget.send({ type: 'navigate', direction: 'right' })
-      return true
-    case 'rightStickUp':
-      webviewTarget.send({ type: 'scroll', direction: 'up' })
-      return true
-    case 'rightStickDown':
-      webviewTarget.send({ type: 'scroll', direction: 'down' })
-      return true
-    default:
-      // Other actions (esc, tab, shiftTab, keyboardClick,
-      // rightStickLeft/Right) aren't relevant while a webview is focused.
-      return true
-  }
+const WEBVIEW_COMMANDS: Partial<Record<ValidGamepadAction, WebviewCommand>> = {
+  mainAction: { type: 'click' },
+  enter: { type: 'click' },
+  altAction: { type: 'focusSearch' },
+  prevPage: { type: 'goBack' },
+  nextPage: { type: 'goForward' },
+  padUp: { type: 'navigate', direction: 'up' },
+  padDown: { type: 'navigate', direction: 'down' },
+  padLeft: { type: 'navigate', direction: 'left' },
+  padRight: { type: 'navigate', direction: 'right' },
+  leftStickUp: { type: 'navigate', direction: 'up' },
+  leftStickDown: { type: 'navigate', direction: 'down' },
+  leftStickLeft: { type: 'navigate', direction: 'left' },
+  leftStickRight: { type: 'navigate', direction: 'right' },
+  rightStickUp: { type: 'scroll', direction: 'up' },
+  rightStickDown: { type: 'scroll', direction: 'down' }
 }
 
-let actions: GamepadActionStatus
+/**
+ * Handles an action while a webview has the controller. Returns `false` for
+ * actions the host must keep handling itself: `guide` toggles Console Mode.
+ */
+function handleWebviewAction(action: ValidGamepadAction): boolean {
+  if (!webviewTarget || action === 'guide') return false
+  const command = WEBVIEW_COMMANDS[action]
+  // X focuses the URL bar, which lives in the host's WebviewControls. B hands
+  // control back to the host sidebar.
+  if (action === 'rightClick') webviewTarget.focusUrlBar()
+  else if (action === 'back') webviewTarget.exit()
+  else if (command) webviewTarget.send(command)
+  return true
+}
+
+interface ActionState {
+  /** When it was pressed or repeated last, per controller. 0: not pressed */
+  triggeredAt: Record<number, number>
+  hasRepeated?: boolean
+}
+
+let actionStates: Partial<Record<ValidGamepadAction, ActionState>> = {}
+let repeatDelay = 0
+let initialRepeatDelay = 0
 
 // user preferences, refreshed by `updateGamepadActions`
 let stickDeadzone = 0.15
-let buttonMapping: Partial<Record<RemappableGamepadAction, number | null>> = {}
+let buttonMapping: ButtonMapping = {}
 let guideButtonDisabled = false
 
 export const GAMEPAD_MAPPING_CHANGED_EVENT = 'gamepad-mapping-changed'
 
-export type GamepadLayout =
-  | 'standard'
-  | 'nintendo'
-  | 'gamecube'
-  | 'ps3-clone'
-  | 'n64-clone'
-  | 'genius'
-
-// which button layout Heroic uses for a controller, based on the id reported by
-// the browser (`... Vendor: 054c Product: 0ce6 ...` or `054c-0ce6-name`)
-export const detectGamepadLayout = (id: string): GamepadLayout => {
-  if (/gamecube|0337/i.test(id)) return 'gamecube'
-  if (/2563.*0523/i.test(id)) return 'ps3-clone'
-  if (/0079.*0006/i.test(id)) return 'n64-clone'
-  if (/0583.*a009/i.test(id)) return 'genius'
-  if (/057e.*(2006|2007|2009)/i.test(id)) return 'nintendo'
-  return 'standard'
-}
-
 // physical button currently bound to an action (user mapping over defaults)
 export const getMappedButton = (action: RemappableGamepadAction) =>
   getMappedButtonFrom(buttonMapping, action)
-
-export { DEFAULT_GAMEPAD_BUTTONS }
-
-const NAVIGATION_ACTIONS: ValidGamepadAction[] = [
-  'padUp',
-  'padDown',
-  'padLeft',
-  'padRight',
-  'leftStickUp',
-  'leftStickDown',
-  'leftStickLeft',
-  'leftStickRight'
-]
 
 /**
  * Chromium scrolls a newly focused element into view, but it has no idea about
@@ -278,46 +222,9 @@ export const updateGamepadActions = async () => {
 
   window.dispatchEvent(new Event(GAMEPAD_MAPPING_CHANGED_EVENT))
 
-  // input should be cloned to prevent variables from being re-used
-  // across different controller indexes
-  const basicGamepadInputRepeat = {
-    triggeredAt: {},
-    repeatDelay: settings.gamepadRepeatDelay,
-    activationDelay: settings.gamepadInitialRepeatDelay
-  }
-
-  // store the status and metadata for each action
-  // triggeredAt is a hash with controllerIndex as keys and a timestamp or 0 (inactive)
-  // this keeps track of the moment a button/trigger/stick is activated
-  // we use this to know when to fire events
-  actions = {
-    padUp: structuredClone(basicGamepadInputRepeat),
-    padDown: structuredClone(basicGamepadInputRepeat),
-    padLeft: structuredClone(basicGamepadInputRepeat),
-    padRight: structuredClone(basicGamepadInputRepeat),
-    leftStickUp: structuredClone(basicGamepadInputRepeat),
-    leftStickDown: structuredClone(basicGamepadInputRepeat),
-    leftStickLeft: structuredClone(basicGamepadInputRepeat),
-    leftStickRight: structuredClone(basicGamepadInputRepeat),
-    rightStickUp: { triggeredAt: {}, repeatDelay: SCROLL_REPEAT_DELAY },
-    rightStickDown: { triggeredAt: {}, repeatDelay: SCROLL_REPEAT_DELAY },
-    rightStickLeft: { triggeredAt: {}, repeatDelay: SCROLL_REPEAT_DELAY },
-    rightStickRight: { triggeredAt: {}, repeatDelay: SCROLL_REPEAT_DELAY },
-    mainAction: { triggeredAt: {}, repeatDelay: false },
-    back: { triggeredAt: {}, repeatDelay: false },
-    altAction: { triggeredAt: {}, repeatDelay: false },
-    rightClick: { triggeredAt: {}, repeatDelay: false },
-    prevPage: { triggeredAt: {}, repeatDelay: false },
-    nextPage: { triggeredAt: {}, repeatDelay: false },
-    prevTab: { triggeredAt: {}, repeatDelay: false },
-    nextTab: { triggeredAt: {}, repeatDelay: false },
-    esc: { triggeredAt: {}, repeatDelay: false },
-    tab: { triggeredAt: {}, repeatDelay: false },
-    shiftTab: { triggeredAt: {}, repeatDelay: false },
-    keyboardClick: { triggeredAt: {}, repeatDelay: false },
-    enter: { triggeredAt: {}, repeatDelay: false },
-    guide: { triggeredAt: {}, repeatDelay: false }
-  }
+  repeatDelay = settings.gamepadRepeatDelay
+  initialRepeatDelay = settings.gamepadInitialRepeatDelay
+  actionStates = {}
 }
 
 export const initGamepad = () => {
@@ -352,53 +259,30 @@ export const initGamepad = () => {
     pressed: boolean,
     controllerIndex: number
   ) {
-    if (!actions) return
-    if (isControllerNavDisabled() || gamepadPassthrough) return
-
-    if (!document.hasFocus()) {
-      // ignore gamepad events if Heroic is not the focused app
-      //
-      // the browser still detects the gamepad interactions even
-      // if the screen is not focused when playing a game.
-      //
-      // `document.hasFocus()` (instead of a `window.blur` flag) is
-      // intentional: focusing a store <webview> fires `blur` on the host but
-      // the window still owns focus, and a blur flag would disable the pad.
-      return
-    }
-
-    const data = actions[action]
+    const data = (actionStates[action] ??= { triggeredAt: {} })
     const triggeredAt = data.triggeredAt[controllerIndex]
 
     if (!pressed) {
-      // set 0 if not pressed (means inactive button)
       data.triggeredAt[controllerIndex] = 0
       data.hasRepeated = false
       return
     }
 
-    const now = new Date().getTime()
+    const now = Date.now()
     const wasActive = triggeredAt !== 0
 
     let shouldRepeat = false
-    if (wasActive && data.repeatDelay) {
-      // base delay is just the repeat
-      let totalDelay = data.repeatDelay
-      // if input hasn't repeated and we want to consider activation delay,
-      // add in that time to total delay if present
-      if (!data.hasRepeated) totalDelay += data.activationDelay || 0
-
-      // it it was active, check if the action should be repeated
-      if (now - triggeredAt > totalDelay) {
+    const isNavigation = NAVIGATION_ACTIONS.includes(action)
+    if (wasActive && (isNavigation || action.startsWith('rightStick'))) {
+      let delay = isNavigation ? repeatDelay : SCROLL_REPEAT_DELAY
+      if (isNavigation && !data.hasRepeated) delay += initialRepeatDelay
+      if (now - triggeredAt > delay) {
         shouldRepeat = true
-        // should no longer consider activation delay
         data.hasRepeated = true
       }
     }
 
     if (!wasActive || shouldRepeat) {
-      // console.log(`Action: ${action}`)
-
       // update timestamps for repeaters
       data.triggeredAt[controllerIndex] = now
 
@@ -461,12 +345,12 @@ export const initGamepad = () => {
       // check special cases for the different actions, more details on the wiki
       switch (action) {
         case 'mainAction':
-          if (shouldSimulateClick()) {
+          if (isSelect() || isMuiSelect()) {
             // selects open on Enter, which also works when the window is
             // zoomed (a synthetic mouse click uses unzoomed coordinates)
             action = 'enter'
           } else if (isGameCard()) {
-            action = 'mainAction'
+            break
           } else if (VirtualKeyboardController.isButtonFocused()) {
             action = 'keyboardClick'
           } else if (isTextInput()) {
@@ -483,10 +367,10 @@ export const initGamepad = () => {
             // closes the keyboard if present
             VirtualKeyboardController.destroy()
             return
-          } else if (insideDialog()) {
+          } else if (el?.closest('.MuiDialog-root')) {
             closeDialog()
             return
-          } else if (insideDropdown()) {
+          } else if (el?.closest('.dropdown')) {
             closeDropdown()
             return
           } else if (isSelect()) {
@@ -494,7 +378,7 @@ export const initGamepad = () => {
             el?.blur()
             el?.focus()
             return
-          } else if (isInMuiPopover()) {
+          } else if (el?.closest('.MuiPopover-root')) {
             action = 'tab'
           } else if (isContextMenu()) {
             action = 'rightClick'
@@ -505,8 +389,13 @@ export const initGamepad = () => {
         case 'altAction':
           if (isGameCard()) {
             // launch game on pressing Y
-            if (playable()) playGame()
-            else installGame()
+            const card = el?.parentElement
+            const isInstalled = card?.classList.contains('installed')
+            card
+              ?.querySelector<HTMLButtonElement>(
+                isInstalled ? '.playIcon' : '.downIcon'
+              )
+              ?.click()
           } else if (VirtualKeyboardController.isActive()) {
             VirtualKeyboardController.space()
             return
@@ -544,12 +433,7 @@ export const initGamepad = () => {
                 if (moveVerticalFocus(1)) return
                 // MUI Selects open on arrow down, which is usually not your intention
                 // when navigating down with the stick, so we change the action to tab
-                if (isMuiSelect()) {
-                  action = 'tab'
-                }
-                if (isMuiDialogCloseButton()) {
-                  action = 'tab'
-                }
+                if (isMuiSelect() || isMuiDialogCloseButton()) action = 'tab'
                 break
               case 'padUp':
               case 'leftStickUp':
@@ -618,78 +502,25 @@ export const initGamepad = () => {
     return el
   }
 
-  const shouldSimulateClick = () => isSelect() || isMuiSelect()
-  function isSelect() {
+  const hasClass = (name: string) =>
+    !!currentElement()?.classList.contains(name)
+  const parentHasClass = (name: string) =>
+    !!currentElement()?.parentElement?.classList.contains(name)
+
+  const isSelect = () => currentElement()?.tagName === 'SELECT'
+  const isTextInput = () => {
     const el = currentElement()
-    if (!el) return false
-
-    return el.tagName === 'SELECT'
+    return el instanceof HTMLInputElement && el.type === 'text'
   }
+  const isGameCard = () => parentHasClass('gameCard')
+  const isContextMenu = () => parentHasClass('MuiMenu-list')
+  const isMuiSelect = () => hasClass('MuiSelect-select')
+  const isMuiSlider = () => hasClass('MuiSlider-root')
+  const insideMuiSlider = () =>
+    hasClass('MuiSlider-thumb') || parentHasClass('MuiSlider-thumb')
+  const isMuiDialogCloseButton = () =>
+    hasClass('MuiIconButton-root') && parentHasClass('MuiDialog-paper')
 
-  function isTextInput() {
-    const el = currentElement()
-    if (!el) return false
-
-    return el.tagName === 'INPUT' && (el as HTMLInputElement).type === 'text'
-  }
-
-  function isGameCard() {
-    const el = currentElement()
-    if (!el) return false
-
-    const parent = el.parentElement
-    if (!parent) return false
-
-    return parent.classList.contains('gameCard')
-  }
-
-  function isContextMenu() {
-    const el = currentElement()
-    if (!el) return false
-
-    const parent = el.parentElement
-    if (!parent) return false
-
-    return parent.classList.contains('MuiMenu-list')
-  }
-
-  function isMuiSelect() {
-    const el = currentElement()
-    if (!el) return false
-
-    return el.classList.contains('MuiSelect-select')
-  }
-
-  // this is for if we're hovering above a MUISlider
-  function isMuiSlider() {
-    const el = currentElement()
-
-    if (!el) return false
-
-    return el.classList.contains('MuiSlider-root')
-  }
-
-  // this function is if slider stole focus and user is now
-  // iterating through slider
-  function insideMuiSlider() {
-    const el = currentElement()
-
-    if (!el) return false
-    if (el.classList.contains('MuiSlider-thumb')) return true
-
-    const parent = el.parentElement
-    if (!parent) return false
-
-    if (parent.classList.contains('MuiSlider-thumb')) return true
-
-    return false
-  }
-
-  /**
-   * Settings is a vertical form whose content sits far to the right of the
-   * sidebar, so spatial navigation prefers the sidebar when moving down. Walk
-   * the focus order instead, except where the arrow keys belong to the control.
-   */
   function isSettingsRow() {
     const el = currentElement()
     if (!el || !el.closest('.Settings, .settingsDialogContent')) return false
@@ -746,175 +577,49 @@ export const initGamepad = () => {
     return true
   }
 
-  function isMuiDialogCloseButton() {
-    const el = currentElement()
-    if (!el) return false
-
-    const isIconButton = el.classList.contains('MuiIconButton-root')
-    if (!isIconButton) return false
-
-    const parent = el.parentElement
-    if (!parent) return false
-    return parent.classList.contains('MuiDialog-paper')
-  }
-
-  function isInMuiPopover() {
-    const el = currentElement()
-    if (!el) return false
-
-    return !!el.closest('.MuiPopover-root')
-  }
-
-  function playable() {
-    const el = currentElement()
-    if (!el) return false
-
-    const parent = el.parentElement
-    if (!parent) return false
-
-    const classes = parent.classList
-    const isGameCard =
-      classes.contains('gameCard') || classes.contains('gameListItem')
-    const isInstalled = classes.contains('installed')
-    return isGameCard && isInstalled
-  }
-
-  function playGame() {
-    const el = currentElement()
-    if (!el) return false
-
-    const parent = el.parentElement
-    if (!parent) return false
-
-    const playButton = parent.querySelector<HTMLButtonElement>('.playIcon')
-    if (playButton) playButton.click()
-
-    return true
-  }
-
-  function installGame() {
-    const el = currentElement()
-    if (!el) return false
-
-    const parent = el.parentElement
-    if (!parent) return false
-
-    const installButton = parent.querySelector<HTMLButtonElement>('.downIcon')
-    if (installButton) installButton.click()
-
-    return true
-  }
-
-  function insideDialog() {
-    const el = currentElement()
-    if (!el) return false
-
-    return !!el.closest('.MuiDialog-root')
-  }
-
   function closeDialog() {
-    const el = currentElement()
-    if (!el) return false
-
-    const dialog = el.closest('.MuiDialog-root')
-    if (!dialog) return false
-
-    const closeButton = dialog.querySelector<HTMLButtonElement>(
-      '[aria-label="close"]'
-    )
-    if (!closeButton) return false
-
-    closeButton.click()
-
-    return true
-  }
-
-  function insideDropdown() {
-    const el = currentElement()
-    if (!el) return false
-
-    return !!el.closest('.dropdown')
+    currentElement()
+      ?.closest('.MuiDialog-root')
+      ?.querySelector<HTMLButtonElement>('[aria-label="close"]')
+      ?.click()
   }
 
   function closeDropdown() {
-    const el = currentElement()
-    if (!el) return false
-
-    const dropdown = el.closest('.dropdownContainer')
-    if (!dropdown) return false
-
-    const closeButton =
-      dropdown.querySelector<HTMLButtonElement>('.dropdownButton')
-    if (!closeButton) return false
-
+    const button = currentElement()
+      ?.closest('.dropdownContainer')
+      ?.querySelector<HTMLButtonElement>('.dropdownButton')
     // close selection, return focus to button
-    closeButton.click()
-    closeButton.focus()
-
-    return true
+    button?.click()
+    button?.focus()
   }
 
   function metadata() {
     const el = currentElement()
-    if (el) {
-      const rect = el.getBoundingClientRect()
-      return {
-        elementTag: el.tagName,
-        x: Math.round(rect.x + rect.width / 2),
-        y: Math.round(rect.y + rect.height / 2)
-      }
-    } else {
-      return undefined
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    return {
+      elementTag: el.tagName,
+      x: Math.round(rect.x + rect.width / 2),
+      y: Math.round(rect.y + rect.height / 2)
     }
   }
 
-  /**
-   * Returns true, if the vendor ID is from valve, else false.
-   *
-   * @param gamepad
-   */
-  function isValveGamepad(gamepad: Gamepad | null) {
-    // Chromium formats ids differently per platform
-    // ("... Vendor: 28de ..." on Windows, "28de-11ff-name" on macOS)
-    return !!gamepad && /28de/i.test(gamepad.id)
-  }
+  // Chromium formats ids differently per platform
+  // ("... Vendor: 28de ..." on Windows, "28de-11ff-name" on macOS)
+  const isValveGamepad = (gamepad: Gamepad) => /28de/i.test(gamepad.id)
 
   /**
-   * Returns gamepads that are from valve
-   * - virtual gamepads through Steam Input
-   * - real gamepads like Steam Deck or Steam Controller
-   *
-   * @param gamepads
+   * Steam Input adds a virtual gamepad for a real one, so without this each
+   * press counts twice. Both have nearly the same timestamp.
    */
-  function filterValveGamepads(gamepads: (Gamepad | null)[]) {
-    return gamepads.filter(isValveGamepad)
-  }
-
-  /**
-   * Returns true, if the gamepad is masked through Steam Input.
-   * Checks if the timestamp of the gamepad is nearly identical of one of the valve gamepads.
-   * There is a threshold of 10, because the timestamps differ from time to time.
-   *
-   * Attention: Without filtering masked gamepads, you have 2 button presses at the same time.
-   *
-   * @param valveGamepads
-   * @param gamepad
-   */
-  function isMaskedGamepad(
-    valveGamepads: (Gamepad | null)[],
-    gamepad: Gamepad
-  ) {
-    return valveGamepads.find(
-      (valveGamepad) =>
-        valveGamepad &&
-        Math.abs(valveGamepad.timestamp - gamepad.timestamp) <= 10
+  const isMaskedGamepad = (gamepads: (Gamepad | null)[], gamepad: Gamepad) =>
+    !isValveGamepad(gamepad) &&
+    gamepads.some(
+      (other) =>
+        other &&
+        isValveGamepad(other) &&
+        Math.abs(other.timestamp - gamepad.timestamp) <= 10
     )
-  }
-
-  function isValidGamepad(gamepads: (Gamepad | null)[], gamepad: Gamepad) {
-    const valveGamepads = filterValveGamepads(gamepads)
-    return isValveGamepad(gamepad) || !isMaskedGamepad(valveGamepads, gamepad)
-  }
 
   // Per axis/controller latch so sticks engage and release with different
   // thresholds. Without it a worn stick parked near the threshold repeats the
@@ -946,67 +651,37 @@ export const initGamepad = () => {
     })
   }
 
-  // check all the buttons and axes every frame if gamepads are connected
-  function updateStatus() {
+  function readControllers() {
+    // `document.hasFocus()` (instead of a `window.blur` flag) is intentional:
+    // focusing a store <webview> fires `blur` on the host but the window still
+    // owns focus, and a blur flag would disable the pad.
+    if (!document.hasFocus()) return
+    if (isControllerNavDisabled() || gamepadPassthrough) return
+
     const gamepads = navigator.getGamepads()
-
-    controllers.forEach((index) => {
+    for (const index of controllers) {
       const controller = gamepads[index]
-      if (!controller || !isValidGamepad(gamepads, controller)) return
-
-      // logState(index)
-
-      const buttons = controller.buttons
-      const axes = withStickHysteresis(controller.axes, index)
+      if (!controller || isMaskedGamepad(gamepads, controller)) continue
       try {
-        switch (detectGamepadLayout(controller.id)) {
-          case 'gamecube':
-            checkGameCube(buttons, axes, index, checkAction)
-            break
-          case 'ps3-clone':
-            checkPS3Clone1(buttons, axes, index, checkAction)
-            break
-          case 'n64-clone':
-            checkN64Clone1(buttons, axes, index, checkAction)
-            break
-          case 'genius':
-            checkGenius1(buttons, axes, index, checkAction)
-            break
-          case 'nintendo':
-            checkNintendo(buttons, axes, index, checkAction, buttonMapping)
-            break
-          default:
-            // most controllers follow the standard mapping and, if not exact,
-            // it still covers the left stick and the main 2 buttons
-            checkStandard(buttons, axes, index, checkAction, buttonMapping)
-        }
+        readGamepad(
+          detectGamepadLayout(controller.id),
+          controller.buttons,
+          withStickHysteresis(controller.axes, index),
+          (action, pressed) => checkAction(action, pressed, index),
+          buttonMapping
+        )
       } catch (error) {
         console.log('Gamepad error:', error)
       }
-    })
+    }
+  }
 
+  // check all the buttons and axes every frame if gamepads are connected
+  function updateStatus() {
+    readControllers()
     isPolling = controllers.length > 0
     if (isPolling) requestAnimationFrame(updateStatus)
   }
-
-  // function logState(index: number) {
-  //   const controller = navigator.getGamepads()[index]
-  //   if (!controller) return
-
-  //   const buttons = controller.buttons
-  //   const axes = controller.axes
-
-  //   for (const button in buttons) {
-  //     if (buttons[button].pressed)
-  //       console.log(`button ${button} pressed ${buttons[button].value}`)
-  //   }
-  //   for (const axis in axes) {
-  //     if (axes[axis] < -0.2 && axes[axis] >= -1)
-  //       console.log(`axis ${axis} activated negative`)
-  //     if (axes[axis] > 0.2 && axes[axis] <= 1)
-  //       console.log(`axis ${axis} activated positive`)
-  //   }
-  // }
 
   function connecthandler(e: GamepadEvent) {
     console.log('controller connected event')
@@ -1132,10 +807,6 @@ export const setControllerEnabledInConsole = (value: boolean) => {
   controllerEnabledInConsole = value
 }
 
-export const toggleControllerIsDisabled = (value: boolean | undefined) => {
-  if (value !== undefined) {
-    controllerIsDisabled = value
-  } else {
-    controllerIsDisabled = !controllerIsDisabled
-  }
+export const toggleControllerIsDisabled = (value = !controllerIsDisabled) => {
+  controllerIsDisabled = value
 }

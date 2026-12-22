@@ -184,7 +184,6 @@ export default function WebView() {
     amazonStore,
     itchioStore,
     zoomStore,
-    wikiURL,
     epicLoginUrl,
     gogLoginUrl,
     zoomLoginUrl,

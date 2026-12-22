@@ -134,7 +134,6 @@ export default {
   getAvailableCyberpunkMods: makeHandlerInvoker('getAvailableCyberpunkMods'),
   setCyberpunModConfig: makeHandlerInvoker('setCyberpunkModConfig'),
   getGameSettings: makeHandlerInvoker('getGameSettings'),
-  getInstallInfo: makeHandlerInvoker('getInstallInfo'),
   getInstallInfoResult: makeHandlerInvoker('getInstallInfoResult'),
   runWineCommand: makeHandlerInvoker('runWineCommand'),
   onConnectivityChanged: frontendListenerSlot('connectivity-changed'),

@@ -316,15 +316,13 @@ async function addToQueue(
       element.params.appName
     )
     if (!gameInfo?.isEAManaged && !gameInfo?.isUbisoftManaged) {
-      const installInfo = await libraryManagerMap[
-        element.params.runner
-      ].getInstallInfo(
-        element.params.appName,
-        element.params.platformToInstall,
-        {
-          branch: element.params.branch,
-          build: element.params.build
-        }
+      const { appName, runner, platformToInstall, branch, build } =
+        element.params
+      const manager: LibraryManager = libraryManagerMap[runner]
+      const installInfo = await manager.getInstallInfo(
+        appName,
+        platformToInstall,
+        { branch, build }
       )
 
       let size = installInfo?.manifest?.download_size

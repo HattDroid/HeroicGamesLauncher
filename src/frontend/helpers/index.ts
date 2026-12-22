@@ -2,27 +2,12 @@ import { getIntlLocale } from './games'
 import type {
   InstallProgress,
   Runner,
-  GameSettings,
   InstallPlatform,
-  InstallInfo,
   CloudSyncResult
 } from 'common/types'
 
 import * as fileSize from 'filesize'
 
-
-const writeConfig = window.api.writeConfig
-
-const notify = (args: { title: string; body: string }) =>
-  window.api.notify(args)
-
-const loginPage = window.api.openLoginPage
-
-const sidInfoPage = window.api.openSidInfoPage
-
-const handleQuit = window.api.quit
-
-const openDiscordLink = window.api.openDiscordLink
 
 const formatSize = fileSize.partial({ base: 2 }) as (arg: unknown) => string
 // filesize throws on NaN/undefined, which would crash the whole page, so
@@ -31,8 +16,6 @@ export const size = (arg: unknown) =>
   arg != null && arg !== '' && Number.isFinite(Number(arg))
     ? formatSize(arg)
     : ''
-
-const sendKill = window.api.kill
 
 const syncSaves = async (
   savesPath: string,
@@ -48,77 +31,37 @@ const syncSaves = async (
   })
 }
 
-const getGameInfo = async (appName: string, runner: Runner) => {
-  return window.api.getGameInfo(appName, runner)
-}
-
-const getGameSettings = async (
-  appName: string,
+const toStorePlatform = (
+  platform: InstallPlatform,
   runner: Runner
-): Promise<GameSettings | null> => {
-  return window.api.getGameSettings(appName, runner)
+): InstallPlatform => {
+  if (runner === 'legendary') return platform
+  if (platform === 'Mac') return 'osx'
+  return platform === 'Windows' ? 'windows' : platform
 }
 
-const getInstallInfo = async (
-  appName: string,
-  runner: Runner,
-  installPlatform: InstallPlatform,
-  build?: string,
-  branch?: string
-): Promise<InstallInfo | null> => {
-  return window.api.getInstallInfo(
-    appName,
-    runner,
-    handleRunnersPlatforms(installPlatform, runner),
-    build,
-    branch
-  )
-}
 const getInstallInfoResult = async (
   appName: string,
   runner: Runner,
-  installPlatform: InstallPlatform,
+  platform: InstallPlatform,
   build?: string,
   branch?: string
-): Promise<{ info: InstallInfo | null; error?: string }> => {
-  return window.api.getInstallInfoResult(
+) =>
+  window.api.getInstallInfoResult(
     appName,
     runner,
-    handleRunnersPlatforms(installPlatform, runner),
+    toStorePlatform(platform, runner),
     build,
     branch
   )
-}
 
-function handleRunnersPlatforms(
-  platform: InstallPlatform,
-  runner: Runner
-): InstallPlatform {
-  if (runner === 'legendary') {
-    return platform
-  }
-  switch (platform) {
-    case 'Mac':
-      return 'osx'
-    case 'Windows':
-      return 'windows'
-    default:
-      return platform
-  }
-}
+const getInstallInfo = async (
+  ...args: Parameters<typeof getInstallInfoResult>
+) => (await getInstallInfoResult(...args)).info
 
-const createNewWindow = (url: string) => window.api.createNewWindow(url)
-
-function getProgress(progress: InstallProgress): number {
-  if (progress && progress.percent) {
-    const percent = progress.percent
-    // this should deal with a few edge cases
-    if (typeof percent === 'string') {
-      return Number(String(percent).replace('%', ''))
-    }
-    return percent
-  }
-  return 0
+function getProgress(progress?: InstallProgress | null): number {
+  const percent = progress?.percent
+  return Number(String(percent || 0).replace('%', ''))
 }
 
 function removeSpecialcharacters(text: string): string {
@@ -126,62 +69,50 @@ function removeSpecialcharacters(text: string): string {
   return text.replaceAll(regexp, '')
 }
 
-const getStoreName = (runner: Runner, other: string) => {
-  switch (runner) {
-    case 'legendary':
-      return 'Epic Games'
-    case 'gog':
-      return 'GOG'
-    case 'nile':
-      return 'Amazon Games'
-    case 'itchio':
-      return 'itch.io'
-    case 'steam':
-      return 'Steam'
-    case 'zoom':
-      return 'Zoom Platform'
-    case 'sideload':
-      return 'Sideloaded'
-    case 'humble-bundle':
-      return 'Humble Bundle'
-    default:
-      return other
-  }
+const storeNames: Partial<Record<Runner, string>> = {
+  legendary: 'Epic Games',
+  gog: 'GOG',
+  nile: 'Amazon Games',
+  itchio: 'itch.io',
+  steam: 'Steam',
+  zoom: 'Zoom Platform',
+  sideload: 'Sideloaded',
+  'humble-bundle': 'Humble Bundle'
 }
 
+const getStoreName = (runner: Runner, other: string) =>
+  storeNames[runner] ?? other
+
+/** The first available language, going by the order of the preferred ones */
 function getPreferredInstallLanguage(
-  availableLanguages: string[],
-  preferredLanguages: readonly string[]
+  available: string[],
+  preferred: readonly string[]
 ) {
-  const foundPreffered = preferredLanguages.find((plang) =>
-    availableLanguages.some((alang) => alang.startsWith(plang))
-  )
-  if (foundPreffered) {
-    const foundAvailable = availableLanguages.find((alang) =>
-      alang.startsWith(foundPreffered)
-    )
-    if (foundAvailable) {
-      return foundAvailable
-    }
+  for (const language of preferred) {
+    const match = available.find((it) => it.startsWith(language))
+    if (match) return match
   }
-  return availableLanguages[0]
+  return available[0]
 }
 
-export {
+export const {
   createNewWindow,
   getGameInfo,
   getGameSettings,
+  kill: sendKill,
+  notify,
+  openDiscordLink,
+  openLoginPage: loginPage,
+  openSidInfoPage: sidInfoPage,
+  quit: handleQuit,
+  writeConfig
+} = window.api
+
+export {
   getInstallInfo,
   getInstallInfoResult,
   getProgress,
-  handleQuit,
-  loginPage,
-  notify,
-  openDiscordLink,
-  sendKill,
-  sidInfoPage,
   syncSaves,
-  writeConfig,
   removeSpecialcharacters,
   getStoreName,
   getPreferredInstallLanguage,

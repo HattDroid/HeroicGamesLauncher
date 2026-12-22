@@ -1,6 +1,10 @@
 import { ValidGamepadAction } from 'common/types'
-import { checkStandard } from '../gamepad_layouts/standard'
-import { DEFAULT_GAMEPAD_BUTTONS, getMappedButtonFrom } from '../gamepadMapping'
+import {
+  ButtonMapping,
+  DEFAULT_GAMEPAD_BUTTONS,
+  getMappedButtonFrom,
+  readGamepad
+} from '../gamepadLayouts'
 
 const buttonsWith = (pressed: number[]) =>
   Array.from(
@@ -12,15 +16,12 @@ const buttonsWith = (pressed: number[]) =>
       }) as GamepadButton
   )
 
-const collect = (
-  pressed: number[],
-  overrides: Parameters<typeof checkStandard>[4] = {}
-) => {
+const collect = (pressed: number[], overrides: ButtonMapping = {}) => {
   const actions: ValidGamepadAction[] = []
-  checkStandard(
+  readGamepad(
+    'standard',
     buttonsWith(pressed),
     [],
-    0,
     (action, isPressed) => {
       if (isPressed) actions.push(action)
     },

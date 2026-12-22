@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { Button, SelectField } from 'frontend/components/UI'
 import {
-  DEFAULT_GAMEPAD_BUTTONS,
   updateGamepadActions
 } from 'frontend/helpers/gamepad'
+import { DEFAULT_GAMEPAD_BUTTONS } from 'frontend/helpers/gamepadLayouts'
 import useSetting from 'frontend/hooks/useSetting'
 import type { RemappableGamepadAction } from 'common/types'
 import { MenuItem } from '@mui/material'

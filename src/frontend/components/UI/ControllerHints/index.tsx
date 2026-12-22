@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import ContextProvider from 'frontend/state/ContextProvider'
 import {
-  detectGamepadLayout,
   GAMEPAD_MAPPING_CHANGED_EVENT,
   getMappedButton
 } from 'frontend/helpers/gamepad'
+import { detectGamepadLayout } from 'frontend/helpers/gamepadLayouts'
 import {
   GAMEPAD_TABLIST_EVENT,
   hasSwitchableTablist

@@ -144,19 +144,31 @@ type LaunchOptions = {
   notPlayableOffline?: boolean
 }
 
-const launch = async ({
-  appName,
-  t,
-  launchArguments,
-  runner,
-  hasUpdate,
-  showDialogModal,
-  args,
-  notPlayableOffline
-}: LaunchOptions): Promise<{
+type LaunchResult = {
   status: 'done' | 'error' | 'abort'
   error?: string
-}> => {
+}
+
+const launch = async (options: LaunchOptions): Promise<LaunchResult> => {
+  const { appName, t, runner, hasUpdate, showDialogModal } = options
+
+  /** Resolves with the answer which belongs to the clicked button */
+  const ask = (
+    title: string,
+    message: string,
+    answers: [text: string, answer: boolean][]
+  ) =>
+    new Promise<boolean>((resolve) =>
+      showDialogModal({
+        title,
+        message,
+        buttons: answers.map(([text, answer]) => ({
+          text,
+          onClick: () => resolve(answer)
+        }))
+      })
+    )
+
   // Only Steam reports store status
   if (
     runner === 'steam' &&
@@ -165,219 +177,79 @@ const launch = async ({
     return { status: 'abort' }
   }
 
-  const proceedToLaunch = async () => {
-    // First handle update dialog if needed
-    if (hasUpdate) {
-      const { ignoreGameUpdates } =
-        await window.api.requestGameSettings(appName)
-
-      if (ignoreGameUpdates) {
-        // If updates are ignored, proceed to check launch options
-        return checkLaunchOptionsAndLaunch({
-          appName,
-          t,
-          launchArguments,
-          runner,
-          showDialogModal,
-          args,
-          skipVersionCheck: true,
-          hasUpdate
-        })
-      }
-
-      // promisifies the showDialogModal button click callbacks
-      const launchFinished = new Promise<{
-        status: 'done' | 'error' | 'abort'
-      }>((res) => {
-        showDialogModal({
-          message: t('gamepage:box.update.message'),
-          title: t('gamepage:box.update.title'),
-          buttons: [
-            {
-              text: t('gamepage:box.yes'),
-              onClick: async () => {
-                const gameInfo = await getGameInfo(appName, runner)
-                if (gameInfo && gameInfo.runner !== 'sideload') {
-                  void updateGame({ appName, runner, gameInfo })
-                  res({ status: 'done' })
-                }
-                res({ status: 'error' })
-              }
-            },
-            {
-              text: t('box.no'),
-              onClick: () => {
-                // User chose to skip the update, now check launch options
-                res(
-                  checkLaunchOptionsAndLaunch({
-                    appName,
-                    t,
-                    launchArguments,
-                    runner,
-                    showDialogModal,
-                    args,
-                    skipVersionCheck: true,
-                    hasUpdate
-                  })
-                )
-              }
-            }
-          ]
-        })
-      })
-
-      return launchFinished
-    }
-
-    // No update needed, proceed to check launch options
-    return checkLaunchOptionsAndLaunch({
-      appName,
-      t,
-      launchArguments,
-      runner,
-      showDialogModal,
-      args,
-      hasUpdate
-    })
+  if (options.notPlayableOffline) {
+    const playAnyway = await ask(
+      t('gamepage:box.offline_warning.title', 'Offline Warning'),
+      t(
+        'gamepage:box.offline_warning.message',
+        'This game might not work properly offline. Do you want to play anyway?'
+      ),
+      [
+        [t('box.ok', 'OK'), false],
+        [t('gamepage:box.offline_warning.playAnyway', 'Play Anyway'), true]
+      ]
+    )
+    if (!playAnyway) return { status: 'abort' }
   }
 
-  if (notPlayableOffline) {
-    return new Promise((res) => {
-      showDialogModal({
-        title: t('gamepage:box.offline_warning.title', 'Offline Warning'),
-        message: t(
-          'gamepage:box.offline_warning.message',
-          'This game might not work properly offline. Do you want to play anyway?'
-        ),
-        type: 'MESSAGE',
-        buttons: [
-          {
-            text: t('box.ok', 'OK'),
-            onClick: () => {
-              showDialogModal({ showDialog: false })
-              res({ status: 'abort' })
-            }
-          },
-          {
-            text: t('gamepage:box.offline_warning.playAnyway', 'Play Anyway'),
-            onClick: async () => {
-              showDialogModal({ showDialog: false })
-              res(await proceedToLaunch())
-            }
-          }
+  if (hasUpdate) {
+    const { ignoreGameUpdates } = await window.api.requestGameSettings(appName)
+    const update =
+      !ignoreGameUpdates &&
+      (await ask(
+        t('gamepage:box.update.title'),
+        t('gamepage:box.update.message'),
+        [
+          [t('gamepage:box.yes'), true],
+          [t('box.no'), false]
         ]
-      })
-    })
+      ))
+    if (update) {
+      const gameInfo = await getGameInfo(appName, runner)
+      if (!gameInfo || gameInfo.runner === 'sideload') {
+        return { status: 'error' }
+      }
+      void updateGame({ appName, runner, gameInfo })
+      return { status: 'done' }
+    }
   }
 
-  return proceedToLaunch()
+  let { launchArguments } = options
+  if (!launchArguments) {
+    const available = await window.api.getLaunchOptions(appName, runner)
+    launchArguments = available[0]
+    if (available.length > 1) {
+      const { lastUsedLaunchOption } =
+        await window.api.requestGameSettings(appName)
+      launchArguments =
+        lastUsedLaunchOption ?? (await selectLaunchOption(options, available))
+      if (!launchArguments) return { status: 'done' }
+    }
+  }
+  return window.api.launch({
+    appName,
+    runner,
+    launchArguments,
+    args: options.args,
+    skipVersionCheck: hasUpdate
+  })
 }
 
-async function checkLaunchOptionsAndLaunch({
-  appName,
-  t,
-  launchArguments,
-  runner,
-  showDialogModal,
-  args,
-  skipVersionCheck = false
-}: LaunchOptions & { skipVersionCheck?: boolean }): Promise<{
-  status: 'done' | 'error' | 'abort'
-  error?: string
-}> {
-  // If launch arguments already provided, launch directly
-  if (launchArguments) {
-    return window.api.launch({
-      appName,
-      runner,
-      launchArguments,
-      args,
-      skipVersionCheck
-    })
-  }
+const launchOptionLabel = (option: LaunchOption) => {
+  if (option.type === 'dlc') return option.dlcTitle
+  return option.type === 'altExe' ? option.executable : option.name
+}
 
-  // Get available launch options
-  const availableLaunchOptions = await window.api.getLaunchOptions(
-    appName,
-    runner
-  )
+/** Lets the user choose, takes the first option after 10 seconds */
+async function selectLaunchOption(
+  { appName, t, showDialogModal }: LaunchOptions,
+  available: LaunchOption[]
+) {
+  let countdown: ReturnType<typeof setInterval> | undefined
 
-  // If no launch options or only one option, launch directly
-  if (!availableLaunchOptions.length || availableLaunchOptions.length === 1) {
-    // If there's exactly one option, use it
-    const singleOption =
-      availableLaunchOptions.length === 1
-        ? availableLaunchOptions[0]
-        : undefined
-
-    return window.api.launch({
-      appName,
-      runner,
-      launchArguments: singleOption,
-      args,
-      skipVersionCheck
-    })
-  }
-
-  // If we have multiple launch options and none selected, show dialog
-  // First check if there's a saved launch option
-  const gameSettings = await window.api.requestGameSettings(appName)
-  if (gameSettings.lastUsedLaunchOption) {
-    return window.api.launch({
-      appName,
-      runner,
-      launchArguments: gameSettings.lastUsedLaunchOption,
-      args,
-      skipVersionCheck
-    })
-  }
-
-  // Show dialog to select launch option
-  return new Promise((res) => {
-    let timeoutId: NodeJS.Timeout | null = null
-    let countdownInterval: NodeJS.Timeout | null = null
-    let hasSelected = false
-    let secondsRemaining = 10
-    let launchCanceled = false
-
-    // Set up auto-select timeout (10 seconds)
-    const autoSelectFirstOption = () => {
-      if (hasSelected || launchCanceled) return
-
-      const firstOption = availableLaunchOptions[0]
-
-      // Clean up intervals
-      if (countdownInterval) {
-        clearInterval(countdownInterval)
-      }
-
-      // Close the dialog
-      showDialogModal({ showDialog: false })
-
-      // Save this choice for future launches
-      window.api.setSetting({
-        appName,
-        key: 'lastUsedLaunchOption',
-        value: firstOption
-      })
-
-      // Launch with the first option
-      res(
-        window.api.launch({
-          appName,
-          runner,
-          launchArguments: firstOption,
-          args,
-          skipVersionCheck
-        })
-      )
-    }
-
-    // Update the dialog title with countdown
-    const updateCountdown = () => {
-      if (launchCanceled) {
-        return res({ status: 'done' })
-      }
+  const selected = await new Promise<LaunchOption | undefined>((resolve) => {
+    let seconds = 10
+    const show = () =>
       showDialogModal({
         message: t(
           'gamepage:box.selectLaunchOption.body',
@@ -386,88 +258,35 @@ async function checkLaunchOptionsAndLaunch({
         title: t(
           'gamepage:box.selectLaunchOption.title',
           'Select Launch Option ({{seconds}}s)',
-          { seconds: secondsRemaining }
+          { seconds }
         ),
-        buttons: optionButtons,
-        onClose: () => {
-          if (timeoutId) {
-            clearTimeout(timeoutId)
-          }
-          if (countdownInterval) {
-            clearInterval(countdownInterval)
-          }
-          showDialogModal({ showDialog: false })
-          launchCanceled = true
-          return res({ status: 'done' })
-        }
+        buttons: available.map((option) => ({
+          text: launchOptionLabel(option),
+          variant: 'secondary',
+          onClick: () => resolve(option)
+        })),
+        // A click on a button closes the dialog first, so it has to win
+        onClose: () => queueMicrotask(() => resolve(undefined))
       })
-    }
 
-    // Create button for each launch option
-    const optionButtons = availableLaunchOptions.map((option) => {
-      let label = ''
-      switch (option.type) {
-        case undefined:
-        case 'basic':
-          label = option.name
-          break
-        case 'dlc':
-          label = option.dlcTitle
-          break
-        case 'altExe':
-          label = option.executable
-          break
-      }
-
-      return {
-        text: label,
-        variant: 'secondary' as const,
-        onClick: () => {
-          hasSelected = true
-          if (timeoutId) {
-            clearTimeout(timeoutId)
-          }
-          if (countdownInterval) {
-            clearInterval(countdownInterval)
-          }
-
-          // Close the dialog
-          showDialogModal({ showDialog: false })
-
-          // Save this choice for future launches
-          window.api.setSetting({
-            appName,
-            key: 'lastUsedLaunchOption',
-            value: option
-          })
-
-          res(
-            window.api.launch({
-              appName,
-              runner,
-              launchArguments: option,
-              args,
-              skipVersionCheck
-            })
-          )
-        }
-      }
-    })
-
-    // Set timeout for 10 seconds
-    timeoutId = setTimeout(autoSelectFirstOption, 10000)
-
-    // Update countdown every second
-    countdownInterval = setInterval(() => {
-      secondsRemaining--
-      if (secondsRemaining > 0 && !launchCanceled) {
-        updateCountdown()
-      }
+    show()
+    countdown = setInterval(() => {
+      seconds--
+      if (seconds > 0) show()
+      else resolve(available[0])
     }, 1000)
-
-    // Show initial dialog
-    updateCountdown()
   })
+
+  clearInterval(countdown)
+  showDialogModal({ showDialog: false })
+  if (selected) {
+    window.api.setSetting({
+      appName,
+      key: 'lastUsedLaunchOption',
+      value: selected
+    })
+  }
+  return selected
 }
 
 const updateGame = (args: UpdateParams) => {
