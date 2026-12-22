@@ -12,7 +12,12 @@ memory in use while you play, and nothing to install.
 > The program file is still called `Heroic.exe`, and the app still shows the
 > Heroic name.
 
-## Performance
+## Differences from Heroic
+
+Click a section to open it.
+
+<details>
+<summary><b>Performance: memory and video memory are freed before your game starts</b></summary>
 
 Some games pick their settings from the video memory that is free when they
 start. Zero gives it back before they look.
@@ -37,7 +42,10 @@ Measured:
 
 Browser games run inside the launcher, so nothing is unloaded when you start one.
 
-## Portable
+</details>
+
+<details>
+<summary><b>Really portable: everything stays in one folder</b></summary>
 
 - Settings, logins, caches and logs are in `data`, next to `Heroic.exe`.
 - New games go to `Games`, next to `Heroic.exe`, unless you pick another folder.
@@ -48,10 +56,15 @@ Browser games run inside the launcher, so nothing is unloaded when you start one
 `data` holds your store logins, so do not share that folder. Games can still
 write their own saves and settings to the Windows profile.
 
-## Also fixed
+</details>
+
+<details>
+<summary><b>Fixes: .bat games start again</b></summary>
 
 Sideloaded `.bat` files start again. They stopped working in Heroic 2.22.2
 ([#5926](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/issues/5926)).
+
+</details>
 
 ## Install
 
