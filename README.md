@@ -99,11 +99,6 @@ games should go to `Games`.
 Only Windows x64 is built right now. Linux, macOS and Windows ARM builds are
 planned and will come eventually. There is no date yet.
 
-## Build a release
-
-Push a tag starting with `v`. The workflow builds the app, tests the packaged
-result on Windows and publishes the zip.
-
 ## License
 
 GPL-3.0, see [COPYING](COPYING). This is an unofficial fork, not affiliated with
