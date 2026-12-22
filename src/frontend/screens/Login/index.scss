@@ -267,10 +267,6 @@
   color: var(--link-highlight, var(--accent-overlay));
 }
 
-.loginInstructions .material-icons {
-  color: var(--link-highlight);
-}
-
 .sid-modal .login-link {
   display: flex;
   align-items: center;
@@ -388,12 +384,6 @@
   height: 44px;
   max-height: none;
   margin-top: var(--space-2xs);
-}
-
-.material-icons.refreshing {
-  color: var(--text-hover);
-  animation: 2s refreshing;
-  animation-iteration-count: infinite;
 }
 
 /* Wider modal so the credentials and QR columns sit side by side*/

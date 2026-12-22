@@ -118,32 +118,6 @@ to another page but still use the elements of the current page */
   color: var(--text-warning, var(--warning));
 }
 
-.material-icons.is-primary {
-  /* I can't find any elements that use this, so idk what colour this should be */
-  color: var(--danger);
-}
-
-.material-icons.is-secondary {
-  color: var(--download-button);
-}
-
-.material-icons.is-success {
-  color: var(--success);
-}
-
-.material-icons.is-danger {
-  color: var(--danger);
-}
-
-.material-icons.is-danger:hover {
-  color: var(--danger-hover);
-}
-
-.material-icons.settings.folder {
-  cursor: pointer;
-  color: var(--text-default);
-}
-
 .icons > * {
   cursor: pointer;
 }

@@ -96,7 +96,6 @@
       --on-nav-accent,
       var(--navbar-accent, var(--navbar-active, var(--accent)))
     );
-    --sidebar-active-item-background: var(--navbar-active-background);
 
     display: flex;
     align-items: center;
@@ -3927,7 +3926,6 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
   --sidebar-vertical-padding: var(--space-lg);
   --sidebar-width: 268px;
   --sidebar-background: var(--navbar-background);
-  --sidebar-divider-color: color-mix(in oklab, var(--on-nav) 16%, transparent);
 
   width: var(--sidebar-width);
   position: absolute;
@@ -4043,7 +4041,6 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
     .heroicVersion {
       margin: var(--space-sm) 0;
     }
-
   }
 }
 
@@ -7087,51 +7084,52 @@ body.controllerLayout label:focus + .InfoIcon > span {
   fill: none;
 }
 
-.ModifyInstall {
-  &__dialog {
-    min-width: fit-content;
-    overflow-x: hidden;
-  }
+.ModifyInstall__dialog {
+  min-width: fit-content;
+  overflow-x: hidden;
+}
 
-  &__gogDlcs .emptyState {
-    text-align: center;
-    margin: var(--space-lg) 0;
-    opacity: 0.5;
-    & svg {
-      width: 40px;
-      height: 40px;
-    }
-  }
+.ModifyInstall__gogDlcs .emptyState {
+  text-align: center;
+  margin: var(--space-lg) 0;
+  opacity: 0.5;
 
-  &__redMod {
-    margin-bottom: var(--space-md);
-    & .modsHelpWrapper {
-      margin: 0 var(--space-md);
-    }
-    & .modDraggable {
-      margin: var(--space-xs);
-      padding: 5px;
-      padding-right: 13px;
-      background: var(--input-background);
-      border-radius: var(--radius-xs);
-      font-size: var(--body-md);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+  svg {
+    width: 40px;
+    height: 40px;
   }
-  &__hint {
-    margin: var(--space-md);
-    opacity: 0.7;
-  }
+}
 
-  &__branchPassword {
-    width: 100%;
-  }
+.ModifyInstall__redMod {
+  margin-bottom: var(--space-md);
 
-  &__version,
-  &__languages,
-  &__branch {
+  .modsHelpWrapper {
     margin: 0 var(--space-md);
   }
+
+  .modDraggable {
+    margin: var(--space-xs);
+    padding: 5px 13px 5px 5px;
+    background: var(--input-background);
+    border-radius: var(--radius-xs);
+    font-size: var(--body-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.ModifyInstall__hint {
+  margin: var(--space-md);
+  opacity: 0.7;
+}
+
+.ModifyInstall__branchPassword {
+  width: 100%;
+}
+
+.ModifyInstall__version,
+.ModifyInstall__languages,
+.ModifyInstall__branch {
+  margin: 0 var(--space-md);
 }

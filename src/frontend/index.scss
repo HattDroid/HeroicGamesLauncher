@@ -391,12 +391,10 @@ xl	23.04	1.44
   --default-secondary-font-family: 'Outfit', sans-serif;
   --primary-font-family: var(--default-primary-font-family);
   --secondary-font-family: var(--default-secondary-font-family);
-  --light: 300;
   --regular: 400;
   --medium: 500;
   --semibold: 600;
   --bold: 700;
-  --extrabold: 900;
 
   /* base — root font size kept at 16px for rem-based code */
   font-size: 16px;
@@ -427,7 +425,6 @@ xl	23.04	1.44
   --button-sm: var(--text-sm);
   --button-md: var(--text-md);
 
-  --text-scale-ratio: 1.2;
   /* spacing values */
   --space-3xs: 0.25em;
   --space-2xs: 0.375em;
@@ -457,79 +454,31 @@ xl	23.04	1.44
 
      The values are the dark mode of the collection. Do not use these directly
      in a component; pick a semantic token instead. */
-  /* Brand */
-  --color-brand-50: #ebfeff;
-  --color-brand-100: #cdfaff;
-  --color-brand-200: #a1f3ff;
-  --color-brand-300: #60e8ff;
-  --color-brand-400: #39d9f9;
-  --color-brand-500: #00b5de;
-  --color-brand-600: #0090ba;
-  --color-brand-700: #087396;
-  --color-brand-800: #146788;
-  --color-brand-900: #0f4962;
-  --color-brand-950: #053247;
 
   /* Secondary */
-  --color-secondary-50: #f4f3ff;
-  --color-secondary-100: #ece8ff;
-  --color-secondary-200: #dad5ff;
   --color-secondary-300: #bfb3ff;
-  --color-secondary-400: #a088fd;
-  --color-secondary-500: #855dfa;
-  --color-secondary-600: #7236f1;
-  --color-secondary-700: #6324dd;
-  --color-secondary-800: #521dba;
-  --color-secondary-900: #451a98;
-  --color-secondary-950: #290e67;
 
   /* Grey */
-  --color-grey-50: #eef5ff;
-  --color-grey-100: #d9e2f0;
-  --color-grey-200: #a8b3c4;
-  --color-grey-300: #7e8a9d;
-  --color-grey-400: #59667a;
-  --color-grey-500: #455164;
-  --color-grey-600: #3d4655;
-  --color-grey-700: #1e2530;
-  --color-grey-800: #1d232c;
-  --color-grey-900: #171c24;
   --color-grey-950: #0f1216;
 
   --color-neutral-50: #f5f5f5;
   --color-neutral-100: #dce0e1;
   --color-neutral-200: #a6acad;
   --color-neutral-300: #878c8d;
-  --color-neutral-400: #61696a;
   --color-neutral-500: #464d4e;
-  --color-neutral-600: #3c4445;
   --color-neutral-700: #252f31;
   --color-neutral-800: #1a2223;
-  --color-neutral-900: #101617;
   --color-neutral-950: #0b1415;
 
-  --color-blue-50: #f0f6ff;
-  --color-blue-100: #dbe9ff;
-  --color-blue-200: #bdd6fe;
-  --color-blue-300: #94bbff;
-  --color-blue-400: #5f99ff;
-  --color-blue-500: #3077fb;
-  --color-blue-600: #2666e2;
-  --color-blue-700: #1951c4;
   --color-blue-800: #0e3ea6;
-  --color-blue-900: #072b80;
-  --color-blue-950: #01185b;
 
-  --color-hexa-yellow-50: #fff8e6;
   --color-hexa-yellow-100: #feebb8;
   --color-hexa-yellow-200: #fbd97a;
   --color-hexa-yellow-300: #f7c948;
   --color-hexa-yellow-400: #f0b429;
   --color-hexa-yellow-500: #de9b12;
-  --color-hexa-yellow-600: #b87a0b;
   --color-hexa-yellow-700: #8f5b0a;
   --color-hexa-yellow-800: #66400a;
-  --color-hexa-yellow-900: #3d2606;
 
   --color-hexa-warm-50: #f6f4f1;
   --color-hexa-warm-100: #f1eee8;
@@ -542,16 +491,8 @@ xl	23.04	1.44
   --color-hexa-warm-800: #1c1914;
   --color-hexa-warm-900: #13100a;
 
-  --color-hexa-navy-50: #eaf0f8;
-  --color-hexa-navy-100: #c9d6ea;
-  --color-hexa-navy-200: #9bb2d6;
   --color-hexa-navy-300: #6a8bbf;
-  --color-hexa-navy-400: #3f65a3;
-  --color-hexa-navy-500: #264b85;
   --color-hexa-navy-600: #1a3868;
-  --color-hexa-navy-700: #132a50;
-  --color-hexa-navy-800: #0d1d3a;
-  --color-hexa-navy-900: #081226;
 
   --color-hexa-error-50: #fdecea;
   --color-hexa-error-300: #f28b7d;
@@ -567,11 +508,6 @@ xl	23.04	1.44
   --color-hexa-success-300: #6fcf97;
   --color-hexa-success-500: #2e9e5b;
   --color-hexa-success-700: #1d6b3d;
-
-  --color-hexa-info-50: #eaf1fd;
-  --color-hexa-info-300: #7eb0f2;
-  --color-hexa-info-500: #2f74d0;
-  --color-hexa-info-700: #1e4f91;
 
   /* Christmas theme */
   --color-christmas-gold-200: #f0d58a;
@@ -602,55 +538,17 @@ xl	23.04	1.44
 
   --color-christmas-snow-50: #f7f4ef;
 
-  /* Success */
-  --color-success-50: #eafff7;
-  --color-success-100: #cdfeea;
-  --color-success-200: #a0fada;
-  --color-success-300: #63f2c7;
-  --color-success-400: #1dd7a6;
-  --color-success-500: #00c99a;
-  --color-success-600: #00a37f;
-  --color-success-700: #008369;
-  --color-success-800: #006754;
-  --color-success-900: #005547;
-  --color-success-950: #003029;
-
   /* Warning */
-  --color-warning-50: #fff8e9;
-  --color-warning-100: #fef1d6;
-  --color-warning-200: #fbcead;
   --color-warning-300: #f8ae79;
-  --color-warning-400: #f49843;
-  --color-warning-500: #f17c27;
-  --color-warning-600: #e26b14;
-  --color-warning-700: #bc4f12;
-  --color-warning-800: #953d17;
-  --color-warning-900: #6e2f15;
-  --color-warning-950: #411a09;
 
   /* Error */
-  --color-error-50: #feeeee;
-  --color-error-100: #fed6d6;
-  --color-error-200: #fbadb1;
   --color-error-300: #f97881;
-  --color-error-400: #f5425a;
-  --color-error-500: #f61d44;
-  --color-error-600: #e31346;
-  --color-error-700: #bc1244;
-  --color-error-800: #961641;
-  --color-error-900: #791536;
-  --color-error-950: #330516;
 
   /* Opacity. The collection's 100/200/300 are the darkest grey at 80 %, 60 %
      and 40 %, so they are built from the ramp rather than written as rgba(). */
   --color-overlay-100: color-mix(
     in srgb,
     var(--color-grey-950) 80%,
-    transparent
-  );
-  --color-overlay-200: color-mix(
-    in srgb,
-    var(--color-grey-950) 60%,
     transparent
   );
   --color-overlay-300: color-mix(
@@ -665,11 +563,7 @@ xl	23.04	1.44
   --brand-primary-hover: #0db4be;
   --brand-primary-tint-01: #caf3fd;
   --brand-primary-tint-02: #a5edfd;
-  --brand-primary-tint-03: #6fd9f7;
   --brand-secondary: var(--color-secondary-300);
-  --brand-secondary-hover: var(--color-secondary-200);
-  --brand-secondary-tint-01: #e0d0ff;
-  --brand-secondary-tint-02: #9ea3fd;
 
   /* Neutral */
   --neutral-01: var(--color-neutral-950);
@@ -678,11 +572,8 @@ xl	23.04	1.44
   --neutral-04: var(--color-neutral-500);
   --neutral-05: var(--color-neutral-200);
   --neutral-06: var(--color-neutral-100);
-  --neutral-07: var(--color-neutral-50);
-  --neutral-08: var(--color-neutral-50);
 
   /* Status */
-  --status-default: #d2d2d2;
   --status-success: #0ce396;
   --status-warning: var(--color-warning-300);
   --status-danger: var(--color-error-300);
@@ -690,39 +581,23 @@ xl	23.04	1.44
   --primary-hover: #0db4be;
   --primary-active: #88ebf1;
   --secondary-hover: #a7baff;
-  --secondary-active: #2253ff;
 
   /* Base */
-  --base-06: #9aa1a3;
 
   /* Status Hover */
-  --status-default-hover: rgb(197, 197, 197);
   --status-success-hover: #39fab6;
   --status-warning-hover: #ffbd8e;
   --status-danger-hover: #fc9ba1;
-  --status-info-hover: #0fefc7;
 
   /* Other */
   --accent: #8bffff; // accent-01 on figma
-  --accent-02: #484daf5b; // accent-02 on figma
   --accent-overlay: #b098e2; // accent-02 on figma
 
   /* Scrims. Kept under their old names for the themes that already use them,
      but both now resolve to the opacity ramp. */
   --eighty-percent-black: var(--color-overlay-100);
-  --sixty-percent-black: var(--color-overlay-200);
 
   /* Gradient */
-  --gradient-01: linear-gradient(
-    270.36deg,
-    var(--color-secondary-300) 1.57%,
-    var(--color-brand-400) 96.46%
-  );
-  --gradient-02: linear-gradient(
-    270.36deg,
-    var(--color-brand-500) 1.57%,
-    var(--color-secondary-500) 96.46%
-  );
   --gamecard-title-color: var(--eighty-percent-black);
   --gradient-gamecard: linear-gradient(
     180deg,
@@ -738,7 +613,6 @@ xl	23.04	1.44
 
   /* Effects */
   --blur-light: 4px;
-  --blur-strong: 16px;
 }
 
 // Example breakpoint
@@ -779,21 +653,15 @@ body {
   --field-color: var(--text-default);
   --field-placeholder: var(--text-muted, var(--text-secondary));
   --field-label-color: var(--text-secondary);
-  --toggle-check-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
   --radius-none: 0;
   --radius-xs: 4px;
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
   --radius-pill: 999px;
   --radius-circle: 50%;
 
-  --radius-default: var(--radius-sm);
-  --radius-interactive: var(--radius-sm);
   --panel-base: var(--background-darker, var(--body-background));
   --nav-base: var(--navbar-background, var(--body-background));
-  --nav-ink: var(--navbar-active, var(--text-default));
 
   /* Text is neutral in every theme: the hue is dropped (chroma 0) and the
      lightness flips to the readable side of whatever surface it sits on, so
@@ -862,9 +730,6 @@ body {
   --ink-on-success: oklch(
     from var(--success, #10b981) clamp(0, (0.62 - l) * 1000, 1) 0 h
   );
-  --ink-on-danger: oklch(
-    from var(--danger, #ef4444) clamp(0, (0.62 - l) * 1000, 1) 0 h
-  );
 
   /* Card overlay chips are a dark scrim in every theme, so their ink is a
      light neutral rather than something derived from the page text colour. */
@@ -909,9 +774,6 @@ body {
   --text-on-brand: oklch(
     from var(--role-brand) clamp(0, (0.62 - l) * 1000, 1) 0 h
   );
-  --text-on-info: oklch(
-    from var(--role-info) clamp(0, (0.62 - l) * 1000, 1) 0 h
-  );
 
   --bg-surface: var(--panel-surface);
   --bg-surface-raised: color-mix(
@@ -921,8 +783,6 @@ body {
   );
   --bg-brand: var(--role-brand);
   --bg-brand-subtle: color-mix(in oklab, var(--role-brand) 16%, transparent);
-  --bg-accent: var(--role-accent);
-  --bg-accent-subtle: color-mix(in oklab, var(--role-accent) 16%, transparent);
   --bg-warning: var(--role-warning);
   --bg-warning-subtle: color-mix(
     in oklab,
@@ -945,13 +805,9 @@ body {
   --bg-info-subtle: color-mix(in oklab, var(--role-info) 16%, transparent);
   --bg-disabled: color-mix(in oklab, var(--on-panel) 12%, var(--panel-base));
 
-  --icon-neutral: var(--on-panel);
-  --icon-neutral-muted: var(--on-panel-muted);
   --icon-brand: var(--text-brand);
   --icon-accent: var(--text-accent);
-  --icon-warning: var(--text-warning);
   --icon-destructive: var(--text-destructive);
-  --icon-success: var(--text-success);
 
   --border-subtle: var(--panel-border);
   --border-brand: color-mix(in oklab, var(--role-brand) 46%, transparent);
@@ -963,7 +819,6 @@ body {
   );
   --border-success: color-mix(in oklab, var(--role-success) 46%, transparent);
   --border-info: color-mix(in oklab, var(--role-info) 46%, transparent);
-  --border-accent: color-mix(in oklab, var(--role-accent) 46%, transparent);
 
   --gradient-brand: linear-gradient(
     100deg,
