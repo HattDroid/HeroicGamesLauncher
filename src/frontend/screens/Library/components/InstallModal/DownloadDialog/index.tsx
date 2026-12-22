@@ -74,10 +74,17 @@ import {
   PlatformIcons,
   saveWineSettings
 } from '../shared'
-import DLCDownloadListing from './DLCDownloadListing'
-import BuildSelector from './BuildSelector'
-import GameLanguageSelector from './GameLanguageSelector'
-import SteamLibrarySelector from './SteamLibrarySelector'
+import {
+  DLCDownloadListing,
+  BuildSelector,
+  GameLanguageSelector,
+  SteamLibrarySelector,
+  BranchSelector,
+  AnticheatDisabledMessage,
+  getVisibleInstallTabs,
+  InstallTab,
+  selectedInstallSize
+} from './options'
 import {
   SteamInstallDlcInfo,
   SteamInstallLibrary,
@@ -85,14 +92,7 @@ import {
 } from 'common/types/steam'
 import { hasAnticheatInfo } from 'frontend/hooks/game'
 import { anticheatConfirmationFor } from 'frontend/helpers/games'
-import BranchSelector from './BranchSelector'
 import ZoomCollections, { type ZoomCollectionsStatus } from './ZoomCollections'
-import AnticheatDisabledMessage from './AnticheatDisabledMessage'
-import {
-  getVisibleInstallTabs,
-  InstallTab,
-  selectedInstallSize
-} from './installTabs'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
 interface Props {

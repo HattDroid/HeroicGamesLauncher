@@ -8,13 +8,15 @@ import {
   TabPanel
 } from 'frontend/components/UI'
 import { getInstallInfo, getPreferredInstallLanguage } from 'frontend/helpers'
-import DLCDownloadListing from 'frontend/screens/Library/components/InstallModal/DownloadDialog/DLCDownloadListing'
+import {
+  DLCDownloadListing,
+  BuildSelector,
+  GameLanguageSelector,
+  BranchSelector
+} from 'frontend/screens/Library/components/InstallModal/DownloadDialog/options'
 import { useEffect, useMemo, useState } from 'react'
 import { Tabs, Tab } from '@mui/material'
 import { useTranslation } from 'react-i18next'
-import BuildSelector from 'frontend/screens/Library/components/InstallModal/DownloadDialog/BuildSelector'
-import GameLanguageSelector from 'frontend/screens/Library/components/InstallModal/DownloadDialog/GameLanguageSelector'
-import BranchSelector from 'frontend/screens/Library/components/InstallModal/DownloadDialog/BranchSelector'
 import { ModalContent, ModalFooter } from 'frontend/components/UI/Modal'
 import Button from 'frontend/components/UI/Button'
 

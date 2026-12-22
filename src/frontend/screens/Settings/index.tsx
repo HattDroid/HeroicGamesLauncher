@@ -16,11 +16,13 @@ import SettingsContext from './SettingsContext'
 import SettingsSearch from './components/SettingsSearch'
 import type { ResolvedSettingsSearchEntry } from './search'
 import LogSettings from './sections/LogSettings'
-import FooterInfo from './sections/FooterInfo'
-import GeneralSettings from './sections/GeneralSettings'
+import {
+  FooterInfo,
+  GeneralSettings,
+  GamepadSettings,
+  RunnersSettings
+} from './sections'
 import GamesSettings from './sections/GamesSettings'
-import GamepadSettings from './sections/GamepadSettings'
-import RunnersSettings from './sections/RunnersSettings'
 import AdvancedSettings from './sections/AdvancedSettings'
 import SystemInfo from './sections/SystemInfo'
 import ImportExportSettings from './sections/ImportExportSettings'

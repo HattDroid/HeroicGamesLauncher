@@ -835,8 +835,6 @@ class GlobalState extends PureComponent<Props> {
     return this.finishSteamLogin(response, onAuthenticated)
   }
 
-  steamLogout = async () => this.logout(window.api.logoutSteam())
-
   loadSteamUsers = async () => {
     const users = await window.api.getSteamUsers()
     // Updater: batched with username refresh
@@ -1343,7 +1341,6 @@ class GlobalState extends PureComponent<Props> {
           : { library: NO_GAMES, enabled: false, users: steam.users }),
         login: this.steamLogin,
         loginQr: this.steamLoginQr,
-        logout: this.steamLogout,
         logoutUser: this.logoutSteamUser
       }),
       humbleBundle: this.keep('humbleBundle', {
@@ -1371,7 +1368,6 @@ class GlobalState extends PureComponent<Props> {
           installingEpicGame,
           setLanguage: this.setLanguage,
           isRTL,
-          refresh: this.refresh,
           refreshLibrary: this.refreshLibrary,
           hiddenGames: this.keep('hiddenGames', {
             list: hiddenGames,

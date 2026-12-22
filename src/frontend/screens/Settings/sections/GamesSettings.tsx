@@ -74,7 +74,7 @@ import { useSetting } from 'frontend/hooks'
 import { useSteamLaunchTargets } from 'frontend/hooks/launchOptions'
 import { defaultWineVersion } from '../util'
 import SyncSaves from './SyncSaves'
-import FooterInfo from './FooterInfo'
+import { FooterInfo } from '.'
 import { GameInfo } from 'common/types'
 import { focusFirstSettingsControl } from 'frontend/helpers/settingsFocus'
 

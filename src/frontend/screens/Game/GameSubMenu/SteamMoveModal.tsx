@@ -9,7 +9,9 @@ import {
 import Button from 'frontend/components/UI/Button'
 import { Checkbox } from 'frontend/components/UI/fields'
 import { Alert, UpdateComponent } from 'frontend/components/UI'
-import SteamLibrarySelector from 'frontend/screens/Library/components/InstallModal/DownloadDialog/SteamLibrarySelector'
+import {
+  SteamLibrarySelector
+} from 'frontend/screens/Library/components/InstallModal/DownloadDialog/options'
 import { SteamInstallLibrary } from 'common/types/steam'
 
 interface SteamMoveModalProps {

@@ -4,7 +4,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import { LibraryBig, SearchX } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { EmptyState } from 'frontend/components/UI/layout'
-import AddGameButton from './AddGameButton'
+import { AddGameButton } from './LibraryHeader'
 
 function EmptyLibraryMessage() {
   const { allGames } = useContext(ContextProvider)

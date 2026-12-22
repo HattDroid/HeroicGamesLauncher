@@ -35,8 +35,6 @@ export const sidInfoUrl =
 export const GITHUB_API =
   'https://api.github.com/repos/Heroic-Games-Launcher/HeroicGamesLauncher/releases'
 export const discordLink = 'https://discord.gg/rHJ2uqdquK'
-export const weblateUrl =
-  'https://hosted.weblate.org/projects/heroic-games-launcher'
 export const wineprefixFAQ = 'https://wiki.winehq.org/FAQ#Wineprefixes'
 export const customThemesWikiLink =
   'https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/Custom-Themes'

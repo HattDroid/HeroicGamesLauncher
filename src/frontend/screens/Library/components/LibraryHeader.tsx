@@ -1,4 +1,5 @@
 import React, {
+  useContext,
   FocusEvent,
   KeyboardEvent as ReactKeyboardEvent,
   ReactNode,
@@ -6,15 +7,11 @@ import React, {
   useId,
   useRef,
   useState,
-  useContext,
   useMemo
 } from 'react'
 import {
-  FilterOption,
-  FilterOptionList,
-  FormControl
-} from 'frontend/components/UI/fields'
-import {
+  Tv,
+  Plus,
   LayoutGrid,
   ChevronDown,
   SlidersHorizontal,
@@ -26,6 +23,13 @@ import {
   FilterX,
   RefreshCw
 } from 'lucide-react'
+import Button from 'frontend/components/UI/Button'
+import LibraryContext from 'frontend/screens/Library/LibraryContext'
+import {
+  FilterOption,
+  FilterOptionList,
+  FormControl
+} from 'frontend/components/UI/fields'
 import { PlatformsFilters, StoresFilters } from 'frontend/types'
 import {
   Button,
@@ -47,10 +51,68 @@ import { normalizeTitle } from 'frontend/helpers/library'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import classNames from 'classnames'
-import LibraryContext from 'frontend/screens/Library/LibraryContext'
 import { TourButton, LIBRARY_TOUR_ID } from 'frontend/components/Tour'
-import ConsoleModeButton from './ConsoleModeButton'
-import AddGameButton from './AddGameButton'
+
+interface ConsoleModeButtonProps {
+  'data-tour'?: string
+}
+
+export function ConsoleModeButton({
+  'data-tour': dataTour
+}: ConsoleModeButtonProps = {}) {
+  const { t } = useTranslation()
+  const navigate = useNavigate()
+  const { showDialogModal } = useContext(ContextProvider)
+
+  const handleClick = () => {
+    showDialogModal({
+      title: t('console.confirm.title', 'Enter Console Mode?'),
+      message: t(
+        'console.confirm.message',
+        'Console Mode is a fullscreen, controller friendly interface. The sidebar and window controls will be hidden.'
+      ),
+      buttons: [
+        {
+          text: t('console.confirm.enter', 'Enter Console Mode'),
+          onClick: () => navigate('/console')
+        },
+        {
+          text: t('button.cancel', 'Cancel')
+        }
+      ],
+      type: 'MESSAGE'
+    })
+  }
+
+  return (
+    <Button
+      variant="secondary"
+      size="md"
+      icon={<Tv size={16} strokeWidth={2} aria-hidden />}
+      onClick={handleClick}
+      data-tour={dataTour || 'library-console-mode'}
+    >
+      {t('sidebar.console', 'Console Mode')}
+    </Button>
+  )
+}
+
+export function AddGameButton() {
+  const { t } = useTranslation()
+  const { handleAddGameButtonClick } = useContext(LibraryContext)
+
+  return (
+    <Button
+      variant="secondary"
+      size="md"
+      icon={<Plus size={16} strokeWidth={2} aria-hidden />}
+      onClick={handleAddGameButtonClick}
+      data-tour="library-add-game"
+    >
+      {t('add_game', 'Add game')}
+    </Button>
+  )
+}
 
 type Props = {
   title?: ReactNode | string

@@ -9,7 +9,7 @@ import GameSubMenu from '../../GameSubMenu'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import GameRequirements from '../../GameRequirements'
 import GameChangeLog from '../../GameChangeLog'
-import ModifyInstallModal from '../../ModifyInstallModal'
+import ModifyInstallModal from 'frontend/screens/Game/ModifyInstallModal'
 import {
   SIDELOAD_PRESETS,
   getSideloadPreset,

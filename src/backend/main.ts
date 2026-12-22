@@ -157,7 +157,6 @@ import {
   discordLink,
   epicLoginUrl,
   sidInfoUrl,
-  weblateUrl,
   wineprefixFAQ
 } from './constants/others'
 import {
@@ -666,7 +665,6 @@ app.on('open-url', (event, url) => {
 
 addListener('openExternalUrl', async (event, url) => openUrlOrFile(url))
 addListener('openFolder', async (event, folder) => openUrlOrFile(folder))
-addListener('openWeblate', async () => openUrlOrFile(weblateUrl))
 addListener('focusMainWindow', async () => {
   const mainWindow = getMainWindow()
   if (!mainWindow) return
@@ -950,9 +948,6 @@ addListener('submitSteamGuardCode', (_e, code) => {
   SteamUser.submitGuardCode(code)
 })
 
-addListener('logoutSteam', () => {
-  void SteamUser.logout()
-})
 addHandler('getSteamUserInfo', async () => SteamUser.getUserDetails())
 
 addHandler('getAlternativeWine', async () =>

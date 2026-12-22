@@ -106,7 +106,6 @@ interface SyncIPCFunctions {
   quit: () => void
   openExternalUrl: (url: string) => void
   openFolder: (folder: string) => void
-  openWeblate: () => void
   focusMainWindow: () => void
   openLoginPage: () => void
   openDiscordLink: () => void
@@ -166,7 +165,6 @@ interface SyncIPCFunctions {
     status: boolean
   ) => void
   logoutZoom: () => void
-  logoutSteam: () => void
   cancelSteamQrLogin: () => void
   submitSteamGuardCode: (code: string) => void
   logoutSteamAccount: (steamId: string) => void

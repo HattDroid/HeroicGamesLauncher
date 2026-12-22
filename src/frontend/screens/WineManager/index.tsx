@@ -12,7 +12,7 @@ import {
   Tooltip,
   type TableColumn
 } from 'frontend/components/UI'
-import { formatReleaseDate } from './formatReleaseDate'
+import { formatReleaseDate, VersionActions, VersionSize } from './versions'
 
 import { useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -21,7 +21,6 @@ import { RefreshCw, Settings } from 'lucide-react'
 import type { Type, WineVersionInfo } from 'common/types'
 import SearchBar from 'frontend/components/UI/SearchBar'
 import WineManagerSettingsModal from './WineManagerSettingsModal'
-import { VersionActions, VersionSize } from './versions'
 import { hasHelp } from 'frontend/hooks'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 

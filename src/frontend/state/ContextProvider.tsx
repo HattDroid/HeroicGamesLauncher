@@ -43,7 +43,6 @@ const initialContext: ContextType = {
     library: [],
     login: async () => Promise.resolve({ status: 'error' as const }),
     loginQr: async () => Promise.resolve({ status: 'error' as const }),
-    logout: async () => Promise.resolve(),
     enabled: false,
     users: [],
     logoutUser: () => null
@@ -54,7 +53,6 @@ const initialContext: ContextType = {
     logout: async () => Promise.resolve()
   },
   installingEpicGame: false,
-  sideloadedLibrary: [],
   allGames: [],
   error: false,
   gameUpdates: [],
@@ -64,7 +62,6 @@ const initialContext: ContextType = {
   platform: 'unknown',
   isIntelMac: false,
   isLinuxArm: false,
-  refresh: async () => Promise.resolve(),
   refreshLibrary: async () => Promise.resolve(),
   refreshing: false,
   refreshingInTheBackground: true,

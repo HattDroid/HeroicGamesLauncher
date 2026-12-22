@@ -34,7 +34,7 @@ import {
 import {
   DESCRIPTION_PREVIEW_LENGTH,
   truncateDescription
-} from '../screens/Game/GamePage/components/truncate_description'
+} from '../screens/Game/GamePage/components/Description'
 import {
   isItchioBundleGame,
   isItchioSoftwareGame,
@@ -45,7 +45,7 @@ import {
   getVisibleInstallTabs,
   selectedInstallSize,
   toggleAllDlcs
-} from '../screens/Library/components/InstallModal/DownloadDialog/installTabs'
+} from '../screens/Library/components/InstallModal/DownloadDialog/options'
 import {
   isWineVersionListed,
   repickWineVersion,
@@ -56,7 +56,7 @@ import {
   resolveSettingsSearchEntries,
   searchSettings
 } from '../screens/Settings/search'
-import { formatReleaseDate } from '../screens/WineManager/formatReleaseDate'
+import { formatReleaseDate } from '../screens/WineManager/versions'
 import { useDisplayUnits } from '../state/DisplayUnits'
 
 const makeLines = (count: number) =>

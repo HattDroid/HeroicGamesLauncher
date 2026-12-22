@@ -41,7 +41,6 @@ export interface ContextType {
   platform: NodeJS.Platform | 'unknown'
   isIntelMac: boolean
   isLinuxArm: boolean
-  refresh: (library: Runner, checkUpdates?: boolean) => Promise<void>
   refreshLibrary: (options: RefreshOptions) => Promise<void>
   refreshing: boolean
   refreshingInTheBackground: boolean
@@ -118,7 +117,6 @@ export interface ContextType {
     loginQr: (
       onAuthenticated?: () => void
     ) => Promise<{ status: 'done' | 'error'; error?: string }>
-    logout: () => Promise<void>
     enabled: boolean
     users: SteamAccount[]
     logoutUser: (steamId: string) => void
@@ -141,7 +139,6 @@ export interface ContextType {
   dialogModalOptions: DialogModalOptions
   showDialogModal: (options: DialogModalOptions) => void
   showResetDialog: () => void
-  sideloadedLibrary: GameInfo[]
   hideChangelogsOnStartup: boolean
   setHideChangelogsOnStartup: (value: boolean) => void
   disableDiscounts: boolean

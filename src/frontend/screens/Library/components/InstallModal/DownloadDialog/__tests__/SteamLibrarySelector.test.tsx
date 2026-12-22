@@ -7,7 +7,7 @@ import { createInstance } from 'i18next'
 import { I18nextProvider } from 'react-i18next'
 import type { SteamInstallLibrary } from 'common/types/steam'
 import { gamepage } from '../../../../../../../../public/locales/en.json'
-import SteamLibrarySelector from '../SteamLibrarySelector'
+import { SteamLibrarySelector } from '../options'
 
 jest.mock('frontend/helpers', () => ({ size: () => '1 GB' }))
 
