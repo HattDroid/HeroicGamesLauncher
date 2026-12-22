@@ -22,6 +22,27 @@ $largest = Get-ChildItem -Recurse -File $root | Sort-Object Length -Descending |
   ForEach-Object { '{0,6:N1} MB  {1}' -f ($_.Length / 1MB), $_.FullName.Substring($root.Length + 1) }
 Note 'notice' ("Largest files`n" + ($largest -join "`n"))
 
+# import-config.bat, with a made up AppData and an existing portable config
+$import = Join-Path $env:RUNNER_TEMP 'import (1)'
+$fake = Join-Path $env:RUNNER_TEMP 'fake appdata'
+New-Item -ItemType Directory -Force "$fake\heroic\store", "$fake\heroic\Cache", "$import\data\heroic" | Out-Null
+Set-Content "$import\Heroic.exe" ''
+Set-Content "$import\data\heroic\old.txt" 'old'
+Set-Content "$fake\heroic\Cache\junk" 'junk'
+@{ inside = "$fake\heroic\icons\a.png"; outside = 'D:\Games\b' } | ConvertTo-Json | Set-Content "$fake\heroic\store\config.json"
+Copy-Item import-config.bat $import
+$realAppData = $env:APPDATA
+$env:APPDATA = $fake
+$output = '' | & "$import\import-config.bat" | Out-String
+$code = $LASTEXITCODE
+$env:APPDATA = $realAppData
+if ($code) { Note 'error' "import-config.bat failed: $output"; exit 1 }
+$config = Get-Content -Raw "$import\data\heroic\store\config.json" | ConvertFrom-Json
+if ($config.inside -ne "$import\data\heroic\icons\a.png" -or $config.outside -ne 'D:\Games\b') { Note 'error' "import-config.bat wrote wrong paths: $config"; exit 1 }
+if (Test-Path "$import\data\heroic\Cache") { Note 'error' 'import-config.bat copied a cache'; exit 1 }
+if (-not (Test-Path "$import\data\heroic.backup-*\old.txt")) { Note 'error' 'import-config.bat lost the existing config'; exit 1 }
+Note 'notice' 'ok  import-config.bat'
+
 # A sideloaded .bat, stored with the path of a folder that no longer exists
 $game = "$root\Games\my game (test)"
 New-Item -ItemType Directory -Force $game, "$data\heroic\sideload_apps", "$data\heroic\store" | Out-Null

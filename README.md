@@ -9,8 +9,9 @@ reduced to one thing: a Windows x64 build that lives entirely in its own folder.
 2. Unzip it anywhere writable, a USB drive included.
 3. Run `Heroic.exe`.
 
-To keep an existing setup, copy `%APPDATA%\heroic` to `data\heroic` next to
-`Heroic.exe` before the first start.
+To keep an existing setup, quit Heroic and run [`import-config.bat`](import-config.bat)
+next to the portable `Heroic.exe`. It copies `%APPDATA%\heroic` and leaves the
+original untouched.
 
 ## What is different
 

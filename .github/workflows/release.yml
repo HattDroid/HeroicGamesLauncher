@@ -32,6 +32,7 @@ jobs:
       - name: Package
         shell: pwsh
         run: |
+          Copy-Item import-config.bat dist/win-unpacked
           Rename-Item dist/win-unpacked Heroic
           Set-Location dist
           7z a -tzip -mx=9 Heroic-Windows-Portable.zip Heroic | Select-Object -Last 3
