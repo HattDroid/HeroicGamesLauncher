@@ -12,7 +12,6 @@ import Button from 'frontend/components/UI/Button'
 import { InstallPlatform } from 'common/types'
 import { MenuItem } from '@mui/material'
 import { SteamInstallLibrary } from 'common/types/steam'
-import { ToggleSwitch } from 'frontend/components/UI/fields'
 import { SettingsCard } from 'frontend/components/UI/layout'
 import { DLCInfo } from 'common/types/legendary'
 

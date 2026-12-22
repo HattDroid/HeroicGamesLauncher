@@ -23,7 +23,6 @@ import {
   FilterX,
   RefreshCw
 } from 'lucide-react'
-import Button from 'frontend/components/UI/Button'
 import LibraryContext from 'frontend/screens/Library/LibraryContext'
 import {
   FilterOption,
