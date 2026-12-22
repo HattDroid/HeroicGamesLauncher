@@ -66,7 +66,7 @@ Sideloaded `.bat` files start again. They stopped working in Heroic 2.22.2
 
 </details>
 
-## Install
+## Get started
 
 1. Download `Heroic-Windows-Portable.zip`.
 2. Unzip it anywhere writable, a USB drive included.
@@ -82,12 +82,16 @@ This fork is based on Heroic 3.0.0 beta 3, so expect beta bugs.
 1. Quit Heroic from the tray icon.
 2. Run `import-config.bat`, next to the new `Heroic.exe`.
 
-It copies logins, settings, library and playtime from `%APPDATA%\heroic` into
-`data`. The original is not changed, and an existing portable config is kept as a
-backup. Installed games stay where they are.
+The script copies your Heroic logins, settings, library and playtime from
+`%APPDATA%\heroic` into Zero's `data` folder.
 
-The import also keeps your old install folder. Change it in the settings if new
-games should go to `Games`.
+- Your Heroic setup is only read. Heroic keeps working as before.
+- If Zero already has data, it is renamed to `data\heroic.backup-<date>` first, so
+  you can go back to it.
+- Your games are not moved or downloaded again. Zero starts them from the folder
+  they are already in.
+- New games keep going to the folder you used in Heroic. To use Zero's `Games`
+  folder instead, change the default install path in the settings.
 
 ## Removed
 
