@@ -487,6 +487,9 @@
 
 .selectFieldWrapper select::picker(select) {
   margin-block: var(--space-xs-fixed);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--text-default) 35%, transparent)
+    transparent;
 }
 
 .selectFieldWrapper option {

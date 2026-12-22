@@ -108,7 +108,7 @@ const steps = {
   'add-game': async () => { await click('.Sidebar__pin'); await open('/'); await click('[data-tour="library-add-game"]') },
   tour: async () => { await key('Escape', 27); await open('/'); await click('.library-tour-button') },
   'tour-anchored': async () => { await key('ArrowRight', 39); await key('ArrowRight', 39) },
-  changelog: async () => { await key('Escape', 27); await click('.heroicVersion'); await sleep(2500) },
+  changelog: async () => { await key('Escape', 27); await hover('.Sidebar__item'); await click('.heroicVersion'); await sleep(2500) },
   'game-page': async () => { await key('Escape', 27); await open('/'); await click('.gameCard.installed > a'); await sleep(1500) },
   'game-settings': async () => {
     await open('/')
