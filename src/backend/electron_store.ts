@@ -1,3 +1,4 @@
+import './constants/portable'
 import Store from 'electron-store'
 
 import {

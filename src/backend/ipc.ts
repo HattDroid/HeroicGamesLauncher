@@ -1,6 +1,7 @@
 // eslint-disable-next-line no-restricted-imports
 import { ipcMain, type IpcMainEvent } from 'electron'
 import { getMainWindow } from 'backend/main_window'
+import { holdMessage } from 'backend/window_suspend'
 
 import type {
   AsyncIPCFunctions,
@@ -58,6 +59,7 @@ function sendFrontendMessage<ChannelName extends keyof FrontendMessages>(
 ): boolean {
   const mainWindow = getMainWindow()
   if (!mainWindow) return false
+  if (holdMessage(channel, args)) return true
 
   mainWindow.webContents.send(channel, ...args)
   return true

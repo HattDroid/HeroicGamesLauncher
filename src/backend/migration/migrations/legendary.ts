@@ -4,6 +4,7 @@ import { join } from 'path'
 
 import { isLinux } from 'backend/constants/environment'
 import { userHome } from 'backend/constants/paths'
+import { portableRoot } from 'backend/constants/portable'
 import { legendaryConfigPath } from 'backend/storeManagers/legendary/constants'
 
 import type { PathLike } from 'fs'
@@ -18,6 +19,9 @@ const exists = async (path: PathLike) =>
 export class LegendaryGlobalConfigFolderMigration implements Migration {
   identifier = 'legendary-move-global-config-folder'
   async run(): Promise<boolean> {
+    // Never pick up accounts of the computer the portable folder is used on
+    if (portableRoot) return true
+
     const hasHeroicSpecificConfig = await exists(legendaryConfigPath)
     // Don't overwrite existing configuration
     if (hasHeroicSpecificConfig) return true

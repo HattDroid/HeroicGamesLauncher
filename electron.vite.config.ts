@@ -16,6 +16,9 @@ const dependenciesToNotExternalize = [
 
 export default defineConfig(({ mode }) => ({
   main: {
+    // Windows only: lets the bundler drop code for other platforms
+    define:
+      mode === 'development' ? {} : { 'process.platform': '"win32"' },
     build: {
       rollupOptions: {
         input: 'src/backend/main.ts',
@@ -26,7 +29,7 @@ export default defineConfig(({ mode }) => ({
       },
       outDir: 'build/main',
       minify: false,
-      sourcemap: 'inline'
+      sourcemap: mode === 'development' ? 'inline' : false
     },
     resolve: { alias: srcAliases },
     plugins: [externalizeDepsPlugin({ exclude: dependenciesToNotExternalize })]

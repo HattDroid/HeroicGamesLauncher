@@ -54,4 +54,3 @@ export const isAppImage = Boolean(env.APPIMAGE)
 export const flatpakRuntimeVersion = isFlatpak
   ? readFlatpakRuntimeVersion()
   : ''
-export const autoUpdateSupported = isWindows || isMac || isAppImage

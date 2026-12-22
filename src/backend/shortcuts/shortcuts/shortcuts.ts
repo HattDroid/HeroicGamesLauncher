@@ -78,7 +78,9 @@ Categories=Game;
     }
     case 'win32': {
       const shortcutOptions: Electron.ShortcutDetails = {
-        target: launchWithProtocol
+        // No protocol registration needed on this computer
+        target: app.getPath('exe'),
+        args: `"${launchWithProtocol}"`
       }
       let executable = gameInfo.install.executable
       if (gameInfo.runner === 'gog') {

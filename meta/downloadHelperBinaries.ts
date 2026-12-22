@@ -145,15 +145,9 @@ async function downloadLegendary() {
     RELEASE_TAGS['legendary'],
     {
       x64: {
-        linux: 'legendary_linux_x64',
-        darwin: 'legendary_macOS_x64',
         win32: 'legendary_windows_x64.exe'
       },
-      arm64: {
-        linux: 'legendary_linux_arm64',
-        darwin: 'legendary_macOS_arm64',
-        win32: 'legendary_windows_arm64.exe'
-      }
+      arm64: {}
     }
   )
 }
@@ -165,15 +159,9 @@ async function downloadGogdl() {
     RELEASE_TAGS['gogdl'],
     {
       x64: {
-        linux: 'gogdl_linux_x86_64',
-        darwin: 'gogdl_macOS_x86_64',
         win32: 'gogdl_windows_x86_64.exe'
       },
-      arm64: {
-        linux: 'gogdl_linux_arm64',
-        darwin: 'gogdl_macOS_arm64',
-        win32: 'gogdl_windows_arm64.exe'
-      }
+      arm64: {}
     }
   )
 }
@@ -181,14 +169,9 @@ async function downloadGogdl() {
 async function downloadNile() {
   return downloadGithubAssets('nile', 'imLinguin/nile', RELEASE_TAGS['nile'], {
     x64: {
-      linux: 'nile_linux_x86_64',
-      darwin: 'nile_macOS_x86_64',
       win32: 'nile_windows_x86_64.exe'
     },
-    arm64: {
-      linux: 'nile_linux_arm64',
-      darwin: 'nile_macOS_arm64'
-    }
+      arm64: {}
   })
 }
 
@@ -226,15 +209,9 @@ async function downloadComet() {
     downloadGalaxyCommunicationDummy(),
     downloadGithubAssets('comet', 'imLinguin/comet', RELEASE_TAGS['comet'], {
       x64: {
-        linux: 'comet-x86_64-unknown-linux-gnu',
-        darwin: 'comet-x86_64-apple-darwin',
         win32: 'comet-x86_64-pc-windows-msvc.exe'
       },
-      arm64: {
-        darwin: 'comet-aarch64-apple-darwin',
-        linux: 'comet-aarch64-unknown-linux-gnu',
-        win32: 'comet-aarch64-pc-windows-msvc.exe'
-      }
+      arm64: {}
     })
   ])
 }
@@ -248,14 +225,9 @@ const BUTLER_CHANNELS: Record<
   Partial<Record<SupportedPlatform, string>>
 > = {
   x64: {
-    linux: 'linux-amd64',
-    darwin: 'darwin-amd64',
     win32: 'windows-amd64'
   },
-  arm64: {
-    darwin: 'darwin-arm64',
-    linux: 'linux-arm64'
-  }
+      arm64: {}
 }
 
 async function downloadButlerForChannel(
@@ -322,15 +294,9 @@ async function downloadAurelia() {
     RELEASE_TAGS['aurelia'],
     {
       x64: {
-        linux: 'aurelia_linux_x86_64',
-        darwin: 'aurelia_macos_x86_64',
         win32: 'aurelia_windows_x86_64.exe'
       },
-      arm64: {
-        linux: 'aurelia_linux_arm64',
-        darwin: 'aurelia_macos_arm64',
-        win32: 'aurelia_windows_arm64.exe'
-      }
+      arm64: {}
     }
   )
 }

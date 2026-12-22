@@ -1,3 +1,4 @@
+import './constants/portable'
 import './cli_version'
 import {
   initImagesCache,
@@ -8,6 +9,7 @@ import { fetchLastestReleases } from './utils/releases'
 import { getControllerBatteries } from './utils/controller_battery'
 import {
   DiskSpaceData,
+  GameStatus,
   MoveGameOutcome,
   StatusPromise,
   WineInstallation
@@ -33,13 +35,10 @@ import {
   addOneTimeListener,
   sendFrontendMessage
 } from 'backend/ipc'
-import 'backend/updater'
 import 'backend/discounts'
 import 'backend/importExport'
-import { autoUpdater } from 'electron-updater'
 import { cpus } from 'os'
 import { existsSync, readdirSync, readFileSync } from 'graceful-fs'
-import 'source-map-support/register'
 
 import Backend from 'i18next-fs-backend/cjs'
 import i18next from 'i18next'
@@ -133,6 +132,8 @@ import {
 } from './cloud_saves/backup'
 import { initTrayIcon } from './tray_icon/tray_icon'
 import { createMainWindow, getMainWindow, isFrameless } from './main_window'
+import { initWindowSuspend, onInterfaceReady } from './window_suspend'
+import { portableRoot } from './constants/portable'
 
 import { playtimeSyncQueue } from './storeManagers/gog/electronStores'
 import {
@@ -174,7 +175,6 @@ import {
   isCLIConsoleMode,
   isCLIFullscreen,
   isCLINoGui,
-  isFlatpak,
   isIntelMac,
   isLinux,
   isMac,
@@ -199,6 +199,7 @@ async function initializeWindow(): Promise<BrowserWindow> {
   createNecessaryFolders()
   configStore.set('userHome', userHome)
   const mainWindow = createMainWindow()
+  initWindowSuspend(mainWindow)
 
   if ((isSteamDeckGameMode || isCLIFullscreen) && !isCLINoGui) {
     logInfo(
@@ -213,36 +214,38 @@ async function initializeWindow(): Promise<BrowserWindow> {
     mainWindow.setFullScreen(true)
   }
 
-  setTimeout(async () => {
-    // Will download Wine/GPTK if none was found
-    const availableWine = await GlobalConfig.get().getAlternativeWine()
-    let shouldDownloadWine = !availableWine.length
+  if (!isWindows) {
+    setTimeout(async () => {
+      // Will download Wine/GPTK if none was found
+      const availableWine = await GlobalConfig.get().getAlternativeWine()
+      let shouldDownloadWine = !availableWine.length
 
-    if (isMac && !isIntelMac) {
-      const toolkitDownloaded = availableWine.some(
-        (wine) => wine.type === 'toolkit'
-      )
+      if (isMac && !isIntelMac) {
+        const toolkitDownloaded = availableWine.some(
+          (wine) => wine.type === 'toolkit'
+        )
 
-      if (!toolkitDownloaded) {
-        shouldDownloadWine = true
+        if (!toolkitDownloaded) {
+          shouldDownloadWine = true
+        }
       }
-    }
 
-    const settings = GlobalConfig.get().getSettings()
+      const settings = GlobalConfig.get().getSettings()
 
-    if (shouldUpdateDxvkTools(settings)) {
-      void DXVK.getLatest()
-    }
+      if (shouldUpdateDxvkTools(settings)) {
+        void DXVK.getLatest()
+      }
 
-    Winetricks.download()
-    if (shouldDownloadWine) {
-      downloadDefaultWine()
-    }
+      Winetricks.download()
+      if (shouldDownloadWine) {
+        downloadDefaultWine()
+      }
 
-    if (isMac) {
-      checkRosettaInstall()
-    }
-  }, 2500)
+      if (isMac) {
+        checkRosettaInstall()
+      }
+    }, 2500)
+  }
 
   const globalConf = GlobalConfig.get().getSettings()
 
@@ -301,9 +304,6 @@ async function initializeWindow(): Promise<BrowserWindow> {
       join(publicDir, 'index.html'),
       startHash ? { hash: startHash } : undefined
     )
-    if (globalConf.checkForUpdatesOnStartup) {
-      autoUpdater.checkForUpdates()
-    }
   }
 
   // Changelog links workaround
@@ -476,7 +476,12 @@ if (!gotTheLock) {
       handleProtocol([request.url])
       return new Response('Operation initiated.', { status: 201 })
     })
-    if (process.env.CI !== 'e2e' && !app.isDefaultProtocolClient('heroic')) {
+    if (portableRoot) {
+      logInfo('Portable: not registering the protocol', LogPrefix.Backend)
+    } else if (
+      process.env.CI !== 'e2e' &&
+      !app.isDefaultProtocolClient('heroic')
+    ) {
       if (app.setAsDefaultProtocolClient('heroic')) {
         logInfo('Registered protocol with OS.', LogPrefix.Backend)
       } else {
@@ -539,6 +544,24 @@ if (!gotTheLock) {
 }
 
 addListener('notify', (event, args) => notify(args))
+
+// The interface starts again whenever a suspended window is shown, and has to
+// learn which games are running or being worked on
+const activeGames = new Map<string, GameStatus>()
+backendEvents.on('gameStatusUpdate', (status) => {
+  if (status.status === 'done' || status.status === 'error') {
+    activeGames.delete(status.appName)
+  } else {
+    activeGames.set(status.appName, status)
+  }
+})
+
+addListener('frontendReady', () => {
+  onInterfaceReady()
+  for (const status of activeGames.values()) {
+    sendFrontendMessage('gameStatusUpdate', status)
+  }
+})
 
 addOneTimeListener('frontendReady', () => {
   logInfo('Frontend Ready', LogPrefix.Backend)
@@ -776,7 +799,7 @@ addHandler('getGameSdl', async (event, appName) =>
   libraryManagerMap['legendary'].getGameSdl(appName)
 )
 
-addHandler('showUpdateSetting', () => !isFlatpak)
+addHandler('showUpdateSetting', () => false)
 
 addHandler('getLatestReleases', async () => {
   const { checkForUpdatesOnStartup } = GlobalConfig.get().getSettings()

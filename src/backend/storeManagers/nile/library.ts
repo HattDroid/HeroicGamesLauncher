@@ -35,6 +35,7 @@ import type {
   RunnerBackupPaths
 } from 'common/types/game_manager'
 import { BACKUP_PATHS } from 'backend/importExport/constants'
+import { portableRoot } from 'backend/constants/portable'
 import { getUrlScreenshots } from '../storeManagerCommon/screenshots'
 
 export default class NileLibraryManager implements LibraryManager {
@@ -45,7 +46,11 @@ export default class NileLibraryManager implements LibraryManager {
   async init() {
     // Migrate user data from global Nile config if necessary
     const globalNileConfig = join(app.getPath('appData'), 'nile')
-    if (!existsSync(nileConfigPath) && existsSync(globalNileConfig)) {
+    if (
+      !portableRoot &&
+      !existsSync(nileConfigPath) &&
+      existsSync(globalNileConfig)
+    ) {
       copySync(globalNileConfig, nileConfigPath)
       await NileUser.getUserData()
     } else if (existsSync(nileUserData)) {

@@ -1,0 +1,112 @@
+import { app, dialog } from 'electron'
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync
+} from 'graceful-fs'
+import { dirname, join, parse } from 'path'
+
+// This module has to run before anything reads a path or opens a store, so
+// every module doing that imports it.
+
+const isPortable =
+  process.platform === 'win32' &&
+  process.env.CI !== 'e2e' &&
+  Boolean(app?.isPackaged)
+
+/** Folder containing Heroic.exe, or null in development and tests */
+export const portableRoot = isPortable ? dirname(app.getPath('exe')) : null
+
+/** Folder holding everything Heroic itself writes */
+export const portableData = portableRoot ? join(portableRoot, 'data') : null
+
+const skippedFolders = new Set([
+  'images-cache',
+  'tools',
+  'Cache',
+  'Code Cache',
+  'GPUCache',
+  'IndexedDB',
+  'Local Storage',
+  'Network',
+  'Partitions',
+  'Service Worker',
+  'Session Storage'
+])
+
+/**
+ * Replaces a folder at the start of every path inside JSON text
+ * @param from Folder to replace, `E:` for a whole drive
+ */
+export function replacePathPrefix(text: string, from: string, to: string) {
+  const strip = (path: string) => path.replace(/[\\/]+$/, '')
+  const escaped = (path: string) => path.replaceAll('\\', '\\\\') + '\\\\'
+  const forms: ((path: string) => string)[] = [
+    escaped,
+    // The Python helpers write non-ASCII characters as \uXXXX
+    (path) =>
+      escaped(path).replace(
+        /[^\x20-\x7e]/g,
+        (char) => '\\u' + char.charCodeAt(0).toString(16).padStart(4, '0')
+      ),
+    (path) => path.replaceAll('\\', '/') + '/'
+  ]
+  for (const form of forms) {
+    const replacement = `"${form(strip(to))}`
+    text = text.replaceAll(`"${form(strip(from))}`, () => replacement)
+  }
+  return text
+}
+
+function* jsonFiles(folder: string): Generator<string> {
+  for (const entry of readdirSync(folder, { withFileTypes: true })) {
+    const path = join(folder, entry.name)
+    if (entry.isDirectory()) {
+      if (!skippedFolders.has(entry.name)) yield* jsonFiles(path)
+    } else if (entry.name.endsWith('.json')) {
+      yield path
+    }
+  }
+}
+
+/**
+ * Stored paths are absolute. When the folder got moved or the drive letter
+ * changed since the last start, they are rewritten to the new location.
+ */
+function followMovedRoot(root: string, data: string) {
+  const marker = join(data, 'location.txt')
+  const lastRoot = existsSync(marker) ? readFileSync(marker, 'utf-8') : root
+
+  if (lastRoot !== root) {
+    const lastDrive = parse(lastRoot).root
+    const drive = parse(root).root
+    const driveIsGone = lastDrive !== drive && !existsSync(lastDrive)
+
+    for (const file of jsonFiles(data)) {
+      const text = readFileSync(file, 'utf-8')
+      let updated = replacePathPrefix(text, lastRoot, root)
+      if (driveIsGone) updated = replacePathPrefix(updated, lastDrive, drive)
+      if (updated !== text) writeFileSync(file, updated)
+    }
+  }
+  writeFileSync(marker, root)
+}
+
+if (portableRoot && portableData) {
+  try {
+    const userData = join(portableData, 'heroic')
+    mkdirSync(userData, { recursive: true })
+    followMovedRoot(portableRoot, portableData)
+    app.setPath('userData', userData)
+    app.setPath('sessionData', userData)
+    app.setPath('crashDumps', join(portableData, 'crashes'))
+  } catch (error) {
+    dialog.showErrorBox(
+      'Heroic',
+      `Heroic cannot use its data folder:\n${portableData}\n\n${String(error)}`
+    )
+    process.exit(1)
+  }
+}

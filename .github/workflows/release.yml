@@ -1,0 +1,53 @@
+name: Release Windows portable
+
+on:
+  push:
+    branches: [portable-windows]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/install-deps
+      - name: Check types
+        run: pnpm codecheck
+      - name: Unit tests
+        run: pnpm exec jest --selectProjects Backend -t "searchForExecutableOnPath|replacePathPrefix|buildPowerShellCommand" --testPathPattern "path.test|portable.test|__tests__.launcher.test"
+      - name: Build
+        run: pnpm dist:win
+      - name: Test the packaged app
+        shell: pwsh
+        run: ./.github/scripts/test-portable.ps1 -App dist/win-unpacked
+      - name: Package
+        shell: pwsh
+        run: |
+          Rename-Item dist/win-unpacked Heroic
+          Set-Location dist
+          7z a -tzip -mx=9 Heroic-Windows-Portable.zip Heroic | Select-Object -Last 3
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $hash = (Get-FileHash Heroic-Windows-Portable.zip).Hash.ToLower()
+          "$hash  Heroic-Windows-Portable.zip" | Set-Content Heroic-Windows-Portable.zip.sha256
+          '{0:N0} MB zip' -f ((Get-Item Heroic-Windows-Portable.zip).Length / 1MB)
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Heroic-Windows-Portable
+          path: dist/Heroic-Windows-Portable.zip*
+          compression-level: 0
+          if-no-files-found: error
+      - name: Publish release
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME dist/Heroic-Windows-Portable.zip dist/Heroic-Windows-Portable.zip.sha256 --repo $env:GITHUB_REPOSITORY --title $env:GITHUB_REF_NAME --notes "Portable Windows x64 build. Unzip anywhere and run Heroic.exe."

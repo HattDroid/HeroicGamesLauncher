@@ -5,7 +5,9 @@ import { join, resolve } from 'path'
 import { env } from 'process'
 import { dirSync } from 'tmp'
 
-let configFolder = app.getPath('appData')
+import { portableData, portableRoot } from './portable'
+
+let configFolder = portableData ?? app.getPath('appData')
 // If we're running tests, we want a config folder independent of the normal
 // user configuration
 if (process.env.CI === 'e2e') {
@@ -46,7 +48,9 @@ export const defaultUmuPath = join(runtimePath, 'umu', 'umu_run.py')
 export const configPath = join(appFolder, 'config.json')
 export const gamesConfigPath = join(appFolder, 'GamesConfig')
 export const heroicIconFolder = join(appFolder, 'icons')
-export const heroicInstallPath = join(userHome, 'Games', 'Heroic')
+export const heroicInstallPath = portableRoot
+  ? join(portableRoot, 'Games')
+  : join(userHome, 'Games', 'Heroic')
 export const defaultWinePrefixDir = join(
   userHome,
   'Games',

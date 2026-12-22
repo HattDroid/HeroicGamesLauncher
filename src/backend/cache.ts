@@ -1,3 +1,4 @@
+import './constants/portable'
 import Store from 'electron-store'
 
 export default class CacheStore<ValueType, KeyType extends string = string> {
