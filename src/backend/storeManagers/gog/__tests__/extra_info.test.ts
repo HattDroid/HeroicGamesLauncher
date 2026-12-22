@@ -11,7 +11,7 @@ jest.mock('backend/storeManagers', () => ({
           genres: ['Strategy', 'Simulation']
         }
       }),
-      createReqsArray: jest.fn(async () => Promise.resolve([])),
+      createReqsArray: jest.fn(() => []),
       getProductApi: jest.fn(async () => Promise.resolve(undefined)),
       getGamesData: jest.fn(async () => Promise.resolve(undefined))
     }

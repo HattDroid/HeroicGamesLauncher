@@ -11,7 +11,7 @@ import {
 import { TFunction } from 'i18next'
 import { getGameInfo } from './index'
 import { DialogModalOptions } from 'frontend/types'
-import { confirmStoreStatus } from 'frontend/state/InstallProgress'
+import { confirmStoreStatus } from 'frontend/state/StoreStatusWarning'
 import { openStopInstallationDialog } from './stopInstallation'
 
 const storage: Storage = window.localStorage

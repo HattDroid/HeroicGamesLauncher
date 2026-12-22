@@ -9,51 +9,44 @@ import pathModule from 'path'
 import { existsSync, rmSync } from 'graceful-fs'
 import { gogdlConfigPath } from 'backend/storeManagers/gog/constants'
 
-async function installQueueElement(params: InstallParams): Promise<{
-  status: DMStatus
-  error?: string | undefined
-}> {
-  const {
-    appName,
-    path,
-    installDlcs,
-    skippedDlcs,
-    sdlList = [],
-    runner,
-    installLanguage,
-    platformToInstall,
-    build,
-    branch,
-    zoomFileIds
-  } = params
-  const { title } = libraryManagerMap[runner].getGame(appName).getGameInfo()
+type QueueResult = { status: DMStatus; error?: string }
+
+async function runQueueElement(
+  params: InstallParams,
+  type: 'install' | 'update'
+): Promise<QueueResult> {
+  const { appName, path, runner } = params
+  const isInstall = type === 'install'
+  const game = libraryManagerMap[runner].getGame(appName)
+  const { title } = game.getGameInfo()
 
   if (!isOnline()) {
     logWarning(
-      `App offline, skipping install for game '${title}'.`,
+      `App offline, skipping ${type} for game '${title}'.`,
       LogPrefix.Backend
     )
     return { status: 'error' }
   }
 
-  if (runner === 'legendary') {
-    const epicOffline = await isEpicServiceOffline()
-    if (epicOffline) {
-      showDialogBoxModalAuto({
-        title: i18next.t('box.warning.title', 'Warning'),
-        message: i18next.t(
-          'box.warning.epic.install',
-          'Epic servers are having major outage right now, the game cannot be installed!'
-        ),
-        type: 'ERROR'
-      })
-      return { status: 'error' }
-    }
+  if (runner === 'legendary' && (await isEpicServiceOffline())) {
+    showDialogBoxModalAuto({
+      title: i18next.t('box.warning.title', 'Warning'),
+      message: isInstall
+        ? i18next.t(
+            'box.warning.epic.install',
+            'Epic servers are having major outage right now, the game cannot be installed!'
+          )
+        : i18next.t(
+            'box.warning.epic.update',
+            'Epic servers are having major outage right now, the game cannot be updated!'
+          ),
+      type: 'ERROR'
+    })
+    return { status: 'error' }
   }
 
-  if (runner === 'gog') {
-    // Sometimes, a game manifest file already exists and that makes the installation
-    // end as soon as it's started. We have to delete the file to prevent that issue.
+  // With an old manifest the installation ends as soon as it's started
+  if (isInstall && runner === 'gog') {
     const manifestPath = pathModule.join(gogdlConfigPath, 'manifests', appName)
     if (existsSync(manifestPath)) rmSync(manifestPath)
   }
@@ -61,138 +54,68 @@ async function installQueueElement(params: InstallParams): Promise<{
   sendGameStatusUpdate({
     appName,
     runner,
-    status: 'installing',
-    folder: path
+    status: isInstall ? 'installing' : 'updating',
+    ...(isInstall && { folder: path })
   })
 
   notify({
     title,
-    body: i18next.t('notify.install.startInstall', 'Installation started')
+    body: isInstall
+      ? i18next.t('notify.install.startInstall', 'Installation started')
+      : i18next.t('notify.update.started', 'Update started')
   })
 
-  const errorMessage = (error: string) => {
+  const logFailure = (error: string) =>
     logError(
-      ['Installation of', params.appName, 'failed with:', error],
+      [
+        isInstall ? 'Installation of' : 'Update of',
+        appName,
+        'failed with:',
+        error
+      ],
       LogPrefix.DownloadManager
     )
-  }
 
   let aborted = false
   try {
-    const { status, error } = await libraryManagerMap[runner]
-      .getGame(appName)
-      .install({
-        path: path.replaceAll("'", ''),
-        installDlcs,
-        skippedDlcs,
-        sdlList: sdlList.filter((el) => el !== ''),
-        platformToInstall,
-        installLanguage,
-        build,
-        branch,
-        zoomFileIds
-      })
+    const { build, branch, installLanguage, installDlcs } = params
+    const result: QueueResult = isInstall
+      ? await game.install({
+          path: path.replaceAll("'", ''),
+          installDlcs,
+          skippedDlcs: params.skippedDlcs,
+          sdlList: (params.sdlList ?? []).filter((el) => el !== ''),
+          platformToInstall: params.platformToInstall,
+          installLanguage,
+          build,
+          branch,
+          zoomFileIds: params.zoomFileIds
+        })
+      : await game.update({
+          build,
+          branch,
+          language: installLanguage,
+          dlcs: installDlcs,
+          dependencies: params.dependencies
+        })
 
-    aborted = status === 'abort'
-    if (status === 'error') {
-      errorMessage(error ?? '')
-    }
+    aborted = result.status === 'abort'
+    if (result.status === 'error') logFailure(result.error ?? '')
 
-    return { status }
+    return { status: result.status }
   } catch (error) {
-    errorMessage(`${error}`)
+    logFailure(`${error}`)
     return { status: 'error' }
   } finally {
     // An abort is not a finish: pause keeps the element in the queue and
     // cancel reports through removeFromQueue.
-    if (!aborted) {
-      sendGameStatusUpdate({
-        appName,
-        runner,
-        status: 'done'
-      })
-    }
+    if (!aborted) sendGameStatusUpdate({ appName, runner, status: 'done' })
   }
 }
 
-async function updateQueueElement(params: InstallParams): Promise<{
-  status: DMStatus
-  error?: string | undefined
-}> {
-  const { appName, runner } = params
-  const { title } = libraryManagerMap[runner].getGame(appName).getGameInfo()
-
-  if (!isOnline()) {
-    logWarning(
-      `App offline, skipping update for game '${title}'.`,
-      LogPrefix.Backend
-    )
-    return { status: 'error' }
-  }
-
-  if (runner === 'legendary') {
-    const epicOffline = await isEpicServiceOffline()
-    if (epicOffline) {
-      showDialogBoxModalAuto({
-        title: i18next.t('box.warning.title', 'Warning'),
-        message: i18next.t(
-          'box.warning.epic.update',
-          'Epic servers are having major outage right now, the game cannot be updated!'
-        ),
-        type: 'ERROR'
-      })
-      return { status: 'error' }
-    }
-  }
-
-  sendGameStatusUpdate({
-    appName,
-    runner,
-    status: 'updating'
-  })
-
-  notify({
-    title,
-    body: i18next.t('notify.update.started', 'Update started')
-  })
-
-  const errorMessage = (error: string) => {
-    logError(
-      ['Update of', params.appName, 'failed with:', error],
-      LogPrefix.DownloadManager
-    )
-  }
-
-  let aborted = false
-  try {
-    const { status } = await libraryManagerMap[runner].getGame(appName).update({
-      build: params.build,
-      branch: params.branch,
-      language: params.installLanguage,
-      dlcs: params.installDlcs,
-      dependencies: params.dependencies
-    })
-
-    aborted = status === 'abort'
-    if (status === 'error') {
-      errorMessage('')
-    }
-
-    return { status }
-  } catch (error) {
-    errorMessage(`${error}`)
-    return { status: 'error' }
-  } finally {
-    // An abort is not a finish: pause keeps the element in the queue and
-    // cancel reports through removeFromQueue.
-    if (!aborted) {
-      sendGameStatusUpdate({
-        appName,
-        runner,
-        status: 'done'
-      })
-    }
-  }
-}
+const installQueueElement = async (params: InstallParams) =>
+  runQueueElement(params, 'install')
+const updateQueueElement = async (params: InstallParams) =>
+  runQueueElement(params, 'update')
 
 export { installQueueElement, updateQueueElement }

@@ -6,24 +6,11 @@ import { addHandler } from 'backend/ipc'
 import { logError, logInfo, LogPrefix } from 'backend/logger'
 import type { CatalogProduct } from 'common/types/discounts'
 
-const GMG_FEED_URL_TEMPLATE =
-  'https://raw.githubusercontent.com/Heroic-Games-Launcher/deals-listing/gmg-feed/gmg-discounts-{currency}.json'
+type FeedStore = 'gmg' | 'humble'
 
-// Keep in sync with GMG_CURRENCIES in frontend/screens/Discounts/helpers.ts
-// and the feeds published by the deals-listing repo.
-const GMG_CURRENCIES = [
-  'GBP',
-  'USD',
-  'EUR',
-  'CAD',
-  'AUD',
-  'BRL',
-  'CNY',
-  'TRL',
-  'KRW'
-]
-const GMG_FALLBACK_CURRENCY = 'USD'
-
+const FEED_URL =
+  'https://raw.githubusercontent.com/Heroic-Games-Launcher/deals-listing'
+const FALLBACK_CURRENCY = 'USD'
 const CACHE_LIFESPAN_MINUTES = 24 * 60
 
 interface ImpactCatalogItem {
@@ -66,7 +53,10 @@ const formatPrice = (amount: number, currency: string): string => {
   }).format(amount)
 }
 
-const normalizeItem = (item: ImpactCatalogItem): CatalogProduct | null => {
+const normalizeItem = (
+  item: ImpactCatalogItem,
+  store: FeedStore
+): CatalogProduct | null => {
   const id = item.CatalogItemId ?? item.Id
   if (!id || !item.Name || !item.Url) return null
 
@@ -81,7 +71,7 @@ const normalizeItem = (item: ImpactCatalogItem): CatalogProduct | null => {
   const currency = item.Currency ?? 'USD'
 
   return {
-    id: `gmg-${id}`,
+    id: `${store}-${id}`,
     title: item.Name,
     coverHorizontal: item.ImageUrl,
     price: {
@@ -92,9 +82,12 @@ const normalizeItem = (item: ImpactCatalogItem): CatalogProduct | null => {
       baseMoney: { amount: base.toFixed(2), currency }
     },
     productType: 'game',
-    operatingSystems: platformFromSku(item.CatalogItemId ?? ''),
+    operatingSystems:
+      store === 'gmg'
+        ? platformFromSku(item.CatalogItemId ?? '')
+        : ['windows'],
     // Text1 holds the key's redemption DRM ('steam', 'uplay', ...)
-    features: item.Text1
+    features: store === 'gmg' && item.Text1
       ? [
           {
             name: item.Text1.charAt(0).toUpperCase() + item.Text1.slice(1),
@@ -103,75 +96,91 @@ const normalizeItem = (item: ImpactCatalogItem): CatalogProduct | null => {
         ]
       : undefined,
     storeLink: item.Url,
-    store: 'gmg'
+    store
   }
 }
 
-const fetchFeed = async (url: string): Promise<CatalogProduct[]> => {
+const fetchFeed = async (
+  url: string,
+  store: FeedStore
+): Promise<CatalogProduct[]> => {
   const { data } = await axios.get<ImpactCatalogFeed>(url, {
     timeout: 30000,
     headers: { 'User-Agent': `HeroicGamesLauncher/${app.getVersion()}` }
   })
-
-  const products: CatalogProduct[] = []
-  const seen = new Set<string>()
+  const products = new Map<string, CatalogProduct>()
   for (const item of data.Items ?? []) {
-    const product = normalizeItem(item)
-    if (!product || seen.has(product.id)) continue
-    seen.add(product.id)
-    products.push(product)
+    const product = normalizeItem(item, store)
+    if (product && !products.has(product.id)) products.set(product.id, product)
   }
-  return products
+  return [...products.values()]
 }
 
-const resolveCurrency = (currencyCode?: string): string => {
-  const requested = (currencyCode ?? '').toUpperCase()
-  return GMG_CURRENCIES.includes(requested) ? requested : GMG_FALLBACK_CURRENCY
-}
-
-const dealsCache = new CacheStore<CatalogProduct[]>(
-  'gmg_deals',
-  CACHE_LIFESPAN_MINUTES
-)
-const inflight = new Map<string, Promise<CatalogProduct[]>>()
-
-const refreshCache = async (currency: string): Promise<CatalogProduct[]> => {
-  const url = GMG_FEED_URL_TEMPLATE.replace('{currency}', currency)
-  const products = await fetchFeed(url)
-  dealsCache.set(currency, products)
-  logInfo(
-    `Fetched ${products.length} GMG discounts (${currency})`,
-    LogPrefix.Backend
+const createFeed = (store: FeedStore, name: string, currencies: string[]) => {
+  const cache = new CacheStore<CatalogProduct[]>(
+    `${store}_deals`,
+    CACHE_LIFESPAN_MINUTES
   )
-  return products
-}
+  const inflight = new Map<string, Promise<CatalogProduct[]>>()
 
-const getGmgDiscounts = async (
-  currencyCode?: string
-): Promise<CatalogProduct[]> => {
-  const currency = resolveCurrency(currencyCode)
-  const cached = dealsCache.get(currency)
-  if (cached) return cached
-
-  let pending = inflight.get(currency)
-  if (!pending) {
-    pending = refreshCache(currency).finally(() => {
-      inflight.delete(currency)
-    })
-    inflight.set(currency, pending)
-  }
-
-  try {
-    return await pending
-  } catch (err) {
-    logError(
-      `Failed to fetch GMG discounts (${currency}): ${String(err)}`,
+  const refresh = async (currency: string) => {
+    const products = await fetchFeed(
+      `${FEED_URL}/${store}-feed/${store}-discounts-${currency}.json`,
+      store
+    )
+    cache.set(currency, products)
+    logInfo(
+      `Fetched ${products.length} ${name} discounts (${currency})`,
       LogPrefix.Backend
     )
-    throw err
+    return products
+  }
+
+  return async (currencyCode?: string): Promise<CatalogProduct[]> => {
+    const requested = (currencyCode ?? '').toUpperCase()
+    const currency = currencies.includes(requested)
+      ? requested
+      : FALLBACK_CURRENCY
+    const cached = cache.get(currency)
+    if (cached) return cached
+
+    let pending = inflight.get(currency)
+    if (!pending) {
+      pending = refresh(currency).finally(() => inflight.delete(currency))
+      inflight.set(currency, pending)
+    }
+    try {
+      return await pending
+    } catch (err) {
+      logError(
+        `Failed to fetch ${name} discounts (${currency}): ${String(err)}`,
+        LogPrefix.Backend
+      )
+      throw err
+    }
   }
 }
+
+// Keep in sync with GMG_CURRENCIES in frontend/screens/Discounts/helpers.ts
+// and the feeds published by the deals-listing repo.
+const getGmgDiscounts = createFeed('gmg', 'GMG', [
+  'GBP',
+  'USD',
+  'EUR',
+  'CAD',
+  'AUD',
+  'BRL',
+  'CNY',
+  'TRL',
+  'KRW'
+])
+// Humble's catalog only publishes USD
+const getHumbleDiscounts = createFeed('humble', 'Humble', ['USD'])
 
 addHandler('getGmgDiscounts', async (_event, currencyCode) =>
   getGmgDiscounts(currencyCode)
+)
+
+addHandler('getHumbleDiscounts', async (_event, currencyCode) =>
+  getHumbleDiscounts(currencyCode)
 )

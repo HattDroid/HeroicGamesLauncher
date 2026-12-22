@@ -1,6 +1,5 @@
+import { release, version } from 'os'
 import { readFile, stat } from 'fs/promises'
-import { z } from 'zod'
-import { genericSpawnWrapper } from '../os/processes'
 
 /**
  * Strips specifically double quotes ("") from the start and end of a string
@@ -56,39 +55,10 @@ async function osInfo_linux(): Promise<{ name: string; version?: string }> {
 
 export { osInfo_linux }
 
-const Win32_OperatingSystem = z.object({
-  Caption: z.string(),
-  Version: z.string()
-})
-
-async function osInfo_windows(): Promise<{ name: string; version?: string }> {
-  const { stdout } = await genericSpawnWrapper('powershell', [
-    'Get-CimInstance',
-    '-Class',
-    'Win32_OperatingSystem',
-    '-Property',
-    'Caption,Version',
-    '|',
-    'Select-Object',
-    'Caption,Version',
-    '|',
-    'ConvertTo-Json',
-    '-Compress'
-  ])
-  try {
-    const w32_os = Win32_OperatingSystem.parse(JSON.parse(stdout))
-    return { name: w32_os.Caption, version: w32_os.Version }
-  } catch {
-    return { name: 'Unknown Windows Version' }
-  }
-}
-
-export { osInfo_windows }
-
 async function getOsInfo(): Promise<{ name: string; version?: string }> {
   switch (process.platform) {
     case 'win32': {
-      return osInfo_windows()
+      return { name: `Microsoft ${version()}`, version: release() }
     }
     case 'linux': {
       return osInfo_linux()

@@ -7,7 +7,7 @@ import { ArrowDownToLine, HardDrive } from 'lucide-react'
 import { DownloadManagerState, Runner } from 'common/types'
 import { formatSpeed as formatSpeedWithUnits } from 'common/format'
 import { StatCard } from 'frontend/components/UI'
-import { useDisplayUnits } from 'frontend/state/InstallProgress'
+import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 
 interface Point {
   download: number

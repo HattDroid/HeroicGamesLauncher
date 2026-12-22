@@ -1,8 +1,13 @@
 import { logDebug, logError, logWarning } from 'backend/logger'
-import { fetchPCGamingWikiInfo, getInfoFromPCGamingWiki } from '../utils'
+import { fetchPCGamingWikiInfo } from '../utils'
 import { axiosClient } from 'backend/utils'
 
 jest.mock('backend/logger')
+
+const getInfoFromPCGamingWiki = async (title: string, gogID?: string) => {
+  const result = await fetchPCGamingWikiInfo(title, gogID)
+  return result.status === 'found' ? result.info : null
+}
 
 describe('getInfoFromPCGamingWiki', () => {
   test('fetches successfully via title', async () => {

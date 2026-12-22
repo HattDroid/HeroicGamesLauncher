@@ -8,8 +8,7 @@ import type {
   CatalogProduct,
   GogDealsRegion
 } from 'common/types/discounts'
-import './gmg'
-import './humble'
+import './feeds'
 
 interface CatalogResponse {
   pages: number

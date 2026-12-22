@@ -146,15 +146,14 @@ export default class GOGGame implements Game {
       targetPlatform = 'windows'
     }
 
-    const reqs = await libraryManagerMap['gog'].createReqsArray(
-      this.id,
+    const [productInfo, gamesData] = await Promise.all([
+      libraryManagerMap['gog'].getProductApi(this.id, ['changelog']),
+      libraryManagerMap['gog'].getGamesData(this.id)
+    ])
+    const reqs = libraryManagerMap['gog'].createReqsArray(
+      gamesData,
       targetPlatform
     )
-    const productInfo = await libraryManagerMap['gog'].getProductApi(this.id, [
-      'changelog'
-    ])
-
-    const gamesData = await libraryManagerMap['gog'].getGamesData(this.id)
 
     let gogStoreUrl = gamesData?._links?.store.href
     const releaseDate =

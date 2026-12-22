@@ -7,7 +7,8 @@ import {
   rmSync
 } from 'graceful-fs'
 import { createHash } from 'crypto'
-import { readFile } from 'fs/promises'
+import { readFile, rename } from 'fs/promises'
+import { pipeline } from 'stream/promises'
 import { extname, join } from 'path'
 import { fileURLToPath } from 'url'
 import axios from 'axios'
@@ -162,12 +163,10 @@ async function downloadImage(
       responseType: 'stream',
       timeout: 15000
     })
-    await new Promise<void>((resolve, reject) => {
-      const stream = createWriteStream(cachePath)
-      response.data.pipe(stream)
-      stream.on('finish', () => resolve())
-      stream.on('error', reject)
-    })
+    // Only complete images get their final name
+    const partPath = `${cachePath}.part`
+    await pipeline(response.data, createWriteStream(partPath))
+    await rename(partPath, cachePath)
     return true
   } catch {
     // Negative-cache this failure
@@ -237,7 +236,6 @@ export function clearImagesCache(): void {
     // ignore
   }
   pending.clear()
-  waitQueue.length = 0
 }
 
 // Purge one cached image

@@ -46,78 +46,40 @@ export async function searchGame(
  * @param args Request arguments
  * @returns List of grids
  */
-export async function getGrids(
-  apiKey: string,
-  args: {
-    gameId: number
-    dimensions?: string[]
-    styles?: string[]
-    nsfw?: string
-  }
-): Promise<SGDBGrid[]> {
-  const params: Record<string, string> = {}
-  if (args.dimensions && args.dimensions.length > 0) {
-    params.dimensions = args.dimensions.join(',')
-  }
-  if (args.styles && args.styles.length > 0) {
-    params.styles = args.styles.join(',')
-  }
-
-  const response = await axios.get<SGDBResponse<SGDBGrid[]>>(
-    `${SGDB_API_URL}/grids/game/${args.gameId}`,
-    {
-      params,
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'User-Agent': userAgent
-      }
-    }
-  )
-
-  if (!response.data.success) {
-    throw new Error(response.data.errors?.join(', ') || 'Failed to get grids')
-  }
-
-  return response.data.data
+type ArtworkArgs = {
+  gameId: number
+  dimensions?: string[]
+  styles?: string[]
+  nsfw?: string
 }
 
-/**
- * Get heroes (wide hero/cover art) for a specific game.
- */
-export async function getHeroes(
+async function getArtwork(
+  type: 'grids' | 'heroes',
   apiKey: string,
-  args: {
-    gameId: number
-    dimensions?: string[]
-    styles?: string[]
-    nsfw?: string
-  }
+  { gameId, dimensions, styles }: ArtworkArgs
 ): Promise<SGDBGrid[]> {
   const params: Record<string, string> = {}
-  if (args.dimensions && args.dimensions.length > 0) {
-    params.dimensions = args.dimensions.join(',')
-  }
-  if (args.styles && args.styles.length > 0) {
-    params.styles = args.styles.join(',')
-  }
+  if (dimensions?.length) params.dimensions = dimensions.join(',')
+  if (styles?.length) params.styles = styles.join(',')
 
-  const response = await axios.get<SGDBResponse<SGDBGrid[]>>(
-    `${SGDB_API_URL}/heroes/game/${args.gameId}`,
+  const { data } = await axios.get<SGDBResponse<SGDBGrid[]>>(
+    `${SGDB_API_URL}/${type}/game/${gameId}`,
     {
       params,
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'User-Agent': userAgent
-      }
+      headers: { Authorization: `Bearer ${apiKey}`, 'User-Agent': userAgent }
     }
   )
-
-  if (!response.data.success) {
-    throw new Error(response.data.errors?.join(', ') || 'Failed to get heroes')
+  if (!data.success) {
+    throw new Error(data.errors?.join(', ') || `Failed to get ${type}`)
   }
-
-  return response.data.data
+  return data.data
 }
+
+export const getGrids = async (apiKey: string, args: ArtworkArgs) =>
+  getArtwork('grids', apiKey, args)
+
+export const getHeroes = async (apiKey: string, args: ArtworkArgs) =>
+  getArtwork('heroes', apiKey, args)
 
 const CIPHERTEXT_PREFIX = 'sgdb:v1:'
 

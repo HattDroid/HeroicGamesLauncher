@@ -16,7 +16,6 @@ import type {
   DiskSpaceData,
   DMQueueElement,
   DownloadManagerState,
-  ExecResult,
   ExtraInfo,
   GameAchievement,
   GameInfo,
@@ -36,7 +35,6 @@ import type {
   Release,
   Runner,
   RuntimeName,
-  RunWineCommandArgs,
   SaveSyncArgs,
   StatusPromise,
   ToolArgs,
@@ -138,7 +136,6 @@ interface SyncIPCFunctions {
     targetAppName: string,
     place: 'before' | 'after'
   ) => void
-  clearDMFinished: () => void
   abort: (id: string) => void
   'connectivity-changed': (newStatus: ConnectivityStatus) => void
   'set-connectivity-online': () => void
@@ -172,7 +169,6 @@ interface SyncIPCFunctions {
   logoutZoom: () => void
   logoutSteam: () => void
   cancelSteamQrLogin: () => void
-  cancelSteamLogin: () => void
   submitSteamGuardCode: (code: string) => void
   logoutSteamAccount: (steamId: string) => void
   setGameMetadataOverride: (args: {
@@ -196,7 +192,6 @@ interface AsyncIPCFunctions {
   winetricksInstalled: (runner: Runner, appName: string) => Promise<string[]>
   winetricksAvailable: (runner: Runner, appName: string) => Promise<string[]>
   checkGameUpdates: () => Promise<string[]>
-  updateAll: () => Promise<({ status: 'done' | 'error' | 'abort' } | null)[]>
   getMaxCpus: () => number
   getHeroicVersion: () => string
   getControllerBatteries: () => Promise<ControllerBattery[]>
@@ -389,7 +384,6 @@ interface AsyncIPCFunctions {
     alreadyCurrent?: boolean
   }>
   gamepadAction: (args: GamepadActionArgs) => Promise<void>
-  runWineCommandForGame: (args: RunWineCommandArgs) => Promise<ExecResult>
   getWebviewPreloadPath: () => string
   clipboardReadText: () => Promise<string>
   getCustomThemes: () => Promise<string[]>
@@ -580,7 +574,6 @@ interface FrontendMessages {
     status: ConnectivityStatus
     retryIn: number
   }) => void
-  launchGame: (appName: string, runner: Runner, args: string[]) => void
   installGame: (appName: string, runner: Runner) => void
   recentGamesChanged: (newRecentGames: RecentGame[]) => void
   pushGameToLibrary: (info: GameInfo) => void

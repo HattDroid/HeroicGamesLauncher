@@ -23,7 +23,6 @@ import { removeRecentGame } from './recent_games/recent_games'
 import { getWikiGameInfo } from './wiki_game_info/wiki_game_info'
 import {
   getGame,
-  execAsync,
   sendGameStatusUpdate,
   showItemInFolder
 } from 'backend/utils'
@@ -270,22 +269,6 @@ addHandler('steamgriddb.getHeroes', async (event, args) => {
     throw error
   }
 })
-
-addHandler(
-  'runWineCommandForGame',
-  async (event, { appName, commandParts, runner }) => {
-    if (isWindows) {
-      return execAsync(commandParts.join(' '))
-    }
-
-    // FIXME: Why are we using `runinprefix` here?
-    return runWineCommandOnGame(runner, appName, {
-      commandParts,
-      wait: false,
-      protonVerb: 'runinprefix'
-    })
-  }
-)
 
 // Calls WineCFG or Winetricks. If is WineCFG, use the same binary as wine to launch it to dont update the prefix
 addHandler('callTool', async (event, { tool, exe, appName, runner }) => {

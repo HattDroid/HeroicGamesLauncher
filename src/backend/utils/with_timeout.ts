@@ -22,3 +22,21 @@ export function withTimeout<T>(
     )
   })
 }
+
+/** Runs `task` for every item, `limit` at a time, and keeps the order */
+export async function mapLimit<Item, Result>(
+  items: Item[],
+  limit: number,
+  task: (item: Item) => Promise<Result>
+): Promise<Result[]> {
+  const results: Result[] = new Array(items.length)
+  let next = 0
+  const worker = async () => {
+    while (next < items.length) {
+      const index = next++
+      results[index] = await task(items[index])
+    }
+  }
+  await Promise.all(Array.from({ length: limit }, worker))
+  return results
+}

@@ -1,3 +1,4 @@
+import { mapLimit } from 'backend/utils/with_timeout'
 import { sendFrontendMessage } from '../../ipc'
 import axios, { AxiosError, AxiosResponse } from 'axios'
 import { GOGUser } from './user'
@@ -208,6 +209,7 @@ export default class GOGLibraryManager implements LibraryManager {
     for (const session of queue) {
       if (!isOnline()) {
         failed.push(session)
+        continue
       }
       const response = await this.postPlaytimeSession(session)
 
@@ -514,7 +516,7 @@ export default class GOGLibraryManager implements LibraryManager {
 
     const gamesObjects: GameInfo[] = [redistGameInfo]
     apiInfoCache.use_in_memory() // Prevent blocking operations
-    for (const game of filteredApiArray) {
+    const loadGame = async (game: GalaxyLibraryEntry) => {
       let unifiedObject: GameInfo | undefined
       let gamesdbUnavailable = false
       let retries = 5
@@ -566,17 +568,16 @@ export default class GOGLibraryManager implements LibraryManager {
             `Unable to load metadata for GOG game ${game.external_id}`,
             LogPrefix.Gog
           )
-          continue
+          return undefined
         }
       }
 
-      if (!unifiedObject) continue
+      if (!unifiedObject) return undefined
 
       const oldData = library.get(unifiedObject.app_name)
       if (oldData) {
         unifiedObject.folder_name = oldData.folder_name
       }
-      gamesObjects.push(unifiedObject)
 
       const installedInfo = installedGames.get(String(game.external_id))
       // If game is installed, verify if installed game supports cloud saves
@@ -601,7 +602,11 @@ export default class GOGLibraryManager implements LibraryManager {
         copyObject.install = installedInfo
       }
       library.set(copyObject.app_name, copyObject)
+      return unifiedObject
     }
+
+    const loadedGames = await mapLimit(filteredApiArray, 8, loadGame)
+    gamesObjects.push(...loadedGames.filter((game) => game !== undefined))
 
     apiInfoCache.commit() // Sync cache to drive
     libraryStore.set('games', gamesObjects)
@@ -693,7 +698,7 @@ export default class GOGLibraryManager implements LibraryManager {
       }
     }
 
-    if (!isOnline) {
+    if (!isOnline()) {
       logWarning('App offline, unable to get install info')
       return
     }
@@ -975,9 +980,9 @@ export default class GOGLibraryManager implements LibraryManager {
     const credentials = await GOGUser.getCredentials()
     const installed = Array.from(installedGames.values())
     const updateable: Array<string> = []
-    for (const game of installed) {
+    await mapLimit(installed, 8, async (game) => {
       if (!game.appName) {
-        continue
+        return
       }
 
       if (game.pinnedVersion) {
@@ -985,7 +990,7 @@ export default class GOGLibraryManager implements LibraryManager {
           ['Game', game.appName, 'has pinned version, update check skipped'],
           { prefix: LogPrefix.Gog }
         )
-        continue
+        return
       }
       // use different check for linux games
       if (game.platform === 'linux') {
@@ -993,7 +998,7 @@ export default class GOGLibraryManager implements LibraryManager {
           !(await this.checkForLinuxInstallerUpdate(game.appName, game.version))
         )
           updateable.push(game.appName)
-        continue
+        return
       }
       const hasUpdate = await this.checkForGameUpdate(
         game.appName,
@@ -1004,7 +1009,7 @@ export default class GOGLibraryManager implements LibraryManager {
       if (hasUpdate) {
         updateable.push(game.appName)
       }
-    }
+    })
     logInfo(`Found ${updateable.length} game(s) to update`, LogPrefix.Gog)
     return updateable
   }
@@ -1201,11 +1206,10 @@ export default class GOGLibraryManager implements LibraryManager {
    * @param os
    * @returns parsed data used when rendering requirements on GamePage
    */
-  async createReqsArray(appName: string, os: 'windows' | 'linux' | 'osx') {
-    if (!isOnline()) {
-      return []
-    }
-    const apiData = await this.getGamesData(appName)
+  createReqsArray(
+    apiData: Awaited<ReturnType<GOGLibraryManager['getGamesData']>>,
+    os: 'windows' | 'linux' | 'osx'
+  ) {
     if (!apiData) {
       return []
     }

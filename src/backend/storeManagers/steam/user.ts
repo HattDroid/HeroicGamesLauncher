@@ -138,10 +138,6 @@ export class SteamUser {
     child.stdin.write(`${code.trim()}\n`)
   }
 
-  static cancelLogin(): void {
-    callAbortController(LOGIN_ABORT_ID)
-  }
-
   static async loginQr(): Promise<{
     status: 'done' | 'error'
     error?: string

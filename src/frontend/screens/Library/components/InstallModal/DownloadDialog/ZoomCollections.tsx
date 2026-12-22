@@ -7,7 +7,7 @@ import {
   zoomFilesBytes
 } from 'common/zoomFiles'
 import { formatSize } from 'common/format'
-import { useDisplayUnits } from 'frontend/state/InstallProgress'
+import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import Alert from 'frontend/components/UI/Alert'
 import Button from 'frontend/components/UI/Button'
 import Icon from 'frontend/components/UI/Icon'

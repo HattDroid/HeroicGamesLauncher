@@ -26,12 +26,6 @@ function callAbortController(id: string) {
   )
 }
 
-function callAllAbortControllers() {
-  for (const key in abortControllers.keys()) {
-    callAbortController(key)
-  }
-}
-
 function deleteAbortController(id: string) {
   abortControllers.delete(id)
 }
@@ -39,6 +33,5 @@ function deleteAbortController(id: string) {
 export {
   createAbortController,
   callAbortController,
-  callAllAbortControllers,
   deleteAbortController
 }

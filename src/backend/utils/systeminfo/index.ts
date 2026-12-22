@@ -77,23 +77,26 @@ async function getSystemInfo(cache = true): Promise<SystemInformation> {
   if (cache && cachedSystemInfo) return cachedSystemInfo
 
   const cpus = os.cpus()
-  const memory = await getMemoryInfo()
-  const gpus = await getGpuInfo()
-  const detailedOsInfo = await getOsInfo()
-  const deckInfo = getSteamDeckInfo(cpus, gpus)
   const [
+    memory,
+    gpus,
+    detailedOsInfo,
     legendaryVersion,
     gogdlVersion,
     cometVersion,
     nileVersion,
     aureliaVersion
   ] = await Promise.all([
+    getMemoryInfo(),
+    getGpuInfo(),
+    getOsInfo(),
     getLegendaryVersion(),
     getGogdlVersion(),
     getCometVersion(),
     getNileVersion(),
     getAureliaVersion()
   ])
+  const deckInfo = getSteamDeckInfo(cpus, gpus)
 
   const sysinfo: SystemInformation = {
     CPU: {

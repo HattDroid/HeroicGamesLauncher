@@ -161,6 +161,27 @@ export async function installOrUpdateTool(tool: Tool) {
   }
 }
 
+const setDllOverride = async (
+  gameSettings: GameSettings,
+  dll: string,
+  action: 'add' | 'delete'
+) =>
+  runWineCommand({
+    gameSettings,
+    commandParts: [
+      'reg',
+      action,
+      'HKEY_CURRENT_USER\\Software\\Wine\\DllOverrides',
+      '/v',
+      // it fails with the .dll extension
+      dll.replace('.dll', ''),
+      ...(action === 'add' ? ['/d', 'native,builtin'] : []),
+      '/f'
+    ],
+    wait: true,
+    protonVerb: 'run'
+  })
+
 export const DXVK = {
   getLatest: async () => {
     if (isWindows) {
@@ -290,6 +311,8 @@ export const DXVK = {
         .split('\n')[0]
     }
 
+    const dlls = is64bitPrefix ? [...dlls64, ...dlls32] : dlls32
+
     if (action === 'restore') {
       logInfo(`Removing ${tool} version information`, LogPrefix.ToolInstaller)
       if (existsSync(currentVersionCheck)) {
@@ -305,55 +328,21 @@ export const DXVK = {
 
       logInfo('Removing DLL overrides', LogPrefix.ToolInstaller)
 
-      // unregister the dlls on the wine prefix
-      if (is64bitPrefix) {
-        dlls64.forEach(async (dll) => {
-          dll = dll.replace('.dll', '')
-          const unregisterDll = [
-            'reg',
-            'delete',
-            'HKEY_CURRENT_USER\\Software\\Wine\\DllOverrides',
-            '/v',
-            dll,
-            '/f'
-          ]
-          await runWineCommand({
-            gameSettings,
-            commandParts: unregisterDll,
-            wait: true,
-            protonVerb: 'run'
-          })
-        })
-      }
-      dlls32.forEach(async (dll) => {
-        dll = dll.replace('.dll', '')
-        const unregisterDll = [
-          'reg',
-          'delete',
-          'HKEY_CURRENT_USER\\Software\\Wine\\DllOverrides',
-          '/v',
-          dll,
-          '/f'
-        ]
-        await runWineCommand({
-          gameSettings,
-          commandParts: unregisterDll,
-          wait: true,
-          protonVerb: 'run'
-        })
-      })
+      dlls.forEach((dll) => void setDllOverride(gameSettings, dll, 'delete'))
 
       logInfo('Removing DXVK DLLs', LogPrefix.ToolInstaller)
 
       // removing DXVK dlls
       let dllsToRemove
       if (is64bitPrefix) {
-        dllsToRemove = dlls64.map(
-          (dll) => `${winePrefix}/drive_c/windows/system32/${dll}`
-        )
-        dllsToRemove.concat(
-          dlls32.map((dll) => `${winePrefix}/drive_c/windows/syswow64/${dll}`)
-        )
+        dllsToRemove = [
+          ...dlls64.map(
+            (dll) => `${winePrefix}/drive_c/windows/system32/${dll}`
+          ),
+          ...dlls32.map(
+            (dll) => `${winePrefix}/drive_c/windows/syswow64/${dll}`
+          )
+        ]
       } else {
         dllsToRemove = dlls32.map(
           (dll) => `${winePrefix}/drive_c/windows/system32/${dll}`
@@ -426,49 +415,7 @@ export const DXVK = {
       return false
     }
 
-    // register dlls on the wine prefix
-    if (is64bitPrefix) {
-      dlls64.forEach(async (dll) => {
-        // remove the .dll extension otherwise will fail
-        dll = dll.replace('.dll', '')
-        const registerDll = [
-          'reg',
-          'add',
-          'HKEY_CURRENT_USER\\Software\\Wine\\DllOverrides',
-          '/v',
-          dll,
-          '/d',
-          'native,builtin',
-          '/f'
-        ]
-        await runWineCommand({
-          gameSettings,
-          commandParts: registerDll,
-          wait: true,
-          protonVerb: 'run'
-        })
-      })
-    }
-    dlls32.forEach(async (dll) => {
-      // remove the .dll extension otherwise will fail
-      dll = dll.replace('.dll', '')
-      const registerDll = [
-        'reg',
-        'add',
-        'HKEY_CURRENT_USER\\Software\\Wine\\DllOverrides',
-        '/v',
-        dll,
-        '/d',
-        'native,builtin',
-        '/f'
-      ]
-      await runWineCommand({
-        gameSettings,
-        commandParts: registerDll,
-        wait: true,
-        protonVerb: 'run'
-      })
-    })
+    dlls.forEach((dll) => void setDllOverride(gameSettings, dll, 'add'))
 
     //locate and copy nvngx.dll to support DLSS on Nvidia GPUs
     if (tool === 'dxvk-nvapi' && action === 'backup') {

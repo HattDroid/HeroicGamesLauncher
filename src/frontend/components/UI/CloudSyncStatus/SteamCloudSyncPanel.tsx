@@ -14,7 +14,7 @@ import {
 import type { LucideIcon } from 'lucide-react'
 import { toIntlLocale } from 'common/utils'
 import { formatSize } from 'common/format'
-import { useDisplayUnits } from 'frontend/state/InstallProgress'
+import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 
 import Alert from '../Alert'
 import type { AlertVariant } from '../Alert'

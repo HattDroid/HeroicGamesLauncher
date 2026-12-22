@@ -33,10 +33,8 @@ import { useTranslation } from 'react-i18next'
 import { hasProgress } from 'frontend/hooks/hasProgress'
 import { getProgressSummary, rowAmountUnits } from './getProgressSummary'
 import { formatSize } from 'common/format'
-import {
-  useDisplayUnits,
-  useInstallProgress
-} from 'frontend/state/InstallProgress'
+import { useDisplayUnits } from 'frontend/state/DisplayUnits'
+import { useInstallProgress } from 'frontend/state/InstallProgress'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { useNavigate } from 'react-router-dom'
 

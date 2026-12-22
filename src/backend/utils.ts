@@ -1,4 +1,3 @@
-import { callAllAbortControllers } from './utils/aborthandler/aborthandler'
 import {
   Runner,
   WineInstallation,
@@ -246,9 +245,6 @@ async function handleExit(relaunch = false) {
         logInfo([`Unable to kill ${procName}, ignoring.`, error])
       }
     })
-
-    // Kill all child processes
-    callAllAbortControllers()
   }
 
   mainWindow?.hide()
@@ -451,83 +447,37 @@ function archSpecificBinary(binaryName: string) {
   return join(publicDir, 'bin', 'x64', process.platform, binaryName)
 }
 
-let defaultLegendaryPath: string | undefined = undefined
-function getLegendaryBin(): { dir: string; bin: string } {
-  const settings = GlobalConfig.get().getSettings()
-  if (settings?.altLegendaryBin) {
-    return splitPathAndName(settings.altLegendaryBin)
+type HelperBinary = { dir: string; bin: string }
+
+const defaultBinPaths = new Map<string, string>()
+function helperBinary(name: string, customPath?: string): HelperBinary {
+  if (customPath) return splitPathAndName(customPath)
+  let path = defaultBinPaths.get(name)
+  if (!path) {
+    path = fixAsarPath(archSpecificBinary(name))
+    defaultBinPaths.set(name, path)
   }
-
-  if (!defaultLegendaryPath)
-    defaultLegendaryPath = archSpecificBinary('legendary')
-
-  return splitPathAndName(fixAsarPath(defaultLegendaryPath))
+  return splitPathAndName(path)
 }
 
-let defaultGogdlPath: string | undefined = undefined
-function getGOGdlBin(): { dir: string; bin: string } {
-  const settings = GlobalConfig.get().getSettings()
-  if (settings?.altGogdlBin) {
-    return splitPathAndName(settings.altGogdlBin)
-  }
+const getLegendaryBin = () =>
+  helperBinary('legendary', GlobalConfig.get().getSettings()?.altLegendaryBin)
+const getGOGdlBin = () =>
+  helperBinary('gogdl', GlobalConfig.get().getSettings()?.altGogdlBin)
+const getCometBin = () =>
+  helperBinary('comet', GlobalConfig.get().getSettings()?.altCometBin)
+const getNileBin = () =>
+  helperBinary('nile', GlobalConfig.get().getSettings()?.altNileBin)
+const getButlerBin = () =>
+  helperBinary('butler', GlobalConfig.get().getSettings()?.altButlerBin)
 
-  if (!defaultGogdlPath) defaultGogdlPath = archSpecificBinary('gogdl')
-
-  return splitPathAndName(fixAsarPath(defaultGogdlPath))
-}
-
-let defaultCometPath: string | undefined = undefined
-function getCometBin(): { dir: string; bin: string } {
-  const settings = GlobalConfig.get().getSettings()
-  if (settings?.altCometBin) {
-    return splitPathAndName(settings.altCometBin)
-  }
-
-  if (!defaultCometPath) defaultCometPath = archSpecificBinary('comet')
-
-  return splitPathAndName(fixAsarPath(defaultCometPath))
-}
-
-let defaultNilePath: string | undefined = undefined
-function getNileBin(): { dir: string; bin: string } {
-  const settings = GlobalConfig.get().getSettings()
-  if (settings?.altNileBin) {
-    return splitPathAndName(settings.altNileBin)
-  }
-
-  if (!defaultNilePath) defaultNilePath = archSpecificBinary('nile')
-
-  return splitPathAndName(fixAsarPath(defaultNilePath))
-}
-
-let defaultButlerPath: string | undefined = undefined
-function getButlerBin(): { dir: string; bin: string } {
-  const settings = GlobalConfig.get().getSettings()
-  if (settings?.altButlerBin) {
-    return splitPathAndName(settings.altButlerBin)
-  }
-
-  if (!defaultButlerPath) defaultButlerPath = archSpecificBinary('butler')
-
-  return splitPathAndName(fixAsarPath(defaultButlerPath))
-}
-
-let defaultAureliaPath: string | undefined = undefined
-function getAureliaBin(): { dir: string; bin: string } {
-  const settings = GlobalConfig.get().getSettings()
-  if (settings?.altAureliaBin) {
-    return splitPathAndName(settings.altAureliaBin)
-  }
-
-  if (!defaultAureliaPath) defaultAureliaPath = archSpecificBinary('aurelia')
-
-  const bundledPath = fixAsarPath(defaultAureliaPath)
-  // check PATH
-  if (!existsSync(bundledPath)) {
-    return { dir: '', bin: isWindows ? 'aurelia.exe' : 'aurelia' }
-  }
-
-  return splitPathAndName(bundledPath)
+function getAureliaBin(): HelperBinary {
+  const { altAureliaBin } = GlobalConfig.get().getSettings()
+  const binary = helperBinary('aurelia', altAureliaBin)
+  // Not bundled for every platform, look for it on the PATH then
+  return altAureliaBin || existsSync(join(binary.dir, binary.bin))
+    ? binary
+    : { dir: '', bin: isWindows ? 'aurelia.exe' : 'aurelia' }
 }
 
 export function createNecessaryFolders() {

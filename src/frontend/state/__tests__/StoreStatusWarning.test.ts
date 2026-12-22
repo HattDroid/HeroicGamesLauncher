@@ -3,7 +3,7 @@ import {
   closeStoreStatusWarning,
   confirmStoreStatus,
   useStoreStatusWarning
-} from '../InstallProgress'
+} from '../StoreStatusWarning'
 
 const game = (
   app_name: string,

@@ -1,79 +1,81 @@
-import { libraryManagerMap } from '../../storeManagers'
-import { spawnSync } from 'node:child_process'
-import { getCometBin } from 'backend/utils'
+import { stat } from 'fs/promises'
 import { join } from 'path'
+import CacheStore from 'backend/cache'
+import {
+  getAureliaBin,
+  getCometBin,
+  getGOGdlBin,
+  getLegendaryBin,
+  getNileBin
+} from 'backend/utils'
+import { genericSpawnWrapper } from '../os/processes'
+import { libraryManagerMap } from '../../storeManagers'
 
-async function getLegendaryVersion(): Promise<string> {
-  const { stdout, error, abort } = await libraryManagerMap[
-    'legendary'
-  ].runRunnerCommand(
-    {
-      subcommand: undefined,
-      '--version': true
-    },
-    {
-      abortId: 'legendary-version'
-    }
-  )
+// Most of these unpack themselves on every start, only to print their version.
+// It is asked again when the file changes.
+const versionStore = new CacheStore<{ file: string; version: string }>(
+  'helper_versions',
+  null
+)
 
-  if (error ?? abort) return 'invalid'
+async function cachedVersion(
+  name: string,
+  { dir, bin }: { dir: string; bin: string },
+  readVersion: () => Promise<string>
+): Promise<string> {
+  const path = join(dir, bin)
+  const stats = await stat(path).catch(() => null)
+  const file = stats ? `${path}|${stats.size}|${stats.mtimeMs}` : ''
 
-  // Sample output:
-  // legendary version "0.20.33", codename "Undue Alarm"
-  // 1st capturing group matches the version, 2nd the codename
-  const matches = stdout.match(/"([\d.]*)".*"(.*)"$/m)
-  const version = matches?.[1]
-  const codename = matches?.[2]
-  if (!version || !codename) return 'invalid'
-  return `${version} ${codename}`
+  const cached = versionStore.get(name)
+  if (file && cached?.file === file) return cached.version
+
+  const version = await readVersion().catch(() => 'invalid')
+  if (file && version && version !== 'invalid')
+    versionStore.set(name, { file, version })
+  return version
 }
 
-async function getGogdlVersion(): Promise<string> {
-  const { stdout, error } = await libraryManagerMap['gog'].runRunnerCommand(
-    ['--version'],
-    {
-      abortId: 'gogdl-version'
-    }
-  )
+const getLegendaryVersion = async () =>
+  cachedVersion('legendary', getLegendaryBin(), async () => {
+    const { stdout, error, abort } = await libraryManagerMap[
+      'legendary'
+    ].runRunnerCommand(
+      { subcommand: undefined, '--version': true },
+      { abortId: 'legendary-version' }
+    )
+    if (error ?? abort) return 'invalid'
 
-  if (error) return 'invalid'
+    const [, version, codename] = stdout.match(/"([\d.]*)".*"(.*)"$/m) ?? []
+    return version && codename ? `${version} ${codename}` : 'invalid'
+  })
 
-  return stdout
-}
+const runnerVersion = async (
+  name: string,
+  runner: 'gog' | 'nile' | 'steam',
+  binary: { dir: string; bin: string }
+) =>
+  cachedVersion(name, binary, async () => {
+    const { stdout, error } = await libraryManagerMap[runner].runRunnerCommand(
+      ['--version'],
+      { abortId: `${name}-version` }
+    )
+    return error ? 'invalid' : stdout.trimEnd()
+  })
 
-async function getCometVersion(): Promise<string> {
-  const path = getCometBin()
-  const { stdout, error } = spawnSync(join(path.dir, path.bin), ['--version'])
+const getGogdlVersion = async () => runnerVersion('gogdl', 'gog', getGOGdlBin())
+const getNileVersion = async () => runnerVersion('nile', 'nile', getNileBin())
+const getAureliaVersion = async () =>
+  runnerVersion('aurelia', 'steam', getAureliaBin())
 
-  if (error) return 'invalid'
-
-  return stdout.toString().trimEnd()
-}
-
-async function getNileVersion(): Promise<string> {
-  const { stdout, error } = await libraryManagerMap['nile'].runRunnerCommand(
-    ['--version'],
-    {
-      abortId: 'nile-version'
-    }
-  )
-
-  if (error) return 'invalid'
-
-  return stdout
-}
-
-async function getAureliaVersion(): Promise<string> {
-  const { stdout, error } = await libraryManagerMap['steam'].runRunnerCommand(
-    ['--version'],
-    {
-      abortId: 'aurelia-version'
-    }
-  )
-
-  if (error) return 'invalid'
-
-  return stdout.trimEnd()
+const getCometVersion = async () => {
+  const binary = getCometBin()
+  return cachedVersion('comet', binary, async () => {
+    const { stdout } = await genericSpawnWrapper(join(binary.dir, binary.bin), [
+      '--version'
+    ])
+    return stdout.trimEnd() || 'invalid'
+  })
 }
 
 export {

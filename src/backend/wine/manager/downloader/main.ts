@@ -10,15 +10,11 @@ import {
 } from 'graceful-fs'
 
 import {
-  PROTONGE_URL,
-  PROTON_URL,
-  WINELUTRIS_URL,
-  WINECROSSOVER_URL,
-  WINESTAGINGMACOS_URL,
-  GPTK_URL,
-  PROTON_CACHYOS_URL
-} from './constants'
-import { VersionInfo, Repositorys, WineVersionInfo } from 'common/types'
+  VersionInfo,
+  Repositorys,
+  Type,
+  WineVersionInfo
+} from 'common/types'
 import {
   fetchReleases,
   isCompatibleDownload,
@@ -29,6 +25,34 @@ import {
 import { axiosClient, calculateEta, downloadFile } from 'backend/utils'
 import type { WineManagerStatus } from 'common/types'
 import { backendEvents } from 'backend/backend_events'
+
+const github = (repository: string) =>
+  `https://api.github.com/repos/${repository}/releases`
+
+const REPOSITORIES: Record<Repositorys, { type: Type; url: string }> = {
+  [Repositorys.PROTONGE]: {
+    type: 'GE-Proton',
+    url: github('GloriousEggroll/proton-ge-custom')
+  },
+  [Repositorys.PROTON]: { type: 'Proton', url: github('ValveSoftware/Proton') },
+  [Repositorys.WINELUTRIS]: { type: 'Wine-Lutris', url: github('lutris/wine') },
+  [Repositorys.WINECROSSOVER]: {
+    type: 'Wine-Crossover',
+    url: github('Heroic-Games-Launcher/wine-crossover')
+  },
+  [Repositorys.WINESTAGINGMACOS]: {
+    type: 'Wine-Staging-macOS',
+    url: github('Gcenx/macOS_Wine_builds')
+  },
+  [Repositorys.GPTK]: {
+    type: 'Game-Porting-Toolkit',
+    url: github('Gcenx/game-porting-toolkit')
+  },
+  [Repositorys.PROTONCACHYOS]: {
+    type: 'Proton-CachyOS',
+    url: github('CachyOS/proton-cachyos')
+  }
+}
 
 interface getVersionsProps {
   repositorys?: Repositorys[]
@@ -52,112 +76,10 @@ async function getAvailableVersions({
   const releases: Array<VersionInfo> = []
 
   for (const repo of repositorys) {
-    switch (repo) {
-      case Repositorys.PROTONGE: {
-        await fetchReleases({
-          url: PROTONGE_URL,
-          type: 'GE-Proton',
-          count: count
-        })
-          .then((fetchedReleases: VersionInfo[]) => {
-            releases.push(...fetchedReleases)
-          })
-          .catch((error: Error) => {
-            logError(error, LogPrefix.WineDownloader)
-          })
-        break
-      }
-      case Repositorys.PROTON: {
-        await fetchReleases({
-          url: PROTON_URL,
-          type: 'Proton',
-          count: count
-        })
-          .then((fetchedReleases: VersionInfo[]) => {
-            releases.push(...fetchedReleases)
-          })
-          .catch((error: Error) => {
-            logError(error, LogPrefix.WineDownloader)
-          })
-        break
-      }
-      case Repositorys.WINELUTRIS: {
-        await fetchReleases({
-          url: WINELUTRIS_URL,
-          type: 'Wine-Lutris',
-          count: count
-        })
-          .then((fetchedReleases: VersionInfo[]) => {
-            releases.push(...fetchedReleases)
-          })
-          .catch((error: Error) => {
-            logError(error, LogPrefix.WineDownloader)
-          })
-        break
-      }
-      case Repositorys.WINECROSSOVER: {
-        await fetchReleases({
-          url: WINECROSSOVER_URL,
-          type: 'Wine-Crossover',
-          count: count
-        })
-          .then((fetchedReleases: VersionInfo[]) => {
-            releases.push(...fetchedReleases)
-          })
-          .catch((error: Error) => {
-            logError(error, LogPrefix.WineDownloader)
-          })
-        break
-      }
-      case Repositorys.WINESTAGINGMACOS: {
-        await fetchReleases({
-          url: WINESTAGINGMACOS_URL,
-          type: 'Wine-Staging-macOS',
-          count: count
-        })
-          .then((fetchedReleases: VersionInfo[]) => {
-            releases.push(...fetchedReleases)
-          })
-          .catch((error: Error) => {
-            logError(error, LogPrefix.WineDownloader)
-          })
-        break
-      }
-      case Repositorys.GPTK: {
-        await fetchReleases({
-          url: GPTK_URL,
-          type: 'Game-Porting-Toolkit',
-          count: count
-        })
-          .then((fetchedReleases: VersionInfo[]) => {
-            releases.push(...fetchedReleases)
-          })
-          .catch((error: Error) => {
-            logError(error, LogPrefix.WineDownloader)
-          })
-        break
-      }
-      case Repositorys.PROTONCACHYOS: {
-        await fetchReleases({
-          url: PROTON_CACHYOS_URL,
-          type: 'Proton-CachyOS',
-          count: count
-        })
-          .then((fetchedReleases: VersionInfo[]) => {
-            releases.push(...fetchedReleases)
-          })
-          .catch((error: Error) => {
-            logError(error, LogPrefix.WineDownloader)
-          })
-        break
-      }
-      default: {
-        logWarning(
-          `Unknown and not supported repository key passed! Skip fetch for ${repo}`,
-          LogPrefix.WineDownloader
-        )
-        break
-      }
+    try {
+      releases.push(...(await fetchReleases({ ...REPOSITORIES[repo], count })))
+    } catch (error) {
+      logError(error, LogPrefix.WineDownloader)
     }
   }
 

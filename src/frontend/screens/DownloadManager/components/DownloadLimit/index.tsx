@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { MenuItem, SelectChangeEvent } from '@mui/material'
 import { Gauge } from 'lucide-react'
 import { Icon, SelectField, Tooltip } from 'frontend/components/UI'
-import { useDisplayUnits } from 'frontend/state/InstallProgress'
+import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import { PRESETS_KBIT, equivalentText, rateText } from './limitText'
 
 export default function DownloadLimit() {

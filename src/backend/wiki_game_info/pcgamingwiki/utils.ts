@@ -50,14 +50,6 @@ type PCGamingWikiResult =
   | { status: 'notFound' }
   | { status: 'failed' }
 
-export async function getInfoFromPCGamingWiki(
-  title: string,
-  gogID?: string
-): Promise<PCGamingWikiInfo | null> {
-  const result = await fetchPCGamingWikiInfo(title, gogID)
-  return result.status === 'found' ? result.info : null
-}
-
 export async function fetchPCGamingWikiInfo(
   title: string,
   gogID?: string

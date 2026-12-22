@@ -6,10 +6,7 @@ import {
   ModalFooter,
   ModalHeader
 } from 'frontend/components/UI/Modal'
-import {
-  closeStoreStatusWarning,
-  useStoreStatusWarning
-} from 'frontend/state/InstallProgress'
+import { closeStoreStatusWarning, useStoreStatusWarning } from 'frontend/state/StoreStatusWarning'
 import './index.css'
 
 /**

@@ -7,7 +7,7 @@ import { handleExit } from 'backend/utils'
 import { userHome } from 'backend/constants/paths'
 
 import { exportHeroicBackup } from './export'
-import { discoverHeroicBackups } from './paths'
+import { discoverHeroicBackups } from './discover'
 import { validateHeroicBackup } from './validate'
 import {
   applyHeroicBackup,

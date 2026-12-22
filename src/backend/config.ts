@@ -111,6 +111,8 @@ abstract class GlobalConfig {
    * @returns GlobalConfig instance.
    */
   public static get(): GlobalConfig {
+    if (GlobalConfig.globalInstance) return GlobalConfig.globalInstance
+
     let version: GlobalConfigVersion
 
     // Config file doesn't already exist, make one with the current version.
@@ -135,9 +137,7 @@ abstract class GlobalConfig {
       }
     }
 
-    if (!GlobalConfig.globalInstance) {
-      GlobalConfig.reload(version)
-    }
+    GlobalConfig.reload(version)
 
     return GlobalConfig.globalInstance
   }
@@ -213,6 +213,8 @@ abstract class GlobalConfig {
   public async getAlternativeWine(
     scanCustom = true
   ): Promise<WineInstallation[]> {
+    if (isWindows) return []
+
     if (wineDownloaderInfoStore.get('wine-releases', []).length === 0) {
       await updateWineVersionInfos(true)
     }

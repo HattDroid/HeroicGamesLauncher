@@ -44,6 +44,9 @@ abstract class GameConfig {
    * @returns GameConfig instance.
    */
   public static get(appName: string): GameConfig {
+    const instance = GameConfig.instances.get(appName)
+    if (instance) return instance
+
     let version: GameConfigVersion
     const path = join(gamesConfigPath, appName + '.json')
     // Config file doesn't already exist, make one with the current version.
@@ -68,10 +71,7 @@ abstract class GameConfig {
       }
     }
 
-    if (!GameConfig.instances.get(appName)) {
-      GameConfig.reload(appName, version)
-    }
-
+    GameConfig.reload(appName, version)
     return GameConfig.instances.get(appName)!
   }
 

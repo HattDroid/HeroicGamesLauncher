@@ -1,6 +1,6 @@
 import fs from 'fs'
 import * as util_os_processes from '../../os/processes'
-import { getDiskInfo_unix } from '..'
+import { getDiskInfo_unix } from 'backend/utils/filesystem'
 import type { Path } from 'backend/schemas'
 
 describe('getDiskInfo_unix', () => {

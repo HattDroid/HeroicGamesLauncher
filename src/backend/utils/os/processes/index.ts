@@ -34,6 +34,14 @@ async function genericSpawnWrapper(
   })
 
   return new Promise<SpawnWrapperReturn>((resolve) => {
+    child.on('error', (error) =>
+      resolve({
+        stdout,
+        stderr: `${stderr}${error}`,
+        exitCode: null,
+        signalName: null
+      })
+    )
     child.on('close', (code, signal) =>
       resolve({
         stdout,
