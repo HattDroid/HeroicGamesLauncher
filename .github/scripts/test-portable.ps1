@@ -96,9 +96,10 @@ function Invoke-Interface($code) {
   $none = [Threading.CancellationToken]::None
   $socket.ConnectAsync($page.webSocketDebuggerUrl, $none).Wait()
   $body = @{ id = 1; method = 'Runtime.evaluate'; params = @{ expression = "$code; 1" } } | ConvertTo-Json -Compress
-  $socket.SendAsync([Text.Encoding]::UTF8.GetBytes($body), 'Text', $true, $none).Wait()
+  $bytes = [ArraySegment[byte]]::new([Text.Encoding]::UTF8.GetBytes($body))
+  $socket.SendAsync($bytes, [Net.WebSockets.WebSocketMessageType]::Text, $true, $none).Wait()
   $buffer = [byte[]]::new(65536)
-  $answer = $socket.ReceiveAsync($buffer, $none)
+  $answer = $socket.ReceiveAsync([ArraySegment[byte]]::new($buffer), $none)
   if ($answer.Wait(10000)) {
     $text = [Text.Encoding]::UTF8.GetString($buffer, 0, $answer.Result.Count)
     if ($text -match 'exceptionDetails|"error"') { Fail "interface code failed: $text" }
@@ -119,7 +120,7 @@ function Graphics { @(Get-CimInstance Win32_Process -Filter "Name='Heroic.exe'" 
 function GraphicsMode { ((Graphics).CommandLine | Select-String '--use-(gl|angle)=\S+' -AllMatches).Matches.Value -join ' ' }
 $firstMode = GraphicsMode
 $firstGraphics = (Graphics).ProcessId
-Note 'notice' "graphics process $firstGraphics, $('{0:N0}' -f ((Graphics | Measure-Object PrivatePageCount -Sum).Sum / 1MB)) MB, mode: $firstMode"
+Note 'notice' "graphics process $firstGraphics, $('{0:N0}' -f ((Graphics | Measure-Object PrivatePageCount -Sum).Sum / 1MB)) MB, mode: $(if ($firstMode) { $firstMode } else { 'default' })"
 
 # 3. Minimizing ends the interface, opening the app brings it back
 Invoke-Interface 'window.api.minimizeWindow()'
