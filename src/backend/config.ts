@@ -1,23 +1,12 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'graceful-fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'graceful-fs'
 
+import { AppSettings, WineInstallation } from 'common/types'
 import {
-  AppSettings,
-  GlobalConfigVersion,
-  WineInstallation
-} from 'common/types'
-import { currentGlobalConfigVersion } from 'backend/constants/others'
-
-import { logError, logInfo, LogPrefix } from './logger'
-import {
-  getCrossover,
   getDefaultWine,
-  getGamePortingToolkitWine,
-  getLinuxWineSet,
-  getSystemGamePortingToolkitWine,
-  getWhisky,
-  getWineOnMac,
-  getWineskinWine
+  getLinuxWines,
+  getMacWines
 } from './utils/compatibility_layers'
+
 import { backendEvents } from './backend_events'
 import { configStore } from './constants/key_value_stores'
 import { isFlatpak, isLinux, isMac, isWindows } from './constants/environment'
@@ -38,65 +27,85 @@ import {
 
 function getSteamCompatFolder() {
   // Paths are from https://savelocation.net/steam-game-folder
-  if (isWindows) {
-    const defaultWinPath = join(process.env['PROGRAMFILES(X86)'] ?? '', 'Steam')
-    return defaultWinPath
-  } else if (isMac) {
-    return join(userHome, 'Library/Application Support/Steam')
-  } else {
-    const flatpakSteamPath = join(
-      userHome,
-      '.var/app/com.valvesoftware.Steam/.steam/steam'
-    )
+  if (isWindows) return join(process.env['PROGRAMFILES(X86)'] ?? '', 'Steam')
+  if (isMac) return join(userHome, 'Library/Application Support/Steam')
 
-    const nativeSteamPath = join(userHome, '.steam/steam')
+  const flatpakSteamPath = join(
+    userHome,
+    '.var/app/com.valvesoftware.Steam/.steam/steam'
+  )
+  const nativeSteamPath = join(userHome, '.steam/steam')
+  if (!existsSync(flatpakSteamPath)) return nativeSteamPath
 
-    if (existsSync(flatpakSteamPath)) {
-      if (isFlatpak) {
-        // There is no `flatpak` command inside Zero's own sandbox to ask
-        // whether Steam is installed. The manifest gives us access to Steam's
-        // data folder, which stays around after Steam is uninstalled, so only
-        // use it when there is no native Steam to prefer instead.
-        if (!existsSync(nativeSteamPath)) {
-          return flatpakSteamPath
-        }
-      } else {
-        // check if steam is really installed via flatpak
-        const { status } = spawnSync('flatpak', [
-          'info',
-          'com.valvesoftware.Steam'
-        ])
+  // There is no `flatpak` command inside Zero's own sandbox to ask whether
+  // Steam is installed. The manifest gives us access to Steam's data folder,
+  // which stays around after Steam is uninstalled, so only use it when there
+  // is no native Steam to prefer instead.
+  const useFlatpak = isFlatpak
+    ? !existsSync(nativeSteamPath)
+    : spawnSync('flatpak', ['info', 'com.valvesoftware.Steam']).status === 0
+  return useFlatpak ? flatpakSteamPath : nativeSteamPath
+}
 
-        if (status === 0) {
-          return flatpakSteamPath
-        }
-      }
-    }
-    return nativeSteamPath
+/** A damaged file is set aside as `.broken` instead of stopping the start. */
+export function readConfigFile(path: string): {
+  data: Record<string, unknown>
+  error?: unknown
+} {
+  if (!existsSync(path)) return { data: {} }
+  try {
+    return { data: JSON.parse(readFileSync(path, 'utf-8')) ?? {} }
+  } catch (error) {
+    copyFileSync(path, `${path}.broken`)
+    return { data: {}, error }
   }
 }
 
-/**
- * This class does config handling.
- * This can't be constructed directly. Use the static method get().
- * It automatically selects the appropriate config loader based on the config version.
- *
- * It also implements all the config features that won't change across versions.
- */
-abstract class GlobalConfig {
-  protected static globalInstance: GlobalConfig
+/** Older versions stored these two settings as booleans. */
+export function migrateLegacyBooleans(
+  settings: Partial<Pick<AppSettings, LegacyKeys>>
+) {
+  if (settings.hdrMode === undefined && settings.enableHDR !== undefined) {
+    settings.hdrMode = settings.enableHDR ? 'force' : 'off'
+  }
+  if (
+    settings.nvapiMode === undefined &&
+    settings.autoInstallDxvkNvapi !== undefined
+  ) {
+    settings.nvapiMode = settings.autoInstallDxvkNvapi ? 'auto' : 'off'
+  }
+}
 
-  public abstract version: GlobalConfigVersion
+type LegacyKeys =
+  | 'hdrMode'
+  | 'enableHDR'
+  | 'nvapiMode'
+  | 'autoInstallDxvkNvapi'
 
-  protected config: AppSettings | undefined
+/** The global settings, kept in config.json. Use the static method get(). */
+class GlobalConfig {
+  private static instance?: GlobalConfig
+
+  private config?: AppSettings
+
+  /** Why the stored settings could not be read (the logger starts later) */
+  public loadError?: unknown
+
+  private constructor() {
+    if (!existsSync(configPath)) this.resetToDefaults()
+    this.config = this.getSettings()
+  }
+
+  public static get(): GlobalConfig {
+    return (GlobalConfig.instance ??= new GlobalConfig())
+  }
 
   public set(config: AppSettings) {
     this.config = config
   }
 
   public hasSetting(key: keyof AppSettings): boolean {
-    const settings = configStore.get_nodefault('settings') ?? {}
-    return Object.prototype.hasOwnProperty.call(settings, key)
+    return Object.hasOwn(configStore.get_nodefault('settings') ?? {}, key)
   }
 
   public reloadFromFile() {
@@ -104,112 +113,7 @@ abstract class GlobalConfig {
     this.config = this.getSettings()
   }
 
-  /**
-   * Get the global configuartion handler.
-   * If one doesn't exist, create one.
-   *
-   * @returns GlobalConfig instance.
-   */
-  public static get(): GlobalConfig {
-    if (GlobalConfig.globalInstance) return GlobalConfig.globalInstance
-
-    let version: GlobalConfigVersion
-
-    // Config file doesn't already exist, make one with the current version.
-    if (!existsSync(configPath)) {
-      version = currentGlobalConfigVersion
-    }
-    // Config file exists, detect its version.
-    else {
-      // Check version field in the config.
-      try {
-        version = JSON.parse(readFileSync(configPath, 'utf-8'))['version']
-      } catch (error) {
-        logError(
-          [`Config file is corrupted, please check ${configPath}:`, error],
-          LogPrefix.Backend
-        )
-        version = 'v0'
-      }
-      // Legacy config file without a version field, it's a v0 config.
-      if (!version) {
-        version = 'v0'
-      }
-    }
-
-    GlobalConfig.reload(version)
-
-    return GlobalConfig.globalInstance
-  }
-
-  /**
-   * Recreate the global configuration handler.
-   *
-   * @param version Config version to load file using.
-   * @returns void
-   */
-  private static reload(version: GlobalConfigVersion): void {
-    // Select loader to use.
-    switch (version) {
-      case 'v0':
-        GlobalConfig.globalInstance = new GlobalConfigV0()
-        break
-      default:
-        logError(
-          `Invalid config version '${version}' requested.`,
-          LogPrefix.GlobalConfig
-        )
-        break
-    }
-    // Try to upgrade outdated config.
-    if (GlobalConfig.globalInstance.upgrade()) {
-      // Upgrade done, we need to fully reload config.
-      logInfo(
-        `Upgraded outdated ${version} config to ${currentGlobalConfigVersion}.`,
-        LogPrefix.GlobalConfig
-      )
-      return GlobalConfig.reload(currentGlobalConfigVersion)
-    } else if (version !== currentGlobalConfigVersion) {
-      // Upgrade failed.
-      logError(
-        `Failed to upgrade outdated ${version} config.`,
-        LogPrefix.GlobalConfig
-      )
-    }
-  }
-
-  /**
-   * Detects Wine on Mac
-   * @returns Promise<Set<WineInstallation>>
-   * @memberof GlobalConfig
-   **/
-  public async getMacOsWineSet(): Promise<Set<WineInstallation>> {
-    if (!isMac) {
-      return new Set<WineInstallation>()
-    }
-
-    const getGPTKWine = await getGamePortingToolkitWine()
-    const getSystemGPTK = await getSystemGamePortingToolkitWine()
-    const crossover = await getCrossover()
-    const wineOnMac = await getWineOnMac()
-    const wineskinWine = await getWineskinWine()
-    const whiskyWine = await getWhisky()
-
-    return new Set([
-      ...getGPTKWine,
-      ...getSystemGPTK,
-      ...crossover,
-      ...wineOnMac,
-      ...wineskinWine,
-      ...whiskyWine
-    ])
-  }
-
-  /**
-   * Detects Wine/Proton on the user's system.
-   *
-   * @returns An Array of Wine/Proton installations.
-   */
+  /** Detects Wine/Proton on the user's system. */
   public async getAlternativeWine(
     scanCustom = true
   ): Promise<WineInstallation[]> {
@@ -219,159 +123,50 @@ abstract class GlobalConfig {
       await updateWineVersionInfos(true)
     }
 
-    if (isMac) {
-      const macOsWineSet = await this.getMacOsWineSet()
-      return [...macOsWineSet]
-    }
-
-    const linuxWineSet = await getLinuxWineSet(scanCustom)
-
-    return [...linuxWineSet]
-  }
-
-  /**
-   * Gets the actual settings from the config file.
-   * Does not modify its parent object.
-   * Always reads from file regardless of `this.config`.
-   *
-   * @returns Settings present in config file.
-   */
-  public abstract getSettings(): AppSettings
-
-  /**
-   * Updates this.config, this.version to upgrade the current config file.
-   *
-   * Writes to file after that.
-   * DO NOT call `flush()` afterward.
-   *
-   * @returns true if upgrade successful if upgrade fails or no upgrade needed.
-   */
-  public abstract upgrade(): boolean
-
-  /**
-   * Get default settings as if the user's config file doesn't exist.
-   * Doesn't modify the parent object.
-   * Doesn't access config files.
-   *
-   * @returns AppSettings
-   */
-  public abstract getFactoryDefaults(): AppSettings
-
-  /**
-   * Reset `this.config` to `getFactoryDefaults()` and flush.
-   */
-  public abstract resetToDefaults(): void
-
-  protected writeToFile(config: Record<string, unknown>) {
-    return writeFileSync(configPath, JSON.stringify(config, null, 2))
-  }
-
-  /**
-   * Write `this.config` to file.
-   * Uses the config version defined in `this.version`.
-   */
-  public abstract flush(): void
-
-  /** change a specific setting */
-  public abstract setSetting(key: keyof AppSettings, value: unknown): void
-
-  /**
-   * Load the config file, upgrade if needed.
-   */
-  protected load() {
-    // Config file doesn't exist, make one.
-    if (!existsSync(configPath)) {
-      this.resetToDefaults()
-    }
-    // Always upgrade before loading to avoid errors.
-    // `getSettings` doesn't return an `AppSettings` otherwise.
-    if (this.version !== currentGlobalConfigVersion) {
-      // Do not load the config.
-      // Wait for `upgrade` to be called by `reload`.
-    } else {
-      // No upgrades necessary, load config.
-      // `this.version` should be `currentGlobalConfigVersion` at this point.
-      this.config = this.getSettings()
-    }
-  }
-}
-
-class GlobalConfigV0 extends GlobalConfig {
-  public version: GlobalConfigVersion = 'v0'
-
-  constructor() {
-    super()
-    this.load()
-  }
-
-  public upgrade() {
-    // Here we rewrite the config object to match the latest format and write to file.
-    // Not necessary as this is the current version.
-    return false
+    return isMac ? getMacWines() : getLinuxWines(scanCustom)
   }
 
   public getSettings(): AppSettings {
-    if (this.config) {
-      return this.config
-    }
+    if (this.config) return this.config
 
-    if (!existsSync(gamesConfigPath)) {
-      mkdirSync(gamesConfigPath, { recursive: true })
-    }
-
-    if (!existsSync(configPath)) {
-      return this.getFactoryDefaults()
-    }
-
-    let settings = JSON.parse(readFileSync(configPath, 'utf-8'))
-    const defaultSettings = settings.defaultSettings as AppSettings
-
-    // keep old setting value for backwards compatibility, always use defaultWinePrefixDir in new code
-    if (!defaultSettings.defaultWinePrefixDir)
-      defaultSettings.defaultWinePrefixDir = defaultSettings.defaultWinePrefix
-
-    // migrate legacy booleans to their replacements
-    if (
-      defaultSettings.hdrMode === undefined &&
-      defaultSettings.enableHDR !== undefined
-    ) {
-      defaultSettings.hdrMode = defaultSettings.enableHDR ? 'force' : 'off'
-    }
-    if (
-      defaultSettings.nvapiMode === undefined &&
-      defaultSettings.autoInstallDxvkNvapi !== undefined
-    ) {
-      defaultSettings.nvapiMode = defaultSettings.autoInstallDxvkNvapi
-        ? 'auto'
-        : 'off'
-    }
-
-    // fix relative paths
-    const winePrefix = !isWindows
-      ? defaultSettings?.winePrefix?.replace('~', userHome)
-      : ''
+    mkdirSync(gamesConfigPath, { recursive: true })
 
     const factoryDefaults = this.getFactoryDefaults()
+    if (!existsSync(configPath)) return factoryDefaults
+
+    const { data, error } = readConfigFile(configPath)
+    this.loadError = error
+    const stored = (data.defaultSettings ?? {}) as Partial<AppSettings>
+
+    // keep old setting value for backwards compatibility, always use defaultWinePrefixDir in new code
+    const winePrefixDir =
+      stored.defaultWinePrefixDir || stored.defaultWinePrefix
+    if (winePrefixDir) stored.defaultWinePrefixDir = winePrefixDir
+
+    migrateLegacyBooleans(stored)
 
     // The first start stores every default in config.json, so an install that
     // ran before Flatpak Steam was detected keeps the native path forever. If
     // that stored path does not exist and Steam was found elsewhere, follow
     // the detected folder. A path the user set by hand is left alone.
     const nativeSteamPath = join(userHome, '.steam/steam')
-    const storedSteamPath = defaultSettings.defaultSteamPath
+    const storedSteamPath = stored.defaultSteamPath
     const defaultSteamPath =
       storedSteamPath === nativeSteamPath && !existsSync(nativeSteamPath)
         ? factoryDefaults.defaultSteamPath
         : (storedSteamPath ?? factoryDefaults.defaultSteamPath)
 
-    settings = {
+    return {
       ...factoryDefaults,
-      ...defaultSettings,
-      winePrefix,
+      ...stored,
+      winePrefix: isWindows
+        ? ''
+        : (stored.winePrefix ?? factoryDefaults.winePrefix).replace(
+            '~',
+            userHome
+          ),
       defaultSteamPath
-    } as AppSettings
-
-    return settings
+    }
   }
 
   public getFactoryDefaults(): AppSettings {
@@ -470,10 +265,10 @@ class GlobalConfigV0 extends GlobalConfig {
   }
 
   public flush() {
-    return this.writeToFile({
-      defaultSettings: this.config,
-      version: 'v0'
-    })
+    writeFileSync(
+      configPath,
+      JSON.stringify({ defaultSettings: this.config, version: 'v0' }, null, 2)
+    )
   }
 }
 

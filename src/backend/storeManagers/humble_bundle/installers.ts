@@ -9,8 +9,7 @@ import {
   readdirSync,
   renameSync,
   rmSync,
-  statSync,
-  unlinkSync
+  statSync
 } from 'graceful-fs'
 import { basename, extname, join } from 'path'
 import { LogPrefix, logError, logInfo, logWarning } from 'backend/logger'
@@ -35,11 +34,8 @@ interface DownloadProgress {
 
 type ProgressCallback = (progress: DownloadProgress) => void
 
-const DOWNLOAD_DIR = '.heroic-downloads'
-
-function getDownloadDir(basePath: string): string {
-  return join(basePath, DOWNLOAD_DIR)
-}
+const getDownloadDir = (basePath: string) =>
+  join(basePath, '.heroic-downloads')
 
 export async function downloadToFile({
   url,
@@ -64,13 +60,6 @@ export async function downloadToFile({
   const urlName = basename(new URL(url).pathname)
   const fileName = urlName || `${appName}.bin`
   const tempPath = join(downloadDir, fileName)
-  const cleanup = () => {
-    try {
-      unlinkSync(tempPath)
-    } catch {
-      // ignore
-    }
-  }
 
   try {
     const response = await axios.get(url, {
@@ -110,29 +99,23 @@ export async function downloadToFile({
       writer.on('error', reject)
     })
 
-    if (expectedMd5) {
-      const actual = md5.digest('hex')
-      if (actual.toLowerCase() !== expectedMd5.toLowerCase()) {
-        cleanup()
-        throw new Error(
-          `Humble download MD5 mismatch (expected ${expectedMd5}, got ${actual})`
-        )
-      }
+    const actual = md5.digest('hex')
+    if (expectedMd5 && actual !== expectedMd5.toLowerCase()) {
+      throw new Error(
+        `Humble download MD5 mismatch (expected ${expectedMd5}, got ${actual})`
+      )
     }
 
     return tempPath
   } catch (error) {
-    cleanup()
+    rmSync(tempPath, { force: true })
     throw error
   }
 }
 
 export function cleanDownloadDir(basePath: string) {
-  const downloadDir = getDownloadDir(basePath)
   try {
-    if (existsSync(downloadDir)) {
-      rmSync(downloadDir, { recursive: true, force: true })
-    }
+    rmSync(getDownloadDir(basePath), { recursive: true, force: true })
   } catch (error) {
     logWarning(
       ['Could not remove Humble download dir:', error],
@@ -154,74 +137,55 @@ export async function runInstaller(ctx: InstallContext): Promise<void> {
   const ext = extname(ctx.archivePath).toLowerCase()
   mkdirSync(ctx.installPath, { recursive: true })
 
-  if (ext === '.dmg') {
-    return mountAndCopyDmg(ctx)
-  }
-
-  if (ext === '.pkg' || ext === '.mpkg') {
-    return runMacPkgInstaller(ctx)
-  }
-
-  if (ext === '.msi') {
-    return runMsiInstaller(ctx)
-  }
-
-  if (ext === '.exe') {
-    return runWindowsInstaller(ctx)
-  }
-
-  if (ext === '.deb') {
-    return extractDeb(ctx.archivePath, ctx.installPath)
-  }
-
-  if (ext === '.rpm') {
-    throw new Error(
-      'RPM packages are not supported. Choose another Linux download if available.'
-    )
-  }
-
-  if (ext === '.appimage') {
-    return installStandaloneBinary(ctx)
+  switch (ext) {
+    case '.dmg':
+      return mountAndCopyDmg(ctx)
+    case '.pkg':
+    case '.mpkg':
+      return runMacPkgInstaller(ctx)
+    case '.msi':
+      return runMsiInstaller(ctx)
+    case '.exe':
+      return runWindowsInstaller(ctx)
+    case '.deb':
+      return runShell('dpkg-deb', ['-x', ctx.archivePath, ctx.installPath])
+    case '.rpm':
+      throw new Error(
+        'RPM packages are not supported. Choose another Linux download if available.'
+      )
+    case '.appimage':
+      return installStandaloneBinary(ctx)
   }
 
   // Humble's old Linux builds are often uploaded without a reliable extension,
   // so trust the file contents before the extension.
-  const kind = detectArchiveKind(ctx.archivePath)
-
-  if (kind === 'zip') {
-    return extractZip(ctx.archivePath, ctx.installPath)
-  }
-
-  if (
-    kind === 'tar' ||
-    kind === 'gzip' ||
-    kind === 'bzip2' ||
-    kind === 'xz' ||
-    ext === '.tar' ||
-    ext === '.gz' ||
-    ext === '.bz2' ||
-    ext === '.xz'
-  ) {
-    return extractTarball(ctx.archivePath, ctx.installPath)
-  }
-
-  if (kind === 'script' || ext === '.sh') {
-    return runShellInstaller(ctx)
-  }
-
-  if (kind === 'pe') {
-    return runWindowsInstaller(ctx)
-  }
-
-  if (kind === 'elf' || ext === '.bin') {
-    if (await extractMojoSetupBundle(ctx.archivePath, ctx.installPath)) {
-      return
+  const kindOfExtension: Record<string, ReturnType<typeof detectArchiveKind>> =
+    {
+      '.zip': 'zip',
+      '.tar': 'tar',
+      '.gz': 'gzip',
+      '.bz2': 'bzip2',
+      '.xz': 'xz',
+      '.sh': 'script',
+      '.bin': 'elf'
     }
-    return installStandaloneBinary(ctx)
-  }
-
-  if (ext === '.zip') {
-    return extractZip(ctx.archivePath, ctx.installPath)
+  switch (detectArchiveKind(ctx.archivePath) ?? kindOfExtension[ext]) {
+    case 'zip':
+      return extractZip(ctx.archivePath, ctx.installPath)
+    case 'tar':
+    case 'gzip':
+    case 'bzip2':
+    case 'xz':
+      return runShell('tar', ['-xf', ctx.archivePath, '-C', ctx.installPath])
+    case 'script':
+      return runShellInstaller(ctx)
+    case 'pe':
+      return runWindowsInstaller(ctx)
+    case 'elf':
+      if (!(await extractMojoSetupBundle(ctx.archivePath, ctx.installPath))) {
+        installStandaloneBinary(ctx)
+      }
+      return
   }
 
   throw new Error(
@@ -233,18 +197,6 @@ function installStandaloneBinary(ctx: InstallContext) {
   const destination = join(ctx.installPath, basename(ctx.archivePath))
   copyFileSync(ctx.archivePath, destination)
   chmodSync(destination, 0o755)
-}
-
-async function extractTarball(archivePath: string, destination: string) {
-  const { code, stderr } = await spawnAsync('tar', [
-    '-xf',
-    archivePath,
-    '-C',
-    destination
-  ])
-  if (code !== 0) {
-    throw new Error(`tar extraction failed: ${stderr || code}`)
-  }
 }
 
 async function runShellInstaller(ctx: InstallContext) {
@@ -264,25 +216,23 @@ async function runShellInstaller(ctx: InstallContext) {
   )
 }
 
-async function extractDeb(archivePath: string, destination: string) {
-  const { code, stderr } = await spawnAsync('dpkg-deb', [
-    '-x',
-    archivePath,
-    destination
-  ])
-  if (code !== 0) {
-    throw new Error(`dpkg-deb failed: ${stderr || code}`)
-  }
+/** Copies the entries of a folder, keeping links and permissions */
+async function copyEntries(from: string, entries: string[], to: string) {
+  if (!entries.length) throw new Error(`Nothing to install in ${from}`)
+  await runShell('cp', ['-R', ...entries.map((name) => join(from, name)), to])
 }
+
+const macTempPath = (kind: string, appName: string) =>
+  join(
+    process.env.TMPDIR ?? '/tmp',
+    `heroic-humble-${kind}-${Date.now()}-${appName}`
+  )
 
 async function mountAndCopyDmg(ctx: InstallContext) {
   if (!isMac) {
     throw new Error('Cannot mount a .dmg on non-macOS hosts')
   }
-  const mountPoint = join(
-    process.env.TMPDIR ?? '/tmp',
-    `heroic-humble-mount-${Date.now()}-${ctx.appName}`
-  )
+  const mountPoint = macTempPath('mount', ctx.appName)
   mkdirSync(mountPoint, { recursive: true })
 
   await runShell('hdiutil', [
@@ -299,17 +249,7 @@ async function mountAndCopyDmg(ctx: InstallContext) {
     const entries = readdirSync(mountPoint).filter(
       (name) => !name.startsWith('.') && name !== 'Applications'
     )
-    if (!entries.length) {
-      throw new Error(`Mounted DMG ${ctx.archivePath} contained no entries`)
-    }
-    const { code, stderr } = await spawnAsync('cp', [
-      '-R',
-      ...entries.map((entry) => join(mountPoint, entry)),
-      ctx.installPath
-    ])
-    if (code !== 0) {
-      throw new Error(`cp from DMG failed: ${stderr || code}`)
-    }
+    await copyEntries(mountPoint, entries, ctx.installPath)
   } finally {
     try {
       await runShell('hdiutil', ['detach', mountPoint, '-quiet'])
@@ -334,10 +274,7 @@ async function runMacPkgInstaller(ctx: InstallContext) {
   if (!isMac) {
     throw new Error('Cannot run a .pkg installer on non-macOS hosts')
   }
-  const expanded = join(
-    process.env.TMPDIR ?? '/tmp',
-    `heroic-humble-pkg-${Date.now()}-${ctx.appName}`
-  )
+  const expanded = macTempPath('pkg', ctx.appName)
   await runShell('pkgutil', ['--expand-full', ctx.archivePath, expanded])
   try {
     const payloadRoot = findPkgPayloadRoot(expanded)
@@ -346,24 +283,9 @@ async function runMacPkgInstaller(ctx: InstallContext) {
         `Could not find a Payload directory inside expanded pkg ${ctx.archivePath}`
       )
     }
-    const entries = readdirSync(payloadRoot)
-    if (!entries.length) {
-      throw new Error(`Empty Payload in ${ctx.archivePath}`)
-    }
-    const { code, stderr } = await spawnAsync('cp', [
-      '-R',
-      ...entries.map((entry) => join(payloadRoot, entry)),
-      ctx.installPath
-    ])
-    if (code !== 0) {
-      throw new Error(`cp from pkg payload failed: ${stderr || code}`)
-    }
+    await copyEntries(payloadRoot, readdirSync(payloadRoot), ctx.installPath)
   } finally {
-    try {
-      rmSync(expanded, { recursive: true, force: true })
-    } catch {
-      // ignore
-    }
+    rmSync(expanded, { recursive: true, force: true })
   }
 }
 
@@ -401,13 +323,7 @@ async function runMsiInstaller(ctx: InstallContext) {
       `INSTALLDIR=${ctx.installPath}`,
       `APPDIR=${ctx.installPath}`
     ]
-    try {
-      await runShell('msiexec', args)
-    } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== 'EACCES') throw error
-      await runElevated('msiexec', args)
-    }
-    return
+    return runWithElevationFallback('msiexec', args)
   }
 
   if (!ctx.gameSettings) {
@@ -433,21 +349,10 @@ async function runMsiInstaller(ctx: InstallContext) {
 
 async function runWindowsInstaller(ctx: InstallContext) {
   if (isWindows) {
-    const args = [`/DIR=${ctx.installPath}`, '/NOICONS']
-    try {
-      await runShell(ctx.archivePath, args)
-    } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== 'EACCES') throw error
-      logWarning(
-        [
-          `Installer for ${ctx.appName} requires elevation;`,
-          'requesting UAC prompt'
-        ],
-        LogPrefix.HumbleBundle
-      )
-      await runElevated(ctx.archivePath, args)
-    }
-    return
+    return runWithElevationFallback(ctx.archivePath, [
+      `/DIR=${ctx.installPath}`,
+      '/NOICONS'
+    ])
   }
 
   if (!ctx.gameSettings) {
@@ -499,12 +404,25 @@ async function runWindowsInstaller(ctx: InstallContext) {
 
   logWarning(
     [
-      `Installer ignored /DIR= for ${ctx.appName}; game landed at ${candidate}`,
-      `— moving to ${ctx.installPath}`
+      `Installer ignored /DIR= for ${ctx.appName}; game landed at ${candidate},`,
+      `moving to ${ctx.installPath}`
     ],
     LogPrefix.HumbleBundle
   )
   await moveDirIntoPlace(candidate, ctx.installPath)
+}
+
+async function runWithElevationFallback(exe: string, args: string[]) {
+  try {
+    await runShell(exe, args)
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'EACCES') throw error
+    logWarning(
+      `${exe} requires elevation, requesting UAC prompt`,
+      LogPrefix.HumbleBundle
+    )
+    await runElevated(exe, args)
+  }
 }
 
 async function runElevated(exe: string, args: string[]) {
@@ -573,10 +491,7 @@ async function moveDirIntoPlace(src: string, dest: string) {
     if ((error as NodeJS.ErrnoException).code !== 'EXDEV') throw error
   }
   mkdirSync(dest, { recursive: true })
-  const { code, stderr } = await spawnAsync('cp', ['-a', `${src}/.`, dest])
-  if (code !== 0) {
-    throw new Error(`cp -a ${src}/. ${dest} failed: ${stderr || code}`)
-  }
+  await runShell('cp', ['-a', `${src}/.`, dest])
   rmSync(src, { recursive: true, force: true })
 }
 

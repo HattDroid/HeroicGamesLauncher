@@ -21,7 +21,7 @@ import {
   deleteAbortController
 } from 'backend/utils/aborthandler/aborthandler'
 import { toolsPath } from 'backend/constants/paths'
-import { isLinux, isMac, isWindows } from 'backend/constants/environment'
+import { isLinux, isWindows } from 'backend/constants/environment'
 import { GlobalConfig } from '../../config'
 import { join } from 'path'
 import { backendEvents } from 'backend/backend_events'
@@ -34,36 +34,26 @@ export const wineDownloaderInfoStore = new TypeCheckedStoreBackend(
   }
 )
 
-function getLatestLocalVersions(): Record<string, WineVersionInfo | undefined> {
-  const localWines = wineDownloaderInfoStore.get('wine-releases', [])
-
-  if (isLinux) {
-    return {
-      latestGEProton: localWines.find(
-        (wine) => wine.version === 'GE-Proton-latest'
-      ),
-      latestProtonCachyos: localWines.find(
-        (wine) => wine.version === 'Proton-CachyOS-latest'
-      )
-    }
-  }
-
-  if (isMac) {
-    return {
-      latestWineCrossover: localWines.find(
-        (wine) => wine.version === 'Wine-Crossover-latest'
-      ),
-      latestWineStaging: localWines.find(
-        (wine) => wine.version === 'Wine-Staging-macOS-latest'
-      ),
-      latestGPTK: localWines.find(
-        (wine) => wine.version === 'Game-Porting-Toolkit-latest'
-      )
-    }
-  }
-
-  return {}
-}
+/** The releases offered as "latest" and where they come from */
+const latestVersions = (): [string, keyof ReleasesInfo, Repositorys][] =>
+  isLinux
+    ? [
+        ['GE-Proton-latest', 'ge-proton', Repositorys.PROTONGE],
+        ['Proton-CachyOS-latest', 'proton-cachyos', Repositorys.PROTONCACHYOS]
+      ]
+    : [
+        ['Wine-Crossover-latest', 'wine-crossover', Repositorys.WINECROSSOVER],
+        [
+          'Wine-Staging-macOS-latest',
+          'wine-staging',
+          Repositorys.WINESTAGINGMACOS
+        ],
+        [
+          'Game-Porting-Toolkit-latest',
+          'game-porting-toolkit',
+          Repositorys.GPTK
+        ]
+      ]
 
 // Refresh incompatible cached assets even if the release date is unchanged.
 function localVersionNeedsUpdate(
@@ -87,167 +77,96 @@ function localVersionNeedsUpdate(
 export async function updateWineListsIfOutdated(releasesData: ReleasesInfo) {
   if (isWindows) return
 
-  const latestLocalVersions = getLatestLocalVersions()
-  const repositoriesToFetch = []
-
-  // Check cached assets and dates to know which repositories to fetch.
-  if (isLinux) {
-    if (
+  const localWines = wineDownloaderInfoStore.get('wine-releases', [])
+  const repositoriesToFetch = latestVersions()
+    .filter(([version, release]) =>
       localVersionNeedsUpdate(
-        latestLocalVersions.latestGEProton,
-        releasesData['ge-proton']
+        localWines.find((wine) => wine.version === version),
+        releasesData[release]
       )
     )
-      repositoriesToFetch.push(Repositorys.PROTONGE)
-
-    if (
-      localVersionNeedsUpdate(
-        latestLocalVersions.latestProtonCachyos,
-        releasesData['proton-cachyos']
-      )
-    )
-      repositoriesToFetch.push(Repositorys.PROTONCACHYOS)
-  }
-
-  if (isMac) {
-    if (
-      localVersionNeedsUpdate(
-        latestLocalVersions.latestWineCrossover,
-        releasesData['wine-crossover']
-      )
-    )
-      repositoriesToFetch.push(Repositorys.WINECROSSOVER)
-
-    if (
-      localVersionNeedsUpdate(
-        latestLocalVersions.latestWineStaging,
-        releasesData['wine-staging']
-      )
-    )
-      repositoriesToFetch.push(Repositorys.WINESTAGINGMACOS)
-
-    if (
-      localVersionNeedsUpdate(
-        latestLocalVersions.latestGPTK,
-        releasesData['game-porting-toolkit']
-      )
-    )
-      repositoriesToFetch.push(Repositorys.GPTK)
-  }
+    .map(([, , repository]) => repository)
 
   if (repositoriesToFetch.length > 0) {
     await updateWineVersionInfos(true, repositoriesToFetch)
   }
 }
 
+// Old names count too: "Proton-" was dropped from the version and
+// "Proton-GE-latest" became "GE-Proton-latest"
+const isSameRelease = (release: WineVersionInfo, old: WineVersionInfo) =>
+  release.type === old.type &&
+  (release.version === old.version ||
+    (isLinux &&
+      release.type === 'GE-Proton' &&
+      (`Proton-${release.version}` === old.version ||
+        (release.version === 'GE-Proton-latest' &&
+          old.version === 'Proton-GE-latest'))))
+
 async function updateWineVersionInfos(
   fetch = false,
-  repositorys: Repositorys[] | null = null,
+  repositorys: Repositorys[] = latestVersions().map(([, , repo]) => repo),
   count = 50
 ): Promise<WineVersionInfo[]> {
-  let releases: WineVersionInfo[] = []
+  logInfo('Updating wine versions info', LogPrefix.WineDownloader)
+
   // A release without a download URL can't be installed and has no size, so
   // only keep it if it's already installed
-  const keepCachedRelease = (release: WineVersionInfo) =>
-    (!!release.download &&
-      isCompatibleDownload(release.type, release.download)) ||
-    (!!release.installDir && existsSync(release.installDir))
+  const stored = wineDownloaderInfoStore.get('wine-releases', [])
+  const cached = stored.filter(
+    (release) =>
+      (!!release.download &&
+        isCompatibleDownload(release.type, release.download)) ||
+      (!!release.installDir && existsSync(release.installDir))
+  )
 
-  logInfo('Updating wine versions info', LogPrefix.WineDownloader)
+  let releases = cached
   if (fetch) {
     logInfo('Fetching upstream information...', LogPrefix.WineDownloader)
-
-    if (repositorys === null) {
-      repositorys = isMac
-        ? [
-            Repositorys.WINECROSSOVER,
-            Repositorys.WINESTAGINGMACOS,
-            Repositorys.GPTK
-          ]
-        : [Repositorys.PROTONGE, Repositorys.PROTONCACHYOS]
-    }
-
-    await getAvailableVersions({
+    releases = (await getAvailableVersions({
       repositorys,
       count
-    }).then((response) => (releases = response as WineVersionInfo[]))
+    })) as WineVersionInfo[]
 
-    let releasesToStore: WineVersionInfo[] = []
+    for (const old of cached) {
+      if (!old.installDir || !existsSync(old.installDir)) continue
 
-    if (wineDownloaderInfoStore.has('wine-releases')) {
-      const old_releases = wineDownloaderInfoStore
-        .get('wine-releases', [])
-        .filter(keepCachedRelease)
+      const release = releases.find((release) => isSameRelease(release, old))
+      if (!release) {
+        releases.push(old)
+        continue
+      }
+      release.installDir = old.installDir
+      release.isInstalled = old.isInstalled
+      release.disksize = old.disksize
+      if (
+        release.download !== old.download ||
+        release.checksum !== old.checksum ||
+        old.hasUpdate
+      ) {
+        release.hasUpdate = true
+      }
+    }
 
-      old_releases.forEach((old) => {
-        releasesToStore.push(old)
-
-        const index = releases.findIndex((release) => {
-          if (release.type !== old.type) return false
-          if (isLinux && release.type === 'GE-Proton') {
-            // The "Proton" prefix got dropped from the version string. We still
-            // want to detect old versions though
-            if (`Proton-${release.version}` === old.version) return true
-            // -latest is an even more special case, since it got renamed from
-            // "Proton-GE-latest" to "GE-Proton-latest"
-            if (
-              release.version === 'GE-Proton-latest' &&
-              old.version === 'Proton-GE-latest'
-            )
-              return true
-          }
-          return release.version === old.version
-        })
-
-        if (old.installDir !== undefined && existsSync(old?.installDir)) {
-          if (index !== -1) {
-            releases[index].installDir = old.installDir
-            releases[index].isInstalled = old.isInstalled
-            releases[index].disksize = old.disksize
-            if (
-              releases[index].download !== old.download ||
-              releases[index].checksum !== old.checksum ||
-              old.hasUpdate
-            ) {
-              releases[index].hasUpdate = true
-            }
-          } else {
-            releases.push(old)
-          }
-        }
-      })
-
-      // Refresh versioned metadata too: a cached URL may target another architecture.
-      releases.forEach((release) => {
-        const foundIndex = releasesToStore.findIndex(
-          (oldRelease) =>
-            oldRelease.type === release.type &&
-            (oldRelease.version === release.version ||
-              oldRelease.version === `Proton-${release.version}`)
-        )
-        if (foundIndex === -1) {
-          releasesToStore.push(release)
-        } else {
-          releasesToStore[foundIndex] = release
-        }
-      })
-    } else {
-      releasesToStore = releases
+    // Refresh versioned metadata too: a cached URL may target another architecture.
+    const releasesToStore = [...cached]
+    for (const release of releases) {
+      const index = releasesToStore.findIndex(
+        (old) =>
+          old.type === release.type &&
+          (old.version === release.version ||
+            old.version === `Proton-${release.version}`)
+      )
+      if (index === -1) releasesToStore.push(release)
+      else releasesToStore[index] = release
     }
 
     wineDownloaderInfoStore.set(
       'wine-releases',
       releasesToStore.sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
     )
-  } else {
-    logInfo('Read local information ...', LogPrefix.WineDownloader)
-    if (wineDownloaderInfoStore.has('wine-releases')) {
-      const cached = wineDownloaderInfoStore.get('wine-releases', [])
-      releases.push(...cached.filter(keepCachedRelease))
-      if (releases.length !== cached.length) {
-        wineDownloaderInfoStore.set('wine-releases', releases)
-      }
-    }
+  } else if (cached.length !== stored.length) {
+    wineDownloaderInfoStore.set('wine-releases', cached)
   }
 
   logInfo('wine versions updated', LogPrefix.WineDownloader)
@@ -255,33 +174,43 @@ async function updateWineVersionInfos(
   return releases
 }
 
-function getInstallDir(release: WineVersionInfo): string {
-  if (release?.type?.includes('Wine')) {
-    return `${toolsPath}/wine`
-  } else if (release.type.includes('Toolkit')) {
-    return `${toolsPath}/game-porting-toolkit`
-  } else {
-    const config = GlobalConfig.get().getSettings()
-    if (config.downloadProtonToSteam && config.defaultSteamPath) {
-      const isValidSteamPath = existsSync(
-        join(config.defaultSteamPath, 'steam.sh')
-      )
-      if (isValidSteamPath) {
-        const compatToolsPath = join(
-          config.defaultSteamPath,
-          'compatibilitytools.d'
-        )
-        mkdirSync(compatToolsPath, { recursive: true })
-        return compatToolsPath
-      } else {
-        logWarning(
-          `Configured Steam path ("${config.defaultSteamPath}") does not appear to be valid, installing into Zero tools path instead`,
-          LogPrefix.WineDownloader
-        )
-      }
-    }
-    return `${toolsPath}/proton`
+/** Changes a stored release. Returns false if it isn't in the store. */
+function updateStoredRelease(
+  version: string,
+  changes: Partial<WineVersionInfo>
+): boolean {
+  const releases = wineDownloaderInfoStore.get('wine-releases', [])
+  const release = releases.find((stored) => stored.version === version)
+  if (!release) {
+    logError(
+      `Can't find ${version} in electron-store -> wine-downloader-info.json!`,
+      LogPrefix.WineDownloader
+    )
+    return false
   }
+  Object.assign(release, changes)
+  wineDownloaderInfoStore.set('wine-releases', releases)
+  return true
+}
+
+function getInstallDir(release: WineVersionInfo): string {
+  if (release.type.includes('Wine')) return join(toolsPath, 'wine')
+  if (release.type.includes('Toolkit')) {
+    return join(toolsPath, 'game-porting-toolkit')
+  }
+
+  const { downloadProtonToSteam, defaultSteamPath } =
+    GlobalConfig.get().getSettings()
+  if (downloadProtonToSteam && defaultSteamPath) {
+    if (existsSync(join(defaultSteamPath, 'steam.sh'))) {
+      return join(defaultSteamPath, 'compatibilitytools.d')
+    }
+    logWarning(
+      `Configured Steam path ("${defaultSteamPath}") does not appear to be valid, installing into Zero tools path instead`,
+      LogPrefix.WineDownloader
+    )
+  }
+  return join(toolsPath, 'proton')
 }
 
 async function installWineVersion(
@@ -291,24 +220,13 @@ async function installWineVersion(
   let updatedInfo: WineVersionInfo
   const variant = release.hasUpdate ? 'update' : 'installation'
 
-  if (!existsSync(`${toolsPath}/wine`)) {
-    mkdirSync(`${toolsPath}/wine`, { recursive: true })
-  }
-
-  if (isMac && !existsSync(`${toolsPath}/game-porting-toolkit`)) {
-    mkdirSync(`${toolsPath}/game-porting-toolkit`, { recursive: true })
-  }
-
-  if (!existsSync(`${toolsPath}/proton`)) {
-    mkdirSync(`${toolsPath}/proton`, { recursive: true })
-  }
-
   logInfo(
     `Start ${variant} of wine version ${release.version}`,
     LogPrefix.WineDownloader
   )
 
   const installDir = getInstallDir(release)
+  mkdirSync(installDir, { recursive: true })
 
   const abortController = createAbortController(release.version)
 
@@ -339,32 +257,7 @@ async function installWineVersion(
     deleteAbortController(release.version)
   }
 
-  // Update stored information
-  if (wineDownloaderInfoStore.has('wine-releases')) {
-    const releases = wineDownloaderInfoStore.get('wine-releases', [])
-
-    const index = releases.findIndex((storedRelease) => {
-      return release?.version === storedRelease?.version
-    })
-
-    if (index === -1) {
-      logError(
-        `Can't find ${release.version} in electron-store -> wine-downloader-info.json!`,
-        LogPrefix.WineDownloader
-      )
-      return 'error'
-    }
-
-    releases[index] = updatedInfo
-
-    wineDownloaderInfoStore.set('wine-releases', releases)
-  } else {
-    logError(
-      `Couldn't find a tools entry in electron-store -> wine-downloader-info.json. Tool ${release.version} couldn't be installed!`,
-      LogPrefix.WineDownloader
-    )
-    return 'error'
-  }
+  if (!updateStoredRelease(release.version, updatedInfo)) return 'error'
 
   logInfo(
     `Finished ${variant} of wine version ${release.version}`,
@@ -390,35 +283,13 @@ async function removeWineVersion(release: WineVersionInfo): Promise<boolean> {
     }
   }
 
-  // update tool information
-  if (wineDownloaderInfoStore.has('wine-releases')) {
-    const releases = wineDownloaderInfoStore.get('wine-releases', [])
-
-    const index = releases.findIndex((storedRelease) => {
-      return release.version === storedRelease.version
-    })
-
-    if (index === -1) {
-      logError(
-        `Can't find ${release.version} in electron-store -> wine-downloader-info.json!`,
-        LogPrefix.WineDownloader
-      )
-      return false
-    }
-
-    releases[index].isInstalled = false
-    releases[index].installDir = ''
-    releases[index].disksize = 0
-    releases[index].hasUpdate = false
-
-    wineDownloaderInfoStore.set('wine-releases', releases)
-  } else {
-    logError(
-      `Couldn't find a wine-releases entry in electron-store -> wine-downloader-info.json. Release ${release.version} couldn't be removed!`,
-      LogPrefix.WineDownloader
-    )
-    return false
-  }
+  const updated = updateStoredRelease(release.version, {
+    isInstalled: false,
+    installDir: '',
+    disksize: 0,
+    hasUpdate: false
+  })
+  if (!updated) return false
 
   logInfo(
     `Removed wine version ${release.version} succesfully.`,

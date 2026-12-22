@@ -5,20 +5,22 @@ import {
   ExtraInfo,
   GameInfo,
   GameSettings,
+  GameStatus,
   InstallArgs,
   InstallPlatform,
   LaunchOption
 } from 'common/types'
 import { Game, InstallResult, RemoveArgs } from 'common/types/game_manager'
-import { HumbleInstallPlatform } from 'common/types/humble_bundle'
+import {
+  HumbleInstalledInfo,
+  HumbleInstallPlatform
+} from 'common/types/humble_bundle'
 import { existsSync, mkdirSync, rmSync } from 'graceful-fs'
 import { basename, dirname, join } from 'path'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import {
   calculateEta,
   killPattern,
-  moveOnUnix,
-  moveOnWindows,
   sendGameStatusUpdate,
   sendProgressUpdate,
   shutdownWine
@@ -32,23 +34,31 @@ import {
   addShortcuts as addShortcutsUtil,
   removeShortcuts as removeShortcutsUtil
 } from '../../shortcuts/shortcuts/shortcuts'
-import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
+import {
+  removeNonSteamGame
+} from 'backend/shortcuts/nonesteamgame/nonesteamgame'
 import { removeRecentGame } from 'backend/recent_games/recent_games'
 import { removePrefix } from 'backend/utils/uninstaller'
 import { sendFrontendMessage } from 'backend/ipc'
 import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
 import { t } from 'i18next'
-import { GameConfig } from 'backend/game_config'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
-import { launchGame } from '../storeManagerCommon/games'
-import { getSteamScreenshotsByTitle } from '../storeManagerCommon/steam_storefront'
+import {
+  getAppSettings,
+  launchGame,
+  missingGameInfo,
+  moveGameFiles
+} from '../storeManagerCommon/games'
+import {
+  getSteamScreenshotsByTitle
+} from '../storeManagerCommon/steam_storefront'
 import { cleanDownloadDir, downloadToFile, runInstaller } from './installers'
 import { findGameExecutable, isThirtyTwoBitOnlyMachO } from './executable'
 import { fetchSignedUrls } from './api'
 import {
   changeInstallPath,
   getDownloadForApp,
-  getGameInfo as getGameInfoFromState,
+  getGameInfo,
   getInstalled,
   getLibraryItem,
   logMissingItem,
@@ -58,27 +68,46 @@ import {
   updateLibraryEntry
 } from './library_state'
 
-async function getSettings(appName: string): Promise<GameSettings> {
-  const gameConfig = GameConfig.get(appName)
-  return gameConfig.config || (await gameConfig.getSettings())
+const sendStatus = (
+  appName: string,
+  status: GameStatus['status'],
+  folder?: string
+) =>
+  sendGameStatusUpdate({
+    appName,
+    runner: 'humble-bundle',
+    status,
+    ...(folder && { folder })
+  })
+
+/** Stores the install and shows it in the library */
+function saveInstall(
+  appName: string,
+  itemId: string,
+  install: Pick<HumbleInstalledInfo, 'install_path' | 'platform' | 'executable'>,
+  download: ReturnType<typeof getDownloadForApp>
+) {
+  const md5 = download?.struct.md5 ?? ''
+  persistInstalled({
+    app_name: appName,
+    item_id: itemId,
+    ...install,
+    md5,
+    version: md5.slice(0, 8),
+    install_size: download?.struct.fileSize ?? 0
+  })
+  updateLibraryEntry(appName)
+  sendFrontendMessage('refreshLibrary')
 }
 
-function getGameInfo(appName: string): GameInfo {
-  const info = getGameInfoFromState(appName)
-  if (!info) {
-    logError(['Could not get game info for', appName], LogPrefix.HumbleBundle)
-    return {
-      app_name: appName,
-      runner: 'humble-bundle',
-      art_cover: '',
-      art_square: '',
-      install: {},
-      is_installed: false,
-      title: appName,
-      canRunOffline: true
-    }
-  }
-  return info
+function showLaunchAborted(log: string, message: string) {
+  logError(log, LogPrefix.HumbleBundle)
+  showDialogBoxModalAuto({
+    title: t('box.error.launchAborted', 'Launch aborted'),
+    message,
+    type: 'ERROR'
+  })
+  return false
 }
 
 async function resolveSignedUrl(
@@ -86,14 +115,9 @@ async function resolveSignedUrl(
   downloadKey: string,
   relativeUrl: string
 ): Promise<string | undefined> {
-  const signedUrls = await fetchSignedUrls(itemId)
-  for (const product of Object.values(signedUrls)) {
-    const url = product?.[downloadKey]?.[relativeUrl]
-    if (url) {
-      return url
-    }
-  }
-  return undefined
+  return Object.values(await fetchSignedUrls(itemId))
+    .map((product) => product?.[downloadKey]?.[relativeUrl])
+    .find(Boolean)
 }
 
 async function runDownloadAndInstall(
@@ -118,15 +142,10 @@ async function runDownloadAndInstall(
   }
 
   const abort = createAbortController(appName)
-  const gameSettings = await getSettings(appName)
+  const gameSettings = await getAppSettings(appName)
 
   try {
-    sendGameStatusUpdate({
-      appName,
-      runner: 'humble-bundle',
-      status: action,
-      folder: installPath
-    })
+    sendStatus(appName, action, installPath)
 
     const signedUrl = await resolveSignedUrl(
       item.id,
@@ -188,24 +207,13 @@ async function runDownloadAndInstall(
       )
     }
 
-    persistInstalled({
-      app_name: appName,
-      item_id: item.id,
-      install_path: installPath,
-      platform,
-      executable,
-      md5: download.struct.md5 ?? '',
-      version: download.struct.md5?.slice(0, 8) ?? '',
-      install_size: download.struct.fileSize ?? 0
-    })
-    updateLibraryEntry(appName)
-    sendFrontendMessage('refreshLibrary')
-
-    sendGameStatusUpdate({
+    saveInstall(
       appName,
-      runner: 'humble-bundle',
-      status: 'done'
-    })
+      item.id,
+      { install_path: installPath, platform, executable },
+      download
+    )
+    sendStatus(appName, 'done')
 
     return { status: 'done' }
   } catch (error) {
@@ -216,11 +224,7 @@ async function runDownloadAndInstall(
       [`Failed to ${action.replace('ing', '')} ${appName}:`, error],
       LogPrefix.HumbleBundle
     )
-    sendGameStatusUpdate({
-      appName,
-      runner: 'humble-bundle',
-      status: 'error'
-    })
+    sendStatus(appName, 'error')
     return { status: 'error', error: `${error}` }
   } finally {
     deleteAbortController(appName)
@@ -236,11 +240,14 @@ export default class HumbleBundleGame implements Game {
   }
 
   getGameInfo(): GameInfo {
-    return getGameInfo(this.appName)
+    return (
+      getGameInfo(this.appName) ??
+      missingGameInfo(this.appName, 'humble-bundle', LogPrefix.HumbleBundle)
+    )
   }
 
   async getSettings(): Promise<GameSettings> {
-    return getSettings(this.appName)
+    return getAppSettings(this.appName)
   }
 
   async getExtraInfo(): Promise<ExtraInfo> {
@@ -275,20 +282,13 @@ export default class HumbleBundleGame implements Game {
 
     const humblePlatform = toHumblePlatform(platform)
     const executable = findGameExecutable(path, item.title, humblePlatform)
-    const download = getDownloadForApp(this.appName, humblePlatform)
 
-    persistInstalled({
-      app_name: this.appName,
-      item_id: item.id,
-      install_path: path,
-      platform: humblePlatform,
-      executable,
-      md5: download?.struct.md5 ?? '',
-      version: download?.struct.md5?.slice(0, 8) ?? '',
-      install_size: download?.struct.fileSize ?? 0
-    })
-    updateLibraryEntry(this.appName)
-    sendFrontendMessage('refreshLibrary')
+    saveInstall(
+      this.appName,
+      item.id,
+      { install_path: path, platform: humblePlatform, executable },
+      getDownloadForApp(this.appName, humblePlatform)
+    )
 
     return { stdout: 'Imported', stderr: '' }
   }
@@ -328,13 +328,9 @@ export default class HumbleBundleGame implements Game {
   }
 
   isNative(): boolean {
-    const installed = getInstalled(this.appName)
-    if (installed?.platform === 'osx') {
-      return isMac
-    }
-    if (installed?.platform === 'linux') {
-      return isLinux
-    }
+    const platform = getInstalled(this.appName)?.platform
+    if (platform === 'osx') return isMac
+    if (platform === 'linux') return isLinux
     return isWindows
   }
 
@@ -353,19 +349,13 @@ export default class HumbleBundleGame implements Game {
   ): Promise<boolean> {
     const info = this.getGameInfo()
     if (!info.install.executable) {
-      logError(
+      return showLaunchAborted(
         `No executable for ${this.appName}; auto-detection failed and the user has not set a target executable`,
-        LogPrefix.HumbleBundle
-      )
-      showDialogBoxModalAuto({
-        title: t('box.error.launchAborted', 'Launch aborted'),
-        message: t(
+        t(
           'humble.no_executable',
           'Zero could not find a launcher for this Humble game. Set the target executable in the game settings.'
-        ),
-        type: 'ERROR'
-      })
-      return false
+        )
+      )
     }
 
     if (
@@ -373,36 +363,26 @@ export default class HumbleBundleGame implements Game {
       info.install.platform === 'osx' &&
       isThirtyTwoBitOnlyMachO(info.install.executable)
     ) {
-      logError(
+      return showLaunchAborted(
         `${this.appName} is a 32-bit Intel build and cannot run on this macOS`,
-        LogPrefix.HumbleBundle
-      )
-      showDialogBoxModalAuto({
-        title: t('box.error.launchAborted', 'Launch aborted'),
-        message: t(
+        t(
           'humble.thirty_two_bit',
           'This game is a 32-bit Intel build and cannot run on this version of macOS. You can try the Windows version with Wine from the install dialog.'
-        ),
-        type: 'ERROR'
-      })
-      return false
+        )
+      )
     }
 
     return launchGame(this, logWriter, args ?? [])
   }
 
   async moveInstall(newInstallPath: string): Promise<InstallResult> {
-    const gameInfo = this.getGameInfo()
-    const moveImpl = isWindows ? moveOnWindows : moveOnUnix
-    const moveResult = await moveImpl(newInstallPath, gameInfo)
-    if (moveResult.status === 'error') {
-      logError(
-        ['Error moving', gameInfo.title, moveResult.error],
-        LogPrefix.HumbleBundle
-      )
-      return { status: 'error', error: moveResult.error }
-    }
-    changeInstallPath(this.appName, moveResult.installPath)
+    const result = await moveGameFiles(
+      this.getGameInfo(),
+      newInstallPath,
+      LogPrefix.HumbleBundle
+    )
+    if (result.status === 'error') return result
+    changeInstallPath(this.appName, result.installPath)
     return { status: 'done' }
   }
 
@@ -437,64 +417,33 @@ export default class HumbleBundleGame implements Game {
       return { stdout: '', stderr: 'Game is not installed' }
     }
 
-    sendGameStatusUpdate({
-      appName: this.appName,
-      runner: 'humble-bundle',
-      status: 'uninstalling'
-    })
+    sendStatus(this.appName, 'uninstalling')
 
-    try {
-      await removeShortcutsUtil(this)
-    } catch (error) {
-      logWarning(
-        ['Could not remove desktop shortcuts:', error],
-        LogPrefix.HumbleBundle
-      )
+    const attempt = async (what: string, action: () => unknown) => {
+      try {
+        await action()
+      } catch (error) {
+        logWarning([`Could not ${what}:`, error], LogPrefix.HumbleBundle)
+      }
     }
-
-    try {
-      await removeNonSteamGame(this)
-    } catch (error) {
-      logWarning(
-        ['Could not remove the Steam shortcut:', error],
-        LogPrefix.HumbleBundle
-      )
-    }
-
+    await attempt('remove desktop shortcuts', () => removeShortcutsUtil(this))
+    await attempt('remove the Steam shortcut', () => removeNonSteamGame(this))
     if (shouldRemovePrefix) {
-      try {
-        await removePrefix(this.appName, 'humble-bundle')
-      } catch (error) {
-        logWarning(
-          ['Could not remove the Wine prefix:', error],
-          LogPrefix.HumbleBundle
-        )
-      }
+      await attempt('remove the Wine prefix', () =>
+        removePrefix(this.appName, 'humble-bundle')
+      )
     }
 
-    const installPath = installed.install_path
-    if (installPath && installPath !== '/' && existsSync(installPath)) {
-      try {
-        rmSync(installPath, { recursive: true, force: true })
-        logInfo([`Removed ${installPath}`], LogPrefix.HumbleBundle)
-      } catch (error) {
-        logError(
-          [`Failed to remove install folder ${installPath}:`, error],
-          LogPrefix.HumbleBundle
-        )
-      }
+    const { install_path } = installed
+    if (install_path && install_path !== '/') {
+      await attempt(`remove install folder ${install_path}`, () =>
+        rmSync(install_path, { recursive: true, force: true })
+      )
     }
 
-    removeInstalled(this.appName)
-    updateLibraryEntry(this.appName)
+    await this.forceUninstall()
     removeRecentGame(this.appName)
-    sendFrontendMessage('refreshLibrary')
-
-    sendGameStatusUpdate({
-      appName: this.appName,
-      runner: 'humble-bundle',
-      status: 'done'
-    })
+    sendStatus(this.appName, 'done')
 
     logInfo('Finished uninstalling', LogPrefix.HumbleBundle)
     return { stdout: '', stderr: '' }

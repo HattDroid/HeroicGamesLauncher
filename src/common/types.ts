@@ -227,7 +227,6 @@ export interface GameScreenshot {
   thumbnail?: string
 }
 
-export type GameConfigVersion = 'auto' | 'v0' | 'v0.1'
 
 export type GOGAchievement = {
   achievement_id: string
@@ -400,7 +399,6 @@ export interface GameStatus {
   status: Status
 }
 
-export type GlobalConfigVersion = 'auto' | 'v0'
 export interface InstallProgress {
   bytes?: number
   eta: string

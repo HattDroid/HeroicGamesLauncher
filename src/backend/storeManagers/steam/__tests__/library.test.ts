@@ -27,6 +27,7 @@ jest.mock('../games', () => ({
     getLaunchPlatform = mockGetLaunchPlatform
   }
 }))
+jest.mock('../../storeManagerCommon/games', () => ({ logGamesList: jest.fn() }))
 jest.mock('../electronStores', () => ({
   configStore: { get: () => mockLoggedIn() },
   libraryStore: {

@@ -1,5 +1,5 @@
 import { GlobalConfig } from 'backend/config'
-import { logError, LogPrefix, logInfo } from 'backend/logger'
+import { logError, LogPrefix } from 'backend/logger'
 import { execAsync, getSteamLibraries } from 'backend/utils'
 import { execSync } from 'child_process'
 import { GameSettings, WineInstallation } from 'common/types'
@@ -19,59 +19,38 @@ import {
   toolsPath,
   userHome
 } from 'backend/constants/paths'
-import { isLinux, isMac } from 'backend/constants/environment'
+import { isLinux } from 'backend/constants/environment'
 
-/**
- * Loads the default wine installation path and version.
- *
- * @returns Promise<WineInstallation>
- */
+const firstLine = (text: string) => text.split('\n')[0]
+
+const listDir = (path: string) => (existsSync(path) ? readdirSync(path) : [])
+
+/** The Wine found on the PATH */
 export function getDefaultWine(): WineInstallation {
-  const defaultWine: WineInstallation = {
-    bin: '',
-    name: 'Default Wine - Not Found',
-    type: 'wine'
-  }
-
   try {
-    let stdout = execSync(`which wine`).toString()
-    const wineBin = stdout.split('\n')[0]
-    defaultWine.bin = wineBin
-
-    stdout = execSync(`wine --version`).toString()
-    defaultWine.name = stdout.split('\n')[0]
-
-    return {
-      ...defaultWine,
-      ...getWineExecs(wineBin)
-    }
+    const bin = firstLine(execSync('which wine').toString())
+    const name = firstLine(execSync('wine --version').toString())
+    return { bin, name, type: 'wine', ...getWineExecs(bin) }
   } catch {
-    return defaultWine
+    return { bin: '', name: 'Default Wine - Not Found', type: 'wine' }
   }
 }
 
-function getCustomWinePaths(): Set<WineInstallation> {
-  const customPaths = new Set<WineInstallation>()
+function getCustomWines(): WineInstallation[] {
   // skips this on new installations to avoid infinite loops
-  if (existsSync(configPath)) {
-    const { customWinePaths = [] } = GlobalConfig.get().getSettings()
-    customWinePaths.forEach((path: string) => {
-      if (path.endsWith('proton')) {
-        return customPaths.add({
+  if (!existsSync(configPath)) return []
+
+  const { customWinePaths = [] } = GlobalConfig.get().getSettings()
+  return customWinePaths.map((path) =>
+    path.endsWith('proton')
+      ? { bin: path, name: `Custom Proton - ${path}`, type: 'proton' }
+      : {
           bin: path,
-          name: `Custom Proton - ${path}`,
-          type: 'proton'
-        })
-      }
-      return customPaths.add({
-        bin: path,
-        name: `Custom Wine - ${path}`,
-        type: 'wine',
-        ...getWineExecs(path)
-      })
-    })
-  }
-  return customPaths
+          name: `Custom Wine - ${path}`,
+          type: 'wine',
+          ...getWineExecs(path)
+        }
+  )
 }
 
 /**
@@ -80,13 +59,8 @@ function getCustomWinePaths(): Set<WineInstallation> {
  * @returns The quoted path to wineserver, if present
  */
 export function getWineExecs(wineBin: string): { wineserver: string } {
-  const wineDir = dirname(wineBin)
-  const ret = { wineserver: '' }
-  const potWineserverPath = join(wineDir, 'wineserver')
-  if (existsSync(potWineserverPath)) {
-    ret.wineserver = potWineserverPath
-  }
-  return ret
+  const wineserver = join(dirname(wineBin), 'wineserver')
+  return { wineserver: existsSync(wineserver) ? wineserver : '' }
 }
 
 /**
@@ -94,416 +68,209 @@ export function getWineExecs(wineBin: string): { wineserver: string } {
  * @param wineBin The unquoted path to the Wine binary ('wine')
  * @returns The paths to lib and lib32, if present
  */
-export function getWineLibs(wineBin: string): {
-  lib: string
-  lib32: string
-} {
-  const wineDir = dirname(wineBin)
-  const ret = { lib: '', lib32: '' }
-  const potLib32Path = join(wineDir, '../lib')
-  if (existsSync(potLib32Path)) {
-    ret.lib32 = potLib32Path
+export function getWineLibs(wineBin: string): { lib: string; lib32: string } {
+  const find = (folder: string) => {
+    const path = join(dirname(wineBin), '..', folder)
+    return existsSync(path) ? path : ''
   }
-  const potLibPath = join(wineDir, '../lib64')
-  if (existsSync(potLibPath)) {
-    ret.lib = potLibPath
-  }
-  return ret
+  return { lib: find('lib64'), lib32: find('lib') }
 }
 
-export async function getLinuxWineSet(
+export async function getLinuxWines(
   scanCustom?: boolean
-): Promise<Set<WineInstallation>> {
-  if (!existsSync(`${toolsPath}/wine`)) {
-    mkdirSync(`${toolsPath}/wine`, { recursive: true })
-  }
+): Promise<WineInstallation[]> {
+  const wineTools = join(toolsPath, 'wine')
+  const protonTools = join(toolsPath, 'proton')
+  mkdirSync(wineTools, { recursive: true })
+  mkdirSync(protonTools, { recursive: true })
 
-  if (!existsSync(`${toolsPath}/proton`)) {
-    mkdirSync(`${toolsPath}/proton`, { recursive: true })
-  }
-
-  const altWine = new Set<WineInstallation>()
-
-  readdirSync(`${toolsPath}/wine/`).forEach((version) => {
-    const wineBin = join(toolsPath, 'wine', version, 'bin', 'wine')
-    altWine.add({
-      bin: wineBin,
-      name: version,
-      type: 'wine',
-      ...getWineLibs(wineBin),
-      ...getWineExecs(wineBin)
-    })
-  })
-
-  const lutrisPath = `${homedir()}/.local/share/lutris`
-  const lutrisCompatPath = `${lutrisPath}/runners/wine/`
-
-  if (existsSync(lutrisCompatPath)) {
-    readdirSync(lutrisCompatPath).forEach((version) => {
-      const wineBin = join(lutrisCompatPath, version, 'bin', 'wine')
-      altWine.add({
-        bin: wineBin,
+  const lutrisWine = join(homedir(), '.local/share/lutris/runners/wine')
+  const wines = [wineTools, lutrisWine].flatMap((folder) =>
+    listDir(folder).map((version): WineInstallation => {
+      const bin = join(folder, version, 'bin', 'wine')
+      return {
+        bin,
         name: version,
         type: 'wine',
-        ...getWineLibs(wineBin),
-        ...getWineExecs(wineBin)
-      })
+        ...getWineLibs(bin),
+        ...getWineExecs(bin)
+      }
     })
-  }
-
-  const protonPaths = [`${toolsPath}/proton/`]
+  )
 
   const { showValveProton } = GlobalConfig.get().getSettings()
+  const protonFolders = [
+    protonTools,
+    ...(await getSteamLibraries()).flatMap((path) => [
+      ...(showValveProton
+        ? [`${path}/steam/steamapps/common`, `${path}/steamapps/common`]
+        : []),
+      `${path}/root/compatibilitytools.d`,
+      `${path}/compatibilitytools.d`
+    ])
+  ]
+  const protons = protonFolders.flatMap((folder) =>
+    listDir(folder)
+      // Only relevant to Lutris
+      .filter((version) => !version.startsWith('UMU-Latest'))
+      // Proton ships neither Wineboot nor Wineserver
+      .map((version): WineInstallation => ({
+        bin: join(folder, version, 'proton'),
+        name: version,
+        type: 'proton'
+      }))
+      .filter(({ bin }) => existsSync(bin))
+  )
 
-  await getSteamLibraries().then((libs) => {
-    libs.forEach((path) => {
-      if (showValveProton) {
-        protonPaths.push(`${path}/steam/steamapps/common`)
-        protonPaths.push(`${path}/steamapps/common`)
-      }
-      protonPaths.push(`${path}/root/compatibilitytools.d`)
-      protonPaths.push(`${path}/compatibilitytools.d`)
-      return
-    })
-  })
-
-  const proton = new Set<WineInstallation>()
-
-  protonPaths.forEach((path) => {
-    if (existsSync(path)) {
-      readdirSync(path).forEach((version) => {
-        // Only relevant to Lutris
-        if (version.startsWith('UMU-Latest')) {
-          return
-        }
-        const protonBin = join(path, version, 'proton')
-        // check if bin exists to avoid false positives
-        if (existsSync(protonBin)) {
-          proton.add({
-            bin: protonBin,
-            name: version,
-            type: 'proton'
-            // No need to run this.getWineExecs here since Proton ships neither Wineboot nor Wineserver
-          })
-        }
-      })
-    }
-  })
-
-  const defaultWineSet = new Set<WineInstallation>()
   const defaultWine = getDefaultWine()
-  if (!defaultWine.name.includes('Not Found')) {
-    defaultWineSet.add(defaultWine)
-  }
-
-  let customWineSet = new Set<WineInstallation>()
-  if (scanCustom) {
-    customWineSet = getCustomWinePaths()
-  }
-
-  return new Set([...proton, ...altWine, ...defaultWineSet, ...customWineSet])
+  return [
+    ...protons,
+    ...wines,
+    ...(defaultWine.bin ? [defaultWine] : []),
+    ...(scanCustom ? getCustomWines() : [])
+  ]
 }
 
 /// --------------- MACOS ------------------
 
-/**
- * Detects Wine installed on home application folder on Mac
- *
- * @returns Promise<Set<WineInstallation>>
- */
-export async function getWineOnMac(): Promise<Set<WineInstallation>> {
-  const wineSet = new Set<WineInstallation>()
-  if (!isMac) {
-    return wineSet
-  }
+const macWine = (
+  bin: string,
+  name: string,
+  type: WineInstallation['type'],
+  lib?: string
+): WineInstallation => ({
+  bin,
+  name,
+  type,
+  ...(lib && { lib, lib32: lib }),
+  ...getWineExecs(bin)
+})
 
-  const winePaths = new Set<string>()
+const readPlist = (path: string) =>
+  plistParse(readFileSync(path, 'utf-8')) as PlistObject
 
-  // search for wine installed on $HOME/Library/Application Support/heroic/tools/wine
-  const wineToolsPath = `${toolsPath}/wine/`
-  if (existsSync(wineToolsPath)) {
-    readdirSync(wineToolsPath).forEach((path) => {
-      winePaths.add(join(wineToolsPath, path))
-    })
-  }
+const readWineVersion = async (bin: string) =>
+  firstLine((await execAsync(`'${bin}' --version`)).stdout)
 
-  // search for wine installed around the system
-  await execAsync('mdfind kMDItemCFBundleIdentifier = "*.wine"').then(
-    async ({ stdout }) => {
-      stdout.split('\n').forEach((winePath) => {
-        winePaths.add(winePath)
-      })
-    }
-  )
+const findMacFiles = async (query: string) =>
+  (await execAsync(`mdfind ${query}`)).stdout.split('\n').filter(Boolean)
 
-  winePaths.forEach((winePath) => {
-    const infoFilePath = join(winePath, 'Contents/Info.plist')
-    if (winePath && existsSync(infoFilePath)) {
-      const info = plistParse(
-        readFileSync(infoFilePath, 'utf-8')
-      ) as PlistObject
-      const version = info['CFBundleShortVersionString'] || ''
-      const name = info['CFBundleName'] || ''
-      let wineBin = join(winePath, '/Contents/Resources/wine/bin/wine64')
-      if (!existsSync(wineBin)) {
-        // Fallback to wine if wine64 is not found
-        wineBin = join(winePath, '/Contents/Resources/wine/bin/wine')
-      }
-      if (existsSync(wineBin)) {
-        wineSet.add({
-          ...getWineExecs(wineBin),
-          lib: `${winePath}/Contents/Resources/wine/lib`,
-          lib32: `${winePath}/Contents/Resources/wine/lib`,
-          bin: wineBin,
-          name: `${name} - ${version}`,
-          type: 'wine',
-          ...getWineExecs(wineBin)
-        })
-      }
-    }
+const findMacApps = async (bundleId: string) =>
+  findMacFiles(`kMDItemCFBundleIdentifier = "${bundleId}"`)
+
+/** Wine in Zero's tools folder or installed around the system */
+async function getWineOnMac(): Promise<WineInstallation[]> {
+  const wineTools = join(toolsPath, 'wine')
+  const apps = new Set([
+    ...listDir(wineTools).map((name) => join(wineTools, name)),
+    ...(await findMacApps('*.wine'))
+  ])
+
+  return [...apps].flatMap((app) => {
+    const infoFile = join(app, 'Contents/Info.plist')
+    const wineFolder = join(app, 'Contents/Resources/wine')
+    const bin = ['wine64', 'wine']
+      .map((name) => join(wineFolder, 'bin', name))
+      .find((path) => existsSync(path))
+    if (!bin || !existsSync(infoFile)) return []
+
+    const info = readPlist(infoFile)
+    const version = info['CFBundleShortVersionString'] || ''
+    const name = info['CFBundleName'] || ''
+    return [
+      macWine(bin, `${name} - ${version}`, 'wine', join(wineFolder, 'lib'))
+    ]
   })
-
-  return wineSet
 }
 
-export async function getWineskinWine(): Promise<Set<WineInstallation>> {
-  const wineSet = new Set<WineInstallation>()
-  if (!isMac) {
-    return wineSet
-  }
-  const wineSkinPath = `${userHome}/Applications/Wineskin`
-  if (existsSync(wineSkinPath)) {
-    const apps = readdirSync(wineSkinPath)
-    for (const app of apps) {
-      if (app.includes('.app')) {
-        const wineBin = `${userHome}/Applications/Wineskin/${app}/Contents/SharedSupport/wine/bin/wine64`
-        if (existsSync(wineBin)) {
-          try {
-            const { stdout: out } = await execAsync(`'${wineBin}' --version`)
-            const version = out.split('\n')[0]
-            wineSet.add({
-              ...getWineExecs(wineBin),
-              lib: `${userHome}/Applications/Wineskin/${app}/Contents/SharedSupport/wine/lib`,
-              lib32: `${userHome}/Applications/Wineskin/${app}/Contents/SharedSupport/wine/lib`,
-              name: `Wineskin - ${version}`,
-              type: 'wine',
-              bin: wineBin
-            })
-          } catch (error) {
-            logError(
-              [`Error getting wine version for ${wineBin}:`, error],
-              LogPrefix.GlobalConfig
-            )
-          }
-        }
-      }
-    }
-  }
-  return wineSet
-}
-
-/**
- * Detects CrossOver installs on Mac
- *
- * @returns Promise<Set<WineInstallation>>
- */
-export async function getCrossover(): Promise<Set<WineInstallation>> {
-  const crossover = new Set<WineInstallation>()
-
-  if (!isMac) {
-    return crossover
-  }
-
-  const crossoverPaths = new Set<string>()
-
-  // search for crossover installed on default path
-  const crossoverDefaultPath = [
-    '/Applications/CrossOver.app',
-    '/Applications/CrossOver Preview.app'
-  ]
-  crossoverDefaultPath.forEach((crossoverAppPath) => {
-    if (existsSync(crossoverAppPath)) {
-      crossoverPaths.add(crossoverAppPath)
-    }
-  })
-
-  // search for crossover installed around the system
-  await execAsync(
-    'mdfind kMDItemCFBundleIdentifier = "com.codeweavers.CrossOver"'
-  ).then(async ({ stdout }) => {
-    stdout.split('\n').forEach((crossoverPath) => {
-      crossoverPaths.add(crossoverPath)
-    })
-  })
-
-  crossoverPaths.forEach((crossoverPath) => {
-    const infoFilePath = join(crossoverPath, 'Contents/Info.plist')
-    if (crossoverPath && existsSync(infoFilePath)) {
-      const info = plistParse(
-        readFileSync(infoFilePath, 'utf-8')
-      ) as PlistObject
-      const version = info['CFBundleShortVersionString'] || ''
-      const crossoverWineBin = join(
-        crossoverPath,
-        'Contents/SharedSupport/CrossOver/bin/wine'
-      )
-      crossover.add({
-        bin: crossoverWineBin,
-        name: `CrossOver - ${version}`,
-        type: 'crossover',
-        ...getWineExecs(crossoverWineBin)
-      })
-    }
-  })
-  return crossover
-}
-
-/**
- * Detects Gaming Porting Toolkit Wine installs on Mac
- * @returns Promise<Set<WineInstallation>>
- **/
-export async function getGamePortingToolkitWine(): Promise<
-  Set<WineInstallation>
-> {
-  const gamePortingToolkitWine = new Set<WineInstallation>()
-  if (!isMac) {
-    return gamePortingToolkitWine
-  }
-
-  const GPTK_ToolPath = join(toolsPath, 'game-porting-toolkit')
-  const wineGPTKPaths = new Set<string>()
-
-  if (existsSync(GPTK_ToolPath)) {
-    readdirSync(GPTK_ToolPath).forEach((path) => {
-      wineGPTKPaths.add(join(GPTK_ToolPath, path))
-    })
-  }
-
-  wineGPTKPaths.forEach((winePath) => {
-    const infoFilePath = join(winePath, 'Contents/Info.plist')
-    if (existsSync(infoFilePath)) {
-      const wineBin = join(winePath, '/Contents/Resources/wine/bin/wine64')
-      try {
-        const name = winePath.split('/').pop() || ''
-        if (existsSync(wineBin)) {
-          gamePortingToolkitWine.add({
-            ...getWineExecs(wineBin),
-            lib: `${winePath}/Contents/Resources/wine/lib`,
-            lib32: `${winePath}/Contents/Resources/wine/lib`,
-            bin: wineBin,
-            name,
-            type: 'toolkit',
-            ...getWineExecs(wineBin)
-          })
-        }
-      } catch (error) {
-        logError(
-          [`Error getting wine version for GPTK ${wineBin};`, error],
-          LogPrefix.GlobalConfig
-        )
-      }
-    }
-  })
-
-  return gamePortingToolkitWine
-}
-
-/**
- * Detects Gaming Porting Toolkit Wine installs on Mac
- * @returns Promise<Set<WineInstallation>>
- **/
-export async function getSystemGamePortingToolkitWine(): Promise<
-  Set<WineInstallation>
-> {
-  const systemGPTK = new Set<WineInstallation>()
-  if (!isMac) {
-    return systemGPTK
-  }
-
-  logInfo('Searching for Gaming Porting Toolkit Wine', LogPrefix.GlobalConfig)
-  const { stdout } = await execAsync('mdfind wine64')
-  const wineBin = stdout.split('\n').filter((p) => {
-    return p.match(/^(?!.*heroic\/tools).*game-porting-toolkit.*\/wine64$/)
-  })[0]
-
-  if (existsSync(wineBin)) {
-    logInfo(
-      `Found Game Porting Toolkit Wine at ${dirname(wineBin)}`,
-      LogPrefix.GlobalConfig
+async function getWineskinWine(): Promise<WineInstallation[]> {
+  const folder = join(userHome, 'Applications/Wineskin')
+  const wines: WineInstallation[] = []
+  for (const app of listDir(folder)) {
+    const wineFolder = join(folder, app, 'Contents/SharedSupport/wine')
+    const bin = join(wineFolder, 'bin/wine64')
+    if (!app.includes('.app') || !existsSync(bin)) continue
+    const version = await readWineVersion(bin)
+    wines.push(
+      macWine(bin, `Wineskin - ${version}`, 'wine', join(wineFolder, 'lib'))
     )
-    try {
-      const { stdout: out } = await execAsync(`'${wineBin}' --version`)
-      const version = out.split('\n')[0]
-      const GPTKDIR = join(dirname(wineBin), '..')
-      systemGPTK.add({
-        ...getWineExecs(wineBin),
-        name: `GPTK System (DX11/DX12 Only) - ${version}`,
-        type: 'toolkit',
-        lib: join(GPTKDIR, 'lib'),
-        lib32: join(GPTKDIR, 'lib'),
-        bin: wineBin
-      })
-    } catch (error) {
-      logError(
-        [`Error getting wine version for ${wineBin}:`, error],
-        LogPrefix.GlobalConfig
-      )
-    }
   }
-
-  return systemGPTK
+  return wines
 }
 
-/**
- * Detects Whisky installs on Mac
- *
- * @returns Promise<Set<WineInstallation>>
- */
-export async function getWhisky(): Promise<Set<WineInstallation>> {
-  const whisky = new Set<WineInstallation>()
+async function getCrossover(): Promise<WineInstallation[]> {
+  const apps = new Set([
+    '/Applications/CrossOver.app',
+    '/Applications/CrossOver Preview.app',
+    ...(await findMacApps('com.codeweavers.CrossOver'))
+  ])
+  return [...apps].flatMap((app) => {
+    const infoFile = join(app, 'Contents/Info.plist')
+    if (!existsSync(infoFile)) return []
+    const version = readPlist(infoFile)['CFBundleShortVersionString'] || ''
+    const bin = join(app, 'Contents/SharedSupport/CrossOver/bin/wine')
+    return [macWine(bin, `CrossOver - ${version}`, 'crossover')]
+  })
+}
 
-  if (!isMac) {
-    return whisky
-  }
+/** Game Porting Toolkit builds in Zero's tools folder */
+async function getGamePortingToolkitWine(): Promise<WineInstallation[]> {
+  const folder = join(toolsPath, 'game-porting-toolkit')
+  return listDir(folder).flatMap((name) => {
+    const contents = join(folder, name, 'Contents')
+    const bin = join(contents, 'Resources/wine/bin/wine64')
+    return existsSync(join(contents, 'Info.plist')) && existsSync(bin)
+      ? [macWine(bin, name, 'toolkit', join(contents, 'Resources/wine/lib'))]
+      : []
+  })
+}
 
-  const whiskyWinePath = join(
+async function getSystemGamePortingToolkitWine(): Promise<WineInstallation[]> {
+  const bin = (await findMacFiles('wine64')).find((path) =>
+    /^(?!.*heroic\/tools).*game-porting-toolkit.*\/wine64$/.test(path)
+  )
+  if (!bin || !existsSync(bin)) return []
+
+  const version = await readWineVersion(bin)
+  const name = `GPTK System (DX11/DX12 Only) - ${version}`
+  return [macWine(bin, name, 'toolkit', join(dirname(bin), '../lib'))]
+}
+
+async function getWhisky(): Promise<WineInstallation[]> {
+  const folder = join(
     userHome,
     'Library/Application Support/com.isaacmarovitz.Whisky/Libraries'
   )
-  const whiskyVersionPlist = join(whiskyWinePath, 'WhiskyWineVersion.plist')
-  const whiskyWineBin = join(whiskyWinePath, 'Wine/bin/wine64')
+  const versionFile = join(folder, 'WhiskyWineVersion.plist')
+  const bin = join(folder, 'Wine/bin/wine64')
+  if (!existsSync(versionFile) || !existsSync(bin)) return []
 
-  if (existsSync(whiskyVersionPlist) && existsSync(whiskyWineBin)) {
+  // FIXME: Verify this type at runtime
+  const { major, minor, patch, build } = readPlist(versionFile)[
+    'version'
+  ] as unknown as Record<'major' | 'minor' | 'patch' | 'build', string>
+  const name = `Whisky - ${major}.${minor}.${patch}-${build}`
+  return [macWine(bin, name, 'toolkit', join(folder, 'Wine/lib'))]
+}
+
+/** A kind of Wine that can't be read must not hide the others. */
+export async function getMacWines(): Promise<WineInstallation[]> {
+  const wines: WineInstallation[] = []
+  for (const find of [
+    getGamePortingToolkitWine,
+    getSystemGamePortingToolkitWine,
+    getCrossover,
+    getWineOnMac,
+    getWineskinWine,
+    getWhisky
+  ]) {
     try {
-      const info = plistParse(
-        readFileSync(whiskyVersionPlist, 'utf-8')
-      ) as PlistObject
-      // FIXME: Verify this type at runtime
-      const version = info['version'] as {
-        build: string
-        major: number
-        minor: number
-        patch: number
-        preRelease: string
-      }
-      const versionString = `${version['major']}.${version['minor']}.${version['patch']}-${version['build']}`
-      whisky.add({
-        bin: whiskyWineBin,
-        name: `Whisky - ${versionString}`,
-        type: 'toolkit',
-        lib: join(whiskyWinePath, 'Wine/lib'),
-        lib32: join(whiskyWinePath, 'Wine/lib'),
-        ...getWineExecs(whiskyWineBin)
-      })
+      wines.push(...(await find()))
     } catch (error) {
-      logError(
-        [`Error getting wine version for ${whiskyWineBin}:`, error],
-        LogPrefix.GlobalConfig
-      )
+      logError([`${find.name} failed:`, error], LogPrefix.GlobalConfig)
     }
   }
-
-  return whisky
+  return wines
 }
 
 export type AllowedWineFlags = Pick<
@@ -521,7 +288,6 @@ export async function getWineFlags(
   gameSettings: GameSettings,
   wrapper: string
 ): Promise<AllowedWineFlags> {
-  let partialCommand: AllowedWineFlags = {}
   const { type: wineType, bin: wineExec } = gameSettings.wineVersion
 
   // Fix for people with old config
@@ -530,34 +296,22 @@ export async function getWineFlags(
       ? wineExec.replaceAll("'", '')
       : wineExec
 
-  switch (wineType) {
-    case 'wine':
-    case 'toolkit':
-      partialCommand = { '--wine': Path.parse(wineBin) }
-      if (wrapper) partialCommand['--wrapper'] = NonEmptyString.parse(wrapper)
-      break
-    case 'proton': {
-      // We only need to add the `proton` binary if we're not running with umu
-      // If umu is used, it will automatically do this for us
-      const addProtonBin = !(await isUmuSupported(gameSettings))
-      partialCommand = {
-        '--no-wine': true,
-        '--wrapper': NonEmptyString.parse(
-          addProtonBin ? `${wrapper} "${wineBin}" waitforexitandrun` : wrapper
-        )
-      }
-      break
+  if (wineType === 'proton') {
+    // We only need to add the `proton` binary if we're not running with umu
+    // If umu is used, it will automatically do this for us
+    const addProtonBin = !(await isUmuSupported(gameSettings))
+    return {
+      '--no-wine': true,
+      '--wrapper': NonEmptyString.parse(
+        addProtonBin ? `${wrapper} "${wineBin}" waitforexitandrun` : wrapper
+      )
     }
-    case 'crossover':
-      partialCommand = {
-        '--wine': Path.parse(wineBin)
-      }
-      if (wrapper) partialCommand['--wrapper'] = NonEmptyString.parse(wrapper)
-      break
-    default:
-      break
   }
-  return partialCommand
+
+  return {
+    '--wine': Path.parse(wineBin),
+    ...(wrapper && { '--wrapper': NonEmptyString.parse(wrapper) })
+  }
 }
 
 /**
@@ -567,14 +321,10 @@ export async function getWineFlagsArray(
   gameSettings: GameSettings,
   wrapper: string
 ): Promise<string[]> {
-  const partialCommand = await getWineFlags(gameSettings, wrapper)
-
-  const commandArray: string[] = []
-  for (const [key, value] of Object.entries(partialCommand)) {
-    if (value === true) commandArray.push(key)
-    else commandArray.push(key, value)
-  }
-  return commandArray
+  const flags = await getWineFlags(gameSettings, wrapper)
+  return Object.entries(flags).flatMap(([key, value]) =>
+    value === true ? [key] : [key, value]
+  )
 }
 
 export const getUmuPath = async () =>
@@ -584,13 +334,7 @@ export async function isUmuSupported(
   gameSettings: GameSettings,
   checkUmuInstalled = true
 ): Promise<boolean> {
-  if (!isLinux) return false
+  if (!isLinux || gameSettings.disableUMU) return false
   if (gameSettings.wineVersion.type !== 'proton') return false
-  if (gameSettings.disableUMU === true) {
-    return false
-  }
-  if (!checkUmuInstalled) return true
-  if (!existsSync(await getUmuPath())) return false
-
-  return true
+  return !checkUmuInstalled || existsSync(await getUmuPath())
 }

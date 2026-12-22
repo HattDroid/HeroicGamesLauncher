@@ -36,60 +36,23 @@ interface RegistrySection {
 const executableExcludePattern =
   /(unins|uninstall|setup|installer|helper|cleanup|touchup|crash|report|update|patch|launcher|dxsetup|redist|vc_|eula|readme|autorun|touchup)/i
 
+const registryEscapes: Record<string, string> = {
+  n: '\n',
+  r: '\r',
+  t: '\t',
+  '"': '"',
+  '\\': '\\'
+}
+
+/** Unknown escapes keep the backslash and the following character. */
 export function decodeRegistryString(value: string): string {
-  let decoded = ''
-
-  for (let index = 0; index < value.length; index++) {
-    const character = value[index]
-    if (character !== '\\') {
-      decoded += character
-      continue
-    }
-
-    const next = value[index + 1]
-    if (next === undefined) {
-      decoded += '\\'
-      continue
-    }
-
-    switch (next) {
-      case 'n':
-        decoded += '\n'
-        index++
-        break
-      case 'r':
-        decoded += '\r'
-        index++
-        break
-      case 't':
-        decoded += '\t'
-        index++
-        break
-      case '"':
-        decoded += '"'
-        index++
-        break
-      case '\\':
-        decoded += '\\'
-        index++
-        break
-      case 'x': {
-        const hex = /^[0-9a-fA-F]{1,4}/.exec(value.slice(index + 2))?.[0]
-        if (hex) {
-          decoded += String.fromCharCode(parseInt(hex, 16))
-          index += 1 + hex.length
-        } else {
-          decoded += '\\'
-        }
-        break
-      }
-      default:
-        // Unknown escapes keep the backslash and the following character.
-        decoded += character
-    }
-  }
-
-  return decoded
+  return value.replace(
+    /\\(?:x([0-9a-fA-F]{1,4})|([nrt"\\]))/g,
+    (_match, hex?: string, escape?: string) =>
+      hex
+        ? String.fromCharCode(parseInt(hex, 16))
+        : registryEscapes[escape as string]
+  )
 }
 
 /**
@@ -98,40 +61,20 @@ export function decodeRegistryString(value: string): string {
  */
 export function parseWineRegistry(text: string): RegistrySection[] {
   const sections: RegistrySection[] = []
-  let current: RegistrySection | undefined
 
   for (const line of text.split(/\r?\n/)) {
-    const sectionMatch = /^\[(.+)\](?:\s+\d+)?$/.exec(line.trim())
-    if (sectionMatch) {
-      current = {
-        name: sectionMatch[1].replace(/\\\\/g, '\\'),
-        values: {}
-      }
-      sections.push(current)
+    const name = /^\[(.+)\](?:\s+\d+)?$/.exec(line.trim())?.[1]
+    if (name) {
+      sections.push({ name: name.replace(/\\\\/g, '\\'), values: {} })
       continue
     }
 
-    if (!current || !line.startsWith('"')) {
-      if (current && line.startsWith('@=')) {
-        const raw = line.slice(2).trim()
-        if (raw.startsWith('"') && raw.endsWith('"')) {
-          current.values['@'] = decodeRegistryString(raw.slice(1, -1))
-        }
-      }
-      continue
-    }
-
-    const valueMatch = /^"((?:\\.|[^"\\])+)"=(.+)$/.exec(line)
-    if (!valueMatch) {
-      continue
-    }
-
-    let rawValue = valueMatch[2].trim()
-    if (rawValue.startsWith('"') && rawValue.endsWith('"')) {
-      rawValue = rawValue.slice(1, -1)
-      current.values[decodeRegistryString(valueMatch[1])] =
-        decodeRegistryString(rawValue)
-    }
+    const [, rawKey, value] =
+      /^(@|"(?:\\.|[^"\\])+")=\s*"(.*)"\s*$/.exec(line) ?? []
+    const current = sections.at(-1)
+    if (!current || rawKey === undefined) continue
+    const key = rawKey === '@' ? '@' : decodeRegistryString(rawKey.slice(1, -1))
+    current.values[key] = decodeRegistryString(value)
   }
 
   return sections
@@ -168,16 +111,15 @@ async function readRegistrySections(
   return [...sections.values()]
 }
 
-function getRegistryRoot(prefix: string): string | undefined {
-  if (existsSync(join(prefix, 'system.reg'))) {
-    return prefix
-  }
-  const protonRoot = join(prefix, 'pfx')
-  if (existsSync(join(protonRoot, 'system.reg'))) {
-    return protonRoot
-  }
-  return undefined
-}
+const getRegistryRoot = (prefix: string): string | undefined =>
+  [prefix, join(prefix, 'pfx')].find((root) =>
+    existsSync(join(root, 'system.reg'))
+  )
+
+const isUninstallSection = ({ name }: RegistrySection) =>
+  /^Software\\(?:Wow6432Node\\)?Microsoft\\Windows\\CurrentVersion\\Uninstall\\[^\\]+$/i.test(
+    name
+  )
 
 function registryPathToLocal(
   prefixRoot: string,
@@ -347,15 +289,7 @@ async function scanEA(
   const games: ScannedSideloadGame[] = []
   const seen = new Set<string>()
 
-  for (const section of sections) {
-    const isUninstallSection =
-      /^Software\\(?:Wow6432Node\\)?Microsoft\\Windows\\CurrentVersion\\Uninstall\\[^\\]+$/i.test(
-        section.name
-      )
-    if (!isUninstallSection) {
-      continue
-    }
-
+  for (const section of sections.filter(isUninstallSection)) {
     const displayName = stripTrademarks(section.values['DisplayName'] ?? '')
     const publisher = section.values['Publisher'] ?? ''
     const installDir = registryPathToLocal(
@@ -412,24 +346,13 @@ async function scanBattleNet(
     /^Software\\Classes\\battlenet$/i.test(section.name)
   )
 
-  for (const section of sections) {
-    const isUninstallSection =
-      /^Software\\(?:Wow6432Node\\)?Microsoft\\Windows\\CurrentVersion\\Uninstall\\[^\\]+$/i.test(
-        section.name
-      )
-    if (!isUninstallSection) {
-      continue
-    }
-
+  for (const section of sections.filter(isUninstallSection)) {
     const uninstallString = section.values['UninstallString'] ?? ''
     if (!/Blizzard Uninstaller\.exe/i.test(uninstallString)) {
       continue
     }
     const uid = /--uid=([^\s"]+)/i.exec(uninstallString)?.[1]
-    if (!uid || uid.toLowerCase() === 'battle.net') {
-      continue
-    }
-    if (seen.has(uid)) {
+    if (!uid || uid.toLowerCase() === 'battle.net' || seen.has(uid)) {
       continue
     }
 
@@ -487,22 +410,12 @@ function markAlreadyAdded(
   const library = libraryStore.get('games', [])
 
   return games.map((game) => {
-    const added = library.some((entry) => {
-      if (entry.sourcePresetId === preset.id && entry.storeGameId === game.id) {
-        return true
-      }
-      if (game.launchUrl && entry.launchUrl === game.launchUrl) {
-        return true
-      }
-      if (
-        game.executable &&
-        entry.install?.executable &&
-        entry.install.executable === game.executable
-      ) {
-        return true
-      }
-      return false
-    })
+    const added = library.some(
+      (entry) =>
+        (entry.sourcePresetId === preset.id && entry.storeGameId === game.id) ||
+        (game.launchUrl && entry.launchUrl === game.launchUrl) ||
+        (game.executable && entry.install?.executable === game.executable)
+    )
 
     return { ...game, added }
   })

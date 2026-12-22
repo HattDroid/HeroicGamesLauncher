@@ -32,8 +32,9 @@ import { isWindows } from 'backend/constants/environment'
  */
 async function runSetupCommand(wineArgs: WineCommandArgs) {
   if (isWindows) {
-    // Run shell
     const [exe, ...args] = wineArgs.commandParts
+    const quote = (argument: string) =>
+      argument.includes(' ') ? `"\`"${argument}\`""` : `"${argument}"`
     return spawnAsync(
       'powershell',
       [
@@ -46,23 +47,12 @@ async function runSetupCommand(wineArgs: WineCommandArgs) {
         '-Wait',
         '-ArgumentList',
         // TODO: Verify how Powershell will handle those
-        args
-          .map((argument) => {
-            if (argument.includes(' ')) {
-              // Add super quotes:tm:
-              argument = '`"' + argument + '`"'
-            }
-            // Add normal quotes
-            argument = '"' + argument + '"'
-            return argument
-          })
-          .join(',')
+        args.map(quote).join(',')
       ],
       { cwd: wineArgs.startFolder }
     )
-  } else {
-    return runWineCommand(wineArgs)
   }
+  return runWineCommand(wineArgs)
 }
 
 /**
@@ -116,7 +106,7 @@ async function setup(
         gameInfo.title,
         "unable to continue setup, this shouldn't cause much issues with modern games, but some older titles may need special registry keys"
       ],
-      { prefix: LogPrefix.Gog }
+      LogPrefix.Gog
     )
     return
   }
@@ -127,204 +117,136 @@ async function setup(
   try {
     manifestData = JSON.parse(manifestDataRaw)
   } catch (e) {
-    logError(['SETUP: Failed to parse game manifest', e], {
-      prefix: LogPrefix.Gog
-    })
+    logError(['SETUP: Failed to parse game manifest', e], LogPrefix.Gog)
     return
   }
 
-  let gameSupportDir = path.join(gogSupportPath, appName) // This doesn't need to exist, scriptinterpreter.exe will handle it gracefully
+  const { install } = gameInfo
+  const installLanguage = install.language?.split('-')[0]
+  const lang =
+    installLanguage &&
+    new Intl.DisplayNames(['en'], { type: 'language' }).of(installLanguage)
 
-  const installLanguage = gameInfo.install.language?.split('-')[0]
-  const languages = new Intl.DisplayNames(['en'], { type: 'language' })
-  const lang: string | undefined = languages.of(installLanguage!)
+  const dependencies = new Set(
+    manifestData.version === 1
+      ? manifestData.product.depots.flatMap((depot) =>
+          'redist' in depot ? [depot.redist] : []
+        )
+      : (manifestData.dependencies ?? [])
+  )
 
-  const dependencies: string[] = []
-  let gameDirectoryPath = gameInfo.install.install_path!
-
-  // Do a pass on dependencies
-  if (manifestData.version === 1) {
-    // Find redist depots and push to dependency installer
-    for (const depot of manifestData.product.depots) {
-      if ('redist' in depot && !dependencies.includes(depot.redist)) {
-        dependencies.push(depot.redist)
-      }
-    }
-  } else {
-    for (const dep of manifestData.dependencies || []) {
-      if (!dependencies.includes(dep)) {
-        dependencies.push(dep)
-      }
-    }
-  }
+  const supportDir = path.join(gogSupportPath, appName)
+  let gameSupportDir = supportDir // This doesn't need to exist, scriptinterpreter.exe will handle it gracefully
+  let gameDirectoryPath = install.install_path!
 
   // When there is no scummvm in dependencies, proceed with windows paths
-  if (!isWindows) {
-    if (!dependencies.find((dep) => dep.toLowerCase() === 'scummvm')) {
-      gameSupportDir = await getWinePath({
-        path: gameSupportDir,
-        gameSettings,
-        variant: 'win'
-      })
-      gameDirectoryPath = await getWinePath({
-        path: gameDirectoryPath,
-        gameSettings,
-        variant: 'win'
-      })
-    }
+  if (
+    !isWindows &&
+    ![...dependencies].some((dep) => dep.toLowerCase() === 'scummvm')
+  ) {
+    const toWindowsPath = async (unixPath: string) =>
+      getWinePath({ path: unixPath, gameSettings, variant: 'win' })
+    gameSupportDir = await toWindowsPath(gameSupportDir)
+    gameDirectoryPath = await toWindowsPath(gameDirectoryPath)
   }
 
-  sendGameStatusUpdate({
-    appName,
-    runner: 'gog',
-    status: 'redist',
-    context: 'GOG'
-  })
-  if (manifestData.version === 1) {
-    if (existsSync(path.join(gogSupportPath, appName))) {
-      for (const supportCommand of manifestData.product?.support_commands ||
-        []) {
-        if (
-          supportCommand.languages.includes(
-            gameInfo.install.language ?? 'English'
-          ) ||
-          supportCommand.languages.includes('Neutral')
-        ) {
-          const absPath = path.join(
-            gogSupportPath,
-            appName,
-            supportCommand.gameID,
-            supportCommand.executable
-          )
-          const language = (lang || installLanguage || 'English').toLowerCase()
+  const sendRedistStatus = (context: string) =>
+    sendGameStatusUpdate({ appName, runner: 'gog', status: 'redist', context })
 
-          const exeArgs = [
-            '/VERYSILENT',
-            `/DIR=${gameDirectoryPath}`,
-            `/Language=${language}`,
-            `/LANG=${language}`,
-            `/ProductId=${language}`,
-            `/galaxyclient`,
-            `/buildId=${manifestData.product.timestamp}`,
-            `/versionName=${gameInfo.install.version}`,
-            '/nodesktopshorctut', // YES THEY MADE A TYPO
-            '/nodesktopshortcut'
-          ]
-          await runSetupCommand({
-            commandParts: [absPath, ...exeArgs],
-            gameSettings,
-            wait: false,
-            protonVerb: 'run',
-            gameInstallPath: gameInfo.install.install_path,
-            skipPrefixCheckIKnowWhatImDoing: true,
-            startFolder: gameInfo.install.install_path
-          })
-        }
+  const runCommand = async (commandParts: string[], startFolder?: string) =>
+    runSetupCommand({
+      commandParts,
+      gameSettings,
+      wait: false,
+      protonVerb: 'run',
+      gameInstallPath: install.install_path,
+      // The prefix was checked above
+      skipPrefixCheckIKnowWhatImDoing: true,
+      startFolder: startFolder ?? install.install_path
+    })
+
+  const runInstallScript = async (
+    executable: string,
+    productId: string,
+    language: string,
+    buildId: string | number | undefined,
+    extraArgs: string[] = []
+  ) =>
+    runCommand([
+      executable,
+      '/VERYSILENT',
+      `/DIR=${gameDirectoryPath}`,
+      `/Language=${language}`,
+      `/LANG=${language}`,
+      `/ProductId=${productId}`,
+      `/galaxyclient`,
+      `/buildId=${buildId}`,
+      `/versionName=${install.version}`,
+      ...extraArgs,
+      '/nodesktopshorctut', // YES THEY MADE A TYPO
+      '/nodesktopshortcut'
+    ])
+
+  sendRedistStatus('GOG')
+  if (manifestData.version === 1) {
+    const { support_commands, timestamp } = manifestData.product
+    const commands = existsSync(supportDir) ? (support_commands ?? []) : []
+    for (const { languages, gameID, executable } of commands) {
+      if (
+        !languages.includes(install.language ?? 'English') &&
+        !languages.includes('Neutral')
+      ) {
+        continue
       }
+      await runInstallScript(
+        path.join(supportDir, gameID, executable),
+        gameID,
+        (lang || 'English').toLowerCase(),
+        timestamp
+      )
     }
   } else {
-    // check if scriptinterpreter is required based on manifest
-    if (manifestData.scriptInterpreter) {
-      const isiPath = path.join(
-        gogRedistPath,
-        '__redist/ISI/scriptinterpreter.exe'
-      )
-      if (!existsSync(isiPath)) {
-        logError(
-          [
-            "Script interpreter couldn't be found",
-            isiPath,
-            'to try again restart Zero and',
-            isWindows ? 'reinstall the game' : 'delete wine prefix of the game'
-          ],
-          {
-            prefix: LogPrefix.Gog
-          }
+    const products = manifestData.products.filter(
+      ({ productId }) =>
+        productId === appName || install.installedDLCs?.includes(productId)
+    )
+    const langCode = `/lang-code=${install.language || 'en-US'}`
+    const isiPath = path.join(
+      gogRedistPath,
+      '__redist/ISI/scriptinterpreter.exe'
+    )
+    if (!manifestData.scriptInterpreter) {
+      for (const { productId, temp_executable } of products) {
+        if (!temp_executable?.length) continue
+        await runInstallScript(
+          path.join(supportDir, productId, temp_executable),
+          productId,
+          (lang || 'English').toLowerCase(),
+          install.buildId,
+          [langCode]
         )
-      } else {
-        // Run scriptinterpreter for every installed product
-        for (const manifestProduct of manifestData.products) {
-          if (
-            manifestProduct.productId !== appName &&
-            !(gameInfo.install.installedDLCs || []).includes(
-              manifestProduct.productId
-            )
-          ) {
-            continue
-          }
-          const language = lang || 'English'
-
-          const exeArgs = [
-            '/VERYSILENT',
-            `/DIR=${gameDirectoryPath}`,
-            `/Language=${language}`,
-            `/LANG=${language}`,
-            `/ProductId=${manifestProduct.productId}`,
-            `/galaxyclient`,
-            `/buildId=${gameInfo.install.buildId}`,
-            `/versionName=${gameInfo.install.version}`,
-            `/lang-code=${gameInfo.install.language || 'en-US'}`,
-            `/supportDir=${gameSupportDir}`,
-            '/nodesktopshorctut',
-            '/nodesktopshortcut'
-          ]
-
-          await runSetupCommand({
-            commandParts: [isiPath, ...exeArgs],
-            gameSettings,
-            wait: false,
-            protonVerb: 'run',
-            gameInstallPath: gameInfo.install.install_path,
-            skipPrefixCheckIKnowWhatImDoing: true,
-            startFolder: gameInfo.install.install_path
-          })
-        }
+      }
+    } else if (existsSync(isiPath)) {
+      // Run scriptinterpreter for every installed product
+      for (const { productId } of products) {
+        await runInstallScript(
+          isiPath,
+          productId,
+          lang || 'English',
+          install.buildId,
+          [langCode, `/supportDir=${gameSupportDir}`]
+        )
       }
     } else {
-      // Check for temp executables
-      for (const manifestProduct of manifestData.products) {
-        if (
-          manifestProduct.productId !== appName &&
-          !(gameInfo.install.installedDLCs || []).includes(
-            manifestProduct.productId
-          )
-        ) {
-          continue
-        }
-        if (!manifestProduct.temp_executable?.length) {
-          continue
-        }
-        const absPath = path.join(
-          gogSupportPath,
-          appName,
-          manifestProduct.productId,
-          manifestProduct.temp_executable
-        )
-        const language = (lang || 'English').toLowerCase()
-
-        const exeArgs = [
-          '/VERYSILENT',
-          `/DIR=${gameDirectoryPath}`,
-          `/Language=${language}`,
-          `/LANG=${language}`,
-          `/lang-code=${gameInfo.install.language || 'en-US'}`,
-          `/ProductId=${manifestProduct.productId}`,
-          `/galaxyclient`,
-          `/buildId=${gameInfo.install.buildId}`,
-          `/versionName=${gameInfo.install.version}`,
-          '/nodesktopshorctut',
-          '/nodesktopshortcut'
-        ]
-        await runSetupCommand({
-          commandParts: [absPath, ...exeArgs],
-          gameSettings,
-          wait: false,
-          protonVerb: 'run',
-          gameInstallPath: gameInfo.install.install_path,
-          skipPrefixCheckIKnowWhatImDoing: true,
-          startFolder: gameInfo.install.install_path
-        })
-      }
+      logError(
+        [
+          "Script interpreter couldn't be found",
+          isiPath,
+          'to try again restart Zero and',
+          isWindows ? 'reinstall the game' : 'delete wine prefix of the game'
+        ],
+        LogPrefix.Gog
+      )
     }
   }
 
@@ -351,23 +273,20 @@ async function setup(
         (depot) => depot.dependencyId === dep
       )
       if (!foundDep) {
-        logWarning(['SETUP: Was not able to find redist data for', dep], {
-          prefix: LogPrefix.Gog
-        })
+        logWarning(['SETUP: Was not able to find redist data for', dep], LogPrefix.Gog)
         continue
       }
 
       if (!foundDep.executable.path.length) {
-        logInfo(['SETUP: skipping redist', dep], { prefix: LogPrefix.Gog })
+        logInfo(['SETUP: skipping redist', dep], LogPrefix.Gog)
         continue
       }
 
       const exePath = path.join(gogRedistPath, foundDep.executable.path)
-      const exeArguments = foundDep.executable.arguments.length
-        ? shlex.split(foundDep.executable.arguments)
-        : []
-
-      const commandParts = [exePath, ...exeArguments]
+      const commandParts = [
+        exePath,
+        ...shlex.split(foundDep.executable.arguments)
+      ]
 
       // HACKS zone
 
@@ -377,26 +296,10 @@ async function setup(
         commandParts.push('/qb')
       }
 
-      logInfo(['SETUP: Installing redist', foundDep.readableName], {
-        prefix: LogPrefix.Gog
-      })
+      logInfo(['SETUP: Installing redist', foundDep.readableName], LogPrefix.Gog)
 
-      sendGameStatusUpdate({
-        appName,
-        runner: 'gog',
-        status: 'redist',
-        context: foundDep.readableName
-      })
-
-      await runSetupCommand({
-        commandParts,
-        gameSettings,
-        startFolder: gogRedistPath,
-        wait: false,
-        protonVerb: 'run',
-        skipPrefixCheckIKnowWhatImDoing: true, // We are running those commands after we check if prefix is valid, this shouldn't cause issues
-        gameInstallPath: gameInfo.install.install_path!
-      })
+      sendRedistStatus(foundDep.readableName)
+      await runCommand(commandParts, gogRedistPath)
     }
   }
 

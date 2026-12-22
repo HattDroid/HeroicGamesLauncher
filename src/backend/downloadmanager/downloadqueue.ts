@@ -6,6 +6,7 @@ import {
   DMQueueElement,
   DMStatus,
   DownloadManagerState,
+  Status,
   runnerCapabilities
 } from 'common/types'
 import type { LibraryManager } from 'common/types/game_manager'
@@ -35,12 +36,36 @@ const downloadManager = new TypeCheckedStoreBackend('downloadManager', {
 let queueState: DownloadManagerState = 'idle'
 let currentElement: DMQueueElement | null = null
 let autoPaused = false
-// E2E tests seed the queue without a download to run.
 // Running loop stops overlapping runs.
 let queueLoop: Promise<void> | null = null
 // Failed updates; auto-update skips them.
 const failedUpdates = new Set<string>()
 const updateKey = (appName: string, runner: string) => `${runner}:${appName}`
+const keyOf = ({ params }: DMQueueElement) =>
+  updateKey(params.appName, params.runner)
+
+const getQueue = () => downloadManager.get('queue', [])
+
+const sendQueue = (elements: DMQueueElement[]) =>
+  sendFrontendMessage('changedDMQueueInformation', elements, queueState)
+
+function setQueue(elements: DMQueueElement[]) {
+  downloadManager.set('queue', elements)
+  sendQueue(elements)
+}
+
+const sendStatus = (
+  { params }: DMQueueElement,
+  status: Status,
+  context?: string
+) =>
+  sendGameStatusUpdate({
+    appName: params.appName,
+    runner: params.runner,
+    folder: params.path,
+    status,
+    ...(context && { context })
+  })
 
 interface ExternalDownload {
   // Settles with the download's outcome.
@@ -69,10 +94,7 @@ onConnectivityChange((status) => {
   }
 })
 
-function getFirstQueueElement() {
-  const elements = downloadManager.get('queue', [])
-  return elements.at(0) ?? null
-}
+const getFirstQueueElement = () => getQueue().at(0) ?? null
 
 function isPaused(): boolean {
   return queueState === 'paused'
@@ -127,12 +149,10 @@ function trackExternalDownload(
   const { appName, runner } = element.params
   const key = updateKey(appName, runner)
 
-  const elements = downloadManager.get('queue', [])
+  const elements = getQueue()
   if (
     externalDownloads.has(key) ||
-    elements.some(
-      (el) => updateKey(el.params.appName, el.params.runner) === key
-    )
+    elements.some((el) => keyOf(el) === key)
   ) {
     logWarning(
       [appName, 'already has a queued download, not tracking another'],
@@ -141,27 +161,20 @@ function trackExternalDownload(
     return undefined
   }
 
-  let finish: ExternalDownload['finish'] = () => undefined
-  const done = new Promise<DMStatus>((resolve) => {
-    finish = resolve
-  })
-  let recorded: ExternalDownload['recorded'] = () => undefined
-  const whenRecorded = new Promise<void>((resolve) => {
-    recorded = resolve
-  })
+  const outcome = Promise.withResolvers<DMStatus>()
+  const record = Promise.withResolvers<void>()
   const entry: ExternalDownload = {
-    finish,
-    done,
-    recorded,
-    whenRecorded,
+    finish: outcome.resolve,
+    done: outcome.promise,
+    recorded: record.resolve,
+    whenRecorded: record.promise,
     claimed: false,
     cancelled: false
   }
   externalDownloads.set(key, entry)
 
   elements.push(element)
-  downloadManager.set('queue', elements)
-  sendFrontendMessage('changedDMQueueInformation', elements, queueState)
+  setQueue(elements)
   if (isIdle() && !isPaused()) {
     void initQueue()
   }
@@ -196,8 +209,7 @@ function initQueue(): Promise<void> {
 async function runQueue() {
   // Drop Steam backlog entries we cancelled.
   const queuedSteam = new Set(
-    downloadManager
-      .get('queue', [])
+    getQueue()
       .filter((e) => e.params.runner === 'steam')
       .map((e) => e.params.appName)
   )
@@ -206,33 +218,28 @@ async function runQueue() {
   let element = getFirstQueueElement()
 
   while (element) {
-    const queuedElements = downloadManager.get('queue', [])
+    const queuedElements = getQueue()
     element.startTime = Date.now()
     // Resumes now; no longer paused.
     delete element.pausedAt
     queuedElements[0] = element
-    downloadManager.set('queue', queuedElements)
-
     currentElement = element
-
     queueState = 'running'
-    sendFrontendMessage('changedDMQueueInformation', queuedElements, queueState)
+    setQueue(queuedElements)
 
-    const external = externalDownloads.get(
-      updateKey(element.params.appName, element.params.runner)
-    )
+    const external = externalDownloads.get(keyOf(element))
     if (external) external.claimed = true
-    const { status } = external
-      ? { status: await external.done }
-      : element.type === 'install'
-        ? await installQueueElement(element.params)
-        : await updateQueueElement(element.params)
+    const status = external
+      ? await external.done
+      : (element.type === 'install'
+          ? await installQueueElement(element.params)
+          : await updateQueueElement(element.params)
+        ).status
     element.endTime = Date.now()
 
     if (element.type === 'update') {
-      const key = updateKey(element.params.appName, element.params.runner)
-      if (status === 'error') failedUpdates.add(key)
-      else if (status === 'done') failedUpdates.delete(key)
+      if (status === 'error') failedUpdates.add(keyOf(element))
+      else if (status === 'done') failedUpdates.delete(keyOf(element))
     }
 
     processNotification(element, status)
@@ -289,30 +296,19 @@ async function addToQueue(
     return
   }
 
-  sendGameStatusUpdate({
-    appName: element.params.appName,
-    runner: element.params.runner,
-    folder: element.params.path,
-    status: 'queued'
-  })
+  sendStatus(element, 'queued')
 
-  if (userStarted) {
-    // Manual retry clears the failure.
-    failedUpdates.delete(
-      updateKey(element.params.appName, element.params.runner)
-    )
-  }
+  // Manual retry clears the failure.
+  if (userStarted) failedUpdates.delete(keyOf(element))
 
   // Let a pausing run wind down.
   if (isPaused()) await queueLoop
 
-  const sameElement = (el: DMQueueElement) =>
-    el.params.appName === element.params.appName &&
-    el.params.runner === element.params.runner
+  const sameElement = (el: DMQueueElement) => keyOf(el) === keyOf(element)
   const added: DMQueueElement[] = []
   let redistElement: DMQueueElement | undefined
 
-  if (!downloadManager.get('queue', []).some(sameElement)) {
+  if (!getQueue().some(sameElement)) {
     const gameInfo = libraryManagerMap[element.params.runner].getGameInfo(
       element.params.appName
     )
@@ -326,39 +322,28 @@ async function addToQueue(
         { branch, build }
       )
 
-      let size = installInfo?.manifest?.download_size
-      if (
-        installInfo?.manifest &&
-        'tag_download_size' in installInfo.manifest &&
-        installInfo.manifest.tag_download_size?.length &&
-        element.params.sdlList?.length
-      ) {
-        let taggedSize = 0
-        for (const tag of element.params.sdlList) {
-          taggedSize +=
-            installInfo.manifest.tag_download_size.find(
-              (tds) => tds.tag === tag
-            )?.size ?? 0
-        }
-        if (taggedSize) {
-          size = taggedSize
-        }
-      }
-
-      element.params.sizeBytes = size
+      const manifest = installInfo?.manifest
+      const tagSizes =
+        manifest && 'tag_download_size' in manifest
+          ? manifest.tag_download_size
+          : undefined
+      const taggedSize = (element.params.sdlList ?? []).reduce(
+        (sum, tag) =>
+          sum + (tagSizes?.find((tagged) => tagged.tag === tag)?.size ?? 0),
+        0
+      )
+      element.params.sizeBytes = taggedSize || manifest?.download_size
 
       if (
-        element.params.runner === 'gog' &&
-        element.params.platformToInstall.toLowerCase() === 'windows' &&
-        installInfo &&
-        installInfo.manifest &&
-        'dependencies' in installInfo.manifest
+        runner === 'gog' &&
+        platformToInstall.toLowerCase() === 'windows' &&
+        manifest &&
+        'dependencies' in manifest
       ) {
-        const newDependencies = installInfo.manifest.dependencies || []
-        if (newDependencies?.length || !existsSync(gogRedistPath)) {
-          // create redist element
+        const dependencies = manifest.dependencies || []
+        if (dependencies.length || !existsSync(gogRedistPath)) {
           redistElement = createRedistDMQueueElement()
-          redistElement.params.dependencies = newDependencies
+          redistElement.params.dependencies = dependencies
         }
       }
     } else {
@@ -367,7 +352,7 @@ async function addToQueue(
   }
 
   // No awaits below: concurrent adds stay ordered.
-  const elements = dedupeQueue(downloadManager.get('queue', []))
+  const elements = dedupeQueue(getQueue())
   const elementIndex = elements.findIndex(sameElement)
   // Paused head yields to user downloads.
   const displacePaused =
@@ -395,12 +380,7 @@ async function addToQueue(
   if (displacePaused) {
     // Paused game now waits in queue.
     const paused = elements[added.length]
-    sendGameStatusUpdate({
-      appName: paused.params.appName,
-      runner: paused.params.runner,
-      folder: paused.params.path,
-      status: 'queued'
-    })
+    sendStatus(paused, 'queued')
     currentElement = null
     queueState = 'idle'
     logInfo(
@@ -409,13 +389,11 @@ async function addToQueue(
     )
   }
 
-  downloadManager.set('queue', elements)
   logInfo(
     [element.params.gameInfo.title, ' was added to the download queue.'],
     LogPrefix.DownloadManager
   )
-
-  sendFrontendMessage('changedDMQueueInformation', elements, queueState)
+  setQueue(elements)
 
   if (isIdle()) {
     void initQueue()
@@ -423,40 +401,28 @@ async function addToQueue(
 }
 
 function removeFromQueue(appName: string) {
-  if (appName && downloadManager.has('queue')) {
-    const elements = downloadManager.get('queue', [])
-    const index = elements.findIndex(
-      (queueElement) => queueElement?.params.appName === appName
-    )
-    if (index !== -1) {
-      elements.splice(index, 1)
-      downloadManager.delete('queue')
-      downloadManager.set('queue', elements)
-    }
+  if (!appName || !downloadManager.has('queue')) return
 
-    sendGameStatusUpdate({
-      appName,
-      status: 'done'
-    })
-
-    logInfo(
-      [appName, 'removed from download manager.'],
-      LogPrefix.DownloadManager
-    )
-
-    sendFrontendMessage('changedDMQueueInformation', elements, queueState)
+  const elements = getQueue()
+  const index = elements.findIndex(
+    (queueElement) => queueElement?.params.appName === appName
+  )
+  if (index !== -1) {
+    elements.splice(index, 1)
+    downloadManager.set('queue', elements)
   }
+
+  sendGameStatusUpdate({ appName, status: 'done' })
+  logInfo([appName, 'removed from download manager.'], LogPrefix.DownloadManager)
+  sendQueue(elements)
 }
 
 function getQueueInformation() {
-  const stored = downloadManager.get('queue', [])
+  const stored = getQueue()
   const elements = dedupeQueue(stored)
   const finished = downloadManager.get('finished', [])
 
-  if (elements.length !== stored.length) {
-    downloadManager.set('queue', elements)
-    sendFrontendMessage('changedDMQueueInformation', elements, queueState)
-  }
+  if (elements.length !== stored.length) setQueue(elements)
 
   return { elements, finished, state: queueState }
 }
@@ -466,7 +432,7 @@ function dedupeQueue(elements: DMQueueElement[]) {
   const seen = new Set<string>()
 
   return elements.filter((el) => {
-    const key = updateKey(el.params.appName, el.params.runner)
+    const key = keyOf(el)
     if (seen.has(key)) {
       logWarning(
         [
@@ -491,7 +457,7 @@ function moveQueueItem(
   targetAppName: string,
   place: 'before' | 'after'
 ) {
-  const elements = dedupeQueue(downloadManager.get('queue', []))
+  const elements = dedupeQueue(getQueue())
   const from = elements.findIndex((el) => el.params.appName === appName)
   const target = elements.findIndex((el) => el.params.appName === targetAppName)
 
@@ -504,8 +470,7 @@ function moveQueueItem(
   )
   elements.splice(place === 'after' ? targetIndex + 1 : targetIndex, 0, element)
 
-  downloadManager.set('queue', elements)
-  sendFrontendMessage('changedDMQueueInformation', elements, queueState)
+  setQueue(elements)
   logInfo(
     [appName, 'moved', place, targetAppName, 'in the download queue.'],
     LogPrefix.DownloadManager
@@ -522,7 +487,7 @@ function cancelElement(element: DMQueueElement, removeDownloaded: boolean) {
   removeFromQueue(element.params.appName)
 
   const { appName, runner } = element.params
-  const external = externalDownloads.get(updateKey(appName, runner))
+  const external = externalDownloads.get(keyOf(element))
   if (external) {
     external.cancelled = true
     // Queue loop stops the current one.
@@ -557,9 +522,7 @@ function cancelQueuedDownload(appName: string, removeDownloaded = false) {
     cancelCurrentDownload({ removeDownloaded })
     return
   }
-  const element = downloadManager
-    .get('queue', [])
-    .find((el) => el.params.appName === appName)
+  const element = getQueue().find((el) => el.params.appName === appName)
   if (element) {
     cancelElement(element, removeDownloaded)
   }
@@ -569,21 +532,15 @@ function pauseCurrentDownload() {
   // Set first: runners check isPaused().
   queueState = 'paused'
   if (currentElement) {
-    sendGameStatusUpdate({
-      appName: currentElement.params.appName,
-      runner: currentElement.params.runner,
-      folder: currentElement.params.path,
-      status: currentElement.type === 'install' ? 'installing' : 'updating',
-      context: 'paused'
-    })
+    sendStatus(
+      currentElement,
+      currentElement.type === 'install' ? 'installing' : 'updating',
+      'paused'
+    )
     stopCurrentDownload()
   }
   autoPaused = false
-  sendFrontendMessage(
-    'changedDMQueueInformation',
-    downloadManager.get('queue', []),
-    queueState
-  )
+  sendQueue(getQueue())
 }
 
 async function resumeCurrentDownload() {
@@ -601,56 +558,31 @@ function stopCurrentDownload() {
 
 // notify the user based on the status of the element and the status of the queue
 function processNotification(element: DMQueueElement, status: DMStatus) {
+  const { appName, runner } = element.params
+  if (runner === 'gog' && appName === 'gog-redist') return
+
   const action = element.type === 'install' ? 'Installation' : 'Update'
-  if (
-    element.params.runner === 'gog' &&
-    element.params.appName === 'gog-redist'
-  ) {
-    return
-  }
-  const { title } = libraryManagerMap[element.params.runner]
-    .getGame(element.params.appName)
-    .getGameInfo()
+  const { title } = libraryManagerMap[runner].getGame(appName).getGameInfo()
 
-  if (status === 'abort') {
-    if (isPaused()) {
-      logWarning(
-        [action, 'of', element.params.appName, 'paused!'],
-        LogPrefix.DownloadManager
-      )
-      // i18next.t('notify.update.paused', 'Update paused')
-      // i18next.t('notify.install.paused', 'Installation paused')
-      notify({ title, body: i18next.t(`notify.${element.type}.paused`) })
-    } else {
-      logWarning(
-        [action, 'of', element.params.appName, 'aborted!'],
-        LogPrefix.DownloadManager
-      )
-      // i18next.t('notify.update.canceled', 'Update canceled')
-      // i18next.t('notify.install.canceled', 'Installation canceled')
-      notify({ title, body: i18next.t(`notify.${element.type}.canceled`) })
-    }
-  } else if (status === 'error') {
-    logWarning(
-      [action, 'of', element.params.appName, 'failed!'],
-      LogPrefix.DownloadManager
-    )
-    // i18next.t('notify.update.failed', 'Update failed')
-    // i18next.t('notify.install.failed', 'Installation failed')
-    notify({ title, body: i18next.t(`notify.${element.type}.failed`) })
-  } else if (status === 'done') {
-    // i18next.t('notify.update.finished', 'Update finished')
-    // i18next.t('notify.install.finished', 'Installation finished')
-    notify({
-      title,
-      body: i18next.t(`notify.${element.type}.finished`)
-    })
-
-    logInfo(
-      ['Finished', action, 'of', element.params.appName],
-      LogPrefix.DownloadManager
-    )
+  // i18next.t('notify.update.paused', 'Update paused')
+  // i18next.t('notify.install.paused', 'Installation paused')
+  // i18next.t('notify.update.canceled', 'Update canceled')
+  // i18next.t('notify.install.canceled', 'Installation canceled')
+  // i18next.t('notify.update.failed', 'Update failed')
+  // i18next.t('notify.install.failed', 'Installation failed')
+  // i18next.t('notify.update.finished', 'Update finished')
+  // i18next.t('notify.install.finished', 'Installation finished')
+  const outcomes: Partial<Record<DMStatus, string>> = {
+    abort: isPaused() ? 'paused' : 'canceled',
+    error: 'failed',
+    done: 'finished'
   }
+  const outcome = outcomes[status]
+  if (!outcome) return
+
+  const log = status === 'done' ? logInfo : logWarning
+  log([action, 'of', appName, outcome], LogPrefix.DownloadManager)
+  notify({ title, body: i18next.t(`notify.${element.type}.${outcome}`) })
 }
 
 export {

@@ -10,7 +10,6 @@ import {
 import { SteamDLCInfo, SteamInstallInfo } from 'common/types/steam'
 import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
 import {
-  getRunnerLogWriter,
   logDebug,
   logError,
   logInfo,
@@ -60,6 +59,7 @@ import type {
   AureliaLaunchOptionsResponse,
   AureliaDryRunResponse
 } from './aurelia_types'
+import { logGamesList } from '../storeManagerCommon/games'
 import { recoverOfflinePresence } from './offline_presence'
 
 const library: Map<string, GameInfo> = new Map()
@@ -131,21 +131,9 @@ export default class SteamLibraryManager implements LibraryManager {
     library.clear()
     installedGames.clear()
 
-    let games: unknown
-    try {
-      games = await runAurelia(['list'])
-    } catch (error) {
-      logError(
-        ['Unable to list Steam games', describeError(error)],
-        LogPrefix.Steam
-      )
-      return { stdout: '', stderr: 'Unable to list Steam games' }
-    }
+    const games = await runAurelia<unknown>(['list']).catch(describeError)
     if (!Array.isArray(games)) {
-      logError(
-        'Unable to list Steam games: aurelia list returned no game list',
-        LogPrefix.Steam
-      )
+      logError(['Unable to list Steam games', games], LogPrefix.Steam)
       return { stdout: '', stderr: 'Unable to list Steam games' }
     }
 
@@ -169,19 +157,7 @@ export default class SteamLibraryManager implements LibraryManager {
     await tagRecentGames('steam', new Set(library.keys()))
     await notifyRecentGamesChanged()
 
-    const logLines = Array.from(library.values()).map(
-      (game) =>
-        `* ${game.title} (App name: ${game.app_name})${
-          game.is_installed ? ' - Installed' : ''
-        }`
-    )
-    const sortedTitles = logLines.sort((a, b) =>
-      a.toLowerCase().localeCompare(b.toLowerCase())
-    )
-    const logContent = `Games List:\n${sortedTitles.join('\n')}\n\nTotal: ${
-      logLines.length
-    }\n`
-    void getRunnerLogWriter('steam').logInfo(logContent)
+    logGamesList('steam', Array.from(library.values()))
 
     if (skipped) {
       logError(
@@ -201,18 +177,10 @@ export default class SteamLibraryManager implements LibraryManager {
 
     // The game is only shown via Steam Family sharing when the user doesn't
     // own a license for it themselves.
-    if (game.is_family_shared) {
-      info.isFamilyShare = true
-    }
-    if (licenseOnly) {
-      info.licenseOnly = true
-    }
-
-    if (game.type === 'Removed') {
-      info.storeStatus = 'removed'
-    } else if (game.type === 'Delisted') {
-      info.storeStatus = 'delisted'
-    }
+    if (game.is_family_shared) info.isFamilyShare = true
+    if (licenseOnly) info.licenseOnly = true
+    if (game.type === 'Removed') info.storeStatus = 'removed'
+    if (game.type === 'Delisted') info.storeStatus = 'delisted'
 
     if (game.is_installed && game.install_path) {
       const installed = this.toInstalledInfo(appId, game)
@@ -475,26 +443,27 @@ export default class SteamLibraryManager implements LibraryManager {
     )
   }
 
+  private pushInstallState(appName: string, install?: InstalledInfo): void {
+    const game = this.getGameInfo(appName)
+    if (!game) return
+    game.is_installed = !!install
+    game.install = install ?? {}
+    library.set(appName, game)
+    sendFrontendMessage('pushGameToLibrary', game)
+  }
+
   installState(appName: string, state: boolean): void {
-    if (state) {
-      return
-    }
+    if (state) return
 
     installedGames.delete(appName)
+    installedGamesStore.set(
+      'installed',
+      installedGamesStore
+        .get('installed', [])
+        .filter((value) => value.appName !== appName)
+    )
 
-    const stored = installedGamesStore.get('installed', [])
-    const filtered = stored.filter((value) => value.appName !== appName)
-    if (filtered.length !== stored.length) {
-      installedGamesStore.set('installed', filtered)
-    }
-
-    const cached = this.getGameInfo(appName)
-    if (cached) {
-      cached.is_installed = false
-      cached.install = {}
-      library.set(appName, cached)
-      sendFrontendMessage('pushGameToLibrary', cached)
-    }
+    this.pushInstallState(appName, undefined)
   }
 
   /** Drops cached dry-runs, e.g. after installing. */
@@ -527,13 +496,7 @@ export default class SteamLibraryManager implements LibraryManager {
     installedGames.set(appName, installed)
     installedGamesStore.set('installed', Array.from(installedGames.values()))
 
-    const cached = this.getGameInfo(appName)
-    if (cached) {
-      cached.is_installed = true
-      cached.install = installed
-      library.set(appName, cached)
-      sendFrontendMessage('pushGameToLibrary', cached)
-    }
+    this.pushInstallState(appName, installed)
   }
 
   /**

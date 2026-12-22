@@ -2,11 +2,9 @@ import sanitize from 'sanitize-filename'
 import { app, nativeImage, shell } from 'electron'
 import {
   chmodSync,
-  existsSync,
   mkdirSync,
   readFileSync,
   rm,
-  unlink,
   unlinkSync,
   writeFile,
   writeFileSync
@@ -86,16 +84,10 @@ Categories=Game;
         executable = libraryManagerMap['gog'].getExecutable(gameInfo.app_name)
       }
       if (executable) {
-        let icon: string
-        if (
-          'install_path' in gameInfo.install &&
-          gameInfo.install.install_path
-        ) {
-          icon = join(gameInfo.install.install_path, executable)
-        } else {
-          icon = executable
-        }
-        shortcutOptions.icon = icon
+        shortcutOptions.icon = join(
+          gameInfo.install.install_path ?? '',
+          executable
+        )
         shortcutOptions.iconIndex = 0
       }
 
@@ -128,51 +120,35 @@ async function removeShortcuts(game: Game) {
 
   const [desktopFile, menuFile] = shortcutFiles(gameInfo.title)
 
-  if (desktopFile && !isMac) {
-    unlink(desktopFile, () =>
-      logInfo('Desktop shortcut removed', LogPrefix.Backend)
-    )
-  }
-
-  if (menuFile) {
-    if (isMac) {
-      rm(menuFile, { recursive: true, force: true }, () =>
-        logInfo('Applications shortcut removed', LogPrefix.Backend)
-      )
-      return
-    }
-    unlink(menuFile, () =>
-      logInfo('Applications shortcut removed', LogPrefix.Backend)
+  for (const file of new Set([desktopFile, menuFile])) {
+    if (!file) continue
+    rm(file, { recursive: isMac, force: true }, () =>
+      logInfo(`Shortcut ${file} removed`, LogPrefix.Backend)
     )
   }
 }
 
-function shortcutFiles(gameTitle: string) {
-  let desktopFile
-  let menuFile
-
-  gameTitle = sanitize(gameTitle)
+function shortcutFiles(gameTitle: string): [string?, string?] {
+  const name = sanitize(gameTitle)
 
   switch (process.platform) {
-    case 'linux': {
-      desktopFile = `${app.getPath('desktop')}/${gameTitle}.desktop`
-      menuFile = `${userHome}/.local/share/applications/${gameTitle}.desktop`
-      break
+    case 'linux':
+      return [
+        `${app.getPath('desktop')}/${name}.desktop`,
+        `${userHome}/.local/share/applications/${name}.desktop`
+      ]
+    case 'win32':
+      return [
+        `${app.getPath('desktop')}\\${name}.lnk`,
+        `${app.getPath('appData')}\\Microsoft\\Windows\\Start Menu\\Programs\\${name}.lnk`
+      ]
+    case 'darwin': {
+      const appFolder = join(userHome, 'Applications', `${name}.app`)
+      return [appFolder, appFolder]
     }
-    case 'win32': {
-      desktopFile = `${app.getPath('desktop')}\\${gameTitle}.lnk`
-      menuFile = `${app.getPath(
-        'appData'
-      )}\\Microsoft\\Windows\\Start Menu\\Programs\\${gameTitle}.lnk`
-      break
-    }
-    case 'darwin':
-      menuFile = join(userHome, 'Applications', `${gameTitle}.app`)
-      desktopFile = menuFile
-      break
+    default:
+      return []
   }
-
-  return [desktopFile, menuFile]
 }
 
 async function generateMacOsApp(gameInfo: GameInfo) {
@@ -186,14 +162,7 @@ async function generateMacOsApp(gameInfo: GameInfo) {
   const resourcesFolder = `${appShortcut}/Contents/Resources`
   const plistFile = `${appShortcut}/Contents/Info.plist`
 
-  // create the .app folder
-  if (appShortcut && !existsSync(appShortcut)) {
-    mkdirSync(appShortcut, { recursive: true })
-  }
-
-  if (!existsSync(resourcesFolder)) {
-    mkdirSync(resourcesFolder, { recursive: true })
-  }
+  mkdirSync(resourcesFolder, { recursive: true })
 
   // convert the icon to icns
   const isIconIcns = await convertPngToICNS(app_name, gameInfo, resourcesFolder)
@@ -281,15 +250,18 @@ async function convertPngToICNS(
   }
 }
 
-export { removeShortcuts, addShortcuts, shortcutFiles }
-
 function buildMacOsShortcutLaunchCommand(
   executable: string,
   appName: string,
   runner: string
 ) {
   const launchUrl = `heroic://launch?appName=${appName}&runner=${runner}`
-  return `${executable} --no-gui "${launchUrl}"`
+  return `"${executable}" --no-gui "${launchUrl}"`
 }
 
-export { buildMacOsShortcutLaunchCommand }
+export {
+  removeShortcuts,
+  addShortcuts,
+  shortcutFiles,
+  buildMacOsShortcutLaunchCommand
+}

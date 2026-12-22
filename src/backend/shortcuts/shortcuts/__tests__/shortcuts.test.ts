@@ -24,7 +24,7 @@ describe('macOS shortcuts', () => {
         'sideload'
       )
     ).toBe(
-      '/Applications/Heroic.app/Contents/MacOS/Heroic --no-gui "heroic://launch?appName=test-app&runner=sideload"'
+      '"/Applications/Heroic.app/Contents/MacOS/Heroic" --no-gui "heroic://launch?appName=test-app&runner=sideload"'
     )
   })
 })

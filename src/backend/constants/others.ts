@@ -1,8 +1,3 @@
-import { GameConfigVersion, GlobalConfigVersion } from 'common/types'
-
-export const currentGameConfigVersion: GameConfigVersion = 'v0'
-export const currentGlobalConfigVersion: GlobalConfigVersion = 'v0'
-
 /**
  * Get shell for different os
  * @returns Windows: powershell

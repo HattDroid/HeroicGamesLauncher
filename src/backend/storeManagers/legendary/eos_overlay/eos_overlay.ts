@@ -13,7 +13,7 @@ import { toolsPath } from 'backend/constants/paths'
 import { legendaryConfigPath } from '../constants'
 import { isLinux } from 'backend/constants/environment'
 
-import type { Runner } from 'common/types'
+import type { CallRunnerOptions, GameStatus, Runner } from 'common/types'
 
 const currentVersionPath = () =>
   join(legendaryConfigPath, 'overlay_version.json')
@@ -21,6 +21,26 @@ const installedVersionPath = () =>
   join(legendaryConfigPath, 'overlay_install.json')
 const defaultInstallPath = () => join(toolsPath, 'eos_overlay')
 const eosOverlayAppName = '98bc04bc842e4906993fd6d6644ffb8d'
+
+type OverlayCommand = Extract<LegendaryCommand, { subcommand: 'eos-overlay' }>
+
+const runLegendary = async (
+  command: LegendaryCommand,
+  options: Omit<CallRunnerOptions, 'abortId'> = {}
+) =>
+  libraryManagerMap['legendary'].runRunnerCommand(command, {
+    ...options,
+    abortId: eosOverlayAppName
+  })
+
+const isInstalled = () => existsSync(installedVersionPath())
+
+const sendStatus = (status: GameStatus['status']) =>
+  sendGameStatusUpdate({
+    appName: eosOverlayAppName,
+    runner: 'legendary',
+    status
+  })
 
 function getStatus(): {
   isInstalled: boolean
@@ -73,12 +93,9 @@ async function updateInfo() {
     return
   }
 
-  await libraryManagerMap['legendary'].runRunnerCommand(
+  await runLegendary(
     { subcommand: 'status' },
-    {
-      abortId: eosOverlayAppName,
-      logMessagePrefix: 'Updating EOS Overlay information'
-    }
+    { logMessagePrefix: 'Updating EOS Overlay information' }
   )
 }
 
@@ -87,49 +104,35 @@ async function updateInfo() {
  * @returns The error encountered when installing, if any
  */
 async function install() {
-  sendGameStatusUpdate({
-    appName: eosOverlayAppName,
-    runner: 'legendary',
-    status: isInstalled() ? 'updating' : 'installing'
-  })
+  sendStatus(isInstalled() ? 'updating' : 'installing')
+
+  const command: OverlayCommand = {
+    subcommand: 'eos-overlay',
+    action: 'install',
+    '--path': Path.parse(defaultInstallPath())
+  }
 
   let downloadSize = 0
   // Run download without -y to get the install size
-  await libraryManagerMap['legendary'].runRunnerCommand(
-    {
-      subcommand: 'eos-overlay',
-      action: 'install',
-      '--path': Path.parse(defaultInstallPath())
-    },
-    {
-      abortId: eosOverlayAppName,
-      logMessagePrefix: 'Getting EOS Overlay install size',
-      onOutput: (output: string) => {
-        const downloadMatch = output.match(/Download size: ([\d.]+) MiB/)
-        if (downloadMatch) {
-          downloadSize = parseFloat(downloadMatch[1])
-          // Output is in MiB, we want it in bytes
-          downloadSize = downloadSize * 1024 ** 2
-          callAbortController(eosOverlayAppName)
-        }
+  await runLegendary(command, {
+    logMessagePrefix: 'Getting EOS Overlay install size',
+    onOutput: (output: string) => {
+      const size = output.match(/Download size: ([\d.]+) MiB/)?.[1]
+      if (size) {
+        downloadSize = parseFloat(size) * 1024 ** 2
+        callAbortController(eosOverlayAppName)
       }
     }
-  )
+  })
 
   const game = libraryManagerMap['legendary'].getGame(eosOverlayAppName)
   // The EOS Overlay doesn't support Ctrl-C-pausing, so it's fine to just do this
   game.setCurrentDownloadSize(downloadSize)
 
   // And now actually install it
-  const { error } = await libraryManagerMap['legendary'].runRunnerCommand(
+  const { error } = await runLegendary(
+    { ...command, '-y': true },
     {
-      '-y': true,
-      subcommand: 'eos-overlay',
-      action: 'install',
-      '--path': Path.parse(defaultInstallPath())
-    },
-    {
-      abortId: eosOverlayAppName,
       logMessagePrefix: 'Installing EOS Overlay',
       onOutput: (output: string) => {
         game.onInstallOrUpdateOutput('installing', output, downloadSize)
@@ -137,11 +140,7 @@ async function install() {
     }
   )
 
-  sendGameStatusUpdate({
-    appName: eosOverlayAppName,
-    runner: 'legendary',
-    status: 'done'
-  })
+  sendStatus('done')
 
   return error
 }
@@ -167,17 +166,11 @@ async function remove(): Promise<boolean> {
     return false
   }
 
-  await libraryManagerMap['legendary'].runRunnerCommand(
-    {
-      '-y': true,
-      subcommand: 'eos-overlay',
-      action: 'remove'
-    },
-    {
-      abortId: eosOverlayAppName
-    }
-  )
-
+  await runLegendary({
+    '-y': true,
+    subcommand: 'eos-overlay',
+    action: 'remove'
+  })
   return true
 }
 
@@ -197,72 +190,51 @@ async function enable(
     return { wasEnabled: false, installNow: response === 0 }
   }
 
-  const prefix = await getWinePrefixFolder(appName)
   // Can't install the overlay if we don't have a valid prefix
   // FIXME: Notify the user about this
-  if (prefix === false) return { wasEnabled: false }
-
-  const command: LegendaryCommand = {
-    subcommand: 'eos-overlay',
-    action: 'enable'
-  }
-  if (prefix) command['--prefix'] = prefix
-
-  await libraryManagerMap['legendary'].runRunnerCommand(command, {
-    abortId: eosOverlayAppName,
+  const wasEnabled = await runForGame('enable', appName, {
     logMessagePrefix: 'Enabling EOS Overlay'
   })
-
-  return { wasEnabled: true }
+  return { wasEnabled }
 }
 
-async function disable(appName: string) {
-  const prefix = await getWinePrefixFolder(appName)
-  // If we don't have a valid prefix anymore, we have nothing to disable
-  if (prefix === false) return
-
-  const command: LegendaryCommand = {
-    subcommand: 'eos-overlay',
-    action: 'disable'
-  }
-  if (prefix) command['--prefix'] = prefix
-
-  await libraryManagerMap['legendary'].runRunnerCommand(command, {
-    abortId: eosOverlayAppName,
+// If we don't have a valid prefix anymore, we have nothing to disable
+const disable = async (appName: string) => {
+  await runForGame('disable', appName, {
     logMessagePrefix: 'Disabling EOS Overlay'
   })
 }
 
-function isInstalled() {
-  return existsSync(installedVersionPath())
+/** Returns false, running nothing, if the game's prefix is not valid */
+async function runForGame(
+  action: 'enable' | 'disable' | 'info',
+  appName: string | undefined,
+  options: Omit<CallRunnerOptions, 'abortId'>
+): Promise<boolean> {
+  const prefix = await getWinePrefixFolder(appName)
+  if (prefix === false) return false
+
+  const command: OverlayCommand = { subcommand: 'eos-overlay', action }
+  if (prefix) command['--prefix'] = prefix
+
+  await runLegendary(command, options)
+  return true
 }
 
 /**
  * Checks if the EOS Overlay is enabled (either for a specific game on Linux or globally on Windows)
  * @param appName required on Linux, does nothing on Windows
- * @returns Enabled = True; Disabled = False
  */
 async function isEnabled(appName?: string): Promise<boolean> {
   let enabled = false
-
-  const prefix = await getWinePrefixFolder(appName)
-  if (prefix === false) return false
-
-  const command: LegendaryCommand = {
-    subcommand: 'eos-overlay',
-    action: 'info'
-  }
-  if (prefix) command['--prefix'] = prefix
-
-  await libraryManagerMap['legendary'].runRunnerCommand(command, {
-    abortId: eosOverlayAppName,
+  await runForGame('info', appName, {
+    logMessagePrefix: 'Checking if EOS Overlay is enabled',
     onOutput: (data: string) => {
       if (data.includes('Overlay enabled')) {
         enabled = data.includes('Yes')
         callAbortController(eosOverlayAppName)
       }
-    },
-    logMessagePrefix: 'Checking if EOS Overlay is enabled'
+    }
   })
   return enabled
 }

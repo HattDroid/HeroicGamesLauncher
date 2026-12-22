@@ -77,7 +77,8 @@ function init() {
     })
   }
 
-  const globalSettings = GlobalConfig.get().getSettings()
+  const globalConfig = GlobalConfig.get()
+  const globalSettings = globalConfig.getSettings()
   heroicLogWriter = new LogWriter(
     getLogFilePath({}),
     true,
@@ -88,6 +89,15 @@ function init() {
     heroicLogWriter.logWarning(
       'IMPORTANT: Logs are disabled. Enable logs before reporting any issue',
       { forceLog: true }
+    )
+
+  if (globalConfig.loadError)
+    heroicLogWriter.logError(
+      [
+        'config.json was damaged, using the default settings:',
+        globalConfig.loadError
+      ],
+      LogPrefix.Backend
     )
 
   heroicLogWriter.logInfo(

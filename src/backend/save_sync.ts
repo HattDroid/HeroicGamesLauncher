@@ -4,11 +4,7 @@ import {
   InstalledInfo,
   Runner
 } from 'common/types'
-import {
-  GOGCloudSavesInfo,
-  GOGCloudSavesLocation,
-  SaveFolderVariable
-} from 'common/types/gog'
+import { GOGCloudSavesLocation, SaveFolderVariable } from 'common/types/gog'
 import { getWinePath, setupWineEnvVars, verifyWinePrefix } from './launcher'
 import { logDebug, LogPrefix, logInfo, logError, logWarning } from './logger'
 import { getShellPath } from './utils'
@@ -67,22 +63,22 @@ async function getDefaultSavePath(
   runner: Runner,
   alreadyDefinedGogSaves: GOGCloudSavesLocation[]
 ): Promise<string | GOGCloudSavesLocation[]> {
-  let result: string | GOGCloudSavesLocation[]
+  if (!supportsDetection(runner)) return ''
 
-  switch (runner) {
-    case 'legendary':
-      result = await getDefaultLegendarySavePath(appName)
-      break
-    case 'gog':
-      result = await getDefaultGogSavePaths(appName, alreadyDefinedGogSaves)
-      break
-    default:
-      return ''
-  }
+  const result =
+    runner === 'gog'
+      ? (await resolveGogSaveLocations(appName, alreadyDefinedGogSaves))
+          .locations
+      : await getDefaultLegendarySavePath(appName)
 
   await migrateSavePaths(appName, runner, result)
   return result
 }
+
+const supportsDetection = (runner: Runner): runner is 'gog' | 'legendary' =>
+  runner === 'gog' || runner === 'legendary'
+
+const isUsablePath = (path?: string) => !!path && isAbsolute(path)
 
 async function getDefaultLegendarySavePath(appName: string): Promise<string> {
   const game = libraryManagerMap['legendary'].getGame(appName)
@@ -115,14 +111,11 @@ async function getDefaultLegendarySavePath(appName: string): Promise<string> {
     )
     // FIXME: This isn't really that safe
     try {
-      const installedJsonLoc = legendaryInstalled
-      const installedJsonData = JSON.parse(
-        readFileSync(installedJsonLoc, 'utf-8')
-      )
-      installedJsonData[appName].save_path = null
+      const installed = JSON.parse(readFileSync(legendaryInstalled, 'utf-8'))
+      installed[appName].save_path = null
       writeFileSync(
-        installedJsonLoc,
-        JSON.stringify(installedJsonData, undefined, '  ')
+        legendaryInstalled,
+        JSON.stringify(installed, undefined, '  ')
       )
     } catch (e) {
       logError(['Failed to discard save path:', e], LogPrefix.Legendary)
@@ -165,28 +158,21 @@ async function getDefaultLegendarySavePath(appName: string): Promise<string> {
     return ''
   }
 
-  if (parsed.computedPath) {
-    libraryManagerMap['legendary'].refreshInstalled()
-    logInfo(['Computed save path:', parsed.computedPath], LogPrefix.Legendary)
-    return parsed.computedPath
-  }
-
   // Legendary writes the path to `installed.json`, so refresh the cached copy
   // before reading it back.
   libraryManagerMap['legendary'].refreshInstalled()
-  const new_save_path = libraryManagerMap['legendary'].getGameInfo(
-    appName,
-    true
-  )?.save_path
-  if (!new_save_path) {
+  const newSavePath =
+    parsed.computedPath ||
+    libraryManagerMap['legendary'].getGameInfo(appName, true)?.save_path
+  if (!newSavePath) {
     logError(
       ['Unable to compute default save path for', appName],
       LogPrefix.Legendary
     )
     return ''
   }
-  logInfo(['Computed save path:', new_save_path], LogPrefix.Legendary)
-  return new_save_path
+  logInfo(['Computed save path:', newSavePath], LogPrefix.Legendary)
+  return newSavePath
 }
 
 async function resolveGogSaveLocations(
@@ -206,35 +192,29 @@ async function resolveGogSaveLocations(
     return { locations: alreadyDefinedGogSaves, complete: false }
   }
 
-  let saveInfo: GOGCloudSavesInfo | undefined
-  try {
-    saveInfo = await libraryManagerMap['gog'].getSaveSyncLocation(
-      appName,
-      installInfo
-    )
-  } catch (error) {
-    logError(
-      ['Failed to get save locations for', appName, `${error}`],
-      LogPrefix.Gog
-    )
-    return { locations: alreadyDefinedGogSaves, complete: false }
-  }
-
-  const { platform: installed_platform, install_path } = installInfo
-  if (!saveInfo || !saveInfo.enabled) {
+  const saveInfo = await libraryManagerMap['gog']
+    .getSaveSyncLocation(appName, installInfo)
+    .catch((error) => {
+      logError(
+        ['Failed to get save locations for', appName, error],
+        LogPrefix.Gog
+      )
+    })
+  if (!saveInfo?.enabled) {
     logWarning(['Unable to get save locations for', appName], LogPrefix.Gog)
     return { locations: alreadyDefinedGogSaves, complete: false }
   }
 
-  const gog_save_location = [...saveInfo.locations]
+  const { platform, install_path } = installInfo
+  const locations = [...saveInfo.locations]
 
   // If no save locations are defined, assume the default
-  if (!gog_save_location.length) {
+  if (!locations.length) {
     const clientId = libraryManagerMap['gog'].readInfoFile(appName)?.clientId
-    gog_save_location.push({
+    locations.push({
       name: '__default',
       location:
-        installed_platform === 'windows'
+        platform === 'windows'
           ? `%LocalAppData%/GOG.com/Galaxy/Applications/${clientId}/Storage/Shared/Files`
           : `$HOME/Library/Application Support/GOG.com/Galaxy/Applications/${clientId}/Storage`
     })
@@ -252,141 +232,87 @@ async function resolveGogSaveLocations(
       : '%USERPROFILE%\\Documents'
   } satisfies Record<SaveFolderVariable, string>
   const resolvedLocations: GOGCloudSavesLocation[] = []
-  let incomplete = false
-  for (const location of gog_save_location) {
+  let complete = true
+  for (const { name, location } of locations) {
     // If a location with the same name already has a path set,
     // skip doing all this work
-    const potAlreadyDefinedLocation = alreadyDefinedGogSaves.find(
-      ({ name }) => name === location.name
-    )
-
-    if (reuseDefined && potAlreadyDefinedLocation?.location.length) {
-      resolvedLocations.push(potAlreadyDefinedLocation)
+    const defined = alreadyDefinedGogSaves.find((save) => save.name === name)
+    if (reuseDefined && defined?.location.length) {
+      resolvedLocations.push(defined)
+      complete &&= isAbsolute(defined.location)
       continue
     }
 
     // Get all GOG-defined variables out of the path & resolve them
-    const matches = location.location.matchAll(/<\?(\w+)\?>/g)
-    let locationWithVariablesRemoved = location.location
     let hasUnknownVariables = false
-    for (const match of matches) {
-      const matchedText = match[0]
-      const variableName = match[1]
-      if (!gogVariableMap[variableName]) {
-        hasUnknownVariables = true
-        logWarning(
-          [
-            'Unknown save path variable:',
-            `${variableName},`,
-            'inserting variable itself into save path.',
-            'User will have to manually correct the path'
-          ],
-          LogPrefix.Gog
-        )
-      }
-      locationWithVariablesRemoved = locationWithVariablesRemoved.replace(
-        matchedText,
-        gogVariableMap[variableName] ?? variableName
+    const path = location.replace(/<\?(\w+)\?>/g, (_match, variable: string) => {
+      if (gogVariableMap[variable]) return gogVariableMap[variable]
+      hasUnknownVariables = true
+      logWarning(
+        [
+          'Unknown save path variable:',
+          `${variable},`,
+          'User will have to manually set the path'
+        ],
+        LogPrefix.Gog
       )
-    }
-
-    if (hasUnknownVariables) {
-      incomplete = true
-      resolvedLocations.push({
-        name: location.name,
-        location: potAlreadyDefinedLocation?.location ?? ''
-      })
-      continue
-    }
+      return variable
+    })
 
     // Path now contains no more GOG-defined variables, but might
     // still contain Windows (%NAME%) or Unix ($NAME) ones
-    let absolutePath: string
-    if (!game.isNative()) {
-      absolutePath = await getWinePath({
-        path: locationWithVariablesRemoved,
-        gameSettings
-      })
-      // Wine already resolves symlinks and ./.. for us,
-      // so no need to run `realpathSync` here
-      if (!absolutePath) {
-        try {
-          absolutePath =
-            resolveWindowsPathInPrefix(
-              locationWithVariablesRemoved,
-              gameSettings.winePrefix
-            ) ?? ''
-        } catch (error) {
-          logWarning(
-            ['Failed to resolve save location in the wine prefix', `${error}`],
-            LogPrefix.Gog
-          )
-        }
-        if (absolutePath) {
-          logInfo(
-            [
-              'Resolved save location from the wine prefix',
-              location.name,
-              absolutePath
-            ],
-            LogPrefix.Gog
-          )
-        }
-      }
-    } else {
-      absolutePath = await getShellPath(locationWithVariablesRemoved)
-      if (existsSync(absolutePath)) {
-        try {
-          absolutePath = realpathSync(absolutePath)
-        } catch {
-          logWarning(
-            ['Failed to run `realpath` on', `"${absolutePath}"`],
-            LogPrefix.Gog
-          )
-        }
-      }
-    }
+    const absolutePath = hasUnknownVariables
+      ? ''
+      : game.isNative()
+        ? await resolveNativePath(path)
+        : await resolveWinePath(path, gameSettings)
 
-    if (!absolutePath || !isAbsolute(absolutePath)) {
+    if (isUsablePath(absolutePath)) {
+      logInfo(['Resolved save location', name, absolutePath], LogPrefix.Gog)
+      resolvedLocations.push({ name, location: absolutePath })
+    } else {
       logWarning(
-        ['Could not resolve save location', location.name, 'for', appName],
+        ['Could not resolve save location', name, 'for', appName],
         LogPrefix.Gog
       )
-      incomplete = true
-      resolvedLocations.push({
-        name: location.name,
-        location: potAlreadyDefinedLocation?.location ?? ''
-      })
-      continue
+      complete = false
+      resolvedLocations.push({ name, location: defined?.location ?? '' })
     }
-
-    logInfo(
-      ['Resolved save location', location.name, absolutePath],
-      LogPrefix.Gog
-    )
-    resolvedLocations.push({
-      name: location.name,
-      location: absolutePath
-    })
   }
-
-  const complete =
-    !incomplete &&
-    resolvedLocations.length === gog_save_location.length &&
-    resolvedLocations.every(
-      (location) =>
-        location.location.length > 0 && isAbsolute(location.location)
-    )
 
   return { locations: resolvedLocations, complete }
 }
 
-async function getDefaultGogSavePaths(
-  appName: string,
-  alreadyDefinedGogSaves: GOGCloudSavesLocation[]
-): Promise<GOGCloudSavesLocation[]> {
-  return (await resolveGogSaveLocations(appName, alreadyDefinedGogSaves))
-    .locations
+async function resolveNativePath(path: string): Promise<string> {
+  const absolutePath = await getShellPath(path)
+  try {
+    return existsSync(absolutePath) ? realpathSync(absolutePath) : absolutePath
+  } catch {
+    logWarning(
+      ['Failed to run `realpath` on', `"${absolutePath}"`],
+      LogPrefix.Gog
+    )
+    return absolutePath
+  }
+}
+
+async function resolveWinePath(
+  path: string,
+  gameSettings: GameSettings
+): Promise<string> {
+  // Wine already resolves symlinks and ./.. for us,
+  // so no need to run `realpathSync` here
+  const winePath = await getWinePath({ path, gameSettings })
+  if (winePath) return winePath
+  try {
+    return resolveWindowsPathInPrefix(path, gameSettings.winePrefix) ?? ''
+  } catch (error) {
+    logWarning(
+      ['Failed to resolve save location in the wine prefix', error],
+      LogPrefix.Gog
+    )
+    return ''
+  }
 }
 
 type PathDetectionOrigin = 'settings' | 'refresh'
@@ -399,26 +325,11 @@ const pathDetectionKey = (
   origin: PathDetectionOrigin
 ) => `${origin}:${runner}:${appName}`
 
-const isUsableLegendaryConfiguration = (settings: GameSettings): boolean =>
-  !!settings.savesPath && isAbsolute(settings.savesPath)
-
-const isUsableGogConfiguration = (settings: GameSettings): boolean =>
-  (settings.gogSaves ?? []).some(
-    (location) => location.location.length > 0 && isAbsolute(location.location)
-  )
-
-async function detectAndPersistSavePaths(
+/** What the save paths were (or would now be) detected for */
+async function readPathConfiguration(
   appName: string,
-  runner: Runner,
-  origin: PathDetectionOrigin = 'settings'
-): Promise<DetectSavePathsResult> {
-  if (runner !== 'gog' && runner !== 'legendary') {
-    return { paths: '', updated: false }
-  }
-
-  const detectionKey = pathDetectionKey(appName, runner, origin)
-  cancelledPathDetections.delete(detectionKey)
-
+  runner: 'gog' | 'legendary'
+) {
   const game = libraryManagerMap[runner].getGame(appName)
   const settings = await game.getSettings()
   const fingerprint = getSavePathFingerprint(
@@ -426,48 +337,58 @@ async function detectAndPersistSavePaths(
     settings,
     process.platform !== 'win32'
   )
-  const gameConfig = GameConfig.get(appName)
+  return { settings, fingerprint, gameConfig: GameConfig.get(appName) }
+}
+
+async function detectAndPersistSavePaths(
+  appName: string,
+  runner: Runner,
+  origin: PathDetectionOrigin = 'settings'
+): Promise<DetectSavePathsResult> {
+  if (!supportsDetection(runner)) {
+    return { paths: '', updated: false }
+  }
+
+  const detectionKey = pathDetectionKey(appName, runner, origin)
+  cancelledPathDetections.delete(detectionKey)
+
+  const { settings, fingerprint, gameConfig } = await readPathConfiguration(
+    appName,
+    runner
+  )
 
   try {
+    let paths: string | GOGCloudSavesLocation[]
+    let complete: boolean
     if (runner === 'gog') {
-      const { locations, complete } = await resolveGogSaveLocations(
+      const result = await resolveGogSaveLocations(
         appName,
         settings.gogSaves ?? [],
         false
       )
-      if (!complete) {
-        logWarning(
-          ['Could not fully resolve save locations for', appName],
-          LogPrefix.Backend
-        )
-        return { paths: locations, updated: false }
-      }
-
-      if (cancelledPathDetections.delete(detectionKey)) {
-        return { paths: locations, updated: false, cancelled: true }
-      }
-
-      await migrateSavePaths(appName, runner, locations)
-      gameConfig.setSetting('gogSaves', locations)
-      gameConfig.setSetting('savesPathFingerprint', fingerprint)
-      gameConfig.setSetting('savePathIsCustom', false)
-      return { paths: locations, updated: true }
+      paths = result.locations
+      complete = result.complete
+    } else {
+      paths = await getDefaultLegendarySavePath(appName)
+      complete = isUsablePath(paths)
     }
 
-    const path = await getDefaultLegendarySavePath(appName)
-    if (!path || !isAbsolute(path)) {
-      return { paths: path, updated: false }
+    if (!complete) {
+      logWarning(
+        ['Could not fully resolve save locations for', appName],
+        LogPrefix.Backend
+      )
+      return { paths, updated: false }
     }
-
     if (cancelledPathDetections.delete(detectionKey)) {
-      return { paths: path, updated: false, cancelled: true }
+      return { paths, updated: false, cancelled: true }
     }
 
-    await migrateSavePaths(appName, runner, path)
-    gameConfig.setSetting('savesPath', path)
+    await migrateSavePaths(appName, runner, paths)
+    gameConfig.setSetting(runner === 'gog' ? 'gogSaves' : 'savesPath', paths)
     gameConfig.setSetting('savesPathFingerprint', fingerprint)
     gameConfig.setSetting('savePathIsCustom', false)
-    return { paths: path, updated: true }
+    return { paths, updated: true }
   } catch (error) {
     cancelledPathDetections.delete(detectionKey)
     logError(
@@ -479,7 +400,7 @@ async function detectAndPersistSavePaths(
 }
 
 const cancelSavePathsDetection = (appName: string, runner: Runner) => {
-  if (runner !== 'gog' && runner !== 'legendary') {
+  if (!supportsDetection(runner)) {
     return
   }
   cancelledPathDetections.add(pathDetectionKey(appName, runner, 'settings'))
@@ -489,22 +410,18 @@ async function refreshSavePathsIfConfigurationChanged(
   appName: string,
   runner: Runner
 ): Promise<boolean> {
-  if (runner !== 'gog' && runner !== 'legendary') {
+  if (!supportsDetection(runner)) {
     return false
   }
 
-  const game = libraryManagerMap[runner].getGame(appName)
-  const settings = await game.getSettings()
-  const fingerprint = getSavePathFingerprint(
-    game.getGameInfo(),
-    settings,
-    process.platform !== 'win32'
+  const { settings, fingerprint, gameConfig } = await readPathConfiguration(
+    appName,
+    runner
   )
-  const gameConfig = GameConfig.get(appName)
   const usable =
     runner === 'gog'
-      ? isUsableGogConfiguration(settings)
-      : isUsableLegendaryConfiguration(settings)
+      ? (settings.gogSaves ?? []).some(({ location }) => isUsablePath(location))
+      : isUsablePath(settings.savesPath)
 
   // Existing installs have no fingerprint; adopt their configuration only when
   // it is usable, otherwise let the detection below try to resolve it.
@@ -544,6 +461,7 @@ async function refreshSavePathsIfConfigurationChanged(
   }
   return result.updated
 }
+
 export {
   cancelSavePathsDetection,
   detectAndPersistSavePaths,
