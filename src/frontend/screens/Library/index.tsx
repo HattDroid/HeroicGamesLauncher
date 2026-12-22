@@ -295,20 +295,21 @@ export default React.memo(function Library(): JSX.Element {
   useLayoutEffect(() => {
     const scrollPosition = parseInt(storage?.getItem('scrollPosition') || '0')
 
-    let position: number | undefined
-    const trackPosition = () => (position = document.body.scrollTop)
-    // Writing on every scroll event would block scrolling
+    // Not on every scroll event: reading the position and writing it to disk
+    // slow down scrolling
+    let scrolled = false
+    const markScrolled = () => (scrolled = true)
     const storePosition = () => {
-      if (position === undefined) return
-      storage?.setItem('scrollPosition', position.toString())
+      if (!scrolled) return
+      storage?.setItem('scrollPosition', document.body.scrollTop.toString())
     }
 
-    document.body.addEventListener('scroll', trackPosition)
+    document.body.addEventListener('scroll', markScrolled, { passive: true })
     document.body.addEventListener('scrollend', storePosition)
     document.body.scrollTo(0, scrollPosition || 0)
 
     return () => {
-      document.body.removeEventListener('scroll', trackPosition)
+      document.body.removeEventListener('scroll', markScrolled)
       document.body.removeEventListener('scrollend', storePosition)
       storePosition()
     }
@@ -319,15 +320,16 @@ export default React.memo(function Library(): JSX.Element {
     const btn = document.getElementById('backToTopBtn')
     const topSpan = document.getElementById('top')
 
-    const scrollCallback = () => {
-      if (btn && topSpan) {
-        btn.style.visibility =
-          document.body.scrollTop > 450 ? 'visible' : 'hidden'
-      }
-    }
+    if (!btn || !topSpan) return
 
-    document.body.addEventListener('scroll', scrollCallback)
-    return () => document.body.removeEventListener('scroll', scrollCallback)
+    const observer = new IntersectionObserver(
+      ([{ isIntersecting }]) => {
+        btn.style.visibility = isIntersecting ? 'hidden' : 'visible'
+      },
+      { root: document.body, rootMargin: '450px 0px 0px 0px' }
+    )
+    observer.observe(topSpan)
+    return () => observer.disconnect()
   }, [])
 
   const backToTop = () => {

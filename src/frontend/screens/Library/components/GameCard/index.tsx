@@ -448,7 +448,7 @@ const FullGameCard = ({
     })
   }
 
-  const items: Item[] = [
+  const getItems = (): Item[] => [
     {
       // remove from install queue
       label: t('button.queue.remove'),
@@ -595,7 +595,7 @@ const FullGameCard = ({
           onClose={() => setShowUninstallModal(false)}
         />
       )}
-      <ContextMenu items={items} className="gameCardMenu">
+      <ContextMenu items={getItems} className="gameCardMenu">
         <div
           className={wrapperClasses}
           data-app-name={appName}

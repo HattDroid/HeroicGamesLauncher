@@ -16,7 +16,7 @@ export default class CachedStore extends Store<Content> {
   private sharing?: boolean
 
   private read(): Content {
-    let version = ''
+    let version = 'missing'
     try {
       // Every write replaces the file, which gives it a new inode
       const { mtimeMs, size, ino } = statSync(this.path)
@@ -24,7 +24,7 @@ export default class CachedStore extends Store<Content> {
     } catch {
       // Not written yet
     }
-    if (this.parsed && version && version === this.version) return this.parsed
+    if (this.parsed && version === this.version) return this.parsed
 
     const parsed = super.store
     if (!this.parsed) {
