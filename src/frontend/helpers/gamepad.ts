@@ -345,10 +345,8 @@ export const initGamepad = () => {
       // check special cases for the different actions, more details on the wiki
       switch (action) {
         case 'mainAction':
-          if (isSelect()) {
-            // Opens it. A synthetic click would not.
-            action = 'padDown'
-          } else if (isOption()) {
+          if (isSelect() || isOption()) {
+            // Opens the select or picks the option, a synthetic click would not
             action = 'enter'
           } else if (isGameCard()) {
             break

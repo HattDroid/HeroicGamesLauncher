@@ -576,26 +576,6 @@
   gap: 2px;
 }
 
-.game-actions .gameTools .link.buttonWithIcon {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 8px 10px;
-  border-radius: var(--radius-sm);
-  margin: 0;
-  font-size: var(--text-md);
-  font-weight: var(--medium);
-  transition:
-    background-color 150ms ease,
-    color 150ms ease;
-}
-
-.game-actions .gameTools .link.buttonWithIcon:hover {
-  background: var(--input-background);
-  color: var(--text-hover, var(--navbar-active));
-}
-
 .game-actions .gameTools .link svg {
   flex-shrink: 0;
 }

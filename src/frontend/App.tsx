@@ -1,7 +1,6 @@
 import React, { lazy, Suspense, useContext } from 'react'
 
 import './App.css'
-import 'intro.js/introjs.css'
 import './components/index.scss'
 import {
   createHashRouter,
@@ -18,7 +17,6 @@ import WindowControls from './components/UI/WindowControls'
 import classNames from 'classnames'
 import LogFileUploadDialog from './components/UI/LogFileUploadDialog'
 import UploadedLogFilesList from './screens/Settings/sections/LogSettings/UploadedLogFilesList'
-import { TourProvider } from './state/TourContext'
 import { useInstallGameModal } from './state/InstallGameModal'
 import useGlobalState from './state/GlobalStateV2'
 import StoreStatusWarning from './components/UI/StoreStatusWarning'
@@ -96,7 +94,7 @@ function Root() {
           </dialog>
         </main>
       ) : (
-        <TourProvider>
+        <>
           <ConsoleComboListener />
           <OfflineMessage />
           <Sidebar />
@@ -116,7 +114,7 @@ function Root() {
           </div>
           {showOverlayControls && <WindowControls />}
           {experimentalFeatures.enableHelp && <Help items={help.items} />}
-        </TourProvider>
+        </>
       )}
     </div>
   )

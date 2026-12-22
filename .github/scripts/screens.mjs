@@ -106,6 +106,9 @@ const steps = {
   sidebar: async () => { await key('Escape', 27); await hover('.Sidebar__item') },
   'sidebar-pinned': async () => { await click('.Sidebar__pin'); await mouse('mouseMoved', { x: 1300, y: 840 }); await sleep(400) },
   'add-game': async () => { await click('.Sidebar__pin'); await open('/'); await click('[data-tour="library-add-game"]') },
+  tour: async () => { await key('Escape', 27); await open('/'); await click('.library-tour-button') },
+  'tour-anchored': async () => { await key('ArrowRight', 39); await key('ArrowRight', 39) },
+  changelog: async () => { await key('Escape', 27); await click('.heroicVersion'); await sleep(2500) },
   'game-page': async () => { await key('Escape', 27); await open('/'); await click('.gameCard.installed > a'); await sleep(1500) },
   'game-settings': async () => {
     await open('/')
@@ -115,9 +118,9 @@ const steps = {
   },
   'settings-general': async () => { await key('Escape', 27); await open('/settings/general') },
   'settings-select': async () => {
-    // As with a controller: the arrow opens it, the options get the focus
+    // As with a controller: Enter opens it, the options get the focus
     await run("document.querySelector('#languageSelector').focus()")
-    await key('ArrowDown', 40)
+    await key('Enter', 13)
     await key('ArrowDown', 40)
     const tag = await run('document.activeElement.tagName')
     if (tag !== 'OPTION') errors.push(`screens: the focus of an open select is on ${tag}`)

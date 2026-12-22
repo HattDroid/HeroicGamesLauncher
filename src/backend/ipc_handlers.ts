@@ -6,7 +6,6 @@ import {
   isEncryptedValue
 } from './steamgrid/utils'
 import path from 'path'
-import sanitizeHtml from 'sanitize-html'
 import { backendEvents } from 'backend/backend_events'
 import { addHandler, addListener, sendFrontendMessage } from 'backend/ipc'
 import { downloadAntiCheatData, gameAnticheatInfo } from './anticheat/utils'
@@ -418,15 +417,6 @@ addHandler('isLinuxArm', () => {
 
 addHandler('getProtonShortcuts', (e, prefix) =>
   loadProtonShortcutsEntries(prefix)
-)
-
-addHandler('sanitizeHtml', (_e, input, options) =>
-  sanitizeHtml(
-    input,
-    options ?? {
-      disallowedTagsMode: 'discard'
-    }
-  )
 )
 
 addListener('logInfo', (e, message) => logInfo(message, LogPrefix.Frontend))

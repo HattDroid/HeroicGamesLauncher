@@ -1,116 +1,127 @@
-import { Steps, StepsProps } from 'intro.js-react'
+import { create } from 'zustand'
 import { CircleHelp } from 'lucide-react'
 import { Icon, Tooltip } from 'frontend/components/UI/basics'
+import Button from 'frontend/components/UI/Button'
 import type { TFunction } from 'i18next'
-import React, { useContext } from 'react'
+import React, {
+  CSSProperties,
+  KeyboardEvent,
+  useContext,
+  useLayoutEffect,
+  useState
+} from 'react'
+import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
-import { useTour } from '../state/TourContext'
 import ContextProvider from 'frontend/state/ContextProvider'
+
+const useActiveTour = create<{ id?: string }>(() => ({}))
+
+export const useIsTourActive = (tourId: string) =>
+  useActiveTour(({ id }) => id === tourId)
 
 export interface TourStep {
   intro: string
+  /** Selector of the element to point at, the middle of the window without */
   element?: string
-  position?: 'top' | 'bottom' | 'left' | 'right' | 'auto' | 'center'
-  title?: string
+  position?: 'top' | 'bottom' | 'left' | 'right'
+  title: string
 }
 
-interface TourProps {
-  tourId: string
-  steps: TourStep[]
-  enabled?: boolean
-  onComplete?: () => void
-  onExit?: () => void
-  options?: StepsProps['options']
-}
-
-export const Tour: React.FC<TourProps> = ({
-  tourId,
-  steps,
-  enabled = false,
-  onComplete,
-  onExit,
-  options
-}) => {
+function Tour({ steps }: { steps: TourStep[] }) {
   const { t } = useTranslation()
-  const { isTourActive, endTour } = useTour()
+  const [index, setIndex] = useState(0)
+  const [isAnchored, setIsAnchored] = useState(false)
+  const { intro, title, element, position = 'bottom' } = steps[index]
+  const isLast = index === steps.length - 1
 
-  const isActive = enabled || isTourActive(tourId)
+  // The browser keeps the box next to the element, see .Tour in the styles
+  useLayoutEffect(() => {
+    const target = element && document.querySelector<HTMLElement>(element)
+    setIsAnchored(!!target)
+    if (!target) return
+    target.style.setProperty('anchor-name', '--tour')
+    target.scrollIntoView({ block: 'nearest' })
+    return () => {
+      target.style.removeProperty('anchor-name')
+    }
+  }, [element])
 
-  const defaultOptions = {
-    nextLabel: t('tour.next', 'Next'),
-    prevLabel: t('tour.back', 'Back'),
-    skipLabel: t('tour.skip', 'Skip'),
-    doneLabel: t('tour.done', 'Done'),
-    showStepNumbers: false,
-    showBullets: false,
-    showProgress: true,
-    exitOnOverlayClick: true,
-    disableInteraction: false,
-    highlightClass: 'heroic-tour-highlight',
-    tooltipClass: 'heroic-tour-tooltip',
-    overlayOpacity: 0.7,
-    scrollToElement: true,
-    scrollPadding: 16
+  const close = () => useActiveTour.setState({ id: undefined })
+  const next = () => (isLast ? close() : setIndex(index + 1))
+  const back = () => setIndex(Math.max(0, index - 1))
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    const action = { Escape: close, ArrowRight: next, ArrowLeft: back }[
+      event.key
+    ]
+    if (!action) return
+    event.stopPropagation()
+    action()
   }
 
-  const handleComplete = () => {
-    endTour(tourId, true)
-    onComplete?.()
-  }
-
-  const handleExit = () => {
-    endTour(tourId, false)
-    onExit?.()
-  }
-
-  return (
-    <Steps
-      enabled={isActive}
-      steps={steps}
-      initialStep={0}
-      onExit={handleExit}
-      onComplete={handleComplete}
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-      options={{
-        ...defaultOptions,
-        ...options
-      }}
-    />
+  return createPortal(
+    <div
+      className={isAnchored ? 'Tour Tour--anchored' : 'Tour'}
+      onKeyDown={onKeyDown}
+    >
+      <div className="Tour__backdrop" onClick={close} />
+      <div className="Tour__highlight" />
+      <div
+        role="dialog"
+        aria-label={title}
+        className="Tour__box"
+        style={{ '--tour-area': position } as CSSProperties}
+      >
+        <div className="Tour__title">
+          {title}
+          <Button variant="ghost" size="sm" onClick={close}>
+            {t('tour.skip', 'Skip')}
+          </Button>
+        </div>
+        <p>{intro}</p>
+        <div className="Tour__buttons">
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={back}
+            disabled={index === 0}
+          >
+            {t('tour.back', 'Back')}
+          </Button>
+          <span>
+            {index + 1} / {steps.length}
+          </span>
+          <Button size="sm" onClick={next} autoFocus>
+            {isLast ? t('tour.done', 'Done') : t('tour.next', 'Next')}
+          </Button>
+        </div>
+      </div>
+    </div>,
+    document.body
   )
 }
 
 interface TourButtonProps {
   tourId: string
-  label?: string
   className?: string
 }
 
 export const TourButton: React.FC<TourButtonProps> = ({
   tourId,
-  label,
   className = ''
 }) => {
   const { t } = useTranslation()
-  const { startTour, resetTour, hasTourCompleted } = useTour()
-
-  const handleStartTour = () => {
-    if (hasTourCompleted(tourId)) {
-      resetTour(tourId)
-    }
-    startTour(tourId)
-  }
-
-  const buttonLabel = label || t('tour.startTour', 'Start tour')
+  const label = t('tour.startTour', 'Start tour')
 
   return (
-    <Tooltip content={buttonLabel} asChild>
+    <Tooltip content={label} asChild>
       <button
         type="button"
-        onClick={handleStartTour}
+        onClick={() => useActiveTour.setState({ id: tourId })}
         className={`tour-button ${className}`}
         data-tour-button={tourId}
-        aria-label={buttonLabel}
+        aria-label={label}
       >
         <Icon glyph={CircleHelp} size="lg" />
       </button>
@@ -202,8 +213,7 @@ export function buildLibraryTourSteps({
               'tour.library.gameCard',
               'Click a card to open the game page, where you can install, play and adjust settings. Right-click it for a quick menu with install, edit, favorite, hide and more.'
             ),
-            title: t('tour.library.gameCardTitle', 'Your game card'),
-            position: 'auto'
+            title: t('tour.library.gameCardTitle', 'Your game card')
           } satisfies TourStep
         ]
       : []),
@@ -223,9 +233,8 @@ export function buildLibraryTourSteps({
 
 export const LIBRARY_TOUR_ID = 'library-tour'
 
-export const LibraryTour: React.FC = () => {
+function LibrarySteps() {
   const { t } = useTranslation()
-  const { isTourActive } = useTour()
   const { allGames } = useContext(ContextProvider)
 
   const hasGames = !!allGames.length
@@ -237,24 +246,20 @@ export const LibraryTour: React.FC = () => {
     includeEnd: true
   })
 
-  return (
-    <Tour
-      tourId={LIBRARY_TOUR_ID}
-      steps={steps}
-      enabled={isTourActive(LIBRARY_TOUR_ID)}
-    />
-  )
+  return <Tour steps={steps} />
 }
+
+export const LibraryTour = () =>
+  useIsTourActive(LIBRARY_TOUR_ID) ? <LibrarySteps /> : null
 
 export const SIDEBAR_TOUR_ID = 'sidebar-tour'
 
 interface SidebarTourProps {
-  isCollapsed?: boolean
+  isCollapsed: boolean
 }
 
-export const SidebarTour: React.FC<SidebarTourProps> = ({ isCollapsed = false }) => {
+function SidebarSteps({ isCollapsed }: SidebarTourProps) {
   const { t } = useTranslation()
-  const { isTourActive } = useTour()
   const location = useLocation()
   const { allGames, isRTL } = useContext(ContextProvider)
 
@@ -295,11 +300,8 @@ export const SidebarTour: React.FC<SidebarTourProps> = ({ isCollapsed = false })
     }
   ]
 
-  return (
-    <Tour
-      tourId={SIDEBAR_TOUR_ID}
-      steps={steps}
-      enabled={isTourActive(SIDEBAR_TOUR_ID)}
-    />
-  )
+  return <Tour steps={steps} />
 }
+
+export const SidebarTour = (props: SidebarTourProps) =>
+  useIsTourActive(SIDEBAR_TOUR_ID) ? <SidebarSteps {...props} /> : null

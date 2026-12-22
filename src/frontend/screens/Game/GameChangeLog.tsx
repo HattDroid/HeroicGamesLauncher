@@ -1,6 +1,6 @@
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import { useTranslation } from 'react-i18next'
-import { useAwaited } from 'frontend/hooks'
+import { RemoteHtml } from 'frontend/components/UI/RemoteHtml'
 
 interface GameChangeLogProps {
   title: string
@@ -14,9 +14,6 @@ export default function GameChangeLog({
   backdropClick
 }: GameChangeLogProps) {
   const { t } = useTranslation('gamepage')
-  const sanitizedChangelog = useAwaited(window.api.sanitizeHtml, changelog)
-
-  if (!sanitizedChangelog) return <></>
 
   return (
     <Modal showCloseButton onClose={backdropClick}>
@@ -26,10 +23,7 @@ export default function GameChangeLog({
         })}
       </ModalHeader>
       <ModalContent className="changelogModalContent">
-        <div
-          dangerouslySetInnerHTML={{ __html: sanitizedChangelog }}
-          className={'gameChangeLog'}
-        />
+        <RemoteHtml html={changelog} />
       </ModalContent>
     </Modal>
   )

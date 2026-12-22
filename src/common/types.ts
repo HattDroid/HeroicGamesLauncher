@@ -114,7 +114,7 @@ export type Release = {
   published_at: string
   prerelease: boolean
   id: number
-  body?: string
+  body_html?: string
 }
 
 export type ExperimentalFeatures = {

@@ -807,12 +807,6 @@
   padding-inline-end: 50px;
 }
 
-.textInputFieldWrapper.withRightButton {
-  grid-template-areas: 'label label' 'input button';
-  grid-template-columns: auto min-content;
-  grid-column-gap: var(--space-xs-fixed);
-}
-
 :root {
   --gamepad-focus-ring: var(--accent, var(--navbar-accent));
 }
@@ -4152,7 +4146,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
     }
 
     .heroicVersion {
-      margin: var(--space-sm) 0;
+      display: none;
     }
   }
 }
@@ -4235,282 +4229,65 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
   padding: 0;
 }
 
-.introjs-overlay {
-  background: var(--tour-overlay-background, #000);
+.Tour > * {
+  position: fixed;
+  z-index: 1300;
 }
 
-.introjs-tooltipReferenceLayer,
-.introjs-tooltip {
-  font-family: var(--primary-font-family);
-  box-sizing: border-box;
+.Tour__backdrop {
+  inset: 0;
 }
 
-.introjs-tooltip,
-.heroic-tour-tooltip {
-  --tour-surface: var(--tour-popup-background, var(--bg-surface));
+/* Its shadow darkens the rest of the window */
+.Tour__highlight {
+  box-shadow: 0 0 0 200vmax rgb(0 0 0 / 0.7);
+  pointer-events: none;
+}
 
-  box-sizing: border-box;
-  min-width: min(340px, calc(100vw - 32px));
-  max-width: min(560px, calc(100vw - 32px));
-  background: var(--tour-surface);
-  color: var(--text-neutral);
-  border: 1px solid var(--border-subtle);
+.Tour--anchored .Tour__highlight {
+  position-anchor: --tour;
+  inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+  margin: -4px;
+  outline: 2px solid var(--role-brand);
   border-radius: var(--radius-sm);
-  box-shadow:
-    0 24px 64px -16px rgb(0 0 0 / 0.55),
-    0 8px 24px -12px rgb(0 0 0 / 0.4);
-  overflow: visible;
 }
 
-.heroic-tour-tooltip {
-  border-color: var(--border-brand);
-}
-
-.introjs-tooltip-header {
-  position: relative;
-  min-height: 0;
-  padding: var(--space-lg-fixed) var(--space-lg-fixed) 0;
-}
-
-.introjs-tooltip-title {
-  width: auto;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  padding-inline-end: 64px;
-  color: var(--text-neutral);
-  font-family: var(--primary-font-family);
-  font-size: var(--title-sm);
-  font-weight: var(--semibold);
-  line-height: var(--leading-snug);
-  letter-spacing: -0.01em;
-}
-
-.introjs-tooltiptext {
-  padding: var(--space-sm-fixed) var(--space-lg-fixed) var(--space-md-fixed);
+.Tour__box {
+  inset: 0;
+  box-sizing: border-box;
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  height: fit-content;
+  margin: auto;
+  padding: var(--space-lg-fixed);
+  border: 1px solid var(--border-brand);
+  border-radius: var(--radius-sm);
+  background: var(--tour-popup-background, var(--bg-surface));
+  box-shadow: 0 24px 64px -16px rgb(0 0 0 / 0.55);
   color: var(--text-neutral-muted);
   font-family: var(--primary-font-family);
   font-size: var(--body-md);
-  font-weight: var(--regular);
   line-height: var(--leading-normal);
 }
 
-.introjs-skipbutton {
-  position: absolute;
-  top: var(--space-sm-fixed);
-  right: var(--space-md-fixed);
-  width: auto;
-  height: auto;
-  padding: var(--space-3xs-fixed) var(--space-xs-fixed);
-  color: var(--text-neutral-faint);
-  font-family: var(--primary-font-family);
-  font-size: var(--body-sm);
-  font-weight: var(--medium);
-  line-height: var(--leading-snug);
-  text-transform: none;
-  text-decoration: none;
-  border-radius: var(--radius-sm);
-  transition:
-    background-color 150ms ease,
-    color 150ms ease;
-
-  &:hover,
-  &:focus {
-    color: var(--text-neutral);
-    background: color-mix(in oklab, var(--on-panel) 10%, transparent);
-    outline: none;
-    text-decoration: none;
-  }
+.Tour--anchored .Tour__box {
+  position-anchor: --tour;
+  position-area: var(--tour-area);
+  position-try-fallbacks: flip-block, flip-inline;
+  margin: 16px;
 }
 
-.introjs-tooltipbuttons {
+.Tour__title,
+.Tour__buttons {
   display: flex;
   align-items: center;
-  gap: var(--space-xs-fixed);
-  padding: var(--space-sm-fixed) var(--space-lg-fixed) var(--space-lg-fixed);
-  border-top: 1px solid var(--panel-divider);
-  white-space: normal;
+  justify-content: space-between;
 }
 
-.introjs-button {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-xs-fixed);
-  height: 36px;
-  padding: 0 var(--space-md-fixed);
-  background: var(--bg-surface-raised);
+.Tour__title {
   color: var(--text-neutral);
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  font-family: var(--primary-font-family);
-  font-size: var(--body-sm);
+  font-size: var(--title-sm);
   font-weight: var(--semibold);
-  line-height: 1;
-  text-shadow: none;
-  box-shadow: none;
-  transition:
-    background-color 150ms ease,
-    border-color 150ms ease,
-    color 150ms ease,
-    box-shadow 150ms ease;
-
-  &:hover,
-  &:focus {
-    background: color-mix(
-      in oklab,
-      var(--on-panel) 14%,
-      var(--bg-surface-raised)
-    );
-    border-color: var(--border-subtle);
-    color: var(--text-neutral);
-    box-shadow: none;
-    outline: none;
-    text-decoration: none;
-  }
-
-  &:active {
-    background: color-mix(
-      in oklab,
-      var(--on-panel) 20%,
-      var(--bg-surface-raised)
-    );
-  }
-}
-
-.introjs-prevbutton {
-  order: 1;
-  margin-inline-end: auto;
-}
-
-.introjs-nextbutton,
-.introjs-donebutton {
-  order: 2;
-  margin-inline-start: auto;
-  background: var(--bg-brand);
-  color: var(--text-on-brand);
-  border-color: transparent;
-
-  &:hover,
-  &:focus {
-    background-color: var(--bg-brand);
-    background-image: var(--gradient-brand);
-    border-color: transparent;
-    color: var(--text-on-brand);
-    box-shadow: 0 8px 24px -8px var(--bg-brand);
-  }
-
-  &:active {
-    background-color: var(--bg-brand);
-    background-image: var(--gradient-brand);
-  }
-}
-
-.introjs-button.introjs-disabled,
-.introjs-button.introjs-disabled:hover,
-.introjs-button.introjs-disabled:focus {
-  background: var(--bg-disabled);
-  color: var(--text-neutral-faint);
-  border-color: transparent;
-  box-shadow: none;
-  opacity: 0.7;
-  cursor: default;
-}
-
-.introjs-helperLayer {
-  box-sizing: border-box;
-  border: 2px solid var(--role-brand);
-  border-radius: var(--radius-sm);
-  background: transparent;
-  transition:
-    border-color 150ms ease,
-    top 300ms ease-out,
-    left 300ms ease-out,
-    width 300ms ease-out,
-    height 300ms ease-out;
-}
-
-.heroic-tour-highlight {
-  border-radius: var(--radius-sm) !important;
-  background: color-mix(
-    in oklab,
-    var(--role-brand) 10%,
-    transparent
-  ) !important;
-  box-sizing: border-box;
-}
-
-.introjs-progress {
-  box-sizing: border-box;
-  height: 4px;
-  margin: 0 var(--space-lg-fixed) var(--space-md-fixed);
-  overflow: hidden;
-  background: var(--panel-divider);
-  border-radius: var(--radius-pill);
-}
-
-.introjs-progressbar {
-  height: 100%;
-  background: var(--gradient-brand);
-  border-radius: inherit;
-}
-
-.introjs-bullets {
-  padding: var(--space-2xs-fixed) 0 var(--space-sm-fixed);
-
-  ul {
-    display: inline-flex;
-    gap: var(--space-xs-fixed);
-
-    li {
-      margin: 0;
-
-      a {
-        width: 8px;
-        height: 8px;
-        background: var(--panel-divider);
-        border-radius: var(--radius-pill);
-        transition:
-          width 150ms ease,
-          background-color 150ms ease;
-
-        &:hover,
-        &:focus {
-          width: 20px;
-          background: var(--text-neutral-faint);
-          outline: none;
-        }
-
-        &.active {
-          width: 20px;
-          background: var(--role-brand);
-        }
-      }
-    }
-  }
-}
-
-.introjs-arrow.top,
-.introjs-arrow.top-right,
-.introjs-arrow.top-middle {
-  border-bottom-color: var(--tour-surface);
-}
-
-.introjs-arrow.right,
-.introjs-arrow.right-bottom {
-  border-left-color: var(--tour-surface);
-}
-
-.introjs-arrow.bottom,
-.introjs-arrow.bottom-right,
-.introjs-arrow.bottom-middle {
-  border-top-color: var(--tour-surface);
-}
-
-.introjs-arrow.left,
-.introjs-arrow.left-bottom {
-  border-right-color: var(--tour-surface);
 }
 
 .Sidebar {
@@ -7113,11 +6890,6 @@ body.controllerLayout label:focus + .InfoIcon > span {
 
   li::marker {
     color: var(--text-neutral-faint);
-  }
-
-  .changelogMention {
-    color: var(--text-accent);
-    font-weight: var(--semibold);
   }
 
   code {

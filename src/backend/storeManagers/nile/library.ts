@@ -14,13 +14,12 @@ import {
   NileInstallInfo,
   NileInstallMetadataInfo
 } from 'common/types/nile'
-import { existsSync, readFileSync, writeFileSync } from 'graceful-fs'
+import { cpSync, existsSync, readFileSync, writeFileSync } from 'graceful-fs'
 import { installStore, libraryStore } from './electronStores'
 import { getFileSize, getNileBin, removeSpecialcharacters } from 'backend/utils'
 import { callRunner } from 'backend/launcher'
 import { dirname, join } from 'path'
 import { app } from 'electron'
-import { copySync } from 'fs-extra'
 import { NileUser } from './user'
 import {
   nileConfigPath,
@@ -50,7 +49,7 @@ export default class NileLibraryManager implements LibraryManager {
       !existsSync(nileConfigPath) &&
       existsSync(globalNileConfig)
     ) {
-      copySync(globalNileConfig, nileConfigPath)
+      cpSync(globalNileConfig, nileConfigPath, { recursive: true })
       await NileUser.getUserData()
     } else if (existsSync(nileUserData)) {
       // Recover a Nile session that Zero no longer has cached, otherwise

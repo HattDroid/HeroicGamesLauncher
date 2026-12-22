@@ -219,6 +219,13 @@ export function SelectField({
         onChange={onChange}
         disabled={disabled}
         aria-label={ariaLabel}
+        // The arrow keys move on to the next control, for the controller
+        onKeyDown={(event) => {
+          if (event.key !== 'Enter' || event.target !== event.currentTarget)
+            return
+          event.preventDefault()
+          event.currentTarget.showPicker()
+        }}
       >
         {/* The browser would show the first option for an unknown value */}
         {!hasValue && <option value={value} hidden />}

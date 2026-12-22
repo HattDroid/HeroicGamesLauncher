@@ -29,13 +29,13 @@ import { ProgressBar } from 'frontend/components/UI/UpdateComponent'
 import {
   TourButton,
   SIDEBAR_TOUR_ID,
-  SidebarTour
+  SidebarTour,
+  useIsTourActive
 } from 'frontend/components/Tour'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 import HeroicIcon from 'frontend/assets/heroic-icon.svg?react'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { useTour } from 'frontend/state/TourContext'
 import { WebviewTag } from 'electron'
 
 interface SidebarItemProps {
@@ -224,7 +224,6 @@ export const HeroicVersion = React.memo(function HeroicVersion() {
         showChangelogModalOnClick) && (
         <Suspense fallback={null}>
           <ChangelogModal
-            dimissVersionCheck
             onClose={() => {
               setShowChangelogModal(false)
               setShowChangelogModalOnClick(false)
@@ -431,7 +430,7 @@ export default React.memo(function Sidebar() {
   const [isHovered, setIsHovered] = useState(false)
   const [isFocused, setIsFocused] = useState(false)
   const [isResizing, setIsResizing] = useState(false)
-  const { isTourActive } = useTour()
+  const isTourActive = useIsTourActive(SIDEBAR_TOUR_ID)
   const [currentDMElement, setCurrentDMElement] = useState<DMQueueElement>()
   const [dmState, setDmState] = useState<DownloadManagerState>('idle')
 
@@ -442,11 +441,7 @@ export default React.memo(function Sidebar() {
   // sidebar is used with the mouse, the keyboard or a controller. Pinned, it
   // stays open next to the page.
   const isOpen =
-    isPinned ||
-    isHovered ||
-    isFocused ||
-    isResizing ||
-    isTourActive(SIDEBAR_TOUR_ID)
+    isPinned || isHovered || isFocused || isResizing || isTourActive
 
   const togglePin = () => {
     localStorage.setItem('sidebar-pinned', String(!isPinned))
@@ -529,11 +524,15 @@ export default React.memo(function Sidebar() {
     >
       <aside
         className={classNames('Sidebar', isOpen ? 'open' : 'collapsed')}
-        onMouseEnter={() => setIsHovered(true)}
+        // The checks leave out the windows that open from here, like the changelog
+        onMouseEnter={({ currentTarget }) =>
+          setIsHovered(currentTarget.matches(':hover'))
+        }
         onMouseLeave={() => setIsHovered(false)}
-        onFocus={({ target }) => {
+        onFocus={({ target, currentTarget }) => {
           // Not after a click, or it would stay open
-          if (target.matches(':focus-visible')) setIsFocused(true)
+          const isInside = currentTarget.contains(target)
+          if (isInside && target.matches(':focus-visible')) setIsFocused(true)
         }}
         onBlur={({ currentTarget, relatedTarget }) => {
           if (!currentTarget.contains(relatedTarget)) setIsFocused(false)

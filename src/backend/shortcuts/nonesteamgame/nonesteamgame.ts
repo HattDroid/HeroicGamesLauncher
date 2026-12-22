@@ -10,9 +10,9 @@ import {
   readdirSync,
   renameSync,
   unlinkSync,
-  writeFileSync
+  writeFileSync,
+  readFileSync
 } from 'graceful-fs'
-import { readFileSync } from 'fs-extra'
 import { dirname, join } from 'path'
 import { getIcon } from '../utils'
 import {

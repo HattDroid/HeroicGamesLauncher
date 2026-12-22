@@ -89,7 +89,6 @@ export default {
     getGrids: makeHandlerInvoker('steamgriddb.getGrids'),
     getHeroes: makeHandlerInvoker('steamgriddb.getHeroes')
   },
-  sanitizeHtml: makeHandlerInvoker('sanitizeHtml'),
   storeNew: (storeName: string, options: Store.Options<Record<string, unknown>>) => {
     stores[storeName] = new CachedStore(options)
   },

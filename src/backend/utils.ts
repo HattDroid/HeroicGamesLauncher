@@ -699,7 +699,9 @@ const getCurrentChangelog = async (): Promise<Release | null> => {
 
   try {
     // A version can have several releases, the newest one comes first
-    const { data } = await axiosClient.get<Release[]>(GITHUB_API)
+    const { data } = await axiosClient.get<Release[]>(GITHUB_API, {
+      headers: { Accept: 'application/vnd.github.html+json' }
+    })
     const tag = `v${app.getVersion()}`
     return data.find(({ tag_name }) => tag_name.startsWith(tag)) ?? null
   } catch (error) {
