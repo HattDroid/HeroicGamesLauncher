@@ -9,7 +9,6 @@ import {
   removeFromQueue,
   resumeCurrentDownload
 } from './downloadqueue'
-import './e2eMock'
 
 import type { DMQueueElement } from 'common/types'
 

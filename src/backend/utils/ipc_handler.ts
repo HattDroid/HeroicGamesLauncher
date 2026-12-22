@@ -3,7 +3,6 @@ import { addListener, addHandler } from 'backend/ipc'
 
 import { callAbortController } from './aborthandler/aborthandler'
 import {
-  getCometVersion,
   getGogdlVersion,
   getLegendaryVersion,
   getNileVersion,
@@ -20,7 +19,6 @@ addListener('abort', (event, id) => {
 })
 addHandler('getLegendaryVersion', getLegendaryVersion)
 addHandler('getGogdlVersion', getGogdlVersion)
-addHandler('getCometVersion', getCometVersion)
 addHandler('getNileVersion', getNileVersion)
 addHandler('getAureliaVersion', getAureliaVersion)
 addHandler('getSystemInfo', async (e, cache) => getSystemInfo(cache))

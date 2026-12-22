@@ -13,7 +13,6 @@ import { dirname, join, parse } from 'path'
 
 const isPortable =
   process.platform === 'win32' &&
-  process.env.CI !== 'e2e' &&
   Boolean(app?.isPackaged)
 
 /** Folder containing Heroic.exe, or null in development and tests */

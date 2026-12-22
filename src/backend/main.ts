@@ -63,21 +63,17 @@ import {
   handleExit,
   openUrlOrFile,
   resetHeroic,
-  showAboutWindow,
   showItemInFolder,
   getFileSize,
   detectVCRedist,
   getLatestReleases,
-  getShellPath,
   getCurrentChangelog,
-  removeFolder,
   downloadDefaultWine,
   sendGameStatusUpdate,
   checkRosettaInstall,
   writeConfig,
   createNecessaryFolders,
   clearAchievementCache,
-  focusGameWindow,
   getGame
 } from './utils'
 import { startPlausible } from './utils/plausible'
@@ -151,7 +147,6 @@ import {
 import { addScannedGames, scanPresetGames } from './storeManagers/sideload/scan'
 import {
   setGameOverrides,
-  getGameOverrides,
   getAllGameOverrides,
   attachOverrides
 } from './game_overrides'
@@ -162,13 +157,10 @@ import {
   discordLink,
   epicLoginUrl,
   githubSponsorsPage,
-  heroicGithubURL,
   kofiPage,
   patreonPage,
   sidInfoUrl,
-  supportURL,
   weblateUrl,
-  wikiLink,
   wineprefixFAQ
 } from './constants/urls'
 import {
@@ -479,10 +471,7 @@ if (!gotTheLock) {
     })
     if (portableRoot) {
       logInfo('Portable: not registering the protocol', LogPrefix.Backend)
-    } else if (
-      process.env.CI !== 'e2e' &&
-      !app.isDefaultProtocolClient('heroic')
-    ) {
+    } else if (!app.isDefaultProtocolClient('heroic')) {
       if (app.setAsDefaultProtocolClient('heroic')) {
         logInfo('Registered protocol with OS.', LogPrefix.Backend)
       } else {
@@ -587,11 +576,6 @@ addOneTimeListener('frontendReady', () => {
 process.on('uncaughtException', async (err) => {
   logError(err, LogPrefix.Backend)
 
-  // We might get "object has been destroyed" exceptions in CI, since we start
-  // and close Heroic quickly there. Displaying an error box would lock up
-  // the test (until the timeout is reached), so let's not do that
-  if (process.env.CI === 'e2e') return
-
   showDialogBoxModalAuto({
     title: i18next.t(
       'box.error.uncaught-exception.title',
@@ -657,13 +641,8 @@ addHandler('checkDiskSpace', async (_e, folder): Promise<DiskSpaceData> => {
 })
 
 addHandler('isFrameless', () => isFrameless())
-addHandler('isMinimized', () => !!getMainWindow()?.isMinimized())
 addHandler('isMaximized', () => !!getMainWindow()?.isMaximized())
-addHandler('focusGameWindow', () => {
-  focusGameWindow()
-})
 addListener('minimizeWindow', () => getMainWindow()?.minimize())
-addListener('showWindow', () => getMainWindow()?.show())
 addListener('maximizeWindow', () => getMainWindow()?.maximize())
 addListener('unmaximizeWindow', () => getMainWindow()?.unmaximize())
 addListener('closeWindow', () => getMainWindow()?.close())
@@ -694,10 +673,7 @@ app.on('open-url', (event, url) => {
 
 addListener('openExternalUrl', async (event, url) => openUrlOrFile(url))
 addListener('openFolder', async (event, folder) => openUrlOrFile(folder))
-addListener('openSupportPage', async () => openUrlOrFile(supportURL))
-addListener('openReleases', async () => openUrlOrFile(heroicGithubURL))
 addListener('openWeblate', async () => openUrlOrFile(weblateUrl))
-addListener('showAboutWindow', () => showAboutWindow())
 addListener('focusMainWindow', async () => {
   const mainWindow = getMainWindow()
   if (!mainWindow) return
@@ -722,7 +698,6 @@ addListener('openGithubSponsorsPage', async () =>
 )
 addListener('openWinePrefixFAQ', async () => openUrlOrFile(wineprefixFAQ))
 addListener('openWebviewPage', async (event, url) => openUrlOrFile(url))
-addListener('openWikiLink', async () => openUrlOrFile(wikiLink))
 addListener('openSidInfoPage', async () => openUrlOrFile(sidInfoUrl))
 addListener('openCustomThemesWiki', async () =>
   openUrlOrFile(customThemesWikiLink)
@@ -736,10 +711,6 @@ addListener('showConfigFileInFolder', async (event, appName) => {
     GameConfig.get(appName).flush()
   }
   return openUrlOrFile(gameConfigPath)
-})
-
-addListener('removeFolder', async (e, [path, folderName]) => {
-  removeFolder(path, folderName)
 })
 
 addHandler('runWineCommand', async (e, args) => {
@@ -782,8 +753,6 @@ addHandler('checkGameUpdates', async (): Promise<string[]> => {
   return oldGames
 })
 
-addHandler('getEpicGamesStatus', async () => isEpicServiceOffline())
-
 addHandler('getMaxCpus', () => cpus().length)
 addHandler('getPrimaryDisplay', () => {
   const display = screen.getPrimaryDisplay()
@@ -803,8 +772,6 @@ addHandler('getGameOverride', async () =>
 addHandler('getGameSdl', async (event, appName) =>
   libraryManagerMap['legendary'].getGameSdl(appName)
 )
-
-addHandler('showUpdateSetting', () => false)
 
 addHandler('getLatestReleases', async () => {
   const { checkForUpdatesOnStartup } = GlobalConfig.get().getSettings()
@@ -909,10 +876,6 @@ addHandler('getGameSettings', async (event, appName, runner) => {
     return null
   }
 })
-
-addHandler('getGOGLinuxInstallersLangs', async (event, appName) =>
-  libraryManagerMap['gog'].getLinuxInstallersLanguages(appName)
-)
 
 addHandler(
   'getInstallInfo',
@@ -1625,8 +1588,6 @@ addHandler('gamepadAction', async (event, args) => {
   }
 })
 
-addHandler('getShellPath', async (event, path) => getShellPath(path))
-
 addHandler('getWebviewPreloadPath', () => webviewPreloadPath)
 
 addHandler('clipboardReadText', () => clipboard.readText())
@@ -1705,14 +1666,6 @@ addListener('setGameMetadataOverride', (e, args) => {
   const { appName, title, art_cover, art_square } = args
   setGameOverrides(appName, { title, art_cover, art_square })
   sendFrontendMessage('metadataChanged', getAllGameOverrides())
-})
-
-addHandler('getGameMetadataOverride', async (_e, appName) => {
-  return getGameOverrides(appName)
-})
-
-addHandler('getAllGameOverrides', async () => {
-  return getAllGameOverrides()
 })
 
 addHandler('isNative', (e, { appName, runner }) => {

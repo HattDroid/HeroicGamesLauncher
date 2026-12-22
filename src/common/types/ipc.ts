@@ -34,7 +34,6 @@ import type {
   RecentGame,
   Release,
   Runner,
-  RunnerCommandStub,
   RuntimeName,
   RunWineCommandArgs,
   SaveSyncArgs,
@@ -110,10 +109,7 @@ interface SyncIPCFunctions {
   quit: () => void
   openExternalUrl: (url: string) => void
   openFolder: (folder: string) => void
-  openSupportPage: () => void
-  openReleases: () => void
   openWeblate: () => void
-  showAboutWindow: () => void
   focusMainWindow: () => void
   openLoginPage: () => void
   openDiscordLink: () => void
@@ -122,11 +118,9 @@ interface SyncIPCFunctions {
   openGithubSponsorsPage: () => void
   openWinePrefixFAQ: () => void
   openWebviewPage: (url: string) => void
-  openWikiLink: () => void
   openSidInfoPage: () => void
   openCustomThemesWiki: () => void
   showConfigFileInFolder: (appName: string) => void
-  removeFolder: ([path, folderName]: [string, string]) => void
   clearCache: (showDialog?: boolean, fromVersionChange?: boolean) => void
   clearAchievementCache: (appName: string) => void
   resetHeroic: () => void
@@ -163,7 +157,6 @@ interface SyncIPCFunctions {
   cancelQueuedDownload: (appName: string, removeDownloaded: boolean) => void
   copySystemInfoToClipboard: () => void
   minimizeWindow: () => void
-  showWindow: () => void
   maximizeWindow: () => void
   unmaximizeWindow: () => void
   closeWindow: () => void
@@ -193,23 +186,6 @@ interface SyncIPCFunctions {
   }) => void
 }
 
-/*
- * These events should only be used during tests to stub/mock
- *
- * We have to handle them in another interface because these
- * events don't have an IpcMainEvent first argument when handled
- */
-interface TestSyncIPCFunctions {
-  setLegendaryCommandStub: (stubs: RunnerCommandStub[]) => void
-  resetLegendaryCommandStub: () => void
-  setGogdlCommandStub: (stubs: RunnerCommandStub[]) => void
-  resetGogdlCommandStub: () => void
-  setNileCommandStub: (stubs: RunnerCommandStub[]) => void
-  resetNileCommandStub: () => void
-  setDMQueueStub: (elements: DMQueueElement[]) => void
-  resetDMQueueStub: () => void
-}
-
 // ts-prune-ignore-next
 interface AsyncIPCFunctions {
   kill: (appName: string, runner: Runner) => Promise<void>
@@ -223,21 +199,17 @@ interface AsyncIPCFunctions {
   winetricksInstalled: (runner: Runner, appName: string) => Promise<string[]>
   winetricksAvailable: (runner: Runner, appName: string) => Promise<string[]>
   checkGameUpdates: () => Promise<string[]>
-  getEpicGamesStatus: () => Promise<boolean>
   updateAll: () => Promise<({ status: 'done' | 'error' | 'abort' } | null)[]>
   getMaxCpus: () => number
   getHeroicVersion: () => string
   getControllerBatteries: () => Promise<ControllerBattery[]>
   getLegendaryVersion: () => Promise<string>
   getGogdlVersion: () => Promise<string>
-  getCometVersion: () => Promise<string>
   getNileVersion: () => Promise<string>
   getAureliaVersion: () => Promise<string>
   isFullscreen: () => boolean
   isFrameless: () => boolean
   isMaximized: () => boolean
-  isMinimized: () => boolean
-  showUpdateSetting: () => boolean
   getLatestReleases: () => Promise<Release[]>
   getCurrentChangelog: () => Promise<Release | null>
   getGameInfo: (appName: string, runner: Runner) => Promise<GameInfo | null>
@@ -255,7 +227,6 @@ interface AsyncIPCFunctions {
     appName: string,
     runner: Runner
   ) => Promise<GameSettings | null>
-  getGOGLinuxInstallersLangs: (appName: string) => Promise<string[]>
   getInstallInfo: (
     appName: string,
     runner: Runner,
@@ -303,7 +274,6 @@ interface AsyncIPCFunctions {
   setSteamPlatformSwitchInstall: (
     mode: 'play' | 'switch'
   ) => Promise<'play' | 'switch'>
-  focusGameWindow: () => Promise<void>
   setSteamDlcEnabled: (dlcAppId: string, enabled: boolean) => Promise<void>
   getSteamLinuxRuntimeSettings: () => Promise<SteamLinuxRuntimeSettings>
   setSteamLinuxRuntimeSetting: (
@@ -424,7 +394,6 @@ interface AsyncIPCFunctions {
   }>
   gamepadAction: (args: GamepadActionArgs) => Promise<void>
   runWineCommandForGame: (args: RunWineCommandArgs) => Promise<ExecResult>
-  getShellPath: (path: string) => Promise<string>
   getWebviewPreloadPath: () => string
   clipboardReadText: () => Promise<string>
   getCustomThemes: () => Promise<string[]>
@@ -441,21 +410,6 @@ interface AsyncIPCFunctions {
   isAddedToSteam: (appName: string, runner: Runner) => Promise<boolean>
   getAnticheatInfo: (appNamespace: string) => Promise<AntiCheatInfo | null>
   getKnownFixes: (appName: string, runner: Runner) => KnownFixesInfo | null
-  getGameMetadataOverride: (appName: string) => Promise<{
-    title?: string
-    art_cover?: string
-    art_square?: string
-  } | null>
-  getAllGameOverrides: () => Promise<
-    Record<
-      string,
-      {
-        title?: string
-        art_cover?: string
-        art_square?: string
-      }
-    >
-  >
   getEosOverlayStatus: () => {
     isInstalled: boolean
     version?: string
@@ -672,7 +626,6 @@ interface FrontendMessages {
 
 export type {
   SyncIPCFunctions,
-  TestSyncIPCFunctions,
   AsyncIPCFunctions,
   FrontendMessages
 }

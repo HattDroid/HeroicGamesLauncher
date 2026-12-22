@@ -30,8 +30,6 @@ export function getKnownFixesFor(appName: string, runner: Runner) {
 }
 
 export async function downloadFileIfNeeded(latestFileHash: string) {
-  if (process.env.CI === 'e2e') return
-
   const localFileHash = await createMD5(fixesPath)
 
   if (latestFileHash && localFileHash === latestFileHash) {

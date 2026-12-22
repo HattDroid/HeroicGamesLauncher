@@ -22,7 +22,6 @@ import { dirname, join } from 'path'
 import { app } from 'electron'
 import { copySync } from 'fs-extra'
 import { NileUser } from './user'
-import { runNileCommandStub } from './e2eMock'
 import {
   nileConfigPath,
   nileInstalled,
@@ -491,10 +490,6 @@ export default class NileLibraryManager implements LibraryManager {
     commandParts: string[],
     options?: CallRunnerOptions
   ): Promise<ExecResult> {
-    if (process.env.CI === 'e2e') {
-      return runNileCommandStub(commandParts)
-    }
-
     const { dir, bin } = getNileBin()
 
     // Set NILE_CONFIG_PATH to a custom, Heroic-specific location so user-made

@@ -91,11 +91,6 @@ function Plausible() {
 }
 
 export async function startPlausible() {
-  if (process.env.CI === 'e2e') {
-    logInfo('Skipping Plausible Analytics in E2E tests', LogPrefix.Backend)
-    return
-  }
-
   const plausible = Plausible()
   plausible.enableAutoPageviews()
   const appVersion = app.getVersion()

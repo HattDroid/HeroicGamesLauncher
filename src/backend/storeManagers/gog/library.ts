@@ -60,7 +60,6 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { unzipSync } from 'node:zlib'
 import { readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { checkForRedistUpdates } from './redist'
-import { runGogdlCommandStub } from './e2eMock'
 import {
   gogConfigPath,
   gogInstalledConfigPath,
@@ -1460,27 +1459,6 @@ export default class GOGLibraryManager implements LibraryManager {
   }
 
   /**
-   * Gets array of possible installer languages
-   * @param appName
-   */
-  async getLinuxInstallersLanguages(appName: string) {
-    const response = await this.getProductApi(appName, ['downloads'])
-    if (response) {
-      const installers = response.data?.downloads?.installers ?? []
-      const linuxInstallers = installers.filter((value) => value.os === 'linux')
-      const possibleLanguages: string[] = []
-
-      for (const installer of linuxInstallers) {
-        possibleLanguages.push(installer.language)
-      }
-
-      return possibleLanguages
-    } else {
-      return ['en-US']
-    }
-  }
-
-  /**
    * For now returns a version (we can extend it later)
    * @param appName
    * @returns
@@ -1515,10 +1493,6 @@ export default class GOGLibraryManager implements LibraryManager {
     commandParts: string[],
     options?: CallRunnerOptions
   ): Promise<ExecResult> {
-    if (process.env.CI === 'e2e') {
-      return runGogdlCommandStub(commandParts)
-    }
-
     const { dir, bin } = getGOGdlBin()
     const authConfig = join(userDataPath, 'gog_store', 'auth.json')
 

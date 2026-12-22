@@ -51,7 +51,6 @@ import { Path } from 'backend/schemas'
 import shlex from 'shlex'
 import thirdParty from './thirdParty'
 import { Entries } from 'type-fest'
-import { runLegendaryCommandStub } from './e2eMock'
 import {
   legendaryConfigPath,
   legendaryInstalled,
@@ -903,10 +902,6 @@ export default class LegendaryLibraryManager implements LibraryManager {
     command: LegendaryCommand,
     options?: CallRunnerOptions
   ): Promise<ExecResult> {
-    if (process.env.CI === 'e2e') {
-      return runLegendaryCommandStub(command)
-    }
-
     const { dir, bin } = getLegendaryBin()
 
     // Set LEGENDARY_CONFIG_PATH to a custom, Heroic-specific location so user-made

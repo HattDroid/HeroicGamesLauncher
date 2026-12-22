@@ -6,7 +6,6 @@ import { holdMessage } from 'backend/window_suspend'
 import type {
   AsyncIPCFunctions,
   SyncIPCFunctions,
-  TestSyncIPCFunctions,
   FrontendMessages
 } from 'common/types/ipc'
 
@@ -28,13 +27,6 @@ function addOneTimeListener<ChannelName extends keyof SyncIPCFunctions>(
   ) => void
 ) {
   ipcMain.once(channel, listener as never)
-}
-
-function addTestOnlyListener<ChannelName extends keyof TestSyncIPCFunctions>(
-  channel: ChannelName,
-  listener: (...args: Parameters<TestSyncIPCFunctions[ChannelName]>) => void
-) {
-  if (process.env.CI === 'e2e') ipcMain.on(channel, listener as never)
 }
 
 function addHandler<ChannelName extends keyof AsyncIPCFunctions>(
@@ -68,7 +60,6 @@ function sendFrontendMessage<ChannelName extends keyof FrontendMessages>(
 export {
   addListener,
   addOneTimeListener,
-  addTestOnlyListener,
   addHandler,
   sendFrontendMessage
 }

@@ -31,7 +31,6 @@ let queueState: DownloadManagerState = 'idle'
 let currentElement: DMQueueElement | null = null
 let autoPaused = false
 // E2E tests seed the queue without a download to run.
-let queueHeld = false
 // Running loop stops overlapping runs.
 let queueLoop: Promise<void> | null = null
 // Failed updates; auto-update skips them.
@@ -189,14 +188,7 @@ function initQueue(): Promise<void> {
   return queueLoop
 }
 
-/** Keep seeded queue elements from starting, for e2e tests. */
-function holdQueueForTests(hold: boolean) {
-  queueHeld = hold
-}
-
 async function runQueue() {
-  if (queueHeld) return
-
   // Drop Steam backlog entries we cancelled.
   const queuedSteam = new Set(
     downloadManager
@@ -671,6 +663,5 @@ export {
   pauseCurrentDownload,
   resumeCurrentDownload,
   isRunning,
-  isPaused,
-  holdQueueForTests
+  isPaused
 }

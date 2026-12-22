@@ -9,8 +9,6 @@ import { pipeline } from 'node:stream/promises'
 
 // fetch latest versions of wine/proton/gptk and anticheat data if needed
 export const fetchLastestReleases = () => {
-  if (process.env.CI === 'e2e') return
-
   runOnceWhenOnline(async () => {
     const url =
       'https://raw.githubusercontent.com/Heroic-Games-Launcher/releases-info/refs/heads/main/release-data.json'

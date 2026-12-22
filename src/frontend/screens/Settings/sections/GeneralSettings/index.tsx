@@ -13,7 +13,6 @@ import { ThemeSelector } from 'frontend/components/UI/ThemeSelector'
 import { SettingsCard } from 'frontend/components/UI'
 import {
   AutoUpdateGames,
-  CheckUpdatesOnStartup,
   DefaultInstallPath,
   DiscordRPC,
   HideChangelogOnStartup,
@@ -69,7 +68,6 @@ export default function GeneralSettings() {
         title={t('settings.section.downloads', 'Downloads')}
       >
         <AutoUpdateGames />
-        <CheckUpdatesOnStartup />
         <MaxWorkers />
         <SteamPlatformSwitchInstall />
         <DownloadUnits />
