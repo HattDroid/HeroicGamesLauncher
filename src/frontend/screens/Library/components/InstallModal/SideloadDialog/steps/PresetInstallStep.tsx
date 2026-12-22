@@ -3,7 +3,8 @@ import {
   LoaderCircle,
   MonitorDown,
   Search,
-  TriangleAlert
+  TriangleAlert,
+  type LucideIcon
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
@@ -59,18 +60,23 @@ export default function PresetInstallStep({
     </Button>
   )
 
+  const status = (glyph: LucideIcon, text: string, className?: string) => (
+    <div className="sideloadPresetInstall__status">
+      <Icon glyph={glyph} size="lg" className={className} />
+      <span>{text}</span>
+    </div>
+  )
+
   if (phase === 'done') {
     return (
       <div className="sideloadPresetInstall">
-        <div className="sideloadPresetInstall__status">
-          <Icon glyph={CircleCheck} size="lg" />
-          <span>
-            {t(
-              'sideload.presets.done',
-              'Executable found, you can finish the setup.'
-            )}
-          </span>
-        </div>
+        {status(
+          CircleCheck,
+          t(
+            'sideload.presets.done',
+            'Executable found, you can finish the setup.'
+          )
+        )}
         <p className="sideloadPresetInstall__hint">
           {t(
             'sideload.presets.next-steps',
@@ -146,22 +152,18 @@ export default function PresetInstallStep({
   }
 
   if (phase === 'downloading') {
+    const label = t(
+      'sideload.presets.downloading',
+      'Downloading the installer…'
+    )
     return (
       <div className="sideloadPresetInstall">
-        <div className="sideloadPresetInstall__status">
-          <Icon glyph={MonitorDown} size="lg" />
-          <span>
-            {t('sideload.presets.downloading', 'Downloading the installer…')}
-          </span>
-        </div>
+        {status(MonitorDown, label)}
         <ProgressBar
           value={downloadProgress}
           showValue
           size="md"
-          label={t(
-            'sideload.presets.downloading',
-            'Downloading the installer…'
-          )}
+          label={label}
         />
         <p className="sideloadPresetInstall__hint">
           {t(
@@ -175,36 +177,18 @@ export default function PresetInstallStep({
     )
   }
 
-  if (phase === 'detecting') {
-    return (
-      <div className="sideloadPresetInstall">
-        <div className="sideloadPresetInstall__status">
-          <Icon glyph={Search} size="lg" />
-          <span>
-            {t(
-              'sideload.presets.detecting',
-              'Looking for the installed application…'
-            )}
-          </span>
-        </div>
-        <div className="sideloadPresetInstall__actions">{cancelButton}</div>
-      </div>
-    )
-  }
-
   if (phase === 'running') {
     return (
       <div className="sideloadPresetInstall sideloadPresetInstall--running">
-        <div className="sideloadPresetInstall__status">
-          <Icon glyph={LoaderCircle} size="lg" className="spinner" />
-          <span>
-            {t(
-              'sideload.presets.running.title',
-              'Complete the {{title}} installation',
-              { title: presetTitle }
-            )}
-          </span>
-        </div>
+        {status(
+          LoaderCircle,
+          t(
+            'sideload.presets.running.title',
+            'Complete the {{title}} installation',
+            { title: presetTitle }
+          ),
+          'spinner'
+        )}
         <p className="sideloadPresetInstall__hint">
           {t(
             'sideload.presets.running.description',
@@ -245,12 +229,18 @@ export default function PresetInstallStep({
 
   return (
     <div className="sideloadPresetInstall">
-      <div className="sideloadPresetInstall__status">
-        <Icon glyph={TriangleAlert} size="lg" />
-        <span>
-          {t('sideload.presets.preparing', 'Preparing the installer…')}
-        </span>
-      </div>
+      {phase === 'detecting'
+        ? status(
+            Search,
+            t(
+              'sideload.presets.detecting',
+              'Looking for the installed application…'
+            )
+          )
+        : status(
+            TriangleAlert,
+            t('sideload.presets.preparing', 'Preparing the installer…')
+          )}
       <div className="sideloadPresetInstall__actions">{cancelButton}</div>
     </div>
   )

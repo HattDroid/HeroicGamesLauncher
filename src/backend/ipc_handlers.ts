@@ -60,7 +60,6 @@ import { loadProtonShortcutsEntries } from './utils/proton_shortcuts'
 import { getLogFilePath } from './logger/formatter'
 import {
   uploadLogFile,
-  deleteUploadedLogFile,
   getUploadedLogFiles
 } from './logger/uploader'
 import { readLastBytes } from 'backend/utils/filesystem'
@@ -437,9 +436,6 @@ addListener('showLogFileInFolder', (e, args) =>
 )
 
 addHandler('uploadLogFile', async (e, name, args) => uploadLogFile(name, args))
-addHandler('deleteUploadedLogFile', async (e, url) =>
-  deleteUploadedLogFile(url)
-)
 addHandler('getUploadedLogFiles', async () => getUploadedLogFiles())
 
 addHandler('installWineVersion', async (e, release) => {

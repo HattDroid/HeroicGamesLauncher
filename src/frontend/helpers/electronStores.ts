@@ -91,10 +91,8 @@ class CacheStore<ValueType, KeyType extends string = string> {
     if (!lastUpdateTimestamp) {
       return fallback
     }
-    const updateDate = new Date(lastUpdateTimestamp)
-    const msSinceUpdate = Date.now() - updateDate.getTime()
-    const minutesSinceUpdate = msSinceUpdate / 1000 / 60
-    if (this.lifespan && minutesSinceUpdate > this.lifespan) {
+    const age = Date.now() - new Date(lastUpdateTimestamp).getTime()
+    if (this.lifespan && age > this.lifespan * 60_000) {
       window.api.storeDelete(this.storeName, key)
       window.api.storeDelete(this.storeName, `__timestamp.${key}`)
       return

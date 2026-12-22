@@ -18,27 +18,20 @@ const UploadedLogFileItem = memo(function UploadedLogFileItem(
   const { url, name, uploadedAt } = props
   const { t } = useTranslation()
 
-  const uploadedAgoText = useMemo(() => {
-    const minutesAgo = Math.round((Date.now() - uploadedAt) / 1000 / 60)
-    const showHours = minutesAgo > 60
-    if (showHours) {
-      return t(
-        'setting.log.upload.hours-ago',
-        'Uploaded {{hoursAgo, relativetime(hours)}}',
-        { hoursAgo: -Math.round(minutesAgo / 60) }
-      )
-    }
-    return t(
-      'setting.log.upload.minutes-ago',
-      'Uploaded {{minutesAgo, relativetime(minutes)}}',
-      {
-        minutesAgo: -minutesAgo
-      }
-    )
-  }, [(Date.now() - uploadedAt) / 1000 / 60 > 60])
+  const minutesAgo = Math.round((Date.now() - uploadedAt) / 1000 / 60)
+  const uploadedAgoText =
+    minutesAgo > 60
+      ? t(
+          'setting.log.upload.hours-ago',
+          'Uploaded {{hoursAgo, relativetime(hours)}}',
+          { hoursAgo: -Math.round(minutesAgo / 60) }
+        )
+      : t(
+          'setting.log.upload.minutes-ago',
+          'Uploaded {{minutesAgo, relativetime(minutes)}}',
+          { minutesAgo: -minutesAgo }
+        )
 
-  // TODO: Added here so we don't lose the translation for when we add this back
-  // t('setting.log.upload.delete', 'Request log file deletion')
   return (
     <tr>
       <td>{name}</td>
@@ -50,12 +43,6 @@ const UploadedLogFileItem = memo(function UploadedLogFileItem(
         >
           <ExternalLink color="var(--accent)" />
         </SvgButton>
-        {/* <SvgButton
-          onClick={async () => window.api.deleteUploadedLogFile(url)}
-          title={t('setting.log.upload.delete', 'Request log file deletion')}
-        >
-          <Delete color="error" />
-        </SvgButton> */}
       </td>
     </tr>
   )

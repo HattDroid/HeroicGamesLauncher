@@ -14,51 +14,52 @@ interface PresencePayload {
   game_id?: string
 }
 
-let CURRENT_GAME = ''
-let interval: NodeJS.Timeout
+let currentGame = ''
+let interval: NodeJS.Timeout | undefined
 
 function setCurrentGame(game: string) {
-  CURRENT_GAME = game
+  currentGame = game
+}
+
+/** The status address and login, if presence can be changed right now */
+async function getStatusRequest(ignoreSetting = false) {
+  const { disablePlaytimeSync, disableGOGPresence } =
+    GlobalConfig.get().getSettings()
+  if (
+    disablePlaytimeSync ||
+    (disableGOGPresence && !ignoreSetting) ||
+    !GOGUser.isLoggedIn() ||
+    !isOnline()
+  )
+    return
+  const credentials = await GOGUser.getCredentials()
+  if (!credentials) return
+  return {
+    url: `https://presence.gog.com/users/${credentials.user_id}/status`,
+    config: { headers: { Authorization: `Bearer ${credentials.access_token}` } }
+  }
 }
 
 async function setPresence() {
   try {
-    const { disablePlaytimeSync, disableGOGPresence } =
-      GlobalConfig.get().getSettings()
-    if (
-      disableGOGPresence ||
-      disablePlaytimeSync ||
-      !GOGUser.isLoggedIn() ||
-      !isOnline()
-    )
-      return
-    const credentials = await GOGUser.getCredentials()
-    if (!credentials) return
+    const request = await getStatusRequest()
+    if (!request) return
 
-    if (!interval) {
-      interval = setInterval(setPresence, 5 * 60 * 1000)
-    }
+    interval ??= setInterval(setPresence, 5 * 60 * 1000)
 
     const payload: PresencePayload = {
       application_type: 'Heroic Games Launcher',
       force_update: false,
       presence: 'online',
       version: app.getVersion(),
-      game_id: undefined
+      game_id: currentGame || undefined
     }
-
-    if (CURRENT_GAME !== '') {
-      payload.game_id = CURRENT_GAME
-    }
-
-    const response = await axiosClient.post(
-      `https://presence.gog.com/users/${credentials.user_id}/status`,
+    const { status } = await axiosClient.post(
+      request.url,
       payload,
-      { headers: { Authorization: `Bearer ${credentials.access_token}` } }
+      request.config
     )
-    if (response.status === 204) {
-      logInfo('GOG presence set', LogPrefix.Gog)
-    }
+    if (status === 204) logInfo('GOG presence set', LogPrefix.Gog)
   } catch (e) {
     logError(['Failed to set gog presence', e], LogPrefix.Gog)
   }
@@ -66,27 +67,13 @@ async function setPresence() {
 
 async function deletePresence(force = false) {
   try {
-    const { disablePlaytimeSync, disableGOGPresence } =
-      GlobalConfig.get().getSettings()
-    if (
-      disablePlaytimeSync ||
-      (!force && disableGOGPresence) ||
-      !GOGUser.isLoggedIn() ||
-      !isOnline()
-    )
-      return
-    const credentials = await GOGUser.getCredentials()
-    if (!credentials) {
-      return
-    }
+    const request = await getStatusRequest(force)
+    if (!request) return
+
     clearInterval(interval)
-    const response = await axiosClient.delete(
-      `https://presence.gog.com/users/${credentials.user_id}/status`,
-      { headers: { Authorization: `Bearer ${credentials.access_token}` } }
-    )
-    if (response.status === 204) {
-      logInfo('GOG presence deleted', LogPrefix.Gog)
-    }
+    interval = undefined
+    const { status } = await axiosClient.delete(request.url, request.config)
+    if (status === 204) logInfo('GOG presence deleted', LogPrefix.Gog)
   } catch (e) {
     logError(['Failed to delete gog presence', e], LogPrefix.Gog)
   }

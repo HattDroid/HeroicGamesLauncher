@@ -37,7 +37,13 @@ import {
   setupWineEnvVars,
   validWine
 } from '../launcher'
-import { chmod, copyFile as copyFilePromise, readFile } from 'fs/promises'
+import {
+  chmod,
+  copyFile as copyFilePromise,
+  readFile,
+  stat,
+  writeFile
+} from 'fs/promises'
 import {
   any_gpu_supports_version,
   get_nvngx_path,
@@ -47,10 +53,6 @@ import { lt as semverLt } from 'semver'
 import { createAbortController } from '../utils/aborthandler/aborthandler'
 import { libraryManagerMap } from '../storeManagers'
 import { sendFrontendMessage } from '../ipc'
-import {
-  DAYS,
-  downloadFile as downloadFileInet
-} from '../utils/inet/downloader'
 import { getUmuPath, isUmuSupported } from 'backend/utils/compatibility_layers'
 import { summarizeError } from 'backend/utils/text'
 import { toolsPath, userHome } from 'backend/constants/paths'
@@ -495,11 +497,14 @@ export const Winetricks = {
 
     try {
       logInfo('Downloading Winetricks', LogPrefix.WineTricks)
-      await downloadFileInet(url, {
-        writeToFile: path,
-        maxCache: 7 * DAYS,
-        axiosConfig: { responseType: 'text' }
-      })
+      const lastDownload = await stat(path).catch(() => null)
+      const oneWeekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000
+      if (!lastDownload || lastDownload.mtimeMs < oneWeekAgo) {
+        const { data } = await axiosClient.get<string>(url, {
+          responseType: 'text'
+        })
+        await writeFile(path, data)
+      }
       await chmod(path, 0o755)
       return
     } catch (error) {

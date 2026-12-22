@@ -29,7 +29,7 @@ export async function getUmuId(
   const store = storeMapping[runner]
   const key = `${runner}_${appName}`
   const cachedValue = umuStore.get(key)
-  if (cachedValue) {
+  if (cachedValue !== undefined) {
     return cachedValue
   }
   const response = await axios

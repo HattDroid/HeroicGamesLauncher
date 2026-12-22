@@ -1,5 +1,5 @@
 
-import { useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
@@ -46,7 +46,12 @@ interface Props {
   onClose: () => void
 }
 
+/** Mounted only while open, so every import starts from scratch */
 export default function ImportExportWizard({ open, onClose }: Props) {
+  return open ? <Wizard onClose={onClose} /> : null
+}
+
+function Wizard({ onClose }: Pick<Props, 'onClose'>) {
   const { t } = useTranslation()
   const { platform } = useContext(ContextProvider)
 
@@ -85,36 +90,15 @@ export default function ImportExportWizard({ open, onClose }: Props) {
   const [applyResult, setApplyResult] = useState<HeroicApplyResult | null>(null)
   const [wineBusy, setWineBusy] = useState(false)
 
-  const sessionRef = useRef(0)
-
-  useEffect(() => {
-    if (!open) {
-      sessionRef.current += 1
-      setStep(0)
-      setFilePath('')
-      setValidation(null)
-      setValidateError(null)
-      setApplyResult(null)
-      setAppFilter('')
-      setPathChoices({})
-      setOverwriteGlobal(false)
-      setIncludeGlobal(true)
-      setIncludeCategories(true)
-      setIncludePlaytime(true)
-      setIncludedCredentials(DEFAULT_CREDENTIALS)
-      setDownloadMissingGames(true)
-    }
-  }, [open])
-
   useEffect(() => {
     if (!validation) return
     setIncludedApps(new Set(validation.perGameAppNames))
 
-    const creds: Partial<Record<Runner, boolean>> = {}
-    for (const cred of validation.credentials) {
-      creds[cred.runner] = cred.present
-    }
-    setIncludedCredentials(creds)
+    setIncludedCredentials(
+      Object.fromEntries(
+        validation.credentials.map(({ runner, present }) => [runner, present])
+      )
+    )
 
     const initial: Record<string, PathChoice> = {}
     for (const issue of validation.pathIssues) {
@@ -157,23 +141,17 @@ export default function ImportExportWizard({ open, onClose }: Props) {
 
   async function pickBackupFile(path: string) {
     setFilePath(path)
-    await runValidation(path)
-  }
-
-  async function runValidation(path: string) {
-    const session = sessionRef.current
     setValidating(true)
     setValidateError(null)
     try {
       const report = await window.api.validateHeroicBackup(path)
-      if (session !== sessionRef.current) return
       if (report.ok) {
         setValidation(report)
         setStep(1)
       } else {
         setValidation(null)
         setValidateError(
-          report.errors.join(' — ') ||
+          report.errors.join('; ') ||
             t(
               'import-export.invalid-backup',
               'This file is not a valid Zero backup.'
@@ -181,10 +159,9 @@ export default function ImportExportWizard({ open, onClose }: Props) {
         )
       }
     } catch (err) {
-      if (session !== sessionRef.current) return
       setValidateError(String(err))
     } finally {
-      if (session === sessionRef.current) setValidating(false)
+      setValidating(false)
     }
   }
 
@@ -251,7 +228,6 @@ export default function ImportExportWizard({ open, onClose }: Props) {
         includedWineVersions: Array.from(includedWineVersions)
       })
       setApplyResult(result)
-      setStep(6)
     } catch (err) {
       setApplyResult({
         ok: false,
@@ -261,13 +237,11 @@ export default function ImportExportWizard({ open, onClose }: Props) {
         warnings: [],
         errors: [String(err)]
       })
-      setStep(6)
     } finally {
+      setStep(6)
       setApplying(false)
     }
   }
-
-  if (!open) return null
 
   const guardedClose = () => {
     if (wineBusy || applying) return
@@ -312,9 +286,7 @@ export default function ImportExportWizard({ open, onClose }: Props) {
           {step === 0 && (
             <StepPickFile
               filePath={filePath}
-              onPick={(path) => {
-                void pickBackupFile(path)
-              }}
+              onPick={(path) => void pickBackupFile(path)}
               validating={validating}
               error={validateError}
             />

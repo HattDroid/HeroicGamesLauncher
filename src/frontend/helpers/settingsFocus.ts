@@ -53,41 +53,50 @@ export function clearGamepadRowFocus() {
   document
     .querySelectorAll('.SettingRow.gamepad-focus')
     .forEach((row) => row.classList.remove('gamepad-focus'))
-  document
-    .querySelectorAll('[data-gamepad-focused]')
-    .forEach((element) => element.removeAttribute('data-gamepad-focused'))
-  document
-    .querySelectorAll('[data-gamepad-tab-focused]')
-    .forEach((element) => element.removeAttribute('data-gamepad-tab-focused'))
+  for (const attribute of [
+    'data-gamepad-focused',
+    'data-gamepad-tab-focused'
+  ]) {
+    document
+      .querySelectorAll(`[${attribute}]`)
+      .forEach((element) => element.removeAttribute(attribute))
+  }
+}
+
+function focusMarked(element: HTMLElement, attribute: string) {
+  clearGamepadRowFocus()
+  element.focus()
+  element.setAttribute(attribute, 'true')
+  element.addEventListener(
+    'focusout',
+    () => element.removeAttribute(attribute),
+    { once: true }
+  )
 }
 
 function focusControl(element: HTMLElement) {
-  clearGamepadRowFocus()
-  element.focus()
-  element.setAttribute('data-gamepad-focused', 'true')
+  focusMarked(element, 'data-gamepad-focused')
 
   const row = element.closest<HTMLElement>('.SettingRow')
-  if (row) row.classList.add('gamepad-focus')
-
+  row?.classList.add('gamepad-focus')
   element.addEventListener(
     'focusout',
-    () => {
-      element.removeAttribute('data-gamepad-focused')
-      row?.classList.remove('gamepad-focus')
-    },
+    () => row?.classList.remove('gamepad-focus'),
     { once: true }
   )
 }
 
 export function focusTabControl(tab: HTMLElement) {
-  clearGamepadRowFocus()
-  tab.focus()
-  tab.setAttribute('data-gamepad-tab-focused', 'true')
-  tab.addEventListener(
-    'focusout',
-    () => tab.removeAttribute('data-gamepad-tab-focused'),
-    { once: true }
-  )
+  focusMarked(tab, 'data-gamepad-tab-focused')
+}
+
+/** Focuses the control before or after the current one, if there is one */
+function focusNeighbour(scope: HTMLElement, direction: 1 | -1): boolean {
+  const controls = getFocusableControls(scope)
+  const current = controls.indexOf(document.activeElement as HTMLElement)
+  const next = current === -1 ? undefined : controls[current + direction]
+  if (next) focusControl(next)
+  return !!next
 }
 
 export function focusFirstControlIn(
@@ -119,29 +128,16 @@ export function moveSettingsFocus(direction: 1 | -1): boolean {
   const scope = getActiveSettingsScope()
   if (!scope) return false
 
-  const controls = getFocusableControls(scope)
-  const current = controls.indexOf(document.activeElement as HTMLElement)
+  if (focusNeighbour(scope, direction)) return true
 
   // Empty search: Down enters the active panel. Other out-of-scope focus
   // (nav/tab bar) keeps spatial navigation.
-  if (current === -1) {
-    const active = document.activeElement as HTMLElement | null
-    const emptySearch =
-      active?.tagName === 'INPUT' &&
-      !!active.closest('.settingsSearchRow') &&
-      (active as HTMLInputElement).value === ''
-
-    if (direction === 1 && emptySearch) {
-      return focusFirstControlIn(scope)
-    }
-    return false
-  }
-
-  const next = controls[current + direction]
-  if (!next) return false
-
-  focusControl(next)
-  return true
+  const active = document.activeElement
+  const inEmptySearch =
+    active instanceof HTMLInputElement &&
+    !!active.closest('.settingsSearchRow') &&
+    active.value === ''
+  return direction === 1 && inEmptySearch && focusFirstControlIn(scope)
 }
 
 /**
@@ -159,15 +155,7 @@ export function moveFocusSequentially(direction: 1 | -1): boolean {
       ? settingsScope
       : document.body
 
-  const controls = getFocusableControls(scope)
-  const current = active ? controls.indexOf(active) : -1
-  if (current === -1) return false
-
-  const next = controls[current + direction]
-  if (!next) return false
-
-  focusControl(next)
-  return true
+  return focusNeighbour(scope, direction)
 }
 
 function isTextEditingControl(element: HTMLElement | null): boolean {
@@ -183,9 +171,7 @@ function isTextEditingControl(element: HTMLElement | null): boolean {
 function isEditingControl(element: HTMLElement | null): boolean {
   if (!element) return false
   if (element.closest('[contenteditable="true"]')) return true
-  if (element.tagName === 'TEXTAREA' || element.tagName === 'SELECT')
-    return true
-  return isTextEditingControl(element)
+  return element.tagName === 'SELECT' || isTextEditingControl(element)
 }
 
 export function moveSettingsFocusHorizontal(direction: 1 | -1): boolean {
@@ -193,15 +179,7 @@ export function moveSettingsFocusHorizontal(direction: 1 | -1): boolean {
   const row = active?.closest<HTMLElement>('.SettingRow')
   if (!row || isTextEditingControl(active)) return false
 
-  const controls = getFocusableControls(row)
-  const current = controls.indexOf(active as HTMLElement)
-  if (current === -1) return false
-
-  const next = controls[current + direction]
-  if (!next) return false
-
-  focusControl(next)
-  return true
+  return focusNeighbour(row, direction)
 }
 
 export function getVisibleTabButtons(tablist: HTMLElement): HTMLElement[] {

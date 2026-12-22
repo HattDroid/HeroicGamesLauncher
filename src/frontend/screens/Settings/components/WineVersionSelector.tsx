@@ -13,6 +13,17 @@ import CodeweaversLogo from 'frontend/assets/codeweavers_icon.svg?react'
 import GELogo from 'frontend/assets/ge-logo.svg?react'
 import CachyOSLogo from 'frontend/assets/cachyos-logo.svg?react'
 
+/** Where installed Wine and Proton versions are looked for */
+const WINE_FOLDERS = [
+  '~/.config/heroic/tools/wine',
+  '~/.config/heroic/tools/proton',
+  '~/.steam/root/compatibilitytools.d',
+  '~/.steam/steamapps/common',
+  '~/.local/share/lutris/runners/wine',
+  '~/.var/app/com.valvesoftware.Steam (Steam Flatpak)',
+  '/usr/share/steam'
+]
+
 interface ListItemProps {
   version: WineInstallation
 }
@@ -105,14 +116,7 @@ export default function WineVersionSelector() {
   }, [isLinux])
 
   useEffect(() => {
-    const updateWine = async () => {
-      const winePathExists = await window.api.pathExists(wineVersion.bin)
-      if (!winePathExists) {
-        return setValidWine(false)
-      }
-      return setValidWine(true)
-    }
-    void updateWine()
+    void window.api.pathExists(wineVersion.bin).then(setValidWine)
   }, [wineVersion])
 
   if (!altWine) {
@@ -129,7 +133,7 @@ export default function WineVersionSelector() {
       htmlId="setWineVersion"
       onChange={(event) =>
         setWineVersion(
-          altWine.filter(({ name }) => name === event.target.value)[0]
+          altWine.find(({ name }) => name === event.target.value)!
         )
       }
       value={wineVersion.name}
@@ -186,29 +190,11 @@ export default function WineVersionSelector() {
                   <>
                     <span>{t('help.wine.part1')}</span>
                     <ul>
-                      <li>
-                        <i>~/.config/heroic/tools/wine</i>
-                      </li>
-                      <li>
-                        <i>~/.config/heroic/tools/proton</i>
-                      </li>
-                      <li>
-                        <i>~/.steam/root/compatibilitytools.d</i>
-                      </li>
-                      <li>
-                        <i>~/.steam/steamapps/common</i>
-                      </li>
-                      <li>
-                        <i>~/.local/share/lutris/runners/wine</i>
-                      </li>
-                      <li>
-                        <i>
-                          ~/.var/app/com.valvesoftware.Steam (Steam Flatpak)
-                        </i>
-                      </li>
-                      <li>
-                        <i>/usr/share/steam</i>
-                      </li>
+                      {WINE_FOLDERS.map((folder) => (
+                        <li key={folder}>
+                          <i>{folder}</i>
+                        </li>
+                      ))}
                     </ul>
                     <span>{t('help.wine.part2')}</span>
                   </>

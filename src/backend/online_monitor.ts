@@ -6,8 +6,8 @@ import axios from 'axios'
 import EventEmitter from 'node:events'
 
 let status: ConnectivityStatus
-let abortController: AbortController
-let retryTimer: NodeJS.Timeout
+let abortController: AbortController | undefined
+let retryTimer: NodeJS.Timeout | undefined
 let retryIn = 0
 const defaultTimeBetweenRetries = 5
 let timeBetweenRetries = defaultTimeBetweenRetries
@@ -20,19 +20,13 @@ const setStatus = (newStatus: ConnectivityStatus) => {
   status = newStatus
 
   // start pinging if needed or cancel pings
-  switch (status) {
-    case 'check-online':
-      pingSites()
-      break
-    default:
-      retryIn = 0
-      timeBetweenRetries = defaultTimeBetweenRetries
-      if (abortController) {
-        abortController.abort()
-      }
-      if (retryTimer) {
-        clearTimeout(retryTimer)
-      }
+  if (status === 'check-online') {
+    pingSites()
+  } else {
+    retryIn = 0
+    timeBetweenRetries = defaultTimeBetweenRetries
+    abortController?.abort()
+    clearTimeout(retryTimer)
   }
 
   // events
@@ -48,76 +42,62 @@ const retry = (seconds: number) => {
     retryIn: seconds
   })
 
+  clearTimeout(retryTimer)
   if (seconds) {
-    // if still counting down, repeat
-    if (retryTimer) {
-      clearTimeout(retryTimer)
-    }
     retryTimer = setTimeout(() => retry(seconds - 1), 1000)
   } else {
-    // else, retry pings
     pingSites()
   }
 }
 
-const ping = async (url: string, signal: AbortSignal) => {
-  return axios.head(url, {
-    timeout: 10000,
-    signal,
-    headers: { 'Cache-Control': 'no-cache' }
-  })
-}
+const pingedSites = [
+  'https://github.com',
+  'https://store.epicgames.com',
+  'https://gog.com',
+  'https://cloudflare-dns.com/'
+]
 
 const pingSites = () => {
   logInfo(`Pinging external endpoints`, LogPrefix.Connection)
+  abortController?.abort()
   abortController = new AbortController()
+  const { signal } = abortController
 
-  const ping1 = ping('https://github.com', abortController.signal)
-  const ping2 = ping('https://store.epicgames.com', abortController.signal)
-  const ping3 = ping('https://gog.com', abortController.signal)
-  const ping4 = ping('https://cloudflare-dns.com/', abortController.signal)
-
-  Promise.any([ping1, ping2, ping3, ping4])
+  Promise.any(
+    pingedSites.map(async (url) =>
+      axios.head(url, {
+        timeout: 10000,
+        signal,
+        headers: { 'Cache-Control': 'no-cache' }
+      })
+    )
+  )
+    // This also cancels the remaining pings
     .then(() => {
-      setStatus('online')
-      abortController.abort() // abort the rest
-      timeBetweenRetries = defaultTimeBetweenRetries
+      if (!signal.aborted) setStatus('online')
     })
     .catch((error) => {
-      logInfo('All ping requests failed:', LogPrefix.Connection)
-      logInfo(error, LogPrefix.Connection)
+      // The status was decided in the meantime
+      if (signal.aborted) return
+      logInfo(['All ping requests failed:', error], LogPrefix.Connection)
       retry(timeBetweenRetries)
-      timeBetweenRetries = timeBetweenRetries + defaultTimeBetweenRetries
+      timeBetweenRetries += defaultTimeBetweenRetries
     })
 }
 
 export const initOnlineMonitor = () => {
   // listen to events from the frontend
-  addListener(
-    'connectivity-changed',
-    (event, newStatus: ConnectivityStatus): void => {
-      setStatus(newStatus)
-    }
+  addListener('connectivity-changed', (event, newStatus) =>
+    setStatus(newStatus)
   )
 
-  if (net.isOnline()) {
-    // set initial status and ping external sites
-    setStatus('check-online')
-  } else {
-    setStatus('offline')
-  }
+  // set initial status and ping external sites
+  setStatus(net.isOnline() ? 'check-online' : 'offline')
 
   // listen to the frontend asking for current status
-  addHandler(
-    'get-connectivity-status',
-    (): { status: ConnectivityStatus; retryIn: number } => {
-      return { status, retryIn }
-    }
-  )
+  addHandler('get-connectivity-status', () => ({ status, retryIn }))
 
-  addListener('set-connectivity-online', () => {
-    setStatus('online')
-  })
+  addListener('set-connectivity-online', () => setStatus('online'))
 }
 
 export const onConnectivityChange = (

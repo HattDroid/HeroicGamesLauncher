@@ -14,10 +14,4 @@ window.api.logFileUploadedSlot((e, url, data) =>
   useUploadedLogFiles.setState({ [url]: data })
 )
 
-window.api.logFileUploadDeletedSlot((e, url) => {
-  const currentLogFiles = useUploadedLogFiles.getState()
-  delete currentLogFiles[url]
-  useUploadedLogFiles.setState({ ...currentLogFiles }, true)
-})
-
 export default useUploadedLogFiles

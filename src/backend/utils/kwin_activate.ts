@@ -23,6 +23,14 @@ async function qdbus(args: string[]): Promise<string> {
   throw new Error('qdbus not available')
 }
 
+const unloadScript = async () =>
+  qdbus([
+    'org.kde.KWin',
+    '/Scripting',
+    'org.kde.kwin.Scripting.unloadScript',
+    SCRIPT_NAME
+  ]).catch(() => '')
+
 // KWin denies focus stealing on Wayland
 export async function kwinActivateWindow(caption: string): Promise<void> {
   if (process.platform !== 'linux') return
@@ -55,12 +63,7 @@ export async function kwinActivateWindow(caption: string): Promise<void> {
   )
   await writeFile(file, script)
   try {
-    await qdbus([
-      'org.kde.KWin',
-      '/Scripting',
-      'org.kde.kwin.Scripting.unloadScript',
-      SCRIPT_NAME
-    ]).catch(() => '')
+    await unloadScript()
     const id = await qdbus([
       'org.kde.KWin',
       '/Scripting',
@@ -73,12 +76,7 @@ export async function kwinActivateWindow(caption: string): Promise<void> {
       `/Scripting/Script${id}`,
       'org.kde.kwin.Script.run'
     ])
-    await qdbus([
-      'org.kde.KWin',
-      '/Scripting',
-      'org.kde.kwin.Scripting.unloadScript',
-      SCRIPT_NAME
-    ]).catch(() => '')
+    await unloadScript()
   } finally {
     await unlink(file).catch(() => {})
   }

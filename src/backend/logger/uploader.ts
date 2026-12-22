@@ -14,25 +14,7 @@ const uploadedLogFileStore = new TypeCheckedStoreBackend('uploadedLogs', {
   accessPropertiesByDotNotation: false
 })
 
-async function sendRequestToApi(
-  formData: FormData | string,
-  url = 'https://dpaste.com/api/v2/'
-) {
-  return fetch(url, {
-    body: formData,
-    method: 'post',
-    headers: {
-      'User-Agent': `ZeroGameLauncher/${app.getVersion()}`,
-      'Content-Type': 'application/x-www-form-urlencoded'
-    }
-  }).catch((err) => {
-    logError([`Failed to send data to dpaste.com:`, err], LogPrefix.LogUploader)
-    return null
-  })
-}
-
-const KiB = 1024
-const MiB = KiB * 1024
+const MAX_UPLOAD_SIZE = 10 * 1024 * 1024
 const EXPIRY_DAYS = 2
 
 /**
@@ -63,20 +45,26 @@ async function uploadLogFile(
   getLogFileArgs: Parameters<typeof getLogFilePath>[0]
 ): Promise<false | [string, UploadedLogData]> {
   const fileLocation = getLogFilePath(getLogFileArgs)
-  const fileContents = await readPartOfFile(fileLocation, 10 * MiB)
+  const fileContents = await readPartOfFile(fileLocation, MAX_UPLOAD_SIZE)
 
   const formData = `content=${encodeURIComponent(fileContents.toString())}&expiry_days=${EXPIRY_DAYS}`
 
-  const response = await sendRequestToApi(formData)
+  const response = await fetch('https://dpaste.com/api/v2/', {
+    body: formData,
+    method: 'post',
+    headers: {
+      'User-Agent': `ZeroGameLauncher/${app.getVersion()}`,
+      'Content-Type': 'application/x-www-form-urlencoded'
+    }
+  }).catch((err) => {
+    logError([`Failed to send data to dpaste.com:`, err], LogPrefix.LogUploader)
+    return null
+  })
   if (!response) return false
 
-  // TODO: dpaste.com does not support deleting files, there's not token
-  // Setting 1 here so I don't have to remove all the code, in case 0x0.st
-  // starts working in the future. I'll hide the delete option.
-  const token = '1' // response.headers.get('X-Token')
   const responseText = (await response.text()).trim()
   const maybeUrl = z.string().url().safeParse(responseText)
-  if (!response.ok || !token || !maybeUrl.success) {
+  if (!response.ok || !maybeUrl.success) {
     logError(
       [
         `Failed to upload log file, response error code ${response.status} ${response.statusText}, text:`,
@@ -88,49 +76,11 @@ async function uploadLogFile(
   }
 
   const url = maybeUrl.data
-  const uploadData: UploadedLogData = {
-    name,
-    token,
-    uploadedAt: Date.now()
-  }
+  const uploadData: UploadedLogData = { name, uploadedAt: Date.now() }
   uploadedLogFileStore.set(url, uploadData)
   sendFrontendMessage('logFileUploaded', url, uploadData)
   logInfo(`Uploaded log file ${name} to ${url}`, LogPrefix.LogUploader)
   return [url, uploadData]
-}
-
-/**
- * Deletes a log file previously uploaded using {@link uploadLogFile}
- * @param url The URL to the uploaded log file
- * @returns Whether the file was deleted
- */
-async function deleteUploadedLogFile(url: string): Promise<boolean> {
-  const logData = uploadedLogFileStore.get_nodefault(url)
-  if (!logData) return false
-
-  const formData = new FormData()
-  formData.set('token', logData.token)
-  formData.set('delete', '')
-
-  const response = await sendRequestToApi(formData, url)
-  if (!response) return false
-
-  if (!response.ok) {
-    logError(
-      [
-        `Failed to delete log file upload, response error code ${response.status} ${response.statusText}, text:`,
-        await response.text()
-      ],
-      LogPrefix.LogUploader
-    )
-    return false
-  }
-
-  uploadedLogFileStore.delete(url)
-  sendFrontendMessage('logFileUploadDeleted', url)
-  logInfo([`Deleted log file ${logData.name} (${url})`], LogPrefix.LogUploader)
-
-  return true
 }
 
 /**
@@ -153,4 +103,4 @@ async function getUploadedLogFiles(): Promise<Record<string, UploadedLogData>> {
   return validUploadedLogs
 }
 
-export { uploadLogFile, deleteUploadedLogFile, getUploadedLogFiles }
+export { uploadLogFile, getUploadedLogFiles }

@@ -6,7 +6,7 @@ import {
   writeFileSync
 } from 'graceful-fs'
 import { GameInfo } from 'common/types'
-import { basename, dirname, extname, join } from 'path'
+import { join, parse } from 'path'
 import { fileURLToPath } from 'url'
 import { libraryManagerMap } from '../storeManagers'
 import { downloadFile } from 'backend/utils'
@@ -45,7 +45,7 @@ function downloadImage(
       console.log(`Downloading of ${imageURL} failed:`, error)
     })
   } catch (error) {
-    return `Donwloading of ${imageURL} failed with:\n${error}`
+    return `Downloading of ${imageURL} failed with:\n${error}`
   }
   return
 }
@@ -60,45 +60,26 @@ function removeImage(imagePath: string): string | undefined {
 }
 
 function checkImageExistsAlready(image: string): boolean {
-  const extentions = ['.png', '.jpg']
-
-  const imageName = basename(image).replace(extname(image), '')
-  const dirName = dirname(image)
-
-  const found = extentions.find((extention) => {
-    return existsSync(join(dirName, imageName + extention))
-  })
-
-  return found !== undefined ? true : false
+  const { dir, name } = parse(image)
+  return ['.png', '.jpg'].some((ext) => existsSync(join(dir, name + ext)))
 }
 
 async function getIcon(appName: string, gameInfo: GameInfo) {
-  if (!existsSync(iconsFolder)) {
-    mkdirSync(iconsFolder)
-  }
+  mkdirSync(iconsFolder, { recursive: true })
 
   // By default use vertical image - art_square in jpg format
   let image = gameInfo.art_square.replaceAll(' ', '%20').replace('{ext}', 'jpg')
   let icon = `${iconsFolder}/${appName}.jpg`
 
   if (gameInfo.runner === 'gog') {
-    const icoPath = join(
-      gameInfo.install.install_path!,
-      `goggame-${appName}.ico`
-    )
-    const linuxNativePath = join(
-      gameInfo.install.install_path!,
-      'support',
-      'icon.png'
-    )
-    if (existsSync(icoPath)) {
-      return icoPath
-    } else if (existsSync(linuxNativePath)) {
-      return linuxNativePath
-    }
+    const ownIcon = [`goggame-${appName}.ico`, join('support', 'icon.png')]
+      .map((file) => join(gameInfo.install.install_path!, file))
+      .find((file) => existsSync(file))
+    if (ownIcon) return ownIcon
+
     const productApiData = await libraryManagerMap['gog'].getProductApi(appName)
-    if (productApiData && productApiData.data.images?.icon) {
-      image = 'https:' + productApiData.data.images?.icon
+    if (productApiData?.data.images?.icon) {
+      image = 'https:' + productApiData.data.images.icon
       icon = `${iconsFolder}/${appName}.png` // Allow transparency
     }
   }

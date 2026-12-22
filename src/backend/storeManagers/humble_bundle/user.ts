@@ -117,8 +117,6 @@ export class HumbleBundleUser {
   public static async getUserInfo(): Promise<HumbleBundleUserInfo | undefined> {
     return (await this.login()).data
   }
-    return undefined
-  }
 
   // Email of the active session
   private static async getSessionEmail(): Promise<string | undefined> {

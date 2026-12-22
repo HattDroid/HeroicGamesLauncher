@@ -1,4 +1,4 @@
-import { ReactNode, useContext, useEffect, useState } from 'react'
+import { ReactNode, useContext, useState } from 'react'
 import { SvgButton, InfoTooltip, Icon } from '../basics'
 import { TextInputField } from '../fields'
 import { ArrowUp, Pencil, Trash2, Plus } from 'lucide-react'
@@ -50,81 +50,51 @@ export function TableInput({
 }: Props) {
   const { isRTL } = useContext(ContextProvider)
   const { t } = useTranslation()
-  const [rowData, setRowData] = useState<ColumnProps[]>(rows)
-  const [newVarName, setNewVarName] = useState('')
-  const [newVarValue, setNewVarValue] = useState('')
-  const [originalInputs, setOriginalInputs] =
-    useState<ColumnProps>(EMPTY_INPUTS)
-  const [dirtyInputs, setDirtyInputs] = useState(false)
-  const [keyError, setKeyError] = useState('')
-  const [valueError, setValueError] = useState('')
+  const [rowData, setRowData] = useState(rows)
+  const [input, setInput] = useState<ColumnProps>(EMPTY_INPUTS)
+  const [original, setOriginal] = useState<ColumnProps>(EMPTY_INPUTS)
 
-  useEffect(() => {
-    setDirtyInputs(
-      newVarName !== originalInputs.key || newVarValue !== originalInputs.value
+  const isDirty = input.key !== original.key || input.value !== original.value
+  const [keyError, valueError] = validation?.(input.key, input.value) ?? [
+    '',
+    ''
+  ]
+
+  function onKeyInput(key: string) {
+    // "NAME=value" pasted into the first field fills both. The value may
+    // contain the connector itself.
+    const at = connector && !input.value ? key.indexOf(connector) : -1
+    setInput(
+      at === -1
+        ? { ...input, key }
+        : { key: key.slice(0, at), value: key.slice(at + connector.length) }
     )
-
-    if (
-      // if there's a connector, try to split the key
-      connector &&
-      newVarName.includes(connector) &&
-      !newVarValue
-    ) {
-      const [key, value] = newVarName.split(connector)
-      setNewVarName(key)
-      setNewVarValue(value)
-    } else {
-      // else, validate input
-      if (validation) {
-        const [keyError, valueError] = validation(newVarName, newVarValue)
-        setKeyError(keyError)
-        setValueError(valueError)
-      }
-    }
-  }, [newVarName, newVarValue])
-
-  function addRow(row: ColumnProps) {
-    if (keyError) {
-      return
-    }
-
-    if (!row) {
-      return
-    } else if (
-      (!row.key && fullFills?.key) ||
-      (!row.value && fullFills?.value)
-    ) {
-      return
-    }
-
-    // update already added envs
-    const index = rowData.findIndex(
-      (entry: ColumnProps) => entry.key === row.key
-    )
-    if (index >= 0) {
-      rowData[index].value = row.value
-    } else {
-      rowData.push(row)
-    }
-    setRowData([...rowData])
-    onChange(rowData)
-    setNewVarName('')
-    setNewVarValue('')
-    setOriginalInputs(EMPTY_INPUTS)
-    setDirtyInputs(false)
   }
 
-  function removeRow(row: ColumnProps) {
-    const index = rowData.findIndex((entry) => entry === row)
-    rowData.splice(index, 1)
-    setRowData([...rowData])
-    onChange(rowData)
+  function saveRows(newRows: ColumnProps[]) {
+    setRowData(newRows)
+    onChange(newRows)
   }
 
-  function editRow(row: ColumnProps) {
-    setNewVarName(row.key)
-    setNewVarValue(row.value)
-    setOriginalInputs({ key: row.key, value: row.value })
+  function addRow() {
+    if (keyError) return
+    if ((!input.key && fullFills.key) || (!input.value && fullFills.value)) {
+      return
+    }
+
+    const exists = rowData.some(({ key }) => key === input.key)
+    saveRows(
+      exists
+        ? rowData.map((row) => (row.key === input.key ? input : row))
+        : [...rowData, input]
+    )
+    setInput(EMPTY_INPUTS)
+    setOriginal(EMPTY_INPUTS)
+  }
+
+  function editRow({ key, value }: ColumnProps) {
+    setInput({ key, value })
+    setOriginal({ key, value })
   }
 
   return (
@@ -142,7 +112,7 @@ export function TableInput({
       )}
       {!!rowData.length && (
         <ul className="tableFieldWrapper__rows">
-          {rowData.map((row: ColumnProps, key) => (
+          {rowData.map((row, key) => (
             <li key={key} className="tableFieldWrapper__row">
               <span className="tableFieldWrapper__key" title={row.key}>
                 {row.key}
@@ -165,7 +135,9 @@ export function TableInput({
                 </SvgButton>
                 <SvgButton
                   className="tableFieldWrapper__deleteButton"
-                  onClick={() => removeRow(row)}
+                  onClick={() =>
+                    saveRows(rowData.filter((other) => other !== row))
+                  }
                   title={t('two_col_table.remove', 'Remove')}
                 >
                   <Icon glyph={Trash2} size="md" />
@@ -179,29 +151,29 @@ export function TableInput({
       <div className="tableFieldWrapper__add">
         <TextInputField
           label={header.key}
-          value={newVarName}
+          value={input.key}
           htmlId={`${header.key}-key`}
           placeholder={inputPlaceHolder.key}
           extraClass={keyError ? 'error' : ''}
-          title={newVarName}
-          onChange={(newValue) => setNewVarName(newValue)}
+          title={input.key}
+          onChange={onKeyInput}
         />
         {connector && (
           <span className="tableFieldWrapper__connector">{connector}</span>
         )}
         <TextInputField
           label={header.value}
-          value={newVarValue}
+          value={input.value}
           htmlId={`${header.value}-key`}
           placeholder={inputPlaceHolder.value}
-          title={newVarValue}
-          onChange={(newValue) => setNewVarValue(newValue)}
+          title={input.value}
+          onChange={(value) => setInput({ ...input, value })}
         />
         <Button
           variant="ghost"
           aria-label={t('two_col_table.add', 'Add')}
           title={t('two_col_table.add', 'Add')}
-          onClick={() => addRow({ key: newVarName, value: newVarValue })}
+          onClick={addRow}
           icon={<Icon glyph={Plus} size="lg" strokeWidth={2.25} />}
         />
       </div>
@@ -210,7 +182,7 @@ export function TableInput({
         <p className="tableFieldWrapper__error">{keyError || valueError}</p>
       )}
 
-      {dirtyInputs && !keyError && !valueError && newVarName && (
+      {isDirty && !keyError && !valueError && input.key && (
         <p className="tableFieldWrapper__hint">
           {t(
             'two_col_table.save_hint',
@@ -220,7 +192,7 @@ export function TableInput({
         </p>
       )}
 
-      {newVarValue && warning}
+      {input.value && warning}
       {afterInput}
     </div>
   )

@@ -40,7 +40,9 @@ const privateBranchesStore = new TypeCheckedStoreBackend('gogPrivateBranches', {
 })
 
 const playtimeSyncQueue = new CacheStore<Array<GOGSessionSyncQueueItem>>(
-  'gog_playtime_sync_queue'
+  'gog_playtime_sync_queue',
+  // Sessions wait here until they could be sent, however long that takes
+  null
 )
 
 export {

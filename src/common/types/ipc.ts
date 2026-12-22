@@ -460,7 +460,6 @@ interface AsyncIPCFunctions {
     name: string,
     args: GetLogFileArgs
   ) => Promise<false | [string, UploadedLogData]>
-  deleteUploadedLogFile: (url: string) => Promise<boolean>
   getUploadedLogFiles: () => Promise<Record<string, UploadedLogData>>
   getCustomCSS: () => Promise<string>
   isIntelMac: () => boolean
@@ -574,7 +573,6 @@ interface FrontendMessages {
   }) => void
   'installing-winetricks-component': (component: string) => void
   logFileUploaded: (url: string, data: UploadedLogData) => void
-  logFileUploadDeleted: (url: string) => void
   progressUpdate: (progress: GameStatus) => void
   steamQrChallenge: (url: string) => void
   steamQrScanned: () => void

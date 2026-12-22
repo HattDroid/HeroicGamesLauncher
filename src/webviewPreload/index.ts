@@ -2,12 +2,12 @@
 // Runs in the guest WebContents. The host parses gamepad input and forwards
 // high-level commands here via `webview.send('heroic-webview', cmd)` (see
 // `src/frontend/helpers/gamepad.ts` → `handleWebviewAction`). This file only
-// knows how to act on those commands against the guest DOM — it never polls
+// knows how to act on those commands against the guest DOM, it never polls
 // gamepads or duplicates parsing logic from the frontend.
 //
 // IMPORTANT: we must NOT move real DOM focus into the guest. Chromium only
 // delivers Gamepad API input to the *focused* document, so focusing the guest
-// would blur the host and kill the host's gamepad polling — the input loop
+// would blur the host and kill the host's gamepad polling, the input loop
 // that feeds us these commands. Instead we track our own "virtual cursor"
 // element and highlight it manually, leaving real focus in the host.
 //
@@ -112,23 +112,22 @@ function getFocusables(): HTMLElement[] {
 
 function pickInitialFocus(): HTMLElement | null {
   const list = getFocusables()
-  if (!list.length) return null
   list.sort((a, b) => {
     const ra = a.getBoundingClientRect()
     const rb = b.getBoundingClientRect()
     return ra.top - rb.top || ra.left - rb.left
   })
-  return list[0]
+  return list[0] ?? null
 }
 
-function navigate(direction: NavigateDirection): boolean {
+function navigate(direction: NavigateDirection) {
   const current = currentCursor() ?? pickInitialFocus()
-  if (!current) return false
+  if (!current) return
 
-  // No cursor yet (first move after entering) — just show it where we are.
+  // No cursor yet (first move after entering): just show it where we are.
   if (current !== cursorEl) {
     setCursor(current)
-    return true
+    return
   }
 
   const curRect = current.getBoundingClientRect()
@@ -138,35 +137,19 @@ function navigate(direction: NavigateDirection): boolean {
   let best: HTMLElement | null = null
   let bestScore = Infinity
 
+  const horizontal = direction === 'left' || direction === 'right'
+  const sign = direction === 'right' || direction === 'down' ? 1 : -1
+
   for (const cand of getFocusables()) {
     if (cand === current) continue
     const r = cand.getBoundingClientRect()
     const dx = r.left + r.width / 2 - cx
     const dy = r.top + r.height / 2 - cy
+    const along = (horizontal ? dx : dy) * sign
+    const across = Math.abs(horizontal ? dy : dx)
+    if (along <= 8 || across > along * 1.5) continue
 
-    let inCone = false
-    let perp = 0
-    switch (direction) {
-      case 'right':
-        inCone = dx > 8 && Math.abs(dy) <= Math.abs(dx) * 1.5
-        perp = Math.abs(dy)
-        break
-      case 'left':
-        inCone = dx < -8 && Math.abs(dy) <= Math.abs(dx) * 1.5
-        perp = Math.abs(dy)
-        break
-      case 'down':
-        inCone = dy > 8 && Math.abs(dx) <= Math.abs(dy) * 1.5
-        perp = Math.abs(dx)
-        break
-      case 'up':
-        inCone = dy < -8 && Math.abs(dx) <= Math.abs(dy) * 1.5
-        perp = Math.abs(dx)
-        break
-    }
-    if (!inCone) continue
-
-    const score = Math.hypot(dx, dy) + perp * 2
+    const score = Math.hypot(dx, dy) + across * 2
     if (score < bestScore) {
       bestScore = score
       best = cand
@@ -175,18 +158,10 @@ function navigate(direction: NavigateDirection): boolean {
 
   if (best) {
     setCursor(best)
-    return true
+  } else if (!horizontal) {
+    // Nothing to select there: scroll instead
+    window.scrollBy({ top: 400 * sign, behavior: 'smooth' })
   }
-
-  // No candidate in the desired direction — fall back to scrolling.
-  if (direction === 'down' || direction === 'up') {
-    window.scrollBy({
-      top: direction === 'down' ? 400 : -400,
-      behavior: 'smooth'
-    })
-    return true
-  }
-  return false
 }
 
 function activateCursor() {
@@ -202,18 +177,14 @@ function activateCursor() {
   }
 }
 
-function focusFirstSearchInput(): boolean {
+function focusFirstSearchInput() {
   const candidates = document.querySelectorAll<HTMLElement>(
     'input[type="search"], input[type="text"], input[role="searchbox"], [role="search"] input'
   )
-  for (const el of candidates) {
-    if (isVisible(el)) {
-      setCursor(el)
-      el.focus()
-      return true
-    }
-  }
-  return false
+  const input = Array.from(candidates).find(isVisible)
+  if (!input) return
+  setCursor(input)
+  input.focus()
 }
 
 // --- Command dispatch ---

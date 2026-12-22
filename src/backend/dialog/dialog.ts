@@ -5,50 +5,38 @@ import { getMainWindow } from '../main_window'
 import { sendFrontendMessage } from '../ipc'
 import { isSteamDeckGameMode } from 'backend/constants/environment'
 
-function showDialogBoxModalAuto(props: {
+function showDialogBoxModalAuto({
+  event,
+  title,
+  message,
+  type,
+  buttons
+}: {
   event?: Electron.IpcMainInvokeEvent
   title: string
   message: string
   type: DialogType
   buttons?: Array<ButtonOptions>
 }) {
-  if (props.event) {
-    props.event.sender.send(
-      'showDialog',
-      props.title,
-      props.message,
-      props.type,
-      props.buttons
-    )
-  } else {
-    try {
-      sendFrontendMessage(
-        'showDialog',
-        props.title,
-        props.message,
-        props.type,
-        props.buttons
-      )
-    } catch (error) {
-      logWarning(['showDialogBoxModalAuto:', error], LogPrefix.Backend)
+  if (event) {
+    event.sender.send('showDialog', title, message, type, buttons)
+    return
+  }
 
-      const window = getMainWindow()
+  try {
+    sendFrontendMessage('showDialog', title, message, type, buttons)
+  } catch (error) {
+    logWarning(['showDialogBoxModalAuto:', error], LogPrefix.Backend)
 
-      switch (props.type) {
-        case 'ERROR':
-          dialog.showErrorBox(props.title, props.message)
-          break
-        default:
-          if (!window) {
-            break
-          }
-          dialog.showMessageBox(window, {
-            title: props.title,
-            message: props.message,
-            buttons: props.buttons?.map((button) => button.text) || []
-          })
-          break
-      }
+    const window = getMainWindow()
+    if (type === 'ERROR') {
+      dialog.showErrorBox(title, message)
+    } else if (window) {
+      void dialog.showMessageBox(window, {
+        title,
+        message,
+        buttons: buttons?.map(({ text }) => text) ?? []
+      })
     }
   }
 }

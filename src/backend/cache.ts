@@ -3,8 +3,6 @@ import Store from 'common/cached_store'
 
 export default class CacheStore<ValueType, KeyType extends string = string> {
   private readonly store: Store
-  private in_memory_store: Map<string, ValueType>
-  private using_in_memory: boolean
   private current_store: Store | Map<string, ValueType>
   private readonly lifespan: number | null
   private invalidateCheck: (data: ValueType) => boolean
@@ -25,15 +23,9 @@ export default class CacheStore<ValueType, KeyType extends string = string> {
       name: filename,
       clearInvalidConfig: true
     })
-    this.in_memory_store = new Map<string, ValueType>()
-    this.using_in_memory = false
     this.current_store = this.store
     this.lifespan = max_value_lifespan
-    if (options && options.invalidateCheck) {
-      this.invalidateCheck = options.invalidateCheck
-    } else {
-      this.invalidateCheck = () => true
-    }
+    this.invalidateCheck = options?.invalidateCheck ?? (() => true)
   }
 
   public get path(): string {
@@ -46,9 +38,7 @@ export default class CacheStore<ValueType, KeyType extends string = string> {
    */
   public use_in_memory() {
     // Mirror store to memory map
-    this.using_in_memory = true
-    this.in_memory_store = new Map(this.store) as Map<string, ValueType>
-    this.current_store = this.in_memory_store
+    this.current_store = new Map(this.store) as Map<string, ValueType>
   }
 
   public get(key: KeyType): ValueType | undefined
@@ -66,11 +56,9 @@ export default class CacheStore<ValueType, KeyType extends string = string> {
         return fallback
       }
 
-      const updateDate = new Date(lastUpdateTimestamp)
-      const msSinceUpdate = Date.now() - updateDate.getTime()
-      const minutesSinceUpdate = msSinceUpdate / 1000 / 60
+      const age = Date.now() - new Date(lastUpdateTimestamp).getTime()
       if (
-        minutesSinceUpdate > this.lifespan &&
+        age > this.lifespan * 60_000 &&
         this.invalidateCheck(this.current_store.get(key) as ValueType)
       ) {
         this.current_store.delete(key)
@@ -99,9 +87,8 @@ export default class CacheStore<ValueType, KeyType extends string = string> {
   }
 
   public commit() {
-    if (this.using_in_memory) {
-      this.store.store = Object.fromEntries(this.in_memory_store)
-      this.using_in_memory = false
+    if (this.current_store instanceof Map) {
+      this.store.store = Object.fromEntries(this.current_store)
       this.current_store = this.store
     }
   }

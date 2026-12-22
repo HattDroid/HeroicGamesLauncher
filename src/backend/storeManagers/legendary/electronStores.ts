@@ -14,25 +14,21 @@ export const libraryStore = new CacheStore<GameInfo[], 'library'>(
   null
 )
 
-/**
- * Store for the games override
- * Lasts for 7 days
- * @type {CacheStore<GameOverride, 'gamesOverride'>}
- * @memberof module:storeManagers/legendary
- * @inner
- * @instance
- **/
-export const gamesOverrideStore: CacheStore<GameOverride, 'gamesOverride'> =
-  new CacheStore<GameOverride, 'gamesOverride'>(
-    'legendary_games_override',
-    60 * 24 * 7
-  )
+// Kept for 7 days
+export const gamesOverrideStore = new CacheStore<GameOverride, 'gamesOverride'>(
+  'legendary_games_override',
+  60 * 24 * 7
+)
 
 export const gameInfoStore = new CacheStore<ExtraInfo>('legendary_gameinfo')
 
 export const epicPlaytimeSyncQueue = new CacheStore<
   Array<EpicPlaytimeQueueItem>
->('legendary_playtime_sync_queue')
+>(
+  'legendary_playtime_sync_queue',
+  // Sessions wait here until they could be sent, however long that takes
+  null
+)
 
 export const epicPlaytimeMachineId = new CacheStore<string>(
   'legendary_playtime_machine_id',
