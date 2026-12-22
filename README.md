@@ -1,6 +1,6 @@
 # Zero Game Launcher
 
-A portable, Windows only fork of
+A portable fork, currently for Windows, of
 [Heroic Games Launcher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher)
 that gets out of the way when you play.
 
@@ -93,7 +93,11 @@ games should go to `Games`.
 
 - Installer and auto updater
 - `heroic://` links. New game shortcuts open `Heroic.exe` directly.
-- Linux, macOS and Windows ARM builds
+
+## Other systems
+
+Only Windows x64 is built right now. Linux, macOS and Windows ARM builds are
+planned and will come eventually. There is no date yet.
 
 ## Build a release
 
