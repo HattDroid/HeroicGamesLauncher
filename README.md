@@ -6,7 +6,7 @@ that gets out of the way when you play.
 
 Same interface, same stores, same cloud save, cover art and Galaxy code.
 
-Less memory in use while you play, TRULY nothing to install and extra fixes.
+Less memory in use while you play, TRULY portable with nothing to install and extra fixes.
 
 **[Download the latest release](https://github.com/HattDroid/HeroicGamesLauncher/releases/latest)**
 
@@ -17,15 +17,13 @@ Less memory in use while you play, TRULY nothing to install and extra fixes.
 
 <dl><dd>
 
-Click a section to open it.
-
 <details>
 	<summary><b>Performance: memory and video memory are freed before your game starts</b></summary>
 
 <dl><dd>
 
 Some games pick their settings from the video memory that is free when they
-start. Zero gives it back before they look.
+start. Zero Game Launcher gives it back before they look and decide that your computer doesn't have enough GPU memory.
 
 | When | What happens |
 |---|---|
@@ -42,7 +40,7 @@ Measured on a real PC with a library of **1000+ games**:
 | 1000+ games library | Memory | Video memory |
 |---|---|---|
 | Heroic Game Launcher - Open | about 1 GB | about 650 MB |
-| Zero Game Launcher - Open | about 1 GB | about 500 MB |
+| Zero Game Launcher - Open | about the same, at 1 GB | about 500 MB |
 | Heroic Game Launcher - Minimized | about 740 MB | about 256 MB |
 | Zero Game Launcher - Minimized | 200 to 300 MB | about 40 MB |
 
