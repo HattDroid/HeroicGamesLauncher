@@ -147,25 +147,17 @@ const LogBox: React.FC<LogBoxProps> = ({
           onScroll={syncScrollState}
         >
           {lines.map((line, key) => {
-            if (line.toLowerCase().includes(' err')) {
-              return (
-                <p key={key} className="log-error">
-                  {line}
-                </p>
-              )
-            } else if (line.toLowerCase().includes(' warn')) {
-              return (
-                <p key={key} className="log-warning">
-                  {line}
-                </p>
-              )
-            } else {
-              return (
-                <p key={key} className="log-info">
-                  {line}
-                </p>
-              )
-            }
+            const text = line.toLowerCase()
+            const level = text.includes(' err')
+              ? 'error'
+              : text.includes(' warn')
+                ? 'warning'
+                : 'info'
+            return (
+              <p key={key} className={`log-${level}`}>
+                {line}
+              </p>
+            )
           })}
         </span>
       </div>
@@ -199,38 +191,28 @@ export default function LogSettings() {
 
   const isFetching = useRef<boolean>(false)
 
-  const getLogContent = () => {
+  const getLogContent = async () => {
     if (isFetching.current) return
     isFetching.current = true
-    void window.api
-      .getLogContent(showLogOf)
-      .then((content: string) => {
-        if (!content) {
-          const fallback = t('setting.log.no-file', 'No log file found.')
-          setLogFileContent((prev) => (prev === fallback ? prev : fallback))
-          setLogFileExist(false)
-          return
-        }
-        setLogFileContent((prev) => (prev === content ? prev : content))
-        setLogFileExist(true)
-      })
-      .catch(() => {
-        setLogFileContent(
-          t('setting.log.error', 'Internal error reading log file')
-        )
-        setLogFileExist(false)
-      })
-      .finally(() => {
-        isFetching.current = false
-        setRefreshing(false)
-      })
+    try {
+      const content = await window.api.getLogContent(showLogOf)
+      setLogFileExist(!!content)
+      setLogFileContent(
+        content || t('setting.log.no-file', 'No log file found.')
+      )
+    } catch {
+      setLogFileExist(false)
+      setLogFileContent(
+        t('setting.log.error', 'Internal error reading log file')
+      )
+    }
+    isFetching.current = false
+    setRefreshing(false)
   }
 
   useEffect(() => {
-    getLogContent()
-    const interval = setInterval(() => {
-      getLogContent()
-    }, 1000)
+    void getLogContent()
+    const interval = setInterval(getLogContent, 1000)
     return () => clearInterval(interval)
   }, [showLogOf])
 
@@ -238,12 +220,11 @@ export default function LogSettings() {
     window.api.showLogFileInFolder(showLogOf)
   }
 
-  const descriptiveLogFileName = useMemo(() => {
-    if (!showLogOf.runner)
-      return t('setting.log.descriptiveNames.heroic', 'General Heroic log')
-    if (showLogOf.appName) {
+  const getLogName = () => {
+    const { appName, runner } = showLogOf
+    if (appName) {
       const gameTitle = installedGames.find(
-        ({ app_name }) => app_name === showLogOf.appName
+        ({ app_name }) => app_name === appName
       )?.title
       return t(
         'setting.log.descriptiveNames.game-log',
@@ -251,52 +232,52 @@ export default function LogSettings() {
         { gameTitle }
       )
     }
-    if (showLogOf.runner === 'legendary')
-      return t(
-        'setting.log.descriptiveNames.legendary',
-        'Epic Games / Legendary log'
-      )
-    if (showLogOf.runner === 'gog')
-      return t('setting.log.descriptiveNames.gog', 'GOG log')
-    if (showLogOf.runner === 'nile')
-      return t('setting.log.descriptiveNames.nile', 'Amazon / Nile log')
-    if (showLogOf.runner === 'zoom')
-      return t('setting.log.descriptiveNames.zoom', 'Zoom log')
-    if (showLogOf.runner === 'itchio')
-      return t('setting.log.descriptiveNames.itchio', 'itch.io log')
-    if (showLogOf.runner === 'steam')
-      return t('setting.log.descriptiveNames.steam', 'Steam / Aurelia log')
-    if (showLogOf.runner === 'humble-bundle')
-      return t('setting.log.descriptiveNames.humble', 'Humble Bundle log')
-    return ''
-  }, [showLogOf, installedGames, t])
+    switch (runner) {
+      case 'legendary':
+        return t(
+          'setting.log.descriptiveNames.legendary',
+          'Epic Games / Legendary log'
+        )
+      case 'gog':
+        return t('setting.log.descriptiveNames.gog', 'GOG log')
+      case 'nile':
+        return t('setting.log.descriptiveNames.nile', 'Amazon / Nile log')
+      case 'zoom':
+        return t('setting.log.descriptiveNames.zoom', 'Zoom log')
+      case 'itchio':
+        return t('setting.log.descriptiveNames.itchio', 'itch.io log')
+      case 'steam':
+        return t('setting.log.descriptiveNames.steam', 'Steam / Aurelia log')
+      case 'humble-bundle':
+        return t('setting.log.descriptiveNames.humble', 'Humble Bundle log')
+      default:
+        return t('setting.log.descriptiveNames.heroic', 'General Heroic log')
+    }
+  }
 
-  const logFilesToShow = useMemo(() => {
-    const baseFiles: { title: string; args: GetLogFileArgs }[] = [
+  const logFilesToShow = useMemo<{ title: string; args: GetLogFileArgs }[]>(
+    () => [
       { title: 'Heroic', args: {} },
       { title: 'Epic/Legendary', args: { runner: 'legendary' } },
       { title: 'GOG', args: { runner: 'gog' } },
       { title: 'Amazon/Nile', args: { runner: 'nile' } },
-      { title: 'Humble Bundle', args: { runner: 'humble-bundle' } }
-    ]
-    if (zoom.username) {
-      baseFiles.push({ title: 'Zoom', args: { runner: 'zoom' } })
-    }
-    if (itchio.username) {
-      baseFiles.push({ title: 'itch.io', args: { runner: 'itchio' } })
-    }
-    if (steam.enabled) {
-      baseFiles.push({ title: 'Steam/Aurelia', args: { runner: 'steam' } })
-    }
-    const logsForInstalledGames = installedGames.map((game) => ({
-      title: game.overrides?.title || game.title,
-      args: {
-        appName: game.app_name,
-        runner: game.runner
-      }
-    }))
-    return baseFiles.concat(logsForInstalledGames)
-  }, [installedGames, zoom.username, itchio.username, steam.enabled])
+      { title: 'Humble Bundle', args: { runner: 'humble-bundle' } },
+      ...(zoom.username
+        ? [{ title: 'Zoom', args: { runner: 'zoom' } as const }]
+        : []),
+      ...(itchio.username
+        ? [{ title: 'itch.io', args: { runner: 'itchio' } as const }]
+        : []),
+      ...(steam.enabled
+        ? [{ title: 'Steam/Aurelia', args: { runner: 'steam' } as const }]
+        : []),
+      ...installedGames.map(({ app_name, runner, title, overrides }) => ({
+        title: overrides?.title || title,
+        args: { appName: app_name, runner }
+      }))
+    ],
+    [installedGames, zoom.username, itchio.username, steam.enabled]
+  )
 
   return (
     <SettingsCard
@@ -367,7 +348,7 @@ export default function LogSettings() {
               onClick={() => {
                 setUploadLogFileProps({
                   logFileArgs: showLogOf,
-                  name: descriptiveLogFileName
+                  name: getLogName()
                 })
               }}
               title={t('setting.log.upload.button', 'Upload log file')}

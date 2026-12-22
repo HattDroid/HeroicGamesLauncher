@@ -402,7 +402,7 @@ export const Scores = ({ gameInfo }: ScoresProps) => {
   // The page of the game, or a search for it
   const row = (
     label: string,
-    value: number | string | undefined,
+    value: string | undefined,
     page: string | undefined,
     search: string
   ): DetailItem[] =>

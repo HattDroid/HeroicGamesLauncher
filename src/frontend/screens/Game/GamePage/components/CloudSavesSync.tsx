@@ -66,9 +66,10 @@ export const useCloudSaveDetail = (gameInfo: GameInfo): CloudSaveDetail => {
     }
   }
 
-  const handleSync = (syncType: SyncType) => {
+  const handleSync = async (syncType: SyncType) => {
     if (syncType !== '--force-download' && syncType !== '--force-upload') {
-      return executeSync(syncType)
+      await executeSync(syncType)
+      return
     }
     handleClose()
     showDialogModal({

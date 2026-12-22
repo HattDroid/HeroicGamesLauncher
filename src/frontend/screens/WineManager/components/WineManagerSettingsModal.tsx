@@ -1,9 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
-import {
-  CustomWineProton,
-  DownloadProtonToSteam
-} from 'frontend/screens/Settings/components'
+import { DownloadProtonToSteam } from 'frontend/screens/Settings/components/toggles'
+import { CustomWineProton } from 'frontend/screens/Settings/components/wine'
 import SettingsContext from 'frontend/screens/Settings/SettingsContext'
 import useSettingsContext from 'frontend/hooks/useSettingsContext'
 import { UpdateComponent } from 'frontend/components/UI'

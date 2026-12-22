@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { GameInfo } from 'common/types'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
-import { GamesSettings } from '../../sections'
+import GamesSettings from '../../sections/GamesSettings'
 import SettingsContext from '../../SettingsContext'
 import useSettingsContext from 'frontend/hooks/useSettingsContext'
 import LogSettings from '../../sections/LogSettings'

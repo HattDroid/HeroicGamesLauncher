@@ -10,6 +10,7 @@ import {
   SettingRow
 } from 'frontend/components/UI'
 import SettingsContext from '../SettingsContext'
+import { openWindowsSteam } from './runners'
 import type { InstallPlatform } from 'common/types'
 import type { SteamLaunchTarget as Target } from 'common/types/steam'
 import type { SteamLaunchTargetsState } from 'frontend/hooks/useSteamLaunchTargets'
@@ -17,6 +18,15 @@ import './SteamLaunchTarget.css'
 
 // MUI hides empty-string values
 const AUTOMATIC = 'automatic'
+
+const PLATFORMS: Record<
+  Target['platform'],
+  [name: string, icon: typeof faLinux, platform: InstallPlatform]
+> = {
+  linux: ['Linux', faLinux, 'linux'],
+  macos: ['macOS', faApple, 'Mac'],
+  windows: ['Windows', faWindows, 'Windows']
+}
 
 interface Props {
   // From useSteamLaunchTargets
@@ -88,32 +98,14 @@ const SteamLaunchTarget = ({ state }: Props) => {
   }
 
   const labelFor = (target: Target) => {
-    const platformName =
-      target.platform === 'linux'
-        ? 'Linux'
-        : target.platform === 'macos'
-          ? 'macOS'
-          : 'Windows'
-    const platformIcon =
-      target.platform === 'linux'
-        ? faLinux
-        : target.platform === 'macos'
-          ? faApple
-          : faWindows
+    const [name, icon] = PLATFORMS[target.platform]
     return (
       <span className="steamLaunchTarget__label">
-        <FontAwesomeIcon
-          icon={platformIcon}
-          title={platformName}
-          aria-label={platformName}
-        />
+        <FontAwesomeIcon icon={icon} title={name} aria-label={name} />
         {modeLabel(target)}
       </span>
     )
   }
-
-  const installPlatformFor = (platform: Target['platform']): InstallPlatform =>
-    platform === 'linux' ? 'linux' : platform === 'macos' ? 'Mac' : 'Windows'
 
   const fallback = targets.find((target) => target.isDefault)
   const current = targets.find((target) => target.id === selected)
@@ -135,7 +127,7 @@ const SteamLaunchTarget = ({ state }: Props) => {
         appName,
         runner: 'steam',
         path: installPath,
-        platformToInstall: installPlatformFor(current.platform),
+        platformToInstall: PLATFORMS[current.platform][2],
         gameInfo,
         installDlcs: [],
         sdlList: [],
@@ -163,21 +155,11 @@ const SteamLaunchTarget = ({ state }: Props) => {
       setMessage(
         t('setting.steamLaunchTarget.opening', 'Opening Windows Steam…')
       )
-      const result = await window.api.loginSteamWineRuntime()
-      if (result.status === 'error') {
+      const { error, running } = await openWindowsSteam()
+      if (error !== undefined) {
         setBusy(false)
-        setError(result.error ?? '')
+        setError(error)
         return
-      }
-
-      let running = false
-      for (let attempt = 0; attempt < 20; attempt++) {
-        await new Promise((resolve) => setTimeout(resolve, 1000))
-        const runtime = await window.api.getSteamRuntimeStatus()
-        if (runtime.running) {
-          running = true
-          break
-        }
       }
       setBusy(false)
       setSteamRunning(running)

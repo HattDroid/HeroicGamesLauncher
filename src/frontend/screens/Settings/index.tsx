@@ -17,17 +17,13 @@ import SettingsSearch from './components/SettingsSearch'
 import type { ResolvedSettingsSearchEntry } from './search'
 import LogSettings from './sections/LogSettings'
 import FooterInfo from './sections/FooterInfo'
-import {
-  GeneralSettings,
-  GamesSettings,
-  GamepadSettings,
-  RunnersSettings,
-  SyncSaves,
-  AdvancedSettings,
-  SystemInfo,
-  ImportExportSettings
-} from './sections'
-import { AppSettings } from 'common/types'
+import GeneralSettings from './sections/GeneralSettings'
+import GamesSettings from './sections/GamesSettings'
+import GamepadSettings from './sections/GamepadSettings'
+import RunnersSettings from './sections/RunnersSettings'
+import AdvancedSettings from './sections/AdvancedSettings'
+import SystemInfo from './sections/SystemInfo'
+import ImportExportSettings from './sections/ImportExportSettings'
 import {
   Button,
   Icon,
@@ -36,7 +32,6 @@ import {
   Tabs,
   UpdateComponent
 } from 'frontend/components/UI'
-import type { NavListItem } from 'frontend/components/UI/NavList'
 import type { TabItem } from 'frontend/components/UI/Tabs'
 import useMediaQuery from 'frontend/hooks/useMediaQuery'
 import {
@@ -57,7 +52,6 @@ import {
   Wrench
 } from 'lucide-react'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { SettingsContextType } from 'frontend/types'
 import useSettingsContext from 'frontend/hooks/useSettingsContext'
 import { hasHelp } from 'frontend/hooks/hasHelp'
 import { ContentCopy, FileOpen } from '@mui/icons-material'
@@ -71,8 +65,6 @@ function Settings() {
   const lastEntryKey = useRef('')
   const isWin = platform === 'win32'
 
-  const [currentConfig, setCurrentConfig] =
-    useState<Partial<AppSettings> | null>(null)
   const [isCopiedToClipboard, setCopiedToClipboard] = useState(false)
   const [searchTarget, setSearchTarget] =
     useState<ResolvedSettingsSearchEntry | null>(null)
@@ -86,21 +78,18 @@ function Settings() {
 
   const { type = 'general' } = useParams()
   const appName = 'default'
-  const isGeneralSettings = type === 'general'
-  const isSyncSettings = type === 'sync'
-  const isGamesSettings = type === 'games_settings'
-  const isGamepadSettings = type === 'gamepad'
-  const isRunnersSettings = type === 'runners'
   const isLogSettings = type === 'log'
-  const isAdvancedSetting = type === 'advanced'
   const isSystemInfo = type === 'systeminfo'
-  const isImportExport = type === 'importexport'
-  const showSettingsSearch =
-    isGeneralSettings ||
-    isGamepadSettings ||
-    isRunnersSettings ||
-    isAdvancedSetting ||
-    isGamesSettings
+  const showSettingsSearch = [
+    'general',
+    'gamepad',
+    'runners',
+    'advanced',
+    'games_settings'
+  ].includes(type)
+
+  const contextValues = useSettingsContext({ appName })
+  const currentConfig = contextValues?.config
 
   // The sticky stack depends on real header/sidebar sizes: the header can wrap
   // and the narrow navigation can grow to several rows.
@@ -190,11 +179,6 @@ function Settings() {
     return () => window.clearTimeout(timeout)
   }, [searchTarget, type, t])
 
-  // TODO: Adding this comment translation here for now to not lose the
-  // translation. This should be removed from here when the help is added
-  // to the SettingsModal component
-  // t('help.content.settingsGame', 'Show all settings for a game.')
-
   const helpContent = t(
     'help.content.settingsDefault',
     'Shows all settings of Heroic and defaults for games.'
@@ -276,131 +260,86 @@ function Settings() {
     }
   }, [type, appName, currentConfig])
 
-  // Load Heroic's or game's config, only if not loaded already
-  useEffect(() => {
-    const getSettings = async () => {
-      const config = await window.api.requestAppSettings()
-      setCurrentConfig(config)
-    }
-    getSettings()
-  }, [])
-
-  // create setting context functions
-  const contextValues: SettingsContextType | null = useSettingsContext({
-    appName
-  })
-
   // render `loading` while we fetch the settings
-  if (!currentConfig || !contextValues) {
-    return <UpdateComponent />
-  }
-
-  const pageTitles: Record<string, string> = {
-    general: t('settings.navbar.general', 'General'),
-    games_settings: t(
-      'settings.navbar.games_settings_defaults',
-      'Game defaults'
-    ),
-    runners: t('settings.navbar.runners', 'Runners'),
-    gamepad: t('settings.navbar.gamepad', 'Gamepad'),
-    advanced: t('settings.navbar.advanced', 'Advanced'),
-    systeminfo: t('settings.navbar.systemInformation', 'System information'),
-    log: t('settings.navbar.log', 'Log'),
-    importexport: t('settings.navbar.importExport', 'Import / Export'),
-    sync: t('settings.navbar.sync', 'Sync')
-  }
-  const pageTitle = pageTitles[type] ?? pageTitles.sync
-
-  const pageDescriptions: Partial<Record<string, string>> = {
-    general: t(
-      'settings.pageSubtitle.general',
-      'Configure your launcher preferences'
-    ),
-    games_settings: t(
-      'settings.pageSubtitle.games_settings_defaults',
-      'Defaults applied to newly installed games'
-    ),
-    runners: t(
-      'settings.pageSubtitle.runners',
-      'Store integrations and runner-specific options'
-    ),
-    gamepad: t(
-      'settings.pageSubtitle.gamepad',
-      'Controller navigation, deadzone and button mapping'
-    ),
-    advanced: t(
-      'settings.pageSubtitle.advanced',
-      'Behaviour, experimental features and maintenance'
-    ),
-    systeminfo: t(
-      'settings.pageSubtitle.systeminfo',
-      'Your hardware and the versions Heroic runs'
-    ),
-    log: t('settings.pageSubtitle.log', 'Read and share Heroic logs'),
-    importexport: t(
-      'settings.pageSubtitle.importExport',
-      'Back up or restore your Heroic setup'
-    )
-  }
-  const pageDescription = pageDescriptions[type]
+  if (!contextValues) return <UpdateComponent />
 
   const title = t('globalSettings', 'Global settings')
 
-  const sections: TabItem<string>[] = [
+  const sections: (TabItem<string> & { description: string })[] = [
     {
       value: 'general',
-      label: t('settings.navbar.general'),
+      label: t('settings.navbar.general', 'General'),
+      description: t(
+        'settings.pageSubtitle.general',
+        'Configure your launcher preferences'
+      ),
       glyph: SlidersHorizontal
     },
-    ...(isWin
-      ? []
-      : [
-          {
-            value: 'games_settings',
-            label: t(
-              'settings.navbar.games_settings_defaults',
-              'Game defaults'
-            ),
-            glyph: Gamepad2
-          }
-        ]),
+    {
+      value: 'games_settings',
+      label: t('settings.navbar.games_settings_defaults', 'Game defaults'),
+      description: t(
+        'settings.pageSubtitle.games_settings_defaults',
+        'Defaults applied to newly installed games'
+      ),
+      glyph: Gamepad2
+    },
     {
       value: 'runners',
       label: t('settings.navbar.runners', 'Runners'),
+      description: t(
+        'settings.pageSubtitle.runners',
+        'Store integrations and runner-specific options'
+      ),
       glyph: Boxes
     },
     {
       value: 'gamepad',
       label: t('settings.navbar.gamepad', 'Gamepad'),
+      description: t(
+        'settings.pageSubtitle.gamepad',
+        'Controller navigation, deadzone and button mapping'
+      ),
       glyph: Joystick
     },
     {
       value: 'advanced',
       label: t('settings.navbar.advanced', 'Advanced'),
+      description: t(
+        'settings.pageSubtitle.advanced',
+        'Behaviour, experimental features and maintenance'
+      ),
       glyph: Wrench
     },
     {
       value: 'systeminfo',
       label: t('settings.navbar.systemInformation', 'System information'),
+      description: t(
+        'settings.pageSubtitle.systeminfo',
+        'Your hardware and the versions Heroic runs'
+      ),
       glyph: MonitorCog
     },
     {
       value: 'log',
       label: t('settings.navbar.log', 'Log'),
+      description: t(
+        'settings.pageSubtitle.log',
+        'Read and share Heroic logs'
+      ),
       glyph: FileText
     },
     {
       value: 'importexport',
       label: t('settings.navbar.importExport', 'Import / Export'),
+      description: t(
+        'settings.pageSubtitle.importExport',
+        'Back up or restore your Heroic setup'
+      ),
       glyph: ArchiveRestore
     }
-  ]
-
-  const navItems: NavListItem[] = sections.map(({ value, label, glyph }) => ({
-    to: `/settings/${value}`,
-    label,
-    glyph
-  }))
+  ].filter(({ value }) => !isWin || value !== 'games_settings')
+  const page = sections.find(({ value }) => value === type)
 
   const handleSearchSelect = (entry: ResolvedSettingsSearchEntry) => {
     setSearchTarget(entry)
@@ -447,10 +386,7 @@ function Settings() {
             'settings.copyToClipboard',
             'Copy all settings to clipboard'
           ),
-          onclick: async () =>
-            window.api.clipboardWriteText(
-              JSON.stringify({ appName, title, ...currentConfig })
-            ),
+          onclick: copySettingsToClipboard,
           show: !isLogSettings,
           icon: <ContentCopy />
         },
@@ -468,8 +404,8 @@ function Settings() {
             <PageHeader
               backTo="/library"
               backLabel={t('button.backToLibrary', 'Back to library')}
-              title={pageTitle}
-              description={pageDescription}
+              title={page?.label}
+              description={page?.description}
               className="headerTitle"
               actions={isSystemInfo ? systemInfoCopyButton : undefined}
             />
@@ -492,7 +428,11 @@ function Settings() {
                   </>
                 ) : (
                   <NavList
-                    items={navItems}
+                    items={sections.map(({ value, label, glyph }) => ({
+                      to: `/settings/${value}`,
+                      label,
+                      glyph
+                    }))}
                     className="settingsNav"
                     aria-label={t('Settings', 'Settings')}
                   />
@@ -505,8 +445,8 @@ function Settings() {
                 aria-labelledby={isNarrow ? `settings-nav-${type}` : undefined}
               >
                 {!isNarrow && settingsSearchRow}
-                {isGeneralSettings && <GeneralSettings />}
-                {isGamesSettings && (
+                {type === 'general' && <GeneralSettings />}
+                {type === 'games_settings' && (
                   <GamesSettings
                     initialTab={
                       searchTarget?.tab === 'games_settings'
@@ -515,10 +455,9 @@ function Settings() {
                     }
                   />
                 )}
-                {isGamepadSettings && <GamepadSettings />}
-                {isRunnersSettings && <RunnersSettings />}
-                {isSyncSettings && <SyncSaves />}
-                {isAdvancedSetting && (
+                {type === 'gamepad' && <GamepadSettings />}
+                {type === 'runners' && <RunnersSettings />}
+                {type === 'advanced' && (
                   <AdvancedSettings
                     copiedToClipboard={isCopiedToClipboard}
                     onCopySettings={copySettingsToClipboard}
@@ -526,7 +465,7 @@ function Settings() {
                 )}
                 {isLogSettings && <LogSettings />}
                 {isSystemInfo && <SystemInfo />}
-                {isImportExport && <ImportExportSettings />}
+                {type === 'importexport' && <ImportExportSettings />}
                 <FooterInfo />
               </div>
             </div>

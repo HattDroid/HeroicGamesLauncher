@@ -1,4 +1,4 @@
-import { ChangeEvent, useContext, useEffect, useRef, useState } from 'react'
+import { ChangeEvent, useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   Alert,
@@ -10,6 +10,7 @@ import {
   UpdateComponent
 } from 'frontend/components/UI'
 import useSetting from 'frontend/hooks/useSetting'
+import type { GameScopeSettings } from 'common/types'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { MenuItem } from '@mui/material'
 import {
@@ -21,19 +22,19 @@ import {
 
 const GAMESCOPE_DOCS_URL = 'https://github.com/ValveSoftware/gamescope#options'
 
-const GAME_RESOLUTION_PRESETS = [
-  { label: '480p', width: 854, height: 480 },
-  { label: '720p', width: 1280, height: 720 },
-  { label: '1080p', width: 1920, height: 1080 },
-  { label: '1440p', width: 2560, height: 1440 },
-  { label: '4K', width: 3840, height: 2160 }
+type Resolution = [label: string, width: number, height: number]
+
+const GAME_RESOLUTIONS: Resolution[] = [
+  ['480p', 854, 480],
+  ['720p', 1280, 720],
+  ['1080p', 1920, 1080],
+  ['1440p', 2560, 1440],
+  ['4K', 3840, 2160]
 ]
 
-const UPSCALE_RESOLUTION_PRESETS = [
-  { label: '1080p', width: 1920, height: 1080 },
-  { label: '1440p', width: 2560, height: 1440 },
-  { label: '4K', width: 3840, height: 2160 },
-  { label: '8K', width: 7680, height: 4320 }
+const UPSCALE_RESOLUTIONS: Resolution[] = [
+  ...GAME_RESOLUTIONS.slice(2),
+  ['8K', 7680, 4320]
 ]
 
 const Gamescope = () => {
@@ -58,96 +59,104 @@ const Gamescope = () => {
   })
   const [fetching, setFetching] = useState(true)
   const [isInstalled, setIsInstalled] = useState(false)
-  const [monitorResolution, setMonitorResolution] = useState<{
-    width: number
-    height: number
-  } | null>(null)
-  const wasUpscalingEnabled = useRef(gamescope.enableUpscaling)
-
+  const [monitor, setMonitor] = useState<{ width: number; height: number }>()
   const [additionalOptions, setAdditionalOptions] = useState(
     gamescope.additionalOptions ?? ''
   )
 
+  const update = (changes: Partial<GameScopeSettings>) =>
+    setGamescope({ ...gamescope, ...changes })
+
   useEffect(() => {
-    setFetching(true)
-    window.api
+    if (!isLinux) return
+    void window.api
       .hasExecutable('gamescope')
+      .catch(() => false)
       .then((installed) => {
         setIsInstalled(installed)
         setFetching(false)
       })
-      .catch(() => {
-        setIsInstalled(false)
-        setFetching(false)
-      })
   }, [])
 
-  useEffect(() => {
-    const justEnabled =
-      gamescope.enableUpscaling && !wasUpscalingEnabled.current
-    wasUpscalingEnabled.current = gamescope.enableUpscaling
-    if (!justEnabled) return
-    if (gamescope.upscaleWidth || gamescope.upscaleHeight) return
-    void window.api
-      .getPrimaryDisplay()
-      .then((display) => {
-        if (!display.width || !display.height) return
-        setMonitorResolution({
-          width: display.width,
-          height: display.height
-        })
-        setGamescope({
-          ...gamescope,
-          upscaleWidth: String(display.width),
-          upscaleHeight: String(display.height)
-        })
-      })
-      .catch(() => undefined)
-  }, [gamescope, setGamescope])
-
-  const setGameResolution = (width: number, height: number) => {
-    setGamescope({
-      ...gamescope,
-      gameWidth: String(width),
-      gameHeight: String(height)
+  // Keeps the current values when the detection fails
+  const detectResolution = async (changes: Partial<GameScopeSettings> = {}) => {
+    const display = await window.api.getPrimaryDisplay().catch(() => undefined)
+    if (!display?.width || !display.height) return
+    setMonitor(display)
+    update({
+      ...changes,
+      upscaleWidth: String(display.width),
+      upscaleHeight: String(display.height)
     })
   }
 
-  const setUpscaleResolution = (width: number, height: number) => {
-    setGamescope({
-      ...gamescope,
-      upscaleWidth: String(width),
-      upscaleHeight: String(height)
-    })
-  }
-
-  const detectResolution = async () => {
-    try {
-      const display = await window.api.getPrimaryDisplay()
-      if (!display.width || !display.height) return
-      setMonitorResolution({
-        width: display.width,
-        height: display.height
-      })
-      setGamescope({
-        ...gamescope,
-        upscaleWidth: String(display.width),
-        upscaleHeight: String(display.height)
-      })
-    } catch {
-      // keep the current values when detection fails
+  const toggleUpscaling = () => {
+    const enableUpscaling = !gamescope.enableUpscaling
+    update({ enableUpscaling })
+    if (
+      enableUpscaling &&
+      !gamescope.upscaleWidth &&
+      !gamescope.upscaleHeight
+    ) {
+      void detectResolution({ enableUpscaling })
     }
   }
 
-  function setResolution(value: string): string | undefined {
-    const re = /^[0-9\b]+$/
-
-    if (value === '' || re.test(value)) {
-      return value
+  // The props shared by all switches, and by all fields for whole numbers
+  const flag = (
+    key:
+      | 'enableUpscaling'
+      | 'enableLimiter'
+      | 'enableForceGrabCursor'
+      | 'enableHDR'
+      | 'enableAdaptiveSync'
+  ) => ({
+    value: gamescope[key] || false,
+    handleChange: () =>
+      setGamescope({ ...gamescope, [key]: !gamescope[key] })
+  })
+  const number = (
+    key:
+      | 'gameWidth'
+      | 'gameHeight'
+      | 'upscaleWidth'
+      | 'upscaleHeight'
+      | 'fpsLimiter'
+      | 'fpsLimiterNoFocus',
+    maxLength = 4
+  ) => ({
+    htmlId: key,
+    placeholder: '',
+    maxLength,
+    value: gamescope[key],
+    onChange: (value: string) => {
+      if (/^\d*$/.test(value)) setGamescope({ ...gamescope, [key]: value })
     }
+  })
 
-    return undefined
-  }
+  const resolutionChips = (
+    resolutions: Resolution[],
+    widthKey: 'gameWidth' | 'upscaleWidth',
+    heightKey: 'gameHeight' | 'upscaleHeight'
+  ) =>
+    resolutions.map(([label, width, height]) => (
+      <Chip
+        key={label}
+        active={
+          gamescope[widthKey] === String(width) &&
+          gamescope[heightKey] === String(height)
+        }
+        onClick={() =>
+          setGamescope({
+            ...gamescope,
+            [widthKey]: String(width),
+            [heightKey]: String(height)
+          })
+        }
+      >
+        {label}
+      </Chip>
+    ))
 
   if (!isLinux) {
     return <></>
@@ -217,13 +226,8 @@ const Gamescope = () => {
       >
         <ToggleSwitch
           htmlId="gamescopeUpscaleToggle"
-          value={gamescope.enableUpscaling || false}
-          handleChange={() =>
-            setGamescope({
-              ...gamescope,
-              enableUpscaling: !gamescope.enableUpscaling
-            })
-          }
+          {...flag('enableUpscaling')}
+          handleChange={toggleUpscaling}
           title={t('setting.gamescope.enableUpscaling', 'Enables upscaling')}
           description={t(
             'setting.gamescope.enableUpscaling-description',
@@ -239,12 +243,7 @@ const Gamescope = () => {
                 'help.gamescope.upscaleMethod',
                 'The upscaling method gamescope should use.'
               )}
-              onChange={(event) =>
-                setGamescope({
-                  ...gamescope,
-                  upscaleMethod: event.target.value
-                })
-              }
+              onChange={(event) => update({ upscaleMethod: event.target.value })}
               value={gamescope.upscaleMethod}
             >
               {upscaleMethods.map((el) => (
@@ -256,128 +255,67 @@ const Gamescope = () => {
             <div className="rowWithAction">
               <div className="row">
                 <TextInputField
+{...number('gameWidth')}
                   label={t('options.gamescope.gameWidth', 'Game width')}
-                  htmlId="gameWidth"
-                  placeholder=""
-                  maxLength={4}
-                  value={gamescope.gameWidth}
                   info={t(
                     'help.gamescope.gameWidth',
                     'The width resolution used by the game. A 16:9 aspect ratio is assumed by gamescope.'
                   )}
-                  onChange={(newValue) => {
-                    setGamescope({
-                      ...gamescope,
-                      gameWidth: setResolution(newValue) ?? gamescope.gameWidth
-                    })
-                  }}
                 />
                 <TextInputField
+{...number('gameHeight')}
                   label={t('options.gamescope.gameHeight', 'Game height')}
-                  htmlId="gameHeight"
-                  placeholder=""
-                  maxLength={4}
-                  value={gamescope.gameHeight}
                   info={t(
                     'help.gamescope.gameHeight',
                     'The height resolution used by the game. A 16:9 aspect ratio is assumed by gamescope.'
                   )}
-                  onChange={(newValue) => {
-                    setGamescope({
-                      ...gamescope,
-                      gameHeight:
-                        setResolution(newValue) ?? gamescope.gameHeight
-                    })
-                  }}
                 />
               </div>
               <div className="presetChips">
-                {GAME_RESOLUTION_PRESETS.map((preset) => (
-                  <Chip
-                    key={preset.label}
-                    active={
-                      gamescope.gameWidth === String(preset.width) &&
-                      gamescope.gameHeight === String(preset.height)
-                    }
-                    onClick={() =>
-                      setGameResolution(preset.width, preset.height)
-                    }
-                  >
-                    {preset.label}
-                  </Chip>
-                ))}
+                {resolutionChips(GAME_RESOLUTIONS, 'gameWidth', 'gameHeight')}
               </div>
             </div>
             <div className="rowWithAction">
               <div className="row">
                 <TextInputField
+{...number('upscaleWidth')}
                   label={t('options.gamescope.upscaleWidth', 'Upscale width')}
-                  htmlId="upscaleWidth"
-                  placeholder=""
-                  maxLength={4}
-                  value={gamescope.upscaleWidth}
                   info={t(
                     'help.gamescope.upscaleWidth',
                     'The width resolution used by gamescope. A 16:9 aspect ratio is assumed.'
                   )}
-                  onChange={(newValue) => {
-                    setGamescope({
-                      ...gamescope,
-                      upscaleWidth:
-                        setResolution(newValue) ?? gamescope.upscaleWidth
-                    })
-                  }}
                 />
                 <TextInputField
+{...number('upscaleHeight')}
                   label={t('options.gamescope.upscaleHeight', 'Upscale height')}
-                  htmlId="upscaleHeight"
-                  placeholder=""
-                  maxLength={4}
-                  value={gamescope.upscaleHeight}
                   info={t(
                     'help.gamescope.upscaleHeight',
                     'The height resolution used by gamescope. A 16:9 aspect ratio is assumed.'
                   )}
-                  onChange={(newValue) => {
-                    setGamescope({
-                      ...gamescope,
-                      upscaleHeight:
-                        setResolution(newValue) ?? gamescope.upscaleHeight
-                    })
-                  }}
                 />
               </div>
               <div className="presetChips">
                 <Chip
                   active={
-                    !!monitorResolution &&
+                    !!monitor &&
                     gamescope.upscaleWidth ===
-                      String(monitorResolution.width) &&
-                    gamescope.upscaleHeight === String(monitorResolution.height)
+                      String(monitor.width) &&
+                    gamescope.upscaleHeight === String(monitor.height)
                   }
                   title={
-                    monitorResolution
-                      ? `${monitorResolution.width}x${monitorResolution.height}`
+                    monitor
+                      ? `${monitor.width}x${monitor.height}`
                       : undefined
                   }
                   onClick={() => void detectResolution()}
                 >
                   {t('options.gamescope.monitorResolution', 'Monitor')}
                 </Chip>
-                {UPSCALE_RESOLUTION_PRESETS.map((preset) => (
-                  <Chip
-                    key={preset.label}
-                    active={
-                      gamescope.upscaleWidth === String(preset.width) &&
-                      gamescope.upscaleHeight === String(preset.height)
-                    }
-                    onClick={() =>
-                      setUpscaleResolution(preset.width, preset.height)
-                    }
-                  >
-                    {preset.label}
-                  </Chip>
-                ))}
+                {resolutionChips(
+                  UPSCALE_RESOLUTIONS,
+                  'upscaleWidth',
+                  'upscaleHeight'
+                )}
               </div>
             </div>
             <SelectField
@@ -387,12 +325,7 @@ const Gamescope = () => {
                 'help.gamescope.windowType',
                 'How gamescope displays the game window.'
               )}
-              onChange={(event) =>
-                setGamescope({
-                  ...gamescope,
-                  windowType: event.target.value
-                })
-              }
+              onChange={(event) => update({ windowType: event.target.value })}
               value={gamescope.windowType}
             >
               {windowTypes.map((el) => (
@@ -411,13 +344,7 @@ const Gamescope = () => {
       >
         <ToggleSwitch
           htmlId="gamescopeLimiterToggle"
-          value={gamescope.enableLimiter || false}
-          handleChange={() =>
-            setGamescope({
-              ...gamescope,
-              enableLimiter: !gamescope.enableLimiter
-            })
-          }
+          {...flag('enableLimiter')}
           title={t('setting.gamescope.enableLimiter', 'Enable FPS limiter')}
           description={t(
             'setting.gamescope.enableLimiter-description',
@@ -427,42 +354,23 @@ const Gamescope = () => {
         {gamescope.enableLimiter && (
           <div className="row">
             <TextInputField
+{...number('fpsLimiter', 3)}
               label={t('options.gamescope.fpsLimiter', 'FPS limiter')}
-              htmlId="fpsLimiter"
-              placeholder=""
-              maxLength={3}
-              value={gamescope.fpsLimiter}
               info={t(
                 'help.gamescope.fpsLimiter',
                 'The frame rate limit gamescope should limit per second.'
               )}
-              onChange={(newValue) => {
-                setGamescope({
-                  ...gamescope,
-                  fpsLimiter: setResolution(newValue) ?? gamescope.fpsLimiter
-                })
-              }}
             />
             <TextInputField
+{...number('fpsLimiterNoFocus', 3)}
               label={t(
                 'options.gamescope.fpsLimiterNoFocus',
                 'FPS limiter (no focus)'
               )}
-              htmlId="fpsLimiterNoFocus"
-              placeholder=""
-              maxLength={3}
-              value={gamescope.fpsLimiterNoFocus}
               info={t(
                 'help.gamescope.fpsLimiterNoFocus',
                 'The frame rate limit gamescope should limit per second if the game is not focused.'
               )}
-              onChange={(newValue) => {
-                setGamescope({
-                  ...gamescope,
-                  fpsLimiterNoFocus:
-                    setResolution(newValue) ?? gamescope.fpsLimiterNoFocus
-                })
-              }}
             />
           </div>
         )}
@@ -474,13 +382,7 @@ const Gamescope = () => {
       >
         <ToggleSwitch
           htmlId="gamescopeForceGrabCursorToggle"
-          value={gamescope.enableForceGrabCursor || false}
-          handleChange={() =>
-            setGamescope({
-              ...gamescope,
-              enableForceGrabCursor: !gamescope.enableForceGrabCursor
-            })
-          }
+          {...flag('enableForceGrabCursor')}
           title={t(
             'setting.gamescope.enableForceGrabCursor',
             'Enable force grab cursor'
@@ -492,13 +394,7 @@ const Gamescope = () => {
         />
         <ToggleSwitch
           htmlId="gamescopeHDRToggle"
-          value={gamescope.enableHDR || false}
-          handleChange={() =>
-            setGamescope({
-              ...gamescope,
-              enableHDR: !gamescope.enableHDR
-            })
-          }
+          {...flag('enableHDR')}
           title={t('setting.gamescope.enableHDR', 'Enable HDR')}
           info={t(
             'help.gamescope.hdr',
@@ -507,13 +403,7 @@ const Gamescope = () => {
         />
         <ToggleSwitch
           htmlId="gamescopeAdaptiveSyncToggle"
-          value={gamescope.enableAdaptiveSync || false}
-          handleChange={() =>
-            setGamescope({
-              ...gamescope,
-              enableAdaptiveSync: !gamescope.enableAdaptiveSync
-            })
-          }
+          {...flag('enableAdaptiveSync')}
           title={t(
             'setting.gamescope.enableAdaptiveSync',
             'Enable adaptive sync (VRR)'
@@ -541,14 +431,9 @@ const Gamescope = () => {
             'help.gamescope.additionalOptions',
             'Additional commandline flags to pass into gamescope.'
           )}
-          onChange={(newValue) => {
-            setAdditionalOptions(newValue)
-          }}
+          onChange={setAdditionalOptions}
           onBlur={(event: ChangeEvent<HTMLInputElement>) =>
-            setGamescope({
-              ...gamescope,
-              additionalOptions: event.currentTarget.value
-            })
+            update({ additionalOptions: event.currentTarget.value })
           }
         />
         <Alert variant="warning">

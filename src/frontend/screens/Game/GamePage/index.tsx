@@ -80,7 +80,7 @@ import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 import useSettingsContext from 'frontend/hooks/useSettingsContext'
 import SettingsContext from 'frontend/screens/Settings/SettingsContext'
 import useGlobalState from 'frontend/state/GlobalStateV2'
-import { LaunchOptionSelector } from 'frontend/screens/Settings/components'
+import { LaunchOptionSelector } from 'frontend/screens/Settings/components/launch'
 
 type GameTab =
   | 'overview'

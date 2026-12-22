@@ -1,7 +1,7 @@
 import './index.scss'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import { UpdateComponent } from 'frontend/components/UI'
-import { GameInfo } from 'common/types'
+import { GameInfo, InstallInfo } from 'common/types'
 import { LegendaryInstallInfo } from 'common/types/legendary'
 import { useTranslation } from 'react-i18next'
 import DLCList from 'frontend/components/UI/DLCList'
