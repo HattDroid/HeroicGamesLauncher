@@ -1,3 +1,4 @@
+import { execFile } from 'child_process'
 import { app, BrowserWindow } from 'electron'
 
 // The interface is the largest part of Heroic's memory use and is not needed
@@ -14,6 +15,7 @@ let window: BrowserWindow | null = null
 let timer: NodeJS.Timeout | undefined
 let suspended = false
 let loading = false
+let graphicsEnded: Promise<void> = Promise.resolve()
 let keptMessages: { channel: string; args: unknown[] }[] = []
 
 const isHidden = () =>
@@ -33,24 +35,38 @@ function suspend() {
   suspended = true
   loading = false
   window.webContents.forcefullyCrashRenderer()
-  endGraphicsProcess()
+  graphicsEnded = endGraphicsProcess()
 }
 
 /**
  * Video memory belongs to Chromium's graphics process and is only fully given
  * back when that ends. Chromium starts a new one when it has to draw again.
+ *
+ * It has to end with exit code 0. Anything else, including `process.kill`,
+ * counts as a crash, and after a few of those Chromium gives up on hardware
+ * acceleration.
  */
-function endGraphicsProcess() {
+async function endGraphicsProcess(): Promise<void> {
   // Browser games have their own window and are still drawing
   if (BrowserWindow.getAllWindows().length > 1) return
-  for (const { type, pid } of app.getAppMetrics()) {
-    if (type !== 'GPU') continue
-    try {
-      process.kill(pid)
-    } catch {
-      // Already gone
-    }
-  }
+  const pids = app
+    .getAppMetrics()
+    .filter(({ type }) => type === 'GPU')
+    .map(({ pid }) => pid)
+  if (!pids.length) return
+
+  const filter = pids.map((pid) => `ProcessId=${pid}`).join(' OR ')
+  const script =
+    `Get-CimInstance Win32_Process -Filter '${filter}' | ` +
+    'Invoke-CimMethod -MethodName Terminate -Arguments @{ Reason = [uint32]0 }'
+  await new Promise<void>((resolve) => {
+    execFile(
+      'powershell.exe',
+      ['-NoProfile', '-NonInteractive', '-Command', script],
+      { timeout: 8000, windowsHide: true },
+      () => resolve()
+    )
+  })
 }
 
 function resume() {
@@ -81,6 +97,7 @@ export async function releaseForGame(): Promise<() => void> {
     suspend()
     if (suspended) {
       await ended
+      await graphicsEnded
       // Lets the driver finish handing the video memory back
       await new Promise((resolve) => setTimeout(resolve, 500))
     }

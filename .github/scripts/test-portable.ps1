@@ -89,6 +89,9 @@ if (-not (WaitFor 90 { (Starts) -eq 1 })) { Fail 'the bat file did not start' }
 if (-not $p.WaitForExit(60000)) { Fail 'the app did not exit after the game' }
 Note 'notice' 'ok  bat file starts after the folder moved'
 
+function Graphics { @(Get-CimInstance Win32_Process -Filter "Name='Heroic.exe'" | Where-Object CommandLine -Match '--type=gpu-process') }
+function GraphicsMode { ((Graphics).CommandLine | Select-String '--use-(gl|angle)=\S+' -AllMatches).Matches.Value -join ' ' }
+
 # Runs code inside the interface, like a click would
 function Invoke-Interface($code) {
   $page = (Invoke-RestMethod http://127.0.0.1:9333/json) | Where-Object type -EQ 'page' | Select-Object -First 1
@@ -110,14 +113,14 @@ function WaitForInterface($what) {
   if (-not (WaitFor 60 { (Renderers) -ge 1 })) { Fail "the interface did not start: $what" }
   Start-Sleep 12
   if ((Renderers) -lt 1) { Fail "the interface stopped: $what" }
+  $script:modes += "$what [$(GraphicsMode)]"
 }
+$modes = @()
 
 # 2. Interface starts
 Start-Process $exe '--remote-debugging-port=9333'
 WaitForInterface 'first start'
 Note 'notice' "ok  interface runs, memory: $(Memory)"
-function Graphics { @(Get-CimInstance Win32_Process -Filter "Name='Heroic.exe'" | Where-Object CommandLine -Match '--type=gpu-process') }
-function GraphicsMode { ((Graphics).CommandLine | Select-String '--use-(gl|angle)=\S+' -AllMatches).Matches.Value -join ' ' }
 $firstMode = GraphicsMode
 $firstGraphics = (Graphics).ProcessId
 Note 'notice' "graphics process $firstGraphics, $('{0:N0}' -f ((Graphics | Measure-Object PrivatePageCount -Sum).Sum / 1MB)) MB, mode: $(if ($firstMode) { $firstMode } else { 'default' })"
@@ -158,8 +161,10 @@ foreach ($start in 4..7) {
 }
 if (-not (WaitFor 20 { (Graphics).Count -ge 1 })) { Fail 'no graphics process after many launches' }
 $mode = GraphicsMode
-if ($mode -ne $firstMode) { Fail "graphics mode changed from [$firstMode] to [$mode]" }
-Note 'notice' "ok  graphics mode unchanged after 7 launches: $mode"
+$accel = @(Select-String -Path "$data\logs\heroic.log" -Pattern 'Hardware acceleration:.*' | ForEach-Object { $_.Matches[0].Value })
+$history = "$($modes -join "`n")`nlog:`n$($accel -join "`n")"
+if ($mode -ne $firstMode) { Fail "graphics mode changed from [$firstMode] to [$mode]`n$history" }
+Note 'notice' "ok  graphics mode unchanged after 7 launches`n$history"
 
 Get-Process Heroic | Stop-Process -Force
 Start-Sleep 2

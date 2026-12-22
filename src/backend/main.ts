@@ -195,9 +195,6 @@ import { shouldUpdateDxvkTools } from './utils/config_helper'
 
 if (isLinux) app.commandLine?.appendSwitch('--gtk-version', '3')
 
-// The graphics process is ended on purpose to free video memory for games.
-// Without this, Chromium takes that for crashes and turns acceleration off.
-app.commandLine?.appendSwitch('disable-gpu-process-crash-limit')
 
 async function initializeWindow(): Promise<BrowserWindow> {
   createNecessaryFolders()
@@ -562,6 +559,10 @@ backendEvents.on('gameStatusUpdate', (status) => {
 
 addListener('frontendReady', () => {
   onInterfaceReady()
+  logInfo(
+    ['Hardware acceleration:', app.getGPUFeatureStatus().gpu_compositing],
+    LogPrefix.Backend
+  )
   for (const status of activeGames.values()) {
     sendFrontendMessage('gameStatusUpdate', status)
   }
