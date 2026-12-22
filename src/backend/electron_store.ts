@@ -33,6 +33,16 @@ export class TypeCheckedStoreBackend<
     >
   }
 
+  /** Like `get`, but without a copy. The result must not be changed. */
+  public peek<KeyType extends string>(
+    key: KeyType,
+    defaultValue: NonNullable<UnknownGuard<Get<StoreStructure[Name], KeyType>>>
+  ) {
+    return this.store.peek(key, defaultValue) as Readonly<
+      NonNullable<UnknownGuard<Get<StoreStructure[Name], KeyType>>>
+    >
+  }
+
   public get_nodefault<KeyType extends string>(key: KeyType) {
     return this.store.get(key) as UnknownGuard<
       Get<StoreStructure[Name], KeyType> | undefined

@@ -37,13 +37,14 @@ export default class SideloadGame implements Game {
   }
 
   getGameInfo(): GameInfo {
-    const store = libraryStore.get('games', [])
-    const info = store.find((app) => app.app_name === this.id)
+    const info = libraryStore
+      .peek('games', [])
+      .find((app) => app.app_name === this.id)
     if (!info) {
       // @ts-expect-error TODO: As with LegendaryGame and GOGGame, handle this properly
       return {}
     }
-    return info
+    return structuredClone(info)
   }
 
   async getSettings(): Promise<GameSettings> {

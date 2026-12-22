@@ -2,7 +2,7 @@ name: Release Windows portable
 
 on:
   push:
-    branches: [portable-windows, lean]
+    branches: [portable-windows, lean, lean-next]
     tags: ['v*']
   workflow_dispatch:
 
