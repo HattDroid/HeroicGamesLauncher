@@ -24,10 +24,6 @@ jest.mock('react-router-dom', () => ({
     React.createElement('span', null, children)
 }))
 
-jest.mock('axios', () => ({
-  __esModule: true,
-  default: { get: jest.fn().mockResolvedValue({ status: 200, data: '' }) }
-}))
 
 let mockModalState: Record<string, unknown> = {}
 
