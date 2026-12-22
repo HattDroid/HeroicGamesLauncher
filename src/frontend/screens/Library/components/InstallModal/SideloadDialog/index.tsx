@@ -17,9 +17,9 @@ import {
   Alert,
   Stepper,
   StepperStep,
-  ToggleSwitch,
-  PlatformGlyph
+  ToggleSwitch
 } from 'frontend/components/UI'
+import { PlatformGlyph } from 'frontend/components/UI/basics'
 import { getGameInfo, getGameSettings, writeConfig } from 'frontend/helpers'
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
