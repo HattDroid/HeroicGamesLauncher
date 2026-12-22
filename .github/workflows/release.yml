@@ -29,6 +29,20 @@ jobs:
           pnpm exec jest --shard=${{ matrix.part }}/3 --silent --json --outputFile=jest.json > jest.log 2>&1 || true
           node .github/scripts/report-tests.mjs
 
+  # Shows which functions take the time, with readable names
+  profile:
+    if: github.ref_type != 'tag'
+    runs-on: windows-2025
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/install-deps
+      - run: pnpm dist:win
+        env:
+          READABLE_NAMES: '1'
+      - run: node .github/scripts/profile.mjs dist/win-unpacked
+
   # The same measurement with the last release, to compare with
   benchmark-release:
     if: github.ref_type != 'tag'

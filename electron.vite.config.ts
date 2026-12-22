@@ -56,6 +56,7 @@ export default defineConfig(({ mode }) => ({
     plugins: [externalizeDepsPlugin({ exclude: dependenciesToNotExternalize })]
   },
   renderer: {
+    esbuild: { minifyIdentifiers: !process.env.READABLE_NAMES },
     root: '.',
     build: {
       rollupOptions: {
