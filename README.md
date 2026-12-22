@@ -37,7 +37,7 @@ With a library of 1000+ games:
 | | Memory | Video memory |
 |---|---|---|
 | Heroic, open | about 1 GB | about 650 MB |
-| Heroic, minimized | about 1 GB | about 256 MB |
+| Heroic, minimized | about 740 MB | about 256 MB |
 | Zero, minimized | 200 to 300 MB | about 40 MB |
 
 Browser games run inside the launcher, so nothing is unloaded when you start one.
