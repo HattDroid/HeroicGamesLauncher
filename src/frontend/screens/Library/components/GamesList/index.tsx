@@ -59,15 +59,21 @@ const GamesList = ({
   const listRef = useRef<HTMLDivElement | null>(null)
 
   // The filter for unavailable games also needs to know about the installed
-  // games that are not on screen
+  // games that are not on screen. A refresh replaces the library many times, so
+  // this only depends on which games are installed.
+  const installedGames = library.filter(
+    (game) => game.is_installed && !game.thirdPartyManagedApp
+  )
+  const installedKey = installedGames
+    .map(({ app_name, runner }) => `${runner}_${app_name}`)
+    .sort()
+    .join()
   useEffect(() => {
     if (isFirstLane) return
-    for (const { app_name, runner, is_installed, ...game } of library) {
-      if (is_installed && !game.thirdPartyManagedApp) {
-        void handleNonAvailableGames(app_name, runner)
-      }
+    for (const { app_name, runner } of installedGames) {
+      void handleNonAvailableGames(app_name, runner)
     }
-  }, [library, isFirstLane])
+  }, [installedKey, isFirstLane])
 
   useEffect(() => {
     if (listRef.current && activeController) {
