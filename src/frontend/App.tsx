@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useContext } from 'react'
+import React, { lazy, Suspense, useContext, useEffect } from 'react'
 
 import './App.css'
 import './components/index.scss'
@@ -59,6 +59,14 @@ function Root() {
     disableAnimations
   } = useContext(ContextProvider)
 
+  // On the root, to include the dialogs and menus
+  useEffect(() => {
+    document.documentElement.classList.toggle(
+      'disableAnimations',
+      disableAnimations
+    )
+  }, [disableAnimations])
+
   const hasNativeOverlayControls = navigator['windowControlsOverlay']?.visible
   const showOverlayControls = isFrameless && !hasNativeOverlayControls
 
@@ -73,7 +81,6 @@ function Root() {
         isRTL,
         frameless: isFrameless,
         fullscreen: isFullscreen,
-        disableAnimations,
         consoleMode: isConsoleMode
       })}
       // disable dragging for all elements by default

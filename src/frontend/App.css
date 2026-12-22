@@ -49,7 +49,7 @@ body {
   position: sticky;
   bottom: 0px;
   background: var(--background);
-  /* MUI Dialogs use a z-index of 1300, make sure this is never less than it */
+  /* Above the dialogs */
   z-index: 1400;
 }
 
@@ -57,7 +57,8 @@ body {
   grid-area: offline;
 }
 
-body:has(.disableAnimations) {
+/* Not with :has(), which restyles the whole window for every new element */
+.disableAnimations {
   *,
   *:before,
   *:after {

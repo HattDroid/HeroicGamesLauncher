@@ -451,7 +451,6 @@ export default React.memo(function GamePage(): JSX.Element | null {
       label: tGlobal('translation:settings.reset-heroic', 'Reset Zero'),
       icon: Trash2,
       onSelect: handleResetHeroic,
-      separated: true,
       danger: true
     }
   ]

@@ -846,11 +846,8 @@ body {
   --overlay-controls-width: calc(
     100vw - env(titlebar-area-width, calc(100vw - 120px))
   );
-  // these 2 !important fix a problem when displaying the
-  // context menu in the library, material ui sets values
-  // that create problems, don't change
-  overflow: auto !important;
-  padding: 0 !important;
+  overflow: auto;
+  padding: 0;
 }
 
 body:has(.Modal__backdrop) {

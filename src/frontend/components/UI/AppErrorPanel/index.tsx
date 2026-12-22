@@ -12,7 +12,8 @@ import {
   type LucideIcon
 } from 'lucide-react'
 
-import { Badge, Icon } from '../basics'
+import { Badge, Icon, MenuItem } from '../basics'
+import { Menu } from '../Menu'
 import Button from '../Button'
 import { Panel } from '../layout'
 import { isLogTooLarge } from '../AppErrorBoundary/logReport'
@@ -33,7 +34,6 @@ export type AppErrorMenuAction = {
   label: string
   icon: LucideIcon
   onSelect: () => void
-  separated?: boolean
   danger?: boolean
   mirror?: boolean
 }
@@ -196,8 +196,6 @@ export default function AppErrorPanel({
 
   const titleRef = useRef<HTMLHeadingElement>(null)
   const messageRef = useRef<HTMLParagraphElement>(null)
-  const menuRef = useRef<HTMLDivElement>(null)
-  const menuTriggerRef = useRef<HTMLButtonElement>(null)
   const mountedRef = useRef(false)
 
   const [heroicVersion, setHeroicVersion] = useState('')
@@ -205,7 +203,7 @@ export default function AppErrorPanel({
   const [busy, setBusy] = useState(false)
   const [primaryBusy, setPrimaryBusy] = useState(false)
   const [feedback, setFeedback] = useState<Feedback | null>(null)
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [menu, setMenu] = useState<{ top: number; left: number }>()
   const [messageExpanded, setMessageExpanded] = useState(false)
   const [messageOverflows, setMessageOverflows] = useState(false)
   const [logExcerpt, setLogExcerpt] = useState('')
@@ -323,19 +321,6 @@ export default function AppErrorPanel({
 
     return () => observer.disconnect()
   }, [safeErrorInfo.message, messageExpanded])
-
-  useEffect(() => {
-    if (!menuOpen) return
-
-    const handlePointerDown = (event: MouseEvent) => {
-      if (!menuRef.current?.contains(event.target as Node)) {
-        setMenuOpen(false)
-      }
-    }
-
-    document.addEventListener('mousedown', handlePointerDown)
-    return () => document.removeEventListener('mousedown', handlePointerDown)
-  }, [menuOpen])
 
   useEffect(() => {
     if (!logCrash || !versionSettled) return
@@ -480,56 +465,6 @@ export default function AppErrorPanel({
     }
   }
 
-  const closeMenu = useCallback((returnFocus = true) => {
-    setMenuOpen(false)
-    if (returnFocus) {
-      menuTriggerRef.current?.focus()
-    }
-  }, [])
-
-  const handleMenuKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    const items = Array.from(
-      menuRef.current?.querySelectorAll<HTMLButtonElement>(
-        '[role="menuitem"]:not([disabled])'
-      ) ?? []
-    )
-    const current = items.indexOf(document.activeElement as HTMLButtonElement)
-
-    if (event.key === 'Escape') {
-      event.preventDefault()
-      closeMenu()
-      return
-    }
-
-    if (!items.length) return
-
-    let next = -1
-    if (event.key === 'ArrowDown') next = (current + 1) % items.length
-    if (event.key === 'ArrowUp')
-      next = (current - 1 + items.length) % items.length
-    if (event.key === 'Home') next = 0
-    if (event.key === 'End') next = items.length - 1
-
-    if (next >= 0) {
-      event.preventDefault()
-      items[next].focus()
-    }
-  }
-
-  const handleMenuToggle = () => {
-    if (menuOpen) {
-      closeMenu()
-      return
-    }
-
-    setMenuOpen(true)
-    requestAnimationFrame(() => {
-      menuRef.current
-        ?.querySelector<HTMLButtonElement>('[role="menuitem"]')
-        ?.focus()
-    })
-  }
-
   const handlePrimaryAction = async () => {
     if (!primaryAction?.onClick) return
 
@@ -573,8 +508,7 @@ export default function AppErrorPanel({
       id: 'report-issue',
       label: t('error.report-issue', 'Report on GitHub'),
       icon: ExternalLink,
-      onSelect: handleOpenIssue,
-      separated: true
+      onSelect: handleOpenIssue
     }
   ]
 
@@ -711,64 +645,41 @@ export default function AppErrorPanel({
                 : t('error.copy-report', 'Copy error report')}
           </Button>
 
-          <div
-            className="AppError__menu"
-            ref={menuRef}
-            onBlur={(event) => {
-              if (
-                !menuRef.current?.contains(event.relatedTarget as Node | null)
-              ) {
-                setMenuOpen(false)
-              }
+          <button
+            type="button"
+            className="AppError__menuTrigger"
+            aria-label={t('error.more-actions', 'More actions')}
+            aria-haspopup="menu"
+            aria-expanded={!!menu}
+            onClick={({ currentTarget }) => {
+              const { bottom, left } = currentTarget.getBoundingClientRect()
+              setMenu({ top: bottom, left })
             }}
           >
-            <button
-              type="button"
-              ref={menuTriggerRef}
-              className="AppError__menuTrigger"
-              aria-label={t('error.more-actions', 'More actions')}
-              aria-haspopup="menu"
-              aria-expanded={menuOpen}
-              onClick={handleMenuToggle}
-              onKeyDown={(event) => {
-                if (event.key === 'Escape') closeMenu()
-              }}
-            >
-              <Icon glyph={EllipsisVertical} size="lg" />
-            </button>
-
-            {menuOpen && (
-              <div
-                className="AppError__menuPanel"
-                role="menu"
-                aria-label={t('error.more-actions', 'More actions')}
-                onKeyDown={handleMenuKeyDown}
-              >
-                {menuActions.map((action) => (
-                  <button
-                    key={action.id}
-                    type="button"
-                    role="menuitem"
-                    className={classNames('AppError__menuItem', {
-                      'is-separated': action.separated,
-                      'is-danger': action.danger
-                    })}
-                    onClick={() => {
-                      closeMenu(action.id !== 'retry')
-                      action.onSelect()
-                    }}
-                  >
+            <Icon glyph={EllipsisVertical} size="lg" />
+          </button>
+          {menu && (
+            <Menu position={menu} onClose={() => setMenu(undefined)}>
+              {menuActions.map((action) => (
+                <MenuItem
+                  key={action.id}
+                  tone={action.danger ? 'danger' : 'default'}
+                  icon={
                     <Icon
                       glyph={action.icon}
-                      size="sm"
                       className={action.mirror ? 'AppError__mirror' : undefined}
                     />
-                    <span>{action.label}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+                  }
+                  onClick={() => {
+                    setMenu(undefined)
+                    action.onSelect()
+                  }}
+                >
+                  {action.label}
+                </MenuItem>
+              ))}
+            </Menu>
+          )}
         </div>
 
         <div className="AppError__feedback" aria-live="polite">

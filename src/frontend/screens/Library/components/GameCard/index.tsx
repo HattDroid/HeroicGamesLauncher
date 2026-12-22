@@ -548,6 +548,7 @@ const FullGameCard = ({
   const imgClasses = classNames('gameImg', { installed: isInstalled })
   const logoClasses = classNames('gameLogo', { installed: isInstalled })
 
+  const showStatus = haveStatus && !notAvailable
   const showUpdateButton =
     hasUpdate && !isUpdating && !isQueued && !notAvailable
 
@@ -567,7 +568,7 @@ const FullGameCard = ({
           data-app-name={appName}
           data-tour={dataTour}
         >
-          {haveStatus && !notAvailable ? (
+          {showStatus ? (
             <Badge
               variant="success"
               onOverlay
@@ -602,7 +603,7 @@ const FullGameCard = ({
               { '--installing-effect': installingGrayscale } as CSSProperties
             }
           >
-            <StoreBadge runner={runner} />
+            {!(grid && showStatus) && <StoreBadge runner={runner} />}
             {gameInfo.isFamilyShare && (
               <Tooltip
                 content={t('label.steam-family-share', 'Steam Family Sharing')}

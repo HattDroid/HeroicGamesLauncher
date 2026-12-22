@@ -200,10 +200,6 @@ body:has(.libraryStickyTop) {
   text-overflow: ellipsis;
 }
 
-.gameCard:has(> .gameCardStatus:not(.gameCardStatus--store)) .StoreBadge {
-  display: none;
-}
-
 /* Make room for the store icon */
 .gameCard > .gameCardStatus--store {
   transition: transform 180ms ease;
