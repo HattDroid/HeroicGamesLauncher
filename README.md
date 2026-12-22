@@ -1,44 +1,93 @@
-# Heroic, portable for Windows
+# Zero Game Launcher
 
-A fork of [Heroic Games Launcher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher)
-reduced to one thing: a Windows x64 build that lives entirely in its own folder.
+A portable, Windows only fork of
+[Heroic Games Launcher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher)
+that gets out of the way when you play.
 
-## Use
+Same interface, same stores, same cloud save, cover art and Galaxy code. Less
+memory in use while you play, and nothing to install.
 
-1. Download `Heroic-Windows-Portable.zip` from the releases page.
-2. Unzip it anywhere writable, a USB drive included.
-3. Run `Heroic.exe`.
+**[Download the latest release](https://github.com/HattDroid/HeroicGamesLauncher/releases/latest)**
 
-To keep an existing setup, quit Heroic and run [`import-config.bat`](import-config.bat)
-next to the portable `Heroic.exe`. It copies `%APPDATA%\heroic` and leaves the
-original untouched.
+> The program file is still called `Heroic.exe`, and the app still shows the
+> Heroic name.
 
-## What is different
+## Performance
 
-- Settings, logins, caches and logs are in `data`, new games go to `Games`,
-  both next to `Heroic.exe`. Stored paths follow when the folder moves or the
-  drive letter changes.
-- Sideloaded `.bat` files start again
-  ([#5926](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/issues/5926)).
-- The interface is unloaded about 10 seconds after the window is hidden or
-  minimized, and loads again when you open it. Games, downloads and cloud
-  saves keep running.
-- Starting a game minimizes Heroic, then ends its interface and graphics
-  process before the game runs, which frees memory and video memory. Both come
-  back when the game ends. Hardware acceleration stays on.
-- Desktop shortcuts start `Heroic.exe` directly. The `heroic://` protocol is
-  not registered on the computer.
-- No installer, no auto updater, no Linux or macOS builds.
+Some games pick their settings from the video memory that is free when they
+start. Zero gives it back before they look.
+
+| When | What happens |
+|---|---|
+| You start a game | The interface and the graphics process end **before** the game runs |
+| The game ends | Both come back on their own |
+| You minimize or hide the window | Both are unloaded after about 10 seconds |
+| You open the window again | The interface loads again |
+
+Launches, downloads and cloud saves run in the backend, so they carry on without
+the interface. Hardware acceleration stays on.
+
+Measured:
+
+| | Memory | Video memory |
+|---|---|---|
+| Test machine, window open | 229 MB | no graphics card |
+| Test machine, minimized | 147 MB | no graphics card |
+| Real PC with a full library, minimized | 200 to 300 MB | about 40 MB |
+
+Browser games run inside the launcher, so nothing is unloaded when you start one.
+
+## Portable
+
+- Settings, logins, caches and logs are in `data`, next to `Heroic.exe`.
+- New games go to `Games`, next to `Heroic.exe`, unless you pick another folder.
+- Move the folder or change the drive letter, and saved paths are updated at the
+  next start.
+- Nothing to install, and no `heroic://` registration on the computer.
 
 `data` holds your store logins, so do not share that folder. Games can still
 write their own saves and settings to the Windows profile.
 
-## Release
+## Also fixed
 
-Push a tag starting with `v`. The workflow builds, tests the packaged app and
-publishes the zip.
+Sideloaded `.bat` files start again. They stopped working in Heroic 2.22.2
+([#5926](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/issues/5926)).
+
+## Install
+
+1. Download `Heroic-Windows-Portable.zip`.
+2. Unzip it anywhere writable, a USB drive included.
+3. Run `Heroic.exe`. It is not signed, so Windows may show a warning.
+
+To update, quit the launcher and copy the new files over the old ones. `data`
+and `Games` are not part of the zip and stay as they are.
+
+This fork is based on Heroic 3.0.0 beta 3, so expect beta bugs.
+
+## Bring your data from Heroic
+
+1. Quit Heroic from the tray icon.
+2. Run `import-config.bat`, next to the new `Heroic.exe`.
+
+It copies logins, settings, library and playtime from `%APPDATA%\heroic` into
+`data`. The original is not changed, and an existing portable config is kept as a
+backup. Installed games stay where they are.
+
+The import also keeps your old install folder. Change it in the settings if new
+games should go to `Games`.
+
+## Removed
+
+- Installer and auto updater
+- `heroic://` links. New game shortcuts open `Heroic.exe` directly.
+- Linux, macOS and Windows ARM builds
+
+## Build a release
+
+Push a tag starting with `v`. The workflow builds the app, tests the packaged
+result on Windows and publishes the zip.
 
 ## License
 
-GPL-3.0, see [COPYING](COPYING). All credit goes to the Heroic Games Launcher
-contributors.
+GPL-3.0, see [COPYING](COPYING). This is an unofficial fork, not affiliated with
+the Heroic team. Credit for Heroic goes to its contributors.
