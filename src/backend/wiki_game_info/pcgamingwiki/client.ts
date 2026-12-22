@@ -5,9 +5,8 @@ import {
   type AxiosResponse
 } from 'axios'
 import { axiosClient } from 'backend/utils'
+import { REPO_URL } from 'common/utils'
 
-const WEBSITE_URL = 'https://heroicgameslauncher.com'
-const CONTACT_EMAIL = 'contact@heroicgameslauncher.com'
 const REQUESTS_PER_WINDOW = 30
 const WINDOW_MS = 60_000
 const DEFAULT_RETRY_AFTER_MS = WINDOW_MS
@@ -100,7 +99,7 @@ export function pcgamingWikiUserAgent(
   version = app.getVersion(),
   electronVersion = process.versions.electron
 ) {
-  return `HeroicGamesLauncher/${version} (${WEBSITE_URL}; ${CONTACT_EMAIL}) Electron/${electronVersion}`
+  return `ZeroGameLauncher/${version} (${REPO_URL}) Electron/${electronVersion}`
 }
 
 const limiter = new RequestLimiter()

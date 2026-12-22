@@ -11,10 +11,6 @@ jest.mock('react-i18next', () => ({
   })
 }))
 
-jest.mock('frontend/helpers', () => ({
-  openDiscordLink: jest.fn()
-}))
-
 jest.mock('frontend/state/GlobalStateV2', () => ({
   __esModule: true,
   default: {

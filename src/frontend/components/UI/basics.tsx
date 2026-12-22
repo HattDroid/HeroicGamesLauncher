@@ -11,14 +11,18 @@ import {
 import React, {
   ReactElement,
   ReactNode,
+  FocusEvent as ReactFocusEvent,
   MouseEvent as ReactMouseEvent,
   AnchorHTMLAttributes,
   CSSProperties,
   useEffect,
+  useId,
+  useLayoutEffect,
   useRef,
   useState
 } from 'react'
-import { Tooltip as MuiTooltip, CircularProgress } from '@mui/material'
+import { createPortal } from 'react-dom'
+import { CircularProgress } from '@mui/material'
 import { NavLink } from 'react-router-dom'
 import EpicLogo from 'frontend/assets/epic-logo.svg?react'
 import GOGLogo from 'frontend/assets/gog-logo.svg?react'
@@ -79,32 +83,114 @@ export function Icon({
   )
 }
 
-type TooltipPlacement = 'top' | 'bottom' | 'left' | 'right'
+interface HintProps {
+  anchor: Element
+  id: string
+  className: string
+  children: ReactNode
+  onMouseEnter: () => void
+  onMouseLeave: () => void
+}
+
+const HINT_MARGIN = 8
+
+function Hint({ anchor, className, children, ...props }: HintProps) {
+  const ref = useRef<HTMLDivElement>(null)
+
+  useLayoutEffect(() => {
+    const hint = ref.current!
+    const { left, width, top, bottom } = anchor.getBoundingClientRect()
+    const { offsetWidth, offsetHeight } = hint
+    const center = left + width / 2
+    const last = window.innerWidth - offsetWidth - HINT_MARGIN
+    const x = Math.max(HINT_MARGIN, Math.min(center - offsetWidth / 2, last))
+    const isBelow = top < offsetHeight + HINT_MARGIN
+    hint.style.left = `${x}px`
+    hint.style.top = `${isBelow ? bottom : top - offsetHeight}px`
+    hint.style.setProperty('--arrow', `${center - x}px`)
+    hint.classList.toggle('Hint--below', isBelow)
+  }, [anchor, children])
+
+  return createPortal(
+    <div ref={ref} role="tooltip" dir="auto" className="Hint" {...props}>
+      <div className="Hint__box">
+        <span className={className}>{children}</span>
+      </div>
+    </div>,
+    document.body
+  )
+}
+
+interface WithHintProps {
+  content: ReactNode
+  className: string
+  children: ReactElement
+}
+
+/** Adds a hint to its child. Nothing of it exists until it is shown. */
+function WithHint({ content, className, children }: WithHintProps) {
+  const [anchor, setAnchor] = useState<Element>()
+  const timer = useRef<ReturnType<typeof setTimeout>>()
+  const id = useId()
+
+  const set = (element: Element | undefined, delay: number) => {
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setAnchor(element), delay)
+  }
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  useEffect(() => {
+    if (!anchor) return
+    const hide = () => setAnchor(undefined)
+    const onKeyDown = ({ key }: globalThis.KeyboardEvent) => {
+      if (key === 'Escape') hide()
+    }
+    document.addEventListener('scroll', hide, true)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('scroll', hide, true)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [anchor])
+
+  return (
+    <>
+      {React.cloneElement(children, {
+        onMouseEnter: (event: ReactMouseEvent) => set(event.currentTarget, 100),
+        onMouseLeave: () => set(undefined, 150),
+        onFocus: (event: ReactFocusEvent) => {
+          if (event.target.matches(':focus-visible')) set(event.currentTarget, 0)
+        },
+        onBlur: () => set(undefined, 0),
+        'aria-describedby': anchor && id
+      })}
+      {anchor && (
+        <Hint
+          anchor={anchor}
+          id={id}
+          className={className}
+          // It can have links
+          onMouseEnter={() => clearTimeout(timer.current)}
+          onMouseLeave={() => set(undefined, 150)}
+        >
+          {content}
+        </Hint>
+      )}
+    </>
+  )
+}
 
 interface TooltipProps {
   content: ReactNode
   children: ReactElement
-  placement?: TooltipPlacement
   asChild?: boolean
 }
 
-export function Tooltip({
-  content,
-  children,
-  placement = 'top',
-  asChild = false
-}: TooltipProps) {
+export function Tooltip({ content, children, asChild = false }: TooltipProps) {
   return (
-    <MuiTooltip
-      title={<span className="Tooltip__content">{content}</span>}
-      arrow
-      placement={placement}
-      enterTouchDelay={0}
-      leaveTouchDelay={6000}
-      classes={{ tooltip: 'Tooltip__popper' }}
-    >
+    <WithHint content={content} className="Tooltip__content">
       {asChild ? children : <span className="Tooltip__anchor">{children}</span>}
-    </MuiTooltip>
+    </WithHint>
   )
 }
 
@@ -557,13 +643,7 @@ export function InfoTooltip({
   className
 }: InfoTooltipProps) {
   return (
-    <MuiTooltip
-      title={<span className="InfoTooltip__content">{content}</span>}
-      arrow
-      enterTouchDelay={0}
-      leaveTouchDelay={6000}
-      classes={{ tooltip: 'InfoTooltip__popper' }}
-    >
+    <WithHint content={content} className="InfoTooltip__content">
       <span
         className={classNames('InfoTooltip', className)}
         data-gamepad-skip="true"
@@ -573,7 +653,7 @@ export function InfoTooltip({
       >
         <Icon glyph={Info} size="sm" />
       </span>
-    </MuiTooltip>
+    </WithHint>
   )
 }
 

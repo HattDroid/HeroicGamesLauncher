@@ -74,7 +74,7 @@ export default function PresetInstallStep({
         <p className="sideloadPresetInstall__hint">
           {t(
             'sideload.presets.next-steps',
-            'Open {{title}}, sign in, install a game there, then return to this page and use "Scan games" to add it to Heroic.',
+            'Open {{title}}, sign in, install a game there, then return to this page and use "Scan games" to add it to Zero.',
             { title: presetTitle }
           )}
         </p>
@@ -100,12 +100,12 @@ export default function PresetInstallStep({
           {notFound
             ? t(
                 'sideload.presets.not-found.description',
-                "The installer finished, but Heroic couldn't locate {{title}} in the Wine prefix. You can try again, or select the executable manually.",
+                "The installer finished, but Zero couldn't locate {{title}} in the Wine prefix. You can try again, or select the executable manually.",
                 { title: presetTitle }
               )
             : t(
                 'sideload.presets.error.description',
-                'Heroic could not finish setting up {{title}}. You can try again or select the executable manually.',
+                'Zero could not finish setting up {{title}}. You can try again or select the executable manually.',
                 { title: presetTitle }
               )}
           {!notFound && error ? (
@@ -166,7 +166,7 @@ export default function PresetInstallStep({
         <p className="sideloadPresetInstall__hint">
           {t(
             'sideload.presets.downloading-hint',
-            'Heroic downloads {{title}} directly from the official vendor endpoint. Nothing is bundled with the app.',
+            'Zero downloads {{title}} directly from the official vendor endpoint. Nothing is bundled with the app.',
             { title: presetTitle }
           )}
         </p>
@@ -208,7 +208,7 @@ export default function PresetInstallStep({
         <p className="sideloadPresetInstall__hint">
           {t(
             'sideload.presets.running.description',
-            'Finish the installer in the window that just opened. If the installer launches {{title}} at the end, close it so Heroic can continue. You can also continue now and pick the executable manually.',
+            'Finish the installer in the window that just opened. If the installer launches {{title}} at the end, close it so Zero can continue. You can also continue now and pick the executable manually.',
             { title: presetTitle }
           )}
         </p>
@@ -216,7 +216,7 @@ export default function PresetInstallStep({
           <Alert variant="warning" className="sideloadPresetNote">
             {t(
               'sideload.presets.macos-installer-notice',
-              "macOS: the installer starts {{title}} at the end. That window can stay blank because the installer doesn't use Heroic's graphics settings. Close it, finish the setup, and start {{title}} from Heroic.",
+              "macOS: the installer starts {{title}} at the end. That window can stay blank because the installer doesn't use Zero's graphics settings. Close it, finish the setup, and start {{title}} from Zero.",
               { title: presetTitle }
             )}
           </Alert>

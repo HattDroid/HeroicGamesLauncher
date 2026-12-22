@@ -39,7 +39,7 @@ export default function SteamLogin(props: Props) {
           <p>
             {t(
               'steam.notice.text',
-              "The Steam client must be installed to use this feature.\n\nSteam support is new, so some games may not start, including games made by Valve, like Half-Life 2.\n\nOnline games may need the Steam client running, and games with anti-cheat probably won't work.\n\nPlease report problems on Discord or GitHub."
+              "The Steam client must be installed to use this feature.\n\nSteam support is new, so some games may not start, including games made by Valve, like Half-Life 2.\n\nOnline games may need the Steam client running, and games with anti-cheat probably won't work.\n\nPlease report problems on GitHub."
             )}
           </p>
         </div>

@@ -25,7 +25,7 @@
     },
     "box": {
       "cache-cleared": {
-        "message": "Vyrovnávacia pamäť Heroic bola vymazaná.",
+        "message": "Vyrovnávacia pamäť Zero bola vymazaná.",
         "title": "Cache Cleared"
       },
       "choose": "Vyberte si",
@@ -94,8 +94,8 @@
       },
       "reset-heroic": {
         "question": {
-          "message": "Are you sure you want to reset Heroic? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards.",
-          "title": "Reset Heroic"
+          "message": "Are you sure you want to reset Zero? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards.",
+          "title": "Reset Zero"
         }
       },
       "runexe": {
@@ -199,11 +199,11 @@
       "ETA": "Predpokladaný čas"
     },
     "epic": {
-      "offline-notification-body": "Heroic will maybe not work probably!",
+      "offline-notification-body": "Zero will maybe not work probably!",
       "offline-notification-title": "offline"
     },
     "error": {
-      "version-caption": "Heroic Version",
+      "version-caption": "Zero Version",
       "context": {
         "error": "Error",
         "store": "Store"
@@ -241,13 +241,12 @@
     },
     "help": {
       "amdfsr": "AMD's FSR helps boost framerate by upscaling lower resolutions in Fullscreen Mode. Image quality increases from 5 to 1 at the cost of a slight performance hit. Enabling may improve performance.",
-      "custom_themes_path": "Do not use CSS files from untrusted sources. When in doubt, ask for a review in our Discord channel.",
       "custom_themes_wiki": "Check the Wiki for more details on adding custom themes. Click here.",
       "dxvk": "DXVK is a Vulkan-based translational layer for DirectX 9, 10 and 11 games. Enabling may improve compatibility. Might cause issues especially for older DirectX games.",
       "esync": "Esync aims to reduce wineserver overhead in CPU-intensive games. Enabling may improve performance.",
       "fsync": "Fsync aims to reduce wineserver overhead in CPU-intensive games. Enabling may improve performance on supported Linux kernels.",
       "game_language": {
-        "fallback": "Leave blank to use Heroic's language.",
+        "fallback": "Leave blank to use Zero's language.",
         "in_game_config": "Not all games support this configuration, some have in-game language setting.",
         "valid_codes": "Valid language codes are game-dependant."
       },
@@ -262,18 +261,18 @@
       },
       "preferSystemLibs": "Custom Wine versions (Wine-GE, Wine-Lutris) are shipped with their library dependencies. By enabling this option, these shipped libraries will be ignored and Wine will load system libraries instead. Warning! Issues may occur if dependencies are not met.",
       "steam_path": {
-        "info": "This path lets Heroic determine what version of Proton Steam uses, for adding non-Steam games to Steam."
+        "info": "This path lets Zero determine what version of Proton Steam uses, for adding non-Steam games to Steam."
       },
       "steamruntime": "Custom libraries provided by Steam to help run Linux and Windows (Proton) games. Enabling might improve compatibility.",
       "sync": {
-        "part1": "Heroic sa snaží uhádnuť správny priečinok na uloženie a to bude fungovať vo väčšine prípadov. Ak je priečinok nesprávny, zmeňte ho pomocou poľa prepísať.",
-        "part2": "V prípade, že zmeníte priečinok s predponou pre Wine alebo Proton, budete musieť znova skontrolovať cestu, pretože Proton používa inú predponu (/pfx) a používateľské meno (steamuser). Môžete teda jednoducho vymazať aktuálnu cestu, dostať sa zo stránky nastavení synchronizácie a vrátiť sa späť, aby Heroic uhádol priečinok ešte raz so správnou predponou.",
+        "part1": "Zero sa snaží uhádnuť správny priečinok na uloženie a to bude fungovať vo väčšine prípadov. Ak je priečinok nesprávny, zmeňte ho pomocou poľa prepísať.",
+        "part2": "V prípade, že zmeníte priečinok s predponou pre Wine alebo Proton, budete musieť znova skontrolovať cestu, pretože Proton používa inú predponu (/pfx) a používateľské meno (steamuser). Môžete teda jednoducho vymazať aktuálnu cestu, dostať sa zo stránky nastavení synchronizácie a vrátiť sa späť, aby Zero uhádol priečinok ešte raz so správnou predponou.",
         "part3": "Manuálna synchronizácia: Ak chcete stiahnuť uložené hry uložené v cloude, vyberte možnosť Stiahnuť. Nahrať na nahranie miestnych do cloudu. Vynútiť stiahnutie a Vynútiť odovzdanie bude ignorovať verziu, ktorá je lokálne alebo v cloude.",
         "part4": "Automatická synchronizácia uloženia synchronizuje uložené položky pri každom spustení hry a po dokončení hry."
       },
       "vkd3d": "VKD3D je prekladová vrstva založená na Vulkan pre hry DirectX 12. Povolenie môže výrazne zlepšiť kompatibilitu. Nemá žiadny vplyv na staršie hry DirectX.",
       "wine": {
-        "part1": "Heroic hľadá verzie Wine, Proton a CrossOver v nasledujúcich priečinkoch:",
+        "part1": "Zero hľadá verzie Wine, Proton a CrossOver v nasledujúcich priečinkoch:",
         "part2": "Pre ostatné miesta použite symbolický odkaz na jeden z týchto priečinkov"
       },
       "disable_logs": "Zapnite toto začiarkavacie políčko, ak chcete zakázať väčšinu zápisov do protokolových súborov (kritické informácie sú vždy protokolované). Pred nahlásením akéhokoľvek problému nezabudnite toto nastavenie VYPNÚŤ.",
@@ -292,7 +291,7 @@
         "defaultInstallPath": "Toto je predvolená cesta predvybraná keď inštalujete hry.",
         "downloadManager": "Zobrazuje aktuálne a minulé stiahnuté súbory.",
         "login": "Prihlásiť sa do iných obchodov.",
-        "settingsDefault": "Zobrazuje všetky nastavenia Heroic a predvolené hodnoty pre hry.",
+        "settingsDefault": "Zobrazuje všetky nastavenia Zero a predvolené hodnoty pre hry.",
         "library": "Ukáže všetky vlastnené hry.",
         "wineManager": "Nainštalujte rôzne verzie Wine, Proton, Crossover, atď."
       },
@@ -320,7 +319,7 @@
     "info": {
       "heroic": {
         "click-to-see-changelog": "Click to see changelog",
-        "version": "Heroic Version"
+        "version": "Zero Version"
       },
       "save-sync": {
         "searching": "Trying to detect the correct save folder (click to cancel)"
@@ -371,10 +370,7 @@
         "title": "Logout"
       },
       "title_epic": "Epic Games",
-      "title_gog": "GOG",
-      "gog_affiliate": {
-        "activate": "Activate"
-      }
+      "title_gog": "GOG"
     },
     "message": {
       "sync": "Synchronizácia dokončená",
@@ -533,7 +529,7 @@
       "default-install-path": "Predvolená inštalačná cesta",
       "default-steam-path": "Default Steam path",
       "defaultWinePrefix": "Set Folder for new Wine Prefixes",
-      "disable_controller": "Disable Heroic navigation using controller",
+      "disable_controller": "Disable Zero navigation using controller",
       "discordRPC": "Enable Discord Rich Presence",
       "download-no-https": "Download games without HTTPS (useful for CDNs e.g. LanCache)",
       "egs-sync": "Synchronizácia s nainštalovanými epickými hrami",
@@ -573,11 +569,9 @@
       },
       "library_top_section": "Library Top Section",
       "log": {
-        "instructions": "Join our Discord and look for the \"#-support\" section. Read the pinned \"Read Me First | Frequently Asked Questions\" thread and follow the instructions to share these logs and any relevant information about your problem.",
         "instructions_title": "How to report a problem?",
         "no-file": "Nebol nájdený žiadny súbor denníka",
         "show-in-folder": "Show log file in folder",
-        "join-heroic-discord": "Pripoj sa na náš Discord",
         "upload": {
           "actions": "Akcie",
           "button": "Nahrať súbor denníka",
@@ -591,7 +585,7 @@
             "title": "Nahrať kompletnú"
           },
           "error": {
-            "content": "Nahrať súbor denníka. Skontrolujte všeobecné logo Heroic pre podrobnosti",
+            "content": "Nahrať súbor denníka. Skontrolujte všeobecné logo Zero pre podrobnosti",
             "title": "Nahrať zlyhal"
           },
           "header": "Nahrané protokolové súbory",
@@ -627,7 +621,7 @@
       },
       "maxRecentGames": "Recent Games to Show",
       "maxworkers": "Maximálny počet pracovníkov pri sťahovaní",
-      "minimize-on-launch": "Minimize Heroic After Game Launch",
+      "minimize-on-launch": "Minimize Zero After Game Launch",
       "offlinemode": "Spustite hru offline",
       "prefered_language": "Prefered Language (Language Code)",
       "preferSystemLibs": "Prefer system libraries",
@@ -704,7 +698,7 @@
         "installing": "Installing BattlEye Runtime...",
         "name": "BattlEye AntiCheat Runtime"
       },
-      "clear-cache": "Clear Heroic Cache",
+      "clear-cache": "Clear Zero Cache",
       "copiedToClipboard": "Copied to Clipboard!",
       "copyToClipboard": "Copy All Settings to Clipboard",
       "default_hint": "Changes in this section only apply as default values when installing games. If you want to change the settings of an already installed game, use the Settings button in the game page.",
@@ -737,14 +731,14 @@
         "categories": "Kategórie"
       },
       "open-config-file": "Open Config File",
-      "reset-heroic": "Reset Heroic",
+      "reset-heroic": "Reset Zero",
       "advanced": {
         "title": {
-          "resetHeroic": "Reset Heroic",
+          "resetHeroic": "Reset Zero",
           "clearCache": "Vymazať Cache"
         },
         "resetHeroic": {
-          "help": "Are you sure you want to reset Heroic? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards."
+          "help": "Are you sure you want to reset Zero? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards."
         },
         "clearCache": {
           "help9": "Game settings",
@@ -752,7 +746,7 @@
           "help7": "Prihlásenie do obchodu",
           "help8": "Nainštalované hry",
           "help6": "Toto NEVYMAŽE:",
-          "help10": "Konfigurácia Heroic",
+          "help10": "Konfigurácia Zero",
           "help2": "Informácie o hrách tretích strán (skóre, Kompatibilita so službou Steam, Howlongtobeat, PCgamingwiki, Applegamingwiki)",
           "help3": "Informácie o knižnici Legendary (zoznam hier, informácie o dialógovom okne inštalácie, informácie o hre)",
           "help4": "Informácie o knižnici GOG (zoznam hier, informácie o dialógovom okne inštalácie, informácie o api -t.j.: požiadavky-)",
@@ -901,11 +895,6 @@
       "remove": "Vymazať \"{{name}}\"",
       "title": "Spravovať Kategórie"
     },
-    "adtraction-locked": {
-      "dont-show-again": "Toto upozornenie už nikdy nezobrazovať",
-      "description": "Zdá sa, že doménu track.adtraction.com sa nepodarilo načítať alebo je zablokovaná. Každý nákup, ktorý uskutočníte v obchode GOG, finančne podporuje Heroic. Ak chcete prispieť, zvážte odstránenie blokovania.",
-      "title": "Adtraction je blokovaný"
-    },
     "emptyLibrary": {
       "noResults": "Tieto filtre nemajú žiadne výsledky."
     },
@@ -914,10 +903,6 @@
       "sidebar": {
         "generalTitle": "generál"
       }
-    },
-    "analyticsModal": {
-      "disable": "Disable",
-      "enable": "Enable"
     },
     "launch": {
       "options": "Možnosti spustenia..."
@@ -1011,7 +996,7 @@
         "per-game": "Game settings"
       },
       "summaryValue": "Value",
-      "version": "Heroic Version",
+      "version": "Zero Version",
       "wine-versions": "Verzia Winu"
     },
     "uncategorized": "Nekategorizované",
@@ -1148,7 +1133,7 @@
       "extra_info": "Extra Informácie",
       "about": "About",
       "detailsSection": "Podrobnosti",
-      "heroicLogoAlt": "Heroic Games Launcher",
+      "heroicLogoAlt": "Zero Game Launcher",
       "info": "Info",
       "installation": "Zastaviť inštaláciu"
     },
@@ -1223,12 +1208,12 @@
       "releaseDate": "Release Date"
     },
     "not_logged_in": {
-      "epic": "Nie ste prihlásený s účtom Epic v Heroic. Na prihlásenie nepoužívajte stránku obchodu, namiesto toho kliknite na nasledujúce tlačidlo:",
-      "gog": "Nie ste prihlásený s účtom GOG v Heroic. Na prihlásenie nepoužívajte stránku obchodu, namiesto toho kliknite na nasledujúce tlačidlo:",
+      "epic": "Nie ste prihlásený s účtom Epic v Zero. Na prihlásenie nepoužívajte stránku obchodu, namiesto toho kliknite na nasledujúce tlačidlo:",
+      "gog": "Nie ste prihlásený s účtom GOG v Zero. Na prihlásenie nepoužívajte stránku obchodu, namiesto toho kliknite na nasledujúce tlačidlo:",
       "login": "Prihlásiť sa",
       "title": "NIE STE PRIHLÁSENÝ",
-      "amazon": "Nie ste prihlásený s účtom Amazon v Heroic. Na prihlásenie nepoužívajte stránku obchodu, namiesto toho kliknite na nasledujúce tlačidlo:",
-      "zoom": "Nie ste prihlásený s účtom GOG v Heroic. Na prihlásenie nepoužívajte stránku obchodu, namiesto toho kliknite na nasledujúce tlačidlo:"
+      "amazon": "Nie ste prihlásený s účtom Amazon v Zero. Na prihlásenie nepoužívajte stránku obchodu, namiesto toho kliknite na nasledujúce tlačidlo:",
+      "zoom": "Nie ste prihlásený s účtom GOG v Zero. Na prihlásenie nepoužívajte stránku obchodu, namiesto toho kliknite na nasledujúce tlačidlo:"
     },
     "report_problem": "Nahlásiť problém so spustením tejto hry",
     "sdl": {
@@ -1355,7 +1340,7 @@
     "third-party-managed": {
       "header": "Túto hru spravuje aplikácia z tretej strany",
       "notice1": "Túto hru spravuje aplikácia z tretej strany: \"{{application_name}}\"",
-      "notice2": "Po kliknutí na tlačidlo Inštalovať Heroic spustí aplikáciu, aby sa dokončil proces inštalácie"
+      "notice2": "Po kliknutí na tlačidlo Inštalovať Zero spustí aplikáciu, aby sa dokončil proces inštalácie"
     },
     "queue": {
       "label": {

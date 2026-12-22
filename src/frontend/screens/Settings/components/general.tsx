@@ -312,7 +312,7 @@ export const CustomCSS = () => {
       <Alert variant="warning">
         {t(
           'setting.custom_css.warning',
-          "Warning: this applies to the whole frontend. That means the wrong style can render Heroic unusable. If needed, the setting can be changes manually in `~/.config/heroic/config.json`. Do NOT copy styles from sources you don't trust."
+          "Warning: this applies to the whole frontend. That means the wrong style can render Zero unusable. If needed, the setting can be changes manually in `~/.config/heroic/config.json`. Do NOT copy styles from sources you don't trust."
         )}
       </Alert>
     </div>
@@ -444,7 +444,7 @@ export const ClearCache = () => {
         <li>{t('settings.advanced.clearCache.help8', 'Installed games')}</li>
         <li>{t('settings.advanced.clearCache.help9', 'Games settings')}</li>
         <li>
-          {t('settings.advanced.clearCache.help10', 'Heroic configuration')}
+          {t('settings.advanced.clearCache.help10', 'Zero configuration')}
         </li>
       </ul>
     </>
@@ -462,7 +462,7 @@ export const ClearCache = () => {
         }
         description={t(
           'settings.advanced.clearCache.description',
-          'Drops the cached game and store data so Heroic fetches it again. Your games, logins and settings are kept.'
+          'Drops the cached game and store data so Zero fetches it again. Your games, logins and settings are kept.'
         )}
       >
         <Button
@@ -470,7 +470,7 @@ export const ClearCache = () => {
           icon={<Icon glyph={Brush} size="md" />}
           onClick={async () => clearHeroicCache()}
         >
-          {t('settings.clear-cache', 'Clear Heroic cache')}
+          {t('settings.clear-cache', 'Clear Zero cache')}
         </Button>
       </SettingRow>
       <SettingRow
@@ -501,19 +501,19 @@ export const ResetHeroic = () => {
 
   return (
     <SettingRow
-      label={t('settings.advanced.title.resetHeroic', 'Reset Heroic')}
+      label={t('settings.advanced.title.resetHeroic', 'Reset Zero')}
       labelAfter={
         <InfoTooltip
           content={t(
             'settings.advanced.resetHeroic.help',
-            "This will remove all settings and caching but won't remove your installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of Heroic needs to be restarted manually afterwards."
+            "This will remove all settings and caching but won't remove your installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of Zero needs to be restarted manually afterwards."
           )}
-          label={t('settings.advanced.title.resetHeroic', 'Reset Heroic')}
+          label={t('settings.advanced.title.resetHeroic', 'Reset Zero')}
         />
       }
       description={t(
         'settings.advanced.resetHeroic.description',
-        'Restores Heroic to its defaults. Installed games and store logins are kept.'
+        'Restores Zero to its defaults. Installed games and store logins are kept.'
       )}
     >
       <Button
@@ -521,7 +521,7 @@ export const ResetHeroic = () => {
         icon={<Icon glyph={Trash2} size="md" />}
         onClick={showResetDialog}
       >
-        {t('settings.reset-heroic', 'Reset Heroic')}
+        {t('settings.reset-heroic', 'Reset Zero')}
       </Button>
     </SettingRow>
   )

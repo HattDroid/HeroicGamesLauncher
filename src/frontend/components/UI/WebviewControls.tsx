@@ -118,7 +118,7 @@ export default function WebviewControls({
               gameInputMode
                 ? t(
                     'webview.controls.disableGameInput',
-                    'Disable game input and return to Heroic navigation'
+                    'Disable game input and return to Zero navigation'
                   )
                 : t(
                     'webview.controls.enableGameInput',

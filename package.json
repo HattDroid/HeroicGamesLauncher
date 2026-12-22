@@ -12,11 +12,10 @@
   "description": "An Open Source Launcher for GOG, Epic Games and Amazon Games",
   "repository": {
     "type": "Github",
-    "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher"
+    "url": "https://github.com/HattDroid/HeroicGamesLauncher"
   },
   "author": {
-    "name": "Heroic Games Launcher",
-    "email": "heroicgameslauncher@protonmail.com"
+    "name": "Zero Game Launcher"
   },
   "engines": {
     "node": ">=22"

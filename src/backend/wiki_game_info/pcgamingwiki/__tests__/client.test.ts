@@ -116,9 +116,9 @@ describe('parseRetryAfter', () => {
 })
 
 describe('pcgamingWikiUserAgent', () => {
-  it('names Heroic, its website, a contact and the Electron version', () => {
+  it('names Zero, its website and the Electron version', () => {
     expect(pcgamingWikiUserAgent('3.0.0', '45.1.0')).toBe(
-      'HeroicGamesLauncher/3.0.0 (https://heroicgameslauncher.com; contact@heroicgameslauncher.com) Electron/45.1.0'
+      'ZeroGameLauncher/3.0.0 (https://github.com/HattDroid/HeroicGamesLauncher) Electron/45.1.0'
     )
   })
 })
@@ -145,7 +145,7 @@ describe('pcgwGet', () => {
     return loaded!
   }
 
-  it('sends the Heroic user agent', async () => {
+  it('sends the Zero user agent', async () => {
     const { pcgwGet, http } = loadClient()
     const get = jest
       .spyOn(http, 'get')
@@ -156,7 +156,7 @@ describe('pcgwGet', () => {
     const [url, config] = get.mock.calls[0]
     expect(url).toBe('https://www.pcgamingwiki.com/w/api.php?action=query')
     expect(config?.headers?.['User-Agent']).toMatch(
-      /^HeroicGamesLauncher\/\S+ \(https:\/\/heroicgameslauncher\.com; contact@heroicgameslauncher\.com\) Electron\/\S+$/
+      /^ZeroGameLauncher\/\S+ \(https:\/\/github\.com\/HattDroid\/HeroicGamesLauncher\) Electron\/\S+$/
     )
   })
 

@@ -94,7 +94,7 @@ describe('Fortnite on Linux confirmation', () => {
 
     expect(options.title).toBe('Fortnite on Linux (beta)')
     expect(
-      screen.getByText(/Fortnite runs in Heroic through Proton/)
+      screen.getByText(/Fortnite runs in Zero through Proton/)
     ).toBeTruthy()
     expect(
       screen.getByText(

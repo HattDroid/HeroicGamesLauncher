@@ -3,8 +3,7 @@ import './index.scss'
 import { useContext, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Alert, Button } from 'frontend/components/UI'
-import { hasHelp, useAwaited, useSetting } from 'frontend/hooks'
+import { hasHelp, useAwaited } from 'frontend/hooks'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { EpicKeyLogin, ItchioKeyLogin } from './KeyLogin'
 import SteamLogin from './SteamLogin'
@@ -18,38 +17,9 @@ export default function Login() {
     zoom,
     itchio,
     steam,
-    humbleBundle,
-    disableGOGAffiliate,
-    setDisableGOGAffiliate,
-    showDialogModal
+    humbleBundle
   } = useContext(ContextProvider)
   const { t } = useTranslation()
-
-  const [, setEnableGOGAffiliate] = useSetting('enableGOGAffiliate', false)
-
-  const handleActivateGOGAffiliate = () => {
-    showDialogModal({
-      title: t(
-        'login.gog_affiliate.confirm.title',
-        'Enable GOG affiliate links?'
-      ),
-      message: t(
-        'login.gog_affiliate.confirm.message',
-        'Heroic will use affiliate links when you buy games from GOG, which helps fund development at no extra cost to you. You can turn this off anytime in the advanced settings.'
-      ),
-      buttons: [
-        {
-          text: t('box.yes', 'Yes'),
-          onClick: () => {
-            setEnableGOGAffiliate(true)
-            setDisableGOGAffiliate(false)
-          }
-        },
-        { text: t('box.no', 'No') }
-      ],
-      type: 'MESSAGE'
-    })
-  }
 
   hasHelp(
     'login',
@@ -174,27 +144,6 @@ export default function Login() {
             { version: oldMac }
           )}
         </p>
-      )}
-
-      {disableGOGAffiliate && (
-        <Alert
-          variant="info"
-          className="storesPage__notice"
-          actions={
-            <Button
-              variant="link"
-              size="sm"
-              onClick={handleActivateGOGAffiliate}
-            >
-              {t('login.gog_affiliate.activate', 'Activate now')}
-            </Button>
-          }
-        >
-          {t(
-            'login.gog_support',
-            'Enable GOG affiliate links to help support Heroic.'
-          )}
-        </Alert>
       )}
 
       <div className="storeCardGrid">

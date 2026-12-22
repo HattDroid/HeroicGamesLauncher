@@ -27,7 +27,7 @@ describe('discoverHeroicBackups', () => {
     rmSync(tmpRoot, { recursive: true, force: true })
   })
 
-  it('lists Heroic backups newest first and ignores other files', () => {
+  it('lists Zero backups newest first and ignores other files', () => {
     const dir = join(tmpRoot, 'home')
     mkdirSync(dir, { recursive: true })
 

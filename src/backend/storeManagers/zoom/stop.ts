@@ -36,7 +36,7 @@ function stripDeletedSuffix(path: string): string {
 
 /**
  * Reads the process table from /proc. Only own processes are readable, which
- * is enough: the game runs as the same user as Heroic.
+ * is enough: the game runs as the same user as Zero.
  */
 export function readNativeProcesses(procRoot = '/proc'): NativeProcess[] {
   const processes: NativeProcess[] = []
@@ -157,7 +157,7 @@ function isInsideInstallPath(path: string | undefined, installPath: string) {
 }
 
 /**
- * Finds the native game's processes. Heroic aborts the direct child first, so
+ * Finds the native game's processes. Zero aborts the direct child first, so
  * a launcher script may already be gone and its children reparented; matching
  * by executable path and script argument still finds them.
  */

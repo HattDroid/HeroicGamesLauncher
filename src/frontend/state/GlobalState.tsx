@@ -141,8 +141,6 @@ interface StateProps {
   sideloadedLibrary: GameInfo[]
   hideChangelogsOnStartup: boolean
   disableDiscounts: boolean
-  disableGOGAffiliate: boolean
-  disableHumbleAffiliate: boolean
   lastChangelogShown: string | null
   helpItems: { [key: string]: HelpItem }
   experimentalFeatures: ExperimentalFeatures
@@ -333,8 +331,6 @@ class GlobalState extends PureComponent<Props> {
     dialogModalOptions: { showDialog: false },
     hideChangelogsOnStartup: globalSettings?.hideChangelogsOnStartup || false,
     disableDiscounts: globalSettings?.disableDiscounts || false,
-    disableGOGAffiliate: globalSettings?.enableGOGAffiliate !== true,
-    disableHumbleAffiliate: globalSettings?.enableHumbleAffiliate !== true,
     lastChangelogShown: JSON.parse(storage.getItem('last_changelog') || 'null'),
     helpItems: {},
     experimentalFeatures: {
@@ -425,16 +421,6 @@ class GlobalState extends PureComponent<Props> {
 
   setDisableDiscounts = (value: boolean) => {
     this.setState({ disableDiscounts: value })
-  }
-
-  setDisableGOGAffiliate = (value: boolean) => {
-    sessionStorage.removeItem('last-url-gog')
-    this.setState({ disableGOGAffiliate: value })
-  }
-
-  setDisableHumbleAffiliate = (value: boolean) => {
-    sessionStorage.removeItem('last-url-humble-bundle')
-    this.setState({ disableHumbleAffiliate: value })
   }
 
   setLastChangelogShown = (value: string) => {
@@ -607,10 +593,10 @@ class GlobalState extends PureComponent<Props> {
 
   showResetDialog = (() => {
     this.handleShowDialogModal({
-      title: t('box.reset-heroic.question.title', 'Reset Heroic'),
+      title: t('box.reset-heroic.question.title', 'Reset Zero'),
       message: t(
         'box.reset-heroic.question.message',
-        "Are you sure you want to reset Heroic? This will remove all settings and caching but won't remove your installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of Heroic needs to be restarted manually afterwards."
+        "Are you sure you want to reset Zero? This will remove all settings and caching but won't remove your installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of Zero needs to be restarted manually afterwards."
       ),
       buttons: [
         {
@@ -1403,8 +1389,6 @@ class GlobalState extends PureComponent<Props> {
           hideChangelogsOnStartup: hideChangelogsOnStartup,
           setHideChangelogsOnStartup: this.setHideChangelogsOnStartup,
           setDisableDiscounts: this.setDisableDiscounts,
-          setDisableGOGAffiliate: this.setDisableGOGAffiliate,
-          setDisableHumbleAffiliate: this.setDisableHumbleAffiliate,
           lastChangelogShown: lastChangelogShown,
           setLastChangelogShown: this.setLastChangelogShown,
           setCurrentCustomCategories: this.setCurrentCustomCategories,

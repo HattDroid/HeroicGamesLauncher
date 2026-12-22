@@ -110,9 +110,9 @@ export interface StoreStructure {
   }
   steamConfigStore: {
     isLoggedIn: boolean
-    // Heroic's idle default written once
+    // Zero's idle default written once
     aureliaIdleTimeoutSeeded?: boolean
-    // Daemon exits with Heroic
+    // Daemon exits with Zero
     aureliaExitWithHeroic?: boolean
     steamId?: string
     username?: string

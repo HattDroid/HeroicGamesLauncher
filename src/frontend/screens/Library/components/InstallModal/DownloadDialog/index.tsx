@@ -295,13 +295,13 @@ export default function DownloadDialog({
           <p>
             {t(
               'install.humble-windows-warning.intro',
-              'Humble Bundle installers may show their own setup wizard or ignore the install path chosen in Heroic.'
+              'Humble Bundle installers may show their own setup wizard or ignore the install path chosen in Zero.'
             )}
           </p>
           <p>
             {t(
               'install.humble-windows-warning.pick_folder',
-              'If the installer asks for a folder, choose this exact path so Heroic can find the game afterwards:'
+              'If the installer asks for a folder, choose this exact path so Zero can find the game afterwards:'
             )}
           </p>
           <code>{path || installFolder}</code>

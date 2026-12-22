@@ -150,7 +150,7 @@ function getPresetInstallerPath(preset: SideloadPreset): string {
 
 /**
  * Downloads the official installer for a launcher preset, if it is not cached
- * yet. The download goes straight from the vendor's endpoint to Heroic's tools
+ * yet. The download goes straight from the vendor's endpoint to Zero's tools
  * folder so that nothing third-party is bundled with the app.
  */
 export async function downloadPresetInstaller(
@@ -388,7 +388,7 @@ export async function detectPresetExecutable(
 
 /**
  * Copies the bundled preset artwork into the user data folder once and
- * returns `file://` URLs, which stay valid across Heroic updates.
+ * returns `file://` URLs, which stay valid across Zero updates.
  */
 export function getPresetArtwork(presetId: string): SideloadPresetArtwork {
   const preset = getPreset(presetId)

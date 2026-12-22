@@ -104,7 +104,7 @@ describe('NileUser.getLoginData', () => {
     )
   })
 
-  it('keeps the session when Heroic already knows the account', async () => {
+  it('keeps the session when Zero already knows the account', async () => {
     configStoreMock.get_nodefault.mockReturnValue({
       user_id: 'user-id',
       name: 'Player'

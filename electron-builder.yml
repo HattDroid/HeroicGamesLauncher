@@ -1,7 +1,7 @@
-appId: com.heroicgameslauncher.hgl
+appId: io.github.hattdroid.zero
 productName: Zero Game Launcher
 npmRebuild: false
-# Chromium's own strings only, Heroic keeps all its languages
+# Chromium's own strings only, Zero keeps all its languages
 electronLanguages:
   - en-US
 files:

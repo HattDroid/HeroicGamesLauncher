@@ -228,7 +228,7 @@ export function StepPickFile({
       <p className="ImportExportWizard__hint">
         {t(
           'import-export.step1.hint',
-          'Pick a Heroic backup archive (.zip) previously exported from Heroic. Backups in your default folder are listed below.'
+          'Pick a Zero backup archive (.zip) previously exported from Zero. Backups in your default folder are listed below.'
         )}
       </p>
 
@@ -272,7 +272,7 @@ export function StepPickFile({
             <p className="ImportExportWizard__hint">
               {t(
                 'import-export.step1.none',
-                'No Heroic backups found in this folder. You can still browse for one.'
+                'No Zero backups found in this folder. You can still browse for one.'
               )}
             </p>
           )}
@@ -290,9 +290,9 @@ export function StepPickFile({
         )}
         pathDialogTitle={t(
           'import-export.pick-backup',
-          'Choose a Heroic backup archive'
+          'Choose a Zero backup archive'
         )}
-        pathDialogFilters={[{ name: 'Heroic backup', extensions: ['zip'] }]}
+        pathDialogFilters={[{ name: 'Zero backup', extensions: ['zip'] }]}
         noDeleteButton
         disabled={validating}
       />
@@ -331,7 +331,7 @@ export function StepSummary({ validation, currentPlatform }: StepSummaryProps) {
     },
     {
       key: 'version',
-      label: t('import-export.version', 'Heroic version'),
+      label: t('import-export.version', 'Zero version'),
       value: manifest.heroicVersion
     },
     {
@@ -469,7 +469,7 @@ export function StepSummary({ validation, currentPlatform }: StepSummaryProps) {
         <Alert variant="error">
           {t(
             'import-export.unsupported-format',
-            'This backup uses a newer format than this build of Heroic supports.'
+            'This backup uses a newer format than this build of Zero supports.'
           )}
         </Alert>
       )}
@@ -533,7 +533,7 @@ export function StepGlobalSettings({
               )}
               description={t(
                 'import-export.step3.overwriteBody',
-                'Off by default. Turn this on to replace your current Heroic settings with the ones in the backup.'
+                'Off by default. Turn this on to replace your current Zero settings with the ones in the backup.'
               )}
               value={overwriteGlobal}
               handleChange={() => setOverwriteGlobal(!overwriteGlobal)}
@@ -1222,7 +1222,7 @@ export function StepDone({
             <strong>
               {t(
                 'import-export.step7.restart-title',
-                'Restart Heroic to apply all changes'
+                'Restart Zero to apply all changes'
               )}
             </strong>
             <p>

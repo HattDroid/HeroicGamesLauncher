@@ -273,7 +273,7 @@ export default function PresetPicker({
               )
           : t(
               'sideload.presets.prefix-warning.message',
-              'Heroic found an existing prefix at {{prefix}}. Continuing will reuse it. You can change it in the next step.',
+              'Zero found an existing prefix at {{prefix}}. Continuing will reuse it. You can change it in the next step.',
               { prefix }
             ),
         buttons: [

@@ -176,7 +176,7 @@ function SoftwareInfo({ software }: softwareProps) {
   } = software
 
   const rows = [
-    { key: 'Heroic', value: heroicVersion },
+    { key: 'Zero', value: heroicVersion },
     { key: 'Legendary', value: legendaryVersion },
     { key: 'Gogdl', value: gogdlVersion },
     { key: 'Comet', value: cometVersion },

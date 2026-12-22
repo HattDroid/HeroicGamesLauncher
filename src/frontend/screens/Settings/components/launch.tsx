@@ -241,7 +241,7 @@ export const PreferedLanguage = () => {
     <>
       {t(
         'help.game_language.fallback',
-        "Leave blank to use Heroic's language."
+        "Leave blank to use Zero's language."
       )}
       <br />
       {t(

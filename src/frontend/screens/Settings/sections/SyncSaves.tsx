@@ -237,7 +237,7 @@ function StoreSync({ runner }: { runner: 'legendary' | 'gog' }) {
         <Alert variant="error">
           {t(
             'setting.savefolder.detect-failed',
-            'Could not detect the save folder automatically. Select it manually below or check the Heroic log for details.'
+            'Could not detect the save folder automatically. Select it manually below or check the Zero log for details.'
           )}
         </Alert>
       )}

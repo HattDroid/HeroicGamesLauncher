@@ -81,7 +81,7 @@ const GameMedia = ({ gameInfo }: Props) => {
       placeholder={
         <HeroicIcon
           role="img"
-          aria-label={t('game.heroicLogoAlt', 'Heroic Games Launcher logo')}
+          aria-label={t('game.heroicLogoAlt', 'Zero Game Launcher logo')}
         />
       }
       badge={storeBadge}

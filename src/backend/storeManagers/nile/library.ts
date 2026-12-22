@@ -53,7 +53,7 @@ export default class NileLibraryManager implements LibraryManager {
       copySync(globalNileConfig, nileConfigPath)
       await NileUser.getUserData()
     } else if (existsSync(nileUserData)) {
-      // Recover a Nile session that Heroic no longer has cached, otherwise
+      // Recover a Nile session that Zero no longer has cached, otherwise
       // Amazon shows as logged out while Nile still refuses to start a login.
       try {
         await NileUser.getUserData()
@@ -471,7 +471,7 @@ export default class NileLibraryManager implements LibraryManager {
   ): Promise<ExecResult> {
     const { dir, bin } = getNileBin()
 
-    // Set NILE_CONFIG_PATH to a custom, Heroic-specific location so user-made
+    // Set NILE_CONFIG_PATH to a custom, Zero-specific location so user-made
     // changes to Nile's main config file don't affect us
     if (!options) {
       options = {}

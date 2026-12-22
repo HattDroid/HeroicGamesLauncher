@@ -329,7 +329,7 @@ export const DetectedControllers = () => {
       </SettingRow>,
       <SettingRow
         key={`${key}-layout`}
-        label={t('settings.gamepad.detected.layout', 'Heroic layout')}
+        label={t('settings.gamepad.detected.layout', 'Zero layout')}
       >
         <span>{LAYOUT_LABELS[detectGamepadLayout(pad.id)]}</span>
       </SettingRow>,
@@ -355,7 +355,7 @@ export const DetectedControllers = () => {
         <p className="detectedControllers__empty">
           {t(
             'settings.gamepad.detected.notReported',
-            'The system reports a battery, but the controller is not visible to Heroic yet. Press a button on it.'
+            'The system reports a battery, but the controller is not visible to Zero yet. Press a button on it.'
           )}
         </p>
       )}

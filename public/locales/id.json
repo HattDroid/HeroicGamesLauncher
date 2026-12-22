@@ -26,7 +26,7 @@
     },
     "box": {
       "cache-cleared": {
-        "message": "Tembolok Heroic telah dibersihkan.",
+        "message": "Tembolok Zero telah dibersihkan.",
         "title": "Tembolok telah dibersihkan"
       },
       "choose": "Pilih",
@@ -77,7 +77,7 @@
           "generic": "Sebuah kesalahan telah terjadi! Cobalah Keluar dan Masuk kembali di akun Epic Anda. {{newline}} {{error}}"
         },
         "executableNotFound": "File eksekusi tidak ditemukan",
-        "executableNotFoundMessage": "Heroic tidak bisa menemukan file eksekusi untuk permainan ini. Tolong ubah secara manual pada pengaturan permainan.",
+        "executableNotFoundMessage": "Zero tidak bisa menemukan file eksekusi untuk permainan ini. Tolong ubah secara manual pada pengaturan permainan.",
         "dxmt": {
           "message": "Kesalahan saat mengunduh DXMT! Periksa koneksi Anda!",
           "title": "Kesalahan Unduhan DXMT"
@@ -88,8 +88,8 @@
           }
         },
         "steam": {
-          "running": "Steam sedang berjalan. Tutup Steam dan coba lagi, atau mulai ulang Steam satu kali agar Heroic dapat mengelola pintasan saat Steam berjalan.",
-          "running-gamemode": "Steam perlu dimulai ulang satu kali agar Heroic dapat mengelola pintasan Steam di perangkat ini. Mulai ulang Steam dan coba lagi."
+          "running": "Steam sedang berjalan. Tutup Steam dan coba lagi, atau mulai ulang Steam satu kali agar Zero dapat mengelola pintasan saat Steam berjalan.",
+          "running-gamemode": "Steam perlu dimulai ulang satu kali agar Zero dapat mengelola pintasan Steam di perangkat ini. Mulai ulang Steam dan coba lagi."
         }
       },
       "no": "TIDAK",
@@ -105,8 +105,8 @@
       },
       "reset-heroic": {
         "question": {
-          "message": "Anda yakin ingin menyetel ulang Heroic? Ini akan menghapus semua Pengaturan dan Tembolok tetapi tidak akan menghapus permainan yang Terpasang atau kredensial Epic Anda. Versi portable (AppImage, WinPortable, ...) dari Heroic perlu dijalankan ulang secara manual setelah melakukan proses ini.",
-          "title": "Reset Heroic"
+          "message": "Anda yakin ingin menyetel ulang Zero? Ini akan menghapus semua Pengaturan dan Tembolok tetapi tidak akan menghapus permainan yang Terpasang atau kredensial Epic Anda. Versi portable (AppImage, WinPortable, ...) dari Zero perlu dijalankan ulang secara manual setelah melakukan proses ini.",
+          "title": "Reset Zero"
         }
       },
       "runexe": {
@@ -155,7 +155,7 @@
           }
         },
         "rosetta": {
-          "message": "Heroic memerlukan Rosetta agar dapat berjalan dengan benar di macOS dengan chip Apple Silicon. Harap instal melalui terminal macOS dengan perintah berikut: \"softwareupdate --install-rosetta\" dan mulai ulang Heroic. ",
+          "message": "Zero memerlukan Rosetta agar dapat berjalan dengan benar di macOS dengan chip Apple Silicon. Harap instal melalui terminal macOS dengan perintah berikut: \"softwareupdate --install-rosetta\" dan mulai ulang Zero. ",
           "title": "Rosetta tidak ditemukan"
         }
       },
@@ -223,7 +223,7 @@
       "offline-notification-title": "luring"
     },
     "error": {
-      "version-caption": "Versi Heroic",
+      "version-caption": "Versi Zero",
       "context": {
         "error": "Kesalahan",
         "game": "Games",
@@ -263,13 +263,12 @@
     },
     "help": {
       "amdfsr": "FSR AMD membantu untuk meningkatkan framerate dengan meningkatkan resolusi yang lebih rendah dalam Mode Layar Penuh. Kualitas gambar meningkat dari 5 menjadi 1 dengan mengorbankan sedikit kinerja. Mengaktifkannya dapat meningkatkan kinerja.",
-      "custom_themes_path": "Jangan gunakan file CSS dari sumber yang tidak tepercaya. Jika ragu, mintalah ulasan di saluran Discord kami.",
       "custom_themes_wiki": "Cek Wiki untuk detail lebih lanjut tentang kustomisasi tema. Klik disini.",
       "dxvk": "DXVK adalah lapisan translasi berbasis Vulkan untuk gim yang memakai DirectX 9, 10, dan 11. Mengaktifkannya dapat meningkatkan kompatibilitas. Mungkin dapat menyebabkan masalah terutama untuk gim dengan versi DirectX yang lebih lama.",
       "esync": "Esync bertujuan untuk mengurangi overhead server Wine di gim dengan CPU yang intensif. Mengaktifkannya dapat meningkatkan kinerja.",
       "fsync": "Fsync bertujuan untuk mengurangi overhead server Wine di gim dengan CPU intensif. Mengaktifkannya dapat meningkatkan kinerja pada kernel Linux yang didukung.",
       "game_language": {
-        "fallback": "Biarkan kosong untuk menggunakan bahasa Heroic.",
+        "fallback": "Biarkan kosong untuk menggunakan bahasa Zero.",
         "in_game_config": "Tidak semua gim mendukung konfigurasi ini, sebagian memiliki pengaturan bahasa dalam gim.",
         "valid_codes": "Kode bahasa yang valid bergantung pada gim."
       },
@@ -284,18 +283,18 @@
       },
       "preferSystemLibs": "Versi Wine khusus (Wine-GE, Wine-Lutris) dikirimkan dengan dependensi pustakanya. Dengan mengaktifkan opsi ini, pustaka yang dikirimkan tersebut akan diabaikan dan Wine akan memuat pustaka sistem sebagai gantinya. Peringatan! Masalah dapat terjadi jika dependensi tidak terpenuhi.",
       "steam_path": {
-        "info": "Jalur ini memungkinkan Heroic menentukan versi apa yang digunakan oleh Proton Steam, untuk menambahkan game non-Steam ke Steam."
+        "info": "Jalur ini memungkinkan Zero menentukan versi apa yang digunakan oleh Proton Steam, untuk menambahkan game non-Steam ke Steam."
       },
       "steamruntime": "Pustaka khusus disediakan oleh Steam untuk membantu menjalankan gim Linux dan Windows (Proton). Mengaktifkannya dapat meningkatkan kompatibilitas.",
       "sync": {
-        "part1": "Heroic mencoba untuk menebak folder penyimpanan yang tepat dan ini biasanya akan berhasil. Jika folder salah, gunakan kotak penimpaan untuk mengubahnya.",
-        "part2": "Jika Anda mengubah prefiks folder untuk Wine atau Proton, Anda perlu memeriksa lokasinya lagi karena Proton menggunakan prefiks (/pfx) dan nama pengguna (steamuser) yang berbeda. Jadi Anda dapat dengan mudah menghapus lokasi saat ini, keluar dari halaman pengaturan sinkronisasi, lalu kembali lagi dan biarkan Heroic menebak folder dengan prefiks yang tepat sekali lagi.",
+        "part1": "Zero mencoba untuk menebak folder penyimpanan yang tepat dan ini biasanya akan berhasil. Jika folder salah, gunakan kotak penimpaan untuk mengubahnya.",
+        "part2": "Jika Anda mengubah prefiks folder untuk Wine atau Proton, Anda perlu memeriksa lokasinya lagi karena Proton menggunakan prefiks (/pfx) dan nama pengguna (steamuser) yang berbeda. Jadi Anda dapat dengan mudah menghapus lokasi saat ini, keluar dari halaman pengaturan sinkronisasi, lalu kembali lagi dan biarkan Zero menebak folder dengan prefiks yang tepat sekali lagi.",
         "part3": "Sinkronisasi Manual: Pilih Unduh untuk mengunduh gim yang tersimpan di Awan. Unggah untuk mengunggah berkas lokal ke Awan. Unduh Paksa dan Unggah Paksa akan mengabaikan versi yang ada di penyimpanan lokal atau awan.",
         "part4": "Sinkroninasi Penyimpanan Secara Otomatis akan menyinkronkan penyimpanan setiap kali Anda Memulai Gim dan setelah Anda selesai bermain."
       },
       "vkd3d": "VKD3D adalah lapisan translasi berbasis Vulkan untuk game DirectX 12. Mengaktifkannya dapat meningkatkan kompatibilitas secara signifikan. Tidak berpengaruh pada game DirectX yang lebih lama, dan memerlukan DXVK.",
       "wine": {
-        "part1": "Heroic mencari versi Wine, Proton, dan CrossOver di folder berikut ini:",
+        "part1": "Zero mencari versi Wine, Proton, dan CrossOver di folder berikut ini:",
         "part2": "Untuk tempat lain, gunakan tautan simbolis ke salah satu folder ini"
       },
       "disable_logs": "Aktifkan kotak centang ini untuk menonaktifkan sebagian besar penulisan ke berkas log (informasi penting selalu dicatat). Pastikan untuk MENONAKTIFKAN setelan ini sebelum melaporkan masalah apa pun.",
@@ -310,7 +309,6 @@
       "msync": "Fsync bertujuan untuk mengurangi overhead server Wine di gim dengan CPU intensif. Mengaktifkannya dapat meningkatkan kinerja pada kernel Linux yang didukung.",
       "dxfpslimit": "Atur batas maksimal frame untuk gim DXVK",
       "advertiseAvxForRosetta": "Mengaktifkan dukungan set instruksi AVX saat menjalankan game Windows melalui Rosetta di Mac dengan Apple Silicon. Ini mungkin diperlukan untuk beberapa game seperti Death Stranding yang membutuhkan dukungan AVX.",
-      "analytics": "Mengizinkan Heroic mengumpulkan data penggunaan anonim 100% untuk membantu meningkatkan aplikasi. Perlu dimulai ulang agar berpengaruh.",
       "button": {
         "close": "Tutup Bantuan",
         "open": "Buka Bantuan"
@@ -322,11 +320,11 @@
         "downloadManager": "Menampilkan unduhan saat ini dan sebelumnya.",
         "library": "Menampilkan semua game yang dimiliki.",
         "login": "Masuk ke berbagai toko.",
-        "settingsDefault": "Menampilkan semua pengaturan Heroic dan pengaturan default untuk game.",
+        "settingsDefault": "Menampilkan semua pengaturan Zero dan pengaturan default untuk game.",
         "wineManager": "Instal berbagai versi Wine, Proton, Crossover, dan lainnya."
       },
       "disablePlaytimeSync": "Menonaktifkan sinkronisasi waktu bermain dengan server toko yang bersangkutan (saat ini hanya GOG yang didukung).",
-      "download_proton_steam": "Jika diaktifkan, GE-Proton akan diunduh langsung ke direktori alat kompatibilitas Steam, bukan ke jalur default Heroic. Akan menggunakan jalur Steam yang diatur dalam pengaturan 'Jalur Steam Default' di atas.",
+      "download_proton_steam": "Jika diaktifkan, GE-Proton akan diunduh langsung ke direktori alat kompatibilitas Steam, bukan ke jalur default Zero. Akan menggunakan jalur Steam yang diatur dalam pengaturan 'Jalur Steam Default' di atas.",
       "dxvknvapi": "DXVK-NVAPI adalah implementasi NVAPI yang dibangun di atas DXVK dan NVAPI native Linux, yang memungkinkan penggunaan DLSS pada GPU Nvidia.",
       "gamescope": {
         "additionalOptions": "Tambahan flag baris perintah untuk diteruskan ke gamescope.",
@@ -345,12 +343,12 @@
         "details": "Gunakan kartu grafis khusus untuk merender game pada sistem multi-GPU. Hanya diperlukan pada laptop gaming atau desktop yang menggunakan GPU terpisah untuk rendering (NVIDIA Optimus, AMD CrossFire)",
         "link": "Periksa detail lebih lanjut di wiki kami"
       },
-      "hide-window-on-protocol-launch": "Menjaga jendela Heroic tetap tersembunyi saat game diluncurkan dari pintasan eksternal, seperti fitur 'Tambahkan ke Steam'."
+      "hide-window-on-protocol-launch": "Menjaga jendela Zero tetap tersembunyi saat game diluncurkan dari pintasan eksternal, seperti fitur 'Tambahkan ke Steam'."
     },
     "info": {
       "heroic": {
         "click-to-see-changelog": "Klik untuk melihat catatan perubahan",
-        "version": "Versi Heroic"
+        "version": "Versi Zero"
       },
       "save-sync": {
         "searching": "Mencoba untuk melacak folder penyimpanan yang sesuai (klik untuk membatalkan)"
@@ -404,10 +402,7 @@
       },
       "title_amazon": "Amazon Games",
       "title_epic": "Game Epic",
-      "title_gog": "GOG",
-      "gog_affiliate": {
-        "activate": "Aktivasi"
-      }
+      "title_gog": "GOG"
     },
     "message": {
       "sync": "Sinkronisasi Selesai",
@@ -577,7 +572,7 @@
       "default-install-path": "Lokasi Pemasangan Bawaan",
       "default-steam-path": "Lokasi Steam bawaan",
       "defaultWinePrefix": "Atur Folder untuk Prefiks Wine baru",
-      "disable_controller": "Nonaktifkan navigasi Heroic menggunakan pengontrol",
+      "disable_controller": "Nonaktifkan navigasi Zero menggunakan pengontrol",
       "discordRPC": "Aktifkan Discord Rich Presence",
       "download-no-https": "Unduh gim tanpa HTTPS (berguna untuk CDN misalnya LanCache)",
       "egs-sync": "Sinkronkan dengan Epic Games yang Terinstal",
@@ -617,7 +612,6 @@
       },
       "library_top_section": "Bagian Atas Pustaka",
       "log": {
-        "instructions": "Bergabunglah dengan Discord kami dan carilah bagian \"#-support\". Bacalah utas \"Read Me First | Frequently Asked Questions\" dan ikuti instruksinya untuk membagikan log ini dan informasi lain yang relevan mengenai masalahmu.",
         "instructions_title": "Bagaimana cara melaporkan masalah?",
         "no-file": "Tidak ditemukan berkas log",
         "show-in-folder": "Tampilkan berkas log di dalam folder",
@@ -634,7 +628,7 @@
             "title": "Unggahan selesai"
           },
           "error": {
-            "content": "Gagal mengunggah file log. Periksa log umum Heroic untuk detailnya.",
+            "content": "Gagal mengunggah file log. Periksa log umum Zero untuk detailnya.",
             "title": "Unggahan gagal",
             "manual_upload": "Klik tombol \"TAMPILKAN FILE LOG DI FOLDER\" dan unggah file \"launch.log\" secara manual ke Discord atau layanan berbagi file online mana pun."
           },
@@ -653,12 +647,11 @@
         "descriptiveNames": {
           "game-log": "Log game dari {{gameTitle}}",
           "gog": "Log GOG",
-          "heroic": "Log umum Heroic",
+          "heroic": "Log umum Zero",
           "legendary": "Log Epic Games / Legendary",
           "nile": "Log Amazon / Nile",
           "zoom": "Log Zoom"
         },
-        "join-heroic-discord": "Bergabunglah dengan Discord kami",
         "show-uploads": "Tampilkan file log yang diunggah",
         "error": "Kesalahan internal saat membaca file log"
       },
@@ -674,7 +667,7 @@
       },
       "maxRecentGames": "Gim yang Dimainkan Baru-Baru Ini",
       "maxworkers": "Jumlah Maksimum Worker saat mengunduh",
-      "minimize-on-launch": "Minimalkan Jendela Heroic Setelah Gim Diluncurkan",
+      "minimize-on-launch": "Minimalkan Jendela Zero Setelah Gim Diluncurkan",
       "offlinemode": "Jalankan Game Secara Luring",
       "prefered_language": "Bahasa Pilihan (Kode Bahasa)",
       "preferSystemLibs": "Lebih memilih pustaka sistem",
@@ -704,7 +697,7 @@
         "enableForceGrabCursor": "Aktifkan Paksa Pengambilan Kursor",
         "enableUpscaling": "Mengaktifkan Peningkatan Skala",
         "missingMsg": "Kami tidak dapat menemukan gamescope di PATH. Instal atau tambahkan ke PATH.",
-        "warningFlatpak": "Kami tidak dapat menemukan versi Gamescope yang kompatibel. Instal paket flatpak Gamescope dengan runtime {{runtimeVersion}} dan mulai ulang Heroic.",
+        "warningFlatpak": "Kami tidak dapat menemukan versi Gamescope yang kompatibel. Instal paket flatpak Gamescope dengan runtime {{runtimeVersion}} dan mulai ulang Zero.",
         "enableHDR": "Aktifkan HDR"
       },
       "experimental_features": {
@@ -730,10 +723,9 @@
         },
         "label": "Izinkan pemasangan game dengan anticheat rusak atau ditolak"
       },
-      "analyticsOptIn": "Kirim data anonim untuk membantu pengembangan Heroic",
       "before-launch-script-path": "Pilih skrip untuk dijalankan sebelum game diluncurkan",
       "custom_css": {
-        "warning": "Peringatan: ini berlaku untuk seluruh antarmuka. Artinya, gaya yang salah dapat membuat Heroic tidak dapat digunakan. Jika diperlukan, pengaturan dapat diubah secara manual di `~/.config/heroic/config.json`. Jangan menyalin gaya dari sumber yang tidak tepercaya."
+        "warning": "Peringatan: ini berlaku untuk seluruh antarmuka. Artinya, gaya yang salah dapat membuat Zero tidak dapat digunakan. Jika diperlukan, pengaturan dapat diubah secara manual di `~/.config/heroic/config.json`. Jangan menyalin gaya dari sumber yang tidak tepercaya."
       },
       "disablePlaytimeSync": "Nonaktifkan sinkronisasi waktu bermain",
       "disableUMU": "Nonaktifkan umu",
@@ -743,7 +735,7 @@
       "show_valve_proton": {
         "confirmation": {
           "dont_show": "Jangan tampilkan mereka",
-          "message": "Kami merekomendasikan penggunaan Proton fork kustom (GE-Proton, Proton-CachyOS, dll.) bersama Heroic karena build Proton dari Valve tidak memiliki winetricks dan protofixes. Namun, Anda tetap bisa menggunakannya jika diinginkan.",
+          "message": "Kami merekomendasikan penggunaan Proton fork kustom (GE-Proton, Proton-CachyOS, dll.) bersama Zero karena build Proton dari Valve tidak memiliki winetricks dan protofixes. Namun, Anda tetap bisa menggunakannya jika diinginkan.",
           "show": "Saya mengerti, tampilkan mereka",
           "title": "Apakah Anda yakin?"
         },
@@ -759,7 +751,7 @@
       "scripts": "Skrip:",
       "start-in-console-mode": "Mulai dalam Mode Konsol",
       "disable_gog_presence": "Nonaktifkan pembaruan GOG Presence",
-      "hide-window-on-protocol-launch": "Sembunyikan jendela Heroic saat meluncurkan game dari tautan heroic://",
+      "hide-window-on-protocol-launch": "Sembunyikan jendela Zero saat meluncurkan game dari tautan heroic://",
       "nvidiaprime": {
         "description": "Paksa penggunaan NVIDIA Optimus atau AMD Dynamic Switchable Graphics dGPU. HANYA gunakan ini untuk game OpenGL dan Vulkan."
       },
@@ -784,7 +776,7 @@
         "installing": "Menginstal BattlEye Runtime...",
         "name": "BattlEye AntiCheat Runtime"
       },
-      "clear-cache": "Hapus Tembolok Heroic",
+      "clear-cache": "Hapus Tembolok Zero",
       "copiedToClipboard": "Disalin ke Papan Klip!",
       "copyToClipboard": "Salin Semua Pengaturan ke Papan Klip",
       "default_hint": "Perubahan di bagian ini hanya berlaku sebagai nilai bawaan saat menginstal gim. Jika Anda ingin mengubah pengaturan gim yang sudah terinstal, gunakan tombol Pengaturan di halaman gim.",
@@ -818,7 +810,7 @@
         "categories": "Kategori"
       },
       "open-config-file": "Buka Berkas Pengaturan",
-      "reset-heroic": "Reset Heroic",
+      "reset-heroic": "Reset Zero",
       "saves": {
         "gog_linux_native_warning": "Game native Linux tidak mendukung fitur Cloud Saves milik GOG. Gunakan versi Windows sebagai gantinya.",
         "not_supported": "Game ini tidak mendukung Cloud Saves."
@@ -828,7 +820,7 @@
           "help8": "Gim Terinstal",
           "help9": "Pengaturan gim",
           "help1": "Tindakan ini akan menghapus cache berikut:",
-          "help10": "Konfigurasi Heroic",
+          "help10": "Konfigurasi Zero",
           "help2": "Info game pihak ketiga (skor, kompatibilitas Steam, howlongtobeat, pcgamingwiki, applegamingwiki)",
           "help3": "Info pustaka Legendary (daftar game, info dialog instalasi, info game)",
           "help4": "Info pustaka GOG (daftar game, info dialog instalasi, info API — misalnya: persyaratan)",
@@ -837,11 +829,11 @@
           "help7": "Login toko"
         },
         "title": {
-          "resetHeroic": "Reset Heroic",
+          "resetHeroic": "Reset Zero",
           "clearCache": "Hapus Cache"
         },
         "resetHeroic": {
-          "help": "Ini akan menghapus semua Pengaturan dan Cache, tetapi tidak akan menghapus game yang terinstal atau kredensial Epic Anda. Versi portabel (AppImage, WinPortable, ...) dari Heroic perlu dimulai ulang secara manual setelahnya."
+          "help": "Ini akan menghapus semua Pengaturan dan Cache, tetapi tidak akan menghapus game yang terinstal atau kredensial Epic Anda. Versi portabel (AppImage, WinPortable, ...) dari Zero perlu dimulai ulang secara manual setelahnya."
         }
       },
       "systemInformation": {
@@ -1012,11 +1004,6 @@
       "rename": "Ubah \"{{name}}\"",
       "title": "Kelola Kategori"
     },
-    "adtraction-locked": {
-      "dont-show-again": "Jangan tampilkan peringatan ini lagi",
-      "title": "Adtraction diblokir",
-      "description": "Sepertinya domain track.adtraction.com gagal dimuat atau diblokir. Dengan adtraction, pembelian apa pun yang Anda lakukan di toko GOG akan mendukung Heroic secara finansial. Pertimbangkanlah untuk menghapus blokiran jika Anda ingin berkontribusi."
-    },
     "tour": {
       "back": "Kembali",
       "done": "Selesai",
@@ -1027,42 +1014,28 @@
         "gameCard": "Klik kiri pada kartu game untuk membuka halaman game dan melihat detailnya atau menyesuaikan pengaturan, atau klik kanan untuk membuka menu konteks.",
         "search": "Gunakan bilah Pencarian untuk mencari game Anda.",
         "welcome": {
-          "intro": "Selamat datang di Pustaka Heroic! Di sinilah Anda dapat melihat semua game Anda dari berbagai toko."
+          "intro": "Selamat datang di Pustaka Zero! Di sinilah Anda dapat melihat semua game Anda dari berbagai toko."
         },
         "searchTitle": "Cari"
       },
       "next": "Berikutnya",
       "sidebar": {
-        "version": "Periksa versi Heroic Anda saat ini, klik untuk melihat catatan perubahan terbaru, dan akses tur ini dari ikon bantuan.",
+        "version": "Periksa versi Zero Anda saat ini, klik untuk melihat catatan perubahan terbaru, dan akses tur ini dari ikon bantuan.",
         "welcome": {
-          "intro": "Selamat datang di Heroic! Bilah sisi ini berisi semua opsi navigasi untuk menjelajahi aplikasi."
+          "intro": "Selamat datang di Zero! Bilah sisi ini berisi semua opsi navigasi untuk menjelajahi aplikasi."
         },
-        "welcomeTitle": "Selamat datang di Heroic!",
+        "welcomeTitle": "Selamat datang di Zero!",
         "generalTitle": "Umum"
       },
       "skip": "Lewati",
       "startTour": "Mulai Tur"
-    },
-    "analyticsModal": {
-      "disable": "Nonaktif",
-      "enable": "Aktif",
-      "info": {
-        "pt1": "Untuk meningkatkan aplikasi, Heroic mengumpulkan data anonim 100%.",
-        "pt2": "Heroic menggunakan platform sumber terbuka Plausible Analytics untuk mengumpulkan data dasar: Versi Aplikasi, Sistem Operasi, Toko yang Terhubung, dan Negara.",
-        "pt3": "Data pribadi apa pun tidak akan pernah dikumpulkan, termasuk nama pengguna, alamat IP, atau email Anda.",
-        "pt4": "Data ini digunakan untuk memberi kami wawasan tentang hal-hal yang perlu difokuskan selanjutnya, karena sumber daya kami terbatas dan berdasarkan masukan pengguna.",
-        "pt5": "Plausible Analytics sepenuhnya mematuhi GDPR, CCPA, dan PECR.",
-        "pt6": "Untuk transparansi, Anda dapat melihat data yang kami kumpulkan di log Heroic.",
-        "pt7": "Anda dapat mengubah pengaturan ini kapan saja di Pengaturan Aplikasi."
-      },
-      "title": "Kirim Analitik Anonim"
     },
     "emptyLibrary": {
       "noResults": "Filter saat ini tidak menghasilkan hasil apa pun.",
       "noResultsTitle": "Tidak Ada Gim yang Ditemukan"
     },
     "wineExplanation": {
-      "proton-ge": "GE-Proton adalah varian Proton yang dibuat oleh Glorious Eggroll. Versi ini dirancang untuk digunakan bersama peluncur umu (default di Heroic).",
+      "proton-ge": "GE-Proton adalah varian Proton yang dibuat oleh Glorious Eggroll. Versi ini dirancang untuk digunakan bersama peluncur umu (default di Zero).",
       "gpt": "Game Porting Toolkit dikembangkan oleh Apple dan direkomendasikan untuk Mac Apple Silicon dengan chip M1 ke atas serta paling baik digunakan untuk game terbaru yang menggunakan DX12.",
       "wine-crossover": "Wine-Crossover didasarkan pada proyek Wine OpenSource Crossover dan direkomendasikan untuk Mac Intel serta untuk game DX11 atau yang lebih lama.",
       "wine-staging-macos": "Wine-Staging-macOS didasarkan pada proyek Wine utama dan direkomendasikan untuk Mac Intel serta untuk game DX11 atau yang lebih lama, terutama bila dipasangkan dengan alat DXMT.",
@@ -1157,9 +1130,9 @@
         "label": "Mata Uang"
       },
       "storeBadge": {
-        "gmgDrmHint": "Green Man Gaming — kunci {{drm}}, diaktifkan di luar Heroic",
-        "gmgHint": "Green Man Gaming — kunci untuk toko eksternal, tidak dapat diinstal melalui Heroic",
-        "humbleHint": "Humble Bundle — kunci untuk toko eksternal, tidak dapat diinstal melalui Heroic"
+        "gmgDrmHint": "Green Man Gaming — kunci {{drm}}, diaktifkan di luar Zero",
+        "gmgHint": "Green Man Gaming — kunci untuk toko eksternal, tidak dapat diinstal melalui Zero",
+        "humbleHint": "Humble Bundle — kunci untuk toko eksternal, tidak dapat diinstal melalui Zero"
       }
     },
     "steamgriddb": {
@@ -1289,7 +1262,7 @@
         "per-game": "Pengaturan gim"
       },
       "summaryValue": "Nilai",
-      "version": "Versi Heroic",
+      "version": "Versi Zero",
       "wine-versions": "Versi Wine"
     },
     "uncategorized": "Tidak dikategorikan",
@@ -1446,7 +1419,7 @@
       "achievements": "Pencapaian",
       "about": "Tentang",
       "detailsSection": "Detail",
-      "heroicLogoAlt": "Heroic Games Launcher",
+      "heroicLogoAlt": "Zero Game Launcher",
       "info": "Info",
       "installation": "Hentikan Pemasangan"
     },
@@ -1494,7 +1467,7 @@
         "title": "Anticheat Rusak/Ditolak",
         "ok": "Ok",
         "install_anyway": "Ya (Saya mengerti bahwa fitur multipemain tidak akan bekerja)",
-        "disabled_installation": "Game ini menggunakan perangkat lunak anticheat yang tidak kompatibel dengan sistem operasi Anda atau dukungan untuk perangkat lunak tersebut tidak diaktifkan oleh pengembang game. Hal ini berarti fitur multiplayer tidak akan berfungsi, dan tidak ada yang dapat Anda (atau tim Heroic) lakukan untuk mengatasinya. <br /><br />Untuk menginstal game ini dan mencobanya meskipun demikian, pergi ke Pengaturan, Lanjutan, dan centang opsi untuk mengizinkan instalasi game dengan anticheat yang rusak atau ditolak.<br /><br />Perlu diingat bahwa tidak ada solusi untuk ini dan Anda berisiko diblokir dalam game.",
+        "disabled_installation": "Game ini menggunakan perangkat lunak anticheat yang tidak kompatibel dengan sistem operasi Anda atau dukungan untuk perangkat lunak tersebut tidak diaktifkan oleh pengembang game. Hal ini berarti fitur multiplayer tidak akan berfungsi, dan tidak ada yang dapat Anda (atau tim Zero) lakukan untuk mengatasinya. <br /><br />Untuk menginstal game ini dan mencobanya meskipun demikian, pergi ke Pengaturan, Lanjutan, dan centang opsi untuk mengizinkan instalasi game dengan anticheat yang rusak atau ditolak.<br /><br />Perlu diingat bahwa tidak ada solusi untuk ini dan Anda berisiko diblokir dalam game.",
         "multiplayer_message": "Dukungan anticheat rusak atau ditolak. Gim mungkin bisa dibuka namun fitur multipemain tidak akan bekerja. Apakah Anda ingin menginstalnya?"
       },
       "flatpak-path-not-writtable": "Kesalahan: Akses sandbox tidak diberikan ke lokasi ini, kehilangan data mungkin bisa terjadi.",
@@ -1526,12 +1499,12 @@
       "default": "Bawaan"
     },
     "not_logged_in": {
-      "epic": "Anda tidak masuk dengan akun Epic di Heroic. Jangan gunakan halaman toko untuk masuk, klik tombol berikut sebagai gantinya:",
-      "gog": "Anda tidak masuk dengan akun GOG di Heroic. Jangan gunakan halaman toko untuk masuk, klik tombol berikut sebagai gantinya:",
+      "epic": "Anda tidak masuk dengan akun Epic di Zero. Jangan gunakan halaman toko untuk masuk, klik tombol berikut sebagai gantinya:",
+      "gog": "Anda tidak masuk dengan akun GOG di Zero. Jangan gunakan halaman toko untuk masuk, klik tombol berikut sebagai gantinya:",
       "login": "Masuk",
       "title": "Anda TIDAK masuk",
-      "amazon": "Anda tidak masuk dengan akun Epic di Heroic. Jangan gunakan halaman toko untuk masuk, klik tombol berikut sebagai gantinya:",
-      "zoom": "Anda tidak masuk dengan akun GOG di Heroic. Jangan gunakan halaman toko untuk masuk, klik tombol berikut sebagai gantinya:"
+      "amazon": "Anda tidak masuk dengan akun Epic di Zero. Jangan gunakan halaman toko untuk masuk, klik tombol berikut sebagai gantinya:",
+      "zoom": "Anda tidak masuk dengan akun GOG di Zero. Jangan gunakan halaman toko untuk masuk, klik tombol berikut sebagai gantinya:"
     },
     "report_problem": "Laporkan masalah yang terjadi saat memainkan gim ini",
     "sdl": {
@@ -1610,7 +1583,7 @@
       "processing": "Memproses berkas, harap tunggu",
       "queued": "Dalam Antrian",
       "reparing": "Memperbaiki Gim, harap tunggu",
-      "this-game-uses-third-party": "Gim ini menggunakan peluncur pihak ketiga dan belum didukung oleh Heroic",
+      "this-game-uses-third-party": "Gim ini menggunakan peluncur pihak ketiga dan belum didukung oleh Zero",
       "totalDownloaded": "Jumlah yang Diunduh",
       "uninstalling": "Mencopot",
       "updating": "Memperbarui Gim",
@@ -1666,7 +1639,7 @@
     "third-party-managed": {
       "notice1": "Gim ini dikelola oleh aplikasi pihak ketiga: \"{{application_name}}\"",
       "header": "Gim ini dikelola oleh aplikasi pihak ketiga",
-      "notice2": "Setelah mengklik Pasang, Heroic akan menjalankan aplikasi untuk menyelesaikan proses pemasangan"
+      "notice2": "Setelah mengklik Pasang, Zero akan menjalankan aplikasi untuk menyelesaikan proses pemasangan"
     },
     "Open": "Buka",
     "queue": {

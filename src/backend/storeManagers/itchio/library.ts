@@ -471,8 +471,8 @@ async function getItchioPlaytime(appName: string): Promise<number | undefined> {
   }
 }
 
-// Heroic's frontend runs values through `handleRunnersPlatforms` before they
-// reach non-legendary backends, so we may receive either Heroic's display
+// Zero's frontend runs values through `handleRunnersPlatforms` before they
+// reach non-legendary backends, so we may receive either Zero's display
 // values ('Mac', 'Windows') or the runner-normalised ones ('osx', 'windows').
 export function butlerdPlatformKey(
   platform: InstallPlatform
@@ -572,7 +572,7 @@ async function fetchInstallInfo(
     const client = await getClient()
     const profileId = configStore.get_nodefault('profileId')
     // `compatible: true` would drop windows uploads on macOS/linux —
-    // exactly what Heroic offers via Wine — so always fetch the full list.
+    // exactly what Zero offers via Wine — so always fetch the full list.
     const result = await client.call<FetchGameUploadsResult>(
       'Fetch.GameUploads',
       { gameId, profileId, fresh: true }
@@ -620,7 +620,7 @@ async function fetchInstallInfo(
 // Lenient: falls back to the largest upload so the GamePage preflight
 // call can render size/metadata even when no upload matches the host
 // platform. Must satisfy the LibraryManager contract — third arg is
-// fixed by Heroic, not customisable here.
+// fixed by Zero, not customisable here.
 async function getInstallInfo(
   appName: string,
   installPlatform: InstallPlatform

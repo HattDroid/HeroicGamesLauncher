@@ -158,7 +158,7 @@ function syncElectronStoreFromDisk(
     const parsed = JSON.parse(raw) as Record<string, unknown>
     // electron-store keeps an in-memory copy that doesn't see external file
     // writes. Re-push every key so live code sees the restored state without
-    // waiting for a Heroic restart.
+    // waiting for a Zero restart.
     store.clear()
     for (const [key, value] of Object.entries(parsed)) {
       store.set(key, value)
@@ -366,7 +366,7 @@ async function applyCredentials(
   }
 
   // Mirror runtime in-memory state so live code sees the restored login
-  // without needing a full Heroic restart.
+  // without needing a full Zero restart.
   try {
     if (includeRunner('legendary')) LegendaryUser.getUserInfo()
   } catch (err) {
@@ -919,7 +919,7 @@ async function doApplyHeroicBackup(
 
   logInfo(
     [
-      'Applied Heroic backup from',
+      'Applied Zero backup from',
       options.sourcePath,
       `— ${stages.length} stage(s), ${queuedDownloads.length} game(s) queued for download`
     ],

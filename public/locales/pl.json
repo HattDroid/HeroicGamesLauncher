@@ -16,7 +16,7 @@
         "appearance": "Wygląd",
         "motion": "Ruch i interakcja"
       },
-      "subtitle": "Ustaw wygląd i zachowanie Heroic"
+      "subtitle": "Ustaw wygląd i zachowanie Zero"
     },
     "add_game": "Dodaj grę",
     "anticheat": {
@@ -32,13 +32,13 @@
         "caveat": "W tej chwili Steam Deck i SteamOS nie obsługują jeszcze Fortnite.",
         "title": "Fortnite na Linuksie (beta)",
         "tracker_note": "AreWeAntiCheatYet wciąż może jeszcze uznawać Fortnite za niewspierany.",
-        "body": "Epic rozpoczął wsparcie Easy Anti-Cheat dla Linuksa w grze Fortnite. Fortnite uruchamia się w Heroic przez Protona na systemach, które spełniają wymagania Epic: włączone Secure Boot (za pomocą kluczy Twojej dystrybucji), TPM 2.0 i IOMMU.",
+        "body": "Epic rozpoczął wsparcie Easy Anti-Cheat dla Linuksa w grze Fortnite. Fortnite uruchamia się w Zero przez Protona na systemach, które spełniają wymagania Epic: włączone Secure Boot (za pomocą kluczy Twojej dystrybucji), TPM 2.0 i IOMMU.",
         "guide": "Przeczytaj poradnik konfiguracji Linuksa od Epic"
       }
     },
     "box": {
       "cache-cleared": {
-        "message": "Wyczyszczono pamięć podręczną Heroic.",
+        "message": "Wyczyszczono pamięć podręczną Zero.",
         "title": "Wyczyszczono pamięć podręczną"
       },
       "choose": "Wybierz",
@@ -89,8 +89,8 @@
           "generic": "Wystąpił błąd! Spróbuj się wylogować i zalogować na swoje konto Epic. {{newline}} {{error}}"
         },
         "steam": {
-          "running": "Uruchomiono Steama. Zamknij go i spróbuj ponownie bądź zrestartuj Steama, aby pozwolić Heroicowi na zarządzanie skrótami, gdy Steam jest uruchomiony.",
-          "running-gamemode": "Zanim Heroic będzie w stanie zarządzać skrótami Steama na tym urządzeniu, konieczny jest jednorazowy restart Steama. Wykonaj tę czynność i spróbuj ponownie.",
+          "running": "Uruchomiono Steama. Zamknij go i spróbuj ponownie bądź zrestartuj Steama, aby pozwolić Zeroowi na zarządzanie skrótami, gdy Steam jest uruchomiony.",
+          "running-gamemode": "Zanim Zero będzie w stanie zarządzać skrótami Steama na tym urządzeniu, konieczny jest jednorazowy restart Steama. Wykonaj tę czynność i spróbuj ponownie.",
           "language-change": "Nie udało się zmienić języka: {{game}}",
           "language-change-unknown": "Aurelia nie przekazała powodu. Szczegóły znajdują się w logu Steam.",
           "exe-not-found": "W {{path}} nie znaleziono pliku wykonywalnego gry",
@@ -98,7 +98,7 @@
           "wine-not-ready": "Wine nie jest skonfigurowany poprawnie dla tej gry."
         },
         "executableNotFound": "Nie znaleziono pliku wykonywalnego",
-        "executableNotFoundMessage": "Heroic nie mógł znaleźć pliku wykonywalnego tej gry. Wybierz go ręcznie w ustawieniach gry.",
+        "executableNotFoundMessage": "Zero nie mógł znaleźć pliku wykonywalnego tej gry. Wybierz go ręcznie w ustawieniach gry.",
         "dxmt": {
           "message": "Błąd pobierania DXMT! Sprawdź swoje połączenie!",
           "title": "Błąd pobierania DXMT"
@@ -128,8 +128,8 @@
       },
       "reset-heroic": {
         "question": {
-          "message": "Czy na pewno chcesz zresetować Heroic? Usunie to wszystkie twoje ustawienia i wyczyści pamięć podręczną, lecz nie usunie zainstalowanych gier i danych logowania Epic. Wersje przenośne (AppImage, WinPortable, ...) muszą później zostać uruchomione ponownie ręcznie.",
-          "title": "Zresetuj Heroic"
+          "message": "Czy na pewno chcesz zresetować Zero? Usunie to wszystkie twoje ustawienia i wyczyści pamięć podręczną, lecz nie usunie zainstalowanych gier i danych logowania Epic. Wersje przenośne (AppImage, WinPortable, ...) muszą później zostać uruchomione ponownie ręcznie.",
+          "title": "Zresetuj Zero"
         }
       },
       "runexe": {
@@ -179,11 +179,11 @@
         },
         "rosetta": {
           "title": "Nie znaleziono Rosetta",
-          "message": "Program Heroic wymaga programu Rosetta do prawidłowego działania na macOS z procesorami Apple Silicon. Zainstaluj go z terminala macOS za pomocą polecenia: 'softwareupdate --install-rosetta', a następnie uruchom ponownie Heroic.• "
+          "message": "Program Zero wymaga programu Rosetta do prawidłowego działania na macOS z procesorami Apple Silicon. Zainstaluj go z terminala macOS za pomocą polecenia: 'softwareupdate --install-rosetta', a następnie uruchom ponownie Zero.• "
         },
         "itchio": {
           "installer": {
-            "message": "Heroic wykrył, że plikiem wykonywalnym dla \"{{title}}\" jest instalator ({{exe}}).\n\nHeroic spróbuje uruchomić go dyskretnie i zainstalować grę w folderze:\n{{path}}\n\nJeśli potem gra się nie uruchomi, otwórz ustawienia gry > Zaawansowane > Alternatywny plik exe i wybierz konkretny plik wykonywalny gry.\n\nKontynuować uruchamianie?",
+            "message": "Zero wykrył, że plikiem wykonywalnym dla \"{{title}}\" jest instalator ({{exe}}).\n\nZero spróbuje uruchomić go dyskretnie i zainstalować grę w folderze:\n{{path}}\n\nJeśli potem gra się nie uruchomi, otwórz ustawienia gry > Zaawansowane > Alternatywny plik exe i wybierz konkretny plik wykonywalny gry.\n\nKontynuować uruchamianie?",
             "title": "Wykryto instalator"
           }
         },
@@ -294,12 +294,12 @@
       "offline-notification-title": "offline"
     },
     "error": {
-      "recovery": "Zazwyczaj w tej sytuacji pomaga odświeżenie biblioteki. Jeśli to nic nie zmieni, wyczyść pamięć podręczną lub zresetuj Heroic.",
+      "recovery": "Zazwyczaj w tej sytuacji pomaga odświeżenie biblioteki. Jeśli to nic nie zmieni, wyczyść pamięć podręczną lub zresetuj Zero.",
       "back-to-library": "Wróć do biblioteki",
       "preparing-report": "Przygotowywanie…",
-      "version-caption": "Heroic {{version}}",
+      "version-caption": "Zero {{version}}",
       "boundary": {
-        "subtitle": "Heroic nie mógł dokończyć ładowania tego ekranu. Zazwyczaj przeładowanie strony rozwiązuje ten problem.",
+        "subtitle": "Zero nie mógł dokończyć ładowania tego ekranu. Zazwyczaj przeładowanie strony rozwiązuje ten problem.",
         "title": "Coś poszło nie tak"
       },
       "copy-failed": "Nie udało się skopiować. Spróbuj ponownie lub otwórz folder logu.",
@@ -308,12 +308,12 @@
       "more-actions": "Więcej działań",
       "open-log-folder": "Otwórz folder logu",
       "page": {
-        "subtitle": "Pozostałe części Heroic nadal działają. Wróć do swojej biblioteki lub spróbuj załadować tę stronę ponownie.",
+        "subtitle": "Pozostałe części Zero nadal działają. Wróć do swojej biblioteki lub spróbuj załadować tę stronę ponownie.",
         "title": "Nie udało się załadować tej strony"
       },
-      "reload": "Przeładuj Heroic",
+      "reload": "Przeładuj Zero",
       "report-copied": "Skopiowano raport błędu. Wklej go do swojego zgłoszenia na GitHubie.",
-      "report-copied-no-log": "Skopiowano raport błędu bez logu Heroic (ponieważ nie znaleziono żadnego logu).",
+      "report-copied-no-log": "Skopiowano raport błędu bez logu Zero (ponieważ nie znaleziono żadnego logu).",
       "report-download-failed": "Nie udało się pobrać tego raportu. Spróbuj ponownie.",
       "report-downloaded": "Pobrano raport błędu. Załącz go do swojego zgłoszenia na GitHubie.",
       "report-issue": "Zgłoś na GitHubie",
@@ -328,14 +328,14 @@
       },
       "unknown-error": "Nieznany błąd",
       "install-info": {
-        "description": "Heroic nie mógł załadować informacji dot. instalacji dla gry {{game}} z {{store}}.",
+        "description": "Zero nie mógł załadować informacji dot. instalacji dla gry {{game}} z {{store}}.",
         "still-unavailable": "Dane wciąż niedostępne. Spróbuj odświeżyć bibliotekę lub wyczyścić pamięć podręczną z menu Więcej.",
         "title": "Niedostępne dane dot. instalacji",
         "try-again": "Spróbuj ponownie",
         "trying-again": "Ponawianie…"
       },
       "reset-heroic": {
-        "message": "Opcja \"Zresetuj Heroic\" usuwa ustawienia Heroic i konfiguracje gier, a następnie ponownie uruchamia aplikację. Zainstalowane gry, ich prefiksy, pobrane pliki i dane logowania pozostaną zachowane."
+        "message": "Opcja \"Zresetuj Zero\" usuwa ustawienia Zero i konfiguracje gier, a następnie ponownie uruchamia aplikację. Zainstalowane gry, ich prefiksy, pobrane pliki i dane logowania pozostaną zachowane."
       },
       "unknown-store": "Nieznany sklep"
     },
@@ -394,18 +394,17 @@
     },
     "help": {
       "amdfsr": "Pełnoekranowy hack AMD FSR 1.0 działa tylko z GE-Proton/TKG na X11. Nie jest on dostępny w Protonie od Valve lub głównej gałęzi Wine i jest niekompatybilny z Wine-Wayland.",
-      "custom_themes_path": "Nie używaj plików CSS z nieznanych źródeł. Jeśli masz wątpliwości, spytaj nas na naszym Discordzie.",
       "custom_themes_wiki": "Sprawdź Wiki, aby dowiedzieć się więcej o dodawaniu niestandardowych motywów. Kliknij tutaj.",
       "dxvk": "DXVK to oparta o Vulkana warstwa tłumacząca dla gier opartych o DirectX 9, 10 i 11. Włączenie DXVK może poprawić kompatybilność, lecz także powodować problemy, szczególnie w starszych grach opartych na DirectX.",
       "esync": "Esync jest przydatny tylko w przypadku Protona 10 i starszych zmodyfikowanych kompilacji Wine. Został on usunięty w Protonie 11 i jest ignorowany przez główną gałąź Wine.",
       "fsync": "Fsync jest używany tylko jako odniesienie, gdy niedostępny jest NTSync (np. w jądrach w wersji starszej niż 6.14 lub gdy /dev/ntsync jest niedostępny).",
       "game_language": {
-        "fallback": "Zostaw puste, aby używać języka Heroic.",
+        "fallback": "Zostaw puste, aby używać języka Zero.",
         "in_game_config": "Nie wszystkie gry wspierają taką konfigurację, niektóre mają wbudowane ustawienia językowe.",
         "valid_codes": "Kody językowe są zależne od gry."
       },
       "gamemode": "Feral GameMode włącza automatyczne i tymczasowe optymalizacje systemu pod kątem wydajności, gdy zostaje uruchomiona gra. Włączenie może podnieść wydajność.",
-      "general": "Jeśli masz już zainstalowany Epic Games Store w innej lokalizacji, możesz zsynchronizować z nim Heroic Games Launcher, aby uniknąć ponownego pobierania zainstalowanych już gier.",
+      "general": "Jeśli masz już zainstalowany Epic Games Store w innej lokalizacji, możesz zsynchronizować z nim Zero Game Launcher, aby uniknąć ponownego pobierania zainstalowanych już gier.",
       "mangohud": "MangoHUD to nakładka pozwalająca na monitorowanie ilości FPS, temperatur, obciążenia CPU/GPU czy innych zasobów systemu.",
       "other": {
         "part4": "Użyj ",
@@ -415,18 +414,18 @@
       },
       "preferSystemLibs": "Niestandardowe wersje Wine (Wine-GE, Wine-Lutris) są pobierane wraz z wymaganymi bibliotekami. Włączając tę opcję, biblioteki zostaną zignorowane, a zamiast nich zostaną wykorzystane biblioteki systemowe Wine. Uwaga! Może powodować problemy z kompatybilnością zależności.",
       "steam_path": {
-        "info": "Ta ścieżka pozwala Heroic określić, jakiej wersji Protona używa Steam do dodawania gier spoza Steam do Steama."
+        "info": "Ta ścieżka pozwala Zero określić, jakiej wersji Protona używa Steam do dodawania gier spoza Steam do Steama."
       },
       "steamruntime": "Uruchamiaj gry w wersji natywnej pod Linuksa wewnątrz kontenera z środowiskiem Steam dla Linuksa. Globalna opcja jest stosowana w przypadku gier, w których nie ustawiono konkretnego ustawienia; gry obsługujące Protona są automatycznie uruchamiane przez umu.",
       "sync": {
-        "part1": "Heroic spróbuje odgadnąć właściwy folder zapisów gier. W większości przypadków działa to prawidłowo. Jeżeli jednak folder jest nieprawidłowy, użyj pola \"Nadpisz\", aby go zmienić.",
-        "part2": "W przypadku zmiany folderu prefiksu dla Wine lub Proton musisz ponownie sprawdzić ścieżkę, ponieważ Proton używa innego prefiksu (/pfx) i nazwy użytkownika (steamuser). Możesz więc po prostu usunąć bieżącą ścieżkę, wyjść ze strony ustawień synchronizacji i wrócić ponownie, aby Heroic jeszcze raz odgadł folder z odpowiednim prefiksem.",
+        "part1": "Zero spróbuje odgadnąć właściwy folder zapisów gier. W większości przypadków działa to prawidłowo. Jeżeli jednak folder jest nieprawidłowy, użyj pola \"Nadpisz\", aby go zmienić.",
+        "part2": "W przypadku zmiany folderu prefiksu dla Wine lub Proton musisz ponownie sprawdzić ścieżkę, ponieważ Proton używa innego prefiksu (/pfx) i nazwy użytkownika (steamuser). Możesz więc po prostu usunąć bieżącą ścieżkę, wyjść ze strony ustawień synchronizacji i wrócić ponownie, aby Zero jeszcze raz odgadł folder z odpowiednim prefiksem.",
         "part3": "Manualna synchronizacja: Kliknij \"Pobierz\", aby pobrać zapisy gier przechowywane w chmurze. Wybierz \"Prześlij\", aby przesłać lokalne zapisy gry do chmury. Wymuszone pobranie i wymuszone wgranie zapisów spowoduje zignorowanie wersji zapisów znajdujących się lokalnie albo w chmurze.",
         "part4": "Automatyczna synchronizacja zapisów będzie aktualizować zapisy za każdym razem, kiedy uruchomisz albo zamkniesz grę."
       },
       "vkd3d": "VKD3D to oparta o Vulkan warstwa tłumacząca dla gier opartych o DirectX 12. Włączenie może w dużym stopniu podnosi ich kompatybilność. Nie wpływa na starsze gry oparte na DirectX, ale wymaga DXVK.",
       "wine": {
-        "part1": "Heroic szuka wersji Wine, Proton oraz CrossOver w poniższych lokalizacjach:",
+        "part1": "Zero szuka wersji Wine, Proton oraz CrossOver w poniższych lokalizacjach:",
         "part2": "W przypadku innych lokalizacji użyj linku symbolicznego do jednego z tych folderów"
       },
       "disable_logs": "Zaznacz to pole, aby wyłączyć większość zapisów w logach (krytyczne informacje są zawsze rejestrowane). Pamiętaj, aby ODZNACZYĆ to ustawienie przed zgłoszeniem jakiegokolwiek problemu.",
@@ -465,21 +464,20 @@
         "customThemesPath": "Sprawdź naszą wiki.",
         "defaultInstallPath": "To jest domyślna ścieżka wybrana podczas instalowania gier.",
         "downloadManager": "Pokazuje obecne i przeszłe pobrania.",
-        "settingsDefault": "Pokazuje wszystkie opcje Heroic i domyślne opcje gier.",
+        "settingsDefault": "Pokazuje wszystkie opcje Zero i domyślne opcje gier.",
         "wineManager": "Zainstaluj inne wersje Wine, Protona, Crossover, itp."
       },
       "msync": "Zadaniem Msync jest zmniejszenie narzutu wydajności spowodowanego przez wineserver w grach intensywnie wykorzystujących CPU. Włączenie może podnieść wydajność na obsługiwanych kernelach Linuksa.",
       "dxfpslimit": "Ustala limit klatek na sekundę dla gier z DXVK (9-12)",
       "advertiseAvxForRosetta": "Umożliwia obsługę zestawu instrukcji AVX podczas uruchamiania gier z systemu Windows za pomocą programu Rosetta na Macach z procesorami Apple Silicon. Może być to wymagane w przypadku niektórych gier, takich jak Death Stranding, które potrzebują obsługi AVX.",
-      "download_proton_steam": "Po włączeniu, GE-Proton zostanie pobrany bezpośrednio do katalogu narzędzi zgodności Steam, zamiast do domyślnej ścieżki programu Heroic. Będzie używana ścieżka Steam ustawiona w opcji 'Domyślna ścieżka Steam' powyżej.",
-      "analytics": "Umożliwia Heroic zbieranie w 100% anonimowych danych o użytkowaniu w celu ulepszenia aplikacji. Wymaga ponownego uruchomienia.",
+      "download_proton_steam": "Po włączeniu, GE-Proton zostanie pobrany bezpośrednio do katalogu narzędzi zgodności Steam, zamiast do domyślnej ścieżki programu Zero. Będzie używana ścieżka Steam ustawiona w opcji 'Domyślna ścieżka Steam' powyżej.",
       "wine-wayland": "Sterownik Wine-Wayland umożliwia uruchamianie gier bezpośrednio w protokole graficznym Wayland. Jest to wciąż opcja eksperymentalna, która może uszkodzić niektóre gry. W przypadku GE-Proton i Proton-CachyOS ta opcja wykorzystuje zmienną PROTON_ENABLE_WAYLAND; Proton od Valve może ją zignorować.",
       "WoW64": "Nowy tryb WoW64 pozwala 32-bitowym grom z Windowsa używać 64-bitowego prefiksu Wine'a bez 32-bitowych bibliotek hosta. Jest on w pełni wspierany w Wine 11, ale wciąż opcjonalny w Protonie.",
       "nvidiaprime": {
         "details": "Używaj dedykowanej karty graficznej do renderowania na urządzeniach multi-GPU. Potrzebne tylko dla gamingowych laptopów lub komputerów używających więcej niż jednej karty graficznej (NVIDIA Optimus, AMD CrossFire)",
         "link": "Więcej szczegółów na naszej wiki"
       },
-      "hide-window-on-protocol-launch": "Ukrywa okno Heroic, kiedy gra uruchamiana jest przez skrót zewnętrzny, np. skrót stworzony przez funkcję \"Dodaj do Steama\".",
+      "hide-window-on-protocol-launch": "Ukrywa okno Zero, kiedy gra uruchamiana jest przez skrót zewnętrzny, np. skrót stworzony przez funkcję \"Dodaj do Steama\".",
       "dlssUpgrade": "Wymaga GE-Proton lub Proton-CachyOS, a także układu graficznego NVIDIA RTX. Proton od Valve ignoruje te zmienne.",
       "disableProtonFixes": "Użyj tej opcji, gdy fix Protona psuje grę. Wpływa ona tylko na fixy zastosowane przez umu, a nie przez samego Protona.",
       "fsr4Upgrade": "Wymaga GE-Proton, Proton-CachyOS lub umu-protonfixes. Proton od Valve może już mieć zaktualizowany plik DLL.",
@@ -494,7 +492,7 @@
     "info": {
       "heroic": {
         "click-to-see-changelog": "Kliknij, aby zobaczyć listę zmian",
-        "version": "Wersja Heroic"
+        "version": "Wersja Zero"
       },
       "save-sync": {
         "searching": "Próba wykrycia właściwego folderu z zapisami (kliknij, aby anulować)"
@@ -567,16 +565,8 @@
       "description_itchio": "Odkrywaj i graj w gry indie z itch.io.",
       "description_steam": "Kupuj i graj w gry ze Steam.",
       "description_zoom": "Kupuj i graj w gry bez DRM z Zoom Platform.",
-      "gog_support": "Włącz linki afiliacyjne GOG, aby wesprzeć rozwój Heroic.",
       "title_itchio": "itch.io",
       "title_zoom": "Zoom Platform",
-      "gog_affiliate": {
-        "confirm": {
-          "title": "Włączyć linki afiliacyjne GOG?",
-          "message": "Heroic będzie używać linków afiliacyjnych, gdy kupujesz gry z GOG. Możesz w ten sposób wesprzeć rozwój projektu bez dodatkowych opłat. Możesz wyłączyć tę opcję w każdej chwili w zaawansowanych ustawieniach."
-        },
-        "activate": "Aktywuj teraz"
-      },
       "status": {
         "connected": "Połączono",
         "connected_as": "Połączono jako {{user}}",
@@ -800,11 +790,9 @@
       },
       "library_top_section": "Górna sekcja biblioteki",
       "log": {
-        "instructions": "Dołącz do naszego Discorda i poszukaj sekcji „#-support”. Przeczytaj przypięty wątek „Read Me First | Frequently Asked Questions” i postępuj zgodnie z instrukcjami, aby udostępnić logi i wszelkie istotne informacje dotyczące problemu.",
         "instructions_title": "Jak zgłosić problem?",
         "no-file": "Nie znaleziono pliku logu",
         "show-in-folder": "Pokaż plik logu w folderze",
-        "join-heroic-discord": "Dołącz do naszego Discorda",
         "upload": {
           "actions": "Działania",
           "button": "Prześlij plik logu",
@@ -819,7 +807,7 @@
           },
           "error": {
             "title": "Przesyłanie nie powiodło się",
-            "content": "Nie udało się przesłać pliku logu. Sprawdź ogólny log Heroic, aby uzyskać szczegółowe informacje",
+            "content": "Nie udało się przesłać pliku logu. Sprawdź ogólny log Zero, aby uzyskać szczegółowe informacje",
             "manual_upload": "Kliknij \"POKAŻ PLIK LOGU W FOLDERZE\" i manualnie prześlij plik \"launch.log\" na Discorda, albo inny serwis do udostępniania plików przez internet."
           },
           "header": "Przesłane pliki logu",
@@ -837,7 +825,7 @@
         "descriptiveNames": {
           "game-log": "Plik logu gry {{gameTitle}}",
           "gog": "Log GOG",
-          "heroic": "Ogólny log Heroic",
+          "heroic": "Ogólny log Zero",
           "legendary": "Log Epic Games / Legendary",
           "nile": "Log Amazon / Nile",
           "zoom": "Log Zoom",
@@ -861,7 +849,7 @@
       },
       "maxRecentGames": "Pokaż ostatnio uruchamiane",
       "maxworkers": "Maksymalna liczba wątków przy pobieraniu",
-      "minimize-on-launch": "Minimalizuj Heroic po uruchomieniu gry",
+      "minimize-on-launch": "Minimalizuj Zero po uruchomieniu gry",
       "offlinemode": "Uruchom grę w trybie bez dostępu do Internetu",
       "prefered_language": "Preferowany język (kod języka)",
       "preferSystemLibs": "Preferuj biblioteki systemowe",
@@ -875,7 +863,7 @@
         "warning": "Upewnij się, że ścieżka jest poprawna (kliknij, aby spróbować ponownie)",
         "retry": "Wykryj ponownie",
         "title": "Folder zapisu",
-        "detect-failed": "Nie udało się automatycznie wykryć folderu zapisów. Wybierz go ręcznie poniżej lub sprawdź log Heroic, aby dowiedzieć się więcej."
+        "detect-failed": "Nie udało się automatycznie wykryć folderu zapisów. Wybierz go ręcznie poniżej lub sprawdź log Zero, aby dowiedzieć się więcej."
       },
       "select_theme": "Wybierz motyw",
       "showfps": "Pokaż klatki na sekundę (DX9, DX10, DX11)",
@@ -908,7 +896,7 @@
         "enableUpscaling": "Włącz skalowanie",
         "missingMsg": "Nie mogliśmy znaleźć gamescope w ścieżce PATH. Zainstaluj go lub dodaj do ścieżki PATH.",
         "enableForceGrabCursor": "Włącz wymuszanie łapania kursora",
-        "warningFlatpak": "Nie mogliśmy znaleźć kompatybilnej wersji Gamescope. Zainstaluj pakiet flatpak Gamescope ze środowiskiem wykonawczym {{runtimeVersion}} i uruchom ponownie program Heroic.",
+        "warningFlatpak": "Nie mogliśmy znaleźć kompatybilnej wersji Gamescope. Zainstaluj pakiet flatpak Gamescope ze środowiskiem wykonawczym {{runtimeVersion}} i uruchom ponownie program Zero.",
         "additionalOptionsWarning": "Opcje są przekazywane do gamescope tak, jak je podano. Nieprawidłowe lub niewspierane flagi mogą sprawić, że gra się nie uruchomi.",
         "additionalOptionsDocs": "Sprawdź dokumentację gamescope",
         "enableLimiter-description": "Ogranicz klatkaż poprzez gamescope",
@@ -932,13 +920,12 @@
         "hint": "Wykonuj szczegółowy log przy każdym uruchomieniu, przydatny do zgłaszania problemów"
       },
       "custom_css": {
-        "warning": "Ostrzeżenie: dotyczy to całego frontendu. Oznacza to, że niewłaściwy styl może sprawić, że Heroic będzie nieużywalny. W razie potrzeby, można zmienić ustawienia ręcznie w `~/.config/heroic/config.json`. NIE kopiuj stylów ze źródeł, którym nie ufasz."
+        "warning": "Ostrzeżenie: dotyczy to całego frontendu. Oznacza to, że niewłaściwy styl może sprawić, że Zero będzie nieużywalny. W razie potrzeby, można zmienić ustawienia ręcznie w `~/.config/heroic/config.json`. NIE kopiuj stylów ze źródeł, którym nie ufasz."
       },
       "disableUMU": "Wyłącz umu",
       "advertiseAvxForRosetta": "Promuj AVX dla Rosetty",
       "dxfpslimit": "Ogranicz klatki na sekundę w grach DirectX",
       "download-proton-steam": "Pobierz GE-Proton do katalogu Steam",
-      "analyticsOptIn": "Wysyłaj anonimowe dane, by wspomóc rozwój Heroic",
       "no-tray-icon": "Ukryj ikonę zasobnika systemowego (wymaga ponownego uruchomienia)",
       "wineWayland": "Wymuś Wine-Wayland (eksperymentalne)",
       "show_valve_proton": {
@@ -946,7 +933,7 @@
           "dont_show": "Nie pokazuj ich",
           "show": "Zrozumiałem, pokaż je",
           "title": "Na pewno?",
-          "message": "Rekomendujemy używanie z Heroicem forków Protona (GE-Proton, Proton-CachyOS itp.), ponieważ buildom Protona od Valve brakuje winetricks-ów i protofix-ów. Jeśli chcesz, to i tak możesz ich używać."
+          "message": "Rekomendujemy używanie z Zeroem forków Protona (GE-Proton, Proton-CachyOS itp.), ponieważ buildom Protona od Valve brakuje winetricks-ów i protofix-ów. Jeśli chcesz, to i tak możesz ich używać."
         },
         "label": "Zezwól na użycie Protona Valve do uruchamiania gier",
         "wine_selector_warning": "Wersje Valve Protona są domyślnie ignorowane, włącz je w globalnych ustawieniach Zaawansowanych",
@@ -959,7 +946,7 @@
       "nvidiaprime": {
         "description": "Odciążenie renderowania PRIME (technologie zmiany układów graficznych NVIDIA Optimus / AMD)"
       },
-      "hide-window-on-protocol-launch": "Ukryj okno Heroic podczas uruchamiania gier przez odnośniki heroic://",
+      "hide-window-on-protocol-launch": "Ukryj okno Zero podczas uruchamiania gier przez odnośniki heroic://",
       "steamRuntime": {
         "label": "Środowisko Steam (gry natywne pod Linuksa)",
         "noRuntimeOption": "Brak (uruchom na hoście)",
@@ -975,9 +962,6 @@
       "allow-broken-anticheat": {
         "description": "Instaluj gry, nawet jeśli wiadomo, że ich antycheat nie działa na tym systemie"
       },
-      "analytics": {
-        "description": "Udostępniaj anonimowe dane użytkowania, aby pomóc poprawić Heroic"
-      },
       "darktrayicon": {
         "description": "Użyj ciemnego wariantu ikony na pasku zadań (wygląda ona lepiej w jasnych motywach)"
       },
@@ -985,19 +969,18 @@
         "description": "Nie udostępniaj informacji o ogrywanej grze znajomym na GOG-u"
       },
       "disableController": {
-        "description": "Heroic nie będzie odpowiadać na polecenia z kontrolera"
+        "description": "Zero nie będzie odpowiadać na polecenia z kontrolera"
       },
       "disableDiscounts": "Wyłącz stronę Promocje",
-      "disableGOGAffiliate": "Wyłącz link afiliacyjny GOG-a",
       "experimental_features_description": {
         "cometSupport": "Włącz funkcje GOG Galaxy, takie jak osiągnięcia i gra wieloosobowa",
         "enableHelp": "Pokaż panel pomocy wewnątrz aplikacji, wyjaśniający ustawienie, nad którym się znajdujesz"
       },
       "framelessWindow": {
-        "description": "Ukryj natywny pasek tytułu i użyj kontroli okna od Heroic"
+        "description": "Ukryj natywny pasek tytułu i użyj kontroli okna od Zero"
       },
       "minimizeOnLaunch": {
-        "description": "Heroic będzie działać w tle zaraz po rozpoczęciu gry"
+        "description": "Zero będzie działać w tle zaraz po rozpoczęciu gry"
       },
       "nvidiaPrime": {
         "description": "Uruchom grę na dedykowanej karcie NVIDIA zamiast na zintegrowanym układzie"
@@ -1015,19 +998,19 @@
         "description": "Uruchom 32-bitowe gry wewnątrz 64-bitowego prefiksu bez tworzenia oddzielnego prefiksu"
       },
       "autodxvk-description": "Tłumacz wywołania DirectX 9, 10 i 11 na Vulkana dla lepszej wydajności",
-      "start-in-console-mode-description": "Otwórz Heroic w trybie big-picture, zbudowanym z myślą o kontrolerach",
+      "start-in-console-mode-description": "Otwórz Zero w trybie big-picture, zbudowanym z myślą o kontrolerach",
       "msync-description": "Przyspiesz gry korzystające z wielu wątków, używając prymitywów synchronizacji macOS",
       "autoUpdateGames-description": "Pobieraj aktualizacje gier zaraz po ich wydaniu",
       "fsync-description": "Użyj fsync, tylko gdy NTSync jest niedostępny",
       "showfps-description": "Wyświetlaj licznik klatek na górze gry",
-      "hideChangelogsOnStartup-description": "Pomijaj informacje o wydaniu pokazywane po aktualizacji Heroic",
+      "hideChangelogsOnStartup-description": "Pomijaj informacje o wydaniu pokazywane po aktualizacji Zero",
       "autovkd3d-description": "Tłumacz wywołania DirectX 12 na Vulkana",
       "addgamestosteam-description": "Twórz skrót na Steamie po zainstalowaniu gry",
       "mangohud-description": "Pokaż nakładkę z klatkażem, temperaturami i obciążeniem systemu",
       "advertiseAvxForRosetta-description": "Informuj gry o dostępności instrukcji AVX (wymagają ich niektóre tytuły używające Rosetty)",
       "ignoreGameUpdates-description": "Nie aktualizuj tej gry, nawet jeśli jest dostępna jej nowa wersja",
       "autodxvknvapi-description": "Eksponuj funkcje kart NVIDIA, takie jak DLSS, grom uruchamianym przez DXVK",
-      "exit-to-tray-description": "Nie zamykaj Heroic, lecz pozostaw go w zasobniku systemowym",
+      "exit-to-tray-description": "Nie zamykaj Zero, lecz pozostaw go w zasobniku systemowym",
       "dxfpslimit-description": "Ogranicz klatkaż gier DirectX, aby zredukować ciepło i pobór mocy",
       "download-no-https-description": "Pomijaj HTTPS podczas pobierania plików gry (przydatne przy lokalnej pamięci podręcznej CDN)",
       "discordRPC-description": "Pokaż ogrywaną grę na swoim profilu Discorda",
@@ -1064,7 +1047,6 @@
       },
       "addgamestoapplications-description": "Twórz skrót do aplikacji po zainstalowaniu gry.",
       "addgamestosteam-real-description": "Dodaj każdą z zainstalowanych gier do swojej biblioteki Steam jako jej skrót.",
-      "disableGOGAffiliateDescription": "Kupowanie gier na GOG przez Heroic wspiera rozwój projektu.",
       "maxworkers-description": "Większa liczba wątków przyspiesza pobieranie, ale zużywa też więcej zasobów procesora i przepustowości. Max używa wszystkich rdzeni.",
       "backups-restore-confirm": "Przywrócić pliki zapisów ({{date}})?",
       "backups": "Kopie zapasowe zapisów",
@@ -1093,7 +1075,7 @@
         "description": "Przycisk Guide/PS nie będzie otwierać trybu konsolowego. Wciąż możesz do niego wejść z poziomu biblioteki."
       },
       "backups-empty": "Nie ma jeszcze kopii zapisów",
-      "wineprefix-save-warning": "Zmiana prefiksu Wine lub wersji Wine/Protona może sprawić, że Heroic nie będzie wiedzieć, gdzie ta gra przechowuje swoje dane. Sprawdź kartę Zapisy w chmurze, zanim uruchomisz grę.",
+      "wineprefix-save-warning": "Zmiana prefiksu Wine lub wersji Wine/Protona może sprawić, że Zero nie będzie wiedzieć, gdzie ta gra przechowuje swoje dane. Sprawdź kartę Zapisy w chmurze, zanim uruchomisz grę.",
       "backups-current": "Uwzględnia Twoje obecne zapisy",
       "disableNTSync-description": "Przejdź na fsync/wineserver, gdy w przypadku NTSync gra się zawiesza lub klatkuje",
       "disableProtonFixes": "Wyłącz poprawki UMU dla gry",
@@ -1156,7 +1138,6 @@
       "steamPlatformSwitchInstall-description": "Rozpocznij pobieranie po wybraniu wersji gry ze Steam (pod Linuksa bądź pod Windowsa), gdy zamkniesz ustawienia gry, a nie przy jej następnym uruchomieniu",
       "windowsSteamPrefix": "Prefiks Steam z Windowsa",
       "steamPlatformSwitchInstall": "Pobierz wersje gry ze Steam po przełączeniu",
-      "disableHumbleAffiliateDescription": "Kupowanie gier na GOG przez Heroic wspiera rozwój projektu.",
       "aurelia-idle-timeout-never": "Nigdy"
     },
     "settings": {
@@ -1165,7 +1146,7 @@
         "name": "Środowisko BattlEye AntiCheat (przestarzałe)",
         "hint": "Przestarzałe środowisko uruchomieniowe dla gier chronionych przez BattlEye"
       },
-      "clear-cache": "Wyczyść pamięć podręczną Heroic",
+      "clear-cache": "Wyczyść pamięć podręczną Zero",
       "copiedToClipboard": "Skopiowano do schowka!",
       "copyToClipboard": "Kopiuj wszystkie ustawienia do schowka",
       "default_hint": "Zmiany w tej sekcji mają zastosowanie jako wartości domyślne tylko podczas instalacji gier. Jeśli chcesz zmienić ustawienia już zainstalowanej gry, użyj przycisku Ustawienia na stronie gry.",
@@ -1204,7 +1185,7 @@
         "gamepad": "Kontroler"
       },
       "open-config-file": "Otwórz plik konfiguracyjny",
-      "reset-heroic": "Zresetuj Heroic",
+      "reset-heroic": "Zresetuj Zero",
       "saves": {
         "not_supported": "Ta gra nie obsługuje zapisów w chmurze.",
         "gog_linux_native_warning": "Gry natywne dla systemu Linux nie obsługują funkcji Zapisywania w Chmurze GOG. Skorzystaj z wersji dla systemu Windows."
@@ -1236,7 +1217,7 @@
         "clearCache": {
           "help8": "Zainstalowane gry",
           "help1": "Ta akcja wyczyści następujące pliki pamięci podręcznej:",
-          "help10": "Konfiguracja Heroic",
+          "help10": "Konfiguracja Zero",
           "help7": "Dane logowania sklepu",
           "help9": "Ustawienia gier",
           "help2": "Informacje zewnętrzne (wyniki, kompatybilność steam, howlongtobeat, pcgaminwiki, applegamingwiki)",
@@ -1244,16 +1225,16 @@
           "help4": "Informacje biblioteki GOG (lista gier, informacje dialogu instalacji, metadane np. wymagania)",
           "help5": "Informacje biblioteki Amazon (lista gier, informacje dialogu instalacji)",
           "help6": "Tego NIE usunie:",
-          "description": "Usuwa dane o grach i sklepach z pamięci podręcznej, co wymusi ich ponowne pobranie przez Heroic. Nie stracisz swoich gier, danych logowania ani ustawień."
+          "description": "Usuwa dane o grach i sklepach z pamięci podręcznej, co wymusi ich ponowne pobranie przez Zero. Nie stracisz swoich gier, danych logowania ani ustawień."
         },
         "title": {
-          "resetHeroic": "Zresetuj Heroic",
+          "resetHeroic": "Zresetuj Zero",
           "clearCache": "Wyczyść pamięć podręczną",
           "clearImagesCache": "Wyczyść pamięć podręczną obrazów"
         },
         "resetHeroic": {
-          "help": "Ta akcja usunie wszystkie ustawienia i wyczyści pamięć podręczną, ale nie usunie twoich zainstalowanych gier czy informacji logowania do Epic. Wersje przenośne (AppImage, WinPortable, ...) Heroic będą musiały zostać uruchomione ponownie ręcznie.",
-          "description": "Przywraca Heroic do ustawień domyślnych. Nie stracisz zainstalowanych gier ani danych logowania do sklepów."
+          "help": "Ta akcja usunie wszystkie ustawienia i wyczyści pamięć podręczną, ale nie usunie twoich zainstalowanych gier czy informacji logowania do Epic. Wersje przenośne (AppImage, WinPortable, ...) Zero będą musiały zostać uruchomione ponownie ręcznie.",
+          "description": "Przywraca Zero do ustawień domyślnych. Nie stracisz zainstalowanych gier ani danych logowania do sklepów."
         },
         "clearImagesCache": {
           "description": "Usuwa jedynie pobrane okładki, co spowoduje ich ponowne pobranie z ograniczeniem szybkości."
@@ -1314,16 +1295,16 @@
         "advanced": "Zachowanie, funkcje eksperymentalne i konserwacja",
         "games_settings_defaults": "Ustawienia stosowane dla nowo instalowanych gier",
         "general": "Skonfiguruj swoje preferencje launchera",
-        "log": "Czytaj i udostępnij logi Heroic",
-        "systeminfo": "Twój sprzęt i wersje, na których działa Heroic",
-        "importExport": "Skopiuj lub przywróć swoją konfigurację Heroic",
+        "log": "Czytaj i udostępnij logi Zero",
+        "systeminfo": "Twój sprzęt i wersje, na których działa Zero",
+        "importExport": "Skopiuj lub przywróć swoją konfigurację Zero",
         "runners": "Integracje ze sklepami i opcje dot. konkretnych środowisk",
         "gamepad": "Nawigacja kontrolerem, martwa strefa i mapowanie przycisków"
       },
       "clear-images-cache": "Wyczyść pamięć podręczną obrazów",
       "copySettings": {
         "button": "Skopiuj",
-        "description": "Zapisz aktualną konfigurację Heroic w schowku jako JSON."
+        "description": "Zapisz aktualną konfigurację Zero w schowku jako JSON."
       },
       "search": {
         "noResults": "Nie znaleziono ustawień",
@@ -1358,10 +1339,10 @@
           "vendor": "Dostawca/produkt",
           "description": "Informacje, które przekazuje system w przypadku podłączonych kontrolerów. Przydatne dla padów firm trzecich, które pokazują się niepoprawnie.",
           "title": "Wykryty kontroler",
-          "layout": "Układ Heroic",
+          "layout": "Układ Zero",
           "battery": "Bateria",
           "id": "Identyfikator",
-          "notReported": "System zgłasza baterię, ale kontroler nie jest jeszcze widoczny dla Heroic. Naciśnij na nim jakiś przycisk."
+          "notReported": "System zgłasza baterię, ale kontroler nie jest jeszcze widoczny dla Zero. Naciśnij na nim jakiś przycisk."
         },
         "description": "Nawigacja, prędkość powtarzania i tolerancja drążków",
         "buttonMapping": {
@@ -1421,7 +1402,7 @@
         "openInBrowser": "Otwórz w przeglądarce",
         "reload": "Odśwież stronę",
         "home": "Przejdź na stronę główną sklepu",
-        "disableGameInput": "Wyłącz wprowadzanie gry i wróć do nawigacji Heroica",
+        "disableGameInput": "Wyłącz wprowadzanie gry i wróć do nawigacji Zeroa",
         "enableGameInput": "Włącz wprowadzanie za pomocą klawiatury i kontrolera dla strony"
       }
     },
@@ -1437,7 +1418,7 @@
         "update": "Aktualizuj",
         "settings": "Ustawienia",
         "no-results": "Żadna wersja Wine nie pasuje do twojego wyszukiwania.",
-        "subtitle": "Pobieraj i zarządzaj kompilacjami Wine'a, Protona i CrossOvera, których może użyć Heroic"
+        "subtitle": "Pobieraj i zarządzaj kompilacjami Wine'a, Protona i CrossOvera, których może użyć Zero"
       },
       "release": "Data wydania",
       "size": "Rozmiar",
@@ -1476,7 +1457,7 @@
       "new-category": "Nowa kategoria"
     },
     "wineExplanation": {
-      "proton-ge": "GE-Proton to wersja Proton stworzona przez Glorious Eggroll. Jest przeznaczona do użycia razem z launcherem umu (domyślnym dla Heroic).",
+      "proton-ge": "GE-Proton to wersja Proton stworzona przez Glorious Eggroll. Jest przeznaczona do użycia razem z launcherem umu (domyślnym dla Zero).",
       "gpt": "Game Porting Toolkit jest rozwijany przez Apple i rekomendowany dla Maców Apple Silicon z procesorem M1+. Działa najlepiej dla nowszych gier, które używają DX12.",
       "wine-crossover": "Wine-Crossover bazowany jest na projekcie Crossover OpenSource Wine. Rekomendowany jest dla Maców z procesorem Intel i gier używających DX11 lub starszych.",
       "wine-staging-macos": "Wine-Staging-macOS bazowany jest na głównym projekcie Wine. Rekomendowany jest dla Maców z procesorem Intel i gier używających DX11 lub starszych, w szczególności gdy używane jest też narzędzie DXMT.",
@@ -1487,7 +1468,7 @@
       "noResultsTitle": "Nie znaleziono żadnej gry",
       "description": "<0>Zaloguj się</0> kontem Epic, GOG.com, Amazon, itch.io lub Zoom, a w tym miejscu pojawią się Twoje gry. Możesz również dodać ręcznie gry z innych źródeł.",
       "title": "Twoja biblioteka jest pusta.",
-      "backupHint": "Masz kopię zapasową Heroic? <2>Przywróć ją, aby zacząć tam, gdzie skończyłeś</2>."
+      "backupHint": "Masz kopię zapasową Zero? <2>Przywróć ją, aby zacząć tam, gdzie skończyłeś</2>."
     },
     "categories-manager": {
       "add-placeholder": "Dodaj nową kategorię",
@@ -1500,11 +1481,6 @@
       "remove": "Usuń \"{{name}}\"",
       "rename": "Zmień nazwę \"{{name}}\"",
       "title": "Zarządzaj kategoriami"
-    },
-    "adtraction-locked": {
-      "description": "Wygląda na to, że nie udało się załadować domeny track.adtraction.com lub jest ona zablokowana. Dzięki adtraction każdy zakup, który wykonujesz za pomocą sklepu GOG, wspiera Heroic finansowo. Jeżeli chcesz wesprzeć Heroic, rozważ odblokowanie tej domeny.",
-      "dont-show-again": "Nie pokazuj więcej tego ostrzeżenia",
-      "title": "Adtraction jest zablokowane"
     },
     "tour": {
       "library": {
@@ -1524,7 +1500,7 @@
         "sectionActions": "Tryb konsolowy otwiera pełnoekranowy interfejs dla kontrolerów, zaś opcja Dodaj grę otwiera przewidnik, gdzie możesz dodać aplikację, plik wykonywalny, skrypt lub adres URL.",
         "filterControlsTitle": "Kategorie i filtry",
         "actions": "W tej części możesz przełączać się między siatką a listą, sortować pozycje od A do Z, pogrupować zainstalowane gry jako pierwsze, włączać pasek z literami alfabetu, odświeżyć bibliotekę i odtworzyć ten przewodnik.",
-        "empty": "Obecnie Twoja biblioteka jest pusta. Użyj opcji Sklepy na pasku bocznym, aby się do nich zalogować; możesz też dodać to, co tylko chcesz, używając przycisku Dodaj grę, lub przywrócić kopię zapasową Heroic w Ustawieniach.",
+        "empty": "Obecnie Twoja biblioteka jest pusta. Użyj opcji Sklepy na pasku bocznym, aby się do nich zalogować; możesz też dodać to, co tylko chcesz, używając przycisku Dodaj grę, lub przywrócić kopię zapasową Zero w Ustawieniach.",
         "actionsTitle": "Akcje w bibliotece",
         "emptyTitle": "Wypełnijmy tę pustkę",
         "searchTitle": "Wyszukaj"
@@ -1532,11 +1508,11 @@
       "sidebar": {
         "version": "Kliknij wersję, aby przeczytać listę zmian; przycisk ze znakiem zapytania obok niej odtworzy ten przewodnik.",
         "welcome": {
-          "intro": "Witamy w Heroic! Ten pasek boczny to Twoja główna nawigacja na każdym ekranie."
+          "intro": "Witamy w Zero! Ten pasek boczny to Twoja główna nawigacja na każdym ekranie."
         },
-        "general": "W menu Główne masz dostęp do swojej biblioteki, sklepów z grami (w tym logowania do nich), promocji, pobrań, ułatwień dostępu i ustawień Heroic, a także znajdującego się na dole przycisku Wyjdź.",
+        "general": "W menu Główne masz dostęp do swojej biblioteki, sklepów z grami (w tym logowania do nich), promocji, pobrań, ułatwień dostępu i ustawień Zero, a także znajdującego się na dole przycisku Wyjdź.",
         "versionTitle": "Wersja i pomoc",
-        "welcomeTitle": "Witaj w Heroic",
+        "welcomeTitle": "Witaj w Zero",
         "generalTitle": "Główne"
       },
       "back": "Wróć",
@@ -1544,20 +1520,6 @@
       "next": "Dalej",
       "skip": "Pomiń",
       "startTour": "Rozpocznij przewodnik"
-    },
-    "analyticsModal": {
-      "disable": "Wyłącz",
-      "enable": "Włącz",
-      "info": {
-        "pt1": "Aby ulepszyć aplikację, Heroic zbiera w 100% anonimowe dane.",
-        "pt3": "Nigdy nie gromadzi żadnych danych osobowych, w tym nazwy użytkownika, adresu IP lub adresu e-mail.",
-        "pt4": "Dane te są wykorzystywane, aby dać nam wgląd w to, na czym powinniśmy się skupić w następnej kolejności ze względu na nasze ograniczone zasoby i opinie użytkowników.",
-        "pt5": "Plausible Analytics jest w pełni zgodny z RODO, CCPA i PECR.",
-        "pt6": "Aby zapewnić przejrzystość, zbierane przez nas dane możesz zobaczyć w logu Heroic.",
-        "pt7": "Ustawienia te można zmienić w dowolnym momencie w ustawieniach aplikacji.",
-        "pt2": "Heroic wykorzystuje platformę open-source Plausible Analytics, hostowaną przez zespół Heroic, do gromadzenia podstawowych danych: wersji aplikacji, systemu operacyjnego, architektury systemu, dystrybucji Linuksa, połączonych sklepów i kraju."
-      },
-      "title": "Wysyłaj anonimowe dane analityczne"
     },
     "launch": {
       "options": "Opcje uruchamiania..."
@@ -1650,9 +1612,9 @@
         "label": "Waluta"
       },
       "storeBadge": {
-        "gmgDrmHint": "Green Man Gaming — klucz {{drm}}, wykorzystany poza Heroicem",
-        "gmgHint": "Green Man Gaming — klucz dla zewnętrznego sklepu, nie do zainstalowania przez Heroic",
-        "humbleHint": "Humble Bundle — klucz dla zewnętrznego sklepu, nie do zainstalowania przez Heroic"
+        "gmgDrmHint": "Green Man Gaming — klucz {{drm}}, wykorzystany poza Zeroem",
+        "gmgHint": "Green Man Gaming — klucz dla zewnętrznego sklepu, nie do zainstalowania przez Zero",
+        "humbleHint": "Humble Bundle — klucz dla zewnętrznego sklepu, nie do zainstalowania przez Zero"
       },
       "affiliateBanner": "Linki na tej stronie są linkami afiliacyjnymi. Kupując za ich pomocą gry, wspomagasz rozwój Heroic."
     },
@@ -1749,16 +1711,6 @@
       "save": "Zapisz"
     },
     "General": "Główne",
-    "affiliate": {
-      "gogPrompt": {
-        "description": "Heroic może używać linków afiliacyjnych GOG-a, gdy odwiedzasz ten sklep. Jeśli kupisz coś po kliknięciu w to przez Heroic, GOG podzieli się z nami małą prowizją — bez żadnych dodatkowych kosztów dla Ciebie. Nie widzimy i nie śledzimy kupowanych przez Ciebie gier ani innych rzeczy związanych z Twoimi zakupami: GOG wie tylko o tym, że ktoś trafił do nich przez Heroic. Ta opcja jest domyślnie wyłączona; możesz to zmienić, jeśli chcesz, w Zaawansowanych ustawieniach Heroic.",
-        "title": "Wspieraj Heroic zakupami na GOG-u",
-        "toggle": "Użyj linków afiliacyjnych GOG-a"
-      },
-      "humblePrompt": {
-        "title": "Wspieraj Heroic zakupami na GOG-u"
-      }
-    },
     "cloudSync": {
       "back": "Wróć",
       "button": {
@@ -1792,7 +1744,7 @@
         "fileCount_other": "{{count}} pliki/-ów · {{size}}",
         "firstUpload": "Tworzy pierwszą kopię w chmurze",
         "lastSync": "Ostatnia synchronizacja {{when}}",
-        "neverSynced": "Do tej pory brak synchronizacji z Heroic",
+        "neverSynced": "Do tej pory brak synchronizacji z Zero",
         "replaceCloud": "Zastępuje kopię z chmury ({{when}})"
       },
       "keepCloud": "Rozwiąż: zachowaj zapisy Steam Cloud",
@@ -1838,7 +1790,7 @@
         "saved": "Zapisane",
         "confirm-message": "To działanie cofnie zmiany w ustawieniach, danych logowania i bibliotece wykonane przez ostatni import. Nie można go cofnąć.",
         "confirm-title": "Wycofać ostatni import?",
-        "done": "Zastosowano wycofanie. Aby zastosować wszystkie zmiany, zrestartuj Heroic.",
+        "done": "Zastosowano wycofanie. Aby zastosować wszystkie zmiany, zrestartuj Zero.",
         "failed": "Nie udało się wycofać",
         "hint": "Podczas ostatniego importu zapisano migawkę sprzed jego wykonania. Użyj tego przycisku, aby powrócić do tego stanu.",
         "run": "Cofnij ostatni import",
@@ -1861,7 +1813,7 @@
         "categoriesHint": "Zastąpi Twoje aktualne własne kategorie tymi znajdującymi się w kopii.",
         "none": "Ta kopia nie zawiera ustawień globalnych.",
         "overwrite": "Nadpisz aktualne ustawienia globalne",
-        "overwriteBody": "Domyślnie wyłączone. Włącz tę opcję, aby zastąpić Twoje aktualne ustawienia Heroic tymi znajdującymi się w kopii.",
+        "overwriteBody": "Domyślnie wyłączone. Włącz tę opcję, aby zastąpić Twoje aktualne ustawienia Zero tymi znajdującymi się w kopii.",
         "playtime_one": "Zaimportuj czas gry i historię rozgrywki ({{count}} gra)",
         "playtime_other": "Zaimportuj czas gry i historię rozgrywki ({{count}} gier)",
         "playtimeHint": "Aktualizuje lokalną historię rozgrywki danymi z kopii; nie zmienia danych innych gier.",
@@ -1913,7 +1865,7 @@
         "summary": "Podsumowanie"
       },
       "summaryValue": "Wartość",
-      "version": "Wersja Heroic",
+      "version": "Wersja Zero",
       "wine-versions": "Wersje Wine",
       "apply": "Zastosuj kopię zapasową",
       "applying": "Stosowanie zmian...",
@@ -1924,7 +1876,7 @@
         "done": "Zapisano w",
         "failed": "Nie udało się wyeksportować",
         "filename": "Nazwa pliku",
-        "hint": "Umieść ustawienia Heroic, dane logowania i bibliotekę w jednym pliku .zip, który możesz przywrócić później lub przenieść na inną maszynę.",
+        "hint": "Umieść ustawienia Zero, dane logowania i bibliotekę w jednym pliku .zip, który możesz przywrócić później lub przenieść na inną maszynę.",
         "output": "Folder wyjściowy",
         "output-placeholder": "Wybierz folder...",
         "pickDir": "Zdecyduj, gdzie zapisać kopię zapasową",
@@ -1932,16 +1884,16 @@
         "running": "Eksportowanie...",
         "summary_one": "Uwzględniono {{count}} z {{total}}",
         "summary_other": "Uwzględniono {{count}} z {{total}}",
-        "title": "Eksportuj Heroic"
+        "title": "Eksportuj Zero"
       },
       "import": {
-        "hint": "Rozpocznij przewodnik, aby krok po kroku przejrzeć i zastosować uprzednio wyeksportowaną kopię zapasową Heroic.",
+        "hint": "Rozpocznij przewodnik, aby krok po kroku przejrzeć i zastosować uprzednio wyeksportowaną kopię zapasową Zero.",
         "open": "Otwórz przewodnik importu",
         "row": "Przywróć z pliku kopii zapasowej",
-        "title": "Importuj kopię zapasową Heroic"
+        "title": "Importuj kopię zapasową Zero"
       },
-      "invalid-backup": "Ten plik nie jest poprawną kopią zapasową Heroic.",
-      "pick-backup": "Wybierz archiwum z kopią Heroic",
+      "invalid-backup": "Ten plik nie jest poprawną kopią zapasową Zero.",
+      "pick-backup": "Wybierz archiwum z kopią Zero",
       "platform-limitations": {
         "paths": "Ścieżki instalacji z innych systemów operacyjnych zazwyczaj są niepoprawne. Być może trzeba będzie przeinstalować zaimportowane gry lub naprawić ich ścieżki w następnych krokach.",
         "settings": "Ustawienia globalne mogą odnosić się do narzędzi i folderów, które tu nie istnieją — przejrzyj je, zanim nadpiszesz aktualne ustawienia.",
@@ -1952,8 +1904,8 @@
       "sideloaded": "Dodane ręcznie",
       "step1": {
         "found": "Kopie znalezione w {{folder}}",
-        "hint": "Wybierz archiwum z kopią Heroic (.zip) uprzednio wyeksportowaną z Heroic. Poniżej widzisz kopie znajdujące się w Twoim domyślnym folderze.",
-        "none": "Nie znaleziono kopii Heroic w tym folderze. Wciąż możesz przeglądać pliki, aby je znaleźć.",
+        "hint": "Wybierz archiwum z kopią Zero (.zip) uprzednio wyeksportowaną z Zero. Poniżej widzisz kopie znajdujące się w Twoim domyślnym folderze.",
+        "none": "Nie znaleziono kopii Zero w tym folderze. Wciąż możesz przeglądać pliki, aby je znaleźć.",
         "placeholder": "Nie wybrano pliku kopii zapasowej",
         "title": "Wybierz plik kopii do zaimportowania"
       },
@@ -1967,7 +1919,7 @@
         "queued_other": "Do kolejki pobierania dodano {{count}} gry(-ier).",
         "restart-body": "Część ustawień znajduje się w pamięci podręcznej; zmienią się one dopiero po restarcie.",
         "restart-btn": "Zrestartuj teraz",
-        "restart-title": "Aby zastosować wszystkie zmiany, zrestartuj Heroic",
+        "restart-title": "Aby zastosować wszystkie zmiany, zrestartuj Zero",
         "rollback-hint": "Zapisano migawkę sprzed importu. Możesz go później cofnąć w Ustawieniach > Import/Eksport.",
         "success": "Zastosowano kopię zapasową",
         "wine-busy-hint": "Poczekaj, aż Wine / Proton zakończą instalację",
@@ -1975,9 +1927,9 @@
         "wine-progress-title": "Instalowanie wersji Wine / Proton ({{current}}/{{total}})"
       },
       "summaryProperty": "Właściwość",
-      "unsupported-format": "Ta kopia zapasowa używa nowszego formatu od tego wspieranego przez tę wersję Heroic.",
+      "unsupported-format": "Ta kopia zapasowa używa nowszego formatu od tego wspieranego przez tę wersję Zero.",
       "validating": "Sprawdzanie poprawności...",
-      "wizard-title": "Importuj kopię zapasową Heroic"
+      "wizard-title": "Importuj kopię zapasową Zero"
     },
     "carousel": {
       "pause": "Wstrzymaj pokaz slajdów",
@@ -2183,7 +2135,7 @@
       "hoursPlayedShort": "{{hours}} godz.",
       "tabs": "Informacje dot. gry",
       "detailsSection": "Szczegóły",
-      "heroicLogoAlt": "Logo Heroic Games Launcher",
+      "heroicLogoAlt": "Logo Zero Game Launcher",
       "info": "Informacje",
       "installation": "Instalacja",
       "backgroundAlt": "Grafika {{title}}",
@@ -2248,7 +2200,7 @@
         "title": "Niewspierany/Zepsuty antycheat",
         "ok": "Ok",
         "install_anyway": "Tak (rozumiem, że funkcje wieloosobowe nie będą działać)",
-        "disabled_installation": "Ta gra używa systemu antycheat, który jest niekompatybilny z twoim systemem operacyjnym, lub twórcy nie włączyli dla niego wsparcia. Oznacza to, że funkcje wieloosobowe nie będą działać i nikt (ani ty, ani zespół Heroic) nie jest w stanie nic z tym zrobić.<br /><br />Aby mimo tego zainstalować tę grę, przejdź do Ustawienia, Zaawansowane i zaznacz opcję zezwalania na instalowanie gier z uszkodzonym lub niedostępnym antycheatem.<br /><br />Uwaga: nie ma na to żadnego rozwiązania i będziesz ryzykować otrzymaniem bana w grze.",
+        "disabled_installation": "Ta gra używa systemu antycheat, który jest niekompatybilny z twoim systemem operacyjnym, lub twórcy nie włączyli dla niego wsparcia. Oznacza to, że funkcje wieloosobowe nie będą działać i nikt (ani ty, ani zespół Zero) nie jest w stanie nic z tym zrobić.<br /><br />Aby mimo tego zainstalować tę grę, przejdź do Ustawienia, Zaawansowane i zaznacz opcję zezwalania na instalowanie gier z uszkodzonym lub niedostępnym antycheatem.<br /><br />Uwaga: nie ma na to żadnego rozwiązania i będziesz ryzykować otrzymaniem bana w grze.",
         "multiplayer_message": "Wsparcie antycheata nie działa lub jest zablokowane. Gra może się uruchomić ale funkcje wieloosobowe mogą nie działać. Czy chcesz zainstalować?"
       },
       "flatpak-path-not-writtable": "Błąd: Brak dostępu do tej ścieżki, spowoduje to utratę danych.",
@@ -2306,13 +2258,13 @@
       "default": "Domyślne"
     },
     "not_logged_in": {
-      "epic": "Nie jesteś zalogowany kontem Epic w Heroic. Nie używaj strony sklepu do zalogowania, zamiast tego kliknij ten przycisk:",
-      "gog": "Nie jesteś zalogowany kontem GOG w Heroic. Nie używaj strony sklepu do logowania, zamiast tego kliknij ten przycisk:",
+      "epic": "Nie jesteś zalogowany kontem Epic w Zero. Nie używaj strony sklepu do zalogowania, zamiast tego kliknij ten przycisk:",
+      "gog": "Nie jesteś zalogowany kontem GOG w Zero. Nie używaj strony sklepu do logowania, zamiast tego kliknij ten przycisk:",
       "login": "Zaloguj się",
       "title": "NIE jesteś zalogowany",
-      "amazon": "Nie jesteś zalogowany za pomocą konta Amazon w Heroic. Nie używaj strony sklepu do zalogowania się, zamiast tego użyj przycisku poniżej:",
-      "zoom": "Nie jesteś zalogowany za pomocą konta Zoom w Heroic. Nie używaj strony sklepu do zalogowania się, zamiast tego użyj przycisku poniżej:",
-      "humble-bundle": "Nie jesteś zalogowany za pomocą konta Amazon w Heroic. Nie używaj strony sklepu do zalogowania się, zamiast tego użyj przycisku poniżej:"
+      "amazon": "Nie jesteś zalogowany za pomocą konta Amazon w Zero. Nie używaj strony sklepu do zalogowania się, zamiast tego użyj przycisku poniżej:",
+      "zoom": "Nie jesteś zalogowany za pomocą konta Zoom w Zero. Nie używaj strony sklepu do zalogowania się, zamiast tego użyj przycisku poniżej:",
+      "humble-bundle": "Nie jesteś zalogowany za pomocą konta Amazon w Zero. Nie używaj strony sklepu do zalogowania się, zamiast tego użyj przycisku poniżej:"
     },
     "report_problem": "Zgłoś problem z uruchamianiem tej gry",
     "sdl": {
@@ -2337,15 +2289,15 @@
         "cover-hint": "Okładka/Ikona (kliknij obraz, aby szukać na SteamGridDB)",
         "image-hint": "Ikona (kliknij obraz, aby szukać na SteamGridDB)",
         "no-proton-shortcuts": {
-          "subtitle": "Heroic nie wykrył zainstalowanego oprogramowania. Wybierz plik wykonywalny ręcznie.",
+          "subtitle": "Zero nie wykrył zainstalowanego oprogramowania. Wybierz plik wykonywalny ręcznie.",
           "title": "Nie znaleziono skrótów"
         },
         "proton-shortcuts": "Wykryte oprogramowanie",
         "game-executable": "Plik wykonywalny gry",
-        "launcher-exe": "Heroic zidentyfikował pliki wykonywalne w tym prefiksie, ale ta pozycja musi być uruchamiana przez launcher ({{title}}). Nie wybieraj tu pliku wykonywalnego gry; zainstalowane gry mogą być dodane później za pomocą opcji Skanuj gry na stronie launchera.",
+        "launcher-exe": "Zero zidentyfikował pliki wykonywalne w tym prefiksie, ale ta pozycja musi być uruchamiana przez launcher ({{title}}). Nie wybieraj tu pliku wykonywalnego gry; zainstalowane gry mogą być dodane później za pomocą opcji Skanuj gry na stronie launchera.",
         "launcher-exe-label": "Plik wykonywalny launchera",
         "launcher-exe-placeholder": "Plik wykonywalny launchera",
-        "launcher-shortcuts-hint": "Heroic znalazł poniżej pliki wykonywalne. Nie odznaczaj launchera ({{title}}); pliki wykonywalne gry będą dodane później za pomocą opcji Skanuj gry.",
+        "launcher-shortcuts-hint": "Zero znalazł poniżej pliki wykonywalne. Nie odznaczaj launchera ({{title}}); pliki wykonywalne gry będą dodane później za pomocą opcji Skanuj gry.",
         "launcher-shortcuts-title": "Wykryto oprogramowanie — wybierz launcher"
       },
       "placeholder": {
@@ -2406,13 +2358,13 @@
         },
         "error": {
           "title": "Coś poszło nie tak",
-          "description": "Heroic nie mógł ukończyć konfiguracji {{title}}. Możesz spróbować ponownie lub wybrać plik wykonywalny ręcznie."
+          "description": "Zero nie mógł ukończyć konfiguracji {{title}}. Możesz spróbować ponownie lub wybrać plik wykonywalny ręcznie."
         },
         "installed": "Zainstalowano",
         "retry": "Spróbuj ponownie",
         "running": {
           "waiting-log": "Oczekiwanie na wyjście instalatora…",
-          "description": "Dokończ działanie instalatora w otwartym właśnie oknie. Jeśli instalator uruchomi na końcu {{title}}, zamknij ją, aby Heroic mógł kontynuować pracę. Możesz również przejść dalej teraz i wybrać plik wykonywalny ręcznie.",
+          "description": "Dokończ działanie instalatora w otwartym właśnie oknie. Jeśli instalator uruchomi na końcu {{title}}, zamknij ją, aby Zero mógł kontynuować pracę. Możesz również przejść dalej teraz i wybrać plik wykonywalny ręcznie.",
           "title": "Dokończ instalację {{title}}"
         },
         "step": {
@@ -2439,7 +2391,7 @@
         "detecting": "Poszukiwanie zainstalowanej aplikacji…",
         "done": "Znaleziono plik wykonywalny. Możesz zakończyć konfigurację.",
         "downloading": "Pobieranie instalatora…",
-        "downloading-hint": "Heroic pobiera {{title}} bezpośrednio z oficjalnej strony dostawcy. Nic nie jest dodawane do aplikacji.",
+        "downloading-hint": "Zero pobiera {{title}} bezpośrednio z oficjalnej strony dostawcy. Nic nie jest dodawane do aplikacji.",
         "ea-app": {
           "description": "Launcher Electronic Arts dla gier EA.",
           "note": "EA app wymaga najnowszej wersji Wine. Jeśli instalator nie zadziała, spróbuj innej wersji Wine lub Proton w kroku konfiguracji."
@@ -2449,15 +2401,15 @@
           "message": "Przejście dalej uruchomi preset ponownie i może spowodować reinstalację lub nadpisanie plików w {{prefix}}. Możesz zmienić prefiks w następnym kroku.",
           "no-prefix-message": "Przejście dalej uruchomi ponownie preset. Możesz dostosować konfigurację w następnym kroku."
         },
-        "macos-installer-notice": "macOS: instalator na końcu uruchamia {{title}}. To okno może pozostać puste, ponieważ instalator nie używa ustawień graficznych Heroic. Zamknij je, dokończ konfigurację i uruchom {{title}} z Heroic.",
+        "macos-installer-notice": "macOS: instalator na końcu uruchamia {{title}}. To okno może pozostać puste, ponieważ instalator nie używa ustawień graficznych Zero. Zamknij je, dokończ konfigurację i uruchom {{title}} z Zero.",
         "macos-requires-crossover": "macOS: ten launcher wymaga komercyjnej wersji CrossOver. Darmowe kompilacje Wine mogą go zainstalować, ale jego okno się nie otworzy.",
-        "next-steps": "Otwórz {{title}}, zaloguj się, zainstaluj tam grę, a następnie wróć do tej strony i użyj opcji \"Skanuj gry\", aby dodać ją do Heroic.",
+        "next-steps": "Otwórz {{title}}, zaloguj się, zainstaluj tam grę, a następnie wróć do tej strony i użyj opcji \"Skanuj gry\", aby dodać ją do Zero.",
         "not-found": {
-          "description": "Instalator zakończył pracę, ale Heroic nie mógł zlokalizować {{title}} w prefiksie Wine. Możesz spróbować ponownie lub wybrać plik wykonywalny ręcznie.",
+          "description": "Instalator zakończył pracę, ale Zero nie mógł zlokalizować {{title}} w prefiksie Wine. Możesz spróbować ponownie lub wybrać plik wykonywalny ręcznie.",
           "title": "Nie mogliśmy znaleźć zainstalowanej aplikacji"
         },
         "prefix-warning": {
-          "message": "Heroic znalazł istniejący prefiks w {{prefix}}. Przejście dalej spowoduje jego ponowne użycie. Możesz to zmienić w następnym kroku.",
+          "message": "Zero znalazł istniejący prefiks w {{prefix}}. Przejście dalej spowoduje jego ponowne użycie. Możesz to zmienić w następnym kroku.",
           "title": "Prefiks Wine już istnieje"
         },
         "preparing": "Przygotowywanie instalatora…",
@@ -2564,7 +2516,7 @@
     "third-party-managed": {
       "header": "Ta gra jest zarządzana poprzez zewnętrzną aplikację",
       "notice1": "Ta gra jest zarządzana poprzez aplikację zewnętrzną: \"{{application_name}}\"",
-      "notice2": "Po naciśnięciu Instaluj, Heroic uruchomi aplikację w celu zakończenia procesu instalacji"
+      "notice2": "Po naciśnięciu Instaluj, Zero uruchomi aplikację w celu zakończenia procesu instalacji"
     },
     "wikiLink": "Ważne informacje o tej grze można przeczytać tutaj:&nbsp;<1>Otwórz stronę</1>",
     "queue": {
@@ -2597,7 +2549,7 @@
     },
     "itchio": {
       "import": {
-        "warning": "Foldery instalowane przez aplikację itch.io są importowane w całości (włącznie z aktualizacjami). W innych przypadkach Heroic nie może sprawdzać dostępności aktualizacji i odinstalowanie nie spowoduje usunięcia plików gry."
+        "warning": "Foldery instalowane przez aplikację itch.io są importowane w całości (włącznie z aktualizacjami). W innych przypadkach Zero nie może sprawdzać dostępności aktualizacji i odinstalowanie nie spowoduje usunięcia plików gry."
       },
       "catalog": {
         "added": {
@@ -2610,9 +2562,9 @@
       },
       "locked": {
         "add": "Dodaj do katalogu",
-        "message": "Heroic nie może zainstalować tej gry, ponieważ jej nie posiadasz i nie jest ona darmowa na itch.io. Aby zachować ją w tej bibliotece, możesz ją dodać do swojego katalogu na itch.io.",
+        "message": "Zero nie może zainstalować tej gry, ponieważ jej nie posiadasz i nie jest ona darmowa na itch.io. Aby zachować ją w tej bibliotece, możesz ją dodać do swojego katalogu na itch.io.",
         "open": "Otwórz na itch.io",
-        "title": "Niedostępna w Heroic"
+        "title": "Niedostępna w Zero"
       },
       "status": {
         "bundle": "Zestaw",
@@ -2631,7 +2583,7 @@
       "loggedOut": {
         "failed": "Nie udało się odnaleźć danych {{data}}.",
         "message": "Funkcje online mogą nie działać.",
-        "title": "Nie zalogowano się kontem Steam do Heroic"
+        "title": "Nie zalogowano się kontem Steam do Zero"
       }
     },
     "store_status_warning": {
@@ -2662,11 +2614,11 @@
       "launch-via": "Uruchamia się za pomocą {{launcher}}",
       "loading": "Skanowanie prefiksu…",
       "missing": {
-        "banner": "Wciąż w Twojej bibliotece Heroic, ale już nieinstalowane przez {{launcher}}:",
-        "confirm-message": "Te gry zostały usunięte z {{launcher}}, ale wciąż są w Twojej bibliotece Heroic:",
-        "confirm-title": "Usunąć z Heroic?",
-        "failed": "Nie udało się usunąć gier z Heroic: {{error}}",
-        "remove": "Usuń z Heroic",
+        "banner": "Wciąż w Twojej bibliotece Zero, ale już nieinstalowane przez {{launcher}}:",
+        "confirm-message": "Te gry zostały usunięte z {{launcher}}, ale wciąż są w Twojej bibliotece Zero:",
+        "confirm-title": "Usunąć z Zero?",
+        "failed": "Nie udało się usunąć gier z Zero: {{error}}",
+        "remove": "Usuń z Zero",
         "removing": "Usuwanie…",
         "title": "Gry, które nie są już zainstalowane"
       },
@@ -2723,7 +2675,7 @@
       },
       "notice": {
         "agree": "Zgadzam się",
-        "text": "Aby użyć tej funkcji, należy zainstalować klienta Steam.\n\nWsparcie dla Steam jest nowe, więc część gier może się nie uruchamiać (dotyczy to również gier od Valve, np. Half-Life 2).\n\nGry online mogą wymagać uruchomionego klienta Steam, a gry z antycheatem prawdopodobnie nie będą działać wcale.\n\nProsimy zgłaszać napotkane problemy na Discordzie lub GitHubie.",
+        "text": "Aby użyć tej funkcji, należy zainstalować klienta Steam.\n\nWsparcie dla Steam jest nowe, więc część gier może się nie uruchamiać (dotyczy to również gier od Valve, np. Half-Life 2).\n\nGry online mogą wymagać uruchomionego klienta Steam, a gry z antycheatem prawdopodobnie nie będą działać wcale.\n\nProsimy zgłaszać napotkane problemy na GitHubie.",
         "title": "Uwaga"
       },
       "password": "Hasło",

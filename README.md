@@ -80,7 +80,8 @@ write their own saves and settings to the Windows profile.
 <dl><dd>
 
 Only a slim strip of icons takes up space. The sidebar opens over the page when you
-point at it, or reach it with the keyboard or a controller.
+point at it, or reach it with the keyboard or a controller. Click the pin at its top
+to keep it open next to the page.
 
 </dd></dl>
 
@@ -170,6 +171,7 @@ The script copies your Heroic logins, settings, library and playtime from
 - Installer and auto updater
 - `heroic://` links. New game shortcuts open `Zero.exe` directly.
 - The Community section of the sidebar: documentation, Discord and donations
+- Usage statistics, and the GOG and Humble affiliate links and their prompts
 - Linux, macOS and Windows ARM builds. They are not built right now, but will be
 	eventually.
 

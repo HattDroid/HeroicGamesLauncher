@@ -725,7 +725,7 @@ export const initGamepad = () => {
   }
 
   const onKeyboardInput = () => {
-    // Ignore the synthetic keys Heroic sends right after a controller press.
+    // Ignore the synthetic keys Zero sends right after a controller press.
     if (Date.now() - lastGamepadActionAt > 500) clearGamepadActive()
   }
 

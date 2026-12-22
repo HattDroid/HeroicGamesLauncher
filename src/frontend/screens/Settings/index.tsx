@@ -182,7 +182,7 @@ function Settings() {
 
   const helpContent = t(
     'help.content.settingsDefault',
-    'Shows all settings of Heroic and defaults for games.'
+    'Shows all settings of Zero and defaults for games.'
   )
 
   hasHelp(
@@ -317,7 +317,7 @@ function Settings() {
       label: t('settings.navbar.systemInformation', 'System information'),
       description: t(
         'settings.pageSubtitle.systeminfo',
-        'Your hardware and the versions Heroic runs'
+        'Your hardware and the versions Zero runs'
       ),
       glyph: MonitorCog
     },
@@ -326,7 +326,7 @@ function Settings() {
       label: t('settings.navbar.log', 'Log'),
       description: t(
         'settings.pageSubtitle.log',
-        'Read and share Heroic logs'
+        'Read and share Zero logs'
       ),
       glyph: FileText
     },
@@ -335,7 +335,7 @@ function Settings() {
       label: t('settings.navbar.importExport', 'Import / Export'),
       description: t(
         'settings.pageSubtitle.importExport',
-        'Back up or restore your Heroic setup'
+        'Back up or restore your Zero setup'
       ),
       glyph: ArchiveRestore
     }

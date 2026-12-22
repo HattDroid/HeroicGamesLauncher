@@ -63,7 +63,7 @@ export class GOGUser {
 
   public static async getUserDetails(): Promise<UserData | undefined> {
     if (!isOnline()) {
-      logError('Unable to login information, Heroic offline', LogPrefix.Gog)
+      logError('Unable to login information, Zero offline', LogPrefix.Gog)
       return
     }
     logInfo('Checking if login is valid', LogPrefix.Gog)

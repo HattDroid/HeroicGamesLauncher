@@ -81,7 +81,7 @@ export default class SteamLibraryManager implements LibraryManager {
   async init(): Promise<void> {
     if (!isSteamSupported()) return
     await this.refresh()
-    // Heroic quit mid offline game
+    // Zero quit mid offline game
     void recoverOfflinePresence()
     // Offline start keeps the cache
     if (!isOnline()) runOnceWhenOnline(async () => this.refresh())
@@ -250,7 +250,7 @@ export default class SteamLibraryManager implements LibraryManager {
   }
 
   /**
-   * Builds Heroic's `InstalledInfo`
+   * Builds Zero's `InstalledInfo`
    */
   private toInstalledInfo(
     appId: string,
@@ -283,7 +283,7 @@ export default class SteamLibraryManager implements LibraryManager {
       folder_name: game.name || appId,
       install: {},
       is_installed: false,
-      // Offline launches show Heroic's warning
+      // Offline launches show Zero's warning
       canRunOffline: false,
       // Aurelia installs the Windows depots and runs them
       is_mac_native: game.platform === 'macos',
@@ -601,7 +601,7 @@ export default class SteamLibraryManager implements LibraryManager {
 
   getBackupPaths(): RunnerBackupPaths {
     // Steam accounts and installs are owned by the Steam client, so there is
-    // nothing Heroic-specific to carry between machines.
+    // nothing Zero-specific to carry between machines.
     return {
       credentials: [],
       libraryCache: []

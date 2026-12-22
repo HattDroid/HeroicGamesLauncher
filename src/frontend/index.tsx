@@ -107,7 +107,7 @@ window.setTheme = async (themeClass: string) => {
     }
 
     // Unknown themes are treated as custom ones, so a theme removed from
-    // Heroic would leave the body without any theme variables.
+    // Zero would leave the body without any theme variables.
     if (!cssContent) {
       theme = DEFAULT_THEME
     }

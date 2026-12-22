@@ -84,7 +84,7 @@ export default function FinishStep({
             <Alert variant="warning" className="sideloadLauncherExeNotice">
               {t(
                 'sideload.info.launcher-exe',
-                'Heroic identified the executables in this prefix, but this entry must launch the launcher itself ({{title}}). Do not select a game executable here; installed games can be added later with Scan games on the launcher page.',
+                'Zero identified the executables in this prefix, but this entry must launch the launcher itself ({{title}}). Do not select a game executable here; installed games can be added later with Scan games on the launcher page.',
                 { title: presetTitle ?? '' }
               )}
             </Alert>
@@ -208,7 +208,7 @@ function ProtonShorcutsSection({
         <p className="protonShortcutsHint">
           {t(
             'sideload.info.launcher-shortcuts-hint',
-            'Heroic found the executables below. Keep the launcher ({{title}}) selected; game executables are added later with Scan games.',
+            'Zero found the executables below. Keep the launcher ({{title}}) selected; game executables are added later with Scan games.',
             { title: launcherTitle ?? '' }
           )}
         </p>
@@ -223,7 +223,7 @@ function ProtonShorcutsSection({
             )}
             description={t(
               'sideload.info.no-proton-shortcuts.subtitle',
-              "Heroic didn't detect any installed software. Please select the executable manually instead."
+              "Zero didn't detect any installed software. Please select the executable manually instead."
             )}
           />
         )}

@@ -77,7 +77,6 @@ import {
   clearAchievementCache,
   getGame
 } from './utils'
-import { startPlausible } from './utils/plausible'
 import { kwinActivateWindow } from './utils/kwin_activate'
 
 import {
@@ -154,7 +153,6 @@ import { backendEvents } from './backend_events'
 import { configStore } from './constants/key_value_stores'
 import {
   customThemesWikiLink,
-  discordLink,
   epicLoginUrl,
   sidInfoUrl,
   wineprefixFAQ
@@ -193,8 +191,8 @@ async function initializeWindow(): Promise<BrowserWindow> {
     logInfo(
       [
         isSteamDeckGameMode
-          ? 'Heroic started via Steam-Deck gamemode.'
-          : 'Heroic started with --fullscreen',
+          ? 'Zero started via Steam-Deck gamemode.'
+          : 'Zero started with --fullscreen',
         'Switching to fullscreen'
       ],
       LogPrefix.Backend
@@ -348,7 +346,7 @@ const processZoomForScreen = (zoomFactor: number) => {
 }
 
 if (!gotTheLock) {
-  console.log('Heroic is already running, quitting this instance')
+  console.log('Zero is already running, quitting this instance')
   app.quit()
 } else {
   app.on('second-instance', (event, argv) => {
@@ -420,10 +418,6 @@ if (!gotTheLock) {
     })
 
     const settings = GlobalConfig.get().getSettings()
-
-    if (settings && settings.analyticsOptIn === true) {
-      startPlausible()
-    }
 
     if (settings?.disableSmoothScrolling) {
       app.commandLine.appendSwitch('disable-smooth-scrolling')
@@ -681,7 +675,6 @@ addListener('focusMainWindow', async () => {
   )
 })
 addListener('openLoginPage', async () => openUrlOrFile(epicLoginUrl))
-addListener('openDiscordLink', async () => openUrlOrFile(discordLink))
 addListener('openWinePrefixFAQ', async () => openUrlOrFile(wineprefixFAQ))
 addListener('openWebviewPage', async (event, url) => openUrlOrFile(url))
 addListener('openSidInfoPage', async () => openUrlOrFile(sidInfoUrl))
@@ -773,7 +766,7 @@ addListener('clearCache', (event, showDialog, fromVersionChange = false) => {
       title: i18next.t('box.cache-cleared.title', 'Cache Cleared'),
       message: i18next.t(
         'box.cache-cleared.message',
-        'Heroic Cache Was Cleared!'
+        'Zero Cache Was Cleared!'
       ),
       type: 'MESSAGE',
       buttons: [{ text: i18next.t('box.ok', 'Ok') }]

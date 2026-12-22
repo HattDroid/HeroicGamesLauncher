@@ -374,11 +374,11 @@ export default React.memo(function GamePage(): JSX.Element | null {
     showDialogModal({
       title: tGlobal(
         'translation:settings.advanced.title.resetHeroic',
-        'Reset Heroic'
+        'Reset Zero'
       ),
       message: tGlobal(
         'translation:error.reset-heroic.message',
-        "Reset Heroic removes Heroic's settings and per-game configurations, then restarts the app. Installed games, game prefixes, downloaded files and store logins are kept."
+        "Reset Zero removes Zero's settings and per-game configurations, then restarts the app. Installed games, game prefixes, downloaded files and store logins are kept."
       ),
       buttons: [
         {
@@ -431,7 +431,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
       id: 'clear-cache',
       label: tGlobal(
         'translation:settings.clear-cache',
-        'Clear Heroic cache'
+        'Clear Zero cache'
       ),
       icon: Brush,
       onSelect: handleClearCache
@@ -448,7 +448,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
     },
     {
       id: 'reset-heroic',
-      label: tGlobal('translation:settings.reset-heroic', 'Reset Heroic'),
+      label: tGlobal('translation:settings.reset-heroic', 'Reset Zero'),
       icon: Trash2,
       onSelect: handleResetHeroic,
       separated: true,
@@ -601,7 +601,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
                         )}
                         subtitle={tGlobal(
                           'translation:error.install-info.description',
-                          "Heroic couldn't load the install information for {{game}} from {{store}}.",
+                          "Zero couldn't load the install information for {{game}} from {{store}}.",
                           {
                             game: title,
                             store: installInfoStore

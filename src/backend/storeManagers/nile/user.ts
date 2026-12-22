@@ -46,7 +46,7 @@ export class NileUser {
     let result = await this.requestLoginData()
 
     // Nile refuses to start a login while a local session exists. Only reset it
-    // when Heroic has no cached account for that session, so a redundant login
+    // when Zero has no cached account for that session, so a redundant login
     // attempt never discards an active login.
     if (
       !result.stdout &&

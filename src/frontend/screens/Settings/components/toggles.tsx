@@ -190,7 +190,7 @@ export const UseFramelessWindow = toggle(
     ),
     description: t(
       'setting.framelessWindow.description',
-      'Hide the native title bar and use Heroic’s own window controls'
+      'Hide the native title bar and use Zero’s own window controls'
     )
   }),
   {
@@ -214,10 +214,10 @@ export const MinimizeOnGameLaunch = toggle(
   'minimizeOnLaunch',
   'minimizeOnLaunch',
   (t) => ({
-    title: t('setting.minimize-on-launch', 'Minimize Heroic after game launch'),
+    title: t('setting.minimize-on-launch', 'Minimize Zero after game launch'),
     description: t(
       'setting.minimizeOnLaunch.description',
-      'Send Heroic to the background once a game starts'
+      'Send Zero to the background once a game starts'
     )
   }),
   { off: withoutTray }
@@ -331,7 +331,7 @@ export const NoTrayIcon = toggle('noTrayIcon', 'noTrayIcon', (t) => ({
   title: t('setting.no-tray-icon', 'Hide system tray icon (requires restart)'),
   description: t(
     'setting.exit-to-tray-description',
-    'Keep Heroic running in the system tray instead of quitting'
+    'Keep Zero running in the system tray instead of quitting'
   )
 }))
 
@@ -369,7 +369,7 @@ export const StartInConsoleMode = toggle(
     title: t('setting.start-in-console-mode', 'Start in console mode'),
     description: t(
       'setting.start-in-console-mode-description',
-      'Open Heroic in the big-picture interface built for controllers'
+      'Open Zero in the big-picture interface built for controllers'
     )
   })
 )
@@ -384,7 +384,7 @@ export const HideChangelogOnStartup = toggle(
     ),
     description: t(
       'setting.hideChangelogsOnStartup-description',
-      'Skip the release notes shown after Heroic updates'
+      'Skip the release notes shown after Zero updates'
     )
   }),
   { after: (value, { context }) => context.setHideChangelogsOnStartup(value) }
@@ -398,25 +398,6 @@ export const DiscordRPC = toggle('discordRPC', 'discordRPC', (t) => ({
   )
 }))
 
-export const AnalyticsOptIn = toggle(
-  'analyticsOptIn',
-  'analyticsOptIn',
-  (t) => ({
-    title: t(
-      'setting.analyticsOptIn',
-      'Send anonymous data to help Heroic development'
-    ),
-    description: t(
-      'setting.analytics.description',
-      'Share anonymous usage data to help improve Heroic'
-    ),
-    info: t(
-      'help.analytics',
-      'Enables Heroic to collect 100% anonymous usage data to help improve the application. Needs restart to take effect.'
-    )
-  })
-)
-
 /* Gamepad */
 
 export const DisableController = toggle(
@@ -425,11 +406,11 @@ export const DisableController = toggle(
   (t) => ({
     title: t(
       'setting.disable_controller',
-      'Disable Heroic navigation using controller'
+      'Disable Zero navigation using controller'
     ),
     description: t(
       'setting.disableController.description',
-      'Stop Heroic from responding to gamepad input'
+      'Stop Zero from responding to gamepad input'
     )
   }),
   { after: (value) => toggleControllerIsDisabled(value) }
@@ -492,7 +473,7 @@ export const ShowValveProton = toggle(
       ),
       message: t(
         'setting.show_valve_proton.confirmation.message',
-        "We recommend custom Proton forks (GE-Proton, Proton-CachyOS, etc.) to be used with Heroic because Valve's Proton builds lack winetricks and protofixes. You can still use them if you want."
+        "We recommend custom Proton forks (GE-Proton, Proton-CachyOS, etc.) to be used with Zero because Valve's Proton builds lack winetricks and protofixes. You can still use them if you want."
       ),
       yes: t(
         'setting.show_valve_proton.confirmation.show',
@@ -516,7 +497,7 @@ export const DownloadProtonToSteam = toggle(
     ),
     info: t(
       'help.download_proton_steam',
-      "When enabled, GE-Proton will be downloaded directly to the Steam compatibility tools directory instead of the default Heroic path. It will use the Steam path set in the 'default Steam path' setting above."
+      "When enabled, GE-Proton will be downloaded directly to the Steam compatibility tools directory instead of the default Zero path. It will use the Steam path set in the 'default Steam path' setting above."
     )
   }),
   { when: ({ isLinux }) => isLinux }
@@ -552,38 +533,6 @@ export const DisableDiscounts = toggle(
   'disableDiscounts',
   (t) => ({ title: t('setting.disableDiscounts', 'Disable deals page') }),
   { after: (value, { context }) => context.setDisableDiscounts(value) }
-)
-
-export const DisableGOGAffiliate = toggle(
-  'enableGOGAffiliate',
-  'disableGOGAffiliate',
-  (t) => ({
-    title: t('setting.disableGOGAffiliate', 'Disable GOG affiliate link'),
-    description: t(
-      'setting.disableGOGAffiliateDescription',
-      'Buying GOG games through Heroic helps support the project.'
-    )
-  }),
-  {
-    inverted: true,
-    after: (value, { context }) => context.setDisableGOGAffiliate(!value)
-  }
-)
-
-export const DisableHumbleAffiliate = toggle(
-  'enableHumbleAffiliate',
-  'disableHumbleAffiliate',
-  (t) => ({
-    title: t('setting.disableHumbleAffiliate', 'Disable Humble affiliate link'),
-    description: t(
-      'setting.disableHumbleAffiliateDescription',
-      'Buying Humble Bundle games through Heroic helps support the project.'
-    )
-  }),
-  {
-    inverted: true,
-    after: (value, { context }) => context.setDisableHumbleAffiliate(!value)
-  }
 )
 
 export const AllowInstallationBrokenAnticheat = toggle(
@@ -624,11 +573,11 @@ export const HideWindowOnProtocolLaunch = toggle(
   (t) => ({
     title: t(
       'setting.hide-window-on-protocol-launch',
-      'Hide Heroic window when launching games from heroic:// links'
+      'Hide Zero window when launching games from heroic:// links'
     ),
     info: t(
       'help.hide-window-on-protocol-launch',
-      "Keeps the Heroic window hidden when a game is launched from an external shortcut, like the 'add to Steam' feature."
+      "Keeps the Zero window hidden when a game is launched from an external shortcut, like the 'add to Steam' feature."
     )
   })
 )

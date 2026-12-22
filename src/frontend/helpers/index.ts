@@ -100,7 +100,6 @@ export const {
   getGameSettings,
   kill: sendKill,
   notify,
-  openDiscordLink,
   openLoginPage: loginPage,
   openSidInfoPage: sidInfoPage,
   quit: handleQuit,

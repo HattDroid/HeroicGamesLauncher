@@ -175,7 +175,7 @@ export default class SteamGame implements Game {
 
   /**
    * Windows builds on macOS can run either through the in-Wine Steam client
-   * (required by Steam DRM) or directly through Heroic's Wine setup.
+   * (required by Steam DRM) or directly through Zero's Wine setup.
    */
   private async macWindowsLaunchTargets(): Promise<AureliaLaunchTarget[]> {
     let runtime = await getSteamRuntimeStatus()
@@ -623,7 +623,7 @@ export default class SteamGame implements Game {
   }
 
   /**
-   * The Windows launch entry Heroic should start for a macOS Wine launch.
+   * The Windows launch entry Zero should start for a macOS Wine launch.
    */
   private async fetchWindowsLaunchEntry(
     launchArguments: LaunchOption | undefined,
@@ -674,7 +674,7 @@ export default class SteamGame implements Game {
   }
 
   /**
-   * Starts a Windows Steam build through Heroic's Wine settings on macOS.
+   * Starts a Windows Steam build through Zero's Wine settings on macOS.
    */
   private async launchWindowsGameOnMac(
     gameInfo: GameInfo,
@@ -1216,7 +1216,7 @@ export default class SteamGame implements Game {
     return result
   }
 
-  // TODO: Add Heroic handler to Aurelia
+  // TODO: Add Zero handler to Aurelia
   // Currently Aurelia handles Proton layer
   isNative(): boolean {
     return !this.isMacWindowsBuild()
@@ -1333,7 +1333,7 @@ export default class SteamGame implements Game {
     }
   }
 
-  /** Pass Heroic launch settings to Aurelia. */
+  /** Pass Zero launch settings to Aurelia. */
   private async applyLaunchOptions(
     gameSettings: GameSettings,
     wrappers: string[],
@@ -1428,7 +1428,7 @@ export default class SteamGame implements Game {
   }
 
   /** Unset means on, like Steam. */
-  /** Heroic syncs; `play` must not. */
+  /** Zero syncs; `play` must not. */
   private async keepAureliaFromSyncing(logWriter: LogWriter): Promise<void> {
     const result = await disableAureliaCloudSync(this.id)
     if (result === 'unsupported') {

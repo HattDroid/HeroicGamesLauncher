@@ -26,7 +26,7 @@ import {
 import SettingsContext from '../../SettingsContext'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { GameInfo } from 'common/types'
-import { openDiscordLink } from 'frontend/helpers'
+import { NEW_ISSUE_URL } from 'common/utils'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 import classNames from 'classnames'
 
@@ -249,13 +249,13 @@ export default function LogSettings() {
       case 'humble-bundle':
         return t('setting.log.descriptiveNames.humble', 'Humble Bundle log')
       default:
-        return t('setting.log.descriptiveNames.heroic', 'General Heroic log')
+        return t('setting.log.descriptiveNames.heroic', 'General Zero log')
     }
   }
 
   const logFilesToShow = useMemo<{ title: string; args: GetLogFileArgs }[]>(
     () => [
-      { title: 'Heroic', args: {} },
+      { title: 'Zero', args: {} },
       { title: 'Epic/Legendary', args: { runner: 'legendary' } },
       { title: 'GOG', args: { runner: 'gog' } },
       { title: 'Amazon/Nile', args: { runner: 'nile' } },
@@ -283,7 +283,7 @@ export default function LogSettings() {
       title={t('setting.log.instructions_title', 'How to report a problem?')}
       description={t(
         'setting.log.instructions',
-        'Join our Discord and look for the "#-support" section. Read the pinned "Read Me First | Frequently Asked Questions" thread and follow the instructions to share these logs and any relevant information about your problem.'
+        'Open an issue on GitHub, describe what happened and what you expected, and attach the log of the game or of the launcher.'
       )}
       className="logSettingsCard"
     >
@@ -356,10 +356,10 @@ export default function LogSettings() {
             <Button
               variant="ghost"
               icon={<MessageCircle />}
-              onClick={openDiscordLink}
-              title={t('setting.log.join-heroic-discord', 'Join our Discord')}
+              onClick={() => window.api.openExternalUrl(NEW_ISSUE_URL)}
+              title={t('error.report-issue', 'Report on GitHub')}
             >
-              {t('setting.log.join-heroic-discord', 'Join our Discord')}
+              {t('error.report-issue', 'Report on GitHub')}
             </Button>
           </>
         )}

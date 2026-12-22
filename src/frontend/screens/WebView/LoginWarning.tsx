@@ -18,23 +18,23 @@ export default function LoginWarning({
   const texts: Record<WarnRunner, string> = {
     legendary: t(
       'not_logged_in.epic',
-      "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:"
+      "You are not logged in with an Epic account in Zero. Don't use the store page to login, click the following button instead:"
     ),
     gog: t(
       'not_logged_in.gog',
-      "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:"
+      "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:"
     ),
     nile: t(
       'not_logged_in.amazon',
-      "You are not logged in with an Amazon account in Heroic. Don't use the store page to login, click the following button instead:"
+      "You are not logged in with an Amazon account in Zero. Don't use the store page to login, click the following button instead:"
     ),
     zoom: t(
       'not_logged_in.zoom',
-      "You are not logged in with a Zoom account in Heroic. Don't use the store page to login, click the following button instead:"
+      "You are not logged in with a Zoom account in Zero. Don't use the store page to login, click the following button instead:"
     ),
     'humble-bundle': t(
       'not_logged_in.humble-bundle',
-      "You are not logged in with an Humble bundle account in Heroic. Don't use the store page to login, click the following button instead:"
+      "You are not logged in with an Humble bundle account in Zero. Don't use the store page to login, click the following button instead:"
     )
   }
 

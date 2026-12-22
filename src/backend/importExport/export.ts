@@ -248,10 +248,10 @@ export async function exportHeroicBackup(
 
     await zip.writeZipPromise(outputPath)
 
-    logInfo(['Exported Heroic backup to', outputPath], LogPrefix.ImportExport)
+    logInfo(['Exported Zero backup to', outputPath], LogPrefix.ImportExport)
     return { success: true, path: outputPath, manifest }
   } catch (error) {
-    logError(['Failed to export Heroic backup:', error], LogPrefix.ImportExport)
+    logError(['Failed to export Zero backup:', error], LogPrefix.ImportExport)
     return {
       success: false,
       error: error instanceof Error ? error.message : String(error)

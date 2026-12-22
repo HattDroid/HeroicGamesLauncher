@@ -112,10 +112,6 @@ const initialContext: ContextType = {
   setHideChangelogsOnStartup: () => null,
   disableDiscounts: false,
   setDisableDiscounts: () => null,
-  disableGOGAffiliate: true,
-  setDisableGOGAffiliate: () => null,
-  disableHumbleAffiliate: true,
-  setDisableHumbleAffiliate: () => null,
   lastChangelogShown: null,
   setLastChangelogShown: () => null,
   help: {

@@ -27,7 +27,7 @@ export const useSettingsContext = ({ appName, gameInfo, runner }: Props) => {
   const isLinuxNative =
     isLinux && (gameInfo?.install.platform === 'linux' || false)
 
-  // Load Heroic's or game's config, only if not loaded already
+  // Load Zero's or game's config, only if not loaded already
   useEffect(() => {
     const getSettings = async () => {
       const config = isDefault

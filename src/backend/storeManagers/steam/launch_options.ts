@@ -42,7 +42,7 @@ interface AureliaLaunchOptionsInput {
   env: Record<string, string>
   /** Wrapper command words, outermost first. */
   wrappers: string[]
-  /** Heroic's "Game arguments" field. */
+  /** Zero's "Game arguments" field. */
   launcherArgs?: string
 }
 
@@ -156,7 +156,7 @@ export function aureliaPrefixArgs(
   return ['--prefix', trimmed.replace(/^~(?=\/|$)/, home)]
 }
 
-/** Steam prefix for Heroic's Wine tools. */
+/** Steam prefix for Zero's Wine tools. */
 export function steamToolPrefix(
   settings: Pick<GameSettings, 'steamPrefix' | 'wineVersion'>,
   installPath: string | undefined,

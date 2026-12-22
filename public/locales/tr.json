@@ -16,7 +16,7 @@
         "motion": "Hareket ve etkileşim",
         "appearance": "Görünüm"
       },
-      "subtitle": "Heroic'in görünümünü ve davranışını ayarlayın"
+      "subtitle": "Zero'in görünümünü ve davranışını ayarlayın"
     },
     "add_game": "Oyun Ekle",
     "anticheat": {
@@ -30,7 +30,7 @@
     },
     "box": {
       "cache-cleared": {
-        "message": "Heroic önbelleği temizlendi.",
+        "message": "Zero önbelleği temizlendi.",
         "title": "Önbellek temizlendi"
       },
       "choose": "Seç",
@@ -81,13 +81,13 @@
           "generic": "Bir hata oluştu! Epic hesabınızda oturumu kapatıp yeniden açmayı deneyin. {{newline}}  {{error}}"
         },
         "steam": {
-          "running": "Steam çalışıyor. Steam'i kapatıp tekrar deneyin, ya da Steam çalışırken Heroic'in kısayolları yönetebilmesi için Steam'i bir kez yeniden başlatın.",
-          "running-gamemode": "Heroic'in bu cihazdaki kısayolları yönetebilmesi için tek seferliğine Steam'in yeniden başlatılması gerekiyor. Steam'i yeniden başlatıp tekrar deneyin.",
+          "running": "Steam çalışıyor. Steam'i kapatıp tekrar deneyin, ya da Steam çalışırken Zero'in kısayolları yönetebilmesi için Steam'i bir kez yeniden başlatın.",
+          "running-gamemode": "Zero'in bu cihazdaki kısayolları yönetebilmesi için tek seferliğine Steam'in yeniden başlatılması gerekiyor. Steam'i yeniden başlatıp tekrar deneyin.",
           "language-change": "{{game}} dili değiştirilemedi",
           "language-change-unknown": "Aurelia neden sunmadı. Steam kayıtlarında detaylar var."
         },
         "executableNotFound": "Çalıştırılabilir dosya bulunamadı",
-        "executableNotFoundMessage": "Heroic bu oyunun çalıştırılabilir dosyasını bulamadı. Lütfen oyun ayarlarından elle seçin.",
+        "executableNotFoundMessage": "Zero bu oyunun çalıştırılabilir dosyasını bulamadı. Lütfen oyun ayarlarından elle seçin.",
         "dxmt": {
           "message": "DXMT indirilirken hata oluştu! Bağlantınızı kontrol edin!",
           "title": "DXMT İndirme Hatası"
@@ -113,8 +113,8 @@
       },
       "reset-heroic": {
         "question": {
-          "message": "Heroic'i sıfırlamak istediğinizden emin misiniz? Bu işlem tüm ayarları ve önbelleği kaldıracak ancak kurulu oyunlarınızı veya Epic kimlik bilgilerinizi kaldırmayacaktır. Heroic'in taşınabilir sürümlerinin (AppImage, WinPortable, ...) daha sonra el ile yeniden başlatılması gerekir.",
-          "title": "Heroic'i Sıfırla"
+          "message": "Zero'i sıfırlamak istediğinizden emin misiniz? Bu işlem tüm ayarları ve önbelleği kaldıracak ancak kurulu oyunlarınızı veya Epic kimlik bilgilerinizi kaldırmayacaktır. Zero'in taşınabilir sürümlerinin (AppImage, WinPortable, ...) daha sonra el ile yeniden başlatılması gerekir.",
+          "title": "Zero'i Sıfırla"
         }
       },
       "runexe": {
@@ -163,12 +163,12 @@
           }
         },
         "rosetta": {
-          "message": "Heroic'in Apple Silicon yongalı macOS'ta düzgün çalışması için Rosetta gerekir. Lütfen macOS terminalinde şu komutla kurun: \"softwareupdate --install-rosetta\" ve ardından Heroic'i yeniden başlatın. ",
+          "message": "Zero'in Apple Silicon yongalı macOS'ta düzgün çalışması için Rosetta gerekir. Lütfen macOS terminalinde şu komutla kurun: \"softwareupdate --install-rosetta\" ve ardından Zero'i yeniden başlatın. ",
           "title": "Rosetta bulunamadı"
         },
         "itchio": {
           "installer": {
-            "message": "Heroic, \"{{title}}\" için çalıştırılabilir dosyanın bir yükleyici ({{exe}}) olduğunu algıladı.\n\nHeroic onu sessizce çalıştırmayı ve oyunu şu konuma kurmayı deneyecek:\n{{path}}\n\nOyun bundan sonra başlamazsa oyun ayarları > gelişmiş > alternatif exe bölümünü açın ve asıl oyun çalıştırılabilir dosyasını seçin.\n\nBaşlatmaya devam edilsin mi?",
+            "message": "Zero, \"{{title}}\" için çalıştırılabilir dosyanın bir yükleyici ({{exe}}) olduğunu algıladı.\n\nZero onu sessizce çalıştırmayı ve oyunu şu konuma kurmayı deneyecek:\n{{path}}\n\nOyun bundan sonra başlamazsa oyun ayarları > gelişmiş > alternatif exe bölümünü açın ve asıl oyun çalıştırılabilir dosyasını seçin.\n\nBaşlatmaya devam edilsin mi?",
             "title": "Yükleyici algılandı"
           }
         }
@@ -268,10 +268,10 @@
       "offline-notification-title": "Çevrim dışı"
     },
     "error": {
-      "recovery": "Kütüphaneyi yenilemek genellikle sorunu çözer. Çözmezse sonraki adımlar önbelleği temizlemek veya Heroic'i sıfırlamaktır.",
+      "recovery": "Kütüphaneyi yenilemek genellikle sorunu çözer. Çözmezse sonraki adımlar önbelleği temizlemek veya Zero'i sıfırlamaktır.",
       "back-to-library": "Kütüphaneye Dön",
       "preparing-report": "Hazırlanıyor…",
-      "version-caption": "Heroic Sürümü",
+      "version-caption": "Zero Sürümü",
       "context": {
         "error": "Hata",
         "game": "Oyunlar",
@@ -319,13 +319,12 @@
     },
     "help": {
       "amdfsr": "AMD'nin FSR 1.0 tam ekran düzeltmesi yalnızca X11 altında GE-Proton/TKG ile çalışır. Bu özellik, Valve Proton veya ana Wine sürümünde mevcut değildir ve Wine-Wayland ile uyumsuzdur.",
-      "custom_themes_path": "Güvenilmeyen kaynaklardan gelen CSS dosyalarını kullanmayın. Şüpheye düştüğünüzde, Discord kanalımızda incelenmesini isteyin.",
       "custom_themes_wiki": "Özel tema ekleme hakkında daha fazla bilgi için Wiki'ye göz atın. Buraya tıklayın.",
       "dxvk": "DXVK, Vulkan tabanlı bir çeviri katmanıdır ve DirectX 9, 10 ve 11 oyunları için kullanılır. Etkinleştirmek uyumluluğu artırabilir. Özellikle daha eski DirectX oyunları için sorunlara neden olabilir.",
       "esync": "Esync yalnızca Proton 10 ve daha eski yamalı Wine sürümleri için geçerlidir. Proton 11’de bu kaldırılmıştır ve ana dal Wine tarafından göz ardı edilmektedir.",
       "fsync": "Fsync, yalnızca NTSync kullanılamadığında (örneğin, 6.14'ten önceki çekirdeklerde veya /dev/ntsync dosyasının mevcut olmadığı durumlarda) yedek çözüm olarak kullanılır.",
       "game_language": {
-        "fallback": "Heroic'in dilini kullanmak için boş bırakın.",
+        "fallback": "Zero'in dilini kullanmak için boş bırakın.",
         "in_game_config": "Tüm oyunlar bu yapılandırmayı desteklemez, bazılarının oyun içi dil ayarı vardır.",
         "valid_codes": "Geçerli dil kodları oyuna bağlıdır."
       },
@@ -340,18 +339,18 @@
       },
       "preferSystemLibs": "Özel Wine sürümleri (Wine-GE, Wine-Lutris) kitaplık bağımlılıklarıyla birlikte gelir. Bu seçeneği etkinleştirdiğinizde gelen bu kitaplıklar yok sayılacak ve Wine bunun yerine sistem kitaplıklarını yükleyecektir. Uyarı! Bağımlılıklar karşılanmazsa sorunlar ortaya çıkabilir.",
       "steam_path": {
-        "info": "Bu yol, Steam dışı oyunları Steam'e eklerken Heroic'in Steam'in hangi Proton sürümünü kullandığını belirlemesini sağlar."
+        "info": "Bu yol, Steam dışı oyunları Steam'e eklerken Zero'in Steam'in hangi Proton sürümünü kullandığını belirlemesini sağlar."
       },
       "steamruntime": "Steam Linux Runtime kapsayıcısı içinde yerel Linux oyunlarını çalıştır. Oyun başına açık bir seçim yapılmamış oyunlarda genel varsayılan ayar geçerlidir; Proton oyunları otomatik olarak umu aracılığıyla başlatılır.",
       "sync": {
-        "part1": "Heroic doğru kayıt klasörünü tahmin etmeye çalışır ve bu çoğu durumda işe yarar. Klasör yanlışsa değiştirmek için geçersiz kılma kutusunu kullanın.",
-        "part2": "Wine veya Proton için prefix klasörünü değiştirmeniz durumunda, yolu tekrar kontrol etmeniz gerekecektir. Çünkü Proton farklı bir prefix (/pfx) ve kullanıcı adı (steamuser) kullanır. Bu yüzden mevcut yolu silip senkronizasyon ayarları sayfasından çıkarak ve tekrar geri dönerek Heroic'in klasörü doğru prefix ile bir kez daha tahmin etmesini sağlayabilirsiniz.",
+        "part1": "Zero doğru kayıt klasörünü tahmin etmeye çalışır ve bu çoğu durumda işe yarar. Klasör yanlışsa değiştirmek için geçersiz kılma kutusunu kullanın.",
+        "part2": "Wine veya Proton için prefix klasörünü değiştirmeniz durumunda, yolu tekrar kontrol etmeniz gerekecektir. Çünkü Proton farklı bir prefix (/pfx) ve kullanıcı adı (steamuser) kullanır. Bu yüzden mevcut yolu silip senkronizasyon ayarları sayfasından çıkarak ve tekrar geri dönerek Zero'in klasörü doğru prefix ile bir kez daha tahmin etmesini sağlayabilirsiniz.",
         "part3": "Elle eşitleme: Buluttaki oyun kayıtlarını indirmek için İndir'i, yerel kayıtları buluta yüklemek için Yükle'yi seçin. Zorla İndir ve Zorla Yükle, yerel ya da buluttaki sürümü yok sayar.",
         "part4": "Kayıtları Otomatik Eşitle seçeneği, oyunu her başlattığınızda ve oynamayı bitirdiğinizde kayıtları eşitler."
       },
       "vkd3d": "VKD3D, DirectX 12 oyunları için Vulkan tabanlı bir çeviri katmanıdır. Etkinleştirilmesi uyumluluğu önemli ölçüde artırabilir. Eski DirectX oyunlarında etkisi yoktur, DXVK gerektirir.",
       "wine": {
-        "part1": "Heroic; Wine, Proton ve CrossOver sürümlerini şu klasörlerde arar:",
+        "part1": "Zero; Wine, Proton ve CrossOver sürümlerini şu klasörlerde arar:",
         "part2": "Diğer konumlar için bu klasörlerden birine sembolik bağlantı kullanın"
       },
       "disable_logs": "Günlük dosyalarına yazma işlemlerinin çoğunu devre dışı bırakmak için bu onay kutusunu AÇIK konuma getirin (kritik bilgiler her zaman günlüğe kaydedilir). Herhangi bir sorunu bildirmeden önce bu ayarı KAPALI konuma getirdiğinizden emin olun.",
@@ -373,7 +372,7 @@
       },
       "content": {
         "defaultInstallPath": "Bu, oyunlar kurulurken seçili gelen varsayılan yoldur.",
-        "settingsDefault": "Tüm Heroic ayarlarını ve oyunların varsayılanlarını gösterir.",
+        "settingsDefault": "Tüm Zero ayarlarını ve oyunların varsayılanlarını gösterir.",
         "downloadManager": "Şimdiki ve geçmiş indirmeleri gösterir.",
         "wineManager": "Wine, Proton, CrossOver vb. araçların farklı sürümlerini kurun.",
         "library": "Sahip olunan tüm oyunları gösterir.",
@@ -396,15 +395,14 @@
       "msync": "Msync, CPU ağırlıklı oyunlarda wineserver ek yükünü azaltmayı amaçlar. Etkinleştirmek, desteklenen Linux çekirdeklerinde performansı artırabilir.",
       "dxfpslimit": "DirectX oyunları için kare hızı sınırı belirler (9-12)",
       "advertiseAvxForRosetta": "Rosetta üzerinden Apple Silicon Mac'lerde Windows oyunları çalıştırırken AVX komut seti desteğini etkinleştirir. Bu, AVX desteğine ihtiyaç duyan Death Stranding gibi bazı oyunlar için gerekli olabilir.",
-      "download_proton_steam": "Etkinleştirildiğinde GE-Proton, varsayılan Heroic yolu yerine doğrudan Steam uyumluluk araçları dizinine indirilir. Yukarıdaki 'Varsayılan Steam Yolu' ayarında belirlenen Steam yolu kullanılır.",
-      "analytics": "Uygulamayı geliştirmeye yardımcı olacak %100 anonim kullanım verilerinin toplanmasını etkinleştirir. Değişikliğin etkinleşmesi için yeniden başlatma gerekir.",
+      "download_proton_steam": "Etkinleştirildiğinde GE-Proton, varsayılan Zero yolu yerine doğrudan Steam uyumluluk araçları dizinine indirilir. Yukarıdaki 'Varsayılan Steam Yolu' ayarında belirlenen Steam yolu kullanılır.",
       "wine-wayland": "Wine-Wayland sürücüsü, oyunların Wayland ekran protokolü altında yerel olarak çalışmasını sağlar. Bu sürücü hâlâ deneysel aşamadadır ve bazı oyunlarda hatalara neden olabilir. GE-Proton ve Proton-CachyOS'ta bu özellik PROTON_ENABLE_WAYLAND ayarını kullanır; Valve Proton ise bunu göz ardı edebilir.",
       "WoW64": "Yeni WoW64 modu, 32 bit ana bilgisayar kütüphaneleri olmadan 64 bit Wine ön ekinde 32 bit Windows oyunlarını çalıştırır. Bu mod, Wine 11’de tam olarak desteklenmektedir ancak Proton’da hâlâ isteğe bağlı olarak etkinleştirilebilir.",
       "nvidiaprime": {
         "details": "Çoklu GPU’lu sistemlerde oyunu ayrık ekran kartıyla işler. Yalnızca oyun dizüstü bilgisayarlarında veya işleme için ekransız GPU kullanan masaüstlerinde gereklidir (NVIDIA Optimus, AMD CrossFire)",
         "link": "Daha fazla ayrıntı için wiki sayfamıza göz atın"
       },
-      "hide-window-on-protocol-launch": "Oyun, \"Steam'e Ekle\" özelliği gibi harici bir kısayol aracılığıyla başlatıldığında Heroic penceresini gizli tutar.",
+      "hide-window-on-protocol-launch": "Oyun, \"Steam'e Ekle\" özelliği gibi harici bir kısayol aracılığıyla başlatıldığında Zero penceresini gizli tutar.",
       "dlssUpgrade": "GE-Proton veya Proton-CachyOS ile bir NVIDIA RTX GPU gerektirir. Valve Proton bu değişkenleri görmezden gelir.",
       "disableProtonFixes": "Bir Proton düzeltmesi oyunun çalışmamasına neden olduğunda bunu kullanın. Bu, yalnızca umu tarafından uygulanan düzeltmeleri etkiler; Proton’un kendisini etkilemez.",
       "fsr4Upgrade": "GE-Proton, Proton-CachyOS veya umu-protonfixes gereklidir. Valve Proton, güncellenmiş DLL dosyasını halihazırdakiyle birlikte sunuyor olabilir.",
@@ -418,7 +416,7 @@
     "info": {
       "heroic": {
         "click-to-see-changelog": "Değişiklik günlüğünü görmek için tıklayın",
-        "version": "Heroic Sürümü"
+        "version": "Zero Sürümü"
       },
       "save-sync": {
         "searching": "Doğru kayıt klasörü algılanmaya çalışılıyor (iptal etmek için tıklayın)"
@@ -482,16 +480,9 @@
       "description_itchio": "itch.io'daki bağımsız oyunları keşfedin ve oynayın.",
       "description_steam": "Steam'den oyun satın alın ve oynayın.",
       "description_zoom": "Zoom Platform'dan DRM'siz oyunlar satın alın ve oynayın.",
-      "gog_support": "GOG ortaklık bağlantıları devre dışı. Buradan oyun satın alırken Heroic'e destek olmak için bunları etkinleştirin.",
       "title_itchio": "itch.io",
       "title_steam": "Steam",
-      "title_zoom": "Zoom Platform",
-      "gog_affiliate": {
-        "confirm": {
-          "title": "GOG ortaklık bağlantısını devre dışı bırak"
-        },
-        "activate": "Activate"
-      }
+      "title_zoom": "Zoom Platform"
     },
     "message": {
       "sync": "Eşitleme Tamamlandı",
@@ -664,7 +655,7 @@
       "default-install-path": "Öntanımlı Kurulum Yolu",
       "default-steam-path": "Varsayılan Steam Yolu",
       "defaultWinePrefix": "Yeni Wine Prefix'leri için Klasörü Ayarla",
-      "disable_controller": "Denetleyiciyi kullanarak Heroic gezinmesini devre dışı bırak",
+      "disable_controller": "Denetleyiciyi kullanarak Zero gezinmesini devre dışı bırak",
       "discordRPC": "Discord Rich Presence'i Etkinleştir",
       "download-no-https": "Oyunları HTTPS olmadan indirin (LanCache gibi CDN'ler için kullanışlıdır)",
       "egs-sync": "Kurulu Epic Games ile Eşitle",
@@ -705,11 +696,9 @@
       },
       "library_top_section": "Kütüphane Üst Bölümü",
       "log": {
-        "instructions": "Discord sunucumuza katılın ve \"#-support\" bölümünü arayın. Sabitlenmiş \"Read Me First | Frequently Asked Questions\" başlığını okuyun ve bu günlükleri ve sorununuzla ilgili tüm bilgileri paylaşmak için talimatları izleyin.",
         "instructions_title": "Bir sorun nasıl bildirilir?",
         "no-file": "Günlük dosyası bulunamadı",
         "show-in-folder": "Günlük dosyasını klasörde göster",
-        "join-heroic-discord": "Discord kanalımıza katıl",
         "upload": {
           "actions": "Eylemler",
           "button": "Kayıt dosyası yükle",
@@ -723,7 +712,7 @@
             "title": "Yükleme tamamlandı"
           },
           "error": {
-            "content": "Kayıt dosyası yüklenemedi. Ayrıntılar için Heroic'in genel kayıtlarını kontrol edin",
+            "content": "Kayıt dosyası yüklenemedi. Ayrıntılar için Zero'in genel kayıtlarını kontrol edin",
             "title": "Yükleme başarısız",
             "manual_upload": "\"GÜNLÜK DOSYASINI KLASÖRDE GÖSTER\"e tıklayın ve \"launch.log\" dosyasını elle Discord'a ya da herhangi bir dosya paylaşım sitesine yükleyin."
           },
@@ -741,7 +730,7 @@
         },
         "descriptiveNames": {
           "gog": "GOG kaydı",
-          "heroic": "Genel Heroic kaydı",
+          "heroic": "Genel Zero kaydı",
           "game-log": "{{gameTitle}} oyun kaydı",
           "legendary": "Epic Games / Legendary kaydı",
           "nile": "Amazon / Nile kaydı",
@@ -766,7 +755,7 @@
       },
       "maxRecentGames": "Gösterilecek Son Oynananlar",
       "maxworkers": "İndirme sırasında azami işçi sayısı",
-      "minimize-on-launch": "Oyun Başlatıldıktan Sonra Heroic'i Simge Durumuna Küçült",
+      "minimize-on-launch": "Oyun Başlatıldıktan Sonra Zero'i Simge Durumuna Küçült",
       "offlinemode": "Oyunu Çevrim Dışı Çalıştır",
       "prefered_language": "Tercih Edilen Dil (Dil Kodu)",
       "preferSystemLibs": "Sistem kitaplıklarını tercih et",
@@ -812,7 +801,7 @@
         "enableUpscaling": "Çözünürlük Artırmayı Etkinleştirir",
         "missingMsg": "PATH üzerinde gamescope bulunamadı. Kurun veya PATH'e ekleyin.",
         "enableForceGrabCursor": "Kuvvet Yakalama İmlecini Etkinleştir",
-        "warningFlatpak": "Uyumlu bir Gamescope sürümü bulunamadı. {{runtimeVersion}} çalışma zamanı sürümüne sahip Gamescope'un flatpak paketini kurun ve ardından Heroic'i yeniden başlatın.",
+        "warningFlatpak": "Uyumlu bir Gamescope sürümü bulunamadı. {{runtimeVersion}} çalışma zamanı sürümüne sahip Gamescope'un flatpak paketini kurun ve ardından Zero'i yeniden başlatın.",
         "enableHDR": "HDR'ı Etkinleştir"
       },
       "after-launch-script-path": "Oyun kapandıktan sonra çalıştırılacak betiği seçin",
@@ -831,13 +820,12 @@
       "dxfpslimit": "DirectX Oyunlarında FPS Sınırla",
       "disableUMU": "Umu devre dışı bırak",
       "custom_css": {
-        "warning": "Uyarı: Bu değişiklik tüm arayüzü etkiler. Bu, yanlış bir stilin Heroic'i kullanılamaz hale getirebileceği anlamına gelir. Gerekirse, ayar `~/.config/heroic/config.json` dosyası üzerinden elle değiştirilebilir. Güvenmediğiniz kaynaklardan stil KOPYALAMAYIN."
+        "warning": "Uyarı: Bu değişiklik tüm arayüzü etkiler. Bu, yanlış bir stilin Zero'i kullanılamaz hale getirebileceği anlamına gelir. Gerekirse, ayar `~/.config/heroic/config.json` dosyası üzerinden elle değiştirilebilir. Güvenmediğiniz kaynaklardan stil KOPYALAMAYIN."
       },
       "verboseLogs": {
         "description": "Ayrıntılı günlükleri etkinleştir",
         "hint": "Her başlatmada ayrıntılı bir günlük kaydet; sorun bildirirken kullanışlıdır"
       },
-      "analyticsOptIn": "Heroic'in geliştirilmesine yardımcı olmak için anonim veri gönder",
       "no-tray-icon": "Sistem Tepsi Simgesini Gizle (yeniden başlatma gerektirir)",
       "wineWayland": "Wine-Wayland'ı Etkinleştir (Deneysel) (Wine sürümünüzün bunu desteklemesi gerekir)",
       "show_valve_proton": {
@@ -845,7 +833,7 @@
           "dont_show": "Bunları Gösterme",
           "show": "Yine de Göster",
           "title": "Emin misiniz?",
-          "message": "Valve'ın Proton sürümlerinde winetrick ve protofix bulunmadığından, Heroic ile birlikte özel Proton çatallarını (GE-Proton, Proton-CachyOS vb.) kullanmanızı öneririz. Yine de isterseniz Valve'ın Proton sürümlerini kullanabilirsiniz."
+          "message": "Valve'ın Proton sürümlerinde winetrick ve protofix bulunmadığından, Zero ile birlikte özel Proton çatallarını (GE-Proton, Proton-CachyOS vb.) kullanmanızı öneririz. Yine de isterseniz Valve'ın Proton sürümlerini kullanabilirsiniz."
         },
         "label": "Oyunları çalıştırmak için Valve'ın Proton sürümlerini kullanmaya izin ver",
         "wine_selector_warning": "Valve Proton sürümleri varsayılan olarak yoksayılır; bunları Gelişmiş genel ayarlardan etkinleştirebilirsiniz.",
@@ -855,7 +843,7 @@
       "scripts": "Betikler",
       "disable_gog_presence": "GOG Durum güncellemelerini devre dışı bırak",
       "start-in-console-mode": "Konsol Modunda başlat",
-      "hide-window-on-protocol-launch": "heroic://bağlantılardan oyun başlatılırken Heroic penceresini gizle",
+      "hide-window-on-protocol-launch": "heroic://bağlantılardan oyun başlatılırken Zero penceresini gizle",
       "nvidiaprime": {
         "description": "NVIDIA Optimus veya AMD Dynamic Switchable Graphics dGPU'nun kullanılmasını zorla. Bunu YALNIZCA OpenGL ve Vulkan oyunları için kullanın."
       },
@@ -871,13 +859,13 @@
         "running": "Çalışıyor..."
       },
       "minimizeOnLaunch": {
-        "description": "Bir oyun başladığında Heroic'i arka plana al"
+        "description": "Bir oyun başladığında Zero'i arka plana al"
       },
       "autodxvk-description": "Daha iyi performans için DirectX 9, 10 ve 11 çağrılarını Vulkan'a çevir",
       "framelessWindow": {
-        "description": "Sistemin başlık çubuğunu gizle ve Heroic'in kendi pencere denetimlerini kullan"
+        "description": "Sistemin başlık çubuğunu gizle ve Zero'in kendi pencere denetimlerini kullan"
       },
-      "start-in-console-mode-description": "Heroic'i oyun kumandaları için tasarlanmış büyük ekran arayüzünde aç",
+      "start-in-console-mode-description": "Zero'i oyun kumandaları için tasarlanmış büyük ekran arayüzünde aç",
       "msync-description": "macOS eşzamanlama temel öğelerini kullanarak çok iş parçacıklı oyunları hızlandır",
       "winecfg": {
         "description": "Bu prefix için Wine yapılandırma panelini aç"
@@ -887,9 +875,6 @@
         "cometSupport": "Başarımlar ve çok oyunculu mod gibi GOG Galaxy özelliklerini etkinleştir"
       },
       "autoUpdateGames-description": "Oyun güncellemelerini yayınlanır yayınlanmaz indir",
-      "analytics": {
-        "description": "Heroic'in geliştirilmesine yardımcı olmak için anonim kullanım verilerini paylaş"
-      },
       "nvidiaPrime": {
         "description": "Oyunu tümleşik GPU yerine ayrık NVIDIA GPU'da çalıştır"
       },
@@ -901,14 +886,13 @@
         "description": "32 bit oyunları 64 bit bir prefix içinde çalıştır; ayrı bir prefix gerekmez"
       },
       "showfps-description": "Oyunun üzerinde bir kare hızı sayacı göster",
-      "hideChangelogsOnStartup-description": "Heroic güncellendikten sonra gösterilen sürüm notlarını atla",
-      "disableGOGAffiliate": "GOG ortaklık bağlantısını devre dışı bırak",
+      "hideChangelogsOnStartup-description": "Zero güncellendikten sonra gösterilen sürüm notlarını atla",
       "allow-broken-anticheat": {
         "description": "Hile korumasının bu sistemde çalışmadığı bilinse bile oyunları kur"
       },
       "autovkd3d-description": "DirectX 12 çağrılarını Vulkan'a çevir",
       "disableController": {
-        "description": "Heroic'in oyun kumandası girdilerine yanıt vermesini engelle"
+        "description": "Zero'in oyun kumandası girdilerine yanıt vermesini engelle"
       },
       "addgamestosteam-description": "Bir oyun kurulduğunda Steam kısayolu oluştur",
       "mangohud-description": "Kare hızı, sıcaklıklar ve sistem yükünü gösteren bir katman göster",
@@ -916,7 +900,7 @@
       "ignoreGameUpdates-description": "Yeni bir sürüm çıksa bile bu oyunu asla güncelleme",
       "autodxvknvapi-description": "DXVK üzerinden çalışan oyunlara DLSS gibi NVIDIA özelliklerini sun",
       "disableDiscounts": "Fırsatlar sayfasını devre dışı bırak",
-      "exit-to-tray-description": "Heroic'i kapatmak yerine sistem tepsisinde çalışmaya devam ettir",
+      "exit-to-tray-description": "Zero'i kapatmak yerine sistem tepsisinde çalışmaya devam ettir",
       "playtimeSync": {
         "description": "Kaydedilen oynama sürenizi mağazayla eşitlenmiş tut"
       },
@@ -954,7 +938,6 @@
       },
       "addgamestoapplications-description": "Bir oyun kurulduğunda uygulama kısayolu oluştur.",
       "addgamestosteam-real-description": "Kurulan her oyunu Steam kütüphanenize kısayol olarak ekleyin.",
-      "disableGOGAffiliateDescription": "GOG oyunlarını Heroic üzerinden satın almak projeye destek olur.",
       "maxworkers-description": "Daha fazla işçi daha hızlı indirir ancak daha fazla CPU ve bant genişliği kullanır. En fazla seçeneği tüm çekirdekleri kullanır.",
       "nvapiMode": {
         "off": "Kapalı"
@@ -963,7 +946,6 @@
         "off": "Kapalı",
         "label": "HDR"
       },
-      "disableHumbleAffiliateDescription": "GOG oyunlarını Heroic üzerinden satın almak projeye destek olur.",
       "aurelia-idle-timeout-never": "Hiç"
     },
     "settings": {
@@ -972,7 +954,7 @@
         "name": "BattlEye AntiCheat Çalışma Zamanı",
         "hint": "BattlEye ile korunan oyunların gerektirdiği çalışma ortamını kur"
       },
-      "clear-cache": "Heroic Önbelleğini Temizle",
+      "clear-cache": "Zero Önbelleğini Temizle",
       "copiedToClipboard": "Panoya kopyalandı!",
       "copyToClipboard": "Tüm Ayarları Panoya Kopyala",
       "default_hint": "Bu bölümdeki değişiklikler, yalnızca oyunları yüklerken varsayılan değerler olarak geçerlidir. Zaten yüklü olan bir oyunun ayarlarını değiştirmek isterseniz, oyun sayfasındaki Ayarlar düğmesini kullanın.",
@@ -1008,7 +990,7 @@
         "tabs": "Ayar bölümleri"
       },
       "open-config-file": "Yapılandırma Dosyasını Aç",
-      "reset-heroic": "Heroic'i Sıfırla",
+      "reset-heroic": "Zero'i Sıfırla",
       "saves": {
         "not_supported": "Bu oyun Bulut Kayıtlarını desteklememektedir.",
         "gog_linux_native_warning": "Linux tabanlı oyunlar GOG'un Buluta Kaydetme özelliğini desteklemez. Bunun yerine Windows sürümünü kullanın."
@@ -1040,7 +1022,7 @@
         "clearCache": {
           "help8": "Kurulu oyunlar",
           "help1": "Bu işlem aşağıdaki önbellekleri temizleyecektir:",
-          "help10": "Heroic yapılandırması",
+          "help10": "Zero yapılandırması",
           "help7": "Mağaza oturum açma",
           "help9": "Oyun ayarları",
           "help6": "Bu işlem aşağıdakileri SİLMEYECEK:",
@@ -1048,16 +1030,16 @@
           "help3": "Legendary kütüphane bilgisi (oyunların listesi, yükleme iletişim kutusu bilgisi, oyun bilgisi)",
           "help2": "Üçüncü parti oyun bilgileri (skorlar, steam uyumluluğu, howlongtobeat, pcgamingwiki, applegamingwiki)",
           "help5": "Amazon kütüphane bilgisi (oyunların listesi, indirme kutusu bilgisi)",
-          "description": "Önbelleğe alınmış oyun ve mağaza verilerini siler, böylece Heroic bunları yeniden alır. Oyunlarınız, oturumlarınız ve ayarlarınız korunur."
+          "description": "Önbelleğe alınmış oyun ve mağaza verilerini siler, böylece Zero bunları yeniden alır. Oyunlarınız, oturumlarınız ve ayarlarınız korunur."
         },
         "title": {
-          "resetHeroic": "Heroic'i Sıfırla",
+          "resetHeroic": "Zero'i Sıfırla",
           "clearCache": "Ön Belleği Temizle",
           "clearImagesCache": "Görsel önbelleğini temizle"
         },
         "resetHeroic": {
-          "help": "Bu, tüm Ayarları ve Önbelleği kaldıracak ancak Kurulu oyunlarınızı veya Epic kimlik bilgilerinizi kaldırmayacaktır. Heroic taşınabilir sürümlerinin (AppImage, WinPortable, ...) daha sonra el ile yeniden başlatılması gerekir.",
-          "description": "Heroic'i varsayılan ayarlarına döndürür. Kurulu oyunlar ve mağaza oturumları korunur."
+          "help": "Bu, tüm Ayarları ve Önbelleği kaldıracak ancak Kurulu oyunlarınızı veya Epic kimlik bilgilerinizi kaldırmayacaktır. Zero taşınabilir sürümlerinin (AppImage, WinPortable, ...) daha sonra el ile yeniden başlatılması gerekir.",
+          "description": "Zero'i varsayılan ayarlarına döndürür. Kurulu oyunlar ve mağaza oturumları korunur."
         },
         "clearImagesCache": {
           "description": "Yalnızca indirilmiş kapak görsellerini siler, böylece hız sınırlamasıyla yeniden indirilirler."
@@ -1108,10 +1090,10 @@
         "gamescopeDisplay": "Görüntüleme"
       },
       "pageSubtitle": {
-        "log": "Heroic günlüklerini okuyun ve paylaşın",
+        "log": "Zero günlüklerini okuyun ve paylaşın",
         "games_settings_defaults": "Yeni kurulan oyunlara uygulanan varsayılanlar",
         "general": "Başlatıcı tercihlerinizi yapılandırın",
-        "systeminfo": "Donanımınız ve Heroic'in çalıştırdığı sürümler",
+        "systeminfo": "Donanımınız ve Zero'in çalıştırdığı sürümler",
         "advanced": "Çalıştırılabilir dosyalar, deneysel özellikler ve bakım"
       },
       "clear-images-cache": "Görsel önbelleğini temizle",
@@ -1175,7 +1157,7 @@
         "reload": "Sayfayı yeniden yükle",
         "home": "Mağazanın ana sayfasına git",
         "enableGameInput": "Sayfa için klavye ve oyun kumandası girdisini etkinleştir",
-        "disableGameInput": "Oyun girdisini devre dışı bırak ve Heroic gezinmesine dön"
+        "disableGameInput": "Oyun girdisini devre dışı bırak ve Zero gezinmesine dön"
       }
     },
     "wine": {
@@ -1190,7 +1172,7 @@
         "search": "Sürümleri ara…",
         "open_folder": "Klasör Aç",
         "no-results": "Aramanızla eşleşen bir wine sürümü bulunamadı.",
-        "subtitle": "Heroic'in kullanabileceği Wine, Proton ve CrossOver sürümlerini indirin ve yönetin"
+        "subtitle": "Zero'in kullanabileceği Wine, Proton ve CrossOver sürümlerini indirin ve yönetin"
       },
       "release": "Çıkış Tarihi",
       "size": "Boyut",
@@ -1233,15 +1215,10 @@
       "noResultsTitle": "Oyun Bulunamadı",
       "description": "Epic, GOG.com, Amazon, itch.io veya Zoom hesaplarınızla <0>oturum açın</0>, oyunlarınız burada görünsün. Diğer kaynaklardan oyunları elle de ekleyebilirsiniz.",
       "title": "Kütüphaneniz boş.",
-      "backupHint": "Heroic yedeğiniz var mı? <2>Yedeği geri yükleyerek kaldığınız yerden devam edin</2>."
-    },
-    "adtraction-locked": {
-      "description": "track.adtraction.com alan adı yüklenememiş veya engellenmiş gibi görünüyor. Adtraction ile GOG mağazasında yaptığınız her satın alma işlemi Heroic'e maddi destek sağlar. Katkıda bulunmak istiyorsanız, engellemeyi kaldırmayı düşünebilirsiniz.",
-      "dont-show-again": "Bu uyarıyı bir daha gösterme",
-      "title": "Adtraction engellendi"
+      "backupHint": "Zero yedeğiniz var mı? <2>Yedeği geri yükleyerek kaldığınız yerden devam edin</2>."
     },
     "wineExplanation": {
-      "proton-ge": "GE-Proton, Glorious Eggroll tarafından oluşturulmuş bir Proton varyantıdır. umu başlatıcısıyla (Heroic'te varsayılan) birlikte kullanılmak üzere tasarlanmıştır.",
+      "proton-ge": "GE-Proton, Glorious Eggroll tarafından oluşturulmuş bir Proton varyantıdır. umu başlatıcısıyla (Zero'te varsayılan) birlikte kullanılmak üzere tasarlanmıştır.",
       "gpt": "Game Porting Toolkit, Apple tarafından geliştirilmiştir; M1+ yongalarına sahip Apple Silicon Mac'ler için önerilir ve DX12 kullanan yeni oyunlarda en iyi performansı gösterir.",
       "wine-crossover": "Wine-Crossover, Crossover OpenSource Wine projesine dayanmaktadır ve İntel tabanlı Mac'ler ile DX11 veya daha eski sürümdeki oyunlar için önerilmektedir.",
       "wine-staging-macos": "Wine-Staging-macOS, ana Wine projesine dayanmaktadır ve İntel Mac'ler ile DX11 veya daha eski sürümdeki oyunlar için, özellikle de DXMT aracıyla birlikte kullanıldığında tavsiye edilmektedir.",
@@ -1267,37 +1244,23 @@
         },
         "search": "Oyunlarınızı aramak için Arama çubuğunu kullanın.",
         "welcome": {
-          "intro": "Heroic Kütüphanesine hoş geldiniz! Burası farklı mağazalardaki tüm oyunlarınızı görebileceğiniz yerdir."
+          "intro": "Zero Kütüphanesine hoş geldiniz! Burası farklı mağazalardaki tüm oyunlarınızı görebileceğiniz yerdir."
         },
         "gameCard": "Oyun sayfasına gitmek, ayrıntıları görmek ve ayarları yapmak için oyun kartına sol tıklayın veya içerik menüsünü açmak için sağ tıklayın.",
         "searchTitle": "Ara"
       },
       "next": "Sonraki",
       "sidebar": {
-        "version": "Mevcut Heroic sürümünüzü kontrol edin, en son değişiklik günlüğünü görmek için tıklayın ve yardım simgesinden bu tura erişin.",
+        "version": "Mevcut Zero sürümünüzü kontrol edin, en son değişiklik günlüğünü görmek için tıklayın ve yardım simgesinden bu tura erişin.",
         "welcome": {
-          "intro": "Heroic'e Hoşgeldiniz! Bu kenar çubuğu, uygulamayı keşfetmek için tüm gezinme seçeneklerini içerir."
+          "intro": "Zero'e Hoşgeldiniz! Bu kenar çubuğu, uygulamayı keşfetmek için tüm gezinme seçeneklerini içerir."
         },
-        "welcomeTitle": "Heroic'e hoşgeldiniz!",
+        "welcomeTitle": "Zero'e hoşgeldiniz!",
         "generalTitle": "Genel"
       },
       "skip": "Atla",
       "startTour": "Tura Başlayın",
       "done": "Tamamla"
-    },
-    "analyticsModal": {
-      "disable": "Devre Dışı Bırak",
-      "enable": "Etkinleştir",
-      "info": {
-        "pt1": "Heroic uygulamayı geliştirmek için %100 anonim veri toplar.",
-        "pt3": "Heroic; kullanıcı adınız, IP adresiniz ya da e-postanız gibi kişisel bilgilerinizi asla toplamaz.",
-        "pt6": "Şeffaflık adına, topladığımız verileri Heroic günlüklerinde görebilirsiniz.",
-        "pt7": "Bu ayarı dilediğiniz zaman uygulama ayarlarından değiştirebilirsiniz.",
-        "pt2": "Heroic, şu temel verileri toplamak için Heroic ekibi tarafından kendi sunucularında barındırılan açık kaynaklı Plausible Analytics platformunu kullanır: Uygulama Sürümü, İşletim Sistemi, Sistem Mimarisi, Linux Dağıtımı, Bağlı Mağazalar ve Ülke.",
-        "pt4": "Bu veriler, kısıtlı kaynaklarımız ve kullanıcı geri bildirimleri doğrultusunda, bir sonraki adımda neye odaklanmamız gerektiği konusunda bize yol göstermek için kullanılır.",
-        "pt5": "Plausible Analytics; GDPR, CCPA ve PECR ile tamamen uyumludur."
-      },
-      "title": "Anonim Kullanım Verilerini Gönder"
     },
     "launch": {
       "options": "Başlatma Seçenekleri..."
@@ -1403,9 +1366,9 @@
         "label": "Para birimi"
       },
       "storeBadge": {
-        "gmgDrmHint": "Green Man Gaming - {{drm}} anahtarı, Heroic dışında etkinleştirilir",
-        "gmgHint": "Green Man Gaming — harici bir mağaza için anahtar, Heroic aracılığıyla yüklenemez",
-        "humbleHint": "Humble Bundle - harici bir mağaza için anahtar, Heroic aracılığıyla yüklenemez"
+        "gmgDrmHint": "Green Man Gaming - {{drm}} anahtarı, Zero dışında etkinleştirilir",
+        "gmgHint": "Green Man Gaming — harici bir mağaza için anahtar, Zero aracılığıyla yüklenemez",
+        "humbleHint": "Humble Bundle - harici bir mağaza için anahtar, Zero aracılığıyla yüklenemez"
       },
       "affiliateBanner": "Bu sayfadaki bağlantılar ortaklık bağlantılarıdır. Oyunları bu bağlantılar üzerinden satın almak Heroic'in geliştirilmesine destek olur."
     },
@@ -1488,17 +1451,6 @@
       "save": "Kaydet"
     },
     "General": "Genel",
-    "affiliate": {
-      "gogPrompt": {
-        "title": "GOG satın alımlarınızla Heroic'i destekleyin",
-        "toggle": "GOG ortaklık bağlantılarını kullan",
-        "description": "Heroic, GOG mağazasını ziyaret ettiğinizde GOG ortaklık bağlantılarını kullanabilir. Heroic üzerinden yönlendirildikten sonra bir şey satın alırsanız GOG bizimle küçük bir komisyon paylaşır; bu size ek bir maliyet getirmez. Hangi oyunları satın aldığınızı veya satın alımlarınızla ilgili başka herhangi bir bilgiyi görmeyiz ve takip etmeyiz: GOG yalnızca birinin Heroic'ten geldiğini bilir. Bu özellik varsayılan olarak kapalıdır ve istediğiniz zaman Heroic'in gelişmiş ayarlarından değiştirebilirsiniz."
-      },
-      "humblePrompt": {
-        "description": "Heroic, GOG mağazasını ziyaret ettiğinizde GOG ortaklık bağlantılarını kullanabilir. Heroic üzerinden yönlendirildikten sonra bir şey satın alırsanız GOG bizimle küçük bir komisyon paylaşır; bu size ek bir maliyet getirmez. Hangi oyunları satın aldığınızı veya satın alımlarınızla ilgili başka herhangi bir bilgiyi görmeyiz ve takip etmeyiz: GOG yalnızca birinin Heroic'ten geldiğini bilir. Bu özellik varsayılan olarak kapalıdır ve istediğiniz zaman Heroic'in gelişmiş ayarlarından değiştirebilirsiniz.",
-        "title": "GOG satın alımlarınızla Heroic'i destekleyin"
-      }
-    },
     "cloudSync": {
       "back": "Geri",
       "button": {
@@ -1532,7 +1484,7 @@
         "fileCount_other": "{{count}} dosya · {{size}}",
         "firstUpload": "İlk Bulut kopyasını oluşturur",
         "lastSync": "{{when}} eşitlendi",
-        "neverSynced": "Henüz Heroic üzerinden eşitlenmedi",
+        "neverSynced": "Henüz Zero üzerinden eşitlenmedi",
         "replaceCloud": "{{when}} alınan Bulut kopyasının yerine geçer"
       },
       "keepCloud": "Çöz: Steam Bulut kayıtlarını tut",
@@ -1603,7 +1555,7 @@
         "per-game": "Oyun ayarları"
       },
       "summaryValue": "Değer",
-      "version": "Heroic Sürümü",
+      "version": "Zero Sürümü",
       "wine-versions": "Wine sürümü"
     },
     "uncategorized": "Sınıflandırılmamış",
@@ -1773,7 +1725,7 @@
       "hoursPlayedShort": "{{hours}} saat",
       "tabs": "Oyun bilgisi",
       "detailsSection": "Ayrıntılar",
-      "heroicLogoAlt": "Heroic Games Başlatıcısı",
+      "heroicLogoAlt": "Zero Games Başlatıcısı",
       "info": "Info",
       "installation": "Kurulumu Durdur"
     },
@@ -1831,7 +1783,7 @@
         "install_anyway": "Evet (çoklu oyuncu özelliklerinin çalışmayabileceğini anlıyorum)",
         "multiplayer_message": "Hile koruması desteği bozuk veya engellenmiş. Oyun açılabilir ancak çok oyunculu özellikler çalışmayacaktır. Yine de yüklemek istiyor musunuz?",
         "ok": "Tamam",
-        "disabled_installation": "Bu oyun, işletim sisteminizle uyumlu olmayan ya da oyun geliştiricileri tarafından desteği etkinleştirilmemiş bir anti-hile yazılımı kullanıyor. Bu, çok oyunculu özelliklerin çalışmayacağı ve sizin (ya da Heroic ekibinin) bu konuda yapabileceği hiçbir şey olmadığı anlamına gelir.<br /><br />Bu oyunu yine de kurup denemek için Ayarlar > Gelişmiş bölümüne gidin ve “Hile engelleme özelliği bozuk olan veya reddedilen oyunların kurulmasına izin ver” seçeneğini işaretleyin.<br /><br />Bunun bir çözümü olmadığını ve oyunda yasaklanma riskine gireceğinizi unutmayın."
+        "disabled_installation": "Bu oyun, işletim sisteminizle uyumlu olmayan ya da oyun geliştiricileri tarafından desteği etkinleştirilmemiş bir anti-hile yazılımı kullanıyor. Bu, çok oyunculu özelliklerin çalışmayacağı ve sizin (ya da Zero ekibinin) bu konuda yapabileceği hiçbir şey olmadığı anlamına gelir.<br /><br />Bu oyunu yine de kurup denemek için Ayarlar > Gelişmiş bölümüne gidin ve “Hile engelleme özelliği bozuk olan veya reddedilen oyunların kurulmasına izin ver” seçeneğini işaretleyin.<br /><br />Bunun bir çözümü olmadığını ve oyunda yasaklanma riskine gireceğinizi unutmayın."
       },
       "flatpak-path-not-writtable": "Hata: Bu yola sandbox erişimi verilmedi, veri kaybı yaşanacak.",
       "free": "boş",
@@ -1874,13 +1826,13 @@
       "default": "Varsayılan"
     },
     "not_logged_in": {
-      "epic": "Heroic'te Epic hesabıyla giriş yapmadınız. Giriş yapmak için mağaza sayfasını kullanmayın, bunun yerine aşağıdaki düğmeye tıklayın:",
-      "gog": "Heroic'te GOG hesabıyla giriş yapmadınız. Giriş yapmak için mağaza sayfasını kullanmayın, bunun yerine aşağıdaki düğmeye tıklayın:",
+      "epic": "Zero'te Epic hesabıyla giriş yapmadınız. Giriş yapmak için mağaza sayfasını kullanmayın, bunun yerine aşağıdaki düğmeye tıklayın:",
+      "gog": "Zero'te GOG hesabıyla giriş yapmadınız. Giriş yapmak için mağaza sayfasını kullanmayın, bunun yerine aşağıdaki düğmeye tıklayın:",
       "login": "Giriş Yap",
       "title": "Giriş yapmadınız",
-      "amazon": "Heroic'te Amazon hesabıyla oturum açmadınız. Giriş yapmak için mağaza sayfasını kullanmayın. Bunun yerine aşağıdaki düğmeye tıklayın:",
-      "zoom": "Heroic'e Zoom hesabıyla giriş yapmadınız. Giriş yapmak için mağaza sayfasını kullanmayın, bunun yerine şu düğmeye tıklayın:",
-      "humble-bundle": "Heroic'te Amazon hesabıyla oturum açmadınız. Giriş yapmak için mağaza sayfasını kullanmayın. Bunun yerine aşağıdaki düğmeye tıklayın:"
+      "amazon": "Zero'te Amazon hesabıyla oturum açmadınız. Giriş yapmak için mağaza sayfasını kullanmayın. Bunun yerine aşağıdaki düğmeye tıklayın:",
+      "zoom": "Zero'e Zoom hesabıyla giriş yapmadınız. Giriş yapmak için mağaza sayfasını kullanmayın, bunun yerine şu düğmeye tıklayın:",
+      "humble-bundle": "Zero'te Amazon hesabıyla oturum açmadınız. Giriş yapmak için mağaza sayfasını kullanmayın. Bunun yerine aşağıdaki düğmeye tıklayın:"
     },
     "report_problem": "Bu oyunun çalışmasıyla ilgili bir sorun bildir",
     "sdl": {
@@ -1907,7 +1859,7 @@
         "proton-shortcuts": "Yazılım tespit edildi",
         "no-proton-shortcuts": {
           "title": "Kısayol bulunamadı",
-          "subtitle": "Heroic, yüklü herhangi bir yazılım tespit edemedi. Lütfen yürütülebilir dosyayı manuel olarak seçin."
+          "subtitle": "Zero, yüklü herhangi bir yazılım tespit edemedi. Lütfen yürütülebilir dosyayı manuel olarak seçin."
         }
       },
       "placeholder": {
@@ -2046,7 +1998,7 @@
     "third-party-managed": {
       "header": "Oyun üçüncü parti bir uygulama tarafından yönetiliyor",
       "notice1": "Bu oyun üçüncü parti {{application_name}} uygulaması tarafından yönetiliyor",
-      "notice2": "Kur'a bastıktan sonra, Heroic kurulum işlemini bitirmek için uygulamayı çalıştıracak"
+      "notice2": "Kur'a bastıktan sonra, Zero kurulum işlemini bitirmek için uygulamayı çalıştıracak"
     },
     "Open": "Aç",
     "queue": {
@@ -2079,7 +2031,7 @@
     },
     "itchio": {
       "import": {
-        "warning": "itch.io uygulamasıyla kurulan klasörler, güncellemeler dahil tamamen içe aktarılır. Diğer klasörlerde Heroic güncellemeleri denetleyemez ve oyunu kaldırmak oyun dosyalarını silmez."
+        "warning": "itch.io uygulamasıyla kurulan klasörler, güncellemeler dahil tamamen içe aktarılır. Diğer klasörlerde Zero güncellemeleri denetleyemez ve oyunu kaldırmak oyun dosyalarını silmez."
       },
       "status": {
         "bundle": "Paketler",
@@ -2097,7 +2049,7 @@
       "loggedOut": {
         "failed": "{{data}} alınamadı.",
         "message": "Çevrim içi özellikler çalışmayabilir.",
-        "title": "Steam hesabı Heroic'te oturum açmamış"
+        "title": "Steam hesabı Zero'te oturum açmamış"
       }
     },
     "store_status_warning": {
@@ -2153,7 +2105,7 @@
       },
       "notice": {
         "agree": "Kabul Ediyorum",
-        "text": "Bu özelliği kullanmak için Steam istemcisinin kurulu olması gerekir.\n\nSteam desteği yeni olduğundan Half-Life 2 gibi Valve yapımı oyunlar dahil bazı oyunlar başlamayabilir.\n\nÇevrim içi oyunlar için Steam istemcisinin çalışıyor olması gerekebilir. Hile korumalı oyunlar ise büyük olasılıkla çalışmaz.\n\nLütfen sorunları Discord veya GitHub üzerinden bildirin.",
+        "text": "Bu özelliği kullanmak için Steam istemcisinin kurulu olması gerekir.\n\nSteam desteği yeni olduğundan Half-Life 2 gibi Valve yapımı oyunlar dahil bazı oyunlar başlamayabilir.\n\nÇevrim içi oyunlar için Steam istemcisinin çalışıyor olması gerekebilir. Hile korumalı oyunlar ise büyük olasılıkla çalışmaz.\n\nLütfen sorunları GitHub üzerinden bildirin.",
         "title": "Dikkat"
       },
       "password": "Şifre",

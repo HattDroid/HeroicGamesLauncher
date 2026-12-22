@@ -154,10 +154,10 @@ export default function ImportExportSettings() {
     <div className="settingsSections">
       <SettingsCard
         glyph={Download}
-        title={t('import-export.export.title', 'Export Heroic')}
+        title={t('import-export.export.title', 'Export Zero')}
         description={t(
           'import-export.export.hint',
-          'Bundle Heroic settings, logins and library into a single zip file you can restore later or move to another machine.'
+          'Bundle Zero settings, logins and library into a single zip file you can restore later or move to another machine.'
         )}
         meta={t(
           'import-export.export.summary',
@@ -231,13 +231,13 @@ export default function ImportExportSettings() {
 
       <SettingsCard
         glyph={Upload}
-        title={t('import-export.import.title', 'Import a Heroic backup')}
+        title={t('import-export.import.title', 'Import a Zero backup')}
       >
         <SettingRow
           label={t('import-export.import.row', 'Restore from a backup file')}
           description={t(
             'import-export.import.hint',
-            'Start a step-by-step wizard to preview and apply a previously exported Heroic backup.'
+            'Start a step-by-step wizard to preview and apply a previously exported Zero backup.'
           )}
         >
           <Button variant="primary" onClick={() => setWizardOpen(true)}>
@@ -282,7 +282,7 @@ export default function ImportExportSettings() {
           <Alert variant="success">
             {t(
               'import-export.rollback.done',
-              'Rollback applied. Restart Heroic to apply all changes.'
+              'Rollback applied. Restart Zero to apply all changes.'
             )}
           </Alert>
         )}

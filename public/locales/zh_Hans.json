@@ -16,7 +16,7 @@
         "motion": "动效与交互",
         "appearance": "外观"
       },
-      "subtitle": "调整 Heroic 的外观与行为"
+      "subtitle": "调整 Zero 的外观与行为"
     },
     "add_game": "添加游戏",
     "anticheat": {
@@ -34,7 +34,7 @@
     },
     "box": {
       "cache-cleared": {
-        "message": "Heroic 缓存已清理。",
+        "message": "Zero 缓存已清理。",
         "title": "缓存已清理"
       },
       "choose": "选择",
@@ -85,15 +85,15 @@
           "generic": "遇到了某些错误！请尝试退出并重新登录你的 Epic 账号。 {{newline}} {{error}}"
         },
         "steam": {
-          "running": "Steam 正在运行。请退出 Steam 后重试，或者重启一次 Steam，以便 Heroic 在 Steam 运行时管理游戏快捷方式。",
-          "running-gamemode": "Heroic 需要重启一次 Steam 才能管理此设备上的 Steam 快捷方式。请重启 Steam 后重试。",
+          "running": "Steam 正在运行。请退出 Steam 后重试，或者重启一次 Steam，以便 Zero 在 Steam 运行时管理游戏快捷方式。",
+          "running-gamemode": "Zero 需要重启一次 Steam 才能管理此设备上的 Steam 快捷方式。请重启 Steam 后重试。",
           "exe-not-found": "当前路径 {{path}} 未找到游戏可执行文件",
           "no-windows-build": "未找到启动该 Steam 游戏的任何 Windows 条目。",
           "language-change": "无法更改游戏 {{game}} 的语言设置",
           "wine-not-ready": "Wine 的配置与此游戏不兼容。"
         },
         "executableNotFound": "未找到可执行文件",
-        "executableNotFoundMessage": "Heroic 未找到这款游戏的可执行文件。请在游戏设置中手动设置。",
+        "executableNotFoundMessage": "Zero 未找到这款游戏的可执行文件。请在游戏设置中手动设置。",
         "dxmt": {
           "message": "DXMT 下载出错！请检查你的网络连接！",
           "title": "DXMT 下载错误"
@@ -123,8 +123,8 @@
       },
       "reset-heroic": {
         "question": {
-          "message": "确认要重置 Heroic 吗？这会删除所有设置和缓存，但不会影响已安装的游戏或你的 Epic 登录凭据。便携版 Heroic (AppImage，WinPortable 等) 需要稍后手动重启。",
-          "title": "重置 Heroic"
+          "message": "确认要重置 Zero 吗？这会删除所有设置和缓存，但不会影响已安装的游戏或你的 Epic 登录凭据。便携版 Zero (AppImage，WinPortable 等) 需要稍后手动重启。",
+          "title": "重置 Zero"
         }
       },
       "runexe": {
@@ -174,11 +174,11 @@
         },
         "rosetta": {
           "title": "未找到 Rosetta",
-          "message": "Heroic 需要 Rosetta 在配备 Apple Silicon 芯片的 macOS 上正确运行。请用以下命令从 macOS 终端安装它：\"softwareupdate --install-rosetta\"，并重启 Heroic。 "
+          "message": "Zero 需要 Rosetta 在配备 Apple Silicon 芯片的 macOS 上正确运行。请用以下命令从 macOS 终端安装它：\"softwareupdate --install-rosetta\"，并重启 Zero。 "
         },
         "itchio": {
           "installer": {
-            "message": "Heroic 检测到 {{title}} 为安装版游戏（{{exe}}）。\n\nHeroic 会尝试将游戏静默安装到路径：\n{{path}}\n\n若稍后游戏仍然无法启动，请打开“游戏设置 > 高级 > 备选 EXE 程序”，然后选择正确的游戏可执行文件。\n\n继续安装？",
+            "message": "Zero 检测到 {{title}} 为安装版游戏（{{exe}}）。\n\nZero 会尝试将游戏静默安装到路径：\n{{path}}\n\n若稍后游戏仍然无法启动，请打开“游戏设置 > 高级 > 备选 EXE 程序”，然后选择正确的游戏可执行文件。\n\n继续安装？",
             "title": "检测到安装版游戏"
           }
         },
@@ -289,8 +289,8 @@
       "offline-notification-title": "离线"
     },
     "error": {
-      "recovery": "刷新游戏库通常能解决问题。若问题依旧存在，请尝试清理缓存或重置 Heroic。",
-      "version-caption": "Heroic {{version}}",
+      "recovery": "刷新游戏库通常能解决问题。若问题依旧存在，请尝试清理缓存或重置 Zero。",
+      "version-caption": "Zero {{version}}",
       "context": {
         "error": "错误",
         "game": "游戏",
@@ -300,29 +300,29 @@
       "install-info": {
         "trying-again": "正在重试……",
         "still-unavailable": "仍然不可用。尝试刷新游戏库，或从“更多”页面清理缓存。",
-        "description": "Heroic 无法从商店 {{store}} 加载游戏 {{game}} 的安装信息。",
+        "description": "Zero 无法从商店 {{store}} 加载游戏 {{game}} 的安装信息。",
         "title": "安装信息不可用",
         "try-again": "重试"
       },
-      "reload": "重新加载 Heroic",
+      "reload": "重新加载 Zero",
       "more-actions": "更多",
       "report-downloaded": "错误报告已下载。请将其附加到您在 GitHub 上反馈的问题中。",
       "retry-page": "重试此页面",
       "report-copied": "错误报告已复制。请将其粘贴到您在 GitHub 上反馈的问题中。",
       "reset-heroic": {
-        "message": "“重置 Heroic” 会移除 Heroic 的所有设置和游戏配置，然后重启应用。不过已安装的游戏、游戏前缀、下载的文件和商店登录信息都将被保留。"
+        "message": "“重置 Zero” 会移除 Zero 的所有设置和游戏配置，然后重启应用。不过已安装的游戏、游戏前缀、下载的文件和商店登录信息都将被保留。"
       },
       "boundary": {
-        "subtitle": "Heroic 无法加载当前页面。刷新页面通常可以解决问题。",
+        "subtitle": "Zero 无法加载当前页面。刷新页面通常可以解决问题。",
         "title": "遇到了某些问题"
       },
       "page": {
-        "subtitle": "Heroic 的其余部分仍在正常运行。请返回您的游戏库，或稍后重试此页面。",
+        "subtitle": "Zero 的其余部分仍在正常运行。请返回您的游戏库，或稍后重试此页面。",
         "title": "页面无法加载"
       },
       "report-download-failed": "错误报告下载失败，请重试。",
       "open-log-folder": "打开日志文件夹",
-      "report-copied-no-log": "错误报告已复制，但未包含 Heroic 日志（未发现日志）。",
+      "report-copied-no-log": "错误报告已复制，但未包含 Zero 日志（未发现日志）。",
       "technical-details": "技术细节",
       "unknown-store": "未知游戏商店",
       "show-full-message": "显示完整消息",
@@ -383,13 +383,12 @@
     },
     "help": {
       "amdfsr": "AMD FSR 1.0 全屏破解仅适用于 X11 下的 GE-Proton/TKG 版本。该功能不适用于 Valve 版 Proton 或上游 Wine 版本，并且不兼容 Wine-Wayland。",
-      "custom_themes_path": "请勿使用不可信来源的 CSS 文件。如有疑问，请在我们的 Discord 频道申请审核。",
       "custom_themes_wiki": "单击此处查看 Wiki，了解添加定制主题的更多详情。",
       "dxvk": "DXVK 是一款基于 Vulkan 实现 DirectX 9/10/11 的游戏兼容层。启用此项可能会改善兼容性，但也有概率带来一些问题（特别是基于旧版 DirectX 的游戏）。",
       "esync": "Esync 只支持 Proton 10 及更早的 Wine 补丁版本。它已从 Proton 11 中移除，并被上游 Wine 版本忽略。",
       "fsync": "仅当 NTSync 不可用时（例如内核版本早于 6.14，或 /dev/ntsync 不可用），才会使用 Fsync 作为备用方案。",
       "game_language": {
-        "fallback": "留空则使用 Heroic 语言偏好。",
+        "fallback": "留空则使用 Zero 语言偏好。",
         "in_game_config": "并非所有游戏都支持这种配置，某些游戏内置有独立的语言设置。",
         "valid_codes": "语言代码的有效性取决于具体游戏。"
       },
@@ -404,18 +403,18 @@
       },
       "preferSystemLibs": "自定义 Wine 版本(Wine- ge、Wine- lutris)随它们的库依赖项一起发布。启用此选项，这些附带的库将被忽略，Wine 将加载系统库。警告！如果不满足依赖关系，可能会出现问题。",
       "steam_path": {
-        "info": "此路径让 Heroic 确定 Steam 所用的 Proton 版本，用于添加非 Steam 游戏到 Steam。"
+        "info": "此路径让 Zero 确定 Steam 所用的 Proton 版本，用于添加非 Steam 游戏到 Steam。"
       },
       "steamruntime": "用于在 Steam Linux 运行时容器内运行原生 Linux 游戏。全局默认设置适用于未明确指定游戏运行方式的游戏；Proton 游戏会自动通过 umu 启动。",
       "sync": {
-        "part1": "大多数情况下，Heroic 启动器会正确猜测的存档的位置。但如果位置是错误的，请使用覆盖框更改。",
-        "part2": "如果你更改了 Wine 或 Proton 的前缀文件夹，则需要再次检查路径，因为 Proton 使用不同的前缀（/pfx）和用户名（steamuser）。你可以直接删除当前路径，退出同步设置页面再重新进入，Heroic 会使用正确的前缀重新检测文件夹。",
+        "part1": "大多数情况下，Zero 启动器会正确猜测的存档的位置。但如果位置是错误的，请使用覆盖框更改。",
+        "part2": "如果你更改了 Wine 或 Proton 的前缀文件夹，则需要再次检查路径，因为 Proton 使用不同的前缀（/pfx）和用户名（steamuser）。你可以直接删除当前路径，退出同步设置页面再重新进入，Zero 会使用正确的前缀重新检测文件夹。",
         "part3": "手动同步：选择下载以下载存储在云端的存档。选择上传将会把本地存档上传到云端。强制下载将会忽略本地版本，强制上传将会忽略云端版本。",
         "part4": "自动同步存档功能将会在每次开始和结束游戏时触发。"
       },
       "vkd3d": "VKD3D 是一款基于 Vulkan 实现 DirectX 12 的游戏兼容层。启用此项可能会显著改善兼容性。不适用于基于旧版 DirectX 的游戏（需要 DXVK）。",
       "wine": {
-        "part1": "Heroic 启动器会在以下文件夹中查找现有的 Wine/Proton/CrossOver：",
+        "part1": "Zero 启动器会在以下文件夹中查找现有的 Wine/Proton/CrossOver：",
         "part2": "如果在其它位置，请使用软链接连接到其中一个文件夹"
       },
       "disable_logs": "复选框切换为“开启”，可禁用大多数的日志信息写入（不包括关键信息）。请务必在上报任何问题之前关闭此设置。",
@@ -437,7 +436,7 @@
       },
       "content": {
         "defaultInstallPath": "这是安装游戏时预先选择的默认路径。",
-        "settingsDefault": "显示 Heroic 的所有设置及游戏的默认值。",
+        "settingsDefault": "显示 Zero 的所有设置及游戏的默认值。",
         "downloadManager": "显示正在下载/已完成的任务。",
         "wineManager": "安装不同版本的 Wine、Proton、Crossover 等。",
         "library": "显示您所拥有的全部游戏。",
@@ -458,17 +457,16 @@
         "close": "关闭帮助"
       },
       "msync": "Msync 旨在减少 wineserver 在 CPU 消耗巨大的游戏中的开销。开启它可能会改善受支持的 Linux 内核上的性能。",
-      "download_proton_steam": "启用后，GE-Proton 将被直接下载到 Steam 兼容性工具目录，而非默认 Heroic 路径。它会使用上方“默认 Steam 路径”设置中设定的 Steam 路径。",
+      "download_proton_steam": "启用后，GE-Proton 将被直接下载到 Steam 兼容性工具目录，而非默认 Zero 路径。它会使用上方“默认 Steam 路径”设置中设定的 Steam 路径。",
       "dxfpslimit": "设置基于 DirectX (9-12) 的游戏的帧率上限",
       "advertiseAvxForRosetta": "在 Apple Silicon Mac 机器上通过 Rosetta 运行 Windows 游戏时启用 AVX 指令集支持。这对于一些需要 AVX 支持的游戏如《死亡搁浅》等来说可能是必需的。",
       "wine-wayland": "Wine-Wayland 驱动支持在 Wayland 显示协议下原生运行游戏。该功能仍处于实验阶段，可能会导致部分游戏无法正常运行。对于 GE-Proton / Proton-CachyOS 版本，使用 `PROTON_ENABLE_WAYLAND` 变量开启功能；Valve 版 Proton 可能会忽略该变量。",
-      "analytics": "允许 Heroic 收集所有匿名使用数据，以帮助改进应用。需要重启才能生效。",
       "WoW64": "新版 WoW64 模式允许在 64 位 Wine 前缀下运行 32 位 Windows 游戏，而无需 32 位主机库。Wine 11 完全支持此功能，但 Proton 仍需手动启用。",
       "nvidiaprime": {
         "details": "在多 GPU 系统上使用独立显卡渲染游戏。仅适用于使用无头 GPU 进行渲染的游戏笔记本或台式机 (NVIDIA Optimus, AMD CrossFire)",
         "link": "前往 wiki 获取更多详情"
       },
-      "hide-window-on-protocol-launch": "从外部启动游戏时，保持 Heroic 窗口隐藏（比如从 Steam 启动被“添加到 Steam”的游戏）。",
+      "hide-window-on-protocol-launch": "从外部启动游戏时，保持 Zero 窗口隐藏（比如从 Steam 启动被“添加到 Steam”的游戏）。",
       "dlssUpgrade": "需要 GE-Proton / Proton-CachyOS 版本以及 NVIDIA RTX GPU。Valve 版 Proton 会忽略当前变量。",
       "disableProtonFixes": "当 Proton fix 导致游戏崩溃时，请启用此开关。这项设置仅影响由 UMU 应用的修复程序，不会影响 Proton 本身。",
       "fsr4Upgrade": "需要 GE-Proton / Proton-CachyOS 版本或 umu-protonfixes。Valve 版 Proton 可能已包含更新后的 DLL 文件。",
@@ -481,7 +479,7 @@
     "info": {
       "heroic": {
         "click-to-see-changelog": "单击查看变更日志",
-        "version": "Heroic 版本"
+        "version": "Zero 版本"
       },
       "save-sync": {
         "searching": "正在尝试检测正确的存档路径（单击取消）"
@@ -547,16 +545,8 @@
       "title_epic": "Epic Games",
       "title_gog": "GOG",
       "title_steam": "Steam",
-      "gog_affiliate": {
-        "confirm": {
-          "title": "是否启用 GOG 返利链接？",
-          "message": "当您通过 Heroic 购买 GOG 平台游戏时，会使用我们的返利链接。这将有助于资助软件开发，而您无需支付任何额外费用。您可以随时在高级设置中关闭此功能。"
-        },
-        "activate": "激活"
-      },
       "description_amazon": "领取并畅玩 Amazon Luna (Amazon Prime Gaming) 的游戏。",
       "description_steam": "购买并畅玩 Steam 游戏。",
-      "gog_support": "启用 GOG 返利链接，以帮助支持 Heroic。",
       "title_itchio": "itch.io",
       "browse_store": "浏览商店",
       "description_gog": "购买并畅玩无 DRM 的 GOG 游戏。",
@@ -740,7 +730,7 @@
       "default-install-path": "默认安装路径",
       "default-steam-path": "默认 Steam 路径",
       "defaultWinePrefix": "指定新的 Wine 前缀所在目录",
-      "disable_controller": "禁止通过控制器进行 Heroic 导航",
+      "disable_controller": "禁止通过控制器进行 Zero 导航",
       "discordRPC": "启用 Discord 的 Rich Presence（活动状态）",
       "download-no-https": "下载游戏时不使用 HTTPS 加密 (适用于从 CDN 缓存下载，例如 LanCache)",
       "egs-sync": "同步已安装的 Epic Games 游戏库",
@@ -781,11 +771,9 @@
       },
       "library_top_section": "游戏库置顶",
       "log": {
-        "instructions": "加入我们的 Discord 服务器，寻找 \"#-support\" 版块。阅读置顶主题帖 \"Read Me First | Frequently Asked Questions\"，并遵照指示分享以下日志以及与您的问题有关的任何信息。",
         "instructions_title": "问题反馈",
         "no-file": "未找到日志文件",
         "show-in-folder": "定位日志文件",
-        "join-heroic-discord": "加入我们的 Discord",
         "upload": {
           "button": "上传日志文件",
           "done": {
@@ -805,7 +793,7 @@
             "title": "是否上传日志文件？"
           },
           "error": {
-            "content": "上传日志文件失败。详情请查看 Heroic 的常规日志",
+            "content": "上传日志文件失败。详情请查看 Zero 的常规日志",
             "title": "上传失败",
             "manual_upload": "单击 “在文件夹中显示日志文件”按钮并手动上传“launch.log”文件到 Discord 或任何在线文件分享服务。"
           },
@@ -818,7 +806,7 @@
         "descriptiveNames": {
           "game-log": "{{gameTitle}} 的游戏日志",
           "gog": "GOG 日志",
-          "heroic": "常规 Heroic 日志",
+          "heroic": "常规 Zero 日志",
           "legendary": "Epic Games / Legendary 日志",
           "nile": "Amazon / Nile 日志",
           "zoom": "Zoom 日志",
@@ -842,7 +830,7 @@
       },
       "maxRecentGames": "最近玩过的游戏显示数量",
       "maxworkers": "最大并发下载线程数",
-      "minimize-on-launch": "游戏启动后最小化 Heroic",
+      "minimize-on-launch": "游戏启动后最小化 Zero",
       "offlinemode": "离线运行游戏",
       "prefered_language": "首选语言 (语言代码)",
       "preferSystemLibs": "首选系统库",
@@ -856,7 +844,7 @@
         "warning": "请仔细检查路径是否正确（点击重试）",
         "retry": "重新检测",
         "title": "存档位置",
-        "detect-failed": "无法自动检测到存档路径。请在下方手动选择路径，或查看 Heroic 日志以了解详情。"
+        "detect-failed": "无法自动检测到存档路径。请在下方手动选择路径，或查看 Zero 日志以了解详情。"
       },
       "select_theme": "选择主题",
       "showfps": "显示帧率（DX9/10/11）",
@@ -882,7 +870,7 @@
         "enableUpscaling": "启用超采样",
         "missingMsg": "无法在系统路径 (PATH) 中找到 Gamescope。请先进行安装，或将其添加到系统路径中。",
         "enableForceGrabCursor": "启用强制捕获鼠标光标",
-        "warningFlatpak": "未找到兼容的 Gamescope 版本。请安装带有 {{runtimeVersion}} 版本 runtime 的 Gamescope 的 flatpak 软件包，然后重启 Heroic。",
+        "warningFlatpak": "未找到兼容的 Gamescope 版本。请安装带有 {{runtimeVersion}} 版本 runtime 的 Gamescope 的 flatpak 软件包，然后重启 Zero。",
         "enableHDR": "启用 HDR",
         "enableLimiter-description": "通过 Gamescope 限制游戏帧率",
         "enableAdaptiveSync": "启用 Adaptive Sync (VRR)",
@@ -908,7 +896,7 @@
       },
       "disableUMU": "禁用 UMU",
       "custom_css": {
-        "warning": "警告：这应用到整个前端，意味着错误样式可以造成 Heroic 不稳定。如果有需要，可以手动在 `~/.config/heroic/config.json`文件中更改设置。不要从你不信任的来源复制样式。"
+        "warning": "警告：这应用到整个前端，意味着错误样式可以造成 Zero 不稳定。如果有需要，可以手动在 `~/.config/heroic/config.json`文件中更改设置。不要从你不信任的来源复制样式。"
       },
       "verboseLogs": {
         "description": "启用详细记录",
@@ -919,11 +907,10 @@
       "advertiseAvxForRosetta": "通告 Rosetta 的 AVX 支持",
       "wineWayland": "强制使用 Wine-Wayland 原生驱动（实验性）",
       "no-tray-icon": "隐藏系统托盘图标（需要重启）",
-      "analyticsOptIn": "发送匿名数据以帮助 Heroic 开发",
       "show_valve_proton": {
         "confirmation": {
           "dont_show": "不再显示",
-          "message": "建议在 Heroic 中使用 Proton 定制版（例如 GE-Proton、Proton-CachyOS 等），因为 Valve 版 Proton 缺少 winetricks 和 protofixes。当然，您仍可以按需使用 Valve 版本。",
+          "message": "建议在 Zero 中使用 Proton 定制版（例如 GE-Proton、Proton-CachyOS 等），因为 Valve 版 Proton 缺少 winetricks 和 protofixes。当然，您仍可以按需使用 Valve 版本。",
           "show": "我明白了，显示它们",
           "title": "是否继续？"
         },
@@ -938,7 +925,7 @@
       "nvidiaprime": {
         "description": "PRIME GPU 分载（NVIDIA Optimus / AMD 混合显卡）"
       },
-      "hide-window-on-protocol-launch": "通过 heroic:// 链接启动游戏时隐藏 Heroic 窗口",
+      "hide-window-on-protocol-launch": "通过 heroic:// 链接启动游戏时隐藏 Zero 窗口",
       "steamRuntime": {
         "label": "Steam 运行时库（原生 Linux 游戏）",
         "noRuntimeOption": "无（在主机运行）",
@@ -950,12 +937,12 @@
         "running": "正在运行……"
       },
       "minimizeOnLaunch": {
-        "description": "游戏启动后 Heroic 置于后台运行"
+        "description": "游戏启动后 Zero 置于后台运行"
       },
       "framelessWindow": {
-        "description": "隐藏原生标题栏，并使用 Heroic 自带的窗口控件"
+        "description": "隐藏原生标题栏，并使用 Zero 自带的窗口控件"
       },
-      "start-in-console-mode-description": "以专为游戏控制器打造的界面来打开 Heroic",
+      "start-in-console-mode-description": "以专为游戏控制器打造的界面来打开 Zero",
       "msync-description": "使用 macOS 同步原语以加速多线程游戏",
       "winecfg": {
         "description": "打开该前缀的 Wine 配置面板"
@@ -965,9 +952,6 @@
         "cometSupport": "启用 GOG Galaxy 功能，例如成就、多人游戏等"
       },
       "autoUpdateGames-description": "及时下载游戏更新",
-      "analytics": {
-        "description": "分享匿名使用数据以帮助改善 Heroic"
-      },
       "nvidiaPrime": {
         "description": "使用 NVIDIA 独立显卡而不是集成显卡运行游戏"
       },
@@ -980,10 +964,9 @@
         "description": "在 64 位前缀中运行 32 位游戏，无需单独的前缀"
       },
       "showfps-description": "游戏顶部显示帧率",
-      "hideChangelogsOnStartup-description": "Heroic 更新后不显示发行日志",
-      "disableGOGAffiliate": "停用 GOG 返利链接",
+      "hideChangelogsOnStartup-description": "Zero 更新后不显示发行日志",
       "disableController": {
-        "description": "禁用 Heroic 游戏手柄输入支持"
+        "description": "禁用 Zero 游戏手柄输入支持"
       },
       "disableDiscounts": "停用“优惠”页",
       "playtimeSync": {
@@ -1029,7 +1012,6 @@
         "signIn": "登录 Windows Steam",
         "opening": "正在启动 Windows Steam……"
       },
-      "disableGOGAffiliateDescription": "启用返利链接后，通过 Heroic 购买 GOG 游戏有助于支持本项目。",
       "maxworkers-description": "线程数越多，下载速度越快，但 CPU 和带宽占用率也越高。Max 模式下会使用所有 CPU 核心。",
       "wineWayland-description": "通过实验性的 Wine-Wayland 驱动程序运行游戏",
       "useOptiScaler": "启用 OptiScaler",
@@ -1053,7 +1035,7 @@
       "disableGuideButton": {
         "description": "禁止使用“Guide/PS”按键进入全屏模式。您仍然可以从游戏库中进入全屏模式。"
       },
-      "wineprefix-save-warning": "若更改 Wine 前缀或 Wine/Proton 版本，Heroic 可能丢失游戏数据的保存位置。请在启动游戏前检查“云存档”标签页。",
+      "wineprefix-save-warning": "若更改 Wine 前缀或 Wine/Proton 版本，Zero 可能丢失游戏数据的保存位置。请在启动游戏前检查“云存档”标签页。",
       "disableNTSync-description": "若游戏在使用 NTSync 时出现卡顿或死机，回退到 fsync/wineserver。",
       "disableProtonFixes": "禁用 UMU 游戏修复",
       "backupSaves": "每次同步时备份存档",
@@ -1105,7 +1087,7 @@
         "installing": "安装 BattlEye 运行时中...",
         "name": "BattlEye 反作弊运行时库（legacy）"
       },
-      "clear-cache": "清理 Heroic 缓存",
+      "clear-cache": "清理 Zero 缓存",
       "copiedToClipboard": "已复制到剪贴板！",
       "copyToClipboard": "复制所有设置到剪贴板",
       "default_hint": "本小节仅用于更改游戏安装时的默认设置。若您想更改已安装游戏的设置，请前往游戏页面进行设置。",
@@ -1141,7 +1123,7 @@
         "importExport": "导入 / 导出"
       },
       "open-config-file": "打开配置文件",
-      "reset-heroic": "重置 Heroic",
+      "reset-heroic": "重置 Zero",
       "saves": {
         "gog_linux_native_warning": "Linux 原生游戏不支持 GOG 的云存档功能。请改用 Windows 版本。",
         "not_supported": "这款游戏不支持云存档功能。"
@@ -1168,7 +1150,7 @@
       },
       "advanced": {
         "clearCache": {
-          "help10": "Heroic 配置",
+          "help10": "Zero 配置",
           "help3": "Legendary 库信息（游戏列表、安装对话框信息、游戏信息等）",
           "help4": "GOG 库信息（游戏列表、安装对话框信息、API 信息（例如系统要求）等）",
           "help1": "此操作将清理以下缓存：",
@@ -1178,15 +1160,15 @@
           "help6": "这**不会**删除：",
           "help9": "游戏设置",
           "help8": "已安装游戏",
-          "description": "清理游戏缓存和商店缓存数据，后续 Heroic 会重新获取。您的游戏信息、登录信息和设置将被保留。"
+          "description": "清理游戏缓存和商店缓存数据，后续 Zero 会重新获取。您的游戏信息、登录信息和设置将被保留。"
         },
         "resetHeroic": {
-          "help": "这将清除所有设置和缓存，但不会删除您已安装的游戏或您的 Epic 账号信息。便携版 Heroic（AppImage、WinPortable 等）在此之后需要手动重启。",
-          "description": "恢复 Heroic 默认设置。已安装的游戏和商店登录信息将被保留。"
+          "help": "这将清除所有设置和缓存，但不会删除您已安装的游戏或您的 Epic 账号信息。便携版 Zero（AppImage、WinPortable 等）在此之后需要手动重启。",
+          "description": "恢复 Zero 默认设置。已安装的游戏和商店登录信息将被保留。"
         },
         "title": {
           "clearCache": "清理缓存",
-          "resetHeroic": "重置 Heroic",
+          "resetHeroic": "重置 Zero",
           "clearImagesCache": "清理图片缓存"
         },
         "clearImagesCache": {
@@ -1342,7 +1324,7 @@
         "update": "更新",
         "settings": "设置",
         "no-results": "未找到匹配的 Wine 版本。",
-        "subtitle": "下载并管理 Heroic 可以使用的 Wine、Proton 和 CrossOver 构建版本"
+        "subtitle": "下载并管理 Zero 可以使用的 Wine、Proton 和 CrossOver 构建版本"
       },
       "release": "发行日期",
       "size": "大小",
@@ -1392,12 +1374,7 @@
       "noResultsTitle": "未找到游戏",
       "description": "<0>登录</0>您的 Epic、GOG、Amazon、itch.io 或 Zoom 账户，随后您的游戏将在此显示。您也可以手动添加其他来源的游戏。",
       "title": "当前游戏库为空。",
-      "backupHint": "拥有 Heroic 备份？<2>从备份恢复后，即可从上次中断的地方继续</2>。"
-    },
-    "adtraction-locked": {
-      "dont-show-again": "不再显示",
-      "title": "Adtraction 域名被屏蔽",
-      "description": "域名 track.adtraction.com 似乎无法加载或者已被屏蔽。借助 Adtraction 服务，您在 GOG 商店的任何购买行为都将化为对 Heroic 的经济支持。如果您希望贡献一份力量，请考虑解除对此域名的屏蔽。"
+      "backupHint": "拥有 Zero 备份？<2>从备份恢复后，即可从上次中断的地方继续</2>。"
     },
     "categories-manager": {
       "confirm-rename": "确认将“{{oldName}}“重命名为“{{newName}}”",
@@ -1428,37 +1405,23 @@
         "endTitle": "玩得开心！",
         "sectionActions": "选择“全屏模式”会进入全屏界面（支持游戏控制器）。选择“添加游戏”会启动向导，可以添加侧载应用程序、可执行文件、脚本文件或网页 URL 等。",
         "actions": "该功能区可以：切换游戏库布局（网格/列表），切换首字母排序，优先显示已安装的游戏，启用首字母筛选，刷新你的游戏库，以及重新开始入门指南。",
-        "empty": "您的游戏库目前为空。请使用侧边栏的“商店”进行登录，或者使用“添加游戏”加载任何您想读取的本地游戏，或者从“设置”里恢复 Heroic 备份数据。",
+        "empty": "您的游戏库目前为空。请使用侧边栏的“商店”进行登录，或者使用“添加游戏”加载任何您想读取的本地游戏，或者从“设置”里恢复 Zero 备份数据。",
         "emptyTitle": "让我们把游戏库填满"
       },
       "sidebar": {
         "version": "点击版本号查看更新日志；点击旁边的问号按钮可以重新访问此入门指南。",
         "welcome": {
-          "intro": "欢迎来到 Heroic！这是您用来在不同界面之间切换的导航栏。"
+          "intro": "欢迎来到 Zero！这是您用来在不同界面之间切换的导航栏。"
         },
         "generalTitle": "常规",
-        "welcomeTitle": "欢迎来到 Heroic",
-        "general": "在“常规”分组可以查看游戏库、游戏商店、优惠信息、下载界面、辅助功能以及 Heroic 设置，底部有“退出”按钮。",
+        "welcomeTitle": "欢迎来到 Zero",
+        "general": "在“常规”分组可以查看游戏库、游戏商店、优惠信息、下载界面、辅助功能以及 Zero 设置，底部有“退出”按钮。",
         "versionTitle": "版本更新与帮助"
       },
       "skip": "跳过",
       "startTour": "开始入门指南",
       "next": "下一步",
       "done": "完成"
-    },
-    "analyticsModal": {
-      "disable": "禁用",
-      "enable": "启用",
-      "info": {
-        "pt1": "Heroic 会收集所有匿名数据以改进应用。",
-        "pt2": "Heroic 采用自托管的开源服务平台 Plausible Analytics 收集基本数据，包括：应用版本、操作系统、系统架构、Linux 分发版本、关联的游戏商店、所在国家/地区。",
-        "pt3": "Heroic 从不收集任何个人信息，包括用户名、IP 地址或电子邮箱。",
-        "pt4": "由于资源与用户反馈信息有限，上述数据能帮助我们调整后续开发计划。",
-        "pt5": "Plausible Analytics 严格遵守 GDPR、CCPA 和 PECR 的要求。",
-        "pt6": "为提升数据透明度，您可以在 Heroic 的日志中查看我们收集的数据。",
-        "pt7": "您可以在应用设置中随时更改这一设置。"
-      },
-      "title": "发送匿名分析信息"
     },
     "launch": {
       "options": "启动选项..."
@@ -1548,9 +1511,9 @@
         "label": "货币"
       },
       "storeBadge": {
-        "gmgDrmHint": "Green Man Gaming —— {{drm}} 激活码，无法在 Heroic 内兑换",
-        "gmgHint": "Green Man Gaming —— 用于外部商店的激活码，无法通过 Heroic 激活安装",
-        "humbleHint": "Humble Bundle —— 用于外部商店的激活码，无法通过 Heroic 激活安装"
+        "gmgDrmHint": "Green Man Gaming —— {{drm}} 激活码，无法在 Zero 内兑换",
+        "gmgHint": "Green Man Gaming —— 用于外部商店的激活码，无法通过 Zero 激活安装",
+        "humbleHint": "Humble Bundle —— 用于外部商店的激活码，无法通过 Zero 激活安装"
       }
     },
     "steamgriddb": {
@@ -1646,12 +1609,6 @@
       "remove": "移除"
     },
     "General": "常规",
-    "affiliate": {
-      "gogPrompt": {
-        "title": "通过 GOG 交易来支持 Heroic",
-        "toggle": "使用 GOG 返利链接"
-      }
-    },
     "cloudSync": {
       "back": "返回",
       "button": {
@@ -1681,7 +1638,7 @@
         "firstUpload": "创建第一份云存档",
         "replaceCloud": "替换 {{when}} 的云存档",
         "lastSync": "上次同步：{{when}}",
-        "neverSynced": "暂未从 Heroic 同步",
+        "neverSynced": "暂未从 Zero 同步",
         "discardCloud": "丢弃 {{when}} 的云存档",
         "fileCount_one": "{{count}} 个文件 · {{size}}",
         "cloudEmpty": "Steam 云端目前为空",
@@ -1764,7 +1721,7 @@
         "pick-file": "选择备份文件"
       },
       "summaryValue": "值",
-      "version": "Heroic 版本",
+      "version": "Zero 版本",
       "wine-versions": "Wine 版本",
       "step7": {
         "applying": "正在恢复备份数据……",
@@ -1772,7 +1729,7 @@
         "queued_one": "{{count}} 款游戏已添加到下载队列。",
         "rollback-hint": "已保存回滚快照。稍后您可以从“设置 > 导入/导出”撤销该导入操作。",
         "restart-body": "部分设置更改会缓存于内存中，仅在应用重启后才会生效。",
-        "restart-title": "重启 Heroic 以应用所有更改",
+        "restart-title": "重启 Zero 以应用所有更改",
         "wine-progress-title": "正在安装 Wine / Proton 版本 ({{current}}/{{total}})",
         "queued_other": "{{count}} 款游戏已添加到下载队列。",
         "success": "备份恢复成功",
@@ -1780,25 +1737,25 @@
         "restart-btn": "立即重启",
         "wine-progress-body": "请稍候——所有选定版本安装完成前，重启和关闭功能将被禁用。"
       },
-      "invalid-backup": "无效的 Heroic 备份文件。",
+      "invalid-backup": "无效的 Zero 备份文件。",
       "export": {
         "run": "导出",
         "output": "导出到",
-        "title": "备份 Heroic 数据",
+        "title": "备份 Zero 数据",
         "filename": "文件名",
         "output-placeholder": "选择文件夹……",
         "running": "导出中……",
-        "hint": "将 Heroic 设置、登录信息和游戏库打包为一个压缩文件，以便后续恢复数据，或迁移数据到另一台设备。",
+        "hint": "将 Zero 设置、登录信息和游戏库打包为一个压缩文件，以便后续恢复数据，或迁移数据到另一台设备。",
         "done": "保存到",
         "failed": "导出失败",
         "pickDir": "选择保存备份文件的位置"
       },
       "categories": "自定义分类",
       "import": {
-        "hint": "启动分步向导，预览并应用之前导出的 Heroic 备份。",
+        "hint": "启动分步向导，预览并应用之前导出的 Zero 备份。",
         "row": "从备份文件恢复",
         "open": "启动导入向导",
-        "title": "导入 Heroic 备份"
+        "title": "导入 Zero 备份"
       },
       "platform-limitations": {
         "paths": "跨操作系统导入的游戏的安装路径通常会失效，因此部分导入的游戏可能需要在后续步骤中重新安装，或修复其安装路径。",
@@ -1813,7 +1770,7 @@
         "run": "回滚上次导入",
         "saved": "已保存",
         "confirm-title": "回滚上次导入？",
-        "done": "回滚成功。重启 Heroic 以应用所有更改。",
+        "done": "回滚成功。重启 Zero 以应用所有更改。",
         "hint": "上一次导入过程中保存了回滚快照。使用此按钮可恢复到该状态。",
         "confirm-message": "这将还原上次导入所做的关于设置、登录信息和游戏库的更改。此操作无法撤销。",
         "failed": "回滚失败",
@@ -1821,10 +1778,10 @@
       },
       "apply": "从备份中恢复",
       "validating": "正在验证……",
-      "wizard-title": "导入 Heroic 备份",
+      "wizard-title": "导入 Zero 备份",
       "sideloaded": "已侧载",
-      "pick-backup": "选择一份 Heroic 备份存档",
-      "unsupported-format": "该备份使用的格式过新，当前 Heroic 版本不支持。",
+      "pick-backup": "选择一份 Zero 备份存档",
+      "unsupported-format": "该备份使用的格式过新，当前 Zero 版本不支持。",
       "different-platform": "与当前平台（{{current}}）不一致"
     },
     "uncategorized": "未分类",
@@ -2011,7 +1968,7 @@
       "achievements": "成就",
       "about": "关于",
       "detailsSection": "详情",
-      "heroicLogoAlt": "Heroic 游戏启动器",
+      "heroicLogoAlt": "Zero 游戏启动器",
       "info": "信息",
       "installation": "停止安装"
     },
@@ -2060,7 +2017,7 @@
         "install_anyway": "是（我了解多玩家功能不会正常工作）",
         "multiplayer_message": "反作弊支持损坏或被拒绝。可以打开游戏但多玩家功能不会正常工作。你仍要安装它吗？",
         "ok": "确定",
-        "disabled_installation": "此游戏使用的反作弊软件与你的操作系统不兼容，或者游戏开发者未启用支持。这意味着多人游戏功能将无法使用，你（或 Heroic 团队）对此无能为力。<br /><br />要安装此游戏并尝试运行，请前往设置、高级，并勾选允许安装反作弊损坏或被拒绝的游戏选项。<br /><br />请注意，目前没有解决方案，你可能会在游戏中面临被封禁的风险。"
+        "disabled_installation": "此游戏使用的反作弊软件与你的操作系统不兼容，或者游戏开发者未启用支持。这意味着多人游戏功能将无法使用，你（或 Zero 团队）对此无能为力。<br /><br />要安装此游戏并尝试运行，请前往设置、高级，并勾选允许安装反作弊损坏或被拒绝的游戏选项。<br /><br />请注意，目前没有解决方案，你可能会在游戏中面临被封禁的风险。"
       },
       "flatpak-path-not-writtable": "错误：未授予此路径沙盒访问权限，可能发生数据丢失。",
       "tabs": {
@@ -2091,12 +2048,12 @@
       "default": "默认"
     },
     "not_logged_in": {
-      "epic": "你在 Heroic 中未登录 Epic 账号。不要使用商店页面进行登录，请单击下面的按钮：",
-      "gog": "你在 Heroic 中未登录 GOG 账号。不要使用商店页面进行登录，请单击下面的按钮：",
+      "epic": "你在 Zero 中未登录 Epic 账号。不要使用商店页面进行登录，请单击下面的按钮：",
+      "gog": "你在 Zero 中未登录 GOG 账号。不要使用商店页面进行登录，请单击下面的按钮：",
       "login": "登录",
       "title": "你未登录",
-      "amazon": "你在 Heroic 中未登录 Amazon 账号。不要使用商店页面进行登录，请点击下面的按钮：",
-      "zoom": "您在 Heroic 中没有用 Zoom 账户登录。别用商店页面登录，请单击下面的按钮："
+      "amazon": "你在 Zero 中未登录 Amazon 账号。不要使用商店页面进行登录，请点击下面的按钮：",
+      "zoom": "您在 Zero 中没有用 Zoom 账户登录。别用商店页面登录，请单击下面的按钮："
     },
     "report_problem": "报告运行此游戏时出现的问题",
     "sdl": {
@@ -2231,7 +2188,7 @@
     },
     "third-party-managed": {
       "header": "此游戏由第三方程序管理",
-      "notice2": "单击“安装”后，Heroic 为了完成安装过程将运行程序",
+      "notice2": "单击“安装”后，Zero 为了完成安装过程将运行程序",
       "notice1": "此游戏由下列第三方程序程序管理： \"{{application_name}}\""
     },
     "wikiLink": "关于此游戏的重要信息，请阅读：&nbsp;<1>打开页面</1>",

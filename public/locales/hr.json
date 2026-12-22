@@ -23,7 +23,7 @@
     },
     "box": {
       "cache-cleared": {
-        "message": "Heroic cache je očišćen.",
+        "message": "Zero cache je očišćen.",
         "title": "Cache očišćen"
       },
       "choose": "Odaberi",
@@ -92,8 +92,8 @@
       },
       "reset-heroic": {
         "question": {
-          "message": "Are you sure you want to reset Heroic? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards.",
-          "title": "Reset Heroic"
+          "message": "Are you sure you want to reset Zero? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards.",
+          "title": "Reset Zero"
         }
       },
       "runexe": {
@@ -200,7 +200,7 @@
       "offline-notification-title": "offline"
     },
     "error": {
-      "version-caption": "Heroic verzija",
+      "version-caption": "Zero verzija",
       "context": {
         "error": "Error",
         "game": "Igrice",
@@ -232,13 +232,12 @@
     },
     "help": {
       "amdfsr": "AMD's FSR helps boost framerate by upscaling lower resolutions in Fullscreen Mode. Image quality increases from 5 to 1 at the cost of a slight performance hit. Enabling may improve performance.",
-      "custom_themes_path": "Do not use CSS files from untrusted sources. When in doubt, ask for a review in our Discord channel.",
       "custom_themes_wiki": "Check the Wiki for more details on adding custom themes. Click here.",
       "dxvk": "DXVK is a Vulkan-based translational layer for DirectX 9, 10 and 11 games. Enabling may improve compatibility. Might cause issues especially for older DirectX games.",
       "esync": "Esync aims to reduce wineserver overhead in CPU-intensive games. Enabling may improve performance.",
       "fsync": "Fsync aims to reduce wineserver overhead in CPU-intensive games. Enabling may improve performance on supported Linux kernels.",
       "game_language": {
-        "fallback": "Leave blank to use Heroic's language.",
+        "fallback": "Leave blank to use Zero's language.",
         "in_game_config": "Not all games support this configuration, some have in-game language setting.",
         "valid_codes": "Važeći kodovi jezika ovise o igri."
       },
@@ -253,18 +252,18 @@
       },
       "preferSystemLibs": "Custom Wine versions (Wine-GE, Wine-Lutris) are shipped with their library dependencies. By enabling this option, these shipped libraries will be ignored and Wine will load system libraries instead. Warning! Issues may occur if dependencies are not met.",
       "steam_path": {
-        "info": "Ova staza omogućuje Heroicu odrediti koju verziju Proton Steama koristi za dodavanje ne-Steamskih igara u Steam."
+        "info": "Ova staza omogućuje Zerou odrediti koju verziju Proton Steama koristi za dodavanje ne-Steamskih igara u Steam."
       },
       "steamruntime": "Custom libraries provided by Steam to help run Linux and Windows (Proton) games. Enabling might improve compatibility.",
       "sync": {
-        "part1": "Heroic pokušava pogoditi točnu lokaciju podata i ovo če raditi u večini sličaja. U sličaju da je mapa kriva, koristi premjesti polje da ju promijeniš.",
-        "part2": "U sličaju da promijeti mapu podata za WINE/PROTON, morat če te provjeriti mapu opet pošto PROTON koristi drugu mapu (/pfx) i korisničko ime (steamuser). Tako da možete jednostavno obrisati trenutni mapu i pokušati ponovno u postavke sinkronizacije da Heroic pogodi pravi put.",
+        "part1": "Zero pokušava pogoditi točnu lokaciju podata i ovo če raditi u večini sličaja. U sličaju da je mapa kriva, koristi premjesti polje da ju promijeniš.",
+        "part2": "U sličaju da promijeti mapu podata za WINE/PROTON, morat če te provjeriti mapu opet pošto PROTON koristi drugu mapu (/pfx) i korisničko ime (steamuser). Tako da možete jednostavno obrisati trenutni mapu i pokušati ponovno u postavke sinkronizacije da Zero pogodi pravi put.",
         "part3": "Manualna sinkronizacija: Odaberi Preuzimanje da preuzmeš podatke od igara sa Cloud-a. Prebacivanje za prebaciti lokalne datoteke u Cloud. Forsirano preuzimanje i prebacivanje će ignorirati lokalne verzije i one u Cloud-u.",
         "part4": "Sinkroniziranje se automatski radi svaki put kada pokrenete igru i nakon završetka igranja."
       },
       "vkd3d": "VKD3D is a Vulkan-based translational layer for DirectX 12 games. Enabling may improve compatibility significantly. Has no effect on older DirectX games.",
       "wine": {
-        "part1": "Heroic traži verzije za WIne, Proton i CrossOver u sljedečim mapama:",
+        "part1": "Zero traži verzije za WIne, Proton i CrossOver u sljedečim mapama:",
         "part2": "Za druga mjesta, koristite simbolični link do tih mapa"
       },
       "disable_logs": "Uključite ovaj potvrdni okvir kako biste onemogućili većinu pisanja u datoteke dnevnika (kritične informacije se uvijek bilježe). Obavezno ISKLJUČITE ovu postavku prije nego prijavite bilo kakav problem.",
@@ -288,7 +287,7 @@
     "info": {
       "heroic": {
         "click-to-see-changelog": "Click to see changelog",
-        "version": "Heroic verzija"
+        "version": "Zero verzija"
       },
       "save-sync": {
         "searching": "Trying to detect the correct save folder (click to cancel)"
@@ -338,10 +337,7 @@
         "title": "Logout"
       },
       "title_epic": "Epic igre",
-      "title_gog": "GOG",
-      "gog_affiliate": {
-        "activate": "Activate"
-      }
+      "title_gog": "GOG"
     },
     "message": {
       "sync": "Sinkroniziranje završeno",
@@ -484,7 +480,7 @@
       "default-install-path": "Zadana staza instalacije",
       "default-steam-path": "Zadana staza Steama",
       "defaultWinePrefix": "Set Folder for new Wine Prefixes",
-      "disable_controller": "Disable Heroic navigation using controller",
+      "disable_controller": "Disable Zero navigation using controller",
       "discordRPC": "Enable Discord Rich Presence",
       "download-no-https": "Download games without HTTPS (useful for CDNs e.g. LanCache)",
       "egs-sync": "Sinkroniziraj s instaliranim Epic igrama",
@@ -524,7 +520,6 @@
       },
       "library_top_section": "Library Top Section",
       "log": {
-        "instructions": "Pridružite se našem Discordu i potražite odjeljak za \"#-podršku\". Pročitajte prikvačenu nit \"Prvo me pročitaj | Često postavljana pitanja\" i slijedite upute za dijeljenje ovih zapisa i svih relevantnih informacija o vašem problemu.",
         "instructions_title": "How to report a problem?",
         "no-file": "Nije pronađena nijedna datoteka dnevnika",
         "show-in-folder": "Show log file in folder",
@@ -547,7 +542,7 @@
       },
       "maxRecentGames": "Recent Games to Show",
       "maxworkers": "Maksimalan broj radnika za preuzimanje",
-      "minimize-on-launch": "Minimize Heroic After Game Launch",
+      "minimize-on-launch": "Minimize Zero After Game Launch",
       "offlinemode": "Pokreni igre bez internetske veze",
       "prefered_language": "Prefered Language (Language Code)",
       "preferSystemLibs": "Prefer system libraries",
@@ -592,7 +587,7 @@
         "installing": "Instaliranje rednog vremena BattlEye …",
         "name": "BattlEye AntiCheat Runtime"
       },
-      "clear-cache": "Izbriši Heroic predmemoriju",
+      "clear-cache": "Izbriši Zero predmemoriju",
       "copiedToClipboard": "Kopirano u međuspremnik!",
       "copyToClipboard": "Kopiraj sve postavke u međuspremnik",
       "default_hint": "Changes in this section only apply as default values when installing games. If you want to change the settings of an already installed game, use the Settings button in the game page.",
@@ -623,17 +618,17 @@
         "categories": "Kategorije"
       },
       "open-config-file": "Open Config File",
-      "reset-heroic": "Reset Heroic",
+      "reset-heroic": "Reset Zero",
       "advanced": {
         "clearCache": {
           "help8": "Installed Games",
           "help9": "Game settings"
         },
         "title": {
-          "resetHeroic": "Reset Heroic"
+          "resetHeroic": "Reset Zero"
         },
         "resetHeroic": {
-          "help": "Are you sure you want to reset Heroic? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards."
+          "help": "Are you sure you want to reset Zero? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards."
         }
       },
       "systemInformation": {
@@ -734,11 +729,6 @@
         "generalTitle": "Općenito"
       }
     },
-    "adtraction-locked": {
-      "dont-show-again": "Ne prikazuj ovo upozorenje opet",
-      "title": "Adtraction je blokiran",
-      "description": "Čini se da se track.adtraction.com domena nije mogla učitati ili je blokirana. S adtraction-om bilo koja kupnja koju obavite u GOG trgovini financijski podupire Heroic. Razmotrite uklanjanje blokade ako želite doprinijeti."
-    },
     "window": {
       "close": "Zatvori",
       "maximize": "Maksimiziraj prozor",
@@ -747,10 +737,6 @@
     },
     "categories-manager": {
       "add": "Dodaj"
-    },
-    "analyticsModal": {
-      "disable": "Disable",
-      "enable": "Enable"
     },
     "launch": {
       "options": "Opcije za pokretanje..."
@@ -839,7 +825,7 @@
         "per-game": "Postavke igre"
       },
       "summaryValue": "Value",
-      "version": "Heroic verzija",
+      "version": "Zero verzija",
       "wine-versions": "Wine verzija"
     },
     "zoom": {
@@ -961,7 +947,7 @@
       "modify": "Promjeni instalaciju",
       "about": "About",
       "detailsSection": "Pojedinosti",
-      "heroicLogoAlt": "Heroic Games Launcher",
+      "heroicLogoAlt": "Zero Game Launcher",
       "info": "Info",
       "installation": "Zaustavi instalaciju"
     },
@@ -1026,12 +1012,12 @@
       "releaseDate": "Release Date"
     },
     "not_logged_in": {
-      "epic": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
-      "gog": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:",
+      "epic": "You are not logged in with an Epic account in Zero. Don't use the store page to login, click the following button instead:",
+      "gog": "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:",
       "login": "Log in",
       "title": "You are NOT logged in",
-      "amazon": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
-      "zoom": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:"
+      "amazon": "You are not logged in with an Epic account in Zero. Don't use the store page to login, click the following button instead:",
+      "zoom": "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:"
     },
     "report_problem": "Prijavi problem za ovu igru",
     "sdl": {

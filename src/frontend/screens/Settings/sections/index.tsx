@@ -11,7 +11,6 @@ import {
   EnableControllerInConsoleMode,
   DisableGOGPresence,
   ShowValveProton,
-  AnalyticsOptIn,
   AutoUpdateGames,
   BackupSaves,
   DesktopShortcuts,
@@ -253,7 +252,6 @@ export function GeneralSettings() {
         title={t('settings.section.privacy', 'Privacy')}
       >
         <DiscordRPC />
-        <AnalyticsOptIn />
       </SettingsCard>
     </div>
   )

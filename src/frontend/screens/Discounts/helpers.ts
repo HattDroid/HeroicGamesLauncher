@@ -125,32 +125,10 @@ export const getLocaleSettings = (
 
 const getStore = (product: CatalogProduct) => product.store ?? 'gog'
 
-/** The products' store address, tagged for the affiliate programs in use */
-export const getAffiliateLink = (
-  product: CatalogProduct,
-  disableGOGAffiliate = true,
-  disableHumbleAffiliate = true
-): string => {
-  const { storeLink } = product
-  const store = getStore(product)
-  if (!URL.canParse(storeLink)) return storeLink
-  const url = new URL(storeLink)
-
-  if (store === 'gog' && !disableGOGAffiliate) {
-    // GOG only tracks links on its af.gog.com domain, with the path of the
-    // original www.gog.com one
-    url.hostname = 'af.gog.com'
-    url.searchParams.set('as', '1838482841')
-    return url.toString()
-  }
-  if (store === 'humble' && !disableHumbleAffiliate) {
-    // The links of Humble's catalog have the real destination in `u`
-    const destination = url.searchParams.get('u') ?? storeLink
-    return `https://humblebundleinc.sjv.io/heroic?u=${encodeURIComponent(destination)}`
-  }
-  // GMG's links arrive already tagged
-  return storeLink
-}
+/** The game's page. Humble's catalog wraps it in a tracking link, as `u` */
+export const getStoreLink = ({ storeLink }: CatalogProduct): string =>
+  (URL.canParse(storeLink) && new URL(storeLink).searchParams.get('u')) ||
+  storeLink
 
 export const parseDiscountPercent = (discount: string) =>
   parseInt(/\d+/.exec(discount)?.[0] ?? '0', 10)

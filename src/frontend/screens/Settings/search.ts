@@ -109,8 +109,7 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     'general',
     'settings.section.privacy',
     undefined,
-    ['setting.discordRPC', 'discordRPC'],
-    ['setting.analyticsOptIn', 'analyticsOptIn']
+    ['setting.discordRPC', 'discordRPC']
   ),
   ...section(
     'gamepad',
@@ -181,8 +180,6 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     ['setting.download-no-https', 'downloadNoHttps'],
     ['setting.disable_logs', 'disableLogs'],
     ['setting.disableDiscounts', 'disableDiscounts'],
-    ['setting.disableGOGAffiliate', 'disableGOGAffiliate'],
-    ['setting.disableHumbleAffiliate', 'disableHumbleAffiliate'],
     ['setting.allow_installation_broken_anticheat.label', 'disableAnticheatCheck'],
     ['setting.hide-window-on-protocol-launch', 'hideWindowOnProtocolLaunch']
   ),

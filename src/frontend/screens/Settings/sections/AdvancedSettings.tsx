@@ -8,8 +8,6 @@ import {
 import {
   AllowInstallationBrokenAnticheat,
   DisableDiscounts,
-  DisableGOGAffiliate,
-  DisableHumbleAffiliate,
   DisableLogs,
   DownloadNoHTTPS,
   HideWindowOnProtocolLaunch
@@ -249,8 +247,6 @@ export default function AdvancedSetting({
         <DownloadNoHTTPS />
         <DisableLogs />
         <DisableDiscounts />
-        <DisableGOGAffiliate />
-        <DisableHumbleAffiliate />
         <AllowInstallationBrokenAnticheat />
         <HideWindowOnProtocolLaunch />
       </SettingsCard>
@@ -276,7 +272,7 @@ export default function AdvancedSetting({
           )}
           description={t(
             'settings.copySettings.description',
-            'Save the current Heroic configuration as JSON to the clipboard.'
+            'Save the current Zero configuration as JSON to the clipboard.'
           )}
         >
           <Button

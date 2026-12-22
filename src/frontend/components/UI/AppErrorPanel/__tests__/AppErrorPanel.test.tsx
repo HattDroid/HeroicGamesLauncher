@@ -43,7 +43,7 @@ const context: AppErrorContextItem[] = [
 
 const api = {
   getHeroicVersion: jest.fn(async () => '3.0.0'),
-  getLogContent: jest.fn(async () => 'Heroic log line'),
+  getLogContent: jest.fn(async () => 'Zero log line'),
   systemInfo: { get: jest.fn(async () => ({ os: 'linux' })) },
   clipboardWriteText: jest.fn(async () => undefined),
   showLogFileInFolder: jest.fn(),
@@ -68,7 +68,7 @@ const renderPanel = (props: Partial<PanelProps> = {}) => {
     },
     {
       id: 'reset-heroic',
-      label: 'Reset Heroic',
+      label: 'Reset Zero',
       icon: FolderOpen,
       onSelect: onReset,
       danger: true
@@ -79,7 +79,7 @@ const renderPanel = (props: Partial<PanelProps> = {}) => {
     <AppErrorPanel
       variant="inline"
       title="Install info unavailable"
-      subtitle="Heroic couldn't load the install information for Doom + Doom II from GOG."
+      subtitle="Zero couldn't load the install information for Doom + Doom II from GOG."
       error={undefined}
       route="/game/gog/doom"
       context={context}
@@ -107,7 +107,7 @@ describe('AppErrorPanel inline', () => {
     } as unknown as typeof ResizeObserver
 
     api.getHeroicVersion.mockResolvedValue('3.0.0')
-    api.getLogContent.mockResolvedValue('Heroic log line')
+    api.getLogContent.mockResolvedValue('Zero log line')
     api.systemInfo.get.mockResolvedValue({ os: 'linux' })
     api.clipboardWriteText.mockResolvedValue(undefined)
     api.showLogFileInFolder.mockImplementation(() => undefined)
@@ -297,7 +297,7 @@ describe('AppErrorPanel inline', () => {
     expect(onBack).toHaveBeenCalledTimes(1)
 
     fireEvent.click(screen.getByRole('button', { name: 'More actions' }))
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Reset Heroic' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Reset Zero' }))
 
     expect(onReset).toHaveBeenCalledTimes(1)
   })
@@ -316,7 +316,7 @@ describe('AppErrorPanel inline', () => {
     expect(report).toContain('Game: Doom + Doom II')
     expect(report).toContain('Store: GOG')
     expect(report).toContain('Runner: gog')
-    expect(report).toContain('Heroic log line')
+    expect(report).toContain('Zero log line')
 
     const feedback = screen.getByText(/Error report copied/)
     expect(feedback.parentElement?.getAttribute('aria-live')).toBe('polite')

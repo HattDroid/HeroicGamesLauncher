@@ -5,7 +5,7 @@ import { axiosClient } from 'backend/utils'
 import { getSteamScreenshots } from '../storeManagerCommon/screenshots'
 
 /**
- * Pure helpers that shape Steam's store metadata into Heroic's `ExtraInfo`.
+ * Pure helpers that shape Steam's store metadata into Zero's `ExtraInfo`.
  * Kept apart from the game manager: no IO, no Aurelia, no state.
  */
 

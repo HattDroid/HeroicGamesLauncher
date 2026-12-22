@@ -13,7 +13,7 @@ import {
 import SettingsContext from '../SettingsContext'
 import { defaultWineVersion } from '../util'
 import { steamCompatdataPrefix } from 'common/steamPrefix'
-import { MenuItem, Tooltip, Box, Stack, Typography } from '@mui/material'
+import { MenuItem, Box, Stack, Typography } from '@mui/material'
 import {
   type HDRMode,
   type NVAPIMode,
@@ -106,7 +106,7 @@ export const WinePrefix = () => {
         <Alert variant="warning">
           {t(
             'setting.wineprefix-save-warning',
-            'Changing the Wine prefix or the Wine/Proton version can make Heroic lose track of where this game saves its data. Check the Cloud Saves tab before launching the game.'
+            'Changing the Wine prefix or the Wine/Proton version can make Zero lose track of where this game saves its data. Check the Cloud Saves tab before launching the game.'
           )}
         </Alert>
       ) : null}
@@ -188,11 +188,7 @@ export function CustomWineProton() {
       afterSelect={
         <div className="iconsWrapper rightButtons addRemoveSvgButtons">
           <SvgButton onClick={() => removeCustomPath()}>
-            <Tooltip
-              title={t('tooltip.removepath', 'Remove path')}
-              placement="bottom"
-              arrow
-            >
+            <Tooltip content={t('tooltip.removepath', 'Remove path')} asChild>
               <CircleMinus
                 data-testid="removeWinePath"
                 style={{
@@ -209,11 +205,7 @@ export function CustomWineProton() {
             onClick={() => selectCustomPath()}
             className={`is-primary`}
           >
-            <Tooltip
-              title={t('tooltip.addpath', 'Add new path')}
-              placement="bottom"
-              arrow
-            >
+            <Tooltip content={t('tooltip.addpath', 'Add new path')} asChild>
               <SquarePlus
                 data-testid="addWinePath"
                 style={{ color: 'var(--success)', cursor: 'pointer' }}

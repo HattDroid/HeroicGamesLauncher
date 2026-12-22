@@ -16,7 +16,7 @@ export function windowsDaemonInfoPath(
   return join(temp, `${pipe.replace(/[^A-Za-z0-9.-]/gu, '-')}.info`)
 }
 
-/** Heroic sync command to Aurelia direction. */
+/** Zero sync command to Aurelia direction. */
 export function syncDirectionFromArg(arg: string): 'up' | 'down' | undefined {
   if (/skip-upload|force-download/i.test(arg)) return 'down'
   if (/skip-download|force-upload/i.test(arg)) return 'up'
@@ -50,7 +50,7 @@ export function dlcSelectionArgs(
   return kept.length ? ['--dlcs', kept.join(',')] : ['--skip-dlcs']
 }
 
-// Heroic locales versus Steam language names
+// Zero locales versus Steam language names
 
 // Region or script decides these
 const STEAM_LANG_EXACT: Record<string, string> = {

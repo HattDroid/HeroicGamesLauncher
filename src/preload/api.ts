@@ -105,7 +105,6 @@ export default {
   openSidInfoPage: makeListenerCaller('openSidInfoPage'),
   quit: makeListenerCaller('quit'),
   focusMainWindow: makeListenerCaller('focusMainWindow'),
-  openDiscordLink: makeListenerCaller('openDiscordLink'),
   openWinePrefixFAQ: makeListenerCaller('openWinePrefixFAQ'),
   openCustomThemesWiki: makeListenerCaller('openCustomThemesWiki'),
   createNewWindow: makeListenerCaller('createNewWindow'),

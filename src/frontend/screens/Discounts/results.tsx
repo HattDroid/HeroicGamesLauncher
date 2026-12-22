@@ -1,4 +1,3 @@
-import { useContext } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { CachedImage } from 'frontend/components/UI'
@@ -8,17 +7,14 @@ import GMGLogo from 'frontend/assets/gmg-logo.svg?react'
 import HumbleLogo from 'frontend/assets/humble-logo.svg?react'
 import type { CatalogProduct } from 'common/types/discounts'
 import {
-  getAffiliateLink,
+  getStoreLink,
   normalizeRating,
   parseDiscountPercent
 } from './helpers'
-import ContextProvider from 'frontend/state/ContextProvider'
 
 export function DiscountCard({ product }: { product: CatalogProduct }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const { disableGOGAffiliate, disableHumbleAffiliate } =
-    useContext(ContextProvider)
   const cover =
     product.coverVertical || product.coverHorizontal || fallBackImage
   const discountPercent = parseDiscountPercent(product.price.discount)
@@ -31,11 +27,7 @@ export function DiscountCard({ product }: { product: CatalogProduct }) {
   const drm = isExternalKey ? product.features?.[0]?.name : undefined
 
   const handleClick = () => {
-    const target = getAffiliateLink(
-      product,
-      disableGOGAffiliate,
-      disableHumbleAffiliate
-    )
+    const target = getStoreLink(product)
     if (isExternalKey) {
       window.api.openExternalUrl(target)
       return
@@ -48,18 +40,18 @@ export function DiscountCard({ product }: { product: CatalogProduct }) {
       return drm
         ? t(
             'discounts.storeBadge.gmgDrmHint',
-            'Green Man Gaming — {{drm}} key, redeemed outside Heroic',
+            'Green Man Gaming — {{drm}} key, redeemed outside Zero',
             { drm }
           )
         : t(
             'discounts.storeBadge.gmgHint',
-            'Green Man Gaming — key for an external store, not installable through Heroic'
+            'Green Man Gaming — key for an external store, not installable through Zero'
           )
     }
     if (store === 'humble') {
       return t(
         'discounts.storeBadge.humbleHint',
-        'Humble Bundle — key for an external store, not installable through Heroic'
+        'Humble Bundle — key for an external store, not installable through Zero'
       )
     }
     return 'GOG'

@@ -80,7 +80,7 @@ export async function forgetSteamInstall(
   )
 }
 
-/** Forget entries Heroic no longer queues. */
+/** Forget entries Zero no longer queues. */
 export async function pruneSteamBacklog(queued: Set<string>): Promise<void> {
   for (const entry of await getSteamBacklog()) {
     const appId = String(entry.app_id)

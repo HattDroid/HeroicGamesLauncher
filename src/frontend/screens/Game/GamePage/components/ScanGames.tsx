@@ -204,7 +204,7 @@ function ScanGamesDialog({
       setRemoveError(
         t(
           'scan-games.missing.failed',
-          'Could not remove the games from Heroic: {{error}}',
+          'Could not remove the games from Zero: {{error}}',
           { error: String(error) }
         )
       )
@@ -275,7 +275,7 @@ function ScanGamesDialog({
               <p>
                 {t(
                   'scan-games.missing.banner',
-                  'Still in your Heroic library, but no longer installed by {{launcher}}:',
+                  'Still in your Zero library, but no longer installed by {{launcher}}:',
                   { launcher: launcherTitle }
                 )}
               </p>
@@ -290,7 +290,7 @@ function ScanGamesDialog({
               onClick={askRemoveMissing}
               disabled={loading}
             >
-              {t('scan-games.missing.remove', 'Remove from Heroic')}
+              {t('scan-games.missing.remove', 'Remove from Zero')}
             </Button>
           </div>
         )}
@@ -298,12 +298,12 @@ function ScanGamesDialog({
         {!loading && !error && confirmingRemoval && (
           <div className="scanGamesDialog__confirm">
             <strong>
-              {t('scan-games.missing.confirm-title', 'Remove from Heroic?')}
+              {t('scan-games.missing.confirm-title', 'Remove from Zero?')}
             </strong>
             <p>
               {t(
                 'scan-games.missing.confirm-message',
-                'These games were removed from {{launcher}} but are still in your Heroic library:',
+                'These games were removed from {{launcher}} but are still in your Zero library:',
                 { launcher: launcherTitle }
               )}
             </p>
@@ -321,7 +321,7 @@ function ScanGamesDialog({
               >
                 {removing
                   ? t('scan-games.missing.removing', 'Removing…')
-                  : t('scan-games.missing.remove', 'Remove from Heroic')}
+                  : t('scan-games.missing.remove', 'Remove from Zero')}
               </Button>
               <Button
                 variant="secondary"

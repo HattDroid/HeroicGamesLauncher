@@ -91,6 +91,7 @@ import {
 import { isUmuSupported } from './utils/compatibility_layers'
 import { configStore } from './constants/key_value_stores'
 import { GITHUB_API } from './constants/others'
+import { REPO_URL } from 'common/utils'
 import { isLinux, isMac, isIntelMac, isWindows } from './constants/environment'
 import {
   configPath,
@@ -168,7 +169,7 @@ async function isEpicServiceOffline(
     title: `${type} ${t('epic.offline-notification-title', 'offline')}`,
     body: t(
       'epic.offline-notification-body',
-      'Heroic will maybe not work probably!'
+      'Zero will maybe not work probably!'
     ),
     urgency: 'normal',
     timeoutType: 'default',
@@ -204,11 +205,11 @@ async function isEpicServiceOffline(
 
 const showAboutWindow = () => {
   app.setAboutPanelOptions({
-    applicationName: 'Heroic Games Launcher',
+    applicationName: 'Zero Game Launcher',
     applicationVersion: getHeroicVersion(),
     copyright: 'GPL V3',
     iconPath: windowIcon,
-    website: 'https://heroicgameslauncher.com'
+    website: REPO_URL
   })
   return app.showAboutPanel()
 }
@@ -542,7 +543,7 @@ function constructAndUpdateRPC(gameInfo: GameInfo): RpcClient {
     clientId: '852942976564723722'
   })
 
-  const versionText = `Heroic ${app.getVersion()}`
+  const versionText = `Zero ${app.getVersion()}`
 
   const image = gameInfo.art_icon || gameInfo.art_square
   const title = gameInfo.title
@@ -564,7 +565,7 @@ function constructAndUpdateRPC(gameInfo: GameInfo): RpcClient {
       name: title,
       type: 0,
       startTimestamp: Date.now(),
-      state: 'via Heroic on ' + getFormattedOsName(),
+      state: 'via Zero on ' + getFormattedOsName(),
       statusDisplayType: 0, // Use game title for name plate
       ...overrides
     })
@@ -697,16 +698,13 @@ const getCurrentChangelog = async (): Promise<Release | null> => {
   logInfo('Checking for current version changelog', LogPrefix.Backend)
 
   try {
-    const current = app.getVersion()
-
-    const { data: release } = await axiosClient.get(
-      `${GITHUB_API}/tags/v${current}`
-    )
-
-    return release as Release
+    // A version can have several releases, the newest one comes first
+    const { data } = await axiosClient.get<Release[]>(GITHUB_API)
+    const tag = `v${app.getVersion()}`
+    return data.find(({ tag_name }) => tag_name.startsWith(tag)) ?? null
   } catch (error) {
     logError(
-      ['Error when checking for current Heroic changelog:', error],
+      ['Error when checking for current Zero changelog:', error],
       LogPrefix.Backend
     )
     return null
@@ -1248,12 +1246,12 @@ export async function checkRosettaInstall() {
   )
 
   if (!result) {
-    // show a dialog saying that Heroic wont run without rosetta and add information on how to install it
+    // show a dialog saying that Zero wont run without rosetta and add information on how to install it
     await dialog.showMessageBox({
       title: i18next.t('box.warning.rosetta.title', 'Rosetta not found'),
       message: i18next.t(
         'box.warning.rosetta.message',
-        'Heroic requires Rosetta to run correctly on macOS with Apple Silicon chips. Please install it from the macOS terminal using the following command: "softwareupdate --install-rosetta" and restart Heroic. '
+        'Zero requires Rosetta to run correctly on macOS with Apple Silicon chips. Please install it from the macOS terminal using the following command: "softwareupdate --install-rosetta" and restart Zero. '
       ),
       buttons: ['OK'],
       icon: windowIcon
@@ -1331,7 +1329,6 @@ function focusGameWindow() {
             'while ([DateTime]::Now -lt $deadline) {',
             '  $p = Get-Process | Where-Object {',
             '    $_.MainWindowHandle -ne 0 -and',
-            '    $_.ProcessName -ne "Heroic" -and',
             '    $_.ProcessName -ne "Zero"',
             '  } | Sort-Object StartTime -Descending | Select-Object -First 1;',
             '  if ($p -and [Microsoft.VisualBasic.Interaction]::AppActivate($p.Id)) { break };',
@@ -1352,7 +1349,7 @@ function focusGameWindow() {
         'osascript',
         [
           '-e',
-          'tell application "System Events" to set frontmost of (first process whose visible is true and name is not "Heroic") to true'
+          'tell application "System Events" to set frontmost of (first process whose visible is true and name is not "Zero") to true'
         ],
         { timeout: 3000, stdio: 'ignore' }
       )
@@ -1624,7 +1621,7 @@ const axiosClient = axios.create({
   timeout: 10 * 1000,
   httpsAgent: new https.Agent({ keepAlive: true }),
   headers: {
-    'User-Agent': `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeroicGamesLauncher/${app.getVersion()}`
+    'User-Agent': `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) ZeroGameLauncher/${app.getVersion()}`
   }
 })
 
@@ -1633,7 +1630,7 @@ export const writeConfig = async (
   config: Partial<AppSettings>
 ) => {
   logInfo(
-    `Writing config for ${appName === 'default' ? 'Heroic' : appName}`,
+    `Writing config for ${appName === 'default' ? 'Zero' : appName}`,
     LogPrefix.Backend
   )
   const oldConfig =

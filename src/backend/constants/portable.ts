@@ -17,7 +17,7 @@ const isPortable =
 /** Folder containing Zero.exe, or null in development and tests */
 export const portableRoot = isPortable ? dirname(app.getPath('exe')) : null
 
-/** Folder holding everything Heroic itself writes */
+/** Folder holding everything Zero itself writes */
 export const portableData = portableRoot ? join(portableRoot, 'data') : null
 
 const skippedFolders = new Set([
@@ -102,8 +102,8 @@ if (portableRoot && portableData) {
     app.setPath('crashDumps', join(portableData, 'crashes'))
   } catch (error) {
     dialog.showErrorBox(
-      'Heroic',
-      `Heroic cannot use its data folder:\n${portableData}\n\n${String(error)}`
+      'Zero',
+      `Zero cannot use its data folder:\n${portableData}\n\n${String(error)}`
     )
     process.exit(1)
   }

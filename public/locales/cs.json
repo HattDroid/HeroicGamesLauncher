@@ -16,7 +16,7 @@
         "appearance": "Vzhled",
         "motion": "Pohyb a interakce"
       },
-      "subtitle": "Upravte vzhled a chování Heroic"
+      "subtitle": "Upravte vzhled a chování Zero"
     },
     "add_game": "Přidat hru",
     "anticheat": {
@@ -32,13 +32,13 @@
         "caveat": "Fortnite zatím není podporován na Steam Decku a v systému SteamOS.",
         "title": "Fortnite pro Linux (beta)",
         "tracker_note": "AreWeAntiCheatYet může stále uvádět Fortnite jako nepodporovanou hru.",
-        "body": "Epic aktivoval ve hře Fortnite funkci Easy Anti-Cheat pro Linux. Hra Fortnite běží v režimu Heroic prostřednictvím Protonu na systémech, které splňují požadavky Epic: Secure Boot (s využitím klíčů vaší distribuce), TPM 2.0 a povolená funkce IOMMU.",
+        "body": "Epic aktivoval ve hře Fortnite funkci Easy Anti-Cheat pro Linux. Hra Fortnite běží v režimu Zero prostřednictvím Protonu na systémech, které splňují požadavky Epic: Secure Boot (s využitím klíčů vaší distribuce), TPM 2.0 a povolená funkce IOMMU.",
         "guide": "Přečtěte si průvodce nastavením pro Linux od Epicu"
       }
     },
     "box": {
       "cache-cleared": {
-        "message": "Mezipaměť Heroic vymazána.",
+        "message": "Mezipaměť Zero vymazána.",
         "title": "Mezipaměť vymazána"
       },
       "choose": "Vyberte",
@@ -89,8 +89,8 @@
           "generic": "Došlo k chybě! Zkuste se odhlásit a znovu přihlásit ke svému účtu Epic. {{newline}}  {{error}}"
         },
         "steam": {
-          "running": "Steam je spuštěn. Zavřete Steam a zkuste to znovu, nebo Steam jednou restartujte, aby mohl Heroic spravovat zástupce i při spuštěném Steamu.",
-          "running-gamemode": "Aby aplikace Heroic mohla spravovat zástupce Steamu na tomto zařízení, je nutné Steam jednou restartovat. Restartujte Steam a zkuste to znovu.",
+          "running": "Steam je spuštěn. Zavřete Steam a zkuste to znovu, nebo Steam jednou restartujte, aby mohl Zero spravovat zástupce i při spuštěném Steamu.",
+          "running-gamemode": "Aby aplikace Zero mohla spravovat zástupce Steamu na tomto zařízení, je nutné Steam jednou restartovat. Restartujte Steam a zkuste to znovu.",
           "exe-not-found": "Spustitelný soubor hry nebyl nalezen v {{path}}",
           "no-windows-build": "Tato hra na Steamu nemá v systému Windows žádnou položku pro spuštění.",
           "language-change": "Nepodařilo se změnit jazyk {{game}}",
@@ -98,7 +98,7 @@
           "wine-not-ready": "Wine není pro tuto hru správně nakonfigurováno."
         },
         "executableNotFound": "Spustitelný soubor nebyl nalezen",
-        "executableNotFoundMessage": "Heroic nemohl najít spustitelný soubor pro tuto hru. Nastavte jej prosím ručně v nastavení hry.",
+        "executableNotFoundMessage": "Zero nemohl najít spustitelný soubor pro tuto hru. Nastavte jej prosím ručně v nastavení hry.",
         "dxmt": {
           "message": "Chyba při stahování DXMT! Zkontrolujte připojení!",
           "title": "Chyba při stahování DXMT"
@@ -128,8 +128,8 @@
       },
       "reset-heroic": {
         "question": {
-          "message": "Jste si jistí, že chcete resetovat Heroic? Tím se odstraní všechna nastavení a mezipaměť, ale neodstraní se nainstalované hry ani přihlašovací údaje Epic. Přenosné verze (AppImage, WinPortable, ...) je poté nutné restartovat ručně.",
-          "title": "Resetovat Heroic"
+          "message": "Jste si jistí, že chcete resetovat Zero? Tím se odstraní všechna nastavení a mezipaměť, ale neodstraní se nainstalované hry ani přihlašovací údaje Epic. Přenosné verze (AppImage, WinPortable, ...) je poté nutné restartovat ručně.",
+          "title": "Resetovat Zero"
         }
       },
       "runexe": {
@@ -179,11 +179,11 @@
         },
         "rosetta": {
           "title": "Rosetta nebyla nalezena",
-          "message": "Heroic vyžaduje Rosettu, aby správně fungoval na macOS s čipy Apple Silicon. Prosím, nainstalujte ji z terminálu macOS pomocí následujícího příkazu: \"softwareupdate --install-rosetta\" a restartujte Heroic. "
+          "message": "Zero vyžaduje Rosettu, aby správně fungoval na macOS s čipy Apple Silicon. Prosím, nainstalujte ji z terminálu macOS pomocí následujícího příkazu: \"softwareupdate --install-rosetta\" a restartujte Zero. "
         },
         "itchio": {
           "installer": {
-            "message": "Program Heroic zjistil, že spustitelný soubor pro „{{title}}“ je instalační program ({{exe}}).\n\nHeroic se pokusí tento soubor spustit v tichém režimu a nainstalovat hru do:\n{{path}}\n\nPokud se hra poté nespustí, otevřete nastavení hry > Pokročilé > Alternativní exe a vyberte skutečný spustitelný soubor hry.\n\nChcete pokračovat ve spuštění?",
+            "message": "Program Zero zjistil, že spustitelný soubor pro „{{title}}“ je instalační program ({{exe}}).\n\nZero se pokusí tento soubor spustit v tichém režimu a nainstalovat hru do:\n{{path}}\n\nPokud se hra poté nespustí, otevřete nastavení hry > Pokročilé > Alternativní exe a vyberte skutečný spustitelný soubor hry.\n\nChcete pokračovat ve spuštění?",
             "title": "Instalátor byl zjištěn"
           }
         },
@@ -292,10 +292,10 @@
       "offline-notification-title": "offline"
     },
     "error": {
-      "recovery": "Obvykle stačí knihovnu aktualizovat. Pokud to nepomůže, dalším krokem je vymazání mezipaměti nebo resetování aplikace Heroic.",
+      "recovery": "Obvykle stačí knihovnu aktualizovat. Pokud to nepomůže, dalším krokem je vymazání mezipaměti nebo resetování aplikace Zero.",
       "back-to-library": "Zpět do knihovny",
       "preparing-report": "Připravuji…",
-      "version-caption": "Heroic {{version}}",
+      "version-caption": "Zero {{version}}",
       "context": {
         "error": "Chyba",
         "game": "Games",
@@ -307,31 +307,31 @@
       "install-info": {
         "trying-again": "Zkouším to znovu…",
         "still-unavailable": "Stále není k dispozici. Zkuste v nabídce „Více“ vybrat možnost „Obnovit knihovnu“ nebo „Vymazat mezipaměť“.",
-        "description": "Heroicu se nepodařilo načíst informace o instalaci {{game}} z {{store}}.",
+        "description": "Zerou se nepodařilo načíst informace o instalaci {{game}} z {{store}}.",
         "title": "Informace o instalaci nejsou k dispozici",
         "try-again": "Zkusit znovu"
       },
-      "reload": "Obnovit Heroic",
+      "reload": "Obnovit Zero",
       "more-actions": "Další akce",
       "report-downloaded": "Zpráva o chybě byla stažena. Přiložte ji ke svému hlášení na GitHubu.",
       "retry-page": "Zkuste tuto stránku znovu",
       "report-copied": "Zpráva o chybě byla zkopírována. Vložte ji do svého hlášení na GitHubu.",
       "copy-failed": "Kopírování se nezdařilo. Zkuste to znovu nebo otevřete složku s protokoly.",
       "reset-heroic": {
-        "message": "Funkce „Resetovat Heroic“ odstraní nastavení aplikace Heroic a konfigurace jednotlivých her a následně aplikaci restartuje. Nainstalované hry, předpony her, stažené soubory a přihlašovací údaje do obchodů zůstanou zachovány."
+        "message": "Funkce „Resetovat Zero“ odstraní nastavení aplikace Zero a konfigurace jednotlivých her a následně aplikaci restartuje. Nainstalované hry, předpony her, stažené soubory a přihlašovací údaje do obchodů zůstanou zachovány."
       },
       "copy-report": "Zkopírovat hlášení o chybě",
       "boundary": {
-        "subtitle": "Heroic nedokázal dokončit načítání této obrazovky. Problém se obvykle vyřeší opětovným načtením.",
+        "subtitle": "Zero nedokázal dokončit načítání této obrazovky. Problém se obvykle vyřeší opětovným načtením.",
         "title": "Došlo k chybě"
       },
       "page": {
-        "subtitle": "Zbytek stránky Heroic stále funguje. Vraťte se do své knihovny nebo to zkuste znovu na této stránce.",
+        "subtitle": "Zbytek stránky Zero stále funguje. Vraťte se do své knihovny nebo to zkuste znovu na této stránce.",
         "title": "Tuto stránku se nepodařilo načíst"
       },
       "report-download-failed": "Zprávu se nepodařilo stáhnout. Zkuste to znovu.",
       "open-log-folder": "Otevřít složku s protokoly",
-      "report-copied-no-log": "Zpráva o chybě byla zkopírována, bez protokolu Heroic (nebyl nalezen).",
+      "report-copied-no-log": "Zpráva o chybě byla zkopírována, bez protokolu Zero (nebyl nalezen).",
       "technical-details": "Technické údaje",
       "unknown-store": "Neznámý obchod",
       "show-full-message": "Zobrazit celou zprávu",
@@ -390,13 +390,12 @@
     },
     "help": {
       "amdfsr": "Hack pro režim celé obrazovky FSR 1.0 od AMD funguje pouze s GE-Proton/TKG pod X11. Není k dispozici ve Valve Proton ani v upstreamové verzi Wine a není kompatibilní s Wine-Wayland.",
-      "custom_themes_path": "Nepoužívejte soubory CSS z nedůvěryhodných zdrojů. V případě pochybností požádejte o kontrolu v našem Discord kanálu.",
       "custom_themes_wiki": "Zkontrolujte Wiki pro více podrobností o přidávání vlastních motivů. Klikněte sem.",
       "dxvk": "DXVK je překladová vrstva založená na Vulkanu pro hry DirectX 9, 10 a 11. Povolení může zlepšit kompatibilitu. Může ale způsobit problémy zejména u starších her s rozhraním DirectX.",
       "esync": "Esync je relevantní pouze pro Proton 10 a starší opravené verze Wine. Z Protonu 11 byl odstraněn a v původní verzi Wine je ignorován.",
       "fsync": "Fsync se používá pouze jako záložní řešení, pokud není k dispozici NTSync, například u jader starších než 6.14 nebo pokud není k dispozici /dev/ntsync.",
       "game_language": {
-        "fallback": "Ponechte prázdné pro použití jazyk Heroic.",
+        "fallback": "Ponechte prázdné pro použití jazyk Zero.",
         "in_game_config": "Ne všechny hry tuto konfiguraci podporují, některé mají nastavení jazyka ve hře.",
         "valid_codes": "Platné kódy jazyků jsou závislé na hře."
       },
@@ -411,18 +410,18 @@
       },
       "preferSystemLibs": "Vlastní verze Wine (Wine-GE, Wine-Lutris) jsou dodávány se závislostmi knihovnami. Povolením této možnosti budou tyto dodávané knihovny ignorovány a Wine místo nich načte systémové knihovny. Pozor! Při nedodržení závislostí může dojít k problémům.",
       "steam_path": {
-        "info": "Tato cesta umožní Heroic určit, jakou verzi Protonu používá služba Steam pro přidání her, které nejsou součástí služby Steam."
+        "info": "Tato cesta umožní Zero určit, jakou verzi Protonu používá služba Steam pro přidání her, které nejsou součástí služby Steam."
       },
       "steamruntime": "Spouštějte nativní linuxové hry v kontejneru Steam Linux Runtime. Globální výchozí nastavení platí pro hry, u nichž není explicitně zvolena jiná možnost; hry Proton se spouštějí automaticky prostřednictvím umu.",
       "sync": {
-        "part1": "Heroic se pokusí uhodnout správnou složku pro ukládání, což bude ve většině případů fungovat. V případě, že je složka špatně, změňte ji pomocí pole přepsání.",
-        "part2": "V případě, že změníte složku prefixu pro Wine nebo Proton, budete muset cestu znovu zkontrolovat, protože Proton používá jiný prefix (/pfx) a uživatelské jméno (steamuser). Můžete tedy jednoduše vymazat aktuální cestu, dostat se ze stránky nastavení synchronizace a vrátit se zpět, aby Heroic mohl uhodnout složku se správným prefixem.",
+        "part1": "Zero se pokusí uhodnout správnou složku pro ukládání, což bude ve většině případů fungovat. V případě, že je složka špatně, změňte ji pomocí pole přepsání.",
+        "part2": "V případě, že změníte složku prefixu pro Wine nebo Proton, budete muset cestu znovu zkontrolovat, protože Proton používá jiný prefix (/pfx) a uživatelské jméno (steamuser). Můžete tedy jednoduše vymazat aktuální cestu, dostat se ze stránky nastavení synchronizace a vrátit se zpět, aby Zero mohl uhodnout složku se správným prefixem.",
         "part3": "Ruční synchronizace: Vyberte Stáhnout pro stažení uložených souborů hry z cloudu. Nahrát pro nahrání místních souborů do cloudu. Vynutit stahování a Vynutit nahrávání bude ignorovat verzi, která je místní nebo v cloudu.",
         "part4": "Automatická synchronizace uložených souborů synchronizuje uložené soubory při každém spuštění hry a po dokončení hraní."
       },
       "vkd3d": "VKD3D je překladová vrstva založená na Vulkanu pro hry DirectX 12. Povolení může výrazně zlepšit kompatibilitu. Nemá žádný vliv na starší DirectX hry, vyžaduje DXVK.",
       "wine": {
-        "part1": "Heroic hledá verze Wine, Proton a CrossOver v následujících složkách:",
+        "part1": "Zero hledá verze Wine, Proton a CrossOver v následujících složkách:",
         "part2": "Pro jiná místa použijte symbolický odkaz na jednu z těchto složek"
       },
       "disable_logs": "Zapnutím tohoto políčka zakážete většinu zápisů do souborů protokolu (kritické informace jsou vždy protokolovány). Před nahlášením jakéhokoli problému nezapomeňte toto nastavení vypnout.",
@@ -452,7 +451,7 @@
       },
       "content": {
         "defaultInstallPath": "Toto je výchozí cesta předem zvolená při instalaci her.",
-        "settingsDefault": "Zobrazí všechna nastavení Heroicu a výchozí nastavení pro hry.",
+        "settingsDefault": "Zobrazí všechna nastavení Zerou a výchozí nastavení pro hry.",
         "downloadManager": "Zobrazí aktuální a dokončená stahování.",
         "wineManager": "Instalace různých verzí služeb Wine, Proton, Crossover atd.",
         "library": "Zobrazí všechny vlastněné hry.",
@@ -465,17 +464,16 @@
         "close": "Zavřít nápovědu"
       },
       "msync": "Msync má za cíl snížit režii wineserveru ve hrách náročných na výkon procesoru. Povolení může na podporovaných jádrech Linuxu zlepšit výkon.",
-      "download_proton_steam": "Pokud je tato funkce povolena, bude GE-Proton stažen přímo do adresáře nástrojů kompatibility služby Steam namísto výchozí cesty k Heroic. Použije cestu ke službě Steam nastavenou ve výše uvedeném nastavení „Výchozí cesta ke službě Steam“.",
+      "download_proton_steam": "Pokud je tato funkce povolena, bude GE-Proton stažen přímo do adresáře nástrojů kompatibility služby Steam namísto výchozí cesty k Zero. Použije cestu ke službě Steam nastavenou ve výše uvedeném nastavení „Výchozí cesta ke službě Steam“.",
       "dxfpslimit": "Nastaví omezení snímkové frekvence pro hry DirectX (9–12)",
       "advertiseAvxForRosetta": "Povoluje podporu instrukční sady AVX při spouštění her pro Windows prostřednictvím Rosetty na počítačích Apple Silicon Mac. To může být nutné u některých her, jako je Death Stranding, které podporu AVX vyžadují.",
       "wine-wayland": "Ovladač Wine-Wayland umožňuje spouštět hry nativně pod grafickým protokolem Wayland. Je stále ve fázi testování a může způsobit nefunkčnost některých her. V prostředích GE-Proton a Proton-CachyOS se k tomu používá příznak PROTON_ENABLE_WAYLAND; Valve Proton jej však může ignorovat.",
-      "analytics": "Umožňuje Heroic shromažďovat 100% anonymní údaje o používání, které poskytují pomoc při vylepšování aplikace. Aby se změna projevila, je nutné restartovat zařízení.",
       "WoW64": "Nový režim WoW64 umožňuje spouštět 32bitové hry pro Windows v 64bitovém prefixu Wine bez použití 32bitových hostitelských knihoven. Ve Wine 11 je plně podporován, v Protonu je však stále nutné jej ručně aktivovat.",
       "nvidiaprime": {
         "details": "K vykreslování hry na systémech s více grafickými procesory používejte dedikovanou grafickou kartu. Potřebné pouze u herních notebooků nebo stolních počítačů, které pro vykreslování používají headless GPU (NVIDIA Optimus, AMD CrossFire)",
         "link": "Další podrobnosti najdete na naší wiki"
       },
-      "hide-window-on-protocol-launch": "Ponechává okno Heroicu schované když je hra spuštěna z externí zkratky, jako třeba přes \"Přidat na Steam\".",
+      "hide-window-on-protocol-launch": "Ponechává okno Zerou schované když je hra spuštěna z externí zkratky, jako třeba přes \"Přidat na Steam\".",
       "dlssUpgrade": "Vyžaduje GE-Proton nebo Proton-CachyOS a grafickou kartu NVIDIA RTX. Valve Proton tyto proměnné ignoruje.",
       "disableProtonFixes": "Tuto možnost použijte, pokud nějaká oprava Protonu způsobí selhání hry. Týká se to pouze oprav aplikovaných uživatelem umu, nikoli samotného Protonu.",
       "fsr4Upgrade": "Vyžaduje GE-Proton, Proton-CachyOS nebo umu-protonfixes. Valve Proton možná již dodává aktualizovanou knihovnu DLL.",
@@ -490,7 +488,7 @@
     "info": {
       "heroic": {
         "click-to-see-changelog": "Kliknutím zobrazíte seznam změn",
-        "version": "Verze Heroic"
+        "version": "Verze Zero"
       },
       "save-sync": {
         "searching": "Pokus o zjištění správné složky uložení (klikněte pro zrušení)"
@@ -555,17 +553,9 @@
       "title_amazon": "Hry Amazon",
       "title_epic": "Epic Games",
       "title_gog": "GOG",
-      "gog_affiliate": {
-        "confirm": {
-          "title": "Povolit partnerské odkazy GOG?",
-          "message": "Heroic bude při vašich nákupech her na GOGu používat partnerské odkazy, což pomáhá financovat vývoj her, aniž by vám tím vznikly jakékoli dodatečné náklady. Tuto funkci můžete kdykoli deaktivovat v pokročilých nastaveních."
-        },
-        "activate": "Aktivovat"
-      },
       "title_steam": "Steam",
       "description_amazon": "Získejte hry a hrajte je s Amazon Prime Gaming.",
       "description_steam": "Nakupujte a hrajte hry ze služby Steam.",
-      "gog_support": "Aktivujte partnerské odkazy GOG a podpořte tak Heroic.",
       "title_itchio": "itch.io",
       "browse_store": "Prohlédnout si obchod",
       "description_gog": "Nakupujte a hrajte hry bez DRM na GOG.com.",
@@ -755,7 +745,7 @@
       "default-install-path": "Výchozí cesta pro instalaci",
       "default-steam-path": "Výchozí cesta služby Steam",
       "defaultWinePrefix": "Nastavit složku pro nové Prefixy Wine",
-      "disable_controller": "Zakázat navigaci v Heroic pomocí ovladače",
+      "disable_controller": "Zakázat navigaci v Zero pomocí ovladače",
       "discordRPC": "Povolit Discord Rich Presence",
       "download-no-https": "Stahovat hry bez HTTPS (užitečné pro CDN, např. LanCache)",
       "egs-sync": "Synchronizovat s nainstalovanými Epic Games",
@@ -796,11 +786,9 @@
       },
       "library_top_section": "Horní část knihovny",
       "log": {
-        "instructions": "Připojte se k našemu Discordu a najděte sekci „#-support“. Přečtěte si vlákno „Read Me First | Frequently Asked Questions“ a následujte instrukce pro sdílení těchto protokolů a dalších relevantních informací o vašem problému.",
         "instructions_title": "Jak nahlásit problém?",
         "no-file": "Nebyl nalezen žádný soubor protokolu",
         "show-in-folder": "Zobrazit soubor protokolu ve složce",
-        "join-heroic-discord": "Připojte se k našemu Discordu",
         "upload": {
           "actions": "Akce",
           "confirm": {
@@ -810,7 +798,7 @@
           "delete": "Požádat o smazání souboru protokolu",
           "error": {
             "title": "Nahrání selhalo",
-            "content": "Nepodařilo se nahrát soubor protokolu. Více podrobností viz obecný protokol Heroic",
+            "content": "Nepodařilo se nahrát soubor protokolu. Více podrobností viz obecný protokol Zero",
             "manual_upload": "Klikněte na tlačítko „ZOBRAZIT SOUBOR PROTOKOLU VE SLOŽCE“ a ručně nahrajte soubor „launch.log“ na Discord nebo jakoukoli online službu pro sdílení souborů."
           },
           "header": "Nahrány soubory protokolů",
@@ -832,7 +820,7 @@
         },
         "descriptiveNames": {
           "gog": "Protokol GOG",
-          "heroic": "Obecný protokol Heroic",
+          "heroic": "Obecný protokol Zero",
           "game-log": "Protokol hry {{gameTitle}}",
           "legendary": "Protokol Epic Games / Legendary",
           "nile": "Protokol Amazon / Nile",
@@ -857,7 +845,7 @@
       },
       "maxRecentGames": "Nedávno hrané k zobrazení",
       "maxworkers": "Maximální počet vláken při stahování",
-      "minimize-on-launch": "Minimalizovat Heroic po spuštění hry",
+      "minimize-on-launch": "Minimalizovat Zero po spuštění hry",
       "offlinemode": "Spustit hru offline",
       "prefered_language": "Preferovaný jazyk (kód jazyka)",
       "preferSystemLibs": "Preferovat systémové knihovny",
@@ -871,7 +859,7 @@
         "warning": "Zkontrolujte prosím dvakrát, zda je cesta správná (klikněte pro opakování)",
         "retry": "Znovu detekovat",
         "title": "Uložit složku",
-        "detect-failed": "Složku pro ukládání se nepodařilo automaticky rozpoznat. Vyberte ji ručně níže nebo si podrobnosti zkontrolujte v protokolu Heroic."
+        "detect-failed": "Složku pro ukládání se nepodařilo automaticky rozpoznat. Vyberte ji ručně níže nebo si podrobnosti zkontrolujte v protokolu Zero."
       },
       "select_theme": "Vybrat motiv",
       "showfps": "Zobrazit FPS (DX9, 10 a 11)",
@@ -897,7 +885,7 @@
         "enableUpscaling": "Povolí upscaling",
         "missingMsg": "Na PATHu jsme gamescope nenašli. Nainstalujte jej nebo jej přidejte do PATH.",
         "enableForceGrabCursor": "Povolit vynucení uchopení kurzoru",
-        "warningFlatpak": "Nenašli jsme kompatibilní verzi Gamescope. Nainstalujte balíček flatpak Gamescope s runtime {{runtimeVersion}} a restartujte Heroic.",
+        "warningFlatpak": "Nenašli jsme kompatibilní verzi Gamescope. Nainstalujte balíček flatpak Gamescope s runtime {{runtimeVersion}} a restartujte Zero.",
         "enableHDR": "Zapnout HDR",
         "additionalOptionsWarning": "Parametry se předávají do gamescope v nezměněné podobě. Neplatné nebo nepodporované parametry mohou zabránit spuštění hry.",
         "additionalOptionsDocs": "Podívejte se do dokumentace k Gamescope",
@@ -925,7 +913,7 @@
       },
       "disableUMU": "Zakázat umu",
       "custom_css": {
-        "warning": "Upozornění: toto se vztahuje na celý frontend. To znamená, že nesprávný styl může způsobit, že Heroic nebude použitelný. V případě potřeby lze nastavení změnit ručně v souboru `~/.config/heroic/config.json`. NEKOPÍRUJTE styly ze zdrojů, kterým nedůvěřujete."
+        "warning": "Upozornění: toto se vztahuje na celý frontend. To znamená, že nesprávný styl může způsobit, že Zero nebude použitelný. V případě potřeby lze nastavení změnit ručně v souboru `~/.config/heroic/config.json`. NEKOPÍRUJTE styly ze zdrojů, kterým nedůvěřujete."
       },
       "verboseLogs": {
         "description": "Povolit zobrazení protokolů",
@@ -941,13 +929,12 @@
           "dont_show": "Neukazovat",
           "show": "Rozumím, ukázat",
           "title": "Opravdu?",
-          "message": "Doporučujeme používat vlastní verze Proton (GE-Proton, Proton-CachyOS atd.) s Heroic, protože verze Proton od Valve neobsahují winetricks a protofixes. Pokud chcete, můžete je i tak použít."
+          "message": "Doporučujeme používat vlastní verze Proton (GE-Proton, Proton-CachyOS atd.) s Zero, protože verze Proton od Valve neobsahují winetricks a protofixes. Pokud chcete, můžete je i tak použít."
         },
         "label": "Povolit spouštění her pomocí buildů Valve Proton",
         "wine_selector_warning": "Verze Protonu od Valve jsou ve výchozím nastavení ignorovány, povolte je v pokročilých globálních nastaveních",
         "info_label": "Verze Valve Proton ignorovány"
       },
-      "analyticsOptIn": "Odesílejte anonymní data k pomoci vývoji Heroic",
       "WoW64": "Vynutit nový režim WoW64",
       "scripts": "Skripty",
       "disable_gog_presence": "Zakázat aktualizace GOG Presence",
@@ -955,7 +942,7 @@
       "nvidiaprime": {
         "description": "Odlehčení renderování v režimu PRIME (NVIDIA Optimus / přepínatelné grafické karty AMD)"
       },
-      "hide-window-on-protocol-launch": "Schovat Heroic okno při spuštění hry z heroic:// odkaz",
+      "hide-window-on-protocol-launch": "Schovat Zero okno při spuštění hry z heroic:// odkaz",
       "gamepad-initial-repeat-delay": "Počáteční zpoždění opakování vstupu z gamepadu",
       "gamepad-repeat-frequency": "Frekvence opakování vstupů z gamepadu",
       "steamRuntime": {
@@ -971,9 +958,6 @@
       "allow-broken-anticheat": {
         "description": "Nainstalovat tituly i v případě, že je známo, že jejich systém proti cheatování na tomto systému nefunguje"
       },
-      "analytics": {
-        "description": "Sdílejte anonymní údaje o používání, abyste pomohli vylepšit Heroic"
-      },
       "darktrayicon": {
         "description": "Použijte tmavou verzi ikony v systémové liště, která lépe vynikne na světlých panelech"
       },
@@ -981,17 +965,17 @@
         "description": "Přestaňte sdílet se svými přáteli, kterou hru z GOG právě hrajete"
       },
       "disableController": {
-        "description": "Zabránit Heroic v reakci na vstup z gamepadu"
+        "description": "Zabránit Zero v reakci na vstup z gamepadu"
       },
       "experimental_features_description": {
         "cometSupport": "Aktivujte funkce GOG Galaxy, jako jsou achievementy a multiplayer",
         "enableHelp": "Zobrazit panel nápovědy v aplikaci s vysvětlením nastavení, nad kterým se právě nachází kurzor"
       },
       "framelessWindow": {
-        "description": "Skrýt nativní lištu s názvem okna a použít vlastní ovládací prvky okna Heroic"
+        "description": "Skrýt nativní lištu s názvem okna a použít vlastní ovládací prvky okna Zero"
       },
       "minimizeOnLaunch": {
-        "description": "Jakmile se spustí hra, přesunout Heroic na pozadí"
+        "description": "Jakmile se spustí hra, přesunout Zero na pozadí"
       },
       "nvidiaPrime": {
         "description": "Spusťte hru na vyhrazené grafické kartě NVIDIA namísto integrované"
@@ -1009,13 +993,12 @@
         "description": "Spouštějte 32bitové hry v rámci 64bitového prefixu, není třeba žádný samostatný prefix"
       },
       "autodxvk-description": "Převést volání DirectX 9, 10 a 11 na Vulkan za účelem zvýšení výkonu",
-      "start-in-console-mode-description": "Otevřít režim Heroic v rozhraní s celkovým přehledem určeném pro ovladače",
+      "start-in-console-mode-description": "Otevřít režim Zero v rozhraní s celkovým přehledem určeném pro ovladače",
       "msync-description": "Zrychlení vícevláknových her pomocí synchronizačních primitiv systému macOS",
       "autoUpdateGames-description": "Stahujte aktualizace her hned po jejich vydání",
       "fsync-description": "Funkci fsync použít pouze v případě, že není k dispozici NTSync",
       "showfps-description": "Vykreslit počítadlo snímkové frekvence nad hru",
-      "hideChangelogsOnStartup-description": "Vynechat poznámky k verzi, které se zobrazují po aktualizacích Heroic",
-      "disableGOGAffiliate": "Zakázat partnerský odkaz GOG",
+      "hideChangelogsOnStartup-description": "Vynechat poznámky k verzi, které se zobrazují po aktualizacích Zero",
       "autovkd3d-description": "Převést volání DirectX 12 na Vulkan",
       "addgamestosteam-description": "Při instalaci každé hry vytvořit zástupce ve službě Steam",
       "mangohud-description": "Zobrazit překryvné okno s počtem snímků za sekundu, teplotami a zatížením systému",
@@ -1023,7 +1006,7 @@
       "ignoreGameUpdates-description": "Tuto hru nikdy neaktualizovat, ani když je k dispozici nová verze",
       "autodxvknvapi-description": "Zpřístupnit funkce NVIDIA, jako je například DLSS, pro hry spouštěné přes DXVK",
       "disableDiscounts": "Zakázat stránku „Nabídky“",
-      "exit-to-tray-description": "Udržovat Heroic spuštěný v systémové liště, místo aby se ukončil",
+      "exit-to-tray-description": "Udržovat Zero spuštěný v systémové liště, místo aby se ukončil",
       "dxfpslimit-description": "Omezit snímkovou frekvenci her využívajících DirectX, aby se snížilo zahřívání a spotřeba energie",
       "download-no-https-description": "Při stahování herních souborů přeskočit HTTPS – užitečné při použití lokální mezipaměti CDN",
       "discordRPC-description": "Zobraz na svém profilu Discord hru, kterou právě hraješ",
@@ -1059,7 +1042,6 @@
         "opening": "Spouštím Windows Steam…"
       },
       "addgamestoapplications-description": "Při každé instalaci hry vytvořte zástupce.",
-      "disableGOGAffiliateDescription": "Nákupem her na GOGu prostřednictvím Heroic přispíváte k podpoře tohoto projektu.",
       "addgamestosteam-real-description": "Každou nainstalovanou hru přidejte do své knihovny Steam jako zástupce.",
       "maxworkers-description": "Čím více workerů, tím rychlejší stahování, ale také vyšší zatížení procesoru a větší spotřeba šířky pásma. Max využívá všechna jádra.",
       "backups-restore-confirm": "Obnovit uložené soubory z {{date}}?",
@@ -1089,7 +1071,7 @@
         "description": "Zabraňte tomu, aby tlačítko Nápověda/PS otevíralo režim konzole. Do tohoto režimu se stále můžete dostat z knihovny."
       },
       "backups-empty": "Zatím nejsou k dispozici žádné zálohy",
-      "wineprefix-save-warning": "Změna předpony Wine nebo verze Wine/Proton může způsobit, že Heroic ztratí přehled o tom, kam tato hra ukládá svá data. Před spuštěním hry zkontrolujte záložku „Ukládání do cloudu“.",
+      "wineprefix-save-warning": "Změna předpony Wine nebo verze Wine/Proton může způsobit, že Zero ztratí přehled o tom, kam tato hra ukládá svá data. Před spuštěním hry zkontrolujte záložku „Ukládání do cloudu“.",
       "backups-current": "Odpovídá vašim aktuálním uloženým pozicím",
       "disableNTSync-description": "V případě, že se hra při použití NTSync zasekne nebo začne trhat, přepněte na fsync/wineserver",
       "disableProtonFixes": "Zakázat opravy her v UMU",
@@ -1159,7 +1141,7 @@
         "name": "BattlEye AntiCheat Runtime",
         "hint": "Starší runtime pro hry chráněné systémem BattlEye"
       },
-      "clear-cache": "Vymazat mezipaměť Heroic",
+      "clear-cache": "Vymazat mezipaměť Zero",
       "copiedToClipboard": "Zkopírováno do schránky!",
       "copyToClipboard": "Kopírovat všechna nastavení do schránky",
       "default_hint": "Změny v této části platí pouze jako výchozí hodnoty při instalaci her. Pokud chcete změnit nastavení již nainstalované hry, použijte tlačítko Nastavení na stránce hry.",
@@ -1198,7 +1180,7 @@
         "gamepad": "Gamepad"
       },
       "open-config-file": "Otevřít soubor konfigurace",
-      "reset-heroic": "Resetovat Heroic",
+      "reset-heroic": "Resetovat Zero",
       "saves": {
         "gog_linux_native_warning": "Nativní hry pro Linux nepodporují funkci Cloud Saves na GOGu. Použijte raději verzi pro Windows.",
         "not_supported": "Tato hra nepodporuje ukládání v cloudu."
@@ -1228,7 +1210,7 @@
       },
       "advanced": {
         "title": {
-          "resetHeroic": "Resetovat Heroic",
+          "resetHeroic": "Resetovat Zero",
           "clearCache": "Vymazat mezipaměť",
           "clearImagesCache": "Vymazat mezipaměť obrázků"
         },
@@ -1239,15 +1221,15 @@
           "help4": "Informace o knihovně GOG (seznam her, informace v instalačním dialogu, informace o api -např.: požadavky-)",
           "help5": "Informace o knihovně Amazon (seznam her, informace v instalačním dialogu)",
           "help9": "Nastavení her",
-          "help10": "Nastavení programu Heroic",
+          "help10": "Nastavení programu Zero",
           "help3": "Informace o knihovně Legendary (seznam her, informace v instalačním dialogu, informace o hrách)",
           "help6": "Tato akce NEodstraní:",
           "help7": "Přihlášení do obchodu",
-          "description": "Vymaže data hry a úložiště uložená v mezipaměti, aby je Heroic znovu načítal. Vaše hry, přihlašovací údaje a nastavení zůstanou zachovány."
+          "description": "Vymaže data hry a úložiště uložená v mezipaměti, aby je Zero znovu načítal. Vaše hry, přihlašovací údaje a nastavení zůstanou zachovány."
         },
         "resetHeroic": {
           "help": "Tato akce odstraní všechna nastavení a mezipaměť, ale neodstraní vaše nainstalované hry nebo přihlašovací údaje do služby Epic. Přenosné verze (AppImage, WinPortable, ...) je poté nutné restartovat ručně.",
-          "description": "Obnoví výchozí nastavení Heroic. Nainstalované hry a přihlašovací údaje do obchodu zůstanou zachovány."
+          "description": "Obnoví výchozí nastavení Zero. Nainstalované hry a přihlašovací údaje do obchodu zůstanou zachovány."
         },
         "clearImagesCache": {
           "description": "Odstraní pouze stažený obal, takže se znovu stáhne, přičemž je omezena rychlost stahování."
@@ -1308,16 +1290,16 @@
         "advanced": "Binární soubory, experimentální funkce a údržba",
         "games_settings_defaults": "Výchozí nastavení pro nově nainstalované hry",
         "general": "Nastavte si předvolby spouštěče",
-        "log": "Přečtěte si a sdílejte logy z Heroic",
-        "systeminfo": "Váš hardware a verze, na které běží Heroic",
-        "importExport": "Zálohujte nebo obnovte nastavení Heroic",
+        "log": "Přečtěte si a sdílejte logy z Zero",
+        "systeminfo": "Váš hardware a verze, na které běží Zero",
+        "importExport": "Zálohujte nebo obnovte nastavení Zero",
         "runners": "Integrace obchodů a možnosti specifické pro běžce",
         "gamepad": "Ovládání, mrtvá zóna a přiřazení tlačítek"
       },
       "clear-images-cache": "Vymazat mezipaměť obrázků",
       "copySettings": {
         "button": "Kopírovat",
-        "description": "Uložte aktuální konfiguraci Heroic ve formátu JSON do schránky."
+        "description": "Uložte aktuální konfiguraci Zero ve formátu JSON do schránky."
       },
       "search": {
         "noResults": "Nebylo nalezeno žádné nastavení",
@@ -1352,10 +1334,10 @@
           "vendor": "Dodavatel / produkt",
           "description": "Co systém zobrazuje u každého připojeného ovladače. Hodí se to u ovladačů jiných výrobců, u nichž je přiřazení tlačítek nesprávné.",
           "title": "Zjištěný ovladač",
-          "layout": "Rozvržení Heroic",
+          "layout": "Rozvržení Zero",
           "battery": "Baterie",
           "id": "ID systému",
-          "notReported": "Systém hlásí přítomnost baterie, ale ovladač zatím není pro Heroic viditelný. Stiskněte na něm nějaké tlačítko."
+          "notReported": "Systém hlásí přítomnost baterie, ale ovladač zatím není pro Zero viditelný. Stiskněte na něm nějaké tlačítko."
         },
         "description": "Ovládání, rychlost opakování a jak jsou páčky citlivé",
         "buttonMapping": {
@@ -1416,7 +1398,7 @@
         "reload": "Znovu načíst stránku",
         "home": "Přejít na úvodní stránku obchodu",
         "enableGameInput": "Povolit zadávání pomocí klávesnice a ovladače na této stránce",
-        "disableGameInput": "Zakázat herní ovládání a vrátit se k navigaci v režimu Heroic"
+        "disableGameInput": "Zakázat herní ovládání a vrátit se k navigaci v režimu Zero"
       }
     },
     "wine": {
@@ -1431,7 +1413,7 @@
         "update": "Aktualizovat",
         "settings": "Nastavení",
         "no-results": "Žádné verze Wine neodpovídají hledání.",
-        "subtitle": "Stáhněte si a spravujte verze Wine, Proton a CrossOver, které může Heroic používat"
+        "subtitle": "Stáhněte si a spravujte verze Wine, Proton a CrossOver, které může Zero používat"
       },
       "release": "Datum Vydání",
       "size": "Velikost",
@@ -1481,12 +1463,7 @@
       "noResultsTitle": "Nebyly nalezeny žádné hry",
       "description": "<0>Přihlaste se</0> pomocí svého účtu Epic, GOG.com, Amazon nebo Zoom a vaše hry se zde zobrazí. Hry z jiných zdrojů můžete také přidat ručně.",
       "title": "Vaše knihovna je prázdná.",
-      "backupHint": "Máte zálohu „Heroic“? <2>Obnovte ji a pokračujte tam, kde jste přestali</2>."
-    },
-    "adtraction-locked": {
-      "title": "Služba adtraction je blokována",
-      "description": "Vypadá to, že doména track.adtraction.com je blokovaná. Se službou adtraction finančně podpoříte Heroic každým nákupem provedeným v obchodě GOG. Zvažte prosím odstranění blokování, pokud si přejete přispět projektu.",
-      "dont-show-again": "Toto varování již nezobrazovat"
+      "backupHint": "Máte zálohu „Zero“? <2>Obnovte ji a pokračujte tam, kde jste přestali</2>."
     },
     "categories-manager": {
       "add": "Přidat",
@@ -1518,7 +1495,7 @@
         "sectionActions": "Režim konzole otevře rozhraní ovladače na celou obrazovku a volba „Přidat hru“ otevře průvodce pro instalaci aplikace, spustitelného souboru, skriptu nebo webové adresy.",
         "filterControlsTitle": "Kategorie a filtry",
         "actions": "Tato ikona přepíná mezi zobrazením v mřížce a seznamu, seřadí položky od A do Z, seskupí nainstalované hry na začátek, přepne lištu s abecedou, aktualizuje vaši knihovnu a znovu spustí tuto prohlídku.",
-        "empty": "Vaše knihovna je momentálně prázdná. Pomocí „Obchody“ v postranním panelu se přihlaste, pomocí „Přidat hru“ si nainstalujte libovolnou hru z externího zdroje nebo v nastavení obnovte zálohu z Heroic.",
+        "empty": "Vaše knihovna je momentálně prázdná. Pomocí „Obchody“ v postranním panelu se přihlaste, pomocí „Přidat hru“ si nainstalujte libovolnou hru z externího zdroje nebo v nastavení obnovte zálohu z Zero.",
         "actionsTitle": "Akce v knihovně",
         "emptyTitle": "Pojďme to doplnit",
         "searchTitle": "Hledat"
@@ -1527,31 +1504,17 @@
       "sidebar": {
         "version": "Kliknutím na verzi si můžete přečíst seznam změn; tlačítko s otazníkem vedle ní spustí tuto prohlídku znovu.",
         "welcome": {
-          "intro": "Vítejte v Heroic! Tento postranní panel slouží jako hlavní navigace na každé obrazovce."
+          "intro": "Vítejte v Zero! Tento postranní panel slouží jako hlavní navigace na každé obrazovce."
         },
-        "general": "V sekci „Obecné“ máte přístup ke své knihovně, herním obchodům (včetně přihlášení), nabídkám, staženým souborům, nastavením přístupnosti a nastavením Heroic; v dolní části se nachází tlačítko „Ukončit“.",
+        "general": "V sekci „Obecné“ máte přístup ke své knihovně, herním obchodům (včetně přihlášení), nabídkám, staženým souborům, nastavením přístupnosti a nastavením Zero; v dolní části se nachází tlačítko „Ukončit“.",
         "versionTitle": "Verze a nápověda",
-        "welcomeTitle": "Vítejte v Heroic",
+        "welcomeTitle": "Vítejte v Zero",
         "generalTitle": "Obecné"
       },
       "skip": "Přeskočit",
       "startTour": "Spustit prohlídku",
       "back": "Zpět",
       "done": "Hotovo"
-    },
-    "analyticsModal": {
-      "disable": "Zakázat",
-      "enable": "Povolit",
-      "info": {
-        "pt1": "Za účelem vylepšení aplikace Heroic shromažďuje 100% anonymní data.",
-        "pt2": "Heroic využívá open-source platformu Plausible Analytics, kterou si tým Heroic sám hostuje, k shromažďování základních údajů: verze aplikace, operační systém, architektura systému, distribuce Linuxu, připojené obchody a země.",
-        "pt3": "Nikdy nebude shromažďovat žádné osobní údaje, včetně vašeho uživatelského jména, IP adresy nebo e-mailu.",
-        "pt4": "Tyto údaje nám pomáhají určit, na co se máme vzhledem k omezeným zdrojům a zpětné vazbě od uživatelů dále zaměřit.",
-        "pt5": "Plausible Analytics je plně v souladu s GDPR, CCPA a PECR.",
-        "pt6": "Z důvodu transparentnosti si můžete prohlédnout data, která shromažďujeme, v protokolech Heroic.",
-        "pt7": "Toto nastavení můžete kdykoli změnit v nastavení aplikace."
-      },
-      "title": "Odeslat anonymní statistiky"
     },
     "launch": {
       "options": "Možnosti spuštění..."
@@ -1644,9 +1607,9 @@
         "label": "Měna"
       },
       "storeBadge": {
-        "gmgDrmHint": "Green Man Gaming — klíč {{drm}}, uplatněný mimo Heroic",
-        "gmgHint": "Green Man Gaming — klíč pro externí obchod, nelze nainstalovat prostřednictvím Heroic",
-        "humbleHint": "Humble Bundle — klíč pro externí obchod, nelze nainstalovat prostřednictvím Heroic"
+        "gmgDrmHint": "Green Man Gaming — klíč {{drm}}, uplatněný mimo Zero",
+        "gmgHint": "Green Man Gaming — klíč pro externí obchod, nelze nainstalovat prostřednictvím Zero",
+        "humbleHint": "Humble Bundle — klíč pro externí obchod, nelze nainstalovat prostřednictvím Zero"
       },
       "affiliateBanner": "Odkazy na této stránce jsou partnerské odkazy. Nákup her prostřednictvím těchto odkazů pomáhá financovat vývoj Heroic."
     },
@@ -1743,13 +1706,6 @@
       "save": "Uložit"
     },
     "General": "Obecné",
-    "affiliate": {
-      "gogPrompt": {
-        "title": "Podpořte Heroic svými nákupy na GOGu",
-        "toggle": "Použít partnerské odkazy GOG",
-        "description": "Heroic může při vaší návštěvě obchodu GOG používat partnerské odkazy GOG. Pokud si po prokliku z Heroicu něco zakoupíte, GOG nám vyplatí malou provizi – bez jakýchkoli dodatečných nákladů pro vás. Nevidíme ani nesledujeme, které hry kupujete, ani žádné další údaje o vašich nákupech: GOG ví pouze to, že někdo přišel z Heroicu. Tato funkce je ve výchozím nastavení vypnutá a můžete ji kdykoli změnit v pokročilých nastaveních Heroicu."
-      }
-    },
     "cloudSync": {
       "back": "Zpět",
       "button": {
@@ -1779,7 +1735,7 @@
         "firstUpload": "Vytvoří první kopii v cloudu",
         "replaceCloud": "Nahrazuje kopii z cloudu z {{when}}",
         "lastSync": "Naposledy synchronizováno {{when}}",
-        "neverSynced": "Zatím nebylo synchronizováno z Heroic",
+        "neverSynced": "Zatím nebylo synchronizováno z Zero",
         "discardCloud": "Odstraní kopii v cloudu z {{when}}",
         "fileCount_one": "{{count}} soubor · {{size}}",
         "cloudEmpty": "Ve Steam Cloud zatím nic není",
@@ -1829,7 +1785,7 @@
         "saved": "Uložit",
         "confirm-message": "Tím se obnoví nastavení, přihlašovací údaje a změny v knihovně provedené při posledním importu. Tuto akci nelze vrátit zpět.",
         "confirm-title": "Vrátit zpět poslední import?",
-        "done": "Změny byly vráceny zpět. Restartujte Heroic, aby se všechny změny projevily.",
+        "done": "Změny byly vráceny zpět. Restartujte Zero, aby se všechny změny projevily.",
         "failed": "Vrácení změn se nezdařilo",
         "hint": "Během posledního importu byl uložen snímek pro vrácení zpět. Pomocí tohoto tlačítka se můžete vrátit do tohoto stavu.",
         "run": "Vrátit zpět poslední import",
@@ -1852,7 +1808,7 @@
         "categoriesHint": "Nahradí vaše stávající vlastní kategorie kategoriemi ze zálohy.",
         "none": "Tato záloha neobsahuje globální nastavení.",
         "overwrite": "Přepsat aktuální globální nastavení",
-        "overwriteBody": "Ve výchozím nastavení je tato funkce vypnutá. Zapněte ji, chcete-li nahradit aktuální nastavení Heroic nastavením ze zálohy.",
+        "overwriteBody": "Ve výchozím nastavení je tato funkce vypnutá. Zapněte ji, chcete-li nahradit aktuální nastavení Zero nastavením ze zálohy.",
         "playtime_one": "Načíst dobu hraní a historii hraní ({{count}} her)",
         "playtime_other": "Načíst dobu hraní a historii hraní ({{count}} her)",
         "playtimeHint": "Aktualizuje místní historii hraní na základě údajů ze zálohy; ostatní hry zůstávají beze změny.",
@@ -1904,7 +1860,7 @@
         "summary": "Shrnutí"
       },
       "summaryValue": "Hodnota",
-      "version": "Verze Heroic",
+      "version": "Verze Zero",
       "wine-versions": "Verze Wine",
       "apply": "Použít zálohu",
       "applying": "Probíhá...",
@@ -1915,7 +1871,7 @@
         "done": "Uloženo do",
         "failed": "Export se nezdařil",
         "filename": "Název souboru",
-        "hint": "Sdružte nastavení, přihlašovací údaje a knihovnu Heroic do jediného souboru ZIP, který můžete později obnovit nebo přesunout na jiný počítač.",
+        "hint": "Sdružte nastavení, přihlašovací údaje a knihovnu Zero do jediného souboru ZIP, který můžete později obnovit nebo přesunout na jiný počítač.",
         "output": "Výstupní složka",
         "output-placeholder": "Vyberte složku...",
         "pickDir": "Vyberte, kam chcete zálohu uložit",
@@ -1923,16 +1879,16 @@
         "running": "Exportuji...",
         "summary_one": "Zahrnuto {{count}} z {{total}}",
         "summary_other": "Zahrnuto {{count}} z {{total}}",
-        "title": "Exportovat Heroic"
+        "title": "Exportovat Zero"
       },
       "import": {
-        "hint": "Spusťte průvodce krok za krokem, abyste si mohli prohlédnout náhled a obnovit dříve exportovanou zálohu Heroic.",
+        "hint": "Spusťte průvodce krok za krokem, abyste si mohli prohlédnout náhled a obnovit dříve exportovanou zálohu Zero.",
         "open": "Otevřít průvodce importem",
         "row": "Obnovit ze záložního souboru",
-        "title": "Importovat zálohu Heroic"
+        "title": "Importovat zálohu Zero"
       },
-      "invalid-backup": "Tento soubor není platnou zálohou Heroic.",
-      "pick-backup": "Vyberte archív zálohy Heroic",
+      "invalid-backup": "Tento soubor není platnou zálohou Zero.",
+      "pick-backup": "Vyberte archív zálohy Zero",
       "platform-limitations": {
         "paths": "Cesty k instalaci z jiného operačního systému jsou obvykle neplatné, takže může být nutné importované hry v následujících krocích přeinstalovat nebo opravit jejich cesty.",
         "settings": "Globální nastavení může odkazovat na nástroje a složky, které zde neexistují – před přepsáním aktuálního nastavení je zkontrolujte.",
@@ -1943,8 +1899,8 @@
       "sideloaded": "Nainstalováno z externího zdroje",
       "step1": {
         "found": "V {{folder}} byly nalezeny zálohy",
-        "hint": "Vyberte záložní archiv (.zip) z Heroic, který jste dříve exportovali. Zálohy ve vaší výchozí složce jsou uvedeny níže.",
-        "none": "V této složce nebyly nalezeny žádné zálohy Heroic. Stále však můžete nějakou vyhledat.",
+        "hint": "Vyberte záložní archiv (.zip) z Zero, který jste dříve exportovali. Zálohy ve vaší výchozí složce jsou uvedeny níže.",
+        "none": "V této složce nebyly nalezeny žádné zálohy Zero. Stále však můžete nějakou vyhledat.",
         "placeholder": "Není vybrán žádný soubor zálohy",
         "title": "Vyberte soubor zálohy, který chcete importovat"
       },
@@ -1958,7 +1914,7 @@
         "queued_other": "Do fronty ke stažení bylo přidáno {{count}} her.",
         "restart-body": "Některá nastavení se ukládají do mezipaměti a projeví se až po restartu.",
         "restart-btn": "Restartovat nyní",
-        "restart-title": "Restartujte Heroic, aby se všechny změny projevily",
+        "restart-title": "Restartujte Zero, aby se všechny změny projevily",
         "rollback-hint": "Byl uložen snímek pro vrácení zpět. Tento import můžete později zrušit v nabídce Nastavení > Import/Export.",
         "success": "Záloha byla provedena",
         "wine-busy-hint": "Počkejte, až se dokončí instalace Wine / Proton",
@@ -1966,9 +1922,9 @@
         "wine-progress-title": "Instalace Wine / verze Proton ({{current}}/{{total}})"
       },
       "summaryProperty": "Možnosti",
-      "unsupported-format": "Tato záloha využívá novější formát, než jaký podporuje tato verze programu Heroic.",
+      "unsupported-format": "Tato záloha využívá novější formát, než jaký podporuje tato verze programu Zero.",
       "validating": "Ověřování...",
-      "wizard-title": "Načíst zálohu Heroic"
+      "wizard-title": "Načíst zálohu Zero"
     },
     "uncategorized": "Nezařazeno",
     "zoom": {
@@ -2171,7 +2127,7 @@
       "hoursPlayedShort": "{{hours}} hodin",
       "tabs": "Informace o hře",
       "detailsSection": "Podrobnosti",
-      "heroicLogoAlt": "Heroic Games Launcher",
+      "heroicLogoAlt": "Zero Game Launcher",
       "info": "Info",
       "installation": "Zastavit instalaci",
       "logoAlt": "Logo {{title}}",
@@ -2237,7 +2193,7 @@
         "install_anyway": "Ano (rozumím, že funkce hry více hráčů nebudou fungovat)",
         "multiplayer_message": "Podpora anticheatu je rozbitá nebo odmítnutá. Hra se může otevřít, ale nebudou fungovat funkce hry více hráčů. Chcete ji přesto nainstalovat?",
         "ok": "Ok",
-        "disabled_installation": "Tato hra používá anticheat program, který není kompatibilní s vaším operačním systémem, nebo vývojáři hry nepovolili jeho podporu. To znamená, že funkce pro více hráčů nebudou fungovat a vy (ani tým Heroic) s tím nemůžete nic udělat.<br /><br />Chcete-li tuto hru přesto nainstalovat a vyzkoušet, přejděte do Nastavení, Rozšířené a zaškrtněte možnost povolit instalaci her s nefunkčním nebo zakázaným anticheatem.<br /><br />Upozorňujeme, že pro tuto situaci neexistuje žádné řešení a riskujete, že budete ve hře zablokován."
+        "disabled_installation": "Tato hra používá anticheat program, který není kompatibilní s vaším operačním systémem, nebo vývojáři hry nepovolili jeho podporu. To znamená, že funkce pro více hráčů nebudou fungovat a vy (ani tým Zero) s tím nemůžete nic udělat.<br /><br />Chcete-li tuto hru přesto nainstalovat a vyzkoušet, přejděte do Nastavení, Rozšířené a zaškrtněte možnost povolit instalaci her s nefunkčním nebo zakázaným anticheatem.<br /><br />Upozorňujeme, že pro tuto situaci neexistuje žádné řešení a riskujete, že budete ve hře zablokován."
       },
       "flatpak-path-not-writtable": "Chyba: této cestě nebyl udělen přístup k sandboxu, vyskytne se ztráta dat.",
       "free": "zdarma",
@@ -2280,12 +2236,12 @@
       "default": "Výchozí"
     },
     "not_logged_in": {
-      "epic": "V Heroic nejste přihlášeni pomocí účtu Epic. K přihlášení nepoužívejte stránku obchodu, ale klikněte na následující tlačítko:",
-      "gog": "V Heroic nejste přihlášeni pomocí účtu GOG. K přihlášení nepoužívejte stránku obchodu, ale klikněte na následující tlačítko:",
+      "epic": "V Zero nejste přihlášeni pomocí účtu Epic. K přihlášení nepoužívejte stránku obchodu, ale klikněte na následující tlačítko:",
+      "gog": "V Zero nejste přihlášeni pomocí účtu GOG. K přihlášení nepoužívejte stránku obchodu, ale klikněte na následující tlačítko:",
       "login": "Log in",
       "title": "Nejste přihlášeni",
-      "amazon": "V Heroic nejste přihlášeni pomocí účtu Amazon. K přihlášení nepoužívejte stránku obchodu, ale klikněte na následující tlačítko:",
-      "zoom": "Nejste přihlášeni k účtu Zoom v Heroic. Nepoužívejte stránku obchodu k přihlášení, místo toho klikněte na následující tlačítko:"
+      "amazon": "V Zero nejste přihlášeni pomocí účtu Amazon. K přihlášení nepoužívejte stránku obchodu, ale klikněte na následující tlačítko:",
+      "zoom": "Nejste přihlášeni k účtu Zoom v Zero. Nepoužívejte stránku obchodu k přihlášení, místo toho klikněte na následující tlačítko:"
     },
     "report_problem": "Nahlásit problém se spouštěním této hry",
     "sdl": {
@@ -2310,12 +2266,12 @@
         "cover-hint": "Ikona/Grafika (klikněte na obrázek pro hledání v SteamGridDB)",
         "image-hint": "Čtvercová Ikona (klikněte na obrázek pro hledání v SteamGridDB)",
         "no-proton-shortcuts": {
-          "subtitle": "Heroic nezjistil žádný nainstalovaný software. Vyberte prosím spustitelný soubor ručně.",
+          "subtitle": "Zero nezjistil žádný nainstalovaný software. Vyberte prosím spustitelný soubor ručně.",
           "title": "Nebyly nalezeny žádné odkazy"
         },
         "proton-shortcuts": "Zjištěný software",
-        "launcher-shortcuts-hint": "Heroic našel níže uvedené spustitelné soubory. Nechte vybraný spouštěč ({{title}}); spustitelné soubory her se přidají později pomocí funkce „Prohledat hry“.",
-        "launcher-exe": "Heroic identifikoval spustitelné soubory v tomto předpisu, ale tuto položku musí spustit samotný spouštěč ({{title}}). Nevybírejte zde spustitelný soubor hry; nainstalované hry lze přidat později pomocí funkce „Prohledat hry“ na stránce spouštěče.",
+        "launcher-shortcuts-hint": "Zero našel níže uvedené spustitelné soubory. Nechte vybraný spouštěč ({{title}}); spustitelné soubory her se přidají později pomocí funkce „Prohledat hry“.",
+        "launcher-exe": "Zero identifikoval spustitelné soubory v tomto předpisu, ale tuto položku musí spustit samotný spouštěč ({{title}}). Nevybírejte zde spustitelný soubor hry; nainstalované hry lze přidat později pomocí funkce „Prohledat hry“ na stránce spouštěče.",
         "launcher-exe-label": "Spustitelný soubor spouštěče",
         "launcher-exe-placeholder": "Spustitelný soubor spouštěče",
         "game-executable": "Spustitelný soubor hry",
@@ -2364,12 +2320,12 @@
           "options-desc": "Spustitelný soubor a volby"
         },
         "error": {
-          "description": "Heroicu se nepodařilo dokončit instalaci {{title}}. Můžete to zkusit znovu nebo spustitelný soubor vybrat ručně.",
+          "description": "Zerou se nepodařilo dokončit instalaci {{title}}. Můžete to zkusit znovu nebo spustitelný soubor vybrat ručně.",
           "title": "Došlo k chybě"
         },
         "running": {
           "title": "Dokončit instalaci {{title}}",
-          "description": "Dokončete instalaci v okně, které se právě otevřelo. Pokud instalační program na konci spustí {{title}}, zavřete jej, aby mohl Heroic pokračovat. Můžete také pokračovat hned a spustitelný soubor vybrat ručně.",
+          "description": "Dokončete instalaci v okně, které se právě otevřelo. Pokud instalační program na konci spustí {{title}}, zavřete jej, aby mohl Zero pokračovat. Můžete také pokračovat hned a spustitelný soubor vybrat ručně.",
           "waiting-log": "Čekám na výstup instalačního programu…"
         },
         "installed-warning": {
@@ -2407,7 +2363,7 @@
           "note": "Ubisoft Connect může být náročný na verzi Wine. Pokud se nespustí, podívejte se na stránku Heroic na Wikipedii věnovanou Ubisoft Connect."
         },
         "prefix-warning": {
-          "message": "Heroic našel existující předponu na {{prefix}}. Pokud budete pokračovat, bude tato předpona znovu použita. V dalším kroku ji můžete změnit.",
+          "message": "Zero našel existující předponu na {{prefix}}. Pokud budete pokračovat, bude tato předpona znovu použita. V dalším kroku ji můžete změnit.",
           "title": "Předpona Wine již existuje"
         },
         "closing": {
@@ -2416,7 +2372,7 @@
           "continue": "Přesto zavřít",
           "cancel": "Pokračovat v instalaci"
         },
-        "downloading-hint": "Heroic stahuje {{title}} přímo z oficiálního koncového bodu poskytovatele. K aplikaci není přibalen žádný další software.",
+        "downloading-hint": "Zero stahuje {{title}} přímo z oficiálního koncového bodu poskytovatele. K aplikaci není přibalen žádný další software.",
         "detecting": "Hledání nainstalované aplikace…",
         "or-use-presets": "Nebo použijte jednu z našich předvoleb",
         "silent-install": {
@@ -2427,13 +2383,13 @@
           "note": "Služba Xbox Cloud Gaming je oficiálně podporována v prohlížečích Edge a Chrome v systémech Windows a macOS. V systému Linux může společnost Microsoft streamování blokovat a podpora herních ovladačů závisí na vašem nastavení.",
           "description": "Streamujte hry pro Xbox z cloudu ve vyhrazeném okně na celou obrazovku."
         },
-        "macos-installer-notice": "macOS: Instalační program na závěr spustí {{title}}. Toto okno může zůstat prázdné, protože instalační program nepoužívá grafická nastavení Heroic. Zavřete ho, dokončete instalaci a spusťte {{title}} z Heroic.",
+        "macos-installer-notice": "macOS: Instalační program na závěr spustí {{title}}. Toto okno může zůstat prázdné, protože instalační program nepoužívá grafická nastavení Zero. Zavřete ho, dokončete instalaci a spusťte {{title}} z Zero.",
         "retry": "Zkusit znovu",
         "add-again": "Přidat znovu",
-        "next-steps": "Otevřete {{title}}, přihlaste se, nainstalujte si tam hru, poté se vraťte na tuto stránku a pomocí funkce „Prohledat hry“ ji přidejte do Heroic.",
+        "next-steps": "Otevřete {{title}}, přihlaste se, nainstalujte si tam hru, poté se vraťte na tuto stránku a pomocí funkce „Prohledat hry“ ji přidejte do Zero.",
         "not-found": {
           "title": "Nainstalovanou aplikaci se nám nepodařilo najít",
-          "description": "Instalace byla dokončena, ale Heroic nedokázal najít soubor {{title}} v prefixu Wine. Můžete to zkusit znovu nebo spustitelný soubor vybrat ručně."
+          "description": "Instalace byla dokončena, ale Zero nedokázal najít soubor {{title}} v prefixu Wine. Můžete to zkusit znovu nebo spustitelný soubor vybrat ručně."
         },
         "warning": {
           "continue": "Pokračovat i tak",
@@ -2535,7 +2491,7 @@
       }
     },
     "third-party-managed": {
-      "notice2": "Po kliknutí na Instalovat spustí Heroic aplikaci, aby dokončil proces instalace",
+      "notice2": "Po kliknutí na Instalovat spustí Zero aplikaci, aby dokončil proces instalace",
       "header": "Tato hra je spravována aplikací třetí strany",
       "notice1": "Tato hra je spravována aplikací třetí strany: „{{application_name}}“"
     },
@@ -2570,7 +2526,7 @@
     },
     "itchio": {
       "import": {
-        "warning": "Složky nainstalované itch.io se importují v plném rozsahu, včetně aktualizací. U ostatních složek nemůže Heroic kontrolovat dostupnost aktualizací a jejich odinstalování nevede k odstranění herních souborů."
+        "warning": "Složky nainstalované itch.io se importují v plném rozsahu, včetně aktualizací. U ostatních složek nemůže Zero kontrolovat dostupnost aktualizací a jejich odinstalování nevede k odstranění herních souborů."
       },
       "status": {
         "bundle": "Balíčky",
@@ -2588,8 +2544,8 @@
       },
       "locked": {
         "open": "Otevřít na itch.io",
-        "title": "Není k dispozici v Heroicu",
-        "message": "Heroic nemůže tuto hru nainstalovat, protože ji nevlastníš a na itch.io není k dispozici zdarma. Můžeš ji přidat do svého katalogu na itch.io, abys ji měl v této knihovně.",
+        "title": "Není k dispozici v Zerou",
+        "message": "Zero nemůže tuto hru nainstalovat, protože ji nevlastníš a na itch.io není k dispozici zdarma. Můžeš ji přidat do svého katalogu na itch.io, abys ji měl v této knihovně.",
         "add": "Přidat do katalogu"
       }
     },
@@ -2604,7 +2560,7 @@
       "loggedOut": {
         "failed": "Načtení {{data}} se nezdařilo.",
         "message": "Online funkce nemusí fungovat.",
-        "title": "Účet Steam není přihlášen do Heroic"
+        "title": "Účet Steam není přihlášen do Zero"
       }
     },
     "store_status_warning": {
@@ -2632,12 +2588,12 @@
       },
       "missing": {
         "removing": "Odstraňování…",
-        "remove": "Odstranit z Heroic",
-        "banner": "Stále se nacházejí ve vaší knihovně Heroic, ale již nejsou nainstalovány prostřednictvím {{launcher}}:",
+        "remove": "Odstranit z Zero",
+        "banner": "Stále se nacházejí ve vaší knihovně Zero, ale již nejsou nainstalovány prostřednictvím {{launcher}}:",
         "title": "Hry, které již nejsou nainstalovány",
-        "confirm-message": "Tyto hry byly odstraněny z {{launcher}}, ale stále se nacházejí ve tvé knihovně Heroic:",
-        "confirm-title": "Odstranit z Heroic?",
-        "failed": "Hry z Heroic se nepodařilo odstranit: {{error}}"
+        "confirm-message": "Tyto hry byly odstraněny z {{launcher}}, ale stále se nacházejí ve tvé knihovně Zero:",
+        "confirm-title": "Odstranit z Zero?",
+        "failed": "Hry z Zero se nepodařilo odstranit: {{error}}"
       },
       "added": "Přidáno",
       "button-short": "Skenovat hry",
@@ -2687,7 +2643,7 @@
     },
     "steam": {
       "notice": {
-        "text": "K využívání této funkce je nutné mít nainstalovaného klienta Steam.\n\nPodpora Steamu je nová, takže některé hry se nemusí spustit, včetně her od Valve, jako je například Half-Life 2.\n\nOnline hry mohou vyžadovat spuštěného klienta Steam a hry s proticheatovým systémem pravděpodobně nebudou fungovat.\n\nProblémy prosím nahlaste na Discord nebo GitHub.",
+        "text": "K využívání této funkce je nutné mít nainstalovaného klienta Steam.\n\nPodpora Steamu je nová, takže některé hry se nemusí spustit, včetně her od Valve, jako je například Half-Life 2.\n\nOnline hry mohou vyžadovat spuštěného klienta Steam a hry s proticheatovým systémem pravděpodobně nebudou fungovat.\n\nProblémy prosím nahlaste na GitHub.",
         "title": "Upozornění",
         "agree": "Souhlasím"
       },

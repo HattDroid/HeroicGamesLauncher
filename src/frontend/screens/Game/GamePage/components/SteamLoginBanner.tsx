@@ -69,7 +69,7 @@ const SteamLoginBanner = ({ appName, failures }: Props) => {
       storageKey={`steam-logged-out-banner-${appName}`}
       title={t(
         'steam.loggedOut.title',
-        'Steam account not logged in to Heroic'
+        'Steam account not logged in to Zero'
       )}
       variant="warning"
     >

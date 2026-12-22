@@ -130,7 +130,6 @@ export type ExperimentalFeatures = {
 }
 
 export interface AppSettings extends GameSettings {
-  analyticsOptIn: boolean
   addDesktopShortcuts: boolean
   addStartMenuShortcuts: boolean
   addSteamShortcuts: boolean
@@ -160,8 +159,6 @@ export interface AppSettings extends GameSettings {
   disableSmoothScrolling: boolean
   disableLogs: boolean
   disableDiscounts: boolean
-  enableGOGAffiliate: boolean
-  enableHumbleAffiliate: boolean
   disableAnimations: boolean
   discordRPC: boolean
   disableGOGPresence: boolean
@@ -1131,7 +1128,7 @@ export interface ParsedProtonShorctut {
   icon?: string
 }
 
-// What Heroic can actually offer per store. The game menu, the update badges,
+// What Zero can actually offer per store. The game menu, the update badges,
 // the game page and the download queue read this instead of open-coding runner
 // checks.
 type RunnerCapabilities = {

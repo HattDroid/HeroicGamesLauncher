@@ -242,7 +242,7 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
     }
   }
 
-  // Browser games run inside Heroic, there is nothing to make room for
+  // Browser games run inside Zero, there is nothing to make room for
   const restoreWindow = gameInfo.browserUrl
     ? undefined
     : await releaseForGame()
@@ -641,7 +641,7 @@ async function prepareLaunch(
       let reason =
         'Mangohud is enabled, but `mangohud` executable could not be found on $PATH'
       if (isFlatpak) {
-        reason = `${reason}. Make sure to install Mangohud's flatpak package with runtime ${flatpakRuntimeVersion} and restart Heroic.`
+        reason = `${reason}. Make sure to install Mangohud's flatpak package with runtime ${flatpakRuntimeVersion} and restart Zero.`
       }
       logWarning(reason)
     } else {
@@ -1418,7 +1418,7 @@ function setupWineEnvVars(gameSettings: GameSettings, gameId = '0') {
   return ret
 }
 
-// Heroic's own prefix and identity
+// Zero's own prefix and identity
 const PROTON_LAUNCH_KEYS = [
   'STEAM_COMPAT_CLIENT_INSTALL_PATH',
   'WINEPREFIX',

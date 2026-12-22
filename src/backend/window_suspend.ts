@@ -3,7 +3,7 @@ import { app, BrowserWindow } from 'electron'
 import { setFlagsFromString } from 'v8'
 import { runInNewContext } from 'vm'
 
-// The interface is the largest part of Heroic's memory use and is not needed
+// The interface is the largest part of Zero's memory use and is not needed
 // while nobody looks at it: launches, downloads and save syncs all run in the
 // backend. Its process is ended a moment after the window got hidden or
 // minimized, and started again when the window comes back.

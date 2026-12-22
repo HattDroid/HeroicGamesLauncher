@@ -25,7 +25,7 @@ function FortniteLinuxCopy() {
       <span className="fortniteLinuxCopy__body">
         {t(
           'anticheat.fortnite_linux.body',
-          "Epic has enabled Easy Anti-Cheat for Linux in Fortnite. Fortnite runs in Heroic through Proton on systems that meet Epic's requirements: Secure Boot (using your distro's keys), TPM 2.0, and IOMMU enabled."
+          "Epic has enabled Easy Anti-Cheat for Linux in Fortnite. Fortnite runs in Zero through Proton on systems that meet Epic's requirements: Secure Boot (using your distro's keys), TPM 2.0, and IOMMU enabled."
         )}
       </span>
       <span className="fortniteLinuxCopy__caveat">

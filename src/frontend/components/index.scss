@@ -300,9 +300,18 @@
   border-radius: var(--radius-xs);
 }
 
-.MuiTooltip-tooltip.InfoTooltip__popper {
+/* The space around the box joins it to its anchor for the mouse */
+.Hint {
+  position: fixed;
+  z-index: 1500;
+  top: 0;
+  left: 0;
+  padding: 10px 0;
+}
+
+.Hint__box {
   max-width: 320px;
-  padding: var(--space-sm-fixed) var(--space-sm-fixed);
+  padding: var(--space-sm-fixed);
   border-radius: var(--radius-sm);
   background: var(--background-darker, #0a0e13);
   color: var(--on-panel, var(--text-default));
@@ -310,11 +319,24 @@
   font-size: var(--body-md);
   font-weight: var(--regular);
   line-height: var(--leading-normal, 1.5);
+  overflow-wrap: break-word;
   box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.9);
 }
 
-.MuiTooltip-tooltip.InfoTooltip__popper .MuiTooltip-arrow {
-  color: var(--background-darker, #0a0e13);
+.Hint::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: var(--arrow);
+  width: 10px;
+  height: 10px;
+  background: var(--background-darker, #0a0e13);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.Hint--below::after {
+  top: 5px;
+  bottom: auto;
 }
 
 .InfoTooltip__content a,
@@ -334,23 +356,6 @@
 
 .Tooltip__anchor {
   display: inline-flex;
-}
-
-.MuiTooltip-tooltip.Tooltip__popper {
-  max-width: 320px;
-  padding: var(--space-sm-fixed) var(--space-sm-fixed);
-  border-radius: var(--radius-sm);
-  background: var(--background-darker, #0a0e13);
-  color: var(--on-panel, var(--text-default));
-  font-family: var(--primary-font-family);
-  font-size: var(--body-md);
-  font-weight: var(--regular);
-  line-height: var(--leading-normal, 1.5);
-  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.9);
-}
-
-.MuiTooltip-tooltip.Tooltip__popper .MuiTooltip-arrow {
-  color: var(--background-darker, #0a0e13);
 }
 
 .Tooltip__content a,
@@ -3919,12 +3924,15 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
   width: var(--sidebar-rail-width);
   max-height: 100vh;
   z-index: 200;
+
+  &.pinned {
+    width: var(--sidebar-width);
+  }
 }
 
 .Sidebar {
   --sidebar-horizontal-padding: var(--space-lg);
   --sidebar-vertical-padding: var(--space-lg);
-  --sidebar-width: 268px;
   --sidebar-background: var(--navbar-background);
 
   width: var(--sidebar-width);
@@ -3972,6 +3980,29 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
     padding: var(--space-sm) var(--sidebar-horizontal-padding);
     text-align: center;
     -webkit-app-region: drag;
+  }
+
+  .Sidebar__pin {
+    position: absolute;
+    top: var(--space-xs);
+    inset-inline-end: var(--space-xs);
+    display: flex;
+    padding: var(--space-2xs);
+    border: none;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--on-nav-muted, var(--navbar-inactive));
+    cursor: pointer;
+    -webkit-app-region: no-drag;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--on-nav-strong, var(--text-hover));
+    }
+
+    &[aria-pressed='true'] {
+      color: var(--on-nav-accent, var(--navbar-accent, var(--accent)));
+    }
   }
 
   .heroicIcon {
@@ -4041,6 +4072,17 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
     .heroicVersion {
       margin: var(--space-sm) 0;
     }
+  }
+}
+
+.SidebarRail.pinned .Sidebar {
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+
+  /* The logo moves the window again */
+  .Sidebar__brand {
+    -webkit-app-region: drag;
   }
 }
 

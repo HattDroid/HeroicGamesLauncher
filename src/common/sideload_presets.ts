@@ -5,7 +5,7 @@ import type { InstallPlatform, WineInstallation } from './types'
 /**
  * Presets for the "Add Game" dialog.
  *
- * A preset is only metadata: the artwork that ships with Heroic, the official
+ * A preset is only metadata: the artwork that ships with Zero, the official
  * vendor installer URL and a list of places where the installed executable is
  * usually found. Presets never bundle third-party installers, everything is
  * downloaded from the vendor's own HTTPS endpoint at the user's request.
@@ -85,7 +85,7 @@ export interface ScannedSideloadGame {
   executable?: string
   /** Protocol URL used to launch through the store client. */
   launchUrl?: string
-  /** Already present in the Heroic library (scanned from this preset). */
+  /** Already present in the Zero library (scanned from this preset). */
   added: boolean
 }
 
@@ -101,7 +101,7 @@ export interface SideloadPreset {
   /**
    * Platforms where the vendor installer opens the app itself at the end. On
    * macOS that window can render blank because the installer does not apply
-   * Heroic's graphics settings, so the install step warns about it.
+   * Zero's graphics settings, so the install step warns about it.
    */
   installerOpensApp?: SideloadPresetPlatform[]
   /**
@@ -141,7 +141,7 @@ export const SIDELOAD_PRESETS: SideloadPreset[] = [
     launcher: {
       installer: {
         // Use the direct downloader endpoint: the account/download page URL
-        // redirects and returns 403 to the downloader used by Heroic.
+        // redirects and returns 403 to the downloader used by Zero.
         url: 'https://downloader.battle.net/download/getInstaller?os=win&installer=Battle.net-Setup.exe',
         fileName: 'Battle.net-Setup.exe',
         // Keep Battle.net's install location predictable and avoid the

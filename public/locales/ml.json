@@ -91,8 +91,8 @@
       },
       "reset-heroic": {
         "question": {
-          "message": "Are you sure you want to reset Heroic? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards.",
-          "title": "Reset Heroic"
+          "message": "Are you sure you want to reset Zero? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards.",
+          "title": "Reset Zero"
         }
       },
       "runexe": {
@@ -195,11 +195,11 @@
       "ETA": "കണക്കാക്കിയ സമയം"
     },
     "epic": {
-      "offline-notification-body": "Heroic will not work probably!",
+      "offline-notification-body": "Zero will not work probably!",
       "offline-notification-title": "offline"
     },
     "error": {
-      "version-caption": "Heroic Version",
+      "version-caption": "Zero Version",
       "context": {
         "error": "കുഴപ്പം",
         "game": "കളികള്‍",
@@ -235,13 +235,12 @@
     },
     "help": {
       "amdfsr": "AMD's FSR helps boost framerate by upscaling lower resolutions in Fullscreen Mode. Image quality increases from 5 to 1 at the cost of a slight performance hit. Enabling may improve performance.",
-      "custom_themes_path": "Do not use CSS files from untrusted sources. When in doubt, ask for a review in our Discord channel.",
       "custom_themes_wiki": "Check the Wiki for more details on adding custom themes. Click here.",
       "dxvk": "DXVK is a Vulkan-based translational layer for DirectX 9, 10 and 11 games. Enabling may improve compatibility. Might cause issues especially for older DirectX games.",
       "esync": "Esync aims to reduce wineserver overhead in CPU-intensive games. Enabling may improve performance.",
       "fsync": "Fsync aims to reduce wineserver overhead in CPU-intensive games. Enabling may improve performance on supported Linux kernels.",
       "game_language": {
-        "fallback": "Leave blank to use Heroic's language.",
+        "fallback": "Leave blank to use Zero's language.",
         "in_game_config": "Not all games support this configuration, some have in-game language setting.",
         "valid_codes": "Valid language codes are game-dependant."
       },
@@ -256,7 +255,7 @@
       },
       "preferSystemLibs": "Custom Wine versions (Wine-GE, Wine-Lutris) are shipped with their library dependencies. By enabling this option, these shipped libraries will be ignored and Wine will load system libraries instead. Warning! Issues may occur if dependencies are not met.",
       "steam_path": {
-        "info": "This path lets Heroic determine what version of Proton Steam uses, for adding non-Steam games to Steam."
+        "info": "This path lets Zero determine what version of Proton Steam uses, for adding non-Steam games to Steam."
       },
       "steamruntime": "Custom libraries provided by Steam to help run Linux and Windows (Proton) games. Enabling might improve compatibility.",
       "sync": {
@@ -301,7 +300,7 @@
     "info": {
       "heroic": {
         "click-to-see-changelog": "Click to see changelog",
-        "version": "Heroic Version"
+        "version": "Zero Version"
       },
       "save-sync": {
         "searching": "Trying to detect the correct save folder (click to cancel)"
@@ -347,10 +346,7 @@
         "title": "ഇറങ്ങൂ(ലോഗൌട്ട്)"
       },
       "title_epic": "എപിക് ഗെയിംസ്",
-      "title_gog": "GOG",
-      "gog_affiliate": {
-        "activate": "Activate"
-      }
+      "title_gog": "GOG"
     },
     "message": {
       "sync": "ഒന്നിപ്പിച്ചു",
@@ -500,7 +496,7 @@
       "default-install-path": "തനത് സ്ഥാപനയിടം",
       "default-steam-path": "Default Steam path",
       "defaultWinePrefix": "Set Folder for new Wine Prefixes",
-      "disable_controller": "Disable Heroic navigation using controller",
+      "disable_controller": "Disable Zero navigation using controller",
       "discordRPC": "ഡിസ്കോര്ഡ് റിച്ച് പ്രെസന്സ് വക്കൂ",
       "download-no-https": "Download games without HTTPS (useful for CDNs e.g. LanCache)",
       "egs-sync": "സ്ഥാപിച്ച എപിക് ഗെയിംസുമായി ഒന്നിപ്പിക്കുക",
@@ -540,7 +536,6 @@
       },
       "library_top_section": "Library Top Section",
       "log": {
-        "instructions": "Join our Discord and look for the \"#-support\" section. Read the pinned \"Read Me First | Frequently Asked Questions\" thread and follow the instructions to share these logs and any relevant information about your problem.",
         "instructions_title": "How to report a problem?",
         "no-file": "No log file found",
         "show-in-folder": "Show log file in folder",
@@ -563,7 +558,7 @@
       },
       "maxRecentGames": "അടുത്തിടെയുള്ള പതിവ് കളികള്",
       "maxworkers": "ഇറക്കിയെടുക്കുമ്പോള് പണിയുന്നവരുടെ പരമാവധി എണ്ണം",
-      "minimize-on-launch": "Minimize Heroic After Game Launch",
+      "minimize-on-launch": "Minimize Zero After Game Launch",
       "offlinemode": "ഓഫ്ലൈനില് കളിക്കുക",
       "prefered_language": "Prefered Language (Language Code)",
       "preferSystemLibs": "Prefer system libraries",
@@ -620,7 +615,7 @@
         "installing": "Installing BattlEye Runtime...",
         "name": "BattlEye AntiCheat Runtime"
       },
-      "clear-cache": "Clear Heroic Cache",
+      "clear-cache": "Clear Zero Cache",
       "copiedToClipboard": "Copied to Clipboard!",
       "copyToClipboard": "Copy All Setting to Clipboard",
       "default_hint": "Changes in this section only apply as default values when installing games. If you want to change the settings of an already installed game, use the Settings button in the game page.",
@@ -653,7 +648,7 @@
         "categories": "വിഭാഗങ്ങൾ"
       },
       "open-config-file": "Open Config File",
-      "reset-heroic": "Reset Heroic",
+      "reset-heroic": "Reset Zero",
       "gamescope": {
         "searchMsg": "ഗെയിംസ്കോപ്പ് എക്സിക്ക്യൂടേബിളിനുവേണ്ടി തിരയുന്നു."
       },
@@ -662,14 +657,14 @@
       },
       "advanced": {
         "title": {
-          "resetHeroic": "Reset Heroic"
+          "resetHeroic": "Reset Zero"
         },
         "clearCache": {
           "help8": "നട്ട കളികള്‍",
           "help9": "Game settings"
         },
         "resetHeroic": {
-          "help": "Are you sure you want to reset Heroic? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards."
+          "help": "Are you sure you want to reset Zero? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards."
         }
       },
       "launchOptions": "വിക്ഷേപണ ബദലുകൾ...",
@@ -778,10 +773,6 @@
         "generalTitle": "പൊതുവായവ"
       }
     },
-    "analyticsModal": {
-      "disable": "Disable",
-      "enable": "Enable"
-    },
     "launch": {
       "options": "വിക്ഷേപണ ബദലുകൾ..."
     },
@@ -869,7 +860,7 @@
         "per-game": "Game settings"
       },
       "summaryValue": "Value",
-      "version": "Heroic Version",
+      "version": "Zero Version",
       "wine-versions": "Wine Version"
     },
     "uncategorized": "വർഗ്ഗീകരിക്കാത്തത്",
@@ -988,7 +979,7 @@
         "version": "പതിപ്പ്"
       },
       "about": "ഇതിനെക്കിറിച്ച്",
-      "heroicLogoAlt": "Heroic Games Launcher",
+      "heroicLogoAlt": "Zero Game Launcher",
       "info": "Info",
       "installation": "നടീല് നിര്ത്തൂ"
     },
@@ -1053,12 +1044,12 @@
       "releaseDate": "Release Date"
     },
     "not_logged_in": {
-      "epic": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
-      "gog": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:",
+      "epic": "You are not logged in with an Epic account in Zero. Don't use the store page to login, click the following button instead:",
+      "gog": "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:",
       "login": "Log in",
       "title": "You are NOT logged in",
-      "amazon": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
-      "zoom": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:"
+      "amazon": "You are not logged in with an Epic account in Zero. Don't use the store page to login, click the following button instead:",
+      "zoom": "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:"
     },
     "report_problem": "Report a problem running this game",
     "sdl": {

@@ -13,8 +13,7 @@ import { useNavigate, useLocation, useParams } from 'react-router-dom'
 
 import { ITCHIO_OAUTH_REDIRECT_URI } from 'common/types/itchio'
 import type { NileLoginData } from 'common/types/nile'
-import { ToggleSwitch, UpdateComponent } from 'frontend/components/UI'
-import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
+import { UpdateComponent } from 'frontend/components/UI'
 import WebviewControls from 'frontend/components/UI/WebviewControls'
 import {
   isUsingGamepad,
@@ -41,9 +40,7 @@ const isStoreUrl = (url: string, store: string) =>
   store in STORE_DOMAINS &&
   url.includes(STORE_DOMAINS[store])
 
-const isGogAffiliateUrl = (url: string) =>
-  /^https?:\/\/af\.gog\.com(?=[:/?#]|$)/i.test(url) ||
-  /[?&](?:utm_source=adtraction|as=1838482841)(?:&|#|$)/i.test(url)
+const HUMBLE_STORE = 'https://www.humblebundle.com/store'
 
 const LOGIN_URLS: Record<string, string> = {
   legendary: 'https://www.epicgames.com/id/login?responseType=code',
@@ -81,11 +78,7 @@ export default function WebView() {
     zoom,
     itchio,
     humbleBundle,
-    connectivity,
-    disableGOGAffiliate,
-    setDisableGOGAffiliate,
-    disableHumbleAffiliate,
-    setDisableHumbleAffiliate
+    connectivity
   } = useContext(ContextProvider)
 
   // `store` is set to epic/gog/amazon depending on which storefront we're
@@ -112,9 +105,6 @@ export default function WebView() {
   const isLoginHandled = useRef(false)
 
   const lang = i18n.language === 'pt' ? 'pt-BR' : i18n.language
-  const humbleStore = disableHumbleAffiliate
-    ? 'https://www.humblebundle.com/store'
-    : 'https://humblebundleinc.sjv.io/heroic'
 
   const startUrl = useMemo(() => {
     if (runner) return LOGIN_URLS[runner] ?? requestedLoginUrl
@@ -122,26 +112,19 @@ export default function WebView() {
 
     sessionStorage.setItem('last-store', store)
     const lastUrl = sessionStorage.getItem(`last-url-${store}`)
-    if (
-      lastUrl &&
-      isStoreUrl(lastUrl, store) &&
-      !(store === 'gog' && disableGOGAffiliate && isGogAffiliateUrl(lastUrl))
-    ) {
-      return lastUrl
-    }
+    if (lastUrl && isStoreUrl(lastUrl, store)) return lastUrl
+
     const storeUrls: Record<string, string> = {
       epic: `https://www.epicgames.com/store/${lang}/`,
-      gog: disableGOGAffiliate
-        ? 'https://www.gog.com'
-        : 'https://af.gog.com?as=1838482841',
+      gog: 'https://www.gog.com',
       amazon: 'https://gaming.amazon.com',
       itchio: 'https://itch.io',
       zoom: 'https://www.zoom-platform.com',
       steam: `https://store.steampowered.com/?l=${lang}`,
-      'humble-bundle': humbleStore
+      'humble-bundle': HUMBLE_STORE
     }
     return storeUrls[store]
-  }, [search, store, runner, disableGOGAffiliate, humbleStore, lang, requestedLoginUrl])
+  }, [search, store, runner, lang, requestedLoginUrl])
 
   useEffect(() => {
     void window.api.getWebviewPreloadPath().then(setPreloadPath)
@@ -268,18 +251,6 @@ export default function WebView() {
 
         if (runner) handleLoginPage(webview.getURL())
       },
-      'did-fail-load': ({ validatedURL }: Electron.DidFailLoadEvent) => {
-        if (!validatedURL?.includes('track.adtraction.com')) return
-        const redirect = new URL(validatedURL).searchParams.get('url')
-        const url = new URL(redirect || 'https://gog.com')
-        // GOG gives a port in this URL, like in https://gog.com:80, which is
-        // unreachable
-        url.port = ''
-        void webview.loadURL(url.toString())
-        if (!localStorage.getItem('adtraction-warning')) {
-          setShowAdtractionWarning(true)
-        }
-      },
       // if the page title changed it's because the store loaded so there's
       // connectivity, we can update the status without waiting for the checks
       'page-title-updated': () => {
@@ -321,8 +292,6 @@ export default function WebView() {
   }, [runner])
 
   const [warnLoginFor, setWarnLoginFor] = useState<WarnRunner | null>(null)
-  const [showAdtractionWarning, setShowAdtractionWarning] = useState(false)
-  const [hideAdtractionWarning, setHideAdtractionWarning] = useState(false)
 
   useEffect(() => {
     const getWarning = (): WarnRunner | null => {
@@ -338,59 +307,13 @@ export default function WebView() {
       if (/zoom-platform\.com\/$/.test(startUrl)) {
         return zoom.username ? null : 'zoom'
       }
-      if (startUrl.startsWith(humbleStore)) {
+      if (startUrl.startsWith(HUMBLE_STORE)) {
         return humbleBundle.email ? null : 'humble-bundle'
       }
       return null
     }
     setWarnLoginFor(getWarning())
   }, [startUrl])
-
-  const affiliates = {
-    gog: {
-      promptKey: 'gog-affiliate-prompt-shown',
-      setting: 'enableGOGAffiliate',
-      isDisabled: disableGOGAffiliate,
-      setDisabled: setDisableGOGAffiliate,
-      title: t(
-        'affiliate.gogPrompt.title',
-        'Support Heroic with your GOG purchases'
-      ),
-      description: t(
-        'affiliate.gogPrompt.description',
-        "Heroic can use GOG affiliate links when you visit the GOG store. If you buy something after clicking through from Heroic, GOG shares a small commission with us — at no extra cost to you. We don't see or track which games you buy, or anything else about your purchases: GOG only knows that someone came from Heroic. This is off by default, and you can change it whenever you like in Heroic's advanced settings."
-      ),
-      toggle: t('affiliate.gogPrompt.toggle', 'Use GOG affiliate links')
-    },
-    'humble-bundle': {
-      promptKey: 'humble-affiliate-prompt-shown',
-      setting: 'enableHumbleAffiliate',
-      isDisabled: disableHumbleAffiliate,
-      setDisabled: setDisableHumbleAffiliate,
-      title: t(
-        'affiliate.humblePrompt.title',
-        'Support Heroic with your Humble purchases'
-      ),
-      description: t(
-        'affiliate.humblePrompt.description',
-        "Heroic can use Humble Bundle affiliate links when you visit the Humble store. If you buy something after clicking through from Heroic, Humble shares a small commission with us — at no extra cost to you. We don't see or track which games you buy. This is off by default, and you can change it whenever you like in Heroic's advanced settings."
-      ),
-      toggle: t(
-        'affiliate.humblePrompt.toggle',
-        'Use Humble Bundle affiliate links'
-      )
-    }
-  } as const
-  const affiliate =
-    store === 'gog' || store === 'humble-bundle' ? affiliates[store] : undefined
-  const [showAffiliatePrompt, setShowAffiliatePrompt] = useState(false)
-
-  useEffect(() => {
-    setShowAffiliatePrompt(
-      !!affiliate?.isDisabled &&
-        localStorage.getItem(affiliate.promptKey) !== 'true'
-    )
-  }, [store])
 
   useEffect(() => {
     setGameInputMode(false)
@@ -507,8 +430,7 @@ export default function WebView() {
       )}
       {loading && <UpdateComponent message={loading} />}
       <webview
-        // A changed affiliate preference opens the store again
-        key={affiliate ? `${store}-${affiliate.isDisabled}` : store}
+        key={store}
         ref={(node) => setWebview(node as Electron.WebviewTag | null)}
         className="WebView__webview"
         partition={`persist:${partition}`}
@@ -516,73 +438,11 @@ export default function WebView() {
         allowpopups={'true' as unknown as boolean}
         preload={preloadPath}
       />
-      {warnLoginFor && !showAffiliatePrompt && (
+      {warnLoginFor && (
         <LoginWarning
           runner={warnLoginFor}
           onClose={() => setWarnLoginFor(null)}
         />
-      )}
-      {showAdtractionWarning && (
-        <Modal
-          showCloseButton
-          size="sm"
-          onClose={() => {
-            setShowAdtractionWarning(false)
-            if (hideAdtractionWarning) {
-              localStorage.setItem('adtraction-warning', 'true')
-            }
-          }}
-        >
-          <ModalHeader>
-            {t('adtraction-locked.title', 'Adtraction is blocked')}
-          </ModalHeader>
-          <ModalContent>
-            <p>
-              {t(
-                'adtraction-locked.description',
-                'It seems the track.adtraction.com domain was unable to load or is blocked. With adtraction, any purchase you make in the GOG store supports Heroic financially. Consider removing the block if you wish to contribute.'
-              )}
-            </p>
-            <ToggleSwitch
-              htmlId="dont-show-adtraction-warning-checkbox"
-              value={hideAdtractionWarning}
-              handleChange={(e) => setHideAdtractionWarning(e.target.checked)}
-              title={t(
-                'adtraction-locked.dont-show-again',
-                "Don't show this warning again"
-              )}
-            />
-          </ModalContent>
-        </Modal>
-      )}
-      {affiliate && showAffiliatePrompt && (
-        <Modal
-          showCloseButton
-          size="sm"
-          onClose={() => {
-            localStorage.setItem(affiliate.promptKey, 'true')
-            setShowAffiliatePrompt(false)
-          }}
-        >
-          <ModalHeader>{affiliate.title}</ModalHeader>
-          <ModalContent>
-            <p>{affiliate.description}</p>
-            <ToggleSwitch
-              htmlId="enable-affiliate"
-              value={!affiliate.isDisabled}
-              handleChange={(e) => {
-                localStorage.setItem(affiliate.promptKey, 'true')
-                affiliate.setDisabled(!e.target.checked)
-                window.api.setSetting({
-                  appName: 'default',
-                  key: affiliate.setting,
-                  value: e.target.checked
-                })
-              }}
-              title={affiliate.toggle}
-            />
-          </ModalContent>
-        </Modal>
       )}
     </div>
   )

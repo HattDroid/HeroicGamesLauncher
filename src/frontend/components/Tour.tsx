@@ -180,7 +180,7 @@ export function buildLibraryTourSteps({
           {
             intro: t(
               'tour.library.empty',
-              'Your library is empty right now. Use Stores in the sidebar to sign in, use Add game to sideload anything you want, or restore a Heroic backup from Settings.'
+              'Your library is empty right now. Use Stores in the sidebar to sign in, use Add game to sideload anything you want, or restore a Zero backup from Settings.'
             ),
             title: t('tour.library.emptyTitle', 'Let us fill this up')
           } satisfies TourStep
@@ -267,9 +267,9 @@ export const SidebarTour: React.FC<SidebarTourProps> = ({ isCollapsed = false })
       element: '[data-tour="sidebar-brand"]',
       intro: t(
         'tour.sidebar.welcome.intro',
-        'Welcome to Heroic! This sidebar is your main navigation on every screen.'
+        'Welcome to Zero! This sidebar is your main navigation on every screen.'
       ),
-      title: t('tour.sidebar.welcomeTitle', 'Welcome to Heroic'),
+      title: t('tour.sidebar.welcomeTitle', 'Welcome to Zero'),
       position
     },
     {
@@ -278,7 +278,7 @@ export const SidebarTour: React.FC<SidebarTourProps> = ({ isCollapsed = false })
         : '[data-tour="sidebar-general-label"]',
       intro: t(
         'tour.sidebar.general',
-        'General is where you access your Library, game Stores (including login), Deals, Downloads, Accessibility and Heroic Settings, with Quit at the bottom.'
+        'General is where you access your Library, game Stores (including login), Deals, Downloads, Accessibility and Zero Settings, with Quit at the bottom.'
       ),
       title: t('tour.sidebar.generalTitle', 'General'),
       position

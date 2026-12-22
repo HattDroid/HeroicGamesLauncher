@@ -6,9 +6,9 @@
  *     installFolder, caveId, ...). Types describing wire shapes — anything
  *     a butlerd call directly produces or consumes — therefore use
  *     camelCase.
- *   - Heroic's own `GameInfo` / `InstalledInfo` shapes use snake_case
+ *   - Zero's own `GameInfo` / `InstalledInfo` shapes use snake_case
  *     (app_name, install_path, install_size). `ItchioInstallInfo.manifest`
- *     mirrors those snake_case keys so the rest of Heroic's UI consumes
+ *     mirrors those snake_case keys so the rest of Zero's UI consumes
  *     the union without runtime branching.
  *
  * Reference: https://docs.itch.ovh/butlerd/master/
@@ -24,7 +24,7 @@ type ItchioInstallPlatform = 'windows' | 'linux' | 'osx'
 // user's own lists (which may contain games they don't own).
 export type ItchioGameSource = 'owned' | 'bundle' | 'collection'
 
-// Whether Heroic can install the game: owned (key or bundle), free (no payment
+// Whether Zero can install the game: owned (key or bundle), free (no payment
 // needed) or unowned (paid and not owned).
 export type ItchioGameStatus = 'owned' | 'free' | 'unowned'
 

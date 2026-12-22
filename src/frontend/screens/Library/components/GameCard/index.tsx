@@ -182,13 +182,13 @@ const FullGameCard = ({
     window.api
       .getWikiGameInfo(gameInfo.title, appName, runner)
       .then((info) => {
-        // No art anywhere: Heroic's card
+        // No art anywhere: Zero's card
         setSteamCover(info?.pcgamingwiki?.cover || fallBackImage)
       })
       .catch(() => setSteamCover(fallBackImage))
   }
 
-  // No art anywhere: Heroic's card
+  // No art anywhere: Zero's card
   const handleCoverGone = (): void => {
     if (runner === 'steam' && steamCover !== fallBackImage) {
       setSteamCover(fallBackImage)
@@ -273,10 +273,10 @@ const FullGameCard = ({
 
   function openItchioLockedModal() {
     showDialogModal({
-      title: t('itchio.locked.title', 'Not available in Heroic'),
+      title: t('itchio.locked.title', 'Not available in Zero'),
       message: t(
         'itchio.locked.message',
-        "Heroic can't install this game because you don't own it and it isn't free on itch.io. You can add it to your itch.io catalog to keep it in this library."
+        "Zero can't install this game because you don't own it and it isn't free on itch.io. You can add it to your itch.io catalog to keep it in this library."
       ),
       buttons: [
         {

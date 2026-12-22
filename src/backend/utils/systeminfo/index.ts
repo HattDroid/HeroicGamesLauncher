@@ -219,7 +219,7 @@ async function getOsInfo(): Promise<{ name: string; version?: string }> {
 export { getOsInfo }
 
 /**
- * @file Figures out system information (CPU, GPU, memory) and software versions (Heroic, Legendary, gogdl, etc.)
+ * @file Figures out system information (CPU, GPU, memory) and software versions (Zero, Legendary, gogdl, etc.)
  */
 
 type GPUInfo = {
@@ -362,7 +362,7 @@ We are${info.isAppImage ? '' : ' not'} running from an AppImage
     : ''
 }
 Software Versions:
-  Heroic: ${info.softwareInUse.heroicVersion}
+  Zero: ${info.softwareInUse.heroicVersion}
   Legendary: ${info.softwareInUse.legendaryVersion}
   gogdl: ${info.softwareInUse.gogdlVersion}
   comet: ${info.softwareInUse.cometVersion}

@@ -23,7 +23,6 @@ import { TourProvider } from './state/TourContext'
 import { useInstallGameModal } from './state/InstallGameModal'
 import useGlobalState from './state/GlobalStateV2'
 import StoreStatusWarning from './components/UI/StoreStatusWarning'
-import AnalyticsDialog from './screens/Settings/components/AnalyticsDialog'
 import { ConsoleComboListener } from './screens/ConsoleMode/hooks'
 import AppErrorBoundary, {
   PageErrorBoundary
@@ -81,18 +80,6 @@ function Root() {
             backgroundColor: 'var(--background)'
           }
         }
-      },
-      MuiTooltip: {
-        styleOverrides: {
-          tooltip: {
-            fontSize: 'var(--body-md)',
-            backgroundColor: 'var(--background-darker)',
-            color: 'var(--text-default)',
-            padding: 'var(--space-md)',
-            borderRadius: 'var(--radius-sm)',
-            maxWidth: '350px'
-          }
-        }
       }
     }
   })
@@ -123,7 +110,6 @@ function Root() {
             <LogFileUploadDialog />
             <UploadedLogFilesList />
             <Outlet />
-            <AnalyticsDialog />
             <dialog className="simple-keyboard-wrapper">
               <div className="simple-keyboard"></div>
             </dialog>
@@ -140,8 +126,7 @@ function Root() {
               <LogFileUploadDialog />
               <UploadedLogFilesList />
               <Outlet />
-              <AnalyticsDialog />
-            </main>
+              </main>
             <div className="controller">
               <ControllerHints />
               <dialog className="simple-keyboard-wrapper">

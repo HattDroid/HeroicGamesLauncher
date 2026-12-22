@@ -8,7 +8,7 @@ import type {
   HeroicDiscoveredBackup
 } from 'common/types/importExport'
 
-// Heroic saves exports as `heroic-backup-<timestamp>.zip` in the folder the
+// Zero saves exports as `heroic-backup-<timestamp>.zip` in the folder the
 // user picked (the home directory by default). Only surface files that match
 // that shape so unrelated zips don't clutter the wizard.
 const BACKUP_FILE_PREFIX = 'heroic-backup-'
@@ -49,7 +49,7 @@ export function discoverHeroicBackups(
     return { directory, backups }
   } catch (err) {
     logWarning(
-      [`Could not scan ${directory} for Heroic backups:`, String(err)],
+      [`Could not scan ${directory} for Zero backups:`, String(err)],
       LogPrefix.ImportExport
     )
     return { directory, backups: [] }

@@ -465,7 +465,7 @@ export function SteamCloudSyncPanel({ appName, status }: SteamCloudSyncPanelProp
                     })
                   : t(
                       'cloudSync.hint.neverSynced',
-                      'Not synced from Heroic yet'
+                      'Not synced from Zero yet'
                     )
               }
               button={t('cloudSync.button.sync', 'Sync')}

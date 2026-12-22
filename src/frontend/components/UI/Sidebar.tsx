@@ -16,7 +16,9 @@ import {
   Store,
   Accessibility,
   Wine,
-  Tag
+  Tag,
+  Pin,
+  PinOff
 } from 'lucide-react'
 import { getGameInfo, handleQuit } from 'frontend/helpers'
 import { hasProgress } from 'frontend/hooks/hasProgress'
@@ -252,7 +254,7 @@ export const HeroicVersion = React.memo(function HeroicVersion() {
           }}
         >
           <span className="heroicVersion__title">
-            <span>{t('info.heroic.version', 'Heroic version')}: </span>
+            <span>{t('info.heroic.version', 'Zero version')}: </span>
           </span>
           <strong>{heroicVersion}</strong>
         </span>
@@ -424,6 +426,10 @@ const storedWidth = () => {
 }
 
 export default React.memo(function Sidebar() {
+  const { t } = useTranslation()
+  const [isPinned, setIsPinned] = useState(
+    () => localStorage.getItem('sidebar-pinned') === 'true'
+  )
   const [width, setWidth] = useState(storedWidth)
   const [isHovered, setIsHovered] = useState(false)
   const [isFocused, setIsFocused] = useState(false)
@@ -436,9 +442,22 @@ export default React.memo(function Sidebar() {
   const { pathname } = useLocation()
 
   // Only the icons take up space. The labels open over the page while the
-  // sidebar is used with the mouse, the keyboard or a controller.
+  // sidebar is used with the mouse, the keyboard or a controller. Pinned, it
+  // stays open next to the page.
   const isOpen =
-    isHovered || isFocused || isResizing || isTourActive(SIDEBAR_TOUR_ID)
+    isPinned ||
+    isHovered ||
+    isFocused ||
+    isResizing ||
+    isTourActive(SIDEBAR_TOUR_ID)
+
+  const togglePin = () => {
+    localStorage.setItem('sidebar-pinned', String(!isPinned))
+    setIsPinned(!isPinned)
+  }
+  const pinLabel = isPinned
+    ? t('sidebar.unpin', 'Unpin the sidebar')
+    : t('sidebar.pin', 'Pin the sidebar open')
 
   // The focus stays on the link that was used, the page should be visible then
   useEffect(() => setIsFocused(false), [pathname])
@@ -507,10 +526,12 @@ export default React.memo(function Sidebar() {
   }
 
   return (
-    <div className="SidebarRail">
+    <div
+      className={classNames('SidebarRail', { pinned: isPinned })}
+      style={{ '--sidebar-width': `${width}px` } as React.CSSProperties}
+    >
       <aside
         className={classNames('Sidebar', isOpen ? 'open' : 'collapsed')}
-        style={{ '--sidebar-width': `${width}px` } as React.CSSProperties}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         onFocus={({ target }) => {
@@ -523,6 +544,18 @@ export default React.memo(function Sidebar() {
       >
         <div className="Sidebar__brand" data-tour="sidebar-brand">
           <HeroicIcon className="heroicIcon" />
+          {isOpen && (
+            <button
+              type="button"
+              className="Sidebar__pin"
+              onClick={togglePin}
+              title={pinLabel}
+              aria-label={pinLabel}
+              aria-pressed={isPinned}
+            >
+              <Icon glyph={isPinned ? PinOff : Pin} />
+            </button>
+          )}
         </div>
         <SidebarLinks />
         <div className="currentDownloads" data-tour="sidebar-current-download">

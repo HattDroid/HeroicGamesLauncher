@@ -252,7 +252,7 @@ describePosix('findNativeGamePids', () => {
     expect(kill).not.toHaveBeenCalled()
   })
 
-  it('never terminates Heroic itself', () => {
+  it('never terminates Zero itself', () => {
     const kill = jest.fn()
     const killed = stopNativeGame('start.sh', install, {
       readProcesses: () => [

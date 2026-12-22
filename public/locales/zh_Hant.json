@@ -24,7 +24,7 @@
     },
     "box": {
       "cache-cleared": {
-        "message": "Heroic 快取已清理。",
+        "message": "Zero 快取已清理。",
         "title": "清理快取"
       },
       "choose": "請選擇",
@@ -93,8 +93,8 @@
       },
       "reset-heroic": {
         "question": {
-          "message": "Are you sure you want to reset Heroic? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards.",
-          "title": "重置 Heroic"
+          "message": "Are you sure you want to reset Zero? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards.",
+          "title": "重置 Zero"
         }
       },
       "runexe": {
@@ -201,7 +201,7 @@
       "offline-notification-title": "離線"
     },
     "error": {
-      "version-caption": "Heroic 版本",
+      "version-caption": "Zero 版本",
       "context": {
         "error": "錯誤",
         "store": "商店"
@@ -237,13 +237,12 @@
     },
     "help": {
       "amdfsr": "AMD FSR 通過在全螢幕模式下提高較低解析度來提高畫面幀率。影像品質從 5 提高到 1，但代價是效能稍有下降。啟用可能會提高效能。",
-      "custom_themes_path": "Do not use CSS files from untrusted sources. When in doubt, ask for a review in our Discord channel.",
       "custom_themes_wiki": "Check the Wiki for more details on adding custom themes. Click here.",
       "dxvk": "DXVK 是一個基於 Vulkan 的轉譯層，用於 DirectX 9、10 和 11 遊戲。啟用也許會提高相容性。但可能會導致問題，特別是對老舊的 DirectX 遊戲。",
       "esync": "Esync 的目標是在 CPU 消耗很大的遊戲中減少 wineserver 的開銷。啟用可能會提高效能。",
       "fsync": "Fsync 的目標是在 CPU 消耗很大的遊戲中減少 wineserver 的開銷。啟用可能會提高受支援的 Linux 內核的效能。",
       "game_language": {
-        "fallback": "留空使用 Heroic 的語言。",
+        "fallback": "留空使用 Zero 的語言。",
         "in_game_config": "不是所有遊戲都支援此設定，一些遊戲內有語言設定。",
         "valid_codes": "有效語言代碼取決於遊戲。"
       },
@@ -258,18 +257,18 @@
       },
       "preferSystemLibs": "自訂 Wine 版本(Wine- ge、Wine- lutris)隨它們的庫依賴項一起發布。啟用此選項，這些附帶的庫將被忽略，Wine 將載入系統庫。警告！如果不滿足依賴關系，可能會出現問題。",
       "steam_path": {
-        "info": "This path lets Heroic determine what version of Proton Steam uses, for adding non-Steam games to Steam."
+        "info": "This path lets Zero determine what version of Proton Steam uses, for adding non-Steam games to Steam."
       },
       "steamruntime": "Steam 提供的用於幫助執行 Linux 和 Windows（Proton）遊戲的自訂庫。啟用可能會提高相容性。",
       "sync": {
-        "part1": "大多數情況下，Heroic 啟動器會正確猜測存檔的位置。但如果位置是錯誤的，請使用覆蓋框更改。",
-        "part2": "如果您改變了 Wine 或 Proton 的資料夾，將需要再次檢查路徑，因為 Proton 使用不同的前綴（/pfx）和使用者名稱（steamuser）。很簡單，您可以直接刪除目前的路徑，離開同步設定頁面再回來，Heroic 會去重新猜測正確 Prefix 的資料夾。",
+        "part1": "大多數情況下，Zero 啟動器會正確猜測存檔的位置。但如果位置是錯誤的，請使用覆蓋框更改。",
+        "part2": "如果您改變了 Wine 或 Proton 的資料夾，將需要再次檢查路徑，因為 Proton 使用不同的前綴（/pfx）和使用者名稱（steamuser）。很簡單，您可以直接刪除目前的路徑，離開同步設定頁面再回來，Zero 會去重新猜測正確 Prefix 的資料夾。",
         "part3": "手動同步：選擇下載以下載儲存在雲端的存檔。選擇上傳將會把本地存檔上傳到雲端。強制下載將會忽略本地版本，強制上傳將會忽略雲端版本。",
         "part4": "自動同步將在您每次開始遊戲時和結束遊戲後同步存檔。"
       },
       "vkd3d": "VKD3D 是一個基於 Vulkan 的轉換層，用於 DirectX 12 遊戲。啟用可能會顯著提高相容性。對老舊的 DirectX 遊戲沒有效果。",
       "wine": {
-        "part1": "Heroic 啟動器會在以下資料夾中搜尋現有的 Wine/Proton/CrossOver：",
+        "part1": "Zero 啟動器會在以下資料夾中搜尋現有的 Wine/Proton/CrossOver：",
         "part2": "如果在其它位置，請使用軟鏈接連接到這些中的一個資料夾"
       },
       "disable_logs": "將此核取方塊切換為“開啟”可停用對日誌檔案的大部分寫入（始終記錄關鍵訊息）。請確保在報告任何問題之前關閉此設定。",
@@ -294,7 +293,7 @@
     "info": {
       "heroic": {
         "click-to-see-changelog": "點擊查看更新日誌",
-        "version": "Heroic 版本"
+        "version": "Zero 版本"
       },
       "save-sync": {
         "searching": "Trying to detect the correct save folder (click to cancel)"
@@ -346,10 +345,7 @@
       },
       "title_amazon": "Amazon 遊戲",
       "title_epic": "Epic Games1",
-      "title_gog": "GOG",
-      "gog_affiliate": {
-        "activate": "Activate"
-      }
+      "title_gog": "GOG"
     },
     "message": {
       "sync": "同步完成",
@@ -498,7 +494,7 @@
       "default-install-path": "預設安裝路徑",
       "default-steam-path": "預設 Steam 路徑",
       "defaultWinePrefix": "為新的 Wine Prefix 設定資料夾",
-      "disable_controller": "停用控制器操作 Heroic",
+      "disable_controller": "停用控制器操作 Zero",
       "discordRPC": "啟用 Discord 的 Rich Presence（活動狀態）",
       "download-no-https": "不使用 HTTPS 下載遊戲 （對 LanCache 等 CDN 有用）",
       "egs-sync": "與已安裝的 Epic Games 同步",
@@ -529,7 +525,7 @@
       "fsync": "啟用 Fsync",
       "gamemode": "使用 GameMode（需要已安裝 Feral Game Mode）",
       "hideChangelogsOnStartup": "啟動時不顯示更新日誌",
-      "language": "選擇 Heroic 語言",
+      "language": "選擇 Zero 語言",
       "library_top_option": {
         "disabled": "已關閉",
         "favourites": "我的最愛",
@@ -538,11 +534,9 @@
       },
       "library_top_section": "遊戲庫頂部",
       "log": {
-        "instructions": "加入我們的 Discord，尋找與您的操作系統相符的頻道。分享此處顯示的日誌內容，並包含對問題的清晰描述以及任何相關訊息和細節。",
         "instructions_title": "如何回報問題？",
         "no-file": "未找到日誌檔案",
         "show-in-folder": "顯示日誌所在資料夾",
-        "join-heroic-discord": "加入我們的 Discord",
         "upload": {
           "actions": "操作",
           "done": {
@@ -569,7 +563,7 @@
       },
       "maxRecentGames": "要顯示最近遊玩的遊戲",
       "maxworkers": "下載時的最大 Worker 數量",
-      "minimize-on-launch": "遊戲啟動後最小化 Heroic",
+      "minimize-on-launch": "遊戲啟動後最小化 Zero",
       "offlinemode": "離線執行遊戲",
       "prefered_language": "偏好語言（語言代碼）",
       "preferSystemLibs": "偏好系統庫",
@@ -632,7 +626,7 @@
         "installing": "安裝 BattlEye Runtime 中...",
         "name": "BattlEye AntiCheat Runtime"
       },
-      "clear-cache": "清理 Heroic 快取",
+      "clear-cache": "清理 Zero 快取",
       "copiedToClipboard": "已複製到剪貼簿！",
       "copyToClipboard": "複製所有設定至剪貼簿",
       "default_hint": "Changes in this section only apply as default values when installing games. If you want to change the settings of an already installed game, use the Settings button in the game page.",
@@ -664,7 +658,7 @@
         "categories": "分類"
       },
       "open-config-file": "開啟配置檔案",
-      "reset-heroic": "重置 Heroic",
+      "reset-heroic": "重置 Zero",
       "advanced": {
         "clearCache": {
           "help8": "已安裝的遊戲",
@@ -672,7 +666,7 @@
           "help7": "儲存登入訊息"
         },
         "title": {
-          "resetHeroic": "重置 Heroic",
+          "resetHeroic": "重置 Zero",
           "clearCache": "清理快取"
         },
         "resetHeroic": {
@@ -805,18 +799,11 @@
       "no-categories": "尚未分類。",
       "remove": "移除\"{{name}}\""
     },
-    "adtraction-locked": {
-      "dont-show-again": "不再顯示警告"
-    },
     "tour": {
       "back": "返回",
       "sidebar": {
         "generalTitle": "一般"
       }
-    },
-    "analyticsModal": {
-      "disable": "停用",
-      "enable": "啟用"
     },
     "launch": {
       "options": "啟動選項…"
@@ -941,7 +928,7 @@
         "per-game": "遊戲設定"
       },
       "summaryValue": "數值",
-      "version": "Heroic 版本",
+      "version": "Zero 版本",
       "wine-versions": "Wine 版本"
     },
     "uncategorized": "未分類",
@@ -1071,7 +1058,7 @@
       "modify": "修改安裝",
       "changelogFor": "{{gameTitle}} 更新日誌",
       "detailsSection": "內容",
-      "heroicLogoAlt": "Heroic Games Launcher",
+      "heroicLogoAlt": "Zero Game Launcher",
       "info": "資訊",
       "installation": "正在安裝"
     },
@@ -1139,12 +1126,12 @@
       "releaseDate": "發行日期"
     },
     "not_logged_in": {
-      "epic": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
-      "gog": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:",
+      "epic": "You are not logged in with an Epic account in Zero. Don't use the store page to login, click the following button instead:",
+      "gog": "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:",
       "login": "登入",
       "title": "您未登入",
-      "amazon": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
-      "zoom": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:"
+      "amazon": "You are not logged in with an Epic account in Zero. Don't use the store page to login, click the following button instead:",
+      "zoom": "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:"
     },
     "report_problem": "回報執行此遊戲時出現的問題",
     "sdl": {

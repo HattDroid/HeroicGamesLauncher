@@ -16,7 +16,7 @@
         "appearance": "Väljanägemine",
         "motion": "Liikumine & interaktsioon"
       },
-      "subtitle": "Muuda seda, kuidas Heroic välja näeb ja käitub"
+      "subtitle": "Muuda seda, kuidas Zero välja näeb ja käitub"
     },
     "add_game": "Lisa mäng",
     "anticheat": {
@@ -32,13 +32,13 @@
         "caveat": "Steam Deck ja SteamOS ei ole Fortnite'i puhul veel toetatud.",
         "title": "Fortnite Linuxil (beeta)",
         "tracker_note": "AreWeAntiCheatYet võib Fortnite'i siiski näidata kui toetamata.",
-        "body": "Epic kasutab Easy Anti-Cheat sohivastast tarkvara Linuxil Fortnite'i jaoks. Fortnite töötab Heroicus läbi Protoni süsteemidel, mis sobivad Epicu nõudmistega: Secure Boot (kasutades teie Linuxi distributsiooni võtmeid), TPM 2.0 ja IOMMU sisse lülitatud.",
+        "body": "Epic kasutab Easy Anti-Cheat sohivastast tarkvara Linuxil Fortnite'i jaoks. Fortnite töötab Zerous läbi Protoni süsteemidel, mis sobivad Epicu nõudmistega: Secure Boot (kasutades teie Linuxi distributsiooni võtmeid), TPM 2.0 ja IOMMU sisse lülitatud.",
         "guide": "Lugege Epicu Linuxi ülesseadmisjuhendit"
       }
     },
     "box": {
       "cache-cleared": {
-        "message": "Heroicu vahemälu puhastati.",
+        "message": "Zerou vahemälu puhastati.",
         "title": "Vahemälu puhastati"
       },
       "choose": "Vali",
@@ -89,8 +89,8 @@
           "generic": "Esines tõrge! Proovige oma Epic kontost välja logida ja uuesti sisse logida. {{newline}}  {{error}}"
         },
         "steam": {
-          "running": "Steam töötab. Sulgege Steam ja proovige uuesti, või taaskäivitage Steam ühe korra, et Heroic saaks hallata otseteid samal ajal, kui Steam töötab.",
-          "running-gamemode": "Peate Steami ühe korra taaskäivitama, et Heroic saaks sellel seadmel Steami otseteid hallata. Taaskäivitage Steam ja proovige uuesti.",
+          "running": "Steam töötab. Sulgege Steam ja proovige uuesti, või taaskäivitage Steam ühe korra, et Zero saaks hallata otseteid samal ajal, kui Steam töötab.",
+          "running-gamemode": "Peate Steami ühe korra taaskäivitama, et Zero saaks sellel seadmel Steami otseteid hallata. Taaskäivitage Steam ja proovige uuesti.",
           "language-change": "Ei suutnud {{game}} keelt vahetada",
           "language-change-unknown": "Aurelia ei andnud põhjust. Üksikasjad on Steami logis.",
           "exe-not-found": "Mängu programmifaili ei leitud asukohas {{path}}",
@@ -98,7 +98,7 @@
           "wine-not-ready": "Wine ei ole selle mängu jaoks õigesti konfigureeritud."
         },
         "executableNotFound": "Programmifaili ei leitud",
-        "executableNotFoundMessage": "Heroic ei leidnud selle mängu jaoks programmifaili. Palun määrake see käsitsi mängu seadetes.",
+        "executableNotFoundMessage": "Zero ei leidnud selle mängu jaoks programmifaili. Palun määrake see käsitsi mängu seadetes.",
         "dxmt": {
           "message": "Viga DXMT allalaadimisel! Kontrollige oma ühendust!",
           "title": "Viga DXMT allalaadimisel"
@@ -128,8 +128,8 @@
       },
       "reset-heroic": {
         "question": {
-          "message": "Kas olete kindel, et soovite Heroicu lähtestada? See eemaldab kõik seaded ja vahemällu salvestamise, kuid ei eemalda teie paigaldatud mänge ega Epicu sisselogimise seisundit. Heroicu kompaktsed versioonid (AppImage, WinPortable jne.) peab pärast käsitsi taaskäivitama.",
-          "title": "Lähtesta Heroic"
+          "message": "Kas olete kindel, et soovite Zerou lähtestada? See eemaldab kõik seaded ja vahemällu salvestamise, kuid ei eemalda teie paigaldatud mänge ega Epicu sisselogimise seisundit. Zerou kompaktsed versioonid (AppImage, WinPortable jne.) peab pärast käsitsi taaskäivitama.",
+          "title": "Lähtesta Zero"
         }
       },
       "runexe": {
@@ -179,11 +179,11 @@
         },
         "rosetta": {
           "title": "Rosettat ei leitud",
-          "message": "Heroic nõuab Rosettat, et Apple Siliconi kiipidega macOS süsteemidel korralikult toimida. Palun paigaldage see macOS-i terminalist kasutades järgmist käsku: \"softwareupdate --install-rosetta\" ja taaskäivitage Heroic. "
+          "message": "Zero nõuab Rosettat, et Apple Siliconi kiipidega macOS süsteemidel korralikult toimida. Palun paigaldage see macOS-i terminalist kasutades järgmist käsku: \"softwareupdate --install-rosetta\" ja taaskäivitage Zero. "
         },
         "itchio": {
           "installer": {
-            "message": "Heroic tuvastas, et programmifail \"{{title}}\" jaoks on paigaldusprogramm ({{exe}})\n\nHeroic üritab programmi vaikselt käivitada ja paigaldada mängu asukohta:\n{{path}}\n\nKui mäng seejärel ei käivitu, avage mängu seaded > Täpsem > Vali alternatiivne exe käivitamiseks, ja siis valige tegelik käivitatav programm.\n\nJätkata käivitamisega?",
+            "message": "Zero tuvastas, et programmifail \"{{title}}\" jaoks on paigaldusprogramm ({{exe}})\n\nZero üritab programmi vaikselt käivitada ja paigaldada mängu asukohta:\n{{path}}\n\nKui mäng seejärel ei käivitu, avage mängu seaded > Täpsem > Vali alternatiivne exe käivitamiseks, ja siis valige tegelik käivitatav programm.\n\nJätkata käivitamisega?",
             "title": "Paigaldusprogramm tuvastatud"
           }
         },
@@ -294,10 +294,10 @@
       "offline-notification-title": "ühenduseta"
     },
     "error": {
-      "recovery": "Varamu värskendamine tavaliselt parandab selle. Muul juhul võivad aidata vahemälu tühjendamine või Heroicu lähtestamine.",
+      "recovery": "Varamu värskendamine tavaliselt parandab selle. Muul juhul võivad aidata vahemälu tühjendamine või Zerou lähtestamine.",
       "back-to-library": "Tagasi varamusse",
       "preparing-report": "Ette valmistumas…",
-      "version-caption": "Heroic {{version}}",
+      "version-caption": "Zero {{version}}",
       "context": {
         "error": "Error",
         "game": "Mängud",
@@ -309,31 +309,31 @@
       "install-info": {
         "trying-again": "Proovin uuesti…",
         "still-unavailable": "Ikka pole saadaval. Proovige varamut värskendada või Tühjenda vahemälu Rohkem alt.",
-        "description": "Heroic ei suutnud laadida paigaldusinfot {{game}} jaoks {{store}} poest.",
+        "description": "Zero ei suutnud laadida paigaldusinfot {{game}} jaoks {{store}} poest.",
         "title": "Paigaldusteave pole saadaval",
         "try-again": "Proovi uuesti"
       },
-      "reload": "Lae Heroic uuesti",
+      "reload": "Lae Zero uuesti",
       "more-actions": "Veel",
       "report-downloaded": "Veateade alla laetud. Lisage see oma probleemiteatesse GitHubis.",
       "retry-page": "Proovi seda lehte uuesti",
       "report-copied": "Veateade kopeeritud. Kleepige see oma probleemiteatesse GitHubis.",
       "copy-failed": "Ei suutnud kopeerida. Proovige uuesti või avage logide kaust.",
       "reset-heroic": {
-        "message": "Lähtesta Heroic eemaldab Heroicu seaded ja mängudele spetsiifilised konfiguratsioonid ning käivitab äpi uuesti. Paigaldatud mängud, mängude prefiksid, allalaetud failid ja poodide sisselogimised jäävad alles."
+        "message": "Lähtesta Zero eemaldab Zerou seaded ja mängudele spetsiifilised konfiguratsioonid ning käivitab äpi uuesti. Paigaldatud mängud, mängude prefiksid, allalaetud failid ja poodide sisselogimised jäävad alles."
       },
       "copy-report": "Kopeeri veateade",
       "boundary": {
-        "subtitle": "Heroic ei suutnud seda ekraani laadida. Uuesti laadimine tavaliselt parandab selle.",
+        "subtitle": "Zero ei suutnud seda ekraani laadida. Uuesti laadimine tavaliselt parandab selle.",
         "title": "Midagi läks valesti"
       },
       "page": {
-        "subtitle": "Ülejäänud Heroic veel töötab. Minge tagasi oma varamusse või proovige seda lehte uuesti.",
+        "subtitle": "Ülejäänud Zero veel töötab. Minge tagasi oma varamusse või proovige seda lehte uuesti.",
         "title": "See leht ei suutnud laadida"
       },
       "report-download-failed": "Ei suutnud teadet alla laadida. Proovige uuesti.",
       "open-log-folder": "Ava logi kaust",
-      "report-copied-no-log": "Veateade kopeeritud ilma Heroicu logita (seda ei leitud).",
+      "report-copied-no-log": "Veateade kopeeritud ilma Zerou logita (seda ei leitud).",
       "technical-details": "Tehnilised üksikasjad",
       "unknown-store": "Tundmatu pood",
       "show-full-message": "Näita tervet sõnumit",
@@ -393,13 +393,12 @@
     },
     "help": {
       "amdfsr": "AMD FSR 1.0 täisekraani häkk töötab ainult GE-Proton/TKG-ga X11 aknaserveri all. See pole saadaval Valve Protoni või upstream Wine'i puhul ja ei tööta Wine-Waylandiga.",
-      "custom_themes_path": "Ärge kasutage CSS faile allikatest, mida te ei usalda. Kui kahtlete, küsige meie arvustust Discordi kanalis.",
       "custom_themes_wiki": "Leiate meie vikist rohkem infot kohandatud teemade lisamise kohta. Kliki siia.",
       "dxvk": "DXVK on Vulkanil põhinev tõlkekiht DirectX 9, 10 ja 11 mängude jaoks. Lubamine võib parandada ühilduvust. Võib põhjustada probleeme, eriti vanemate DirectX-mängude puhul.",
       "esync": "Esync on tähtis ainult Proton 10 ja vanemate parandatud Wine'i versioonide puhul. See eemaldati Proton 11-st ja upstream Wine eirab seda.",
       "fsync": "Fsync'i kasutatakse ainult varuvariandina, kui NTSync pole saadaval, näiteks kernelitel vanemad kui 6.14 või kui /dev/ntsync pole saadaval.",
       "game_language": {
-        "fallback": "Heroicu keele kasutamiseks jätke väli tühjaks.",
+        "fallback": "Zerou keele kasutamiseks jätke väli tühjaks.",
         "in_game_config": "Kõik mängud ei toeta seda seadistust, mõnel on mängusisene keeleseadistus.",
         "valid_codes": "Kehtivad keelekoodid sõltuvad mängust."
       },
@@ -414,18 +413,18 @@
       },
       "preferSystemLibs": "Kohandatud Wine versioonid (Wine-GE, Wine-Lutris) tarnitakse koos nende teegi sõltuvustega. Selle valiku lubamisel ignoreeritakse neid tarnitud teeke ja Wine laadib selle asemel süsteemiteeke. Hoiatus! Kui sõltuvusi ei täideta, võib tekkida probleeme.",
       "steam_path": {
-        "info": "See asukoht lubab Heroicul määrata, millist Protoni versiooni Steam kasutab, et lisada Steamiväliseid mänge Steami."
+        "info": "See asukoht lubab Zeroul määrata, millist Protoni versiooni Steam kasutab, et lisada Steamiväliseid mänge Steami."
       },
       "steamruntime": "Käivita natiivseid Linuxi mänge Steam Linux Runtime'i konteineris. Globaalne vaikimisi säte rakendub mängudele, mille puhul pole tehtud eraldi valikut. Protoni mänge käivitatakse automaatselt läbi umu.",
       "sync": {
-        "part1": "Heroic üritab ära arvata õige salvestuskausta ja see toimib enamikul juhtudel. Juhul kui kaust on vale, kasutage selle muutmiseks override-kasti.",
-        "part2": "Kui te muudate Wine'i või Protoni prefiksi kausta, peate te tee uuesti kontrollima, kuna Proton kasutab teistsugust prefiksit (/pfx) ja kasutajanime (steamuser). Nii et võite lihtsalt kustutada praeguse faili koha, lahkuda sünkroonimise seadete lehelt ja minna uuesti tagasi, et Heroic saaks arvata veelkord kausta õige eesliitega.",
+        "part1": "Zero üritab ära arvata õige salvestuskausta ja see toimib enamikul juhtudel. Juhul kui kaust on vale, kasutage selle muutmiseks override-kasti.",
+        "part2": "Kui te muudate Wine'i või Protoni prefiksi kausta, peate te tee uuesti kontrollima, kuna Proton kasutab teistsugust prefiksit (/pfx) ja kasutajanime (steamuser). Nii et võite lihtsalt kustutada praeguse faili koha, lahkuda sünkroonimise seadete lehelt ja minna uuesti tagasi, et Zero saaks arvata veelkord kausta õige eesliitega.",
         "part3": "Manuaalne sünkroonimine: Valige Download, et laadida alla pilve salvestatud mängude salvestused. Upload, et laadida kohalikud pilve üles. Force Download ja Force Upload ignoreerivad lokaalselt või pilves olevat versiooni.",
         "part4": "Automaatne salvestuste sünkroonimine sünkroonib salvestused iga kord, kui alustate mängu ja pärast mängimise lõpetamist."
       },
       "vkd3d": "VKD3D on Vulkanil põhinev tõlkekiht DirectX 12 mängude jaoks. Selle lubamine võib ühilduvust oluliselt parandada. Ei mõjuta vanemaid DirectX mänge, nõuab DXVK-d.",
       "wine": {
-        "part1": "Heroic otsib Wine'i, Proton'i ja CrossOveri versioone järgmistes kaustades:",
+        "part1": "Zero otsib Wine'i, Proton'i ja CrossOveri versioone järgmistes kaustades:",
         "part2": "Muude kohtade puhul kasutage sümboolset linki ühele neist kaustadest"
       },
       "disable_logs": "Lülitage see märkeruut sisse, et keelata suurem osa logifailidesse kirjutamisest (oluline teave logitakse alati sisse). Enne probleemist teatamist lülitage see seade kindlasti VÄLJA.",
@@ -460,7 +459,7 @@
         "accessibility": "Näita ligipääsetavuse seadeid.",
         "downloadManager": "Näitab praeguseid ja eelnevaid allalaadimisi.",
         "login": "Logi sisse erinevatesse poodidesse.",
-        "settingsDefault": "Näitab kõiki Heroicu seadeid ja mängude vaikimisi sätteid."
+        "settingsDefault": "Näitab kõiki Zerou seadeid ja mängude vaikimisi sätteid."
       },
       "disablePlaytimeSync": "Keelab mänguajalist sünkroonimist antud poe serveritega",
       "msync": "Msync üritab vähendada wineserveri töökulu CPU-nõudlikes mängudes. Selle lubamine võib parandada jõudlust toetatud Linuxi kernelite puhul.",
@@ -469,16 +468,15 @@
         "open": "Ava abi"
       },
       "dxfpslimit": "Kehtestab kaadrisageduse piirangu DirectX mängude (9-12) jaoks",
-      "download_proton_steam": "Kui lubatud, laetakse GE-Proton alla otse Steami ühilduvustööriistade kausta, mitte Heroicu vaikimisi teele. See kasutab Steami vaiketeed, mis on määratud üleval 'Steami vaiketee' valikus.",
+      "download_proton_steam": "Kui lubatud, laetakse GE-Proton alla otse Steami ühilduvustööriistade kausta, mitte Zerou vaikimisi teele. See kasutab Steami vaiketeed, mis on määratud üleval 'Steami vaiketee' valikus.",
       "advertiseAvxForRosetta": "Lubab toe AVX käsustiku jaoks, kui mängite Windowsi mänge Apple Siliconi Mac-idel läbi Rosetta. See võib olla vajalik teatud mängude jaoks, mis vajavad AVX-i tuge, näiteks \"Death Stranding\".",
       "wine-wayland": "Wine-Waylandi draiver lubab mängudel käivituda natiivselt läbi Waylandi kuvaprotokolli. See on siiani eksperimentaalne ning selle lubamine võib mõned mängud katki teha. GE-Protonil ja Proton-CachyOS-il kasutab see PROTON_ENABLE_WAYLAND sätet; Valve'i Proton võib seda eirata.",
-      "analytics": "Lubab Heroicul koguda 100% anonüümseid kasutusandmeid, et rakendust paremaks teha. Nõuab restarti.",
       "WoW64": "Uus WoW64 režiim jooksutab 32-bitiseid Windowsi mänge 64-bitisel Wine'i prefiksil ilma 32-bitiste juhtmasina teekideta. Wine 11 toetab seda täielikult, aga Protoni puhul peab selle eraldi valima.",
       "nvidiaprime": {
         "details": "Kasuta mitme GPU-ga süsteemides mängu renderdamiseks pühendunud graafikakaarti. Vajalik ainult mängusülearvutites või lauaarvutites, mis kasutavad renderdamiseks peata GPU-d (NVIDIA Optimus, AMD CrossFire)",
         "link": "Vaata rohkem üksikasju meie vikis"
       },
-      "hide-window-on-protocol-launch": "Hoiab Heroicu akna peidus, kui mäng käivitatakse läbi välise otsetee, näiteks läbi 'Lisa Steami' funktsiooni.",
+      "hide-window-on-protocol-launch": "Hoiab Zerou akna peidus, kui mäng käivitatakse läbi välise otsetee, näiteks läbi 'Lisa Steami' funktsiooni.",
       "dlssUpgrade": "Vajalik on GE-Proton või Proton-CachyOS ja NVIDIA RTX graafikaprotsessor. Valve Proton eirab neid muutujaid.",
       "disableProtonFixes": "Kasutage seda, kui Protoni parandus teeb mängu katki. See mõjutab vaid parandusi, mida on rakendanud umu, mitte Proton ise.",
       "fsr4Upgrade": "Vajalik on GE-Proton või Proton-CachyOS või umu-protonfixes. On võimalik, et Valve Proton juba tarnib uuendatud DLL-i.",
@@ -493,7 +491,7 @@
     "info": {
       "heroic": {
         "click-to-see-changelog": "Klikkige, et näha muudatuste nimekirja",
-        "version": "Heroicu versioon"
+        "version": "Zerou versioon"
       },
       "save-sync": {
         "searching": "Üritan leida õiget salvestuste kausta (kliki, et tühistada)"
@@ -558,17 +556,9 @@
       "title_amazon": "Amazon Games",
       "title_epic": "Epic Games",
       "title_gog": "GOG",
-      "gog_affiliate": {
-        "confirm": {
-          "title": "Luba GOG partnerlingid?",
-          "message": "Heroic kasutab partnerlinke, kui ostate mänge GOG-ist, mis aitab rahastada arendamist ilma lisatasuta. Võite selle iga hetk välja lülitada täpsematest seadetest."
-        },
-        "activate": "Aktiveeri"
-      },
       "title_steam": "Steam",
       "description_amazon": "Kasseeri ja mängi mänge Amazon Prime Gaming poest.",
       "description_steam": "Osta ja mängi mänge Steam poest.",
-      "gog_support": "Luba GOG partnerlingid, et aidata Heroicu arendamist.",
       "title_itchio": "itch.io",
       "browse_store": "Sirvi poodi",
       "description_gog": "Osta ja mängi DRM-vabalt mänge GOG.com poest.",
@@ -758,7 +748,7 @@
       "default-install-path": "Vaikimisi paigaldustee",
       "default-steam-path": "Steami vaiketee",
       "defaultWinePrefix": "Määrake uute Wine'i prefikside jaoks kaust",
-      "disable_controller": "Keela Heroicu mängupuldiga navigeerimine",
+      "disable_controller": "Keela Zerou mängupuldiga navigeerimine",
       "discordRPC": "Luba Discord Rich Presence",
       "download-no-https": "Mängude allalaadimine ilma HTTPS-ita (kasulik CDNide jaoks, nt LanCache)",
       "egs-sync": "Sünkroonimine paigaldatud Epic Games'iga",
@@ -799,11 +789,9 @@
       },
       "library_top_section": "Teegi ülemine osa",
       "log": {
-        "instructions": "Liitu meie Discordiga ja otsige üles \"#-support\" kanal. Lugege kleebitud \"Read Me First | Frequently Asked Questions\" teemat ja järgige juhendit, et neid jagada neid logisid ja kõike võimalikku probleemiga seotud teavet.",
         "instructions_title": "Kuidas teatada probleemist?",
         "no-file": "Logifaili ei leitud",
         "show-in-folder": "Kuva logifail kaustas",
-        "join-heroic-discord": "Liituge meie Discordiga",
         "upload": {
           "actions": "Toimingud",
           "delete": "Taotle logifaili kustutamist",
@@ -817,7 +805,7 @@
             "title": "Lae logifail üles?"
           },
           "error": {
-            "content": "Ei suutnud logifaili üles laadida. Üksikasjade jaoks kontrollige Heroicu üldist logi",
+            "content": "Ei suutnud logifaili üles laadida. Üksikasjade jaoks kontrollige Zerou üldist logi",
             "title": "Üleslaadimine ebaõnnestus",
             "manual_upload": "Kliki \"Kuva logifail kaustas\" nuppu ja lae \"launch.log\" fail käsitsi Discordi või mis tahes failijagamise teenusesse."
           },
@@ -834,7 +822,7 @@
           }
         },
         "descriptiveNames": {
-          "heroic": "Üldine Heroicu logi",
+          "heroic": "Üldine Zerou logi",
           "legendary": "Epic Games / Legendary logi",
           "game-log": "{{gameTitle}} mängu logi",
           "gog": "GOG logi",
@@ -860,7 +848,7 @@
       },
       "maxRecentGames": "Hiljuti mängitud mängu, mida näidata",
       "maxworkers": "Töötajate maksimaalne arv allalaadimisel",
-      "minimize-on-launch": "Minimeeri Heroic pärast mängu käivitamist",
+      "minimize-on-launch": "Minimeeri Zero pärast mängu käivitamist",
       "offlinemode": "Käivita mäng võrguühenduseta",
       "prefered_language": "Eelistatud keel (keelekood)",
       "preferSystemLibs": "Eelista süsteemiteeke",
@@ -874,7 +862,7 @@
         "warning": "Palun kontrollige veelkord, kas tee on õige (klikkige, et uuesti proovida)",
         "retry": "Tuvasta uuesti",
         "title": "Salvesta kaust",
-        "detect-failed": "Ei suutnud automaatselt salvestuste kausta tuvastada. Valige see alt käsitsi või kontrollige üksikasjade jaoks Heroicu logisid."
+        "detect-failed": "Ei suutnud automaatselt salvestuste kausta tuvastada. Valige see alt käsitsi või kontrollige üksikasjade jaoks Zerou logisid."
       },
       "select_theme": "Valige teema",
       "showfps": "Näita kaadrisagedust (DX9, 10 ja 11)",
@@ -894,7 +882,7 @@
         "enableUpscaling": "Lubab ülesskaleerimist",
         "enableLimiter": "Luba FPS limiit",
         "enableForceGrabCursor": "Luba sunnitud kursori haaramine",
-        "warningFlatpak": "Me ei suutnud leida ühilduvat Gamescope'i versiooni. Paigaldage Gamescope'i flatpak koos runtime'i versiooniga {{runtimeVersion}} ja taaskäivitage Heroic.",
+        "warningFlatpak": "Me ei suutnud leida ühilduvat Gamescope'i versiooni. Paigaldage Gamescope'i flatpak koos runtime'i versiooniga {{runtimeVersion}} ja taaskäivitage Zero.",
         "enableHDR": "Luba HDR",
         "additionalOptionsWarning": "Valikud antakse üle gamescope-ile nii, nagu need on. Vigased või toetamata võivad takistada mängul käivitumast.",
         "additionalOptionsDocs": "Kontrollige gamescope-i dokumentatsiooni",
@@ -932,20 +920,19 @@
         "hint": "Salvesta üksikasjalik logi igal käivitusel, kasulik probleemidest teavitamiseks"
       },
       "custom_css": {
-        "warning": "Hoiatus: see rakendub tervele eesliidesele. See tähendab, et vale stiil võib teha Heroicu kasutuskõlbmatuks. Kui vaja, võib seda sätet käsitsi muuta failis `~/.config/heroic/config.json`. ÄRGE KOPEERIGE stiile allikatest, mida te ei usalda."
+        "warning": "Hoiatus: see rakendub tervele eesliidesele. See tähendab, et vale stiil võib teha Zerou kasutuskõlbmatuks. Kui vaja, võib seda sätet käsitsi muuta failis `~/.config/heroic/config.json`. ÄRGE KOPEERIGE stiile allikatest, mida te ei usalda."
       },
       "advertiseAvxForRosetta": "Kuuluta Rosettale AVX-tuge",
       "download-proton-steam": "Lae alla GE-Proton Steami kausta",
       "dxfpslimit": "Piira DirectX mängude kaadrisagedust",
       "wineWayland": "Sunni Wine-Wayland (eksperimentaalne)",
-      "analyticsOptIn": "Saada anonüümseid andmeid, et aidata Heroicu arendamist",
       "no-tray-icon": "Peida süsteemisalve ikoon (nõuab restarti)",
       "show_valve_proton": {
         "confirmation": {
           "dont_show": "Ära näita neid",
           "show": "Ma saan aru, näita neid",
           "title": "Kas olete kindel?",
-          "message": "Soovitame Heroicuga kasutada kohandatud Protoni variante (GE-Proton, Proton-CachyOS jms.), kuna Valve'i Protoni versioonidel puuduvad winetricks ja protofixes. Kui soovite, võite neid siiski kasutada."
+          "message": "Soovitame Zerouga kasutada kohandatud Protoni variante (GE-Proton, Proton-CachyOS jms.), kuna Valve'i Protoni versioonidel puuduvad winetricks ja protofixes. Kui soovite, võite neid siiski kasutada."
         },
         "label": "Luba Valve Protoni versioone mängude mängimiseks",
         "wine_selector_warning": "Valve Protoni versioone vaikimisi ignoreeritakse, luba need täpsemates globaalsetes seadetes",
@@ -960,7 +947,7 @@
       },
       "gamepad-initial-repeat-delay": "Mängupuldi sisendi algse kordamise viivitus",
       "gamepad-repeat-frequency": "Mängupuldi sisendi kordamise sagedus",
-      "hide-window-on-protocol-launch": "Peida Heroicu aken, kui käivitatakse mänge läbi heroic:// linkide",
+      "hide-window-on-protocol-launch": "Peida Zerou aken, kui käivitatakse mänge läbi heroic:// linkide",
       "steamRuntime": {
         "label": "Kasuta Steam Runtime'i (natiivsed Linuxi mängud)",
         "noRuntimeOption": "Puudub (otse juhtmasinal)",
@@ -974,9 +961,6 @@
       "allow-broken-anticheat": {
         "description": "Paigalda mänge ka siis, kui on teada, et nende sohivastane tarkvara sellel süsteemil ei toimi"
       },
-      "analytics": {
-        "description": "Jaga anonüümseid kasutusandmeid, et aidata teha Heroicut paremaks"
-      },
       "darktrayicon": {
         "description": "Kasuta süsteemisalve ikooni tumedat varianti, mis näeb heledas parem välja"
       },
@@ -984,19 +968,18 @@
         "description": "Ära enam jaga sõpradega, millist GOG-i mängu te mängite"
       },
       "disableController": {
-        "description": "Ära luba Heroicul enam reageerida mängupuldi sisenditele"
+        "description": "Ära luba Zeroul enam reageerida mängupuldi sisenditele"
       },
       "disableDiscounts": "Keela Allahindluste leht",
-      "disableGOGAffiliate": "Keela GOG partnerlink",
       "experimental_features_description": {
         "cometSupport": "Luba GOG Galaxy funktsioonid, näiteks saavutused ja mitmikmäng",
         "enableHelp": "Näita äpisisest abipaneeli, mis seletab seadet, mille kohal kursorit hoiate"
       },
       "framelessWindow": {
-        "description": "Peida süsteemi tiitliriba ja kasuta Heroicu enda aknaliidest"
+        "description": "Peida süsteemi tiitliriba ja kasuta Zerou enda aknaliidest"
       },
       "minimizeOnLaunch": {
-        "description": "Saada Heroic taustale, kui mäng käivitub"
+        "description": "Saada Zero taustale, kui mäng käivitub"
       },
       "nvidiaPrime": {
         "description": "Käivita mäng pühendunud NVIDIA GPU-l, mitte integreeritud graafikaprotsessoril"
@@ -1014,19 +997,19 @@
         "description": "Käivita 32-bitiseid mänge 64-bitise prefiksi sees, eraldi prefiks pole vajalik"
       },
       "autodxvk-description": "Tõlgi DirectX 9, 10 ja 11 kood Vulkanisse ümber, et aidata jõudlust",
-      "start-in-console-mode-description": "Ava Heroic suure pildi kasutajaliideses, mis on kontrollerite jaoks loodud",
+      "start-in-console-mode-description": "Ava Zero suure pildi kasutajaliideses, mis on kontrollerite jaoks loodud",
       "msync-description": "Kiirenda multi-threaded mänge kasutades macOS-i sünkroonimisprimitiive",
       "autoUpdateGames-description": "Lae mängude uuendused alla kohe, kui need välja lastakse",
       "fsync-description": "Kasuta fsync-i vaid siis, kui NTSync pole saadaval",
       "showfps-description": "Joonista kaadrisageduse loendur mängu kohale",
-      "hideChangelogsOnStartup-description": "Jäta väljalaske märkused vahele pärast Heroicu uuendamist",
+      "hideChangelogsOnStartup-description": "Jäta väljalaske märkused vahele pärast Zerou uuendamist",
       "autovkd3d-description": "Tõlgi DirectX 12 kood Vulkanisse ümber",
       "addgamestosteam-description": "Looge Steami otsetee iga kord, kui mäng paigaldatakse",
       "mangohud-description": "Näita ülekatet kaadrisageduse, temperatuuri ja süsteemi koormusega",
       "advertiseAvxForRosetta-description": "Ütle mängudele, et AVX on saadaval, mida nõuavad mõned mängud Rosetta all",
       "ignoreGameUpdates-description": "Ära kunagi uuenda seda mängu, isegi siis kui uuendus on saadaval",
       "autodxvknvapi-description": "Avalikusta NVIDIA funktsioonid, näiteks DLSS, mängudele mis jooksevad läbi DXVK",
-      "exit-to-tray-description": "Jäta Heroic käima süsteemisalvel ilma lahkumata",
+      "exit-to-tray-description": "Jäta Zero käima süsteemisalvel ilma lahkumata",
       "dxfpslimit-description": "Pane limiit DirectX mängudele, et vähendada kuumust ja voolu tarbimist",
       "download-no-https-description": "Jäta mängufailide hankimisel HTTPS vahele; kasulik kohaliku CDN vahemälu kasutamise puhul",
       "discordRPC-description": "Näita mängu, mida mängin, mu Discordi profiilil",
@@ -1061,7 +1044,6 @@
         "signIn": "Logi Windowsi Steami sisse",
         "opening": "Windowsi Steami avamine…"
       },
-      "disableGOGAffiliateDescription": "GOG mängude ostmine läbi Heroicu aitab projekti toetada.",
       "addgamestosteam-real-description": "Lisage iga paigaldatud mäng oma Steami varamusse kui otsetee.",
       "maxworkers-description": "Rohkemate töölistega on allalaadimised kiiremad, aga kasutavad rohkem CPU-d ja ribalaiust. Max kasutab kõiki tuumasid.",
       "addgamestoapplications-description": "Looge äpi otsetee iga kord, kui mäng paigaldatakse.",
@@ -1092,7 +1074,7 @@
         "description": "Keela Guide/PS nupul konsoolirežiimi avamine. Võite sellesse siiski siseneda läbi varamu."
       },
       "backups-empty": "Salvestuste varukoopiaid veel pole",
-      "wineprefix-save-warning": "Wine prefiksi või Wine/Proton versiooni muutmise puhul võib Heroicule jääda ebaselgeks, kus see mäng oma andmeid salvestab. Kontrollige pilvesalvestuste vahelehte, enne kui mängu käivitate.",
+      "wineprefix-save-warning": "Wine prefiksi või Wine/Proton versiooni muutmise puhul võib Zeroule jääda ebaselgeks, kus see mäng oma andmeid salvestab. Kontrollige pilvesalvestuste vahelehte, enne kui mängu käivitate.",
       "backups-current": "Vastab teie praeguste salvestustega",
       "disableNTSync-description": "Lange tagasi fsync/wineserver peale, kui mäng hangub või väriseb NTSync-i kasutades",
       "disableProtonFixes": "Keela UMU mänguparandused",
@@ -1154,9 +1136,9 @@
       "steamPlatformSwitchInstall-description": "Alusta allalaadimine, kui sulgete mängu seaded pärast Steami mängu Linuxi või Windowsi versiooni valimist, mitte selle järgmisel käivitamisel",
       "windowsSteamPrefix": "Windowsi Steami prefiks",
       "steamPlatformSwitchInstall": "Lae vahetamisel Steami mängu versioone alla",
-      "aurelia-idle-timeout-description": "Aurelia taustateenus hoiab teie Steami sessiooni valmis ning väljub pärast nii pikka ooteaega. See ei peatu kunagi keset allalaadimist või kolimist. Jooksev teenus järgneb muutusele järgneva minuti jooksul. \"Heroicu sulgumisel\" peatub see siis, kui Heroic väljub.",
+      "aurelia-idle-timeout-description": "Aurelia taustateenus hoiab teie Steami sessiooni valmis ning väljub pärast nii pikka ooteaega. See ei peatu kunagi keset allalaadimist või kolimist. Jooksev teenus järgneb muutusele järgneva minuti jooksul. \"Zerou sulgumisel\" peatub see siis, kui Zero väljub.",
       "aurelia-idle-timeout-minutes_other": "{{count}} minutit",
-      "aurelia-idle-timeout-heroic": "Heroicu sulgumisel",
+      "aurelia-idle-timeout-heroic": "Zerou sulgumisel",
       "aurelia-idle-timeout-minutes_one": "{{count}} minut",
       "aurelia-idle-timeout": "Pärast peata Steami taustateenus",
       "aurelia-idle-timeout-never": "Mitte kunagi"
@@ -1167,7 +1149,7 @@
         "name": "BattlEye AntiCheat runtime (igand)",
         "hint": "Igandlik runtime BattleEye poolt kaitstud mängude jaoks"
       },
-      "clear-cache": "Tühjenda Heroicu vahemälu",
+      "clear-cache": "Tühjenda Zerou vahemälu",
       "copiedToClipboard": "Kopeeritud lõikelauale!",
       "copyToClipboard": "Kopeeri kõik seaded lõikelauale",
       "default_hint": "Muutused selles sektsioonis rakenduvad vaikimisi ainult mängude paigaldamisel. Kui soovite muuta juba paigaldatud mängu seadeid, kasutage Seadete nuppu mängu leheküljel.",
@@ -1206,7 +1188,7 @@
         "importExport": "Impordi / ekspordi"
       },
       "open-config-file": "Ava konfiguratsioonifail",
-      "reset-heroic": "Lähtesta Heroic",
+      "reset-heroic": "Lähtesta Zero",
       "saves": {
         "gog_linux_native_warning": "Linuxil natiivselt mängivad mängud ei toeta GOG pilvesalvestusi. Kasutage selle asemel Windowsi versiooni.",
         "not_supported": "See mäng ei toeta pilvesalvestusi."
@@ -1220,19 +1202,19 @@
           "help7": "Sisselogimine poodi",
           "help6": "See EI kustuta:",
           "help1": "See toiming lähtestab järgmised vahemälud:",
-          "help10": "Heroicu konfiguratsioon",
+          "help10": "Zerou konfiguratsioon",
           "help2": "Kolmanda osapoole mängude teave (skoorid, steam compatibility, howlongtobeat, pcgamingwiki, applegamingwiki)",
           "help5": "Amazon varamu teave (mängude loend, installeerimisdialoogi teave)",
-          "description": "Kukutab vahemälus olevad mängu- ja poeandmed, et Heroic saaks need uuesti tõmmata. Teie mängud, sisselogimised ja seaded jäävad alles."
+          "description": "Kukutab vahemälus olevad mängu- ja poeandmed, et Zero saaks need uuesti tõmmata. Teie mängud, sisselogimised ja seaded jäävad alles."
         },
         "title": {
-          "resetHeroic": "Lähtesta Heroic",
+          "resetHeroic": "Lähtesta Zero",
           "clearCache": "Tühjenda vahemälu",
           "clearImagesCache": "Tühjenda piltide vahemälu"
         },
         "resetHeroic": {
-          "help": "See eemaldab kõik seaded ja vahemälud, aga ei eemalda teie installeeritud mänge ega Epicu sisselogimise seisundit. Heroicu kompaktseid versioone (AppImage, WinPortable jne.) peab pärast käsitsi taaskäivitama.",
-          "description": "Lähtestab Heroicu vaikeseadetele. Paigaldatud mängud ja poodide sisselogimised jäävad alles."
+          "help": "See eemaldab kõik seaded ja vahemälud, aga ei eemalda teie installeeritud mänge ega Epicu sisselogimise seisundit. Zerou kompaktseid versioone (AppImage, WinPortable jne.) peab pärast käsitsi taaskäivitama.",
+          "description": "Lähtestab Zerou vaikeseadetele. Paigaldatud mängud ja poodide sisselogimised jäävad alles."
         },
         "clearImagesCache": {
           "description": "Eemalda vaid allalaetud kaanekunst, et see uuesti alla laadida. Katsete sagedus on piiratud."
@@ -1316,10 +1298,10 @@
         "advanced": "Binaarprogrammid, eksperimentaalsed funktsioonid ja hooldus",
         "games_settings_defaults": "Vaikimisi seaded, mis rakenduvad äsja paigaldatud mängudele",
         "general": "Seadista oma käivitaja eelistused",
-        "log": "Loe ja jaga Heroicu logisid",
-        "systeminfo": "Teie riistvara ja versioonid, mida Heroic kasutab",
+        "log": "Loe ja jaga Zerou logisid",
+        "systeminfo": "Teie riistvara ja versioonid, mida Zero kasutab",
         "gamepad": "Kontrolleri navigatsioon, deadzone ja nuppude määramine",
-        "importExport": "Tee varukoopia või taasta Heroicu seaded",
+        "importExport": "Tee varukoopia või taasta Zerou seaded",
         "runners": "Poe integratsioonid ja jooksutajatele spetsiifilised valikud"
       },
       "clear-images-cache": "Tühjenda piltide vahemälu",
@@ -1351,10 +1333,10 @@
           "vendor": "Müüja / toode",
           "description": "Mida süsteem teatab igale ühendatud kontrollerile. Kasulik kolmanda osapoole kontrollerite jaoks, mis ei määra korrektselt.",
           "title": "Kontroller tuvastatud",
-          "layout": "Heroicu paigutus",
+          "layout": "Zerou paigutus",
           "battery": "Aku",
           "id": "Süsteemi id",
-          "notReported": "Süsteem teatab akust, aga kontroller ei ole Heroicule veel nähtav. Vajutage mõnda kontrolleri nuppu."
+          "notReported": "Süsteem teatab akust, aga kontroller ei ole Zeroule veel nähtav. Vajutage mõnda kontrolleri nuppu."
         },
         "description": "Navigatsioon, kordamiskiirus ja kui andestavad pulgad on",
         "buttonMapping": {
@@ -1368,7 +1350,7 @@
         "results": "Seadete tulemused"
       },
       "copySettings": {
-        "description": "Salvesta praegune Heroicu konfiguratsioon lõikelauale JSON-vormis.",
+        "description": "Salvesta praegune Zerou konfiguratsioon lõikelauale JSON-vormis.",
         "button": "Kopeeri"
       }
     },
@@ -1423,7 +1405,7 @@
         "openInBrowser": "Ava veebilehitsejas",
         "reload": "Laadi leht uuesti",
         "home": "Mine poe koju",
-        "disableGameInput": "Keela mängu sisend ja naase Heroicu navigatsiooni",
+        "disableGameInput": "Keela mängu sisend ja naase Zerou navigatsiooni",
         "enableGameInput": "Luba klaviatuuri ja mängupuldi sisend lehe puhul"
       }
     },
@@ -1439,7 +1421,7 @@
         "update": "Uuendus",
         "settings": "Seaded",
         "no-results": "Teie otsing ei vastanud ühelegi Wine'i otsingule.",
-        "subtitle": "Lae alla ja halda Wine-i, Protoni ja CrossOveri versioone, mida Heroic võib kasutada"
+        "subtitle": "Lae alla ja halda Wine-i, Protoni ja CrossOveri versioone, mida Zero võib kasutada"
       },
       "release": "Väljalaske kuupäev",
       "size": "Suurus",
@@ -1490,11 +1472,6 @@
       "wine-staging-macos": "Wine-Staging-macOS põhineb peavoolu Wine'i projektil ja on soovitatav Inteli Macidele ja DX11 või vanemate mängude puhul, eriti koos DXMT tööriistaga.",
       "proton-cachyos": "Proton-CachyOS on Protoni variant, mida haldab CachyOS-i tiim. See sisaldab muid tööriistu, sealhulgas DXVK-Sarek ja D7VK."
     },
-    "adtraction-locked": {
-      "description": "Näib, et track.adtraction.com domeeni ei olnud võimalik laadida või on keelatud. Tänu adtractionile, iga ost, mida GOG poes teete, toetab rahaliselt Heroicut. Kui soovite aidata, palun eemaldage keeld.",
-      "dont-show-again": "Ära enam näita seda hoiatust",
-      "title": "Adtraction on keelatud"
-    },
     "window": {
       "maximize": "Maksimeeri aken",
       "minimize": "Minimeeri aken",
@@ -1506,7 +1483,7 @@
       "noResultsTitle": "Mänge ei leitud",
       "description": "<0>Logi sisse</0> oma Epicu, GOG.com-i, Amazoni, itch.io või Zoomi kontodega, ja teie mängud ilmuvad siia. Võite muudest allikatest mänge käsitsi lisada.",
       "title": "Teie varamu on tühi.",
-      "backupHint": "On teil Heroicu varukoopia? <2>Taastage, et jätkata, kust pooleli jäite</2>."
+      "backupHint": "On teil Zerou varukoopia? <2>Taastage, et jätkata, kust pooleli jäite</2>."
     },
     "tour": {
       "back": "Tagasi",
@@ -1528,7 +1505,7 @@
         "sectionActions": "Konsoolirežiim avab täisekraanis kontrolleri kasutajaliidese, ning Lisa mäng avab viisardi, et kõrvalt laadida äpp, programmifail, skript või veebi-URL.",
         "filterControlsTitle": "Kategooriad ja filtrid",
         "actions": "See nupp vahetab ruudustiku ja nimekirja vahel, sorteerib A-st Z-ni, grupeerib paigaldatud mängud ettepoole, lülitab tähestikuriba sisse-välja, värskendab teie varamut ja mängib selle tuuri uuesti ette.",
-        "empty": "Teie varamu on hetkel tühi. Valige küljeribal Poed, et sisse logida. Kasutage Lisa mäng, et kõrvalt juurde lisada mida iganes soovite, või taastage Heroicu varukoopia valides Seaded.",
+        "empty": "Teie varamu on hetkel tühi. Valige küljeribal Poed, et sisse logida. Kasutage Lisa mäng, et kõrvalt juurde lisada mida iganes soovite, või taastage Zerou varukoopia valides Seaded.",
         "actionsTitle": "Varamu tegevused",
         "emptyTitle": "Täidame selle",
         "searchTitle": "Otsing"
@@ -1537,29 +1514,15 @@
       "sidebar": {
         "version": "Klikkige versioonile, et muudatuste nimekirja vaadata; küsimärk selle kõrval mängib selle tuuri uuesti ette.",
         "welcome": {
-          "intro": "Tere tulemast Heroicusse! Selle küljeriba abil saate igal ekraanil navigeerida."
+          "intro": "Tere tulemast Zerousse! Selle küljeriba abil saate igal ekraanil navigeerida."
         },
-        "general": "Üldine sisaldab teie varamut, mängupoode (sh. sisselogimist), allahindlusi, allalaadimisi, ligipääsetavust ja Heroicu seadeid, ning alt võite lahkuda.",
+        "general": "Üldine sisaldab teie varamut, mängupoode (sh. sisselogimist), allahindlusi, allalaadimisi, ligipääsetavust ja Zerou seadeid, ning alt võite lahkuda.",
         "versionTitle": "Versioon ja abi",
-        "welcomeTitle": "Tere tulemast Heroicusse",
+        "welcomeTitle": "Tere tulemast Zerousse",
         "generalTitle": "Üldine"
       },
       "skip": "Jäta vahele",
       "startTour": "Alusta tuur"
-    },
-    "analyticsModal": {
-      "disable": "Lülita välja",
-      "enable": "Luba",
-      "info": {
-        "pt1": "Et äppi paremaks teha, kogub Heroic 100% anonüümseid andmeid.",
-        "pt2": "Heroic kasutab avatud allikaga Plausible Analyticsi platvormi, mida Heroicu tiim haldab kohapeal, et koguda kõige põhilisemaid andmeid: äpi versioon, OS, süsteemi arhitektuur, Linuxi versioon, ühendatud poed ja riik.",
-        "pt3": "See ei kogu kunagi isiklikku teavet, näiteks kasutajanime, IP-aadressi või e-maili.",
-        "pt4": "Need andmed annavad meile teavet sellest, millele järgmisena keskenduda, kuna meie ressursid ja kasutaja tagasiside on piiratud.",
-        "pt5": "Plausible Analytics on täielikult vastavuses GDPR-i, CCPA ja PECR-iga.",
-        "pt6": "Läbipaistvuse nimel võite meie poolt kogutud andmeid vaadata Heroicu logifailides.",
-        "pt7": "Võite seda sätet muuta iga kell äpi seadetes."
-      },
-      "title": "Saada anonüümset analüütikat"
     },
     "launch": {
       "options": "Käivitusvalikud..."
@@ -1652,9 +1615,9 @@
         "label": "Valuuta"
       },
       "storeBadge": {
-        "gmgDrmHint": "Green Man Gaming — {{drm}} võti, lunastatud väljaspool Heroicut",
-        "gmgHint": "Green Man Gaming — võti välise poe jaoks, ei saa läbi Heroicu paigaldada",
-        "humbleHint": "Humble Bundle — võti välise poe jaoks, ei saa läbi Heroicu paigaldada"
+        "gmgDrmHint": "Green Man Gaming — {{drm}} võti, lunastatud väljaspool Zerout",
+        "gmgHint": "Green Man Gaming — võti välise poe jaoks, ei saa läbi Zerou paigaldada",
+        "humbleHint": "Humble Bundle — võti välise poe jaoks, ei saa läbi Zerou paigaldada"
       },
       "affiliateBanner": "Lingid sellel lehel on partnerlingid. Nende läbi ostmine toetab Heroicu arendamist rahaliselt."
     },
@@ -1751,13 +1714,6 @@
       "save": "Salvesta"
     },
     "General": "Üldine",
-    "affiliate": {
-      "gogPrompt": {
-        "description": "Heroic võib kasutada GOG partnerlinke, kui külastate GOG poodi. Kui ostate midagi läbi Heroicu lingi, jagab GOG meiega väikest komisjonitasu — te ei pea seetõttu lisatasu maksma. Me ei näe ega jälgi, milliseid mänge te ostate, ega ka midagi muud teie ostude kohta: GOG teab vaid seda, et keegi tuli läbi Heroicu. See on vaikimisi välja lülitatud, ning võite seda muuta millal iganes tahate läbi Heroicu täpsemate seadete.",
-        "title": "Toetage Heroicut oma GOG ostudega",
-        "toggle": "Kasuta GOG partnerlinke"
-      }
-    },
     "cloudSync": {
       "back": "Tagasi",
       "button": {
@@ -1787,7 +1743,7 @@
         "firstUpload": "Loob esimese pilvekoopia",
         "replaceCloud": "Asendab pilvekoopia ajast: {{when}}",
         "lastSync": "Viimati sünkroonitud: {{when}}",
-        "neverSynced": "Pole veel Heroicust sünkroonitud",
+        "neverSynced": "Pole veel Zeroust sünkroonitud",
         "discardCloud": "Heidab kõrvale pilvekoopia ajast: {{when}}",
         "fileCount_one": "{{count}} fail · {{size}}",
         "cloudEmpty": "Steami pilves pole veel midagi",
@@ -1837,7 +1793,7 @@
         "saved": "Salvesta",
         "run": "Pööra tagasi viimane importimine",
         "confirm-title": "Pööra tagasi viimane import?",
-        "done": "Tagasipööre tehtud. Taaskäivitage Heroic, et kõik muudatused rakendada.",
+        "done": "Tagasipööre tehtud. Taaskäivitage Zero, et kõik muudatused rakendada.",
         "hint": "Tagasipöörde tõmmis salvestati viimase impordi ajal. Kasutage seda nuppu, et see olek taastada.",
         "confirm-message": "See lähtestab seadete, sisselogimiste ja varamu muutused, mida viimane importimine rakendas. Seda käiku pole võimalik tagasi võtta.",
         "failed": "Tagasipööre ebaõnnestus",
@@ -1861,7 +1817,7 @@
         "playtimeHint": "Uuendab kohalikku mängimise ajalugu andmetega varukoopias; teisi mänge ei muudeta.",
         "categories_other": "Impordi kohandatud kategooriad ({{count}})",
         "playtime_other": "Impordi mänguaeg ja mängimise ajalugu ({{count}} mängu)",
-        "overwriteBody": "Vaikimisi välja lülitatud. Lülitage see sisse, et asendada oma praegused Heroicu seaded nendega, mis on varukoopias.",
+        "overwriteBody": "Vaikimisi välja lülitatud. Lülitage see sisse, et asendada oma praegused Zerou seaded nendega, mis on varukoopias.",
         "categoriesHint": "Asendab teie praegused kohandatud kategooriad nendega, mis on varukoopias.",
         "toggle": "Impordi globaalsed seaded",
         "categories_one": "Impordi kohandatud kategooriad ({{count}})"
@@ -1912,7 +1868,7 @@
         "pick-file": "Valige varukoopia fail"
       },
       "summaryValue": "Väärtus",
-      "version": "Heroicu versioon",
+      "version": "Zerou versioon",
       "wine-versions": "Wine'i versioon",
       "step7": {
         "applying": "Rakendan varukoopiat...",
@@ -1920,7 +1876,7 @@
         "queued_one": "{{count}} mängu lisati allalaadimiste nimekirja.",
         "rollback-hint": "Tagasipöörde tõmmis salvestati. Võite selle impordi hiljem tagasi võtta: Seaded > Import/Eksport.",
         "restart-body": "Mõned seaded on vahemälus ja rakenduvad alles pärast taaskäivitamist.",
-        "restart-title": "Taaskäivita Heroic, et rakendada kõik muudatused",
+        "restart-title": "Taaskäivita Zero, et rakendada kõik muudatused",
         "wine-progress-title": "Wine / Proton versioonide paigaldamine ({{current}}/{{total}})",
         "queued_other": "{{count}} mängu lisati allalaadimiste nimekirja.",
         "success": "Varukoopia rakendatud",
@@ -1928,11 +1884,11 @@
         "restart-btn": "Taaskäivita kohe",
         "wine-progress-body": "Palun oodake — taaskäivitamine ja sulgemine on keelatud, kuni kõik valitud versioonid on lõpuni paigaldatud."
       },
-      "invalid-backup": "See fail ei ole korralik Heroicu varukoopia.",
+      "invalid-backup": "See fail ei ole korralik Zerou varukoopia.",
       "step1": {
-        "hint": "Valige Heroicu varukoopia arhiiv (.zip), mille eelnevalt eksportisite Heroicust. Varukoopiad teie vaikimisi kaustas on allpool nimistus.",
+        "hint": "Valige Zerou varukoopia arhiiv (.zip), mille eelnevalt eksportisite Zeroust. Varukoopiad teie vaikimisi kaustas on allpool nimistus.",
         "found": "Varukoopiad leitud kaustast {{folder}}",
-        "none": "Sellest kaustast ei leitud Heroicu varukoopiaid. Võite siiski sirvida, et varukoopia leida.",
+        "none": "Sellest kaustast ei leitud Zerou varukoopiaid. Võite siiski sirvida, et varukoopia leida.",
         "title": "Valige varukoopia fail importimiseks",
         "placeholder": "Ühtegi varukoopia faili pole valitud"
       },
@@ -1941,21 +1897,21 @@
         "run": "Ekspordi",
         "summary_one": "{{count}}/{{total}} lisatud",
         "output": "Väljundkaust",
-        "title": "Ekspordi Heroic",
+        "title": "Ekspordi Zero",
         "filename": "Failinimi",
         "output-placeholder": "Valige kaust...",
         "running": "Ekspordin...",
-        "hint": "Kogu kokku Heroicu seaded, sisselogimised ja varamu ühte zip-faili, millest saate hiljem taastada või kolida teisele masinale.",
+        "hint": "Kogu kokku Zerou seaded, sisselogimised ja varamu ühte zip-faili, millest saate hiljem taastada või kolida teisele masinale.",
         "done": "Salvestatud asukohta",
         "failed": "Eksportimine ebaõnnestus",
         "pickDir": "Valige, kuhu varukoopia salvestada"
       },
       "categories": "Kohandatud kategooriad",
       "import": {
-        "hint": "Käivita sammsammuline viisard, et näidata eelvaadet ja rakendada eelnevalt eksporditud Heroicu varukoopia.",
+        "hint": "Käivita sammsammuline viisard, et näidata eelvaadet ja rakendada eelnevalt eksporditud Zerou varukoopia.",
         "row": "Taasta varukoopia failist",
         "open": "Ava importimisviisard",
-        "title": "Impordi Heroicu varukoopia"
+        "title": "Impordi Zerou varukoopia"
       },
       "platform-limitations": {
         "paths": "Paigaldusteed teiselt operatsioonisüsteemilt on tavaliselt kehtetud, nii et järgmistel sammudel võib tekkida vajadus imporditud mänge uuesti paigaldada või parandada nende paigaldusteid.",
@@ -1968,14 +1924,14 @@
       "summaryProperty": "Omadus",
       "apply": "Rakenda varukoopia",
       "validating": "Valideerimine...",
-      "wizard-title": "Impordi Heroicu varukoopia",
+      "wizard-title": "Impordi Zerou varukoopia",
       "created": "Loodud",
       "step2": {
         "title": "Varukoopia kokkuvõte"
       },
       "sideloaded": "Kõrvalt lisatud",
-      "pick-backup": "Valige Heroicu varukoopia arhiiv",
-      "unsupported-format": "See varukoopia kasutab uuemat versiooni, mida see Heroicu versioon ei toeta.",
+      "pick-backup": "Valige Zerou varukoopia arhiiv",
+      "unsupported-format": "See varukoopia kasutab uuemat versiooni, mida see Zerou versioon ei toeta.",
       "different-platform": "erineb praegusest ({{current}})"
     },
     "uncategorized": "Pole kategoorias",
@@ -2182,7 +2138,7 @@
       "hoursPlayedShort": "{{hours}} tundi",
       "tabs": "Teave mängu kohta",
       "detailsSection": "Üksikasjad",
-      "heroicLogoAlt": "Heroic Games Launcher logo",
+      "heroicLogoAlt": "Zero Game Launcher logo",
       "info": "Teave",
       "installation": "Paigaldamine",
       "logoAlt": "{{title}} logo",
@@ -2248,7 +2204,7 @@
         "ok": "Ok",
         "multiplayer_message": "Sohivastased meetmed on katkised või keelatud. Mäng võib käivituda, aga mitmikmängu funktsioonid ei toimi. Kas soovite seda siiski paigaldada?",
         "install_anyway": "Jah (ma saan aru, et mitmikmängu funktsioonid ei toimi)",
-        "disabled_installation": "See mäng kasutab sohivastast tarkvara, mis ei ühildu teie operatsioonisüsteemiga, või mängu loojad ei ole selle tuge lubanud. See tähendab, et mitmikmängu funktsioonid ei toimi ning selle vastu pole teil (ega Heroicu tiimil) võimalik midagi teha.<br /><br />Et seda mängu siiski paigaldada ja käivitada, minge Seaded, Täpsem, ja pange linnuke sättele, mis lubab katkiste või keelatud sohivastaste meetmetega mängude paigaldamist.<br /><br />Pange tähele, et selle vastu ei ole lahendust ning mäng võib teie konto blokeerida."
+        "disabled_installation": "See mäng kasutab sohivastast tarkvara, mis ei ühildu teie operatsioonisüsteemiga, või mängu loojad ei ole selle tuge lubanud. See tähendab, et mitmikmängu funktsioonid ei toimi ning selle vastu pole teil (ega Zerou tiimil) võimalik midagi teha.<br /><br />Et seda mängu siiski paigaldada ja käivitada, minge Seaded, Täpsem, ja pange linnuke sättele, mis lubab katkiste või keelatud sohivastaste meetmetega mängude paigaldamist.<br /><br />Pange tähele, et selle vastu ei ole lahendust ning mäng võib teie konto blokeerida."
       },
       "flatpak-path-not-writtable": "Viga: Liivakasti ligipääsu ei ole antud sellele asukohale, jätkates esineb andmete kadumine.",
       "free": "vaba",
@@ -2305,13 +2261,13 @@
       "default": "Vaikimisi"
     },
     "not_logged_in": {
-      "epic": "Te ei ole Heroicus Epicu kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:",
-      "gog": "Te ei ole Heroicus GOG kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:",
+      "epic": "Te ei ole Zerous Epicu kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:",
+      "gog": "Te ei ole Zerous GOG kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:",
       "login": "Logi sisse",
       "title": "Te EI OLE sisse logitud",
-      "amazon": "Te ei ole Heroicus Amazoni kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:",
-      "zoom": "Te ei ole Heroicus Zoomi kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:",
-      "humble-bundle": "Te ei ole Heroicus Amazoni kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:"
+      "amazon": "Te ei ole Zerous Amazoni kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:",
+      "zoom": "Te ei ole Zerous Zoomi kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:",
+      "humble-bundle": "Te ei ole Zerous Amazoni kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:"
     },
     "report_problem": "Teatage selle mängu töötamise probleemist",
     "sdl": {
@@ -2338,10 +2294,10 @@
         "proton-shortcuts": "Tuvastatud tarkvara",
         "no-proton-shortcuts": {
           "title": "Ühtegi otseteed ei leitud",
-          "subtitle": "Heroic ei tuvastanud paigaldatud tarkvara. Palun valige programmifail käsitsi."
+          "subtitle": "Zero ei tuvastanud paigaldatud tarkvara. Palun valige programmifail käsitsi."
         },
-        "launcher-shortcuts-hint": "Heroic leidis allolevad programmifailid. Hoidke käivitaja ({{title}}) valituna; mängu programmifailid lisatakse pärast kasutades Skaneeri mänge funktsiooni.",
-        "launcher-exe": "Heroic tuvastas programmifailid selles prefiksis, aga see kirje peab käivitama käivitaja enda ({{title}}). Ärge valige siin mängu programmifaili; paigaldatud mänge võib pärast lisada kasutades Skaneeri mänge käivitaja lehel.",
+        "launcher-shortcuts-hint": "Zero leidis allolevad programmifailid. Hoidke käivitaja ({{title}}) valituna; mängu programmifailid lisatakse pärast kasutades Skaneeri mänge funktsiooni.",
+        "launcher-exe": "Zero tuvastas programmifailid selles prefiksis, aga see kirje peab käivitama käivitaja enda ({{title}}). Ärge valige siin mängu programmifaili; paigaldatud mänge võib pärast lisada kasutades Skaneeri mänge käivitaja lehel.",
         "launcher-exe-label": "Käivitaja programmifail",
         "launcher-exe-placeholder": "Käivitaja programmifail",
         "game-executable": "Mängu programmifail",
@@ -2390,12 +2346,12 @@
           "options-desc": "Programmifail ja käivitamise valikud"
         },
         "error": {
-          "description": "Heroic ei suutnud {{title}} ülesseadmist lõpuni viia. Võite uuesti proovida või valida programmifail käsitsi.",
+          "description": "Zero ei suutnud {{title}} ülesseadmist lõpuni viia. Võite uuesti proovida või valida programmifail käsitsi.",
           "title": "Midagi läks valesti"
         },
         "running": {
           "title": "Vii {{title}} paigaldamine lõpuni",
-          "description": "Viige paigaldamine äsja avanenud aknas lõpuni. Kui paigaldaja käivitab lõpuks {{title}}, sulgege see, et Heroic saaks jätkata. Võite ka kohe jätkata ja valida programmifaili käsitsi.",
+          "description": "Viige paigaldamine äsja avanenud aknas lõpuni. Kui paigaldaja käivitab lõpuks {{title}}, sulgege see, et Zero saaks jätkata. Võite ka kohe jätkata ja valida programmifaili käsitsi.",
           "waiting-log": "Ootan paigaldaja väljundit…"
         },
         "installed-warning": {
@@ -2433,7 +2389,7 @@
           "note": "Ubisoft Connect võib olla Wine'i versioonidega tõrges. Kui see ei käivitu, kontrollige Heroicu viki lehekülge Ubisoft Connecti teemal."
         },
         "prefix-warning": {
-          "message": "Heroic leidis olemasoleva prefiksi asukohas {{prefix}}. Kui jätkate, kasutatakse seda uuesti. Võite seda järgmisel sammul muuta.",
+          "message": "Zero leidis olemasoleva prefiksi asukohas {{prefix}}. Kui jätkate, kasutatakse seda uuesti. Võite seda järgmisel sammul muuta.",
           "title": "Wine'i prefiks on juba olemas"
         },
         "closing": {
@@ -2442,7 +2398,7 @@
           "continue": "Sulge ikkagi",
           "cancel": "Jätka paigaldamist"
         },
-        "downloading-hint": "Heroic laeb {{title}} alla otse müüja lõpppunktist. Äpiga koos ei tule midagi lisaks.",
+        "downloading-hint": "Zero laeb {{title}} alla otse müüja lõpppunktist. Äpiga koos ei tule midagi lisaks.",
         "detecting": "Otsin paigaldatud rakendust…",
         "or-use-presets": "Või kasutage mõnda meie preseti",
         "silent-install": {
@@ -2453,13 +2409,13 @@
           "note": "Xbox Cloud Gaming on ametlikult toetatud Edge ja Chrome brauserites Windowsil ja macOS-il. Linuxil võib Microsoft blokeerida striimingut ning mängupuldi tugi oleneb olukorrast.",
           "description": "Striimi Xboxi mänge läbi pilve või pühendunud täisekraani aknas."
         },
-        "macos-installer-notice": "macOS: paigaldaja käivitab lõpus {{title}}. See aken võib jääda tühjaks, sest paigaldaja ei kasuta Heroicu graafikaseadeid. Sulgege see, viige ülesseadmine lõpuni ja käivitage {{title}} läbi Heroicu.",
+        "macos-installer-notice": "macOS: paigaldaja käivitab lõpus {{title}}. See aken võib jääda tühjaks, sest paigaldaja ei kasuta Zerou graafikaseadeid. Sulgege see, viige ülesseadmine lõpuni ja käivitage {{title}} läbi Zerou.",
         "retry": "Proovi uuesti",
         "add-again": "Lisa uuesti",
-        "next-steps": "Avage {{title}}, logige sisse, paigaldage seal mõni mäng, siis tulge sellele lehele tagasi ja kasutage \"Skaneeri mänge\", et see Heroicusse lisada.",
+        "next-steps": "Avage {{title}}, logige sisse, paigaldage seal mõni mäng, siis tulge sellele lehele tagasi ja kasutage \"Skaneeri mänge\", et see Zerousse lisada.",
         "not-found": {
           "title": "Me ei leidnud paigaldatud äppi",
-          "description": "Paigaldaja lõpetas, aga Heroic ei leidnud {{title}} Wine'i prefiksis üles. Võite uuesti proovida või valida programmifaili käsitsi."
+          "description": "Paigaldaja lõpetas, aga Zero ei leidnud {{title}} Wine'i prefiksis üles. Võite uuesti proovida või valida programmifaili käsitsi."
         },
         "warning": {
           "continue": "Jätka ikkagi",
@@ -2561,7 +2517,7 @@
       }
     },
     "third-party-managed": {
-      "notice2": "Pärast paigaldamise alustamist käivitab Heroic selle rakenduse, et paigaldus lõpuni viia",
+      "notice2": "Pärast paigaldamise alustamist käivitab Zero selle rakenduse, et paigaldus lõpuni viia",
       "header": "Seda mängu haldab kolmanda osapoole rakendus",
       "notice1": "Seda mängu haldab kolmanda osapoole rakendus: \"{{application_name}}\""
     },
@@ -2596,7 +2552,7 @@
     },
     "itchio": {
       "import": {
-        "warning": "itch.io äpi poolt paigaldatud kaustad on täielikult imporditud, koos uuendustega. Teiste kaustade puhul ei saa Heroic kontrollida uuendusi, ning desinstalleerimine ei kustuta mängu faile."
+        "warning": "itch.io äpi poolt paigaldatud kaustad on täielikult imporditud, koos uuendustega. Teiste kaustade puhul ei saa Zero kontrollida uuendusi, ning desinstalleerimine ei kustuta mängu faile."
       },
       "status": {
         "bundle": "Komplekt",
@@ -2614,8 +2570,8 @@
       },
       "locked": {
         "open": "Ava itch.io lehel",
-        "title": "Ei ole Heroicus saadaval",
-        "message": "Heroic ei suuda seda mängu paigaldada, sest see ei kuulu teile ning ei ole itch.io veebilehel tasuta. Võite selle lisada oma itch.io kataloogi, et see oma varamus alles hoida.",
+        "title": "Ei ole Zerous saadaval",
+        "message": "Zero ei suuda seda mängu paigaldada, sest see ei kuulu teile ning ei ole itch.io veebilehel tasuta. Võite selle lisada oma itch.io kataloogi, et see oma varamus alles hoida.",
         "add": "Lisa kataloogi"
       }
     },
@@ -2630,7 +2586,7 @@
       "loggedOut": {
         "failed": "{{data}} hankimine ebaõnnestus.",
         "message": "Online funktsioonid ei pruugi toimida.",
-        "title": "Steami konto ei ole Heroicusse sisse logitud"
+        "title": "Steami konto ei ole Zerousse sisse logitud"
       }
     },
     "store_status_warning": {
@@ -2658,12 +2614,12 @@
       },
       "missing": {
         "removing": "Eemaldan…",
-        "remove": "Eemalda Heroicust",
-        "banner": "Jääb teie Heroicu varamusse, aga ei ole enam {{launcher}} poolt paigaldatud:",
+        "remove": "Eemalda Zeroust",
+        "banner": "Jääb teie Zerou varamusse, aga ei ole enam {{launcher}} poolt paigaldatud:",
         "title": "Mängud, mis pole enam paigaldatud",
-        "confirm-message": "Need mängud eemaldati {{launcher}} käivitajast, aga on jätkuvalt teie Heroicu varamus:",
-        "confirm-title": "Eemalda Heroicust?",
-        "failed": "Ei suutnud mänge Heroicust eemaldada: {{error}}"
+        "confirm-message": "Need mängud eemaldati {{launcher}} käivitajast, aga on jätkuvalt teie Zerou varamus:",
+        "confirm-title": "Eemalda Zeroust?",
+        "failed": "Ei suutnud mänge Zeroust eemaldada: {{error}}"
       },
       "added": "Lisatud",
       "button-short": "Skaneeri mänge",
@@ -2713,7 +2669,7 @@
     },
     "steam": {
       "notice": {
-        "text": "Steami klient peab olema paigaldatud, et seda funktsiooni kasutada.\n\nSteami tugi on uus, nii et mõned mängud ei pruugi käivituda, sealhulgas Valve'i poolt arendatud mängud, näiteks Half-Life 2.\n\nOnline-mängude puhul võib olla vajalik Steami taustal töötamine, ning sohivastaste meetmetega mängud ilmselt ei tööta.\n\nPalun andke probleemidest teada Discordis või GitHubis.",
+        "text": "Steami klient peab olema paigaldatud, et seda funktsiooni kasutada.\n\nSteami tugi on uus, nii et mõned mängud ei pruugi käivituda, sealhulgas Valve'i poolt arendatud mängud, näiteks Half-Life 2.\n\nOnline-mängude puhul võib olla vajalik Steami taustal töötamine, ning sohivastaste meetmetega mängud ilmselt ei tööta.\n\nPalun andke probleemidest teada GitHubis.",
         "title": "Tähelepanu",
         "agree": "Nõustun"
       },

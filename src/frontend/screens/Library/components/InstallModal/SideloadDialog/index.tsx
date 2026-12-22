@@ -650,7 +650,7 @@ export default function SideloadDialog({
               <Alert variant="info" className="sideloadPresetNote">
                 {t(
                   'sideload.presets.next-steps',
-                  'Open {{title}}, sign in, install a game there, then return to this page and use "Scan games" to add it to Heroic.',
+                  'Open {{title}}, sign in, install a game there, then return to this page and use "Scan games" to add it to Zero.',
                   { title: preset.title }
                 )}
               </Alert>

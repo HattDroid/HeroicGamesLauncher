@@ -122,10 +122,10 @@ interface FetchCavesResult {
   nextCursor?: string
 }
 
-// butlerd retains caves across Heroic restarts, so a previous uninstall
-// from Heroic's UI may leave a cave behind that makes a fresh
+// butlerd retains caves across Zero restarts, so a previous uninstall
+// from Zero's UI may leave a cave behind that makes a fresh
 // Install.Queue fail with "That upload is already installed!". But a cave
-// can also point at a LIVE install Heroic doesn't track — e.g. a sibling
+// can also point at a LIVE install Zero doesn't track — e.g. a sibling
 // game adopted by an import scan that the itch.io app owns — and hard-
 // uninstalling that would silently delete its files. So: adopt any cave
 // whose install folder still exists on disk, and only clear caves whose
@@ -315,7 +315,7 @@ interface InstallLocationsScanResult {
 // `.itch/receipt.json.gz`. For those we register the folder's parent as a
 // butlerd install location and run Install.Locations.Scan, which re-creates
 // the cave from the receipt — so the imported game gets working updates and
-// uninstall, exactly as if Heroic had installed it. Returns false when no
+// uninstall, exactly as if Zero had installed it. Returns false when no
 // cave could be adopted (caller falls back to the cave-less import).
 async function adoptCaveFromScan(
   appName: string,
@@ -402,7 +402,7 @@ async function adoptCaveFromScan(
 // itch.io app (identified by their butlerd receipt) are re-attached to
 // butlerd via Install.Locations.Scan so updates keep working. Any other
 // folder is recorded as-is, without a cave: updates are unavailable until
-// the game is reinstalled through Heroic, and uninstalling only removes
+// the game is reinstalled through Zero, and uninstalling only removes
 // the library entry.
 async function importGame(
   appName: string,
@@ -797,7 +797,7 @@ function repairDebugSymbolExecutable(cached: GameInfo): void {
 
 // itch.io is DRM-free, so we skip butlerd's Launch RPC (which insists
 // on Windows prereq scaffolding) and run the recorded executable directly,
-// going through Heroic's wine path on non-Windows for Windows builds.
+// going through Zero's wine path on non-Windows for Windows builds.
 async function launch(
   appName: string,
   logWriter: LogWriter,
@@ -869,7 +869,7 @@ async function maybePrepareInstallerLaunch(
       ),
       message: i18next.t(
         'box.warning.itchio.installer.message',
-        'Heroic detected that the executable for "{{title}}" is an installer ({{exe}}).\n\nHeroic will try to run it silently and install the game into:\n{{path}}\n\nIf the game does not launch afterwards, open the game settings > Advanced > Alternative exe and pick the actual game executable.\n\nContinue launching?',
+        'Zero detected that the executable for "{{title}}" is an installer ({{exe}}).\n\nHeroic will try to run it silently and install the game into:\n{{path}}\n\nIf the game does not launch afterwards, open the game settings > Advanced > Alternative exe and pick the actual game executable.\n\nContinue launching?',
         {
           title: cached.title,
           exe: basename(executable),

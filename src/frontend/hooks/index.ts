@@ -139,7 +139,7 @@ const POLL_INTERVAL = 60_000
 
 /**
  * Batteries of connected controllers as reported by the system. Empty on
- * platforms where Heroic cannot read them (anything but Linux).
+ * platforms where Zero cannot read them (anything but Linux).
  */
 export const useControllerBattery = () => {
   const [batteries, setBatteries] = useState<ControllerBattery[]>([])

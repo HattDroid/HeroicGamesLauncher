@@ -53,7 +53,7 @@ function getSteamCompatFolder() {
 
     if (existsSync(flatpakSteamPath)) {
       if (isFlatpak) {
-        // There is no `flatpak` command inside Heroic's own sandbox to ask
+        // There is no `flatpak` command inside Zero's own sandbox to ask
         // whether Steam is installed. The manifest gives us access to Steam's
         // data folder, which stays around after Steam is uninstalled, so only
         // use it when there is no native Steam to prefer instead.
@@ -379,7 +379,6 @@ class GlobalConfigV0 extends GlobalConfig {
     const defaultWine: WineInstallation = isWindows ? {} : getDefaultWine()
 
     const settings: Partial<AppSettings> = {
-      analyticsOptIn: false,
       checkUpdatesInterval: 10,
       enableUpdates: false,
       addDesktopShortcuts: false,
@@ -400,8 +399,6 @@ class GlobalConfigV0 extends GlobalConfig {
       defaultWinePrefixDir: defaultWinePrefixDir,
       hideChangelogsOnStartup: false,
       disableDiscounts: false,
-      enableGOGAffiliate: false,
-      enableHumbleAffiliate: false,
       language: 'en',
       maxWorkers: 0,
       downloadUnits: 'mib',

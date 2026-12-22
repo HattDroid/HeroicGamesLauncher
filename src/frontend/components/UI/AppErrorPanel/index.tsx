@@ -17,9 +17,8 @@ import Button from '../Button'
 import { Panel } from '../layout'
 import { isLogTooLarge } from '../AppErrorBoundary/logReport'
 import { scrubSensitive } from './scrub'
+import { NEW_ISSUE_URL } from 'common/utils'
 
-const GITHUB_NEW_ISSUE_URL =
-  'https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/issues/new?template=bug_report.yaml'
 const LOG_TAIL_LINES = 80
 
 export type AppErrorPanelVariant = 'page' | 'shell' | 'inline'
@@ -151,7 +150,7 @@ async function readSystemInfo(): Promise<string> {
 }
 
 const reportFileName = () =>
-  `heroic-error-report-${new Date().toISOString().slice(0, 19).replace(/\D/g, '')}.txt`
+  `zero-error-report-${new Date().toISOString().slice(0, 19).replace(/\D/g, '')}.txt`
 
 function downloadTextFile(text: string, filename: string) {
   const blob = new Blob([text], { type: 'text/plain;charset=utf-8' })
@@ -346,7 +345,7 @@ export default function AppErrorPanel({
         [
           'Unexpected application error',
           `Route: ${route || 'unknown'}`,
-          `Heroic version: ${heroicVersion || 'unknown'}`,
+          `Zero version: ${heroicVersion || 'unknown'}`,
           `${safeErrorInfo.name}: ${safeErrorInfo.message}`,
           safeErrorInfo.stack
         ]
@@ -374,7 +373,7 @@ export default function AppErrorPanel({
     return [
       `Time: ${occurredAt}`,
       `Route: ${route || 'unknown'}`,
-      `Heroic version: ${heroicVersion || 'unknown'}`,
+      `Zero version: ${heroicVersion || 'unknown'}`,
       `Platform: ${platform}`,
       contextDetails,
       '',
@@ -400,14 +399,14 @@ export default function AppErrorPanel({
     (log: string, systemInfo: string) =>
       scrubSensitive(
         [
-          '=== Heroic Games Launcher error report ===',
+          '=== Zero Game Launcher error report ===',
           '',
           technicalDetails,
           '',
           '=== System information ===',
           systemInfo || '(unavailable)',
           '',
-          '=== Heroic log ===',
+          '=== Zero log ===',
           log.trim() || '(no log file found)'
         ].join('\n')
       ),
@@ -443,7 +442,7 @@ export default function AppErrorPanel({
             )
           : t(
               'error.report-copied-no-log',
-              'Error report copied, without the Heroic log (none was found).'
+              'Error report copied, without the Zero log (none was found).'
             ),
       t(
         'error.copy-failed',
@@ -475,7 +474,7 @@ export default function AppErrorPanel({
 
   const handleOpenIssue = () => {
     try {
-      window.api?.openExternalUrl?.(GITHUB_NEW_ISSUE_URL)
+      window.api?.openExternalUrl?.(NEW_ISSUE_URL)
     } catch {
       // Ignore
     }
@@ -652,7 +651,7 @@ export default function AppErrorPanel({
 
         {variant === 'page' && heroicVersion && (
           <p className="AppError__caption">
-            {t('error.version-caption', 'Heroic {{version}}', {
+            {t('error.version-caption', 'Zero {{version}}', {
               version: heroicVersion
             })}
           </p>

@@ -19,7 +19,7 @@
     },
     "box": {
       "cache-cleared": {
-        "message": "Heroic-en catxea garbitu da.",
+        "message": "Zero-en catxea garbitu da.",
         "title": "Cachea ezabatuta"
       },
       "choose": "Aukeratu",
@@ -88,8 +88,8 @@
       },
       "reset-heroic": {
         "question": {
-          "message": "Ziur zaude Heroic berrabiarazi nahi duzula? Horrek ezarpen guztiak eta cacheko biltegiratzea ezabatuko ditu, baina ez ditu zure instalatutako jokoak edo Epic-eko kredentzialak ezabatuko. Heroic-en bertsio eramangarriak (AppImage, WinPortable, ...) berrabiarazi egin behar dira.",
-          "title": "Berrezarri Heroic"
+          "message": "Ziur zaude Zero berrabiarazi nahi duzula? Horrek ezarpen guztiak eta cacheko biltegiratzea ezabatuko ditu, baina ez ditu zure instalatutako jokoak edo Epic-eko kredentzialak ezabatuko. Zero-en bertsio eramangarriak (AppImage, WinPortable, ...) berrabiarazi egin behar dira.",
+          "title": "Berrezarri Zero"
         }
       },
       "runexe": {
@@ -190,7 +190,7 @@
       "offline-notification-title": "lineaz kanpo"
     },
     "error": {
-      "version-caption": "Heroic bertsioa",
+      "version-caption": "Zero bertsioa",
       "context": {
         "error": "Errorea",
         "store": "Store"
@@ -219,13 +219,12 @@
     },
     "help": {
       "amdfsr": "AMD-ren FSR-k fotograma-tasa areagotzen laguntzen du pantaila osoko moduan bereizmen baxuagoak igoz. Irudiaren kalitatea 5etik 1era igotzen da errendimendu txiki baten truke. Gaitzeak errendimendua hobetu dezake.",
-      "custom_themes_path": "Ez erabili iturri ez-fidagarrien CSS fitxategiak. Zalantza izanez gero, eskatu azterketa bat gure Discord zerbitzarian.",
       "custom_themes_wiki": "Check the Wiki for more details on adding custom themes. Click here.",
       "dxvk": "DXVK DirectX 9, 10 eta 11 jokoetarako Vulkan-en oinarritutako translazio-geruza da. Gaitzeak bateragarritasuna hobetu dezake. Arazoak sor ditzake bereziki DirectX joko zaharretan.",
       "esync": "Esync-ek ardo-zerbitzariaren gainkostua murriztea du helburu PUZa duten jokoetan. Gaitzeak errendimendua hobe dezake.",
       "fsync": "Fsync-ek ardo-zerbitzariaren gainkostua murriztea du helburu PUZa duten jokoetan. Gaitzeak errendimendua hobetu dezake onartzen diren Linux nukleoetan.",
       "game_language": {
-        "fallback": "Utzi hutsik Heroic-en hizkuntza erabiltzeko.",
+        "fallback": "Utzi hutsik Zero-en hizkuntza erabiltzeko.",
         "in_game_config": "Joko guztiek ez dute konfigurazio hau onartzen, batzuek jokoaren hizkuntza ezarpena dute.",
         "valid_codes": "Baliozko hizkuntza-kodeak jokoaren araberakoak dira."
       },
@@ -240,12 +239,12 @@
       },
       "preferSystemLibs": "Wine bertsio pertsonalizatuak (Wine-GE, Wine-Lutris) beren liburutegiko mendekotasunekin bidaltzen dira. Aukera hau gaituz gero, bidaltzen diren liburutegi hauek ez ikusi egingo dira eta Wine-k sistemako liburutegiak kargatuko ditu ordez. Kontuz! Arazoak gerta daitezke mendekotasunak betetzen ez badira.",
       "steam_path": {
-        "info": "This path lets Heroic determine what version of Proton Steam uses, for adding non-Steam games to Steam."
+        "info": "This path lets Zero determine what version of Proton Steam uses, for adding non-Steam games to Steam."
       },
       "steamruntime": "Steam-ek eskaintzen dituen liburutegi pertsonalizatuak Linux eta Windows (Proton) jokoak exekutatzen laguntzeko. Gaitzeak bateragarritasuna hobetu dezake.",
       "sync": {
-        "part1": "Heroic ondo gordetzeko karpeta asmatzen saiatzen da, eta honek kasu gehienetan funtzionatuko du. Karpeta okerra bada, erabili baliogabetze-koadroa karpeta aldatzeko.",
-        "part2": "Prefix karpeta Wine edo Proton karpeta erabiliz gero, berriro egiaztatu beharko duzu ibilbidea, Proton-ek Prefix (/pfx) bat eta erabiltzaile-izen (steamuser) bat erabiltzen baititu. Beraz, uneko ibilbidea ezaba dezakezu, sinkronizazioko konfigurazio-orritik irten eta itzuli Heroic-ek karpeta berriro ere Prefix zuzenarekin asma dezan.",
+        "part1": "Zero ondo gordetzeko karpeta asmatzen saiatzen da, eta honek kasu gehienetan funtzionatuko du. Karpeta okerra bada, erabili baliogabetze-koadroa karpeta aldatzeko.",
+        "part2": "Prefix karpeta Wine edo Proton karpeta erabiliz gero, berriro egiaztatu beharko duzu ibilbidea, Proton-ek Prefix (/pfx) bat eta erabiltzaile-izen (steamuser) bat erabiltzen baititu. Beraz, uneko ibilbidea ezaba dezakezu, sinkronizazioko konfigurazio-orritik irten eta itzuli Zero-ek karpeta berriro ere Prefix zuzenarekin asma dezan.",
         "part3": "Eskuzko sinkronizazioa: Aukeratu «Deskargatu» hodeian gordetako jokoak deskargatzeko. «Igo» Igo lokalak hodeira igotzeko. «Behartu deskarga» eta «Karga behartua» ez dute kontuan hartuko tokiko bertsioa edo hodeiko bertsioa.",
         "part4": "Automatikoki gordetako sinkronizatzeak gordeak sinkronizatuko ditu joko bat hasten den bakoitzean eta jolasten amaitu ondoren."
       },
@@ -271,7 +270,7 @@
     "info": {
       "heroic": {
         "click-to-see-changelog": "Egin klik aldaketen erregistroa ikusteko",
-        "version": "Heroic bertsioa"
+        "version": "Zero bertsioa"
       },
       "save-sync": {
         "searching": "Trying to detect the correct save folder (click to cancel)"
@@ -496,7 +495,6 @@
       },
       "library_top_section": "Liburutegiaren Goiko Atala",
       "log": {
-        "instructions": "Sartu gure Discord eta bilatu zure sistema eragilearekin bat datorren kanala. Partekatu hemen bistaratzen diren erregistroen edukia eta sartu arazoaren deskribapen argia informazio eta xehetasun garrantzitsuekin.",
         "instructions_title": "Nola salatu arazo bat?",
         "no-file": "Ez da aurkitu erregistro-fitxategirik",
         "show-in-folder": "Erakutsi erregistro-fitxategia karpetan",
@@ -585,13 +583,13 @@
         "sync": "Hodeiko gordetzeen sinkronizazioa"
       },
       "open-config-file": "Ireki Konfigurazio fitxategia",
-      "reset-heroic": "Berrezarri Heroic",
+      "reset-heroic": "Berrezarri Zero",
       "advanced": {
         "title": {
-          "resetHeroic": "Berrezarri Heroic"
+          "resetHeroic": "Berrezarri Zero"
         },
         "resetHeroic": {
-          "help": "Ziur zaude Heroic berrabiarazi nahi duzula? Horrek ezarpen guztiak eta cacheko biltegiratzea ezabatuko ditu, baina ez ditu zure instalatutako jokoak edo Epic-eko kredentzialak ezabatuko. Heroic-en bertsio eramangarriak (AppImage, WinPortable, ...) berrabiarazi egin behar dira."
+          "help": "Ziur zaude Zero berrabiarazi nahi duzula? Horrek ezarpen guztiak eta cacheko biltegiratzea ezabatuko ditu, baina ez ditu zure instalatutako jokoak edo Epic-eko kredentzialak ezabatuko. Zero-en bertsio eramangarriak (AppImage, WinPortable, ...) berrabiarazi egin behar dira."
         },
         "clearCache": {
           "help9": "Game Settings"
@@ -681,9 +679,6 @@
     "window": {
       "close": "Itxi"
     },
-    "analyticsModal": {
-      "disable": "Desgaituta"
-    },
     "launch": {
       "options": "Jaurtiketa-aukerak..."
     },
@@ -747,7 +742,7 @@
       "steps": {
         "global-settings": "Ezarpen globalak"
       },
-      "version": "Heroic bertsioa"
+      "version": "Zero bertsioa"
     },
     "zoom": {
       "collections": {
@@ -872,7 +867,7 @@
       "modify": "Aldatu Instalazioa",
       "changelogFor": "{{gameTitle}}-(r)en aldaketak",
       "detailsSection": "Xehetasunak",
-      "heroicLogoAlt": "Heroic Games Launcher"
+      "heroicLogoAlt": "Zero Game Launcher"
     },
     "gamecard": {
       "moving": "Mugitzen",
@@ -935,13 +930,13 @@
       "launching": "Abian jartzea"
     },
     "not_logged_in": {
-      "epic": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
-      "gog": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:",
+      "epic": "You are not logged in with an Epic account in Zero. Don't use the store page to login, click the following button instead:",
+      "gog": "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:",
       "login": "Log in",
       "title": "You are NOT logged in",
-      "amazon": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
-      "zoom": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:",
-      "humble-bundle": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:"
+      "amazon": "You are not logged in with an Epic account in Zero. Don't use the store page to login, click the following button instead:",
+      "zoom": "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:",
+      "humble-bundle": "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:"
     },
     "report_problem": "Joko hau gauzatzean arazo baten berri ematea",
     "sdl": {

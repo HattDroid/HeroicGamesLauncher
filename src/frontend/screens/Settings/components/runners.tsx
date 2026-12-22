@@ -267,7 +267,7 @@ export const DefaultSteamPath = () => {
 
   const helpContent = t(
     'help.steam_path.info',
-    'This path lets Heroic determine what version of Proton Steam uses, for adding non-Steam games to Steam.'
+    'This path lets Zero determine what version of Proton Steam uses, for adding non-Steam games to Steam.'
   )
 
   hasHelp(
@@ -292,7 +292,7 @@ export const DefaultSteamPath = () => {
 }
 
 const PRESETS = [0, 5, 10, 15, 30, 60, 120]
-/** Select value: exit with Heroic. */
+/** Select value: exit with Zero. */
 const WITH_HEROIC = 'heroic'
 
 export const AureliaDaemonIdleTimeout = () => {
@@ -359,7 +359,7 @@ export const AureliaDaemonIdleTimeout = () => {
       )}
       info={t(
         'setting.aurelia-idle-timeout-description',
-        'Aurelia\'s background service keeps your Steam session ready and exits once idle this long. It never stops in the middle of a download or a move. A running service follows a change within a minute. With "Heroic closes" it stops when Heroic exits.'
+        'Aurelia\'s background service keeps your Steam session ready and exits once idle this long. It never stops in the middle of a download or a move. A running service follows a change within a minute. With "Zero closes" it stops when Zero exits.'
       )}
       value={withHeroic ? WITH_HEROIC : String(minutes)}
       disabled={saving}
@@ -367,7 +367,7 @@ export const AureliaDaemonIdleTimeout = () => {
     >
       {withHeroic !== undefined && (
         <MenuItem value={WITH_HEROIC}>
-          {t('setting.aurelia-idle-timeout-heroic', 'Heroic closes')}
+          {t('setting.aurelia-idle-timeout-heroic', 'Zero closes')}
         </MenuItem>
       )}
       {options.map((value) => (

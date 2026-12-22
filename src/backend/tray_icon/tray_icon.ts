@@ -39,7 +39,7 @@ export const initTrayIcon = async (mainWindow: BrowserWindow) => {
   }
   await loadContextMenu()
 
-  appIcon.setToolTip('Heroic')
+  appIcon.setToolTip('Zero')
 
   // event listeners
   appIcon.on('click', () => {

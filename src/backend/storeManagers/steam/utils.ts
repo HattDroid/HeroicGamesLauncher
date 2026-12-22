@@ -90,7 +90,7 @@ export function aureliaPlatform(platform: string): string | undefined {
 }
 
 /**
- * The platform Heroic should record for an installed Steam game
+ * The platform Zero should record for an installed Steam game
  */
 export function installedPlatformFor(
   gamePlatform?: string | null

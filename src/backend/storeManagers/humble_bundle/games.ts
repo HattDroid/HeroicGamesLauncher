@@ -361,7 +361,7 @@ export default class HumbleBundleGame implements Game {
         title: t('box.error.launchAborted', 'Launch aborted'),
         message: t(
           'humble.no_executable',
-          'Heroic could not find a launcher for this Humble game. Set the target executable in the game settings.'
+          'Zero could not find a launcher for this Humble game. Set the target executable in the game settings.'
         ),
         type: 'ERROR'
       })

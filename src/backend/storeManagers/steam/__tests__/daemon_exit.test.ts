@@ -161,7 +161,7 @@ describe('stopAureliaDaemonOnExit', () => {
   })
 })
 
-describe('exit with Heroic', () => {
+describe('exit with Zero', () => {
   it('links the daemon when supported', async () => {
     mockStore.set('aureliaExitWithHeroic', true)
     features('daemon.owner_pid')

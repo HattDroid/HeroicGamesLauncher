@@ -264,7 +264,7 @@ const writeJson = (path: string, data: unknown) => {
 
 describe('exportHeroicBackup', () => {
   beforeAll(() => {
-    // Heroic global config
+    // Zero global config
     mkdirSync(appFolder, { recursive: true })
     writeJson(join(appFolder, 'config.json'), {
       version: 'v0',

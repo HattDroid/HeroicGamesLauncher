@@ -108,7 +108,6 @@ interface SyncIPCFunctions {
   openFolder: (folder: string) => void
   focusMainWindow: () => void
   openLoginPage: () => void
-  openDiscordLink: () => void
   openWinePrefixFAQ: () => void
   openWebviewPage: (url: string) => void
   openSidInfoPage: () => void

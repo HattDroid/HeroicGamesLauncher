@@ -1,12 +1,12 @@
 export const DEFAULT_THEME = 'midnightMirage'
 
 export const defaultThemes: Record<string, string> = {
-  heroicHexa: 'Heroic Hexa Dark',
-  heroicHexaLight: 'Heroic Hexa Light',
-  midnightMirage: 'Heroic Blue Theme',
+  heroicHexa: 'Zero Hexa Dark',
+  heroicHexaLight: 'Zero Hexa Light',
+  midnightMirage: 'Zero Blue Theme',
   cyberSpaceOasis: 'Cyberspace Oasis',
   'high-contrast': 'High Contrast',
-  'old-school': 'Old School Heroic',
+  'old-school': 'Old School',
   dracula: 'Dracula',
   marine: 'Marine',
   zombie: 'Zombie',

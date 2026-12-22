@@ -176,7 +176,7 @@ export default function ImportExportWizard({ open, onClose }: Props) {
           report.errors.join(' — ') ||
             t(
               'import-export.invalid-backup',
-              'This file is not a valid Heroic backup.'
+              'This file is not a valid Zero backup.'
             )
         )
       }
@@ -283,7 +283,7 @@ export default function ImportExportWizard({ open, onClose }: Props) {
       disableBackdropClose
     >
       <ModalHeader>
-        {t('import-export.wizard-title', 'Import Heroic backup')}
+        {t('import-export.wizard-title', 'Import Zero backup')}
       </ModalHeader>
 
       <div className="ImportExportWizard__stepper" role="tablist">

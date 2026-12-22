@@ -750,7 +750,7 @@ describe('buildAureliaLaunchOptions', () => {
     expect(line).toBe('A=1 mangohud strace -f %command% +map test')
   })
 
-  it('puts plain arguments after Heroic wrappers', () => {
+  it('puts plain arguments after Zero wrappers', () => {
     const { line } = buildAureliaLaunchOptions({
       env: {},
       wrappers: ['/usr/bin/gamemoderun'],
@@ -800,7 +800,7 @@ describe('buildAureliaLaunchOptions', () => {
     )
   })
 
-  it('joins Heroic and user DLL overrides', () => {
+  it('joins Zero and user DLL overrides', () => {
     const { line } = buildAureliaLaunchOptions({
       env: { WINEDLLOVERRIDES: 'winmm=n,b' },
       wrappers: [],
@@ -935,7 +935,7 @@ describe('Steam runtime runner', () => {
 })
 
 describe('syncDirectionFromArg', () => {
-  it('maps Heroic sync commands to the right direction', () => {
+  it('maps Zero sync commands to the right direction', () => {
     expect(syncDirectionFromArg('--skip-upload')).toBe('down')
     expect(syncDirectionFromArg('--force-download')).toBe('down')
     expect(syncDirectionFromArg('--skip-download')).toBe('up')

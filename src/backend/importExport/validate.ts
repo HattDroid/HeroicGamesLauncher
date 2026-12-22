@@ -340,7 +340,7 @@ export function validateHeroicBackup(
   const formatSupported = manifest.formatVersion <= BACKUP_FORMAT_VERSION
   if (!formatSupported) {
     errors.push(
-      `Backup format version ${manifest.formatVersion} is newer than this Heroic build supports (${BACKUP_FORMAT_VERSION}).`
+      `Backup format version ${manifest.formatVersion} is newer than this Zero build supports (${BACKUP_FORMAT_VERSION}).`
     )
   }
 

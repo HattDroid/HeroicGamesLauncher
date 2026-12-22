@@ -46,7 +46,7 @@
           "message": "Klaida atsisiunčiant „DXMT“! Patikrinkite savo ryšį!",
           "title": "„DXMT“ atsisiuntimo klaida"
         },
-        "executableNotFoundMessage": "„Heroic“ nepavyko rasti šio žaidimo vykdomąjį. Prašome jį nustatyti rankiniu būdu žaidimo nustatymuose.",
+        "executableNotFoundMessage": "„Zero“ nepavyko rasti šio žaidimo vykdomąjį. Prašome jį nustatyti rankiniu būdu žaidimo nustatymuose.",
         "remove": {
           "steam": {
             "body": "Pridedant „{{game}}“ į/prie „Steam“ nepavyko su: {{newLine}} {{error}}",
@@ -54,7 +54,7 @@
           }
         },
         "steam": {
-          "running": "„Steam“ veikia. Uždarykite „Steam“ ir bandykite dar kartą, arba iš naujo paleiskite „Steam“ vienam kartui, kad „Heroic“ galėtų valdyti nuorodas, kol jis veikia."
+          "running": "„Steam“ veikia. Uždarykite „Steam“ ir bandykite dar kartą, arba iš naujo paleiskite „Steam“ vienam kartui, kad „Zero“ galėtų valdyti nuorodas, kol jis veikia."
         }
       },
       "no": "NE",
@@ -104,7 +104,7 @@
         },
         "rosetta": {
           "title": "„Rotsetta“ nerasta",
-          "message": "„Heroic“ reikalauja „Rosetta“, kad veiktų teisingai ant „macOS“ su „Apple Silicon“ lustais. Prašome jį įdiegti iš „macOS“ terminalo su šia komanda: „softwareupdate --install-rosetta“ ir paleiskite iš naujo „Heroic“. "
+          "message": "„Zero“ reikalauja „Rosetta“, kad veiktų teisingai ant „macOS“ su „Apple Silicon“ lustais. Prašome jį įdiegti iš „macOS“ terminalo su šia komanda: „softwareupdate --install-rosetta“ ir paleiskite iš naujo „Zero“. "
         }
       },
       "downloadNow": "Atsisiųsti dabar",
@@ -125,7 +125,7 @@
         }
       },
       "cache-cleared": {
-        "message": "„Heroic“ talpykla/podėlis išvalyta/-s.",
+        "message": "„Zero“ talpykla/podėlis išvalyta/-s.",
         "title": "Talpykla/Podėlis išvalyta/-s"
       },
       "choose-egs-prefix": "Pasirinkti prielinksnį/priešdėlį, kuriame „EGS“ yra įdiegtas",
@@ -135,8 +135,8 @@
       "customWine": "Pasirinkti „Wine“ ar „Proton“ dvejetainę",
       "reset-heroic": {
         "question": {
-          "title": "Atstatyti „Heroic“",
-          "message": "Ar Jūs tikrai norite atstatyti „Heroic“? Šis pašalins visus/-as nustatymus ir talpyklas/podėlius, bet nepašalins Jūsų įdiegtų žaidimų ar Jūsų „Epic“ kredencialų. Perkeliamos „Heroic“ versijos („AppImage“, „WinPortable“ ir t.t.) turi būti paleidžiamos iš naujo rankiniu būdu po vėliau."
+          "title": "Atstatyti „Zero“",
+          "message": "Ar Jūs tikrai norite atstatyti „Zero“? Šis pašalins visus/-as nustatymus ir talpyklas/podėlius, bet nepašalins Jūsų įdiegtų žaidimų ar Jūsų „Epic“ kredencialų. Perkeliamos „Zero“ versijos („AppImage“, „WinPortable“ ir t.t.) turi būti paleidžiamos iš naujo rankiniu būdu po vėliau."
         }
       },
       "cancel": "Atšaukti",
@@ -294,7 +294,7 @@
         "accessibility": "Rodo prieinamumo nustatymus.",
         "downloadManager": "Rodo dabartinius ir buvusius atsisiuntimus.",
         "login": "Prisijungti prie kitų parduotuvių.",
-        "settingsDefault": "Rodo visus „Heroic“ nustatymus ir numatytąsias parinktis žaidimams.",
+        "settingsDefault": "Rodo visus „Zero“ nustatymus ir numatytąsias parinktis žaidimams.",
         "wineManager": "Įdiegia skirtingas „Wine“, „Proton“, „Crossover“ ir pan. versijas.",
         "customThemesPath": "Peržiūrėkite mūsų žinių aiškinamąjį puslapį.",
         "defaultInstallPath": "Šis yra numatytasis kelias, jau parinktas, kai įdiegiami žaidimai.",
@@ -304,16 +304,15 @@
       "game_language": {
         "in_game_config": "Nevisi žaidimai palaiko šią konfigūraciją, kai kurie žaidimai turi nuosava kalbos nustatymą.",
         "valid_codes": "Tinkami kalbos kodai yra priklausomi nuo žaidimo.",
-        "fallback": "Palikti tuščią, norint naudoti „Heroic“ kalbą."
+        "fallback": "Palikti tuščią, norint naudoti „Zero“ kalbą."
       },
       "wine": {
-        "part1": "„Heroic“ ieško „Wine“, „Proton“ ir „CrossOver“ versijų, šiuose aplankuose:",
+        "part1": "„Zero“ ieško „Wine“, „Proton“ ir „CrossOver“ versijų, šiuose aplankuose:",
         "part2": "Kitoks vietoms, naudokite virtualųjį katalogą į vieną iš šių aplankų/-alų"
       },
-      "custom_themes_path": "Nenaudoti „CSS“ failų iš nepatikimų šaltinių. Kai esate abejonėje, klauskite apžiūros mūsų „Discord“ kanale.",
       "mangohud": "„MangoHUD“ yra perdanga, kuri rodo ir stebi kdr./sek., temperatūrą, „CPU“/„GPU“ apkrovą ir kitus sisteminius išteklius.",
       "steam_path": {
-        "info": "Šis kelias leidžia „Heroic“ numatyti kokią „Proton“ versiją „Steam“ naudos, skirta pridedant ne „Steam“ žaidimus į „Steam“."
+        "info": "Šis kelias leidžia „Zero“ numatyti kokią „Proton“ versiją „Steam“ naudos, skirta pridedant ne „Steam“ žaidimus į „Steam“."
       },
       "gamescope": {
         "fpsLimiter": "Kiekis kadrų, kurias „gamescope“ ribos. Pvz.: 60",
@@ -328,8 +327,8 @@
       },
       "dxvk": "„DXVK“ yra „Vulkan“ pagrindo vertimo sluoksnis „DirectX 9/10/11“ žaidimams. Įjungus/Įgalinant gali pagerinti palaikomumą. Gali sukelti problemų, ypatingai senesniems „DirectX“ žaidimams.",
       "sync": {
-        "part1": "„Heroic“ bandys atspėti teisinga išsaugojimų aplanką/-alą ir jis dažniausiai atspėja. Atvejais kai jis yra neteisingas, naudokite perkeičiamąjį parinkimą, norint pakeisti jį.",
-        "part2": "Tuo atveju, kai Jūs pakeičiate prielinksnio/priešdėlio aplanką/-alą, skirtus „Wine“ ar „Proton“, reikės dar kart patikrinti šį kelią, kadangi „Proton“ naudoja kitokį prielinksnį/priešdėlį („/pfx“) or vartotojo/naudotojo vardą („steamuser“). Taigi, Jūs galite paprastai pašalinti dabartinį kelią ir išeiti iš sinchronizavimų nustatymo puslapio ir vėl sugrįžti, norint, kad „Heroic“ dar kartą atspėtų teisingąjį prielinksnį/priešdėlį.",
+        "part1": "„Zero“ bandys atspėti teisinga išsaugojimų aplanką/-alą ir jis dažniausiai atspėja. Atvejais kai jis yra neteisingas, naudokite perkeičiamąjį parinkimą, norint pakeisti jį.",
+        "part2": "Tuo atveju, kai Jūs pakeičiate prielinksnio/priešdėlio aplanką/-alą, skirtus „Wine“ ar „Proton“, reikės dar kart patikrinti šį kelią, kadangi „Proton“ naudoja kitokį prielinksnį/priešdėlį („/pfx“) or vartotojo/naudotojo vardą („steamuser“). Taigi, Jūs galite paprastai pašalinti dabartinį kelią ir išeiti iš sinchronizavimų nustatymo puslapio ir vėl sugrįžti, norint, kad „Zero“ dar kartą atspėtų teisingąjį prielinksnį/priešdėlį.",
         "part3": "Rankinis sinchronizavimas: Pasirinkite atsisiuntimą, norint atsisiųsti žaidimo išsaugojimus, kurie laikomi debesijoje. Pasirinkite įkėlimą, norint įkelti vietinius išsaugojimus į debesiją. Priverstinai atsisiųsti ir įkelti nepaisys jos parinkties versiją.",
         "part4": "Automatinis išsaugojimų sinchronizavimas, sinchronizuos išsaugojimus kiekvieną kartą, kada Jūs pradėsite žaidimą ir kai jį baigsite žaisti."
       },
@@ -346,21 +345,20 @@
       "gamemode": "„Feral“ žaidimo veiksena pritaiko automatinius ir laikinus pakoregavimus sistemai, kai veikia žaidimai. Įjungiant/Įgalinant gali pagerinti našumą.",
       "amdfsr": "„AMD FSR“ padeda pagerinti kadrų dažnį išplečiant mažesnes skiriamąsias gebas, pilno ekrano veiksenoje. Vaizdo kokybė pasitobulina nuo 5-ių iki 1-erių, tačiau našumas sumažėja. Įjungiant/Įgalinant gali pagerinti našumą.",
       "dxfpslimit": "Nustato kadrų dažnio ribą „DirectX“ (9-12) žaidimams",
-      "download_proton_steam": "Kai įjungta/įgalinta (-as/-i), „GE-Proton“ bus atsisiųstas tiesiai į „Steam“ palaikymo įrankių katalogą, vietoj numatytojo „Heroic“ kelio. Jis naudos „Steam“ nustatytą kelią – „numatytame „Steam“ kelyje“ nustatyme, randančio viršuje.",
+      "download_proton_steam": "Kai įjungta/įgalinta (-as/-i), „GE-Proton“ bus atsisiųstas tiesiai į „Steam“ palaikymo įrankių katalogą, vietoj numatytojo „Zero“ kelio. Jis naudos „Steam“ nustatytą kelią – „numatytame „Steam“ kelyje“ nustatyme, randančio viršuje.",
       "WoW64": "„Wine WoW64“ veiksena leidžia 32-bitų „Windows“ žaidimams veikti 64-bitų „Wine“. Įjungiant šią veikseną, gali padėti patobulinti našumą, tačiau gali veikti nesandariai su senesniais 32-bitų žaidimais.",
       "wine-wayland": "„Wine-Wayland“ eksperimentinė tvarkyklė leidžia žaidimams veikti sustatytai po „Wayland“ rodymo protokolo. Įgalinant jį, gali sukelti tam tikrų problemų kai kuriuose žaidimuose.",
       "advertiseAvxForRosetta": "Įgalina „AVX“ instrukcijų palaikymą, kai paleidžiami „Windows“ žaidimas per „Rosetta“ „Apple Silicon Mac (dgs.) kompiuteriuose“. Šis gali būti reikalingas kai kuriems žaidimams kaip – „Death Stranding“, kurie reikalauja „AVX“ palaikymo.",
-      "analytics": "Įgalina „Heroic“, kad rinktų 100% proc. ananomiška naudojimo duomenis, siekiant patobulinti programą. Reikalauja paleidimo iš naujo, kad įsigalintų.",
       "nvidiaprime": {
         "details": "Naudoti paskirtąją vaizdo plokštę, kad apdorotų žaidimus daugia-„GPU“ sistemose. Reikalinga žaidimų nešiojamiesiems kompiuteriams arba stacionariems, kurie naudoja be išvestinį „GPU“, skirtus apdorojimui („NVIDIA Optimus“, „AMD CrossFire“)",
         "link": "Peržiūrėkite daugiau išsamumo mūsų aiškinamajame puslapyje"
       },
-      "hide-window-on-protocol-launch": "Laiko „Heroic“ langą paslėpta, kai žaidimas yra paleistas iš kitos išorinės nuorodos, tokios kaip – „pridėti prie „Steam““ funkcijos."
+      "hide-window-on-protocol-launch": "Laiko „Zero“ langą paslėpta, kai žaidimas yra paleistas iš kitos išorinės nuorodos, tokios kaip – „pridėti prie „Steam““ funkcijos."
     },
     "info": {
       "version": "„Wine“ versija",
       "heroic": {
-        "version": "„Heroic“ versija",
+        "version": "„Zero“ versija",
         "click-to-see-changelog": "Spauskite, norint peržiūrėti keitinių žurnalą"
       },
       "settings": "Nustatymai yra išsaugoti automatiškai",
@@ -471,7 +469,7 @@
             "title": "Įkėlimas baigtas"
           },
           "error": {
-            "content": "Nepavyko įkelti žurnalo failo. Patikrinkite bendrąjį „Heroic“ žurnalą dėl išsamumo",
+            "content": "Nepavyko įkelti žurnalo failo. Patikrinkite bendrąjį „Zero“ žurnalą dėl išsamumo",
             "title": "Įkėlimas nepavyko",
             "manual_upload": "Spustelėkite ant – „RODYTI ŽURNALO FAILĄ APLANKALE“ mygtuko ir įkelkite – „launch.log“ failą rankiniu būdu į „Discord“ ar į bet kokį failų bendrinimo puslapį."
           },
@@ -491,17 +489,15 @@
         "descriptiveNames": {
           "game-log": "„{{gameTitle}}“ žaidimo žurnalas",
           "gog": "„GOG“ žurnalas",
-          "heroic": "Bendras „Heroic“ žurnalas",
+          "heroic": "Bendras „Zero“ žurnalas",
           "legendary": "„Epic Games“ / „Legendary“ žurnalas",
           "nile": "„Amazon“ / „Nile“ žurnalas",
           "zoom": "„Zoom“ žurnalas"
         },
-        "join-heroic-discord": "Prisijunkite prie mūsų „Discord“",
         "show-in-folder": "Rodyti žurnalo failą aplanke/-ale",
         "show-uploads": "Rodyti įkeltus žurnalo failus",
         "instructions_title": "Kaip pranešti apie problemą?",
-        "no-file": "Joks žurnalo failas nebuvo rastas",
-        "instructions": "Prisijunkite prie mūsų „Discord“ ir paieškokite – „#-support“ skyriaus. Peržiūrėkite prisegta – „Read Me First | Frequently Asked Questions“ giją ir sekite instrukcijas kaip bendrinti šiuos žurnalus ir visą susijusią informaciją apie Jūsų problemą."
+        "no-file": "Joks žurnalo failas nebuvo rastas"
       },
       "after-launch-script-path": "Pasirinkti skriptą, kurį vykdyti po žaidimo išjungimo",
       "before-launch-script-path": "Pasirinkti skriptą, kurį vykdyti prieš paleidžiant žaidimą",
@@ -522,13 +518,13 @@
       "addgamestosteam": "Automatiškai pridėti žaidimus į „Steam“",
       "addgamestostartmenu": "Automatiškai pridėti žaidimus prie pradžios meniu",
       "darktray": "Naudoti tamsią juostos piktogramą",
-      "minimize-on-launch": "Nuleisti „Heroic“ po žaidimo paleidimo",
+      "minimize-on-launch": "Nuleisti „Zero“ po žaidimo paleidimo",
       "gamescope": {
         "missingMsg": "Mes negalėjome surasti „Gamescope“ kelio vietoje. Įdiekite jį arba pridėkite prie kelio.",
         "enableLimiter": "Įjungti/Įgalinti kadrų per sekundę ribotuvą/-ę",
         "enableUpscaling": "Įjungia/Įgalina išplečiama gebą",
         "enableForceGrabCursor": "Įjungti/Įgalinti priverstinį griebimo žymeklį",
-        "warningFlatpak": "Negalėjome rasti palaikomos „Gamescope“ versijos. Įdiekite „Gamescope“ „flatpak“ paketą su vykdomuoju – {{runtimeVersion}} ir perleiskite „Heroic“.",
+        "warningFlatpak": "Negalėjome rasti palaikomos „Gamescope“ versijos. Įdiekite „Gamescope“ „flatpak“ paketą su vykdomuoju – {{runtimeVersion}} ir perleiskite „Zero“.",
         "enableHDR": "Įjungti „HDR“"
       },
       "hideChangelogsOnStartup": "Nerodyti keitinių žurnalo paleidime",
@@ -556,7 +552,7 @@
       "wineprefix": "„Wine“ prielinksnio/priešdėlio aplankas/-las",
       "fsync": "Įjungti „Fsync“",
       "msync": "Įjungti „Msync“",
-      "disable_controller": "Išjungti/Išgalinti „Heroic“ valdymą naudojant pultelį/valdiklį",
+      "disable_controller": "Išjungti/Išgalinti „Zero“ valdymą naudojant pultelį/valdiklį",
       "enableFSRHack": "Įjungti/Įgalinti „FSR“ nulaužimą („Wine“ versija turi jį palaikyti)",
       "exit-to-tray": "Išeiti į sistemos užduočių juostą",
       "discordRPC": "Įjungti/Įgalinti išplėstinį „Discord“ veikimo palaikymą",
@@ -571,7 +567,7 @@
           "title": "Ar Jūs esate tikra/-s?",
           "show": "Aš suprantu, rodyti juos",
           "dont_show": "Nerodyti jiems",
-          "message": "Mes rekomenduojame naudoti bendruomenės „Proton“ atšakas (tokias kaip: „GE-Proton“, „Proton-CachyOS“ ir t.t.) su „Heroic“, nes „Valve Proton“ neturi „winetricks“ ar „protofixes“ paketų. Jūs galite juos naudoti, jeigu norite."
+          "message": "Mes rekomenduojame naudoti bendruomenės „Proton“ atšakas (tokias kaip: „GE-Proton“, „Proton-CachyOS“ ir t.t.) su „Zero“, nes „Valve Proton“ neturi „winetricks“ ar „protofixes“ paketų. Jūs galite juos naudoti, jeigu norite."
         },
         "wine_selector_warning": "Numatytai, „Valve Proton“ versijos yra nepaisomos ir ignoruojamos. Jas galite įgalinti pažangiuose visuotiniuose nustatymuose",
         "label": "Leisti naudoti „Valve Proton“ leidinius, kad paleistumėte žaidimus",
@@ -583,17 +579,16 @@
       "wineWayland": "Įjungti/Įgalinti „Wine-Wayland eksperimentinis“ („Wine“ versija turi jį palaikyti)",
       "dxfpslimit": "Riboti „DirectX“ žaidimų kadr./sek.",
       "no-tray-icon": "Slėpti sistemos juostelėje randančią piktogramą (reikalauja paleidimo iš naujo)",
-      "analyticsOptIn": "Siųsti ananomiškus duomenis, siekiant padėti „Heroic“ kūrimą",
       "verboseLogs": {
         "description": "Įjungti derinimo veikseną"
       },
       "advertiseAvxForRosetta": "Pranešti „AVX“ „Rosetta“ palaikymui",
       "custom_css": {
-        "warning": "Įspėjimas: šis pritaikomas su visa vidine atvirąją sąsają. Tai reiškia, kad netinkamas stilius gali padaryti „Heroic“ neveiksnų. Jeigu reikia, šis nustatymas gali būti pakeistas rankiniu būdu – „`~/.config/heroic/config.json`“. Nekopijuokite stilių iš šaltinių, kurių nepasitikite."
+        "warning": "Įspėjimas: šis pritaikomas su visa vidine atvirąją sąsają. Tai reiškia, kad netinkamas stilius gali padaryti „Zero“ neveiksnų. Jeigu reikia, šis nustatymas gali būti pakeistas rankiniu būdu – „`~/.config/heroic/config.json`“. Nekopijuokite stilių iš šaltinių, kurių nepasitikite."
       },
       "start-in-console-mode": "Paleisti konsolės veiksenoje",
       "disable_gog_presence": "Išjungti/Išgalinti „GOG“ matomumo (būsenos) atnaujinimus",
-      "hide-window-on-protocol-launch": "Slėpti „Heroic“ langą, kai paleidžiami žaidimai iš – „heroic://“ nuorodų",
+      "hide-window-on-protocol-launch": "Slėpti „Zero“ langą, kai paleidžiami žaidimai iš – „heroic://“ nuorodų",
       "nvidiaprime": {
         "description": "Priverstinai naudoti „NVIDIA Optimus“ ar „AMD DSG dGPU“. Naudoti šį tik „OpenGL“ ir „Vulkan“ žaidimuose."
       },
@@ -615,7 +610,7 @@
     "settings": {
       "advanced": {
         "clearCache": {
-          "help10": "„Heroic“ konfigūracija",
+          "help10": "„Zero“ konfigūracija",
           "help7": "Parduotuvės prisijungimas",
           "help8": "Įdiegti žaidimai",
           "help9": "Žaidimų nustatymai",
@@ -628,10 +623,10 @@
         },
         "title": {
           "clearCache": "Išvalyti talpyklą/podėlį",
-          "resetHeroic": "Atstatyti „Heroic“"
+          "resetHeroic": "Atstatyti „Zero“"
         },
         "resetHeroic": {
-          "help": "Šis pašalins visus nustatymus ir talpyklas/podėlius, bet nepašalins Jūsų įdiegtų žaidimų ar „Epic“ kredencialų. Perkeliamos „Heroic“ versijos („AppImage“, „WinPortable“ ir t.t.) reikalauja, kad būtų perleisto rankiniu būdo po šio."
+          "help": "Šis pašalins visus nustatymus ir talpyklas/podėlius, bet nepašalins Jūsų įdiegtų žaidimų ar „Epic“ kredencialų. Perkeliamos „Zero“ versijos („AppImage“, „WinPortable“ ir t.t.) reikalauja, kad būtų perleisto rankiniu būdo po šio."
         }
       },
       "navbar": {
@@ -672,7 +667,7 @@
         }
       },
       "open-config-file": "Atidaryti konfigūracijos failą",
-      "clear-cache": "Išvalyti „Heroic“ talpyklą/podėlį",
+      "clear-cache": "Išvalyti „Zero“ talpyklą/podėlį",
       "gamescope": {
         "searchMsg": "Ieškoma „gamescope“ vykdomojo."
       },
@@ -686,7 +681,7 @@
       "offline": {
         "warning": "Šis žaidimas nurodomai nepalaiko neprisijungusią veikseną, įjunkite šį savo nuožiūrą. Žaidimas gali neveikti."
       },
-      "reset-heroic": "Atstatyti „Heroic“",
+      "reset-heroic": "Atstatyti „Zero“",
       "saves": {
         "not_supported": "Šis žaidimas nepalaiko debesijos išsaugojimų.",
         "gog_linux_native_warning": "„Linux“ sistemai sukurti žaidimai nepalaiko „GOG“ debesijos išsaugojimų funkcijos. Naudokite „Windows“ versiją tam."
@@ -923,7 +918,7 @@
       "quitMessage": "Ar Jūs tikrai norite išeiti?"
     },
     "error": {
-      "version-caption": "„Heroic“ versija",
+      "version-caption": "„Zero“ versija",
       "context": {
         "error": "Klaida",
         "store": "Parduotuvė"
@@ -933,11 +928,6 @@
     "favourites": "Mėgstamiausi",
     "Other": "Kita/-s/-i",
     "stores": "Parduotuvės",
-    "adtraction-locked": {
-      "dont-show-again": "Neberodinėti šio įspėjimo",
-      "title": "„Adtraction“ yra užblokuotas",
-      "description": "Atrodo, kad „track.adtraction.com“ domenas-sritis negalėjo būti pakrautas arba buvo/yra užblokuotas. Su „adtraction“, bet kokie pirkimai „GOG“ parduotuvėje padeda „Heroic“ finansiškai. Apmąstykite pašalinti šį blokavimą, jeigu norite mums padėti."
-    },
     "globalSettings": "Visuotiniai nustatymai",
     "placeholder": {
       "custom_themes_path": "Pasirinkite kelią, kuriame ieškoti pasirinktinių „CSS“ failų",
@@ -1013,16 +1003,16 @@
       "next": "S_ekantis",
       "sidebar": {
         "welcome": {
-          "intro": "Sveiki į – „Heroic“! Ši šoninė juosta sudaro visas naršymo parinktis, siekiant naršyti programą."
+          "intro": "Sveiki į – „Zero“! Ši šoninė juosta sudaro visas naršymo parinktis, siekiant naršyti programą."
         },
-        "version": "Patikrinkite savo dabartinę „Heroic“ versiją, spustelėkite čia, norint peržiūrėti naujausią keitinių žurnalą ir pasiekite šį gidą iš pagalbos piktogramos.",
-        "welcomeTitle": "Sveiki atvykę į „Heroic“!",
+        "version": "Patikrinkite savo dabartinę „Zero“ versiją, spustelėkite čia, norint peržiūrėti naujausią keitinių žurnalą ir pasiekite šį gidą iš pagalbos piktogramos.",
+        "welcomeTitle": "Sveiki atvykę į „Zero“!",
         "generalTitle": "Bendri"
       },
       "library": {
         "gameCard": "Spustelėkite kairiuoju pelės mygtuku ant žaidimo kortelės, kad pereitumėte į žaidimo puslapį ir pamatytumėte jo išsamumą bei pakeistumėte nustatymus. Tai pat, galite spustelėti dešiniuoju pelės mygtuku, norint atidaryti parankinį meniu.",
         "welcome": {
-          "intro": "Sveiki atvykę į „Heroic“ biblioteką! Štai čia galite matyti visus savo žaidimus iš įvairių parduotuvių."
+          "intro": "Sveiki atvykę į „Zero“ biblioteką! Štai čia galite matyti visus savo žaidimus iš įvairių parduotuvių."
         },
         "search": "Naudokite paieškos juosta, norint ieškoti savo žaidimų.",
         "end": {
@@ -1033,20 +1023,6 @@
       "startTour": "Pradėti apžiūrą",
       "skip": "Praleisti",
       "done": "Atlikta"
-    },
-    "analyticsModal": {
-      "disable": "Išjungta/Neįgalinta (-as/-i)",
-      "enable": "Įjungta/Įgalinta (-as/-i)",
-      "info": {
-        "pt1": "Siekiant patobulinti šią programą, „Heroic“ renką 100% proc. anonimiškus duomenis.",
-        "pt2": "„Heroic“ naudoja atviro kodo „Plausible Analytics“ platformą, savarankiškai skleidžiamą „Heroic“ komandos, kad surinktų šiuos duomenis: programos versiją, operacinę sistemą, sistemos architektūrą, „Linux“ leidinį, prijungtas parduotuves/platformas ir šalį.",
-        "pt3": "Jis niekada nerinks jokių asmeninių duomenų, įskaitant Jūsų naudotojo/vartotojo vardą (t.y. slapyvardį), IP adresą ar el. paštą.",
-        "pt5": "„Plausible Analytics“ yra pilnai paklusnus su BDAR, „CCPA“ ir PERR.",
-        "pt4": "Šie duomenys yra naudojami suteiktiant įžvalgas į tolimesnius dėmesio sutelkimus dėl mūsų ribotų resursų ir vartotojų atsiliepimų.",
-        "pt7": "Šį nustatymą galite pakeisti bet kada Programos Nustatymuose.",
-        "pt6": "Skaidrumo sumetimais, Jūs galite peržvelgti visus duomenis kuriuos renkame „Heroic“ programos žurnale."
-      },
-      "title": "Siūsti Anoniminę Analitiką"
     },
     "launch": {
       "options": "Paleidimo parinktys..."
@@ -1137,9 +1113,9 @@
         "label": "Valiuta"
       },
       "storeBadge": {
-        "gmgDrmHint": "„Green Man Gaming“ – {{drm}} raktas, atsiimamas už „Heroic“ ribų",
-        "gmgHint": "„Green Man Gaming“ – raktas išoriniai parduotuvei, neįdiegiamas per „Heroic“-",
-        "humbleHint": "„Humble Bundle“ – raktas išorinei parduotuvei, neįdiegiamas per „Heroic“"
+        "gmgDrmHint": "„Green Man Gaming“ – {{drm}} raktas, atsiimamas už „Zero“ ribų",
+        "gmgHint": "„Green Man Gaming“ – raktas išoriniai parduotuvei, neįdiegiamas per „Zero“-",
+        "humbleHint": "„Humble Bundle“ – raktas išorinei parduotuvei, neįdiegiamas per „Zero“"
       }
     },
     "console": {
@@ -1263,7 +1239,7 @@
         "per-game": "Žaidimo nustatymai"
       },
       "summaryValue": "Reikšmė",
-      "version": "„Heroic“ versija",
+      "version": "„Zero“ versija",
       "wine-versions": "„Wine“ versija"
     },
     "uncategorized": "Be kategorijos",
@@ -1422,7 +1398,7 @@
       "achievements": "Pasiekimai",
       "about": "Apie",
       "detailsSection": "Išsamumas",
-      "heroicLogoAlt": "„Heroic“ žaidimų paleidiklis/-ė",
+      "heroicLogoAlt": "„Zero“ žaidimų paleidiklis/-ė",
       "installation": "Stabdyti įdiegimą"
     },
     "gamecard": {
@@ -1439,7 +1415,7 @@
         "cancel": "Ne",
         "install_anyway": "Taip (Aš suvokiu, kad daugiažaidėjė̄škumo funkcijos neveiks)",
         "title": "Anti-sukčiavimas sugedęs/neleistas",
-        "disabled_installation": "Šis žaidimas naudoja anti-sukčiavimo taikomąją programą, kuri nėra palaikoma su Jūsų operacine sistema. Tai reiškia, kad daugiažaidėjė̄škumo funkcijos neveiks. Šio negali sutaisyti, nei Jūs, nei „Heroic“ komanda, o žaidimo kūrėja/-s.<br /><br />Žaidimas negali būti įdiegtas. Norint įdiegti šį žaidimą, išjunkite šią patikrą pažangiose nustatymuose.<br /><br />Svarbu: Galimai gali nukentėti Jūsų žaidimo paskyros būsena (būtų uždrausta) dėl sukčiavimo ar pan. priežasčių.",
+        "disabled_installation": "Šis žaidimas naudoja anti-sukčiavimo taikomąją programą, kuri nėra palaikoma su Jūsų operacine sistema. Tai reiškia, kad daugiažaidėjė̄škumo funkcijos neveiks. Šio negali sutaisyti, nei Jūs, nei „Zero“ komanda, o žaidimo kūrėja/-s.<br /><br />Žaidimas negali būti įdiegtas. Norint įdiegti šį žaidimą, išjunkite šią patikrą pažangiose nustatymuose.<br /><br />Svarbu: Galimai gali nukentėti Jūsų žaidimo paskyros būsena (būtų uždrausta) dėl sukčiavimo ar pan. priežasčių.",
         "multiplayer_message": "Anti-sukčiavimo palaikymas yra sugedęs arba neleidžiamas. Žaidimas galimai pasileis, bet daugiažaidėjė̄škumo funkcijos neveiks.. Ar Jūs vis tiek norite įdiegti šį žaidimą?"
       },
       "wineversion": "„Wine“ versija",
@@ -1607,11 +1583,11 @@
     "not_logged_in": {
       "login": "Prisijungti",
       "title": "Jūs nesate prisijungę",
-      "amazon": "Jūs nesate prisijungę su „Amazon“ paskyrą prie „Heroic“. Nenaudokite parduotuvės puslapio, kad prisijungtumėte, vietoj to, paspauskite šį mygtuką:",
-      "epic": "Jūs nesate prisijungę su „Epic“ paskyrą prie „Heroic“. Nenaudokite parduotuvės puslapio, kad prisijungtumėte, vietoj to, paspauskite šį mygtuką:",
-      "gog": "Jūs nesate prisijungę su „GOG“ paskyrą prie „Heroic“. Nenaudokite parduotuvės puslapio, kad prisijungtumėte, vietoj to, paspauskite šį mygtuką:",
-      "zoom": "Jūs nesate prisijungę su „Zoom“ paskyrą prie „Heroic“. Nenaudokite parduotuvės puslapio, kad prisijungtumėte, vietoj to, paspauskite šį mygtuką:",
-      "humble-bundle": "Jūs nesate prisijungę su „Amazon“ paskyrą prie „Heroic“. Nenaudokite parduotuvės puslapio, kad prisijungtumėte, vietoj to, paspauskite šį mygtuką:"
+      "amazon": "Jūs nesate prisijungę su „Amazon“ paskyrą prie „Zero“. Nenaudokite parduotuvės puslapio, kad prisijungtumėte, vietoj to, paspauskite šį mygtuką:",
+      "epic": "Jūs nesate prisijungę su „Epic“ paskyrą prie „Zero“. Nenaudokite parduotuvės puslapio, kad prisijungtumėte, vietoj to, paspauskite šį mygtuką:",
+      "gog": "Jūs nesate prisijungę su „GOG“ paskyrą prie „Zero“. Nenaudokite parduotuvės puslapio, kad prisijungtumėte, vietoj to, paspauskite šį mygtuką:",
+      "zoom": "Jūs nesate prisijungę su „Zoom“ paskyrą prie „Zero“. Nenaudokite parduotuvės puslapio, kad prisijungtumėte, vietoj to, paspauskite šį mygtuką:",
+      "humble-bundle": "Jūs nesate prisijungę su „Amazon“ paskyrą prie „Zero“. Nenaudokite parduotuvės puslapio, kad prisijungtumėte, vietoj to, paspauskite šį mygtuką:"
     },
     "setting": {
       "show-wine-settings": "Rodyti „Wine“ nustatymus",
@@ -1646,7 +1622,7 @@
     "enabled": "Įjungta/Įgalinta (-as/-i)",
     "report_problem": "Praneškite apie problemą, paleidžiant ir žaidžiant šį žaidimą",
     "third-party-managed": {
-      "notice2": "Paspaudus – „Įdiegti“, „Heroic“ vykdys nurodytą aplikaciją, kad užbaigtų įdiegimo procesą",
+      "notice2": "Paspaudus – „Įdiegti“, „Zero“ vykdys nurodytą aplikaciją, kad užbaigtų įdiegimo procesą",
       "header": "Šis žaidimas tvarkomas trečios šalies aplikacijos",
       "notice1": "Šis žaidimas tvarkomas trečios šalies aplikacijos: „{{application_name}}“"
     },

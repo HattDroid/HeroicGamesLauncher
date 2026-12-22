@@ -93,7 +93,7 @@ export default function ImportDialog({
           <span className="warning">
             {t(
               'itchio.import.warning',
-              'Folders installed by the itch.io app are fully imported, including updates. For any other folder, Heroic cannot check for updates and uninstalling will not delete the game files.'
+              'Folders installed by the itch.io app are fully imported, including updates. For any other folder, Zero cannot check for updates and uninstalling will not delete the game files.'
             )}
           </span>
         )}

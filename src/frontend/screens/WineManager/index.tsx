@@ -61,7 +61,7 @@ export default function WineManager() {
           'GE-Proton',
           t(
             'wineExplanation.proton-ge',
-            'GE-Proton is a Proton variant created by Glorious Eggroll. It is meant to be used along with the umu launcher (default in Heroic).'
+            'GE-Proton is a Proton variant created by Glorious Eggroll. It is meant to be used along with the umu launcher (default in Zero).'
           )
         ]
       ]
@@ -162,7 +162,7 @@ export default function WineManager() {
         title={t('wine.manager.title', 'Wine manager')}
         description={t(
           'wine.manager.subtitle',
-          'Download and manage the Wine, Proton and CrossOver builds Heroic can use'
+          'Download and manage the Wine, Proton and CrossOver builds Zero can use'
         )}
         actions={
           <>

@@ -9,7 +9,7 @@ export const currentGlobalConfigVersion: GlobalConfigVersion = 'v0'
  * @returns unix: $SHELL or /usr/bin/bash
  */
 function getShell() {
-  // Dont change this logic since Heroic will break when using SH or FISH
+  // Dont change this logic since Zero will break when using SH or FISH
   switch (process.platform) {
     case 'win32':
       return 'powershell.exe'
@@ -33,8 +33,7 @@ export const epicLoginUrl = 'https://legendary.gl/epiclogin'
 export const sidInfoUrl =
   'https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/How-To:-Epic-Alternative-Login'
 export const GITHUB_API =
-  'https://api.github.com/repos/Heroic-Games-Launcher/HeroicGamesLauncher/releases'
-export const discordLink = 'https://discord.gg/rHJ2uqdquK'
+  'https://api.github.com/repos/HattDroid/HeroicGamesLauncher/releases'
 export const wineprefixFAQ = 'https://wiki.winehq.org/FAQ#Wineprefixes'
 export const customThemesWikiLink =
   'https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/Custom-Themes'

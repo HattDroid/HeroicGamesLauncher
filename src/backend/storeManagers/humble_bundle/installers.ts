@@ -480,7 +480,7 @@ async function runWindowsInstaller(ctx: InstallContext) {
 
   if (!driveCPath) {
     throw new Error(
-      `Installer for ${ctx.appName} did not write to ${ctx.installPath} and Heroic ` +
+      `Installer for ${ctx.appName} did not write to ${ctx.installPath} and Zero ` +
         `cannot inspect this Wine prefix layout (likely a CrossOver bottle).`
     )
   }
@@ -492,7 +492,7 @@ async function runWindowsInstaller(ctx: InstallContext) {
   )
   if (!candidate) {
     throw new Error(
-      `Installer for ${ctx.appName} ignored /DIR= and Heroic could not identify ` +
+      `Installer for ${ctx.appName} ignored /DIR= and Zero could not identify ` +
         `the game folder automatically.`
     )
   }

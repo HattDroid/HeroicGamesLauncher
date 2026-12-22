@@ -5,7 +5,7 @@ import type { ControllerBattery } from 'common/types'
 
 const POWER_SUPPLY_PATH = '/sys/class/power_supply'
 
-// sysfs has no "this is a gamepad" flag, so filter the peripherals Heroic is
+// sysfs has no "this is a gamepad" flag, so filter the peripherals Zero is
 // definitely not going to show a controller battery for
 const NON_CONTROLLER_NODE = /headset|headphone|speaker|mouse|keyboard|touchpad/i
 

@@ -108,7 +108,7 @@ function Accessibility() {
           title={t('accessibility.title', 'Accessibility')}
           description={t(
             'accessibility.subtitle',
-            'Adjust how Heroic looks and behaves'
+            'Adjust how Zero looks and behaves'
           )}
           className="headerTitle"
         />

@@ -95,7 +95,7 @@ describe('forgetSteamInstall', () => {
 })
 
 describe('pruneSteamBacklog', () => {
-  it('forgets only entries Heroic no longer queues', async () => {
+  it('forgets only entries Zero no longer queues', async () => {
     run.mockResolvedValueOnce(LIST).mockResolvedValue({ status: 'forgotten' })
     await pruneSteamBacklog(new Set(['1145360']))
     const forgotten = run.mock.calls

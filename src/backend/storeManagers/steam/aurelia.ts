@@ -54,12 +54,12 @@ export class AureliaError extends Error {
 
 /**
  * Runs an `aurelia` command and returns the raw {@link ExecResult}.
- * Keeps Aurelia's session/config/cache under Heroic's own config folder
+ * Keeps Aurelia's session/config/cache under Zero's own config folder
  */
 const aureliaConfigDir = join(appFolder, 'aurelia')
 
 /**
- * Isolated daemon endpoint for Heroic's aurelia commands.
+ * Isolated daemon endpoint for Zero's aurelia commands.
  */
 const aureliaDaemonSocket =
   process.platform === 'win32'
@@ -71,7 +71,7 @@ let daemonReady: Promise<void> | undefined
 let daemonSpawnedAt = 0
 /** Pid of the daemon we spawned. */
 let spawnedDaemonPid: number | undefined
-/** Heroic's daemon idle default (minutes). */
+/** Zero's daemon idle default (minutes). */
 const DEFAULT_AURELIA_IDLE_MINUTES = 15
 /** Max exit wait for stop. */
 const DAEMON_STOP_WAIT_MS = 2_000
@@ -99,7 +99,7 @@ const aureliaDaemonInfoPath =
     ? windowsDaemonInfoPath(aureliaDaemonSocket)
     : join(aureliaConfigDir, 'daemon.info')
 
-/** Heroic's record of the daemon's binary. */
+/** Zero's record of the daemon's binary. */
 const aureliaDaemonStampPath = join(aureliaConfigDir, 'daemon.heroic.json')
 
 function readJsonFile<T>(path: string): T | undefined {
@@ -327,7 +327,7 @@ export async function setAureliaIdleTimeout(minutes: number): Promise<number> {
   return result.daemon_idle_timeout_mins ?? 0
 }
 
-/** Write Heroic's default once. */
+/** Write Zero's default once. */
 async function seedAureliaIdleTimeout(): Promise<void> {
   if (configStore.get('aureliaIdleTimeoutSeeded', false)) return
   // Older Aurelia: retried next start
@@ -370,7 +370,7 @@ export async function getAureliaExitWithHeroic(): Promise<boolean | undefined> {
 export function setAureliaExitWithHeroic(enabled: boolean): boolean {
   configStore.set('aureliaExitWithHeroic', enabled)
   logInfo(
-    ['Aurelia daemon exits with Heroic:', String(enabled)],
+    ['Aurelia daemon exits with Zero:', String(enabled)],
     LogPrefix.Steam
   )
   return enabled
@@ -700,7 +700,7 @@ export const aureliaPinsPlatform = () =>
 /** Outcome of turning Aurelia's sync off. */
 type AureliaCloudSyncOff = 'off' | 'game-override' | 'unsupported'
 
-/** Heroic owns sync; idempotent per launch. */
+/** Zero owns sync; idempotent per launch. */
 export async function disableAureliaCloudSync(
   appId: string
 ): Promise<AureliaCloudSyncOff> {

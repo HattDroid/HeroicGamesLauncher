@@ -266,7 +266,7 @@ describe('NonSteamGame', () => {
     }
   })
 
-  test('Searches for Heroic wrapper if executable is not `heroic`', async () => {
+  test('Searches for Zero wrapper if executable is not `heroic`', async () => {
     const game = makeGameMock()
 
     const getPathSpy = jest
