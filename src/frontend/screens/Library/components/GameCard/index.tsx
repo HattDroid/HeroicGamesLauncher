@@ -394,7 +394,6 @@ const FullGameCard = ({
     (game) => game.appName === appName
   )
 
-
   const isSideloaded = runner === 'sideload'
 
   const handleEdit = () => {

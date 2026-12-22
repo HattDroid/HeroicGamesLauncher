@@ -5,7 +5,6 @@ import path from 'path'
 import { LogLevel, LogPrefix, formatLogMessage } from './formatter'
 import type { LogOptions } from './formatter'
 
-
 import { getLogFilePath, logDebug } from './index'
 
 const LOG_LEVEL_LOGGING_FUNC: Record<LogLevel, (message: string) => unknown> = {

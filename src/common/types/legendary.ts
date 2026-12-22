@@ -29,7 +29,6 @@ interface ProductConfig {
 
 // Types specifically for Legendary/Epic
 
-
 // Possible platforms for `legendary list --platform`
 export type LegendaryInstallPlatform =
   | 'Windows'
@@ -235,7 +234,6 @@ interface TagInfo {
   name: string
   version: number
 }
-
 
 export type GameWiki = Record<string, Record<string, string>> */
 

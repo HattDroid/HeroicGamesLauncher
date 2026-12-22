@@ -4,7 +4,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import ContextMenu, { type Item } from '../index'
 
-
 const makeItem = (overrides: Partial<Item> = {}): Item => ({
   icon: <span />,
   label: 'Copy',

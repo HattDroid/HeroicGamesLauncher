@@ -7,6 +7,8 @@ import {
   MEBIBYTES,
   MEBIBYTES_PER_SECOND
 } from '../format'
+import { serializeInstallInfoError } from '../utils'
+import { canInstallZoomSelection } from '../zoomFiles'
 
 describe('formatMeasured', () => {
   it('keeps one decimal and drops a trailing zero', () => {
@@ -136,5 +138,48 @@ describe('formatSize', () => {
     expect(formatSize(0, 'mb')).toBe('0\u00A0B')
     expect(formatSize(undefined, 'mib')).toBe('—')
     expect(formatSize(null, 'mib')).toBe('—')
+  })
+})
+
+describe('serializeInstallInfoError', () => {
+  it('keeps an Error message', () => {
+    expect(serializeInstallInfoError(new Error('gogdl exited with 1'))).toBe(
+      'gogdl exited with 1'
+    )
+  })
+
+  it('keeps a string', () => {
+    expect(serializeInstallInfoError('no credentials')).toBe('no credentials')
+  })
+
+  it('serializes a plain object', () => {
+    expect(serializeInstallInfoError({ code: 1, detail: 'bad manifest' })).toBe(
+      '{"code":1,"detail":"bad manifest"}'
+    )
+  })
+
+  it('falls back to Unknown error', () => {
+    expect(serializeInstallInfoError(undefined)).toBe('Unknown error')
+    expect(serializeInstallInfoError({})).toBe('Unknown error')
+  })
+})
+
+const files = {
+  game: [{ id: 'game-a' }],
+  extras: [{ id: 'extra-a' }]
+} as unknown as Parameters<typeof canInstallZoomSelection>[0]
+
+describe('canInstallZoomSelection', () => {
+  it('requires a loaded fetch without an error', () => {
+    expect(canInstallZoomSelection(files, ['game-a'], null, true)).toBe(true)
+    expect(canInstallZoomSelection(files, ['game-a'], null, false)).toBe(false)
+    expect(canInstallZoomSelection(files, ['game-a'], 'failed', true)).toBe(
+      false
+    )
+  })
+
+  it('requires a selected game file', () => {
+    expect(canInstallZoomSelection(files, ['extra-a'], null, true)).toBe(false)
+    expect(canInstallZoomSelection(files, [], null, true)).toBe(false)
   })
 })

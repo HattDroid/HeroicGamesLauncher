@@ -8,7 +8,6 @@ import { DLCInfo } from 'common/types/legendary'
 import { translation } from '../../../../../../../../public/locales/en.json'
 import DLCDownloadListing from '../DLCDownloadListing'
 
-
 const dlcs = [
   { app_name: 'dlc-1', title: 'DLC One' },
   { app_name: 'dlc-2', title: 'DLC Two' }

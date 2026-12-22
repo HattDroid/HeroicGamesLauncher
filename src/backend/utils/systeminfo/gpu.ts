@@ -12,7 +12,6 @@ import { genericSpawnWrapper } from '../os/processes'
  * ({@link https://pci-ids.ucw.cz})
  */
 
-
 const resolveTxtAsync = promisify(resolveTxt)
 
 type DeviceNameCacheKey =

@@ -548,7 +548,6 @@ export default React.memo(function GamePage(): JSX.Element | null {
     ? currentTab
     : 'overview'
 
-
   return (
     <SettingsContext.Provider value={settingsContextValues}>
       <GameContext.Provider value={contextValues}>

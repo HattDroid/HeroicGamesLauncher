@@ -5,7 +5,6 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import Tabs from '..'
 import { GAMEPAD_TAB_EVENT } from 'frontend/helpers/settingsFocus'
 
-
 const items = [
   { value: 'one', label: 'One' },
   { value: 'two', label: 'Two' },

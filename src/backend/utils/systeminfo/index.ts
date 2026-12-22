@@ -222,8 +222,6 @@ export { getOsInfo }
  * @file Figures out system information (CPU, GPU, memory) and software versions (Heroic, Legendary, gogdl, etc.)
  */
 
-
-
 type GPUInfo = {
   // The PCI device ID of the graphics card (hexadecimal)
   deviceId: string

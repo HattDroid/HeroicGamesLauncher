@@ -300,5 +300,4 @@ export const normalizeTitle = (title: string) => {
   return title.replace(/[^\w\s]/g, '').toLowerCase()
 }
 
-
 export { handleStopInstallation, install, launch, repair, updateGame }

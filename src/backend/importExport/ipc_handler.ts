@@ -13,8 +13,6 @@ import {
   rollbackLastImport
 } from './apply'
 
-
-
 addHandler('getHomeDir', () => Promise.resolve(userHome))
 
 addHandler('listHeroicBackups', () => Promise.resolve(discoverHeroicBackups()))

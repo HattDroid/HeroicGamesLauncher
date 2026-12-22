@@ -98,7 +98,6 @@ function CategoriesManager() {
 
   const [newCategoryName, setNewCategoryName] = useState('')
 
-
   const addCategory = () => {
     setNewCategoryName('')
     customCategories.addCategory(newCategoryName)

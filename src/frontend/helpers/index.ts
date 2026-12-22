@@ -8,7 +8,6 @@ import type {
 
 import * as fileSize from 'filesize'
 
-
 const formatSize = fileSize.partial({ base: 2 }) as (arg: unknown) => string
 // filesize throws on NaN/undefined, which would crash the whole page, so
 // render nothing for missing or invalid sizes instead

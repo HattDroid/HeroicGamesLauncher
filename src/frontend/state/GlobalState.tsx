@@ -165,7 +165,6 @@ const loadCurrentCategories = () => {
   }
 }
 
-
 type GameOverride = NonNullable<GameInfo['overrides']>
 
 const currentOverrides = () => useGlobalState.getState().gameOverrides

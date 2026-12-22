@@ -1,6 +1,5 @@
 import { existsSync } from 'graceful-fs'
 import { join, resolve } from 'path'
-
 import {
   SIDELOAD_PRESETS,
   getPresetInstallerArgs,
@@ -15,6 +14,14 @@ import {
   getPresetSearchRoots,
   getPresetWinePrefix
 } from 'backend/storeManagers/sideload/presets'
+import { replacePathPrefix } from '../constants/portable'
+import {
+  httpStatus,
+  summarizeError,
+  normalizeTitle,
+  pickBestTitleMatch
+} from '../utils/text'
+import { withTimeout } from '../utils/with_timeout'
 
 const publicPresetsFolder = resolve(__dirname, '../../..', 'public', 'presets')
 
@@ -224,5 +231,153 @@ describe('getPresetWinePrefix', () => {
         'preset-ea-app'
       )
     ).toBe('/prefixes/ea')
+  })
+})
+
+describe('replacePathPrefix', () => {
+  const json = (path: string) => JSON.stringify({ path })
+
+  it('moves paths below the folder', () => {
+    expect(
+      replacePathPrefix(json('E:\\Heroic\\Games\\A'), 'E:\\Heroic', 'F:\\H')
+    ).toBe(json('F:\\H\\Games\\A'))
+    expect(
+      replacePathPrefix(json('E:/Heroic/Games/A'), 'E:\\Heroic', 'F:\\H')
+    ).toBe(json('F:/H/Games/A'))
+  })
+
+  it('leaves similar folders alone', () => {
+    const other = json('E:\\Heroic Games\\A')
+    expect(replacePathPrefix(other, 'E:\\Heroic', 'F:\\H')).toBe(other)
+  })
+
+  it('moves a whole drive', () => {
+    expect(replacePathPrefix(json('E:\\Games\\A'), 'E:\\', 'F:\\')).toBe(
+      json('F:\\Games\\A')
+    )
+  })
+})
+
+function axiosError(status?: number, url = 'https://example.com/api') {
+  return {
+    isAxiosError: true,
+    message: 'Request failed with status code 403',
+    code: status ? undefined : 'ECONNABORTED',
+    config: { url },
+    response: status ? { status } : undefined
+  }
+}
+
+describe('summarizeError', () => {
+  it('reports the HTTP status and the url', () => {
+    expect(summarizeError(axiosError(403))).toBe(
+      'HTTP 403 (https://example.com/api)'
+    )
+  })
+
+  it('reports the axios code when there is no response', () => {
+    expect(summarizeError(axiosError())).toBe(
+      'ECONNABORTED (https://example.com/api)'
+    )
+  })
+
+  it('falls back to the message of a regular error', () => {
+    expect(summarizeError(new Error('Failed'))).toBe('Failed')
+  })
+
+  it('never throws on unexpected values', () => {
+    expect(summarizeError(undefined)).toBe('unknown error')
+    expect(summarizeError('oops')).toBe('oops')
+  })
+})
+
+describe('httpStatus', () => {
+  it('reads the status of an axios error', () => {
+    expect(httpStatus(axiosError(429))).toBe(429)
+  })
+
+  it('returns nothing for other values', () => {
+    expect(httpStatus(new Error('Failed'))).toBeUndefined()
+    expect(httpStatus(null)).toBeUndefined()
+  })
+})
+
+describe('normalizeTitle', () => {
+  it('lowercases, strips accents and punctuation', () => {
+    expect(normalizeTitle('Baldur’s Gate 3™')).toBe('baldur s gate 3')
+    expect(normalizeTitle('Pokémon  Écarlate')).toBe('pokemon ecarlate')
+  })
+
+  it('spells & as "and"', () => {
+    expect(normalizeTitle('Dead Cells & Co')).toBe('dead cells and co')
+  })
+})
+
+describe('pickBestTitleMatch', () => {
+  const candidates = [
+    { id: 1, name: 'GRIME II' },
+    { id: 2, name: 'GRIME' },
+    { id: 3, name: 'Hades II' }
+  ]
+
+  it('prefers the exact title', () => {
+    expect(pickBestTitleMatch(candidates, 'GRIME')?.id).toBe(2)
+  })
+
+  it('does not confuse a sequel with the original', () => {
+    expect(pickBestTitleMatch(candidates, 'Hades')).toBeUndefined()
+  })
+
+  it('accepts an edition of the requested title', () => {
+    const editions = [
+      { id: 10, name: 'Disco Elysium - The Final Cut' },
+      { id: 11, name: 'Disco Elysium: Game of the Year Edition' }
+    ]
+
+    expect(
+      pickBestTitleMatch(
+        [{ id: 9, name: 'Disco Elysium' }, ...editions],
+        'Disco Elysium'
+      )?.id
+    ).toBe(9)
+  })
+
+  it('falls back to an edition when the base game is missing', () => {
+    expect(
+      pickBestTitleMatch(
+        [{ id: 12, name: 'Hades - Game of the Year Edition' }],
+        'Hades'
+      )?.id
+    ).toBe(12)
+  })
+
+  it('accepts a year suffix', () => {
+    expect(
+      pickBestTitleMatch([{ id: 13, name: 'Prey (2017)' }], 'Prey')?.id
+    ).toBe(13)
+  })
+
+  it('returns nothing for an empty title', () => {
+    expect(pickBestTitleMatch(candidates, '   ')).toBeUndefined()
+  })
+})
+
+describe('withTimeout', () => {
+  it('returns the value when the promise is fast enough', async () => {
+    await expect(
+      withTimeout(Promise.resolve('done'), 100, 'fallback')
+    ).resolves.toBe('done')
+  })
+
+  it('returns the fallback when the promise takes too long', async () => {
+    await expect(
+      withTimeout(new Promise(() => undefined), 20, 'fallback')
+    ).resolves.toBe('fallback')
+  })
+
+  it('returns the fallback when the promise rejects', async () => {
+    await expect(
+      withTimeout(Promise.reject(new Error('nope')), 100, 'fallback')
+    ).resolves.toBe('fallback')
   })
 })
