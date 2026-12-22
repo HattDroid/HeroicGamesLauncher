@@ -101,11 +101,8 @@ The script copies your Heroic logins, settings, library and playtime from
 
 - Installer and auto updater
 - `heroic://` links. New game shortcuts open `Heroic.exe` directly.
-
-## Other systems
-
-Only Windows x64 is built right now. Linux, macOS and Windows ARM builds are
-planned and will come eventually. There is no date yet.
+- Linux, macOS and Windows ARM builds. They are not built right now, but will be
+  eventually.
 
 ## License
 
