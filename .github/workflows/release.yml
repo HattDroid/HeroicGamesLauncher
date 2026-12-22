@@ -29,6 +29,22 @@ jobs:
           pnpm exec jest --shard=${{ matrix.part }}/3 --silent --json --outputFile=jest.json > jest.log 2>&1 || true
           node .github/scripts/report-tests.mjs
 
+  # The same measurement with the last release, to compare with
+  benchmark-release:
+    if: github.ref_type != 'tag'
+    runs-on: windows-2025
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v6
+      - shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --pattern '*.zip' --dir release
+          7z x -orelease release/Heroic-Windows-Portable.zip | Select-Object -Last 2
+          ./.github/scripts/benchmark.ps1 -App release/Heroic -Name 'last release'
+
   windows:
     runs-on: windows-2025
     timeout-minutes: 45
@@ -42,6 +58,10 @@ jobs:
       - name: Test the packaged app
         shell: pwsh
         run: ./.github/scripts/test-portable.ps1 -App dist/win-unpacked
+      - name: Measure with a large library
+        shell: pwsh
+        continue-on-error: true
+        run: ./.github/scripts/benchmark.ps1 -App dist/win-unpacked -Name new
       - name: Package
         shell: pwsh
         run: |

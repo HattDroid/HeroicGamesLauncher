@@ -32,6 +32,7 @@ jest.mock('frontend/state/ContextProvider', () => {
     zoom: { library: [], username: '' },
     itchio: { library: [], username: '' },
     steam: { library: [], enabled: false },
+    humbleBundle: { library: [] },
     sideloadedLibrary: []
   })
 })
