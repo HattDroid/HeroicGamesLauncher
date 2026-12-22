@@ -9,11 +9,6 @@ import {
   InfoTooltip
 } from 'frontend/components/UI'
 import { EnviromentVariable } from 'common/types'
-import EditIcon from '@mui/icons-material/Edit'
-import DeleteIcon from '@mui/icons-material/Delete'
-import ContentCopyIcon from '@mui/icons-material/ContentCopy'
-import CheckIcon from '@mui/icons-material/Check'
-import CloseIcon from '@mui/icons-material/Close'
 import {
   ModalContent,
   ModalFooter,
@@ -22,7 +17,16 @@ import {
 } from 'frontend/components/UI/Modal'
 import { useSetting } from 'frontend/hooks'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { Eraser, ListChecks, Plus } from 'lucide-react'
+import {
+  Eraser,
+  ListChecks,
+  Plus,
+  Check,
+  Copy,
+  Pencil,
+  Trash2,
+  X
+} from 'lucide-react'
 
 const validateEnvKey = (
   key: string,
@@ -183,34 +187,28 @@ const EnvVariableRow = ({ env, onSave, onRemove, onDuplicate }: EnvVariableRowPr
               title={t('common.save', 'Save')}
               disabled={!editKey.trim()}
             >
-              <CheckIcon style={{ color: 'var(--success)' }} fontSize="large" />
+              <Check color="var(--success)" size={32} />
             </SvgButton>
             <SvgButton
               onClick={cancelEdit}
               title={t('common.cancel', 'Cancel')}
             >
-              <CloseIcon style={{ color: 'var(--danger)' }} fontSize="large" />
+              <X color="var(--danger)" size={32} />
             </SvgButton>
           </>
         ) : (
           <>
             <SvgButton onClick={startEdit} title={t('common.edit', 'Edit')}>
-              <EditIcon
-                style={{ color: 'var(--text-default)' }}
-                fontSize="large"
-              />
+              <Pencil size={28} />
             </SvgButton>
             <SvgButton
               onClick={onDuplicate}
               title={t('common.duplicate', 'Duplicate')}
             >
-              <ContentCopyIcon
-                style={{ color: 'var(--text-default)' }}
-                fontSize="large"
-              />
+              <Copy size={28} />
             </SvgButton>
             <SvgButton onClick={onRemove} title={t('common.remove', 'Remove')}>
-              <DeleteIcon style={{ color: 'var(--danger)' }} fontSize="large" />
+              <Trash2 color="var(--danger)" size={28} />
             </SvgButton>
           </>
         )}

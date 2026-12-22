@@ -13,18 +13,20 @@ import {
   TextInputField
 } from 'frontend/components/UI'
 import { useEffect, useState, type ReactNode } from 'react'
-import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile'
 import { formatSize } from 'common/format'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import { ToggleSwitch, Checkbox } from 'frontend/components/UI/fields'
 import type { Runner } from 'common/types'
-import { ChevronRight } from 'lucide-react'
+import {
+  ChevronRight,
+  CircleCheck,
+  Download,
+  File,
+  RotateCcw,
+  TriangleAlert
+} from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
-import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline'
-import WarningAmberIcon from '@mui/icons-material/WarningAmber'
-import RestartAltIcon from '@mui/icons-material/RestartAlt'
-import DownloadingIcon from '@mui/icons-material/Downloading'
 
 export function stageLabels(
   t: TFunction<'translation'>
@@ -252,7 +254,7 @@ export function StepPickFile({
                     disabled={validating}
                     title={backup.path}
                   >
-                    <InsertDriveFileIcon fontSize="small" />
+                    <File size={20} />
                     <span className="ImportExportWizard__backupMeta">
                       <span className="ImportExportWizard__backupName">
                         {backup.fileName}
@@ -340,7 +342,7 @@ export function StepSummary({ validation, currentPlatform }: StepSummaryProps) {
           {platformName(manifest.platform)}
           {!platformMatches && (
             <span className="ImportExportWizard__summaryWarning">
-              <WarningAmberIcon fontSize="inherit" />
+              <TriangleAlert size="1em" />
               {t(
                 'import-export.different-platform',
                 'different from current ({{current}})',
@@ -416,7 +418,7 @@ export function StepSummary({ validation, currentPlatform }: StepSummaryProps) {
       />
       {!platformMatches && (
         <div className="ImportExportWizard__warningCard">
-          <WarningAmberIcon />
+          <TriangleAlert />
           <div>
             <strong>
               {t(
@@ -989,7 +991,7 @@ export function StepLibrarySystem({
                       {runnerLabel(issue.runner, t)}
                     </span>
                   </div>
-                  <WarningAmberIcon className="ImportExportWizard__issueWarn" />
+                  <TriangleAlert className="ImportExportWizard__issueWarn" />
                 </div>
                 <PathActionRow
                   label={t('import-export.step6.prefixPath', 'Wine prefix')}
@@ -1030,10 +1032,7 @@ export function StepLibrarySystem({
             {validation.installedOK.map((game) => (
               <li key={game.appName} className="ImportExportWizard__appRow">
                 <div className="ImportExportWizard__okRow">
-                  <CheckCircleOutlineIcon
-                    className="ImportExportWizard__okIcon"
-                    fontSize="small"
-                  />
+                  <CircleCheck className="ImportExportWizard__okIcon" size={20} />
                   <span className="ImportExportWizard__appTitle">
                     {game.title}{' '}
                     <span className="ImportExportWizard__appStore">
@@ -1137,9 +1136,9 @@ export function StepDone({
         })}
       >
         {applyResult.ok ? (
-          <CheckCircleOutlineIcon fontSize="large" />
+          <CircleCheck size={35} />
         ) : (
-          <WarningAmberIcon fontSize="large" />
+          <TriangleAlert size={35} />
         )}
         <h3>
           {applyResult.ok
@@ -1150,7 +1149,7 @@ export function StepDone({
 
       {wineBusy && (
         <div className="ImportExportWizard__wineProgress" role="status">
-          <DownloadingIcon className="ImportExportWizard__wineProgressIcon" />
+          <Download className="ImportExportWizard__wineProgressIcon" size="1em" />
           <div>
             <strong>
               {t(
@@ -1218,7 +1217,7 @@ export function StepDone({
 
       {applyResult.ok && (
         <div className="ImportExportWizard__restartBanner">
-          <RestartAltIcon />
+          <RotateCcw />
           <div>
             <strong>
               {t(

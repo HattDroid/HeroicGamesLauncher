@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
+import { ButtonGlyph } from './basics'
 import ContextProvider from 'frontend/state/ContextProvider'
 import {
   GAMEPAD_MAPPING_CHANGED_EVENT,
@@ -12,7 +13,6 @@ import {
   hasSwitchableTablist
 } from 'frontend/helpers/settingsFocus'
 
-// glyphs exist for buttons 0-11 only
 const readBoundButtons = () => ({
   main: getMappedButton('mainAction'),
   back: getMappedButton('back'),
@@ -24,10 +24,9 @@ const readBoundButtons = () => ({
   nextTab: getMappedButton('nextTab')
 })
 
-function ButtonGlyph({ index }: { index: number | null }) {
-  if (index === null || index > 11) return null
-  return <i className="buttonImage" data-button={index} />
-}
+// There are images for buttons 0 to 11 only
+const Bound = ({ button }: { button: number | null }) =>
+  button === null || button > 11 ? null : <ButtonGlyph button={button} />
 
 // What the buttons do at the moment, empty when they do nothing
 interface Hints {
@@ -202,28 +201,28 @@ export default function ControllerHints() {
         ([button, hint], index) =>
           button !== null && (
             <div className="hint" key={index}>
-              <ButtonGlyph index={button} />
+              <Bound button={button} />
               {hint || '–'}
             </div>
           )
       )}
       {showTabHint ? (
         <div className="hint">
-          <ButtonGlyph index={boundButtons.prevTab} />
-          <ButtonGlyph index={boundButtons.nextTab} />
+          <Bound button={boundButtons.prevTab} />
+          <Bound button={boundButtons.nextTab} />
           {t('controller.hints.switch_tab', 'Switch tab')}
         </div>
       ) : (
         <div className="hint">
-          <i className="buttonImage d-pad" />
-          <i className="buttonImage left-stick" />
+          <ButtonGlyph button={12} />
+          <ButtonGlyph button={13} />
           {inWebview
             ? t('controller.hints.move_focus', 'Move focus')
             : t('controller.hints.move_cursor', 'Move cursor')}
         </div>
       )}
       <div className="hint">
-        <i className="buttonImage right-stick" />
+        <ButtonGlyph button={14} />
         {t('controller.hints.scroll', 'Scroll')}
       </div>
     </div>

@@ -1,5 +1,3 @@
-@use 'sass:list';
-
 .ConsoleMode {
   --console-card-width: clamp(160px, 13vw, 220px);
   --console-card-gap: clamp(14px, 1.4vw, 28px);
@@ -391,76 +389,18 @@
   }
 }
 
-.consoleButtonGlyphs {
-  .buttonImage {
-    width: 26px;
-    height: 26px;
-    display: inline-block;
-    background-image: var(--imageUrl);
-    background-size: 100% 100%;
-    flex-shrink: 0;
-  }
-
-  $layouts: (
-    xbox: (
-      xbox-series,
-      XboxSeriesX,
-      (A, B, LB, RB, LT, RT, View)
-    ),
-    ps4: (
-      ps4,
-      PS4,
-      (Cross, Circle, L1, R1, L2, R2, Share)
-    ),
-    ps5: (
-      ps5,
-      PS5,
-      (Cross, Circle, L1, R1, L2, R2, Share)
-    ),
-    steam-deck: (
-      steam-deck,
-      SteamDeck,
-      (A, B, L1, R1, L2, R2, Minus)
-    ),
-    nintendo: (
-      switch,
-      Switch,
-      (A, B, LB, RB, LT, RT, Minus)
-    )
-  );
-  $button-classes:
-    main-action, back, shoulder-l, shoulder-r, trigger-l, trigger-r, select;
-
-  @each $layout, $config in $layouts {
-    $folder: list.nth($config, 1);
-    $prefix: list.nth($config, 2);
-    $suffixes: list.nth($config, 3);
-
-    &.#{$layout} {
-      @for $i from 1 through list.length($button-classes) {
-        .buttonImage.#{list.nth($button-classes, $i)} {
-          --imageUrl: url(/src/frontend/assets/controllers/#{$folder}/#{$prefix}_#{list.nth($suffixes, $i)}.png);
-        }
-      }
-      .buttonImage.d-pad {
-        --imageUrl: url(/src/frontend/assets/controllers/#{$folder}/#{$prefix}_Dpad.png);
-      }
-      .buttonImage.left-stick {
-        --imageUrl: url(/src/frontend/assets/controllers/#{$folder}/#{$prefix}_Left_Stick.png);
-      }
-    }
-  }
+.consoleButtonGlyphs .buttonImage {
+  --size: 26px;
 }
 
-.consoleQuitCombo {
+.consoleButtonGlyphs.consoleQuitCombo {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   margin-left: 10px;
 
   .buttonImage {
-    width: 20px;
-    height: 20px;
+    --size: 20px;
   }
 }
 

@@ -1081,134 +1081,31 @@ body.gamepad-active
   white-space: nowrap;
 }
 
-.controller-hints .buttonImage {
-  width: 35px;
-  height: 35px;
+/* Each controller has one strip of square images: buttons 0 to 11 in the order
+   of the standard gamepad mapping, then d-pad, left stick and right stick */
+.buttonImage {
+  --size: 35px;
   display: inline-block;
-  background-image: var(--imageUrl);
-  background-size: 100% 100%;
   flex-shrink: 0;
+  width: var(--size);
+  height: var(--size);
+  background: var(--button-images) calc(var(--button) * -1 * var(--size)) 0 /
+    auto 100%;
 }
 
-/* one variable per physical button so a remapped action shows the button it is
-   actually bound to (`data-button` is the Chromium standard-mapping index) */
-.controller-hints .buttonImage[data-button='0'] {
-  --imageUrl: var(--btn-0);
-}
-.controller-hints .buttonImage[data-button='1'] {
-  --imageUrl: var(--btn-1);
-}
-.controller-hints .buttonImage[data-button='2'] {
-  --imageUrl: var(--btn-2);
-}
-.controller-hints .buttonImage[data-button='3'] {
-  --imageUrl: var(--btn-3);
-}
-.controller-hints .buttonImage[data-button='4'] {
-  --imageUrl: var(--btn-4);
-}
-.controller-hints .buttonImage[data-button='5'] {
-  --imageUrl: var(--btn-5);
-}
-.controller-hints .buttonImage[data-button='6'] {
-  --imageUrl: var(--btn-6);
-}
-.controller-hints .buttonImage[data-button='7'] {
-  --imageUrl: var(--btn-7);
-}
-.controller-hints .buttonImage[data-button='8'] {
-  --imageUrl: var(--btn-8);
-}
-.controller-hints .buttonImage[data-button='9'] {
-  --imageUrl: var(--btn-9);
-}
-.controller-hints .buttonImage[data-button='10'] {
-  --imageUrl: var(--btn-10);
-}
-.controller-hints .buttonImage[data-button='11'] {
-  --imageUrl: var(--btn-11);
-}
+.controller-hints,
+.consoleButtonGlyphs {
+  --button-images: url(/src/frontend/assets/controllers/xbox.png);
 
-.controller-hints.xbox {
-  --btn-0: url(/src/frontend/assets/controllers/xbox-series/XboxSeriesX_A.png);
-  --btn-1: url(/src/frontend/assets/controllers/xbox-series/XboxSeriesX_B.png);
-  --btn-2: url(/src/frontend/assets/controllers/xbox-series/XboxSeriesX_X.png);
-  --btn-3: url(/src/frontend/assets/controllers/xbox-series/XboxSeriesX_Y.png);
-  --btn-4: url(/src/frontend/assets/controllers/xbox-series/XboxSeriesX_LB.png);
-  --btn-5: url(/src/frontend/assets/controllers/xbox-series/XboxSeriesX_RB.png);
-  --btn-6: url(/src/frontend/assets/controllers/xbox-series/XboxSeriesX_LT.png);
-  --btn-7: url(/src/frontend/assets/controllers/xbox-series/XboxSeriesX_RT.png);
-  --btn-8: url(/src/frontend/assets/controllers/xbox-series/XboxSeriesX_View.png);
-  --btn-9: url(/src/frontend/assets/controllers/xbox-series/XboxSeriesX_Menu.png);
-  --btn-10: url(/src/frontend/assets/controllers/ps4/PS4_Left_Stick_Click.png);
-  --btn-11: url(/src/frontend/assets/controllers/ps4/PS4_Right_Stick_Click.png);
-  --dpad: url(/src/frontend/assets/controllers/xbox-series/XboxSeriesX_Dpad.png);
-  --left-stick: url(/src/frontend/assets/controllers/xbox-series/XboxSeriesX_Left_Stick.png);
-  --right-stick: url(/src/frontend/assets/controllers/xbox-series/XboxSeriesX_Right_Stick.png);
-}
-
-.controller-hints.ps5 {
-  --btn-0: url(/src/frontend/assets/controllers/ps5/PS5_Cross.png);
-  --btn-1: url(/src/frontend/assets/controllers/ps5/PS5_Circle.png);
-  --btn-2: url(/src/frontend/assets/controllers/ps5/PS5_Square.png);
-  --btn-3: url(/src/frontend/assets/controllers/ps5/PS5_Triangle.png);
-  --btn-4: url(/src/frontend/assets/controllers/ps5/PS5_L1.png);
-  --btn-5: url(/src/frontend/assets/controllers/ps5/PS5_R1.png);
-  --btn-6: url(/src/frontend/assets/controllers/ps5/PS5_L2.png);
-  --btn-7: url(/src/frontend/assets/controllers/ps5/PS5_R2.png);
-  --btn-8: url(/src/frontend/assets/controllers/ps5/PS5_Share.png);
-  --btn-9: url(/src/frontend/assets/controllers/ps5/PS5_Options.png);
-  --btn-10: url(/src/frontend/assets/controllers/ps5/PS5_Left_Stick_Click.png);
-  --btn-11: url(/src/frontend/assets/controllers/ps5/PS5_Right_Stick_Click.png);
-  --dpad: url(/src/frontend/assets/controllers/ps5/PS5_Dpad.png);
-  --left-stick: url(/src/frontend/assets/controllers/ps5/PS5_Left_Stick.png);
-  --right-stick: url(/src/frontend/assets/controllers/ps5/PS5_Right_Stick.png);
-}
-
-.controller-hints.ps4 {
-  --btn-0: url(/src/frontend/assets/controllers/ps4/PS4_Cross.png);
-  --btn-1: url(/src/frontend/assets/controllers/ps4/PS4_Circle.png);
-  --btn-2: url(/src/frontend/assets/controllers/ps4/PS4_Square.png);
-  --btn-3: url(/src/frontend/assets/controllers/ps4/PS4_Triangle.png);
-  --btn-4: url(/src/frontend/assets/controllers/ps4/PS4_L1.png);
-  --btn-5: url(/src/frontend/assets/controllers/ps4/PS4_R1.png);
-  --btn-6: url(/src/frontend/assets/controllers/ps4/PS4_L2.png);
-  --btn-7: url(/src/frontend/assets/controllers/ps4/PS4_R2.png);
-  --btn-8: url(/src/frontend/assets/controllers/ps4/PS4_Share.png);
-  --btn-9: url(/src/frontend/assets/controllers/ps4/PS4_Options.png);
-  --btn-10: url(/src/frontend/assets/controllers/ps4/PS4_Left_Stick_Click.png);
-  --btn-11: url(/src/frontend/assets/controllers/ps4/PS4_Right_Stick_Click.png);
-  --dpad: url(/src/frontend/assets/controllers/ps4/PS4_Dpad.png);
-  --left-stick: url(/src/frontend/assets/controllers/ps4/PS4_Left_Stick.png);
-  --right-stick: url(/src/frontend/assets/controllers/ps4/PS4_Right_Stick.png);
-}
-
-.controller-hints.steam-deck {
-  --btn-0: url(/src/frontend/assets/controllers/steam-deck/SteamDeck_A.png);
-  --btn-1: url(/src/frontend/assets/controllers/steam-deck/SteamDeck_B.png);
-  --btn-2: url(/src/frontend/assets/controllers/steam-deck/SteamDeck_X.png);
-  --btn-3: url(/src/frontend/assets/controllers/steam-deck/SteamDeck_Y.png);
-  --btn-4: url(/src/frontend/assets/controllers/steam-deck/SteamDeck_L1.png);
-  --btn-5: url(/src/frontend/assets/controllers/steam-deck/SteamDeck_R1.png);
-  --btn-6: url(/src/frontend/assets/controllers/steam-deck/SteamDeck_L2.png);
-  --btn-7: url(/src/frontend/assets/controllers/steam-deck/SteamDeck_R2.png);
-  --btn-8: url(/src/frontend/assets/controllers/steam-deck/SteamDeck_Dots.png);
-  --btn-9: url(/src/frontend/assets/controllers/steam-deck/SteamDeck_Menu.png);
-  --btn-10: url(/src/frontend/assets/controllers/steam-deck/SteamDeck_Left_Stick_Click.png);
-  --btn-11: url(/src/frontend/assets/controllers/steam-deck/SteamDeck_Right_Stick_Click.png);
-  --dpad: url(/src/frontend/assets/controllers/steam-deck/SteamDeck_Dpad.png);
-  --left-stick: url(/src/frontend/assets/controllers/steam-deck/SteamDeck_Left_Stick.png);
-  --right-stick: url(/src/frontend/assets/controllers/steam-deck/SteamDeck_Right_Stick.png);
-}
-
-.controller-hints .buttonImage.d-pad {
-  --imageUrl: var(--dpad);
-}
-.controller-hints .buttonImage.left-stick {
-  --imageUrl: var(--left-stick);
-}
-.controller-hints .buttonImage.right-stick {
-  --imageUrl: var(--right-stick);
+  &.ps4 {
+    --button-images: url(/src/frontend/assets/controllers/ps4.png);
+  }
+  &.ps5 {
+    --button-images: url(/src/frontend/assets/controllers/ps5.png);
+  }
+  &.steam-deck {
+    --button-images: url(/src/frontend/assets/controllers/steam-deck.png);
+  }
 }
 
 /* Narrow bar: let the hints shrink and wrap instead of overflowing. The
@@ -7188,4 +7085,53 @@ body.controllerLayout label:focus + .InfoIcon > span {
 
 .contextMenu .MuiListItemIcon-root svg {
   fill: none;
+}
+
+.ModifyInstall {
+  &__dialog {
+    min-width: fit-content;
+    overflow-x: hidden;
+  }
+
+  &__gogDlcs .emptyState {
+    text-align: center;
+    margin: var(--space-lg) 0;
+    opacity: 0.5;
+    & svg {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  &__redMod {
+    margin-bottom: var(--space-md);
+    & .modsHelpWrapper {
+      margin: 0 var(--space-md);
+    }
+    & .modDraggable {
+      margin: var(--space-xs);
+      padding: 5px;
+      padding-right: 13px;
+      background: var(--input-background);
+      border-radius: var(--radius-xs);
+      font-size: var(--body-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+  &__hint {
+    margin: var(--space-md);
+    opacity: 0.7;
+  }
+
+  &__branchPassword {
+    width: 100%;
+  }
+
+  &__version,
+  &__languages,
+  &__branch {
+    margin: 0 var(--space-md);
+  }
 }

@@ -1,5 +1,3 @@
-import { faApple, faLinux, faWindows } from '@fortawesome/free-brands-svg-icons'
-import { IconDefinition, faGlobe } from '@fortawesome/free-solid-svg-icons'
 
 import { useContext, useEffect, useRef, useState } from 'react'
 
@@ -25,7 +23,7 @@ import PresetPicker, { askToLeaveInstaller } from './PresetPicker'
 import SideloadDialog from './SideloadDialog'
 import WineSelector from './WineSelector'
 import { isWineVersionListed } from './WineSelector/selectDefaultWineVersion'
-import { Alert, SelectField } from 'frontend/components/UI'
+import { Alert, SelectField, PlatformGlyph } from 'frontend/components/UI'
 import { useTranslation } from 'react-i18next'
 import ThirdPartyDialog from './ThirdPartyDialog'
 import { Box, MenuItem, SvgIcon } from '@mui/material'
@@ -33,7 +31,6 @@ import {
   closeInstallGameModal,
   useInstallGameModal
 } from 'frontend/state/InstallGameModal'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 
 type Props = {
   appName: string
@@ -45,7 +42,6 @@ export type AvailablePlatforms = {
   name: string
   available: boolean
   value: InstallPlatform
-  icon: IconDefinition
 }[]
 
 function InstallModal({ appName, runner, gameInfo = null }: Props) {
@@ -109,26 +105,22 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
     {
       name: 'Linux',
       available: isLinux && (isSideload || isLinuxNative),
-      value: 'linux',
-      icon: faLinux
+      value: 'linux'
     },
     {
       name: 'macOS',
       available: isMac && (isSideload || isMacNative),
-      value: 'Mac',
-      icon: faApple
+      value: 'Mac'
     },
     {
       name: 'Windows',
       available: true,
-      value: 'Windows',
-      icon: faWindows
+      value: 'Windows'
     },
     {
       name: 'Browser',
       available: isSideload,
-      value: 'Browser',
-      icon: faGlobe
+      value: 'Browser'
     }
   ]
 
@@ -204,7 +196,7 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
             <MenuItem value={p.value} key={i}>
               <Box sx={{ display: 'flex', placeItems: 'center' }}>
                 <SvgIcon sx={{ marginInlineEnd: 1 }}>
-                  <FontAwesomeIcon icon={p.icon} />
+                  <PlatformGlyph platform={p.value} />
                 </SvgIcon>
                 {p.name}
               </Box>

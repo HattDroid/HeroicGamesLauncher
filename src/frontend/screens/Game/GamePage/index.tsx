@@ -73,7 +73,8 @@ import GameRequirements from '../GameRequirements'
 import SteamLoginBanner, {
   useSteamDataFailures
 } from './components/SteamLoginBanner'
-import { hasHelp, useSettingsContext } from 'frontend/hooks'
+import { hasHelp } from 'frontend/hooks'
+import { useSettingsContext } from 'frontend/hooks/useSettingsContext'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 import SettingsContext from 'frontend/screens/Settings/SettingsContext'
 import useGlobalState from 'frontend/state/GlobalStateV2'

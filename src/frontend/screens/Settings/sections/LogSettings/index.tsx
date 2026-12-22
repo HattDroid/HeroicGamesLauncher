@@ -7,7 +7,6 @@ import React, {
   useState
 } from 'react'
 import { useTranslation } from 'react-i18next'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   Button,
   Icon,
@@ -21,13 +20,13 @@ import {
   FolderOpen,
   LifeBuoy,
   Upload,
-  WrapText
+  WrapText,
+  MessageCircle
 } from 'lucide-react'
 import SettingsContext from '../../SettingsContext'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { GameInfo } from 'common/types'
 import { openDiscordLink } from 'frontend/helpers'
-import { faDiscord } from '@fortawesome/free-brands-svg-icons'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 import classNames from 'classnames'
 
@@ -356,7 +355,7 @@ export default function LogSettings() {
             </Button>
             <Button
               variant="ghost"
-              icon={<FontAwesomeIcon icon={faDiscord} />}
+              icon={<MessageCircle />}
               onClick={openDiscordLink}
               title={t('setting.log.join-heroic-discord', 'Join our Discord')}
             >

@@ -1,10 +1,9 @@
 import {
-  type IconDefinition,
-  faDownload,
-  faHardDrive,
-  faSpinner
-} from '@fortawesome/free-solid-svg-icons'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+  Download,
+  HardDrive,
+  LoaderCircle,
+  type LucideIcon
+} from 'lucide-react'
 
 import {
   GameInfo,
@@ -902,19 +901,16 @@ export default function DownloadDialog({
     label: tabLabels[value]
   }))
 
-  const sizeChip = (icon: IconDefinition, label: string, value: string) => (
+  const sizeChip = (SizeIcon: LucideIcon, label: string, value: string) => (
     <div className="InstallModal__size">
-      <FontAwesomeIcon className="InstallModal__sizeIcon" icon={icon} />
+      <SizeIcon className="InstallModal__sizeIcon" />
       <div className="InstallModal__sizeLabel">{label}:</div>
       <div className="InstallModal__sizeValue">{value}</div>
     </div>
   )
   const loadingChip = (label: string) => (
     <div className="InstallModal__size">
-      <FontAwesomeIcon
-        className="InstallModal__sizeIcon fa-spin-pulse"
-        icon={faSpinner}
-      />
+      <LoaderCircle className="InstallModal__sizeIcon lucide-spin" />
       {label}...
     </div>
   )
@@ -923,7 +919,7 @@ export default function DownloadDialog({
     <>
       {downloadSize
         ? sizeChip(
-            faDownload,
+            Download,
             t('game.downloadSize', 'Download Size'),
             downloadSize
           )
@@ -933,7 +929,7 @@ export default function DownloadDialog({
       {!isZoom &&
         (downloadSize
           ? sizeChip(
-              faHardDrive,
+              HardDrive,
               t('game.installSize', 'Install Size'),
               size(diskSize)
             )
@@ -942,7 +938,7 @@ export default function DownloadDialog({
             ))}
       {isResuming &&
         sizeChip(
-          faSpinner,
+          LoaderCircle,
           t('status.totalDownloaded', 'Total Downloaded'),
           `${getProgress(previousProgress)}%`
         )}
@@ -1184,7 +1180,7 @@ export default function DownloadDialog({
           aria-describedby={zoomSelectionHint ? 'zoom-select-hint' : undefined}
           icon={
             showInstallSpinner ? (
-              <FontAwesomeIcon className="fa-spin-pulse" icon={faSpinner} />
+              <LoaderCircle className="lucide-spin" />
             ) : null
           }
         >

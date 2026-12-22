@@ -16,7 +16,8 @@ import {
   ToggleSwitch
 } from 'frontend/components/UI'
 import { ThemeSelector } from 'frontend/components/UI/selectors'
-import { useSetting, useSettingsContext, hasHelp } from 'frontend/hooks'
+import { useSetting, hasHelp } from 'frontend/hooks'
+import { useSettingsContext } from 'frontend/hooks/useSettingsContext'
 import SettingsContext from '../Settings/SettingsContext'
 import './index.css'
 import { MenuItem, SelectChangeEvent } from '@mui/material'

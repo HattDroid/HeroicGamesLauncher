@@ -1,4 +1,4 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { PlatformGlyph } from 'frontend/components/UI/basics'
 import type { WineInstallation } from 'common/types'
 import { writeConfig } from 'frontend/helpers'
 import { configStore } from 'frontend/helpers/electronStores'
@@ -14,10 +14,10 @@ export const PlatformIcons = ({
   platforms: AvailablePlatforms
 }) => (
   <>
-    {platforms.map(({ icon, value }) => (
-      <FontAwesomeIcon
+    {platforms.map(({ value }) => (
+      <PlatformGlyph
         className="InstallModal__platformIcon"
-        icon={icon}
+        platform={value}
         key={value}
       />
     ))}

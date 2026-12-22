@@ -1,3 +1,4 @@
+import { LoaderCircle } from 'lucide-react'
 import React, { useContext, useEffect, useState } from 'react'
 import { DLCInfo } from 'common/types/legendary'
 import { useTranslation } from 'react-i18next'
@@ -5,8 +6,6 @@ import { getGameInfo, getInstallInfo, size } from 'frontend/helpers'
 import { install } from 'frontend/helpers/library'
 import { GameInfo, Runner } from 'common/types'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
-import { faSpinner } from '@fortawesome/free-solid-svg-icons'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { hasProgress } from 'frontend/hooks/hasProgress'
 import DownIcon from 'frontend/assets/down-icon.svg?react'
@@ -130,7 +129,7 @@ const DLC = ({ dlc, runner, mainAppInfo, onClose }: DLCProps) => {
         )}
         {refreshing && (
           <span className="action">
-            <FontAwesomeIcon className={'fa-spin-pulse'} icon={faSpinner} />
+            <LoaderCircle className="lucide-spin" />
           </span>
         )}
       </div>

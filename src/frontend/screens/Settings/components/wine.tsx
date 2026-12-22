@@ -1,3 +1,4 @@
+import { CircleMinus, SquarePlus } from 'lucide-react'
 import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -13,8 +14,6 @@ import SettingsContext from '../SettingsContext'
 import { defaultWineVersion } from '../util'
 import { steamCompatdataPrefix } from 'common/steamPrefix'
 import { MenuItem, Tooltip, Box, Stack, Typography } from '@mui/material'
-import AddBoxIcon from '@mui/icons-material/AddBox'
-import RemoveCircleIcon from '@mui/icons-material/RemoveCircle'
 import {
   type HDRMode,
   type NVAPIMode,
@@ -194,7 +193,7 @@ export function CustomWineProton() {
               placement="bottom"
               arrow
             >
-              <RemoveCircleIcon
+              <CircleMinus
                 data-testid="removeWinePath"
                 style={{
                   color: selectedPath
@@ -202,7 +201,7 @@ export function CustomWineProton() {
                     : 'var(--status-warning)',
                   cursor: selectedPath ? 'pointer' : ''
                 }}
-                fontSize="large"
+                size={32}
               />
             </Tooltip>
           </SvgButton>{' '}
@@ -215,10 +214,10 @@ export function CustomWineProton() {
               placement="bottom"
               arrow
             >
-              <AddBoxIcon
+              <SquarePlus
                 data-testid="addWinePath"
                 style={{ color: 'var(--success)', cursor: 'pointer' }}
-                fontSize="large"
+                size={32}
               />
             </Tooltip>
           </SvgButton>

@@ -1,8 +1,8 @@
+import { ChevronUp } from 'lucide-react'
 import './index.css'
 
 import React, { useContext, useEffect, useMemo, useState, useLayoutEffect } from 'react'
 
-import ArrowDropUp from '@mui/icons-material/ArrowDropUpOutlined'
 import { SectionHeader, Tooltip, UpdateComponent } from 'frontend/components/UI'
 import { useTranslation } from 'react-i18next'
 import Fuse from 'fuse.js'
@@ -501,7 +501,7 @@ export default React.memo(function Library(): JSX.Element {
           aria-label={t('library.backToTop', 'Back to top')}
           onClick={backToTop}
         >
-          <ArrowDropUp id="backToTopArrow" className="material-icons" />
+          <ChevronUp size={28} />
         </button>
       </Tooltip>
 

@@ -1,6 +1,7 @@
+import { Wine } from 'lucide-react'
 import React, { useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { InfoTooltip, SelectField } from 'frontend/components/UI'
+import { InfoTooltip, SelectField, PlatformGlyph } from 'frontend/components/UI'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { WineInstallation } from 'common/types'
 import { useSetting } from 'frontend/hooks'
@@ -8,11 +9,8 @@ import SettingsContext from '../SettingsContext'
 import { defaultWineVersion } from '../util'
 import { Link } from 'react-router-dom'
 import { MenuItem, SvgIcon } from '@mui/material'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faWineGlass } from '@fortawesome/free-solid-svg-icons'
 import ProtonLogo from 'frontend/assets/proton_logo.svg?react'
 import CodeweaversLogo from 'frontend/assets/codeweavers_icon.svg?react'
-import { faApple } from '@fortawesome/free-brands-svg-icons'
 import GELogo from 'frontend/assets/ge-logo.svg?react'
 import CachyOSLogo from 'frontend/assets/cachyos-logo.svg?react'
 
@@ -33,7 +31,7 @@ export const WineVersionListItem = React.memo(function WineVersionListItem({
   const primaryIcon = useMemo(() => {
     switch (type) {
       case 'wine':
-        return <FontAwesomeIcon icon={faWineGlass} />
+        return <Wine />
       case 'proton':
         if (name.includes('GE')) return <GELogo />
         if (name.includes('CachyOS')) return <CachyOSLogo />
@@ -41,7 +39,7 @@ export const WineVersionListItem = React.memo(function WineVersionListItem({
       case 'crossover':
         return <CodeweaversLogo />
       case 'toolkit':
-        return <FontAwesomeIcon icon={faApple} />
+        return <PlatformGlyph platform="mac" />
     }
   }, [name, type])
 

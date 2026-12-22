@@ -33,7 +33,8 @@ import {
   UpdateComponent
 } from 'frontend/components/UI'
 import type { TabItem } from 'frontend/components/UI/Tabs'
-import { useMediaQuery, useSettingsContext, hasHelp } from 'frontend/hooks'
+import { useMediaQuery, hasHelp } from 'frontend/hooks'
+import { useSettingsContext } from 'frontend/hooks/useSettingsContext'
 import {
   beginSettingsGamepadFocus,
   focusFirstSettingsControl,
@@ -49,10 +50,10 @@ import {
   Joystick,
   MonitorCog,
   SlidersHorizontal,
-  Wrench
+  Wrench,
+  FileInput
 } from 'lucide-react'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { ContentCopy, FileOpen } from '@mui/icons-material'
 
 function Settings() {
   const { t } = useTranslation()
@@ -386,13 +387,13 @@ function Settings() {
           ),
           onclick: copySettingsToClipboard,
           show: !isLogSettings,
-          icon: <ContentCopy />
+          icon: <Copy />
         },
         {
           label: t('settings.open-config-file', 'Open config file'),
           onclick: () => window.api.showConfigFileInFolder(appName),
           show: !isLogSettings,
-          icon: <FileOpen />
+          icon: <FileInput />
         }
       ]}
     >

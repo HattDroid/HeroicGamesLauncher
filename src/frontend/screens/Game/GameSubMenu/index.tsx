@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { NavLink } from 'react-router-dom'
 
-import { CircularProgress, SvgIcon } from '@mui/material'
+import { CircularProgress } from '@mui/material'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
 import SteamMoveModal from './SteamMoveModal'
 import { steamCompatdataPrefix } from 'common/steamPrefix'
@@ -34,9 +34,7 @@ import {
   Trash2,
   Wine
 } from 'lucide-react'
-import { Icon, MenuItem } from 'frontend/components/UI'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faLinux, faSteam } from '@fortawesome/free-brands-svg-icons'
+import { Icon, MenuItem, BrandIcon } from 'frontend/components/UI'
 
 interface Props {
   appName: string
@@ -386,9 +384,7 @@ export default function GamesSubmenu({
             ) : (
               <MenuItem
                 icon={
-                  <SvgIcon>
-                    <FontAwesomeIcon icon={faSteam} />
-                  </SvgIcon>
+                  <BrandIcon name="steam" />
                 }
                 onClick={handleAddToSteam}
               >
@@ -422,9 +418,7 @@ export default function GamesSubmenu({
           {!isSideloaded && isLinux && (
             <MenuItem
               icon={
-                <SvgIcon>
-                  <FontAwesomeIcon icon={faLinux} />
-                </SvgIcon>
+                <BrandIcon name="linux" />
               }
               onClick={() => createNewWindow(protonDBurl)}
             >

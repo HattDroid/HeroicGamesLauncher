@@ -55,10 +55,6 @@ body:has(.libraryStickyTop) {
   );
 }
 
-#backToTopArrow {
-  font-size: 28px;
-}
-
 #backToTopBtn {
   position: fixed;
   right: var(--space-xl-fixed);

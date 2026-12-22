@@ -1,13 +1,12 @@
 import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MenuItem, SelectChangeEvent } from '@mui/material'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faApple, faLinux, faWindows } from '@fortawesome/free-brands-svg-icons'
 import {
   Button,
   InfoTooltip,
   SelectField,
-  SettingRow
+  SettingRow,
+  PlatformIcon
 } from 'frontend/components/UI'
 import SettingsContext from '../SettingsContext'
 import { openWindowsSteam } from './runners'
@@ -18,13 +17,10 @@ import type { SteamLaunchTargetsState } from 'frontend/hooks/launchOptions'
 // MUI hides empty-string values
 const AUTOMATIC = 'automatic'
 
-const PLATFORMS: Record<
-  Target['platform'],
-  [name: string, icon: typeof faLinux, platform: InstallPlatform]
-> = {
-  linux: ['Linux', faLinux, 'linux'],
-  macos: ['macOS', faApple, 'Mac'],
-  windows: ['Windows', faWindows, 'Windows']
+const PLATFORMS: Record<Target['platform'], InstallPlatform> = {
+  linux: 'linux',
+  macos: 'Mac',
+  windows: 'Windows'
 }
 
 interface Props {
@@ -96,15 +92,12 @@ const SteamLaunchTarget = ({ state }: Props) => {
     }
   }
 
-  const labelFor = (target: Target) => {
-    const [name, icon] = PLATFORMS[target.platform]
-    return (
-      <span className="steamLaunchTarget__label">
-        <FontAwesomeIcon icon={icon} title={name} aria-label={name} />
-        {modeLabel(target)}
-      </span>
-    )
-  }
+  const labelFor = (target: Target) => (
+    <span className="steamLaunchTarget__label">
+      <PlatformIcon platform={target.platform} />
+      {modeLabel(target)}
+    </span>
+  )
 
   const fallback = targets.find((target) => target.isDefault)
   const current = targets.find((target) => target.id === selected)
@@ -126,7 +119,7 @@ const SteamLaunchTarget = ({ state }: Props) => {
         appName,
         runner: 'steam',
         path: installPath,
-        platformToInstall: PLATFORMS[current.platform][2],
+        platformToInstall: PLATFORMS[current.platform],
         gameInfo,
         installDlcs: [],
         sdlList: [],

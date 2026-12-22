@@ -1,5 +1,4 @@
-import { faSpinner } from '@fortawesome/free-solid-svg-icons'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { LoaderCircle } from 'lucide-react'
 
 import {
   GameInfo,
@@ -106,7 +105,7 @@ export default function ImportDialog({
           disabled={!importPath || isImportingThisGame}
           icon={
             isImportingThisGame ? (
-              <FontAwesomeIcon className="fa-spin-pulse" icon={faSpinner} />
+              <LoaderCircle className="lucide-spin" />
             ) : null
           }
         >

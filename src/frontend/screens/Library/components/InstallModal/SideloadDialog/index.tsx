@@ -1,4 +1,3 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   InstallPlatform,
   WineInstallation,
@@ -18,7 +17,8 @@ import {
   Alert,
   Stepper,
   StepperStep,
-  ToggleSwitch
+  ToggleSwitch,
+  PlatformGlyph
 } from 'frontend/components/UI'
 import { getGameInfo, getGameSettings, writeConfig } from 'frontend/helpers'
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react'
@@ -429,17 +429,13 @@ export default function SideloadDialog({
     if (app_name && (await saveSettings())) setWinetricksOpen(true)
   }
 
-  function platformIcon() {
-    const icon = availablePlatforms.find((p) => p.value === appPlatform)?.icon
-
-    if (!icon) {
-      return null
-    }
-
-    return (
-      <FontAwesomeIcon className="InstallModal__platformIcon" icon={icon} />
+  const platformIcon = () =>
+    availablePlatforms.some((p) => p.value === appPlatform) && (
+      <PlatformGlyph
+        className="InstallModal__platformIcon"
+        platform={appPlatform}
+      />
     )
-  }
 
   const shouldShowRunExe = platform !== 'win32' && appPlatform === 'Windows'
 

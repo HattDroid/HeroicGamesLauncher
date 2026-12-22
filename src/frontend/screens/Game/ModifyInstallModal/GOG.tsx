@@ -1,3 +1,4 @@
+import { CircleX, GripHorizontal } from 'lucide-react'
 import { GameInfo } from 'common/types'
 import { GogInstallInfo } from 'common/types/gog'
 import {
@@ -13,11 +14,6 @@ import { Tabs, Tab } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import BuildSelector from 'frontend/screens/Library/components/InstallModal/DownloadDialog/BuildSelector'
 import GameLanguageSelector from 'frontend/screens/Library/components/InstallModal/DownloadDialog/GameLanguageSelector'
-import { DragDropContext, Draggable, Droppable } from '@hello-pangea/dnd'
-import classNames from 'classnames'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faGripLines } from '@fortawesome/free-solid-svg-icons'
-import { faXmarkCircle } from '@fortawesome/free-regular-svg-icons'
 import BranchSelector from 'frontend/screens/Library/components/InstallModal/DownloadDialog/BranchSelector'
 import { ModalContent, ModalFooter } from 'frontend/components/UI/Modal'
 import Button from 'frontend/components/UI/Button'
@@ -53,6 +49,13 @@ export default function GOGModifyInstallModal({
   const [installedDlcs, setInstalledDlcs] = useState<string[]>([])
 
   const [detectedMods, setDetectedMods] = useState<string[]>([])
+  const [draggedMod, setDraggedMod] = useState<string>()
+  const moveMod = (mod: string, index: number) =>
+    setDetectedMods((mods) => {
+      if (index < 0 || index >= mods.length) return mods
+      const others = mods.filter((name) => name !== mod)
+      return [...others.slice(0, index), mod, ...others.slice(index)]
+    })
   const [enabledModsList, setEnabledModsList] = useState<string[]>(
     gameInfo.install.cyberpunk?.modsToLoad || []
   )
@@ -251,7 +254,7 @@ export default function GOGModifyInstallModal({
               />
             ) : (
               <div className="emptyState">
-                <FontAwesomeIcon icon={faXmarkCircle} />
+                <CircleX />
                 <p>{t('modifyInstall.nodlcs', 'No DLC available')}</p>
               </div>
             )}
@@ -260,94 +263,84 @@ export default function GOGModifyInstallModal({
 
         {/* REDMod compatibility */}
         <TabPanel value={currentTab} index={'redmod'}>
-          <DragDropContext
-                        onDragEnd={({ source, destination }) => {
-              if (!destination || destination.index === source.index) return
-              const mods = [...detectedMods]
-              mods.splice(destination.index, 0, ...mods.splice(source.index, 1))
-              setDetectedMods(mods)
-            }}
-          >
-            <div className="ModifyInstall__redMod">
-              <label htmlFor="REDenableMods">
-                <ToggleSwitch
-                  htmlId="REDenableMods"
-                  value={modsEnabled}
-                  handleChange={() => setModsEnabled(!modsEnabled)}
-                  title={t('modifyInstall.redMod.enable', 'Enable mods')}
-                />
-              </label>
+          <div className="ModifyInstall__redMod">
+            <label htmlFor="REDenableMods">
+              <ToggleSwitch
+                htmlId="REDenableMods"
+                value={modsEnabled}
+                handleChange={() => setModsEnabled(!modsEnabled)}
+                title={t('modifyInstall.redMod.enable', 'Enable mods')}
+              />
+            </label>
 
-              <div className="modsHelpWrapper">
-                <InfoBox text="infobox.help">
-                  <p>The list below contains all mods detected by REDmod.</p>
-                  <p>
-                    Mods can be reordered, which will alter the load order. E.g
-                    if two mods modify same file, the mod that is lower in the
-                    list will overwrite the changes of the other one.
-                  </p>
-                  <p>At least one mod has to be enabled</p>
-                  <p>
-                    Checkbox &quot;Enable mods&quot; decides whether the game
-                    should be launched with mods. Mod deployment log can be
-                    found within the game log
-                  </p>
-                </InfoBox>
-              </div>
-
-              <Droppable droppableId="mods">
-                {(provided, snapshot) => (
-                  <div
-                    ref={provided.innerRef}
-                    className={classNames('mods', {
-                      draggingOver: snapshot.isDraggingOver
-                    })}
-                    {...provided.droppableProps}
-                  >
-                    {detectedMods.map((mod, index) => (
-                      <Draggable
-                        key={`mod-${mod}`}
-                        draggableId={mod}
-                        index={index}
-                      >
-                        {(provided) => (
-                          <div
-                            ref={provided.innerRef}
-                            {...provided.draggableProps}
-                            className="modDraggable"
-                          >
-                            <label htmlFor={`mod-${mod}`}>
-                              <ToggleSwitch
-                                htmlId={`mod-${mod}`}
-                                title={mod}
-                                value={enabledModsList.includes(mod)}
-                                handleChange={() =>
-                                  setEnabledModsList((enabled) => {
-                                    const others = enabled.filter(
-                                      (name) => name !== mod
-                                    )
-                                    if (others.length === enabled.length) {
-                                      return [...enabled, mod]
-                                    }
-                                    // At least one has to stay
-                                    return others.length ? others : enabled
-                                  })
-                                }
-                              />
-                            </label>
-                            <div {...provided.dragHandleProps}>
-                              <FontAwesomeIcon icon={faGripLines} width={40} />
-                            </div>
-                          </div>
-                        )}
-                      </Draggable>
-                    ))}
-                    {provided.placeholder}
-                  </div>
-                )}
-              </Droppable>
+            <div className="modsHelpWrapper">
+              <InfoBox text="infobox.help">
+                <p>The list below contains all mods detected by REDmod.</p>
+                <p>
+                  Mods can be reordered, which will alter the load order. E.g
+                  if two mods modify same file, the mod that is lower in the
+                  list will overwrite the changes of the other one.
+                </p>
+                <p>At least one mod has to be enabled</p>
+                <p>
+                  Checkbox &quot;Enable mods&quot; decides whether the game
+                  should be launched with mods. Mod deployment log can be
+                  found within the game log
+                </p>
+              </InfoBox>
             </div>
-          </DragDropContext>
+
+            <div className="mods">
+              {detectedMods.map((mod, index) => (
+                <div
+                  key={`mod-${mod}`}
+                  className="modDraggable"
+                  draggable
+                  onDragStart={() => setDraggedMod(mod)}
+                  onDragEnd={() => setDraggedMod(undefined)}
+                  onDragOver={(event) => {
+                    event.preventDefault()
+                    if (draggedMod && draggedMod !== mod) {
+                      moveMod(draggedMod, index)
+                    }
+                  }}
+                >
+                  <label htmlFor={`mod-${mod}`}>
+                    <ToggleSwitch
+                      htmlId={`mod-${mod}`}
+                      title={mod}
+                      value={enabledModsList.includes(mod)}
+                      handleChange={() =>
+                        setEnabledModsList((enabled) => {
+                          const others = enabled.filter(
+                            (name) => name !== mod
+                          )
+                          if (others.length === enabled.length) {
+                            return [...enabled, mod]
+                          }
+                          // At least one has to stay
+                          return others.length ? others : enabled
+                        })
+                      }
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    className="svg-button"
+                    aria-label={t('modifyInstall.redMod.move', 'Move {{mod}}', {
+                      mod
+                    })}
+                    onKeyDown={({ key }) => {
+                      if (key === 'ArrowUp') moveMod(mod, index - 1)
+                      if (key === 'ArrowDown') moveMod(mod, index + 1)
+                    }}
+                  >
+                    <GripHorizontal width={40} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
         </TabPanel>
       </ModalContent>
       <ModalFooter>

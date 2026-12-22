@@ -3,7 +3,6 @@
  */
 import React, { useContext } from 'react'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { faApple } from '@fortawesome/free-brands-svg-icons'
 
 import type { SideloadPreset } from 'common/sideload_presets'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -135,8 +134,7 @@ function renderDialog(
             {
               name: 'macOS',
               available: true,
-              value: 'Mac',
-              icon: faApple
+              value: 'Mac'
             }
           ]}
           winePrefix="/tmp/prefix"
@@ -255,7 +253,7 @@ describe('SideloadDialog Finish', () => {
       title: 'Test Launcher',
       platformToInstall: 'Windows',
       availablePlatforms: [
-        { name: 'Windows', available: true, value: 'Windows', icon: faApple }
+        { name: 'Windows', available: true, value: 'Windows' }
       ]
     })
 

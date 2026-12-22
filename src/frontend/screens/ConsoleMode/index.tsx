@@ -22,7 +22,7 @@ import {
 import type { GameInfo, Runner, Status } from 'common/types'
 import fallBackImage from 'frontend/assets/heroic_card.jpg'
 import HeroicIcon from 'frontend/assets/heroic-icon.svg?react'
-import { CachedImage, Icon } from 'frontend/components/UI'
+import { ButtonGlyph, CachedImage, Icon } from 'frontend/components/UI'
 import { getProgress, sendKill } from 'frontend/helpers'
 import { timestampStore } from 'frontend/helpers/electronStores'
 import { updateGame } from 'frontend/helpers/library'
@@ -154,17 +154,13 @@ const ConsoleCard = memo(function ConsoleCard({
 
 function ControllerHints({ layout }: { layout: ControllerLayout }) {
   const { t } = useTranslation()
-  const hints: [label: string, ...buttons: string[]][] = [
-    [t('console.hints.launch', 'Launch'), 'main-action'],
-    [t('console.hints.hold_quit', 'Hold to quit'), 'select', 'trigger-r'],
-    [
-      t('console.hints.change_store', 'Change store'),
-      'shoulder-l',
-      'shoulder-r'
-    ],
-    [t('console.hints.toggle_installed', 'Toggle Installed'), 'trigger-l'],
-    [t('console.hints.sort', 'Sort'), 'trigger-r'],
-    [t('console.hints.navigate', 'Navigate'), 'd-pad', 'left-stick']
+  const hints: [label: string, ...buttons: number[]][] = [
+    [t('console.hints.launch', 'Launch'), 0],
+    [t('console.hints.hold_quit', 'Hold to quit'), 8, 7],
+    [t('console.hints.change_store', 'Change store'), 4, 5],
+    [t('console.hints.toggle_installed', 'Toggle Installed'), 6],
+    [t('console.hints.sort', 'Sort'), 7],
+    [t('console.hints.navigate', 'Navigate'), 12, 13]
   ]
 
   return (
@@ -172,7 +168,7 @@ function ControllerHints({ layout }: { layout: ControllerLayout }) {
       {hints.map(([label, ...buttons]) => (
         <div className="hint" key={label}>
           {buttons.map((button) => (
-            <i key={button} className={`buttonImage ${button}`} />
+            <ButtonGlyph key={button} button={button} />
           ))}
           {label}
         </div>
@@ -498,8 +494,8 @@ export default function ConsoleMode() {
               <span
                 className={`consoleButtonGlyphs consoleQuitCombo ${layout}`}
               >
-                <i className="buttonImage select" />
-                <i className="buttonImage trigger-r" />
+                <ButtonGlyph button={8} />
+                <ButtonGlyph button={7} />
               </span>
             )}
           </button>

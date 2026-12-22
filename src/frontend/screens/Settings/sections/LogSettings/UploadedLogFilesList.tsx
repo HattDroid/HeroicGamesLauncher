@@ -1,6 +1,6 @@
+import { ExternalLink } from 'lucide-react'
 import { memo, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Launch } from '@mui/icons-material'
 
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import { SvgButton } from 'frontend/components/UI/basics'
@@ -48,7 +48,7 @@ const UploadedLogFileItem = memo(function UploadedLogFileItem(
           onClick={() => window.api.openExternalUrl(url)}
           title={t('setting.log.upload.open', 'Open log file upload')}
         >
-          <Launch color="primary" />
+          <ExternalLink color="var(--accent)" />
         </SvgButton>
         {/* <SvgButton
           onClick={async () => window.api.deleteUploadedLogFile(url)}

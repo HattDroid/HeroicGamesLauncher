@@ -1,9 +1,12 @@
 import AMDLogo from 'frontend/assets/amd-logo.svg?react'
 import NVIDIALogo from 'frontend/assets/nvidia-logo.svg?react'
 import IntelLogo from 'frontend/assets/intel-logo.svg?react'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faApple, faLinux, faWindows } from '@fortawesome/free-brands-svg-icons'
-import { SpecCard, ProgressBar, Skeleton } from 'frontend/components/UI'
+import {
+  SpecCard,
+  ProgressBar,
+  Skeleton,
+  PlatformGlyph
+} from 'frontend/components/UI'
 import type { SystemInformation } from 'backend/utils/systeminfo'
 import { useTranslation } from 'react-i18next'
 import HeroicIcon from 'frontend/assets/heroic-icon.svg?react'
@@ -26,7 +29,7 @@ function VendorLogo({ model }: vendorLogoProps) {
   if (model.includes('intel'))
     return <IntelLogo className="logo fillWithThemeColor" />
   if (model.includes('apple'))
-    return <FontAwesomeIcon icon={faApple} className="logo" />
+    return <PlatformGlyph platform="mac" className="logo" />
   return <></>
 }
 
@@ -123,20 +126,6 @@ function MemoryProgress({ memory }: memoryProps) {
   )
 }
 
-interface OSLogoProps {
-  platform: string
-}
-
-function OSLogo({ platform }: OSLogoProps) {
-  if (platform === 'win32')
-    return <FontAwesomeIcon icon={faWindows} className="logo" />
-  if (platform === 'darwin')
-    return <FontAwesomeIcon icon={faApple} className="logo" />
-  if (platform === 'linux')
-    return <FontAwesomeIcon icon={faLinux} className="logo" />
-  return <></>
-}
-
 interface OSInfoProps {
   os: SystemInformation['OS']
   isFlatpak: boolean
@@ -148,7 +137,7 @@ function OSInfo({ os, isFlatpak }: OSInfoProps) {
   return (
     <SpecCard
       title={t('settings.systemInformation.os', 'Operating system')}
-      media={<OSLogo platform={os.platform} />}
+      media={<PlatformGlyph platform={os.platform} className="logo" />}
     >
       <span className="SpecCard__value">
         {isFlatpak
