@@ -95,7 +95,6 @@ import type {
 import type { IOptions as SanitizeHtmlOptions } from 'sanitize-html'
 import { HumbleBundleUserInfo } from './humble_bundle'
 
-// ts-prune-ignore-next
 interface SyncIPCFunctions {
   cancelSavePathsDetection: (appName: string, runner: Runner) => void
   setZoomFactor: (zoomFactor: string) => void
@@ -179,7 +178,6 @@ interface SyncIPCFunctions {
   }) => void
 }
 
-// ts-prune-ignore-next
 interface AsyncIPCFunctions {
   kill: (appName: string, runner: Runner) => Promise<void>
   clearImagesCache: () => Promise<void>

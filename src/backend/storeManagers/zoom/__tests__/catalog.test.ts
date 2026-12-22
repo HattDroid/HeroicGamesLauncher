@@ -3,7 +3,7 @@ import { join } from 'node:path'
 
 const catalog = JSON.parse(
   readFileSync(
-    join(process.cwd(), 'public/locales/en/translation.json'),
+    join(process.cwd(), 'public/locales/en.json'),
     'utf-8'
   )
 ) as Record<string, unknown>

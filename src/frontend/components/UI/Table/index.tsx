@@ -1,7 +1,6 @@
 import { CSSProperties, KeyboardEvent, ReactNode } from 'react'
 import classNames from 'classnames'
 import Skeleton from '../Skeleton'
-import './index.css'
 
 type TableAlign = 'start' | 'center' | 'end'
 

@@ -1,6 +1,5 @@
 import { ReactNode } from 'react'
 import classNames from 'classnames'
-import './index.css'
 
 interface FilterSectionProps {
   label?: string

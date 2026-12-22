@@ -35,7 +35,6 @@ import type {
 
 import { useCloudSyncStateLabels } from './state'
 import { getIntlLocale } from 'frontend/helpers'
-import './index.css'
 
 interface Props {
   appName: string

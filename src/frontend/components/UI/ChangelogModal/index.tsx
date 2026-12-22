@@ -6,7 +6,6 @@ import ReactMarkdown from 'react-markdown'
 import rehypeRaw from 'rehype-raw'
 import classNames from 'classnames'
 import { Release } from 'common/types'
-import './index.scss'
 
 type Props = {
   onClose: () => void

@@ -421,9 +421,10 @@ body.gamepad-active .DownloadItem__reorder {
   padding: var(--space-md-fixed);
 }
 
-.DownloadStats__chart {
+.DownloadStats__chart svg {
+  display: block;
   width: 100%;
-  min-width: 0;
+  height: 88px;
 }
 
 .DownloadStats__cards {

@@ -1,4 +1,3 @@
-import './index.scss'
 import { Wrench } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 

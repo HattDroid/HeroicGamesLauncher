@@ -1,7 +1,6 @@
 import { useEffect, useState, useContext } from 'react'
 import SearchBar from '../SearchBar'
 import { useTranslation } from 'react-i18next'
-import './index.scss'
 import { ProgressDialog } from '../ProgressDialog'
 import Button from '../Button'
 import SettingsContext from 'frontend/screens/Settings/SettingsContext'

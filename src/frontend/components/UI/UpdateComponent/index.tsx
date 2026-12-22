@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 import ProgressBar from '../ProgressBar'
-import './index.css'
 
 interface UpdateComponentProps {
   message?: string

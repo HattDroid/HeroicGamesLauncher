@@ -5,8 +5,6 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import Tabs from '..'
 import { GAMEPAD_TAB_EVENT } from 'frontend/helpers/settingsFocus'
 
-jest.mock('../index.css', () => ({}))
-jest.mock('../../Icon/index.css', () => ({}))
 
 const items = [
   { value: 'one', label: 'One' },

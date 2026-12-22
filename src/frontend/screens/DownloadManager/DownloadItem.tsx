@@ -54,19 +54,6 @@ interface Props {
   }
 }
 
-/*
-  Keys read from the `translation` namespace through `t2`, listed here so the
-  i18n extractor keeps them:
-  t('queue.label.downloading', 'Downloading')
-  t('queue.label.paused', 'Paused')
-  t('queue.label.finished', 'Completed')
-  t('download-manager.ETA', 'Estimated time')
-  t('download-manager.install-type.install', 'Install')
-  t('download-manager.install-type.update', 'Update')
-  t('download-manager.queue.move-up', 'Move up')
-  t('download-manager.queue.move-down', 'Move down')
-*/
-
 function convertToTime(time: number, language: string) {
   const date = time ? new Date(time) : new Date()
   const locale = getIntlLocale(language)

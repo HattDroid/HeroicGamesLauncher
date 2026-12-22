@@ -2,7 +2,6 @@ import { ArrowLeft } from 'lucide-react'
 import classNames from 'classnames'
 import { NavLink } from 'react-router-dom'
 import Icon from '../Icon'
-import './index.css'
 
 interface BackButtonProps {
   to: string

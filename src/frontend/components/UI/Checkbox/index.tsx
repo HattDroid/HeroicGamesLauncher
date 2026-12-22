@@ -2,7 +2,6 @@ import { Checkbox as MuiCheckbox, CheckboxProps } from '@mui/material'
 import classNames from 'classnames'
 import { Check } from 'lucide-react'
 import Icon from '../Icon'
-import './index.css'
 
 type Props = CheckboxProps
 

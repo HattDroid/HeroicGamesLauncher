@@ -3,7 +3,6 @@ import { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import classNames from 'classnames'
 import Icon from '../Icon'
-import './index.css'
 
 export interface DetailItem {
   label: string

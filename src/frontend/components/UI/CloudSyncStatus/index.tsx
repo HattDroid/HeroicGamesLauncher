@@ -6,7 +6,6 @@ import type { SteamCloudSyncStatus } from 'common/types/steam'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 import Tooltip from '../Tooltip'
 import { CLOUD_SYNC_ICONS, issueLevel, useCloudSyncStateLabels } from './state'
-import './index.css'
 
 interface Props {
   gameInfo: GameInfo

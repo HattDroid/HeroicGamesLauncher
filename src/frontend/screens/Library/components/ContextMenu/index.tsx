@@ -1,7 +1,6 @@
 import React, { type ReactElement } from 'react'
 import Menu from '@mui/material/Menu'
 import MenuItem from '@mui/material/MenuItem'
-import './index.css'
 import { ListItemIcon } from '@mui/material'
 
 export interface Item {

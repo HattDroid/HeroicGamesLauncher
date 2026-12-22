@@ -1,4 +1,3 @@
-import './index.css'
 
 import { useTranslation } from 'react-i18next'
 import { Info } from 'lucide-react'

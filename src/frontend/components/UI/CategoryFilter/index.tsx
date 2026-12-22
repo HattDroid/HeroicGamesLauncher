@@ -6,7 +6,6 @@ import Dropdown from '../Dropdown'
 import FilterOption, { FilterOptionList } from '../FilterOption'
 import { Button, CountBadge, FilterSection, Icon } from 'frontend/components/UI'
 import { LayoutGrid, ChevronDown } from 'lucide-react'
-import './index.css'
 
 export default function CategoryFilter() {
   const {

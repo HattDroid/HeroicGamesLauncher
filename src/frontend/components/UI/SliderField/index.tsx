@@ -2,7 +2,6 @@ import { ReactNode, useContext } from 'react'
 import classnames from 'classnames'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { Slider } from '@mui/material'
-import './index.css'
 import { Mark } from '@mui/material/Slider/useSlider.types'
 
 interface SliderFieldProps {

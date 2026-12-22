@@ -1,4 +1,3 @@
-import './ScanGames.css'
 import { useCallback, useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LoaderCircle, ScanSearch } from 'lucide-react'

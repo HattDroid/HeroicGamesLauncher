@@ -1,0 +1,2160 @@
+{
+  "translation": {
+    "accessibility": {
+      "all_tiles_in_color": "Visa alla spelrutor i färg",
+      "fonts": "Typsnitt",
+      "title": "Tillgänglighet",
+      "zoom": "Zooma",
+      "disable_dialog_backdrop_close": "Stäng inte dialogrutor när jag klickar utanför dem",
+      "titles_always_visible": "Visa alltid speltitlar i biblioteket",
+      "actions_font_family_default": "Typsnitt för åtgärder (standard: {{fontFamily}})",
+      "content_font_family_default": "Typsnitt för innehåll (standard: {{fontFamily}})",
+      "disable_smooth_scrolling": "Inaktivera mjuk rullning (kräver omstart)",
+      "disable_animations": "Inaktivera gränssnittsanimationer",
+      "section": {
+        "library": "Bibliotek",
+        "motion": "Rörelse och interaktion",
+        "appearance": "Utseende"
+      },
+      "subtitle": "Anpassa hur Heroic ser ut och fungerar"
+    },
+    "add_game": "Lägg till spel",
+    "anticheat": {
+      "anticheats": "Fuskskydd",
+      "reference": "Referens",
+      "source": "Källa",
+      "status": "Status",
+      "title": "Det här spelet använder fuskskydd",
+      "multiplayer_may_not_work": "Flerspelarläget kanske inte fungerar eftersom stödet för fuskskydd har nekats eller inte fungerar.",
+      "removed": "Fuskskyddet har tagits bort"
+    },
+    "box": {
+      "cache-cleared": {
+        "message": "Heroics cacheminne har rensats.",
+        "title": "Cacheminnet har rensats"
+      },
+      "choose": "Välj",
+      "choose-egs-prefix": "Välj det prefix där Epic Games Store är installerat",
+      "choose-gogdl-binary": "Välj körbar fil för GOGDL (kräver omstart)",
+      "choose-legendary-binary": "Välj körbar fil för Legendary",
+      "customWine": "Välj körbar fil för Wine eller Proton",
+      "default-install-path": "Välj standardmapp för installationer",
+      "default-steam-path": "Steam-sökväg",
+      "downloadNow": "Hämta nu",
+      "error": {
+        "add": {
+          "steam": {
+            "body": "Det gick inte att lägga till {{game}} i Steam:{{newLine}} {{error}}",
+            "title": "Det gick inte att lägga till spelet"
+          }
+        },
+        "credentials": {
+          "message": "Dina inloggningsuppgifter har upphört att gälla. Logga ut och logga sedan in igen."
+        },
+        "cx-bottle-not-found": {
+          "message": "CrossOver-flaskan ”{{bottle_name}}” finns inte. Spelet kan inte startas.",
+          "title": "CrossOver-flaskan hittades inte"
+        },
+        "dxvk": {
+          "message": "Det gick inte att installera DXVK/VKD3D. Kontrollera internetanslutningen.",
+          "title": "DXVK/VKD3D-fel"
+        },
+        "folder-not-found": {
+          "title": "Spelets installationsmapp verkar ha tagits bort. Vill du ta bort spelet från listan över installerade spel?"
+        },
+        "generic": {
+          "message": "Allmänt felmeddelande",
+          "title": "Välj EXE-fil att köra"
+        },
+        "launchAborted": "Starten avbröts",
+        "title": "Fel",
+        "uncaught-exception": {
+          "message": "Ett ohanterat undantag inträffade:{{newLine}}{{error}}{{newLine}}{{newLine}}Rapportera felet på Heroics GitHub-sida.",
+          "title": "Ohanterat undantag!"
+        },
+        "winetricks": {
+          "message": "Winetricks misslyckades med följande fel:{{newLine}}{{error}}",
+          "title": "Winetricks-fel"
+        },
+        "moving": "Fel vid flytt av spelet: {{error}}",
+        "legendary": {
+          "generic": "Ett fel uppstod. Prova att logga ut från ditt Epic-konto och sedan logga in igen.{{newline}}{{error}}"
+        },
+        "executableNotFound": "Den körbara filen hittades inte",
+        "executableNotFoundMessage": "Heroic kunde inte hitta den körbara filen för det här spelet. Ange den manuellt i spelinställningarna.",
+        "dxmt": {
+          "message": "Det gick inte att hämta DXMT. Kontrollera anslutningen.",
+          "title": "Fel vid hämtning av DXMT"
+        },
+        "remove": {
+          "steam": {
+            "body": "Det gick inte att ta bort {{game}} från Steam:{{newLine}} {{error}}",
+            "title": "Fel vid borttagning av spel från Steam"
+          }
+        },
+        "steam": {
+          "running": "Steam körs. Stäng Steam och försök igen, eller starta om Steam en gång så att Heroic kan hantera genvägar medan Steam körs.",
+          "running-gamemode": "Steam måste startas om en gång innan Heroic kan hantera Steam-genvägar på den här enheten. Starta om Steam och försök igen."
+        },
+        "steam-running": "Steam körs. Stäng Steam och försök sedan igen."
+      },
+      "no": "Nej",
+      "ok": "OK",
+      "protocol": {
+        "install": {
+          "not_installed": "Inte installerat. Vill du installera det nu?"
+        }
+      },
+      "quit": {
+        "message": "Det finns åtgärder som ännu inte är klara. Vill du avsluta ändå?",
+        "title": "Avsluta"
+      },
+      "reset-heroic": {
+        "question": {
+          "message": "Är du säker på att du vill återställa Heroic? Alla inställningar och cachedata tas bort, men installerade spel och dina Epic-inloggningsuppgifter behålls. Portabla versioner (AppImage, WinPortable, ...) av Heroic måste startas om manuellt efteråt.",
+          "title": "Återställ Heroic"
+        }
+      },
+      "runexe": {
+        "title": "Välj EXE-fil att köra"
+      },
+      "select": {
+        "button": "Välj",
+        "exe": "Välj EXE-fil",
+        "script": "Välj skript..."
+      },
+      "shortcuts": {
+        "message": "Genvägar skapades på skrivbordet och i startmenyn",
+        "message-mac": "Genvägar skapades i programmappen",
+        "message-remove": "Genvägar togs bort från skrivbordet och startmenyn",
+        "message-remove-mac": "Genvägar togs bort från programmappen",
+        "title": "Genvägar"
+      },
+      "sync": {
+        "error": "Ogiltig sökväg",
+        "title": "Välj mapp för sparfiler"
+      },
+      "vcruntime": {
+        "install": {
+          "message": "Länkarna för att hämta Visual C++-körbiblioteken har öppnats. Installera både x86- och x64-versionerna."
+        },
+        "notfound": {
+          "message": "Microsofts Visual C++-körbibliotek saknas. Vissa spel behöver dem.",
+          "title": "Visual C++-körbiblioteken saknas"
+        }
+      },
+      "warning": {
+        "epic": {
+          "import": "Epic Games har en större driftstörning. Spelet kan inte importeras just nu.",
+          "install": "Epic Games har en större driftstörning. Spelet kan inte installeras just nu.",
+          "update": "Epic Games har en större driftstörning. Spelet kan inte uppdateras just nu."
+        },
+        "title": "Varning",
+        "wine-change": {
+          "message": "Den Wine-version som valts för spelet ({{selectedWine}}) hittades inte.{{newline}}Vill du starta spelet med {{foundWine}} i stället?",
+          "title": "Wine hittades inte!"
+        },
+        "sideload": {
+          "confirmExit": {
+            "title": "Är du säker på att du vill avsluta?",
+            "message": "Alla osparade framsteg kan gå förlorade"
+          }
+        },
+        "rosetta": {
+          "message": "Heroic kräver Rosetta för att fungera korrekt på Mac-datorer med Apple Silicon. Installera Rosetta från macOS-terminalen med följande kommando: \"softwareupdate --install-rosetta\" och starta om Heroic. ",
+          "title": "Rosetta hittades inte"
+        },
+        "itchio": {
+          "installer": {
+            "message": "Heroic upptäckte att den körbara filen för ”{{title}}” är ett installationsprogram ({{exe}}).\n\nHeroic försöker köra det utan användarinmatning och installera spelet i:\n{{path}}\n\nOm spelet sedan inte startar öppnar du spelinställningarna och väljer spelets körbara fil under Avancerat > Alternativ körbar fil.\n\nVill du fortsätta?",
+            "title": "Installationsprogram upptäckt"
+          }
+        }
+      },
+      "wineprefix": "Välj mapp för Wine-prefix",
+      "yes": "Ja",
+      "dontShowAgain": "Visa inte igen",
+      "choose-nile-binary": "Välj körbar fil för Nile",
+      "cancel": "Avbryt",
+      "choose-aurelia-binary": "Välj körbar fil för Aurelia",
+      "steam": {
+        "cloudConflict": {
+          "keepCloud": "Använd sparfilen i molnet",
+          "keepLocal": "Använd den lokala sparfilen",
+          "message": "Sparfilerna för {{game}} skiljer sig åt på datorn och i molnet. Välj vilken kopia du vill behålla:\n\n{{files}}",
+          "title": "Konflikt mellan sparfiler i Steam Cloud"
+        },
+        "cloudIncomplete": {
+          "message": "Det gick inte att hämta alla sparfiler för {{game}} från Steam Cloud. Sparfilerna på den här datorn är därför ofullständiga. Om du spelar nu kan spelförlopp som bara finns i molnet skrivas över.\n\n{{details}}",
+          "title": "Ofullständiga sparfiler från Steam Cloud"
+        }
+      },
+      "saveConflict": {
+        "cancel": "Avbryt",
+        "keepCloud": "Använd sparfilen i molnet",
+        "message": "Sparfilerna för {{game}} skiljer sig åt på datorn och i molnet. Välj vilken kopia du vill behålla:\n\n{{files}}"
+      }
+    },
+    "button": {
+      "cancel": "Avbryt",
+      "continue": "Fortsätt",
+      "close": "Stäng",
+      "backToLibrary": "Tillbaka till biblioteket"
+    },
+    "controller": {
+      "hints": {
+        "back": "Bakåt",
+        "backspace": "Backsteg",
+        "close_dialog": "Stäng dialogrutan",
+        "close_keyboard": "Stäng tangentbordet",
+        "close_options": "Stäng alternativen",
+        "game_details": "Spelinformation",
+        "game_settings": "Spelinställningar",
+        "install_game": "Installera spelet",
+        "move_cursor": "Flytta markören",
+        "open_virtual_keyboard": "Öppna skärmtangentbordet",
+        "options": "Alternativ",
+        "play_game": "Spela spelet",
+        "scroll": "Rulla",
+        "select": "Välj",
+        "space": "Mellanslag",
+        "update_game": "Uppdatera spelet",
+        "exit": "Avsluta",
+        "next_page": "Nästa sida",
+        "previous_page": "Föregående sida",
+        "search": "Sök",
+        "move_focus": "Flytta fokus",
+        "url_bar": "Adressfält"
+      }
+    },
+    "docs": "Dokumentation",
+    "download-manager": {
+      "install-type": {
+        "install": "Installation",
+        "update": "Uppdatering"
+      },
+      "label": {
+        "speed": "Hämtning"
+      },
+      "link": "Hämtningar",
+      "queue": {
+        "end-time": "Slutfördes",
+        "queue-time": "Lades till",
+        "type": "Typ",
+        "status": "Status"
+      },
+      "title": "Hämtningar",
+      "ETA": "Beräknad tid",
+      "empty": {
+        "queue": {
+          "description": "Hämtningar som du startar medan en annan hämtning pågår hamnar här.",
+          "title": "Kön är tom"
+        },
+        "current": "Här ser du hur installationer och uppdateringar av spel fortskrider."
+      },
+      "pageSubtitle": "Det som installeras nu, det som står näst på tur och det som redan är klart",
+      "limit": {
+        "label": "Hastighetsgräns för hämtningar",
+        "unlimited": "Obegränsad"
+      }
+    },
+    "epic": {
+      "offline-notification-body": "Onlinetjänster kan fungera sämre eftersom Epic Games servrar är offline.",
+      "offline-notification-title": "Offline"
+    },
+    "error": {
+      "recovery": "Oftast räcker det att uppdatera biblioteket. Om problemet kvarstår kan du rensa cacheminnet eller återställa Heroic.",
+      "back-to-library": "Tillbaka till biblioteket",
+      "preparing-report": "Förbereder…",
+      "version-caption": "Heroic-version",
+      "context": {
+        "error": "Fel",
+        "game": "Games",
+        "store": "Store"
+      },
+      "unknown-error": "Okänt fel"
+    },
+    "favourites": "Favoriter",
+    "game": {
+      "store": "Butik",
+      "title": "Speltitel",
+      "modify": "Ändra installation",
+      "settings": "Spelinställningar"
+    },
+    "generic": {
+      "library": {
+        "refresh": "Uppdatera biblioteket"
+      },
+      "abort": "Avbryt",
+      "install": "Installera",
+      "uninstall": "Avinstallera"
+    },
+    "globalSettings": "Globala inställningar",
+    "header": {
+      "show_favourites_only": "Visa endast favoriter",
+      "filters": "Filter",
+      "show_installed_only": "Visa endast installerade",
+      "select_all": "Markera alla",
+      "only": "endast",
+      "reset": "Återställ",
+      "no_categories": "Det finns inga anpassade kategorier. Du kan lägga till kategorier i menyn för varje spel.",
+      "categories": "Kategorier",
+      "show_support_offline_only": "Visa endast spel som fungerar offline",
+      "show_third_party_managed_only": "Visa endast spel som hanteras av tredje part",
+      "show_updates_only": "Visa endast spel med uppdateringar",
+      "platforms": "Plattformar",
+      "display": "Visning",
+      "hidden": "Dolda",
+      "non_available": "Otillgängliga",
+      "show_steam_owned_only": "Visa endast spel som du äger på Steam",
+      "show_free_only": "Gratis"
+    },
+    "help": {
+      "amdfsr": "AMD:s FSR kan höja bildfrekvensen genom att skala upp en bild med lägre upplösning i helskärmsläge. När du går från nivå 5 till 1 ökar bildkvaliteten på bekostnad av lite prestanda.",
+      "custom_themes_path": "Använd inte CSS-filer från otillförlitliga källor. Om du är osäker kan du be om en granskning i vår Discord-kanal.",
+      "custom_themes_wiki": "Läs wikin för mer information om hur du lägger till anpassade teman. Klicka här.",
+      "dxvk": "DXVK är ett Vulkan-baserat översättningslager för spel som använder DirectX 9, 10 eller 11. Det kan förbättra kompatibiliteten men också orsaka problem, särskilt i äldre DirectX-spel.",
+      "esync": "Esync kan minska den processorbelastning som wineserver orsakar i processorkrävande spel och därmed förbättra prestandan.",
+      "fsync": "Fsync kan minska den processorbelastning som wineserver orsakar i processorkrävande spel. Det kan förbättra prestandan om Linux-kärnan stöder Fsync.",
+      "game_language": {
+        "fallback": "Lämna fältet tomt för att använda samma språk som Heroic.",
+        "in_game_config": "Alla spel stöder inte den här inställningen. I vissa spel väljer du språk direkt i spelet.",
+        "valid_codes": "Vilka språkkoder som kan användas beror på spelet."
+      },
+      "gamemode": "Feral GameMode justerar automatiskt systeminställningarna medan spelet körs. Det kan förbättra prestandan.",
+      "general": "Om du redan har Epic Games Launcher installerat på ett annat ställe kan du synkronisera med det för att importera dina spel utan att hämta dem igen.",
+      "mangohud": "MangoHUD visar bland annat bildfrekvens, temperatur och belastning på processorn och grafikkortet direkt i spelet.",
+      "other": {
+        "part4": "Använd ",
+        "part5": "Spelargument",
+        "part6": " för att lägga till argument efter startkommandot, till exempel ",
+        "part7": " för att hoppa över startprogrammet i vissa spel."
+      },
+      "preferSystemLibs": "Anpassade Wine-versioner (Wine-GE, Wine-Lutris) levereras med egna biblioteksberoenden. När det här alternativet aktiveras ignoreras de medföljande biblioteken och Wine använder systemets bibliotek i stället. Varning: problem kan uppstå om beroenden saknas.",
+      "steam_path": {
+        "info": "Den här sökvägen gör att Heroic kan avgöra vilken Proton-version Steam använder när icke-Steam-spel läggs till i Steam."
+      },
+      "steamruntime": "Anpassade bibliotek från Steam som hjälper till att köra Linux- och Windows-spel (Proton). Aktivering kan förbättra kompatibiliteten.",
+      "sync": {
+        "part1": "Heroic försöker hitta rätt mapp för sparfiler, vilket fungerar i de flesta fall. Om mappen blir fel kan du ange rätt sökväg manuellt.",
+        "part2": "Om du byter prefixmapp för Wine eller Proton behöver du kontrollera sökvägen igen. Proton använder ett annat prefix (/pfx) och ett annat användarnamn (steamuser). Rensa sökvägsfältet, lämna synkroniseringsinställningarna och öppna dem igen. Då söker Heroic på nytt efter mappen med sparfiler i rätt prefix.",
+        "part3": "Vid manuell synkronisering hämtar du sparfiler från molnet eller laddar upp lokala sparfiler till molnet. Om du tvingar fram en hämtning eller uppladdning ignoreras vilken version som finns lokalt eller i molnet.",
+        "part4": "Med automatisk synkronisering synkroniseras sparfilerna varje gång du startar och avslutar ett spel."
+      },
+      "vkd3d": "VKD3D är ett Vulkan-baserat översättningslager för DirectX 12-spel. Aktivering kan förbättra kompatibiliteten avsevärt. Det påverkar inte äldre DirectX-spel, som kräver DXVK.",
+      "wine": {
+        "part1": "Heroic söker efter Wine, Proton och CrossOver i dessa mappar:",
+        "part2": "Om programmen finns någon annanstans kan du skapa en symbolisk länk i någon av de här mapparna."
+      },
+      "disable_logs": "Markera kryssrutan för att stänga av det mesta av loggningen. Kritisk information loggas alltid. Avmarkera kryssrutan innan du rapporterar ett problem.",
+      "dxvknvapi": "DXVK-NVAPI bygger på DXVK och Linux inbyggda NVAPI-stöd och gör det möjligt att använda DLSS på Nvidias grafikprocessorer.",
+      "disablePlaytimeSync": "Stänger av synkroniseringen av speltid med spelbutikens servrar. För närvarande stöds bara GOG.",
+      "gamescope": {
+        "upscaleMethod": "Uppskalningsmetoden som gamescope ska använda.",
+        "upscaleWidth": "Bredden som gamescope använder vid uppskalning. Bildförhållandet 16:9 förutsätts.",
+        "upscaleHeight": "Höjden som gamescope använder vid uppskalning. Bildförhållandet 16:9 förutsätts.",
+        "fpsLimiter": "Högsta antal bildrutor per sekund i gamescope, till exempel 60.",
+        "fpsLimiterNoFocus": "Högsta bildfrekvens i gamescope när spelet inte har fokus.",
+        "gameWidth": "Bredden på spelets bildupplösning. Gamescope utgår från bildförhållandet 16:9.",
+        "gameHeight": "Höjden på spelets bildupplösning. Gamescope utgår från bildförhållandet 16:9.",
+        "additionalOptions": "Ytterligare kommandoradsflaggor som skickas till gamescope.",
+        "forceGrabCursor": "Använd alltid relativt musläge i stället för att växla beroende på markörens synlighet. Användbart när program ofta tappar fokus."
+      },
+      "title": {
+        "accessibility": "Tillgänglighet",
+        "login": "Inloggning",
+        "settings": "Inställningar",
+        "downloadManager": "Hämtningshanterare",
+        "wineManager": "Wine-hanterare",
+        "library": "Bibliotek"
+      },
+      "content": {
+        "defaultInstallPath": "Det här är den standardsökväg som väljs när spel installeras.",
+        "settingsDefault": "Visar alla Heroic-inställningar och standardinställningar för spel.",
+        "downloadManager": "Visar pågående och tidigare hämtningar.",
+        "wineManager": "Installera olika versioner av Wine, Proton, CrossOver med mera.",
+        "library": "Visar alla spel du äger.",
+        "customThemesPath": "Läs vår wiki.",
+        "accessibility": "Visar tillgänglighetsinställningar.",
+        "login": "Logga in i de olika spelbutikerna."
+      },
+      "button": {
+        "open": "Öppna hjälpen",
+        "close": "Stäng hjälpen"
+      },
+      "msync": "Msync kan minska den processorbelastning som wineserver orsakar i processorkrävande spel. Det kan förbättra prestandan om Linux-kärnan stöder Msync.",
+      "dxfpslimit": "Ställer in en gräns för bildfrekvensen i DirectX-spel (9–12).",
+      "advertiseAvxForRosetta": "Aktiverar stöd för instruktionsuppsättningen AVX när Windows-spel körs via Rosetta på Mac-datorer med Apple Silicon. Vissa spel, till exempel Death Stranding, behöver AVX.",
+      "analytics": "Låter Heroic samla in helt anonyma uppgifter om hur programmet används för att förbättra det. Ändringen börjar gälla när du startar om Heroic.",
+      "download_proton_steam": "När alternativet är aktiverat hämtas GE-Proton till Steams mapp för kompatibilitetsverktyg i stället för till Heroics standardmapp. Mappen utgår från ”Standardsökväg för Steam” ovan.",
+      "wine-wayland": "Med Wines experimentella Wayland-drivrutin kan spel köras direkt under Wayland. Vissa spel kan sluta fungera om du aktiverar drivrutinen.",
+      "WoW64": "Med WoW64 kan du köra 32-bitars Windows-spel med 64-bitars Wine. Det kan förbättra prestandan, men vissa äldre 32-bitarsspel kan sluta fungera.",
+      "nvidiaprime": {
+        "details": "Använd det dedikerade grafikkortet för att rendera spel på datorer med flera grafikprocessorer. Behövs bara på speldatorer där grafikkortet som renderar bilden inte är anslutet direkt till skärmen (NVIDIA Optimus, AMD CrossFire).",
+        "link": "Läs mer i vår wiki"
+      },
+      "hide-window-on-protocol-launch": "Håller Heroic-fönstret dolt när ett spel startas från en extern genväg, till exempel med funktionen ”Lägg till i Steam”."
+    },
+    "info": {
+      "heroic": {
+        "click-to-see-changelog": "Klicka för att se ändringsloggen",
+        "version": "Heroic-version"
+      },
+      "save-sync": {
+        "searching": "Försöker hitta rätt mapp för sparfiler (klicka för att avbryta)"
+      },
+      "settings": "Inställningar sparas automatiskt",
+      "version": "Wine-version"
+    },
+    "infobox": {
+      "help": "Hjälp",
+      "requirements": "Systemkrav",
+      "warning": "Varning",
+      "wine-path": "Wine-sökväg",
+      "wine-repfix": {
+        "message": "Wine använder ett så kallat WINEPREFIX för att hålla Windows-program åtskilda. Prefixet innehåller Wines konfigurationsfiler och en mappstruktur som motsvarar C:-enheten i Windows. Där lagras spelets sparfiler och de beroenden du installerar med Winetricks."
+      },
+      "wine-path-invalid": "Wine-sökvägen är ogiltig. Välj en annan.",
+      "wine-path-none-found": "Ingen Wine-version hittades. Hämta en via Wine-hanteraren."
+    },
+    "install": {
+      "anticheat": {
+        "details": "Detaljer"
+      }
+    },
+    "label": {
+      "loading": "Läser in"
+    },
+    "library": {
+      "sortAscending": "Sortera stigande",
+      "sortByStatus": "Sortera efter status",
+      "sortDescending": "Sortera fallande",
+      "toggleLayout": {
+        "grid": "Växla till rutnätsvy",
+        "list": "Växla till listvy"
+      },
+      "hideAlphabetFilter": "Dölj bokstavsfiltret",
+      "showAlphabetFilter": "Visa bokstavsfiltret",
+      "gamesCount_one": "{{count}} spel",
+      "gamesCount_other": "{{count}} spel"
+    },
+    "Library": "Bibliotek",
+    "loading": {
+      "default": "Läser in",
+      "website": "Läser in webbplatsen"
+    },
+    "login": {
+      "alternative_method": "Alternativ inloggningsmetod",
+      "message": "Logga in i de spelbutiker där du har ett konto för att se dina spel i biblioteket. Du kan vara inloggad i flera butiker samtidigt.",
+      "old-mac": "Din macOS-version är {{version}}. macOS 12 eller senare krävs för att logga in.",
+      "button": "Logga in",
+      "logout_confirm": {
+        "message": "Vill du logga ut från {{store}}?",
+        "title": "Logga ut?"
+      },
+      "title_amazon": "Amazon Games",
+      "title_epic": "Epic Games",
+      "title_gog": "GOG",
+      "browse_store": "Bläddra i butiken",
+      "description_amazon": "Hämta och spela spel med Amazon Prime Gaming.",
+      "description_epic": "Köp och spela spel från Epic Games Store.",
+      "description_gog": "Köp och spela DRM-fria spel från GOG.com.",
+      "description_itchio": "Upptäck och spela indiespel från itch.io.",
+      "description_steam": "Köp och spela spel från Steam.",
+      "description_zoom": "Köp och spela DRM-fria spel från Zoom Platform.",
+      "gog_support": "Aktivera partnerlänkar till GOG för att stödja Heroic.",
+      "title_itchio": "itch.io",
+      "title_steam": "Steam",
+      "title_zoom": "Zoom Platform",
+      "gog_affiliate": {
+        "confirm": {
+          "title": "Aktivera partnerlänkar till GOG?",
+          "message": "Heroic använder partnerlänkar när du köper spel från GOG. Det hjälper till att finansiera utvecklingen utan att det kostar dig något extra. Du kan när som helst stänga av detta i de avancerade inställningarna."
+        },
+        "activate": "Aktivera nu"
+      }
+    },
+    "message": {
+      "sync": "Synkronisering slutförd",
+      "unsync": "Synkroniseringen har stängts av"
+    },
+    "notify": {
+      "error": {
+        "move": "Fel vid flytt av spelet",
+        "reparing": "Fel vid reparation"
+      },
+      "finished": {
+        "add": {
+          "steam": {
+            "corrupt": "Det gick inte att lägga till {{game}} för alla Steam-användare på datorn. Mer information finns i loggarna. Starta om Steam för att ändringarna ska börja gälla.",
+            "success": "{{game}} har lagts till i Steam. Starta om Steam för att ändringen ska börja gälla.",
+            "title": "Lades till i Steam",
+            "success-no-restart": "{{game}} har lagts till i Steam."
+          }
+        },
+        "remove": {
+          "steam": {
+            "corrupt": "Det gick inte att ta bort {{game}} för alla Steam-användare på datorn. Mer information finns i loggarna. Starta om Steam för att ändringarna ska börja gälla.",
+            "success": "{{game}} har tagits bort från Steam. Starta om Steam för att ändringen ska börja gälla.",
+            "title": "Togs bort från Steam",
+            "success-no-restart": "{{game}} har tagits bort från Steam."
+          }
+        },
+        "reparing": "Reparationen slutförd"
+      },
+      "install": {
+        "canceled": "Installation avbruten",
+        "error": "Installationen misslyckades",
+        "finished": "Installation slutförd",
+        "imported": "Spelet importerades",
+        "startInstall": "Installation påbörjad",
+        "failed": "Installationen misslyckades",
+        "paused": "Installationen har pausats"
+      },
+      "moved": "Flytten slutförd",
+      "moving": "Flyttar spel",
+      "refresh": {
+        "error": "Det gick inte att hämta utgåvor från källan, möjligen på grund av begränsningar i GitHub-API:t. Försök igen senare."
+      },
+      "uninstalled": "Avinstallation slutförd",
+      "update": {
+        "canceled": "Uppdatering avbruten",
+        "finished": "Uppdatering slutförd",
+        "started": "Uppdatering påbörjad",
+        "failed": "Uppdateringen misslyckades",
+        "paused": "Uppdateringen har pausats"
+      },
+      "import": {
+        "failed": "Importen misslyckades"
+      }
+    },
+    "offline-message": {
+      "hint": "Anslutningen kontrolleras mot följande servrar:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com och{{newline}}cloudflare-dns.com",
+      "ignore": "Ignorera",
+      "offline": "Offline",
+      "offline-retry-in": "Offline. Försöker igen om {{seconds}} sekunder.",
+      "retrying": "Försöker igen",
+      "hint-label": "Information om anslutningskontrollen"
+    },
+    "options": {
+      "advanced": {
+        "key": "Variabelnamn",
+        "placeHolderKey": "NAMN",
+        "title": "Miljövariabler",
+        "value": "Värde",
+        "placeHolderV": "VÄRDE"
+      },
+      "env_variables": {
+        "error": {
+          "empty_key": "Variabelnamn får inte vara tomma",
+          "equal_sign_in_key": "Variabelnamn får inte innehålla tecknet \"=\"",
+          "space_in_key": "Variabelnamn får inte innehålla mellanslag",
+          "duplicate_key": "Det finns redan en variabel med det här namnet"
+        },
+        "example": "Ta inte med likhetstecknet (=). För MY_FLAG=123 anger du MY_FLAG i fältet NAMN och 123 i fältet VÄRDE.",
+        "info": "Ställ in miljövariabler som ska läggas till kommandot.",
+        "clear_all_confirm": "Vill du verkligen rensa alla miljövariabler?",
+        "add_new": "Lägg till variabel",
+        "bulk_edit": "Massredigera",
+        "bulk_edit_error": "Vissa variabler är felaktiga. Kontrollera att alla rader följer formatet NYCKEL=VÄRDE."
+      },
+      "gameargs": {
+        "placeholder": "Ange argument för startprogrammet",
+        "title": "Spelargument (läggs till efter spelets startkommando)",
+        "error": {
+          "command": "Syntaxen %command% från Steam är inte giltig som ett spelargument.",
+          "env": "Miljövariabler måste konfigureras i tabellen nedan."
+        }
+      },
+      "quote-args-with-spaces": "Varning: Argument som innehåller blanksteg måste omges av citattecken, t.ex. \"sökväg/med blanksteg/\"",
+      "wrapper": {
+        "args": "Argument",
+        "arguments_example": "Exempel på argument: --arg; --extra-file=\"file-path/ with/spaces\"",
+        "exe": "Omslutande program",
+        "placeHolderKey": "Nytt omslutande program",
+        "placeHolderValue": "Argument till programmet",
+        "title": "Kommando för omslutande program:"
+      },
+      "gamescope": {
+        "nis": "NVIDIA Image Scale (NIS)",
+        "borderless": "Kantlöst",
+        "fpsLimiter": "Gräns för bildfrekvens",
+        "fullscreen": "Helskärm",
+        "fpsLimiterNoFocus": "Gräns för bildfrekvens (utan fokus)",
+        "gameHeight": "Spelets höjd",
+        "upscaleWidth": "Uppskalningsbredd",
+        "gameWidth": "Spelets bredd",
+        "upscaleHeight": "Uppskalningshöjd",
+        "interger": "Heltalsuppskalning",
+        "stretch": "Sträck bilden",
+        "windowed": "I fönster",
+        "additionalOptions": "Ytterligare alternativ"
+      }
+    },
+    "other": {
+      "gogdl-version": "GOGDL-version: ",
+      "legendary-version": "Legendary-version: ",
+      "nile-version": "Nile-version: ",
+      "aurelia-version": "Aurelia-version: "
+    },
+    "Other": "Övrigt",
+    "placeholder": {
+      "alt-gogdl-bin": "Använder den inbyggda körbara filen för GOGDL …",
+      "alt-legendary-bin": "Använder den inbyggda körbara filen för Legendary …",
+      "custom_themes_path": "Välj mappen där Heroic ska leta efter anpassade CSS-filer",
+      "dxvkfpsvalue": "Positivt heltalsvärde (t.ex. 30, 60, ...)",
+      "egs-prefix": "Prefix där EGS är installerat",
+      "prefered_language": "Språkkod med två eller fyra bokstäver, till exempel ”fr” eller ”pt-BR”",
+      "alt-nile-bin": "Använder den inbyggda körbara filen för Nile …",
+      "alt-aurelia-bin": "Använder den inbyggda körbara filen för Aurelia …"
+    },
+    "platforms": {
+      "linux": "Linux",
+      "mac": "Mac",
+      "win": "Windows",
+      "browser": "Webbläsare"
+    },
+    "please-wait": "Vänta...",
+    "progress": "Förlopp",
+    "queue": {
+      "label": {
+        "clear": "Töm listan",
+        "downloading": "Hämtar",
+        "empty": "Inget att hämta",
+        "finished": "Slutförda",
+        "queued": "I kö",
+        "paused": "Pausad"
+      }
+    },
+    "Recent": "Nyligen spelade",
+    "search": "Sök efter spel",
+    "setting": {
+      "adddesktopshortcuts": "Skapa genvägar på skrivbordet automatiskt",
+      "addgamestostartmenu": "Lägg till spel i startmenyn automatiskt",
+      "addgamestosteam": "Lägg till spel i Steam automatiskt",
+      "alt-gogdl-bin": "Välj en alternativ körbar fil för GOGDL",
+      "alt-legendary-bin": "Välj en alternativ körbar fil för Legendary",
+      "autodxvk": "Installera och uppdatera DXVK automatiskt i Wine-prefixet",
+      "autosync": "Synkronisera sparfiler automatiskt",
+      "autovkd3d": "Installera och uppdatera VKD3D automatiskt i Wine-prefixet",
+      "change-target-exe": "Välj en alternativ EXE-fil att köra",
+      "crossover-version": "Version av CrossOver eller Wine",
+      "custom_themes_path": "Sökväg till anpassade teman",
+      "customWineProton": "Anpassade sökvägar till Wine och Proton",
+      "darktray": "Använd mörk ikon i systemfältet",
+      "default-install-path": "Standardsökväg för spelinstallationer",
+      "default-steam-path": "Standardsökväg till Steam",
+      "defaultWinePrefix": "Välj mapp för nya Wine-prefix",
+      "disable_controller": "Inaktivera navigering med handkontroll i Heroic",
+      "discordRPC": "Aktivera Discord Rich Presence",
+      "download-no-https": "Hämta spel utan HTTPS (användbart för innehållsleveransnätverk, t.ex. LanCache)",
+      "egs-sync": "Synkronisera med installerade Epic-spel",
+      "enableFSRHack": "Aktivera FSR-uppskalning (kräver stöd i Wine-versionen)",
+      "eosOverlay": {
+        "cancelInstall": "Avbryt",
+        "checkForUpdates": "Sök efter uppdateringar",
+        "checkingForUpdates": "Söker efter uppdateringar...",
+        "currentVersion": "Aktuell version: {{version}}",
+        "disable": "Inaktivera",
+        "enable": "Aktivera",
+        "install": "Installera",
+        "installed": "EOS-överlägget är installerat",
+        "installing": "Installerar EOS-överlägget …",
+        "latestVersion": "Senaste version: {{version}}",
+        "notInstalled": "EOS-överlägget är inte installerat",
+        "notInstalledMsg": "EOS-överlägget är inte installerat. Vill du installera det nu?",
+        "notInstalledTitle": "Överlägget är inte installerat",
+        "remove": "Avinstallera",
+        "removeConfirm": "Vill du avinstallera EOS-överlägget?",
+        "removeConfirmTitle": "Bekräfta avinstallationen av överlägget",
+        "updateNow": "Uppdatera",
+        "updating": "Uppdaterar...",
+        "description": "Epics spelöverlägg behövs i vissa Epic-spel för vänfunktioner och prestationer"
+      },
+      "esync": "Aktivera Esync",
+      "exit-to-tray": "Minimera till systemfältet vid stängning",
+      "FsrSharpnessStrenght": "FSR-skärpa",
+      "fsync": "Aktivera Fsync",
+      "gamemode": "Använd GameMode (kräver att GameMode från Feral är installerat)",
+      "hideChangelogsOnStartup": "Visa inte ändringsloggen vid start",
+      "language": "Välj språk för Heroic",
+      "library_top_option": {
+        "disabled": "Inaktiverad",
+        "favourites": "Favoritspel",
+        "recently_played": "Nyligen spelade spel",
+        "recently_played_installed": "Nyligen spelade spel (endast installerade)"
+      },
+      "library_top_section": "Överst i biblioteket",
+      "log": {
+        "instructions": "Gå med i vår Discord-server och leta upp avsnittet ”#-support”. Läs den fästa tråden ”Read Me First | Frequently Asked Questions” och följ anvisningarna för att dela loggarna och relevant information om problemet.",
+        "instructions_title": "Hur rapporterar jag ett problem?",
+        "no-file": "Ingen loggfil hittades",
+        "show-in-folder": "Visa loggfilen i dess mapp",
+        "join-heroic-discord": "Gå med i vår Discord-server",
+        "upload": {
+          "actions": "Åtgärder",
+          "button": "Ladda upp loggfil",
+          "confirm": {
+            "title": "Ladda upp loggfilen?",
+            "content": "Vill du ladda upp ”{{name}}”?"
+          },
+          "done": {
+            "title": "Uppladdning klar",
+            "content": "Loggen har laddats upp till {{url}}. Länken har kopierats till urklipp."
+          },
+          "error": {
+            "title": "Uppladdning misslyckades",
+            "content": "Det gick inte att ladda upp loggfilen. Kontrollera Heroics allmänna logg för mer information.",
+            "manual_upload": "Klicka på ”VISA LOGGFILEN I DESS MAPP” och ladda upp filen ”launch.log” till Discord eller en fildelningstjänst."
+          },
+          "header": "Uppladdade loggfiler",
+          "delete": "Begär borttagning av loggfil",
+          "hours-ago": "Uppladdad {{hoursAgo, relativetime(hours)}}",
+          "minutes-ago": "Uppladdad {{minutesAgo, relativetime(minutes)}}",
+          "no-files": "Inga loggfiler har laddats upp",
+          "open": "Öppna den uppladdade loggfilen",
+          "title": "Loggtitel",
+          "upload-date": "Uppladdningsdatum",
+          "uploading": {
+            "content": "Laddar upp loggfilen …",
+            "title": "Laddar upp"
+          }
+        },
+        "descriptiveNames": {
+          "game-log": "Spellogg för {{gameTitle}}",
+          "gog": "GOG-logg",
+          "heroic": "Allmän Heroic-logg",
+          "legendary": "Epic Games-/Legendary-logg",
+          "nile": "Amazon-/Nile-logg",
+          "zoom": "Zoom-logg",
+          "itchio": "itch.io-logg",
+          "steam": "Steam-/Aurelia-logg"
+        },
+        "show-uploads": "Visa uppladdade loggfiler",
+        "error": "Internt fel vid läsning av loggfil",
+        "jump-to-start": "Gå till början av loggen",
+        "jump-to-end": "Gå till slutet av loggen"
+      },
+      "mangohud": "Aktivera MangoHud (kräver att MangoHud är installerat)",
+      "manualsync": {
+        "download": "Hämta",
+        "forcedownload": "Tvinga hämtning",
+        "forceupload": "Tvinga uppladdning",
+        "sync": "Synkronisera",
+        "syncing": "Synkroniserar",
+        "title": "Synkronisera sparfiler manuellt",
+        "upload": "Ladda upp"
+      },
+      "maxRecentGames": "Antal nyligen spelade spel som visas",
+      "maxworkers": "Högsta antal parallella processer per hämtning",
+      "minimize-on-launch": "Minimera Heroic efter spelstart",
+      "offlinemode": "Kör spelet i offlineläge",
+      "prefered_language": "Föredraget språk (språkkod)",
+      "preferSystemLibs": "Föredra systemets bibliotek",
+      "runexe": {
+        "title": "Kör en EXE-fil i Wine-prefixet",
+        "description": "Kör valfri körbar fil i det här prefixet, till exempel ett installationsprogram"
+      },
+      "savefolder": {
+        "not-found": "Mappen för sparfiler hittades inte. Välj den manuellt (klicka för att försöka igen).",
+        "placeholder": "Välj den mapp där spelets sparfiler finns",
+        "warning": "Kontrollera noga att sökvägen är rätt (klicka för att försöka igen)",
+        "retry": "Identifiera igen",
+        "title": "Mapp för sparfiler"
+      },
+      "select_theme": "Välj tema",
+      "showfps": "Visa bildfrekvens (DX9, 10 och 11)",
+      "start-in-tray": "Starta minimerad",
+      "winecrossoverbottle": "CrossOver-flaska",
+      "wineprefix": "Mapp för Wine-prefix",
+      "wineversion": "Wine-version",
+      "ignoreGameUpdates": "Ignorera speluppdateringar",
+      "autoUpdateGames": "Uppdatera spel automatiskt",
+      "disable_logs": "Inaktivera loggning",
+      "addgamestoapplications": "Lägg automatiskt till spel bland programmen",
+      "showMetalOverlay": "Visa statistiköverlägg",
+      "alt-nile-bin": "Välj en alternativ körbar fil för Nile",
+      "autodxvknvapi": "Installera och uppdatera DXVK-NVAPI automatiskt i Wine-prefixet",
+      "disablePlaytimeSync": "Inaktivera synkronisering av speltid",
+      "experimental_features": {
+        "enableNewDesign": "Ny design",
+        "enableHelp": "Hjälpkomponent",
+        "cometSupport": "Stöd för Comet"
+      },
+      "frameless-window": {
+        "confirmation": {
+          "message": "Funktionen är fortfarande experimentell. Rapportera gärna eventuella problem på GitHub.",
+          "title": "Experimentell funktion"
+        },
+        "description": "Använd fönster utan ram (kräver omstart)"
+      },
+      "gamescope": {
+        "enableLimiter": "Begränsa bildfrekvensen",
+        "enableUpscaling": "Aktivera uppskalning",
+        "missingMsg": "gamescope hittades inte i PATH. Installera det eller lägg till det i PATH.",
+        "enableForceGrabCursor": "Tvinga muspekaren att stanna i spelfönstret",
+        "warningFlatpak": "Ingen kompatibel version av gamescope hittades. Installera Flatpak-paketet för gamescope med körmiljön {{runtimeVersion}} och starta om Heroic.",
+        "enableHDR": "Aktivera HDR"
+      },
+      "msync": "Aktivera Msync",
+      "after-launch-script-path": "Välj ett skript att köra efter att spelet avslutats",
+      "before-launch-script-path": "Välj ett skript att köra innan spelet startas",
+      "allow_installation_broken_anticheat": {
+        "confirmation": {
+          "title": "Är du säker?",
+          "message": "Spel vars fuskskydd inte fungerar eller vars utvecklare nekar stöd för plattformen kan gå att starta, men flerspelarfunktionerna fungerar inte. Be inte om support om du ändå väljer att installera spelen.",
+          "understand": "Jag förstår"
+        },
+        "label": "Tillåt installation av spel vars fuskskydd inte fungerar eller vars utvecklare nekar stöd för plattformen"
+      },
+      "verboseLogs": {
+        "description": "Aktivera detaljerad loggning",
+        "hint": "Spara en detaljerad logg vid varje start för att underlätta felrapportering"
+      },
+      "disableUMU": "Inaktivera umu",
+      "custom_css": {
+        "warning": "Varning: detta gäller hela gränssnittet. En felaktig stil kan göra Heroic oanvändbart. Vid behov kan inställningen ändras manuellt i `~/.config/heroic/config.json`. Kopiera INTE stilar från källor du inte litar på."
+      },
+      "show_valve_proton": {
+        "confirmation": {
+          "title": "Är du säker?",
+          "dont_show": "Visa dem inte",
+          "message": "Vi rekommenderar anpassade Proton-varianter (GE-Proton, Proton-CachyOS osv.) med Heroic eftersom Valves Proton-versioner saknar Winetricks och protofixes. Du kan fortfarande använda dem om du vill.",
+          "show": "Jag förstår, visa dem"
+        },
+        "info_label": "Valves Proton-versioner ignoreras",
+        "label": "Tillåt att Valves Proton-versioner används för att köra spel",
+        "wine_selector_warning": "Valves Proton-versioner ignoreras som standard. Aktivera dem i de avancerade globala inställningarna."
+      },
+      "advertiseAvxForRosetta": "Rapportera AVX-stöd vid körning med Rosetta",
+      "analyticsOptIn": "Skicka anonyma användningsdata för att bidra till utvecklingen av Heroic",
+      "download-proton-steam": "Hämta GE-Proton till Steam-mappen",
+      "dxfpslimit": "Begränsa bildfrekvensen i DirectX-spel",
+      "no-tray-icon": "Dölj ikonen i systemfältet (kräver omstart)",
+      "wineWayland": "Aktivera Wine-Wayland (experimentellt, kräver stöd i Wine-versionen)",
+      "WoW64": "Aktivera WoW64 (experimentellt)",
+      "scripts": "Skript",
+      "disable_gog_presence": "Inaktivera uppdateringar av din spelstatus på GOG",
+      "start-in-console-mode": "Starta i konsolläge",
+      "steamRuntime": {
+        "label": "Använd Steam Runtime",
+        "noRuntimeOption": "Ingen"
+      },
+      "tools": {
+        "open": "Öppna",
+        "selectExe": "Välj EXE-fil",
+        "running": "Körs …"
+      },
+      "minimizeOnLaunch": {
+        "description": "Lägg Heroic i bakgrunden när ett spel startar"
+      },
+      "autodxvk-description": "Översätt DirectX 9-, 10- och 11-anrop till Vulkan för bättre prestanda",
+      "framelessWindow": {
+        "description": "Dölj systemets namnlist och använd Heroics egna fönsterknappar"
+      },
+      "start-in-console-mode-description": "Öppna Heroic i storbildsläget för handkontroller",
+      "msync-description": "Snabba upp flertrådade spel med macOS inbyggda synkroniseringsfunktioner",
+      "winecfg": {
+        "description": "Öppna Wine-inställningarna för det här prefixet"
+      },
+      "experimental_features_description": {
+        "enableHelp": "Visa en hjälppanel i appen som förklarar inställningen du håller pekaren över",
+        "cometSupport": "Aktivera GOG Galaxy-funktioner som prestationer och flerspelarläge"
+      },
+      "autoUpdateGames-description": "Hämta speluppdateringar så snart de släpps",
+      "analytics": {
+        "description": "Dela anonyma användningsdata för att bidra till utvecklingen av Heroic"
+      },
+      "nvidiaPrime": {
+        "description": "Kör spelet på det separata grafikkortet från NVIDIA i stället för den integrerade grafiken"
+      },
+      "gamepad-repeat-frequency": "Upprepningsfrekvens för handkontrollens knappar",
+      "fsync-description": "Snabba upp flertrådade spel med synkronisering via futex",
+      "hide-window-on-protocol-launch": "Dölj Heroic-fönstret när spel startas från heroic://-länkar",
+      "winetricks": {
+        "description": "Installera Windows-bibliotek och komponenter i det här prefixet"
+      },
+      "wow64": {
+        "description": "Kör 32-bitars spel i ett 64-bitars prefix utan att behöva ett separat prefix"
+      },
+      "showfps-description": "Visa bildfrekvensen ovanpå spelet",
+      "hideChangelogsOnStartup-description": "Hoppa över versionsinformationen som visas efter Heroic-uppdateringar",
+      "disableGOGAffiliate": "Inaktivera Heroics partnerlänk till GOG",
+      "allow-broken-anticheat": {
+        "description": "Tillåt installation av spel även om deras fuskskydd inte fungerar på det här systemet"
+      },
+      "autovkd3d-description": "Översätt DirectX 12-anrop till Vulkan",
+      "disableController": {
+        "description": "Låt Heroic ignorera inmatning från handkontrollen"
+      },
+      "addgamestosteam-description": "Skapa en Steam-genväg varje gång ett spel installeras",
+      "mangohud-description": "Visa ett överlägg med bildfrekvens, temperaturer och systembelastning",
+      "advertiseAvxForRosetta-description": "Meddela spelen att AVX är tillgängligt. Vissa spel kräver detta när de körs med Rosetta.",
+      "ignoreGameUpdates-description": "Uppdatera aldrig det här spelet, även när en ny version är tillgänglig",
+      "nvidiaprime": {
+        "description": "Tvinga spelet att använda det separata grafikkortet med NVIDIA Optimus eller AMD:s växlingsbara grafik. Använd ENDAST detta för OpenGL- och Vulkan-spel."
+      },
+      "autodxvknvapi-description": "Gör NVIDIA-funktioner som DLSS tillgängliga för spel som körs med DXVK",
+      "disableDiscounts": "Inaktivera erbjudandesidan",
+      "exit-to-tray-description": "Låt Heroic fortsätta att köras i systemfältet när du stänger fönstret",
+      "playtimeSync": {
+        "description": "Synkronisera den registrerade speltiden med spelbutiken"
+      },
+      "dxfpslimit-description": "Begränsa bildfrekvensen för DirectX-spel för att minska värmeutveckling och strömförbrukning",
+      "gamepad-initial-repeat-delay": "Fördröjning före första upprepningen av ett knapptryck på handkontrollen",
+      "darktrayicon": {
+        "description": "Använd den mörka ikonen i systemfältet så att den syns bättre på ljusa paneler"
+      },
+      "download-no-https-description": "Hämta spelfiler utan HTTPS, till exempel när du använder en lokal CDN-cache",
+      "discordRPC-description": "Visa spelet du spelar på din Discord-profil",
+      "preferSystemLibs-description": "Använd biblioteken som är installerade på systemet i stället för de medföljande",
+      "esync-description": "Snabba upp flertrådade spel med synkronisering via eventfd",
+      "disable-gog-presence": {
+        "description": "Dölj för dina vänner vilket GOG-spel du spelar"
+      },
+      "enableFSRHack-description": "Rendera spelet med lägre upplösning och skala upp bilden för att höja bildfrekvensen",
+      "offlinemode-description": "Starta spelet utan att ansluta till spelbutiken",
+      "disableUMU-description": "Starta Proton direkt i stället för via umu-startprogrammet",
+      "gamemode-description": "Be systemet prioritera spelet medan det körs",
+      "alt-aurelia-bin": "Välj en alternativ körbar fil för Aurelia",
+      "steamLaunchTarget": {
+        "downloadBuild": "Hämta",
+        "automatic": "Automatisk",
+        "fallback": "Tills vidare används den här versionen när du väljer Spela:",
+        "host": "Värdsystemets Steam",
+        "info": {
+          "host": "Värdsystemets Steam: startar den installerade Steam-klienten i bakgrunden utan att visa något fönster. Detta krävs för onlinespel, flerspelarläge och DRM.",
+          "none": "Utan Steam: startar spelet utan Steam. Onlinefunktioner och DRM-skyddade spel kanske inte fungerar.",
+          "runtime": "Steam i Wine: kör en separat Steam-klient i Wine när Steam inte är installerat på systemet."
+        },
+        "installRuntime": "Installera körmiljön för Steam",
+        "native": "Inbyggd",
+        "none": "Utan Steam",
+        "runtime": "Steam i Wine",
+        "title": "Spelversion att starta"
+      },
+      "addgamestoapplications-description": "Skapa en programgenväg varje gång ett spel installeras.",
+      "addgamestosteam-real-description": "Lägg till varje installerat spel som en genväg i Steam-biblioteket.",
+      "disableGOGAffiliateDescription": "När du köper GOG-spel via Heroic stöder du projektet.",
+      "maxworkers-description": "Fler parallella processer kan ge snabbare hämtningar, men ökar processorbelastningen och tar mer bandbredd i anspråk. Med Max används alla processorkärnor.",
+      "aurelia-idle-timeout-never": "Aldrig spelat"
+    },
+    "settings": {
+      "battlEyeRuntime": {
+        "installing": "Installerar BattlEye-körmiljön...",
+        "name": "BattlEye AntiCheat-körmiljö",
+        "hint": "Installera körmiljön som krävs för spel med BattlEye"
+      },
+      "clear-cache": "Rensa Heroics cache",
+      "copiedToClipboard": "Kopierat till urklipp!",
+      "copyToClipboard": "Kopiera alla inställningar till urklipp",
+      "default_hint": "Inställningarna i det här avsnittet används som standard när du installerar spel. För ett redan installerat spel ändrar du inställningarna med knappen Inställningar på spelsidan.",
+      "eacRuntime": {
+        "gameModeRequired": {
+          "message": "GameMode krävs för att EAC-körmiljön ska fungera med Flatpak. Vill du aktivera GameMode nu?",
+          "title": "GameMode krävs"
+        },
+        "installing": "Installerar EAC-körmiljön...",
+        "name": "EasyAntiCheat-körmiljö",
+        "hint": "Installera den körtidsmiljö som krävs av spel som skyddas av EasyAntiCheat"
+      },
+      "gameMode": {
+        "eacRuntimeEnabled": {
+          "message": "EAC-körmiljön är aktiverad men fungerar inte korrekt utan GameMode. Vill du inaktivera EAC-körmiljön och GameMode?",
+          "title": "EAC-körmiljön är aktiverad"
+        }
+      },
+      "log": {
+        "long-log-hint": "Loggen har kortats av. Endast de senaste 1 000 raderna visas!"
+      },
+      "navbar": {
+        "advanced": "Avancerat",
+        "games_settings_defaults": "Standardinställningar för spel",
+        "general": "Allmänt",
+        "log": "Logg",
+        "other": "Övrigt",
+        "sync": "Synkronisering av sparfiler i molnet",
+        "systemInformation": "Systeminformation",
+        "gamescope": "Gamescope",
+        "legacy": "Äldre",
+        "categories": "Kategorier",
+        "tabs": "Inställningsavsnitt"
+      },
+      "open-config-file": "Öppna konfigurationsfilen",
+      "reset-heroic": "Återställ Heroic",
+      "saves": {
+        "gog_linux_native_warning": "Linux-versioner av spel stöder inte GOG:s molnsparfunktion. Använd Windows-versionen i stället.",
+        "not_supported": "Det här spelet stöder inte molnsparning."
+      },
+      "systemInformation": {
+        "cpu": "Processor",
+        "gpuWithNumber": "Grafikprocessor {{number}}",
+        "steamDeck": "Steam Deck {{model}}",
+        "gpuDriver": "Drivrutin: {{driverVersion}}",
+        "os": "Operativsystem",
+        "gpu": "Grafikprocessor",
+        "osVersion": "Version {{versionNumber}}",
+        "osNameFlatpak": "{{osName}} (i Flatpak)",
+        "software": "Programvara",
+        "systemModel": "Systemmodell",
+        "memory": "Minne",
+        "copyToClipboard": "Kopiera till urklipp",
+        "memoryUsage": "{{usedGib}} av {{totalGib}}",
+        "cpuCores": "{{numOfCores}} kärnor",
+        "memoryPercent": "{{percentUsed}} % används"
+      },
+      "gamescope": {
+        "searchMsg": "Söker efter den körbara filen för gamescope."
+      },
+      "offline": {
+        "warning": "Spelet har inget uttryckligt stöd för offlineläge och kanske inte fungerar i det läget. Aktivera på egen risk."
+      },
+      "advanced": {
+        "clearCache": {
+          "help8": "Installerade spel",
+          "help2": "Tredjepartsinformation om spel (betyg, Steam-kompatibilitet, HowLongToBeat, PCGamingWiki, AppleGamingWiki)",
+          "help6": "Följande tas INTE bort:",
+          "help7": "Butiksinloggning",
+          "help5": "Information om Amazon-biblioteket (spellista och uppgifter i installationsdialogen)",
+          "help1": "Följande cachelagrade uppgifter rensas:",
+          "help10": "Heroics inställningar",
+          "help3": "Information om Legendary-biblioteket (spellista, uppgifter i installationsdialogen och spelinformation)",
+          "help4": "Information om GOG-biblioteket (spellista, uppgifter i installationsdialogen och API-uppgifter som systemkrav)",
+          "help9": "Spelinställningar",
+          "description": "Tar bort cachelagrade spel- och butiksdata så att Heroic hämtar dem igen. Dina spel, inloggningar och inställningar behålls."
+        },
+        "title": {
+          "resetHeroic": "Återställ Heroic",
+          "clearCache": "Rensa cache",
+          "clearImagesCache": "Rensa bildcache"
+        },
+        "resetHeroic": {
+          "help": "Alla inställningar och cachedata tas bort, men installerade spel och dina Epic-inloggningsuppgifter behålls. Portabla versioner (AppImage, WinPortable, ...) av Heroic måste startas om manuellt efteråt.",
+          "description": "Återställer Heroic till standardinställningarna. Installerade spel och butiksinloggningar behålls."
+        },
+        "clearImagesCache": {
+          "description": "Tar bara bort hämtade spelomslag. De hämtas sedan igen med begränsad hastighet."
+        }
+      },
+      "custom_css": {
+        "title": "Anpassad CSS-stil"
+      },
+      "launchOptions": "Startalternativ",
+      "legacy_warning": "Varning: De flesta inställningarna på den här fliken är föråldrade och kanske inte fungerar alls.",
+      "steamgriddb": {
+        "apikey": {
+          "title": "API-nyckel för SteamGridDB",
+          "placeholder": "Ange din API-nyckel för SteamGridDB här",
+          "placeholder_saved": "Nyckeln har sparats. Skriv en ny nyckel för att ersätta den eller töm fältet för att ta bort den."
+        },
+        "help": {
+          "description": "Ange din egen API-nyckel för SteamGridDB för att aktivera sökning efter spelomslag. Nyckeln lagras krypterad om systemet stöder det. Du kan hämta en på {{url}}"
+        }
+      },
+      "section": {
+        "downloads": "Hämtningar",
+        "experimental": "Experimentella funktioner",
+        "launch": "Startalternativ",
+        "wineTools": "Verktyg",
+        "wineVersion": "Wine",
+        "environment": "Omslutande program och miljö",
+        "system": "System",
+        "maintenance": "Anpassning och underhåll",
+        "behaviour": "Beteende",
+        "graphics": "Grafik och översättningslager",
+        "runtimes": "Körmiljöer",
+        "gameplay": "Spel",
+        "appearance": "Utseende",
+        "performance": "Prestanda och överlägg",
+        "locations": "Platser",
+        "winePerformance": "Prestanda",
+        "integrations": "Integrationer",
+        "controller": "Handkontroll",
+        "language": "Språk och region",
+        "privacy": "Integritet",
+        "steam": "Steam",
+        "amazon": "Amazon Games",
+        "epic": "Epic Games",
+        "gog": "GOG",
+        "gamescopeDisplay": "Visning",
+        "gamescopeAdditionalOptions": "Ytterligare alternativ"
+      },
+      "open-game-settings-file-hint": "Klicka för att öppna spelets inställningsfil",
+      "pageSubtitle": {
+        "log": "Läs och dela Heroic-loggar",
+        "games_settings_defaults": "Standardvärden som tillämpas på nyinstallerade spel",
+        "general": "Anpassa inställningarna för startprogrammet",
+        "systeminfo": "Din maskinvara och versionerna av Heroic och dess komponenter",
+        "advanced": "Beteende, experimentella funktioner och underhåll"
+      },
+      "clear-images-cache": "Rensa bildcache",
+      "gamepad": {
+        "button": {
+          "reset": "Återställ till standard",
+          "back": "Bakåt",
+          "guide": "Konsolläge"
+        }
+      }
+    },
+    "Settings": "Inställningar",
+    "sidebar": {
+      "console": "Konsolläge"
+    },
+    "status": {
+      "installing": "Installerar",
+      "logging": "Loggar in...",
+      "processing": "Bearbetar filer …",
+      "preparing_login": "Förbereder inloggning... ",
+      "installed": "Installerat",
+      "preparing": "Förbereder…"
+    },
+    "stores": "Butiker",
+    "title": {
+      "allGames": "Alla spel"
+    },
+    "toolbox": {
+      "settings": {
+        "wineprefix": "Välj en mapp för nya Wine-prefix"
+      }
+    },
+    "tooltip": {
+      "addpath": "Lägg till ny sökväg",
+      "removepath": "Ta bort sökväg"
+    },
+    "tray": {
+      "about": "Om",
+      "quit": "Avsluta",
+      "reload": "Ladda om",
+      "show": "Visa"
+    },
+    "two_col_table": {
+      "save_hint": "Ändringar i tabellen sparas inte automatiskt. Klicka på plusknappen.",
+      "add": "Lägg till",
+      "edit": "Redigera",
+      "remove": "Ta bort"
+    },
+    "userselector": {
+      "logging_out": "Loggar ut",
+      "logout": "Logga ut",
+      "quit": "Avsluta",
+      "cancel": "Avbryt",
+      "quitMessage": "Är du säker på att du vill avsluta?"
+    },
+    "webview": {
+      "controls": {
+        "back": "Gå tillbaka",
+        "forward": "Gå framåt",
+        "openInBrowser": "Öppna i webbläsare",
+        "reload": "Läs in sidan igen",
+        "enableGameInput": "Låt sidan ta emot inmatning från tangentbordet och handkontrollen",
+        "home": "Gå till spelbutikens startsida",
+        "disableGameInput": "Stäng av spelinmatningen och återgå till att navigera i Heroic"
+      }
+    },
+    "wine": {
+      "actions": "Åtgärd",
+      "manager": {
+        "link": "Wine-hanterare",
+        "not-found": "Inga Wine-versioner hittades. Klicka på uppdateringsikonen för att försöka igen.",
+        "title": "Wine-hanterare",
+        "unzipping": "Packar upp",
+        "search": "Sök efter versioner...",
+        "open_folder": "Öppna mapp",
+        "update": "Uppdatera",
+        "settings": "Inställningar",
+        "no-results": "Inga Wine-versioner matchar sökningen.",
+        "subtitle": "Hämta och hantera de Wine-, Proton- och CrossOver-versioner som Heroic kan använda"
+      },
+      "release": "Utgivningsdatum",
+      "size": "Storlek",
+      "notes": "Anteckningar"
+    },
+    "dlc": {
+      "actions": "Åtgärder",
+      "installDlcs": "Installera alla speltillägg",
+      "noDlcFound": "Inga speltillägg hittades",
+      "size": "Storlek",
+      "title": "Titel"
+    },
+    "winetricks": {
+      "install": "Installera",
+      "loading": "Läser in",
+      "installing": "Installerar: {{component}}",
+      "openGUI": "Öppna Winetricks-gränssnittet",
+      "search": "Sök efter teckensnitt eller komponenter",
+      "installed": "Installerade komponenter:",
+      "nothingYet": "Winetricks har inte installerat något än",
+      "loading-available": "Läser in tillgängliga komponenter …",
+      "no-components": "Inga tillgängliga komponenter"
+    },
+    "window": {
+      "minimize": "Minimera fönstret",
+      "maximize": "Maximera fönstret",
+      "close": "Stäng",
+      "restore": "Återställ fönstret"
+    },
+    "category-settings": {
+      "remove-category": "Ta bort kategori",
+      "delete-question": "Kategorin raderas permanent och tas bort från alla spel som tillhör den. Vill du fortsätta?",
+      "new-category": "Ny kategori",
+      "add-new-category": "Lägg till ny kategori",
+      "cancel": "Avbryt",
+      "warning": "Varning"
+    },
+    "wineExplanation": {
+      "proton-ge": "GE-Proton är en Proton-variant skapad av Glorious Eggroll. Den är avsedd att användas tillsammans med umu-startprogrammet (standard i Heroic).",
+      "gpt": "Game Porting Toolkit utvecklas av Apple och rekommenderas för Mac-datorer med Apple Silicon (M1 eller senare). Det fungerar bäst med nyare spel som använder DirectX 12.",
+      "wine-crossover": "Wine-Crossover bygger på CrossOvers Wine-projekt med öppen källkod och rekommenderas för Intel-baserade Mac-datorer och spel som använder DirectX 11 eller äldre.",
+      "wine-staging-macos": "Wine-Staging-macOS bygger på huvudgrenen av Wine och rekommenderas för Intel-baserade Mac-datorer och spel som använder DirectX 11 eller äldre, särskilt tillsammans med DXMT.",
+      "proton-cachyos": "Proton-CachyOS är en Proton-variant som underhålls av CachyOS-teamet. Den innehåller extra verktyg som DXVK-Sarek och D7VK."
+    },
+    "emptyLibrary": {
+      "noResults": "Inga spel matchar de valda filtren.",
+      "noResultsTitle": "Inga spel hittades",
+      "description": "<0>Logga in</0> med ditt Epic-, GOG.com-, Amazon-, itch.io- eller Zoom-konto så visas dina spel här. Du kan också lägga till spel från andra källor manuellt.",
+      "title": "Ditt bibliotek är tomt."
+    },
+    "adtraction-locked": {
+      "description": "Det gick inte att nå track.adtraction.com. Domänen kan vara blockerad. Om du handlar i GOG-butiken via Adtraction får Heroic ekonomiskt stöd. Om du vill bidra på det sättet kan du ta bort blockeringen.",
+      "dont-show-again": "Visa inte den här varningen igen",
+      "title": "Adtraction är blockerat"
+    },
+    "categories-manager": {
+      "add-placeholder": "Lägg till ny kategori",
+      "cancel-remove": "Avbryt borttagningen av ”{{name}}”",
+      "confirm-remove": "Bekräfta borttagningen av ”{{name}}”",
+      "add": "Lägg till",
+      "cancel-rename": "Avbryt namnbytet för ”{{name}}”",
+      "confirm-rename": "Bekräfta namnbytet från ”{{oldName}}” till ”{{newName}}”",
+      "no-categories": "Inga kategorier ännu.",
+      "remove": "Ta bort ”{{name}}”",
+      "rename": "Byt namn på ”{{name}}”",
+      "title": "Hantera kategorier"
+    },
+    "tour": {
+      "back": "Bakåt",
+      "library": {
+        "end": {
+          "intro": "Det var allt! Ha så kul med dina spel!"
+        },
+        "gameCard": "Vänsterklicka på spelkortet för att öppna spelsidan, visa detaljer och justera inställningar. Högerklicka för att öppna snabbmenyn.",
+        "search": "Använd sökfältet för att söka efter dina spel.",
+        "welcome": {
+          "intro": "Välkommen till Heroic-biblioteket! Här kan du se alla dina spel från olika butiker."
+        },
+        "searchTitle": "Sök"
+      },
+      "done": "Klart",
+      "next": "Nästa",
+      "sidebar": {
+        "version": "Här ser du vilken version av Heroic du använder. Klicka på versionsnumret för att läsa den senaste ändringsloggen. Du kan starta den här rundturen igen via hjälpikonen.",
+        "welcome": {
+          "intro": "Välkommen till Heroic! I sidofältet hittar du programmets olika delar."
+        },
+        "welcomeTitle": "Välkommen till Heroic!",
+        "generalTitle": "Allmänt"
+      },
+      "skip": "Hoppa över",
+      "startTour": "Starta rundtur"
+    },
+    "analyticsModal": {
+      "disable": "Inaktivera",
+      "enable": "Aktivera",
+      "info": {
+        "pt1": "För att förbättra programmet samlar Heroic in helt anonyma uppgifter.",
+        "pt2": "Heroic-teamet driver en egen installation av Plausible Analytics, en analysplattform med öppen källkod. Den samlar in uppgifter om programversion, operativsystem, systemarkitektur, Linuxdistribution, anslutna butiker och land.",
+        "pt3": "Heroic samlar aldrig in personuppgifter som ditt användarnamn, din IP-adress eller din e-postadress.",
+        "pt4": "Uppgifterna hjälper oss att avgöra vad vi bör prioritera utifrån våra begränsade resurser och användarnas återkoppling.",
+        "pt5": "Plausible Analytics uppfyller kraven i GDPR, CCPA och PECR.",
+        "pt6": "Du kan se vilka uppgifter som samlas in i Heroics loggar.",
+        "pt7": "Du kan ändra den här inställningen när som helst i programinställningarna."
+      },
+      "title": "Skicka anonym användningsstatistik"
+    },
+    "launch": {
+      "options": "Startalternativ..."
+    },
+    "discounts": {
+      "region": {
+        "countries": {
+          "IT": "Italien",
+          "ES": "Spanien",
+          "FI": "Finland",
+          "GR": "Grekland",
+          "RO": "Rumänien",
+          "NO": "Norge",
+          "KR": "Sydkorea",
+          "US": "USA",
+          "HU": "Ungern",
+          "PT": "Portugal",
+          "NL": "Nederländerna",
+          "AU": "Australien",
+          "TW": "Taiwan",
+          "IL": "Israel",
+          "JP": "Japan",
+          "DK": "Danmark",
+          "DE": "Tyskland",
+          "CZ": "Tjeckien",
+          "FR": "Frankrike",
+          "UA": "Ukraina",
+          "GB": "Storbritannien",
+          "SE": "Sverige",
+          "CN": "Kina",
+          "RU": "Ryssland",
+          "CA": "Kanada",
+          "PL": "Polen",
+          "BR": "Brasilien",
+          "CH": "Schweiz",
+          "TR": "Turkiet",
+          "ZA": "Sydafrika"
+        },
+        "auto": "Automatiskt ({{code}})",
+        "label": "Butiksregion"
+      },
+      "filters": {
+        "ageRating": "Lämplig ålder",
+        "price": "Pris",
+        "hideDlcs": "Dölj speltillägg",
+        "ageRatingOption": "PEGI {{age}} eller lägre",
+        "genres": "Genrer",
+        "rating": "Betyg",
+        "sort": "Sortera efter",
+        "genresPlaceholder": "Alla genrer",
+        "features": "Funktioner",
+        "featuresPlaceholder": "Alla funktioner",
+        "ageRatingAll": "Alla",
+        "pageSize": "Per sida",
+        "releaseYear": "Utgivningsår",
+        "platform": "Plattform",
+        "hideOwned": "Dölj spel jag äger",
+        "wishlistOnly": "Visa endast spel på önskelistan",
+        "platformAny": "Valfri plattform"
+      },
+      "sidebar": "Erbjudanden",
+      "sort": {
+        "priceDesc": "Pris: högst till lägst",
+        "trending": "Populärt just nu",
+        "priceAsc": "Pris: lägst till högst",
+        "releaseDesc": "Utgivningsdatum: nyast till äldst",
+        "ratingAsc": "Betyg: lägst till högst",
+        "releaseAsc": "Utgivningsdatum: äldst till nyast",
+        "ratingDesc": "Betyg: högst till lägst",
+        "discount": "Störst rabatt"
+      },
+      "noMatches": "Inga spel matchar de aktuella filtren.",
+      "aria": {
+        "pagination": "Sidnavigering",
+        "rating": "Betyg {{rating}} av 10"
+      },
+      "error": "Det gick inte att läsa in erbjudanden. Försök igen senare.",
+      "empty": "Det finns inga rabatterade spel just nu.",
+      "loading": "Läser in rabatterade spel …",
+      "pagination": {
+        "prev": "Föregående"
+      },
+      "tabs": {
+        "label": "Butik",
+        "all": "Alla butiker"
+      },
+      "titleMulti": "Erbjudanden",
+      "currency": {
+        "label": "Valuta"
+      },
+      "storeBadge": {
+        "gmgDrmHint": "Green Man Gaming – {{drm}}-nyckel som löses in utanför Heroic",
+        "gmgHint": "Green Man Gaming – nyckel till en annan butik. Spelet kan inte installeras via Heroic.",
+        "humbleHint": "Humble Bundle – nyckel till en annan butik. Spelet kan inte installeras via Heroic."
+      },
+      "affiliateBanner": "Länkarna på den här sidan är partnerlänkar. När du köper spel via dem bidrar du till utvecklingen av Heroic."
+    },
+    "steamgriddb": {
+      "error": {
+        "no-games": "Inga spel hittades",
+        "no-grids": "Inga omslag hittades för det här spelet.",
+        "search": "Det gick inte att söka efter spel. Kontrollera API-nyckeln för SteamGridDB och försök igen.",
+        "grids": "Det gick inte att hämta omslag"
+      },
+      "picker": {
+        "search": "Sök efter spel",
+        "title": "SteamGridDB-omslag",
+        "select-game": "Välj ett spel:"
+      }
+    },
+    "console": {
+      "sort": {
+        "label": "Sortera",
+        "last_played": "Senast spelat",
+        "alpha_asc": "A → Ö",
+        "alpha_desc": "Ö → A"
+      },
+      "cancel": {
+        "hintSuffix": "i 3 sekunder för att avbryta",
+        "hintPrefix": "Håll ned"
+      },
+      "quit": "Avsluta konsolläget",
+      "hints": {
+        "launch": "Starta",
+        "sort": "Sortera",
+        "navigate": "Navigera",
+        "change_store": "Byt butik"
+      },
+      "launching": "Startar",
+      "card": {
+        "needsUpdate": "Behöver uppdateras"
+      },
+      "filter": {
+        "sideload": "Övrigt",
+        "all": "Alla"
+      },
+      "empty": "Inga installerade spel att visa. Installera något först.",
+      "games": "Installerade spel",
+      "quitApp": "Avsluta programmet",
+      "loading": "Läser in ditt bibliotek …",
+      "cancelUpdate": {
+        "title": "Avbryta uppdateringen?",
+        "message": "Spelet hämtas just nu. Vill du avbryta den pågående uppdateringen?"
+      },
+      "install": {
+        "platform": "Plattform",
+        "title": "Installera spel",
+        "wineLoading": "Läser in …",
+        "path": "Installera i",
+        "wineMissing": "Ingen version vald",
+        "wine": "Wine"
+      },
+      "removeFromQueue": {
+        "message": "Spelet står i hämtningskön. Vill du ta bort det från kön?"
+      },
+      "cancelInstall": {
+        "title": "Avbryta installationen?",
+        "message": "Spelet installeras just nu. Vill du avbryta installationen?"
+      },
+      "confirm": {
+        "enter": "Öppna konsolläget",
+        "message": "I konsolläget visas Heroic i helskärm med ett gränssnitt anpassat för handkontroller. Sidofältet och fönsterknapparna döljs.",
+        "title": "Vill du öppna konsolläget?"
+      },
+      "launchError": "Det gick inte att starta spelet. Kontrollera loggarna för mer information.",
+      "launchErrorNotLoggedIn": "Det gick inte att starta spelet. Du måste först logga in i Steam.",
+      "launchErrorPrefix": "Det gick inte att starta spelet:"
+    },
+    "next": "Nästa",
+    "common": {
+      "add": "Lägg till",
+      "cancel": "Avbryt",
+      "warning": "Varning",
+      "edit": "Redigera",
+      "save": "Spara",
+      "clear_all": "Rensa allt",
+      "duplicate": "Duplicera",
+      "confirm": "Bekräfta",
+      "remove": "Ta bort"
+    },
+    "General": "Allmänt",
+    "affiliate": {
+      "gogPrompt": {
+        "title": "Stöd Heroic med dina GOG-köp",
+        "toggle": "Använd GOG:s partnerlänkar",
+        "description": "Heroic kan använda partnerlänkar när du besöker GOG-butiken. Om du klickar dig dit från Heroic och köper något får vi en liten provision från GOG utan att det kostar dig extra. Vi kan varken se eller spåra vilka spel du köper eller några andra uppgifter om dina köp. GOG får bara veta att någon kom från Heroic. Funktionen är avstängd som standard. Du kan ändra det när som helst i Heroics avancerade inställningar."
+      }
+    },
+    "cloudSync": {
+      "back": "Bakåt",
+      "button": {
+        "download": "Hämta",
+        "sync": "Synkronisera",
+        "upload": "Ladda upp",
+        "keep": "Behåll",
+        "view": "Visa"
+      },
+      "column": {
+        "file": "Fil",
+        "size": "Storlek",
+        "modified": "Ändrad"
+      },
+      "never": "Aldrig",
+      "count": {
+        "conflicts_one": "{{count}} konflikt",
+        "conflicts_other": "{{count}} konflikter",
+        "failed_one": "{{count}} misslyckades",
+        "failed_other": "{{count}} misslyckades",
+        "skipped_one": "{{count}} överhoppad",
+        "skipped_other": "{{count}} överhoppade"
+      },
+      "genericIssue": "Ett problem uppstod vid den senaste synkroniseringen.",
+      "hint": {
+        "checking": "Kontrollerar Steam Cloud…",
+        "cloudCopy": "Molnkopia från {{when}}",
+        "cloudEmpty": "Det finns ännu inget i Steam Cloud",
+        "discardCloud": "Tar bort molnkopian från {{when}}",
+        "fileCount_one": "{{count}} fil · {{size}}",
+        "fileCount_other": "{{count}} filer · {{size}}",
+        "firstUpload": "Skapar den första molnkopian",
+        "lastSync": "Senast synkroniserad {{when}}",
+        "neverSynced": "Har ännu inte synkroniserats från Heroic",
+        "replaceCloud": "Ersätter molnkopian från {{when}}"
+      },
+      "keepCloud": "Lös konflikten: behåll sparfilerna i Steam Cloud",
+      "keepLocal": "Lös konflikten: behåll sparfilerna på den här datorn",
+      "lastSync": "Senaste synkronisering: {{when}}",
+      "noFiles": "Inga filer i Steam Cloud för det här spelet.",
+      "pull": "Hämta sparfiler från molnet",
+      "push": "Ladda upp lokala sparfiler till molnet",
+      "section": {
+        "actions": "Synkroniseringsåtgärder",
+        "files": "Molnfiler"
+      },
+      "state": {
+        "conflicts": "Sparfilerna i Steam Cloud är i konflikt med sparfilerna på den här datorn",
+        "failed": "Synkroniseringen med Steam Cloud misslyckades",
+        "incomplete": "Synkroniseringen med Steam Cloud är ofullständig",
+        "ok": "Sparfilerna i Steam Cloud är aktuella",
+        "syncing": "Synkroniserar sparfiler med Steam Cloud …",
+        "unknown": "Sparfilerna har ännu inte synkroniserats med Steam Cloud"
+      },
+      "sync": "Synkronisera nu (i båda riktningarna)",
+      "syncing": "Synkroniserar… vänta.",
+      "viewFiles": "Visa sparfilerna i molnet"
+    },
+    "changelog": {
+      "view_full": "Visa hela ändringsloggen på GitHub"
+    },
+    "import-export": {
+      "action": {
+        "download": "Hämta det som saknas",
+        "ignore": "Behåll"
+      },
+      "back": "Bakåt",
+      "close": "Stäng",
+      "installed-games": "Installerade spel",
+      "next": "Nästa",
+      "per-game": "Inställningar per spel",
+      "platform": "Plattform",
+      "rollback": {
+        "saved": "Sparad"
+      },
+      "stage": {
+        "credentials": "Inloggningar i spelbutiker",
+        "globalSettings": "Globala inställningar",
+        "perGameSettings": "Inställningar per spel"
+      },
+      "step3": {
+        "title": "Globala inställningar"
+      },
+      "step4": {
+        "none": "Inga spel matchar filtret.",
+        "selectAll": "Markera alla"
+      },
+      "step5": {
+        "title": "Inloggningar i spelbutiker"
+      },
+      "step6": {
+        "prefixPath": "Wine-prefix",
+        "wine-downloadable": "Kan hämtas",
+        "wine-unavailable": "Inte tillgänglig"
+      },
+      "steps": {
+        "credentials": "Inloggningar i spelbutiker",
+        "done": "Klart",
+        "global-settings": "Globala inställningar",
+        "per-game": "Inställningar per spel"
+      },
+      "summaryValue": "Värde",
+      "version": "Heroic-version",
+      "wine-versions": "Wine-versioner"
+    },
+    "uncategorized": "Okategoriserad",
+    "zoom": {
+      "collections": {
+        "extrasGroup": "Ytterligare information",
+        "extrasSummary_one": "{{count}} filer · {{size}}",
+        "extrasSummary_other": "{{count}} filer · {{size}}",
+        "gameGroup": "Speltitel",
+        "close": "Stäng"
+      }
+    },
+    "carousel": {
+      "next": "Nästa sida",
+      "previous": "Föregående sida"
+    }
+  },
+  "gamepage": {
+    "box": {
+      "change": {
+        "message": "Spelets installationssökväg ändras. Vill du fortsätta?",
+        "path": "Välj en ny installationssökväg",
+        "title": "Ändra spelets installationssökväg"
+      },
+      "choose": "Välj",
+      "importpath": "Välj spelmappen som ska importeras",
+      "move": {
+        "message": "Detta kan ta lång tid. Vill du fortsätta?",
+        "path": "Välj vart spelet ska flyttas",
+        "title": "Flytta spelinstallationen"
+      },
+      "no": "Nej",
+      "repair": {
+        "message": "Vill du försöka reparera spelet? Detta kan ta lång tid.",
+        "title": "Verifiera och reparera"
+      },
+      "runexe": {
+        "title": "Välj EXE-fil att köra"
+      },
+      "select": {
+        "button": "Välj",
+        "image": "Välj bild"
+      },
+      "sideload": {
+        "exe": "Välj spelets körbara fil"
+      },
+      "stopInstall": {
+        "keepInstalling": "Fortsätt installationen",
+        "message": "Behåll filerna som redan har hämtats om du vill fortsätta installationen senare, eller radera dem för att frigöra diskutrymme.",
+        "title": "Avbryt installationen?",
+        "stopDeleteFiles": "Avbryt och radera filer",
+        "stopKeepFiles": "Avbryt och behåll filer",
+        "removeFromQueue": "Ta bort från kön",
+        "titleQueued": "Ta bort från kön?",
+        "messageQueued": "Inga filer har hämtats än. Du kan ta bort spelet från kön utan att några filer raderas."
+      },
+      "uninstall": {
+        "checkbox": "Ta bort Wine-prefixet: {{prefix}}{{newLine}}Även sparfiler som inte har säkerhetskopierats tas bort. Detta går inte att ångra.",
+        "message": "Vill du avinstallera ”{{title}}”?",
+        "settingcheckbox": "Radera inställningarna och loggen{{newLine}}Alla ändrade inställningar och loggen tas bort. Detta går inte att ångra.",
+        "title": "Avinstallera",
+        "prefix_warning": "Wine-prefixet för det här spelet är standardprefixet. Om du verkligen vill ta bort det måste du göra det manuellt.",
+        "dlc": "Vill du avinstallera speltillägget ”{{title}}”?",
+        "cannotUninstallEpic": "Epic-spel kan inte avinstalleras medan ett annat Epic-spel installeras.",
+        "gameIsRunning": "{{title}} körs. Stäng spelet för att avinstallera det."
+      },
+      "update": {
+        "message": "Det finns en uppdatering för spelet. Vill du uppdatera nu?",
+        "title": "Spelet behöver uppdateras"
+      },
+      "wineprefix": "Välj mapp för Wine-prefix",
+      "yes": "Ja",
+      "close": "Stäng",
+      "selectLaunchOption": {
+        "body": "Välj hur spelet ska startas. Du kan ändra valet senare i spelinställningarna:",
+        "title": "Välj startalternativ ({{seconds}} s)"
+      },
+      "warning": {
+        "title": "Varning"
+      },
+      "sync": {
+        "force_download_warning": "De lokala sparfilerna raderas. Vill du fortsätta?",
+        "force_upload_warning": "Sparfilerna i molnet skrivs över. Vill du fortsätta?"
+      },
+      "offline_warning": {
+        "message": "Det här spelet kanske inte fungerar korrekt offline. Vill du spela ändå?",
+        "playAnyway": "Spela ändå",
+        "title": "Varning för offlineläge"
+      },
+      "ok": "OK",
+      "cancel": "Avbryt"
+    },
+    "button": {
+      "add_to_favourites": "Lägg till i favoriter",
+      "cancel": "Pausa eller avbryt",
+      "continue": "Fortsätt hämtningen",
+      "finish": "Slutför",
+      "force_update": "Tvinga fram en uppdatering om en finns",
+      "force-innstall": "Tvinga fram installation",
+      "hide_game": "Dölj spelet",
+      "import": "Importera spel",
+      "install": "Installera",
+      "no-path-selected": "Ingen sökväg har valts",
+      "queue": {
+        "remove": "Ta bort från kön"
+      },
+      "remove_from_favourites": "Ta bort från favoriter",
+      "remove_from_recent": "Ta bort från nyligen spelade",
+      "running-setup": "Installationsprogrammet körs …",
+      "sideload": {
+        "edit": "Redigera program/spel"
+      },
+      "unhide_game": "Visa spelet igen",
+      "uninstall": "Avinstallera",
+      "update": "Uppdatera",
+      "details": "Detaljer",
+      "changelog": "Visa ändringslogg",
+      "browse_files": "Bläddra bland filer",
+      "browse_wine_prefix": "Bläddra i Wine-prefixet",
+      "play": "Spela",
+      "edit-game": "Redigera spelet",
+      "favourite": "Lägg till i favoriter",
+      "unfavourite": "Ta bort från favoriter",
+      "backToLibrary": "Tillbaka till biblioteket",
+      "steamStore": "Öppna Steam-sidan",
+      "back": "Bakåt",
+      "next": "Nästa",
+      "skip-installer": {
+        "title": "Hoppa över",
+        "subtitle": "Jag har redan en körbar fil som jag kan starta spelet med."
+      },
+      "run-installer": {
+        "subtitle": "Jag måste köra spelets installationsprogram innan jag kan spela.",
+        "title": "Kör installationsprogrammet"
+      },
+      "skip-waiting": "Hoppa över väntan"
+    },
+    "cloud_save_unsupported": "Stöds inte",
+    "disabled": "Inaktiverad",
+    "enabled": "Aktiverad",
+    "game": {
+      "downloadSize": "Hämtningsstorlek",
+      "firstPlayed": "Spelades första gången",
+      "getting-download-size": "Kontrollerar hur mycket som ska hämtas",
+      "getting-install-size": "Kontrollerar hur mycket utrymme installationen kräver",
+      "installSize": "Installationsstorlek",
+      "language": "Språk",
+      "lastPlayed": "Spelades senast",
+      "neverPlayed": "Aldrig",
+      "platform": "Välj vilken plattformsversion som ska installeras",
+      "requirements": "Systemkrav",
+      "totalPlayed": "Speltid",
+      "dlcs": "Speltillägg",
+      "branch": {
+        "disabled": "Inaktiverad",
+        "password": "Ange lösenordet för den privata kanalen",
+        "select": "Välj betakanal",
+        "setPrivateBranchPassword": "Ange lösenordet för den privata kanalen"
+      },
+      "builds": {
+        "version": "Version",
+        "buildsSelector": "Välj spelversion",
+        "toggle": "Behåll en viss version av spelet"
+      },
+      "changelogFor": "Ändringslogg för {{gameTitle}}",
+      "modify": "Ändra installation",
+      "extra_info": "Ytterligare information",
+      "achievements": "Prestationer",
+      "tabs": "Spelinformation",
+      "hoursPlayedShort": "{{hours}} h",
+      "about": "Om",
+      "detailsSection": "Detaljer",
+      "heroicLogoAlt": "Heroic Games Launchers logotyp",
+      "info": "Info",
+      "installation": "Installation",
+      "backgroundAlt": "Bakgrundsbild för {{title}}",
+      "coverAlt": "Omslag till {{title}}",
+      "logoAlt": "Logotyp för {{title}}",
+      "openStorePage": "Öppna spelets butikssida",
+      "screenshotAlt": "Skärmbild {{index}} från {{title}}",
+      "screenshots": "Skärmbilder",
+      "showLess": "Visa mindre",
+      "showMore": "Visa mer"
+    },
+    "gamecard": {
+      "moving": "Flyttar",
+      "repairing": "Reparerar"
+    },
+    "generic": {
+      "noDescription": "Beskrivning saknas"
+    },
+    "hours": "Timmar",
+    "how-long-to-beat": {
+      "completionist": "100 %",
+      "main-plus-extras": "Huvudberättelse + extrainnehåll",
+      "main-story": "Huvudberättelse"
+    },
+    "howLongToBeat": "Tid för att klara spelet",
+    "info": {
+      "canRunOffline": "Internetanslutning krävs",
+      "installedPlatform": "Plattform för den installerade versionen",
+      "path": "Installationssökväg",
+      "size": "Storlek",
+      "syncsaves": "Synkronisera sparfiler",
+      "version": "Version",
+      "clickToOpen": "Klicka för att öppna",
+      "game-scores": "Spelbetyg",
+      "protondb-compatibility-info": "Kompatibilitetsnivå för Proton",
+      "steamdeck-compatibility-info": "Kompatibilitet med Steam Deck",
+      "third-party-app": "Tredjepartshanterare",
+      "steamdeck": {
+        "unsupported": "Stöds inte",
+        "verified": "Verifierat",
+        "unknown": "Okänt",
+        "playable": "Spelbart"
+      },
+      "developer": "Utvecklare",
+      "dlc": {
+        "disabled": "Inaktiverat – klicka för att aktivera",
+        "enabled": "Aktiverat – klicka för att inaktivera",
+        "notBought": "Du äger inte tillägget"
+      },
+      "scoreNotAvailable": "Betyg saknas"
+    },
+    "install": {
+      "disk-space-left": "Tillgängligt utrymme",
+      "not-enough-disk-space": "För lite diskutrymme",
+      "path": "Välj installationssökväg",
+      "path-not-writtable": "Varning: sökvägen kanske inte är skrivbar.",
+      "space-after-install": "Efter installation",
+      "wineprefix": "Wine-prefix",
+      "wineversion": "Wine-version",
+      "anticheat-warning": {
+        "cancel": "Nej",
+        "title": "Fuskskyddet fungerar inte eller saknar stöd för plattformen",
+        "install_anyway": "Ja, jag förstår att flerspelarläget inte kommer att fungera",
+        "multiplayer_message": "Fuskskyddet fungerar inte eller så har stöd för plattformen nekats. Spelet kan gå att starta, men flerspelarläget kommer inte att fungera. Vill du installera det ändå?",
+        "ok": "OK",
+        "disabled_installation": "Spelets fuskskydd är inte kompatibelt med ditt operativsystem, eller så har spelutvecklarna inte aktiverat stödet. Flerspelarläget kommer därför inte att fungera. Varken du eller Heroic-teamet kan åtgärda det.<br /><br />Om du ändå vill installera och prova spelet går du till Inställningar → Avancerat och tillåter installation av spel där fuskskyddet inte fungerar eller stöd har nekats.<br /><br />Det finns ingen lösning på problemet och du riskerar att bli avstängd från spelet."
+      },
+      "flatpak-path-not-writtable": "Fel: Flatpak saknar åtkomst till den här sökvägen. Data kommer att gå förlorade.",
+      "free": "ledigt",
+      "steam-no-libraries": "Inga Steam-biblioteksmappar hittades – lägg först till en enhet i Steam.",
+      "steam-path": "Installationssökväg (Steam-bibliotek)",
+      "linux-arm-native-warning": "Linuxversionen är byggd för x86_64 och behöver en emulator som FEX för att kunna köras på ARM. Vi rekommenderar att du installerar Windowsversionen.",
+      "tabs": {
+        "dlcs": "Speltillägg",
+        "installation": "Installation",
+        "wine": "Wine",
+        "ariaLabel": "Installationsflikar",
+        "components": "Komponenter"
+      },
+      "components": {
+        "required": "Obligatorisk"
+      }
+    },
+    "label": {
+      "game": {
+        "third-party-game": "Tredjepartsspel stöds inte",
+        "not-installable-game": "Spelet kan inte installeras"
+      },
+      "playing": {
+        "start": "Spela",
+        "stop": "Spelet körs (stoppa)",
+        "start_with_logs": "Spela med loggning",
+        "start_with_logs_hint": "Startar spelet och sparar en detaljerad logg som du kan använda för att rapportera problem."
+      },
+      "saves": {
+        "syncing": "Synkroniserar sparfiler"
+      },
+      "launching": "Startar",
+      "winetricks": "Installerar Winetricks-paket",
+      "redist": "Installerar redistribuerbara komponenter",
+      "releaseDate": "Utgivningsdatum",
+      "steam-family-share": "Familjedelning på Steam"
+    },
+    "launch": {
+      "default": "Standard"
+    },
+    "not_logged_in": {
+      "epic": "Du är inte inloggad med ett Epic-konto i Heroic. Logga in med knappen nedan i stället för på butikssidan:",
+      "gog": "Du är inte inloggad med ett GOG-konto i Heroic. Logga in med knappen nedan i stället för på butikssidan:",
+      "login": "Logga in",
+      "title": "Du är inte inloggad",
+      "amazon": "Du är inte inloggad med ett Amazon-konto i Heroic. Logga in med knappen nedan i stället för på butikssidan:",
+      "zoom": "Du är inte inloggad med ett Zoom-konto i Heroic. Logga in med knappen nedan i stället för på butikssidan:"
+    },
+    "report_problem": "Rapportera ett problem med att köra spelet",
+    "sdl": {
+      "title": "Välj vilka komponenter som ska installeras"
+    },
+    "setting": {
+      "winecrossoverbottle": "CrossOver-flaska",
+      "show-wine-settings": "Visa Wine-inställningar",
+      "warn-use-shared-wine-config": "Använd bara det här alternativet om du vet vad du gör.<br />Om flera spel delar Wine-prefix kan det uppstå problem när spelen kräver komponenter som inte är kompatibla med varandra.",
+      "use-shared-wine-config": "Använd delat Wine-prefix"
+    },
+    "sideload": {
+      "field": {
+        "title": "Titel"
+      },
+      "info": {
+        "exe": "Välj körbar fil",
+        "title": "Spelets eller programmets titel",
+        "broser": "Webbadress",
+        "useragent": "Anpassad användaragent",
+        "fullscreen": "Starta i helskärmsläge (tryck på F11 för att lämna helskärmsläget)",
+        "image-hint": "Kvadratisk bild (klicka på bilden för att söka på SteamGridDB)",
+        "cover-hint": "Omslagsbild eller bannerbild (klicka på bilden för att söka på SteamGridDB)",
+        "proton-shortcuts": "Hittade program",
+        "no-proton-shortcuts": {
+          "title": "Inga genvägar hittades",
+          "subtitle": "Heroic hittade inga installerade program. Välj den körbara filen manuellt."
+        }
+      },
+      "placeholder": {
+        "image": "Klistra in en bildadress eller välj en bild från datorn",
+        "title": "Ange spelets eller programmets titel",
+        "url": "Klistra in spelets webbadress",
+        "useragent": "Ange vilken användaragent som ska användas för det här webbaserade programmet eller spelet"
+      },
+      "import-hint": {
+        "title": "Viktigt! Lägger du till ett spel från Epic, GOG eller Amazon?",
+        "content": "Använd inte den här funktionen för det.<br /><3>Logga in</3> i butiken, leta upp spelet i ditt bibliotek, öppna installationsdialogen och klicka på ”Importera spel”."
+      },
+      "images": {
+        "preview": "Förhandsvisning",
+        "heading": "Välj spelomslag",
+        "subheading": "Välj en kvadratisk omslagsbild och en bannerbild, eller sök efter bilder på SteamGridDB."
+      },
+      "step": {
+        "compat": "Kompatibilitet",
+        "finish": "Slutför",
+        "images": "Bilder",
+        "install": "Installation",
+        "install-desc": "Kör installationsprogrammet",
+        "finish-desc": "Körbar fil och inställningar",
+        "meta": "Metadata",
+        "meta-desc": "Namn och plattform",
+        "compat-desc": "Inställningar för Wine och Proton",
+        "images-desc": "Omslagsbild och bannerbild"
+      },
+      "install": {
+        "installing": "Installerar {{title}}…",
+        "waiting-log": "Väntar på meddelanden från installationsprogrammet …"
+      },
+      "presets": {
+        "step": {
+          "install": "Installation",
+          "options": "Alternativ",
+          "options-desc": "Körbar fil och inställningar"
+        },
+        "running": {
+          "waiting-log": "Väntar på meddelanden från installationsprogrammet …"
+        },
+        "closing": {
+          "cancel": "Fortsätt installationen"
+        },
+        "warning": {
+          "cancel": "Avbryt"
+        },
+        "cancel": "Avbryt",
+        "installed": "Installerad",
+        "add": "Lägg till",
+        "badge-launcher": "Starta"
+      },
+      "advanced": {
+        "title": "Avancerat"
+      }
+    },
+    "specs": {
+      "minimum": "Minimikrav",
+      "recommended": "Rekommenderade krav",
+      "notes": "Anteckningar",
+      "other": "Övrigt"
+    },
+    "status": {
+      "gameNotAvailable": "Spelet är inte tillgängligt",
+      "hasUpdates": "Ny version tillgänglig!",
+      "installed": "Installerat",
+      "installing": "Installerar",
+      "moving": "Flyttar installationen …",
+      "notinstalled": "Spelet är inte installerat",
+      "notSupported": "Stöds inte",
+      "notSupportedGame": "Stöds inte",
+      "processing": "Bearbetar filer …",
+      "queued": "I kö",
+      "reparing": "Reparerar spelet …",
+      "this-game-uses-third-party": "Spelet använder ett tredjepartsstartprogram och stöds inte ännu",
+      "totalDownloaded": "Totalt hämtat",
+      "uninstalling": "Avinstallerar",
+      "updating": "Uppdaterar spelet",
+      "playing": "Spelar",
+      "syncingSaves": "Synkroniserar sparfiler",
+      "launching": "Startar",
+      "downloading": "Hämtar",
+      "extracting": "Packar upp",
+      "gog-goodie": "Det här spelet verkar inte gå att installera. Se vilket innehåll du kan hämta på https://gog.com/account",
+      "goodie": "Kan inte installeras",
+      "winetricks": "Tillämpar Winetricks-korrigeringar",
+      "redist": "Installerar redistribuerbara komponenter ({{redist}})",
+      "importing": "Importerar",
+      "removed": "Borttaget",
+      "unavailable": "Inte tillgängligt",
+      "delisted": "Säljs inte längre",
+      "moving-preparing": "Förbereder…",
+      "moving-short": "Flyttar",
+      "paused": "Pausad"
+    },
+    "submenu": {
+      "addShortcut": "Skapa genväg",
+      "addToSteam": "Lägg till i Steam",
+      "change": "Ändra installationssökväg",
+      "disableEosOverlay": "Inaktivera EOS-överlägget",
+      "enableEosOverlay": "Aktivera EOS-överlägget",
+      "move": "Flytta spelet",
+      "protondb": "Kontrollera kompatibiliteten",
+      "removeFromSteam": "Ta bort från Steam",
+      "removeShortcut": "Ta bort genvägar",
+      "settings": "Inställningar",
+      "store": "Butikssida",
+      "verify": "Verifiera och reparera",
+      "logs": "Loggar",
+      "categories": "Kategorier",
+      "options": "Alternativ"
+    },
+    "help": {
+      "cloud_save_unsupported": "Spelet stöder inte sparfiler i molnet enligt spelutvecklarna. Vissa spel har ett eget system för att spara i molnet.",
+      "content": {
+        "gamePage": "Här visas information om spelet och vad du kan göra med det. Öppna menyn med tre punkter för fler alternativ."
+      },
+      "title": {
+        "gamePage": "Spelsida"
+      }
+    },
+    "modifyInstall": {
+      "redMod": {
+        "collapsible": "REDmod-integrering",
+        "enable": "Aktivera moddar"
+      },
+      "dlcsCollapsible": "Speltillägg",
+      "versionCollapsable": "Spelversion",
+      "nodlcs": "Inga speltillägg är tillgängliga",
+      "steam": {
+        "oneLanguage": "Spelet finns bara på ett språk.",
+        "noInfo": "Aurelia kunde inte visa vilka språk spelet stöder. Kontrollera att du är inloggad på Steam.",
+        "noLanguages": "Du behöver en nyare version av Aurelia för att byta språk i ett Steam-spel."
+      }
+    },
+    "third-party-managed": {
+      "header": "Det här spelet hanteras av ett tredjepartsprogram",
+      "notice1": "Det här spelet hanteras av tredjepartsprogrammet ”{{application_name}}”",
+      "notice2": "När du klickar på Installera startar Heroic programmet för att slutföra installationen"
+    },
+    "Open": "Öppna",
+    "queue": {
+      "label": {
+        "canceled": "Avbruten",
+        "remove": "Ta bort från hämtningar",
+        "resume": "Återuppta hämtningen",
+        "pause": "Pausa hämtningen"
+      }
+    },
+    "wikiLink": "Viktig information om spelet: <1>Öppna sidan</1>",
+    "open-saves-folder": "Öppna mappen med sparfiler",
+    "edit-game": {
+      "advanced": "Avancerat",
+      "placeholder": {
+        "image": "Klistra in en bildadress"
+      },
+      "title": "Redigera spelet",
+      "sgdb": {
+        "no-key-link": "Inställningar → Avancerat",
+        "no-key-prefix": "För att kunna söka efter omslagsbilder på SteamGridDB behöver du lägga till en API-nyckel under"
+      },
+      "square": "Kvadratisk bild",
+      "info": {
+        "cover": "Omslagsbild",
+        "square": "Kvadratisk bild"
+      },
+      "reset": "Återställ till standard",
+      "cover": "Omslagsbild"
+    },
+    "itchio": {
+      "import": {
+        "warning": "Om mappen har installerats med itch.io-appen importeras hela spelet med stöd för uppdateringar. För andra mappar kan Heroic inte söka efter uppdateringar. Spelfilerna finns då kvar om du avinstallerar spelet."
+      },
+      "status": {
+        "bundle": "Paket",
+        "unowned": "Du äger inte spelet",
+        "free": "Gratis"
+      },
+      "catalog": {
+        "added": {
+          "message": "Spelet har lagts till i din samling ”heroic” på itch.io.",
+          "title": "Spelet har lagts till i din katalog"
+        },
+        "failed": {
+          "title": "Det gick inte att lägga till spelet i din katalog"
+        }
+      },
+      "locked": {
+        "add": "Lägg till i katalogen",
+        "message": "Heroic kan inte installera spelet eftersom du inte äger det och det inte är gratis på itch.io. Du kan lägga till det i din itch.io-katalog för att behålla det i det här biblioteket.",
+        "open": "Öppna på itch.io",
+        "title": "Inte tillgängligt i Heroic"
+      }
+    },
+    "steam": {
+      "data": {
+        "achievements": "prestationer",
+        "dlc": "speltillägg",
+        "installInfo": "information om hämtningens storlek",
+        "launchOptions": "startalternativ",
+        "storeInfo": "butiksinformation"
+      },
+      "loggedOut": {
+        "failed": "Det gick inte att hämta {{data}}.",
+        "message": "Onlinefunktioner kanske inte fungerar.",
+        "title": "Steam-kontot är inte inloggat i Heroic"
+      }
+    },
+    "store_status_warning": {
+      "agree": "Jag godkänner",
+      "cancel": "Avbryt",
+      "title": "Observera",
+      "delisted": "{{title}} säljs inte längre på Steam.\n\nSpelet bör fortfarande gå att starta, men det kan hända att det inte längre får några uppdateringar.",
+      "removed": "{{title}} har tagits bort från Steam.\n\nOnlinefunktionerna kanske inte fungerar och det är möjligt att spelet inte går att starta."
+    },
+    "scan-games": {
+      "button": "Installerade spel",
+      "cancel": "Avbryt",
+      "title": "Installerade spel"
+    }
+  },
+  "login": {
+    "button": {
+      "login": "Logga in",
+      "open": "Öppna länk",
+      "copy": "Kopiera",
+      "copied": "Kopierat!",
+      "loading": "Laddar",
+      "error": "Fel, försök med en annan kod",
+      "close": "Stäng",
+      "itchio_error": "Fel, prova en annan API-nyckel"
+    },
+    "message": {
+      "part1": "För att logga in och installera spel behöver du först följa stegen nedan:",
+      "part2": "Öppna",
+      "part3": "Epic Store här",
+      "part4": ", logga in på ditt konto och kopiera",
+      "part5": "auktoriseringskoden",
+      "part6": "Klistra in",
+      "part7": "auktoriseringskoden",
+      "part8": "i fältet nedan och klicka på knappen Logga in."
+    },
+    "welcome": "Välkommen!",
+    "itchio": {
+      "paste_and_login": "Klistra in från urklipp och logga in",
+      "api_key_placeholder": "Klistra in din API-nyckel",
+      "instructions": "Om den vanliga inloggningen till itch.io inte fungerar kan du ansluta med en personlig API-nyckel i stället. Gå till sidan för itch.io API-nycklar, skapa en nyckel och klistra in den nedan."
+    },
+    "sid": {
+      "paste_and_login": "Klistra in från urklipp och logga in",
+      "placeholder": "Klistra in SID-koden här"
+    },
+    "steam": {
+      "accountName": "Logga in med kontonamn",
+      "error": "Inloggningen misslyckades. Kontrollera dina inloggningsuppgifter och Steam Guard-kod.",
+      "guard": {
+        "device": "Ange din Steam Guard-kod",
+        "deviceConfirmation": "Godkänn den här inloggningen i Steam Mobile-appen.",
+        "email": "Ange koden som skickades till din e-post",
+        "placeholder": "Steam Guard-kod"
+      },
+      "notice": {
+        "agree": "Jag godkänner",
+        "text": "Steam-klienten måste vara installerad för att använda den här funktionen.\n\nSteam-stödet är nytt, så vissa spel kanske inte startar, inklusive spel från Valve som Half-Life 2.\n\nOnlinespel kan behöva att Steam-klienten körs, och spel med anti-cheat fungerar sannolikt inte.\n\nRapportera gärna problem på Discord eller GitHub.",
+        "title": "Observera"
+      },
+      "password": "Lösenord",
+      "qr": {
+        "caption": "Använd Steam Mobile-appen för att logga in via QR",
+        "denied": "Inloggningen nekades i Steam Mobile-appen.",
+        "error": "QR-inloggningen misslyckades. Försök igen.",
+        "expired": "QR-koden gick ut innan den godkändes. Försök igen.",
+        "offline": "Det gick inte att nå Steam. Kontrollera internetanslutningen.",
+        "scanned": "Skannad – godkänn inloggningen i Steam Mobile-appen.",
+        "title": "Eller logga in med QR"
+      },
+      "signingIn": "Loggar in…",
+      "submitCode": "Skicka kod",
+      "username": "Användarnamn",
+      "welcome": "Logga in på Steam"
+    }
+  }
+}

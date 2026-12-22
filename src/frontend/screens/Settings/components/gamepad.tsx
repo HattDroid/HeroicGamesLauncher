@@ -12,7 +12,6 @@ import { type RemappableGamepadAction } from 'common/types'
 import { MenuItem } from '@mui/material'
 import { useEffect, useState } from 'react'
 import { useControllerBattery } from 'frontend/hooks/useControllerBattery'
-import './DetectedControllers.css'
 
 export const GamepadDeadzone = () => {
   const { t } = useTranslation()
@@ -127,7 +126,6 @@ export const GamepadButtonMapping = () => {
   const { t } = useTranslation()
   const [mapping, setMapping] = useSetting('gamepadButtonMapping', {})
 
-  // keys are written as literal `t()` calls so i18next-parser keeps them
   const labels: Record<RemappableGamepadAction, string> = {
     mainAction: t('settings.gamepad.button.main', 'Confirm / select'),
     back: t('settings.gamepad.button.back', 'Back'),

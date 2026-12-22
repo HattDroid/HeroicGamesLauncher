@@ -2,7 +2,6 @@ import React, { ReactNode, useContext, useEffect, useRef } from 'react'
 import classnames from 'classnames'
 import InfoTooltip from '../InfoTooltip'
 import ContextProvider from 'frontend/state/ContextProvider'
-import './index.css'
 
 interface TextInputFieldProps extends Omit<
   React.InputHTMLAttributes<HTMLInputElement>,

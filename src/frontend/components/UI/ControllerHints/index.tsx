@@ -12,7 +12,6 @@ import {
   hasSwitchableTablist
 } from 'frontend/helpers/settingsFocus'
 
-import './index.css'
 
 // glyphs exist for buttons 0-11 only
 const readBoundButtons = () => ({

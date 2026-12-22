@@ -308,10 +308,6 @@ export function isSideloadPresetAvailableOn(
   return preset.platforms.includes(platform)
 }
 
-/**
- * Static t() calls keep the preset catalog discoverable by i18next-parser.
- * Do not turn these keys into dynamically built strings.
- */
 export function getSideloadPresetText(
   t: TFunction<'gamepage'>,
   preset: SideloadPreset

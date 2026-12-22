@@ -151,7 +151,6 @@ const contextMenu = (
 }
 
 // Exported only for testing purpose
-// ts-prune-ignore-next
 export const testingExportsTrayIcon = {
   contextMenu,
   getIcon

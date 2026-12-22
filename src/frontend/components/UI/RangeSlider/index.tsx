@@ -1,6 +1,5 @@
 import { ReactNode } from 'react'
 import { Slider } from '@mui/material'
-import './index.css'
 
 interface RangeSliderProps {
   value: [number, number]

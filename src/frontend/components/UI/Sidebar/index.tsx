@@ -3,7 +3,6 @@ import classNames from 'classnames'
 
 import CurrentDownload from './components/CurrentDownload'
 import SidebarLinks from './components/SidebarLinks'
-import './index.scss'
 import HeroicVersion from './components/HeroicVersion'
 import SidebarTour, { SIDEBAR_TOUR_ID } from './components/SidebarTour'
 import { DMQueueElement, DownloadManagerState } from 'common/types'

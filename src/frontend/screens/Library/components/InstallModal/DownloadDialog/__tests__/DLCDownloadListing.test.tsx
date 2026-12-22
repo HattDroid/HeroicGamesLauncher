@@ -5,15 +5,9 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { createInstance } from 'i18next'
 import { I18nextProvider } from 'react-i18next'
 import { DLCInfo } from 'common/types/legendary'
-import translation from '../../../../../../../../public/locales/en/translation.json'
+import { translation } from '../../../../../../../../public/locales/en.json'
 import DLCDownloadListing from '../DLCDownloadListing'
 
-jest.mock('frontend/components/UI/SettingsCard/index.css', () => ({}))
-jest.mock('frontend/components/UI/ToggleSwitch/index.css', () => ({}))
-jest.mock('frontend/components/UI/SettingRow/index.css', () => ({}))
-jest.mock('frontend/components/UI/InfoTooltip/index.css', () => ({}))
-jest.mock('frontend/components/UI/Icon/index.css', () => ({}))
-jest.mock('frontend/components/UI/Panel/index.css', () => ({}))
 
 const dlcs = [
   { app_name: 'dlc-1', title: 'DLC One' },

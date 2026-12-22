@@ -1,5 +1,4 @@
 import type { LucideIcon } from 'lucide-react'
-import './index.css'
 
 type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 

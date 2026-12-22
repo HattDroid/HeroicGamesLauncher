@@ -1,6 +1,8 @@
 import React, { lazy, Suspense, useContext } from 'react'
 
 import './App.css'
+import 'intro.js/introjs.css'
+import './components/index.scss'
 import {
   createHashRouter,
   Navigate,

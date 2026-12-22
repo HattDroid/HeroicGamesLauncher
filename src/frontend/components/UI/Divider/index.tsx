@@ -1,5 +1,4 @@
 import classNames from 'classnames'
-import './index.scss'
 
 interface DividerProps {
   className?: string

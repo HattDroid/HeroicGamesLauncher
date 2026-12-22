@@ -1,7 +1,6 @@
 import LibrarySearchBar from '../LibrarySearchBar'
 import CategoryFilter from '../CategoryFilter'
 import LibraryFilters from '../LibraryFilters'
-import './index.css'
 
 export default function Header() {
   return (

@@ -1,5 +1,4 @@
 import classNames from 'classnames'
-import './index.css'
 
 interface ScoreProps {
   label: string

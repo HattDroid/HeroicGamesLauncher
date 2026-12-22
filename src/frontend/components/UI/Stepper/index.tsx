@@ -1,7 +1,6 @@
 import { Check } from 'lucide-react'
 import classNames from 'classnames'
 import Icon from '../Icon'
-import './index.scss'
 
 export interface StepperStep {
   title: string

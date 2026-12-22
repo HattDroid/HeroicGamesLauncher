@@ -9,7 +9,6 @@ import useUploadedLogFiles from 'frontend/state/UploadedLogFiles'
 import type { UploadedLogData } from 'common/types'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 
-import './UploadedLogFilesList.css'
 
 interface UploadedLogFileItemProps extends UploadedLogData {
   url: string

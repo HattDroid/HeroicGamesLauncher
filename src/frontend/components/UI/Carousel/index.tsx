@@ -7,7 +7,6 @@ import CachedImage from '../CachedImage'
 import Icon from '../Icon'
 import FullscreenViewer from './FullscreenViewer'
 import { resolveThumbnailSource } from './thumbnail'
-import './index.css'
 
 export interface CarouselImage {
   src: string

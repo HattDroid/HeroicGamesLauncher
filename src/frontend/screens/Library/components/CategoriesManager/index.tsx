@@ -5,7 +5,6 @@ import ContextProvider from 'frontend/state/ContextProvider'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import { Icon, TextInputField } from 'frontend/components/UI'
 import Button from 'frontend/components/UI/Button'
-import './index.css'
 import { Check, Pencil, Plus, Trash2, X } from 'lucide-react'
 
 function CategoryItem({ name }: { name: string }) {

@@ -42,8 +42,8 @@ import 'backend/discounts'
 import 'backend/importExport'
 import { cpus } from 'os'
 import { existsSync, readdirSync, readFileSync } from 'graceful-fs'
+import { readFile } from 'fs/promises'
 
-import Backend from 'i18next-fs-backend/cjs'
 import i18next from 'i18next'
 import { DXVK, Winetricks } from './tools'
 import { GameConfig } from './game_config'
@@ -179,6 +179,7 @@ import {
   windowIcon
 } from './constants/paths'
 import { supportedLanguages } from 'common/languages'
+import { translationsFrom } from 'common/translations'
 import MigrationSystem from './migration'
 import { shouldUpdateDxvkTools } from './utils/config_helper'
 
@@ -276,11 +277,6 @@ async function initializeWindow(): Promise<BrowserWindow> {
     isCLIConsoleMode || globalConf.startInConsoleMode ? '/console' : undefined
 
   if (process.env.ELECTRON_RENDERER_URL) {
-    await import('electron-devtools-installer').then(
-      ({ installExtension, REACT_DEVELOPER_TOOLS }) =>
-        installExtension(REACT_DEVELOPER_TOOLS)
-    )
-
     const devUrl = startHash
       ? `${process.env.ELECTRON_RENDERER_URL}#${startHash}`
       : process.env.ELECTRON_RENDERER_URL
@@ -445,12 +441,10 @@ if (!gotTheLock) {
       })
     }
     runOnceWhenOnline(gogPresence.setPresence)
-    await i18next.use(Backend).init({
-      backend: {
-        addPath: path.join(publicDir, 'locales', '{{lng}}', '{{ns}}'),
-        allowMultiLoading: false,
-        loadPath: path.join(publicDir, 'locales', '{{lng}}', '{{ns}}.json')
-      },
+    const translations = translationsFrom(async (name) =>
+      readFile(path.join(publicDir, 'locales', name), 'utf-8')
+    )
+    await i18next.use(translations).init({
       debug: false,
       returnEmptyString: false,
       returnNull: false,

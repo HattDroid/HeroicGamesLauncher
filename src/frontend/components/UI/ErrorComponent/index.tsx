@@ -2,7 +2,6 @@ import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Brush, HeartCrack, RefreshCw, Trash2 } from 'lucide-react'
 
-import './index.css'
 import ContextProvider from 'frontend/state/ContextProvider'
 import Button from '../Button'
 import EmptyState from '../EmptyState'

@@ -1,3 +1,4 @@
+import '../index.scss'
 import { useEffect, useRef, useState, useMemo, useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -22,7 +23,6 @@ import {
 import useSetting from 'frontend/hooks/useSetting'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { Eraser, ListChecks, Plus } from 'lucide-react'
-import './EnvVariablesTable.css'
 
 const validateEnvKey = (
   key: string,

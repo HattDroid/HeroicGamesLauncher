@@ -18,7 +18,6 @@ import Icon from '../Icon'
 import Panel from '../Panel'
 import { isLogTooLarge } from '../AppErrorBoundary/logReport'
 import { scrubSensitive } from './scrub'
-import './index.css'
 
 const GITHUB_NEW_ISSUE_URL =
   'https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/issues/new?template=bug_report.yaml'

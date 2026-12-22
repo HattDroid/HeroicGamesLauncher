@@ -7,7 +7,6 @@ import {
   useRef,
   useState
 } from 'react'
-import './index.scss'
 
 type Props = {
   title?: ReactNode | string

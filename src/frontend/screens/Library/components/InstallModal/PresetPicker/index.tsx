@@ -1,6 +1,5 @@
 import type { TFunction } from 'i18next'
 import type { ContextType } from 'frontend/types'
-import './index.scss'
 import { useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'

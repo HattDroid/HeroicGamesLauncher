@@ -1,6 +1,5 @@
 import { HTMLAttributes, ReactNode } from 'react'
 import classNames from 'classnames'
-import './index.css'
 
 type PanelTone = 'translucent' | 'solid' | 'glass' | 'none'
 type PanelPadding = 'none' | 'sm' | 'md' | 'lg'

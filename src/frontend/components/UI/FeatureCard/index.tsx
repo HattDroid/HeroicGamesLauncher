@@ -1,7 +1,6 @@
 import { ReactNode } from 'react'
 import classNames from 'classnames'
 import Panel from '../Panel'
-import './index.css'
 
 interface FeatureCardProps {
   title: string

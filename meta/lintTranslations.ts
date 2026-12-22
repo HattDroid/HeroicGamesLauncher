@@ -26,26 +26,8 @@ const printExtraTransations = false
 
 const localesPath = './public/locales'
 
-// Read a file as JSON
-function readFile(fileName: string, language: string) {
-  try {
-    return JSON.parse(
-      readFileSync(join(localesPath, language, fileName + '.json')).toString()
-    )
-  } catch (error) {
-    console.log(error)
-    return null
-  }
-}
-
-// Read the 3 files for a given language
-function readFiles(language: string) {
-  return {
-    gamepage: readFile('gamepage', language),
-    login: readFile('login', language),
-    translation: readFile('translation', language)
-  }
-}
+const readFiles = (language: string) =>
+  JSON.parse(readFileSync(join(localesPath, `${language}.json`)).toString())
 
 const enFiles = readFiles('en')
 let processingLanguage = ''
@@ -133,8 +115,9 @@ function checkLanguage(language: string) {
 
 // loop through all translations and compare to english
 readdirSync(localesPath).forEach((dir) => {
-  if (dir === 'en') return
+  const language = dir.replace('.json', '')
+  if (language === 'en') return
 
-  processingLanguage = dir
-  checkLanguage(dir)
+  processingLanguage = language
+  checkLanguage(language)
 })

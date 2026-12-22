@@ -4,7 +4,6 @@ import { CircleHelp } from 'lucide-react'
 import { useTour } from '../../state/TourContext'
 import Icon from 'frontend/components/UI/Icon'
 import Tooltip from 'frontend/components/UI/Tooltip'
-import './TourButton.scss'
 
 interface TourButtonProps {
   tourId: string

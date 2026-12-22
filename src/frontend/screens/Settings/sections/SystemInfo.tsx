@@ -9,7 +9,6 @@ import { useTranslation } from 'react-i18next'
 import HeroicIcon from 'frontend/assets/heroic-icon.svg?react'
 import { useAwaited } from 'frontend/hooks/useAwaited'
 import SteamDeckLogo from 'frontend/assets/steam-deck-logo.svg?react'
-import './index.scss'
 
 interface vendorLogoProps {
   model?: string

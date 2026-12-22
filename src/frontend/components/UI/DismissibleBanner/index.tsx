@@ -1,4 +1,3 @@
-import './index.css'
 import { ReactNode, useState } from 'react'
 import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'

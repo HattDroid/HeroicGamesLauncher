@@ -1,7 +1,6 @@
 import { KeyboardEvent, ReactNode } from 'react'
 import classNames from 'classnames'
 import Checkbox from '../Checkbox'
-import './index.css'
 
 interface FilterOptionListProps {
   children: ReactNode

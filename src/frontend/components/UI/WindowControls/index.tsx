@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import SvgButton from '../SvgButton'
 import Icon from '../Icon'
 import { Minus, Square, X } from 'lucide-react'
-import './index.scss'
 
 function RestoreWindow() {
   return (

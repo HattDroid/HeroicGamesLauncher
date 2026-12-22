@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { CircleHelp } from 'lucide-react'
 import Icon from '../Icon'
 
-import './index.scss'
 
 const OfflineMessage = () => {
   const { t } = useTranslation()

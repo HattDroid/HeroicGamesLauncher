@@ -2,7 +2,6 @@ import classNames from 'classnames'
 import { ChangeEventHandler, ReactNode, useEffect, useRef } from 'react'
 import InfoTooltip from '../InfoTooltip'
 import SettingRow from '../SettingRow'
-import './index.css'
 
 interface Props {
   htmlId: string

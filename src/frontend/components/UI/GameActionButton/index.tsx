@@ -12,7 +12,6 @@ import type { LucideIcon } from 'lucide-react'
 import Button, { ButtonVariant } from '../Button'
 import Icon from '../Icon'
 import Tooltip from '../Tooltip'
-import './index.css'
 
 type GameAction =
   | 'play'

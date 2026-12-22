@@ -1,5 +1,4 @@
 import { CircularProgress } from '@mui/material'
-import './index.scss'
 
 interface Props {
   text: string

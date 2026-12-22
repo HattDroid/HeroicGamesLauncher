@@ -1,6 +1,5 @@
 import { ButtonHTMLAttributes, ReactNode, forwardRef } from 'react'
 import classNames from 'classnames'
-import './index.css'
 
 export type { ButtonVariant } from 'common/types'
 import type { ButtonVariant } from 'common/types'

@@ -1,4 +1,3 @@
-import './index.scss'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import { UpdateComponent } from 'frontend/components/UI'
 import { GameInfo, InstallInfo } from 'common/types'

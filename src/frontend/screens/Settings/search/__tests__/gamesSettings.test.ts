@@ -1,4 +1,4 @@
-import en from '../../../../../../public/locales/en/translation.json'
+import { translation as en } from '../../../../../../public/locales/en.json'
 import { resolveSettingsSearchEntries, searchSettings } from '../index'
 
 const translate = (key: string) =>

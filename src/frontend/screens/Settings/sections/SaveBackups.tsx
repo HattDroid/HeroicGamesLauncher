@@ -5,7 +5,6 @@ import { Alert, Button, SettingRow } from 'frontend/components/UI'
 import { parseBackupDate, toIntlLocale } from 'common/utils'
 import ContextProvider from 'frontend/state/ContextProvider'
 import SettingsContext from '../SettingsContext'
-import './index.scss'
 
 interface Props {
   runner: Runner

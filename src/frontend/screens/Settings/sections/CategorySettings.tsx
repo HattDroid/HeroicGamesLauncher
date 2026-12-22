@@ -1,4 +1,3 @@
-import './index.scss'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { useContext, useState } from 'react'
 import SettingsContext from '../SettingsContext'

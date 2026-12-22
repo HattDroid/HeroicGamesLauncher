@@ -1,6 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react'
 import { DLCInfo } from 'common/types/legendary'
-import './index.scss'
 import { useTranslation } from 'react-i18next'
 import { getGameInfo, getInstallInfo, size } from 'frontend/helpers'
 import { install } from 'frontend/helpers/library'

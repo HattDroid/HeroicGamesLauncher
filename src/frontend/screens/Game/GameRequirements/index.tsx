@@ -14,7 +14,6 @@ import { REQS_NOTES_TITLE, REQS_OTHER_TITLE } from 'common/utils'
 import { DetailList } from 'frontend/components/UI'
 import type { DetailItem } from 'frontend/components/UI/DetailList'
 
-import './index.css'
 
 type Props = {
   reqs?: Reqs[]

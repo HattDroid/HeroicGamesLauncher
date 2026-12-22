@@ -16,7 +16,6 @@ import type {
   ResolvedSettingsSearchEntry,
   SettingsSearchTab
 } from '../../search'
-import './index.css'
 
 const TAB_LABELS: Record<SettingsSearchTab, string> = {
   general: 'settings.navbar.general',

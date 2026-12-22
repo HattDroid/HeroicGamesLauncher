@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
 import { Flag, ListChecks, Trophy } from 'lucide-react'
-import './index.scss'
 import type { HeroicHowLongToBeatEntry } from 'backend/wiki_game_info/howlongtobeat/utils'
 import { createNewWindow } from 'frontend/helpers'
 import StatCard from '../../../StatCard'

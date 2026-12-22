@@ -3,7 +3,6 @@ import { CircleAlert, CircleCheck, Info, TriangleAlert } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import classNames from 'classnames'
 import Icon from '../Icon'
-import './index.css'
 
 export type AlertVariant = 'neutral' | 'info' | 'success' | 'warning' | 'error'
 

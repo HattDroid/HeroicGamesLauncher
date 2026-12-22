@@ -1,4 +1,3 @@
-import './index.css'
 import React, { ReactElement, useMemo, useEffect, useContext } from 'react'
 import {
   Modal,

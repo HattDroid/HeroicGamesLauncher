@@ -24,7 +24,6 @@ import { defaultWineVersion } from '../util'
 import SaveBackups from './SaveBackups'
 import type { SteamCloudSyncStatus } from 'common/types/steam'
 import SteamCloudSyncPanel from 'frontend/components/UI/CloudSyncStatus/SteamCloudSyncPanel'
-import 'frontend/components/UI/CloudSyncStatus/index.css'
 
 function AutoSync({ disabled }: { disabled?: boolean }) {
   const { t } = useTranslation()

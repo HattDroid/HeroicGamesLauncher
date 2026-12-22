@@ -19,7 +19,6 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import AllowedIcon from 'frontend/assets/rounded_checkmark_icon.svg?react'
 import { AvailablePlatforms } from '..'
-import './index.css'
 
 interface Props {
   backdropClick: () => void

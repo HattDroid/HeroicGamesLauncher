@@ -11,7 +11,6 @@ import { SyntheticEvent, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import SvgButton from '../SvgButton'
 import Icon from '../Icon'
-import './index.css'
 
 interface WebviewControlsProps {
   webview: Electron.WebviewTag | null

@@ -1,5 +1,4 @@
 import { pressable } from 'frontend/helpers/pressable'
-import './index.css'
 import { ClipboardPaste, Search, X } from 'lucide-react'
 import { GameInfo } from 'common/types'
 import {

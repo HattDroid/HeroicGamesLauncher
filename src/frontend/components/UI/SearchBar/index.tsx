@@ -6,7 +6,6 @@ import {
   useEffect,
   useRef
 } from 'react'
-import './index.scss'
 import { Search, X } from 'lucide-react'
 
 interface Props {

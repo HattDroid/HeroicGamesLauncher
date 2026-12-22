@@ -24,7 +24,6 @@ import {
   WrapText
 } from 'lucide-react'
 import SettingsContext from '../../SettingsContext'
-import './index.css'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { GameInfo } from 'common/types'
 import { openDiscordLink } from 'frontend/helpers'

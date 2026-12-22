@@ -28,11 +28,6 @@ jest.mock('react-i18next', () => ({
   })
 }))
 
-jest.mock('../index.css', () => ({}))
-jest.mock('../../Badge/index.css', () => ({}))
-jest.mock('../../Button/index.css', () => ({}))
-jest.mock('../../Icon/index.css', () => ({}))
-jest.mock('../../Panel/index.css', () => ({}))
 let mockLogTooLarge = false
 
 jest.mock('../../AppErrorBoundary/logReport', () => ({

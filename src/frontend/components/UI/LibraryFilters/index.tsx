@@ -12,7 +12,6 @@ import {
 } from 'frontend/screens/Library/itchioFilters'
 import { ChevronDown, SlidersHorizontal } from 'lucide-react'
 import { defaultStoresFilters } from 'frontend/helpers/games'
-import './index.css'
 
 type StoreKey = keyof StoresFilters
 

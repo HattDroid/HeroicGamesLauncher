@@ -509,7 +509,7 @@ export default function WebView() {
       <webview
         // A changed affiliate preference opens the store again
         key={affiliate ? `${store}-${affiliate.isDisabled}` : store}
-        ref={setWebview}
+        ref={(node) => setWebview(node as Electron.WebviewTag | null)}
         className="WebView__webview"
         partition={`persist:${partition}`}
         src={startUrl}

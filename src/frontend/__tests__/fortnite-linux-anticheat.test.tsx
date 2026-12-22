@@ -9,13 +9,8 @@ import Anticheat from 'frontend/components/UI/Anticheat'
 import { getFortniteLinuxConfirmOptions } from 'frontend/components/UI/Anticheat/FortniteLinux'
 import { anticheatConfirmationFor } from 'frontend/helpers/games'
 import { AntiCheatInfo } from 'common/types'
-import translation from '../../../public/locales/en/translation.json'
+import { translation } from '../../../public/locales/en.json'
 
-jest.mock('frontend/components/UI/Anticheat/index.scss', () => ({}))
-jest.mock('frontend/components/UI/Alert/index.css', () => ({}))
-jest.mock('frontend/components/UI/Icon/index.css', () => ({}))
-jest.mock('frontend/components/UI/DetailList/index.css', () => ({}))
-jest.mock('frontend/components/UI/Link/index.css', () => ({}))
 jest.mock('frontend/helpers', () => ({ createNewWindow: jest.fn() }))
 
 const denied: AntiCheatInfo = {

@@ -4,7 +4,6 @@ import { ArrowDownToLine, ArrowUpToLine } from 'lucide-react'
 import classNames from 'classnames'
 import Button from '../Button'
 import Icon from '../Icon'
-import './index.css'
 
 interface LogPanelProps {
   content: string

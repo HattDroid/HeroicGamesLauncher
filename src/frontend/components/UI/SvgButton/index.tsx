@@ -1,4 +1,3 @@
-import './index.css'
 
 import { MouseEvent } from 'react'
 

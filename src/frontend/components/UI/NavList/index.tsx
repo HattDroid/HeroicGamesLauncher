@@ -2,7 +2,6 @@ import { ChevronRight, type LucideIcon } from 'lucide-react'
 import classNames from 'classnames'
 import { NavLink } from 'react-router-dom'
 import Icon from '../Icon'
-import './index.css'
 
 export interface NavListItem {
   to: string

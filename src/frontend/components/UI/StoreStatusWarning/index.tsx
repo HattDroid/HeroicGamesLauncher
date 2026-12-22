@@ -7,7 +7,6 @@ import {
   ModalHeader
 } from 'frontend/components/UI/Modal'
 import { closeStoreStatusWarning, useStoreStatusWarning } from 'frontend/state/StoreStatusWarning'
-import './index.css'
 
 /**
  * Warning before using abandoned games

@@ -1,5 +1,4 @@
 import { pressable } from 'frontend/helpers/pressable'
-import './index.scss'
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, LoaderCircle, Search, X } from 'lucide-react'

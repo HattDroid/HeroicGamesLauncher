@@ -2,7 +2,6 @@ import classNames from 'classnames'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faApple, faLinux, faWindows } from '@fortawesome/free-brands-svg-icons'
 import { IconDefinition, faGlobe } from '@fortawesome/free-solid-svg-icons'
-import './index.css'
 
 type PlatformKey = 'windows' | 'mac' | 'linux' | 'browser'
 

@@ -1,6 +1,5 @@
 import { ReactElement, ReactNode } from 'react'
 import { Tooltip as MuiTooltip } from '@mui/material'
-import './index.css'
 
 type TooltipPlacement = 'top' | 'bottom' | 'left' | 'right'
 

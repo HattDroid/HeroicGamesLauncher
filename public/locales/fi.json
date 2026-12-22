@@ -1,0 +1,1719 @@
+{
+  "translation": {
+    "accessibility": {
+      "all_tiles_in_color": "Näytä kaikki pelilaatat väritettynä",
+      "fonts": "Kirjasimet",
+      "title": "Käytettävyys",
+      "zoom": "Lähennä",
+      "disable_dialog_backdrop_close": "Kytke pois ilmoitteiden sulkeminen ulkopuolella napsauttamisen kautta",
+      "titles_always_visible": "Näytä nimet kirjastossa aina",
+      "actions_font_family_default": "Toimintojen kirjasinperhe (vakio: {{fontFamily}})",
+      "content_font_family_default": "Sisältöjen kirjasinperhe (vakio: {{fontFamily}})",
+      "disable_smooth_scrolling": "Kytke pois sulava vieritys (uudelleenkäynnistys vaaditaan)",
+      "disable_animations": "Poista käyttöliittymän animoinnit käytöstä",
+      "section": {
+        "library": "Kirjasto"
+      }
+    },
+    "add_game": "Lisää peli",
+    "anticheat": {
+      "anticheats": "Huijauksenestot",
+      "reference": "Viite",
+      "source": "Lähde",
+      "status": "Tila",
+      "title": "Tämä peli sisältää huijauksenesto-ohjelmistoa",
+      "multiplayer_may_not_work": "Moninpeliin tarkoitetut ominaisuudet eivät mahdollisesti toimi estetyn- tai rikkinäisen huijauksenestotuen uupumisen takia."
+    },
+    "box": {
+      "cache-cleared": {
+        "message": "Heroic:in välimuisti tyhjennettiin.",
+        "title": "Välimuisti tyhjennetty"
+      },
+      "choose": "Valitse",
+      "choose-egs-prefix": "Valitse etuaste johon EGS asennetaan",
+      "choose-gogdl-binary": "Valitse GOGDL-binääri (vaatii uudelleenkäynnistyksen)",
+      "choose-legendary-binary": "Valitse ajettava Legendary-binääritiedosto",
+      "customWine": "Valitse Wine- tai Proton-binääritiedosto",
+      "default-install-path": "Valitse oletusasennuspolku",
+      "default-steam-path": "Steam-polku.",
+      "downloadNow": "Lataa nyt",
+      "error": {
+        "add": {
+          "steam": {
+            "body": "Pelin {{game}} lisääminen Steam-kauppaan epäonnistui tämän virheen johdosta:{{newLine}} {{error}}",
+            "title": "Lisäysvirhe"
+          }
+        },
+        "credentials": {
+          "message": "Kirjautumistietosi ovat vanhentuneet, kirjaudu ulos- ja takaisin sisään."
+        },
+        "cx-bottle-not-found": {
+          "message": "The CrossOver bottle-säiliötä \"{{bottle_name}}\" ei ole olemassa, käynnistys ei onnistu!",
+          "title": "CrossOver bottle-säiliötä ei löytynyt"
+        },
+        "dxvk": {
+          "message": "Virhe DXVK/VKD3D:n asennuksessa! Tarkista internet-yhteytesi!",
+          "title": "DXVK/VKD3D -virhe"
+        },
+        "folder-not-found": {
+          "title": "Pelikansio vaikuttaa olevan poistettu, haluatko poistaa tämän pelin asennettujen luettelosta?"
+        },
+        "generic": {
+          "message": "yleinen virhesanoma",
+          "title": "Valitse ajettava EXE -tiedosto"
+        },
+        "launchAborted": "Käynnistys keskeytettiin",
+        "title": "Virhe",
+        "uncaught-exception": {
+          "message": "Poikkeusta ei saatu haltuun:{{newLine}}{{error}}{{newLine}}{{newLine}} raportoithan tästä poikkeusvirheestä Github-varastoomme.",
+          "title": "Poikkeusvirhe!"
+        },
+        "winetricks": {
+          "message": "Winetricks tuotti seuraavan virheen ajon aikana:{{newLine}}{{error}}",
+          "title": "Winetricks-virhe"
+        },
+        "moving": "Virhe siirrettäessä peliä {{error}}",
+        "legendary": {
+          "generic": "Tapahtui virhe! Yritä kirjautua ulos ja kirjautua sitten sisään Epic-tililläsi. {{newline}} {{error}}"
+        },
+        "dxmt": {
+          "message": "Virhe ladattaessa DXMT:tä! Tarkista internet-yhteytesi!",
+          "title": "DXMT:n latausvirhe"
+        },
+        "executableNotFound": "Sovellusta ei löytynyt",
+        "executableNotFoundMessage": "Heroic ei löytänyt tämän pelin sovellusta. Ole hyvä ja aseta se manuaalisesti peliasetuksissa.",
+        "remove": {
+          "steam": {
+            "body": "Removing {{game}} from Steam failed with:{{newLine}} {{error}}"
+          }
+        }
+      },
+      "no": "EI",
+      "ok": "Selvä",
+      "protocol": {
+        "install": {
+          "not_installed": "Ei asennettuna tällä hetkellä. Asennetaanko?"
+        }
+      },
+      "quit": {
+        "message": "Odottavia toimintoja on jonossa, oletko varma?",
+        "title": "Poistu"
+      },
+      "reset-heroic": {
+        "question": {
+          "message": "Oletko varma Heroic:in asetusten nollaamisesta? Tämä poistaa kaikki asetukset sekä välimuistin, mutta ei kuitenkaan asentamiasi pelejä eikä Epic -kirjautumisiasi. Portattavat julkaisut (AppImage, WinPortable, ...) Heroic:ista vaativat manuaalisen uudelleenkäynnistyksen jälkeenpäin.",
+          "title": "Nollaa Heroic"
+        }
+      },
+      "runexe": {
+        "title": "Valitse ajettava EXE -tiedosto"
+      },
+      "select": {
+        "button": "Valitse",
+        "exe": "Valitse EXE",
+        "script": "Valitse komentosyöte ..."
+      },
+      "shortcuts": {
+        "message": "Pikakuvakkeet luotiin työpöydälle ja Käynnistä-valikkoon",
+        "message-mac": "Oikopolut luotiin Ohjelmistot -kansioon",
+        "message-remove": "Oikopolut poistettiin työpöydältä ja käynnistysvalikosta",
+        "message-remove-mac": "Oikopolut poistettiin Ohjelmistot -kansiosta",
+        "title": "Oikopolut"
+      },
+      "sync": {
+        "error": "Virheellinen Polku",
+        "title": "Valitse kansio tallennuksille"
+      },
+      "vcruntime": {
+        "install": {
+          "message": "Latauslinkit Visual C++ Runtimes -ajoympäristöille avattu. Asennathan molemmat x86 ja x64 versiot."
+        },
+        "notfound": {
+          "message": "Microsoftin Visual C++ Runtimes -ajoympäristöjä ei ole asennettu, jotkut pelit vaativat nämä",
+          "title": "VCRuntime ei ole asennettu"
+        }
+      },
+      "warning": {
+        "epic": {
+          "import": "Epic-palvelimilla on juuri nyt laaja katkos, peliä ei voi tuoda!",
+          "install": "Epicin palvelimilla on laaja katkos juuri nyt, peliä ei voi asentaa!",
+          "update": "Epic-palvelimilla on laaja katkos juuri nyt, peliä ei voi päivittää!"
+        },
+        "title": "Varoitus",
+        "wine-change": {
+          "title": "Wine-yhteensopivuuskerrosta ei löydy!",
+          "message": "Emme löytäneet valittua Wine-versiota tämän nimikkeen käynnistämiseksi ({{selectedWine}}). {{newline}} Löysimme kylläkin toisen. Haluatko jatkaa käynnistämistä käyttämällä {{foundWine}}?"
+        },
+        "sideload": {
+          "confirmExit": {
+            "title": "Oletko varma että haluat lopettaa?",
+            "message": "Kaikki tallentamattomat edistysaskeleet voidaan menettää"
+          }
+        },
+        "rosetta": {
+          "title": "Rosettaa ei löytynyt",
+          "message": "Heroic vaatii Rosetta:n jotta sitä voidaan ajaa asianmukaisesti macOS:llä Apple Silicon -piireillä. Asenna se macOS:n päätteestä seuraavalla käskyllä: \"softwareupdate --install-rosetta\" ja uudelleenkäynnistä Heroic. "
+        }
+      },
+      "wineprefix": "Valitse WinePrefix-kansio",
+      "yes": "KYLLÄ",
+      "dontShowAgain": "Älä näytä uudelleen",
+      "choose-nile-binary": "Valitse Nile-ajotiedosto",
+      "cancel": "Peruuta",
+      "saveConflict": {
+        "cancel": "Peruuta"
+      }
+    },
+    "button": {
+      "cancel": "Keskeytä",
+      "continue": "Jatka",
+      "close": "Sulje"
+    },
+    "controller": {
+      "hints": {
+        "back": "Takaisin",
+        "backspace": "Askelpalautin",
+        "close_dialog": "Sulje ilmoite",
+        "close_keyboard": "Sulje näppäimistö",
+        "close_options": "Sulje asetukset",
+        "game_details": "Pelitiedot",
+        "game_settings": "Peliasetukset",
+        "install_game": "Asenna peli",
+        "move_cursor": "Siirrä osoitinta",
+        "open_virtual_keyboard": "Avaa virtuaalinen näppäimistö",
+        "options": "Asetukset",
+        "play_game": "Pelaa peliä",
+        "scroll": "Vieritä",
+        "select": "Valitse",
+        "space": "Välilyönti",
+        "update_game": "Päivitä peli",
+        "exit": "Poistu",
+        "move_focus": "Siirrä kohdistusta",
+        "next_page": "Seuraava sivu",
+        "previous_page": "Edellinen sivu",
+        "search": "Hae",
+        "url_bar": "URL-osoitepalkki"
+      }
+    },
+    "docs": "Dokumentaatio",
+    "download-manager": {
+      "install-type": {
+        "install": "Asenna",
+        "update": "Päivitä"
+      },
+      "label": {
+        "speed": "Lataa"
+      },
+      "link": "Lataukset",
+      "queue": {
+        "end-time": "Viimeistelty",
+        "queue-time": "Lisätty",
+        "type": "Laji",
+        "status": "Tila"
+      },
+      "title": "Lataukset",
+      "ETA": "Arvioitu aika"
+    },
+    "epic": {
+      "offline-notification-body": "Verkkopalvelut eivät välttämättä toimi täysin Epic Games:in palvelinten ollessa vailla verkkoyhteyttä!",
+      "offline-notification-title": "yhteydetön"
+    },
+    "error": {
+      "version-caption": "Heroic-versio",
+      "context": {
+        "error": "Error",
+        "game": "Pelit",
+        "store": "Store"
+      },
+      "unknown-error": "Tuntematon virhe"
+    },
+    "favourites": "Suosikit",
+    "game": {
+      "store": "Kauppa",
+      "title": "Pelinimike",
+      "modify": "Muokkaa Asennusta",
+      "settings": "Peliasetukset",
+      "drm": {
+        "none": "Lisäosia ei löytynyt"
+      }
+    },
+    "generic": {
+      "library": {
+        "refresh": "Virkistä kirjasto"
+      },
+      "abort": "Keskeytä",
+      "install": "Asenna",
+      "uninstall": "Poista asennus"
+    },
+    "globalSettings": "Yleisvaikutteiset asetukset",
+    "header": {
+      "show_favourites_only": "Näytä ainoastaan suosikit",
+      "filters": "Suodata",
+      "categories": "Kategoria",
+      "only": "vain",
+      "reset": "Nollaa",
+      "show_support_offline_only": "Näytä vain verkkoyhteyttä vaatimattomat",
+      "select_all": "Valitse kaikki",
+      "show_installed_only": "Näytä vain asennetut",
+      "show_third_party_managed_only": "Näytä vain kolmansien osapuolten ylläpitämät",
+      "no_categories": "Muovattuja luokituksia ei ole. Lisää luokkia käyttäen pelivalikkoja.",
+      "show_updates_only": "Näytä vain pelit joihin on päivityksiä",
+      "platforms": "Platform"
+    },
+    "help": {
+      "amdfsr": "AMD FSR auttaa parantamaan ruudunpäivitysnopeutta ylösskaalaamalla alemman resoluution kuvaa koko näytön tilassa. Kuvanlaatu paranee asteikolla 5–1 pienen suorituskykyvaikutuksen kustannuksella. Käyttöönotto saattaa parantaa suorituskykyä.",
+      "custom_themes_path": "Älä käytä CSS-tiedostoja luottamattomista lähteistä. Jos epäröit, kysy tarkistusta Discord-kanavallamme.",
+      "custom_themes_wiki": "Lue Wiki-tietokantaa saadaksesi lisätietoja räätälöityjen teemojen lisäämiseksi. Napsauta tässä.",
+      "dxvk": "DXVK on Vulkan-pohjainen tulkki DirectX 9-, 10- ja 11-peleille. Päällekytkentä voi parantaa yhteensopivuutta. Tämä voi aiheuttaa ongelmia erityisesti vanhemmissa DirectX-peleissä.",
+      "esync": "Esync pyrkii vähentämään Wine-palvelimen taakkaa suoritinta kuormittavissa peleissä. Päällekytkentä voi parantaa suorituskykyä.",
+      "fsync": "Fsync pyrkii vähentämään Wine-palvelimen taakkaa suoritinta kuormittavissa peleissä. Päällekytkentä voi parantaa suorituskykyä tuettujen Linux-ydinten kohdalla.",
+      "game_language": {
+        "fallback": "Jätä tyhjäksi käyttääksesi Heroic:in kieltä.",
+        "in_game_config": "Kaikki pelit eivät tue tätä asetusta, joissakin peleissä on sisäiset kieliasetusmahdollisuudet.",
+        "valid_codes": "Kelvolliset kielikoodit riippuvat aina pelistä."
+      },
+      "gamemode": "Feral GameMode asettaa käyttöön automaattisia ja tilapäisiä säätöjä pelejä ajettaessa. Päällekytkentä voi parantaa suorituskykyä.",
+      "general": "Synkronisoi EGL:n kanssa mikäli sinulla on toimiva Epic Games Launcher:in asennus toisaalla ja haluat tuoda pelisi välttääksesi niiden uudelleenlatauksen.",
+      "mangohud": "MangoHUD on päällinen joka näyttää ruudunpäivityksen, lämpötilat, suorittimen/näytönohjaimen kuormituksen ja muita resursseja.",
+      "other": {
+        "part4": "Käytä ",
+        "part5": "Pelin lisävivut",
+        "part6": " kutsutaan käynnistyskomennon jälkeen, esimerkiksi: ",
+        "part7": " ohittaa käynnistys joissakin peleissä jne."
+      },
+      "preferSystemLibs": "Räätälöidyt Wine-versiot (Wine-GE, Wine-Lutris) toimitetaan niiden kirjastoriippuvaisuuksien kera. Kun kytketä tämän toiminnon päälle, nämä toimitetut kirjastot ohitetaan ja Wine lataa niiden sijasta järjestelmäkirjastot. Varoitus! Ilmenee ongelmia mikäli riippuvaisuudet eivät täyty.",
+      "steam_path": {
+        "info": "Tämä polku määrittää Heroic:ille mitä Proton-versiota Steam käyttää, muiden kuin Steam-pelien lisäämiseksi."
+      },
+      "steamruntime": "Steam:in toimittamat erilliskirjastot jotka auttavat Linux- ja Windows -pelien ajamisessa. Päällekytkeminen saattaa parantaa yhteensopivuutta.",
+      "sync": {
+        "part1": "Heroic yrittää arvata oikean kansion tallenteita varten. Tämä toimii useimmissa tapauksissa. Jos kansio on väärä, vaihda se ohitusruudun avulla.",
+        "part2": "Jos aiot vaihtaa Winen tai Protonin prefix-kansiota, polku tulee tarkistaa uudelleen, koska Proton käyttää toista prefixiä (/pfx) ja käyttäjänimeä (steamuser). Voit poistaa nykyisen polun synkronointiasetuksista ja antaa Heroicin arvata kansio vielä kerran oikealla prefixillä.",
+        "part3": "Manuaalinen synkronointi: valitse \"Lataa\" ladataksesi pelien tallennukset pilvipalvelusta. Valitse \"Lähetä\" lähettääksesi paikalliset tallennukset pilvipalveluun. \"Pakota Lataus\" ja \"Pakota Lähetys\" jättävät huomiotta version, jota säilytetään joko paikallisesti tai pilvipalvelussa.",
+        "part4": "\"Synkronoi tallennukset automaattisesti\" synkronoi tallennukset joka kerta kun käynnistät pelin ja suljet sen."
+      },
+      "vkd3d": "VKD3D on Vulkan-pohjainen tulkki DirectX 12 -peleille. Päällekytkeminen saattaa parantaa merkittävästi yhteensopivuutta. Vaikutusta ei tule olemaan vanhempien DirectX-pelien kohdalla; se vaatii DXKV:n.",
+      "wine": {
+        "part1": "Heroic etsii Wine, Proton- ja CrossOver -versioita seuraavista kansioista:",
+        "part2": "Muille sijainneille käytä symbolista linkkiä johonkin näistä kansioista"
+      },
+      "disable_logs": "Ota tämä valintaruutu PÄÄLLE, jos haluat poistaa suurimman osan kirjoituksista lokitiedostoihin (kriittiset tiedot kirjataan aina). Muista poistaa tämä asetus käytöstä ennen kuin ilmoitat ongelmasta.",
+      "dxvknvapi": "DXVK-NVAPI on NVAPI:n sulautus joka on rakennettu DXVK:n ja kotoperäisen Linux-NVAPI:n päälle, ja se mahdollistaa DLSS:n käytön Nvidian näytönohjaimilla.",
+      "disablePlaytimeSync": "Kytkee pois päältä peliaikojen synkronisoinnin kauppojen palvelimien kanssa (tällä hetkellä vain GOG on tuettu)",
+      "title": {
+        "accessibility": "Käytettävyys",
+        "login": "Kirjaudu",
+        "settings": "Asetukset",
+        "downloadManager": "Download Manager",
+        "wineManager": "Wine-hallinta",
+        "library": "Kirjasto"
+      },
+      "msync": "Fsync pyrkii vähentämään Wine-palvelimen taakkaa suoritinta kuormittavissa peleissä. Päällekytkentä voi parantaa suorituskykyä tuettujen Linux-ydinten kohdalla.",
+      "content": {
+        "library": "Näyttää kaikki omistetut pelit.",
+        "accessibility": "Näyttää käytettävyysasetukset.",
+        "customThemesPath": "Lue Wiki-tietokantamme.",
+        "downloadManager": "Näyttää nykyiset- ja menneet lataukset.",
+        "login": "Sisäänkirjaudu eri kauppoihin.",
+        "defaultInstallPath": "Tämä on ennalta valittu vakiopolku pelejä asennettaessa.",
+        "settingsDefault": "Näyttää kaikki Heroic:in asetukset sekä pelien vakiot niille.",
+        "wineManager": "Asenna eri versioita; Wine, Proton, Crossover, jne."
+      },
+      "button": {
+        "close": "Sulje apu",
+        "open": "Avaa apu"
+      },
+      "gamescope": {
+        "fpsLimiter": "Ruuturajoitus Gamescopelle. Esim. 60",
+        "additionalOptions": "Lisää komentorivin lippuja jotka toimitetaan Gamescopeen.",
+        "fpsLimiterNoFocus": "Rajoitettu ruutuvaste Gamescopelle jokaista sekuntia kohti mikäli pelinäkymä ei kohdistettu.",
+        "gameHeight": "Korkein ruuduntarkkuus pelille. 16:9 -kuvasuhde on Gamescope-oletus.",
+        "gameWidth": "Korkein ruuduntarkkuus pelille. 16:9 -kuvasuhde on Gamescope-oletus.",
+        "upscaleHeight": "Korkeussuuntainen ruuduntarkkuus jota Gamescope käyttää. 16:9 -kuvasuhde on oletus.",
+        "upscaleWidth": "Korkeussuuntainen ruuduntarkkuus jota Gamescope käyttää. 16:9 -kuvasuhde on oletus.",
+        "forceGrabCursor": "Käytä aina suhteellista hiiritilaa kursorin näkyvyydestä riippuvan vaihtelutilan sijaan. (Hyödyllinen kun ohjelmisto menettää jatkuvasti kohdistuksensa)",
+        "upscaleMethod": "Ylösskaalauksen menetelmä jota Gamescope asetetaan toteuttamaan."
+      },
+      "dxfpslimit": "Asettaa ruudunpäivitykselle katon DXVK-peleissä",
+      "advertiseAvxForRosetta": "Ottaa käyttöön AVX-käskykannan tuen ajettaessa Windows-pelejä Rosettan kautta Apple Silicon -Maceilla. Tämä saattaa olla välttämätöntä peleissä, kuten Death Stranding, jotka vaativat AVX-tukea.",
+      "analytics": "Sallii Heroicin kerätä 100% anonyymejä käyttötietoja sovelluksen parantamiseksi. Muutos vaatii ohjelman uudelleenkäynnistämisen.",
+      "download_proton_steam": "Kun asetus on käytössä, GE-Proton ladataan suoraan Steamin yhteensopivuustyökalujen hakemistoon Heroicin oletussijainnin sijasta. Latauksessa käytetään ylempänä kohdassa ”Steamin oletuspolku” määritettyä polkua.",
+      "WoW64": "Wine WoW64 -tila mahdollistaa 32-bittisten Windows-pelien käytön 64-bittisessä Winessä. Tämä voi parantaa suorituskykyä, mutta voi myös rikkoa 32-bittisiä pelejä.",
+      "wine-wayland": "Wine-Wayland-kokeellinen ajuri sallii pelien toimia natiivisti Wayland-näyttöprotokollan alla. Tämä ajuri saattaa rikkoa joitakin pelejä.",
+      "nvidiaprime": {
+        "details": "Käytä omistautunutta tehokkaampaa grafiikkakorttia pelin hahmontamiseen moninäytönohjaimisissa järjestelmissä. Tarvitaan vain kannettavissa tietokoneissa tai työpöytäkonessa, jotka käyttävät vaihtelevaa näytönohjainmallia (NVIDIA Optimus, AMD CrossFire)",
+        "link": "Lue lisää yksityiskohtia wikistämme"
+      },
+      "hide-window-on-protocol-launch": "Pitää Heroic:in ikkunan piilossa, kun peli käynnistetään ulkoisesta pikakuvakkeesta, kuten \"lisää Steamiin\" -toiminnon kautta."
+    },
+    "info": {
+      "heroic": {
+        "click-to-see-changelog": "Napsauta katsoaksesi muutoskirjaukset",
+        "version": "Heroic-versio"
+      },
+      "save-sync": {
+        "searching": "Yritetään tunnistaa oikeaa tallennuskansiota (napsauta keskeyttääksesi)"
+      },
+      "settings": "Asetukset tallennetaan automaattisesti",
+      "version": "Wine-versio"
+    },
+    "infobox": {
+      "help": "Apua",
+      "requirements": "Järjestelmävaatimukset",
+      "warning": "Varoitus",
+      "wine-path": "Wine-polku",
+      "wine-repfix": {
+        "message": "Wine käyttää WINEPREFIX:iksi kutsuttua etuastetta kapseloidakseen Windows-sovelluksia. Kyseinen etuaste sisältää Wine:n asetustiedostot ja aseman (kuten C: Windows-käyttöjärjestelmässä) uudelleentuotannon. Kun tämä vaikkapa C-aseman uudelleentuotanto tehdään, pelitallennukset ja riippuvaisuudet jotka on asennettu Winetricks:in kautta tallettuvat. In this reproduction of the C: drive, your game save files and dependencies installed via winetricks are stored."
+      },
+      "wine-path-invalid": "Wine:n kohdepolku on virheellinen, valitse toinen.",
+      "wine-path-none-found": "Wine-versiota ei löytynyt, lataa se Wine Managerista"
+    },
+    "install": {
+      "anticheat": {
+        "details": "Yksityiskohdat"
+      }
+    },
+    "label": {
+      "loading": "Ladataan"
+    },
+    "library": {
+      "sortAscending": "Lajittele nousevasti",
+      "sortByStatus": "Lajittele tilan mukaan",
+      "sortDescending": "Lajittele laskevasti",
+      "toggleLayout": {
+        "grid": "Vaihda ruudukkonäkymään",
+        "list": "Vaihda luettelonäkymään"
+      },
+      "hideAlphabetFilter": "Piilota aakkossuodatin",
+      "showAlphabetFilter": "Näytä aakkossuodatin"
+    },
+    "Library": "Kirjasto",
+    "loading": {
+      "default": "Ladataan",
+      "website": "Ladataan verkkosivustoa"
+    },
+    "login": {
+      "alternative_method": "Vaihtoehtoinen kirjautumistapa",
+      "message": "Sisäänkirjaudu valitsemallasi alustalla. Voit kirjautua enempäänkin kuin yhteen alustaan samaan aikaan.",
+      "old-mac": "macOS versiosi on {{version}}. macOS 12 tai sitä uudempi vaaditaan sisäänkirjautumiseen.",
+      "button": "Kirjaudu sisään",
+      "logout_confirm": {
+        "message": "Haluatko varmasti kirjautua ulos?",
+        "title": "Kirjaudu ulos"
+      },
+      "title_amazon": "Amazon-pelit",
+      "title_epic": "Epic Games",
+      "title_gog": "GOG",
+      "gog_affiliate": {
+        "activate": "Activate"
+      }
+    },
+    "message": {
+      "sync": "Synkronointi valmis",
+      "unsync": "Synkronoinnin poisto valmis"
+    },
+    "notify": {
+      "error": {
+        "move": "Virhe pelin siirtämisessä",
+        "reparing": "Virhe korjauksessa"
+      },
+      "finished": {
+        "add": {
+          "steam": {
+            "corrupt": "{{game}} ei lisäytynyt kaikille Steam-käyttäjille. Lue lokikirjaukset lisätietoja varten. Steam pitää uudelleenkäynnistä jotta muutokset astuvat voimaan.",
+            "success": "{{game}} lisättiin Steam:iin onnistuneesti. Steam pitää uudelleenkäynnistää jotta muutokset astuvat voimaan.",
+            "title": "Lisätty Steam:iin"
+          }
+        },
+        "remove": {
+          "steam": {
+            "corrupt": "{{game}} ei poistunut kaikilta löytyneiltä Steam-käyttäjiltä. Lue lokikirjaukset lisätietoja varten. Steam pitää uudelleenkäynnistä jotta muutokset astuvat voimaan.",
+            "success": "{{game}} poistettiin Steam:ista onnistuneesti. Steam pitää uudelleenkäynnistää jotta muutokset astuvat voimaan.",
+            "title": "Poistettu Steam:ista"
+          }
+        },
+        "reparing": "Korjaus valmis"
+      },
+      "install": {
+        "canceled": "Asennus keskeytetty",
+        "error": "Asennus epäonnistui",
+        "finished": "Asennus valmistui",
+        "imported": "Peli tuotu",
+        "startInstall": "Asennus aloitettu",
+        "failed": "Asennus epäonnistui",
+        "paused": "Asennus tauotettu"
+      },
+      "moved": "Siirto valmis",
+      "moving": "Peliä siirretään",
+      "refresh": {
+        "error": "Päätahon julkaisutietoja ei saatu noudettua, mahdollisesti Github:in API-rajoitusten takia! Kokeile myöhemmin uudelleen."
+      },
+      "uninstalled": "Poistettu",
+      "update": {
+        "canceled": "Päivitys keskeytettiin",
+        "finished": "Päivitys valmis",
+        "started": "Päivitys aloitettu",
+        "failed": "Päivitys epäonnistui",
+        "paused": "Päivitys keskeytetty"
+      },
+      "import": {
+        "failed": "Tuonti epäonnistui"
+      }
+    },
+    "offline-message": {
+      "hint": "Tarkistamme yhteyden tilaa seuraavien osoitteiden kautta:{{newline}}github.com,{{newline}}gog.com ja{{newline}}store.epicgames.com",
+      "ignore": "Ohita",
+      "offline": "Yhteydetön",
+      "offline-retry-in": "Ei yhteyttä. Yritetään uudestaan {{seconds}} sekunnin kuluttua.",
+      "retrying": "Yritetään uudelleen"
+    },
+    "options": {
+      "advanced": {
+        "key": "Muunnosnimi",
+        "placeHolderKey": "NIMI",
+        "title": "Ympäristömuuttujat",
+        "value": "Arvo"
+      },
+      "env_variables": {
+        "error": {
+          "empty_key": "Muunnosnimet eivät voi olla tyhjää",
+          "equal_sign_in_key": "Muutosnimet eivät voi sisältää \"=\" -merkkiä",
+          "space_in_key": "Muutosnimet eivät voi sisältää välejä"
+        },
+        "example": "ÄLÄ sisällytä \"=\" -merkkiä, esim.: asetukselle kuten \"MINUN_LIPPUNI=123\", aseta MINUN_LIPPUNI NIMEEN ja 123 arvoon.",
+        "info": "Aseta ympäristömuuttujat yhteneväksi komennon kanssa."
+      },
+      "gameargs": {
+        "placeholder": "Laita tähän käynnistyskäskyt",
+        "title": "Lisäkäskyt (lisätään tämän pelin käynnistyskomentoon)",
+        "error": {
+          "command": "Steamin %command% syntaksi ei ole kelpo pelin argumentti.",
+          "env": "Ympäristömuuttujat täytyy asetaa alla olevaan taulukkoon."
+        }
+      },
+      "quote-args-with-spaces": "Varoitus: varmista että lainaat käskyt välilyönneillä! Esim.: \"polku/jossa välejä/\"",
+      "wrapper": {
+        "args": "Käskyt",
+        "arguments_example": "Käskyesimerkki: --arg; --extra-file=\"tiedostopolku/ jossa/välejä\"",
+        "exe": "Käärin",
+        "placeHolderKey": "Uusi käärin",
+        "placeHolderValue": "Käärinkäskyt",
+        "title": "Käärimen käsky:"
+      },
+      "gamescope": {
+        "upscaleWidth": "Leveyden ylösskaalaus",
+        "fullscreen": "Koko näyttö",
+        "windowed": "Ikkunoitu",
+        "nis": "NVIDIA kuvaskaalaus (NIS)",
+        "additionalOptions": "Lisämuuttujat",
+        "borderless": "Reunaton",
+        "fpsLimiter": "FPS-rajoitin",
+        "gameHeight": "Pelin korkeus",
+        "gameWidth": "Pelin leveys",
+        "interger": "Kokonaisluvullinen ylösskaalaus",
+        "upscaleHeight": "Korkeuden ylösskaalaus",
+        "fpsLimiterNoFocus": "FPS-rajoitin (Ei aktiivisena)",
+        "stretch": "Venytä kuva"
+      }
+    },
+    "other": {
+      "gogdl-version": "GOGDL-versio: ",
+      "legendary-version": "Legendary:n julkaisu: ",
+      "nile-version": "Nile-julkaisu: "
+    },
+    "Other": "Muu",
+    "placeholder": {
+      "alt-gogdl-bin": "Käytetään sisäänrakennettua GOGDL-binääriä...",
+      "alt-legendary-bin": "Käytetään sisäänrakennettua Legendary-binääriä...",
+      "custom_themes_path": "Valitse polku jonka kautta etsitään omia räätälöityjä CSS-tiedostoja",
+      "dxvkfpsvalue": "Positiivinen kokonaislukuarvo (esim. 30, 60, ...)",
+      "egs-prefix": "Etuaste johon EGS on asennettu",
+      "prefered_language": "2- tai 4-merkkinen kielikoodi (kuten: \"fi\" tai \"pt-BR\")",
+      "alt-nile-bin": "Käytetään sisäänrakennettua Nile-binääriä...",
+      "alt-aurelia-bin": "Käytetään sisäänrakennettua Nile-binääriä..."
+    },
+    "platforms": {
+      "linux": "Linux",
+      "mac": "Mac",
+      "win": "Windows",
+      "browser": "Selain"
+    },
+    "please-wait": "Odota...",
+    "progress": "Edistyminen",
+    "queue": {
+      "label": {
+        "clear": "Pyyhi luettelo",
+        "downloading": "Ladataan",
+        "empty": "Ei mitään ladattavaa",
+        "finished": "Valmistunut",
+        "queued": "Jonossa"
+      }
+    },
+    "Recent": "Viimeksi pelatut",
+    "search": "Etsi pelejä",
+    "setting": {
+      "adddesktopshortcuts": "Lisää työpöydän pikakuvakkeet automaattisesti",
+      "addgamestostartmenu": "Lisää pelit aloitusvalikkoon automaattisesti",
+      "addgamestosteam": "Lisää pelit Steam:iin automaattisesti",
+      "alt-gogdl-bin": "Choose an alternative Legendary Binary to use",
+      "alt-legendary-bin": "Choose an alternative Legendary Binary to use",
+      "autodxvk": "Asenna automaattisesti/päivitä DXVK etuasteessa",
+      "autosync": "Synkronoi tallennukset automaattisesti",
+      "autovkd3d": "VKD3D:n automaattinen asennus/päivitys etuasteeseen",
+      "change-target-exe": "Valitse vaihtoehtoinen EXE-tiedosto joka ajetaan",
+      "crossover-version": "Crossover/Wine-versio",
+      "custom_themes_path": "Omien teemojen polku",
+      "customWineProton": "Mukautetut Wine/Proton sijainnit",
+      "darktray": "Käytä tummaa ilmaisinalueen kuvaketta",
+      "default-install-path": "Oletus asennussijainti",
+      "default-steam-path": "Vakio Steam-polku",
+      "defaultWinePrefix": "Aseta kansio uusille Wine-etuasteille",
+      "disable_controller": "Poiskytke Heroic-navigaatio käyttäen peliohjainta",
+      "discordRPC": "Ota käyttöön Discord Rich Presence",
+      "download-no-https": "Lataa pelit ilman HTTPS:ää (hyödyllinen CDN:ille kuten LanCache)",
+      "egs-sync": "Synkronoi asennettujen Epic Games -pelien kanssa",
+      "enableFSRHack": "Ota käyttöön FSR Hack (Wine-version pitää tukea sitä)",
+      "eosOverlay": {
+        "cancelInstall": "Peruuta",
+        "checkForUpdates": "Tarkista päivitykset",
+        "checkingForUpdates": "Katsotaan onko päivityksiä...",
+        "currentVersion": "Tämänhetkinen versio: {{version}}",
+        "disable": "Poiskytke",
+        "enable": "Päälle",
+        "install": "Asenna",
+        "installed": "EOS-päällinen on asennettu",
+        "installing": "EOS-päällistä asennetaan...",
+        "latestVersion": "Viimeisin julkaisu: {{version}}",
+        "notInstalled": "EOS-päällistä ei ole asennettu",
+        "notInstalledMsg": "EOS-päällinen ei ole asennettuna. Haluatko asentaa sen nyt?",
+        "notInstalledTitle": "Päällinen ei ole asennettuna",
+        "remove": "Poista asennus",
+        "removeConfirm": "Haluatko varmasti poistaa EOS-päällisen asennuksen?",
+        "removeConfirmTitle": "Vahvista päällisen poisto",
+        "updateNow": "Päivitä",
+        "updating": "Päivitetään..."
+      },
+      "esync": "Ota Esync käyttöön",
+      "exit-to-tray": "Sulje ilmaisinalueelle",
+      "FsrSharpnessStrenght": "FSR-terävyyden voimakkuus",
+      "fsync": "Ota Fsync käyttöön",
+      "gamemode": "Käytä GameModea (Feral Game Mode tulee olla asennettu)",
+      "hideChangelogsOnStartup": "Älä näytä muutoskirjauksia käynnistyksen yhteydessä",
+      "language": "Valitse sovelluksen kieli",
+      "library_top_option": {
+        "disabled": "Kytketty pois",
+        "favourites": "Lempipelit",
+        "recently_played": "Hiljattain pelatut",
+        "recently_played_installed": "Hiljattain pelatut (vain asennetut)"
+      },
+      "library_top_section": "Kirjaston yläosio",
+      "log": {
+        "instructions": "Liity Discordiimme ja katso siellä \"#-support\" -tukiosasto. Lue kiinnitetty \"Read Me First | Frequently Asked Questions\" -ketju ja seuraa ohjeita jakaaksesi nämä lokit sekä mikä tahansa ongelmaasi liittyvä tieto.",
+        "instructions_title": "Miten raportoin ongelman?",
+        "no-file": "Lokitiedostoja ei löytynyt",
+        "show-in-folder": "Näytä lokitiedosto kansiossa",
+        "upload": {
+          "actions": "Toiminnot",
+          "delete": "Pyydä lokitiedoston poistoa",
+          "hours-ago": "Lähetetty {{hoursAgo, relativetime(hours)}}",
+          "title": "Lokitiedon otsikko",
+          "upload-date": "Lähetyspäivämäärä",
+          "error": {
+            "title": "Lähetys epäonnistui",
+            "manual_upload": "Klikkaa \"SHOW LOG FILE IN FOLDER\" -painiketta ja lähetä \"launch.log\" -tiedosto manuaalisesti Discordiin tai mihin tahansa tiedostojen jakamispalveluun.",
+            "content": "Lokitiedon lähettäminen epäonnistui. Tarkista Heroicin yleislokitiedot tarkempaa kuvausta varten"
+          },
+          "uploading": {
+            "title": "Lähetetään",
+            "content": "Lähetetään lokitiedostoa..."
+          },
+          "open": "Avaa lokitiedoston lähetys",
+          "header": "Lähetetyt lokitiedostot",
+          "no-files": "Lokitiedostoja ei lähetetty",
+          "confirm": {
+            "content": "Haluatko varmasti lähettää \"{{name}}\"?",
+            "title": "Lähetä lokitieto?"
+          },
+          "minutes-ago": "Lähetetty {{minutesAgo, relativetime(minutes)}}",
+          "done": {
+            "content": "Lähetetty {{url}} (Osoite kopioitiin leikepöydälle)",
+            "title": "Lähetys on valmis"
+          },
+          "button": "Lähetä lokitiedosto"
+        },
+        "join-heroic-discord": "Liity Discordiimme",
+        "descriptiveNames": {
+          "legendary": "Epic Games / Legendary lokitiedot",
+          "nile": "Amazon / Nile lokitiedot",
+          "gog": "GOG lokitiedot",
+          "zoom": "Zoom lokitiedot",
+          "game-log": "Pelin {{gameTitle}} lokitiedot",
+          "heroic": "Yleiset Heroic lokitiedot"
+        },
+        "show-uploads": "Näytä lähetetyt lokitiedot"
+      },
+      "mangohud": "Ota Mangohud käyttöön (Mangohudin tulee olla asennettu)",
+      "manualsync": {
+        "download": "Lataa",
+        "forcedownload": "Pakota lataus",
+        "forceupload": "Pakota lähetys",
+        "sync": "Synkronoi",
+        "syncing": "Synkronoidaan",
+        "title": "Manuaalinen tallennusten synkronointi",
+        "upload": "Lähetä"
+      },
+      "maxRecentGames": "Viimeksi pelatut näkyvillä",
+      "maxworkers": "Työstäjien enimmäismäärä ladattaessa",
+      "minimize-on-launch": "Pienennä Heroic palkkiin pelin käynnistämisen jälkeen",
+      "offlinemode": "Käynnistä peli offline-tilassa",
+      "prefered_language": "Mitä kieltä suositaan (kielikoodi)",
+      "preferSystemLibs": "Suosi järjestelmäkirjastoja",
+      "runexe": {
+        "title": "Aja EXE etusasteessa"
+      },
+      "savefolder": {
+        "not-found": "Tallennuskansiota ei löytynyt, valitsethan sen itse (napsauta uudellenyritystä vasten)",
+        "placeholder": "Valitse täsmällinen pelitallennuksien kansio",
+        "warning": "Tarkista kaksikin kertaa että polku on oikein (napsauta uudelleenyritystä varten)"
+      },
+      "select_theme": "Valitse teema",
+      "showfps": "Näytä ruudunpäivitys (DX9, 10 ja 11)",
+      "start-in-tray": "Käynnistä minimoituna ilmoitusalueelle",
+      "winecrossoverbottle": "CrossOver Bottle",
+      "wineprefix": "WinePrefix-kansio",
+      "wineversion": "Wine-versio",
+      "autoUpdateGames": "Päivitä pelit automaattisesti",
+      "ignoreGameUpdates": "Ohita pelipäivitykset",
+      "disable_logs": "Poista lokikirjaukset käytöstä",
+      "addgamestoapplications": "Lisää pelejä automaattisesti sovelluksiin",
+      "showMetalOverlay": "Näytä tilastopäällinen",
+      "alt-nile-bin": "Valitse vaihtoehtoinen Nile-binääri",
+      "autodxvknvapi": "Asenna automaattisesti/päivitä DXVK-NVAPI etuasteessa",
+      "experimental_features": {
+        "enableNewDesign": "Uusi malli",
+        "cometSupport": "Comet-tuki",
+        "enableHelp": "Apukomponentti"
+      },
+      "disablePlaytimeSync": "Kytke peliaikojen synkronointi pois päältä",
+      "msync": "Ota Msync käyttöön",
+      "frameless-window": {
+        "confirmation": {
+          "title": "Kokeelliset ominaisuudet",
+          "message": "Tämä ominaisuus on kokeellinen. Raportoi kohtaamasi virheet GitHub-sivulla."
+        },
+        "description": "Käytä reunatonta ikkunaa (vaatii uudelleenkäynnistyksen)"
+      },
+      "allow_installation_broken_anticheat": {
+        "confirmation": {
+          "understand": "Ymmärrän",
+          "title": "Oletko varma?",
+          "message": "Pelit joissa on rikkinäinen tai ongelmallinen huijauksenesto voivat toimia, mutta moninpeliominaisuudet eivät toimi. Älä pyydä tukea, jos asennat sellaisen tietoisesti."
+        },
+        "label": "Salli pelien asennus, joissa on rikkinäinen tai ongelmallinen huijauksenesto"
+      },
+      "show_valve_proton": {
+        "confirmation": {
+          "title": "Oletko varma?",
+          "message": "Suosittelemme Heroicin kanssa muunneltujen Proton-haarojen (GE-Proton, Proton-CachyOS, jne.) käyttöä, sillä valven Proton ei sisällä winetricks ja protofixes -korjauksia. Voit silti kuitenkin käyttää niitä jos haluat.",
+          "show": "Ymmärrän, näytä ne",
+          "dont_show": "Älä näytä"
+        },
+        "wine_selector_warning": "Valven Proton-versiot sivuutetaan oletuksena, voit sallia ne globaaleista lisäasetuksista",
+        "label": "Salli pelien suoritus Valven Proton-buildeillä",
+        "info_label": "Valven Proton-versiot sivuutetaan"
+      },
+      "WoW64": "Salli WoW64 (kokeellinen)",
+      "verboseLogs": {
+        "description": "Salli laajat lokit"
+      },
+      "advertiseAvxForRosetta": "Mainosta AVX:ää Rosettalle",
+      "download-proton-steam": "Lataa GE-Proton Steam-kansioon",
+      "scripts": "Skriptit:",
+      "wineWayland": "Ota käyttöön Wine-Wayland (Kokeellinen) (Wine-version täytyy tukea sitä)",
+      "after-launch-script-path": "Valitse skripti, joka ajetaan kun peli sulkeutuu",
+      "dxfpslimit": "Rajoita DirectX pelien FPS:ää",
+      "gamescope": {
+        "enableLimiter": "Ota käyttöön FPS-rajoitin",
+        "enableUpscaling": "Ota käyttöön ylösskaalaus",
+        "missingMsg": "Emme löytäneet Gamescopea PATH-ympäristömuuttujassa. Asenna Gamescope, tai lisää se PATH-ympäristömuuttujaan.",
+        "enableForceGrabCursor": "Ota käyttöön kursorin pakotettu kaappaus",
+        "warningFlatpak": "Emme löytäneet yhteensopivaa versiota Gamescopesta. Asenna Gamescopen flatpak-paketti ajoympäristöllä {{runtimeVersion}} ja uudelleenkäynnistä Heroic.",
+        "enableHDR": "Ota käyttöön HDR"
+      },
+      "no-tray-icon": "Piiloita ilmoitusalueen kuvake (vaatii uudelleenkäynnistyksen)",
+      "analyticsOptIn": "Lähetä anonyymiä tietoa auttaaksesi Heroicin kehittämisessä",
+      "before-launch-script-path": "Valitse skripti, joka ajetaan ennen kuin peli käynnistyy",
+      "disableUMU": "Poista umu käytöstä",
+      "custom_css": {
+        "warning": "Varoitus: tämä pätee koko käyttöliittymään. Tämä tarkoittaa, että väärä tyyli voi tehdä Heroicista käyttökelvottoman. Asetusta voi tarvittaessa muuttaa `~/.config/heroic/config.json` tiedostossa. Älä kopioi tyylejä lähteistä joihin et luota."
+      },
+      "start-in-console-mode": "Käynnistä konsolitilassa",
+      "disable_gog_presence": "Poista GOG:n läsnäolopäivitykset käytöstä",
+      "nvidiaprime": {
+        "description": "Pakota NVIDIA Optimus tai AMD:n Dynamic Switchable Graphics dGPU käyttöön. Käytä tätä VAIN OpenGL ja Vulkan peleille."
+      },
+      "gamepad-initial-repeat-delay": "Peliohjaimen painikesyötteen ensimmäinen toistoviive",
+      "gamepad-repeat-frequency": "Peliohjaimen painikesyötteen toistamisen tiheys",
+      "hide-window-on-protocol-launch": "Piilota Heroic:in ikkuna kun pelejä käynnistetään heroic:// links -osoitteesta",
+      "steamRuntime": {
+        "label": "Käytä Steam Runtimea",
+        "noRuntimeOption": "None"
+      },
+      "tools": {
+        "open": "Avaa",
+        "selectExe": "Valitse EXE"
+      },
+      "alt-aurelia-bin": "Valitse vaihtoehtoinen Nile-binääri",
+      "steamLaunchTarget": {
+        "downloadBuild": "Download"
+      },
+      "aurelia-idle-timeout-never": "Ei koskaan"
+    },
+    "settings": {
+      "battlEyeRuntime": {
+        "installing": "Asennetaan BattlEye-ajoympäristö...",
+        "name": "BattlEye AntiCheat (huijauksenesto) ajoympäristö"
+      },
+      "clear-cache": "Tyhjennä Heroicin välimuisti",
+      "copiedToClipboard": "Kopioitu leikepöydälle!",
+      "copyToClipboard": "Kopioi kaikki asetukset leikepöydälle",
+      "default_hint": "Tämän osaston muutokset tulevat voimaan vakioarvoissa kun pelejä asennetaan. Mikäli haluat muuttaa jo valmiiksi asennetun pelin asetuksia, käytä Asetukset -painiketta pelisivulla.",
+      "eacRuntime": {
+        "gameModeRequired": {
+          "message": "GameMode vaaditaan jotta EAC-ajoympäristö toimii Flatpak:illa. Haluatko kytkeä sen päälle nyt?",
+          "title": "GameMode vaaditaan"
+        },
+        "installing": "Asennetaan EAC-ajoympäristö...",
+        "name": "EasyAntiCheat-huijaukseneston ajoympäristö"
+      },
+      "gameMode": {
+        "eacRuntimeEnabled": {
+          "message": "EAC-ajoympäristö on kytketty päälle, mutta joka ei toimi oikein ilman GameModea. Haluatko kytkeä EAC-ajoympäristön ja GameModen päältä pois?",
+          "title": "EAC-ajoympäristö kytketty päälle"
+        }
+      },
+      "log": {
+        "long-log-hint": "Loki typistetty, viimeiset 1000 riviä näytetään!"
+      },
+      "navbar": {
+        "advanced": "Edistyneet",
+        "games_settings_defaults": "Pelivakiot",
+        "general": "Yleiset",
+        "log": "Loki",
+        "other": "Muut",
+        "sync": "Pilven tallennusten yhdennys",
+        "systemInformation": "Järjestelmätiedot",
+        "gamescope": "Gamescope",
+        "legacy": "Vanhentuneet",
+        "categories": "Kategoriat"
+      },
+      "open-config-file": "Avaa asetustiedosto",
+      "reset-heroic": "Nollaa Heroic",
+      "saves": {
+        "not_supported": "Tämä peli ei tue pilvitallennuksia.",
+        "gog_linux_native_warning": "Linux-natiivit pelit eivät tue GOG:n pilvitallennusta. Käytä Windows-versiota."
+      },
+      "systemInformation": {
+        "cpu": "Suoritin:",
+        "gpuWithNumber": "Näytönohjain {{number}}:",
+        "steamDeck": "Steam Deck {{model}}",
+        "gpuDriver": "Ajuri: {{driverVersion}}",
+        "os": "Käyttöjärjestelmä:",
+        "gpu": "Näytönohjain:",
+        "osVersion": "Julkaisu {{versionNumber}}",
+        "osNameFlatpak": "{{osName}} (Flatpak:in sisällä)",
+        "software": "Ohjelmisto:",
+        "systemModel": "Järjestelmämalli:",
+        "memory": "Muistia:",
+        "copyToClipboard": "Kopioi leikepöydälle"
+      },
+      "advanced": {
+        "clearCache": {
+          "help8": "Asennetut pelit",
+          "help9": "Peliasetukset",
+          "help2": "Kolmannen osapuolen pelitiedot (pisteet, Steam-yhteensopivuus, läpipeluuaika, PcGamingWiki, AppleGamingWiki)",
+          "help1": "Tämä toiminto tyhjentää seuraavat välimuistit:",
+          "help3": "Legendaryn kirjastotiedot (pelilista, asennuskehotteen tiedot, pelin tiedot)",
+          "help10": "Heroic asetukset",
+          "help7": "Kaupan kirjautuminen",
+          "help5": "Amazon kirjastotiedot (pelilista, asennuskehotteen tiedot)",
+          "help6": "Tämä EI poista:",
+          "help4": "GOG:n kirjastotiedot (pelilista, asennuskehotteen tiedot, rajapintatiedot, eli: vaatimukset)"
+        },
+        "title": {
+          "resetHeroic": "Nollaa Heroic",
+          "clearCache": "Tyhjennä välimuisti"
+        },
+        "resetHeroic": {
+          "help": "Haluatko varmasti nollata Heroic:in? Tämä poistaa kaikki asetukset sekä välimuistin, mutta ei asentamiasi pelejä eikä Epic-tietojasi. Portattavat julkaisut (AppImage, WinPortable, ...) Heroic:istä pitää uudelleenkäynnistää manuaalisesti jälkeenpäin."
+        }
+      },
+      "custom_css": {
+        "title": "Mukautettu CSS-tyyli"
+      },
+      "launchOptions": "Käynnistysasetukset...",
+      "legacy_warning": "Varoitus: tämän välilehden asetukset ovat enimmäkseen vanhentuneet eivätkä välttämättä toimi lainkaan.",
+      "offline": {
+        "warning": "Peli ei erikseen salli offline-tilaa, käytä tätä omalla vastuullasi. Peli ei välttämättä toimi."
+      },
+      "gamescope": {
+        "searchMsg": "Etsitään Gamescopen käynnistystiedostoa."
+      },
+      "steamgriddb": {
+        "apikey": {
+          "title": "SteamGridDB:n rajapinta-avain (API)",
+          "placeholder": "Lisää SteamGridDB:n rajapinta-avaimesi (API) tänne",
+          "placeholder_saved": "Avain tallennettu — kirjoita korvataksesi, tyhjää poistaaksesi"
+        },
+        "help": {
+          "description": "Anna oma SteamGridDB API-avain pelin kansihaun mahdollistamiseksi. Avain tallennetaan salattuna, kun järjestelmäsi tukee sitä. Saat sellaisen osoitteesta {{url}}"
+        }
+      },
+      "section": {
+        "downloads": "Lataukset",
+        "experimental": "Kokeelliset ominaisuudet",
+        "launch": "Käynnistysasetukset...",
+        "wineTools": "Tools",
+        "wineVersion": "Wine",
+        "amazon": "Amazon-pelit",
+        "epic": "Epic Games",
+        "gog": "GOG",
+        "gamescopeAdditionalOptions": "Lisämuuttujat"
+      },
+      "copySettings": {
+        "button": "Kopioi"
+      },
+      "gamepad": {
+        "button": {
+          "back": "Takaisin",
+          "guide": "Päätetila",
+          "reset": "Nollaa vakioihin"
+        }
+      }
+    },
+    "Settings": "Asetukset",
+    "sidebar": {
+      "console": "Päätetila"
+    },
+    "status": {
+      "installing": "Asennetaan",
+      "logging": "Kirjaudutaan sisään...",
+      "processing": "Käsitellään tiedostoja, odota hetki",
+      "preparing_login": "Valmistellaan kirjautumista... ",
+      "installed": "Asennettu"
+    },
+    "stores": "Kaupat",
+    "title": {
+      "allGames": "Kaikki pelit"
+    },
+    "toolbox": {
+      "settings": {
+        "wineprefix": "Valitse kansio uusille Wine-etuasteille"
+      }
+    },
+    "tooltip": {
+      "addpath": "Lisää uusi sijainti",
+      "removepath": "Poista sijainti"
+    },
+    "tray": {
+      "about": "Tietoja",
+      "quit": "Poistu",
+      "reload": "Lataa uudelleen",
+      "show": "Näytä"
+    },
+    "two_col_table": {
+      "save_hint": "Tämän osion muutokset eivät tallennu automaattisesti. Napsauta + painiketta",
+      "add": "Lisää"
+    },
+    "userselector": {
+      "logging_out": "Kirjaudutaan ulos",
+      "logout": "Kirjaudu ulos",
+      "quit": "Poistu",
+      "quitMessage": "Oletko varma, että haluat lopettaa?",
+      "cancel": "Keskeytä"
+    },
+    "webview": {
+      "controls": {
+        "back": "Mene takaisin",
+        "forward": "Mene eteenpäin",
+        "openInBrowser": "Avaa selaimessa",
+        "reload": "Lataa sivu uudelleen",
+        "home": "Siirry kaupan pääsivulle"
+      }
+    },
+    "wine": {
+      "actions": "Toiminto",
+      "manager": {
+        "link": "Wine-hallinta",
+        "not-found": "Wine-versioita ei löytynyt. Napsauta virkistä -kuvaketta ja yritä uudelleen.",
+        "title": "Wine-hallinta",
+        "unzipping": "Purkaminen",
+        "search": "Etsi versioita...",
+        "open_folder": "Avaa kansio",
+        "update": "Päivitä",
+        "settings": "Asetukset",
+        "no-results": "Hakusi ei vastannut yhtäkään Wine-julkaisua."
+      },
+      "release": "Julkaisupäivä",
+      "size": "Koko",
+      "notes": "Merkinnät"
+    },
+    "dlc": {
+      "actions": "Toiminnot",
+      "installDlcs": "Asenna kaikki lisäosat",
+      "noDlcFound": "Lisäosia ei löytynyt",
+      "size": "Koko",
+      "title": "Nimi"
+    },
+    "winetricks": {
+      "install": "Asenna",
+      "loading": "Ladataan",
+      "openGUI": "Avaa Winetricksin käyttöliittymä",
+      "installing": "Asennus meneillään: {{component}}",
+      "search": "Etsi fontteja tai komponentteja",
+      "installed": "Asennetut komponentit:",
+      "loading-available": "Ladataan saatavilla olevia komponentteja...",
+      "no-components": "Ei saatavilla olevia komponentteja",
+      "nothingYet": "Winetricks:in kautta ei ole vielä asennettu mitään"
+    },
+    "window": {
+      "close": "Sulje",
+      "maximize": "Suurenna ikkuna",
+      "restore": "Palauta ikkuna",
+      "minimize": "Pienennä ikkuna"
+    },
+    "category-settings": {
+      "cancel": "Peruuta",
+      "warning": "Varoitus",
+      "add-new-category": "Lisää uusi luokka",
+      "delete-question": "Jatkaminen poistaa tämän luokituksen pysyvästi ja se riisutaan pois kaikista peleistä. Jatketaanko?",
+      "new-category": "Uusi luokka",
+      "remove-category": "Poista luokka"
+    },
+    "adtraction-locked": {
+      "description": "Osoite track.adtraction.com ei ladannut tai se on estetty. Ostaessasi adtraction kautta, jokainen tekemäsi ostos GOG-kaupasta tukee Heroic:ia taloudellisesti. Harkitse eston poistamista mikäli haluat antaa tukesi.",
+      "dont-show-again": "Älä näytä tätä varoitusta enää",
+      "title": "Adtraction on estetty"
+    },
+    "categories-manager": {
+      "add": "Lisää",
+      "cancel-remove": "Peru \"{{name}}\" poistaminen",
+      "cancel-rename": "Peru uudelleennimeäminen \"{{name}}\"",
+      "confirm-remove": "Vahvista \"{{name}}\" poistaminen",
+      "confirm-rename": "Vahvista uudelleennimeäminen \"{{oldName}}\" josta \"{{newName}}\"",
+      "no-categories": "Luokkia ei vielä ole.",
+      "add-placeholder": "Lisää uusi luokka",
+      "title": "Hallinnoi luokkia",
+      "rename": "Uudelleennimeä \"{{name}}\"",
+      "remove": "Poista \"{{name}}\""
+    },
+    "emptyLibrary": {
+      "noResults": "Nämä suodattimet eivät tuottaneet tuloksia.",
+      "noResultsTitle": "Pelejä ei löydetty"
+    },
+    "tour": {
+      "back": "Takaisin",
+      "done": "Valmis",
+      "library": {
+        "end": {
+          "intro": "Se on siinä! Nauti peleistäsi ja pidä hauskaa!"
+        },
+        "welcome": {
+          "intro": "Tervetuloa Heroic-kirjastoon! Täältä näet kaikki pelisi riippumatta mistä kaupasta ne ovat peräisin."
+        },
+        "gameCard": "Napsauta pelikorttia hiiren vasemmalla painikkeella siirtyäksesi pelisivulle ja nähdäksesi yksityiskohdat sekä säätääksesi asetuksia. Lisäksi voit avata aihevalikon napsauttamalla hiiren oikeata painiketta.",
+        "search": "Käytä hakupalkkia peliesi etsimiseen.",
+        "searchTitle": "Hae"
+      },
+      "next": "Seuraava",
+      "startTour": "Käynnistä tutustumiskierros",
+      "skip": "Ohita",
+      "sidebar": {
+        "welcome": {
+          "intro": "Tervetuloa Heroic:iin! Tämä sivupalkki sisältää kaikki navigointivaihtoehdot sovelluksen tutkimiseen."
+        },
+        "version": "Tarkista tämänhetkinen Heroic-versiosi, napsauta nähdäksesi uusimmat muutoslokit ja siirtyäksesi tähän esittelyyn ohjekuvakkeesta.",
+        "generalTitle": "Yleiset",
+        "welcomeTitle": "Tervetuloa Heroiciin!"
+      }
+    },
+    "analyticsModal": {
+      "disable": "Pois päältä",
+      "enable": "Päällä",
+      "info": {
+        "pt1": "Sovelluksen parantamiseksi Heroic kerää 100% anonyymejä tietoja.",
+        "pt2": "Heroic käyttää avoimen lähdekoodin Plausible Analytics -alustaa, Heroic-kehittäjien itsensä hostaamana, kerätäkseen perustietoja: ohjelman versio, käyttöjärjestelmä, järjestelmän arkkitehtuuri, Linux-jakelu, yhdistetyt kaupat, sekä maa.",
+        "pt3": "Se ei koskaan kerää mitään henkilökohtaisia tietoja, mukaan lukien käyttäjänimesi, IP-osoitteesi tai sähköpostisi.",
+        "pt4": "Näitä tietoja käytetään antamaan meille oivalluksia siitä, mihin keskittyä seuraavaksi rajallisten resurssiemme ja käyttäjäpalautteen vuoksi.",
+        "pt5": "Plausible Analytics on täysin GDPR:n, CCPA:n ja PECR:n mukainen.",
+        "pt6": "Läpinäkyvyyden vuoksi voit tarkastella Heroic-lokeissa keräämiämme tietoja.",
+        "pt7": "Voit muuttaa tätä asetusta milloin tahansa ohjelman asetuksista."
+      },
+      "title": "Lähetä anonyymia analytiikkaa"
+    },
+    "launch": {
+      "options": "Käynnistysasetukset..."
+    },
+    "wineExplanation": {
+      "proton-ge": "GE-Proton on Glorious Eggroll:in luoma Proton-muunnelma. Se on tarkoitettu käytettäväksi yhdessä umu launcher:in kanssa (oletus Heroic:issa).",
+      "gpt": "Game Porting Toolkit on Applen kehittämä ja suositeltu Apple Silicon Mac-tietokoneille, joissa on M1 + - siru, se toimii parhaiten uudemmissa peleissä, jotka käyttävät DX12:sta.",
+      "wine-crossover": "Wine-Crossover perustuu avoimen ohjelmakoodin Wine-projektiin; sitä suositellaan käytettäväksi Intel Maceissä ja DX11 -peleissä tai sitä vieläkin vanhemmissa peleissä.",
+      "wine-staging-macos": "Wine-Staging-macOS perustuu pääketjun Wine-projektiin, ja sitä suositellaan käytettäväksi Intel Mac-tietokoneissa ja DX11 -tai sitä vanhemmissa peleissä, varsinkin kun se on pariutettu DXMT-työkaluun.",
+      "proton-cachyos": "Proton-CachyOS on Protonin muunnelma jota ylläpitää CachyOS-tiimi. Se sisältää lisätyökaluja kuten DXVK-Sarek ja D7VK."
+    },
+    "discounts": {
+      "region": {
+        "countries": {
+          "IT": "Italia",
+          "ES": "Espanja",
+          "FI": "Suomi",
+          "GR": "Kreikka",
+          "RO": "Romania",
+          "NO": "Norja",
+          "KR": "Etelä-Korea",
+          "US": "Yhdysvallat",
+          "HU": "Unkari",
+          "PT": "Portugali",
+          "NL": "Alankomaat",
+          "AU": "Australia",
+          "TW": "Taiwan",
+          "IL": "Israel",
+          "JP": "Japani",
+          "DK": "Tanska",
+          "DE": "Saksa",
+          "CZ": "Tsekki",
+          "FR": "Ranska",
+          "UA": "Ukraina",
+          "GB": "Yhdistyneet kuningaskunnat",
+          "SE": "Ruotsi",
+          "CN": "Kiina",
+          "RU": "Venäjä",
+          "CA": "Kanada",
+          "PL": "Puola",
+          "BR": "Brasilia",
+          "CH": "Sveitsi",
+          "TR": "Turkki",
+          "ZA": "Etelä-Afrikka"
+        },
+        "auto": "Auto {{code}}",
+        "label": "Kaupan alue"
+      },
+      "filters": {
+        "ageRating": "Sopii ikäryhmälle",
+        "price": "Hinta",
+        "hideDlcs": "Piilota DLC:t",
+        "ageRatingOption": "Näytä pelit joissa PEGI {{age}} tai alle",
+        "genres": "Genret",
+        "rating": "Arvosana",
+        "sort": "Lajittele",
+        "genresPlaceholder": "Kaikki genret",
+        "features": "Ominaisuudet",
+        "featuresPlaceholder": "Kaikki ominaisuudet",
+        "ageRatingAll": "Kaikki",
+        "pageSize": "Per sivu",
+        "releaseYear": "Julkaisuvuosi",
+        "hideOwned": "Piilota omistetut",
+        "wishlistOnly": "Vain toivelistalla olevat",
+        "platform": "Platform"
+      },
+      "sidebar": "Tarjoukset",
+      "sort": {
+        "priceDesc": "Hinta: suurimmasta pienimpään",
+        "trending": "Suosituimmat",
+        "priceAsc": "Hinta: pienimmästä suurimpaan",
+        "releaseDesc": "Julkaisupäivä: uusimmasta vanhimpaan",
+        "ratingAsc": "Arvosana: pienimmästä suurimpaan",
+        "releaseAsc": "Julkaisupäivä: vanhimmasta uusimpaan",
+        "ratingDesc": "Arvosana: suurimmasta pienimpään",
+        "discount": "Suurin alennus"
+      },
+      "noMatches": "Ei pelejä valituilla suodattimilla.",
+      "aria": {
+        "pagination": "Sivutus",
+        "rating": "Arvosana {{rating}} / 10:stä"
+      },
+      "error": "Alennuksia ei voitu ladata. Yritä myöhemmin uudelleen.",
+      "empty": "Ei alennettuja pelejä saatavilla.",
+      "loading": "Ladataan alennettuja pelejä...",
+      "pagination": {
+        "prev": "Edellinen"
+      },
+      "tabs": {
+        "label": "Store",
+        "all": "Kaikki kaupat"
+      },
+      "titleMulti": "Tarjoukset",
+      "currency": {
+        "label": "Valuutta"
+      },
+      "storeBadge": {
+        "gmgDrmHint": "Green Man Gaming — {{drm}} avain, hankittu Heroic:in ulkopuolelta",
+        "gmgHint": "Green Man Gaming — ulkoisen kaupan avain, ei voida asentaa Heroic:in kautta",
+        "humbleHint": "Humble Bundle — ulkoisen kaupan avain, ei voida asentaa Heroic:in kautta"
+      }
+    },
+    "steamgriddb": {
+      "error": {
+        "no-games": "Pelejä ei löydetty",
+        "no-grids": "Tälle pelille ei löytynyt lokitiedostoja",
+        "search": "Pelihaku epäonnistui, tarkista SteamGridDB API-avaimesi ja yritä uudelleen",
+        "grids": "Ruudukkojen noutaminen epäonnistui"
+      },
+      "picker": {
+        "search": "Etsi pelejä",
+        "title": "SteamGridDB-kannet",
+        "select-game": "Valitse peli:"
+      }
+    },
+    "console": {
+      "sort": {
+        "label": "Lajittele",
+        "last_played": "Viimeksi pelattu"
+      },
+      "cancel": {
+        "hintSuffix": "3s peruuttaaksesi",
+        "hintPrefix": "Pidä"
+      },
+      "quit": "Sulje konsoli",
+      "hints": {
+        "launch": "Käynnistä",
+        "sort": "Lajittele",
+        "navigate": "Navigoi",
+        "change_store": "Vaihda kauppaa"
+      },
+      "launching": "Käynnistää",
+      "card": {
+        "needsUpdate": "Tarvitsee päivityksen"
+      },
+      "filter": {
+        "sideload": "Muu",
+        "all": "Kaikki"
+      },
+      "empty": "Ei asennettuja pelejä näytettäväksi. Asenna jotain ensin.",
+      "games": "Asennetut pelit",
+      "quitApp": "Sulje ohjelma",
+      "loading": "Ladataan kirjastoasi…",
+      "cancelUpdate": {
+        "title": "Peruuta Päivitys",
+        "message": "Tälle pelille on käynnissä lataus. Peruutetaanko päivittäminen?"
+      },
+      "install": {
+        "platform": "Platform",
+        "title": "Asenna peli",
+        "wineLoading": "Ladataan",
+        "path": "Asenna sijaintiin",
+        "wineMissing": "Ei valittua polkua",
+        "wine": "Wine"
+      },
+      "cancelInstall": {
+        "message": "Tämä peli on tällä hetkellä asentumassa. Peruutetaanko asentaminen?",
+        "title": "Peruutetaanko asennus?"
+      },
+      "removeFromQueue": {
+        "message": "Tämä peli on latausjonossa. Poista se jonosta?"
+      }
+    },
+    "next": "Seuraava",
+    "common": {
+      "add": "Lisää",
+      "cancel": "Peruuta",
+      "warning": "Varoitus"
+    },
+    "General": "Yleiset",
+    "cloudSync": {
+      "back": "Takaisin",
+      "button": {
+        "download": "Download",
+        "sync": "Synkronoi",
+        "upload": "Lähetä"
+      },
+      "column": {
+        "file": "Suodata",
+        "size": "Koko"
+      },
+      "never": "Ei koskaan"
+    },
+    "import-export": {
+      "action": {
+        "download": "Ladataan"
+      },
+      "back": "Takaisin",
+      "close": "Sulje",
+      "installed-games": "Asennetut pelit",
+      "next": "Seuraava",
+      "per-game": "Peliasetukset",
+      "platform": "Platform",
+      "stage": {
+        "credentials": "Kaupan kirjautuminen",
+        "globalSettings": "Yleisvaikutteiset asetukset",
+        "perGameSettings": "Peliasetukset"
+      },
+      "step3": {
+        "title": "Yleisvaikutteiset asetukset"
+      },
+      "step4": {
+        "none": "Ei pelejä valituilla suodattimilla.",
+        "selectAll": "Valitse kaikki"
+      },
+      "step5": {
+        "title": "Kaupan kirjautuminen"
+      },
+      "step6": {
+        "prefixPath": "Wine-etuaste",
+        "wine-downloadable": "Download",
+        "wine-unavailable": "Ei DLC:tä saatavilla"
+      },
+      "steps": {
+        "credentials": "Kaupan kirjautuminen",
+        "done": "Valmis",
+        "global-settings": "Yleisvaikutteiset asetukset",
+        "per-game": "Peliasetukset"
+      },
+      "summaryValue": "Arvo",
+      "version": "Heroic-versio",
+      "wine-versions": "Wine-versio"
+    },
+    "uncategorized": "Luokittelemattomat",
+    "zoom": {
+      "collections": {
+        "gameGroup": "Pelinimike",
+        "close": "Sulje"
+      }
+    },
+    "carousel": {
+      "next": "Seuraava sivu",
+      "previous": "Edellinen sivu"
+    }
+  },
+  "gamepage": {
+    "box": {
+      "change": {
+        "message": "Tämä muuttaa pelin asennussijaintia, haluatko jatkaa?",
+        "path": "Valitse uusi asennussijainti",
+        "title": "Vaihda pelin asennussijaintia"
+      },
+      "choose": "Valitse",
+      "importpath": "Valitse tuotava pelikansio",
+      "move": {
+        "message": "Tämä voi kestää kauan, oletko varma?",
+        "path": "Valitse mihin haluat siirtää",
+        "title": "Siirrä pelin asennus"
+      },
+      "no": "EI",
+      "repair": {
+        "message": "Haluatko yrittää korjata tämän pelin? Tämä voi kestää kauan.",
+        "title": "Tarkista ja korjaa"
+      },
+      "runexe": {
+        "title": "Valitse suoritettava EXE"
+      },
+      "select": {
+        "button": "Valitse",
+        "image": "Valitse kuva"
+      },
+      "sideload": {
+        "exe": "Valitse suoritettava tiedosto"
+      },
+      "stopInstall": {
+        "keepInstalling": "Jatka asentamista",
+        "message": "Haluatko SÄILYTTÄÄ ladatut tiedostot?",
+        "title": "Pysäytä asennus",
+        "removeFromQueue": "Poista jonosta",
+        "titleQueued": "Poista jonosta"
+      },
+      "uninstall": {
+        "checkbox": "Poista prefix: {{prefix}}{{newLine}}Huom: Tätä ei voi perua ja tämä poistaa tiedostot, joita ei ole varmuuskopioitu.",
+        "message": "Haluatko poistaa \"{{title}}\" asennuksen?",
+        "settingcheckbox": "Tyhjennä asetukset ja poista lokitiedosto{{newLine}}Huom: Tätä ei voi peruuttaa. Kaikki muutokset asetuksiin unohdetaan ja lokitiedosto poistetaan.",
+        "title": "Poista asennus",
+        "prefix_warning": "Tämän pelin Wine-prefix on oletusprefix. Jos todella haluat poistaa sen, sinun on tehtävä se manuaalisesti.",
+        "dlc": "Haluatko poistaa \"{{title}}\" (DLC) asennuksen?",
+        "cannotUninstallEpic": "Epic–peliasennusta ei voi poistaa samaan aikaan, kun toista Epic–peliä asennetaan.",
+        "gameIsRunning": "{{title}} on ajossa. Sulje peli jotta voit poistaa sen asennuksen."
+      },
+      "update": {
+        "message": "Tälle pelille on saatavilla päivitys, haluatko asentaa sen nyt?",
+        "title": "Peli vaatii päivityksen"
+      },
+      "wineprefix": "Valitse WinePrefix-kansio",
+      "yes": "KYLLÄ",
+      "close": "Sulje",
+      "warning": {
+        "title": "Varoitus"
+      },
+      "ok": "Selvä",
+      "offline_warning": {
+        "message": "Tämä peli ei välttämättä toimi oikein offline-tilassa. Haluatko pelata joka tapauksessa?",
+        "playAnyway": "Pelaa joka tapauksessa",
+        "title": "Offline-varoitus"
+      },
+      "selectLaunchOption": {
+        "body": "Valitse käynnistysvaihtoehto tälle pelille (sen voi muuttaa myöhemmin peliasetuksista):",
+        "title": "Valitse käynnistysvaihtoehto ({{seconds}}s)"
+      },
+      "sync": {
+        "force_download_warning": "Paikalliset pelitallennukset poistetaan. Haluatko jatkaa?",
+        "force_upload_warning": "Pilven pelitallennukset ylikirjoitetaan. Haluatko jatkaa?"
+      },
+      "cancel": "Peruuta"
+    },
+    "button": {
+      "add_to_favourites": "Lisää suosikkeihin",
+      "cancel": "Pysäytä/Peruuta",
+      "continue": "Jatka lataamista",
+      "finish": "Viimeistele",
+      "force_update": "Pakota päivitys, jos saatavilla",
+      "force-innstall": "Pakota asennus",
+      "hide_game": "Piilota peli",
+      "import": "Tuo peli",
+      "install": "Asenna",
+      "no-path-selected": "Ei valittua polkua",
+      "queue": {
+        "remove": "Poista jonosta"
+      },
+      "remove_from_favourites": "Poista suosikeista",
+      "remove_from_recent": "Poista viimeisimmistä",
+      "running-setup": "Suoritetaan järjestelyä",
+      "sideload": {
+        "edit": "Muokkaa sovellusta/peliä"
+      },
+      "unhide_game": "Näytä peli",
+      "uninstall": "Poista asennus",
+      "update": "Päivitä",
+      "details": "Yksityiskohdat",
+      "changelog": "Näytä muutosloki",
+      "browse_files": "Selaa tiedostoja",
+      "browse_wine_prefix": "Selaa Wine Prefixiä",
+      "play": "PELAA",
+      "edit-game": "Muokkaa sovellusta/peliä",
+      "favourite": "Lisää suosikkeihin",
+      "unfavourite": "Poista suosikeista",
+      "back": "Takaisin",
+      "next": "Seuraava",
+      "skip-installer": {
+        "title": "Ohita"
+      }
+    },
+    "cloud_save_unsupported": "Ei tuettu",
+    "disabled": "Pois käytöstä",
+    "enabled": "Käytössä",
+    "game": {
+      "downloadSize": "Latauksen koko",
+      "firstPlayed": "Ensimmäisen kerran pelattu",
+      "getting-download-size": "Geting download size",
+      "getting-install-size": "Geting install size",
+      "installSize": "Asennuskoko",
+      "language": "Kieli",
+      "lastPlayed": "Viimeksi pelattu",
+      "neverPlayed": "Ei koskaan",
+      "platform": "Valitse alustaversio asentaaksesi",
+      "requirements": "Järjestelmävaatimukset",
+      "totalPlayed": "Pelattu aika",
+      "dlcs": "DLCs",
+      "branch": {
+        "disabled": "Kytketty pois",
+        "setPrivateBranchPassword": "Aseta yksityisen kanavan salasana",
+        "password": "Aseta yksityisen kanavan salasana",
+        "select": "Valitse beta-kanava"
+      },
+      "builds": {
+        "version": "Versio",
+        "buildsSelector": "Valitse pelin versio",
+        "toggle": "Pidä peli tietyssä versiossa"
+      },
+      "modify": "Muokkaa Asennusta",
+      "changelogFor": "{{gameTitle}} muutosloki",
+      "extra_info": "Lisätiedot",
+      "achievements": "Saavutukset",
+      "about": "Tietoja",
+      "detailsSection": "Yksityiskohdat",
+      "heroicLogoAlt": "Heroic Games Launcher",
+      "info": "Info",
+      "installation": "Pysäytä asennus"
+    },
+    "gamecard": {
+      "moving": "Siirretään",
+      "repairing": "Korjataan"
+    },
+    "generic": {
+      "noDescription": "ei kuvausta saatavilla"
+    },
+    "hours": "Tunnit",
+    "how-long-to-beat": {
+      "completionist": "Suorittaja",
+      "main-plus-extras": "Pää- + lisä-",
+      "main-story": "Päätarina"
+    },
+    "howLongToBeat": "Läpäisemiseen menevä aika",
+    "info": {
+      "canRunOffline": "Online-tila vaaditaan",
+      "installedPlatform": "Asennettu alusta",
+      "path": "Asennuksen sijainti",
+      "size": "Koko",
+      "syncsaves": "Synkronoi tallennukset",
+      "version": "Versio",
+      "clickToOpen": "Avaa napsauttamalla",
+      "game-scores": "Pelin Pisteet",
+      "protondb-compatibility-info": "Protonien yhteensopivuustaso",
+      "steamdeck-compatibility-info": "SteamDeck-yhteensopivuus",
+      "third-party-app": "Hallinta kolmansien osapuolten asetuksille",
+      "steamdeck": {
+        "unsupported": "Ei tuettu"
+      },
+      "scoreNotAvailable": "Ei DLC:tä saatavilla"
+    },
+    "install": {
+      "disk-space-left": "Tilaa saatavilla",
+      "not-enough-disk-space": "Ei tarpeeksi levytilaa",
+      "path": "Valitse asennuspolku",
+      "path-not-writtable": "Varoitus: polkuun ei ehkä pysty kirjoittamaan.",
+      "space-after-install": "Asennuksen jälkeen",
+      "wineprefix": "WinePrefix",
+      "wineversion": "Wine Version",
+      "anticheat-warning": {
+        "cancel": "Ei",
+        "title": "Huijauksenesto rikki/evätty",
+        "ok": "Ok",
+        "install_anyway": "Kyllä (ymmärrän että moninpeliominaisuudet eivät tule toimimaan)",
+        "multiplayer_message": "Huijaukseneston tuki on rikki tai evätty. Peli voi käynnistyä mutta moninpeliominaisuudet eivät tule toimimaan. Haluatko asentaa pelin tästä huolimatta?",
+        "disabled_installation": "Tämä peli käyttää huijauksenestojärjestelmää joka ei ole yhteensopiva käyttöjärjestelmäsi kanssa, tai pelinkehittäjät eivät ole aktivoineet sitä. Tämä tarkoittaa, että moninpeliominaisuudet eivät toimi, etkä sinä (tai Heroic-tiimi) voi asialle mitään.<br /><br />Asentaaksesi tämän pelin jokatapauksessa, mene asetuksiin, sieltä lisäasetuksiin ja salli niiden pelien asennus joissa huijauksenesto on rikki tai muutoin estetty.<br /><br />Huomaa, että tähän ei ole ratkaisua ja saatat saada peliin pelikiellon."
+      },
+      "flatpak-path-not-writtable": "Virhe: pääsy tähän polkuun on hiekkalaatikoinnin ulkopuolella ja evätty, tiedonmenetystä tulee tapahtumaan.",
+      "tabs": {
+        "dlcs": "DLCs",
+        "installation": "Pysäytä asennus",
+        "wine": "Wine"
+      }
+    },
+    "label": {
+      "game": {
+        "third-party-game": "Kolmannen osapuolen peliä EI tueta",
+        "not-installable-game": "Peli EI ole asennettavissa"
+      },
+      "playing": {
+        "start": "Pelaa nyt",
+        "stop": "Pelataan (pysäytä)",
+        "start_with_logs": "Pelaa nyt (lokitiedoilla)"
+      },
+      "saves": {
+        "syncing": "Synkronoidaan tallennuksia"
+      },
+      "launching": "Käynnistetään",
+      "winetricks": "Asennetaan Winetricks-paketteja",
+      "redist": "Asennetaan uudelleenjaeltavat osat",
+      "releaseDate": "Julkaisupäivä"
+    },
+    "launch": {
+      "default": "Oletus"
+    },
+    "not_logged_in": {
+      "epic": "Et ole kirjautunut sisään Epic-käyttäjällä. Älä käytä kauppaa sisäänkirjautumiseen, vaan paina seuraavaa nappia:",
+      "gog": "Et ole kirjautunut sisään GOG-käyttäjällä. Älä käytä kauppaa sisäänkirjautumiseen, vaan paina seuraavaa nappia:",
+      "login": "Log in",
+      "title": "ET ole kirjautunut sisään",
+      "amazon": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
+      "zoom": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:"
+    },
+    "report_problem": "Ilmoita ongelmasta tässä pelissä",
+    "sdl": {
+      "title": "Valitse asennettavat komponentit"
+    },
+    "setting": {
+      "winecrossoverbottle": "CrossOver Bottle",
+      "warn-use-shared-wine-config": "Käytä tätä vaihtoehtoa vain, jos tiedät, mitä olet tekemässä.<br/>Saman prefixin käyttäminen useissa peleissä voi aiheuttaa ongelmia, jos niiden riippuvuudet eivät ole yhteensopivia.",
+      "show-wine-settings": "Näytä Wine-asetukset",
+      "use-shared-wine-config": "Käytä jaettua Wine-prefix kansiota"
+    },
+    "sideload": {
+      "field": {
+        "title": "Otsikko"
+      },
+      "info": {
+        "exe": "Valitse suoritettava tiedosto",
+        "title": "Pelin/sovelluksen otsikko",
+        "broser": "Selaimen URL-osoite",
+        "useragent": "Oma \"User Agent\"",
+        "fullscreen": "Vaihda täyden ruudun näkymään (F11 poistuu)",
+        "cover-hint": "Kansi/Sankaritaide (napsauta kuvan päällä etsiäksesi SteamGridDB:stä)",
+        "image-hint": "Neliötaide (napsauta kuvaa etsiäksesi SteamGridDB:stä)"
+      },
+      "placeholder": {
+        "image": "Liitä kuvan URL tähän, tai valitse kuva laitteeltasi",
+        "title": "Lisää otsikko peliisi/sovellukseesi",
+        "url": "Liitä pelin URL-osoite tähän",
+        "useragent": "Tähän laitetaan vaihtoehtoinen selaimen tunnistetieto tälle sovellukselle/pelille"
+      },
+      "import-hint": {
+        "content": "Älä käytä tätä ominaisuutta siihen.<br/>Sen sijaan, <3>kirjaudu</3> kauppaan, etsi peli kirjastostasi, avaa asennusdialogi, ja klikkaa &quot;Tuo peli&quot; painiketta",
+        "title": "Tärkeää! Oletko lisäämässä peliä Epic/GOG/Amazon palvelusta? Klikkaa tästä!"
+      },
+      "step": {
+        "compat": "Tarkista yhteensopivuus",
+        "finish": "Viimeistele",
+        "images": "Kuvat",
+        "install": "Pysäytä asennus"
+      },
+      "presets": {
+        "step": {
+          "install": "Pysäytä asennus",
+          "options": "Asetukset"
+        },
+        "closing": {
+          "cancel": "Jatka asentamista"
+        },
+        "warning": {
+          "cancel": "Peruuta"
+        },
+        "cancel": "Peruuta",
+        "installed": "Asennettu",
+        "add": "Lisää",
+        "badge-launcher": "Käynnistä"
+      },
+      "advanced": {
+        "title": "Edistyneet"
+      }
+    },
+    "specs": {
+      "minimum": "Minimi",
+      "recommended": "Suositeltu",
+      "notes": "Merkinnät",
+      "other": "Muu"
+    },
+    "status": {
+      "gameNotAvailable": "Peli ei saatavilla",
+      "hasUpdates": "Uusi versio saatavilla!",
+      "installed": "Asennettu",
+      "installing": "Asennetaan",
+      "moving": "Siirretään asennusta, odota",
+      "notinstalled": "Tätä peliä ei ole asennettu",
+      "notSupported": "Ei tuettu",
+      "notSupportedGame": "Ei tuettu",
+      "processing": "Käsitellään tiedostoja, odota hetki",
+      "queued": "Jonossa",
+      "reparing": "Korjataan peliä, odota",
+      "this-game-uses-third-party": "Tämä peli käyttää kolmannen osapuolen käynnistintä, eikä sitä tueta vielä",
+      "totalDownloaded": "Ladattu yhteensä",
+      "uninstalling": "Poistetaan",
+      "updating": "Päivitetään peliä",
+      "playing": "Pelaaminen",
+      "syncingSaves": "Synkronoidaan tallennuksia",
+      "launching": "Käynnistetään",
+      "downloading": "Ladataan",
+      "extracting": "Purkaminen",
+      "goodie": "Ei asennettavissa",
+      "gog-goodie": "Tämä peli ei näytä olevan asennettavissa. Tarkista ladattava sisältö osoitteessa https://gog.com/account",
+      "winetricks": "Asetetaan Winetricks-korjauksia",
+      "redist": "Asennetaan uudelleenjaeltavat osat ({{redist}})",
+      "importing": "Tuodaan",
+      "unavailable": "Ei DLC:tä saatavilla",
+      "moving-short": "Siirretään"
+    },
+    "submenu": {
+      "addShortcut": "Lisää pikakuvake",
+      "addToSteam": "Lisää Steamiin",
+      "change": "Vaihda asennussijaintia",
+      "disableEosOverlay": "Poista EOS-päällyskerros",
+      "enableEosOverlay": "Poista EOS-päällyskerros",
+      "move": "Siirrä peli",
+      "protondb": "Tarkista yhteensopivuus",
+      "removeFromSteam": "Poista Steamista",
+      "removeShortcut": "Poista näppäinyhdistelmät",
+      "settings": "Asetukset",
+      "store": "Kauppasivu",
+      "verify": "Tarkista ja korjaa",
+      "logs": "Lokit",
+      "categories": "Kategoriat",
+      "options": "Asetukset"
+    },
+    "help": {
+      "cloud_save_unsupported": "Tämä peli ei tue pilvitallennusta. Nämä tiedot ovat pelin kehittäjien toimittamia. Jotkin pelit toteuttavat oman pilvitallennusjärjestelmänsä.",
+      "title": {
+        "gamePage": "Pelisivu"
+      },
+      "content": {
+        "gamePage": "Näytä kaikki pelin yksityiskohdat ja toimet. Käytä hampurilaisvalikkoa nähdäksesi enemmän vaihtoehtoja."
+      }
+    },
+    "modifyInstall": {
+      "dlcsCollapsible": "DLC",
+      "nodlcs": "Ei DLC:tä saatavilla",
+      "redMod": {
+        "collapsible": "REDmod-integraatio",
+        "enable": "Salli modit"
+      },
+      "versionCollapsable": "Pelin versio"
+    },
+    "third-party-managed": {
+      "header": "Tätä peliä hallinnoi kolmannen osapuolen sovellus",
+      "notice1": "Tätä peliä hallinnoi kolmannen osapuolen sovellus: \"{{application_name}}\"",
+      "notice2": "Napsauttaessasi Asenna, Heroic ajaa sovelluksen jotta sen asennus voidaan saattaa päätökseen"
+    },
+    "Open": "Avaa",
+    "queue": {
+      "label": {
+        "canceled": "Keskeytetty",
+        "pause": "Tauota lataus",
+        "remove": "Poista latauksista",
+        "resume": "Jatka latausta"
+      }
+    },
+    "open-saves-folder": "Avaa pelitallennuskansio",
+    "wikiLink": "Tärkeää tietoa tästä pelistä, lue tämä:&nbsp;<1>Avaa sivu</1>",
+    "edit-game": {
+      "advanced": "Edistyneet",
+      "placeholder": {
+        "image": "Liitä kuvan URL tähän"
+      },
+      "title": "Muokkaa sovellusta/peliä",
+      "cover": "Kansitaide",
+      "info": {
+        "cover": "Kansikuva",
+        "square": "Neliökuva"
+      },
+      "reset": "Nollaa vakioihin",
+      "sgdb": {
+        "no-key-link": "Asetukset → Edistyneet",
+        "no-key-prefix": "Etsiäksesi SteamGridDB:stä kansitaidetta, lisää API-avain"
+      },
+      "square": "Neliömuotoinen taide"
+    },
+    "steam": {
+      "data": {
+        "achievements": "Saavutukset",
+        "dlc": "DLC",
+        "installInfo": "Latauksen koko",
+        "storeInfo": "Järjestelmätiedot"
+      }
+    },
+    "store_status_warning": {
+      "cancel": "Peruuta"
+    },
+    "scan-games": {
+      "button": "Asennetut pelit",
+      "cancel": "Peruuta",
+      "title": "Asennetut pelit"
+    }
+  },
+  "login": {
+    "button": {
+      "login": "Kirjaudu sisään",
+      "open": "Avaa linkki",
+      "copy": "Kopioi",
+      "copied": "Kopioitu!",
+      "error": "Virhe, kokeile toista koodia",
+      "loading": "Ladataan",
+      "close": "Sulje"
+    },
+    "message": {
+      "part1": "Ennen kuin voit kirjautua sisään ja asentaa pelejäsi, suorita alla mainitut vaiheet:",
+      "part2": "Avaa",
+      "part3": "Epic Store tässä",
+      "part4": ", kirjaudu sisään omalle käyttäjällesi ja kopioi sinun",
+      "part5": "valtuutuskoodi",
+      "part6": "Liitä oma",
+      "part7": "valtuutuskoodinumero",
+      "part8": "syötelaatikkoon alla sekä napsauta sisäänkirjautumisen painiketta."
+    },
+    "welcome": "Tervetuloa!"
+  }
+}

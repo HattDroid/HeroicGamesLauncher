@@ -1,7 +1,6 @@
 import { pressable } from 'frontend/helpers/pressable'
 import { ReactNode } from 'react'
 import Panel from 'frontend/components/UI/Panel'
-import './index.scss'
 
 interface SelectorOption {
   icon: ReactNode

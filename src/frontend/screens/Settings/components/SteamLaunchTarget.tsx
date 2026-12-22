@@ -14,7 +14,6 @@ import { openWindowsSteam } from './runners'
 import type { InstallPlatform } from 'common/types'
 import type { SteamLaunchTarget as Target } from 'common/types/steam'
 import type { SteamLaunchTargetsState } from 'frontend/hooks/useSteamLaunchTargets'
-import './SteamLaunchTarget.css'
 
 // MUI hides empty-string values
 const AUTOMATIC = 'automatic'

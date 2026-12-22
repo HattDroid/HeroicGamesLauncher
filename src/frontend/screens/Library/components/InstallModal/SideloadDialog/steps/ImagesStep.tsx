@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import axios from 'axios'
 import classNames from 'classnames'
 import {
   CachedImage,
@@ -67,11 +66,14 @@ export default function ImagesStep({
     setSearching(true)
 
     try {
-      const { data } = await axios.get<string>(
-        `https://steamgrid.usebottles.com/api/search/${title}`,
-        { timeout: 3500 }
+      const response = await fetch(
+        `https://steamgrid.usebottles.com/api/search/${encodeURIComponent(title)}`,
+        { signal: AbortSignal.timeout(3500) }
       )
-      if (data?.startsWith('http')) setImageUrl(data)
+      const image: unknown = await response.json()
+      if (typeof image === 'string' && image.startsWith('http')) {
+        setImageUrl(image)
+      }
     } catch (error) {
       window.api.logError(`${error}`)
     } finally {

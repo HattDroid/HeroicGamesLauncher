@@ -1,4 +1,3 @@
-import './index.css'
 
 import { useContext, useEffect, useState } from 'react'
 

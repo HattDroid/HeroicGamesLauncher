@@ -4,7 +4,6 @@ import type { LucideIcon } from 'lucide-react'
 import classNames from 'classnames'
 import Icon from '../Icon'
 import Panel from '../Panel'
-import './index.css'
 
 interface StatCardProps {
   label: string

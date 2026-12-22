@@ -3,7 +3,6 @@ import ActionIcons from 'frontend/components/UI/ActionIcons'
 import Header from 'frontend/components/UI/Header'
 import ConsoleModeButton from '../ConsoleModeButton'
 import AddGameButton from '../AddGameButton'
-import './index.css'
 
 export default React.memo(function LibraryHeader() {
   return (

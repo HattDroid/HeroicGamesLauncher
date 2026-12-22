@@ -382,9 +382,11 @@ export default function ConsoleMode() {
       setFocusedIndex(index)
     } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       const buttons = Array.from(
-        topBarRef.current.querySelectorAll('button:not(:disabled)')
-      ) as HTMLButtonElement[]
-      const index = buttons.indexOf(document.activeElement as HTMLButtonElement)
+        topBarRef.current.querySelectorAll<HTMLButtonElement>(
+          'button:not(:disabled)'
+        )
+      )
+      const index = buttons.findIndex((b) => b === document.activeElement)
       if (index === -1) return
       e.preventDefault()
       e.stopPropagation()

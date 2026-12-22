@@ -1,8 +1,9 @@
 import { I18nextProvider, initReactI18next } from 'react-i18next'
-import HttpApi from 'i18next-http-backend'
 import { lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import i18next from 'i18next'
+import { supportedLanguages } from 'common/languages'
+import { translationsFrom } from 'common/translations'
 import { initGamepad } from './helpers/gamepad'
 
 import './index.scss'
@@ -24,10 +25,17 @@ window.addEventListener('error', (ev: ErrorEvent) => {
   window.api.logError(ev.error)
 })
 
-const Backend = new HttpApi(null, {
-  addPath: 'build/locales/{{lng}}/{{ns}}',
-  loadPath: 'locales/{{lng}}/{{ns}}.json'
-})
+// `fetch` can't read local files, which the packaged interface consists of
+const translations = translationsFrom(
+  async (name) =>
+    new Promise((resolve, reject) => {
+      const request = new XMLHttpRequest()
+      request.onload = () => resolve(request.responseText)
+      request.onerror = () => reject(new Error(`Could not read ${name}`))
+      request.open('GET', `locales/${name}`)
+      request.send()
+    })
+)
 
 initGamepad()
 initShortcuts()
@@ -52,11 +60,7 @@ window.api
   .catch(() => {})
 
 i18next
-  // load translation using http -> see /public/locales
-  // learn more: https://github.com/i18next/i18next-http-backend
-  .use(Backend)
-  // detect user language
-  // learn more: https://github.com/i18next/i18next-browser-languageDetector
+  .use(translations)
   .use(initReactI18next)
   .init({
     returnEmptyString: false,
@@ -69,51 +73,7 @@ i18next
     react: {
       useSuspense: true
     },
-    supportedLngs: [
-      'ar',
-      'az',
-      'be',
-      'bg',
-      'bs',
-      'ca',
-      'cs',
-      'de',
-      'el',
-      'en',
-      'es',
-      'et',
-      'eu',
-      'fa',
-      'fi',
-      'fr',
-      'ga',
-      'gl',
-      'he',
-      'hr',
-      'hu',
-      'ja',
-      'ko',
-      'lt',
-      'id',
-      'it',
-      'ml',
-      'nb_NO',
-      'nl',
-      'pl',
-      'pt',
-      'pt_BR',
-      'ro',
-      'ru',
-      'sr',
-      'sk',
-      'sv',
-      'ta',
-      'tr',
-      'uk',
-      'vi',
-      'zh_Hans',
-      'zh_Hant'
-    ]
+    supportedLngs: supportedLanguages
   })
 
 const container = document.getElementById('root')

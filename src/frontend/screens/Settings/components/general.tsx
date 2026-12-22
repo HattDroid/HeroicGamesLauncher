@@ -20,7 +20,6 @@ import {
 } from 'common/types'
 import { MenuItem, SelectChangeEvent } from '@mui/material'
 import SettingsContext from '../SettingsContext'
-import './DownloadUnits.css'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import { type DisplayUnits, MEBIBYTES, MEGABYTES } from 'common/format'
 import { Brush, Trash2 } from 'lucide-react'

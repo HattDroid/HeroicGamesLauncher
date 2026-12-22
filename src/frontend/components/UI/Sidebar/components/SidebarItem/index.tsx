@@ -1,7 +1,6 @@
 import { MouseEventHandler, ReactNode } from 'react'
 import classNames from 'classnames'
 import { NavLink } from 'react-router-dom'
-import './index.css'
 
 interface SidebarItemProps {
   label: string

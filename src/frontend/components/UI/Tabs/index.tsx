@@ -14,7 +14,6 @@ import {
   rememberGamepadTabListForFocus,
   scrollTabPanelToTop
 } from 'frontend/helpers/settingsFocus'
-import './index.css'
 
 export interface TabItem<T extends string> {
   value: T

@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react'
-import { AreaChart, Area, ResponsiveContainer, YAxis } from 'recharts'
 import { useTranslation } from 'react-i18next'
 import { ArrowDownToLine, HardDrive } from 'lucide-react'
 import { DownloadManagerState, Runner } from 'common/types'
@@ -19,6 +18,7 @@ const RUNNERS_WITH_DISK_SPEED: Runner[] = ['legendary', 'gog', 'nile']
 
 const SMOOTHING = 0.3
 const SAMPLES = 100
+const HEIGHT = 88
 
 const EMPTY = {
   points: Array<Point>(SAMPLES).fill({ download: 0, disk: 0 }),
@@ -32,6 +32,12 @@ const COLORS = {
   disk: 'var(--secondary, var(--accent))'
 }
 
+interface AreaProps {
+  values: number[]
+  max: number
+  color: string
+}
+
 function smoothPoints(points: Point[]): Point[] {
   let { download, disk } = points[0]
   return points.map((point) => {
@@ -39,6 +45,30 @@ function smoothPoints(points: Point[]): Point[] {
     disk += SMOOTHING * (point.disk - disk)
     return { download, disk }
   })
+}
+
+/** One speed over time, stretched over the whole chart */
+function Area({ values, max, color }: AreaProps) {
+  const line = values
+    .map((value, x) => `${x},${(HEIGHT * (1 - value / max)).toFixed(2)}`)
+    .join('L')
+  return (
+    <>
+      <path
+        d={`M${line}L${values.length - 1},${HEIGHT}L0,${HEIGHT}Z`}
+        fill={color}
+        fillOpacity={0.15}
+      />
+      <path
+        d={`M${line}`}
+        fill="none"
+        stroke={color}
+        strokeWidth={1.5}
+        strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    </>
+  )
 }
 
 export default function ProgressHeader({
@@ -77,62 +107,36 @@ export default function ProgressHeader({
     })
   }, [progress, state])
 
-  const chartData = useMemo(() => smoothPoints(speeds.points), [speeds.points])
+  const chart = useMemo(() => smoothPoints(speeds.points), [speeds.points])
   const showDiskSpeed = RUNNERS_WITH_DISK_SPEED.includes(runner)
   const shown = showDiskSpeed
     ? (['disk', 'download'] as const)
     : (['download'] as const)
+  // at least 1 keeps the line at the bottom while nothing downloads
+  const max = Math.max(
+    1,
+    ...chart.flatMap((point) => shown.map((kind) => point[kind]))
+  )
   const speedText = (kind: keyof Point) =>
     speeds[kind] ? formatSpeed(speeds.points[SAMPLES - 1][kind], units) : '—'
 
   return (
     <div className="DownloadStats">
       <div className="DownloadStats__chart">
-        <ResponsiveContainer width="100%" height={88}>
-          <AreaChart data={chartData} margin={{ top: 4, right: 0, bottom: 0 }}>
-            {/* keeps the baseline at the bottom of the chart while idle */}
-            <YAxis
-              hide
-              domain={[0, (dataMax: number) => Math.max(dataMax, 1)]}
+        <svg
+          viewBox={`0 0 ${SAMPLES - 1} ${HEIGHT}`}
+          preserveAspectRatio="none"
+          aria-hidden
+        >
+          {shown.map((kind) => (
+            <Area
+              key={kind}
+              values={chart.map((point) => point[kind])}
+              max={max}
+              color={COLORS[kind]}
             />
-            <defs>
-              {shown.map((kind) => (
-                <linearGradient
-                  key={kind}
-                  id={`${kind}Rate`}
-                  x1="0"
-                  y1="0"
-                  x2="0"
-                  y2="1"
-                >
-                  <stop
-                    offset="0%"
-                    stopColor={COLORS[kind]}
-                    stopOpacity={0.28}
-                  />
-                  <stop
-                    offset="100%"
-                    stopColor={COLORS[kind]}
-                    stopOpacity={0}
-                  />
-                </linearGradient>
-              ))}
-            </defs>
-            {shown.map((kind) => (
-              <Area
-                key={kind}
-                isAnimationActive={false}
-                type="monotone"
-                dataKey={kind}
-                stroke={COLORS[kind]}
-                strokeWidth="1.5px"
-                strokeLinejoin="round"
-                strokeLinecap="round"
-                fill={`url(#${kind}Rate)`}
-              />
-            ))}
-          </AreaChart>
-        </ResponsiveContainer>
+          ))}
+        </svg>
       </div>
 
       <div

@@ -1,5 +1,4 @@
 import classNames from 'classnames'
-import './index.css'
 
 type ProgressTone = 'accent' | 'success' | 'warning'
 type ProgressSize = 'sm' | 'md'

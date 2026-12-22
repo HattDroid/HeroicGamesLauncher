@@ -1,7 +1,6 @@
 import classNames from 'classnames'
 import { Runner } from 'common/types'
 import StoreLogos from '../StoreLogos'
-import './index.css'
 
 interface StoreBadgeProps {
   runner: Runner

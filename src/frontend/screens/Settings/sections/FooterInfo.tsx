@@ -1,4 +1,3 @@
-import './index.scss'
 import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import SettingsContext from '../SettingsContext'

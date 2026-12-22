@@ -2,7 +2,6 @@ import { ChevronDown, X } from 'lucide-react'
 import cx from 'classnames'
 import React, { ReactNode } from 'react'
 import Icon from '../Icon'
-import './index.css'
 
 interface FormControlProps {
   children: ReactNode

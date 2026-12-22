@@ -8,7 +8,6 @@ import {
   SelectChangeEvent
 } from '@mui/material'
 import InfoTooltip from '../InfoTooltip'
-import './index.css'
 
 interface SelectFieldProps {
   htmlId: string

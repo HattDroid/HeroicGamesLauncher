@@ -7,7 +7,6 @@ import InfoTooltip from '../InfoTooltip'
 import Icon from '../Icon'
 import classnames from 'classnames'
 import ContextProvider from 'frontend/state/ContextProvider'
-import './index.css'
 import { useTranslation } from 'react-i18next'
 
 export interface ColumnProps {

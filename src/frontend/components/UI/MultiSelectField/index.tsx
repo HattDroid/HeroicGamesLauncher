@@ -8,8 +8,6 @@ import {
   SelectChangeEvent
 } from '@mui/material'
 import Checkbox from 'frontend/components/UI/Checkbox'
-import 'frontend/components/UI/SelectField/index.css'
-import './index.css'
 
 interface MultiSelectOption {
   value: string

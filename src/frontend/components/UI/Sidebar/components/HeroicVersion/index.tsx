@@ -9,7 +9,6 @@ import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import TourButton from 'frontend/components/Tour/TourButton'
 import { SIDEBAR_TOUR_ID } from '../SidebarTour'
-import './index.scss'
 
 const ChangelogModal = lazy(() =>
   import('../../../ChangelogModal').then((module) => ({

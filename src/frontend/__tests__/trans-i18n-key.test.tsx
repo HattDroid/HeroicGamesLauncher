@@ -9,8 +9,8 @@ import { MemoryRouter } from 'react-router-dom'
 import MetadataStep from 'frontend/screens/Library/components/InstallModal/SideloadDialog/steps/MetadataStep'
 import WikiLink from 'frontend/screens/Game/GamePage/components/WikiLink'
 import AnticheatDisabledMessage from 'frontend/screens/Library/components/InstallModal/DownloadDialog/AnticheatDisabledMessage'
-import enGamepage from '../../../public/locales/en/gamepage.json'
-import esGamepage from '../../../public/locales/es/gamepage.json'
+import { gamepage as enGamepage } from '../../../public/locales/en.json'
+import { gamepage as esGamepage } from '../../../public/locales/es.json'
 
 jest.mock('frontend/helpers', () => ({
   removeSpecialcharacters: (value: string) => value

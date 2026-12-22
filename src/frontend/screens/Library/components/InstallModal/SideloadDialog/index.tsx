@@ -1,5 +1,3 @@
-import './index.scss'
-import short from 'short-uuid'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   InstallPlatform,
@@ -225,7 +223,7 @@ export default function SideloadDialog({
       return
     }
 
-    setApp_name(short.generate().toString())
+    setApp_name(crypto.randomUUID().replaceAll('-', ''))
     // Only run on mount: the dialog is remounted for every new app/preset.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

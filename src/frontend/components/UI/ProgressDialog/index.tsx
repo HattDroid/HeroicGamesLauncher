@@ -1,4 +1,3 @@
-import './index.css'
 
 import { UIEvent, useEffect, useRef, useState } from 'react'
 import { lineTone } from '../LogPanel'

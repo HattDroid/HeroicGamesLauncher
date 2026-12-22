@@ -3,7 +3,6 @@ import { Info } from 'lucide-react'
 import classNames from 'classnames'
 import { Tooltip } from '@mui/material'
 import Icon from '../Icon'
-import './index.css'
 
 interface InfoTooltipProps {
   content: ReactNode

@@ -24,7 +24,6 @@ interface AppErrorScreenProps {
  * not load.
  */
 // Used by the Storybook stories, which ts-prune does not scan.
-// ts-prune-ignore-next
 export function AppErrorScreen({
   variant,
   error,
