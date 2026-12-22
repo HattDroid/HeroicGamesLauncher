@@ -25,109 +25,63 @@ import { gamesConfigPath } from 'backend/constants/paths'
 import LogWriter from '../../logger/log_writer'
 
 export async function checkForRedistUpdates() {
-  if (!GOGUser.isLoggedIn() || !isOnline()) {
-    return
+  if (!GOGUser.isLoggedIn() || !isOnline()) return
+
+  let reason: string | undefined
+  try {
+    reason = await getRedistUpdateReason()
+  } catch (e) {
+    logError(['Failed to read gog redist manifest', e], LogPrefix.Gog)
   }
-  const manifestPath = path.join(gogRedistPath, '.gogdl-redist-manifest')
-  let shouldUpdate = false
-  if (existsSync(manifestPath)) {
-    // Check if newer buildId is available
-    try {
-      const fileData = await readFile(manifestPath, { encoding: 'utf8' })
-      const manifest: GOGRedistManifest = JSON.parse(fileData)
+  if (!reason) return
+  logInfo(['Updating redist, reason:', reason], LogPrefix.Gog)
 
-      const requiredRedistList = await getRequiredRedistList()
-      const requiredRedist = requiredRedistList.filter((redist) => {
-        const foundRedist = manifest.depots.find(
-          (dep) => dep.dependencyId === redist
-        )
-        return foundRedist && foundRedist.executable.path.startsWith('__redist') // Filter redist that are installed into game directory
-      })
-      // Filter redist with those only
-      const installed = manifest.HGLInstalled || []
-      // Something is no longer required or new redist is needed
-      if (requiredRedist.length !== installed.length) {
-        logInfo('Updating redist, reason - different number of redist', {
-          prefix: LogPrefix.Gog
-        })
-        shouldUpdate = true
-      } else {
-        // Check if we need new redist
-        const sortedReq = requiredRedist.sort()
-        const sortedInst = installed.sort()
-
-        for (const index in sortedReq) {
-          if (sortedReq[index] !== sortedInst[index]) {
-            logInfo('Updating redist, reason - different redist required', {
-              prefix: LogPrefix.Gog
-            })
-            shouldUpdate = true
-            break
-          }
-        }
-      }
-
-      // Check if manifest itself changed
-      if (!shouldUpdate) {
-        const buildId = manifest?.build_id
-        const response = await axiosClient.get(
-          'https://content-system.gog.com/dependencies/repository?generation=2'
-        )
-        const newBuildId = response.data.build_id
-        shouldUpdate = buildId !== newBuildId
-        if (shouldUpdate) {
-          logInfo('Updating redist, reason - new buildId', {
-            prefix: LogPrefix.Gog
-          })
-        }
-      }
-    } catch (e) {
-      logError(['Failed to read gog redist manifest', e], {
-        prefix: LogPrefix.Gog
-      })
-      return
-    }
-  } else {
-    shouldUpdate = true
-  }
-  if (!shouldUpdate) {
-    return
-  }
-  pushRedistUpdateToQueue()
-}
-
-async function pushRedistUpdateToQueue() {
-  const currentQueue = getQueueInformation()
-
-  const currentRedistElement = currentQueue.elements.find(
+  const isQueued = getQueueInformation().elements.some(
     (element) => element.params.appName === 'gog-redist'
   )
+  if (!isQueued) await addToQueue(createRedistDMQueueElement())
+}
 
-  if (currentRedistElement) {
-    return
+async function getRedistUpdateReason(): Promise<string | undefined> {
+  const manifestPath = path.join(gogRedistPath, '.gogdl-redist-manifest')
+  if (!existsSync(manifestPath)) return 'not installed yet'
+
+  const manifest: GOGRedistManifest = JSON.parse(
+    await readFile(manifestPath, 'utf8')
+  )
+  // Leave out redist that are installed into the game directory
+  const required = (await getRequiredRedistList()).filter((redist) =>
+    manifest.depots
+      .find(({ dependencyId }) => dependencyId === redist)
+      ?.executable.path.startsWith('__redist')
+  )
+  const installed = manifest.HGLInstalled || []
+  if (required.sort().join() !== installed.sort().join()) {
+    return 'different redist required'
   }
-  const newElement = createRedistDMQueueElement()
 
-  await addToQueue(newElement)
+  const { data } = await axiosClient.get(
+    'https://content-system.gog.com/dependencies/repository?generation=2'
+  )
+  return manifest.build_id === data.build_id ? undefined : 'new buildId'
 }
 
 export function createRedistDMQueueElement(): DMQueueElement {
   const gameInfo = libraryManagerMap['gog'].getGame('gog-redist').getGameInfo()
-  const newElement: DMQueueElement = {
+  return {
     params: {
       appName: 'gog-redist',
       runner: 'gog',
       path: gogRedistPath,
       platformToInstall: 'windows',
       gameInfo,
-      size: '—'
+      size: '\u2014'
     },
     addToQueueTime: new Date().getTime(),
     startTime: 0,
     endTime: 0,
     type: 'update'
   }
-  return newElement
 }
 
 export async function getRequiredRedistList(): Promise<string[]> {
@@ -138,46 +92,30 @@ export async function getRequiredRedistList(): Promise<string[]> {
     return ['ISI']
   }
 
-  const manifests = await readdir(manifestsDir)
-  const redist: string[] = ['ISI']
-  // Iterate over files
-  for (const manifest of manifests) {
-    const manifestDataRaw = await readFile(path.join(manifestsDir, manifest), {
-      encoding: 'utf8'
-    })
+  const redist = new Set(['ISI'])
+  for (const manifest of await readdir(manifestsDir)) {
     try {
-      const manifestData: GOGv1Manifest | GOGv2Manifest =
-        JSON.parse(manifestDataRaw)
-
-      // Get list from manifest and merge with global redist variable
-      if (manifestData.version === 1) {
-        const dependencies = manifestData.product.depots.reduce((acc, next) => {
-          if ('redist' in next) {
-            acc.push(next.redist)
-          }
-          return acc
-        }, [] as string[])
-        for (const dependency of dependencies) {
-          if (!redist.includes(dependency)) {
-            redist.push(dependency)
-          }
-        }
-      } else if (manifestData.version === 2) {
-        for (const dependency of manifestData.dependencies || []) {
-          if (!redist.includes(dependency)) {
-            redist.push(dependency)
-          }
-        }
-      }
+      const manifestData: GOGv1Manifest | GOGv2Manifest = JSON.parse(
+        await readFile(path.join(manifestsDir, manifest), 'utf8')
+      )
+      getManifestDependencies(manifestData).forEach((dep) => redist.add(dep))
     } catch (e) {
-      logError(['REDIST:', 'Unable to parse manifest', manifest, String(e)], {
-        prefix: LogPrefix.Gog
-      })
-      continue
+      logError(['REDIST: Unable to parse manifest', manifest, e], LogPrefix.Gog)
     }
   }
+  return [...redist]
+}
 
-  return redist
+/** The redistributables a game manifest asks for */
+export function getManifestDependencies(
+  manifest: GOGv1Manifest | GOGv2Manifest
+): string[] {
+  if (manifest.version === 1) {
+    return manifest.product.depots.flatMap((depot) =>
+      'redist' in depot ? [depot.redist] : []
+    )
+  }
+  return manifest.dependencies ?? []
 }
 
 export async function updateRedist(redistToSync: string[]): Promise<{
@@ -196,9 +134,7 @@ export async function updateRedist(redistToSync: string[]): Promise<{
     ...workers
   ]
 
-  logInfo('Updating GOG redistributables', {
-    prefix: LogPrefix.Gog
-  })
+  logInfo('Updating GOG redistributables', LogPrefix.Gog)
 
   const redistLogWriter = new LogWriter(logPath, false, false)
   const res = await libraryManagerMap['gog'].runRunnerCommand(commandParts, {

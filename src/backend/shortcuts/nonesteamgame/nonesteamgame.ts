@@ -55,11 +55,6 @@ import {
 import type { GameInfo } from 'common/types'
 import type { Game } from 'common/types/game_manager'
 
-interface ShortcutsResult {
-  success: boolean
-  errors: string[]
-}
-
 const getSteamPath = async () => {
   const { defaultSteamPath } = GlobalConfig.get().getSettings()
   return defaultSteamPath.replaceAll("'", '')

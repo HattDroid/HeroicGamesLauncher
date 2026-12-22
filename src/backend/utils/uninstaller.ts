@@ -1,5 +1,9 @@
 import { GlobalConfig } from 'backend/config'
-import { defaultWinePrefix, gamesConfigPath } from 'backend/constants/paths'
+import {
+  defaultWinePrefix,
+  gamesConfigPath,
+  sharedWinePrefix
+} from 'backend/constants/paths'
 import { notify } from 'backend/dialog/dialog'
 import { logError, logInfo, LogPrefix } from 'backend/logger'
 import { libraryManagerMap } from 'backend/storeManagers'
@@ -22,43 +26,27 @@ export const removePrefix = async (appName: string, runner: Runner) => {
   }
 
   // folder exists, do some sanity checks before deleting it
-  const { defaultInstallPath, sharedWinePrefix } =
+  // Other games use these
+  const { defaultInstallPath, winePrefix: globalPrefix } =
     GlobalConfig.get().getSettings()
-
-  if (winePrefix === defaultInstallPath) {
-    logInfo(
-      `Can't delete folder ${winePrefix}, prefix folder is the default install directory ${defaultInstallPath}`
-    )
+  const sharedFolders = [
+    defaultInstallPath,
+    globalPrefix,
+    sharedWinePrefix,
+    defaultWinePrefix
+  ]
+  if (sharedFolders.includes(winePrefix)) {
+    logInfo(`Can't delete folder ${winePrefix}, it is shared between games`)
     return
   }
 
-  if (winePrefix === sharedWinePrefix) {
+  const content = readdirSync(winePrefix)
+  const isPrefix = content.includes('drive_c') || content.includes('pfx')
+  if (content.length && !isPrefix) {
     logInfo(
-      `Can't delete folder ${winePrefix}, prefix folder is the shared prefix directory ${sharedWinePrefix}`
+      `Can't delete folder ${winePrefix}, folder does not contain a drive_c/pfx folder. If this is the correct prefix folder, delete it manually.`
     )
     return
-  }
-
-  // keep this check for backwards compatibility
-  if (winePrefix === defaultWinePrefix) {
-    logInfo(
-      `Can't delete folder ${winePrefix}, prefix folder is the default prefix directory ${defaultWinePrefix}`
-    )
-    return
-  }
-
-  const dirContent = readdirSync(winePrefix)
-
-  if (dirContent.length > 0) {
-    const driveCPath = join(winePrefix, 'drive_c')
-    const pfxPath = join(winePrefix, 'pfx')
-
-    if (!existsSync(driveCPath) && !existsSync(pfxPath)) {
-      logInfo(
-        `Can't delete folder ${winePrefix}, folder does not contain a drive_c/pfx folder. If this is the correct prefix folder, delete it manually.`
-      )
-      return
-    }
   }
 
   // if we got here, we are safe to delete this folder
@@ -66,17 +54,10 @@ export const removePrefix = async (appName: string, runner: Runner) => {
 }
 
 const removeSettingsAndLogs = (appName: string) => {
-  const removeIfExists = (filename: string) => {
-    logInfo(`Removing ${filename}`, LogPrefix.Backend)
-    const gameSettingsFile = join(gamesConfigPath, filename)
-    if (existsSync(gameSettingsFile)) {
-      rmSync(gameSettingsFile)
-    }
+  for (const ending of ['.json', '.log', '-lastPlay.log']) {
+    logInfo(`Removing ${appName}${ending}`, LogPrefix.Backend)
+    rmSync(join(gamesConfigPath, appName + ending), { force: true })
   }
-
-  removeIfExists(appName.concat('.json'))
-  removeIfExists(appName.concat('.log'))
-  removeIfExists(appName.concat('-lastPlay.log'))
 }
 
 export const uninstallGameCallback = async (
@@ -95,29 +76,19 @@ export const uninstallGameCallback = async (
   const game = libraryManagerMap[runner].getGame(appName)
   const { title } = game.getGameInfo()
 
-  let uninstalled = false
-
   try {
     await game.uninstall({ shouldRemovePrefix })
-    uninstalled = true
+    if (shouldRemovePrefix) await removePrefix(appName, runner)
+    if (shouldRemoveSetting) removeSettingsAndLogs(appName)
+
+    notify({ title, body: i18next.t('notify.uninstalled') })
+    logInfo('Finished uninstalling', LogPrefix.Backend)
   } catch (error) {
     notify({
       title,
       body: i18next.t('notify.uninstalled.error', 'Error uninstalling')
     })
     logError(error, LogPrefix.Backend)
-  }
-
-  if (uninstalled) {
-    if (shouldRemovePrefix) {
-      removePrefix(appName, runner)
-    }
-    if (shouldRemoveSetting) {
-      removeSettingsAndLogs(appName)
-    }
-
-    notify({ title, body: i18next.t('notify.uninstalled') })
-    logInfo('Finished uninstalling', LogPrefix.Backend)
   }
 
   sendGameStatusUpdate({

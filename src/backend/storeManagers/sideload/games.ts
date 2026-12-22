@@ -7,11 +7,10 @@ import {
   CloudSyncResult
 } from 'common/types'
 import { libraryStore } from './electronStores'
-import { GameConfig } from '../../game_config'
 import { killPattern, sendGameStatusUpdate, shutdownWine } from '../../utils'
 import { sendFrontendMessage } from '../../ipc'
 import { logInfo, LogPrefix, logWarning } from 'backend/logger'
-import { dirname } from 'path'
+import { basename, dirname } from 'path'
 import { existsSync, rmSync } from 'graceful-fs'
 import i18next from 'i18next'
 import {
@@ -19,13 +18,20 @@ import {
   removeShortcuts as removeShortcutsUtil
 } from '../../shortcuts/shortcuts/shortcuts'
 import { notify } from '../../dialog/dialog'
-import { launchGame } from 'backend/storeManagers/storeManagerCommon/games'
+import {
+  getAppSettings,
+  launchGame
+} from 'backend/storeManagers/storeManagerCommon/games'
 import { Game, InstallResult, RemoveArgs } from 'common/types/game_manager'
 import { removePrefix } from 'backend/utils/uninstaller'
 import { removeRecentGame } from 'backend/recent_games/recent_games'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
-import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
-import { getSteamScreenshotsByTitle } from 'backend/storeManagers/storeManagerCommon/steam_storefront'
+import {
+  removeNonSteamGame
+} from 'backend/shortcuts/nonesteamgame/nonesteamgame'
+import {
+  getSteamScreenshotsByTitle
+} from 'backend/storeManagers/storeManagerCommon/steam_storefront'
 
 import type LogWriter from 'backend/logger/log_writer'
 
@@ -48,10 +54,7 @@ export default class SideloadGame implements Game {
   }
 
   async getSettings(): Promise<GameSettings> {
-    return (
-      GameConfig.get(this.id).config ||
-      (await GameConfig.get(this.id).getSettings())
-    )
+    return getAppSettings(this.id)
   }
 
   async addShortcuts(fromMenu?: boolean): Promise<void> {
@@ -63,26 +66,12 @@ export default class SideloadGame implements Game {
   }
 
   async isGameAvailable(): Promise<boolean> {
-    return new Promise((resolve) => {
-      const { install, launchUrl } = this.getGameInfo()
-
-      if (launchUrl) {
-        resolve(true)
-        return
-      }
-
-      if (install && install.platform === 'Browser') {
-        resolve(true)
-        return
-      }
-
-      if (install && install.executable) {
-        resolve(existsSync(install.executable))
-        return
-      }
-
-      resolve(false)
-    })
+    const { install, launchUrl } = this.getGameInfo()
+    return (
+      !!launchUrl ||
+      install?.platform === 'Browser' ||
+      (!!install?.executable && existsSync(install.executable))
+    )
   }
 
   async launch(
@@ -99,11 +88,7 @@ export default class SideloadGame implements Game {
       launchUrl
     } = this.getGameInfo()
 
-    if (executable) {
-      const split = executable.split('/')
-      const exe = split[split.length - 1]
-      killPattern(exe)
-    }
+    if (executable) killPattern(basename(executable))
 
     if ((executable || launchUrl) && !this.isNative()) {
       const gameSettings = await this.getSettings()
@@ -121,19 +106,18 @@ export default class SideloadGame implements Game {
       status: 'uninstalling'
     })
 
-    const old = libraryStore.get('games', [])
-    const current = old.filter((a: GameInfo) => a.app_name !== this.id)
-
-    const gameInfo = this.getGameInfo()
     const {
       title,
       install: { executable }
-    } = gameInfo
+    } = this.getGameInfo()
 
     if (shouldRemovePrefix) {
       removePrefix(this.id, 'sideload')
     }
-    libraryStore.set('games', current)
+    libraryStore.set(
+      'games',
+      libraryStore.get('games', []).filter((game) => game.app_name !== this.id)
+    )
     sendFrontendMessage('refreshLibrary', 'sideload')
 
     if (deleteFiles && executable !== undefined) {
@@ -157,30 +141,14 @@ export default class SideloadGame implements Game {
   }
 
   isNative(): boolean {
-    const {
-      install: { platform }
-    } = this.getGameInfo()
-    if (platform) {
-      if (platform === 'Browser') {
-        return true
-      }
-
-      if (isWindows) {
-        return true
-      }
-
-      if (isMac && platform === 'Mac') {
-        return true
-      }
-
-      // small hack, but needs to fix the typings
-      const plat = platform.toLowerCase()
-      if (isLinux && plat === 'linux') {
-        return true
-      }
-    }
-
-    return false
+    const platform = this.getGameInfo().install?.platform
+    if (!platform) return false
+    return (
+      platform === 'Browser' ||
+      isWindows ||
+      (isMac && platform === 'Mac') ||
+      (isLinux && platform.toLowerCase() === 'linux')
+    )
   }
 
   async getExtraInfo(): Promise<ExtraInfo> {
@@ -198,30 +166,28 @@ export default class SideloadGame implements Game {
     }
   }
 
-  onInstallOrUpdateOutput() {
+  private warnNotImplemented(method: string) {
     logWarning(
-      `onInstallOrUpdateOutput not implemented on Sideload Game Manager. called for ID = ${this.id}`
+      `${method} not implemented on Sideload Game Manager. called for ID = ${this.id}`
     )
   }
 
+  onInstallOrUpdateOutput() {
+    this.warnNotImplemented('onInstallOrUpdateOutput')
+  }
+
   async moveInstall(): Promise<InstallResult> {
-    logWarning(
-      `moveInstall not implemented on Sideload Game Manager. called for ID = ${this.id}`
-    )
+    this.warnNotImplemented('moveInstall')
     return { status: 'error' }
   }
 
   async repair(): Promise<ExecResult> {
-    logWarning(
-      `repair not implemented on Sideload Game Manager. called for ID = ${this.id}`
-    )
+    this.warnNotImplemented('repair')
     return { stderr: '', stdout: '' }
   }
 
   async syncSaves(): Promise<CloudSyncResult> {
-    logWarning(
-      `syncSaves not implemented on Sideload Game Manager. called for ID = ${this.id}`
-    )
+    this.warnNotImplemented('syncSaves')
     return {
       appName: this.id,
       runner: 'sideload',
@@ -232,15 +198,11 @@ export default class SideloadGame implements Game {
   }
 
   async forceUninstall(): Promise<void> {
-    logWarning(
-      `forceUninstall not implemented on Sideload Game Manager. called for ID = ${this.id}`
-    )
+    this.warnNotImplemented('forceUninstall')
   }
 
   async install(): Promise<InstallResult> {
-    logWarning(
-      `install not implemented on Sideload Game Manager. called for ID = ${this.id}`
-    )
+    this.warnNotImplemented('install')
     return { status: 'error' }
   }
 

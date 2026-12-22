@@ -6,6 +6,7 @@ import {
   errorHandler,
   getFileSize,
   spawnAsync,
+  startWindowsProcess,
   shutdownWine,
   sendGameStatusUpdate,
   getPathDiskSize,
@@ -952,22 +953,11 @@ export default class GOGGame implements Game {
           })
         }
       } else {
-        const adminCommand = [
-          '-NoProfile',
-          'Start-Process',
-          '-FilePath',
+        await startWindowsProcess(
           uninstallerPath,
-          '-Verb',
-          'RunAs',
-          '-Wait',
-          '-ArgumentList'
-        ]
-
-        await spawnAsync('powershell', [
-          ...adminCommand,
-          `"/verysilent","\`"/dir=${installDirectory}\`""`,
-          ``
-        ])
+          ['/verysilent', `/dir=${installDirectory}`],
+          { asAdmin: true }
+        )
       }
     }
     if (existsSync(object.install_path)) {
@@ -1056,23 +1046,15 @@ export default class GOGGame implements Game {
             // Run uninstall on DLC
             const uninstallExeFile = uninstallerFile.replace('ini', 'exe')
             if (isWindows) {
-              const adminCommand = [
-                '-NoProfile',
-                'Start-Process',
-                '-FilePath',
-                uninstallExeFile,
-                '-Verb',
-                'RunAs',
-                '-Wait',
-                '-ArgumentList'
-              ]
-              await spawnAsync(
-                'powershell',
+              await startWindowsProcess(
+                join(gameData.install.install_path!, uninstallExeFile),
                 [
-                  ...adminCommand,
-                  `"/ProductId=${productId}","/VERYSILENT","/galaxyclient","/KEEPSAVES"`
+                  `/ProductId=${productId}`,
+                  '/VERYSILENT',
+                  '/galaxyclient',
+                  '/KEEPSAVES'
                 ],
-                { cwd: gameData.install.install_path }
+                { asAdmin: true, cwd: gameData.install.install_path }
               )
             } else {
               await runWineCommand({

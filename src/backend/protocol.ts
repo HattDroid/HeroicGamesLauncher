@@ -1,7 +1,7 @@
 import { dialog, app } from 'electron'
 import { logError, logInfo, LogPrefix } from './logger'
 import i18next from 'i18next'
-import { GameInfo, LaunchOption, Runner } from 'common/types'
+import { GameInfo, Runner } from 'common/types'
 import { getMainWindow } from './main_window'
 import { sendFrontendMessage } from './ipc'
 import { libraryManagerMap } from './storeManagers'
@@ -33,10 +33,8 @@ function parseHeroicUrl(args: string[]): URL | undefined {
   }
 }
 
-function urlRequestsNoGui(url: URL): boolean {
-  const guiParam = url.searchParams.get('gui')
-  return guiParam === 'false' || guiParam === '0' || guiParam === 'no'
-}
+const urlRequestsNoGui = (url: URL) =>
+  ['false', '0', 'no'].includes(url.searchParams.get('gui') ?? '')
 
 // Returns true when a `heroic://launch/...` URL in `args` should suppress
 // the main window: either the URL carries `gui=false` (or `0`/`no`), or the
@@ -115,12 +113,7 @@ async function handleLaunch(url: URL) {
     return
   }
 
-  let runner: Runner | undefined
-  const runnerParse = RUNNERS.safeParse(runnerStr)
-  if (runnerParse.success) {
-    runner = runnerParse.data
-  }
-  const gameInfo = findGame(appName, runner)
+  const gameInfo = findGame(appName, RUNNERS.safeParse(runnerStr).data)
   if (!gameInfo) {
     return logError(
       `Could not receive game data for ${appName}!`,
@@ -137,13 +130,6 @@ async function handleLaunch(url: URL) {
     GlobalConfig.get().getSettings().hideWindowOnProtocolLaunch === true
 
   if (is_installed) {
-    let launchOption: LaunchOption | undefined = undefined
-    if (altExe)
-      launchOption = {
-        type: 'altExe',
-        executable: altExe
-      }
-
     if (hideForThisLaunch) {
       const mainWindow = getMainWindow()
       if (mainWindow?.isVisible()) {
@@ -156,11 +142,11 @@ async function handleLaunch(url: URL) {
     }
 
     return launchEventCallback({
-      appName: appName,
+      appName,
       runner: gameInfo.runner,
       skipVersionCheck: settings.ignoreGameUpdates,
       args,
-      launchArguments: launchOption
+      launchArguments: altExe && { type: 'altExe', executable: altExe }
     })
   }
 
@@ -197,21 +183,9 @@ async function handleLaunch(url: URL) {
   }
 }
 
-function findGame(
-  appName?: string | null,
-  runner?: Runner
-): GameInfo | undefined {
-  if (!appName) return
-
-  // If a runner is specified, search for the game in that runner and return it (if found)
-  if (runner) return libraryManagerMap[runner].getGame(appName).getGameInfo()
-
-  // If no runner is specified, search for the game in all runners and return the first one found
-  for (const runner of RUNNERS.options) {
-    const maybeGameInfo = libraryManagerMap[runner]
-      .getGame(appName)
-      .getGameInfo()
-    if (maybeGameInfo.app_name) return maybeGameInfo
-  }
-  return
+/** Searches all runners if none is given */
+function findGame(appName: string, runner?: Runner): GameInfo | undefined {
+  return (runner ? [runner] : RUNNERS.options)
+    .map((name) => libraryManagerMap[name].getGame(appName).getGameInfo())
+    .find((info) => info.app_name)
 }

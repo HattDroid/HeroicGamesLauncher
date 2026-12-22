@@ -85,12 +85,37 @@ export const parseGogdlOutput = (
 const LEGENDARY_ERROR =
   /Login failed!|Game not installed:|\[Core\] ERROR: (?:Download|Upload|Failed)|Traceback \(most recent call last\)/i
 
+/** The first match decides */
+const LEGENDARY_RESULTS: [RegExp, Partial<ParsedSyncOutput>][] = [
+  [
+    /Path contains unprocessed variables/i,
+    { state: 'failed', reason: 'unresolved-vars' }
+  ],
+  [/Unable to lock install data/i, { state: 'failed', reason: 'lock' }],
+  [/skipping due to --yes/i, { state: 'failed', reason: 'no-path' }],
+  [LEGENDARY_ERROR, { state: 'failed', reason: 'provider-error' }],
+  [/No files to upload/i, { state: 'incomplete' }],
+  [
+    /Save game (?:downloading|uploading) is disabled, skipping/i,
+    { state: 'ok', action: 'none' }
+  ],
+  [/Uploading local savegame/i, { state: 'ok', action: 'upload' }],
+  [/Downloading remote savegame/i, { state: 'ok', action: 'download' }],
+  [
+    /is up to date, skipping|No cloud or local savegame found/i,
+    { state: 'ok', action: 'none' }
+  ]
+]
+
 export const parseLegendaryOutput = (
   stdout: string,
   stderr: string
 ): ParsedSyncOutput => {
   const output = `${stdout}\n${stderr}`
-  const parsed: ParsedSyncOutput = { state: 'unknown' }
+  const parsed: ParsedSyncOutput = {
+    state: 'unknown',
+    ...LEGENDARY_RESULTS.find(([pattern]) => pattern.test(output))?.[1]
+  }
 
   parsed.computedPath = /Computed save path: "(.+)"/.exec(output)?.[1]
 
@@ -98,38 +123,6 @@ export const parseLegendaryOutput = (
   if (remoteDate && remoteDate !== 'N/A') parsed.remoteDate = remoteDate
   const localDate = /- Local save date: (.+)/.exec(output)?.[1]?.trim()
   if (localDate && localDate !== 'N/A') parsed.localDate = localDate
-
-  if (/Path contains unprocessed variables/i.test(output)) {
-    parsed.state = 'failed'
-    parsed.reason = 'unresolved-vars'
-  } else if (/Unable to lock install data/i.test(output)) {
-    parsed.state = 'failed'
-    parsed.reason = 'lock'
-  } else if (/skipping due to --yes/i.test(output)) {
-    parsed.state = 'failed'
-    parsed.reason = 'no-path'
-  } else if (LEGENDARY_ERROR.test(output)) {
-    parsed.state = 'failed'
-    parsed.reason = 'provider-error'
-  } else if (/No files to upload/i.test(output)) {
-    parsed.state = 'incomplete'
-  } else if (
-    /Save game (?:downloading|uploading) is disabled, skipping/i.test(output)
-  ) {
-    parsed.state = 'ok'
-    parsed.action = 'none'
-  } else if (/Uploading local savegame/i.test(output)) {
-    parsed.state = 'ok'
-    parsed.action = 'upload'
-  } else if (/Downloading remote savegame/i.test(output)) {
-    parsed.state = 'ok'
-    parsed.action = 'download'
-  } else if (
-    /is up to date, skipping|No cloud or local savegame found/i.test(output)
-  ) {
-    parsed.state = 'ok'
-    parsed.action = 'none'
-  }
 
   return parsed
 }

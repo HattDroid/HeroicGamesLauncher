@@ -23,20 +23,12 @@ interface ButlerdProfile {
   user: ItchioUserData
 }
 
-interface LoginWithAPIKeyResult {
-  profile: ButlerdProfile
-}
-
-interface LoginWithOAuthCodeResult {
+interface ProfileResult {
   profile: ButlerdProfile
 }
 
 interface ProfileListResult {
   profiles: ButlerdProfile[]
-}
-
-interface UseSavedLoginResult {
-  profile: ButlerdProfile
 }
 
 const API_KEYS_URL = 'https://itch.io/user/settings/api-keys'
@@ -48,22 +40,39 @@ const OAUTH_AUTHORIZE_URL = 'https://itch.io/user/oauth'
 const OAUTH_FLOW_TTL_MS = 10 * 60 * 1000
 
 interface PendingOAuthFlow {
-  state: string
   codeVerifier: string
-  redirectUri: string
-  clientId: string
   createdAt: number
 }
 
 const pendingOAuthFlows = new Map<string, PendingOAuthFlow>()
 const MAX_PENDING_OAUTH_FLOWS = 10
 
-function base64UrlEncode(buffer: Buffer): string {
-  return buffer
-    .toString('base64')
-    .replace(/\+/g, '-')
-    .replace(/\//g, '_')
-    .replace(/=+$/, '')
+interface LoginResult {
+  status: 'done' | 'failed'
+  user: ItchioUserData | undefined
+}
+
+const failed: LoginResult = { status: 'failed', user: undefined }
+
+const reason = (error: unknown) => (error as Error).message
+
+function saveProfile({ id, user }: ButlerdProfile): ItchioUserData {
+  configStore.set('profileId', id)
+  configStore.set('userData', user)
+  return user
+}
+
+async function loginWith(method: string, params: unknown): Promise<LoginResult> {
+  try {
+    const client = await getClient()
+    const { profile } = await client.call<ProfileResult>(method, params)
+    const user = saveProfile(profile)
+    logInfo(`itch.io login succeeded as ${user.username}`, LogPrefix.Itchio)
+    return { status: 'done', user }
+  } catch (err) {
+    logError(['itch.io login failed:', reason(err)], LogPrefix.Itchio)
+    return failed
+  }
 }
 
 export class ItchioUser {
@@ -76,31 +85,22 @@ export class ItchioUser {
   }
 
   static getOAuthUrl(): ItchioOAuthLoginData {
-    const codeVerifier = base64UrlEncode(randomBytes(32))
-    const codeChallenge = base64UrlEncode(
-      createHash('sha256').update(codeVerifier).digest()
-    )
-    const state = base64UrlEncode(randomBytes(32))
+    const codeVerifier = randomBytes(32).toString('base64url')
+    const codeChallenge = createHash('sha256')
+      .update(codeVerifier)
+      .digest('base64url')
+    const state = randomBytes(32).toString('base64url')
 
-    pendingOAuthFlows.set(state, {
-      state,
-      codeVerifier,
-      redirectUri: ITCHIO_OAUTH_REDIRECT_URI,
-      clientId: OAUTH_CLIENT_ID,
-      createdAt: Date.now()
-    })
-
-    const now = Date.now()
-    for (const [key, flow] of pendingOAuthFlows) {
-      if (now - flow.createdAt > OAUTH_FLOW_TTL_MS) {
+    // Oldest first
+    for (const [key, { createdAt }] of pendingOAuthFlows) {
+      if (
+        Date.now() - createdAt > OAUTH_FLOW_TTL_MS ||
+        pendingOAuthFlows.size >= MAX_PENDING_OAUTH_FLOWS
+      ) {
         pendingOAuthFlows.delete(key)
       }
     }
-    while (pendingOAuthFlows.size > MAX_PENDING_OAUTH_FLOWS) {
-      const oldest = pendingOAuthFlows.keys().next().value
-      if (oldest === undefined) break
-      pendingOAuthFlows.delete(oldest)
-    }
+    pendingOAuthFlows.set(state, { codeVerifier, createdAt: Date.now() })
 
     const params = new URLSearchParams({
       client_id: OAUTH_CLIENT_ID,
@@ -115,92 +115,43 @@ export class ItchioUser {
     return { url: `${OAUTH_AUTHORIZE_URL}?${params.toString()}` }
   }
 
-  static async loginWithOAuthCode(
-    data: ItchioOAuthCodeData
-  ): Promise<{ status: 'done' | 'failed'; user: ItchioUserData | undefined }> {
-    const pending = pendingOAuthFlows.get(data.state)
-    if (!pending) {
+  static async loginWithOAuthCode({
+    state,
+    code
+  }: ItchioOAuthCodeData): Promise<LoginResult> {
+    const pending = pendingOAuthFlows.get(state)
+    if (!pending || Date.now() - pending.createdAt > OAUTH_FLOW_TTL_MS) {
       logError(
-        'itch.io OAuth login called without a pending flow',
+        'itch.io OAuth login without a pending flow, or it expired',
         LogPrefix.Itchio
       )
-      return { status: 'failed', user: undefined }
+      pendingOAuthFlows.delete(state)
+      return failed
     }
-
-    if (Date.now() - pending.createdAt > OAUTH_FLOW_TTL_MS) {
-      logError('itch.io OAuth flow expired', LogPrefix.Itchio)
-      pendingOAuthFlows.delete(data.state)
-      return { status: 'failed', user: undefined }
-    }
-
-    if (!data.code) {
+    if (!code) {
       logError(
         'itch.io OAuth callback rejected (missing code)',
         LogPrefix.Itchio
       )
-      return { status: 'failed', user: undefined }
+      return failed
     }
 
-    try {
-      const client = await getClient()
-      const result = await client.call<LoginWithOAuthCodeResult>(
-        'Profile.LoginWithOAuthCode',
-        {
-          code: data.code,
-          codeVerifier: pending.codeVerifier,
-          redirectUri: pending.redirectUri,
-          clientId: pending.clientId
-        }
-      )
-      const { profile } = result
-      configStore.set('profileId', profile.id)
-      configStore.set('userData', profile.user)
-      pendingOAuthFlows.delete(data.state)
-      logInfo(
-        `itch.io OAuth login succeeded as ${profile.user.username}`,
-        LogPrefix.Itchio
-      )
-      return { status: 'done', user: profile.user }
-    } catch (err) {
-      logError(
-        ['itch.io OAuth login failed:', (err as Error).message],
-        LogPrefix.Itchio
-      )
-      pendingOAuthFlows.delete(data.state)
-      return { status: 'failed', user: undefined }
-    }
+    pendingOAuthFlows.delete(state)
+    return loginWith('Profile.LoginWithOAuthCode', {
+      code,
+      codeVerifier: pending.codeVerifier,
+      redirectUri: ITCHIO_OAUTH_REDIRECT_URI,
+      clientId: OAUTH_CLIENT_ID
+    })
   }
 
-  static async login(
-    data: ItchioRegisterData
-  ): Promise<{ status: 'done' | 'failed'; user: ItchioUserData | undefined }> {
+  static async login(data: ItchioRegisterData): Promise<LoginResult> {
     const apiKey = data.apiKey?.trim()
     if (!apiKey) {
       logError('itch.io login called without an API key', LogPrefix.Itchio)
-      return { status: 'failed', user: undefined }
+      return failed
     }
-
-    try {
-      const client = await getClient()
-      const result = await client.call<LoginWithAPIKeyResult>(
-        'Profile.LoginWithAPIKey',
-        { apiKey }
-      )
-      const { profile } = result
-      configStore.set('profileId', profile.id)
-      configStore.set('userData', profile.user)
-      logInfo(
-        `itch.io login succeeded as ${profile.user.username}`,
-        LogPrefix.Itchio
-      )
-      return { status: 'done', user: profile.user }
-    } catch (err) {
-      logError(
-        ['itch.io login failed:', (err as Error).message],
-        LogPrefix.Itchio
-      )
-      return { status: 'failed', user: undefined }
-    }
+    return loginWith('Profile.LoginWithAPIKey', { apiKey })
   }
 
   static async logout(): Promise<void> {
@@ -211,7 +162,7 @@ export class ItchioUser {
         await client.call('Profile.Forget', { profileId })
       } catch (err) {
         logWarning(
-          ['Profile.Forget failed (continuing):', (err as Error).message],
+          ['Profile.Forget failed (continuing):', reason(err)],
           LogPrefix.Itchio
         )
       }
@@ -222,8 +173,8 @@ export class ItchioUser {
   }
 
   /**
-   * Return cached user data, or — if butlerd has a saved profile we haven't
-   * connected to yet this session — re-establish it via UseSavedLogin and
+   * Return cached user data, or if butlerd has a saved profile we haven't
+   * connected to yet this session, re-establish it via UseSavedLogin and
    * cache the result. Falls back to the locally stored profile on any
    * butlerd failure so the UI remains responsive offline.
    */
@@ -235,17 +186,16 @@ export class ItchioUser {
       // Best-effort refresh; failures don't invalidate the local cache.
       try {
         const client = await getClient()
-        const result = await client.call<UseSavedLoginResult>(
+        const { profile } = await client.call<ProfileResult>(
           'Profile.UseSavedLogin',
           { profileId }
         )
-        configStore.set('userData', result.profile.user)
-        return result.profile.user
+        return saveProfile(profile)
       } catch (err) {
         logWarning(
           [
             'itch.io Profile.UseSavedLogin failed, using cached user:',
-            (err as Error).message
+            reason(err)
           ],
           LogPrefix.Itchio
         )
@@ -259,15 +209,10 @@ export class ItchioUser {
     try {
       const client = await getClient()
       const { profiles } = await client.call<ProfileListResult>('Profile.List')
-      if (profiles.length > 0) {
-        const first = profiles[0]
-        configStore.set('profileId', first.id)
-        configStore.set('userData', first.user)
-        return first.user
-      }
+      if (profiles.length > 0) return saveProfile(profiles[0])
     } catch (err) {
       logWarning(
-        ['itch.io Profile.List failed:', (err as Error).message],
+        ['itch.io Profile.List failed:', reason(err)],
         LogPrefix.Itchio
       )
     }

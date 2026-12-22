@@ -15,7 +15,7 @@ import { basename, extname, join } from 'path'
 import { LogPrefix, logError, logInfo, logWarning } from 'backend/logger'
 import { isMac, isWindows } from 'backend/constants/environment'
 import { runWineCommand } from 'backend/launcher'
-import { spawnAsync } from 'backend/utils'
+import { spawnAsync, startWindowsProcess } from 'backend/utils'
 import { GameSettings } from 'common/types'
 import { HumbleInstallPlatform } from 'common/types/humble_bundle'
 import { pickGameInstallDir } from './executable'
@@ -421,18 +421,9 @@ async function runWithElevationFallback(exe: string, args: string[]) {
       `${exe} requires elevation, requesting UAC prompt`,
       LogPrefix.HumbleBundle
     )
-    await runElevated(exe, args)
+    const { code } = await startWindowsProcess(exe, args, { asAdmin: true })
+    if (code !== 0) throw new Error(`${exe} exited with code ${code}`)
   }
-}
-
-async function runElevated(exe: string, args: string[]) {
-  const psQuote = (value: string) => `'${value.replace(/'/g, "''")}'`
-  const cmdLine = args.map((arg) => `"${arg}"`).join(' ')
-  const psCmd =
-    `$p = Start-Process -FilePath ${psQuote(exe)} ` +
-    `-ArgumentList ${psQuote(cmdLine)} -Verb RunAs -Wait -PassThru; ` +
-    `exit $p.ExitCode`
-  await runShell('powershell.exe', ['-NoProfile', '-Command', psCmd])
 }
 
 function toWineZPath(posixPath: string): string {

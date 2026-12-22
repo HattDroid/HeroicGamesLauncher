@@ -14,41 +14,26 @@ export class LegendaryUser {
   public static async login(
     authorizationCode: string
   ): Promise<{ status: 'done' | 'failed'; data: UserInfo | undefined }> {
-    const command: LegendaryCommand = {
-      subcommand: 'auth',
-      '--code': NonEmptyString.parse(authorizationCode)
-    }
-
-    const errorMessage = (
-      error: string
-    ): { status: 'failed'; data: undefined } => {
-      logError(['Failed to login with Legendary:', error], LogPrefix.Legendary)
-
-      return { status: 'failed', data: undefined }
-    }
-
+    let failure: string | undefined
     try {
       const res = await libraryManagerMap['legendary'].runRunnerCommand(
-        command,
         {
-          abortId: 'legendary-login',
-          logMessagePrefix: 'Logging in'
-        }
+          subcommand: 'auth',
+          '--code': NonEmptyString.parse(authorizationCode)
+        },
+        { abortId: 'legendary-login', logMessagePrefix: 'Logging in' }
       )
-
-      if (res.stderr.includes('ERROR: Logging in ')) {
-        return errorMessage(res.stderr)
-      }
-
-      if (res.error || res.abort) {
-        return errorMessage(res.error ?? 'abort by user')
-      }
-
-      const userInfo = this.getUserInfo()
-      return { status: 'done', data: userInfo }
+      if (res.stderr.includes('ERROR: Logging in ')) failure = res.stderr
+      else if (res.error || res.abort) failure = res.error ?? 'abort by user'
     } catch (error) {
-      return errorMessage(`${error}`)
+      failure = `${error}`
     }
+
+    if (failure) {
+      logError(['Failed to login with Legendary:', failure], LogPrefix.Legendary)
+      return { status: 'failed', data: undefined }
+    }
+    return { status: 'done', data: this.getUserInfo() }
   }
 
   public static async logout() {

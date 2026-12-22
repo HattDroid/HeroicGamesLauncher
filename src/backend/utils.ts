@@ -717,16 +717,13 @@ const getCurrentChangelog = async (): Promise<Release | null> => {
 // for us
 function killPattern(pattern: string) {
   logInfo(['Trying to kill', pattern], LogPrefix.Backend)
-  let ret
   if (isWindows) {
-    ret = spawnSync('Stop-Process', ['-name', pattern], {
-      shell: 'powershell.exe'
-    })
+    // Scripts have no process of their own name
+    const image = /\.\w{3}$/.test(pattern) ? pattern : `${pattern}.exe`
+    spawnSync('taskkill', ['/F', '/IM', image])
   } else {
-    ret = spawnSync('pkill', ['-f', pattern])
+    spawnSync('pkill', ['-f', pattern])
   }
-  logInfo(['Killed', pattern], LogPrefix.Backend)
-  return ret
 }
 
 async function shutdownWine(gameSettings: GameSettings) {
@@ -785,6 +782,33 @@ export const spawnAsync = async (
       })
     })
   })
+}
+
+/**
+ * Runs a Windows program and waits for it, optionally asking for administrator
+ * rights. Everything is quoted: game folders often have spaces in their path.
+ */
+export const startWindowsProcess = async (
+  exe: string,
+  args: string[],
+  { asAdmin = false, cwd }: { asAdmin?: boolean; cwd?: string } = {}
+) => {
+  const quote = (text: string) => `'${text.replaceAll("'", "''")}'`
+  const quotedArgs = args.map((arg) =>
+    quote(arg.includes(' ') ? `"${arg}"` : arg)
+  )
+  const script = [
+    `$p = Start-Process -FilePath ${quote(exe)} -Wait -PassThru`,
+    asAdmin && '-Verb RunAs',
+    args.length && `-ArgumentList ${quotedArgs.join(',')}`
+  ]
+    .filter(Boolean)
+    .join(' ')
+  return spawnAsync(
+    'powershell',
+    ['-NoProfile', '-Command', `${script}; exit $p.ExitCode`],
+    { cwd }
+  )
 }
 
 async function ContinueWithFoundWine(

@@ -4,7 +4,7 @@ import { InstalledInfo, WineCommandArgs } from 'common/types'
 import {
   checkWineBeforeLaunch,
   sendGameStatusUpdate,
-  spawnAsync
+  startWindowsProcess
 } from '../../utils'
 import { GameConfig } from '../../game_config'
 import {
@@ -24,33 +24,17 @@ import {
   GOGv2Manifest
 } from 'common/types/gog'
 import { gogdlConfigPath, gogRedistPath, gogSupportPath } from './constants'
+import { getManifestDependencies } from './redist'
 import { isWindows } from 'backend/constants/environment'
 
-/*
- * Automatially executes command properly according to operating system
- *  on Windows pre-appends powershell command to spawn UAC prompt
- */
+/** Asks for administrator rights on Windows, uses Wine elsewhere */
 async function runSetupCommand(wineArgs: WineCommandArgs) {
   if (isWindows) {
     const [exe, ...args] = wineArgs.commandParts
-    const quote = (argument: string) =>
-      argument.includes(' ') ? `"\`"${argument}\`""` : `"${argument}"`
-    return spawnAsync(
-      'powershell',
-      [
-        '-NoProfile',
-        'Start-Process',
-        '-FilePath',
-        exe,
-        '-Verb',
-        'RunAs',
-        '-Wait',
-        '-ArgumentList',
-        // TODO: Verify how Powershell will handle those
-        args.map(quote).join(',')
-      ],
-      { cwd: wineArgs.startFolder }
-    )
+    return startWindowsProcess(exe, args, {
+      asAdmin: true,
+      cwd: wineArgs.startFolder
+    })
   }
   return runWineCommand(wineArgs)
 }
@@ -127,13 +111,7 @@ async function setup(
     installLanguage &&
     new Intl.DisplayNames(['en'], { type: 'language' }).of(installLanguage)
 
-  const dependencies = new Set(
-    manifestData.version === 1
-      ? manifestData.product.depots.flatMap((depot) =>
-          'redist' in depot ? [depot.redist] : []
-        )
-      : (manifestData.dependencies ?? [])
-  )
+  const dependencies = new Set(getManifestDependencies(manifestData))
 
   const supportDir = path.join(gogSupportPath, appName)
   let gameSupportDir = supportDir // This doesn't need to exist, scriptinterpreter.exe will handle it gracefully

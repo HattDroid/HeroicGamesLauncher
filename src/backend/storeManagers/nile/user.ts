@@ -96,25 +96,12 @@ export class NileUser {
     if (!successRegex.test(output)) {
       // Authentication failed
       logError(['Authentication failed:', output], LogPrefix.Nile)
-      return {
-        status: 'failed',
-        user: undefined
-      }
+      return { status: 'failed', user: undefined }
     }
 
     logInfo('Authentication successful', LogPrefix.Nile)
     const user = await this.getUserData()
-    if (!user) {
-      return {
-        status: 'failed',
-        user: undefined
-      }
-    }
-
-    return {
-      status: 'done',
-      user
-    }
+    return { status: user ? 'done' : 'failed', user }
   }
 
   static async logout() {

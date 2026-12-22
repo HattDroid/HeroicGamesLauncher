@@ -41,71 +41,49 @@ export function markCloudSyncing(appId: string): SteamCloudSyncStatus {
 /**
  * Turns an Aurelia sync response into a user-facing summary.
  *
- * A response is only `ok` when nothing conflicted, failed, or was skipped —
+ * A response is only `ok` when nothing conflicted, failed, or was skipped:
  * Aurelia reports partial success rather than throwing, so we must inspect the
  * counts instead of trusting the absence of an error.
  */
-function summariseCloudSync(result: AureliaCloudSyncResponse | undefined): {
-  state: SteamCloudSyncState
-  message?: string
-  conflicts: number
-  failed: number
-  skipped: number
-} {
-  const conflicts = result?.conflicts?.length ?? 0
-  const failed = result?.failed?.length ?? 0
-  const skipped = result?.skipped?.length ?? 0
+function summariseCloudSync(
+  result: AureliaCloudSyncResponse | undefined
+): Omit<SteamCloudSyncStatus, 'appId'> {
+  const {
+    conflicts = [],
+    failed = [],
+    skipped = [],
+    skipped_root_tokens: tokens = []
+  } = result ?? {}
 
-  if (!result) {
-    return {
-      state: 'failed',
-      message: 'No response from Aurelia',
-      conflicts,
-      failed,
-      skipped
-    }
-  }
-
-  const details: string[] = []
-  if (conflicts) {
-    details.push(
-      `${conflicts} file(s) diverged between the Cloud and this PC: ${result
-        .conflicts!.slice(0, 3)
-        .map((c) => c.filename)
-        .join(', ')}`
-    )
-  }
-  if (failed) {
-    details.push(
-      `${failed} file(s) failed to transfer: ${result
-        .failed!.slice(0, 3)
-        .map((f) => `${f.filename} (${f.error})`)
-        .join('; ')}`
-    )
-  }
-  if (skipped) {
-    const tokens = result.skipped_root_tokens ?? []
-    details.push(
-      `${skipped} file(s) could not be placed on disk${
+  const details = [
+    conflicts.length &&
+      `${conflicts.length} file(s) diverged between the Cloud and this PC: ${conflicts
+        .slice(0, 3)
+        .map(({ filename }) => filename)
+        .join(', ')}`,
+    failed.length &&
+      `${failed.length} file(s) failed to transfer: ${failed
+        .slice(0, 3)
+        .map(({ filename, error }) => `${filename} (${error})`)
+        .join('; ')}`,
+    skipped.length &&
+      `${skipped.length} file(s) could not be placed on disk${
         tokens.length ? ` (unmapped root: ${tokens.join(', ')})` : ''
-      }`
-    )
-  }
+      }`,
+    !result && 'No response from Aurelia'
+  ].filter(Boolean)
 
-  const state: SteamCloudSyncState = conflicts
-    ? 'conflicts'
-    : failed
-      ? 'failed'
-      : skipped
-        ? 'incomplete'
-        : 'ok'
+  let state: SteamCloudSyncState = 'ok'
+  if (conflicts.length) state = 'conflicts'
+  else if (failed.length || !result) state = 'failed'
+  else if (skipped.length) state = 'incomplete'
 
   return {
     state,
-    message: details.length ? details.join('\n') : undefined,
-    conflicts,
-    failed,
-    skipped
+    message: details.join('\n') || undefined,
+    conflicts: conflicts.length,
+    failed: failed.length,
+    skipped: skipped.length
   }
 }
 
@@ -114,16 +92,10 @@ export function recordCloudSyncResult(
   appId: string,
   result: AureliaCloudSyncResponse | undefined
 ): SteamCloudSyncStatus {
-  const { state, message, conflicts, failed, skipped } =
-    summariseCloudSync(result)
   return writeStatus({
     appId,
-    state,
     lastSync: Date.now(),
-    message,
-    conflicts,
-    failed,
-    skipped
+    ...summariseCloudSync(result)
   })
 }
 

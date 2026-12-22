@@ -3,7 +3,6 @@ import {
   logDebug,
   logError,
   logInfo,
-  logWarning,
   getRunnerLogWriter
 } from 'backend/logger'
 import { libraryManagerMap } from '..'
@@ -11,7 +10,7 @@ import { GameConfig } from 'backend/game_config'
 import {
   checkWineBeforeLaunch,
   sendGameStatusUpdate,
-  spawnAsync
+  startWindowsProcess
 } from 'backend/utils'
 import { runWineCommand, verifyWinePrefix } from 'backend/launcher'
 import { isWindows } from 'backend/constants/environment'
@@ -29,41 +28,28 @@ export default async function setup(
     return
   }
 
-  const basePath = installedPath ?? gameInfo?.install.install_path
+  const { title, install } = gameInfo
+  const basePath = installedPath ?? install.install_path
   if (!basePath) {
-    logError([
-      `Could not find install path for ${
-        gameInfo?.title ?? appName
-      }. Skipping setup`
-    ])
+    logError(`Could not find install path for ${title}. Skipping setup`)
     return
   }
 
   const fuel = libraryManagerMap['nile'].fetchFuelJSON(appName, basePath)
   if (!fuel) {
     logError(
-      [
-        'Cannot install dependencies for',
-        gameInfo?.title ?? appName,
-        'without a fuel.json'
-      ],
+      ['Cannot install dependencies for', title, 'without a fuel.json'],
       LogPrefix.Nile
     )
     return
   }
 
   if (!fuel.PostInstall.length) {
-    logInfo(
-      ['No PostInstall instructions for', gameInfo?.title ?? appName],
-      LogPrefix.Nile
-    )
+    logInfo(['No PostInstall instructions for', title], LogPrefix.Nile)
     return
   }
 
-  logWarning(
-    'Running setup instructions',
-    LogPrefix.Nile
-  )
+  logInfo('Running setup instructions', LogPrefix.Nile)
 
   const gameSettings = GameConfig.get(appName).config
   if (!isWindows) {
@@ -95,35 +81,19 @@ export default async function setup(
   })
 
   // Actual setup logic
-  for (const action of fuel.PostInstall) {
-    const exeArguments = action.Args ?? []
+  for (const { Command, Args } of fuel.PostInstall) {
+    const args = Args ?? []
+    logInfo(['Setup: Executing', Command, ...args], LogPrefix.Nile)
 
     if (isWindows) {
-      const command = [
-        '-NoProfile',
-        'Start-Process',
-        '-FilePath',
-        action.Command
-      ]
-      if (exeArguments.length) {
-        command.push('-ArgumentList', ...exeArguments)
-      }
-      logInfo(['Setup: Executing', command.join(' ')], LogPrefix.Nile)
-      await spawnAsync('powershell', command, {
-        cwd: basePath
-      })
+      await startWindowsProcess(Command, args, { cwd: basePath })
       continue
     }
-
-    logInfo(
-      ['Setup: Executing', [action.Command, ...exeArguments].join(' ')],
-      LogPrefix.Nile
-    )
 
     await runWineCommand({
       gameSettings,
       gameInstallPath: basePath,
-      commandParts: [action.Command, ...exeArguments],
+      commandParts: [Command, ...args],
       wait: true,
       protonVerb: 'run',
       startFolder: basePath

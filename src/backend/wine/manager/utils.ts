@@ -34,8 +34,13 @@ export const wineDownloaderInfoStore = new TypeCheckedStoreBackend(
   }
 )
 
+type ToolRelease = Exclude<
+  keyof ReleasesInfo,
+  'anticheatFiles' | 'knownFixesSha'
+>
+
 /** The releases offered as "latest" and where they come from */
-const latestVersions = (): [string, keyof ReleasesInfo, Repositorys][] =>
+const latestVersions = (): [string, ToolRelease, Repositorys][] =>
   isLinux
     ? [
         ['GE-Proton-latest', 'ge-proton', Repositorys.PROTONGE],

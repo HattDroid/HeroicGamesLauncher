@@ -14,10 +14,6 @@ import { dirname, isAbsolute, resolve, sep } from 'path'
 import { Entry, open as openZip } from 'yauzl'
 import { LogPrefix, logInfo } from 'backend/logger'
 
-const ELF_MAGIC = Buffer.from([0x7f, 0x45, 0x4c, 0x46])
-const GZIP_MAGIC = Buffer.from([0x1f, 0x8b])
-const BZIP2_MAGIC = Buffer.from('BZh')
-const XZ_MAGIC = Buffer.from([0xfd, 0x37, 0x7a, 0x58, 0x5a, 0x00])
 const ZIP_LOCAL_FILE_SIGNATURE = 0x04034b50
 const ZIP_END_OF_CENTRAL_DIRECTORY_SIGNATURE = 0x06054b50
 const ZIP64_END_OF_CENTRAL_DIRECTORY_SIGNATURE = 0x06064b50
@@ -81,43 +77,23 @@ function lastSignatureIndex(buffer: Buffer, signature: number): number {
   return -1
 }
 
+const ARCHIVE_SIGNATURES: [ArchiveKind, number, Buffer][] = [
+  ['zip', 0, Buffer.from('PK\x03\x04')],
+  ['zip', 0, Buffer.from('PK\x05\x06')],
+  ['elf', 0, Buffer.from('\x7fELF')],
+  ['gzip', 0, Buffer.from([0x1f, 0x8b])],
+  ['bzip2', 0, Buffer.from('BZh')],
+  ['xz', 0, Buffer.from([0xfd, 0x37, 0x7a, 0x58, 0x5a, 0x00])],
+  ['tar', 257, Buffer.from('ustar')],
+  ['script', 0, Buffer.from('#!')],
+  ['pe', 0, Buffer.from('MZ')]
+]
+
 export function detectArchiveKind(filePath: string): ArchiveKind | undefined {
   const header = readFileSlice(filePath, 0, 512)
-
-  if (header.length >= 4) {
-    const signature = header.readUInt32LE(0)
-    if (
-      signature === ZIP_LOCAL_FILE_SIGNATURE ||
-      signature === ZIP_END_OF_CENTRAL_DIRECTORY_SIGNATURE
-    ) {
-      return 'zip'
-    }
-  }
-  if (header.subarray(0, ELF_MAGIC.length).equals(ELF_MAGIC)) {
-    return 'elf'
-  }
-  if (header.subarray(0, GZIP_MAGIC.length).equals(GZIP_MAGIC)) {
-    return 'gzip'
-  }
-  if (header.subarray(0, BZIP2_MAGIC.length).equals(BZIP2_MAGIC)) {
-    return 'bzip2'
-  }
-  if (header.subarray(0, XZ_MAGIC.length).equals(XZ_MAGIC)) {
-    return 'xz'
-  }
-  if (
-    header.length >= 262 &&
-    header.subarray(257, 262).toString() === 'ustar'
-  ) {
-    return 'tar'
-  }
-  if (header.length >= 2 && header[0] === 0x23 && header[1] === 0x21) {
-    return 'script'
-  }
-  if (header.length >= 2 && header[0] === 0x4d && header[1] === 0x5a) {
-    return 'pe'
-  }
-  return undefined
+  return ARCHIVE_SIGNATURES.find(([, offset, magic]) =>
+    header.subarray(offset, offset + magic.length).equals(magic)
+  )?.[0]
 }
 
 /**

@@ -1,7 +1,7 @@
 import axios, { AxiosError } from 'axios'
 import {
   existsSync,
-  unlinkSync,
+  rmSync,
   writeFileSync,
   readFileSync
 } from 'graceful-fs'
@@ -90,9 +90,7 @@ export class ZoomUser {
   public static logout() {
     clearCache('zoom')
     configStore.clear()
-    if (existsSync(tokenPath)) {
-      unlinkSync(tokenPath)
-    }
+    rmSync(tokenPath, { force: true })
     const ses = session.fromPartition('persist:zoom')
     ses.clearStorageData().catch(() => {})
     ses.clearCache().catch(() => {})
@@ -105,13 +103,10 @@ export class ZoomUser {
   }
 
   public static async isLoggedIn(): Promise<boolean> {
-    const tokenExists = existsSync(tokenPath)
     const isLoggedInStore = configStore.get('isLoggedIn', false)
 
-    if (!tokenExists) {
-      if (isLoggedInStore) {
-        configStore.set('isLoggedIn', false)
-      }
+    if (!existsSync(tokenPath)) {
+      configStore.set('isLoggedIn', false)
       return false
     }
 
@@ -123,13 +118,10 @@ export class ZoomUser {
     try {
       await this.makeRequest(`${apiUrl}/li/loggedin`)
       logInfo('User is authenticated with Zoom (API verified)', LogPrefix.Zoom)
-      if (!isLoggedInStore) {
-        configStore.set('isLoggedIn', true)
-      }
+      configStore.set('isLoggedIn', true)
       return true
     } catch (error) {
       logError(['Zoom API login verification failed:', error], LogPrefix.Zoom)
-      configStore.set('isLoggedIn', false)
       this.logout()
       return false
     }

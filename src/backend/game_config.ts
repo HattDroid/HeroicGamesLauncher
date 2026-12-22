@@ -117,8 +117,8 @@ class GameConfig {
     return { ...defaults, ...gameSettings }
   }
 
-  public setSetting(key: keyof GameSettings, value: unknown) {
-    this.config[key] = value as never
+  public setSetting(key: string, value: unknown) {
+    this.config[key as keyof GameSettings] = value as never
     logInfo(`${this.appName}: Setting ${key} to ${JSON.stringify(value)}`)
     this.flush()
   }

@@ -28,9 +28,20 @@ const FALLBACK_LOCALE: CatalogLocaleSettings = {
 }
 
 const isFallbackLocale = (locale: CatalogLocaleSettings) =>
-  locale.countryCode === FALLBACK_LOCALE.countryCode &&
-  locale.currencyCode === FALLBACK_LOCALE.currencyCode &&
-  locale.locale === FALLBACK_LOCALE.locale
+  Object.entries(FALLBACK_LOCALE).every(
+    ([key, value]) => locale[key as keyof CatalogLocaleSettings] === value
+  )
+
+async function getJson<T>(url: string, token?: string, timeout = 15000) {
+  const { data } = await axios.get<T>(url, {
+    timeout,
+    headers: {
+      'User-Agent': `HeroicGamesLauncher/${app.getVersion()}`,
+      ...(token && { Authorization: `Bearer ${token}` })
+    }
+  })
+  return data
+}
 
 const buildUrl = (
   page: number,
@@ -60,24 +71,11 @@ const fetchPage = async (
   locale: CatalogLocaleSettings,
   hideOwned: boolean,
   token: string | undefined
-) => {
-  const headers: Record<string, string> = {
-    'User-Agent': `HeroicGamesLauncher/${app.getVersion()}`
-  }
-
-  if (hideOwned && token) {
-    headers['Authorization'] = `Bearer ${token}`
-  }
-
-  const { data } = await axios.get<CatalogResponse>(
+) =>
+  getJson<CatalogResponse>(
     buildUrl(page, locale, hideOwned),
-    {
-      timeout: 15000,
-      headers
-    }
+    hideOwned ? token : undefined
   )
-  return data
-}
 
 const fetchAllDiscounts = async (
   locale: CatalogLocaleSettings,
@@ -102,16 +100,11 @@ const fetchAllDiscounts = async (
     )
   )
 
-  const all = [...first.products, ...rest.flat()]
   // GOG's catalog is ordered by dynamic trending, so the same product can
   // appear on multiple pages if ranking shifts mid-fetch. Dedupe by id to
   // avoid duplicate React keys in the grid.
-  const seen = new Set<string>()
-  return all.filter((p) => {
-    if (seen.has(p.id)) return false
-    seen.add(p.id)
-    return true
-  })
+  const all = [first.products, ...rest].flat()
+  return [...new Map(all.map((product) => [product.id, product])).values()]
 }
 
 const USER_DATA_URL = 'https://embed.gog.com/userData.json'
@@ -124,17 +117,7 @@ interface GogUserDataResponse {
 const fetchUserDataRegion = async (
   token?: string
 ): Promise<GogDealsRegion | null> => {
-  const headers: Record<string, string> = {
-    'User-Agent': `HeroicGamesLauncher/${app.getVersion()}`
-  }
-  if (token) {
-    headers['Authorization'] = `Bearer ${token}`
-  }
-
-  const { data } = await axios.get<GogUserDataResponse>(USER_DATA_URL, {
-    timeout: 10000,
-    headers
-  })
+  const data = await getJson<GogUserDataResponse>(USER_DATA_URL, token, 10000)
 
   const countryCode = data?.country
   const currencyCode = data?.selectedCurrency?.code
@@ -209,15 +192,9 @@ addHandler('getGogWishlist', async (): Promise<string[]> => {
   const credentials = await GOGUser.getCredentials()
   if (!credentials) return []
   try {
-    const { data } = await axios.get<{ wishlist?: Record<string, number> }>(
+    const data = await getJson<{ wishlist?: Record<string, number> }>(
       WISHLIST_URL,
-      {
-        timeout: 15000,
-        headers: {
-          Authorization: `Bearer ${credentials.access_token}`,
-          'User-Agent': `HeroicGamesLauncher/${app.getVersion()}`
-        }
-      }
+      credentials.access_token
     )
     return Object.keys(data.wishlist ?? {})
   } catch (err) {

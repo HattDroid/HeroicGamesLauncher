@@ -52,9 +52,7 @@ export const initTrayIcon = async (mainWindow: BrowserWindow) => {
     }
   })
 
-  backendEvents.on('languageChanged', async () => {
-    await loadContextMenu()
-  })
+  backendEvents.on('languageChanged', () => void loadContextMenu())
 
   addListener('changeTrayColor', () => {
     logInfo('Changing Tray icon Color...', LogPrefix.Backend)
@@ -64,36 +62,22 @@ export const initTrayIcon = async (mainWindow: BrowserWindow) => {
     }, 500)
   })
 
-  backendEvents.on('recentGamesChanged', async (recentGames: RecentGame[]) => {
-    await loadContextMenu(recentGames)
-  })
+  backendEvents.on(
+    'recentGamesChanged',
+    (recentGames: RecentGame[]) => void loadContextMenu(recentGames)
+  )
 
   return appIcon
 }
 
-const iconSizesByPlatform = {
-  darwin: {
-    width: 20,
-    height: 20
-  },
-  linux: {
-    width: 32,
-    height: 32
-  },
-  win32: {
-    width: 32,
-    height: 32
-  }
-}
-
 // get the icon path based on platform and settings
 const getIcon = (platform = process.platform) => {
-  const settings = GlobalConfig.get().getSettings()
-  const { darkTrayIcon } = settings
+  const { darkTrayIcon } = GlobalConfig.get().getSettings()
+  const size = platform === 'darwin' ? 20 : 32
 
   return nativeImage
     .createFromPath(darkTrayIcon ? iconDark : iconLight)
-    .resize(iconSizesByPlatform[platform])
+    .resize({ width: size, height: size })
 }
 
 // generate the context menu
@@ -102,48 +86,34 @@ const contextMenu = (
   recentGames: RecentGame[],
   platform = process.platform
 ) => {
-  const recentsMenu = recentGames.map((game) => {
-    return {
-      click: function () {
-        handleProtocol([`heroic://launch?appName=${game.appName}`])
-      },
-      label: game.title
-    }
-  })
+  const recentsMenu = recentGames.map(({ appName, title }) => ({
+    click: () => handleProtocol([`heroic://launch?appName=${appName}`]),
+    label: title
+  }))
 
   return Menu.buildFromTemplate([
     ...recentsMenu,
     { type: 'separator' },
     {
-      click: function () {
-        mainWindow.show()
-      },
+      click: () => mainWindow.show(),
       label: i18next.t('tray.show')
     },
     {
-      click: function () {
-        showAboutWindow()
-      },
+      click: () => showAboutWindow(),
       label: i18next.t('tray.about', 'About')
     },
     {
       accelerator: platform === 'darwin' ? 'Cmd+R' : 'Ctrl+R',
-      click: function () {
-        mainWindow.reload()
-      },
+      click: () => mainWindow.reload(),
       label: i18next.t('tray.reload', 'Reload')
     },
     {
       label: 'Debug',
       accelerator: platform === 'darwin' ? 'Alt+Cmd+I' : 'Ctrl+Shift+I',
-      click: () => {
-        mainWindow.webContents.openDevTools()
-      }
+      click: () => mainWindow.webContents.openDevTools()
     },
     {
-      click: function () {
-        handleExit()
-      },
+      click: () => void handleExit(),
       label: i18next.t('tray.quit', 'Quit'),
       accelerator: platform === 'darwin' ? 'Cmd+Q' : 'Ctrl+Q'
     }

@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { logDebug, logError, logInfo, LogPrefix } from 'backend/logger'
+import { logError, logInfo, LogPrefix } from 'backend/logger'
 import type { Game } from 'common/types/game_manager'
 
 export interface HeroicHowLongToBeatEntry {
@@ -14,152 +14,80 @@ export interface HeroicHowLongToBeatEntry {
 
 const HLTB_BASE_URL = 'https://howlongtobeat.com'
 
+/** Both sites only answer to something that looks like a browser */
+async function fetchPage(url: string): Promise<string | null> {
+  const { status, data } = await axios.get<string>(url, {
+    headers: {
+      'User-Agent':
+        'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+      Accept:
+        'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8',
+      'Accept-Language': 'en-US,en;q=0.9',
+      'Accept-Encoding': 'gzip, deflate, br',
+      Referer: new URL(url).origin,
+      Connection: 'keep-alive',
+      'Upgrade-Insecure-Requests': '1'
+    },
+    timeout: 10000,
+    validateStatus: (status) => status < 500
+  })
+  return status === 200 ? data : null
+}
+
 async function getGameDataById(
   gameId: string
 ): Promise<HeroicHowLongToBeatEntry | null> {
-  try {
-    const gameUrl = `${HLTB_BASE_URL}/game/${gameId}`
+  const html = await fetchPage(`${HLTB_BASE_URL}/game/${gameId}`)
+  // Extract game data from Next.js props
+  const nextData = html?.match(
+    /<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/
+  )?.[1]
+  if (!nextData) return null
 
-    const response = await axios.get(gameUrl, {
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        Accept:
-          'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8',
-        'Accept-Language': 'en-US,en;q=0.9',
-        Referer: HLTB_BASE_URL,
-        'Accept-Encoding': 'gzip, deflate, br',
-        Connection: 'keep-alive',
-        'Upgrade-Insecure-Requests': '1'
-      },
-      timeout: 10000,
-      validateStatus: (status) => status < 500
-    })
+  const game = JSON.parse(nextData).props?.pageProps?.game?.data?.game?.[0]
+  if (!game?.game_id) return null
 
-    if (response.status !== 200) {
-      return null
-    }
-
-    // Extract game data from Next.js props
-    const html = response.data
-    const nextDataMatch = html.match(
-      /<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/
-    )
-
-    if (!nextDataMatch) {
-      return null
-    }
-
-    const nextData = JSON.parse(nextDataMatch[1])
-    const gameData = nextData.props?.pageProps?.game?.data?.game?.[0]
-
-    if (!gameData || !gameData.game_id) {
-      return null
-    }
-
-    // Values are in seconds, converting to hours
-    const mainStory = gameData.comp_main
-      ? Math.round(gameData.comp_main / 3600)
-      : 0
-    const mainExtra = gameData.comp_plus
-      ? Math.round(gameData.comp_plus / 3600)
-      : 0
-    const completionist = gameData.comp_100
-      ? Math.round(gameData.comp_100 / 3600)
-      : 0
-
-    return {
-      mainStory,
-      mainExtra,
-      completionist,
-      gameId: gameData.game_id,
-      gameName: gameData.game_name || undefined,
-      gameImageUrl: gameData.game_image
-        ? `${HLTB_BASE_URL}/games/${gameData.game_image}`
-        : undefined,
-      gameWebLink: gameData.game_id
-        ? `${HLTB_BASE_URL}/game/${gameData.game_id}`
-        : undefined
-    }
-  } catch (error) {
-    logError(
-      [`Error fetching HLTB game data for ID ${gameId}:`, error],
-      LogPrefix.ExtraGameInfo
-    )
-    return null
+  const toHours = (seconds?: number) => Math.round((seconds ?? 0) / 3600)
+  return {
+    mainStory: toHours(game.comp_main),
+    mainExtra: toHours(game.comp_plus),
+    completionist: toHours(game.comp_100),
+    gameId: game.game_id,
+    gameName: game.game_name || undefined,
+    gameImageUrl: game.game_image
+      ? `${HLTB_BASE_URL}/games/${game.game_image}`
+      : undefined,
+    gameWebLink: `${HLTB_BASE_URL}/game/${game.game_id}`
   }
 }
 
+/** GOG shows the times on its store pages */
 async function getGogHLTBGameData(
   game: Game
 ): Promise<HeroicHowLongToBeatEntry | null> {
-  const { app_name, title } = game.getGameInfo()
   const { storeUrl } = await game.getExtraInfo()
-  if (!storeUrl) return null
+  const html = storeUrl && (await fetchPage(storeUrl))
+  if (!html) return null
 
-  try {
-    const response = await axios.get(storeUrl, {
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        Accept:
-          'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8',
-        'Accept-Language': 'en-US,en;q=0.9',
-        'Accept-Encoding': 'gzip, deflate, br',
-        Connection: 'keep-alive',
-        'Upgrade-Insecure-Requests': '1'
-      },
-      timeout: 10000,
-      validateStatus: (status) => status < 500
-    })
-
-    if (response.status !== 200) {
-      return null
-    }
-
-    const html = response.data as string
-    const mainStory = Math.round(
-      parseFloat(
-        html.match(
-          /<span class="howlongtobeat-box__time"> ?([\d.]+) h ?<\/span><span class="howlongtobeat-box__name">Main<\/span>/
-        )![1]
+  const times = Object.fromEntries(
+    [
+      ...html.matchAll(
+        /<span class="howlongtobeat-box__time"> ?([\d.]+) h ?<\/span><span class="howlongtobeat-box__name">([^<]+)<\/span>/g
       )
-    )
-    const mainExtra = Math.round(
-      parseFloat(
-        html.match(
-          /<span class="howlongtobeat-box__time"> ?([\d.]+) h ?<\/span><span class="howlongtobeat-box__name">Main \+ Sides<\/span>/
-        )![1]
-      )
-    )
-    const completionist = Math.round(
-      parseFloat(
-        html.match(
-          /<span class="howlongtobeat-box__time"> ?([\d.]+) h ?<\/span><span class="howlongtobeat-box__name">Completionist<\/span>/
-        )![1]
-      )
-    )
+    ].map(([, hours, name]) => [name, Math.round(parseFloat(hours))])
+  )
+  const id = html.match(
+    /<a target="_blank" href="https:\/\/howlongtobeat.com\/game\/(\d+)">/
+  )?.[1]
+  if (!id || !Object.keys(times).length) return null
 
-    const hltbId = parseInt(
-      html.match(
-        /<a target="_blank" href="https:\/\/howlongtobeat.com\/game\/(\d+)">HowLongToBeat<\/a>/
-      )![1]
-    )
-
-    return {
-      mainStory,
-      mainExtra,
-      completionist,
-      gameId: hltbId,
-      gameName: title,
-      gameWebLink: `${HLTB_BASE_URL}/game/${hltbId}`
-    }
-  } catch (error) {
-    logError(
-      [`Error fetching HLTB game data for ID ${app_name}:`, error],
-      LogPrefix.ExtraGameInfo
-    )
-    return null
+  return {
+    mainStory: times['Main'] ?? 0,
+    mainExtra: times['Main + Sides'] ?? 0,
+    completionist: times['Completionist'] ?? 0,
+    gameId: Number(id),
+    gameName: game.getGameInfo().title,
+    gameWebLink: `${HLTB_BASE_URL}/game/${id}`
   }
 }
 
@@ -167,40 +95,22 @@ export async function getHowLongToBeat(
   game: Game,
   hltbId?: string
 ): Promise<HeroicHowLongToBeatEntry | null> {
-  const gameInfo = game.getGameInfo()
-  if (gameInfo.runner == 'gog') {
-    logInfo(
-      `Getting HowLongToBeat data for ${gameInfo.title} ${gameInfo.app_name} - ${gameInfo.runner}`,
-      LogPrefix.ExtraGameInfo
-    )
+  const { title, runner } = game.getGameInfo()
+  if (runner !== 'gog' && !hltbId) return null
 
-    const gameData = await getGogHLTBGameData(game)
-    if (gameData) {
-      return gameData
-    }
-    logInfo(
-      `HLTB ID ${hltbId} not found for ${gameInfo.title}`,
-      LogPrefix.ExtraGameInfo
-    )
-  } else if (hltbId) {
-    logInfo(
-      `Getting HowLongToBeat data for ${gameInfo.title}${hltbId ? ` (ID: ${hltbId})` : ''} - ${gameInfo.runner}`,
-      LogPrefix.ExtraGameInfo
-    )
-
-    const gameData = await getGameDataById(hltbId)
-    if (gameData) {
-      return gameData
-    }
-    logInfo(
-      `HLTB ID ${hltbId} not found for ${gameInfo.title}`,
+  logInfo(`Getting HowLongToBeat data for ${title}`, LogPrefix.ExtraGameInfo)
+  try {
+    const data =
+      runner === 'gog'
+        ? await getGogHLTBGameData(game)
+        : await getGameDataById(hltbId!)
+    if (data) return data
+    logInfo(`No HowLongToBeat data for ${title}`, LogPrefix.ExtraGameInfo)
+  } catch (error) {
+    logError(
+      [`Error fetching HowLongToBeat data for ${title}:`, error],
       LogPrefix.ExtraGameInfo
     )
   }
-
-  logDebug(
-    `No HLTB ID available for ${gameInfo.title}, cannot fetch data`,
-    LogPrefix.ExtraGameInfo
-  )
   return null
 }

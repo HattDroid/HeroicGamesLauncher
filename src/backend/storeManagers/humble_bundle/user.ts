@@ -115,10 +115,8 @@ export class HumbleBundleUser {
   }
 
   public static async getUserInfo(): Promise<HumbleBundleUserInfo | undefined> {
-    const result = await this.login()
-    if (result.status == 'done') {
-      return result.data
-    }
+    return (await this.login()).data
+  }
     return undefined
   }
 

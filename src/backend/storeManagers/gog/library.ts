@@ -1006,7 +1006,7 @@ export default class GOGLibraryManager implements LibraryManager {
     const { game } = info
     const background = formatImageUrl(game.background?.url_format, 'webp')
     const art_cover =
-      formatImageUrl(game.logo?.url_format, 'jpg') ?? background
+      formatImageUrl(game.logo?.url_format, 'jpg') ?? background ?? ''
     const icon = formatImageUrl(
       game.square_icon?.url_format || game.icon?.url_format,
       'jpg'

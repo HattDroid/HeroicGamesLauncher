@@ -1,5 +1,6 @@
 import { app } from 'electron'
-import { existsSync, readdirSync, readFileSync, statSync } from 'graceful-fs'
+import { readFileSync, statSync } from 'graceful-fs'
+import { posix } from 'path'
 import AdmZip from 'adm-zip'
 
 import { logError, logInfo, LogPrefix } from 'backend/logger'
@@ -24,16 +25,9 @@ function addFileIfExists(
   sourceFile: string,
   destInZip: string
 ): boolean {
-  if (!existsSync(sourceFile)) return false
-  try {
-    if (!statSync(sourceFile).isFile()) return false
-  } catch {
-    return false
-  }
-  const lastSlash = destInZip.lastIndexOf('/')
-  const dir = lastSlash >= 0 ? destInZip.slice(0, lastSlash + 1) : ''
-  const fileName = lastSlash >= 0 ? destInZip.slice(lastSlash + 1) : destInZip
-  zip.addLocalFile(sourceFile, dir, fileName)
+  if (!statSync(sourceFile, { throwIfNoEntry: false })?.isFile()) return false
+  const { dir, base } = posix.parse(destInZip)
+  zip.addLocalFile(sourceFile, dir, base)
   return true
 }
 
@@ -42,47 +36,24 @@ function addFolderIfExists(
   sourceDir: string,
   destInZip: string
 ): number {
-  if (!existsSync(sourceDir)) return 0
-  try {
-    if (!statSync(sourceDir).isDirectory()) return 0
-  } catch {
-    return 0
-  }
+  if (!statSync(sourceDir, { throwIfNoEntry: false })?.isDirectory()) return 0
   const before = zip.getEntries().length
   zip.addLocalFolder(sourceDir, destInZip.replace(/\/$/, ''))
   return zip.getEntries().length - before
 }
 
-function safeParseJson<T>(path: string): T | null {
-  try {
-    if (!existsSync(path)) return null
-    return JSON.parse(readFileSync(path, 'utf-8')) as T
-  } catch {
-    return null
-  }
-}
+const addJson = (zip: AdmZip, destInZip: string, content: unknown) =>
+  zip.addFile(destInZip, Buffer.from(JSON.stringify(content, null, 2), 'utf-8'))
 
-function countJsonFiles(dir: string): number {
-  if (!existsSync(dir)) return 0
+function countInstalledWineVersions(): number {
   try {
-    return readdirSync(dir).filter((f) => f.endsWith('.json')).length
+    const { 'wine-releases': releases } = JSON.parse(
+      readFileSync(sourcePaths.wine.infoStore(), 'utf-8')
+    ) as { 'wine-releases'?: { isInstalled?: boolean }[] }
+    return releases?.filter((release) => release?.isInstalled).length ?? 0
   } catch {
     return 0
   }
-}
-
-function countInstalledWineVersions(): number {
-  const data = safeParseJson<{ 'wine-releases'?: unknown[] }>(
-    sourcePaths.wine.infoStore()
-  )
-  const list = data?.['wine-releases']
-  if (!Array.isArray(list)) return 0
-  return list.filter(
-    (v) =>
-      !!v &&
-      typeof v === 'object' &&
-      (v as Record<string, unknown>)['isInstalled'] === true
-  ).length
 }
 
 export async function exportHeroicBackup(
@@ -145,17 +116,18 @@ export async function exportHeroicBackup(
         sourcePaths.gamesConfigDir(),
         BACKUP_PATHS.perGameSettings.dir
       )
-      manifest.counts.perGameSettings = countJsonFiles(
-        sourcePaths.gamesConfigDir()
-      )
+      manifest.counts.perGameSettings = zip
+        .getEntries()
+        .filter(({ entryName }) =>
+          /^[^/]+\.json$/.test(
+            entryName.replace(BACKUP_PATHS.perGameSettings.dir, '')
+          )
+        ).length
     }
 
     if (stages.includes('playtime')) {
       const timestamps = tsStore.raw_store
-      zip.addFile(
-        BACKUP_PATHS.playtime.file,
-        Buffer.from(JSON.stringify(timestamps, null, 2), 'utf-8')
-      )
+      addJson(zip, BACKUP_PATHS.playtime.file, timestamps)
       manifest.counts.playtimeGames = countPlaytimeGames(timestamps)
     }
 
@@ -222,10 +194,7 @@ export async function exportHeroicBackup(
 
     if (stages.includes('categories')) {
       const categories = configStore.get('games.customCategories', {})
-      zip.addFile(
-        BACKUP_PATHS.categories.file,
-        Buffer.from(JSON.stringify(categories, null, 2), 'utf-8')
-      )
+      addJson(zip, BACKUP_PATHS.categories.file, categories)
       manifest.counts.categories = Object.keys(categories).length
     }
 
@@ -241,11 +210,7 @@ export async function exportHeroicBackup(
       }
     }
 
-    zip.addFile(
-      BACKUP_PATHS.manifest,
-      Buffer.from(JSON.stringify(manifest, null, 2), 'utf-8')
-    )
-
+    addJson(zip, BACKUP_PATHS.manifest, manifest)
     await zip.writeZipPromise(outputPath)
 
     logInfo(['Exported Zero backup to', outputPath], LogPrefix.ImportExport)

@@ -11,26 +11,20 @@ interface fetchProps {
   count: number
 }
 
-function getVersionName(type: string, tag_name: string): string {
-  if (type.includes('Wine')) {
-    return `Wine-${tag_name}`
-  } else {
-    return tag_name
-  }
+interface ReleaseAsset {
+  name: string
+  browser_download_url: string
+  size: number
 }
 
-interface ReleasesData {
-  data: {
-    tag_name: string
-    published_at: string
-    html_url: string
-    assets: {
-      name: string
-      browser_download_url: string
-      size: number
-    }[]
-  }[]
+interface Release {
+  tag_name: string
+  published_at: string
+  html_url: string
+  assets: ReleaseAsset[]
 }
+
+const TARBALL = /\.tar\.(gz|xz)$/
 
 function isCompatibleDownload(
   type: Type,
@@ -40,18 +34,40 @@ function isCompatibleDownload(
   if (!download) return false
 
   if (type === 'Proton-CachyOS') {
-    const arch =
-      process.arch === 'arm64'
-        ? 'arm64'
-        : process.arch === 'x64'
-          ? 'x86_64'
-          : null
-    return arch !== null && download.endsWith(`-${arch}.tar.xz`)
+    const arch = { arm64: 'arm64', x64: 'x86_64' }[process.arch as string]
+    return !!arch && download.endsWith(`-${arch}.tar.xz`)
   }
 
-  if (!/\.tar\.(gz|xz)$/.test(download)) return false
+  if (!TARBALL.test(download)) return false
   const isArm64 = /-(aarch64|arm64)\.tar\.(gz|xz)$/.test(download)
   return process.arch === 'arm64' ? isArm64 : process.arch === 'x64' && !isArm64
+}
+
+function pickAssets(
+  type: Type,
+  assets: ReleaseAsset[]
+): { download?: ReleaseAsset; checksum?: ReleaseAsset } {
+  switch (type) {
+    case 'Wine-Staging-macOS':
+      // Sometimes, the wine-devel package is first in the list, we want to download Wine-Staging always
+      return { download: assets.find(({ name }) => name.includes('staging')) }
+    case 'GE-Proton':
+    case 'Proton-CachyOS': {
+      const download = assets.find((asset) =>
+        isCompatibleDownload(type, asset.browser_download_url)
+      )
+      const checksumName = download?.name.replace(TARBALL, '.sha512sum')
+      return {
+        download,
+        checksum: assets.find(({ name }) => name === checksumName)
+      }
+    }
+    default:
+      return {
+        download: assets.findLast(({ name }) => /tar\.(gz|xz)$/.test(name)),
+        checksum: assets.findLast(({ name }) => name.endsWith('sha512sum'))
+      }
+  }
 }
 
 /**
@@ -68,93 +84,40 @@ async function fetchReleases({
   type,
   count
 }: fetchProps): Promise<VersionInfo[]> {
-  const releases: Array<VersionInfo> = []
-  return new Promise((resolve, reject) => {
-    axiosClient
-      .get(url + '?per_page=' + count)
-      .then((data: ReleasesData) => {
-        for (const release of data.data) {
-          const release_data = {} as VersionInfo
-          release_data.version = getVersionName(type, release.tag_name)
-          release_data.type = type
-          release_data.date = release.published_at.split('T')[0]
-          release_data.disksize = 0
-          release_data.release_notes_link = release.html_url
+  let data: Release[]
+  try {
+    data = (await axiosClient.get<Release[]>(`${url}?per_page=${count}`)).data
+  } catch (error) {
+    throw new Error(
+      `Could not fetch available releases from ${url} with error:\n ${error}`
+    )
+  }
 
-          if (type === 'Wine-Staging-macOS') {
-            // Sometimes, the wine-devel package is first in the list, we want to download Wine-Staging always
-            const stagingAsset = release.assets.find((asset) =>
-              asset.name.includes('staging')
-            )
-            if (stagingAsset) {
-              release_data.download = stagingAsset.browser_download_url
-              release_data.downsize = stagingAsset.size
-            }
-          } else if (type === 'GE-Proton' || type === 'Proton-CachyOS') {
-            const tarAsset = release.assets.find((asset) =>
-              isCompatibleDownload(type, asset.browser_download_url)
-            )
-            if (tarAsset) {
-              release_data.download = tarAsset.browser_download_url
-              release_data.downsize = tarAsset.size
-              const checksumName = tarAsset.name.replace(
-                /\.tar\.(gz|xz)$/,
-                '.sha512sum'
-              )
-              const shaAsset = release.assets.find(
-                (asset) => asset.name === checksumName
-              )
-              if (shaAsset)
-                release_data.checksum = shaAsset.browser_download_url
-            }
-          } else {
-            for (const asset of release.assets) {
-              if (asset.name.endsWith('sha512sum')) {
-                release_data.checksum = asset.browser_download_url
-              } else if (
-                asset.name.endsWith('tar.gz') ||
-                asset.name.endsWith('tar.xz')
-              ) {
-                release_data.download = asset.browser_download_url
-                release_data.downsize = asset.size
-              }
-            }
-          }
-
-          if (release_data.download) releases.push(release_data)
-        }
-
-        if (!releases.length) {
-          resolve(releases)
-          return
-        }
-
-        // sort out specific versions like LoL or diablo wine
-        const latest =
-          releases.find((release) => /\d+-\d+$/.test(release.version)) ??
-          releases[0]
-        // add latest to list
-        releases.unshift({
-          version: `${latest.type}-latest`,
-          type: latest.type,
-          date: latest.date,
-          download: latest.download,
-          downsize: latest.downsize,
-          disksize: latest.disksize,
-          checksum: latest.checksum,
-          release_notes_link: latest.release_notes_link
-        })
-
-        resolve(releases)
-      })
-      .catch((error) => {
-        reject(
-          new Error(
-            `Could not fetch available releases from ${url} with error:\n ${error}`
-          )
-        )
-      })
+  const releases = data.flatMap((release): VersionInfo[] => {
+    const { download, checksum } = pickAssets(type, release.assets)
+    if (!download) return []
+    return [
+      {
+        version: type.includes('Wine')
+          ? `Wine-${release.tag_name}`
+          : release.tag_name,
+        type,
+        date: release.published_at.split('T')[0],
+        disksize: 0,
+        release_notes_link: release.html_url,
+        download: download.browser_download_url,
+        downsize: download.size,
+        ...(checksum && { checksum: checksum.browser_download_url })
+      } as VersionInfo
+    ]
   })
+  if (!releases.length) return releases
+
+  // sort out specific versions like LoL or diablo wine
+  const latest =
+    releases.find((release) => /\d+-\d+$/.test(release.version)) ??
+    releases[0]
+  return [{ ...latest, version: `${latest.type}-latest` }, ...releases]
 }
 
 /**
@@ -210,31 +173,25 @@ async function unzipFile({
   unzipDir,
   onProgress
 }: unzipProps): Promise<string> {
-  return new Promise((resolve, reject) => {
-    try {
-      if (!existsSync(filePath)) {
-        reject(new Error(`Zip file ${filePath} does not exist!`))
-      } else if (statSync(filePath).isDirectory()) {
-        reject(new Error(`Archive path ${filePath} is not a file!`))
-      } else if (!existsSync(unzipDir)) {
-        reject(new Error(`Install path ${unzipDir} does not exist!`))
-      }
-    } catch (error) {
-      reject(new Error('Failed to unzip file', { cause: error }))
-    }
+  if (!existsSync(filePath)) {
+    throw new Error(`Zip file ${filePath} does not exist!`)
+  }
+  if (statSync(filePath).isDirectory()) {
+    throw new Error(`Archive path ${filePath} is not a file!`)
+  }
+  if (!existsSync(unzipDir)) {
+    throw new Error(`Install path ${unzipDir} does not exist!`)
+  }
 
-    extractFiles({ path: filePath, destination: unzipDir, strip: 1 })
-      .then(() => {
-        onProgress({ status: 'idle' })
-        resolve(`Succesfully unzip ${filePath} to ${unzipDir}.`)
-      })
-      .catch((error) => {
-        onProgress({ status: 'idle' })
-        reject(new Error(`Unzip of ${filePath} failed with:\n ${error}!`))
-      })
-
-    onProgress({ status: 'unzipping' })
-  })
+  onProgress({ status: 'unzipping' })
+  try {
+    await extractFiles({ path: filePath, destination: unzipDir, strip: 1 })
+  } catch (error) {
+    throw new Error(`Unzip of ${filePath} failed with:\n ${error}!`)
+  } finally {
+    onProgress({ status: 'idle' })
+  }
+  return `Succesfully unzip ${filePath} to ${unzipDir}.`
 }
 
 export {

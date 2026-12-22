@@ -3,11 +3,10 @@ import {
   createWriteStream,
   mkdirSync,
   statSync,
-  unlinkSync,
   rmSync
 } from 'graceful-fs'
 import { createHash } from 'crypto'
-import { readFile, rename } from 'fs/promises'
+import { readFile, rename, writeFile } from 'fs/promises'
 import { pipeline } from 'stream/promises'
 import { extname, join } from 'path'
 import { fileURLToPath } from 'url'
@@ -27,46 +26,29 @@ const localImageMimeTypes: Record<string, string> = {
   '.webp': 'image/webp'
 }
 
+const imageSignatures: [string, RegExp][] = [
+  ['image/jpeg', /^\xff\xd8/],
+  ['image/png', /^\x89PNG/],
+  ['image/gif', /^GIF8/],
+  ['image/webp', /^RIFF[^]{4}WEBP/],
+  ['image/avif', /^[^]{4}ftypavif/],
+  ['image/svg+xml', /^\s*<(svg|\?xml)/]
+]
+
 function detectImageMimeType(data: Buffer): string {
-  if (data.length >= 3 && data[0] === 0xff && data[1] === 0xd8) {
-    return 'image/jpeg'
-  }
-  if (
-    data.length >= 8 &&
-    data[0] === 0x89 &&
-    data.subarray(1, 4).toString('ascii') === 'PNG'
-  ) {
-    return 'image/png'
-  }
-  if (data.length >= 6 && data.subarray(0, 4).toString('ascii') === 'GIF8') {
-    return 'image/gif'
-  }
-  if (
-    data.length >= 12 &&
-    data.subarray(0, 4).toString('ascii') === 'RIFF' &&
-    data.subarray(8, 12).toString('ascii') === 'WEBP'
-  ) {
-    return 'image/webp'
-  }
-  if (
-    data.length >= 12 &&
-    data.subarray(4, 8).toString('ascii') === 'ftyp' &&
-    data.subarray(8, 12).toString('ascii').startsWith('avif')
-  ) {
-    return 'image/avif'
-  }
-  const start = data.subarray(0, 64).toString('utf8').trim()
-  if (start.startsWith('<svg') || start.startsWith('<?xml')) {
-    return 'image/svg+xml'
-  }
-  return 'application/octet-stream'
+  const start = data.toString('latin1', 0, 64)
+  return (
+    imageSignatures.find(([, signature]) => signature.test(start))?.[0] ??
+    'application/octet-stream'
+  )
 }
+
+const notFound = () => new Response(null, { status: 404 })
 
 async function responseFromFile(filePath: string): Promise<Response> {
   try {
     const data = await readFile(filePath)
     return new Response(data, {
-      status: 200,
       headers: {
         'Content-Type':
           localImageMimeTypes[extname(filePath).toLowerCase()] ??
@@ -74,7 +56,7 @@ async function responseFromFile(filePath: string): Promise<Response> {
       }
     })
   } catch {
-    return new Response(null, { status: 404 })
+    return notFound()
   }
 }
 
@@ -84,74 +66,43 @@ const DOWNLOAD_SPACING_MS = 150
 
 export const initImagesCache = () => {
   // make sure we have a folder to store the cache
-  if (!existsSync(imagesCachePath)) {
-    mkdirSync(imagesCachePath)
-  }
+  mkdirSync(imagesCachePath, { recursive: true })
 
   // use a fake protocol for images we want to cache
-  protocol.handle('imagecache', (request) => {
-    return getImageFromCache(request.url)
-  })
+  protocol.handle('imagecache', ({ url }) => getImageFromCache(url))
 }
 
 const pending = new Map<string, Promise<boolean>>()
 let activeDownloads = 0
 const waitQueue: Array<() => void> = []
 
+// A finished download hands its slot to the next one waiting
 async function acquireSlot(): Promise<void> {
-  if (activeDownloads < MAX_CONCURRENT_DOWNLOADS) {
-    activeDownloads++
-    return
-  }
-  await new Promise<void>((res) => waitQueue.push(res))
-  activeDownloads++
+  if (activeDownloads < MAX_CONCURRENT_DOWNLOADS) activeDownloads++
+  else await new Promise<void>((resolve) => waitQueue.push(resolve))
 }
 
 function releaseSlot(): void {
-  activeDownloads--
   const next = waitQueue.shift()
   if (next) next()
+  else activeDownloads--
 }
 
-function failedMarkerPath(digest: string): string {
-  return `${join(imagesCachePath, digest)}.err`
-}
+const cachePathOf = (url: string) =>
+  join(imagesCachePath, createHash('sha256').update(url).digest('hex'))
 
-function isRecentlyFailed(digest: string): boolean {
-  const marker = failedMarkerPath(digest)
-  if (!existsSync(marker)) return false
-  try {
-    const { mtimeMs } = statSync(marker)
-    return Date.now() - mtimeMs < FAILED_MARKER_TTL_MS
-  } catch {
-    return false
-  }
-}
+const failedMarker = (cachePath: string) => `${cachePath}.err`
 
-function markFailed(digest: string): void {
-  try {
-    createWriteStream(failedMarkerPath(digest)).end()
-  } catch {
-    // ignore — best-effort marker
-  }
+function isRecentlyFailed(cachePath: string): boolean {
+  const marker = statSync(failedMarker(cachePath), { throwIfNoEntry: false })
+  return !!marker && Date.now() - marker.mtimeMs < FAILED_MARKER_TTL_MS
 }
 
 // Rate-limited, negatively-cached download
 async function downloadImage(
   realUrl: string,
-  digest: string
+  cachePath: string
 ): Promise<boolean> {
-  const marker = failedMarkerPath(digest)
-  // Clean up a stale marker before a fresh attempt.
-  if (existsSync(marker)) {
-    try {
-      unlinkSync(marker)
-    } catch {
-      // ignore
-    }
-  }
-  const cachePath = join(imagesCachePath, digest)
-
   await acquireSlot()
   try {
     // small spacing to avoid bursts on the CDN
@@ -167,10 +118,11 @@ async function downloadImage(
     const partPath = `${cachePath}.part`
     await pipeline(response.data, createWriteStream(partPath))
     await rename(partPath, cachePath)
+    rmSync(failedMarker(cachePath), { force: true })
     return true
   } catch {
-    // Negative-cache this failure
-    markFailed(digest)
+    // Negative-cache this failure, best effort
+    await writeFile(failedMarker(cachePath), '').catch(() => undefined)
     return false
   } finally {
     releaseSlot()
@@ -186,52 +138,34 @@ const getImageFromCache = async (url: string): Promise<Response> => {
     try {
       return await responseFromFile(fileURLToPath(realUrl))
     } catch {
-      return new Response(null, { status: 404 })
+      return notFound()
     }
   }
 
-  // digest of the image url for the file name
-  const digest = createHash('sha256').update(realUrl).digest('hex')
-  const cachePath = join(imagesCachePath, digest)
-
-  // Serve from cache
-  if (existsSync(cachePath)) {
-    return responseFromFile(cachePath)
-  }
-
-  // Not a downloadable URL
-  if (!realUrl.startsWith('http')) {
-    return new Response(null, { status: 404 })
-  }
-
-  // Skip recently failed downloads
-  if (isRecentlyFailed(digest)) {
-    return new Response(null, { status: 404 })
+  const cachePath = cachePathOf(realUrl)
+  if (existsSync(cachePath)) return responseFromFile(cachePath)
+  if (!realUrl.startsWith('http') || isRecentlyFailed(cachePath)) {
+    return notFound()
   }
 
   // Reuse in-flight download
-  let pendingPromise = pending.get(digest)
-  if (!pendingPromise) {
-    pendingPromise = downloadImage(realUrl, digest).finally(() => {
-      pending.delete(digest)
-    })
-    pending.set(digest, pendingPromise)
+  let download = pending.get(cachePath)
+  if (!download) {
+    download = downloadImage(realUrl, cachePath).finally(() =>
+      pending.delete(cachePath)
+    )
+    pending.set(cachePath, download)
   }
 
-  const ok = await pendingPromise
-  if (ok && existsSync(cachePath)) {
-    return responseFromFile(cachePath)
-  }
   // 404 triggers frontend fallback
-  return new Response(null, { status: 404 })
+  return (await download) ? responseFromFile(cachePath) : notFound()
 }
 
 // Wipe all cached images
 export function clearImagesCache(): void {
-  if (!existsSync(imagesCachePath)) return
   try {
     rmSync(imagesCachePath, { recursive: true, force: true })
-    mkdirSync(imagesCachePath)
+    mkdirSync(imagesCachePath, { recursive: true })
   } catch {
     // ignore
   }
@@ -240,21 +174,7 @@ export function clearImagesCache(): void {
 
 // Purge one cached image
 export function removeImageFromCache(url: string): void {
-  const digest = createHash('sha256').update(url).digest('hex')
-  const cachePath = join(imagesCachePath, digest)
-  if (existsSync(cachePath)) {
-    try {
-      unlinkSync(cachePath)
-    } catch {
-      // ignore
-    }
-  }
-  const marker = `${cachePath}.err`
-  if (existsSync(marker)) {
-    try {
-      unlinkSync(marker)
-    } catch {
-      // ignore
-    }
-  }
+  const cachePath = cachePathOf(url)
+  rmSync(cachePath, { force: true })
+  rmSync(failedMarker(cachePath), { force: true })
 }

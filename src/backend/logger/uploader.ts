@@ -65,13 +65,6 @@ async function uploadLogFile(
   const fileLocation = getLogFilePath(getLogFileArgs)
   const fileContents = await readPartOfFile(fileLocation, 10 * MiB)
 
-  // const filename = path.basename(fileLocation)
-  // const fileBlob = new Blob([fileContents])
-
-  // const formData = new FormData()
-  // formData.set('file', fileBlob, filename)
-  // formData.set('expires', (EXPIRY_DAYS * 24).toString())
-
   const formData = `content=${encodeURIComponent(fileContents.toString())}&expiry_days=${EXPIRY_DAYS}`
 
   const response = await sendRequestToApi(formData)

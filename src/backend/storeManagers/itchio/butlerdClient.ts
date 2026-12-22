@@ -30,13 +30,6 @@ interface ButlerdHandshake {
 
 type JsonRpcId = number
 
-interface JsonRpcRequest {
-  jsonrpc: '2.0'
-  id: JsonRpcId
-  method: string
-  params: unknown
-}
-
 type PendingCall = {
   resolve: (value: unknown) => void
   reject: (err: Error) => void
@@ -77,19 +70,6 @@ export class ButlerdClient {
 
   private spawnAndConnect(): Promise<void> {
     return new Promise((resolve, reject) => {
-      // Guard so the daemon's 'exit' event can reject a still-pending start
-      // without double-settling once the handshake has completed.
-      let settled = false
-      const settle = <T>(fn: (arg: T) => void) => {
-        return (arg: T) => {
-          if (settled) return
-          settled = true
-          fn(arg)
-        }
-      }
-      resolve = settle(resolve)
-      reject = settle(reject)
-
       const runnerLog = getRunnerLogWriter('itchio')
       logInfo(['Spawning butlerd:', this.butlerBin], LogPrefix.Itchio)
       runnerLog.logInfo(`Spawning butlerd: ${this.butlerBin}`)
@@ -149,7 +129,7 @@ export class ButlerdClient {
           }
 
           if (parsed.type !== 'butlerd/listen-notification') {
-            // Routine pre-handshake log spam — keep it at debug, not warning.
+            // Routine pre-handshake log spam: keep it at debug, not warning.
             logDebug(['butlerd stdout:', line], LogPrefix.Itchio)
             continue
           }
@@ -286,6 +266,10 @@ export class ButlerdClient {
     }
   }
 
+  private send(message: Record<string, unknown>): void {
+    this.socket?.write(JSON.stringify({ jsonrpc: '2.0', ...message }) + '\n')
+  }
+
   private handleServerRequest(
     id: JsonRpcId,
     method: string,
@@ -294,34 +278,18 @@ export class ButlerdClient {
     const handler = this.requestHandlers.get(method)
     if (!handler) {
       // No handler registered: send an error so butlerd doesn't hang.
-      this.socket?.write(
-        JSON.stringify({
-          jsonrpc: '2.0',
-          id,
-          error: {
-            code: -32601,
-            message: `no client handler for ${method}`
-          }
-        }) + '\n'
-      )
+      this.send({
+        id,
+        error: { code: -32601, message: `no client handler for ${method}` }
+      })
       return
     }
     Promise.resolve()
       .then(() => handler(params))
-      .then((result) => {
-        this.socket?.write(
-          JSON.stringify({ jsonrpc: '2.0', id, result }) + '\n'
-        )
-      })
-      .catch((err: Error) => {
-        this.socket?.write(
-          JSON.stringify({
-            jsonrpc: '2.0',
-            id,
-            error: { code: -32000, message: err.message }
-          }) + '\n'
-        )
-      })
+      .then((result) => this.send({ id, result }))
+      .catch((err: Error) =>
+        this.send({ id, error: { code: -32000, message: err.message } })
+      )
   }
 
   /**
@@ -335,13 +303,12 @@ export class ButlerdClient {
       )
     }
     const id = this.nextId++
-    const request: JsonRpcRequest = { jsonrpc: '2.0', id, method, params }
     return new Promise<T>((resolve, reject) => {
       this.pending.set(id, {
         resolve: resolve as (value: unknown) => void,
         reject
       })
-      this.socket!.write(JSON.stringify(request) + '\n')
+      this.send({ id, method, params })
     })
   }
 
@@ -402,8 +369,8 @@ let singletonKey: string | undefined
 /**
  * Lazily start (or return) the process-wide butlerd client.
  *
- * `bin` and `dbPath` are resolved by the caller — usually via
- * `getButlerBin()` and `butlerDbPath` from constants — so this module
+ * `bin` and `dbPath` are resolved by the caller, usually via
+ * `getButlerBin()` and `butlerDbPath` from constants, so this module
  * stays free of electron-app dependencies and is unit-testable.
  */
 export async function getButlerdClient(
