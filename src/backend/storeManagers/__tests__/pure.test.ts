@@ -1,5 +1,5 @@
 import {
-  installLanguageArgs,
+  installLanguageArgs as gogLanguageArgs,
   clientIdFromManifest,
   parseGOGCloudStorage,
   productToGameInfo
@@ -77,14 +77,14 @@ import {
 } from '../zoom/install'
 import { extractZoomScreenshots } from '../zoom/screenshots'
 
-describe('installLanguageArgs', () => {
+describe('gogLanguageArgs', () => {
   it('passes a GOG language code', () => {
-    expect(installLanguageArgs('en-US')).toEqual(['--lang', 'en-US'])
-    expect(installLanguageArgs('pl-PL')).toEqual(['--lang', 'pl-PL'])
+    expect(gogLanguageArgs('en-US')).toEqual(['--lang', 'en-US'])
+    expect(gogLanguageArgs('pl-PL')).toEqual(['--lang', 'pl-PL'])
   })
 
   it.each([undefined, ''])('skips %p', (value) => {
-    expect(installLanguageArgs(value)).toEqual([])
+    expect(gogLanguageArgs(value)).toEqual([])
   })
 })
 
