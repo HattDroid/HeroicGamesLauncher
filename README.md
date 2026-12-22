@@ -10,8 +10,7 @@ Less memory in use while you play, TRULY portable with nothing to install and ex
 
 **[Download the latest release](https://github.com/HattDroid/HeroicGamesLauncher/releases/latest)**
 
-> The program file is still called `Heroic.exe`, and the app still shows the
-> Heroic name.
+> The program is `Zero.exe`. Inside, the app still shows the Heroic name.
 
 ## Differences from Heroic
 
@@ -58,14 +57,26 @@ Browser games run inside the launcher, so nothing is unloaded when you start one
 
 <dl><dd>
 
-- Settings, logins, caches and logs are in `data`, next to `Heroic.exe`.
-- New games go to `Games`, next to `Heroic.exe`, unless you pick another folder.
+- Settings, logins, caches and logs are in `data`, next to `Zero.exe`.
+- New games go to `Games`, next to `Zero.exe`, unless you pick another folder.
 - Move the folder or change the drive letter, and saved paths are updated at the
 	next start.
 - Nothing to install, and no `heroic://` registration on the computer.
 
 `data` holds your store logins, so do not share that folder. Games can still
 write their own saves and settings to the Windows profile.
+
+</dd></dl>
+
+</details>
+
+<details>
+	<summary><b>More room: the sidebar floats</b></summary>
+
+<dl><dd>
+
+Only a slim strip of icons takes up space. The sidebar opens over the page when you
+point at it, or reach it with the keyboard or a controller.
 
 </dd></dl>
 
@@ -94,12 +105,15 @@ Sideloaded `.bat` files start again. They stopped working in Heroic 2.22.2
 
 <dl><dd>
 
-1. Download `Heroic-Windows-Portable.zip`.
+1. Download `Zero-Windows-Portable.zip`.
 2. Unzip it anywhere writable, a USB drive included.
-3. Run `Heroic.exe`. It is not signed, so Windows may show a warning.
+3. Run `Zero.exe`. It is not signed, so Windows may show a warning.
 
 To update, quit the launcher and copy the new files over the old ones. `data`
 and `Games` are not part of the zip and stay as they are.
+
+Up to `portable.2` the program was called `Heroic.exe`. When you update from one
+of those, delete that file and create your game shortcuts again.
 
 This fork is based on Heroic 3.0.0 beta 3, so expect beta bugs.
 
@@ -121,8 +135,8 @@ This fork is based on Heroic 3.0.0 beta 3, so expect beta bugs.
 **It is fully automated: run one script, once, and you are done.** Nothing to copy,
 edit or set up by hand.
 
-Quit Heroic from the tray icon, then double-click `import-config.bat`, next to
-Zero's `Heroic.exe`.
+Quit Heroic from the tray icon, then double-click `import-from-heroic.bat`, next to
+`Zero.exe`. It shows what it copies, from where and to where.
 
 The script copies your Heroic logins, settings, library and playtime from
 `%APPDATA%\heroic` into Zero's `data` folder, and corrects the saved paths.
@@ -144,7 +158,8 @@ The script copies your Heroic logins, settings, library and playtime from
 ## Removed
 
 - Installer and auto updater
-- `heroic://` links. New game shortcuts open `Heroic.exe` directly.
+- `heroic://` links. New game shortcuts open `Zero.exe` directly.
+- The Community section of the sidebar: documentation, Discord and donations
 - Linux, macOS and Windows ARM builds. They are not built right now, but will be
 	eventually.
 

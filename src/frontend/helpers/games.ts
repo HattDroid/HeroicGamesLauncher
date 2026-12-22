@@ -1,0 +1,165 @@
+import type { GameInfo, HiddenGame, Runner, AntiCheatInfo } from 'common/types'
+import type { ContextType, StoresFilters } from 'frontend/types'
+
+type GameOverride = NonNullable<GameInfo['overrides']>
+
+export const attachGameOverrides = (
+  games: GameInfo[],
+  overrides: Record<string, GameOverride>
+): GameInfo[] => {
+  if (!games) return []
+  return games.map((game) => {
+    const override = overrides[game.app_name]
+    if (!override) {
+      if (!game.overrides) return game
+      const copy = { ...game }
+      delete copy.overrides
+      return copy
+    }
+    return { ...game, overrides: override }
+  })
+}
+
+// Hidden unless "Hidden" filter ticked
+export const isHiddenByDefault = (game: GameInfo) =>
+  !!game.licenseOnly || game.storeStatus === 'removed'
+
+/** Hidden by user or by default. */
+export const isGameHidden = (
+  game: GameInfo,
+  hidden: Pick<ContextType['hiddenGames'], 'list' | 'shown'>
+) => {
+  const has = (list: HiddenGame[]) =>
+    list.some(({ appName }) => appName === game.app_name)
+  return has(hidden.list) || (isHiddenByDefault(game) && !has(hidden.shown))
+}
+
+function convertDate(date: string, locale: string) {
+  const match = date.match(/(\w+ \d{1,2}, \d{4})/)
+  if (match) {
+    date = match[1]
+  }
+
+  const dateObj = new Date(date)
+
+  if (isNaN(dateObj.getTime())) {
+    return null
+  }
+
+  return dateObj.toLocaleDateString(locale, {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  })
+}
+
+interface NativePlatform {
+  linux: boolean
+  linuxNative: boolean
+  mac: boolean
+  macNative: boolean
+}
+
+export function getReleaseDate(
+  wikiDates: string[] | undefined,
+  runnerDate: string | undefined,
+  is: NativePlatform,
+  locale: string
+) {
+  if (runnerDate) {
+    return convertDate(runnerDate, locale)
+  }
+
+  if (!wikiDates || wikiDates[0] === '' || wikiDates.length === 0) {
+    return null
+  }
+
+  let windowsReleaseDate: string | undefined
+
+  for (const entry of wikiDates) {
+    const [platformName, releaseDate] = entry.split(': ')
+
+    if (platformName === 'Windows') {
+      windowsReleaseDate = releaseDate
+    }
+
+    if (
+      (platformName === 'Linux' && is.linuxNative && is.linux) ||
+      (platformName === 'OS X' && is.macNative && is.mac)
+    ) {
+      return convertDate(releaseDate, locale)
+    }
+  }
+
+  return windowsReleaseDate ? convertDate(windowsReleaseDate, locale) : null
+}
+
+export const defaultStoresFilters: StoresFilters = {
+  legendary: true,
+  gog: true,
+  nile: true,
+  sideload: true,
+  zoom: true,
+  itchio: true,
+  steam: true,
+  'humble-bundle': true
+}
+
+export function normalizeStoresFilters(
+  stored: Partial<StoresFilters> | null | undefined
+): StoresFilters {
+  return { ...defaultStoresFilters, ...stored }
+}
+
+export function withStoreEnabled(
+  stored: Partial<StoresFilters> | null | undefined,
+  runner: Runner
+): StoresFilters {
+  return { ...normalizeStoresFilters(stored), [runner]: true }
+}
+
+const FORTNITE_APP_NAME = 'fortnite'
+const UNSAFE_STATUSES = ['Denied', 'Broken', 'Unknown']
+
+type Target = {
+  appName?: string
+  runner?: Runner
+}
+
+export function isFortniteOnLinux(
+  platform: NodeJS.Platform | 'unknown' | undefined,
+  { appName, runner }: Target
+) {
+  return (
+    platform === 'linux' &&
+    runner === 'legendary' &&
+    appName?.toLowerCase() === FORTNITE_APP_NAME
+  )
+}
+
+export function anticheatConfirmationFor(
+  anticheatInfo: AntiCheatInfo | null,
+  platform: NodeJS.Platform | 'unknown' | undefined,
+  target: Target
+): 'fortnite' | 'generic' | null {
+  if (isFortniteOnLinux(platform, target)) {
+    return 'fortnite'
+  }
+
+  const isUnsafe =
+    !!anticheatInfo && UNSAFE_STATUSES.includes(anticheatInfo.status)
+
+  return isUnsafe ? 'generic' : null
+}
+
+export function getIntlLocale(language: string | undefined) {
+  const tag = language?.replace('_', '-')
+  if (!tag) {
+    return 'en'
+  }
+  try {
+    return Intl.getCanonicalLocales(tag)[0] ?? 'en'
+  } catch {
+    return 'en'
+  }
+}

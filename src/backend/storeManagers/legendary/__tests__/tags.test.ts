@@ -1,4 +1,4 @@
-import { formatEpicTags } from '../tags'
+import { formatEpicTags } from '../thirdParty'
 
 describe('formatEpicTags', () => {
   test('turns Epic tag codes into sentence case', () => {

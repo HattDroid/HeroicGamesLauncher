@@ -72,7 +72,6 @@
             "title": "Cache cleared"
         },
         "cancel": "Cancel",
-        "changelog": "Changelog",
         "choose": "Choose",
         "choose-aurelia-binary": "Select Aurelia binary",
         "choose-egs-prefix": "Choose prefix where EGS is installed",
@@ -145,28 +144,13 @@
                 "message": "A uncaught exception occured:{{newLine}}{{error}}{{newLine}}{{newLine}} Report the exception on our Github repository.",
                 "title": "Uncaught exception occured!"
             },
-            "update": {
-                "message": "Something went wrong with the update, please check the logs or try again later!",
-                "title": "Update error"
-            },
             "winetricks": {
                 "message": "Winetricks returned the following error during execution:{{newLine}}{{error}}",
                 "title": "Winetricks error"
             }
         },
-        "info": {
-            "update": {
-                "detail": "Do you want to download the update in the background?",
-                "detailNoAutoupdate": "Automatic updates are not supported for your packaging format. Please use your package manager to update.",
-                "message": "There is a new version available!",
-                "message-finished": "Do you want to restart Heroic now?",
-                "title": "Heroic Games Launcher",
-                "title-finished": "Update finished"
-            }
-        },
         "no": "NO",
         "ok": "OK",
-        "postpone": "Postpone",
         "protocol": {
             "install": {
                 "not_installed": "Currently not installed. Install it?"
@@ -670,10 +654,6 @@
         "unknown-store": "Unknown store",
         "version-caption": "Heroic {{version}}"
     },
-    "externalLink": {
-        "dontAskAgain": "Don't ask again",
-        "warning": "You are about to open an external link."
-    },
     "favourites": "Favourites",
     "game": {
         "drm": {
@@ -996,10 +976,7 @@
     },
     "info": {
         "heroic": {
-            "beta": "Beta",
             "click-to-see-changelog": "Click to see changelog",
-            "newReleases": "Update available!",
-            "stable": "Stable",
             "version": "Heroic version"
         },
         "save-sync": {
@@ -1138,7 +1115,6 @@
         },
         "moved": "Finished moving",
         "moving": "Moving game",
-        "new-heroic-version": "A new Heroic version was released!",
         "refresh": {
             "error": "Couldn't fetch releases from upstream, maybe because of Github API restrictions! Try again later."
         },
@@ -1329,8 +1305,6 @@
         "backupSaves-description": "Store a backup of changed save files on every sync",
         "before-launch-script-path": "Select a script to run before the game is launched",
         "change-target-exe": "Select an alternative EXE to run",
-        "checkForUpdatesOnStartup": "Check for Heroic updates on startup",
-        "checkForUpdatesOnStartup-description": "Look for a new Heroic version every time the app opens",
         "crossover-version": "Crossover/Wine version",
         "custom_css": {
             "warning": "Warning: this applies to the whole frontend. That means the wrong style can render Heroic unusable. If needed, the setting can be changed manually in `~/.config/heroic/config.json`. Do NOT copy styles from sources you don't trust."
@@ -1931,62 +1905,6 @@
         }
     },
     "stores": "Stores",
-    "support": {
-        "actions": {
-            "copyEmail": "Copy email",
-            "open": "Open",
-            "sendEmail": "Send email",
-            "shop": "Shop"
-        },
-        "affiliates": {
-            "description": "Buy through our links and Heroic earns a small commission at no extra cost to you.",
-            "gmg": {
-                "description": "Official game keys at great prices."
-            },
-            "gog": {
-                "description": "DRM-free games and classics."
-            },
-            "humble": {
-                "description": "Games, books and bundles for charity."
-            },
-            "title": "Affiliates"
-        },
-        "description": "Heroic is free and open source, and always will be. Your support gives the developers more time to improve it, buying games to test new features against, fixing bugs, and building the things the community asks for.",
-        "donations": {
-            "description": "Choose how you'd like to support Heroic's development.",
-            "github": {
-                "description": "Sponsor Heroic through GitHub and show your support publicly."
-            },
-            "kofi": {
-                "description": "A one-time tip that goes straight into development."
-            },
-            "patreon": {
-                "description": "Recurring membership with behind-the-scenes updates."
-            },
-            "paypal": {
-                "description": "One-time or recurring donation in the currency you prefer."
-            },
-            "title": "Donations"
-        },
-        "email": {
-            "label": "Email"
-        },
-        "headline": "Help us make Heroic even better",
-        "partnerships": {
-            "description": "For sponsorships, brand partnerships or press enquiries, get in touch.",
-            "title": "Partnerships & press"
-        },
-        "tags": {
-            "bundles": "Bundles",
-            "donation": "Donation",
-            "drmFree": "DRM-free",
-            "gameKeys": "Game keys",
-            "membership": "Membership",
-            "sponsor": "Sponsor",
-            "tip": "One-time tip"
-        },
-        "title": "Support us"
-    },
     "title": {
         "allGames": "All games"
     },
@@ -2026,8 +1944,6 @@
         },
         "next": "Next",
         "sidebar": {
-            "communityIntro": "Community opens the Heroic documentation, the Discord server and the Support us page.",
-            "communitySectionTitle": "Community",
             "general": "General is where you access your Library, game Stores (including login), Deals, Downloads, Accessibility and Heroic Settings, with Quit at the bottom.",
             "generalTitle": "General",
             "version": "Click the version to read the changelog; the question-mark button beside it replays this tour.",
@@ -2053,13 +1969,10 @@
         "save_hint": "Changes in this table are not saved automatically. Click the + button"
     },
     "uncategorized": "Uncategorized",
-    "Update available!": "Update available!",
     "userselector": {
         "cancel": "Cancel",
-        "discord": "Discord",
         "logging_out": "Logging out",
         "logout": "Log out",
-        "logout_confirmation": "Are you sure you want to log out?",
         "quit": "Quit",
         "quitMessage": "Are you sure you want to quit?"
     },

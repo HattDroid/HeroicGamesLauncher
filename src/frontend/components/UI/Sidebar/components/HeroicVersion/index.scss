@@ -26,24 +26,6 @@
     }
   }
 
-  .heroicNewReleases {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    font-size: var(--text-xs);
-
-    & > a {
-      color: var(--accent);
-      transition: 300ms;
-      -webkit-app-region: no-drag;
-      cursor: pointer;
-
-      &:hover {
-        color: var(--accent-overlay);
-      }
-    }
-  }
-
   &.collapsed {
     .heroicVersionWrapper {
       display: flex;
@@ -72,10 +54,6 @@
     }
 
     .heroicVersion__title {
-      display: none;
-    }
-
-    .heroicNewReleases {
       display: none;
     }
   }

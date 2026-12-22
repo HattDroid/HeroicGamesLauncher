@@ -1,7 +1,7 @@
 import {
   pickLaunchCandidate,
   type ButlerdVerdictCandidate
-} from '../launchCandidate'
+} from '../executables'
 
 function candidate(
   path: string,

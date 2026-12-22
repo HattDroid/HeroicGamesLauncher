@@ -19,10 +19,6 @@
         "part7": "número do código de autorización",
         "part8": "no cadro de entrada de abaixo e fai clic no botón de inicio de sesión."
     },
-    "status": {
-        "error": "Erro",
-        "loading": "Cargando lista de xogos, agarde"
-    },
     "welcome": "Benvida/o!",
     "itchio": {
         "paste_and_login": "",

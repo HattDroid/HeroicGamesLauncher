@@ -21,10 +21,6 @@
                 "message": "CrossOver-flaske \"{{bottle_name}}\" eksisterer ikke, kan ikke starte!",
                 "title": "CrossOver-flaske ikke fundet"
             },
-            "diskspace": {
-                "message": "Ikke nok ledig diskplads",
-                "title": "Ingen plads"
-            },
             "dxvk": {
                 "message": "Fejl ved installation af DXVK/VKD3D! Kontrollér venligst din forbindelse!",
                 "title": "DXVK/VKD3D-fejl"
@@ -32,23 +28,7 @@
             "folder-not-found": {
                 "title": "Spilmappen synes at være slettet, vil du fjerne spillet fra listen over installerede?"
             },
-            "no-offline-mode": {
-                "message": "Opstart afbrudt! Spillet kræver en internetforbindelse for at køre.",
-                "title": "Offlinetilstand undstøttes ikke."
-            },
             "title": "Fejl",
-            "update": {
-                "message": "Noget gik galt med opdateringen, kontrollér venligst logfilerne eller prøv igen senere!",
-                "title": "Opdateringsfejl"
-            },
-            "wine-not-found": {
-                "message": "Ingen Wine Version valgt. Tjek spilindstillingerne!",
-                "title": "Wine Ikke Fundet",
-                "invalid": "Den valgte vinversion blev ikke fundet. Installer det eller vælg en anden version i spillets indstillinger{{newline}}Version: {{version}}{{newline}}Sti: {{path}}"
-            },
-            "zstd": {
-                "message": "ZSTD ikke fundet, venligst installer det og genstart Heroic"
-            },
             "add": {
                 "steam": {
                     "body": "Tilføjelse af {{game}} til Steam fejlede med:{{newLine}} {{error}}",
@@ -75,10 +55,6 @@
                 "message": "generisk fejlmeddelelse"
             },
             "moving": "Fejl ved Flytning af Spil {{error}}",
-            "ubisoft-connect": {
-                "message": "Installation af Ubisoft Connect i spillets præfiks mislykkedes. Tjek vores wiki-side på https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/How-to-install-Ubisoft-Connect-on-Linux-and-Mac for at installere det manuelt.",
-                "title": "Ubisoft Connect"
-            },
             "legendary": {
                 "generic": "Der skete en fejl! Prøv at logge ud og logge på din Epic-konto. {{newline}}  {{error}}"
             },
@@ -102,17 +78,6 @@
                 "title": ""
             },
             "steam-move-no-library": ""
-        },
-        "info": {
-            "update": {
-                "changelog": "Åben changelog",
-                "detail": "Vil du hente opdateringen i baggrunden?",
-                "message": "Der er en ny Version tilgængelig!",
-                "message-finished": "Vil du genstarte Heroic nu?",
-                "title": "Heroic Games Launcher",
-                "title-finished": "Opdatering Fuldført",
-                "detailNoAutoupdate": "Automatiske opdateringer understøttes ikke for dit pakkeformat. Brug din pakkehåndtering til at opdatere."
-            }
         },
         "ok": "OK",
         "protocol": {
@@ -146,7 +111,6 @@
             "message-remove-mac": "Genveje blev fjernet fra Applikationsmappen"
         },
         "sync": {
-            "button": "Vælg",
             "error": "Ugyldig Sti",
             "title": "Vælg mappen med gemte data"
         },
@@ -195,8 +159,6 @@
         "dontShowAgain": "Vis ikke igen",
         "choose-nile-binary": "Vælg Nile binær",
         "update": "Opdatering",
-        "changelog": "Ændringslog",
-        "postpone": "Udsæt",
         "cancel": "Annuller",
         "steam": {
             "cloudIncomplete": {
@@ -229,8 +191,6 @@
         "title": "Tilgængelighed",
         "actions_font_family": "Actions Font Family (Standard: \"Rubik\")",
         "content_font_family": "Indholdsskrifttypefamilie (standard: \"Cabin\")",
-        "actions_font_family_no_default": "Actions Font Family (Standard: ",
-        "content_font_family_no_default": "Indholdsskrifttypefamilie (standard: ",
         "disable_dialog_backdrop_close": "Deaktivér lukning af dialogbokse ved at klikke udenfor",
         "titles_always_visible": "Vis altid titler i biblioteket",
         "actions_font_family_default": "Handlinger Skrifttypefamilie (Standard: {{fontFamily}})",
@@ -248,9 +208,6 @@
         "version": "Wine version",
         "heroic": {
             "version": "Heroisk version",
-            "beta": "Beta",
-            "newReleases": "Opdatering tilgængelig!",
-            "stable": "Stabil",
             "click-to-see-changelog": "Klik for at se ændringslog"
         },
         "settings": "Indstillinger gemmes automatisk",
@@ -282,9 +239,6 @@
         "help": "Hjælp",
         "requirements": "System Krav",
         "wine-path": "Vinstien",
-        "wine-prefix": {
-            "title": "Wine Præfiks"
-        },
         "wine-repfix": {
             "message": "Wine bruger det, man kalder et WINEPRÆFIKS til, at indkapsle Windows-applikationer. Dette præfiks indeholder Wine-konfigurationsfilerne og en genskabelse af filhierarkiet af C: (hoveddisken på et Windows OS). I denne genskabelse af C:-drevet, lagres dine gemte spildata og afhængigheder installeret via winetricks."
         },
@@ -294,10 +248,7 @@
         "steam-wineprefix": ""
     },
     "button": {
-        "go_to_library": "Gå til Biblioteket",
         "sync": "Synkronisere",
-        "syncing": "Synkroniserer",
-        "unsync": "Fjern synkronisering",
         "login": "Log ind",
         "cancel": "Afbryd",
         "continue": "Fortsæt",
@@ -329,7 +280,6 @@
         "amdfsr": "AMD's FSR hjælper med at øge billedhastigheden ved at opskalere lavere opløsninger i fuldskærmstilstand. Billedkvaliteten øges fra 5 til 1 på bekostning af et lille præstationshit. Aktivering kan forbedre ydeevnen.",
         "dxvk": "DXVK er et Vulkan-baseret translationslag til DirectX 9, 10 og 11 spil. Aktivering kan forbedre kompatibiliteten. Kan forårsage problemer især for ældre DirectX-spil.",
         "preferSystemLibs": "Tilpassede vinversioner (Wine-GE, Wine-Lutris) leveres med deres biblioteksafhængigheder. Ved at aktivere denne mulighed ignoreres disse afsendte biblioteker, og Wine indlæser systembiblioteker i stedet. Advarsel! Problemer kan opstå, hvis afhængigheder ikke opfyldes.",
-        "resizablebar": "NVIDIAs Resizable Bar hjælper med at booste framerate ved at få CPU'en til at få adgang til hele grafikbufferen. Aktivering kan forbedre ydeevnen for Vulkan-baserede spil.",
         "vkd3d": "VKD3D er et Vulkan-baseret [MANGLER] til DirectX 12-spil. Aktivering kan forbedre kompatibiliteten betydeligt. Har ingen effekt på ældre DirectX-spil, det kræver DXVK.",
         "game_language": {
             "fallback": "Lad stå tomt for at bruge Heroics sprog.",
@@ -337,13 +287,11 @@
             "valid_codes": "Gyldige sprogkoder er spilafhængige."
         },
         "general": "Synkroniser med EGL, hvis du har en fungerende installation af Epic Games Launcher et andet sted og vil importere dine spil for at undgå at downloade dem igen.",
-        "primerun": "Brug dedikeret grafikkort til at gengive spil på multi-GPU-systemer. Kun nødvendig på bærbare gaming-computere eller stationære computere, der bruger en hovedløs GPU til gengivelse (NVIDIA Optimus, AMD CrossFire)",
         "custom_themes_path": "Brug ikke CSS-filer fra upålidelige kilder. Når du er i tvivl, så bed om en anmeldelse i vores Discord-kanal.",
         "custom_themes_wiki": "Tjek Wiki for flere detaljer om tilføjelse af brugerdefinerede temaer. Klik her.",
         "steam_path": {
             "info": "Denne sti lader Heroic bestemme, hvilken version af Proton Steam bruger, til at tilføje ikke-Steam-spil til Steam."
         },
-        "dxvkfpslimit": "Indstiller et billedhastighedsloft for DXVK-spil",
         "disable_logs": "Slå dette afkrydsningsfelt TIL for at deaktivere de fleste skrivninger til logfiler (kritisk information logges altid). Sørg for at slå denne indstilling FRA, før du rapporterer et problem.",
         "title": {
             "accessibility": "Tilgængelighed",
@@ -389,7 +337,6 @@
             "adaptiveSync": ""
         },
         "msync": "Msync har til formål at reducere wineserver-overhead i CPU-intensive spil. Aktivering kan forbedre ydeevnen på understøttede Linux-kerner.",
-        "wine-hdr": "HDR forbedrer farverne ved at give lysere højdepunkter og dybere kontraster. For at HDR kan fungere, skal både skærmen og spillet understøtte det.",
         "wine-wayland": "Den eksperimentelle Wine-Wayland-driver gør det muligt at køre spil direkte under Wayland-skærmprotokollen. Aktivering kan medføre, at nogle spil ikke fungerer.",
         "WoW64": "Wine WoW64-tilstanden gør det muligt at køre 32-bit Windows-spil på 64-bit Wine. Aktivering kan forbedre ydeevnen, men kan også ødelægge ældre 32-bit spil.",
         "nvidiaprime": {
@@ -455,13 +402,11 @@
             "failed": "Opdatering fejlede",
             "paused": "Opdatering sat på pause"
         },
-        "new-heroic-version": "En ny Heroic-version blev frigivet!",
         "import": {
             "failed": "Import fejlede"
         }
     },
     "Plugins": "Plugins",
-    "Projects": "Projekter",
     "Recent": "Spillede for nylig",
     "setting": {
         "autovkd3d": "Autoinstallér/Opdatér VKD3D på Præfiks",
@@ -476,10 +421,7 @@
         "log": {
             "instructions_title": "Hvordan rapporterer man et problem?",
             "show-in-folder": "Vis logfil i mappe",
-            "last-log": "Sidste log",
             "no-file": "Ingen logfil fundet",
-            "copy-to-clipboard": "Kopier logindhold til udklipsholder",
-            "current-log": "Aktuel log",
             "instructions": "Tilslut dig vores Discord og find kanalen \"#-support\". Læs den fastgjorte tråd \"Read Me First | Frequently Asked Questions\" og følg instruktionerne for at dele disse logfiler og alle relevante oplysninger om dit problem.",
             "descriptiveNames": {
                 "game-log": "Spillog for {{gameTitle}}",
@@ -538,7 +480,6 @@
             "upload": "Upload"
         },
         "runexe": {
-            "message": "Træk og slip filer her",
             "title": "Kør EXE på Præfiks",
             "description": ""
         },
@@ -552,9 +493,7 @@
         },
         "select_theme": "Vælg tema",
         "showfps": "Vis FPS (DX9, 10 og 11)",
-        "showUnrealMarket": "Vis Unreal Marketplace (skal genstartes)",
         "start-in-tray": "Start minimeret",
-        "steamruntime": "Brug Steam Runtime",
         "winecrossoverbottle": "CrossOver flaske",
         "defaultWinePrefix": "Indstil mappe til nye Wine Præfikser",
         "disable_controller": "Deaktiver heroisk navigation ved hjælp af controller",
@@ -592,14 +531,12 @@
         "exit-to-tray": "Forlad til Systembakken",
         "FsrSharpnessStrenght": "FSR Skarphed Styrke",
         "preferSystemLibs": "Foretrækker systembiblioteker",
-        "resizableBar": "Aktiver BAR, der kan ændres størrelse (kun NVIDIA RTX 30xx)",
         "wineversion": "Wine version",
         "autosync": "Autosync gemmer",
         "adddesktopshortcuts": "Tilføj skrivebordsgenveje automatisk",
         "addgamestostartmenu": "Tilføj spil til startmenuen automatisk",
         "alt-gogdl-bin": "Vælg en alternativ GOGDL-binær til brug",
         "alt-legendary-bin": "Vælg en alternativ legendarisk binær",
-        "audiofix": "Lydfiks (Pulse Audio Latency)",
         "autodxvk": "Autoinstallér/Opdatér DXVK på Præfiks",
         "fsync": "Aktiver Fsync",
         "gamemode": "Brug GameMode (Feral Game Mode skal installeres)",
@@ -610,11 +547,9 @@
         "minimize-on-launch": "Minimer heroisk efter spilstart",
         "offlinemode": "Kør spil offline",
         "prefered_language": "Foretrukken sprog (sprogkode)",
-        "checkForUpdatesOnStartup": "Søg efter heroiske opdateringer ved opstart",
         "addgamestosteam": "Tilføj spil til Steam automatisk",
         "custom_themes_path": "Sti til brugerdefinerede temaer",
         "hideChangelogsOnStartup": "Vis ikke ændringslogs ved opstart",
-        "dxvkfpslimit": "Begræns FPS (DX9, 10 og 11)",
         "autoUpdateGames": "Opdater spil automatisk",
         "ignoreGameUpdates": "Ignorer spilopdateringer",
         "disable_logs": "Deaktiver logfiler",
@@ -645,7 +580,6 @@
             "cometSupport": "Comet support",
             "enableHelp": "Hjælpekomponent",
             "enableNewDesign": "Nyt design",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "frameless-window": {
@@ -689,7 +623,6 @@
         "wineWayland": "Aktivér Wine-Wayland (eksperimentelt) (Wine-versionen skal understøtte dette)",
         "WoW64": "Aktivér WoW64 (eksperimentelt)",
         "scripts": "",
-        "enable-quick-sync-menu": "",
         "start-in-console-mode": "",
         "disable_gog_presence": "",
         "tools": {
@@ -712,7 +645,6 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
@@ -731,7 +663,6 @@
         "wow64": {
             "description": ""
         },
-        "hdr-description": "",
         "showfps-description": "",
         "hideChangelogsOnStartup-description": "",
         "disableGOGAffiliate": "",
@@ -774,11 +705,9 @@
         },
         "enableFSRHack-description": "",
         "offlinemode-description": "",
-        "checkForUpdatesOnStartup-description": "",
         "disableUMU-description": "",
         "gamemode-description": "",
         "steamLaunchTarget": {
-            "missingBuild": "I alt downloaded",
             "info": {
                 "none": "",
                 "runtime": "",
@@ -793,7 +722,6 @@
             "title": "",
             "downloadBuild": "",
             "host": "",
-            "missingRuntime": "",
             "installDone": "",
             "platformSwitchNoteNow": "",
             "steamRunning": "",
@@ -849,7 +777,6 @@
         "backups-restored-body": "",
         "gamepad-deadzone": "",
         "fsr4Upgrade-description": "",
-        "backupSize": "",
         "dlssUpgrade-description": "",
         "backups-error-incomplete": "",
         "backups-restored-title": "",
@@ -920,12 +847,10 @@
     "wine": {
         "manager": {
             "link": "Wine manager",
-            "error": "Kunne ikke hente Wine/Proton-versioner denne gang.",
             "title": "Wine manager",
             "unzipping": "Udpakker",
             "not-found": "Ingen vinversioner fundet. Klik på opdateringsikonet for at prøve igen.",
             "search": "",
-            "loading": "",
             "open_folder": "",
             "update": "Opdater",
             "settings": "Indstillinger",
@@ -975,8 +900,6 @@
         "open-config-file": "Åbn Config File",
         "reset-heroic": "Nulstil Heroic",
         "saves": {
-            "warning": "Cloud Saves-funktionen er i beta, vær venlig at sikkerhedskopiere dine gemmer før synkronisering (i tilfælde af at noget går galt)",
-            "label": "Gem placering:",
             "gog_linux_native_warning": "Linux-native spil understøtter ikke GOG's Cloud Saves-funktion. Brug i stedet Windows-versionen.",
             "not_supported": "Dette spil understøtter ikke Cloud Saves."
         },
@@ -984,7 +907,6 @@
             "long-log-hint": "Log afkortet, sidste 1000 linjer vises!"
         },
         "navbar": {
-            "wineExt": "Vinudvidelser",
             "advanced": "Fremskreden",
             "general": "Generel",
             "log": "Log",
@@ -1008,7 +930,6 @@
         },
         "default_hint": "Ændringer i dette afsnit gælder kun som standardværdier ved installation af spil. Hvis du vil ændre indstillingerne for et allerede installeret spil, skal du bruge knappen Indstillinger på spilsiden.",
         "advanced": {
-            "details": "detaljer",
             "title": {
                 "resetHeroic": "Nulstil Heroic",
                 "clearCache": "Ryd mellemlager",
@@ -1038,9 +959,6 @@
         "custom_css": {
             "title": "Tilpasset CSS-stil"
         },
-        "experimental_features": {
-            "title": "Eksperimentelle funktioner"
-        },
         "gamescope": {
             "searchMsg": "Søger efter Gamescope-eksekverbar fil."
         },
@@ -1048,27 +966,18 @@
             "warning": "Dette spil tillader ikke eksplicit offline-tilstand. Aktivér denne funktion på egen risiko. Spillet fungerer muligvis ikke."
         },
         "systemInformation": {
-            "cometVersion": "Comet: {{cometVersion}}",
             "copyToClipboard": "Kopiér til udklipsholder",
             "cpu": "CPU:",
-            "cpuDescription": "{{numOfCores}}x {{modelName}}",
-            "gogdlVersion": "Gogdl: {{gogdlVersion}}",
             "gpu": "GPU:",
             "gpuDriver": "Driver: {{driverVersion}}",
             "gpuWithNumber": "GPU {{number}}:",
-            "heroicVersion": "Heroic: {{heroicVersion}}",
-            "legendaryVersion": "Legendary: {{legendaryVersion}}",
             "memory": "Hukommelse:",
-            "memoryStats": "{{percentUsed}}% brugt ({{usedGib}} / {{totalGib}}",
-            "nileVersion": "Nile: {{nileVersion}}",
             "os": "Operativsystem:",
             "osNameFlatpak": "{{osName}} (i Flatpak)",
             "osVersion": "Version {{versionNumber}}",
-            "showDetailed": "Vis detaljerede systemspecifikationer",
             "software": "Software:",
             "steamDeck": "Steam Deck {{model}}",
             "systemModel": "Systemmodel:",
-            "systemSpecifications": "Systemspecifikationer:",
             "memoryUsage": "",
             "cpuCores": "",
             "memoryPercent": ""
@@ -1093,7 +1002,6 @@
             "system": "",
             "maintenance": "",
             "behaviour": "",
-            "binaries": "",
             "graphics": "",
             "runtimes": "",
             "gameplay": "",
@@ -1183,11 +1091,7 @@
         }
     },
     "title": {
-        "allUnreal": "Uvirkeligt - Alt",
-        "unrealAssets": "Uvirkeligt - Aktiver",
-        "allGames": "Alle spil",
-        "unrealPlugins": "Unreal - Plugins",
-        "unrealProjects": "Uvirkeligt - Projekter"
+        "allGames": "Alle spil"
     },
     "tooltip": {
         "removepath": "Fjern sti",
@@ -1200,14 +1104,10 @@
             "game_details": "Spildetaljer",
             "game_settings": "Spilindstillinger",
             "update_game": "Opdater spil",
-            "activate": "Aktiver",
-            "close_context_menu": "Luk kontekstmenuen",
             "close_dialog": "Luk dialog",
             "close_keyboard": "Luk tastaturet",
-            "context_menu": "Genvejsmenu",
             "install_game": "Installer spillet",
             "move_cursor": "Flyt markøren",
-            "none": "Ingen",
             "open_virtual_keyboard": "Åbn virtuelt tastatur",
             "play_game": "Spille spil",
             "scroll": "Rul",
@@ -1257,7 +1157,6 @@
     },
     "options": {
         "advanced": {
-            "placeHolderValue": "F.eks.: Sti/Til/Ekstrafiler",
             "title": "Miljøvariable",
             "value": "Værdi",
             "key": "Variabel navn",
@@ -1329,24 +1228,15 @@
     },
     "toolbox": {
         "settings": {
-            "default-wineprefix": "Vælg standardpræfiksmappen for nye konfigurationer",
             "wineprefix": "Vælg en mappe til nye Wine Præfikser"
         }
     },
     "GameSettings": "Spilindstillinger",
-    "gog-store": "GOG butik",
     "header": {
-        "ignore_hidden": "Ignorer skjult",
         "platform": "Platform",
-        "show_all_games": "Vis alle spil",
         "show_favourites_only": "Vis kun favoritter",
-        "show_hidden": "Vis skjult",
-        "store": "Filterbutik",
-        "hide_non_available_games": "Skjul ikke-tilgængelige spil",
-        "show_available_games": "Vis ikke-tilgængelige spil",
         "categories": "Kategorier",
         "filters": "Filtre",
-        "uncategorized": "Ikke Kategoriseret",
         "show_third_party_managed_only": "Vis Kun Trejdeparts Administreret",
         "only": "kun",
         "reset": "Genindlæs",
@@ -1356,7 +1246,6 @@
         "show_support_offline_only": "Vis Kun Offline-understøttet",
         "show_updates_only": "Vis kun spil med opdateringer",
         "display": "",
-        "stores": "",
         "hidden": "",
         "non_available": "",
         "platforms": "",
@@ -1371,25 +1260,17 @@
     },
     "Settings": "Indstillinger",
     "sidebar": {
-        "collapse": "Skjul sidebjælken",
-        "uncollapse": "Luk sidebjælken ud",
-        "console": "",
-        "storesLogin": "Butikslogin"
+        "console": ""
     },
     "userselector": {
-        "discord": "Uenighed",
         "logout": "Log ud",
-        "logout_confirmation": "Er du sikker på, at du vil logge ud?",
-        "manageaccounts": "Administrer konti",
         "quit": "Afslut",
         "logging_out": "Logger ud",
         "cancel": "Afbestille",
-        "quitMessage": "Er du sikker på, at du vil afslutte?",
-        "manage": ""
+        "quitMessage": "Er du sikker på, at du vil afslutte?"
     },
     "anticheat": {
         "anticheats": "Antisnyd",
-        "may_not_work": "Det virker muligvis ikke på grund af afvist eller brudt anticheat-support.",
         "reference": "Reference",
         "source": "Kilde",
         "status": "Status",
@@ -1424,18 +1305,12 @@
     "globalSettings": "Globale indstillinger",
     "GOG": "GOG",
     "login": {
-        "externalLogin": "Eksternt login",
         "alternative_method": "Alternativ login-metode",
-        "epic": "Epic Games login",
         "gog": "GOG-log",
         "message": "Log ind med din platform. Du kan logge ind på mere end én platform på samme tid.",
-        "amazon": "Amazon login",
         "old-mac": "Din macOS-version er {{version}}. macOS 12 eller nyere er påkrævet for at logge ind.",
-        "zoom": "Zoom-login",
-        "itchio": "",
         "button": "Log ind",
         "title_amazon": "Amazon Spil",
-        "logged_in": "Log ind",
         "title_steam": "",
         "title_epic": "",
         "logout_confirm": {
@@ -1460,7 +1335,6 @@
         "description_itchio": "",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": "",
         "status": {
             "connected": "",
             "connected_as": "",
@@ -1507,19 +1381,6 @@
         "remove": ""
     },
     "progress": "Fremskridt",
-    "download": {
-        "manager": {
-            "empty": "Intet at downloade.",
-            "link": "Downloads",
-            "queue": {
-                "actions": "Handling",
-                "element": "Navn",
-                "platform": "Platform",
-                "store": "butik"
-            },
-            "title": "Downloads"
-        }
-    },
     "error": {
         "recovery": "",
         "context": {
@@ -1571,7 +1432,6 @@
     "offline-message": {
         "hint": "Vi tjekker forbindelsen til:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com og{{newline}}cloudflare-dns.com",
         "offline": "Offline",
-        "retry-in": "Prøver igen om ... {{seconds}} sekunder",
         "retrying": "Prøver igen",
         "offline-retry-in": "Offline. Prøver igen om {{seconds}} sekunder.",
         "ignore": "Ignorere",
@@ -1601,7 +1461,6 @@
         "label": {
             "disk": "Disk",
             "speed": "Hent",
-            "unit": "",
             "disk-write": ""
         },
         "link": "Downloads",
@@ -1629,33 +1488,14 @@
             "unlimited": "",
             "tooltip": "",
             "short": ""
-        },
-        "screen-off-error": {
-            "message": "",
-            "title": ""
-        },
-        "post-action": {
-            "shutdown": "",
-            "suspend": "",
-            "none": "",
-            "enable": ""
-        },
-        "screen-off": ""
+        }
     },
     "please-wait": "Vent venligst...",
     "label": {
         "loading": "Indlæser",
         "releaseDate": "Udgivelsesdato"
     },
-    "externalLink": {
-        "warning": "Du er ved at åbne et eksternt link.",
-        "dontAskAgain": "Spørg ikke igen"
-    },
-    "wiki_info": {
-        "not_found": "Vi kunne ikke finde yderligere information."
-    },
     "Open": "Åben",
-    "Update Available!": "Opdatering tilgængelig!",
     "dlc": {
         "actions": "Handlinger",
         "installDlcs": "Installer alle DLC'er",
@@ -1665,7 +1505,6 @@
     },
     "amazon": "Amazon",
     "Amazon Games": "Amazon Spil",
-    "prime-gaming": "Prime Gaming",
     "winetricks": {
         "install": "Installer",
         "loading": "Indlæser",
@@ -1710,7 +1549,6 @@
     },
     "emptyLibrary": {
         "noResults": "De valgte filter produceret ingen resultater.",
-        "noGames": "Dit Bibliotek er tomt. .<br /><br />Klik <4>her</4> for at logge ind med din Epic, GOG.com eller Amazon konto. Efter, vil dine spil blive vist her på biblioteket. <br /><br />for at bruge spil fra andre kilder, klik <br />for at tilføje dem manuelt.",
         "description": "",
         "noResultsTitle": "",
         "title": "",
@@ -1730,29 +1568,17 @@
         },
         "title": "Send Anonyme Analysedata"
     },
-    "amazon-luna": "Amazon Luna",
     "tour": {
         "back": "Tilbage",
         "done": "Færdig",
         "library": {
-            "addGame": "Føj dine egne spil eller apps til biblioteket ved at klikke her. Det kan være stort set alt, selv browser-URL'er.",
-            "categories": "Organisér dine spil i kategorier for at holde orden.",
             "end": {
-                "intro": "Det var det! Nyd dine spil og hav det sjovt!",
-                "title": "Nyd dine spil!"
+                "intro": "Det var det! Nyd dine spil og hav det sjovt!"
             },
-            "filters": "Filtrér dine spil efter butik, platform, favoritter med mere ved hjælp af disse indstillinger.",
             "gameCard": "Venstreklik på spillet for at navigere til spilsiden for at se detaljer og justere indstillinger, eller højreklik for at åbne kontekstmenuen.",
-            "refresh": "Opdatér dit bibliotek for at tjekke, om der er nye spil eller opdateringer.",
             "search": "Brug søgefeltet til at søge efter dine spil.",
-            "sortInstalled": "Sortér spil efter installationsstatus.",
-            "sortOptions": "Klik her for at sortere spil alfabetisk.",
-            "viewToggle": "Skift mellem gitter- og listevisning for dine spil.",
             "welcome": {
-                "intro": "Velkommen til Heroic-biblioteket! Her kan du se alle dine spil fra de forskellige butikker.",
-                "intro2": "Hvis biblioteket er tomt, skal du sørge for at logge ind med dine konti ved hjælp af \"Administrér konti\" i sidepanelet eller tilføje dine egne spil ved hjælp af knappen \"Tilføj spil\" ovenfor.",
-                "title": "Velkommen til Heroic!",
-                "title2": "Administration af biblioteket!"
+                "intro": "Velkommen til Heroic-biblioteket! Her kan du se alle dine spil fra de forskellige butikker."
             },
             "sectionActionsTitle": "",
             "filterControls": "",
@@ -1769,26 +1595,12 @@
         },
         "next": "Næste",
         "sidebar": {
-            "accessibility": "Gå til tilgængelighedsfunktioner for at tilpasse din oplevelse.",
-            "accounts": "Administrér dine tilknyttede butikskonti (Epic, GOG, Amazon), log ud eller log ind på dem.",
-            "community": "Bliv en del af vores fællesskab på Discord og støt udviklingen af Heroic.",
-            "docs": "Læs dokumentationen for at få hjælp til at bruge Heroic.",
-            "downloads": "Spor og administrér dine spil-downloads og installationer.",
-            "library": "Få adgang til dit spilbibliotek fra forskellige butikker på ét sted.",
-            "login": "Log ind på dine spilbutikskonti for at få adgang til dit bibliotek.",
-            "quit": "Forlad applikationen sikkert.",
-            "settings": "Konfigurér Heroics indstillinger, standardindstillinger for spil, tjek logfiler med mere.",
-            "stores": "Gennemse og køb spil i forskellige butikker, herunder Epic, GOG og Amazon.",
             "version": "Tjek din nuværende Heroic-version, klik på den for at se den seneste changelog, og få adgang til denne rundvisning fra hjælp-ikonet.",
             "welcome": {
-                "intro": "Velkommen til Heroic! Dette sidepanel indeholder alle navigationsmulighederne til at udforske appen.",
-                "title": "Navigationssidepanel"
+                "intro": "Velkommen til Heroic! Dette sidepanel indeholder alle navigationsmulighederne til at udforske appen."
             },
-            "wine": "Administrér eller download en ny version af Wine/Proton/GPTK for at køre Windows-spil på Linux eller macOS.",
-            "communityIntro": "",
             "general": "",
             "versionTitle": "",
-            "communitySectionTitle": "",
             "generalTitle": "",
             "welcomeTitle": "Velkommen til Heroic!"
         },
@@ -1802,7 +1614,6 @@
         "wine-staging-macos": "",
         "proton-cachyos": ""
     },
-    "zoom-store": "Zoom-butik",
     "launch": {
         "options": "Opstartsinstillinger..."
     },
@@ -1844,16 +1655,11 @@
             "label": ""
         },
         "filters": {
-            "moreFilters": "",
             "ageRating": "",
-            "os": "Operativsystem:",
             "price": "",
-            "activeCount_other": "",
             "hideDlcs": "",
             "ageRatingOption": "",
             "genres": "",
-            "activeCount_one": "",
-            "lessFilters": "",
             "rating": "",
             "sort": "",
             "genresPlaceholder": "",
@@ -1899,11 +1705,6 @@
             "label": "",
             "all": ""
         },
-        "view": {
-            "label": "",
-            "list": "",
-            "grid": ""
-        },
         "storeBadge": {
             "gmgDrmHint": "",
             "gmgHint": "",
@@ -1925,12 +1726,6 @@
         }
     },
     "console": {
-        "update": {
-            "hintPrefix": "",
-            "body": "",
-            "title": "",
-            "hintSuffix": ""
-        },
         "sort": {
             "last_played": "Sidst Spillet",
             "label": "",
@@ -1946,7 +1741,6 @@
             "launch": "Start",
             "sort": "",
             "navigate": "Navigér",
-            "quit": "Afslut",
             "change_store": "Skift butik",
             "hold_quit": "",
             "toggle_installed": ""
@@ -2025,63 +1819,6 @@
     },
     "Accounts": "",
     "General": "",
-    "itchio-store": "",
-    "support": {
-        "actions": {
-            "open": "Åbn",
-            "sendEmail": "",
-            "shop": "",
-            "copyEmail": ""
-        },
-        "donations": {
-            "github": {
-                "description": ""
-            },
-            "kofi": {
-                "description": ""
-            },
-            "description": "",
-            "paypal": {
-                "description": ""
-            },
-            "patreon": {
-                "description": ""
-            },
-            "title": ""
-        },
-        "affiliates": {
-            "title": "",
-            "gmg": {
-                "description": ""
-            },
-            "humble": {
-                "description": ""
-            },
-            "description": "",
-            "gog": {
-                "description": ""
-            }
-        },
-        "email": {
-            "label": ""
-        },
-        "title": "",
-        "tags": {
-            "gameKeys": "",
-            "tip": "",
-            "bundles": "",
-            "sponsor": "",
-            "membership": "",
-            "drmFree": "",
-            "donation": ""
-        },
-        "description": "",
-        "partnerships": {
-            "title": "",
-            "description": ""
-        },
-        "headline": ""
-    },
     "cloudSync": {
         "back": "Tilbage",
         "column": {
@@ -2143,7 +1880,6 @@
     "changelog": {
         "view_full": ""
     },
-    "Update available!": "",
     "import-export": {
         "back": "Tilbage",
         "close": "Luk",
@@ -2306,7 +2042,6 @@
     "uncategorized": "Ikke Kategoriseret",
     "zoom": {
         "collections": {
-            "back": "Tilbage",
             "close": "Luk",
             "extrasSummary_other": "",
             "noBuild": "",

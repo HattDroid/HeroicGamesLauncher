@@ -1,14 +1,13 @@
 import { ExecResult, GameInfo } from 'common/types'
 import { readFileSync, readdirSync } from 'graceful-fs'
 import { dirname, join } from 'path'
-import { libraryStore } from './electronStores'
+import { libraryStore, sideloadLibraryPath } from './electronStores'
 import { logWarning, LogPrefix } from 'backend/logger'
 import { addShortcuts } from 'backend/shortcuts/shortcuts/shortcuts'
 import { sendFrontendMessage } from 'backend/ipc'
 import { isMac } from 'backend/constants/environment'
 import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
 import { BACKUP_PATHS } from 'backend/importExport/constants'
-import { sideloadLibraryPath } from './constants'
 import SideloadGame from './games'
 
 export default class SideloadLibraryManager implements LibraryManager {

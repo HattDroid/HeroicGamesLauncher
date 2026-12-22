@@ -32,7 +32,7 @@ import {
   normalizeTitle,
   countGames
 } from 'frontend/helpers/library'
-import { isGameHidden } from 'frontend/helpers/hiddenGames'
+import { isGameHidden, normalizeStoresFilters } from 'frontend/helpers/games'
 import RecentlyPlayed from './components/RecentlyPlayed'
 import LibraryContext from './LibraryContext'
 import { matchesItchioFilters } from './itchioFilters'
@@ -43,7 +43,6 @@ import CategoriesManager from './components/CategoriesManager'
 import LibraryTour from './components/LibraryTour'
 import AlphabetFilter from './components/AlphabetFilter'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
-import { normalizeStoresFilters } from 'frontend/helpers/storesFilters'
 
 const storage = window.localStorage
 

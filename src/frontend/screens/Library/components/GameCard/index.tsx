@@ -37,7 +37,7 @@ import {
   sendKill
 } from 'frontend/helpers'
 import { install, launch, updateGame } from 'frontend/helpers/library'
-import { isGameHidden, isHiddenByDefault } from 'frontend/helpers/hiddenGames'
+import { isGameHidden, isHiddenByDefault } from 'frontend/helpers/games'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import {
@@ -61,7 +61,7 @@ import { useIsNearViewport } from 'frontend/hooks/useIsNearViewport'
 import fallBackImage from 'frontend/assets/heroic_card.jpg'
 import LibraryContext from '../../LibraryContext'
 import { formatSize } from 'common/format'
-import { useDisplayUnits } from 'frontend/state/DisplayUnits'
+import { useDisplayUnits } from 'frontend/state/InstallProgress'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 import EditGameDialog from 'frontend/components/UI/EditGameDialog'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'

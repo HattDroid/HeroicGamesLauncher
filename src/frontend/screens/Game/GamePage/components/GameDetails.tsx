@@ -4,7 +4,7 @@ import { GameInfo } from 'common/types'
 import { DetailList } from 'frontend/components/UI'
 import type { DetailItem } from 'frontend/components/UI/DetailList'
 import { getIntlLocale } from 'frontend/helpers'
-import { getReleaseDate } from 'frontend/helpers/releaseDate'
+import { getReleaseDate } from 'frontend/helpers/games'
 import GameContext from '../../GameContext'
 import { usePlayStats } from './GameStats'
 

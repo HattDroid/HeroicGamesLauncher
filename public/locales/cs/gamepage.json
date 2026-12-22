@@ -11,7 +11,6 @@
             "message": "Toto může trvat dlouho, jste si jisti?",
             "path": "Vyberte, kam se chcete přesunout",
             "title": "Přesunout instalaci hry",
-            "steamMessage": "Otevře se Správce úložiště služby Steam, abyste mohli tuto hru přesunout na jiný disk. Po dokončení se stránka Heroic znovu načte.",
             "steam-warning": "Mějte na paměti, že to může trvat dlouho. Během přesunu musí být Steam vypnutý.",
             "steam-duplicate": {
                 "keep-destination": "Zachovat kopii cíle",
@@ -69,7 +68,6 @@
         "wineprefix": "Vyberte složku WinePrefix",
         "yes": "ANO",
         "close": "Zavřít",
-        "select-install-path": "Vyberte instalační cestu služby Steam",
         "selectLaunchOption": {
             "body": "Vyberte možnost spuštění této hry (lze ji později změnit v nastavení hry):",
             "title": "Vyberte možnost spuštění ({{seconds}})"
@@ -105,7 +103,6 @@
         },
         "remove_from_favourites": "Odebrat z oblíbených",
         "remove_from_recent": "Odebrat z nedávných",
-        "run-exe-first": "Nejprve spustit instalátor",
         "running-setup": "Spouštím instalační program...",
         "sideload": {
             "edit": "Upravit aplikaci/hru"
@@ -168,12 +165,10 @@
         "changelogFor": "Seznam změn hry {{gameTitle}}",
         "modify": "Upravit instalaci",
         "extra_info": "Extra",
-        "install_info": "Informace k instalaci",
         "achievements": "Úspěchy",
         "details": "Podrobnosti o hře",
         "about": "O aplikaci",
         "hoursPlayedShort": "{{hours}} hodin",
-        "overview": "Přehled",
         "tabs": "Informace o hře",
         "detailsSection": "Podrobnosti",
         "heroicLogoAlt": "Heroic Games Launcher",
@@ -210,14 +205,11 @@
         "size": "Velikost",
         "syncsaves": "Synchronizace uložených souborů",
         "version": "Verze",
-        "apple-gaming-wiki": "Hodnocení AppleGamingWiki",
         "clickToOpen": "Kliknutím otevřete",
         "game-scores": "Skóre hry",
-        "installedInfo": "Instalované informace",
         "protondb-compatibility-info": "Úroveň protonové kompatibility",
         "steamdeck-compatibility-info": "Kompatibilita se SteamDeck",
         "third-party-app": "Správce třetí strany",
-        "genres": "Žánry",
         "steamdeck": {
             "unsupported": "Nepodporováno",
             "playable": "Hratelné",
@@ -225,7 +217,6 @@
             "verified": "Ověřené"
         },
         "developer": "Vývojář",
-        "dlcs": "DLC",
         "dlc": {
             "enabled": "Povoleno — kliknutím zakážete",
             "notBought": "Nevlastněné",
@@ -243,7 +234,6 @@
         "wineversion": "Verze Wine",
         "anticheat-warning": {
             "cancel": "Ne",
-            "message": "Podpora anticheatu je rozbitá nebo zakázaná. Hra nebude fungovat. Chcete jej přesto nainstalovat?",
             "install": "Ano (chápu, že to nebude fungovat)",
             "title": "Rozbitý/zakázaný anticheat",
             "install_anyway": "Ano (rozumím, že funkce hry více hráčů nebudou fungovat)",
@@ -306,36 +296,8 @@
             "syncing": "Synchronizuji uložené soubory"
         },
         "launching": "Spouštění",
-        "ubisoft": "Instalace Ubisoft Connect",
         "winetricks": "Instalace balíčků Winetricks",
-        "prerequisites": "Instalace závislostí",
         "redist": "Instalace Redistributables",
-        "steam": {
-            "installing": "Instaluji",
-            "pleaseWait": "Počkejte prosím",
-            "abort": "Přerušit instalaci",
-            "cancel": "Zrušit instalaci",
-            "compatibility": "Počítejte s tím, že ne všechny hry budou fungovat, a i když ano, nemusí běžet podle očekávání.",
-            "compatibility-layer-not-available": "Vrstva kompatibility není k dispozici. Nejprve ji nainstalujte z nabídky „Nastavení > Správa Wine“.",
-            "crossover": "Pokud máte nainstalovaný program Crossover, nebudete toto potřebovat, protože dokáže v pohodě spustit Steam.",
-            "downloading": "Staženo {{percent}}%",
-            "hardware": "Apple Silicon M1+ (pro počítače Intel Mac Steam bude fungovat s Crossoverem)",
-            "install": "Nainstalovat Steam",
-            "install-path": "Cesta k instalaci Steamu",
-            "install-tooltip": "Nainstaluje se verze Steam pro systém Windows a spustí se pomocí vrstvy kompatibility Heroic. \n\n    Některé hry, zejména starší tituly, novější 3D hry nebo hry se softwarem proti podvodům, nemusí fungovat správně. \n\n    ",
-            "installation": "Instalace Steamu",
-            "launch": "Spustit Steam pomocí vrstvy kompatibility Heroic",
-            "launching": "Spouštění Steamu...",
-            "macOS": "macOS 14.0 nebo novější",
-            "notification": "Po dokončení instalace vás Heroic upozorní.",
-            "patience": "Pokud chcete pokračovat, buďte trpěliví, protože dokončení může trvat několik minut v závislosti na vašem internetovém připojení a konfiguraci systému.",
-            "ram": "8 GB RAM",
-            "recommended": "Doporučené specifikace pro lepší zážitek",
-            "select-path": "Vybrat instalační složku pro Steam",
-            "specificVersion-pt1": "Tím se stáhne určitá verze služby Steam z",
-            "specificVersion-pt2": "archive.org",
-            "specificVersion-pt3": "zprovozněna přes Heroic, protože nové verze Steamu v systému MacOS nefungují."
-        },
         "releaseDate": "Datum Vydání",
         "steam-family-share": "Sdílení v rámci rodiny na Steamu"
     },
@@ -398,7 +360,6 @@
             "title": "Důležité! Přidáváte hru z Epic/GOG/Amazon?"
         },
         "images": {
-            "summary": "Obrázky",
             "heading": "Vyberte obal hry",
             "preview": "Náhled",
             "subheading": "Vyberte si čtvercový obal a banner s hrdinou, nebo vyhledejte na SteamGridDB"
@@ -529,7 +490,6 @@
         "other": "Other"
     },
     "status": {
-        "clickToUpdate": "Click to Update",
         "gameNotAvailable": "Hra není k dispozici",
         "hasUpdates": "Nová verze dostupná!",
         "installed": "Nainstalováno",
@@ -546,15 +506,12 @@
         "uninstalling": "Odinstalace",
         "updating": "Aktualizuji hru",
         "playing": "Hraní",
-        "moving-files": "Přesouvání souboru „{{file}}“: {{percent}} %",
         "syncingSaves": "Synchronizuji uložené soubory",
         "launching": "Spouštění",
-        "ubisoft": "Instalace Ubisoftu",
         "downloading": "Stahování",
         "extracting": "Extrakce",
         "gog-goodie": "Zdá se, že tuto hru nelze nainstalovat. Zkontrolujte obsah ke stažení na https://gog.com/account",
         "goodie": "Nelze nainstalovat",
-        "prerequisites": "Instalace závislostí",
         "winetricks": "Aplikace oprav Winetricks",
         "redist": "Instalace Redistributables ({{redist}})",
         "importing": "Importování",
@@ -578,10 +535,8 @@
         "settings": "Nastavení",
         "store": "Stránka obchodu",
         "verify": "Zkontrolovat a opravit",
-        "extraInfo": "Další informace",
         "logs": "Protokoly",
         "categories": "Kategorie",
-        "more": "Více",
         "options": "Options"
     },
     "help": {

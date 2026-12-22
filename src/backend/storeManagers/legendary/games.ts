@@ -69,18 +69,18 @@ import {
   LegendaryAppName,
   LegendaryPlatform,
   NonEmptyString,
-  PositiveInteger
-} from './commands/base'
-import { LegendaryCommand } from './commands'
+  PositiveInteger,
+  LegendaryCommand
+} from './commands'
 import { isRetryableStatus } from './playtime'
 import { LegendaryUser } from './user'
 import { getUmuId } from 'backend/wiki_game_info/umu/utils'
 import thirdParty from './thirdParty'
+import { formatEpicTags } from './thirdParty'
 import { Path } from 'backend/schemas'
 import { mkdirSync } from 'fs'
 import { configStore } from 'backend/constants/key_value_stores'
 import { epicRedistPath, legendaryInstalled } from './constants'
-import { formatEpicTags } from './tags'
 import { getEpicScreenshots } from '../storeManagerCommon/screenshots'
 import { isCLINoGui, isMac, isWindows } from 'backend/constants/environment'
 import { fakeEpicExePath } from 'backend/constants/paths'

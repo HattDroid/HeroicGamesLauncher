@@ -21,9 +21,7 @@
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 20%, transparent);
 }
 
-.FormControl__button,
-.FormControl__select,
-.FormControl__input {
+.FormControl__button {
   width: 100%;
   appearance: none;
   background: transparent;
@@ -40,20 +38,7 @@
   height: 32px;
 }
 
-.FormControl__select,
-.FormControl__input {
-  font-size: var(--body-md);
-  line-height: 1.4;
-}
-
-.FormControl__input::placeholder {
-  color: var(--field-placeholder);
-  opacity: 0.7;
-}
-
-.FormControl__button:disabled,
-.FormControl__select:disabled,
-.FormControl__input:disabled {
+.FormControl__button:disabled {
   cursor: default;
   color: var(--field-color);
   opacity: 0.5;
@@ -100,8 +85,8 @@
   color: var(--action-icon-hover);
 }
 
-.FormControl--segmented > button:not(.non-important):active,
-.FormControl--segmented > button:not(.non-important).active {
+.FormControl--segmented > button:active,
+.FormControl--segmented > button.active {
   color: var(--action-icon-active);
 }
 
@@ -176,20 +161,6 @@
 
 .FormControl__clear:active {
   color: var(--accent);
-}
-
-.FormControl__input:disabled ~ .FormControl__clear,
-.FormControl__input:placeholder-shown ~ .FormControl__clear {
-  display: none;
-}
-
-.FormControl__select:hover + .FormControl__caret {
-  color: var(--text-neutral);
-}
-
-.FormControl__select:disabled + .FormControl__caret {
-  color: var(--field-placeholder);
-  opacity: 0.5;
 }
 
 .FormControl option {

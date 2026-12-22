@@ -35,7 +35,6 @@
             "title": ""
         },
         "images": {
-            "summary": "",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -166,7 +165,6 @@
         "other": ""
     },
     "status": {
-        "clickToUpdate": "Yangilash uchun bosing",
         "gameNotAvailable": "Oʻyin mavjud emas",
         "hasUpdates": "Yangi versiya mavjud!",
         "installed": "Oʻrnatilgan",
@@ -174,7 +172,6 @@
         "launching": "Ishga tushirilmoqda",
         "moving": "Oʻrnatish koʻchirilmoqda, kuting",
         "notSupported": "Qo'llab-quvvatlanmaydi",
-        "moving-files": "\"{{file}}\" fayli ko'chirilmoqda: {{percent}} ",
         "notinstalled": "Bu oʻyin oʻrnatilmagan",
         "notSupportedGame": "Qo'llab-quvvatlanmaydi",
         "playing": "Oʻynamoqda",
@@ -184,7 +181,6 @@
         "syncingSaves": "Saqlashlarni sinxronlash",
         "this-game-uses-third-party": "Bu oʻyin uchinchi tomon ishga tushirgichidan foydalanadi va u hali qoʻllab-quvvatlanmaydi",
         "totalDownloaded": "Jami yuklab olingan",
-        "ubisoft": "Ubisoft o'rnatilmoqda",
         "uninstalling": "Oʻchirish",
         "updating": "O'yin yangilanmoqda",
         "extracting": "Chiqarish",
@@ -213,7 +209,6 @@
             "message": "Bu uzoq vaqt talab qilishi mumkin, ishonchingiz komilmi?",
             "path": "Qayerga ko'chmoqchi bo'lganingizni tanlang",
             "title": "O'yinni ko'chirish",
-            "steamMessage": "",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -307,7 +302,6 @@
         },
         "remove_from_favourites": "Sevimlilardan olib tashlash",
         "remove_from_recent": "Oxirgidan olib tashlash",
-        "run-exe-first": "Avval o'rnatuvchini ishga tushiring",
         "running-setup": "O'rnatishni ishga tushirish",
         "sideload": {
             "edit": "Ilova/o‘yinni tahrirlash"
@@ -368,11 +362,9 @@
             "version": "",
             "toggle": ""
         },
-        "install_info": "",
         "extra_info": "",
         "achievements": "",
         "tabs": "",
-        "overview": "",
         "details": "",
         "hoursPlayedShort": "",
         "about": "",
@@ -420,10 +412,8 @@
         "size": "Hajmi",
         "syncsaves": "Saqlashlarni sinxronlash",
         "version": "Versiya",
-        "apple-gaming-wiki": "AppleGamingWiki reytingi",
         "clickToOpen": "Ochish uchun bosing",
         "game-scores": "O'yin natijalari",
-        "installedInfo": "O'rnatilgan ma'lumotlar",
         "protondb-compatibility-info": "Proton muvofiqlik darajasi",
         "steamdeck-compatibility-info": "SteamDeck mosligi",
         "third-party-app": "",
@@ -434,13 +424,11 @@
             "unsupported": ""
         },
         "developer": "",
-        "genres": "",
         "dlc": {
             "enabled": "",
             "notBought": "",
             "disabled": ""
         },
-        "dlcs": "",
         "scoreNotAvailable": ""
     },
     "install": {
@@ -514,7 +502,6 @@
         "saves": {
             "syncing": "Saqlashlarni sinxronlash"
         },
-        "ubisoft": "Ubisoft Connect o'rnatilmoqda",
         "winetricks": "",
         "redist": "",
         "releaseDate": "",
@@ -549,7 +536,6 @@
         "change": "O'rnatish yo'lini o'zgartiring",
         "disableEosOverlay": "EOS Overlay-ni o'chirib qo'ying",
         "enableEosOverlay": "EOS Overlay-ni yoqing",
-        "extraInfo": "Qo'shimcha ma'lumot",
         "logs": "Jurnallar",
         "move": "Ko'chirish o'yin",
         "protondb": "Muvofiqlikni tekshiring",
@@ -559,7 +545,6 @@
         "store": "Do'kon sahifasi",
         "verify": "Tasdiqlash va ta'mirlash",
         "categories": "",
-        "more": "",
         "options": ""
     },
     "third-party-managed": {

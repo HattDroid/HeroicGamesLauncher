@@ -19,10 +19,6 @@
         "part7": "授權碼",
         "part8": "到下面的輸入框中，點擊登入並稍等。"
     },
-    "status": {
-        "error": "錯誤",
-        "loading": "正在讀取遊戲列表，請稍候"
-    },
     "welcome": "歡迎您！",
     "itchio": {
         "paste_and_login": "",

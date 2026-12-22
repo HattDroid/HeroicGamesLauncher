@@ -15,7 +15,6 @@ import {
 } from 'common/types'
 import {
   DialogModalOptions,
-  ExternalLinkDialogOptions,
   HelpItem,
   StoresFilters
 } from 'frontend/types'
@@ -49,7 +48,7 @@ import {
   steamLibraryStore
 } from '../helpers/electronStores'
 import { DEFAULT_THEME, isBuiltinTheme, migrateTheme } from '../helpers/themes'
-import { withStoreEnabled } from '../helpers/storesFilters'
+import { withStoreEnabled, attachGameOverrides } from '../helpers/games'
 import { NileRegisterData } from 'common/types/nile'
 import { ItchioOAuthCodeData, ItchioRegisterData } from 'common/types/itchio'
 import { SteamAccount, SteamLoginData } from 'common/types/steam'
@@ -133,11 +132,9 @@ interface StateProps {
   secondaryFontFamily: string
   allTilesInColor: boolean
   titlesAlwaysVisible: boolean
-  sidebarCollapsed: boolean
   activeController: string
   connectivity: { status: ConnectivityStatus; retryIn: number }
   dialogModalOptions: DialogModalOptions
-  externalLinkDialogOptions: ExternalLinkDialogOptions
   sideloadedLibrary: GameInfo[]
   hideChangelogsOnStartup: boolean
   disableDiscounts: boolean
@@ -171,7 +168,6 @@ const loadCurrentCategories = () => {
   }
 }
 
-import { attachGameOverrides } from '../helpers/gameOverrides'
 
 type GameOverride = NonNullable<GameInfo['overrides']>
 
@@ -317,9 +313,6 @@ class GlobalState extends PureComponent<Props> {
     hiddenGames: configStore.get('games.hidden', []),
     shownGames: configStore.get('games.shown', []),
     currentCustomCategories: loadCurrentCategories(),
-    sidebarCollapsed: JSON.parse(
-      storage.getItem('sidebar_collapsed') || 'false'
-    ),
     favouriteGames: configStore.get('games.favourites', []),
     customCategories: configStore.get('games.customCategories', {}),
     theme: migrateTheme(configStore.get('theme', DEFAULT_THEME)),
@@ -348,7 +341,6 @@ class GlobalState extends PureComponent<Props> {
     },
     sideloadedLibrary: applyGameOverrides(sideloadLibrary.get('games', [])),
     dialogModalOptions: { showDialog: false },
-    externalLinkDialogOptions: { showDialog: false },
     hideChangelogsOnStartup: globalSettings?.hideChangelogsOnStartup || false,
     disableDiscounts: globalSettings?.disableDiscounts || false,
     disableGOGAffiliate: globalSettings?.enableGOGAffiliate !== true,
@@ -437,10 +429,6 @@ class GlobalState extends PureComponent<Props> {
   setDisableAnimations = (value: boolean) => {
     configStore.set('disableAnimations', value)
     this.setState({ disableAnimations: value })
-  }
-
-  setSideBarCollapsed = (value: boolean) => {
-    this.setState({ sidebarCollapsed: value })
   }
 
   setHideChangelogsOnStartup = (value: boolean) => {
@@ -646,10 +634,6 @@ class GlobalState extends PureComponent<Props> {
       ]
     })
   }).bind(this)
-
-  handleExternalLinkDialog = (value: ExternalLinkDialogOptions) => {
-    this.setState({ externalLinkDialogOptions: value })
-  }
 
   handleLibraryTopSection = (value: LibraryTopSectionOptions) => {
     this.setState({ libraryTopSection: value })
@@ -1549,7 +1533,6 @@ class GlobalState extends PureComponent<Props> {
     const {
       gameUpdates,
       libraryStatus,
-      sidebarCollapsed,
       hideChangelogsOnStartup,
       lastChangelogShown,
       language
@@ -1559,7 +1542,6 @@ class GlobalState extends PureComponent<Props> {
     document.body.classList.toggle('isRTL', isRTL)
 
     storage.setItem('updates', JSON.stringify(gameUpdates))
-    storage.setItem('sidebar_collapsed', JSON.stringify(sidebarCollapsed))
     storage.setItem('hide_changelogs', JSON.stringify(hideChangelogsOnStartup))
     storage.setItem('last_changelog', JSON.stringify(lastChangelogShown))
 
@@ -1716,12 +1698,10 @@ class GlobalState extends PureComponent<Props> {
           setZoomPercent: this.setZoomPercent,
           setAllTilesInColor: this.setAllTilesInColor,
           setTitlesAlwaysVisible: this.setTitlesAlwaysVisible,
-          setSideBarCollapsed: this.setSideBarCollapsed,
           setPrimaryFontFamily: this.setPrimaryFontFamily,
           setSecondaryFontFamily: this.setSecondaryFontFamily,
           showDialogModal: this.handleShowDialogModal,
           showResetDialog: this.showResetDialog,
-          handleExternalLinkDialog: this.handleExternalLinkDialog,
           hideChangelogsOnStartup: hideChangelogsOnStartup,
           setHideChangelogsOnStartup: this.setHideChangelogsOnStartup,
           setDisableDiscounts: this.setDisableDiscounts,

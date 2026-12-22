@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'graceful-fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { ZoomDownloadFile } from 'common/types/zoom'
-import { applyLinuxGameFiles } from '../linuxInstall'
+import { applyLinuxGameFiles } from '../helpers'
 
 const file = (id: string, filename: string): ZoomDownloadFile => ({
   id,

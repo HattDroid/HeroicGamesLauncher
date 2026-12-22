@@ -1,8 +1,6 @@
 {
     "accessibility": {
-        "actions_font_family_no_default": "操作字型家族（預設）：",
         "all_tiles_in_color": "對所有遊戲磚上色",
-        "content_font_family_no_default": "內容字型家族（預設： ",
         "fonts": "字型",
         "title": "無障礙設定",
         "zoom": "縮放",
@@ -23,7 +21,6 @@
     "All": "全部",
     "anticheat": {
         "anticheats": "反作弊",
-        "may_not_work": "由於拒絕或破壞的反作弊支持，它可能無法運作。",
         "reference": "參考",
         "source": "來源",
         "status": "狀態",
@@ -66,10 +63,6 @@
                 "message": "CrossOver 容器 \"{{bottle_name}}\" 不存在，無法啟動！",
                 "title": "未找到 CrossOver 容器"
             },
-            "diskspace": {
-                "message": "磁碟空間不足",
-                "title": "空間不足"
-            },
             "dxvk": {
                 "message": "安裝 DXVK/VKD3D 錯誤！請檢查您的網路！",
                 "title": "DXVK/VKD3D 錯誤"
@@ -87,24 +80,11 @@
                 "message": "A uncaught exception occured:{{newLine}}{{error}}{{newLine}}{{newLine}} Report the exception on our Github repository.",
                 "title": "Uncaught Exception occured!"
             },
-            "update": {
-                "message": "更新出現問題，請檢查日誌或稍後再試！",
-                "title": "更新錯誤"
-            },
-            "wine-not-found": {
-                "invalid": "The selected wine version was not found. Install it or select a different version in the game's settings{{newline}}Version: {{version}}{{newline}}Path: {{path}}",
-                "message": "沒有選擇之 Wine 版本。檢查遊戲設定！",
-                "title": "未找到Wine"
-            },
             "winetricks": {
                 "message": "Winetricks returned the following error during execution:{{newLine}}{{error}}",
                 "title": "Winetricks 錯誤"
             },
             "moving": "錯誤移動遊戲 {{error}}",
-            "ubisoft-connect": {
-                "message": "在遊戲前綴中安裝 Ubisoft Connect 失敗。查看我們的 wiki 頁面 https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/How-to-install-Ubisoft-Connect-on-Linux-and-Mac 來手動安裝它。",
-                "title": "育碧連接"
-            },
             "legendary": {
                 "generic": "發生錯誤！嘗試登出並登入您的 Epic 帳戶。{{newline}} {{error}}"
             },
@@ -134,17 +114,6 @@
                 "title": ""
             },
             "steam-move-no-library": ""
-        },
-        "info": {
-            "update": {
-                "changelog": "開啟更新日誌",
-                "detail": "您想在背景下載更新嗎？",
-                "message": "目前有新版本可用！",
-                "message-finished": "您想立即重啟 Heroic 嗎？",
-                "title": "Heroic Games Launcher",
-                "title-finished": "更新完成",
-                "detailNoAutoupdate": ""
-            }
         },
         "no": "否",
         "ok": "是",
@@ -179,7 +148,6 @@
             "title": "捷徑"
         },
         "sync": {
-            "button": "選擇",
             "error": "無效路徑",
             "title": "選擇存檔的目錄"
         },
@@ -228,8 +196,6 @@
         "dontShowAgain": "不再顯示",
         "choose-nile-binary": "選擇 Nile 二進位檔案",
         "update": "更新",
-        "changelog": "更新日誌",
-        "postpone": "延遲",
         "cancel": "取消",
         "steam": {
             "cloudIncomplete": {
@@ -256,11 +222,8 @@
     },
     "button": {
         "cancel": "取消",
-        "go_to_library": "前往遊戲庫",
         "login": "登入",
         "sync": "同步",
-        "syncing": "正在同步",
-        "unsync": "不同步",
         "continue": "繼續",
         "close": "關閉",
         "backToLibrary": ""
@@ -302,7 +265,6 @@
         "label": {
             "disk": "磁碟",
             "speed": "下載",
-            "unit": "",
             "disk-write": ""
         },
         "link": "下載",
@@ -330,18 +292,7 @@
             "unlimited": "",
             "tooltip": "",
             "short": ""
-        },
-        "screen-off-error": {
-            "message": "",
-            "title": ""
-        },
-        "post-action": {
-            "shutdown": "",
-            "suspend": "",
-            "none": "",
-            "enable": ""
-        },
-        "screen-off": ""
+        }
     },
     "epic": {
         "offline-notification-body": "因為 Epic Games 伺服器離線，可能無法提供完整線上服務！",
@@ -429,16 +380,9 @@
     },
     "globalSettings": "全域設定",
     "GOG": "GOG",
-    "gog-store": "GOG 商店",
     "header": {
-        "hide_non_available_games": "Hide non-available games",
-        "ignore_hidden": "忽略隱藏項",
         "platform": "平台",
-        "show_all_games": "顯示所有遊戲",
-        "show_available_games": "顯示未準備就緒的遊戲",
         "show_favourites_only": "僅顯示我的最愛",
-        "show_hidden": "顯示隱藏項",
-        "store": "過濾商店",
         "show_installed_only": "僅顯示已安裝的遊戲",
         "show_support_offline_only": "僅顯示支援離線遊玩的遊戲",
         "show_third_party_managed_only": "僅顯示第三方管理的遊戲",
@@ -446,12 +390,10 @@
         "filters": "篩選",
         "select_all": "全選",
         "reset": "重置",
-        "uncategorized": "未分類",
         "only": "僅",
         "show_updates_only": "",
         "no_categories": "",
         "platforms": "Platform",
-        "stores": "商店",
         "display": "",
         "hidden": "",
         "non_available": "",
@@ -469,7 +411,6 @@
         "custom_themes_path": "Do not use CSS files from untrusted sources. When in doubt, ask for a review in our Discord channel.",
         "custom_themes_wiki": "Check the Wiki for more details on adding custom themes. Click here.",
         "dxvk": "DXVK 是一個基於 Vulkan 的轉譯層，用於 DirectX 9、10 和 11 遊戲。啟用也許會提高相容性。但可能會導致問題，特別是對老舊的 DirectX 遊戲。",
-        "dxvkfpslimit": "Sets a frame rate cap for DXVK games",
         "esync": "Esync 的目標是在 CPU 消耗很大的遊戲中減少 wineserver 的開銷。啟用可能會提高效能。",
         "fsync": "Fsync 的目標是在 CPU 消耗很大的遊戲中減少 wineserver 的開銷。啟用可能會提高受支援的 Linux 內核的效能。",
         "game_language": {
@@ -487,7 +428,6 @@
             "part7": " 在某些遊戲中跳過啟動器等。"
         },
         "preferSystemLibs": "自訂 Wine 版本(Wine- ge、Wine- lutris)隨它們的庫依賴項一起發布。啟用此選項，這些附帶的庫將被忽略，Wine 將載入系統庫。警告！如果不滿足依賴關系，可能會出現問題。",
-        "primerun": "Use dedicated graphics card to render game on multi-GPU systems. Only needed on gaming laptops or desktops that use a headless GPU for rendering (NVIDIA Optimus, AMD CrossFire)",
         "steam_path": {
             "info": "This path lets Heroic determine what version of Proton Steam uses, for adding non-Steam games to Steam."
         },
@@ -544,7 +484,6 @@
             "adaptiveSync": ""
         },
         "download_proton_steam": "",
-        "wine-hdr": "",
         "dxvknvapi": "",
         "disablePlaytimeSync": "",
         "WoW64": "",
@@ -569,10 +508,7 @@
     },
     "info": {
         "heroic": {
-            "beta": "Beta",
             "click-to-see-changelog": "點擊查看更新日誌",
-            "newReleases": "Update Available!",
-            "stable": "Stable",
             "version": "Heroic 版本"
         },
         "save-sync": {
@@ -586,9 +522,6 @@
         "requirements": "系統需求",
         "warning": "警告",
         "wine-path": "Wine 路徑",
-        "wine-prefix": {
-            "title": "Wine Prefix"
-        },
         "wine-repfix": {
             "message": "Wine uses what is called a WINEPREFIX to encapsulate Windows applications. This prefix contains the Wine configuration files and a reproduction of the file hierarchy of C: (the main disk on a Windows OS). In this reproduction of the C: drive, your game save files and dependencies installed via winetricks are stored."
         },
@@ -634,13 +567,9 @@
     },
     "login": {
         "alternative_method": "其它登入方式",
-        "epic": "Epic Games 登入",
         "gog": "GOG 登入",
         "message": "登入您的平台。您可以同時登入多個平台。",
-        "amazon": "Amazon 登入",
         "old-mac": "您的 macOS 版本是 {{version}}。需要 macOS 12 或以上版本才能登入。",
-        "zoom": "",
-        "itchio": "",
         "button": "登入",
         "logout_confirm": {
             "message": "您確定要登出嗎？",
@@ -665,10 +594,8 @@
         "description_gog": "",
         "description_zoom": "",
         "description_itchio": "",
-        "logged_in": "登入",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": "",
         "status": {
             "connected": "",
             "connected_as": "",
@@ -717,7 +644,6 @@
         },
         "moved": "移動完成",
         "moving": "移動遊戲中",
-        "new-heroic-version": "A new Heroic version was released!",
         "refresh": {
             "error": "不能從上遊獲取releases，可能是因為 Github API 的限制！請稍後再試。"
         },
@@ -746,7 +672,6 @@
         "advanced": {
             "key": "變數名稱",
             "placeHolderKey": "名稱",
-            "placeHolderValue": "例：Path/To/ExtraFiles",
             "title": "環境變數",
             "value": "數值",
             "placeHolderV": ""
@@ -854,7 +779,6 @@
         "autosync": "自動同步存檔",
         "autovkd3d": "自動在 Prefix 中安裝/更新 VKD3D",
         "change-target-exe": "選擇要執行的替代 EXE",
-        "checkForUpdatesOnStartup": "啟動時檢查 Heroic 更新",
         "crossover-version": "Crossover/Wine 版本",
         "custom_themes_path": "自訂主題路徑",
         "customWineProton": "自訂 Wine/Proton 路徑",
@@ -865,7 +789,6 @@
         "disable_controller": "停用控制器操作 Heroic",
         "discordRPC": "啟用 Discord 的 Rich Presence（活動狀態）",
         "download-no-https": "不使用 HTTPS 下載遊戲 （對 LanCache 等 CDN 有用）",
-        "dxvkfpslimit": "Limit FPS (DX9, 10 and 11)",
         "egs-sync": "與已安裝的 Epic Games 同步",
         "enableFSRHack": "啟用 FSR（需要支援的 Wine 版本）",
         "eosOverlay": {
@@ -904,11 +827,8 @@
         },
         "library_top_section": "遊戲庫頂部",
         "log": {
-            "copy-to-clipboard": "複製日誌內容至剪貼簿",
-            "current-log": "目前日誌",
             "instructions": "加入我們的 Discord，尋找與您的操作系統相符的頻道。分享此處顯示的日誌內容，並包含對問題的清晰描述以及任何相關訊息和細節。",
             "instructions_title": "如何回報問題？",
-            "last-log": "上一個日誌",
             "no-file": "未找到日誌檔案",
             "show-in-folder": "顯示日誌所在資料夾",
             "join-heroic-discord": "加入我們的 Discord",
@@ -974,7 +894,6 @@
         "prefered_language": "偏好語言（語言代碼）",
         "preferSystemLibs": "偏好系統庫",
         "runexe": {
-            "message": "將檔案拖曳到此處",
             "title": "在 Prefix 上執行 EXE 檔案",
             "description": ""
         },
@@ -989,7 +908,6 @@
         "select_theme": "選擇主題",
         "showfps": "顯示幀數（Directx 9，10 和 11）",
         "start-in-tray": "啟動時最小化",
-        "steamruntime": "使用 Steam 執行環境",
         "winecrossoverbottle": "CrossOver 容器",
         "wineprefix": "WinePrefix 資料夾",
         "wineversion": "Wine 版本",
@@ -1020,7 +938,6 @@
             "enableHelp": "幫助元件",
             "enableNewDesign": "新設計",
             "cometSupport": "",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "allow_installation_broken_anticheat": {
@@ -1056,7 +973,6 @@
             "info_label": ""
         },
         "dxfpslimit": "",
-        "enable-quick-sync-menu": "",
         "no-tray-icon": "",
         "analyticsOptIn": "",
         "verboseLogs": {
@@ -1095,7 +1011,6 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
@@ -1114,7 +1029,6 @@
         "wow64": {
             "description": ""
         },
-        "hdr-description": "",
         "showfps-description": "",
         "hideChangelogsOnStartup-description": "",
         "disableGOGAffiliate": "",
@@ -1152,14 +1066,11 @@
         },
         "enableFSRHack-description": "",
         "offlinemode-description": "",
-        "checkForUpdatesOnStartup-description": "",
         "disableUMU-description": "",
         "gamemode-description": "",
         "alt-aurelia-bin": "選擇替代的 Nile 二進位檔案",
         "steamLaunchTarget": {
             "downloadBuild": "下載",
-            "missingRuntime": "未安裝 VCRuntime",
-            "missingBuild": "",
             "info": {
                 "none": "",
                 "runtime": "",
@@ -1227,7 +1138,6 @@
         "backups-restored-body": "",
         "gamepad-deadzone": "",
         "fsr4Upgrade-description": "",
-        "backupSize": "",
         "dlssUpgrade-description": "",
         "backups-error-incomplete": "",
         "backups-restored-title": "",
@@ -1330,7 +1240,6 @@
             "log": "日誌",
             "other": "其它",
             "sync": "同步雲端存檔",
-            "wineExt": "Wine 擴充元件",
             "systemInformation": "系統資訊",
             "gamescope": "",
             "legacy": "",
@@ -1343,8 +1252,6 @@
         "open-config-file": "開啟配置檔案",
         "reset-heroic": "重置 Heroic",
         "saves": {
-            "label": "Save Location:",
-            "warning": "雲端存檔功能處於測試階段，請在同步前備份您的存檔（以防出現問題）",
             "not_supported": "",
             "gog_linux_native_warning": ""
         },
@@ -1362,7 +1269,6 @@
                 "help4": "",
                 "description": ""
             },
-            "details": "內容",
             "title": {
                 "resetHeroic": "重置 Heroic",
                 "clearCache": "清理快取",
@@ -1377,8 +1283,6 @@
             }
         },
         "systemInformation": {
-            "systemSpecifications": "系統規格：",
-            "showDetailed": "顯示詳細系統規格",
             "gpu": "顯示卡：",
             "software": "軟體：",
             "os": "作業系統：",
@@ -1388,22 +1292,12 @@
             "gpuDriver": "驅動程式：{{driverVersion}}",
             "memory": "記憶體：",
             "systemModel": "系統型號：",
-            "cpuDescription": "{{numOfCores}}x {{modelName}}",
             "gpuWithNumber": "GPU {{number}}：",
-            "legendaryVersion": "",
             "steamDeck": "",
-            "gogdlVersion": "",
             "osNameFlatpak": "",
-            "cometVersion": "",
-            "memoryStats": "",
-            "heroicVersion": "",
-            "nileVersion": "",
             "memoryUsage": "",
             "cpuCores": "",
             "memoryPercent": ""
-        },
-        "experimental_features": {
-            "title": "實驗性功能"
         },
         "launchOptions": "啟動選項…",
         "legacy_warning": "",
@@ -1435,7 +1329,6 @@
             "system": "",
             "maintenance": "",
             "behaviour": "",
-            "binaries": "",
             "graphics": "",
             "runtimes": "",
             "gameplay": "",
@@ -1525,10 +1418,7 @@
     },
     "Settings": "設定",
     "sidebar": {
-        "collapse": "收起側邊欄",
-        "uncollapse": "展開側邊欄",
-        "console": "",
-        "storesLogin": "儲存登入訊息"
+        "console": ""
     },
     "status": {
         "installing": "正在安裝",
@@ -1545,7 +1435,6 @@
     },
     "toolbox": {
         "settings": {
-            "default-wineprefix": "為新配置選擇預設 Prefix 資料夾",
             "wineprefix": "為新的 Wine Prefix 選擇資料夾"
         }
     },
@@ -1565,17 +1454,12 @@
         "edit": "",
         "remove": ""
     },
-    "Update Available!": "Update Available!",
     "userselector": {
-        "discord": "Discord",
         "logging_out": "Logging out",
         "logout": "登出",
-        "logout_confirmation": "您確定要登出嗎？",
-        "manageaccounts": "管理帳號",
         "quit": "退出",
         "cancel": "取消",
-        "quitMessage": "您確定要退出嗎？",
-        "manage": ""
+        "quitMessage": "您確定要退出嗎？"
     },
     "webview": {
         "controls": {
@@ -1596,7 +1480,6 @@
             "title": "Wine 管理員",
             "unzipping": "解壓縮",
             "search": "",
-            "loading": "",
             "open_folder": "",
             "update": "Update",
             "settings": "設定",
@@ -1607,13 +1490,6 @@
         "size": "大小",
         "notes": ""
     },
-    "externalLink": {
-        "dontAskAgain": "不再詢問",
-        "warning": "您即將打開一個外部連結。"
-    },
-    "wiki_info": {
-        "not_found": "我們找不到額外的信息。"
-    },
     "dlc": {
         "size": "大小",
         "actions": "操作",
@@ -1623,7 +1499,6 @@
     },
     "amazon": "亞馬遜",
     "Amazon Games": "Amazon 遊戲",
-    "prime-gaming": "Prime Gaming",
     "winetricks": {
         "install": "安裝",
         "loading": "載入中",
@@ -1670,48 +1545,23 @@
         "back": "返回",
         "sidebar": {
             "welcome": {
-                "title": "",
                 "intro": ""
             },
-            "quit": "",
-            "docs": "",
-            "library": "",
-            "community": "",
-            "accessibility": "",
-            "wine": "",
-            "login": "",
-            "settings": "",
-            "downloads": "",
-            "accounts": "",
-            "stores": "",
             "version": "",
             "generalTitle": "一般",
-            "communityIntro": "",
             "welcomeTitle": "",
             "general": "",
-            "versionTitle": "",
-            "communitySectionTitle": ""
+            "versionTitle": ""
         },
         "library": {
             "gameCard": "",
             "welcome": {
-                "title": "",
-                "intro2": "",
-                "intro": "",
-                "title2": ""
+                "intro": ""
             },
-            "filters": "",
             "search": "",
-            "refresh": "",
             "end": {
-                "intro": "",
-                "title": ""
+                "intro": ""
             },
-            "viewToggle": "",
-            "categories": "",
-            "sortInstalled": "",
-            "sortOptions": "",
-            "addGame": "",
             "sectionActionsTitle": "",
             "filterControls": "",
             "welcomeTitle": "",
@@ -1747,16 +1597,13 @@
     "launch": {
         "options": "啟動選項…"
     },
-    "amazon-luna": "",
     "emptyLibrary": {
-        "noGames": "",
         "noResults": "",
         "description": "",
         "noResultsTitle": "",
         "title": "",
         "backupHint": ""
     },
-    "zoom-store": "",
     "wineExplanation": {
         "proton-ge": "",
         "gpt": "",
@@ -1802,16 +1649,11 @@
             "label": "商店區域"
         },
         "filters": {
-            "moreFilters": "",
             "ageRating": "",
-            "os": "作業系統：",
             "price": "",
-            "activeCount_other": "",
             "hideDlcs": "",
             "ageRatingOption": "",
             "genres": "",
-            "activeCount_one": "",
-            "lessFilters": "",
             "rating": "",
             "sort": "",
             "genresPlaceholder": "",
@@ -1857,11 +1699,6 @@
         "currency": {
             "label": ""
         },
-        "view": {
-            "label": "",
-            "list": "",
-            "grid": ""
-        },
         "storeBadge": {
             "gmgDrmHint": "",
             "gmgHint": "",
@@ -1883,12 +1720,6 @@
         }
     },
     "console": {
-        "update": {
-            "hintPrefix": "",
-            "body": "",
-            "title": "",
-            "hintSuffix": ""
-        },
         "sort": {
             "label": "",
             "last_played": "",
@@ -1904,7 +1735,6 @@
             "launch": "啟動中",
             "sort": "",
             "navigate": "",
-            "quit": "",
             "change_store": "",
             "hold_quit": "",
             "toggle_installed": ""
@@ -1983,64 +1813,6 @@
         }
     },
     "Accounts": "",
-    "itchio-store": "",
-    "Update available!": "Update Available!",
-    "support": {
-        "actions": {
-            "open": "開啟",
-            "sendEmail": "",
-            "shop": "",
-            "copyEmail": ""
-        },
-        "donations": {
-            "github": {
-                "description": ""
-            },
-            "kofi": {
-                "description": ""
-            },
-            "description": "",
-            "paypal": {
-                "description": ""
-            },
-            "patreon": {
-                "description": ""
-            },
-            "title": ""
-        },
-        "affiliates": {
-            "title": "",
-            "gmg": {
-                "description": ""
-            },
-            "humble": {
-                "description": ""
-            },
-            "description": "",
-            "gog": {
-                "description": ""
-            }
-        },
-        "email": {
-            "label": ""
-        },
-        "title": "",
-        "tags": {
-            "gameKeys": "",
-            "tip": "",
-            "bundles": "",
-            "sponsor": "",
-            "membership": "",
-            "drmFree": "",
-            "donation": ""
-        },
-        "description": "",
-        "partnerships": {
-            "title": "",
-            "description": ""
-        },
-        "headline": ""
-    },
     "cloudSync": {
         "back": "返回",
         "button": {

@@ -48,8 +48,7 @@ import {
 import type { SteamInstallLibrary } from 'common/types/steam'
 import { join } from 'path'
 import SteamGame from './games'
-import { dryRunLanguages } from './languages'
-import { dryRunDlcs } from './install_dlcs'
+import { dryRunLanguages, dryRunDlcs } from './helpers'
 import { withLinuxRuntimeEvents } from './linux_runtime'
 import {
   notifyRecentGamesChanged,

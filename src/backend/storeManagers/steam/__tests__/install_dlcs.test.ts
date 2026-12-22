@@ -1,4 +1,4 @@
-import { dlcSelectionArgs, dryRunDlcs } from '../install_dlcs'
+import { dlcSelectionArgs, dryRunDlcs } from '../helpers'
 
 describe('dryRunDlcs', () => {
   it('is empty for older Aurelia', () => {

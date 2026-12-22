@@ -2,7 +2,7 @@ import {
   defaultStoresFilters,
   normalizeStoresFilters,
   withStoreEnabled
-} from '../storesFilters'
+} from '../games'
 
 describe('normalizeStoresFilters', () => {
   it('defaults every store to enabled when nothing was stored', () => {

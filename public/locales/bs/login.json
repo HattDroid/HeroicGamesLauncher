@@ -19,10 +19,6 @@
         "part7": "authorization code broj",
         "part8": "u polju za unos ispod i kliknite na dugme za prijavu."
     },
-    "status": {
-        "error": "Greška",
-        "loading": "Učitavanje liste video igara, sačekajte"
-    },
     "welcome": "Dobrodošli!",
     "itchio": {
         "paste_and_login": "",

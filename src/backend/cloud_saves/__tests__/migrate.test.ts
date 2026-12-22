@@ -8,11 +8,11 @@ import {
 import { tmpdir } from 'os'
 import { join } from 'path'
 
-import { copyMissingSaveFiles } from '../migrate'
 import {
+  copyMissingSaveFiles,
   getSavePathMigrations,
   shouldPreserveSavePaths
-} from '../save_path_migrations'
+} from '../migrate'
 
 const directories: string[] = []
 

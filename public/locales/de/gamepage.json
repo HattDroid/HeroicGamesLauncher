@@ -11,7 +11,6 @@
             "message": "Dies kann eine längere Zeit in Anspruch nehmen, trotzdem fortfahren?",
             "path": "Auswählen, wohin du es verschieben möchtest",
             "title": "Spieleinstallation verschieben",
-            "steamMessage": "Der Speicher-Manager von Steam wird sich öffnen um dieses Spiel auf ein anderes Laufwerk zu verschieben. Heroic führt danach eine Aktualisierung durch.",
             "steam-warning": "Dies kann eine lange Zeit dauern. Steam muss während dem verschieben geschlossen sein.",
             "steam-duplicate": {
                 "keep-destination": "Zielkopie behalten",
@@ -69,7 +68,6 @@
         "wineprefix": "Wine-Präfix-Ordner auswählen",
         "yes": "JA",
         "close": "Schließen",
-        "select-install-path": "Wählen Sie den Steam-Installationspfad aus",
         "warning": {
             "title": "Warnung"
         },
@@ -105,7 +103,6 @@
         },
         "remove_from_favourites": "Aus Favoriten entfernen",
         "remove_from_recent": "Aus „Zuletzt gespielte Spiele“ entfernen",
-        "run-exe-first": "Zuerst Installationsprogramm ausführen",
         "running-setup": "Installationsprogramm wird ausgeführt...",
         "sideload": {
             "edit": "Anwendung/Spiel bearbeiten"
@@ -168,11 +165,9 @@
         "changelogFor": "Änderungsprotokoll für {{gameTitle}}",
         "modify": "Installation anpassen",
         "extra_info": "Zusätzliche Infos",
-        "install_info": "Installationsinfo",
         "achievements": "Erfolge",
         "details": "Spieldetails",
         "tabs": "Spielinformationen",
-        "overview": "Überblick",
         "hoursPlayedShort": "{{hours}} Stunden",
         "about": "Über Heroic",
         "detailsSection": "Details",
@@ -210,14 +205,11 @@
         "size": "Größe",
         "syncsaves": "Spielstände synchronisieren",
         "version": "Version",
-        "apple-gaming-wiki": "AppleGamingWiki-Bewertung",
         "clickToOpen": "Zum Öffnen klicken",
         "game-scores": "Spielbewertungen",
-        "installedInfo": "Installierte Informationen",
         "protondb-compatibility-info": "Proton-Kompatibilitätsstufe",
         "steamdeck-compatibility-info": "Steam-Deck-Kompatibilität",
         "third-party-app": "Externer Manager",
-        "genres": "Genre",
         "steamdeck": {
             "unsupported": "Nicht unterstützt",
             "verified": "Verifiziert",
@@ -225,7 +217,6 @@
             "playable": "Spielbar"
         },
         "developer": "Entwickler",
-        "dlcs": "DLCs",
         "dlc": {
             "enabled": "Aktiviert — klicken zum deaktivieren",
             "notBought": "Nicht im Besitz",
@@ -242,7 +233,6 @@
         "wineprefix": "Wine-Präfix",
         "wineversion": "Wine-Version",
         "anticheat-warning": {
-            "message": "Die Unterstützung vom Anticheat-System ist kaputt oder wurde verweigert. Das Spiel wird nicht funktionieren. Möchtest Du es trotzdem installieren?",
             "title": "Anticheat-Unterstützung defekt/abgelehnt",
             "cancel": "Nein",
             "install": "Ja (Ich verstehe, dass es nicht funktionieren wird)",
@@ -306,36 +296,8 @@
             "syncing": "Spielstände werden synchronisiert"
         },
         "launching": "Wird gestartet",
-        "ubisoft": "Ubisoft Connect wird installiert …",
-        "prerequisites": "Installiere Voraussetzungen",
         "winetricks": "Winetricks-Pakete werden installiert",
         "redist": "Redistributables werden installiert",
-        "steam": {
-            "installing": "Wird installiert",
-            "pleaseWait": "Bitte warten...",
-            "compatibility": "Nicht alle Spiele werden funktionieren. Jene, die funktionieren, können anders als erwartet laufen.",
-            "install": "Steam installieren",
-            "notification": "Heroic wird dich benachrichtigen, sobald die Installation fertig ist.",
-            "install-path": "Steam-Installationspfad",
-            "launching": "Steam wird gestartet...",
-            "macOS": "macOS 14.0 und höher",
-            "ram": "8GB RAM",
-            "recommended": "Für eine bessere Erfahrung empfohlene Systemvoraussetzungen",
-            "abort": "Installation abbrechen",
-            "installation": "Steam-Installationspfad",
-            "cancel": "Installation abbrechen",
-            "compatibility-layer-not-available": "Kompatibilitätsschicht nicht verfügbar. Bitte installiere zuerst eine aus „Einstellungen > Wine-Manager.",
-            "crossover": "Wenn du Crossover installiert hast, brauchst du das nicht mehr, da es Steam problemlos ausführen kann.",
-            "downloading": "Lädt {{percent}}% herunter",
-            "hardware": "Apple Silicon M1+ (für Intel-Macs funktioniert Steam mit Crossover)",
-            "launch": "Starte Steam mit der Heroic-Kompatibilitätsschicht",
-            "install-tooltip": "Hiermit wird die Windowsversion von Steam des Spiels installiert. Unter Verwendung einer Heroic-Kompatibilitätsschicht. \n\nEinige Spiele, besonders ältere Titel oder sehr neue 3D-Spiele, oder solche mit Anti-Cheat-Komponenten, könnten möglicherweise nicht richtig funktionieren. \n\n    ",
-            "patience": "Wenn du fortfahren möchtest, sei bitte geduldig da der Vorgang einige Minuten benötigt. Die Dauer hängt von deiner Internetverbindung und der Systemkonfiguration ab.",
-            "select-path": "Wähle den Installationspfad für Steam",
-            "specificVersion-pt1": "Dies wird eine spezifische Steamversion herunterladen, von",
-            "specificVersion-pt2": "archive.org",
-            "specificVersion-pt3": "durch Heroic nutzbar gemacht, da neuere Steam-Versionen nicht unter macOS funktionieren."
-        },
         "releaseDate": "Veröffentlicht",
         "steam-family-share": "Steam Familie teilen"
     },
@@ -398,7 +360,6 @@
             "content": "Verwende diese Funktion NICHT dafür.<br />Logge dich stattdessen im Store ein, suche das Spiel in deiner Bibliothek, öffne den Installationsdialog und klicke auf die Schaltfläche &quot;Spiel importieren&quot;"
         },
         "images": {
-            "summary": "Bilder",
             "heading": "Wähle ein Deckbild für das Spiel aus",
             "preview": "Vorschau",
             "subheading": "Wähle ein quadratisches Deckbild und füge einen Hero Banner hinzu, oder durchsuche die SteamGridDB"
@@ -529,7 +490,6 @@
         "other": "Other"
     },
     "status": {
-        "clickToUpdate": "Zum Aktualisieren klicken",
         "gameNotAvailable": "Spiel nicht verfügbar",
         "hasUpdates": "Neue Version verfügbar!",
         "installed": "Installiert",
@@ -546,15 +506,12 @@
         "uninstalling": "Wird deinstalliert",
         "updating": "Spiel wird aktualisiert",
         "playing": "Wird gespielt",
-        "moving-files": "Datei verschieben '{{file}}': {{percent}}%",
         "syncingSaves": "Spielstände werden synchronisiert",
         "launching": "Wird gestartet",
-        "ubisoft": "Ubisoft wird installiert …",
         "downloading": "Wird heruntergeladen",
         "extracting": "Wird extrahiert",
         "gog-goodie": "Dieses Spiel scheint nicht installiert werden zu können. Überprüfe herunterladbare Inhalte auf https://gog.com/account",
         "goodie": "Kann nicht installiert werden",
-        "prerequisites": "Installiere Voraussetzungen",
         "winetricks": "Winetricks-Fehlerkorrekturen anwenden",
         "redist": "Installiere weiterverteilbare Komponenten ({{redist}})",
         "importing": "Importiere",
@@ -578,10 +535,8 @@
         "settings": "Einstellungen",
         "store": "Store-Seite",
         "verify": "Auf Fehler überprüfen und reparieren",
-        "extraInfo": "Zusatzinformation",
         "logs": "Logs",
         "categories": "Kategorien",
-        "more": "",
         "options": "Options"
     },
     "help": {

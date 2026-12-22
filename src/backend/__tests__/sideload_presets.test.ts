@@ -12,9 +12,9 @@ import {
 } from 'common/sideload_presets'
 import {
   getPresetCandidatePaths,
-  getPresetSearchRoots
-} from 'backend/storeManagers/sideload/preset_paths'
-import { getPresetWinePrefix } from 'backend/storeManagers/sideload/presets'
+  getPresetSearchRoots,
+  getPresetWinePrefix
+} from 'backend/storeManagers/sideload/presets'
 
 const publicPresetsFolder = resolve(__dirname, '../../..', 'public', 'presets')
 

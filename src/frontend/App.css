@@ -33,13 +33,6 @@ body {
   min-height: 100vh;
 }
 
-.App .Sidebar {
-  grid-area: sidebar;
-  max-height: 100vh;
-  position: sticky;
-  top: 0px;
-}
-
 .App .content {
   container: main-content / inline-size;
   display: flex;
@@ -153,14 +146,6 @@ to another page but still use the elements of the current page */
 
 .icons > * {
   cursor: pointer;
-}
-
-.smallMessage {
-  font-size: var(--text-md);
-  width: 100%;
-  max-width: 513px;
-  white-space: break-spaces;
-  padding-top: 4px;
 }
 
 svg.disabled {

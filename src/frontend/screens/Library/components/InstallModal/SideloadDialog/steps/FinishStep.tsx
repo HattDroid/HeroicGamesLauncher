@@ -1,6 +1,9 @@
 import { CircleCheck, MonitorX } from 'lucide-react'
-import { InstallPlatform, WineInstallation } from 'common/types'
-import { ParsedProtonShorctut } from 'common/types/proton_shorctuts'
+import {
+  InstallPlatform,
+  WineInstallation,
+  ParsedProtonShorctut
+} from 'common/types'
 import {
   Alert,
   CachedImage,

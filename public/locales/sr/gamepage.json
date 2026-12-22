@@ -21,7 +21,6 @@
         },
         "remove_from_favourites": "Уклони из омиљених",
         "remove_from_recent": "Уклони из недавног",
-        "run-exe-first": "Прво покрени инсталацију",
         "running-setup": "Покретање подешавања",
         "details": "Детаљи",
         "changelog": "",
@@ -59,10 +58,8 @@
         "protondb": "Проверите компатибилност",
         "removeFromSteam": "Уклони из Steam-а",
         "verify": "Провери и поправи",
-        "extraInfo": "Ектра Инфо",
         "logs": "Дневници",
         "categories": "Категорије",
-        "more": "",
         "options": "Опције"
     },
     "box": {
@@ -77,7 +74,6 @@
             "message": "Ово може потрајати дуже време, јесте ли сигурни?",
             "path": "Изаберите где желите да померите",
             "title": "Померите инсталацију игре",
-            "steamMessage": "",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -185,12 +181,10 @@
             "version": "",
             "toggle": ""
         },
-        "install_info": "",
         "extra_info": "",
         "achievements": "",
         "details": "Детаљи игре",
         "tabs": "",
-        "overview": "",
         "hoursPlayedShort": "",
         "about": "",
         "heroicLogoAlt": "Heroic Games Launcher",
@@ -229,9 +223,7 @@
         "syncsaves": "Синхронизуј сачувано",
         "version": "Верзија",
         "game-scores": "Резултати игре",
-        "apple-gaming-wiki": "АпплеГамингВики Ратинг",
         "clickToOpen": "Кликните да отворите",
-        "installedInfo": "Инсталиране информације",
         "protondb-compatibility-info": "Протонски ниво компатибилности",
         "steamdeck-compatibility-info": "СтеамДецк компатибилност",
         "third-party-app": "",
@@ -242,13 +234,11 @@
             "unsupported": ""
         },
         "developer": "",
-        "genres": "",
         "dlc": {
             "enabled": "",
             "notBought": "",
             "disabled": ""
         },
-        "dlcs": "",
         "scoreNotAvailable": ""
     },
     "install": {
@@ -322,7 +312,6 @@
             "syncing": "Синхронизовање чувања"
         },
         "launching": "Лансирање",
-        "ubisoft": "Инсталирање Убисофт Цоннецт-а",
         "winetricks": "",
         "redist": "",
         "releaseDate": "",
@@ -387,7 +376,6 @@
             "title": ""
         },
         "images": {
-            "summary": "",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -518,7 +506,6 @@
         "other": ""
     },
     "status": {
-        "clickToUpdate": "Кликните да бисте ажурирали",
         "gameNotAvailable": "Игра није доступна",
         "hasUpdates": "Нова верзија је доступна!",
         "installed": "Инсталирано",
@@ -535,10 +522,8 @@
         "uninstalling": "Деинсталирање",
         "updating": "Ажурирање игре",
         "playing": "Играње",
-        "moving-files": "Премештање датотеке „[Кс13Кс]“: [Кс24Кс] ",
         "syncingSaves": "Синхронизовање чувања",
         "launching": "Лансирање",
-        "ubisoft": "Инсталирање Убисофта",
         "downloading": "Преузимање",
         "extracting": "Екстракција",
         "gog-goodie": "Чини се да се ова игра не може инсталирати. Проверите садржај за преузимање на хттпс://гог.цом/аццоунт",

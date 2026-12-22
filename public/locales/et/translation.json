@@ -1,8 +1,6 @@
 {
     "accessibility": {
-        "actions_font_family_no_default": "Toimingute fondiperekond (Vaikimisi):",
         "all_tiles_in_color": "Näita kõiki mänguplaate värviliselt",
-        "content_font_family_no_default": "Sisu fondiperekond (Vaikimisi: ",
         "fonts": "Fondid",
         "title": "Ligipääsetavus",
         "zoom": "Suum",
@@ -23,7 +21,6 @@
     "All": "Kõik",
     "anticheat": {
         "anticheats": "Sohivastased meetmed",
-        "may_not_work": "See ei pruugi toimida, sest sohitegemisvastase tarkvara tugi on keelatud või katki.",
         "reference": "Viide",
         "source": "Allikas",
         "status": "Olek",
@@ -66,10 +63,6 @@
                 "message": "CrossOveri pudelit \"{{bottle_name}}\" pole olemas, ei saa käivitada!",
                 "title": "CrossOveri pudelit ei leitud"
             },
-            "diskspace": {
-                "message": "Ei ole piisavalt vaba kettaruumi",
-                "title": "Ei ole ruumi"
-            },
             "dxvk": {
                 "message": "Viga DXVK/VKD3D installimisel! Palun kontrollige ühendust!",
                 "title": "DXVK/VKD3D viga"
@@ -87,31 +80,15 @@
                 "message": "Kinnipüüdmata erand:{{newLine}}{{error}}{{newLine}}{{newLine}} Teavitage erandist meie GitHubi repositooriumis.",
                 "title": "Tekkis ootamatu erand!"
             },
-            "update": {
-                "message": "Midagi läks uuendusega valesti, palun kontrollige logisid või proovige hiljem uuesti!",
-                "title": "Viga uuendamisel"
-            },
-            "wine-not-found": {
-                "invalid": "The selected wine version was not found. Install it or select a different version in the game's settings{{newline}}Version: {{version}}{{newline}}Path: {{path}}",
-                "message": "Wine'i versiooni pole valitud. Kontrolli mängu seadeid!",
-                "title": "Wine'i ei leitud"
-            },
             "winetricks": {
                 "message": "Winetricks tagastas jooksmise ajal järgmise vea:{{newLine}}{{error}}",
                 "title": "Winetricksi viga"
             },
             "moving": "Viga mängu teisaldamisel {{error}}",
-            "ubisoft-connect": {
-                "message": "Ubisoft Connecti installimine mängu eesliitesse ebaõnnestus. Selle käsitsi installimiseks vaadake meie wiki lehte aadressil https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/How-to-install-Ubisoft-Connect-on-Linux-and-Mac.",
-                "title": "Ubisoft Connect"
-            },
             "legendary": {
                 "generic": "Esines tõrge! Proovige oma Epic kontost välja logida ja uuesti sisse logida. {{newline}}  {{error}}"
             },
             "steam": {
-                "error": "Steami programmi ei leitud. Paigaldamine oli ilmselt kasutaja poolt tühistatud või ebaõnnestus Steami poolel.",
-                "message": "Steami paigaldamine ebaõnnestus! Palun lugege hoolikalt juhiseid ja proovige uuesti! {{paragraph}}{{error}}",
-                "title": "Steami viga",
                 "running": "Steam töötab. Sulgege Steam ja proovige uuesti, või taaskäivitage Steam ühe korra, et Heroic saaks hallata otseteid samal ajal, kui Steam töötab.",
                 "running-gamemode": "Peate Steami ühe korra taaskäivitama, et Heroic saaks sellel seadmel Steami otseteid hallata. Taaskäivitage Steam ja proovige uuesti.",
                 "language-change": "Ei suutnud {{game}} keelt vahetada",
@@ -137,17 +114,6 @@
                 "title": "Ei suutnud mängu versiooni vahetada"
             },
             "steam-move-no-library": "Valige Steami varamu kaust, kuhu mäng liigutada."
-        },
-        "info": {
-            "update": {
-                "changelog": "Ava muudatuste logi",
-                "detail": "Kas soovite uuenduse taustal alla laadida?",
-                "message": "There is a new Version available!",
-                "message-finished": "Kas soovite Heroicu nüüd taaskäivitada?",
-                "title": "Heroic Games Launcher",
-                "title-finished": "Uuendus lõpetatud",
-                "detailNoAutoupdate": "Teie pakiformaat ei toeta automaatseid uuendusi. Palun kasutage uuendamiseks oma pakihaldurit."
-            }
         },
         "no": "EI",
         "ok": "OK",
@@ -182,7 +148,6 @@
             "title": "Otseteed"
         },
         "sync": {
-            "button": "Valige",
             "error": "Sobimatu tee",
             "title": "Valige salvestuste kaust"
         },
@@ -231,11 +196,6 @@
         "dontShowAgain": "Ära enam näita",
         "choose-nile-binary": "Valige Nile programm",
         "update": "Uuenda",
-        "changelog": "Muudatuste nimekiri",
-        "postpone": "Hiljem",
-        "launchAnyway": "Mängi siiski",
-        "shaderPreCachingDisabledMessage": "Steami Shader Pre-cache (shaderite ettelaadimine) on keelatud. Palun lülitage see töölauarežiimis Steami seadetest sisse, et mäng toimiks UMU-ga korralikult.",
-        "shaderPreCachingDisabledTitle": "Shaderite ettelaadimine keelatud",
         "cancel": "Tühista",
         "steam": {
             "cloudIncomplete": {
@@ -262,11 +222,8 @@
     },
     "button": {
         "cancel": "Tühista",
-        "go_to_library": "Mine varamusse",
         "login": "Logi sisse",
         "sync": "Sünkrooni",
-        "syncing": "Sünkroonimine",
-        "unsync": "Mittesünkroniseerimine",
         "continue": "Jätka",
         "close": "Sulge",
         "backToLibrary": "Tagasi varamusse"
@@ -308,7 +265,6 @@
         "label": {
             "disk": "Ketas",
             "speed": "Allalaadimine",
-            "unit": "MB/s",
             "disk-write": "Kettale kirjutamine"
         },
         "link": "Allalaadimised",
@@ -336,18 +292,7 @@
             "unlimited": "Piiramatu",
             "short": "Limiit {{value}}",
             "tooltip": "Allalaadimise limiit: {{limit}} (≈ {{speed}})"
-        },
-        "screen-off-error": {
-            "message": "",
-            "title": ""
-        },
-        "post-action": {
-            "shutdown": "",
-            "suspend": "",
-            "none": "",
-            "enable": ""
-        },
-        "screen-off": ""
+        }
     },
     "epic": {
         "offline-notification-body": "Võrguteenused ei pruugi täielikult töötada, kuna Epic Gamesi serverid on võrguühenduseta!",
@@ -435,19 +380,11 @@
     },
     "globalSettings": "Globaalsed seaded",
     "GOG": "GOG",
-    "gog-store": "GOG Pood",
     "header": {
-        "hide_non_available_games": "Hide non-available games",
-        "ignore_hidden": "Ignoreeri peidetud",
         "platform": "Platvorm",
-        "show_all_games": "Näita kõiki mänge",
-        "show_available_games": "Näita mänge, mida pole saadaval",
         "show_favourites_only": "Näita ainult lemmikuid",
-        "show_hidden": "Näita peidetud",
-        "store": "Filtreeri poodi",
         "filters": "Filtrid",
         "show_installed_only": "Näita ainult paigaldatud",
-        "uncategorized": "Pole kategoorias",
         "reset": "Lähtesta",
         "select_all": "Vali kõik",
         "categories": "Kategooriad",
@@ -457,7 +394,6 @@
         "show_third_party_managed_only": "Näita ainult kolmanda osapoole hallatud",
         "show_updates_only": "Näita ainult uuendustega mänge",
         "platforms": "Platform",
-        "stores": "Poed",
         "display": "Kuva",
         "hidden": "Peidetud",
         "non_available": "Pole saadaval",
@@ -468,8 +404,6 @@
         "filters_applied_one": "{{count}} filter rakendatud",
         "show_bundles_only": "Komplektidest",
         "show_free_only": "Tasuta",
-        "itchio_bundle_category": "Itch.io komplekt",
-        "itchio_software_category": "Itch.io tarkvara ja materjalid",
         "show_itchio_software_only": ""
     },
     "help": {
@@ -477,7 +411,6 @@
         "custom_themes_path": "Ärge kasutage CSS faile allikatest, mida te ei usalda. Kui kahtlete, küsige meie arvustust Discordi kanalis.",
         "custom_themes_wiki": "Leiate meie vikist rohkem infot kohandatud teemade lisamise kohta. Kliki siia.",
         "dxvk": "DXVK on Vulkanil põhinev tõlkekiht DirectX 9, 10 ja 11 mängude jaoks. Lubamine võib parandada ühilduvust. Võib põhjustada probleeme, eriti vanemate DirectX-mängude puhul.",
-        "dxvkfpslimit": "Kehtestab kaadrisageduse piirangu DXVK mängude jaoks",
         "esync": "Esync on tähtis ainult Proton 10 ja vanemate parandatud Wine'i versioonide puhul. See eemaldati Proton 11-st ja upstream Wine eirab seda.",
         "fsync": "Fsync'i kasutatakse ainult varuvariandina, kui NTSync pole saadaval, näiteks kernelitel vanemad kui 6.14 või kui /dev/ntsync pole saadaval.",
         "game_language": {
@@ -495,7 +428,6 @@
             "part7": " et jätta mõnedes mängudes käivitaja vahele jne."
         },
         "preferSystemLibs": "Kohandatud Wine versioonid (Wine-GE, Wine-Lutris) tarnitakse koos nende teegi sõltuvustega. Selle valiku lubamisel ignoreeritakse neid tarnitud teeke ja Wine laadib selle asemel süsteemiteeke. Hoiatus! Kui sõltuvusi ei täideta, võib tekkida probleeme.",
-        "primerun": "Mitme GPU-süsteemides mängu renderdamiseks kasutage spetsiaalset graafikakaarti. Vajalik ainult mängusülearvutites või lauaarvutites, mis kasutavad renderdamiseks peata GPU-d (NVIDIA Optimus, AMD CrossFire)",
         "steam_path": {
             "info": "See asukoht lubab Heroicul määrata, millist Protoni versiooni Steam kasutab, et lisada Steamiväliseid mänge Steami."
         },
@@ -555,7 +487,6 @@
         "dxfpslimit": "Kehtestab kaadrisageduse piirangu DirectX mängude (9-12) jaoks",
         "download_proton_steam": "Kui lubatud, laetakse GE-Proton alla otse Steami ühilduvustööriistade kausta, mitte Heroicu vaikimisi teele. See kasutab Steami vaiketeed, mis on määratud üleval 'Steami vaiketee' valikus.",
         "advertiseAvxForRosetta": "Lubab toe AVX käsustiku jaoks, kui mängite Windowsi mänge Apple Siliconi Mac-idel läbi Rosetta. See võib olla vajalik teatud mängude jaoks, mis vajavad AVX-i tuge, näiteks \"Death Stranding\".",
-        "wine-hdr": "HDR täiustab värve võimendades eredaid kohti ja pakkudes sügavamat kontrasti. HDR-i toimimiseks peavad nii ekraan kui ka mäng seda toetama.",
         "wine-wayland": "Wine-Waylandi draiver lubab mängudel käivituda natiivselt läbi Waylandi kuvaprotokolli. See on siiani eksperimentaalne ning selle lubamine võib mõned mängud katki teha. GE-Protonil ja Proton-CachyOS-il kasutab see PROTON_ENABLE_WAYLAND sätet; Valve'i Proton võib seda eirata.",
         "analytics": "Lubab Heroicul koguda 100% anonüümseid kasutusandmeid, et rakendust paremaks teha. Nõuab restarti.",
         "WoW64": "Uus WoW64 režiim jooksutab 32-bitiseid Windowsi mänge 64-bitisel Wine'i prefiksil ilma 32-bitiste juhtmasina teekideta. Wine 11 toetab seda täielikult, aga Protoni puhul peab selle eraldi valima.",
@@ -577,10 +508,7 @@
     },
     "info": {
         "heroic": {
-            "beta": "Beeta",
             "click-to-see-changelog": "Klikkige, et näha muudatuste nimekirja",
-            "newReleases": "Uuendus saadaval!",
-            "stable": "Stabiilne",
             "version": "Heroicu versioon"
         },
         "save-sync": {
@@ -594,9 +522,6 @@
         "requirements": "Süsteeminõuded",
         "warning": "Hoiatus",
         "wine-path": "Wine'i asukoht",
-        "wine-prefix": {
-            "title": "Wine prefiks"
-        },
         "wine-repfix": {
             "message": "Wine kasutab Windowsi rakenduste kapseldamiseks nn WINEPREFIXi. See eesliide sisaldab Wine'i konfiguratsioonifaile ja C: (Windows OSi põhiketta) failihierarhia reproduktsiooni. Sellesse C: ketta reproduktsiooni salvestatakse teie mängu salvestusfailid ja winetricks'i kaudu paigaldatud sõltuvused."
         },
@@ -642,13 +567,9 @@
     },
     "login": {
         "alternative_method": "Alternatiivne sisselogimine",
-        "epic": "Epic Gamesi sisselogimine",
         "gog": "GOG-i sisselogimine",
         "message": "Logi sisse mis tahes poodi, kus teil on aktiivne konto, et näha kõiki mänge oma varamus. Võite olla neisse kõiki samaaegselt sisse logitud.",
-        "amazon": "Amazoni sisselogimine",
         "old-mac": "Teie macOS versioon on {{version}}. Sisselogimiseks on vajalik macOS 12 või uuem.",
-        "zoom": "Zoomi sisselogimine",
-        "itchio": "itch.io sisselogimine",
         "button": "Logi sisse",
         "logout_confirm": {
             "message": "Kas olete kindel, et soovite välja logida {{store}} poest?",
@@ -664,7 +585,6 @@
             },
             "activate": "Aktiveeri"
         },
-        "logged_in": "Logi sisse",
         "title_steam": "Steam",
         "description_amazon": "Kasseeri ja mängi mänge Amazon Prime Gaming poest.",
         "description_steam": "Osta ja mängi mänge Steam poest.",
@@ -676,7 +596,6 @@
         "description_itchio": "Avasta ja mängi indie-mänge itch.io poest.",
         "title_zoom": "Zoom Platform",
         "description_epic": "Osta ja mängi mänge Epic Games Store poest.",
-        "logged_in_as": "",
         "status": {
             "connected": "Ühendatud",
             "connected_as": "Ühendatud kui {{user}}",
@@ -725,7 +644,6 @@
         },
         "moved": "Teisaldamine on lõpule viidud",
         "moving": "Mängu liigutamine",
-        "new-heroic-version": "Ilmus uus Heroicu versioon!",
         "refresh": {
             "error": "Ei saanud hankida väljalaskeid upstream'ist, võib-olla Githubi API piirangute tõttu! Proovige hiljem uuesti."
         },
@@ -754,7 +672,6 @@
         "advanced": {
             "key": "Muutuja nimi",
             "placeHolderKey": "NIMI",
-            "placeHolderValue": "Nt: Teekond/Lisa/Failideni",
             "title": "Keskkonnamuutujad",
             "value": "Väärtus",
             "placeHolderV": "VÄÄRTUS"
@@ -862,7 +779,6 @@
         "autosync": "Automaatne salvestiste sünkroonimine",
         "autovkd3d": "VKD3D automaatne paigaldamine/uuendamine prefiksile",
         "change-target-exe": "Valige alternatiivne EXE käivitamiseks",
-        "checkForUpdatesOnStartup": "Kontrolli Heroicu uuendusi käivitamisel",
         "crossover-version": "Crossoveri/Wine'i versioon",
         "custom_themes_path": "Kohandatud teemade asukoht",
         "customWineProton": "Kohandatud Wine/Proton teed",
@@ -873,7 +789,6 @@
         "disable_controller": "Keela Heroicu mängupuldiga navigeerimine",
         "discordRPC": "Luba Discord Rich Presence",
         "download-no-https": "Mängude allalaadimine ilma HTTPS-ita (kasulik CDNide jaoks, nt LanCache)",
-        "dxvkfpslimit": "Piira kaadrisagedust (DX9, 10 ja 11)",
         "egs-sync": "Sünkroonimine paigaldatud Epic Games'iga",
         "enableFSRHack": "Wine FSR 1 (fshack, ainult X11 aknaserver)",
         "eosOverlay": {
@@ -912,11 +827,8 @@
         },
         "library_top_section": "Teegi ülemine osa",
         "log": {
-            "copy-to-clipboard": "Kopeeri logi sisu lõikelauale",
-            "current-log": "Praegune logi",
             "instructions": "Liitu meie Discordiga ja otsige üles \"#-support\" kanal. Lugege kleebitud \"Read Me First | Frequently Asked Questions\" teemat ja järgige juhendit, et neid jagada neid logisid ja kõike võimalikku probleemiga seotud teavet.",
             "instructions_title": "Kuidas teatada probleemist?",
-            "last-log": "Viimane logi",
             "no-file": "Logifaili ei leitud",
             "show-in-folder": "Kuva logifail kaustas",
             "join-heroic-discord": "Liituge meie Discordiga",
@@ -982,7 +894,6 @@
         "prefered_language": "Eelistatud keel (keelekood)",
         "preferSystemLibs": "Eelista süsteemiteeke",
         "runexe": {
-            "message": "Lohistage failid siia",
             "title": "Käivita EXE prefiksil",
             "description": "Käivita mis tahes programmifail selles prefiksis, näiteks paigaldusprogramm"
         },
@@ -997,7 +908,6 @@
         "select_theme": "Valige teema",
         "showfps": "Näita kaadrisagedust (DX9, 10 ja 11)",
         "start-in-tray": "Käivita minimeeritult",
-        "steamruntime": "Kasuta Steam Runtime'i",
         "winecrossoverbottle": "CrossOveri pudel",
         "wineprefix": "WinePrefiksi kaust",
         "wineversion": "Wine'i versioon",
@@ -1013,7 +923,6 @@
             "enableUpscaling": "Lubab ülesskaleerimist",
             "enableLimiter": "Luba FPS limiit",
             "enableForceGrabCursor": "Luba sunnitud kursori haaramine",
-            "missingMsgFlatpak": "Me ei suutnud leida ühilduvat Gamescope'i versiooni. Paigaldage Gamescope'i flatpak käitusaja versiooniga 25.08 ja taaskäivitage Heroic.",
             "warningFlatpak": "Me ei suutnud leida ühilduvat Gamescope'i versiooni. Paigaldage Gamescope'i flatpak koos runtime'i versiooniga {{runtimeVersion}} ja taaskäivitage Heroic.",
             "enableHDR": "Luba HDR",
             "additionalOptionsWarning": "Valikud antakse üle gamescope-ile nii, nagu need on. Vigased või toetamata võivad takistada mängul käivitumast.",
@@ -1028,10 +937,7 @@
         "experimental_features": {
             "enableHelp": "Abi komponent",
             "enableNewDesign": "Uus disain",
-            "automaticWinetricksFixes": "Rakenda teadaolevad parandused automaatselt",
-            "umuSupport": "Kasuta umu-d Protoni platvormina",
             "cometSupport": "Comet tugi",
-            "zoomPlatform": "Zoomi platvormi tugi (ainult Linux)",
             "steamExperimentalSupport": ""
         },
         "before-launch-script-path": "Vali skript, mida käitada enne mängu käivitamist",
@@ -1063,17 +969,6 @@
         "dxfpslimit": "Piira DirectX mängude kaadrisagedust",
         "hdr": "Luba HDR",
         "wineWayland": "Sunni Wine-Wayland (eksperimentaalne)",
-        "allow_non_ge_proton": {
-            "confirmation": {
-                "title": "Kas olete kindel?",
-                "dont_show": "Ära näita neid",
-                "message": "Soovitame Heroicuga kasutamiseks GE-Protonit, sest Protoni versioonidel, mis ei ole GE, puuduvad winetricks ja protonfixes. Võite neid see-eest siiski kasutada.",
-                "show": "Ma saan aru, näita neid"
-            },
-            "info_label": "Mitte-GE Protoni versioonid ignoreeritud",
-            "label": "Luba mitte-GE Protoni versioone mängude mängimiseks",
-            "wine_selector_warning": "Mitte-GE Protoni versioone vaikimisi ignoreeritakse, luba need täpsemates globaalsetes seadetes"
-        },
         "analyticsOptIn": "Saada anonüümseid andmeid, et aidata Heroicu arendamist",
         "no-tray-icon": "Peida süsteemisalve ikoon (nõuab restarti)",
         "show_valve_proton": {
@@ -1089,7 +984,6 @@
         },
         "WoW64": "Sunni uus WoW64 režiim",
         "scripts": "Skriptid",
-        "enable-quick-sync-menu": "Luba kiire salvestuste sünkroonimine mängu lehel",
         "disable_gog_presence": "Keela GOG Presence'i uuendused",
         "start-in-console-mode": "Alusta Konsoolirežiimis",
         "nvidiaprime": {
@@ -1128,7 +1022,6 @@
         "experimental_features_description": {
             "cometSupport": "Luba GOG Galaxy funktsioonid, näiteks saavutused ja mitmikmäng",
             "enableHelp": "Näita äpisisest abipaneeli, mis seletab seadet, mille kohal kursorit hoiate",
-            "zoomPlatform": "Lisa Zoom Platformi pood varamusse",
             "steamExperimentalSupport": ""
         },
         "framelessWindow": {
@@ -1157,7 +1050,6 @@
         "msync-description": "Kiirenda multi-threaded mänge kasutades macOS-i sünkroonimisprimitiive",
         "autoUpdateGames-description": "Lae mängude uuendused alla kohe, kui need välja lastakse",
         "fsync-description": "Kasuta fsync-i vaid siis, kui NTSync pole saadaval",
-        "hdr-description": "",
         "showfps-description": "Joonista kaadrisageduse loendur mängu kohale",
         "hideChangelogsOnStartup-description": "Jäta väljalaske märkused vahele pärast Heroicu uuendamist",
         "autovkd3d-description": "Tõlgi DirectX 12 kood Vulkanisse ümber",
@@ -1174,14 +1066,11 @@
         "esync-description": "Igandlik eventfd sünkroonimine, kasutatud ainult vanemate Proton/Wine versioonide poolt",
         "enableFSRHack-description": "Igandlik täisekraani ülesskaleerimine DirectX mängude jaoks (ainult X11 aknaserveri puhul)",
         "offlinemode-description": "Käivita see mäng poega ühendamata",
-        "checkForUpdatesOnStartup-description": "Kontrolli uut Heroicu versiooni iga kord, kui äpp avaneb",
         "disableUMU-description": "Käivita Proton otse, mitte läbi umu käivitaja",
         "gamemode-description": "Palu süsteemil anda mängule prioriteet, siis kui see jookseb",
         "alt-aurelia-bin": "Valige alternatiivne Aurelia programm",
         "steamLaunchTarget": {
             "downloadBuild": "Allalaadimine",
-            "missingBuild": "Allalaaditud kokku",
-            "missingRuntime": "Steam runtime ei ole paigaldatud",
             "info": {
                 "none": "Steam keelatud: alustab mängu ilma Steamita. Online-funktsioonid ja DRM-i poolt kaitstud mängud ei pruugi toimida.",
                 "runtime": "Windows Steam: jooksutab eraldiseisvat Steami klienti Wine'i sees, juhul kui Steam ei ole teie süsteemil paigaldatud.",
@@ -1249,7 +1138,6 @@
         "backups-restored-body": "Salvestusfailid taastati valitud varukoopiast",
         "gamepad-deadzone": "Pulga deadzone",
         "fsr4Upgrade-description": "Asenda mängu FSR 3.1 DLL FSR 4-ga, kui võimalik",
-        "backupSize": "{{size}} GB",
         "dlssUpgrade-description": "Kasuta uuemat DLSS-i ja Streamline'i DLL-e, sealhulgas multi-frame genereerimist",
         "backups-error-incomplete": "See varukoopia on puudulik ning seda ei saa taastada",
         "backups-restored-title": "Salvestused taastatud",
@@ -1352,7 +1240,6 @@
             "log": "Logi",
             "other": "Muu",
             "sync": "Pilvesalvestuste sünkroonimine",
-            "wineExt": "Wine'i laiendused",
             "systemInformation": "Süsteemi teave",
             "gamescope": "Gamescope",
             "legacy": "Igand",
@@ -1365,8 +1252,6 @@
         "open-config-file": "Ava konfiguratsioonifail",
         "reset-heroic": "Lähtesta Heroic",
         "saves": {
-            "label": "Salvestuste asukoht:",
-            "warning": "Pilvesalvestuse funktsioon on beetaversioonis, enne sünkroonimist varundage oma salvestused (juhuks, kui midagi läheb valesti)",
             "gog_linux_native_warning": "Linuxil natiivselt mängivad mängud ei toeta GOG pilvesalvestusi. Kasutage selle asemel Windowsi versiooni.",
             "not_supported": "See mäng ei toeta pilvesalvestusi."
         },
@@ -1393,7 +1278,6 @@
                 "help": "See eemaldab kõik seaded ja vahemälud, aga ei eemalda teie installeeritud mänge ega Epicu sisselogimise seisundit. Heroicu kompaktseid versioone (AppImage, WinPortable jne.) peab pärast käsitsi taaskäivitama.",
                 "description": "Lähtestab Heroicu vaikeseadetele. Paigaldatud mängud ja poodide sisselogimised jäävad alles."
             },
-            "details": "Üksikasjad",
             "clearImagesCache": {
                 "description": "Eemalda vaid allalaetud kaanekunst, et see uuesti alla laadida. Katsete sagedus on piiratud."
             }
@@ -1401,34 +1285,22 @@
         "systemInformation": {
             "osVersion": "Versioon {{versionNumber}}",
             "software": "Tarkvara",
-            "gogdlVersion": "Gogdl: {{gogdlVersion}}",
-            "legendaryVersion": "Legendary: {{legendaryVersion}}",
             "gpuDriver": "Draiver: {{driverVersion}}",
             "gpuWithNumber": "Graafikaprotsessor {{number}}",
             "systemModel": "Süsteemi mudel",
             "os": "Operatsioonisüsteem",
-            "memoryStats": "{{percentUsed}}% kasutuses ({{usedGib}} / {{totalGib}}",
             "copyToClipboard": "Kopeeri lõikelauale",
             "cpu": "Protsessor",
-            "cpuDescription": "{{numOfCores}}x {{modelName}}",
             "gpu": "Graafikaprotsessor",
-            "heroicVersion": "Heroic: {{heroicVersion}}",
             "memory": "Mälu",
-            "nileVersion": "Nile: {{nileVersion}}",
             "osNameFlatpak": "{{osName}} (Flatpakis)",
-            "showDetailed": "Näita üksikasjalikke süsteemi omadusi",
             "steamDeck": "Steam Deck {{model}}",
-            "systemSpecifications": "Süsteemi üksikasjad:",
-            "cometVersion": "Comet: {{cometVersion}}",
             "cpuCores": "{{numOfCores}} tuuma",
             "memoryPercent": "{{percentUsed}}% kasutuses",
             "memoryUsage": "{{usedGib}} kokku {{totalGib}}-st"
         },
         "offline": {
             "warning": "Mäng ei luba ilma võrguühenduseta režiimi, lülitage see sisse vaid omaenda vastutusel. Mäng ei pruugi toimida."
-        },
-        "experimental_features": {
-            "title": "Eksperimentaalsed funktsioonid"
         },
         "gamescope": {
             "searchMsg": "Otsin gamescope programmifaili."
@@ -1456,7 +1328,6 @@
             "wineVersion": "Wine",
             "appearance": "Väljanägemine",
             "behaviour": "Käitumine",
-            "binaries": "Alternatiivsed binaarprogrammid",
             "controller": "Kontroller",
             "environment": "Ümbris & keskkond",
             "gameplay": "Mängukogemus",
@@ -1547,10 +1418,7 @@
     },
     "Settings": "Seaded",
     "sidebar": {
-        "collapse": "Ahenda külgriba",
-        "uncollapse": "Lahtista külgriba",
-        "console": "Konsoolirežiim",
-        "storesLogin": "Sisselogimine poodi"
+        "console": "Konsoolirežiim"
     },
     "status": {
         "installing": "Paigaldamine",
@@ -1567,7 +1435,6 @@
     },
     "toolbox": {
         "settings": {
-            "default-wineprefix": "Valige vaikimisi prefiksi kaust uute konfiguratsioonide jaoks",
             "wineprefix": "Valige uute Wine'i prefikside jaoks kaust"
         }
     },
@@ -1587,17 +1454,12 @@
         "edit": "Redigeeri",
         "remove": "Eemalda"
     },
-    "Update Available!": "Uuendus saadaval!",
     "userselector": {
-        "discord": "Discord",
         "logging_out": "Välja logimine",
         "logout": "Logi välja",
-        "logout_confirmation": "Kas olete kindel, et soovite välja logida?",
-        "manageaccounts": "Kontode haldamine",
         "quit": "Lahku",
         "cancel": "Tühista",
-        "quitMessage": "Kas olete kindel, et soovite lõpetada?",
-        "manage": "Halda"
+        "quitMessage": "Kas olete kindel, et soovite lõpetada?"
     },
     "webview": {
         "controls": {
@@ -1618,7 +1480,6 @@
             "title": "Wine'i haldur",
             "unzipping": "Lahtipakkimine",
             "search": "Otsi versioone...",
-            "loading": "Laen wine versioone...",
             "open_folder": "Ava kaust",
             "update": "Uuendus",
             "settings": "Seaded",
@@ -1629,13 +1490,6 @@
         "size": "Suurus",
         "notes": "Märkused"
     },
-    "externalLink": {
-        "dontAskAgain": "Ära enam küsi",
-        "warning": "Olete avamas välist linki."
-    },
-    "wiki_info": {
-        "not_found": "Me ei leidnud lisateavet."
-    },
     "dlc": {
         "actions": "Toimingud",
         "installDlcs": "Paigalda kõik DLC-d",
@@ -1645,7 +1499,6 @@
     },
     "amazon": "Amazon",
     "Amazon Games": "Amazon Games",
-    "prime-gaming": "Prime Gaming",
     "winetricks": {
         "install": "Paigaldus",
         "loading": "Laadimine",
@@ -1697,7 +1550,6 @@
     },
     "emptyLibrary": {
         "noResults": "Praegused filtrid ei toonud tulemusi.",
-        "noGames": "Teie varamu on tühi.<br /><br />Klikkige <4>siia,</4> et sisse logida oma Epicu, GOG.com või Amazoni kontodega. Siis ilmuvad teie mängud siia varamusse.<br /><br />Et kasutada mänge või rakendusi teistest allikatest, klikkige <br /> et need käsitsi lisada.",
         "noResultsTitle": "Mänge ei leitud",
         "description": "<0>Logi sisse</0> oma Epicu, GOG.com-i, Amazoni, itch.io või Zoomi kontodega, ja teie mängud ilmuvad siia. Võite muudest allikatest mänge käsitsi lisada.",
         "title": "Teie varamu on tühi.",
@@ -1707,26 +1559,14 @@
         "back": "Tagasi",
         "done": "Valmis",
         "library": {
-            "categories": "Organiseerige oma mängud kategooriatesse, et hoida asjad puhtana.",
             "end": {
-                "intro": "Ongi kõik! Teie varamu on valmis — nautige oma mänge!",
-                "title": "Nautige oma mänge!"
+                "intro": "Ongi kõik! Teie varamu on valmis — nautige oma mänge!"
             },
-            "filters": "Filtreerige oma mänge poe, platvormi, lemmikute ja muu põhjal nende valikute abil.",
-            "refresh": "Värskendage oma varamut, et järele vaadata uute mängude või uuenduste saadavust.",
             "search": "Otsing filtreerib varamut, kui kirjutate, ja soovitab mänge nimede järgi. Vajutage / kus iganes, et väljale keskenduda, ja Esc-ile, et lahkuda.",
-            "sortInstalled": "Sorteeri mänge paigaldatuse põhjal.",
-            "sortOptions": "Klikkige siia, et sorteerida mänge tähestikulises järjekorras.",
-            "viewToggle": "Vali mängude jaoks ruudustiku või nimekirja vaade.",
             "welcome": {
-                "intro": "Teie varamu toob kõik ühendatud poed kokku. Siin on valikud, mida kõige enam kasutate.",
-                "intro2": "Kui varamu on tühi, siis logige kindlasti oma kontodesse sisse vajutades \"kontode haldamise\" valikut küljeribal või lisage omaenda mänge vajutades \"lisa mäng\" nuppu üleval.",
-                "title": "Tere tulemast Heroicusse!",
-                "title2": "Varamu haldamine!"
+                "intro": "Teie varamu toob kõik ühendatud poed kokku. Siin on valikud, mida kõige enam kasutate."
             },
             "gameCard": "Klikkige kaardil, et mängu lehekülg avada, kus saate paigaldada, mängida ja muuta seadeid. Tehke paremklõps, et avada kiirmenüü, et paigaldada, muuta, lisada lemmikutesse, peita ja muud sellist.",
-            "addGame": "Klikkige siia, et lisada oma mänge või rakendusi varamusse. Need võivad olla peaaegu mis iganes, isegi brauseri URLid.",
-            "steamInstall": "Kasutage seda nuppu, et paigaldada Steami Windowsi versioon ja mängida oma Windowsi mänge kasutades Crossoverit, Wine'i või GPTK-d.",
             "sectionActionsTitle": "Konsoolirežiim ja Lisa mäng",
             "filterControls": "Kategooriad ja filtrid elavad siin. Kategooriad kasutavad märkeruute ja näitavad, mitu on valitud; filtrid rakenduvad poodidele, platvormidele ja kuvavalikutele, ja näitavad, mitu on aktiivsed.",
             "welcomeTitle": "Teie varamu",
@@ -1742,37 +1582,17 @@
         },
         "next": "Järgmine",
         "sidebar": {
-            "community": "Liituge meie Discordi kogukonnaga ja toetage Heroicu arendamist.",
-            "accessibility": "Vaadake ligipääsetavuse seadeid, et oma kogemust kohendada.",
             "version": "Klikkige versioonile, et muudatuste nimekirja vaadata; küsimärk selle kõrval mängib selle tuuri uuesti ette.",
-            "stores": "Sirvige ja ostelge mängusid erinevates poodides, sealhulgas Epicus, GOG-is ja Amazonis.",
-            "quit": "Väljuge ohutult rakendusest.",
-            "login": "Logige sisse oma mängupoodide kontodele, et oma varamule ligi pääseda.",
-            "library": "Pääsege oma eri poodides olevatele mängude varamutele ligi ühest kohast.",
-            "downloads": "Jälgige ja hallake oma mängude allalaadimisi ja paigaldamisi.",
-            "docs": "Lugege dokumentatsiooni, et leida abi Heroicu kasutamisel.",
             "welcome": {
-                "title": "Küljeribal navigeerimine",
                 "intro": "Tere tulemast Heroicusse! Selle küljeriba abil saate igal ekraanil navigeerida."
             },
-            "settings": "Vaadake üle Heroicu ja mängude vaikimisi seaded, kontrollige logisid ja muud.",
-            "wine": "Hallake või laadige alla uus Wine/Proton/GPTK versioon, et käivitada Windowsi mänge Linuxil või macOS-il.",
-            "accounts": "Hallake oma ühendatud poekontosid (Epic, GOG, Amazon), logige nendega välja või sisse.",
-            "communityIntro": "Kogukond avab Heroicu dokumentatsiooni, Discordi serveri ja Toeta meid lehe.",
             "general": "Üldine sisaldab teie varamut, mängupoode (sh. sisselogimist), allahindlusi, allalaadimisi, ligipääsetavust ja Heroicu seadeid, ning alt võite lahkuda.",
             "versionTitle": "Versioon ja abi",
             "welcomeTitle": "Tere tulemast Heroicusse",
-            "communitySectionTitle": "Kogukond",
             "generalTitle": "Üldine"
         },
         "skip": "Jäta vahele",
         "startTour": "Alusta tuur"
-    },
-    "notification": {
-        "steam": {
-            "error": "Steami paigaldamine ebaõnnestus! Palun lugege hoolikalt juhiseid ja proovige uuesti!",
-            "success": "Steam Windowsi jaoks on edukalt paigaldatud!"
-        }
     },
     "analyticsModal": {
         "disable": "Lülita välja",
@@ -1788,8 +1608,6 @@
         },
         "title": "Saada anonüümset analüütikat"
     },
-    "amazon-luna": "Amazon Luna",
-    "zoom-store": "Zoomi pood",
     "launch": {
         "options": "Käivitusvalikud..."
     },
@@ -1831,16 +1649,11 @@
             "label": "Poe regioon"
         },
         "filters": {
-            "moreFilters": "Rohkem filtreid",
             "ageRating": "Sobilik vanusele",
-            "os": "Operatsioonisüsteem:",
             "price": "Hind",
-            "activeCount_other": "{{count}} aktiivsed",
             "hideDlcs": "Peida DLC-d",
             "ageRatingOption": "PEGI reiting {{age}} või noorem",
             "genres": "Žanrid",
-            "activeCount_one": "{{count}} aktiivsed",
-            "lessFilters": "Vähem filtreid",
             "rating": "Reiting",
             "sort": "Sorteerimisalus",
             "genresPlaceholder": "Mis tahes žanr",
@@ -1891,11 +1704,6 @@
             "gmgHint": "Green Man Gaming — võti välise poe jaoks, ei saa läbi Heroicu paigaldada",
             "humbleHint": "Humble Bundle — võti välise poe jaoks, ei saa läbi Heroicu paigaldada"
         },
-        "view": {
-            "grid": "Ruudustik",
-            "label": "Vaaterežiim",
-            "list": "Loend"
-        },
         "affiliateBanner": "Lingid sellel lehel on partnerlingid. Nende läbi ostmine toetab Heroicu arendamist rahaliselt."
     },
     "steamgriddb": {
@@ -1912,12 +1720,6 @@
         }
     },
     "console": {
-        "update": {
-            "hintPrefix": "Vajuta",
-            "body": "Sellele mängule on uuendus saadaval. Palun lahkuge Konsoolirežiimist ja uuendage mängu enne käivitamist.",
-            "title": "Uuendus nõutav",
-            "hintSuffix": "et tagasi minna"
-        },
         "sort": {
             "label": "Sorteeri",
             "last_played": "Viimati mängitud",
@@ -1933,7 +1735,6 @@
             "launch": "Käivita",
             "sort": "Sorteeri",
             "navigate": "Navigeeri",
-            "quit": "Lahku",
             "change_store": "Vaheta poodi",
             "hold_quit": "Hoia all, et lahkuda",
             "toggle_installed": "Paigaldatud jah/ei"
@@ -2012,64 +1813,6 @@
         }
     },
     "Community": "Kogukond",
-    "itchio-store": "itch.io pood",
-    "Update available!": "Uuendus saadaval!",
-    "support": {
-        "actions": {
-            "open": "Ava",
-            "sendEmail": "Saada e-mail",
-            "shop": "Pood",
-            "copyEmail": "Kopeeri e-mail"
-        },
-        "title": "Toeta meid",
-        "donations": {
-            "github": {
-                "description": "Sponsoreerige Heroicut läbi GitHubi ja näidake avalikult oma toetust."
-            },
-            "kofi": {
-                "description": "Ühekordne jootraha, mis läheb otse arendamise toetuseks."
-            },
-            "description": "Valige, kuidas soovite Heroicu arendamist toetada.",
-            "paypal": {
-                "description": "Ühekordne või korduv annetus teile sobivas valuutas."
-            },
-            "patreon": {
-                "description": "Korduv liikmelisus telgitaguste uuendustega."
-            },
-            "title": "Annetused"
-        },
-        "affiliates": {
-            "title": "Partnerid",
-            "gmg": {
-                "description": "Ametlikud mänguvõtmed heade hindadega."
-            },
-            "humble": {
-                "description": "Mängud, raamatud ja nende komplektid heategevuseks."
-            },
-            "description": "Ostke läbi meie linkide ja Heroic teenib väikese tasu. Hind jääb teile samaks.",
-            "gog": {
-                "description": "DRM-vabad mängud ja mänguklassika."
-            }
-        },
-        "email": {
-            "label": "E-mail"
-        },
-        "tags": {
-            "gameKeys": "Mänguvõtmed",
-            "tip": "Ühekordne jootraha",
-            "bundles": "Komplektid",
-            "sponsor": "Sponsor",
-            "membership": "Liikmelisus",
-            "drmFree": "DRM-vaba",
-            "donation": "Annetus"
-        },
-        "description": "Heroic on vaba ja avatud allikaga, ja nii see jääb. Teie tugi annab arendajatele rohkem aega, et seda paremaks teha, osta testitavaid mänge, parandada vigu ja ehitada asju, mida kogukond tahab.",
-        "partnerships": {
-            "title": "Partnerlused & press",
-            "description": "Sponsorluste, brändipartnerluste või pressiküsimuste jaoks võtke ühendust."
-        },
-        "headline": "Aidake meil Heroicut veel paremaks teha"
-    },
     "cloudSync": {
         "back": "Tagasi",
         "button": {
@@ -2293,7 +2036,6 @@
     "uncategorized": "Pole kategoorias",
     "zoom": {
         "collections": {
-            "back": "Tagasi",
             "extrasGroup": "Lisainfo",
             "extrasSummary_one": "{{count}} failid · {{size}}",
             "extrasSummary_other": "{{count}} failid · {{size}}",

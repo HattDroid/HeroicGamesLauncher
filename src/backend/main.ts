@@ -12,12 +12,13 @@ import {
   GameStatus,
   MoveGameOutcome,
   StatusPromise,
-  WineInstallation
+  WineInstallation,
+  runnerCapabilities
 } from 'common/types'
 import { isDuplicateInstallError } from 'backend/storeManagers/steam/utils'
 import type { InstallResult } from 'common/types/game_manager'
-import { runnerCapabilities } from 'common/runnerCapabilities'
 import * as path from 'path'
+import { join } from 'path'
 import {
   BrowserWindow,
   Menu,
@@ -42,7 +43,6 @@ import { existsSync, readdirSync, readFileSync } from 'graceful-fs'
 
 import Backend from 'i18next-fs-backend/cjs'
 import i18next from 'i18next'
-import { join } from 'path'
 import { DXVK, Winetricks } from './tools'
 import { GameConfig } from './game_config'
 import { GlobalConfig } from './config'
@@ -66,7 +66,6 @@ import {
   showItemInFolder,
   getFileSize,
   detectVCRedist,
-  getLatestReleases,
   getCurrentChangelog,
   downloadDefaultWine,
   sendGameStatusUpdate,
@@ -156,13 +155,10 @@ import {
   customThemesWikiLink,
   discordLink,
   epicLoginUrl,
-  githubSponsorsPage,
-  kofiPage,
-  patreonPage,
   sidInfoUrl,
   weblateUrl,
   wineprefixFAQ
-} from './constants/urls'
+} from './constants/others'
 import {
   isCLIConsoleMode,
   isCLIFullscreen,
@@ -186,7 +182,6 @@ import MigrationSystem from './migration'
 import { shouldUpdateDxvkTools } from './utils/config_helper'
 
 if (isLinux) app.commandLine?.appendSwitch('--gtk-version', '3')
-
 
 async function initializeWindow(): Promise<BrowserWindow> {
   createNecessaryFolders()
@@ -274,7 +269,7 @@ async function initializeWindow(): Promise<BrowserWindow> {
     handleExit()
   })
 
-  detectVCRedist(mainWindow)
+  void detectVCRedist(mainWindow)
 
   const startHash =
     isCLIConsoleMode || globalConf.startInConsoleMode ? '/console' : undefined
@@ -405,7 +400,7 @@ if (!gotTheLock) {
 
     // try to fix notification app name on windows
     if (isWindows) {
-      app.setAppUserModelId('Heroic Games Launcher')
+      app.setAppUserModelId('Zero Game Launcher')
     }
 
     runOnceWhenOnline(async () => {
@@ -691,11 +686,6 @@ addListener('focusMainWindow', async () => {
 })
 addListener('openLoginPage', async () => openUrlOrFile(epicLoginUrl))
 addListener('openDiscordLink', async () => openUrlOrFile(discordLink))
-addListener('openPatreonPage', async () => openUrlOrFile(patreonPage))
-addListener('openKofiPage', async () => openUrlOrFile(kofiPage))
-addListener('openGithubSponsorsPage', async () =>
-  openUrlOrFile(githubSponsorsPage)
-)
 addListener('openWinePrefixFAQ', async () => openUrlOrFile(wineprefixFAQ))
 addListener('openWebviewPage', async (event, url) => openUrlOrFile(url))
 addListener('openSidInfoPage', async () => openUrlOrFile(sidInfoUrl))
@@ -772,15 +762,6 @@ addHandler('getGameOverride', async () =>
 addHandler('getGameSdl', async (event, appName) =>
   libraryManagerMap['legendary'].getGameSdl(appName)
 )
-
-addHandler('getLatestReleases', async () => {
-  const { checkForUpdatesOnStartup } = GlobalConfig.get().getSettings()
-  if (checkForUpdatesOnStartup) {
-    return getLatestReleases()
-  } else {
-    return []
-  }
-})
 
 addHandler('getCurrentChangelog', async () => {
   return getCurrentChangelog()
@@ -1759,18 +1740,6 @@ addHandler('wine.isValidVersion', async (e, wineVersion: WineInstallation) =>
 /*
  * INSERT OTHER IPC HANDLERS HERE
  */
-import './logger/ipc_handler'
-import './wine/manager/ipc_handler'
-import './shortcuts/ipc_handler'
-import './anticheat/ipc_handler'
-import './known_fixes/ipc_handler'
-import './storeManagers/legendary/eos_overlay/ipc_handler'
-import './wine/runtimes/ipc_handler'
-import './downloadmanager/ipc_handler'
-import './utils/ipc_handler'
-import './wiki_game_info/ipc_handler'
-import './recent_games/ipc_handler'
-import './tools/ipc_handler'
+import './ipc_handlers'
 import './progress_bar'
-import './steamgrid/ipc_handler'
 import './storeManagers/steam/ipc_handler'

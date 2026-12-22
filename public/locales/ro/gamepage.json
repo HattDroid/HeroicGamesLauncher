@@ -11,7 +11,6 @@
             "message": "Acest lucru poate dura mult timp, ești sigur?",
             "path": "Alege unde dorești să muți",
             "title": "Mutați Instalarea Jocului",
-            "steamMessage": "",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -53,7 +52,6 @@
         },
         "uninstall": {
             "checkbox": "Eliminarea prefixului: {{prefix}}{{newLine}}Notă: Acest lucru nu poate fi anulat și se vor șterge fișierele de salvare fără backup.",
-            "checkbox_prefix": "Prefix",
             "message": "Doriți să dezinstalați {{title}}?",
             "settingcheckbox": "Șterge setările și elimină jurnalul{{newLine}}Notă: Această acțiune nu poate fi anulată. Orice setări modificate vor fi uitate și jurnalul va fi șters.",
             "title": "Dezinstalează",
@@ -105,7 +103,6 @@
         },
         "remove_from_favourites": "Eliminați din Favorite",
         "remove_from_recent": "Eliminare din recente",
-        "run-exe-first": "Rulează mai întâi instalatorul",
         "running-setup": "Rularea programului de instalare",
         "sideload": {
             "edit": "Editarea aplicației/jocului"
@@ -167,12 +164,10 @@
         },
         "changelogFor": "Jurnalul modificărilor pentru {{gameTitle}}",
         "extra_info": "Informații extra",
-        "install_info": "Instalează info",
         "modify": "Modifică Instalarea",
         "achievements": "Realizări",
         "details": "Game Defaults",
         "tabs": "",
-        "overview": "",
         "hoursPlayedShort": "",
         "about": "Despre",
         "detailsSection": "Detalii",
@@ -210,10 +205,8 @@
         "size": "Mărime",
         "syncsaves": "Salvări sincronizate",
         "version": "Versiune",
-        "apple-gaming-wiki": "Evaluare AppleGamingWiki",
         "clickToOpen": "Faceți clic pentru a deschide",
         "game-scores": "Scoruri de joc",
-        "installedInfo": "Informații instalate",
         "protondb-compatibility-info": "Nivelul de compatibilitate cu protoni",
         "steamdeck-compatibility-info": "Compatibilitate cu SteamDeck",
         "third-party-app": "Manager Third-Party",
@@ -224,8 +217,6 @@
             "unsupported": ""
         },
         "developer": "",
-        "genres": "",
-        "dlcs": "DLC-uri",
         "dlc": {
             "enabled": "",
             "notBought": "",
@@ -304,12 +295,6 @@
             "syncing": "Sincronizează Salvările"
         },
         "launching": "Lansare",
-        "ubisoft": "Instalarea Ubisoft Connect",
-        "steam": {
-            "installing": "Se Instalează",
-            "pleaseWait": "Please wait...",
-            "installation": "Opriți instalarea"
-        },
         "winetricks": "",
         "redist": "",
         "releaseDate": "",
@@ -374,7 +359,6 @@
             "title": ""
         },
         "images": {
-            "summary": "",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -505,7 +489,6 @@
         "notes": ""
     },
     "status": {
-        "clickToUpdate": "Faceți clic pentru a actualiza",
         "gameNotAvailable": "Game not available",
         "hasUpdates": "Versiune nouă disponibilă!",
         "installed": "Instalat",
@@ -522,10 +505,8 @@
         "uninstalling": "Uninstalling",
         "updating": "Joc in curs de actualizare",
         "playing": "Joc",
-        "moving-files": "Mutarea fișierului „{{file}}”: {{percent}} ",
         "syncingSaves": "Sincronizează Salvările",
         "launching": "Lansare",
-        "ubisoft": "Instalarea Ubisoft",
         "downloading": "Downloading",
         "extracting": "Extragerea",
         "gog-goodie": "Acest joc nu pare a fi instalabil. Verificați conținutul descărcabil pe https://gog.com/account",
@@ -553,10 +534,8 @@
         "settings": "Setări",
         "store": "Pagina magazinului",
         "verify": "Verificați și Reparați",
-        "extraInfo": "Informații suplimentare",
         "logs": "Bușteni",
         "categories": "Categorii",
-        "more": "",
         "options": "Options"
     },
     "help": {

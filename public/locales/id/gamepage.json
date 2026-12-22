@@ -11,7 +11,6 @@
             "message": "Ini bisa memakan waktu yang lama, apakah Anda yakin?",
             "path": "Pilih di mana Anda ingin pindahkan",
             "title": "Pindahkan Pemasangan Gim",
-            "steamMessage": "",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -104,7 +103,6 @@
         },
         "remove_from_favourites": "Hapus Dari Favorit",
         "remove_from_recent": "Hapus dari Terbaru",
-        "run-exe-first": "Jalankan Penginstalan Terlebih Dahulu",
         "running-setup": "Menjalankan Pengaturan",
         "sideload": {
             "edit": "Edit App/Gim"
@@ -167,11 +165,9 @@
         "changelogFor": "Log perubahan untuk {{gameTitle}}",
         "modify": "Ubah Pemasangan",
         "extra_info": "Info tambahan",
-        "install_info": "Info instalasi",
         "achievements": "Pencapaian",
         "details": "Detail gim",
         "tabs": "",
-        "overview": "",
         "hoursPlayedShort": "",
         "about": "Tentang",
         "detailsSection": "Detail",
@@ -209,14 +205,11 @@
         "size": "Ukuran",
         "syncsaves": "Sinkronkan Penyimpanan",
         "version": "Versi",
-        "apple-gaming-wiki": "Peringkat AppleGamingWiki",
         "clickToOpen": "Klik untuk membuka",
         "game-scores": "Skor Game",
-        "installedInfo": "Informasi Instalasi",
         "protondb-compatibility-info": "Tingkat Kompatibilitas Proton",
         "steamdeck-compatibility-info": "Kompatibilitas SteamDeck",
         "third-party-app": "Manajer Pihak Ketiga",
-        "genres": "Genre",
         "steamdeck": {
             "unsupported": "Tak Didukung",
             "verified": "",
@@ -224,7 +217,6 @@
             "playable": ""
         },
         "developer": "",
-        "dlcs": "DLC",
         "dlc": {
             "enabled": "",
             "notBought": "",
@@ -242,7 +234,6 @@
         "wineversion": "Versi Wine",
         "anticheat-warning": {
             "cancel": "Tidak",
-            "message": "Anticheat tidak didukung. Gim mungkin tidak akan berfungsi. Apakah anda akan melanjutkan pemasangan?",
             "install": "Ya (Saya mengerti aksi ini mungkin tidak berhasil)",
             "title": "Anticheat Rusak/Ditolak",
             "ok": "Ok",
@@ -305,14 +296,8 @@
             "syncing": "Menyinkronkan Penyimpanan"
         },
         "launching": "Meluncurkan",
-        "ubisoft": "Memasang Ubisoft Connect",
         "winetricks": "Menginstal Paket Winetricks",
         "redist": "Menginstal Redistributable",
-        "steam": {
-            "installing": "Memasang",
-            "pleaseWait": "Mohon tunggu...",
-            "installation": "Hentikan Pemasangan"
-        },
         "releaseDate": "Release Date",
         "steam-family-share": ""
     },
@@ -375,7 +360,6 @@
             "title": "Penting! Apakah Anda menambahkan game dari Epic/GOG/Amazon? Klik di sini!"
         },
         "images": {
-            "summary": "Gambar",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -506,7 +490,6 @@
         "other": "Other"
     },
     "status": {
-        "clickToUpdate": "Klik untuk Memperbarui",
         "gameNotAvailable": "Gim tidak tersedia",
         "hasUpdates": "Versi Baru Tersedia!",
         "installed": "Terinstal",
@@ -523,10 +506,8 @@
         "uninstalling": "Mencopot",
         "updating": "Memperbarui Gim",
         "playing": "Bermain",
-        "moving-files": "Memindahkan berkas '{{file}}': {{percent}}%",
         "syncingSaves": "Menyinkronkan Penyimpanan Gim",
         "launching": "Meluncurkan",
-        "ubisoft": "Memasang Ubisoft",
         "downloading": "Mengunduh",
         "extracting": "Mengekstrak",
         "goodie": "Tidak dapat diinstal",
@@ -554,10 +535,8 @@
         "settings": "Pengaturan",
         "store": "Halaman Toko",
         "verify": "Verifikasi dan Perbaiki",
-        "extraInfo": "Informasi tambahan",
         "logs": "Log",
         "categories": "Kategori",
-        "more": "",
         "options": "Pilihan"
     },
     "help": {

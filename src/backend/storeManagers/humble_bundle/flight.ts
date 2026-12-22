@@ -1,5 +1,3 @@
-import { HUMBLE_LIBRARY_URL } from './constants'
-
 export function extractChunkUrls(html: string): string[] {
   const matches =
     html.match(/\/_next\/static\/chunks\/[A-Za-z0-9._-]+\.js/g) ?? []
@@ -82,3 +80,8 @@ export function parseActionId(
   )
   return match?.[1]
 }
+
+export const HUMBLE_LIBRARY_URL = 'https://www.humblebundle.com/home/library'
+export const HUMBLE_FILTER_ACTION = 'filterUserLibrary'
+export const HUMBLE_SIGNED_ACTION = 'getSignedUrlsForEntitlements'
+export const HUMBLE_ACTION_CACHE_TTL = 12 * 60 * 60 * 1000

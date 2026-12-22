@@ -3,7 +3,7 @@ import { tmpdir } from 'os'
 import { join } from 'path'
 import { spawn } from 'child_process'
 import { callRunner } from 'backend/launcher'
-import { windowsDaemonInfoPath } from '../daemon_paths'
+import { windowsDaemonInfoPath } from '../helpers'
 
 const mockAppFolder = mkdtempSync(join(tmpdir(), 'heroic-aurelia-'))
 const mockEnv = { noGui: false }

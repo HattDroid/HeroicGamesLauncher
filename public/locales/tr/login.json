@@ -19,10 +19,6 @@
         "part7": "yetkilendirme kodunu",
         "part8": "aşağıdaki kutuya yapıştırın ve Oturum Aç düğmesine tıklayın."
     },
-    "status": {
-        "error": "Hata",
-        "loading": "Oyun listesi yükleniyor, lütfen bekleyin"
-    },
     "welcome": "Hoş Geldiniz!",
     "itchio": {
         "api_key_placeholder": "API anahtarını yapıştır",

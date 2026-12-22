@@ -3,6 +3,8 @@ param([Parameter(Mandatory)][string]$App, [Parameter(Mandatory)][string]$Name, [
 $ErrorActionPreference = 'Stop'
 trap { Write-Host "::error::benchmark ${Name}, line $($_.InvocationInfo.ScriptLineNumber): $_"; exit 1 }
 
+# Releases up to portable.2 used the old name
+$program = if (Test-Path "$App\Zero.exe") { 'Zero' } else { 'Heroic' }
 $root = Join-Path $env:RUNNER_TEMP 'benchmark\Heroic'
 New-Item -ItemType Directory -Force (Split-Path $root) | Out-Null
 Copy-Item -Recurse $App $root
@@ -28,7 +30,7 @@ $library = foreach ($n in 1..$Games) {
   $cover = "$covers/$($n % 50).jpg?game=$n"
   @{
     runner = 'sideload'; app_name = "game-$n"; title = "Game number $n"
-    install = @{ executable = "$root\Heroic.exe"; platform = 'Windows'; is_dlc = $false }
+    install = @{ executable = "$root\$program.exe"; platform = 'Windows'; is_dlc = $false }
     art_cover = $cover; art_square = $cover; is_installed = $true; canRunOffline = $true
   }
 }
@@ -52,16 +54,16 @@ function Evaluate($code) {
   } catch { return $null }
 }
 function Usage {
-  $all = @(Get-CimInstance Win32_Process -Filter "Name='Heroic.exe'")
+  $all = @(Get-CimInstance Win32_Process -Filter "Name='$program.exe'")
   $size = { param($match) (($all | Where-Object { $_.CommandLine -match $match } | Measure-Object PrivatePageCount -Sum).Sum / 1MB) }
   $total = ($all | Measure-Object PrivatePageCount -Sum).Sum / 1MB
-  $cpu = (Get-Process Heroic | Measure-Object CPU -Sum).Sum
+  $cpu = (Get-Process $program | Measure-Object CPU -Sum).Sum
   'total {0:N0} MB, interface {1:N0} MB, graphics {2:N0} MB, CPU used so far {3:N1} s' -f $total, (& $size '--type=renderer'), (& $size '--type=gpu-process'), $cpu
 }
 $count = "JSON.stringify({ fullCards: document.querySelectorAll('.gameCard > a').length, elements: document.querySelectorAll('*').length, heapMB: Math.round(performance.memory.usedJSHeapSize / 1e6) })"
 
 $clock = [Diagnostics.Stopwatch]::StartNew()
-Start-Process "$root\Heroic.exe" '--remote-debugging-port=9334'
+Start-Process "$root\$program.exe" '--remote-debugging-port=9334'
 while ($clock.Elapsed.TotalSeconds -lt 60 -and -not (Evaluate "document.querySelectorAll('.gameCard > a').length")) { Start-Sleep -Milliseconds 100 }
 $lines = @("first cards after {0:N1} s" -f $clock.Elapsed.TotalSeconds)
 Start-Sleep 15
@@ -73,5 +75,5 @@ $lines += "scrolled: $(Usage)", "          $(Evaluate $count)"
 $null = Evaluate 'window.api.minimizeWindow()'
 Start-Sleep 20
 $lines += "minimized: $(Usage)"
-Get-Process Heroic | Stop-Process -Force
+Get-Process $program | Stop-Process -Force
 Write-Host "::notice::benchmark ${Name}, $Games games%0A$($lines -join '%0A')"

@@ -1,3 +1,4 @@
+import sanitize from 'sanitize-filename'
 import { app, nativeImage, shell } from 'electron'
 import {
   chmodSync,
@@ -17,8 +18,6 @@ import { GlobalConfig } from '../../config'
 import { GameInfo } from 'common/types'
 import { getIcon } from '../utils'
 import { addNonSteamGame } from '../nonesteamgame/nonesteamgame'
-import { buildMacOsShortcutLaunchCommand } from './macos_shortcut'
-import sanitize from 'sanitize-filename'
 import { libraryManagerMap } from 'backend/storeManagers'
 import { isMac } from 'backend/constants/environment'
 import { userHome } from 'backend/constants/paths'
@@ -283,3 +282,14 @@ async function convertPngToICNS(
 }
 
 export { removeShortcuts, addShortcuts, shortcutFiles }
+
+function buildMacOsShortcutLaunchCommand(
+  executable: string,
+  appName: string,
+  runner: string
+) {
+  const launchUrl = `heroic://launch?appName=${appName}&runner=${runner}`
+  return `${executable} --no-gui "${launchUrl}"`
+}
+
+export { buildMacOsShortcutLaunchCommand }

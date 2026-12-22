@@ -53,16 +53,18 @@ import {
 import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'
 import shlex from 'shlex'
 import { ZoomInstallPlatform } from 'common/types/zoom'
-import { steamRuntimeForWrappers } from './launch'
+import {
+  steamRuntimeForWrappers,
+  applyLinuxGameFiles,
+  missingInstallersError,
+  resolveZoomInstallSelection
+} from './helpers'
 import {
   linuxInstallerPath,
   resolveCaseInsensitivePath,
   findBatchLauncher,
   parseBatchLauncher
 } from './install'
-import { applyLinuxGameFiles } from './linuxInstall'
-import { missingInstallersError } from './errors'
-import { resolveZoomInstallSelection } from './selection'
 import { ZoomFileGroups, zoomFilesBytes } from 'common/zoomFiles'
 import {
   stoppedGameStatus,

@@ -19,10 +19,6 @@
         "part7": "authorization code zenbakia",
         "part8": "azpiko sarrera eremuan, eta klik egin saio hasierako botoian."
     },
-    "status": {
-        "error": "Errorea",
-        "loading": "Jokoen zerrenda kargatzen, mesedez itxaron"
-    },
     "welcome": "Ongi etorri!",
     "itchio": {
         "paste_and_login": "",

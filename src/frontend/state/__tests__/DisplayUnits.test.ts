@@ -1,4 +1,4 @@
-import { useDisplayUnits } from '../DisplayUnits'
+import { useDisplayUnits } from '../InstallProgress'
 
 describe('useDisplayUnits', () => {
   it('defaults to mib when no setting was loaded', () => {

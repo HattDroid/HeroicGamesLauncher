@@ -143,19 +143,6 @@
   }
 }
 
-.gameCard .gameCardUpdateBadge {
-  position: absolute;
-  z-index: 5;
-  top: 10px;
-  left: 10px;
-  max-width: calc(100% - 64px);
-  pointer-events: none;
-}
-
-.gameListItem .gameCardUpdateBadge {
-  display: none;
-}
-
 .gameCard > a {
   overflow: hidden;
 }
@@ -669,8 +656,7 @@
   opacity: 0.2;
 }
 
-.gameCard.notAvailable .gameImg.installed,
-.gameCard.notAvailable .gameLog.installed {
+.gameCard.notAvailable .gameImg.installed {
   filter: sepia(100%);
   opacity: 0.7;
 }
@@ -760,8 +746,7 @@
 }
 
 .gameListItem .gameLogo,
-.gameListItem .gameListInfo,
-.gameListItem .gameCardUpdateBadge {
+.gameListItem .gameListInfo {
   display: none;
 }
 

@@ -35,9 +35,12 @@ import {
 import { isOnline } from '../../online_monitor'
 import { apiUrl, tokenPath, zoomConfigPath } from './constants'
 import { isAxiosError } from 'axios'
-import { installerLookupError } from './errors'
+import {
+  installerLookupError,
+  remapInstallPath,
+  withInstallPath
+} from './helpers'
 import { isInstallableZoomFile } from 'common/zoomFiles'
-import { remapInstallPath, withInstallPath } from './move'
 import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
 import { BACKUP_PATHS } from 'backend/importExport/constants'
 

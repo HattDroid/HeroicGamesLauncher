@@ -1,4 +1,4 @@
-import { installerLookupError, missingInstallersError } from '../errors'
+import { installerLookupError, missingInstallersError } from '../helpers'
 
 describe('zoom installer errors', () => {
   it('reports the HTTP status when the API answered', () => {

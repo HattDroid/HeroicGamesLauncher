@@ -11,7 +11,6 @@
             "message": "Dit kan lang duren, weet u het zeker?",
             "path": "Selecteer de locatie waarnaar u het wilt verplaatsen",
             "title": "Spel installatie verplaatsen",
-            "steamMessage": "De opslagbeheer van Steam zal deze game verplaatsen naar een andere schijf. Heroic vernieuwd zich wanneer het klaar is.",
             "steam-warning": "Weet dat dit lang kan duren. Steam moet gesloten zijn tijdens de verplaatsing.",
             "steam-duplicate": {
                 "keep-destination": "Behoud kopie van de bestemming",
@@ -104,7 +103,6 @@
         },
         "remove_from_favourites": "Verwijder uit favorieten",
         "remove_from_recent": "Verwijder uit recent",
-        "run-exe-first": "Run Installer First",
         "running-setup": "Installeerder uit aan het voeren...",
         "sideload": {
             "edit": "Bewerk app/game"
@@ -167,11 +165,9 @@
         "modify": "Pas installatie aan",
         "changelogFor": "Changelog van {{gameTitle}}",
         "extra_info": "Extra",
-        "install_info": "Installatie-info",
         "achievements": "Achievements",
         "details": "Game details",
         "tabs": "Game-informatie",
-        "overview": "",
         "hoursPlayedShort": "{{hours}} uren",
         "about": "Over",
         "detailsSection": "Details",
@@ -209,10 +205,8 @@
         "size": "Grootte",
         "syncsaves": "Synchroniseer saves",
         "version": "Versie",
-        "apple-gaming-wiki": "AppleGamingWiki-beoordeling",
         "clickToOpen": "Klik om te openen",
         "game-scores": "Spelscores",
-        "installedInfo": "Geïnstalleerde informatie",
         "protondb-compatibility-info": "Proton-compatibiliteitslaag",
         "steamdeck-compatibility-info": "SteamDeck-compatibiliteit",
         "third-party-app": "Beheerder van derden",
@@ -223,8 +217,6 @@
             "playable": "Speelbaar"
         },
         "developer": "Ontwikkelaar",
-        "genres": "",
-        "dlcs": "DLCs",
         "dlc": {
             "enabled": "Ingeschakeld — klik om het uit te schakelen",
             "notBought": "Geen eigenaar",
@@ -244,7 +236,6 @@
             "install": "Ja (Ik begrijp dat dit niet zal werken)",
             "cancel": "Nee",
             "title": "Anticheat geblokkeerd/stuk",
-            "message": "De anticheat-ondersteuning is stuk of is geblokkeerd. Deze game zal niet werken. Wil je het toch installeren?",
             "ok": "Ok",
             "install_anyway": "Ja (Ik begrijp dat de multiplayeronderdelen niet zullen werken)",
             "multiplayer_message": "De anticheatondersteuning is kapot of verworpen. Het spel opent mogelijks wel, maal multiplayeronderdelen werken niet. Toch installeren?",
@@ -305,14 +296,8 @@
             "syncing": "Saves synchroniseren"
         },
         "launching": "Lancering",
-        "ubisoft": "Ubisoft Connect installeren",
         "winetricks": "Winetricks Paketten aan het installeren",
         "redist": "Herverdelers installeren",
-        "steam": {
-            "installing": "Installing",
-            "pleaseWait": "Please wait...",
-            "installation": "Installatie stoppen"
-        },
         "releaseDate": "Release Date",
         "steam-family-share": ""
     },
@@ -375,7 +360,6 @@
             "title": "Belangrijk! Voeg je een spel toe vanaf Epic/GOG/Amazon? Klik hier!"
         },
         "images": {
-            "summary": "",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -506,7 +490,6 @@
         "notes": ""
     },
     "status": {
-        "clickToUpdate": "Klik om te Updaten",
         "gameNotAvailable": "Game niet beschikbaar",
         "hasUpdates": "Nieuwe versie beschikbaar!",
         "installed": "Geïnstalleerd",
@@ -523,10 +506,8 @@
         "uninstalling": "Aan het verwijderen",
         "updating": "Spel aan het updaten",
         "playing": "Spelen",
-        "moving-files": "Bestand verplaatsen '{{file}}': {{percent}}%",
         "syncingSaves": "Saves synchroniseren",
         "launching": "Lancering",
-        "ubisoft": "Ubisoft installeren",
         "downloading": "Downloaden",
         "extracting": "Extraheren",
         "gog-goodie": "Deze game lijkt niet te kunnen worden geïnstalleerd. Controleer downloadbare inhoud op https://gog.com/account",
@@ -554,10 +535,8 @@
         "settings": "Instellingen",
         "store": "Winkel",
         "verify": "Verifiëren en repareren",
-        "extraInfo": "Extra info",
         "logs": "Logboeken",
         "categories": "Categorieën",
-        "more": "",
         "options": "Options"
     },
     "help": {

@@ -63,10 +63,11 @@ import {
 import {
   pickLaunchCandidate,
   isDebugSymbolFile,
-  type ButlerdVerdict
-} from './launchCandidate'
-import { ensureExecutablePermission } from './executable'
-import { resolveAppBundleExecutable, scanForExecutable } from './scanExecutable'
+  ensureExecutablePermission,
+  resolveAppBundleExecutable,
+  scanForExecutable
+} from './executables'
+import type { ButlerdVerdict } from './executables'
 import { getItchioScreenshots } from './screenshots'
 import { withTimeout } from 'backend/utils/with_timeout'
 

@@ -27,25 +27,6 @@
   cursor: pointer;
 }
 
-.linkTitle {
-  font-family: var(--secondary-font-family);
-  font-style: normal;
-  font-weight: var(--weight-medium);
-  font-size: var(--body-md);
-  line-height: var(--line-height-normal);
-  color: var(--text-default);
-}
-
-.otherInfo {
-  width: 210px;
-  padding-top: 60px;
-  word-break: break-word;
-}
-
-.otherInfo > .clickable {
-  margin-top: 12px;
-}
-
 .submenu .MuiCircularProgress-root.is-link {
   width: auto !important;
   height: auto !important;

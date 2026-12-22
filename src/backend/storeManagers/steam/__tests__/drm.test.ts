@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
-import { detectSteamDrm, readPeSections } from '../drm'
+import { detectSteamDrm, readPeSections } from '../launch_options'
 
 function peFile(sections: string[]): Buffer {
   const buffer = Buffer.alloc(1024)

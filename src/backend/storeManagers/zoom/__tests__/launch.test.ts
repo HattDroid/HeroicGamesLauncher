@@ -1,4 +1,4 @@
-import { steamRuntimeForWrappers } from '../launch'
+import { steamRuntimeForWrappers } from '../helpers'
 
 describe('steamRuntimeForWrappers', () => {
   it('only forwards a Steam runtime for native launches', () => {

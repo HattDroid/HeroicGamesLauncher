@@ -9,7 +9,7 @@ import {
 import {
   closeStoreStatusWarning,
   useStoreStatusWarning
-} from 'frontend/state/StoreStatusWarning'
+} from 'frontend/state/InstallProgress'
 import './index.css'
 
 /**

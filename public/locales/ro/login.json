@@ -19,10 +19,6 @@
         "part7": "număr authorization code",
         "part8": "in the input box below and click on the login button."
     },
-    "status": {
-        "error": "Eroare",
-        "loading": "Se încarcă lista de jocuri, așteptați"
-    },
     "welcome": "Bun venit!",
     "itchio": {
         "paste_and_login": "",

@@ -14,8 +14,7 @@ import type {
 } from 'common/types/importExport'
 
 import { BACKUP_FORMAT_VERSION, BACKUP_PATHS } from './constants'
-import { sourcePaths } from './paths'
-import { countPlaytimeGames } from './playtime'
+import { sourcePaths, countPlaytimeGames } from './paths'
 
 function addFileIfExists(
   zip: AdmZip,

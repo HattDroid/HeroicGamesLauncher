@@ -1,4 +1,4 @@
-import { extractItchioScreenshots } from '../parse_screenshots'
+import { extractItchioScreenshots } from '../screenshots'
 
 const IMG = 'https://img.itch.zone/aW1hZ2UvNTExMzA0LzI5MTIwOTQucG5n'
 

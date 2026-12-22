@@ -2,7 +2,7 @@ import { AxiosError, AxiosResponse } from 'axios'
 import 'backend/storeManagers'
 import LegendaryLibraryManager from '../library'
 import LegendaryGame from '../games'
-import { LegendaryAppName } from '../commands/base'
+import { LegendaryAppName } from '../commands'
 import {
   EPIC_PLAYTIME_HOST,
   buildPlaytimeSession,

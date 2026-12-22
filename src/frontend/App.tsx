@@ -12,7 +12,6 @@ import Sidebar from './components/UI/Sidebar'
 import ContextProvider from './state/ContextProvider'
 import { ControllerHints, Help, OfflineMessage } from './components/UI'
 import DialogHandler from './components/UI/DialogHandler'
-import ExternalLinkDialog from './components/UI/ExternalLinkDialog'
 import WindowControls from './components/UI/WindowControls'
 import classNames from 'classnames'
 import { ThemeProvider, createTheme } from '@mui/material/styles'
@@ -119,7 +118,6 @@ function Root() {
             <DialogHandler />
             <LazyModals />
             <StoreStatusWarning />
-            <ExternalLinkDialog />
             <LogFileUploadDialog />
             <UploadedLogFilesList />
             <Outlet />
@@ -137,7 +135,6 @@ function Root() {
               <DialogHandler />
               <LazyModals />
               <StoreStatusWarning />
-              <ExternalLinkDialog />
               <LogFileUploadDialog />
               <UploadedLogFilesList />
               <Outlet />
@@ -191,10 +188,6 @@ const router = createHashRouter([
             lazy: makeLazyFunc(() => import('./screens/WebView'))
           },
           {
-            path: 'wiki',
-            lazy: makeLazyFunc(() => import('./screens/WebView'))
-          },
-          {
             path: 'gamepage/:runner/:appName',
             lazy: makeLazyFunc(() => import('./screens/Game/GamePage'))
           },
@@ -225,10 +218,6 @@ const router = createHashRouter([
           {
             path: 'accessibility',
             lazy: makeLazyFunc(() => import('./screens/Accessibility'))
-          },
-          {
-            path: 'support',
-            lazy: makeLazyFunc(() => import('./screens/Support'))
           },
           {
             path: 'console',

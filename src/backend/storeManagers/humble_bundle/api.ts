@@ -10,14 +10,12 @@ import {
   extractChunkUrls,
   extractJsonAfter,
   parseActionId,
-  parseFlightPayload
-} from './flight'
-import {
+  parseFlightPayload,
   HUMBLE_ACTION_CACHE_TTL,
   HUMBLE_FILTER_ACTION,
   HUMBLE_LIBRARY_URL,
   HUMBLE_SIGNED_ACTION
-} from './constants'
+} from './flight'
 import { configStore } from './electronStores'
 
 function humbleSession() {

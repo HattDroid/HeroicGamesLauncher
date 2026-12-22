@@ -14,11 +14,11 @@ import { logDebug, LogPrefix, logInfo, logError, logWarning } from './logger'
 import { getShellPath } from './utils'
 import { GameConfig } from './game_config'
 import { getSavePathFingerprint } from './cloud_saves/fingerprint'
-import { copyMissingSaveFiles } from './cloud_saves/migrate'
 import {
+  copyMissingSaveFiles,
   getSavePathMigrations,
   shouldPreserveSavePaths
-} from './cloud_saves/save_path_migrations'
+} from './cloud_saves/migrate'
 import { resolveEpicSavePath } from './cloud_saves/epic_resolver'
 import { resolveWindowsPathInPrefix } from './cloud_saves/prefix_paths'
 import { LegendaryUser } from './storeManagers/legendary/user'
@@ -32,7 +32,7 @@ import {
 } from 'graceful-fs'
 import { app } from 'electron'
 import { libraryManagerMap } from 'backend/storeManagers'
-import { LegendaryAppName } from './storeManagers/legendary/commands/base'
+import { LegendaryAppName } from './storeManagers/legendary/commands'
 import { legendaryInstalled } from './storeManagers/legendary/constants'
 
 const migrateSavePaths = async (

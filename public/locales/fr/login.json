@@ -19,10 +19,6 @@
         "part7": "code",
         "part8": "dans la boîte de dialogue ci-dessous et cliquez sur le bouton « Connexion »."
     },
-    "status": {
-        "error": "Erreur",
-        "loading": "Chargement de la liste des jeux, veuillez patienter"
-    },
     "welcome": "Bienvenue !",
     "itchio": {
         "paste_and_login": "",

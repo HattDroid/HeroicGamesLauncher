@@ -1,4 +1,4 @@
-import { installLanguageArgs } from '../languages'
+import { installLanguageArgs } from '../metadata'
 
 describe('installLanguageArgs', () => {
   it('passes a GOG language code', () => {

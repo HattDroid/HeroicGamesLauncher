@@ -19,10 +19,6 @@
         "part7": "autoriseerimise koodnumber",
         "part8": "klõpsake allolevas sisendkastis sisselogimisnuppu ja oodake."
     },
-    "status": {
-        "error": "Viga",
-        "loading": "Mängude loendi laadimine, palun oodake"
-    },
     "welcome": "Tere tulemast!",
     "itchio": {
         "api_key_placeholder": "Kleepige oma API võti",

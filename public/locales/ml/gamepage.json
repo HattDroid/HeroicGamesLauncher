@@ -11,7 +11,6 @@
             "message": "ഇതിനിത്തിരി നേരമെടുക്കും, കുഴപ്പമില്ലല്ലോ?",
             "path": "എങ്ങോട്ടു മാറ്റണമെന്ന് പറയൂ",
             "title": "കളിയുടെ നടീല് മാറ്റിക്കോളൂ",
-            "steamMessage": "",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -104,7 +103,6 @@
         },
         "remove_from_favourites": "Remove From Favourites",
         "remove_from_recent": "Remove From Recent",
-        "run-exe-first": "Run Installer First",
         "running-setup": "Running Setup",
         "sideload": {
             "edit": "Edit App/Game"
@@ -166,12 +164,10 @@
         },
         "changelogFor": "",
         "modify": "",
-        "install_info": "Installing",
         "extra_info": "",
         "achievements": "",
         "details": "Game details",
         "tabs": "",
-        "overview": "",
         "hoursPlayedShort": "",
         "about": "ഇതിനെക്കിറിച്ച്",
         "heroicLogoAlt": "Heroic Games Launcher",
@@ -209,10 +205,8 @@
         "size": "വലുപ്പം",
         "syncsaves": "സൂക്ഷിക്കപ്പെട്ട ഒന്നിപ്പിക്കലുകള്",
         "version": "പതിപ്പ്",
-        "apple-gaming-wiki": "AppleGamingWiki റേറ്റിംഗ്",
         "clickToOpen": "തുറക്കാൻ ക്ലിക്ക് ചെയ്യുക",
         "game-scores": "ഗെയിം സ്കോറുകൾ",
-        "installedInfo": "ഇൻസ്റ്റാൾ ചെയ്ത വിവരങ്ങൾ",
         "protondb-compatibility-info": "പ്രോട്ടോൺ കോംപാറ്റിബിലിറ്റി ടയർ",
         "steamdeck-compatibility-info": "SteamDeck അനുയോജ്യത",
         "third-party-app": "",
@@ -223,8 +217,6 @@
             "playable": ""
         },
         "developer": "",
-        "genres": "",
-        "dlcs": "DLCs",
         "dlc": {
             "enabled": "",
             "notBought": "",
@@ -303,12 +295,6 @@
             "syncing": "സൂക്ഷിപ്പുകള് ഒന്നിപ്പിക്കുന്നു"
         },
         "launching": "ലോഞ്ച് ചെയ്യുന്നു",
-        "ubisoft": "Ubisoft കണക്ട് ഇൻസ്റ്റാൾ ചെയ്യുന്നു",
-        "steam": {
-            "installing": "Installing",
-            "pleaseWait": "Please wait...",
-            "installation": "നടീല് നിര്ത്തൂ"
-        },
         "winetricks": "",
         "redist": "",
         "releaseDate": "Release Date",
@@ -373,7 +359,6 @@
             "title": ""
         },
         "images": {
-            "summary": "",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -504,7 +489,6 @@
         "notes": ""
     },
     "status": {
-        "clickToUpdate": "പുതുക്കാന് അമര്ത്തൂ",
         "gameNotAvailable": "Game not available",
         "hasUpdates": "പുതിയ പതിപ്പ് വന്നിട്ടുണ്ട്!",
         "installed": "നട്ടു",
@@ -521,10 +505,8 @@
         "uninstalling": "Uninstalling",
         "updating": "കളി പുതുക്കുന്നു",
         "playing": "കളിക്കുന്നു",
-        "moving-files": "'{{file}}' ഫയൽ നീക്കുന്നു: {{percent}} ",
         "syncingSaves": "സൂക്ഷിപ്പുകള് ഒന്നിപ്പിക്കുന്നു",
         "launching": "ലോഞ്ച് ചെയ്യുന്നു",
-        "ubisoft": "Ubisoft ഇൻസ്റ്റാൾ ചെയ്യുന്നു",
         "downloading": "ഇറക്കുന്നു",
         "extracting": "വേർതിരിച്ചെടുക്കുന്നു",
         "goodie": "ഇൻസ്റ്റാൾ ചെയ്യാൻ കഴിയില്ല",
@@ -552,10 +534,8 @@
         "settings": "ക്രമീകരണങ്ങള്",
         "store": "കടത്താള്",
         "verify": "ഉറപ്പുവരുത്തി നന്നാക്കൂ",
-        "extraInfo": "അധിക വിവരങ്ങൾ",
         "logs": "രേഖകൾ",
         "categories": "വിഭാഗങ്ങൾ",
-        "more": "",
         "options": "Options"
     },
     "help": {

@@ -1,5 +1,5 @@
 import * as util_os_processes from '../../os/processes'
-import { getDiskInfo_windows } from '../windows'
+import { getDiskInfo_windows } from '..'
 import type { Path } from 'backend/schemas'
 
 describe('getDiskInfo_windows', () => {

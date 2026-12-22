@@ -11,7 +11,6 @@
             "message": "Ovo može potrajati, jeste li sigurni?",
             "path": "Odaberi kamo premjestiti",
             "title": "Premjestite instalaciju igre",
-            "steamMessage": "",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -104,7 +103,6 @@
         },
         "remove_from_favourites": "Makni iz omiljenih",
         "remove_from_recent": "Remove From Recent",
-        "run-exe-first": "Run Installer First",
         "running-setup": "Running Setup",
         "sideload": {
             "edit": "Edit App/Game"
@@ -166,12 +164,10 @@
         },
         "modify": "Promjeni instalaciju",
         "changelogFor": "",
-        "install_info": "Instaliranje u tijeku",
         "extra_info": "",
         "achievements": "",
         "details": "Detalji igre",
         "tabs": "",
-        "overview": "",
         "hoursPlayedShort": "",
         "about": "About",
         "detailsSection": "Pojedinosti",
@@ -209,10 +205,8 @@
         "size": "Veličina",
         "syncsaves": "Sinkroniziraj podatke",
         "version": "Verzija",
-        "apple-gaming-wiki": "Ocjena AppleGamingWiki",
         "clickToOpen": "Kliknite za otvaranje",
         "game-scores": "Rezultati igre",
-        "installedInfo": "Instalirane informacije",
         "protondb-compatibility-info": "Razina kompatibilnosti protona",
         "steamdeck-compatibility-info": "Kompatibilnost sa SteamDeckom",
         "third-party-app": "",
@@ -223,8 +217,6 @@
             "playable": ""
         },
         "developer": "",
-        "genres": "",
-        "dlcs": "DLCs",
         "dlc": {
             "enabled": "",
             "notBought": "",
@@ -303,12 +295,6 @@
             "syncing": "Sinkoniziranje podataka"
         },
         "launching": "Pokretanje",
-        "ubisoft": "Instaliranje Ubisoft Connecta",
-        "steam": {
-            "installing": "Instaliranje u tijeku",
-            "pleaseWait": "Please wait...",
-            "installation": "Zaustavi instalaciju"
-        },
         "winetricks": "",
         "redist": "",
         "releaseDate": "Release Date",
@@ -373,7 +359,6 @@
             "title": ""
         },
         "images": {
-            "summary": "",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -504,7 +489,6 @@
         "notes": ""
     },
     "status": {
-        "clickToUpdate": "Klikni za ažuriranje",
         "gameNotAvailable": "Game not available",
         "hasUpdates": "Nova Verzija Dostupna!",
         "installed": "Instalirano",
@@ -521,9 +505,7 @@
         "uninstalling": "Uninstalling",
         "updating": "Aktualiziranje igre",
         "playing": "Igranje",
-        "moving-files": "Premještanje datoteke '{{file}}': {{percent}} ",
         "syncingSaves": "Sinkoniziranje podataka",
-        "ubisoft": "Instaliranje Ubisofta",
         "launching": "Pokretanje",
         "downloading": "Downloading",
         "extracting": "Vađenje",
@@ -552,10 +534,8 @@
         "settings": "Postavke",
         "store": "Stranica Trgovine",
         "verify": "Provjeri i popravi",
-        "extraInfo": "Dodatne informacije",
         "logs": "Dnevnici",
         "categories": "Kategorije",
-        "more": "",
         "options": "Options"
     },
     "help": {

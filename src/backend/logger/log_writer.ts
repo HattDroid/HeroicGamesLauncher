@@ -2,10 +2,9 @@ import { existsSync, renameSync } from 'fs'
 import fsPromises from 'fs/promises'
 import path from 'path'
 
-import { LogLevel, LogPrefix } from './constants'
-import { formatLogMessage } from './formatter'
+import { LogLevel, LogPrefix, formatLogMessage } from './formatter'
+import type { LogOptions } from './formatter'
 
-import type { LogOptions } from './types'
 
 import { getLogFilePath, logDebug } from './index'
 

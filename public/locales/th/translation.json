@@ -55,10 +55,6 @@
                 "message": "",
                 "title": ""
             },
-            "update": {
-                "message": "",
-                "title": ""
-            },
             "dxmt": {
                 "message": "",
                 "title": ""
@@ -145,16 +141,6 @@
             }
         },
         "choose-gogdl-binary": "",
-        "info": {
-            "update": {
-                "detail": "",
-                "title-finished": "",
-                "message-finished": "",
-                "message": "",
-                "detailNoAutoupdate": "",
-                "title": ""
-            }
-        },
         "choose-legendary-binary": "",
         "reset-heroic": {
             "question": {
@@ -171,7 +157,6 @@
                 "not_installed": ""
             }
         },
-        "changelog": "",
         "shortcuts": {
             "title": "",
             "message-remove": "",
@@ -193,7 +178,6 @@
         "wineprefix": "",
         "default-steam-path": "",
         "downloadNow": "",
-        "postpone": "",
         "choose-egs-prefix": "",
         "dontShowAgain": "",
         "cache-cleared": {
@@ -233,7 +217,6 @@
     },
     "button": {
         "login": "เข้าสู่ระบบ",
-        "go_to_library": "",
         "continue": "",
         "cancel": "",
         "close": "ปิด",
@@ -293,7 +276,6 @@
         "label": {
             "disk": "",
             "speed": "กำลังดาวน์โหลด",
-            "unit": "",
             "disk-write": ""
         },
         "title": "กำลังดาวน์โหลด",
@@ -311,18 +293,7 @@
             "unlimited": "",
             "tooltip": "",
             "short": ""
-        },
-        "screen-off-error": {
-            "message": "",
-            "title": ""
-        },
-        "post-action": {
-            "shutdown": "",
-            "suspend": "",
-            "none": "",
-            "enable": ""
-        },
-        "screen-off": ""
+        }
     },
     "game": {
         "modify": "ปรับแต่งการติดตั้ง",
@@ -348,18 +319,14 @@
         "show_support_offline_only": "",
         "select_all": "",
         "filters": "",
-        "show_hidden": "",
         "show_favourites_only": "",
         "show_third_party_managed_only": "",
         "only": "",
         "show_updates_only": "",
         "reset": "",
         "show_installed_only": "",
-        "show_available_games": "",
         "no_categories": "",
-        "uncategorized": "",
         "display": "",
-        "stores": "",
         "hidden": "",
         "non_available": "",
         "platforms": "",
@@ -429,7 +396,6 @@
         },
         "preferSystemLibs": "",
         "download_proton_steam": "",
-        "wine-hdr": "",
         "game_language": {
             "valid_codes": "",
             "in_game_config": "",
@@ -477,9 +443,6 @@
         "requirements": "## ข้อกำหนดของระบบ",
         "help": "",
         "wine-path-none-found": "",
-        "wine-prefix": {
-            "title": ""
-        },
         "wine-repfix": {
             "message": ""
         },
@@ -541,7 +504,6 @@
             "error": "",
             "imported": ""
         },
-        "new-heroic-version": "",
         "moved": "",
         "refresh": {
             "error": ""
@@ -667,7 +629,6 @@
             "cometSupport": "",
             "enableNewDesign": "",
             "enableHelp": "",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "egs-sync": "",
@@ -723,7 +684,6 @@
             "enableHDR": "",
             "enableUpscaling-description": ""
         },
-        "enable-quick-sync-menu": "",
         "runexe": {
             "title": "",
             "description": ""
@@ -756,7 +716,6 @@
         "wineversion": "",
         "default-steam-path": "",
         "maxworkers": "",
-        "steamruntime": "",
         "disableUMU": "",
         "defaultWinePrefix": "",
         "discordRPC": "",
@@ -773,7 +732,6 @@
         "wineprefix": "",
         "advertiseAvxForRosetta": "",
         "darktray": "",
-        "checkForUpdatesOnStartup": "",
         "prefered_language": "",
         "hideChangelogsOnStartup": "",
         "showMetalOverlay": "",
@@ -794,7 +752,6 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
@@ -813,7 +770,6 @@
         "wow64": {
             "description": ""
         },
-        "hdr-description": "",
         "showfps-description": "",
         "hideChangelogsOnStartup-description": "",
         "disableGOGAffiliate": "",
@@ -861,12 +817,10 @@
         },
         "enableFSRHack-description": "",
         "offlinemode-description": "",
-        "checkForUpdatesOnStartup-description": "",
         "disableUMU-description": "",
         "gamemode-description": "",
         "steamLaunchTarget": {
             "downloadBuild": "กำลังดาวน์โหลด",
-            "missingBuild": "",
             "info": {
                 "none": "",
                 "runtime": "",
@@ -880,7 +834,6 @@
             "fallback": "",
             "title": "",
             "host": "",
-            "missingRuntime": "",
             "installDone": "",
             "platformSwitchNoteNow": "",
             "steamRunning": "",
@@ -936,7 +889,6 @@
         "backups-restored-body": "",
         "gamepad-deadzone": "",
         "fsr4Upgrade-description": "",
-        "backupSize": "",
         "dlssUpgrade-description": "",
         "backups-error-incomplete": "",
         "backups-restored-title": "",
@@ -1006,7 +958,6 @@
     },
     "settings": {
         "advanced": {
-            "details": "รายละเอียด",
             "clearCache": {
                 "help9": "",
                 "help1": "",
@@ -1062,31 +1013,19 @@
         "systemInformation": {
             "cpu": "",
             "gpuWithNumber": "",
-            "cpuDescription": "",
-            "legendaryVersion": "",
-            "systemSpecifications": "",
             "steamDeck": "",
             "gpuDriver": "",
             "os": "",
             "gpu": "",
-            "gogdlVersion": "",
             "osVersion": "",
             "osNameFlatpak": "",
             "software": "",
-            "cometVersion": "",
-            "memoryStats": "",
             "systemModel": "",
-            "showDetailed": "",
             "memory": "",
             "copyToClipboard": "",
-            "heroicVersion": "",
-            "nileVersion": "",
             "memoryUsage": "",
             "cpuCores": "",
             "memoryPercent": ""
-        },
-        "experimental_features": {
-            "title": ""
         },
         "reset-heroic": "",
         "default_hint": "",
@@ -1097,7 +1036,6 @@
             }
         },
         "saves": {
-            "warning": "",
             "not_supported": "",
             "gog_linux_native_warning": ""
         },
@@ -1140,7 +1078,6 @@
             "maintenance": "",
             "behaviour": "",
             "experimental": "",
-            "binaries": "",
             "graphics": "",
             "launch": "",
             "wineTools": "",
@@ -1259,7 +1196,6 @@
             "unzipping": "",
             "not-found": "",
             "search": "",
-            "loading": "",
             "open_folder": "",
             "update": "อัปเดต",
             "settings": "การตั้งค่า",
@@ -1285,48 +1221,23 @@
     "tour": {
         "sidebar": {
             "welcome": {
-                "title": "",
                 "intro": ""
             },
-            "quit": "",
-            "docs": "",
-            "library": "",
-            "community": "",
-            "accessibility": "",
-            "wine": "",
-            "login": "",
-            "settings": "",
-            "downloads": "",
-            "accounts": "",
-            "stores": "",
             "version": "",
-            "communityIntro": "",
             "welcomeTitle": "",
             "general": "",
             "versionTitle": "",
-            "communitySectionTitle": "",
             "generalTitle": ""
         },
         "library": {
             "gameCard": "",
             "welcome": {
-                "title": "",
-                "intro2": "",
-                "intro": "",
-                "title2": ""
+                "intro": ""
             },
-            "filters": "",
             "search": "",
-            "refresh": "",
             "end": {
-                "intro": "",
-                "title": ""
+                "intro": ""
             },
-            "viewToggle": "",
-            "categories": "",
-            "sortInstalled": "",
-            "sortOptions": "",
-            "addGame": "",
             "sectionActionsTitle": "",
             "filterControls": "",
             "welcomeTitle": "",
@@ -1377,7 +1288,6 @@
             "key": "",
             "value": "",
             "placeHolderKey": "",
-            "placeHolderValue": "",
             "placeHolderV": ""
         },
         "gamescope": {
@@ -1429,18 +1339,11 @@
         "allGames": ""
     },
     "progress": "",
-    "externalLink": {
-        "dontAskAgain": "",
-        "warning": ""
-    },
     "info": {
         "settings": "",
         "version": "",
         "heroic": {
             "version": "",
-            "beta": "",
-            "newReleases": "",
-            "stable": "",
             "click-to-see-changelog": ""
         },
         "save-sync": {
@@ -1450,13 +1353,9 @@
     "userselector": {
         "logout": "",
         "cancel": "",
-        "manageaccounts": "",
-        "logout_confirmation": "",
         "quitMessage": "",
-        "discord": "",
         "logging_out": "",
-        "quit": "",
-        "manage": ""
+        "quit": ""
     },
     "library": {
         "toggleLayout": {
@@ -1480,7 +1379,6 @@
         "linux": "",
         "browser": ""
     },
-    "Update Available!": "",
     "favourites": "",
     "globalSettings": "",
     "other": {
@@ -1557,9 +1455,7 @@
         "unsync": "",
         "sync": ""
     },
-    "amazon-luna": "",
     "Other": "",
-    "gog-store": "",
     "two_col_table": {
         "save_hint": "",
         "add": "",
@@ -1567,14 +1463,10 @@
         "remove": ""
     },
     "login": {
-        "amazon": "",
         "alternative_method": "",
         "message": "",
         "gog": "",
-        "epic": "",
         "old-mac": "",
-        "zoom": "",
-        "itchio": "",
         "button": "เข้าสู่ระบบ",
         "title_steam": "",
         "title_epic": "",
@@ -1601,8 +1493,6 @@
         "description_itchio": "",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": "",
-        "logged_in": "เข้าสู่ระบบ",
         "status": {
             "connected": "",
             "connected_as": "",
@@ -1630,7 +1520,6 @@
     "Recent": "",
     "Library": "",
     "emptyLibrary": {
-        "noGames": "",
         "noResults": "",
         "description": "",
         "noResultsTitle": "",
@@ -1690,7 +1579,6 @@
         "unknown-error": "",
         "preparing-report": ""
     },
-    "zoom-store": "",
     "wineExplanation": {
         "proton-ge": "",
         "gpt": "",
@@ -1737,16 +1625,11 @@
             "label": ""
         },
         "filters": {
-            "moreFilters": "",
             "ageRating": "",
-            "os": "",
             "price": "",
-            "activeCount_other": "",
             "hideDlcs": "",
             "ageRatingOption": "",
             "genres": "",
-            "activeCount_one": "",
-            "lessFilters": "",
             "rating": "",
             "sort": "",
             "genresPlaceholder": "",
@@ -1792,11 +1675,6 @@
             "label": "",
             "all": ""
         },
-        "view": {
-            "label": "",
-            "list": "",
-            "grid": ""
-        },
         "storeBadge": {
             "gmgDrmHint": "",
             "gmgHint": "",
@@ -1818,12 +1696,6 @@
         }
     },
     "console": {
-        "update": {
-            "hintPrefix": "",
-            "body": "",
-            "title": "",
-            "hintSuffix": ""
-        },
         "sort": {
             "last_played": "เล่นไปล่าสุดเมื่อ",
             "label": "",
@@ -1839,7 +1711,6 @@
             "launch": "กำลังเปิด",
             "sort": "",
             "navigate": "",
-            "quit": "",
             "change_store": "",
             "hold_quit": "",
             "toggle_installed": ""
@@ -1893,8 +1764,7 @@
     },
     "next": "",
     "sidebar": {
-        "console": "",
-        "storesLogin": ""
+        "console": ""
     },
     "common": {
         "edit": "",
@@ -1922,7 +1792,6 @@
     },
     "Accounts": "",
     "General": "",
-    "itchio-store": "",
     "cloudSync": {
         "button": {
             "download": "กำลังดาวน์โหลด",
@@ -1981,66 +1850,9 @@
         "push": "",
         "lastSync": ""
     },
-    "support": {
-        "donations": {
-            "github": {
-                "description": ""
-            },
-            "kofi": {
-                "description": ""
-            },
-            "description": "",
-            "paypal": {
-                "description": ""
-            },
-            "patreon": {
-                "description": ""
-            },
-            "title": ""
-        },
-        "affiliates": {
-            "title": "",
-            "gmg": {
-                "description": ""
-            },
-            "humble": {
-                "description": ""
-            },
-            "description": "",
-            "gog": {
-                "description": ""
-            }
-        },
-        "email": {
-            "label": ""
-        },
-        "title": "",
-        "tags": {
-            "gameKeys": "",
-            "tip": "",
-            "bundles": "",
-            "sponsor": "",
-            "membership": "",
-            "drmFree": "",
-            "donation": ""
-        },
-        "actions": {
-            "sendEmail": "",
-            "shop": "",
-            "copyEmail": "",
-            "open": ""
-        },
-        "description": "",
-        "partnerships": {
-            "title": "",
-            "description": ""
-        },
-        "headline": ""
-    },
     "changelog": {
         "view_full": ""
     },
-    "Update available!": "",
     "import-export": {
         "action": {
             "download": "กำลังดาวน์โหลด",

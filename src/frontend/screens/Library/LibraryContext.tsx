@@ -2,7 +2,7 @@ import React from 'react'
 
 import { GameInfo } from 'common/types'
 import { LibraryContextType } from 'frontend/types'
-import { defaultStoresFilters } from 'frontend/helpers/storesFilters'
+import { defaultStoresFilters } from 'frontend/helpers/games'
 
 const initialContext: LibraryContextType = {
   storesFilters: { ...defaultStoresFilters },

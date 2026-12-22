@@ -10,10 +10,6 @@
     user-select: none;
   }
 
-  .Sidebar__supportIcon {
-    fill: url(#heroicSupportGradient);
-  }
-
   &.collapsed .Sidebar__sectionLabel {
     display: none;
   }
@@ -93,34 +89,13 @@
       .Sidebar__itemIcon {
         color: currentColor;
       }
-
-      &.SidebarLinks__subItem {
-        font-weight: var(--bold);
-      }
     }
-    &.active:not(.SidebarLinks__subItem) {
+    &.active {
       background-color: color-mix(
         in oklab,
         var(--primary, var(--brand-primary, var(--accent))) 18%,
         transparent
       );
-    }
-
-    &.SidebarLinks__subItem {
-      &,
-      &:hover {
-        padding-block: var(--space-3xs);
-        padding-inline: var(--space-xl) var(--sidebar-horizontal-padding);
-        font-size: var(--body-sm);
-        line-height: 1.3;
-        white-space: break-spaces;
-      }
-      &::before {
-        content: '• ';
-      }
-      & + .Sidebar__item:not(.SidebarLinks__subItem) {
-        margin-top: 4px;
-      }
     }
 
     &:hover {
@@ -160,13 +135,6 @@
       }
 
       position: relative;
-
-      &.SidebarLinks__subItem {
-        padding: var(--space-xs) var(--sidebar-horizontal-padding);
-        &::before {
-          display: none;
-        }
-      }
 
       .Sidebar__itemIcon {
         margin: 0 auto;

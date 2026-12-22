@@ -46,7 +46,6 @@
             "message": "ამ პროცესს შეიძლება დიდი ხანი დაჭირდეს, დარწმუნებული ხართ?",
             "path": "აირჩიეთ სად გსურთ რომ გადაიტანოთ",
             "title": "გადაიტანეთ თამაშის ინსტალაცია",
-            "steamMessage": "",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -109,7 +108,6 @@
         "add_to_favourites": "",
         "force_update": "",
         "browse_wine_prefix": "",
-        "run-exe-first": "",
         "remove_from_recent": "",
         "queue": {
             "remove": ""
@@ -154,7 +152,6 @@
         "downloadSize": "გადმოწერის ზომა",
         "extra_info": "დამატ. ინფორმაცია",
         "firstPlayed": "პირველი გაშვება",
-        "install_info": "დაყენების ინფორმაცია",
         "installSize": "დაყენებული ზომა",
         "lastPlayed": "ბოლო გაშვება",
         "modify": "დაყენების შეცვლა",
@@ -166,7 +163,6 @@
         "platform": "",
         "achievements": "",
         "tabs": "",
-        "overview": "",
         "details": "",
         "hoursPlayedShort": "",
         "about": "შესახებ",
@@ -199,13 +195,11 @@
         "version": "ვერსია",
         "canRunOffline": "",
         "syncsaves": "",
-        "installedInfo": "",
         "path": "",
         "clickToOpen": "",
         "steamdeck-compatibility-info": "",
         "game-scores": "",
         "protondb-compatibility-info": "",
-        "apple-gaming-wiki": "",
         "third-party-app": "",
         "installedPlatform": "",
         "steamdeck": {
@@ -215,8 +209,6 @@
             "playable": ""
         },
         "developer": "",
-        "genres": "",
-        "dlcs": "DLC",
         "dlc": {
             "enabled": "",
             "notBought": "",
@@ -282,11 +274,6 @@
     },
     "label": {
         "launching": "ეშვება",
-        "steam": {
-            "installing": "მიმდინარეობს დაყენება",
-            "specificVersion-pt2": "archive.org",
-            "installation": "დაყენების გაჩერება"
-        },
         "winetricks": "",
         "playing": {
             "start": "",
@@ -364,7 +351,6 @@
             "title": ""
         },
         "images": {
-            "summary": "",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -506,7 +492,6 @@
         "uninstalling": "წაშლა",
         "redist": "",
         "notSupported": "",
-        "clickToUpdate": "",
         "winetricks": "",
         "syncingSaves": "",
         "processing": "",
@@ -515,7 +500,6 @@
         "totalDownloaded": "",
         "gameNotAvailable": "",
         "this-game-uses-third-party": "",
-        "moving-files": "",
         "reparing": "",
         "gog-goodie": "",
         "goodie": "",
@@ -544,7 +528,6 @@
         "removeFromSteam": "",
         "removeShortcut": "",
         "move": "",
-        "more": "",
         "options": "მორგება"
     },
     "third-party-managed": {

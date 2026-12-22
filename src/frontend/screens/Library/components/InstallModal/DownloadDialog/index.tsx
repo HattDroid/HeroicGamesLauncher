@@ -82,7 +82,7 @@ import {
   SteamWindowsRuntimeStatus
 } from 'common/types/steam'
 import { hasAnticheatInfo } from 'frontend/hooks/hasAnticheatInfo'
-import { anticheatConfirmationFor } from 'frontend/helpers/anticheat'
+import { anticheatConfirmationFor } from 'frontend/helpers/games'
 import BranchSelector from './BranchSelector'
 import ZoomCollections, { type ZoomCollectionsStatus } from './ZoomCollections'
 import AnticheatDisabledMessage from './AnticheatDisabledMessage'

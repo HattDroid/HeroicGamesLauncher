@@ -29,24 +29,12 @@
   width: 100%;
 }
 
-.Header__summary {
-  grid-area: summary;
-  text-align: end;
-  white-space: nowrap;
-  margin-inline-start: var(--space-xs-fixed);
-}
-
 /* TODO move following styles to the components which use them */
 
 .iconsWrapper {
   display: flex;
   align-content: center;
   justify-content: center;
-}
-
-.refreshIcon:hover,
-.svg-button:focus-visible .refreshIcon {
-  animation: refreshing 2s infinite;
 }
 
 @keyframes refreshing {

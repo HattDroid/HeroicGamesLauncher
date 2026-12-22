@@ -19,10 +19,6 @@
         "part7": "numero authorization code",
         "part8": "nella casella qui sotto, clicca su \"accedi\" ed aspetta."
     },
-    "status": {
-        "error": "Errore",
-        "loading": "Caricamento elenco dei giochi, attendere"
-    },
     "welcome": "Benvenuto!",
     "itchio": {
         "paste_and_login": "",

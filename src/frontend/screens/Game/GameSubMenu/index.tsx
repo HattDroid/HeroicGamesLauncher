@@ -2,8 +2,13 @@ import './index.css'
 
 import { useCallback, useContext, useEffect, useState } from 'react'
 
-import { GameInfo, GameStatus, MoveUnify, Runner } from 'common/types'
-import { supportsCapability } from 'common/runnerCapabilities'
+import {
+  GameInfo,
+  GameStatus,
+  MoveUnify,
+  Runner,
+  supportsCapability
+} from 'common/types'
 
 import { createNewWindow } from 'frontend/helpers'
 import { repair } from 'frontend/helpers/library'

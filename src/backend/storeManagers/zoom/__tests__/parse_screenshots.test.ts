@@ -1,4 +1,4 @@
-import { extractZoomScreenshots } from '../parse_screenshots'
+import { extractZoomScreenshots } from '../screenshots'
 
 describe('extractZoomScreenshots', () => {
   it('reads a screenshots array of plain urls', () => {

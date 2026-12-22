@@ -52,10 +52,20 @@ import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
 import {
   aureliaPrefixArgs,
   buildAureliaLaunchOptions,
-  parseSteamLaunchLine
+  parseSteamLaunchLine,
+  detectSteamDrm,
+  cancelSteamWineStop,
+  ensureSteamWineRunner,
+  scheduleSteamWineStop
 } from './launch_options'
 import { userHome } from 'backend/constants/paths'
-import { syncDirectionFromArg } from './sync_args'
+import {
+  syncDirectionFromArg,
+  installLanguageArgs,
+  isSteamLanguageName,
+  toSteamApiLanguage,
+  dlcSelectionArgs
+} from './helpers'
 import { enterOfflinePresence, leaveOfflinePresence } from './offline_presence'
 import { configStore, extraInfoStore } from './electronStores'
 import { getSteamBacklogEntry } from './backlog'
@@ -93,14 +103,12 @@ import {
   pickLaunchTarget,
   withoutPlatformFlag
 } from './utils'
-import { buildReqs, stripSteamMarkup, toInstallPlatforms } from './store_info'
-import { fetchSteamScreenshots } from './store_screenshots'
 import {
-  installLanguageArgs,
-  isSteamLanguageName,
-  toSteamApiLanguage
-} from './languages'
-import { dlcSelectionArgs } from './install_dlcs'
+  buildReqs,
+  stripSteamMarkup,
+  toInstallPlatforms,
+  fetchSteamScreenshots
+} from './store_info'
 import { GlobalConfig } from 'backend/config'
 import type {
   AureliaAchievementsResponse,
@@ -120,12 +128,6 @@ import type {
   SteamLaunchTargets,
   SteamPendingDlcChange
 } from 'common/types/steam'
-import { detectSteamDrm } from './drm'
-import {
-  cancelSteamWineStop,
-  ensureSteamWineRunner,
-  scheduleSteamWineStop
-} from './steam_wine_runner'
 
 import type LogWriter from 'backend/logger/log_writer'
 

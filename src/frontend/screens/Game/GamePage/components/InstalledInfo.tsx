@@ -1,7 +1,7 @@
 import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatSize } from 'common/format'
-import { useDisplayUnits } from 'frontend/state/DisplayUnits'
+import { useDisplayUnits } from 'frontend/state/InstallProgress'
 import {
   FolderOpen,
   HardDrive,

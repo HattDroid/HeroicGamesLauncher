@@ -1,4 +1,4 @@
-import { syncDirectionFromArg } from '../sync_args'
+import { syncDirectionFromArg } from '../helpers'
 
 describe('syncDirectionFromArg', () => {
   it('maps Heroic sync commands to the right direction', () => {

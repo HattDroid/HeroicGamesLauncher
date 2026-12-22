@@ -1,3 +1,4 @@
+import type LogWriter from 'backend/logger/log_writer'
 import {
   GOGCloudSavesLocation,
   GogInstallInfo,
@@ -28,10 +29,10 @@ import {
 } from './types/steam'
 import { TitleBarOverlay } from 'electron'
 import { ChildProcess } from 'child_process'
-import type { HeroicHowLongToBeatEntry } from 'backend/wiki_game_info/howlongtobeat/utils'
+import type {
+  HeroicHowLongToBeatEntry
+} from 'backend/wiki_game_info/howlongtobeat/utils'
 import type { Path } from 'backend/schemas'
-import type LogWriter from 'backend/logger/log_writer'
-import type { SteamRuntimeName } from './types/umu'
 
 export type Runner =
   | 'legendary'
@@ -143,7 +144,6 @@ export interface AppSettings extends GameSettings {
   autoUpdateGames: boolean
   backupSaves: boolean
   maxSaveBackupSize: number
-  checkForUpdatesOnStartup: boolean
   checkUpdatesInterval: number
   customCSS: string
   customThemesPath: string
@@ -1128,4 +1128,55 @@ export type ReleasesInfo = Record<
     shaLinux: string
   }
   knownFixesSha: string
+}
+
+export type SteamRuntimeName =
+  | 'umu-scout'
+  | 'umu-soldier'
+  | 'umu-sniper'
+  | 'umu-steamrt4'
+
+export interface DesktopEntry {
+  Name: string
+  Exec: string
+  Icon?: string
+  StartupWMClass?: string
+  Path?: string
+}
+
+export interface ParsedProtonShorctut {
+  name: string
+  executable: string
+  icon?: string
+}
+
+// What Heroic can actually offer per store. The game menu, the update badges,
+// the game page and the download queue read this instead of open-coding runner
+// checks.
+type RunnerCapabilities = {
+  update: boolean
+  repair: boolean
+  // Real support, not just the presence of a syncSaves method: nile and
+  // itchio expose stubs that return reason 'not-supported'. Nothing reads
+  // this yet; it is reserved for the cloud-save UI.
+  cloudSaves: boolean
+}
+
+export const runnerCapabilities: Record<Runner, RunnerCapabilities> = {
+  legendary: { update: true, repair: true, cloudSaves: true },
+  gog: { update: true, repair: true, cloudSaves: true },
+  // Amazon and itch.io only stub syncSaves with 'not-supported'
+  nile: { update: true, repair: true, cloudSaves: false },
+  steam: { update: true, repair: true, cloudSaves: true },
+  itchio: { update: true, repair: true, cloudSaves: false },
+  sideload: { update: false, repair: false, cloudSaves: false },
+  zoom: { update: false, repair: false, cloudSaves: false },
+  'humble-bundle': { update: true, repair: true, cloudSaves: false }
+}
+
+export function supportsCapability(
+  runner: Runner,
+  capability: keyof RunnerCapabilities
+): boolean {
+  return runnerCapabilities[runner]?.[capability] ?? false
 }

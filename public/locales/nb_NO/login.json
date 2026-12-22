@@ -19,10 +19,6 @@
         "part7": "authorization code-nummeret",
         "part8": "i boksen nedenfor, klikk på «Logg inn» og vent."
     },
-    "status": {
-        "error": "Feil",
-        "loading": "Laster inn liste over spill …"
-    },
     "welcome": "Velkommen!",
     "itchio": {
         "api_key_placeholder": "Lim inn API-nøkkelen din",

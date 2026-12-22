@@ -31,7 +31,7 @@ import type {
   AureliaProgressEvent,
   AureliaSteamRuntimeStatus
 } from './aurelia_types'
-import { windowsDaemonInfoPath } from './daemon_paths'
+import { windowsDaemonInfoPath } from './helpers'
 import type {
   SteamInstallLibrary,
   SteamWindowsRuntimeStatus

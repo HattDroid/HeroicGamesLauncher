@@ -15,7 +15,7 @@ jest.mock('backend/logger', () => ({
   LogPrefix: { ImportExport: 'ImportExport' }
 }))
 
-import { discoverHeroicBackups } from '../discover'
+import { discoverHeroicBackups } from '../paths'
 
 function touch(path: string, contents: string, timestamp: number): void {
   writeFileSync(path, contents)

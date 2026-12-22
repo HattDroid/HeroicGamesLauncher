@@ -29,11 +29,6 @@
   max-width: 560px;
 }
 
-.InstallModal__dialog--loading {
-  width: 200px;
-  height: 200px;
-}
-
 .InstallModal__platformIcon {
   margin-inline-start: 16px;
 }
@@ -82,11 +77,6 @@
   line-height: 24px;
 }
 
-.InstallModal__sectionHeader {
-  margin: var(--space-md) 0;
-  color: var(--text-secondary);
-}
-
 .InstallModal__steamLibraryNotice {
   display: flex;
   flex-direction: column;
@@ -102,35 +92,9 @@
   margin-top: var(--space-xs);
 }
 
-.InstallModal__toggle {
-  display: flex;
-  align-items: center;
-  margin: var(--space-md) 0;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.InstallModal__toggle .switch {
-  margin: 0 var(--space-xs) 0 var(--space-sm);
-  transform: scale(1.5) translateX(33%);
-}
-
-.InstallModal__dlcs,
-.InstallModal__sdls {
-  margin: 0 var(--space-md);
-
-  .InstallModal__toggle--sdl {
-    padding: 0 !important;
-  }
-}
-
 .InstallModal__dlcsList {
   max-width: 300px;
   color: var(--text-default);
-}
-
-.sideloadForm {
-  padding-inline-start: var(--space-xs);
 }
 
 .sideloadImportHint {

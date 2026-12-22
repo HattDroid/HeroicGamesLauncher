@@ -12,10 +12,9 @@ import { dirname, join, parse } from 'path'
 // every module doing that imports it.
 
 const isPortable =
-  process.platform === 'win32' &&
-  Boolean(app?.isPackaged)
+  process.platform === 'win32' && Boolean(app?.isPackaged)
 
-/** Folder containing Heroic.exe, or null in development and tests */
+/** Folder containing Zero.exe, or null in development and tests */
 export const portableRoot = isPortable ? dirname(app.getPath('exe')) : null
 
 /** Folder holding everything Heroic itself writes */

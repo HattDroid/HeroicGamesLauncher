@@ -11,7 +11,6 @@
             "message": "این کار میتواند زمان زیادی ببرد، آیا مطمئن هستید؟",
             "path": "انتخاب کنید که به کجا میخواهید منتقل کنید",
             "title": "انتقال نصب بازی",
-            "steamMessage": "",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -104,7 +103,6 @@
         },
         "remove_from_favourites": "حذف کردن از مورد علاقه ها",
         "remove_from_recent": "حذف از اخیر",
-        "run-exe-first": "اجرای اول نصاب",
         "running-setup": "در حال اجرای ستاپ",
         "sideload": {
             "edit": "ویرایش نرم افزار/بازی"
@@ -166,12 +164,10 @@
         },
         "changelogFor": "",
         "modify": "",
-        "install_info": "Installing",
         "extra_info": "",
         "achievements": "",
         "details": "مشخصات بازی",
         "tabs": "",
-        "overview": "",
         "hoursPlayedShort": "",
         "about": "درباره",
         "heroicLogoAlt": "Heroic Games Launcher",
@@ -209,10 +205,8 @@
         "size": "اندازه",
         "syncsaves": "همگام سازی ذخیره ها",
         "version": "نسخه",
-        "apple-gaming-wiki": "رتبه بندی AppleGamingWiki",
         "clickToOpen": "برای باز کردن کلیک کنید",
         "game-scores": "امتیازات بازی",
-        "installedInfo": "اطلاعات نصب شده",
         "protondb-compatibility-info": "ردیف سازگاری پروتون",
         "steamdeck-compatibility-info": "سازگاری SteamDeck",
         "third-party-app": "",
@@ -223,8 +217,6 @@
             "playable": ""
         },
         "developer": "",
-        "genres": "",
-        "dlcs": "DLCها",
         "dlc": {
             "enabled": "",
             "notBought": "",
@@ -241,7 +233,6 @@
         "wineprefix": "Wine Prefix",
         "wineversion": "نسخه Wine",
         "anticheat-warning": {
-            "message": "پشتیبانی از آنتی چیت ناقص و یا رد شده است. بازی ممکن است کار نکند. آیا می خواهید با این وجود نصب کنید؟",
             "install": "بله (از عدم کار کردن آگاه هستم)",
             "title": "آنتی چیت ناقص / رد شده",
             "cancel": "نه",
@@ -305,12 +296,6 @@
             "syncing": "در حال همگام سازی ذخیره ها"
         },
         "launching": "در حال راه اندازی",
-        "ubisoft": "در حال نصب Ubisoft Connect",
-        "steam": {
-            "installing": "Installing",
-            "pleaseWait": "لطفا صیر کنید...",
-            "installation": "توقف نصب"
-        },
         "winetricks": "",
         "redist": "",
         "releaseDate": "Release Date",
@@ -375,7 +360,6 @@
             "title": ""
         },
         "images": {
-            "summary": "",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -506,7 +490,6 @@
         "notes": ""
     },
     "status": {
-        "clickToUpdate": "برای به روزرسانی کلیک کنید",
         "gameNotAvailable": "بازی در دسترس نیست",
         "hasUpdates": "نسخه جدید موجود است!",
         "installed": "نصب شده",
@@ -523,10 +506,8 @@
         "uninstalling": "در حال حذف",
         "updating": "در حال به روزرسانی بازی",
         "playing": "در حال بازی کردن",
-        "moving-files": "در حال انتقال فایل '{{file}}': {{percent}}",
         "syncingSaves": "در حال همگام سازی ذخیره ها",
         "launching": "در حال راه اندازی",
-        "ubisoft": "نصب Ubisoft",
         "downloading": "در حال دانلود",
         "extracting": "در حال استخراج",
         "gog-goodie": "به نظر نمی رسد این بازی قابل نصب باشد. محتوای قابل دانلود را در https://gog.com/account بررسی کنید",
@@ -554,10 +535,8 @@
         "settings": "تنظیمات",
         "store": "صفحه فروشگاه",
         "verify": "بررسی و تعمیر",
-        "extraInfo": "اطلاعات اضافی",
         "logs": "لاگ ها",
         "categories": "",
-        "more": "",
         "options": "Options"
     },
     "help": {

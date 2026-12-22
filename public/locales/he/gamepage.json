@@ -22,7 +22,6 @@
             "path": "בחרו לאיפה אתם רוצים להזיז",
             "title": "הזז מיקום התקנה של המשחק",
             "message": "זה עלול לקחת זמן רב, אתם בטוחים?",
-            "steamMessage": "",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -106,7 +105,6 @@
         "queue": {
             "remove": "הסר מהתור"
         },
-        "run-exe-first": "הפעל מתקין קודם",
         "sideload": {
             "edit": "ערוך אפליקציה/משחק"
         },
@@ -141,11 +139,9 @@
     "info": {
         "version": "גרסה",
         "path": "מיקום התקנה",
-        "apple-gaming-wiki": "דירוג AppleGamingWiki",
         "canRunOffline": "אינטרנט נדרש",
         "clickToOpen": "לחצו על מנת לפתוח",
         "game-scores": "תוצאות המשחק",
-        "installedInfo": "מידע מותקן",
         "installedPlatform": "פלטפורמה מותקנת",
         "size": "גודל",
         "steamdeck-compatibility-info": "התאמה לSteamDeck",
@@ -159,8 +155,6 @@
             "playable": ""
         },
         "developer": "",
-        "genres": "",
-        "dlcs": "DLCים",
         "dlc": {
             "enabled": "",
             "notBought": "",
@@ -204,7 +198,6 @@
             "title": ""
         },
         "images": {
-            "summary": "",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -330,7 +323,6 @@
     },
     "status": {
         "notSupportedGame": "לא נתמך",
-        "clickToUpdate": "לחצו על מנת לעדכן",
         "downloading": "מוריד",
         "moving": "מזיז התקנה, נא לחכות",
         "gog-goodie": "נראה שהמשחק הזה לא ניתן להתקנה. בדקו את התוכן שניתן להוריד מ https://gog.com/account",
@@ -343,7 +335,6 @@
         "hasUpdates": "גרסה חדשה זמינה!",
         "processing": "מעבד קבצים, נא לחכות",
         "reparing": "מתקן את המשחק, נא לחכות",
-        "moving-files": "מזיז קובץ '{{file}}': {{percent}}",
         "notinstalled": "המשחק הזה לא מותקן",
         "notSupported": "לא נתמך",
         "this-game-uses-third-party": "המשחק הזה משתמש בלאונצ'ר חיצוני ועוד לא נתמך",
@@ -351,7 +342,6 @@
         "installing": "מתקין",
         "totalDownloaded": "סך הורדות",
         "queued": "בתור",
-        "ubisoft": "מתקין Ubisoft",
         "updating": "מעדכן משחק",
         "uninstalling": "מסיר התקנה",
         "redist": "",
@@ -379,7 +369,6 @@
         "addToSteam": "הוסף ל-Steam",
         "verify": "אימות קבצי המשחק ותיקונם",
         "categories": "",
-        "more": "",
         "options": "אפשרויות"
     },
     "cloud_save_unsupported": "לא נתמך",
@@ -411,12 +400,10 @@
         },
         "changelogFor": "",
         "modify": "",
-        "install_info": "מתקין",
         "extra_info": "",
         "achievements": "",
         "details": "פרטי משחק",
         "tabs": "",
-        "overview": "",
         "hoursPlayedShort": "",
         "about": "אודות",
         "detailsSection": "פרטים",
@@ -467,14 +454,8 @@
             "start_with_logs": "",
             "start_with_logs_hint": ""
         },
-        "ubisoft": "מתקין Ubisoft Connect",
         "saves": {
             "syncing": "מסנכרן שמירות"
-        },
-        "steam": {
-            "installing": "מתקין",
-            "pleaseWait": "נא לחכות...",
-            "installation": "הפסק התקנה"
         },
         "winetricks": "",
         "redist": "",
@@ -491,7 +472,6 @@
         "path-not-writtable": "אזהרה: מיקום עלול להיות בלתי ניתן לכתיבה.",
         "anticheat-warning": {
             "cancel": "לא",
-            "message": "התמיכה במערכת נגד רמאות מקולקלת או לא מתאפשרת. המשחק לא יעבוד. האם אתה עדיין רוצה להתקין אותו?",
             "install": "כן (אני מבין שהמשחק לא יעבוד)",
             "title": "מערכת נגד רמאות מקולקלת/לא מתאפשרת",
             "multiplayer_message": "התמיכה במערכת נגד רמאות מקולקלת או לא מתאפשרת. המשחק לא יעבוד. האם אתה עדיין רוצה להתקין אותו?",

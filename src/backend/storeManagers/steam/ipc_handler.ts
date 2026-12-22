@@ -22,8 +22,11 @@ import {
 } from './linux_runtime'
 import { logError, logWarning, LogPrefix } from 'backend/logger'
 import { isLinux } from 'backend/constants/environment'
-import { isGptkRunner } from './runtime_runner'
-import { cancelSteamWineStop, ensureSteamWineRunner } from './steam_wine_runner'
+import {
+  isGptkRunner,
+  cancelSteamWineStop,
+  ensureSteamWineRunner
+} from './launch_options'
 
 addHandler('getSteamUsers', () => SteamUser.getAccounts())
 

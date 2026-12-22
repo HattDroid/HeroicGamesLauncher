@@ -78,11 +78,6 @@ button {
 .button.is-tools:focus-visible {
   background-color: var(--stop-button);
 }
-.button.is-tools:hover .toolTitle,
-.button.is-tools:focus-visible .toolTitle {
-  transition: 500ms;
-  color: var(--text-hover);
-}
 
 .button.is-empty {
   background: transparent;
@@ -190,13 +185,4 @@ button {
   background: var(--disabled-button);
   color: var(--text-secondary);
   cursor: not-allowed;
-}
-
-.buttonWithIcon {
-  display: flex;
-  place-items: center;
-
-  & > svg {
-    height: 20px;
-  }
 }

@@ -11,7 +11,6 @@
             "message": "Môže to trvať dlho, ste si istý?",
             "path": "Vyberte si, kam sa chcete presunúť",
             "title": "Presunúť Inštaláciu Hry",
-            "steamMessage": "",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -104,7 +103,6 @@
         },
         "remove_from_favourites": "Odstrániť z obľúbených",
         "remove_from_recent": "Vymazať z posledných",
-        "run-exe-first": "Spustiť Inštalátor",
         "running-setup": "Beží Inštalátor",
         "sideload": {
             "edit": "Upraviť nastavenie App/Game"
@@ -167,11 +165,9 @@
         "changelogFor": "Zoznam zmien pre {{gameTitle}}",
         "modify": "Zmeniť Inštaláciu",
         "extra_info": "Extra Informácie",
-        "install_info": "Informácie o inštalácii",
         "achievements": "",
         "details": "Game details",
         "tabs": "",
-        "overview": "",
         "hoursPlayedShort": "",
         "about": "About",
         "detailsSection": "Podrobnosti",
@@ -209,10 +205,8 @@
         "size": "Veľkosť",
         "syncsaves": "Synchronizovať uloženia",
         "version": "Verzia",
-        "apple-gaming-wiki": "Hodnotenie od AppleGamingWiki",
         "clickToOpen": "Kliknutím otvoríte",
         "game-scores": "Skóre hry",
-        "installedInfo": "Informácie o Inštalácii",
         "protondb-compatibility-info": "Úroveň kompatibility Proton",
         "steamdeck-compatibility-info": "Kompatibilita so Steam Deck",
         "third-party-app": "Správca z Tretej Strany",
@@ -223,8 +217,6 @@
             "playable": ""
         },
         "developer": "",
-        "genres": "",
-        "dlcs": "DLC",
         "dlc": {
             "enabled": "",
             "notBought": "",
@@ -303,14 +295,8 @@
             "syncing": "Synchronizácia uloženia"
         },
         "launching": "Spúšťam",
-        "ubisoft": "Inštalácia Ubisoft Connect",
         "redist": "Inštalujem Redistributables",
         "winetricks": "Inštalujem Balíky Winetricks",
-        "steam": {
-            "installing": "Inštaluje sa",
-            "pleaseWait": "Please wait...",
-            "installation": "Zastaviť inštaláciu"
-        },
         "releaseDate": "Release Date",
         "steam-family-share": ""
     },
@@ -373,7 +359,6 @@
             "content": "Nepoužívajte túto funkciu.<br />Namiesto, <3>log do</3> obchod, hľadať hru vo vašej knižnici, otvorte inštalačný dialóg a kliknite na \"Import Game \" tlačidlo"
         },
         "images": {
-            "summary": "",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -504,7 +489,6 @@
         "notes": ""
     },
     "status": {
-        "clickToUpdate": "Kliknutím aktualizujte",
         "gameNotAvailable": "Hra Nedostupná",
         "hasUpdates": "K dispozícii je nová verzia!",
         "installed": "Nainštalované",
@@ -521,10 +505,8 @@
         "uninstalling": "Odinštalujem",
         "updating": "Aktualizujem hru",
         "playing": "Hráš",
-        "moving-files": "Presúvam súbor '{{file}}': {{percent}}",
         "syncingSaves": "Synchronizácia uloženia",
         "launching": "Spúšťam",
-        "ubisoft": "Inštalácia Ubisoftu",
         "downloading": "Sťahujem",
         "extracting": "Extrakcia",
         "gog-goodie": "Zdá sa, že túto hru nie je možné nainštalovať. Skontrolujte obsah na stiahnutie na https://gog.com/account",
@@ -552,10 +534,8 @@
         "settings": "Nastavenia",
         "store": "Stránka Obchodu",
         "verify": "Overiť a opraviť súbory",
-        "extraInfo": "Ďalšie informácie",
         "logs": "Denníky",
         "categories": "Kategórie",
-        "more": "",
         "options": "Options"
     },
     "help": {

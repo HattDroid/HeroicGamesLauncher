@@ -11,7 +11,6 @@
             "message": "這可能需要很長的時間，確定？",
             "path": "選擇要移動的目的地",
             "title": "移動遊戲安裝",
-            "steamMessage": "",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -104,7 +103,6 @@
         },
         "remove_from_favourites": "自我的最愛移除",
         "remove_from_recent": "從最近移除",
-        "run-exe-first": "Run Installer First",
         "running-setup": "執行安裝",
         "sideload": {
             "edit": "編輯應用程式/遊戲"
@@ -164,14 +162,12 @@
             "buildsSelector": "選擇遊戲版本",
             "toggle": "將遊戲保持在特定版本"
         },
-        "install_info": "安裝訊息",
         "modify": "修改安裝",
         "changelogFor": "{{gameTitle}} 更新日誌",
         "extra_info": "",
         "achievements": "",
         "details": "遊戲內容",
         "tabs": "",
-        "overview": "",
         "hoursPlayedShort": "",
         "about": "",
         "detailsSection": "內容",
@@ -209,10 +205,8 @@
         "size": "大小",
         "syncsaves": "同步存檔",
         "version": "版本",
-        "apple-gaming-wiki": "AppleGamingWiki 評級",
         "clickToOpen": "點擊開啟",
         "game-scores": "遊戲分數",
-        "installedInfo": "安裝訊息",
         "protondb-compatibility-info": "Proton 相容性等級",
         "steamdeck-compatibility-info": "SteamDeck 相容性",
         "third-party-app": "第三方管理器",
@@ -223,8 +217,6 @@
             "playable": ""
         },
         "developer": "",
-        "genres": "",
-        "dlcs": "DLCs",
         "dlc": {
             "enabled": "",
             "notBought": "",
@@ -303,11 +295,6 @@
             "syncing": "存檔同步中"
         },
         "launching": "啟動中",
-        "ubisoft": "安裝育碧連接",
-        "steam": {
-            "pleaseWait": "Please wait...",
-            "installing": "正在安裝"
-        },
         "winetricks": "",
         "redist": "",
         "releaseDate": "發行日期",
@@ -372,7 +359,6 @@
             "title": ""
         },
         "images": {
-            "summary": "",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -503,7 +489,6 @@
         "notes": ""
     },
     "status": {
-        "clickToUpdate": "點擊更新",
         "gameNotAvailable": "Game not available",
         "hasUpdates": "新版本可用！",
         "installed": "已安裝",
@@ -520,9 +505,7 @@
         "uninstalling": "解除安裝中",
         "updating": "遊戲更新中",
         "playing": "遊戲中",
-        "moving-files": "移動檔案中'{{file}}': {{percent}}%",
         "syncingSaves": "同步保存",
-        "ubisoft": "安裝育碧",
         "launching": "啟動中",
         "downloading": "下載中",
         "extracting": "提取",
@@ -551,10 +534,8 @@
         "settings": "設定",
         "store": "商店頁面",
         "verify": "驗證並修復遊戲文件",
-        "extraInfo": "額外信息",
         "logs": "日誌",
         "categories": "分類",
-        "more": "",
         "options": "選項"
     },
     "help": {

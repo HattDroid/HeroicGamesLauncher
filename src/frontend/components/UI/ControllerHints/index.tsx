@@ -68,7 +68,6 @@ export default function ControllerHints() {
   const inWebview =
     location.pathname.startsWith('/store/') ||
     location.pathname.startsWith('/loginweb/') ||
-    location.pathname === '/wiki' ||
     location.pathname.startsWith('/store-page')
 
   // set hints for an element

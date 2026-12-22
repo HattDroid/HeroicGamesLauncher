@@ -19,10 +19,6 @@
         "part7": "Autorisierungscodenummer",
         "part8": "in das untere Eingabefeld ein und klicke auf „Anmelden“."
     },
-    "status": {
-        "error": "Fehler",
-        "loading": "Lade Spieleliste, bitte warten"
-    },
     "welcome": "Willkommen!",
     "itchio": {
         "paste_and_login": "Einfügen aus Zwischenablage und Anmelden",

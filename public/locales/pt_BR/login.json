@@ -19,10 +19,6 @@
         "part7": "Número authorization code",
         "part8": "na caixa de entrada abaixo e clique no botão de login."
     },
-    "status": {
-        "error": "Erro",
-        "loading": "Carregando lista de jogos, aguarde por favor"
-    },
     "welcome": "Bem-vindo!",
     "itchio": {
         "paste_and_login": "",

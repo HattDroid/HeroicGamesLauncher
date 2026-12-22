@@ -11,7 +11,6 @@
             "message": "Bu biraz uzun sürebilir, emin misin?",
             "path": "Nereye taşımak istediğinizi seçin",
             "title": "Oyun Kurulumunu Taşı",
-            "steamMessage": "Bu oyunu başka bir sürücüye taşımak için Steam Depolama Yöneticisi açılacak. İşlem bitince Heroic yenilenir.",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -69,7 +68,6 @@
         "wineprefix": "WinePrefix Klasörünü Seç",
         "yes": "EVET",
         "close": "Kapat",
-        "select-install-path": "Steam Kurulum Yolunu Seç",
         "warning": {
             "title": "Uyarı"
         },
@@ -105,7 +103,6 @@
         },
         "remove_from_favourites": "Favorilerden Kaldır",
         "remove_from_recent": "Son Kullanılanlardan Kaldır",
-        "run-exe-first": "Önce Kurucuyu Çalıştırın",
         "running-setup": "Kurulum çalıştırılıyor...",
         "sideload": {
             "edit": "Uygulamayı/Oyunu Düzenle"
@@ -167,13 +164,11 @@
         },
         "changelogFor": "{{gameTitle}} değişiklik günlükleri",
         "modify": "Kurulumu düzenle",
-        "install_info": "Kurulum Bilgisi",
         "extra_info": "Daha fazla",
         "achievements": "Başarımlar",
         "details": "Oyun ayrıntıları",
         "about": "Hakkında",
         "hoursPlayedShort": "{{hours}} saat",
-        "overview": "Genel Bakış",
         "tabs": "Oyun bilgisi",
         "detailsSection": "Ayrıntılar",
         "heroicLogoAlt": "Heroic Games Başlatıcısı",
@@ -210,14 +205,11 @@
         "size": "Boyut",
         "syncsaves": "Kayıtları Eşzamanla",
         "version": "Sürüm",
-        "apple-gaming-wiki": "AppleGamingWiki Derecelendirmesi",
         "clickToOpen": "açmak için tıklayın",
         "game-scores": "Oyun Skorları",
-        "installedInfo": "Kurulu Bilgiler",
         "protondb-compatibility-info": "Proton Uyumluluk Katmanı",
         "steamdeck-compatibility-info": "SteamDeck Uyumluluğu",
         "third-party-app": "Üçüncü Parti Yönetici",
-        "genres": "Türler",
         "steamdeck": {
             "unsupported": "Desteklenmiyor",
             "playable": "Oynanabilir",
@@ -225,7 +217,6 @@
             "verified": "Onaylandı"
         },
         "developer": "Geliştirici",
-        "dlcs": "DLC'ler",
         "dlc": {
             "disabled": "Devre dışı, etkinleştirmek için tıklayın",
             "enabled": "Etkin, devre dışı bırakmak için tıklayın",
@@ -243,7 +234,6 @@
         "wineversion": "Wine sürümü",
         "anticheat-warning": {
             "cancel": "Hayır",
-            "message": "Anti hile desteği bozuldu ya da reddedildi. Oyun çalışmayacak. Yine de kurmak istiyor musunuz?",
             "install": "Evet (Bunun işe yaramayacağının farkındayım)",
             "title": "Anti Hile Bozuldu/Reddedildi",
             "install_anyway": "Evet (çoklu oyuncu özelliklerinin çalışmayabileceğini anlıyorum)",
@@ -306,36 +296,8 @@
             "syncing": "Kayıtlar Eşzamanlanıyor"
         },
         "launching": "Başlatılıyor",
-        "ubisoft": "Ubisoft Connect Yükleniyor",
         "winetricks": "Winetricks Paketleri Kuruluyor",
-        "prerequisites": "Gereksinimler Kuruluyor",
         "redist": "Dağıtılabilirler Kuruluyor",
-        "steam": {
-            "installing": "Kuruluyor",
-            "pleaseWait": "Lütfen Bekleyin",
-            "cancel": "Kurulumu İptal Et",
-            "abort": "Kurulumu Sonlandır",
-            "compatibility": "Her oyunun sorunsuz çalışmayabileceğini ve çalışsa bile beklenen şekilde davranmayabileceğini unutmayın.",
-            "compatibility-layer-not-available": "Uyumluluk katmanı mevcut değil. Lütfen önce “Ayarlar > Wine Yöneticisi” bölümünden bir tane yükleyin.",
-            "crossover": "Crossover yüklüyse buna gerek yok; çünkü normal Steam'i sorunsuz şekilde çalıştırabiliyor.",
-            "specificVersion-pt1": "Bu işlem, Steam’in belirli bir sürümünü şuradan indirecek:",
-            "downloading": "İndiriliyor: {{percent}}%",
-            "hardware": "Apple Silicon M1+ (Intel Mac'lerde Steam, Crossover ile çalışacaktır)",
-            "install": "Steam'i Yükle",
-            "install-path": "Steam Kurulum Yolu",
-            "installation": "Steam Kurulumu",
-            "launch": "Steam’i Heroic Uyumluluk Katmanını kullanarak başlat",
-            "launching": "Steam Başlatılıyor...",
-            "macOS": "macOS 14.0 ve sonrası",
-            "notification": "Kurulum tamamlandığında Heroic sizi bilgilendirecek.",
-            "patience": "Devam etmek istiyorsanız lütfen sabırlı olun, çünkü işlem internet bağlantınıza ve sistem yapılandırmanıza bağlı olarak birkaç dakika sürebilir.",
-            "ram": "8 GB RAM",
-            "recommended": "Daha iyi bir deneyim için önerilen sistem gereksinimleri",
-            "select-path": "Steam için kurulum klasörünü seçin",
-            "install-tooltip": "Bu işlem, Steam'in Windows sürümünü yükleyecek ve uygulama, bir Heroic Uyumluluk Katmanı kullanılarak çalıştırılacaktır. \n\n    Bazı oyunlar, özellikle de eski oyunlar, yeni 3D oyunlar veya hile koruma yazılımına sahip olanlar düzgün çalışmayabilir. \n\n    ",
-            "specificVersion-pt2": "archive.org",
-            "specificVersion-pt3": "Steam'in yeni sürümleri macOS'ta çalışmadığı için, Heroic üzerinden çalışır hale getirdik."
-        },
         "releaseDate": "Çıkış Tarihi",
         "steam-family-share": "Steam Aile Paylaşımı"
     },
@@ -398,7 +360,6 @@
             "content": "Bu özelliği bu amaç için KULLANMAYIN.<br />Bunun yerine, mağazaya <3>giriş yapın</3>, kütüphanenizde oyunu bulun, yükleme penceresini açın ve &quot;Oyunu İçe Aktar&quot; butonuna tıklayın"
         },
         "images": {
-            "summary": "Görseller",
             "preview": "Ön izleme",
             "heading": "Oyun kapak resmi seç",
             "subheading": "Bir kare kapak resmi ve bir kahraman afişi seçin ya da SteamGridDB’de arama yapın"
@@ -529,7 +490,6 @@
         "other": "Diğer"
     },
     "status": {
-        "clickToUpdate": "Güncellemek için tıklayın",
         "gameNotAvailable": "Oyun mevcut değil",
         "hasUpdates": "Yeni sürüm var!",
         "installed": "Kurulu",
@@ -546,15 +506,12 @@
         "uninstalling": "Kaldırılıyor",
         "updating": "Oyun Güncelleniyor",
         "playing": "Oynanıyor",
-        "moving-files": "'{{file}}' dosyası taşınıyor: % {{percent}}",
         "syncingSaves": "Kayıtlar Senkronize Ediliyor",
         "launching": "Başlatılıyor",
-        "ubisoft": "Ubisoft Kuruluyor",
         "downloading": "İndiriliyor",
         "extracting": "Ayıklanıyor",
         "gog-goodie": "Bu oyun kurulabilir görünmüyor. İndirilebilir içeriği https://gog.com/account adresinden kontrol edin",
         "goodie": "Kurulamaz",
-        "prerequisites": "Gereklilikler Kuruluyor",
         "winetricks": "Winetricks düzeltmeleri uygulanıyor",
         "redist": "Yeniden Dağıtılabilir ({{redist}}) Kuruluyor",
         "importing": "İçe Aktarılıyor",
@@ -578,10 +535,8 @@
         "settings": "Ayarlar",
         "store": "Mağaza Sayfası",
         "verify": "Doğrula ve Onar",
-        "extraInfo": "Fazladan bilgi",
         "logs": "Günlükler",
         "categories": "Kategoriler",
-        "more": "Daha fazla",
         "options": "Seçenekler"
     },
     "help": {

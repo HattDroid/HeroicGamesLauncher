@@ -1,6 +1,6 @@
 import { GameInfo, Runner } from 'common/types'
 import { create } from 'zustand'
-import { confirmStoreStatus } from './StoreStatusWarning'
+import { confirmStoreStatus } from './InstallProgress'
 
 interface InstallGameModalState {
   isOpen: boolean

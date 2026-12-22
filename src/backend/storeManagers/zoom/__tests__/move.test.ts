@@ -1,4 +1,4 @@
-import { remapInstallPath, withInstallPath } from '../move'
+import { remapInstallPath, withInstallPath } from '../helpers'
 
 const installed = [
   { appName: 'zoom-1', install_path: '/games/one' },

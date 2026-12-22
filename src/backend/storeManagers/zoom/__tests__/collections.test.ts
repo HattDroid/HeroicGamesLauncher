@@ -7,7 +7,7 @@ import {
   zoomFilesBytes,
   zoomSelectionDefaults
 } from 'common/zoomFiles'
-import { resolveZoomInstallSelection } from '../selection'
+import { resolveZoomInstallSelection } from '../helpers'
 import { ZoomDownloadFile } from 'common/types/zoom'
 
 const file = (id: string, extra = false): ZoomDownloadFile => ({

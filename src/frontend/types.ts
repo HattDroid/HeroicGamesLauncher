@@ -143,8 +143,6 @@ export interface ContextType {
   setAllTilesInColor: (value: boolean) => void
   titlesAlwaysVisible: boolean
   setTitlesAlwaysVisible: (value: boolean) => void
-  setSideBarCollapsed: (value: boolean) => void
-  sidebarCollapsed: boolean
   activeController: string
   connectivity: { status: ConnectivityStatus; retryIn: number }
   setSecondaryFontFamily: (newFontFamily: string, saveToFile?: boolean) => void
@@ -152,8 +150,6 @@ export interface ContextType {
   dialogModalOptions: DialogModalOptions
   showDialogModal: (options: DialogModalOptions) => void
   showResetDialog: () => void
-  externalLinkDialogOptions: ExternalLinkDialogOptions
-  handleExternalLinkDialog: (options: ExternalLinkDialogOptions) => void
   sideloadedLibrary: GameInfo[]
   hideChangelogsOnStartup: boolean
   setHideChangelogsOnStartup: (value: boolean) => void
@@ -188,11 +184,6 @@ export type DialogModalOptions = {
   className?: string
   onClose?: () => void
   stopInstallAppName?: string
-}
-
-export interface ExternalLinkDialogOptions {
-  showDialog: boolean
-  linkCallback?: () => void
 }
 
 interface HiddenGame {

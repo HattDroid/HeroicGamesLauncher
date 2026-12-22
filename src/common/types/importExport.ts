@@ -1,4 +1,4 @@
-import type { Runner } from '../types'
+import type { Runner } from '.'
 
 export type HeroicBackupStageId =
   | 'globalSettings'

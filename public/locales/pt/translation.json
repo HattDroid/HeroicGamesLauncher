@@ -1,8 +1,6 @@
 {
     "accessibility": {
-        "actions_font_family_no_default": "Ações de familia fonte (Default):",
         "all_tiles_in_color": "Mostrar todas as mosaicos de jogos a cores",
-        "content_font_family_no_default": "Família da Fonte Family (Default): ",
         "fonts": "Fontes",
         "title": "Acessibilidade",
         "zoom": "Zoom",
@@ -23,7 +21,6 @@
     "All": "Tudo",
     "anticheat": {
         "anticheats": "Anti-batota",
-        "may_not_work": "Pode não funcionar devido ao suporte anti-batota negado ou danificado.",
         "reference": "Referência",
         "source": "Fonte",
         "status": "Estado",
@@ -66,10 +63,6 @@
                 "message": "A garrafa do CrossOver \"{{bottle_name}}\" não existe, não é possível iniciar!",
                 "title": "A garrafa do CrossOver não foi encontrada"
             },
-            "diskspace": {
-                "message": "Sem espaço disponível no disco",
-                "title": "Sem Espaço"
-            },
             "dxvk": {
                 "message": "Erro de instalação do DXVK/VKD3D! Verifique a sua conexão, por favor!",
                 "title": "Erro do DXVK/VKD3D"
@@ -87,31 +80,15 @@
                 "message": "Ocorreu uma exceção não prevista :{{newLine}}{{error}}{{newLine}}{{newLine}} Reporte a exceção no nosso Repositório Github.",
                 "title": "Ocorreu uma Exceção não prevista!"
             },
-            "update": {
-                "message": "Ocorreu um erro durante a atualização. Por favor verifique os 'logs' ou tente novamente mais tarde!",
-                "title": "Erro ao Atualizar"
-            },
-            "wine-not-found": {
-                "invalid": "A versão wine selecionada não existe. Instale a versão ou Selecione uma versão diferente nas configurações do jogo {{newline}} Versão: {{version}}{{newline}} Localização: {{path}}",
-                "message": "Não ah nenhum Wine Selecionado. Verifique configurações de jogo!",
-                "title": "Wine não existe"
-            },
             "winetricks": {
                 "message": "O Winetricks devolveu o seguinte erro durante a execução :{{newLine}}{{error}}",
                 "title": "Erro do Winetricks"
             },
             "moving": "Erro ao Mover o Jogo {{error}}",
-            "ubisoft-connect": {
-                "message": "A instalação do Ubisoft Connect no prefixo do jogo falhou. Verifique a nossa página wiki em https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/How-to-install-Ubisoft-Connect-on-Linux-and-Mac para instalá-lo manualmente.",
-                "title": "Ubisoft Connect"
-            },
             "legendary": {
                 "generic": "Ocorreu um erro! Tente terminar a sessão e voltar a entrar na sua conta Epic. {{newline}} {{error}}"
             },
             "steam": {
-                "error": "Executável da Steam não encontrado. A instalação foi provavelmente cancelada pelo utilizador ou falhada no lado da Steam.",
-                "message": "Instalação da Steam falhou! Por favor leia as instruções cuidadosamente e tente novamente! {{paragraph}} {{error}}",
-                "title": "Erro Steam",
                 "running": "",
                 "running-gamemode": "",
                 "exe-not-found": "",
@@ -137,17 +114,6 @@
                 "title": ""
             },
             "steam-move-no-library": ""
-        },
-        "info": {
-            "update": {
-                "changelog": "Abrir registo de alterações",
-                "detail": "Pretende transferir a atualização em segundo plano?",
-                "message": "Há uma versão nova disponível!",
-                "message-finished": "Pretende reiniciar o Heroic agora?",
-                "title": "Lançador de Jogos Heroic",
-                "title-finished": "Atualização Terminada",
-                "detailNoAutoupdate": "As atualizações automáticas não são suportadas pelo seu formato de pacote. Utilize, por favor, o seu gestor de pacotes para atualizar."
-            }
         },
         "no": "NÃO",
         "ok": "OK",
@@ -182,7 +148,6 @@
             "title": "Atalhos"
         },
         "sync": {
-            "button": "Selecionar",
             "error": "Caminho Inválido",
             "title": "Selecione a localização para Saves"
         },
@@ -231,11 +196,6 @@
         "dontShowAgain": "Não mostrar novamente",
         "choose-nile-binary": "Selecione o binário do Nile",
         "update": "Atualizar",
-        "changelog": "Histórico de Alterações",
-        "postpone": "Adiar",
-        "launchAnyway": "Executar Jogo Mesmo Assim",
-        "shaderPreCachingDisabledMessage": "A Pré-cache de Shader do Steam está desativada. Ativa-a nas Definições do Steam no Modo de Ambiente de Trabalho para garantir que o jogo funciona corretamente com o UMU.",
-        "shaderPreCachingDisabledTitle": "Shader Pre-Caching Desativado",
         "cancel": "Cancelar",
         "steam": {
             "cloudIncomplete": {
@@ -262,11 +222,8 @@
     },
     "button": {
         "cancel": "Cancelar",
-        "go_to_library": "Ir para a Biblioteca",
         "login": "Iniciar sessão",
         "sync": "Sincronizar",
-        "syncing": "Sincronizando",
-        "unsync": "Dessincronizar",
         "continue": "Continuar",
         "close": "Fechar",
         "backToLibrary": "Voltar à Biblioteca"
@@ -308,7 +265,6 @@
         "label": {
             "disk": "Disco",
             "speed": "Transferir",
-            "unit": "",
             "disk-write": ""
         },
         "link": "Transferências",
@@ -336,18 +292,7 @@
             "unlimited": "",
             "tooltip": "",
             "short": ""
-        },
-        "screen-off-error": {
-            "message": "",
-            "title": ""
-        },
-        "post-action": {
-            "shutdown": "",
-            "suspend": "",
-            "none": "",
-            "enable": ""
-        },
-        "screen-off": ""
+        }
     },
     "epic": {
         "offline-notification-body": "Os serviços online podem não estar a funcionar corretamente, enquanto os servidores da Epic Games estiverem offline!",
@@ -435,16 +380,9 @@
     },
     "globalSettings": "Definições Globais",
     "GOG": "GOG",
-    "gog-store": "Loja GOG",
     "header": {
-        "hide_non_available_games": "Hide non-available games",
-        "ignore_hidden": "Ignore Hidden",
         "platform": "Plataforma",
-        "show_all_games": "Show all games",
-        "show_available_games": "Mostrar jogos Não Disponíveis",
         "show_favourites_only": "Mostrar só Favoritos",
-        "show_hidden": "Mostrar Ocultos",
-        "store": "Filter Store",
         "filters": "Filtros",
         "select_all": "Selecionar Todos",
         "categories": "Categorias",
@@ -452,12 +390,10 @@
         "reset": "Reiniciar",
         "show_installed_only": "Mostrar apenas Instalados",
         "no_categories": "Não existem categorias personalizadas. Adicione categorias a partir do menu de cada jogo.",
-        "uncategorized": "Sem Categoria",
         "show_support_offline_only": "Mostrar apenas com Suporte Offline",
         "show_third_party_managed_only": "Mostrar apenas Geridos por Terceiros",
         "show_updates_only": "Mostrar apenas Com Atualizações",
         "platforms": "Platform",
-        "stores": "Lojas",
         "display": "",
         "hidden": "",
         "non_available": "",
@@ -475,7 +411,6 @@
         "custom_themes_path": "Não use ficheiros CSS de fontes não confiáveis. Em caso de dúvida, peça uma revisão no nosso canal no Discord.",
         "custom_themes_wiki": "Consulte a Wiki para obter mais informações sobre como adicionar temas personalizados. Clique aqui.",
         "dxvk": "O DXVK é uma camada de tradução baseada no Vulkan para jogos DirectX 9, 10 e 11. A compatibilidade pode aumentar se ativar esta opção. Pode causar problemas especialmente em jogos DirectX mais antigos.",
-        "dxvkfpslimit": "Define um limite de fotogramas por segundo (FPS) para jogos DXVK",
         "esync": "O Esync tem como objetivo reduzir a carga no 'wineserver' em jogos que usam o CPU intensivamente. Ativar esta opção pode melhorar o desempenho.",
         "fsync": "O Fsync tem como objetivo reduzir a carga no 'wineserver' em jogos que usam o CPU intensivamente. Ativar esta opção pode melhorar o desempenho em kernels de Linux suportados.",
         "game_language": {
@@ -493,7 +428,6 @@
             "part7": " para não usar o lançador em alguns jogos, etc."
         },
         "preferSystemLibs": "As versões personalizadas do Wine (Wine-GE, Wine-Lutris) são distribuidas com as suas próprias bibliotecas de dependências. Ao ativar esta opção, estas bibliotecas vão ser ignoradas e o Wine vai carregar as bibliotecas do sistema. Aviso! Podem ocorrer problemas se as dependências não estiverem satisfeitas.",
-        "primerun": "Utilize uma placa de gráficos dedicada para renderizar um jogo em sistemas com múltiplos GPUs. Só é necessário em computadores portáteis ou computadores de secretária dedicados a jogos, que usem uma GPU adicional para renderizar (NVIDIA Optimus, AMD CrossFire)",
         "steam_path": {
             "info": "Este caminho permite que o Heroic consiga determinar qual é a versão do Proton que o Steam usa, para adicionar jogos ao Steam que não sejam provenientes deste."
         },
@@ -554,7 +488,6 @@
         "advertiseAvxForRosetta": "Ativa o conjunto de instruções AVX ao executar jogos do Windows através da camada de compatibilidade Rosetta, em Macs com o processador da Apple Silicon. Isto pode ser necessário para jogos como o Death Stranding, que necessitam do suporte AVX.",
         "analytics": "Permite que o Heroic recolha os dados de utilização de forma 100% anónima, para ajudar a melhorar a aplicação. É necessário reiniciar a aplicação para surtir efeito.",
         "download_proton_steam": "Quando ativado, o GE-Proton vai ser transferido diretamente para o diretório de ferramentas de compatibilidade do Steam, em vez do caminho pré-definido pelo Heroic. Este vai usar o caminho do Steam que foi definido na definição em cima \"Caminho Padrão do Steam\".",
-        "wine-hdr": "O HDR melhora as cores ao proporcionar realces mais brilhantes e contrastes mais profundos. Para que o HDR funcione, tanto o ecrã como o jogo devem suportá-lo.",
         "wine-wayland": "O controlador experimental Wine-Wayland permite que os jogos executem de forma nativa sob o protocolo de janelas de ecrã Wayland. Poderão ocorrer problemas em alguns jogos se ativar esta opção.",
         "WoW64": "O modo Wine WoW64 permite que os jogos do Windows, na versão 32 bits, sejam executados no Wine de 64 bits. O desempenho pode aumentar se ativar esta opção mas também poderá causar problemas em jogos de 32 bits mais antigos.",
         "nvidiaprime": {
@@ -575,10 +508,7 @@
     },
     "info": {
         "heroic": {
-            "beta": "Beta",
             "click-to-see-changelog": "Clique para ver o registo de alterações",
-            "newReleases": "Atualizações Disponíveis!",
-            "stable": "Estável",
             "version": "Versão do Heroic"
         },
         "save-sync": {
@@ -592,9 +522,6 @@
         "requirements": "Requisitos do Sistema",
         "warning": "Aviso",
         "wine-path": "Caminho do Wine",
-        "wine-prefix": {
-            "title": "Prefixo do Wine"
-        },
         "wine-repfix": {
             "message": "O Wine usa o que se chama 'Prefixo do Wine', que serve para encapsular as aplicações do Windows. Este prefixo contem os ficheiros de configuração do Wine e uma replica da hierarquia de ficheiros do C: (o disco principal no Sistema Operativo Windows). É nesta replica do disco C: onde se encontram armazenados os seus jogos gravados (saves) e as dependências instaladas a partir do winetricks."
         },
@@ -640,13 +567,9 @@
     },
     "login": {
         "alternative_method": "Método Alternativo de Inicio de Sessão",
-        "epic": "Iniciar Sessão na Epic Games",
         "gog": "Iniciar Sessão na GOG",
         "message": "Faça o inicio de sessão na sua plataforma. Pode fazê-lo em mais do que uma plataforma ao mesmo tempo.",
-        "amazon": "Iniciar Sessão na Amazon",
         "old-mac": "A sua versão do macOS é {{version}}. É necessária a versão macOS 12 ou mais recente para iniciar sessão.",
-        "zoom": "Iniciar sessão no Zoom",
-        "itchio": "",
         "button": "Iniciar sessão",
         "logout_confirm": {
             "message": "Logout?",
@@ -662,7 +585,6 @@
                 "message": ""
             }
         },
-        "logged_in": "Iniciar sessão",
         "title_steam": "",
         "description_amazon": "",
         "description_steam": "",
@@ -674,7 +596,6 @@
         "description_itchio": "",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": "",
         "status": {
             "connected": "",
             "connected_as": "",
@@ -723,7 +644,6 @@
         },
         "moved": "Movido com sucesso",
         "moving": "A Mover o Jogo",
-        "new-heroic-version": "Foi lançada uma nova versão do Heroic!",
         "refresh": {
             "error": "Não foi possível procurar novas versões, talvez por restrições da API do Github! Tente novamente mais tarde."
         },
@@ -752,7 +672,6 @@
         "advanced": {
             "key": "Nome da Variável",
             "placeHolderKey": "NOME",
-            "placeHolderValue": "Exemplo: Caminho/Para/FicheirosExtra",
             "title": "Variáveis de Ambiente",
             "value": "Valor",
             "placeHolderV": ""
@@ -860,7 +779,6 @@
         "autosync": "Ativar Sincronização Automática de Jogos Gravados (Saves)",
         "autovkd3d": "Instalar/Atualizar Automaticamente o VKD3D no Prefixo",
         "change-target-exe": "Selecione um ficheiro EXE alternativo para executar",
-        "checkForUpdatesOnStartup": "Procurar por Atualizações do Heroic ao Abrir",
         "crossover-version": "Versão do Crossover/Wine",
         "custom_themes_path": "Caminho para Estilos Personalizados",
         "customWineProton": "Caminhos Personalizados do Wine/Proton",
@@ -871,7 +789,6 @@
         "disable_controller": "Desativar a navegação do Heroic ao usar um comando",
         "discordRPC": "Ativar o Discord Rich Presence",
         "download-no-https": "Transferir jogos sem HTTPS (útil para CDNs, exemplo: LanCache)",
-        "dxvkfpslimit": "Limit FPS (DX9, 10 and 11)",
         "egs-sync": "Sincronizar com a Loja Instalada Epic Games",
         "enableFSRHack": "Ativar o Hack do FSR (é necessário que a versão do Wine o suporte)",
         "eosOverlay": {
@@ -910,11 +827,8 @@
         },
         "library_top_section": "Secção do Topo da Biblioteca",
         "log": {
-            "copy-to-clipboard": "Copy log content to clipboard",
-            "current-log": "Current Log",
             "instructions": "Junte-se ao nosso Discord e procure pela secção \"#-support\". Consulte o tópico afixado \"Read Me First | Frequently Asked Questions\" e siga as instruções para partilhar estes registos de eventos e qualquer outra informação de relevância, acerca do seu problema.",
             "instructions_title": "Como reportar um problema?",
-            "last-log": "Last Log",
             "no-file": "Não foi encontrado nenhum ficheiro de registo de eventos",
             "show-in-folder": "Mostrar o ficheiro de registo de eventos na pasta",
             "join-heroic-discord": "Junte-se ao nosso Discord",
@@ -980,7 +894,6 @@
         "prefered_language": "Idioma Preferido (Código de Idioma)",
         "preferSystemLibs": "Preferir as bibliotecas do sistema",
         "runexe": {
-            "message": "Arraste e Solte arquivos aqui",
             "title": "Executar o EXE no Prefixo",
             "description": ""
         },
@@ -995,7 +908,6 @@
         "select_theme": "Selecione o Tema",
         "showfps": "Mostrar Fotogramas por Segundo (FPS) (DX9, 10 e 11)",
         "start-in-tray": "Iniciar Minimizado",
-        "steamruntime": "Usar o Tempo de Execução do Steam",
         "winecrossoverbottle": "Garrafa do CrossOver",
         "wineprefix": "Pasta do Prefixo Wine",
         "wineversion": "Versão do  Wine",
@@ -1010,10 +922,7 @@
         "experimental_features": {
             "enableNewDesign": "Estilo novo",
             "enableHelp": "Componente de ajuda",
-            "automaticWinetricksFixes": "Aplicar correções conhecidas automaticamente",
-            "umuSupport": "Utilize umu como runtime do Proton",
             "cometSupport": "Suporte para o Comet",
-            "zoomPlatform": "Suporte da plataforma Zoom (apenas Linux)",
             "steamExperimentalSupport": ""
         },
         "frameless-window": {
@@ -1057,14 +966,6 @@
         },
         "dxfpslimit": "Limitar Fotogramas por Segundo (FPS) em Jogos DirectX",
         "download-proton-steam": "Transferir GE-Proton para o diretório do Steam",
-        "allow_non_ge_proton": {
-            "confirmation": {
-                "title": "Tem a certeza?",
-                "show": "Eu compreendo, mostre-lhes"
-            },
-            "info_label": "Versões não GE do Proton ignoradas",
-            "label": "Permitir o uso de compilações não-GE do Proton para executar jogos"
-        },
         "show_valve_proton": {
             "confirmation": {
                 "show": "Eu compreendo, mostre-me",
@@ -1083,7 +984,6 @@
         "wineWayland": "Ativar o Wine-Wayland (Experimental) (a versão do Wine precisa de o suportar)",
         "WoW64": "Ativar o WoW64 (Experimental)",
         "scripts": "Scripts:",
-        "enable-quick-sync-menu": "Ativar o menu de guardar e sincronizar rapidamente na página do jogo",
         "disable_gog_presence": "Desativar atualizações presentes do GOG",
         "start-in-console-mode": "Iniciar em Modo de Consola",
         "hide-window-on-protocol-launch": "Ocultar a janela da Heroic ao iniciar jogos a partir de links heroic://",
@@ -1115,7 +1015,6 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
@@ -1133,7 +1032,6 @@
         "wow64": {
             "description": ""
         },
-        "hdr-description": "",
         "showfps-description": "",
         "hideChangelogsOnStartup-description": "",
         "disableGOGAffiliate": "",
@@ -1168,14 +1066,11 @@
         },
         "enableFSRHack-description": "",
         "offlinemode-description": "",
-        "checkForUpdatesOnStartup-description": "",
         "disableUMU-description": "",
         "gamemode-description": "",
         "alt-aurelia-bin": "Selecione o binário alternativo Legendary (Percisa reiniciar)",
         "steamLaunchTarget": {
             "downloadBuild": "Descarregar",
-            "missingBuild": "Total Descarregado",
-            "missingRuntime": "VCRuntime não está instalado",
             "info": {
                 "none": "",
                 "runtime": "",
@@ -1243,7 +1138,6 @@
         "backups-restored-body": "",
         "gamepad-deadzone": "",
         "fsr4Upgrade-description": "",
-        "backupSize": "",
         "dlssUpgrade-description": "",
         "backups-error-incomplete": "",
         "backups-restored-title": "",
@@ -1346,7 +1240,6 @@
             "log": "Registo de Eventos",
             "other": "Outro",
             "sync": "Sincronização de Jogos Guardados (Saves) na Nuvem",
-            "wineExt": "Wine Extensions",
             "systemInformation": "Informações do Sistema",
             "gamescope": "Gamescope",
             "legacy": "Antigo",
@@ -1359,39 +1252,25 @@
         "open-config-file": "Abrir Ficheiro de Configuração",
         "reset-heroic": "Restaurar o Heroic",
         "saves": {
-            "label": "Save Location:",
-            "warning": "A funcionalidade de enviar Jogos Gravados (Saves) para a Nuvem está em Beta. Crie, por favor, uma cópia de segurança dos seus jogos guardados antes de sincronizar (no caso de algo correr mal)",
             "gog_linux_native_warning": "Os jogos nativos do Linux não suportam a funcionalidade do GOG de jogos guardados (saves) na nuvem. Utilize a versão do Windows.",
             "not_supported": "Este jogo não suporta Jogos Guardados (Saves) na Nuvem."
         },
         "systemInformation": {
             "cpu": "CPU:",
             "gpuWithNumber": "GPU {{number}}:",
-            "cpuDescription": "{{numOfCores}}x {{modelName}}",
             "gpuDriver": "Controlador: {{driverVersion}}",
             "gpu": "GPU:",
-            "gogdlVersion": "Versão do Gogdl: {{gogdlVersion}}",
             "copyToClipboard": "Copiar para a área de transferência",
-            "legendaryVersion": "Versão do Legendary: {{legendaryVersion}}",
-            "systemSpecifications": "Especificações do Sistema:",
             "steamDeck": "Steam Deck {{model}}",
             "os": "Sistema Operativo",
             "osVersion": "Versão {{versionNumber}}",
             "osNameFlatpak": "{{osName}} (dentro do Flatpak)",
             "software": "Software:",
-            "memoryStats": "{{percentUsed}}% usada ({{usedGib}} / {{totalGib}}",
             "systemModel": "Modelo do Sistema:",
-            "showDetailed": "Mostrar especificações detalhadas do sistema",
             "memory": "Memória:",
-            "heroicVersion": "Versão do Heroic: {{heroicVersion}}",
-            "nileVersion": "Versão do Nile: {{nileVersion}}",
-            "cometVersion": "Versão do Comet: {{cometVersion}}",
             "memoryUsage": "",
             "cpuCores": "",
             "memoryPercent": ""
-        },
-        "experimental_features": {
-            "title": "Funcionalidades Experimentais"
         },
         "gamescope": {
             "searchMsg": "À procura do executável do gamescope."
@@ -1410,7 +1289,6 @@
                 "help4": "Informação da biblioteca GOG (lista de jogos, informação da janela de diálogo de instalação, informação da api, exemplo: requisitos)",
                 "description": ""
             },
-            "details": "Detalhes",
             "title": {
                 "resetHeroic": "Restaurar o Heroic",
                 "clearCache": "Limpar Cache",
@@ -1452,7 +1330,6 @@
             "system": "",
             "maintenance": "",
             "behaviour": "",
-            "binaries": "",
             "graphics": "",
             "runtimes": "",
             "gameplay": "",
@@ -1541,10 +1418,7 @@
     },
     "Settings": "Definições",
     "sidebar": {
-        "collapse": "Collapse sidebar",
-        "uncollapse": "Uncollapse sidebar",
-        "console": "Mode de Consola",
-        "storesLogin": "Login da loja"
+        "console": "Mode de Consola"
     },
     "status": {
         "installing": "A Instalar",
@@ -1561,7 +1435,6 @@
     },
     "toolbox": {
         "settings": {
-            "default-wineprefix": "Select the default prefix folder for new configs",
             "wineprefix": "Selecione uma Pasta para Prefixos novos do Wine"
         }
     },
@@ -1581,17 +1454,12 @@
         "edit": "",
         "remove": ""
     },
-    "Update Available!": "Atualização Disponível!",
     "userselector": {
-        "discord": "Discord",
         "logging_out": "A sair",
         "logout": "Sair",
-        "logout_confirmation": "Tem a certeza de que pretende sair?",
-        "manageaccounts": "Gestão de Contas",
         "quit": "Sair",
         "cancel": "Cancelar",
-        "quitMessage": "Tem a certeza de que pretende sair?",
-        "manage": ""
+        "quitMessage": "Tem a certeza de que pretende sair?"
     },
     "webview": {
         "controls": {
@@ -1612,7 +1480,6 @@
             "title": "Gerenciador Wine",
             "unzipping": "A descomprimir",
             "search": "Procurar versões...",
-            "loading": "Carregando versões do Wine...",
             "open_folder": "Abrir Pasta",
             "update": "Atualização",
             "settings": "Configurações",
@@ -1623,13 +1490,6 @@
         "size": "Tamanho",
         "notes": "Notas"
     },
-    "externalLink": {
-        "dontAskAgain": "Não perguntar novamente",
-        "warning": "Está prestes a abrir um link externo."
-    },
-    "wiki_info": {
-        "not_found": "Não encontramos informações extras."
-    },
     "dlc": {
         "size": "Tamanho",
         "actions": "Ações",
@@ -1639,7 +1499,6 @@
     },
     "amazon": "Amazonas",
     "Amazon Games": "Jogos da Amazon",
-    "prime-gaming": "Prime Gaming",
     "winetricks": {
         "install": "Instalar",
         "loading": "A Carregar",
@@ -1684,7 +1543,6 @@
     },
     "emptyLibrary": {
         "noResults": "Não foram obtidos resultados com os filtros atuais.",
-        "noGames": "A sua biblioteca está vazia. <br /><br />Clique <4>aqui</4> para iniciar sessão nas suas contas Epic, GOG.com ou Amazon. Depois os seus jogos irão aparecer aqui, na Biblioteca. <br /><br /> Para adicionar jogos ou aplicações a partir de outras fontes, clique <br /> para adicionar manualmente.",
         "noResultsTitle": "Nenhum Jogo encontrado.",
         "description": "",
         "title": "",
@@ -1701,25 +1559,13 @@
         "back": "Atrás",
         "library": {
             "end": {
-                "intro": "É isso! Desfrute dos seus jogos e divirta-se!",
-                "title": "Desfrute dos seus jogos!"
+                "intro": "É isso! Desfrute dos seus jogos e divirta-se!"
             },
             "gameCard": "Clique com o botão esquerdo do rato na capa do jogo para aceder a página do mesmo, assim pode ver detalhes e ajustar definições. Por outro lado, pode usar o botão direito do rato na capa do jogo para abrir o menu contextual.",
-            "sortOptions": "Clique aqui para ordenar os jogos alfabeticamente.",
             "welcome": {
-                "intro2": "Se a biblioteca estiver vazia, certifique-se de que inicia a sessão das suas contas utilizando o 'Gerir Contas' na barra lateral, ou adicione seus próprios jogos com o botão 'Adicionar Jogo' em cima.",
-                "intro": "Bem-vindo à Biblioteca do Heroic! Aqui pode ver todos os seus jogos a partir de lojas diferentes.",
-                "title": "Bem-vindo ao Heroic!",
-                "title2": "Gerir a biblioteca!"
+                "intro": "Bem-vindo à Biblioteca do Heroic! Aqui pode ver todos os seus jogos a partir de lojas diferentes."
             },
-            "addGame": "Adicione os seus jogos ou aplicações à biblioteca ao clicar aqui. Basicamente estes podem ser qualquer coisa, mesmo URLs do Browser.",
-            "categories": "Organize os seus jogos por categorias para deixar tudo de forma organizada.",
-            "filters": "Filtre os seus jogos por loja, plataforma, favoritos, entre outros ao usar estas opções.",
-            "refresh": "Recarregue a sua biblioteca para verificar jogos novos ou atualizações.",
             "search": "Use a barra de pesquisa para procurar os seus jogos.",
-            "sortInstalled": "Ordenar jogos por estado de instalação.",
-            "viewToggle": "Alternar entre o modo de vista em grelha e vista em lista dos seus jogos.",
-            "steamInstall": "Usa este butão para instalar a versão Windows da Steam e joga os teus jogos Windows com Crossover, Wine ou GPTK.",
             "sectionActionsTitle": "",
             "filterControls": "",
             "welcomeTitle": "",
@@ -1734,26 +1580,12 @@
             "emptyTitle": ""
         },
         "sidebar": {
-            "accounts": "Faça a gestão das suas contas nas lojas (Epic, GOG ou Amazon), termine ou inicie a sessão.",
-            "accessibility": "Aceda ás funcionalidades de acessibilidade para personalizar a sua experiência.",
-            "login": "Inicie a sessão das suas contas nas lojas de jogos para aceder à sua biblioteca.",
             "version": "Verifique a sua versão atual do Heroic, clique para ver os últimos registos de alterações e aceda à visita guiada a partir do ícone de ajuda.",
-            "wine": "Faça a gestão ou transferências de novas versões do Wine/Proton/GPTK para executar jogos do Windows no Linux ou macOS.",
-            "community": "Junte-se à nossa comunidade no Discord e suporte o desenvolvimento do Heroic.",
-            "docs": "Consulte a documentação para obter ajuda em como usar o Heroic.",
-            "downloads": "Acompanhe e faça a gestão das transferências e instalações dos seus jogos.",
-            "library": "Aceda à sua biblioteca de jogos num único local, a partir de lojas diferentes.",
-            "quit": "Sair da aplicação em segurança.",
-            "settings": "Configure as definições do Heroic, predefinições de jogos, consulte os registos de eventos e muito mais.",
-            "stores": "Pesquise e compre jogos em lojas diferentes, incluindo Epic, GOG e Amazon.",
             "welcome": {
-                "intro": "Bem-vindo ao Heroic! Esta barra lateral contém todas as opções de navegação para explorar a aplicação.",
-                "title": "Navegação pela Barra Lateral"
+                "intro": "Bem-vindo ao Heroic! Esta barra lateral contém todas as opções de navegação para explorar a aplicação."
             },
-            "communityIntro": "",
             "general": "",
             "versionTitle": "",
-            "communitySectionTitle": "",
             "welcomeTitle": "Boas vindas ao Heroic!",
             "generalTitle": "Geral"
         },
@@ -1761,12 +1593,6 @@
         "next": "Seguinte",
         "skip": "Saltar",
         "startTour": "Iniciar Visita Guiada"
-    },
-    "notification": {
-        "steam": {
-            "error": "Instalação da Steam falhou! Por favor leia as instruções cuidadosamente e tente de novo!",
-            "success": "Steam para Windows foi instalado com sucesso!"
-        }
     },
     "analyticsModal": {
         "disable": "Desativar",
@@ -1782,8 +1608,6 @@
         },
         "title": "Enviar Dados Analíticos de forma Anónima"
     },
-    "amazon-luna": "Amazon Luna",
-    "zoom-store": "Loja do Zoom",
     "launch": {
         "options": "Opções de Arranque..."
     },
@@ -1825,16 +1649,11 @@
             "label": "Região da Loja"
         },
         "filters": {
-            "moreFilters": "Mais filtros",
             "ageRating": "Idade recomendada",
-            "os": "Sistema Operativo",
             "price": "Preço",
-            "activeCount_other": "{{count}} activos",
             "hideDlcs": "Esconder DLCs",
             "ageRatingOption": "Mostrar jogos classificados PEGI {{age}} ou inferior",
             "genres": "Géneros",
-            "activeCount_one": "{{count}} activos",
-            "lessFilters": "Menos filtros",
             "rating": "Classificação",
             "sort": "Ordenar por",
             "genresPlaceholder": "Qualquer género",
@@ -1880,11 +1699,6 @@
         "currency": {
             "label": ""
         },
-        "view": {
-            "label": "",
-            "list": "",
-            "grid": ""
-        },
         "storeBadge": {
             "gmgDrmHint": "",
             "gmgHint": "",
@@ -1906,12 +1720,6 @@
         }
     },
     "console": {
-        "update": {
-            "hintPrefix": "",
-            "body": "",
-            "title": "",
-            "hintSuffix": ""
-        },
         "sort": {
             "label": "Ordenar",
             "last_played": "Jogado pela Última Vez",
@@ -1927,7 +1735,6 @@
             "launch": "Lançar",
             "sort": "Ordenar",
             "navigate": "Navegar",
-            "quit": "Fechar",
             "change_store": "Mudar loja",
             "hold_quit": "",
             "toggle_installed": ""
@@ -2006,64 +1813,6 @@
         }
     },
     "Accounts": "",
-    "itchio-store": "",
-    "Update available!": "Atualização Disponível!",
-    "support": {
-        "actions": {
-            "open": "Abra",
-            "sendEmail": "",
-            "shop": "",
-            "copyEmail": ""
-        },
-        "title": "Apoie-nos",
-        "donations": {
-            "github": {
-                "description": ""
-            },
-            "kofi": {
-                "description": ""
-            },
-            "description": "",
-            "paypal": {
-                "description": ""
-            },
-            "patreon": {
-                "description": ""
-            },
-            "title": ""
-        },
-        "affiliates": {
-            "title": "",
-            "gmg": {
-                "description": ""
-            },
-            "humble": {
-                "description": ""
-            },
-            "description": "",
-            "gog": {
-                "description": ""
-            }
-        },
-        "email": {
-            "label": ""
-        },
-        "tags": {
-            "gameKeys": "",
-            "tip": "",
-            "bundles": "",
-            "sponsor": "",
-            "membership": "",
-            "drmFree": "",
-            "donation": ""
-        },
-        "description": "",
-        "partnerships": {
-            "title": "",
-            "description": ""
-        },
-        "headline": ""
-    },
     "cloudSync": {
         "back": "Atrás",
         "button": {

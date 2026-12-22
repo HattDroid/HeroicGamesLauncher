@@ -11,7 +11,6 @@
             "message": "Tämä voi kestää kauan, oletko varma?",
             "path": "Valitse mihin haluat siirtää",
             "title": "Siirrä pelin asennus",
-            "steamMessage": "",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -104,7 +103,6 @@
         },
         "remove_from_favourites": "Poista suosikeista",
         "remove_from_recent": "Poista viimeisimmistä",
-        "run-exe-first": "Suorita asentaja ensin",
         "running-setup": "Suoritetaan järjestelyä",
         "sideload": {
             "edit": "Muokkaa sovellusta/peliä"
@@ -167,11 +165,9 @@
         "modify": "Muokkaa Asennusta",
         "changelogFor": "{{gameTitle}} muutosloki",
         "extra_info": "Lisätiedot",
-        "install_info": "Asennustiedot",
         "achievements": "Saavutukset",
         "details": "Pelitiedot",
         "tabs": "",
-        "overview": "",
         "hoursPlayedShort": "",
         "about": "Tietoja",
         "detailsSection": "Yksityiskohdat",
@@ -209,14 +205,11 @@
         "size": "Koko",
         "syncsaves": "Synkronoi tallennukset",
         "version": "Versio",
-        "apple-gaming-wiki": "AppleGamingWiki-luokitus",
         "clickToOpen": "Avaa napsauttamalla",
         "game-scores": "Pelin Pisteet",
-        "installedInfo": "Asennettu tiedot",
         "protondb-compatibility-info": "Protonien yhteensopivuustaso",
         "steamdeck-compatibility-info": "SteamDeck-yhteensopivuus",
         "third-party-app": "Hallinta kolmansien osapuolten asetuksille",
-        "genres": "Genret",
         "steamdeck": {
             "unsupported": "Ei tuettu",
             "verified": "",
@@ -224,7 +217,6 @@
             "playable": ""
         },
         "developer": "",
-        "dlcs": "DLCs",
         "dlc": {
             "enabled": "",
             "notBought": "",
@@ -242,7 +234,6 @@
         "wineversion": "Wine Version",
         "anticheat-warning": {
             "cancel": "Ei",
-            "message": "Huijauksenesto on rikki tai evätty. Peli ei tule toimimaan. Haluatko asentaa sen tästä huolimatta?",
             "install": "Kyllä (ymmärtäen että tämä ei tule toimimaan)",
             "title": "Huijauksenesto rikki/evätty",
             "ok": "Ok",
@@ -305,14 +296,8 @@
             "syncing": "Synkronoidaan tallennuksia"
         },
         "launching": "Käynnistetään",
-        "ubisoft": "Ubisoft Connectin asentaminen",
         "winetricks": "Asennetaan Winetricks-paketteja",
         "redist": "Asennetaan uudelleenjaeltavat osat",
-        "steam": {
-            "installing": "Installing",
-            "pleaseWait": "Odota...",
-            "installation": "Pysäytä asennus"
-        },
         "releaseDate": "Julkaisupäivä",
         "steam-family-share": ""
     },
@@ -375,7 +360,6 @@
             "title": "Tärkeää! Oletko lisäämässä peliä Epic/GOG/Amazon palvelusta? Klikkaa tästä!"
         },
         "images": {
-            "summary": "Kuvat",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -506,7 +490,6 @@
         "other": "Muu"
     },
     "status": {
-        "clickToUpdate": "Päivitä",
         "gameNotAvailable": "Peli ei saatavilla",
         "hasUpdates": "Uusi versio saatavilla!",
         "installed": "Asennettu",
@@ -523,10 +506,8 @@
         "uninstalling": "Poistetaan",
         "updating": "Päivitetään peliä",
         "playing": "Pelaaminen",
-        "moving-files": "Siirretään tiedostoa {{file}}: {{percent}}%",
         "syncingSaves": "Synkronoidaan tallennuksia",
         "launching": "Käynnistetään",
-        "ubisoft": "Ubisoftin asennus",
         "downloading": "Ladataan",
         "extracting": "Purkaminen",
         "goodie": "Ei asennettavissa",
@@ -554,10 +535,8 @@
         "settings": "Asetukset",
         "store": "Kauppasivu",
         "verify": "Tarkista ja korjaa",
-        "extraInfo": "Lisätiedot",
         "logs": "Lokit",
         "categories": "Kategoriat",
-        "more": "",
         "options": "Asetukset"
     },
     "help": {

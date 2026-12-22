@@ -1,5 +1,5 @@
 import type { GOGClientsResponse } from 'common/types/gog'
-import { clientIdFromManifest, parseGOGCloudStorage } from '../save_locations'
+import { clientIdFromManifest, parseGOGCloudStorage } from '../metadata'
 
 const response = {
   content: {

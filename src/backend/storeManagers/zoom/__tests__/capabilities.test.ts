@@ -1,8 +1,4 @@
-import { Runner } from 'common/types'
-import {
-  runnerCapabilities,
-  supportsCapability
-} from 'common/runnerCapabilities'
+import { Runner, runnerCapabilities, supportsCapability } from 'common/types'
 
 describe('runner capabilities', () => {
   it('offers no update, repair or cloud saves for zoom', () => {

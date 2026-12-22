@@ -43,7 +43,7 @@ import {
   gogInstalledConfigPath
 } from 'backend/storeManagers/gog/constants'
 import { zoomConfigPath } from 'backend/storeManagers/zoom/constants'
-import { sideloadLibraryPath } from 'backend/storeManagers/sideload/constants'
+import { sideloadLibraryPath } from 'backend/storeManagers/sideload/electronStores'
 import { libraryManagerMap } from 'backend/storeManagers'
 import { addToQueue } from 'backend/downloadmanager/downloadqueue'
 import {
@@ -62,8 +62,12 @@ import { GlobalConfig } from 'backend/config'
 import { exportHeroicBackup } from './export'
 import { isHeroicBackupManifest } from './validate'
 import { BACKUP_FORMAT_VERSION, BACKUP_PATHS } from './constants'
-import { sourcePaths } from './paths'
-import { countPlaytimeGames, isPlaytimeData, mergePlaytime } from './playtime'
+import {
+  sourcePaths,
+  countPlaytimeGames,
+  isPlaytimeData,
+  mergePlaytime
+} from './paths'
 
 const ROLLBACK_FILENAME = 'heroic-import-rollback.zip'
 

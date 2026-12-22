@@ -11,7 +11,6 @@
             "message": "See võib võtta kaua aega, kas olete kindel?",
             "path": "Valige, kuhu soovite liigutada",
             "title": "Liiguta mängu paigaldus",
-            "steamMessage": "Steami Storage Manager avaneb selleks, et kolida see mäng teisele draivile. Heroic värskendab ennast, kui see tehtud saab.",
             "steam-warning": "Olge teadlik, et see võib kaua aega võtta. Steam peab liigutamise ajal olema suletud.",
             "steam-duplicate": {
                 "keep-destination": "Jäta sihtkoha koopia alles",
@@ -69,7 +68,6 @@
         "wineprefix": "Valige WinePrefiksi kaust",
         "yes": "JAH",
         "close": "Sulge",
-        "select-install-path": "Vali Steami paigaldusasukoht",
         "selectLaunchOption": {
             "body": "Palun valige selle mängu jaoks käivitusvalik (seda saab mängu seadetest hiljem muuta):",
             "title": "Vali käivitusvalik ({{seconds}}s)"
@@ -105,7 +103,6 @@
         },
         "remove_from_favourites": "Eemalda lemmikutest",
         "remove_from_recent": "Eemalda hiljutistest",
-        "run-exe-first": "Käivita enne installeerija",
         "running-setup": "Paigaldamine...",
         "sideload": {
             "edit": "Muuda rakendust/mängu"
@@ -168,12 +165,10 @@
         "changelogFor": "Muudatuste nimekiri mängule {{gameTitle}}",
         "modify": "Muuda paigaldust",
         "extra_info": "Lisainfo",
-        "install_info": "Paigaldamise info",
         "achievements": "Saavutused",
         "details": "Mängu üksikasjad",
         "about": "Teave",
         "hoursPlayedShort": "{{hours}} tundi",
-        "overview": "Ülevaade",
         "tabs": "Teave mängu kohta",
         "detailsSection": "Üksikasjad",
         "heroicLogoAlt": "Heroic Games Launcher logo",
@@ -210,14 +205,11 @@
         "size": "Suurus",
         "syncsaves": "Salvestuste sünkroonimine",
         "version": "Versioon",
-        "apple-gaming-wiki": "AppleGamingWiki hinne",
         "clickToOpen": "Klikkige, et avada",
         "game-scores": "Mängu skoorid",
-        "installedInfo": "Paigaldatud teave",
         "protondb-compatibility-info": "Protoni ühilduvustase",
         "steamdeck-compatibility-info": "SteamDecki ühilduvus",
         "third-party-app": "Kolmanda osapoole haldur",
-        "genres": "Žanrid",
         "steamdeck": {
             "unsupported": "Ei ole toetatud",
             "playable": "Mängitav",
@@ -225,7 +217,6 @@
             "verified": "Kinnitatud"
         },
         "developer": "Arendaja",
-        "dlcs": "DLC'd",
         "dlc": {
             "enabled": "Lubatud — kliki, et keelata",
             "notBought": "Pole omatud",
@@ -245,7 +236,6 @@
             "cancel": "Ei",
             "install": "Jah (ma mõistan, et see ei tööta)",
             "title": "Sohivastased meetmed katkised/keelatud",
-            "message": "Sohivastaste meetmete tugi on katkine või keelatud. Mäng ei hakka tööle. Kas soovite seda siiski installeerida?",
             "ok": "Ok",
             "multiplayer_message": "Sohivastased meetmed on katkised või keelatud. Mäng võib käivituda, aga mitmikmängu funktsioonid ei toimi. Kas soovite seda siiski paigaldada?",
             "install_anyway": "Jah (ma saan aru, et mitmikmängu funktsioonid ei toimi)",
@@ -306,35 +296,8 @@
             "syncing": "Salvestuste sünkroonimine"
         },
         "launching": "Käivitamine",
-        "ubisoft": "Ubisoft Connecti installimine",
         "redist": "Vajaliku tarkvara paigaldamine",
         "winetricks": "Winetricksi pakkide paigaldamine",
-        "steam": {
-            "installing": "Paigaldamine",
-            "pleaseWait": "Palun oodake...",
-            "abort": "Katkesta paigaldamine",
-            "cancel": "Tühista paigaldamine",
-            "compatibility": "Olge teadlik, et kõik mängud ei pruugi töötada korralikult, ja isegi kui töötavad, ei pruugi nad töötada nii, nagu oodatud.",
-            "compatibility-layer-not-available": "Ühilduvuskiht pole saadaval. Palun paigaldage üks \"Seaded > Wine'i haldur\" menüüst.",
-            "crossover": "Kui teil on Crossover paigaldatud, ei lähe teil seda vaja, kuna tavaline Steam toimib sellega korralikult.",
-            "downloading": "Allalaadimine {{percent}}%",
-            "hardware": "Apple Silicon M1+ (Intel Mac-ide puhul toimib Steam Crossoveriga)",
-            "install": "Paigalda Steam",
-            "install-path": "Steami paigaldamise asukoht",
-            "install-tooltip": "See paigaldab Steami Windowsi versiooni ning see töötab Heroicu ühilduvuskihiga. \n\n\tMõned mängud, eriti vanemad mängud, uuemad 3D-mängud või mängud sohivastase tarkvaraga ei pruugi korralikult toimida. \n\n    ",
-            "installation": "Steami paigaldamine",
-            "launch": "Käivita Steam Heroicu ühilduvuskihiga",
-            "launching": "Steami käivitamine...",
-            "macOS": "macOS 14.0 või uuem",
-            "notification": "Heroic teavitab teid, kui paigaldamine valmis saab.",
-            "patience": "Kui soovite jätkata, palun olge kannatlik, kuna lõpuni viimine võib võtta mitu minutit olenevalt teie internetiühendusest ja süsteemi seadistusest.",
-            "ram": "8GB RAM-i",
-            "recommended": "Soovitatav riistvara parema kogemuse jaoks",
-            "select-path": "Vali Steami jaoks paigalduskaust",
-            "specificVersion-pt1": "See laeb alla konkreetse Steami versiooni asukohast",
-            "specificVersion-pt2": "archive.org",
-            "specificVersion-pt3": "mis toimib läbi Heroicu, sest uued Steami versioonid ei tööta macOS-il."
-        },
         "releaseDate": "Väljalaske kuupäev",
         "steam-family-share": "Steam Family Sharing"
     },
@@ -397,7 +360,6 @@
             "content": "Ärge kasutage selleks seda funktsiooni.<br />Selle asemel <3>logige sisse</3> poodi, otsige mäng oma varamust üles, avage paigaldusaken ja klikkige nupul &quot;Impordi mäng&quot;"
         },
         "images": {
-            "summary": "Pildid",
             "preview": "Eelvaade",
             "heading": "Valige mängu kaanekunst",
             "subheading": "Valige ruudukujuline kaanekunst ja esindusbänner, või otsige SteamGridDB-st"
@@ -528,7 +490,6 @@
         "other": "Other"
     },
     "status": {
-        "clickToUpdate": "Uuendamiseks klõpsake",
         "gameNotAvailable": "Mäng ei ole saadaval",
         "hasUpdates": "Uus versioon saadaval!",
         "installed": "Paigaldatud",
@@ -545,10 +506,8 @@
         "uninstalling": "Desinstalleerimine",
         "updating": "Mängu uuendamine",
         "playing": "Mängib",
-        "moving-files": "Faili „{{file}}” teisaldamine: {{percent}}%",
         "syncingSaves": "Salvestuste sünkroonimine",
         "launching": "Käivitamine",
-        "ubisoft": "Ubisofti installimine",
         "downloading": "Allalaadimine",
         "extracting": "Lahtipakkimine",
         "gog-goodie": "See mäng ei paista olevat paigaldatav. Kontrollige allalaaditavat sisu (DLC-d) aadressil https://gog.com/account",
@@ -576,10 +535,8 @@
         "settings": "Seaded",
         "store": "Poe lehekülg",
         "verify": "Kontrolli ja paranda",
-        "extraInfo": "Lisainfo",
         "logs": "Logid",
         "categories": "Kategooriad",
-        "more": "Veel",
         "options": "Valikud"
     },
     "help": {

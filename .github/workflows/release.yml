@@ -56,8 +56,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download --pattern '*.zip' --dir release
-          7z x -orelease release/Heroic-Windows-Portable.zip | Select-Object -Last 2
-          ./.github/scripts/benchmark.ps1 -App release/Heroic -Name 'last release'
+          7z x -orelease (Get-Item release/*.zip).FullName | Select-Object -Last 2
+          ./.github/scripts/benchmark.ps1 -App (Get-ChildItem release -Directory).FullName -Name 'last release'
 
   windows:
     runs-on: windows-2025
@@ -79,18 +79,18 @@ jobs:
       - name: Package
         shell: pwsh
         run: |
-          Copy-Item import-config.bat dist/win-unpacked
-          Rename-Item dist/win-unpacked Heroic
+          Copy-Item import-from-heroic.bat dist/win-unpacked
+          Rename-Item dist/win-unpacked Zero
           Set-Location dist
-          7z a -tzip -mx=9 Heroic-Windows-Portable.zip Heroic | Select-Object -Last 3
+          7z a -tzip -mx=9 Zero-Windows-Portable.zip Zero | Select-Object -Last 3
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          $hash = (Get-FileHash Heroic-Windows-Portable.zip).Hash.ToLower()
-          "$hash  Heroic-Windows-Portable.zip" | Set-Content Heroic-Windows-Portable.zip.sha256
-          '{0:N0} MB zip' -f ((Get-Item Heroic-Windows-Portable.zip).Length / 1MB)
+          $hash = (Get-FileHash Zero-Windows-Portable.zip).Hash.ToLower()
+          "$hash  Zero-Windows-Portable.zip" | Set-Content Zero-Windows-Portable.zip.sha256
+          '{0:N0} MB zip' -f ((Get-Item Zero-Windows-Portable.zip).Length / 1MB)
       - uses: actions/upload-artifact@v6
         with:
-          name: Heroic-Windows-Portable
-          path: dist/Heroic-Windows-Portable.zip*
+          name: Zero-Windows-Portable
+          path: dist/Zero-Windows-Portable.zip*
           compression-level: 0
           if-no-files-found: error
       - name: Publish release
@@ -98,4 +98,4 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create $env:GITHUB_REF_NAME dist/Heroic-Windows-Portable.zip dist/Heroic-Windows-Portable.zip.sha256 --repo $env:GITHUB_REPOSITORY --title $env:GITHUB_REF_NAME --notes "Portable Windows x64 build. Unzip anywhere and run Heroic.exe."
+        run: gh release create $env:GITHUB_REF_NAME dist/Zero-Windows-Portable.zip dist/Zero-Windows-Portable.zip.sha256 --repo $env:GITHUB_REPOSITORY --title $env:GITHUB_REF_NAME --notes "Portable Windows x64 build. Unzip anywhere and run Zero.exe."

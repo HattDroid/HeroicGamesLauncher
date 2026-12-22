@@ -19,10 +19,6 @@
         "part7": "səlahiyyət kod nömrəsi",
         "part8": "aşağıdakı giriş qutusuna daxil edin və giriş edin düyməsini basın."
     },
-    "status": {
-        "error": "Xəta",
-        "loading": "Oyun siyahısı yüklənir, gözləyin"
-    },
     "welcome": "Xoş gəldiniz!",
     "itchio": {
         "paste_and_login": "",

@@ -11,7 +11,6 @@
             "message": "이 작업은 긴 시간이 소요될 수 있습니다, 계속하겠습니까?",
             "path": "이동할 위치 선택",
             "title": "게임 설치 이동",
-            "steamMessage": "",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -104,7 +103,6 @@
         },
         "remove_from_favourites": "즐겨찾기에서 제거",
         "remove_from_recent": "최근 기록에서 제거",
-        "run-exe-first": "먼저 설치 프로그램 실행",
         "running-setup": "설치 실행",
         "sideload": {
             "edit": "앱/게임 편집"
@@ -166,12 +164,10 @@
         },
         "changelogFor": "{{gameTitle}} 변경로그",
         "modify": "설치 수정",
-        "install_info": "설치 정보",
         "extra_info": "추가 정보",
         "achievements": "",
         "details": "게임 세부 정보",
         "tabs": "",
-        "overview": "",
         "hoursPlayedShort": "",
         "about": "정보",
         "detailsSection": "세부 사항",
@@ -209,10 +205,8 @@
         "size": "크기",
         "syncsaves": "저장 동기화",
         "version": "버전",
-        "apple-gaming-wiki": "AppleGamingWiki 등급",
         "clickToOpen": "클릭하여 열기",
         "game-scores": "게임 점수",
-        "installedInfo": "설치 정보",
         "protondb-compatibility-info": "프로톤 호환성 수준",
         "steamdeck-compatibility-info": "스팀덱 호환성",
         "third-party-app": "타사 관리자",
@@ -223,8 +217,6 @@
             "playable": ""
         },
         "developer": "",
-        "genres": "",
-        "dlcs": "DLCs",
         "dlc": {
             "enabled": "",
             "notBought": "",
@@ -304,14 +296,8 @@
             "syncing": "저장 동기화 중"
         },
         "launching": "실행 중",
-        "ubisoft": "Ubisoft 연결 설치",
         "redist": "재배포 가능 패키지 설치",
         "winetricks": "와인트릭스 패키지 설치",
-        "steam": {
-            "installing": "Installing",
-            "pleaseWait": "잠시만 기다려 주세요....",
-            "installation": "설치 중지"
-        },
         "releaseDate": "출시일",
         "steam-family-share": ""
     },
@@ -374,7 +360,6 @@
             "title": ""
         },
         "images": {
-            "summary": "",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -505,7 +490,6 @@
         "notes": ""
     },
     "status": {
-        "clickToUpdate": "업데이트하려면 클릭",
         "gameNotAvailable": "게임을 사용할 수 없음",
         "hasUpdates": "새 버전이 있습니다!",
         "installed": "설치됨",
@@ -522,10 +506,8 @@
         "uninstalling": "설치 제거 중",
         "updating": "게임 업데이트 중",
         "playing": "플레이 중",
-        "moving-files": "파일 이동 '{{file}}': {{percent}}%",
         "syncingSaves": "저장 동기화 중",
         "launching": "실행 중",
-        "ubisoft": "유비소프트 설치",
         "downloading": "다운로드 중",
         "extracting": "압축 해제 중",
         "gog-goodie": "이 게임은 설치할 수 없는 것 같습니다. https://gog.com/account에서 다운로드 가능한 콘텐츠를 확인",
@@ -553,10 +535,8 @@
         "settings": "설정",
         "store": "스토어 페이지",
         "verify": "확인 및 복구",
-        "extraInfo": "추가 정보",
         "logs": "로그",
         "categories": "범주",
-        "more": "",
         "options": "옵션"
     },
     "help": {

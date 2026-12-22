@@ -7,7 +7,7 @@ import { I18nextProvider } from 'react-i18next'
 
 import Anticheat from 'frontend/components/UI/Anticheat'
 import { getFortniteLinuxConfirmOptions } from 'frontend/components/UI/Anticheat/FortniteLinux'
-import { anticheatConfirmationFor } from 'frontend/helpers/anticheat'
+import { anticheatConfirmationFor } from 'frontend/helpers/games'
 import { AntiCheatInfo } from 'common/types'
 import translation from '../../../public/locales/en/translation.json'
 

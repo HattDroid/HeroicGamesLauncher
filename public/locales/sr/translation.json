@@ -14,11 +14,6 @@
                 "message": "Грешка при инсталацији DXVK/VKD3D! Проверите вашу везу!",
                 "title": "DXVK/VKD3D грешка"
             },
-            "wine-not-found": {
-                "title": "Wine није пронађен",
-                "invalid": "Изабрана Wine верзија није пронађена. Инсталирајте је или изаберите другу верзију у подешавањима игре{{newline}}Верзија: {{version}}{{newline}}Путања: {{path}}",
-                "message": "Wine верзија није изабрана. Проверите подешавања игре!"
-            },
             "folder-not-found": {
                 "title": "Изгледа да је фасцикла игре обрисана, да ли желите да уклоните игру са листе инсталираних?"
             },
@@ -41,24 +36,12 @@
                 "message": "CrossOver бочица \"{{bottle_name}}\" не постоји, не може се покренути!",
                 "title": "CrossOver бочица није пронађена"
             },
-            "diskspace": {
-                "message": "Нема довољно простора на диску",
-                "title": "Нема простора"
-            },
             "generic": {
                 "title": "Изабери EXE за покретање",
                 "message": "генеричка порука о грешци"
             },
             "launchAborted": "Покретање прекинуто",
-            "update": {
-                "message": "Нешто није у реду са ажурирањем, проверите евиденције или покушајте после!",
-                "title": "Грешка током ажурирања"
-            },
             "moving": "Грешка при премештању игре [Кс18Кс]",
-            "ubisoft-connect": {
-                "message": "Инсталација Ubisoft Connect-а у префиксу игре није успела. Проверите нашу вики страницу на https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/How-to-install-Ubisoft-Connect-on-Linux-and-Mac да бисте је ручно инсталирали.",
-                "title": "Убисофт Цоннецт"
-            },
             "legendary": {
                 "generic": "Дошло је до грешке! Покушајте да се одјавите и пријавите на свој Епиц налог. [Кс69Кс] [Кс82Кс]"
             },
@@ -92,17 +75,6 @@
         "quit": {
             "message": "Постоје недовршене операције, да ли сте сигурни?",
             "title": "Изађи"
-        },
-        "info": {
-            "update": {
-                "detail": "Да ли желите да скинете ажурирање у позадини?",
-                "title-finished": "Ажурирање завршено",
-                "message-finished": "Да ли желите сад да поново покренете Heroic?",
-                "changelog": "Отвори белешке промена",
-                "message": "Нова верзија је доступна!",
-                "title": "Heroic Games Launcher",
-                "detailNoAutoupdate": ""
-            }
         },
         "cache-cleared": {
             "message": "Heroic кеш је очишћен.",
@@ -140,7 +112,6 @@
         },
         "sync": {
             "error": "Неважећи пут",
-            "button": "Изабери",
             "title": "Изаберите фасциклу за чување"
         },
         "vcruntime": {
@@ -188,8 +159,6 @@
         "dontShowAgain": "Не приказуј поново",
         "choose-nile-binary": "Изаберите бинарни Нил",
         "update": "Ажурирај",
-        "changelog": "Дневник измене",
-        "postpone": "",
         "cancel": "Откажи",
         "steam": {
             "cloudIncomplete": {
@@ -217,7 +186,6 @@
     "anticheat": {
         "status": "Статус",
         "anticheats": "Античитови",
-        "may_not_work": "Можда неће радити због одбијене или покварене античит подршке.",
         "reference": "Референца",
         "source": "Извор",
         "title": "Ова игра садржи античит систем",
@@ -233,10 +201,8 @@
         }
     },
     "accessibility": {
-        "content_font_family_no_default": "Породица фонтова садржаја (Подразумевано: ",
         "zoom": "Увеличавање",
         "title": "Приступачност",
-        "actions_font_family_no_default": "Породица фонтова радње (Подразумевано: ",
         "all_tiles_in_color": "Прикажи све плочице игара у боји",
         "fonts": "Фонтови",
         "actions_font_family_default": "Породица фонтова радње (Подразумевано:",
@@ -256,10 +222,7 @@
     "All": "Све",
     "button": {
         "cancel": "Откажи",
-        "go_to_library": "Иди у библиотеку",
         "sync": "Синхронизуј",
-        "syncing": "Синхронизовање",
-        "unsync": "Десинхронизуј",
         "login": "Пријави се",
         "continue": "Настави",
         "backToLibrary": "",
@@ -302,7 +265,6 @@
         "label": {
             "disk": "Диск",
             "speed": "Преузимање",
-            "unit": "",
             "disk-write": ""
         },
         "link": "Преузимања",
@@ -330,18 +292,7 @@
             "unlimited": "",
             "tooltip": "",
             "short": ""
-        },
-        "screen-off-error": {
-            "message": "",
-            "title": ""
-        },
-        "post-action": {
-            "shutdown": "",
-            "suspend": "",
-            "none": "",
-            "enable": ""
-        },
-        "screen-off": ""
+        }
     },
     "epic": {
         "offline-notification-title": "ван мреже",
@@ -430,14 +381,8 @@
     "globalSettings": "Глобална подешавања",
     "GOG": "GOG",
     "header": {
-        "ignore_hidden": "Игнориши скривено",
         "platform": "Платформа",
-        "show_all_games": "Прикажи све игре",
-        "show_hidden": "Прикажи скривено",
-        "store": "Филтеруј продавницу",
         "show_favourites_only": "Прикажи само омиљено",
-        "show_available_games": "Прикажи недоступне игре",
-        "hide_non_available_games": "Сакриј недоступне игре",
         "reset": "Reset",
         "select_all": "Изабери Све",
         "categories": "Категорије",
@@ -445,12 +390,10 @@
         "no_categories": "Нема прилагођених категорија. Додајте категорије користећи сваки мени игре.",
         "show_installed_only": "Прикажи само инсталиране игре",
         "show_support_offline_only": "Прикажи само оне које су подржане без интернета",
-        "uncategorized": "Некатегоризовано",
         "show_updates_only": "Прикажи само игре са ажурирањима",
         "show_third_party_managed_only": "",
         "only": "",
         "platforms": "Платформа",
-        "stores": "Продавница",
         "display": "",
         "hidden": "",
         "non_available": "",
@@ -464,7 +407,6 @@
         "show_itchio_software_only": ""
     },
     "favourites": "Омиљено",
-    "gog-store": "Продавница GOG",
     "help": {
         "amdfsr": "AMD-ов FSR помаже у повећању сличица по секунди повећањем нижих резолуција у режиму целог екрана. Квалитет слике се повећава са 5 на 1 по цени благог смањења перформанси. Укључивањем се може побољшати перформансе.",
         "custom_themes_path": "Немојте користити ЦСС датотеке из непоузданих извора. Када сте у недоумици, затражите рецензију на нашем Дисцорд каналу.",
@@ -485,7 +427,6 @@
             "part3": "Ручна синхронизација: Изаберите Преузми да бисте преузели сачуване игре сачуване у облаку. Отпремите да бисте отпремили локалне у облак. Присилно преузимање и принудно отпремање ће занемарити верзију која је локално или у облаку.",
             "part2": "У случају да промените фасциклу префикса за Вине или Протон, мораћете поново да проверите путању пошто Протон користи другачији префикс (/пфк) и корисничко име (стеамусер). Тако да можете једноставно да обришете тренутну путању да изађете са странице подешавања синхронизације и вратите се поново да Хероиц још једном погоди фасциклу са правим префиксом."
         },
-        "dxvkfpslimit": "Поставља ограничење брзине кадрова за ДКСВК игре",
         "game_language": {
             "fallback": "Оставите празно да бисте користили херојски језик.",
             "in_game_config": "Не подржавају све игре ову конфигурацију, неке имају подешавање језика у игрици.",
@@ -494,7 +435,6 @@
         "custom_themes_wiki": "Проверите Вики за више детаља о додавању прилагођених тема. Кликните овде.",
         "dxvk": "ДКСВК је транслацијски слој заснован на Вулкану за ДирецтКс 9, 10 и 11 игре. Омогућавање може побољшати компатибилност. Може изазвати проблеме посебно за старије ДирецтКс игре.",
         "esync": "Есинц има за циљ да смањи трошкове винесервера у играма које захтевају ЦПУ. Омогућавање може побољшати перформансе.",
-        "primerun": "Користите наменску графичку картицу за приказивање игре на системима са више ГПУ-а. Потребно само на лаптоп рачунарима или десктоп рачунарима који користе ГПУ без главе за рендеровање (НВИДИА Оптимус, АМД ЦроссФире)",
         "steam_path": {
             "info": "Ова путања омогућава Хероицу да одреди коју верзију Протон Стеам-а користи за додавање игара које нису Стеам у Стеам."
         },
@@ -545,7 +485,6 @@
             "adaptiveSync": ""
         },
         "download_proton_steam": "",
-        "wine-hdr": "",
         "dxvknvapi": "",
         "disablePlaytimeSync": "",
         "WoW64": "",
@@ -573,9 +512,6 @@
         "requirements": "Системски захтеви",
         "warning": "Упозорење",
         "wine-path": "Вине Патх",
-        "wine-prefix": {
-            "title": "Вински префикс"
-        },
         "wine-repfix": {
             "message": "Вине користи оно што се зове ВИНЕПРЕФИКС да инкапсулира Виндовс апликације. Овај префикс садржи Вине конфигурационе датотеке и репродукцију хијерархије датотека Ц: (главни диск на Виндовс ОС-у). У овој репродукцији Ц: диска, сачуване су датотеке ваше игре и зависности инсталиране преко винетрицкс-а."
         },
@@ -606,12 +542,8 @@
     "login": {
         "message": "Пријавите се са својом платформом. Можете се пријавити на више платформи у исто време.",
         "alternative_method": "Алтернативни начин пријаве",
-        "epic": "Епиц Гамес Логин",
         "gog": "ГОГ Логин",
-        "amazon": "Амазон Логин",
         "old-mac": "",
-        "zoom": "",
-        "itchio": "",
         "button": "Пријави се",
         "title_epic": "Epic Games",
         "title_gog": "GOG",
@@ -636,10 +568,8 @@
         "title_amazon": "",
         "description_zoom": "",
         "description_itchio": "",
-        "logged_in": "Пријави се",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": "",
         "status": {
             "connected": "",
             "connected_as": "",
@@ -699,7 +629,6 @@
         },
         "moved": "Пресељење је завршено",
         "moving": "Покретна игра",
-        "new-heroic-version": "Објављена је нова херојска верзија!",
         "import": {
             "failed": ""
         }
@@ -728,7 +657,6 @@
             "title": "Команда омотача:"
         },
         "advanced": {
-            "placeHolderValue": "На пример: путања/до/екстрадатотеке",
             "title": "Променљиве окружења",
             "value": "Валуе",
             "key": "Име променљиве",
@@ -802,11 +730,8 @@
         },
         "library_top_section": "Горњи одељак библиотеке",
         "log": {
-            "copy-to-clipboard": "Копирајте садржај дневника у међуспремник",
-            "current-log": "Цуррент Лог",
             "instructions_title": "Како пријавити проблем?",
             "instructions": "Придружите се нашем Дисцорд-у и потражите одељак „#-подршка“. Прочитајте закачену нит „Прво ме прочитајте | Често постављана питања“ и пратите упутства да бисте поделили ове евиденције и све релевантне информације о свом проблему.",
-            "last-log": "Последњи дневник",
             "no-file": "Није пронађена датотека евиденције",
             "show-in-folder": "Прикажи датотеку евиденције у фасцикли",
             "upload": {
@@ -864,7 +789,6 @@
         "defaultWinePrefix": "Подесите фасциклу за нове префиксе вина",
         "disable_controller": "Онемогућите херојску навигацију помоћу контролера",
         "download-no-https": "Преузмите игре без ХТТПС-а (корисно за ЦДН-ове, нпр. ЛанЦацхе)",
-        "dxvkfpslimit": "Ограничење ФПС (ДКС9, 10 и 11)",
         "egs-sync": "Синхронизација са инсталираним Епиц Гамес",
         "savefolder": {
             "placeholder": "Изаберите тачан фолдер за чување игара",
@@ -877,7 +801,6 @@
         "select_theme": "Изаберите Тема",
         "adddesktopshortcuts": "Аутоматски додајте пречице на радној површини",
         "addgamestostartmenu": "Аутоматски додајте игре у старт мени",
-        "checkForUpdatesOnStartup": "Проверите херојска ажурирања при покретању",
         "custom_themes_path": "Путања прилагођених тема",
         "customWineProton": "Цустом Вине/Протон Патхс",
         "discordRPC": "Омогући Дисцорд Рицх Пресенце",
@@ -912,13 +835,11 @@
         "prefered_language": "Жељени језик (код језика)",
         "preferSystemLibs": "Преферирајте системске библиотеке",
         "runexe": {
-            "message": "Превуците и отпустите датотеке овде",
             "title": "Покрените ЕКСЕ на Префиксу",
             "description": ""
         },
         "showfps": "Прикажи ФПС (ДКС9, 10 и 11)",
         "start-in-tray": "Покрени минимизирано",
-        "steamruntime": "Користите Стеам Рунтиме",
         "autoUpdateGames": "Аутоматски ажурирајте игре",
         "ignoreGameUpdates": "Игноришите ажурирања игре",
         "disable_logs": "Онемогући евиденцију",
@@ -941,7 +862,6 @@
             "cometSupport": "",
             "enableNewDesign": "",
             "enableHelp": "",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "hdr": "",
@@ -979,7 +899,6 @@
             "enableHDR": "",
             "enableUpscaling-description": ""
         },
-        "enable-quick-sync-menu": "",
         "no-tray-icon": "",
         "analyticsOptIn": "",
         "disablePlaytimeSync": "",
@@ -1016,7 +935,6 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
@@ -1035,7 +953,6 @@
         "wow64": {
             "description": ""
         },
-        "hdr-description": "",
         "showfps-description": "",
         "hideChangelogsOnStartup-description": "",
         "disableGOGAffiliate": "",
@@ -1078,13 +995,10 @@
         },
         "enableFSRHack-description": "",
         "offlinemode-description": "",
-        "checkForUpdatesOnStartup-description": "",
         "disableUMU-description": "",
         "gamemode-description": "",
         "steamLaunchTarget": {
             "downloadBuild": "Преузимање",
-            "missingRuntime": "VCRuntime није инсталиран",
-            "missingBuild": "",
             "info": {
                 "none": "",
                 "runtime": "",
@@ -1153,7 +1067,6 @@
         "backups-restored-body": "",
         "gamepad-deadzone": "",
         "fsr4Upgrade-description": "",
-        "backupSize": "",
         "dlssUpgrade-description": "",
         "backups-error-incomplete": "",
         "backups-restored-title": "",
@@ -1244,7 +1157,6 @@
             "log": "Пријава",
             "other": "Остало",
             "sync": "Синһронизација Чувања у Облаку",
-            "wineExt": "Вине Ектенсионс",
             "gamescope": "",
             "systemInformation": "",
             "legacy": "",
@@ -1270,8 +1182,6 @@
         "open-config-file": "Отворите конфигурациони фајл",
         "reset-heroic": "Ресетуј Heroic",
         "saves": {
-            "label": "Сачувај локацију:",
-            "warning": "Функција чувања у облаку је у бета верзији, направите резервну копију сачуваних података пре синхронизације (у случају да нешто крене наопако)",
             "not_supported": "",
             "gog_linux_native_warning": ""
         },
@@ -1298,7 +1208,6 @@
                 "help": "Да ли сте сигурни да желите да ресетујете Heroic? Ово ће избрисати сва подешавања и кеширања али неће избрисати ваше инсталиране игре или ваше Epic податке за пријаву. Преносиве верзије Heroic-а (AppImage, WinPortable, итд.) се морају после ручно рестартовати.",
                 "description": ""
             },
-            "details": "",
             "clearImagesCache": {
                 "description": ""
             }
@@ -1308,31 +1217,19 @@
         "systemInformation": {
             "cpu": "",
             "gpuWithNumber": "",
-            "cpuDescription": "",
-            "legendaryVersion": "",
-            "systemSpecifications": "",
             "steamDeck": "",
             "gpuDriver": "",
             "os": "",
             "gpu": "",
-            "gogdlVersion": "",
             "osVersion": "",
             "osNameFlatpak": "",
             "software": "",
-            "cometVersion": "",
-            "memoryStats": "",
             "systemModel": "",
-            "showDetailed": "",
             "memory": "",
             "copyToClipboard": "",
-            "heroicVersion": "",
-            "nileVersion": "",
             "memoryUsage": "",
             "cpuCores": "",
             "memoryPercent": ""
-        },
-        "experimental_features": {
-            "title": ""
         },
         "offline": {
             "warning": ""
@@ -1361,7 +1258,6 @@
             "maintenance": "",
             "behaviour": "",
             "experimental": "",
-            "binaries": "",
             "graphics": "",
             "wineTools": "",
             "runtimes": "",
@@ -1452,7 +1348,6 @@
     },
     "toolbox": {
         "settings": {
-            "default-wineprefix": "Изаберите подразумевану фасциклу са префиксом за нове конфигурације",
             "wineprefix": "Изаберите фасциклу за нове префиксе вина"
         }
     },
@@ -1467,7 +1362,6 @@
             "unzipping": "Распакивање",
             "link": "Вине Манагер",
             "search": "",
-            "loading": "",
             "open_folder": "",
             "update": "Ажурирај",
             "settings": "",
@@ -1482,9 +1376,6 @@
     "info": {
         "heroic": {
             "click-to-see-changelog": "Кликните да видите дневник промена",
-            "beta": "Бета",
-            "newReleases": "Располагању новија верзија!",
-            "stable": "Стабилно",
             "version": "Хероиц Версион"
         },
         "settings": "Подешавања се аутоматски чувају",
@@ -1518,21 +1409,14 @@
         "preparing": ""
     },
     "sidebar": {
-        "collapse": "Скупи бочну траку",
-        "uncollapse": "Поништи бочну траку",
-        "console": "",
-        "storesLogin": ""
+        "console": ""
     },
     "userselector": {
-        "discord": "Дисцорд",
         "logging_out": "Одјављивања",
         "logout": "Одјавити се",
-        "logout_confirmation": "Да ли сте сигурни да желите да се одјавите?",
-        "manageaccounts": "Управљајте налозима",
         "quit": "Одустати",
         "cancel": "Откажи",
-        "quitMessage": "Јесте ли сигурни да желите да прекинете?",
-        "manage": ""
+        "quitMessage": "Јесте ли сигурни да желите да прекинете?"
     },
     "webview": {
         "controls": {
@@ -1607,15 +1491,7 @@
     "title": {
         "allGames": "Све игре"
     },
-    "externalLink": {
-        "dontAskAgain": "Не питај поново",
-        "warning": "Управо ћете отворити спољну везу."
-    },
-    "wiki_info": {
-        "not_found": "Нисмо могли да пронађемо додатне информације."
-    },
     "Open": "Отвори",
-    "Update Available!": "Располагању новија верзија!",
     "dlc": {
         "actions": "Акције",
         "noDlcFound": "Није пронађен ниједан ДЛЦ",
@@ -1623,7 +1499,6 @@
         "title": "Наслов",
         "installDlcs": "Инсталирај све DLC-ове"
     },
-    "prime-gaming": "Приме Гаминг",
     "amazon": "Амазон",
     "Amazon Games": "Амазон игре",
     "winetricks": {
@@ -1649,48 +1524,23 @@
         "back": "Назад",
         "sidebar": {
             "welcome": {
-                "title": "",
                 "intro": ""
             },
-            "quit": "",
-            "docs": "",
-            "library": "",
-            "community": "",
-            "accessibility": "",
-            "wine": "",
-            "login": "",
-            "settings": "",
-            "downloads": "",
-            "accounts": "",
-            "stores": "",
             "version": "",
-            "communityIntro": "",
             "welcomeTitle": "",
             "general": "",
             "versionTitle": "",
-            "communitySectionTitle": "",
             "generalTitle": ""
         },
         "library": {
             "gameCard": "",
             "welcome": {
-                "title": "",
-                "intro2": "",
-                "intro": "",
-                "title2": ""
+                "intro": ""
             },
-            "filters": "",
             "search": "",
-            "refresh": "",
             "end": {
-                "intro": "",
-                "title": ""
+                "intro": ""
             },
-            "viewToggle": "",
-            "categories": "",
-            "sortInstalled": "",
-            "sortOptions": "",
-            "addGame": "",
             "sectionActionsTitle": "",
             "filterControls": "",
             "welcomeTitle": "",
@@ -1728,10 +1578,8 @@
             "pt5": "Plausible Analytics је у потпуности у складу са GDPR-ом, CCPA-ом и PECR-ом."
         }
     },
-    "amazon-luna": "Амазон Луна",
     "emptyLibrary": {
         "noResults": "Тренутни филтери нису дали резултате.",
-        "noGames": "Ваша библиотека је празна.<br /><br />Кликните <4>овде</4> да бисте се пријавили са својим Epic, GOG.com или Amazon налозима. Затим ће се ваше игре појавити овде у библиотеци.<br /><br />Да бисте користили игре или апликације из других извора, кликните на <br /> да бисте их ручно додали.",
         "description": "",
         "noResultsTitle": "",
         "title": "",
@@ -1758,7 +1606,6 @@
         "close": "",
         "restore": ""
     },
-    "zoom-store": "",
     "wineExplanation": {
         "proton-ge": "",
         "gpt": "",
@@ -1804,16 +1651,11 @@
             "label": ""
         },
         "filters": {
-            "moreFilters": "",
             "ageRating": "",
-            "os": "",
             "price": "",
-            "activeCount_other": "",
             "hideDlcs": "",
             "ageRatingOption": "",
             "genres": "",
-            "activeCount_one": "",
-            "lessFilters": "",
             "rating": "",
             "sort": "",
             "genresPlaceholder": "",
@@ -1858,11 +1700,6 @@
         "currency": {
             "label": ""
         },
-        "view": {
-            "label": "",
-            "list": "",
-            "grid": ""
-        },
         "storeBadge": {
             "gmgDrmHint": "",
             "gmgHint": "",
@@ -1885,12 +1722,6 @@
         }
     },
     "console": {
-        "update": {
-            "hintPrefix": "",
-            "body": "",
-            "title": "",
-            "hintSuffix": ""
-        },
         "sort": {
             "last_played": "Последње одиграно",
             "label": "",
@@ -1906,7 +1737,6 @@
             "launch": "",
             "sort": "",
             "navigate": "",
-            "quit": "",
             "change_store": "",
             "hold_quit": "",
             "toggle_installed": ""
@@ -1985,7 +1815,6 @@
     },
     "Accounts": "",
     "General": "",
-    "itchio-store": "",
     "cloudSync": {
         "back": "Назад",
         "button": {
@@ -2044,66 +1873,9 @@
         "never": "",
         "lastSync": ""
     },
-    "support": {
-        "donations": {
-            "github": {
-                "description": ""
-            },
-            "kofi": {
-                "description": ""
-            },
-            "description": "",
-            "paypal": {
-                "description": ""
-            },
-            "patreon": {
-                "description": ""
-            },
-            "title": ""
-        },
-        "affiliates": {
-            "title": "",
-            "gmg": {
-                "description": ""
-            },
-            "humble": {
-                "description": ""
-            },
-            "description": "",
-            "gog": {
-                "description": ""
-            }
-        },
-        "email": {
-            "label": ""
-        },
-        "title": "",
-        "tags": {
-            "gameKeys": "",
-            "tip": "",
-            "bundles": "",
-            "sponsor": "",
-            "membership": "",
-            "drmFree": "",
-            "donation": ""
-        },
-        "actions": {
-            "sendEmail": "",
-            "shop": "",
-            "copyEmail": "",
-            "open": ""
-        },
-        "description": "",
-        "partnerships": {
-            "title": "",
-            "description": ""
-        },
-        "headline": ""
-    },
     "changelog": {
         "view_full": ""
     },
-    "Update available!": "",
     "import-export": {
         "back": "Назад",
         "installed-games": "Инсталирај игру",

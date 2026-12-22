@@ -4,7 +4,7 @@ import { SelectField, ToggleSwitch } from 'frontend/components/UI'
 import { MenuItem } from '@mui/material'
 import useSetting from 'frontend/hooks/useSetting'
 import SettingsContext from '../SettingsContext'
-import { useDisplayUnits } from 'frontend/state/DisplayUnits'
+import { useDisplayUnits } from 'frontend/state/InstallProgress'
 import { backupSizeLabel } from './backupSizeLabel'
 
 const BackupSaves = () => {

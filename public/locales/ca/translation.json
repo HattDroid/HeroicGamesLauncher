@@ -1,8 +1,6 @@
 {
     "accessibility": {
-        "actions_font_family_no_default": "Lletra tipogràfica per a accions (per defecte):",
         "all_tiles_in_color": "Mostra els títols de tots els jocs en color",
-        "content_font_family_no_default": "Lletra tipogràfica per a continguts (per defecte: ",
         "fonts": "Lletra tipogràfica",
         "title": "Accessibilitat",
         "zoom": "Escala",
@@ -23,7 +21,6 @@
     "All": "Tot",
     "anticheat": {
         "anticheats": "Antitrampes",
-        "may_not_work": "Pot ser que no funcioni a causa d'un antitrampes espatllat o denegat.",
         "reference": "Referència",
         "source": "Font",
         "status": "Estat",
@@ -66,10 +63,6 @@
                 "message": "L'ampolla CrossOver «{{bottle_name}}» no existeix. No es pot executar.",
                 "title": "No s'ha trobat l'ampolla CrossOver"
             },
-            "diskspace": {
-                "message": "No hi ha prou espai al disc",
-                "title": "No hi ha espai"
-            },
             "dxvk": {
                 "message": "Hi ha hagut un error en instal·lar el DXVK/VKD3D. Comprova la connexió.",
                 "title": "Error del DXVK/VKD3D"
@@ -87,31 +80,15 @@
                 "message": "S'ha produït un error imprevist: {{newLine}}{{error}}{{newLine}}{{newLine}} Informa'n al nostre repositori de GitHub.",
                 "title": "S'ha produït un error imprevist."
             },
-            "update": {
-                "message": "L'actualització ha fallat. Comprova els registres o prova-ho de nou més tard.",
-                "title": "Error d'actualització"
-            },
-            "wine-not-found": {
-                "invalid": "No s'ha trobat la versió del Wine triada. Instal·la-la o tria'n una altra a la configuració del joc.{{newline}}Versió: {{version}}{{newline}}Camí: {{path}}",
-                "message": "No s'ha seleccionat cap versió del Wine. Comprova la configuració del joc.",
-                "title": "No s'ha trobat el Wine"
-            },
             "winetricks": {
                 "message": "El Winetricks ha retornat l'error següent durant l'execució:{{newLine}}{{error}}",
                 "title": "Error del Winetricks"
             },
             "moving": "Error en moure el joc {{error}}",
-            "ubisoft-connect": {
-                "message": "La instal·lació d'Ubisoft Connect al prefix del joc ha fallat. Consulteu la pàgina wiki https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/How-to-install-Ubisoft-Connect-on-Linux-and-Mac per a instal·lar-lo manualment.",
-                "title": "Ubisoft Connect"
-            },
             "legendary": {
                 "generic": "S'ha produït un error. Prova de tancar la sessió del compte de l'Epic i tornar a iniciar-la. {{newline}}  {{error}}"
             },
             "steam": {
-                "error": "No s'ha trobat l'executable del Steam. És probable que l'usuari hagi cancel·lat la instal·lació, o hagi fallat per la banda del Steam.",
-                "message": "Ha fallat la instal·lació del Steam. Llegeix amb compte les instruccions i torna a provar-ho. {{paragraph}} {{error}}",
-                "title": "Error del Steam",
                 "running": "Steam s'està executant. Tanca'l i torna a provar-ho, o reinicia'l una vegada per a permetre que l'Heroic gestioni les dreceres mentre Steam s'executa.",
                 "running-gamemode": "Cal un reinici puntual del Steam abans que l'Heroic pugui gestionar les dreceres de Steam en el dispositiu. Reinicia Steam i torna a provar-ho.",
                 "exe-not-found": "",
@@ -137,17 +114,6 @@
                 "title": ""
             },
             "steam-move-no-library": ""
-        },
-        "info": {
-            "update": {
-                "changelog": "Obre el registre de canvis",
-                "detail": "Vols baixar l'actualització en segon pla?",
-                "message": "Hi ha una versió nova disponible.",
-                "message-finished": "Vols reiniciar l'Heroic ara?",
-                "title": "Llançador de jocs Heroic",
-                "title-finished": "L'actualització s'ha completat",
-                "detailNoAutoupdate": "El format del paquet no és compatible amb les actualitzacions automàtiques. Utilitza el gestor de paquets per a actualitzar-lo."
-            }
         },
         "no": "NO",
         "ok": "D'acord",
@@ -182,7 +148,6 @@
             "title": "Dreceres"
         },
         "sync": {
-            "button": "Tria",
             "error": "Ruta no vàlida",
             "title": "Tria el directori de partides desades"
         },
@@ -231,11 +196,6 @@
         "dontShowAgain": "No ho tornis a mostrar",
         "choose-nile-binary": "Selecciona el binari del Nile",
         "update": "Actualitza",
-        "changelog": "Registre de canvis",
-        "postpone": "Posposa",
-        "launchAnyway": "Llança el joc de totes maneres",
-        "shaderPreCachingDisabledMessage": "La precaché del shader de l'Steam està desactivada. Activa-la des de la configuració de l'Steam en mode escriptori per a assegurar que el joc funciona adequadament amb UMU.",
-        "shaderPreCachingDisabledTitle": "Pre-caché del shader desactivada",
         "cancel": "Cancel·la",
         "steam": {
             "cloudIncomplete": {
@@ -262,11 +222,8 @@
     },
     "button": {
         "cancel": "Cancel·la",
-        "go_to_library": "Vés a la biblioteca",
         "login": "Inicia la sessió",
         "sync": "Sincronitza",
-        "syncing": "S'està sincronitzant",
-        "unsync": "Dessincronitza",
         "continue": "Continua",
         "close": "Tanca",
         "backToLibrary": ""
@@ -308,7 +265,6 @@
         "label": {
             "disk": "Disc",
             "speed": "Baixada",
-            "unit": "",
             "disk-write": ""
         },
         "link": "Baixades",
@@ -336,18 +292,7 @@
             "unlimited": "",
             "tooltip": "",
             "short": ""
-        },
-        "screen-off-error": {
-            "message": "",
-            "title": ""
-        },
-        "post-action": {
-            "shutdown": "",
-            "suspend": "",
-            "none": "",
-            "enable": ""
-        },
-        "screen-off": ""
+        }
     },
     "epic": {
         "offline-notification-body": "Els serveis en línia podrien no funcionar, ja que els servidors d'Epic Games estan desconnectats.",
@@ -435,20 +380,11 @@
     },
     "globalSettings": "Configuració global",
     "GOG": "GOG",
-    "gog-store": "Botiga del GOG",
     "header": {
-        "hide_non_available_games": "Amaga els jocs no disponibles",
-        "ignore_hidden": "Ignora els amagats",
         "platform": "Plataforma",
-        "show_all_games": "Mostra tots els jocs",
-        "show_available_games": "Mostra els jocs no disponibles",
         "show_favourites_only": "Mostra'n només els preferits",
-        "show_hidden": "Mostra'n els amagats",
-        "store": "Filtre de botigues",
         "filters": "Filtres",
-        "all_categories": "Totes les categories",
         "show_installed_only": "Mostra només els instal·lats",
-        "uncategorized": "Sense categoria",
         "categories": "Categories",
         "only": "només",
         "reset": "Restableix",
@@ -458,7 +394,6 @@
         "show_third_party_managed_only": "Mostra només els gestionats per tercers",
         "show_updates_only": "Mostra només els jocs amb actualitzacions",
         "platforms": "Platform",
-        "stores": "Botigues",
         "display": "",
         "hidden": "",
         "non_available": "",
@@ -476,7 +411,6 @@
         "custom_themes_path": "No facis servir fitxers CSS de fonts poc fiables. Si tens cap dubte, demana en el nostre canal de Discord que el revisin.",
         "custom_themes_wiki": "Llegeix la Wiki per a més detalls sobre com afegir temes personalitzats. Fes clic aquí.",
         "dxvk": "DXVK és una capa de traducció basada en Vulkan per a jocs que emprin DirectX 9, 10 i 11. Si s'activa, podria millorar la compatibilitat. Pot causar problemes, especialment per als jocs que facin servir versions del DirectX més antigues.",
-        "dxvkfpslimit": "Estableix un límit als FPS per als jocs DXVK",
         "esync": "Esync té com a objectiu reduir sobrecàrregues del Wineserver en jocs intensius en CPU. Si s'activa, podria millorar el rendiment.",
         "fsync": "Fsync té com a objectiu reduir sobrecàrregues del Wineserver en jocs intensius en CPU. Si s'activa, podria millorar el rendiment en versions de Linux compatibles.",
         "game_language": {
@@ -494,7 +428,6 @@
             "part7": " per a ometre el llançador a alguns jocs, etc."
         },
         "preferSystemLibs": "Les versions personalitzades del Wine (Wine-GE, Wine-Lutris) s'envien amb les seves dependències de biblioteques. Quan s'activa aquesta opció, s'ignoraran les biblioteques enviades i Wine carregarà les biblioteques del sistema. Avís! Es poden produir problemes si no es compleixen les dependències.",
-        "primerun": "Fa servir la targeta gràfica dedicada per a renderitzar el joc en sistemes de diverses GPU. Només cal en portàtils o ordinadors de sobretaula que tenen una GPU «headless» per a renderitzar, com ara NVIDIA Optimus o AMD Crossfire.",
         "steam_path": {
             "info": "La ruta permet que l'Heroic determini quina versió del Proton fa servir el Steam, per a afegir-hi jocs que no són del Steam."
         },
@@ -555,7 +488,6 @@
         "download_proton_steam": "En activar-ho, el GE-Proton es baixarà directament a la carpeta d'eines de compatibilitat del Steam en compte de la ruta predefinida de l'Heroic. S'utilitzarà la ruta del Steam definida al paràmetre «Ruta predefinida del Steam» de sobre.",
         "advertiseAvxForRosetta": "Activa la compatibilitat amb el conjunt d'instruccions AVX en executar jocs de Windows mitjançant Rosetta als Mac amb Apple Silicon. Això podria ser un requisit per a alguns jocs, com ara el Death Stranding, que necessita compatibilitat amb AVX.",
         "analytics": "Permet a l'Heroic recopilar dades d'ús 100% anònimes per a ajudar-nos a millorar l'aplicació. Cal que reiniciïs per a aplicar-ho.",
-        "wine-hdr": "L'HDR millora els colors proporcionant punts de llum més brillants i contrastos més profunds. Perquè l'HDR funcioni, cal que tant el joc com la pantalla hi siguin compatibles.",
         "wine-wayland": "El controlador experimental Wine-Wayland permet als jocs executar-se de manera nativa sota el protocol de visualització Wayland. Activar-ho podria trencar alguns jocs.",
         "WoW64": "El mode Wine WoW64 permet que els jocs de Windows a 32 bits s'executin amb el Wine de 64 bits. Activar-ho podria millorar el rendiment, però també podria trencar alguns jocs de 32 bits més antics.",
         "nvidiaprime": {
@@ -576,10 +508,7 @@
     },
     "info": {
         "heroic": {
-            "beta": "Beta",
             "click-to-see-changelog": "Fes-hi clic per a veure el registre de canvis",
-            "newReleases": "Hi ha una actualització disponible",
-            "stable": "Estable",
             "version": "Versió del Heroic"
         },
         "save-sync": {
@@ -593,9 +522,6 @@
         "requirements": "Requisits del sistema",
         "warning": "Avís",
         "wine-path": "Ruta del Wine",
-        "wine-prefix": {
-            "title": "Prefix del Wine"
-        },
         "wine-repfix": {
             "message": "El Wine fa servir el que s'anomena WINEPREFIX per a encapsular les aplicacions de Windows. El prefix conté els fitxers de la configuració del Wine i una reproducció de la jerarquia de fitxers a la unitat C: (el disc principal del SO Windows). En aquesta reproducció del disc és on es desen les partides i s'instal·len les dependències a través del winetricks."
         },
@@ -641,13 +567,9 @@
     },
     "login": {
         "alternative_method": "(Mètode d'inici de sessió alternatiu)",
-        "epic": "Inici de sessió a l'Epic Games",
         "gog": "Inici de sessió al GOG",
         "message": "Inicia la sessió. Pots iniciar sessió a més d'una plataforma alhora.",
-        "amazon": "Inici de sessió d'Amazon",
         "old-mac": "La vostra versió del macOS és {{version}}. Cal el macOS 12 o posterior per a iniciar la sessió.",
-        "zoom": "Inici de sessió al Zoom",
-        "itchio": "",
         "button": "Inicia la sessió",
         "logout_confirm": {
             "message": "Segur que vols tancar la sessió?",
@@ -662,7 +584,6 @@
                 "message": ""
             }
         },
-        "logged_in": "Inicia la sessió",
         "title_steam": "",
         "description_amazon": "",
         "description_steam": "",
@@ -675,7 +596,6 @@
         "description_itchio": "",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": "",
         "status": {
             "connected": "",
             "connected_as": "",
@@ -724,7 +644,6 @@
         },
         "moved": "Ha finalitzat el desplaçament",
         "moving": "S'està movent el joc...",
-        "new-heroic-version": "Hi ha una nova versió de l'Heroic!",
         "refresh": {
             "error": "No s'ha pogut aconseguir el llistat de versions, potser per les restriccions de l'API del GitHub. Prova-ho més tard."
         },
@@ -753,7 +672,6 @@
         "advanced": {
             "key": "Nom de la variable",
             "placeHolderKey": "NOM",
-            "placeHolderValue": "p.ex.: Ruta/A/FitxersAddicionals",
             "title": "Variables d'entorn",
             "value": "Valor",
             "placeHolderV": "VALOR"
@@ -861,7 +779,6 @@
         "autosync": "Sincronitza automàticament les partides desades",
         "autovkd3d": "Instal·la/Actualitza el VKD3D al prefix automàticament",
         "change-target-exe": "Selecciona un EXE alternatiu a executar",
-        "checkForUpdatesOnStartup": "Comprova si hi ha actualitzacions de l'Heroic a l'inici",
         "crossover-version": "Versió híbrida/Wine",
         "custom_themes_path": "Ruta dels temes personalitzats",
         "customWineProton": "Rutes personalitzades del Wine i del Proton",
@@ -872,7 +789,6 @@
         "disable_controller": "Desactiva la navegació de l'Heroic amb el controlador",
         "discordRPC": "Activa la Discord Rich Presence",
         "download-no-https": "Baixa jocs sense HTTPS (útil per a CDNs com ara LanCache)",
-        "dxvkfpslimit": "Límit de FPS (DX9, 10 i 11)",
         "egs-sync": "Sincronitza amb l'Epic Games instal·lat",
         "enableFSRHack": "Activa el FSR Hack (cal que la versió del Wine en sigui compatible)",
         "eosOverlay": {
@@ -911,11 +827,8 @@
         },
         "library_top_section": "Secció superior de la biblioteca",
         "log": {
-            "copy-to-clipboard": "Copia el registre al porta-retalls",
-            "current-log": "Registre actual",
             "instructions": "Uneix-te al nostre canal de Discord i cerca la secció «#-support». Llegeix el fil fixat «Read Me First | Frequently Asked Questions» i segueix les instruccions per a compartir els registres i qualsevol informació rellevant sobre el teu problema.",
             "instructions_title": "Com informar d'un problema",
-            "last-log": "Últim registre",
             "no-file": "No s'ha trobat cap registre",
             "show-in-folder": "Obre la carpeta del registre",
             "join-heroic-discord": "Uneix-te al nostre Discord",
@@ -981,7 +894,6 @@
         "prefered_language": "Idioma preferit (codi de l'idioma)",
         "preferSystemLibs": "Dóna preferència a les biblioteques del sistema",
         "runexe": {
-            "message": "Arrossega i solta els fitxers aquí",
             "title": "Executa l'EXE al prefix",
             "description": ""
         },
@@ -996,7 +908,6 @@
         "select_theme": "Tema de la interfície",
         "showfps": "Mostra els FPS (DX9, 10 i 11)",
         "start-in-tray": "Inicia minimitzat",
-        "steamruntime": "Utilitza l'entorn d'execució del Steam",
         "winecrossoverbottle": "Ampolla CrossOver",
         "wineprefix": "Directori WinePrefix",
         "wineversion": "Versió del Wine",
@@ -1010,11 +921,8 @@
         "disablePlaytimeSync": "Desactiva la sincronització del temps de reproducció",
         "experimental_features": {
             "enableNewDesign": "Disseny nou",
-            "automaticWinetricksFixes": "Aplica les correccions conegudes de manera automàtica",
             "enableHelp": "Component d'ajuda",
             "cometSupport": "Suport Comet",
-            "umuSupport": "Fes servir umu com a execució Proton",
-            "zoomPlatform": "Compatibilitat amb Zoom Platform (només Linux)",
             "steamExperimentalSupport": ""
         },
         "frameless-window": {
@@ -1029,7 +937,6 @@
             "enableUpscaling": "Activa l'escalatge",
             "missingMsg": "No s'ha trobat el gamescope a PATH. Instal·la'l o afegeix-lo a PATH.",
             "enableForceGrabCursor": "Activa la captura forçada de cursor",
-            "missingMsgFlatpak": "No hem pogut trobar una versió compatible del Gamescope. Instal·la el paquet flatpak del Gamescope amb Runtime 25.08 i reinicia l'Heroic.",
             "warningFlatpak": "No hem pogut trobar una versió compatible del Gamescope. Instal·la el paquet flatpak del Gamescope amb l'entorn d'execució {{runtimeVersion}} i reinicia l'Heroic.",
             "enableHDR": "Activa l'HDR",
             "additionalOptionsWarning": "",
@@ -1060,11 +967,6 @@
         "dxfpslimit": "Limita els FPS dels jocs per DirectX",
         "download-proton-steam": "Baixa el GE-Proton a la carpeta del Steam",
         "advertiseAvxForRosetta": "Promociona l'AVX per a Rosetta",
-        "allow_non_ge_proton": {
-            "confirmation": {
-                "title": "Estàs segur?"
-            }
-        },
         "show_valve_proton": {
             "confirmation": {
                 "title": "Estàs segur?",
@@ -1082,7 +984,6 @@
         "wineWayland": "Activa el Wine-Wayland (Experimental) (Cal que la versió del Wine hi sigui compatible)",
         "WoW64": "Activa el WoW64 (Experimental)",
         "scripts": "Scripts:",
-        "enable-quick-sync-menu": "Activa el menú de sincronització de desades ràpides en la pàgina del joc",
         "start-in-console-mode": "Inicia en mode consola",
         "disable_gog_presence": "Desactiva les actualitzacions del GOG Presence",
         "nvidiaprime": {
@@ -1116,7 +1017,6 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
@@ -1133,7 +1033,6 @@
         "wow64": {
             "description": ""
         },
-        "hdr-description": "",
         "showfps-description": "",
         "hideChangelogsOnStartup-description": "",
         "disableGOGAffiliate": "",
@@ -1167,14 +1066,11 @@
         },
         "enableFSRHack-description": "",
         "offlinemode-description": "",
-        "checkForUpdatesOnStartup-description": "",
         "disableUMU-description": "",
         "gamemode-description": "",
         "alt-aurelia-bin": "Tria un binari alternatiu del Nile",
         "steamLaunchTarget": {
             "downloadBuild": "Baixada",
-            "missingBuild": "Total baixat",
-            "missingRuntime": "El VCRuntime no està instal·lat",
             "info": {
                 "none": "",
                 "runtime": "",
@@ -1242,7 +1138,6 @@
         "backups-restored-body": "",
         "gamepad-deadzone": "",
         "fsr4Upgrade-description": "",
-        "backupSize": "",
         "dlssUpgrade-description": "",
         "backups-error-incomplete": "",
         "backups-restored-title": "",
@@ -1345,7 +1240,6 @@
             "log": "Registre",
             "other": "Altres",
             "sync": "Sincronització de desades al núvol",
-            "wineExt": "Extensions del Wine",
             "systemInformation": "Informació del sistema",
             "gamescope": "Gamescope",
             "legacy": "Obsolets",
@@ -1358,39 +1252,25 @@
         "open-config-file": "Obre el fitxer de configuració",
         "reset-heroic": "Restableix l'Heroic",
         "saves": {
-            "label": "Ubicació de les desades:",
-            "warning": "La funció de desar al núvol està en versió beta. Fes una còpia de seguretat de les partides desades abans de sincronitzar-les, per si res sortís malament.",
             "gog_linux_native_warning": "Els jocs natius de Linux no són compatibles amb la funció de partides desades al núvol del GOG. Fes servir la versió del Windows.",
             "not_supported": "Aquest joc no és compatible amb les partides desades al núvol."
         },
         "systemInformation": {
             "cpu": "CPU:",
             "gpuWithNumber": "GPU {{number}}:",
-            "cpuDescription": "{{numOfCores}}x {{modelName}}",
-            "legendaryVersion": "Legendary: {{legendaryVersion}}",
-            "systemSpecifications": "Característiques del sistema:",
             "steamDeck": "Steam Deck {{model}}",
             "gpuDriver": "Controlador: {{driverVersion}}",
             "os": "Sistema operatiu",
             "gpu": "GPU:",
-            "gogdlVersion": "Gogdl: {{gogdlVersion}}",
             "osVersion": "Versió {{versionNumber}}",
             "osNameFlatpak": "{{osName}} (dins del Flatpak)",
             "software": "Maquinari:",
-            "memoryStats": "{{percentUsed}} % en ús ({{usedGib}} / {{totalGib}}",
             "systemModel": "Model del sistema:",
-            "showDetailed": "Mostra els detalls del sistema",
             "memory": "Memòria:",
             "copyToClipboard": "Copia al porta-retalls",
-            "heroicVersion": "Heroic: {{heroicVersion}}",
-            "nileVersion": "Nile: {{nileVersion}}",
-            "cometVersion": "Comet: {{cometVersion}}",
             "memoryUsage": "",
             "cpuCores": "",
             "memoryPercent": ""
-        },
-        "experimental_features": {
-            "title": "Funcions experimentals"
         },
         "gamescope": {
             "searchMsg": "Es cerca l'executable del gamescope."
@@ -1417,7 +1297,6 @@
                 "help2": "Informació del joc de tercers (puntuació, compatibilitat amb el Steam, howlongtobeat, pcgamingwiki, applegamingwiki)",
                 "description": ""
             },
-            "details": "Detalls",
             "resetHeroic": {
                 "help": "Se suprimirà tota la configuració i els continguts de la memòria cau, però no se suprimiran els jocs instal·lats de l'Epic o les seves credencials. Cal reiniciar manualment les versions portables (AppImage, WinPortable...) de l'Heroic.",
                 "description": ""
@@ -1452,7 +1331,6 @@
             "system": "",
             "maintenance": "",
             "behaviour": "",
-            "binaries": "",
             "graphics": "",
             "runtimes": "",
             "gameplay": "",
@@ -1540,10 +1418,7 @@
     },
     "Settings": "Configuració",
     "sidebar": {
-        "collapse": "Col·lapsa la barra lateral",
-        "uncollapse": "Expandeix la barra lateral",
-        "console": "Mode consola",
-        "storesLogin": "Inici de sessió a la botiga"
+        "console": "Mode consola"
     },
     "status": {
         "installing": "S'està instal·lant",
@@ -1560,7 +1435,6 @@
     },
     "toolbox": {
         "settings": {
-            "default-wineprefix": "Selecciona el directori predefinit dels prefixos per a configuracions noves",
             "wineprefix": "Selecciona un directori per als Wine Prefixes nous"
         }
     },
@@ -1580,17 +1454,12 @@
         "edit": "Edita",
         "remove": "Suprimeix"
     },
-    "Update Available!": "Hi ha una actualització disponible",
     "userselector": {
-        "discord": "Discord",
         "logging_out": "Es tanca la connexió",
         "logout": "Tanca la sessió",
-        "logout_confirmation": "Segur que vols tancar la sessió?",
-        "manageaccounts": "Gestor de comptes",
         "quit": "Surt",
         "cancel": "Cancel·la",
-        "quitMessage": "Segur que vols tancar l'aplicació?",
-        "manage": ""
+        "quitMessage": "Segur que vols tancar l'aplicació?"
     },
     "webview": {
         "controls": {
@@ -1611,7 +1480,6 @@
             "title": "Gestor del Wine",
             "unzipping": "S'està descomprimint",
             "search": "Cerca versions…",
-            "loading": "S'estan carregant les versions del wine…",
             "open_folder": "Obre la carpeta",
             "update": "Actualitza",
             "settings": "Configuració",
@@ -1622,13 +1490,6 @@
         "size": "Mida",
         "notes": "Notes"
     },
-    "externalLink": {
-        "dontAskAgain": "No ho tornis a preguntar",
-        "warning": "Estàs a punt d'obrir un enllaç extern."
-    },
-    "wiki_info": {
-        "not_found": "No hem pogut trobar informació addicional."
-    },
     "dlc": {
         "actions": "Accions",
         "installDlcs": "Instal·la tots els DLC",
@@ -1636,7 +1497,6 @@
         "size": "Mida",
         "title": "Títol"
     },
-    "prime-gaming": "Prime Gaming",
     "amazon": "Amazon",
     "Amazon Games": "Jocs d'Amazon",
     "winetricks": {
@@ -1673,7 +1533,6 @@
     },
     "emptyLibrary": {
         "noResults": "Els filtres actuals no han produït cap resultat.",
-        "noGames": "La teva biblioteca està buida.<br /><br />Fes clic <4>aquí</4> per a iniciar la sessió als comptes d'Epic, GOG.com o Amazon. Es mostraran els jocs a la biblioteca.<br /><br />Per a fer servir jocs o aplicacions d'altres orígens, fes clic a <br /> per a afegir-los manualment.",
         "noResultsTitle": "No s'ha trobat cap joc.",
         "description": "",
         "title": "",
@@ -1701,25 +1560,13 @@
         "done": "Fet",
         "library": {
             "end": {
-                "intro": "Ja està! Gaudiu dels jocs i divertiu-vos!",
-                "title": "Divertiu-vos amb els jocs!"
+                "intro": "Ja està! Gaudiu dels jocs i divertiu-vos!"
             },
-            "filters": "Filtra els jocs per botiga, plataforma, preferits i altres opcions.",
-            "refresh": "Actualitza la biblioteca per a afegir jocs nous i les seves actualitzacions.",
             "search": "Fes servir la barra de cerca per a cercar jocs.",
-            "sortOptions": "Fes clic aquí per a ordenar els jocs alfabèticament.",
             "welcome": {
-                "intro": "Et donem la benvinguda a la biblioteca de l'Heroic! Aquí és on pots veure tots els teus jocs de les diferents botigues.",
-                "title": "Us donem la benvinguda a l'Heroic!",
-                "title2": "Gestionant la biblioteca!",
-                "intro2": "Si la biblioteca està buida, inicia la sessió als teus comptes amb el Gestor de comptes de la barra lateral, o afegeix els teus jocs amb el botó «Afegeix un joc» de més amunt."
+                "intro": "Et donem la benvinguda a la biblioteca de l'Heroic! Aquí és on pots veure tots els teus jocs de les diferents botigues."
             },
-            "sortInstalled": "Ordena els jocs per l'estat d'instal·lació.",
-            "viewToggle": "Commuta entre la vista de llista o graella.",
-            "addGame": "Pots afegir els teus jocs o aplicacions propis a la biblioteca si fas clic aquí. Poden ser de qualsevol classe, fins i tot adreces URL.",
-            "categories": "Organitza els teus jocs en categories per a mantenir-ho tot ben ordenat.",
             "gameCard": "Fes clic amb el botó esquerre a la carta del joc per a anar a la seva pàgina, veure'n els detalls i ajustar-ne la configuració. Si hi fas clic amb el botó dret, s'obrirà el menú contextual.",
-            "steamInstall": "Utilitza aquest botó per a instal·lar la versió del Steam per al Windows i jugar als teus jocs de Windows fent servir el Crossover, Wine o GPTK.",
             "sectionActionsTitle": "",
             "filterControls": "",
             "welcomeTitle": "",
@@ -1735,37 +1582,17 @@
         },
         "next": "Següent",
         "sidebar": {
-            "accessibility": "Accediu a funcions d'accessibilitat per a personalitzar l'experiència.",
-            "accounts": "Gestiona els diversos comptes de botigues (Epic, GOG, Amazon) i inicia o tanca'n la sessió.",
-            "community": "Uneix-te a la nostra comunitat de Discord i ajuda amb el desenvolupament de l'Heroic.",
-            "library": "Accediu a la vostra biblioteca de jocs de botigues diferents des d'un sol lloc.",
-            "login": "Inicia la sessió als comptes de les teves botigues de jocs per a accedir a la biblioteca de jocs.",
-            "docs": "Llegiu la documentació d'ajuda de l'ús de l'Heroic.",
-            "downloads": "Gestiona i comprova les baixades i instal·lacions de jocs.",
-            "quit": "Sortiu de l'aplicació de manera segura.",
-            "settings": "Configura les opcions de l'Heroic, les preferències dels jocs i comprova els registres, entre d'altres.",
             "version": "Comprova la versió actual de l'Heroic, fes-hi clic per a veure'n el registre de canvis i accedeix a aquesta visita des del botó d'ajuda.",
             "welcome": {
-                "title": "Barra lateral de navegació",
                 "intro": "Us donem la benvinguda a l'Heroic! Aquesta barra lateral conté totes les opcions de navegació per a explorar l'aplicació."
             },
-            "wine": "Gestiona o baixa les versions noves del Wine/Proton/GPTK per a executar jocs de Windows en màquines Linux o macOS.",
-            "stores": "Cerca i compra jocs de diferents botigues com ara Epic, GOG o Amazon.",
-            "communityIntro": "",
             "general": "",
             "versionTitle": "",
-            "communitySectionTitle": "",
             "welcomeTitle": "Us donem la benvinguda a l'Heroic!",
             "generalTitle": "General"
         },
         "skip": "Salta",
         "startTour": "Inicia la guia"
-    },
-    "notification": {
-        "steam": {
-            "error": "La instal·lació del Steam ha fallat. Llegeix amb compte les instruccions i tornar a provar-ho.",
-            "success": "El Steam per a Windows s'ha instal·lat correctament."
-        }
     },
     "analyticsModal": {
         "disable": "Desactiva",
@@ -1781,8 +1608,6 @@
         },
         "title": "Envia analítiques anònimes"
     },
-    "amazon-luna": "Amazon Luna",
-    "zoom-store": "Botiga del Zoom",
     "launch": {
         "options": "Opcions d'execució..."
     },
@@ -1824,16 +1649,11 @@
             "label": "Regió de la botiga"
         },
         "filters": {
-            "moreFilters": "Més filtres",
             "ageRating": "Apropiat per edat",
-            "os": "Sistema operatiu",
             "price": "Preu",
-            "activeCount_other": "{{count}} actius",
             "hideDlcs": "Amaga els DLC",
             "ageRatingOption": "Mostra els jocs classificats com a PEGI {{age}} o inferior",
             "genres": "Gèneres",
-            "activeCount_one": "{{count}} actiu",
-            "lessFilters": "Menys filtres",
             "rating": "Classificació",
             "sort": "Ordena per",
             "genresPlaceholder": "Qualsevol",
@@ -1884,11 +1704,6 @@
             "gmgHint": "Green Man Gaming — clau per a una botiga externa, no instal·lable mitjançant l'Heroic",
             "humbleHint": "Humble Bundle — clau per a una botiga externa, no instal·lable mitjançant l'Heroic"
         },
-        "view": {
-            "grid": "Graella",
-            "label": "Mode de visualització",
-            "list": "Llista"
-        },
         "affiliateBanner": ""
     },
     "steamgriddb": {
@@ -1905,12 +1720,6 @@
         }
     },
     "console": {
-        "update": {
-            "hintPrefix": "Prem",
-            "body": "Hi ha una actualització disponible per al joc. Surt del mode consola i actualitza'l abans d'executar-lo.",
-            "title": "Cal actualtizar",
-            "hintSuffix": "per a tornar"
-        },
         "sort": {
             "label": "Ordre",
             "last_played": "Última partida",
@@ -1926,7 +1735,6 @@
             "launch": "Executa",
             "sort": "Ordre",
             "navigate": "Navega",
-            "quit": "Surt",
             "change_store": "Canvia la botiga",
             "hold_quit": "",
             "toggle_installed": ""
@@ -2005,64 +1813,6 @@
         }
     },
     "Accounts": "",
-    "itchio-store": "",
-    "Update available!": "Hi ha una actualització disponible",
-    "support": {
-        "actions": {
-            "open": "Obre",
-            "sendEmail": "",
-            "shop": "",
-            "copyEmail": ""
-        },
-        "title": "Suporta'ns",
-        "donations": {
-            "github": {
-                "description": ""
-            },
-            "kofi": {
-                "description": ""
-            },
-            "description": "",
-            "paypal": {
-                "description": ""
-            },
-            "patreon": {
-                "description": ""
-            },
-            "title": ""
-        },
-        "affiliates": {
-            "title": "",
-            "gmg": {
-                "description": ""
-            },
-            "humble": {
-                "description": ""
-            },
-            "description": "",
-            "gog": {
-                "description": ""
-            }
-        },
-        "email": {
-            "label": ""
-        },
-        "tags": {
-            "gameKeys": "",
-            "tip": "",
-            "bundles": "",
-            "sponsor": "",
-            "membership": "",
-            "drmFree": "",
-            "donation": ""
-        },
-        "description": "",
-        "partnerships": {
-            "title": "",
-            "description": ""
-        },
-        "headline": ""
-    },
     "cloudSync": {
         "back": "Enrere",
         "button": {

@@ -19,10 +19,6 @@
         "part7": "auktoriseringskoden",
         "part8": "i fältet nedan och klicka på knappen Logga in."
     },
-    "status": {
-        "error": "Problem",
-        "loading": "Laddar spellistan, vänligen vänta"
-    },
     "welcome": "Välkommen!",
     "itchio": {
         "paste_and_login": "Klistra in från urklipp och logga in",

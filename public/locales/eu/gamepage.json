@@ -11,7 +11,6 @@
             "message": "Honek denbora luzea eraman dezake, ziur zaude?",
             "path": "Aukeratu nora mugitu nahi duzun",
             "title": "Mugitu jokoaren instalazioa",
-            "steamMessage": "",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -53,7 +52,6 @@
         },
         "uninstall": {
             "checkbox": "Kendu aurrizkia: {{prefix}}{{newLine}}Oharra: Hau ezin da desegin eta babeskopiarik ez duten gordetze fitxategiak kenduko ditu ere.",
-            "checkbox_prefix": "Aurrizkia",
             "message": "Joko hau desinstatu nahi duzu?",
             "settingcheckbox": "Erase settings and remove log{{newLine}}Note: This can't be undone. Any modified settings will be forgotten and log will be deleted.",
             "title": "Desinslalatu",
@@ -105,7 +103,6 @@
         },
         "remove_from_favourites": "Kendu gogokoenetik",
         "remove_from_recent": "Remove From Recent",
-        "run-exe-first": "Run Installer First",
         "running-setup": "Running Setup",
         "sideload": {
             "edit": "Edit App/Game"
@@ -167,12 +164,10 @@
         },
         "modify": "Aldatu Instalazioa",
         "changelogFor": "{{gameTitle}}-(r)en aldaketak",
-        "install_info": "",
         "extra_info": "",
         "achievements": "",
         "details": "Game Defaults",
         "tabs": "",
-        "overview": "",
         "hoursPlayedShort": "",
         "about": "",
         "detailsSection": "Xehetasunak",
@@ -210,10 +205,8 @@
         "size": "Tamaina",
         "syncsaves": "Sinkronizatu gordetakoak",
         "version": "Bertsioa",
-        "apple-gaming-wiki": "AppleGamingWiki balorazioa",
         "clickToOpen": "Egin klik irekitzeko",
         "game-scores": "Joko puntuazioak",
-        "installedInfo": "Instalatutako informazioa",
         "protondb-compatibility-info": "Protoien bateragarritasun maila",
         "steamdeck-compatibility-info": "SteamDeck bateragarritasuna",
         "third-party-app": "",
@@ -224,13 +217,11 @@
             "unsupported": ""
         },
         "developer": "",
-        "genres": "",
         "dlc": {
             "enabled": "",
             "notBought": "",
             "disabled": ""
         },
-        "dlcs": "",
         "scoreNotAvailable": ""
     },
     "install": {
@@ -242,7 +233,6 @@
         "wineprefix": "WinePrefix",
         "wineversion": "Ardoaren bertsioa",
         "anticheat-warning": {
-            "message": "Anticheat-a hautsita edo ukatu egiten da. Jokoak ez du funtzionatuko. Instalatu nahi duzu hala ere?",
             "cancel": "Ez",
             "install": "Bai (ulertzen dut ez duela funtzionatuko)",
             "title": "Antiiruzurra hautsita/ukatua",
@@ -306,10 +296,6 @@
             "syncing": "Zaintza-zaindegien sinkronizazioa"
         },
         "launching": "Abian jartzea",
-        "ubisoft": "Ubisoft Connect instalatzen",
-        "steam": {
-            "pleaseWait": "Please wait..."
-        },
         "winetricks": "",
         "redist": "",
         "releaseDate": "",
@@ -374,7 +360,6 @@
             "title": ""
         },
         "images": {
-            "summary": "",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -505,7 +490,6 @@
         "notes": ""
     },
     "status": {
-        "clickToUpdate": "Egin klik eguneratu ahal izateko",
         "gameNotAvailable": "Game not available",
         "hasUpdates": "Bertsio berria!",
         "installed": "Instalatuta",
@@ -522,10 +506,8 @@
         "uninstalling": "Uninstalling",
         "updating": "Jokoa eguneratzea",
         "playing": "Jolasean",
-        "moving-files": "'{{file}}' fitxategia mugitzen: {{percent}} ",
         "syncingSaves": "Gordeak sinkronizatzea",
         "launching": "Abian jartzea",
-        "ubisoft": "Ubisoft instalatzen",
         "downloading": "Downloading",
         "extracting": "Erauzketa",
         "gog-goodie": "Joko hau ez dirudi instalagarria denik. Egiaztatu deskarga daitekeen edukia https://gog.com/account helbidean",
@@ -553,10 +535,8 @@
         "settings": "Konfigurazioa",
         "store": "Dendaren orrialdea",
         "verify": "Egiaztatu eta konpondu",
-        "extraInfo": "Informazio gehigarria",
         "logs": "Erregistroak",
         "categories": "",
-        "more": "",
         "options": "Options"
     },
     "help": {

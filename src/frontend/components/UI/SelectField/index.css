@@ -3,7 +3,6 @@
   grid-template-areas: 'label' 'select';
 }
 
-.selectStyle,
 .selectFieldWrapper .MuiOutlinedInput-root {
   border-radius: var(--field-radius);
   grid-area: select;
@@ -90,14 +89,7 @@
   background-color: var(--input-background);
 }
 
-.selectStyle {
-  text-indent: var(--space-sm);
-  padding-inline-end: 4rem;
-  white-space: nowrap;
-}
-
-.selectFieldWrapper.isRTL .MuiOutlinedInput-root,
-.isRTL .selectStyle {
+.selectFieldWrapper.isRTL .MuiOutlinedInput-root {
   background-position:
     15px calc(50% + 1px),
     20px calc(50% + 1px),
@@ -189,13 +181,11 @@
   justify-self: center;
 }
 
-.selectStyle:hover,
 .selectFieldWrapper .MuiOutlinedInput-root:hover {
   background-color: var(--select-background-hover);
   border-color: var(--select-border-hover);
 }
 
-.selectStyle:focus,
 .selectFieldWrapper .MuiOutlinedInput-root.Mui-focused {
   outline: none;
   border-color: var(--field-border-focus);

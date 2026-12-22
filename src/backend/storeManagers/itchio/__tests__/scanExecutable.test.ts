@@ -10,8 +10,7 @@ import {
 import { tmpdir } from 'os'
 import { join } from 'path'
 
-import { ensureExecutablePermission } from '../executable'
-import { scanForExecutable } from '../scanExecutable'
+import { ensureExecutablePermission, scanForExecutable } from '../executables'
 
 jest.mock('backend/logger', () => ({
   logWarning: jest.fn(),

@@ -8,7 +8,7 @@ import {
   cancelSteamWineStop,
   ensureSteamWineRunner,
   scheduleSteamWineStop
-} from '../steam_wine_runner'
+} from '../launch_options'
 
 jest.mock('../aurelia', () => ({
   getSteamRuntimeStatus: jest.fn(),

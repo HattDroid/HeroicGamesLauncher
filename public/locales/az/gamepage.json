@@ -11,7 +11,6 @@
             "message": "Bu uzun müddət çəkə bilər, əminsinizmi?",
             "path": "Hara köçmək istədiyinizi seçin",
             "title": "Move Oyun Quraşdırması",
-            "steamMessage": "",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -53,7 +52,6 @@
         },
         "uninstall": {
             "checkbox": "Siz də prefiksi silmək istərdinizmi? Bu geri qaytarıla bilməz.",
-            "checkbox_prefix": "Prefiks",
             "message": "{{title}}-i⁴ silmək istəyirsiniz?",
             "settingcheckbox": "Erase settings and remove log{{newLine}}Note: This can't be undone. Any modified settings will be forgotten and log will be deleted.",
             "title": "Silin",
@@ -105,7 +103,6 @@
         },
         "remove_from_favourites": "Sevimlilərdən Sil",
         "remove_from_recent": "Remove From Recent",
-        "run-exe-first": "Run Installer First",
         "running-setup": "Running Setup",
         "sideload": {
             "edit": "Edit App/Game"
@@ -161,7 +158,6 @@
             "select": "Beta kanalını seçin"
         },
         "extra_info": "Əlavə məlumat",
-        "install_info": "Quraşdırma məlumatı",
         "modify": "Quraşdırmaya dəyişiklik et",
         "builds": {
             "buildsSelector": "Oyun versiyasını seçin",
@@ -172,7 +168,6 @@
         "achievements": "",
         "details": "Game Defaults",
         "tabs": "",
-        "overview": "",
         "hoursPlayedShort": "",
         "about": "",
         "detailsSection": "Təfərrüatlar",
@@ -210,10 +205,8 @@
         "size": "Ölçü",
         "syncsaves": "Sync Saves",
         "version": "Versiya",
-        "apple-gaming-wiki": "AppleGamingWiki reytinqi",
         "clickToOpen": "Açmaq üçün klikləyin",
         "game-scores": "Oyun Xalları",
-        "installedInfo": "Quraşdırılmış Məlumat",
         "protondb-compatibility-info": "Proton Uyğunluq Səviyyəsi",
         "steamdeck-compatibility-info": "SteamDeck Uyğunluğu",
         "third-party-app": "Üçüncü-Tərəf İdarəedici",
@@ -224,8 +217,6 @@
             "unsupported": ""
         },
         "developer": "",
-        "genres": "",
-        "dlcs": "DLC-Əlavə Genişləmə Paketləri",
         "dlc": {
             "enabled": "",
             "notBought": "",
@@ -304,12 +295,8 @@
             "syncing": "Sinxronizasiya Saxlamalar"
         },
         "launching": "Başlanır",
-        "ubisoft": "Ubisoft Connect quraşdırılır",
         "winetricks": "Vayntriks Paketləri Quraşdırılır",
         "redist": "Redistributables-Lazımi Fayllar Quraşdırılır",
-        "steam": {
-            "pleaseWait": "Please wait..."
-        },
         "releaseDate": "",
         "steam-family-share": ""
     },
@@ -372,7 +359,6 @@
             "title": ""
         },
         "images": {
-            "summary": "",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -503,7 +489,6 @@
         "notes": ""
     },
     "status": {
-        "clickToUpdate": "Yeniləmək üçün klikləyin",
         "gameNotAvailable": "Game not available",
         "hasUpdates": "Yeni Versiya mövcuddur!",
         "installed": "Quraşdırılıb",
@@ -520,10 +505,8 @@
         "uninstalling": "Uninstalling",
         "updating": "Oyun Yenilənir",
         "playing": "Oynayan",
-        "moving-files": "'{{file}}' faylı köçürülür: {{percent}}%",
         "syncingSaves": "Sinxronizasiya Saxlamalar",
         "launching": "Başlanır",
-        "ubisoft": "Ubisoft quraşdırılması",
         "downloading": "Downloading",
         "extracting": "Çıxarma",
         "gog-goodie": "Bu oyun quraşdırmaq mümkün deyil. Yüklənə bilən məzmunu https://gog.com/account saytında yoxlayın",
@@ -551,10 +534,8 @@
         "settings": "Parametrlər",
         "store": "Mağaza Səhifəsi",
         "verify": "Doğrulayın və Təmir edin",
-        "extraInfo": "Əlavə məlumat",
         "logs": "Qeydlər",
         "categories": "Kateqoriyalar",
-        "more": "",
         "options": "Options"
     },
     "help": {

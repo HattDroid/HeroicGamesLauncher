@@ -11,7 +11,6 @@
             "message": "Це може зайняти багато часу, ви впевнені?",
             "path": "Виберіть, куди ви хочете перемістити",
             "title": "Перемістити встановлену гру",
-            "steamMessage": "",
             "steam-warning": "Майте на увазі, що це може зайняти багато часу. Під час перенесення Steam має бути закритий.",
             "steam-duplicate": {
                 "keep-destination": "Зберегти копію в місці призначення",
@@ -69,7 +68,6 @@
         "wineprefix": "Вибрати теку префікса Wine",
         "yes": "ТАК",
         "close": "Закрити",
-        "select-install-path": "Виберіть шлях встановлення Steam",
         "warning": {
             "title": "Попередження"
         },
@@ -105,7 +103,6 @@
         },
         "remove_from_favourites": "Вилучити з обраного",
         "remove_from_recent": "Вилучити з нещодавніх",
-        "run-exe-first": "Спочатку запустити встановлювач",
         "running-setup": "Запуск встановлювача",
         "sideload": {
             "edit": "Редагувати застосунок/гру"
@@ -168,12 +165,10 @@
         "changelogFor": "Журнал змін для {{gameTitle}}",
         "modify": "Змінити встановлення",
         "extra_info": "Додатково",
-        "install_info": "Інформація про встановлення",
         "achievements": "Досягнення",
         "details": "Про гру",
         "about": "Про програму",
         "hoursPlayedShort": "{{hours}} годин",
-        "overview": "Огляд",
         "tabs": "Інформація про гру",
         "detailsSection": "Подробиці",
         "heroicLogoAlt": "Heroic Games Launcher",
@@ -210,14 +205,11 @@
         "size": "Розмір",
         "syncsaves": "Синхронізація збережень",
         "version": "Версія",
-        "apple-gaming-wiki": "Рейтинг AppleGamingWiki",
         "clickToOpen": "Натисніть, щоби відкрити",
         "game-scores": "Оцінки гри",
-        "installedInfo": "Інформація про встановлення",
         "protondb-compatibility-info": "Рейтинг сумісності з Proton",
         "steamdeck-compatibility-info": "Сумісність із SteamDeck",
         "third-party-app": "Сторонній менеджер",
-        "genres": "Жанри",
         "steamdeck": {
             "unsupported": "Не Підтримується",
             "playable": "Можна грати",
@@ -225,7 +217,6 @@
             "verified": "Перевірено"
         },
         "developer": "Розробник",
-        "dlcs": "DLCs (завантажуваний вміст)",
         "dlc": {
             "enabled": "",
             "notBought": "",
@@ -243,7 +234,6 @@
         "wineversion": "Версія Wine",
         "anticheat-warning": {
             "cancel": "Ні",
-            "message": "Античит підтримка не працює або в ній відмовлено. Гра не працюватиме. Ви все одно хочете її встановити?",
             "install": "Так (я розумію, що це не спрацює)",
             "title": "Античит пошкоджено/відхилено",
             "ok": "Добре",
@@ -306,36 +296,8 @@
             "syncing": "Синхронізація збережень"
         },
         "launching": "Запуск",
-        "ubisoft": "Встановлення Ubisoft Connect",
         "winetricks": "Встановлення пакунків Winetricks",
-        "prerequisites": "Встановлення залежностей",
         "redist": "Встановлення розповсюджуваних пакунків",
-        "steam": {
-            "installing": "Встановлення",
-            "pleaseWait": "Будь ласка, зачекайте...",
-            "install-tooltip": "Це встановить версію Steam для Windows, яка працюватиме за допомогою шару сумісності Heroic.\n\nДеякі ігри, особливо старіші, нові 3D-ігри або ті, що мають античитове програмне забезпечення, можуть працювати некоректно. \n\n    ",
-            "select-path": "Виберіть папку для встановлення Steam",
-            "abort": "Скасувати встановлення",
-            "cancel": "Скасувати встановлення",
-            "compatibility": "Зверніть увагу, що не всі ігри працюватимуть, а навіть якщо працюватимуть, вони можуть не запускатися належним чином.",
-            "compatibility-layer-not-available": "Сумісний шар недоступний. Будь ласка, спочатку встановіть його через \"Налаштування > Менеджер Wine\".",
-            "crossover": "Якщо у вас встановлено Crossover, це не потрібно, оскільки він може запускати звичайний Steam без проблем.",
-            "downloading": "Завантаження {{percent}}%",
-            "hardware": "Apple Silicon M1+ (для Intel Mac Steam працюватиме з Crossover)",
-            "install": "Встановити Steam",
-            "install-path": "Шлях встановлення Steam",
-            "installation": "Встановлення Steam",
-            "launch": "Запустити Steam за допомогою шару сумісності Heroic",
-            "launching": "Запуск Steam...",
-            "macOS": "macOS 14.0 або новіша версія",
-            "notification": "Heroic повідомить вас, коли встановлення завершиться.",
-            "patience": "Якщо ви хочете продовжити, будь ласка, будьте терплячими, оскільки це може зайняти кілька хвилин залежно від вашого інтернет-з’єднання та конфігурації системи.",
-            "ram": "8 ГБ RAM",
-            "recommended": "Рекомендовані характеристики для кращого досвіду роботи",
-            "specificVersion-pt1": "Це завантажить певну версію Steam з",
-            "specificVersion-pt2": "archive.org",
-            "specificVersion-pt3": "створено для роботи через Heroic, оскільки нові версії Steam не працюватимуть на macOS."
-        },
         "releaseDate": "Дата виходу",
         "steam-family-share": ""
     },
@@ -398,7 +360,6 @@
             "title": "Важливо! Ви додаєте гру з Epic/GOG/Amazon? Клацніть тут!"
         },
         "images": {
-            "summary": "Зображення",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -529,7 +490,6 @@
         "other": "Other"
     },
     "status": {
-        "clickToUpdate": "Натисніть, щоб оновити",
         "gameNotAvailable": "Гра недоступна",
         "hasUpdates": "Доступна нова версія!",
         "installed": "Встановлено",
@@ -546,15 +506,12 @@
         "uninstalling": "Видалення",
         "updating": "Оновлення гри",
         "playing": "Гра",
-        "moving-files": "Переміщення файлу \"{{file}}\": {{percent}}%",
         "syncingSaves": "Синхронізація збережень",
         "launching": "Запуск",
-        "ubisoft": "Встановлення Ubisoft",
         "downloading": "Завантаження",
         "extracting": "Розпаковування",
         "gog-goodie": "Здається, цю гру неможливо встановити. Перевірте вміст для завантаження на https://gog.com/account",
         "goodie": "Без можливості встановлення",
-        "prerequisites": "Встановлення залежностей",
         "winetricks": "Застосування виправлень Winetricks",
         "redist": "Встановлення розповсюджуваних пакетів ({{redist}})",
         "importing": "Імпортування",
@@ -578,10 +535,8 @@
         "settings": "Налаштування",
         "store": "Сторінка в Крамниці",
         "verify": "Перевірити та виправити",
-        "extraInfo": "Додаткова інформація",
         "logs": "Журнали",
         "categories": "Категорії",
-        "more": "Більше",
         "options": "Параметри"
     },
     "help": {

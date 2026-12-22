@@ -19,10 +19,6 @@
         "part7": "nombre informatiu del codi d'autorització",
         "part8": "a la caixa de sota i fes clic al botó d'inici de sessió."
     },
-    "status": {
-        "error": "Error",
-        "loading": "S'està carregant la llista de jocs, espera"
-    },
     "welcome": "Et donem la benvinguda!",
     "itchio": {
         "paste_and_login": "",

@@ -11,7 +11,6 @@
             "message": "Isto pode demorar, tem certeza disso?",
             "path": "Selecione a pasta para onde deseja mover",
             "title": "Mover a pasta de instalação do jogo",
-            "steamMessage": "",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -69,7 +68,6 @@
         "wineprefix": "Selecione a pasta do prefixo Wine",
         "yes": "SIM",
         "close": "Fechar",
-        "select-install-path": "Selecione o diretório de instalação da Steam",
         "selectLaunchOption": {
             "body": "Por favor selecione uma da opções abaixo (pode ser modificada mais tarde nas configurações):",
             "title": "Selecione uma opção ({{seconds}}s)"
@@ -105,7 +103,6 @@
         },
         "remove_from_favourites": "Remover dos favoritos",
         "remove_from_recent": "Remover dos recentes",
-        "run-exe-first": "Executar instalador antes",
         "running-setup": "Executando Setup",
         "sideload": {
             "edit": "Editar App/Jogo"
@@ -168,11 +165,9 @@
         "changelogFor": "Log de alterações para {{gameTitle}}",
         "modify": "Modificar instalação",
         "extra_info": "Informações adicionais",
-        "install_info": "Informação da instalação",
         "achievements": "Conquistas",
         "details": "Game details",
         "tabs": "Sobre o jogo",
-        "overview": "Sobre",
         "hoursPlayedShort": "{{hours}} Horas",
         "about": "Sobre o Heroic",
         "detailsSection": "Detalhes",
@@ -210,14 +205,11 @@
         "size": "Tamanho",
         "syncsaves": "Sincronizar saves",
         "version": "Versão",
-        "installedInfo": "Informação instalada",
-        "apple-gaming-wiki": "Classificação AppleGamingWiki",
         "clickToOpen": "Clique para abrir",
         "game-scores": "Pontuações do jogo",
         "protondb-compatibility-info": "Compatibilidade com o Proton",
         "steamdeck-compatibility-info": "Compatibilidade com o Steam Deck",
         "third-party-app": "Gerenciador de aplicativos de terceiros",
-        "genres": "Gêneros",
         "steamdeck": {
             "unsupported": "Não suportado",
             "verified": "Verificado",
@@ -225,7 +217,6 @@
             "playable": "Jogavel"
         },
         "developer": "Desenvolvedor",
-        "dlcs": "DLCs",
         "dlc": {
             "enabled": "",
             "notBought": "",
@@ -243,7 +234,6 @@
         "wineversion": "Versão do Wine",
         "anticheat-warning": {
             "cancel": "Não",
-            "message": "O suporte antitrapaça está quebrado ou foi negado. O jogo não vai funcionar. Você quer instalá-lo de qualquer maneira?",
             "install": "Sim (eu entendo que não vai funcionar)",
             "title": "Anti trapaça quebrado/negado",
             "ok": "Ok",
@@ -306,36 +296,8 @@
             "syncing": "Sincronizando saves"
         },
         "launching": "Iniciando",
-        "ubisoft": "Instalando o Ubisoft Connect",
         "winetricks": "Instalando pacotes Winetricks",
-        "prerequisites": "Instalando Pré-requisitos",
         "redist": "Instalando distribuições",
-        "steam": {
-            "installing": "Instalando",
-            "pleaseWait": "Aguarde",
-            "installation": "Instalação da Steam",
-            "install-path": "Diretório de instalação Steam",
-            "abort": "Abortar instalação",
-            "cancel": "Cancelar instalação",
-            "compatibility": "Esteja ciente de que nem todos os jogos irão funcionar, e mesmo que funcionem, podem não funcionar como esperado.",
-            "compatibility-layer-not-available": "Camada de compatibilidade indisponível. Primeiro instale uma em \"Versões do Wine\".",
-            "crossover": "Se possuir o Crossover instalado, não será necessário, pois a Steam normal pode funcionar bem.",
-            "downloading": "Baixando {{percent}}%",
-            "install": "Instalar Steam",
-            "install-tooltip": "Isso irá instalar a versão de Windows da Steam e será executada com a camada de compatibilidade do Heroic. \n\n    Alguns jogos, especialmente títulos mais antigos, jogos 3D mais recentes, ou aqueles com software anti-trapaças podem não funcionar corretamente \n\n    ",
-            "launch": "Iniciar a Steam usando a camada de compatibilidade do Heroic",
-            "launching": "Iniciando a Steam...",
-            "macOS": "macOS 14.0 ou superior",
-            "notification": "O Heroic notificará quando a instalação estiver pronta.",
-            "patience": "Se deseja continuar, seja paciente, isso pode levar alguns minutos para finalizar dependendo da sua conexão a internet e configurações do sistema.",
-            "ram": "8GB de RAM",
-            "recommended": "Especificações recomendadas para uma experiência melhor",
-            "select-path": "Selecione a pasta de instalação para a Steam",
-            "specificVersion-pt1": "Isso irá baixar uma versão específica da Steam para",
-            "specificVersion-pt2": "archive.org",
-            "specificVersion-pt3": "feito para funcionar através do Heroic, desde que as versões da Steam não irão funcionar no macOS.",
-            "hardware": "Apple Silicon M1+ (Para Macs Intel, a Steam irá funcionar com Crossover)"
-        },
         "releaseDate": "Data de lançamento",
         "steam-family-share": ""
     },
@@ -398,7 +360,6 @@
             "content": "NÃO utilize essa função para isso.<br />Em vez disso, <3>faça o login</3> na loja, procure pelo jogo na sua biblioteca, abra o diálogo de instalação, e clique no botão &quot;Importar Jogo&quot;"
         },
         "images": {
-            "summary": "Imagens",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -529,7 +490,6 @@
         "other": "Other"
     },
     "status": {
-        "clickToUpdate": "Clique para atualizar",
         "gameNotAvailable": "Jogo indisponível",
         "hasUpdates": "Nova versão disponível!",
         "installed": "Instalado",
@@ -546,15 +506,12 @@
         "uninstalling": "Desinstalando",
         "updating": "Atualizando jogo",
         "playing": "Jogando",
-        "moving-files": "Movendo arquivo '{{file}}': {{percent}}%",
         "syncingSaves": "Sincronizando saves",
         "launching": "Iniciando",
-        "ubisoft": "Instalando Ubisoft",
         "downloading": "Baixando",
         "extracting": "Extraindo",
         "gog-goodie": "Este jogo não parece ser instalável. Verifique o conteúdo para download em https://gog.com/account",
         "goodie": "Não instalável",
-        "prerequisites": "Instalando Pré-requisitos",
         "winetricks": "Aplicando correções do Winetricks",
         "redist": "Instalando redistribuíveis {{redist}}",
         "importing": "Importando",
@@ -578,10 +535,8 @@
         "settings": "Configurações",
         "store": "Página na loja",
         "verify": "Verificar e reparar",
-        "extraInfo": "Informação extra",
         "logs": "Registros",
         "categories": "Categorias",
-        "more": "Mais",
         "options": "Opções"
     },
     "help": {

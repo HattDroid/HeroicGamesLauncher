@@ -1,8 +1,6 @@
 {
     "accessibility": {
-        "actions_font_family_no_default": "Actions Font Family (Default: ",
         "all_tiles_in_color": "Hiển thị tất cả các ô trò chơi có màu",
-        "content_font_family_no_default": "Content Font Family (Default: ",
         "fonts": "Phông Chữ",
         "title": "Khả Năng Tiếp Cận",
         "zoom": "Phóng",
@@ -23,7 +21,6 @@
     "All": "Tất cả",
     "anticheat": {
         "anticheats": "Chống Gian Lận",
-        "may_not_work": "It may not work due to denied or broken anticheat support.",
         "reference": "Tham Khảo",
         "source": "Nguồn",
         "status": "Trạng Thái",
@@ -66,10 +63,6 @@
                 "message": "CrossOver Bottle \"{{bottle_name}}\" không tồn tại, không thể khởi chạy!",
                 "title": "Không tìm thấy CrossOver bottle"
             },
-            "diskspace": {
-                "message": "Không đủ bộ nhớ trống",
-                "title": "Không đủ bộ nhớ"
-            },
             "dxvk": {
                 "message": "Lỗi cài đặt DXVK/VKD3D! Vui lòng kiểm tra kết nối của bạn!",
                 "title": "Lỗi DXVK/VKD3D"
@@ -87,24 +80,11 @@
                 "message": "Đã xảy ra ngoại lệ chưa được phát hiện:{{newLine}}{{error}}{{newLine}}{{newLine}} Báo cáo ngoại lệ trên kho lưu trữ Github của chúng tôi.",
                 "title": "Đã xảy ra Ngoại Lệ Chưa Được Bắt Gặp!"
             },
-            "update": {
-                "message": "Đã xảy ra lỗi khi cập nhật, vui lòng kiểm tra nhật ký hoặc thử lại sau!",
-                "title": "Lỗi Cập Nhật"
-            },
-            "wine-not-found": {
-                "invalid": "The selected wine version was not found. Install it or select a different version in the game's settings{{newline}}Version: {{version}}{{newline}}Path: {{path}}",
-                "message": "Chưa chọn phiên bản Wine. Kiểm tra phần cài đặt!",
-                "title": "Không tìm thấy Wine"
-            },
             "winetricks": {
                 "message": "Winetricks đã trả về lỗi sau trong khi thực thi:{{newLine}}{{error}}",
                 "title": "Lỗi Winetricks"
             },
             "moving": "Lỗi Di Chuyển Trò Chơi {{error}}",
-            "ubisoft-connect": {
-                "message": "Cài đặt Ubisoft Connect trong tiền tố trò chơi không thành công. Kiểm tra trang wiki của chúng tôi tại https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/How-to-install-Ubisoft-Connect-on-Linux-and-Mac để cài đặt nó một cách nhanh chóng.",
-                "title": "Kết nối Ubisoft"
-            },
             "legendary": {
                 "generic": "Một lỗi đã xảy ra! Hãy thử Đăng Xuất và Đăng Nhập vào tài khoản Epic của bạn. {{newline}}   {{error}}"
             },
@@ -134,17 +114,6 @@
                 "title": ""
             },
             "steam-move-no-library": ""
-        },
-        "info": {
-            "update": {
-                "changelog": "Mở changelog",
-                "detail": "Bạn có muốn tải xuống bản cập nhật ở chế độ nền không?",
-                "message": "Đã có Phiên Bản mới!",
-                "message-finished": "Bạn có muốn khởi động lại Heroic ngay bây giờ không?",
-                "title": "Heroic Games Launcher",
-                "title-finished": "Cập nhật đã hoàn tất",
-                "detailNoAutoupdate": "Cập nhật tự động không được hỗ trợ cho định dạng đóng gói của bạn. Vui lòng sử dụng trình quản lý gói của bạn để cập nhật."
-            }
         },
         "no": "KHÔNG",
         "ok": "OK",
@@ -179,7 +148,6 @@
             "title": "Lối Tắt"
         },
         "sync": {
-            "button": "Chọn",
             "error": "Đường Dẫn Không Hợp Lệ",
             "title": "Chọn thư mục lưu"
         },
@@ -228,8 +196,6 @@
         "dontShowAgain": "Không hiển thị lại",
         "choose-nile-binary": "Chọn Nile binary",
         "update": "Cập Nhật",
-        "changelog": "Nhật Ký Thay Đổi",
-        "postpone": "Hoãn",
         "cancel": "Cancel",
         "steam": {
             "cloudIncomplete": {
@@ -256,11 +222,8 @@
     },
     "button": {
         "cancel": "Hủy",
-        "go_to_library": "Đi tới Thư Viện",
         "login": "Đăng nhập",
         "sync": "Đồng bộ",
-        "syncing": "Đang đồng bộ",
-        "unsync": "Hủy đồng bộ",
         "continue": "Tiếp Tục",
         "close": "Đóng",
         "backToLibrary": "Trở lại thư viện"
@@ -302,7 +265,6 @@
         "label": {
             "disk": "Ổ Đĩa",
             "speed": "Tải Xuống",
-            "unit": "",
             "disk-write": ""
         },
         "link": "Tải Xuống",
@@ -330,18 +292,7 @@
             "unlimited": "",
             "tooltip": "",
             "short": ""
-        },
-        "screen-off-error": {
-            "message": "",
-            "title": ""
-        },
-        "post-action": {
-            "shutdown": "",
-            "suspend": "",
-            "none": "",
-            "enable": ""
-        },
-        "screen-off": ""
+        }
     },
     "epic": {
         "offline-notification-body": "Các dịch vụ trực tuyến có thể không hoạt động đầy đủ vì máy chủ của Epic Games đang ngoại tuyến!",
@@ -429,16 +380,9 @@
     },
     "globalSettings": "Cài Đặt Chung",
     "GOG": "GOG",
-    "gog-store": "Cửa hàng GOG",
     "header": {
-        "hide_non_available_games": "Hide non-available games",
-        "ignore_hidden": "Bỏ qua mục bị ẩn",
         "platform": "Nền tảng",
-        "show_all_games": "Hiển thị toàn bộ game",
-        "show_available_games": "Hiển thị các trò chơi không có sẵn",
         "show_favourites_only": "Chỉ hiển thị mục Ưa Thích",
-        "show_hidden": "Hiển Thị Ẩn",
-        "store": "Lọc cửa hàng",
         "filters": "Lọc",
         "categories": "Danh Mục",
         "no_categories": "Không có danh mục tùy chỉnh. Thêm danh mục bằng cách sử dụng từng menu trò chơi.",
@@ -449,9 +393,7 @@
         "show_support_offline_only": "Chỉ hiển thị được hỗ trợ ngoại tuyến",
         "show_third_party_managed_only": "Chỉ hiển thị do bên thứ ba quản lý",
         "show_updates_only": "Chỉ hiển thị các trò chơi có bản cập nhật",
-        "uncategorized": "Chưa được phân loại",
         "platforms": "Platform",
-        "stores": "Cửa hàng",
         "display": "",
         "hidden": "",
         "non_available": "",
@@ -469,7 +411,6 @@
         "custom_themes_path": "Không sử dụng các tệp CSS từ các nguồn không đáng tin cậy. Khi nghi ngờ, hãy yêu cầu đánh giá trên kênh Discord của chúng tôi.",
         "custom_themes_wiki": "Kiểm tra Wiki để biết thêm chi tiết về cách thêm chủ đề tùy chỉnh. Bấm vào đây.",
         "dxvk": "DXVK là lớp dịch thuật dựa trên Vulkan dành cho các trò chơi DirectX 9, 10 và 11. Việc kích hoạt có thể cải thiện khả năng tương thích. Có thể gây ra sự cố đặc biệt đối với các trò chơi DirectX cũ hơn.",
-        "dxvkfpslimit": "Sets a frame rate cap for DXVK games",
         "esync": "Esync nhằm mục đích giảm chi phí sử dụng wineserver trong các trò chơi sử dụng nhiều CPU. Việc kích hoạt có thể cải thiện hiệu suất.",
         "fsync": "Fsync nhằm mục đích giảm chi phí sử dụng máy chủ rượu trong các trò chơi sử dụng nhiều CPU. Việc kích hoạt có thể cải thiện hiệu suất trên các nhân Linux được hỗ trợ.",
         "game_language": {
@@ -487,7 +428,6 @@
             "part7": " để bỏ qua trình khởi chạy trong một số trò chơi, v.v."
         },
         "preferSystemLibs": "Các phiên bản Wine tùy chỉnh (Wine-GE, Wine-Lutris) được cung cấp cùng với các phần phụ thuộc vào thư viện của chúng. Bằng cách bật tùy chọn này, các thư viện đã vận chuyển này sẽ bị bỏ qua và thay vào đó Wine sẽ tải các thư viện hệ thống. Cảnh báo! Các vấn đề có thể xảy ra nếu sự phụ thuộc không được đáp ứng.",
-        "primerun": "Sử dụng card đồ họa chuyên dụng để render game trên hệ thống nhiều GPU. Chỉ cần trên máy tính xách tay chơi game hoặc máy tính để bàn sử dụng GPU không đầu để kết xuất (NVIDIA Optimus, AMD CrossFire)",
         "steam_path": {
             "info": "Đường dẫn này cho phép Heroic xác định phiên bản Proton Steam sử dụng để thêm các trò chơi không phải Steam vào Steam."
         },
@@ -548,7 +488,6 @@
             "windowType": "",
             "adaptiveSync": ""
         },
-        "wine-hdr": "HDR tăng cường màu sắc bằng cách mang lại những highlight sáng hơn và độ tương phản sâu hơn. Để HDR hoạt động, cả màn hình và trò chơi đều phải hỗ trợ nó.",
         "wine-wayland": "Trình điều khiển thử nghiệm Wine-Wayland cho phép trò chơi chạy nguyên bản theo giao thức hiển thị Wayland. Việc kích hoạt có thể làm hỏng một số trò chơi.",
         "WoW64": "Chế độ Wine WoW64 cho phép các trò chơi Windows 32 bit chạy trên Wine 64 bit. Việc kích hoạt có thể cải thiện hiệu suất nhưng cũng có thể làm hỏng các trò chơi 32 bit cũ hơn.",
         "nvidiaprime": {
@@ -569,10 +508,7 @@
     },
     "info": {
         "heroic": {
-            "beta": "Beta",
             "click-to-see-changelog": "Bấm vào để xem nhật ký thay đổi",
-            "newReleases": "Cập Nhật Có Sẵn!",
-            "stable": "Ổn Định",
             "version": "Phiên Bản Heroic"
         },
         "save-sync": {
@@ -586,9 +522,6 @@
         "requirements": "Yêu cầu hệ thống",
         "warning": "Cảnh Báo",
         "wine-path": "Đường Dẫn Wine",
-        "wine-prefix": {
-            "title": "Tiền Tố Wine"
-        },
         "wine-repfix": {
             "message": "Wine sử dụng cái được gọi là WINEPREFIX để đóng gói các ứng dụng Windows. Tiền tố này chứa các tệp cấu hình Wine và bản sao phân cấp tệp của C: (đĩa chính trên HĐH Windows). Trong quá trình tái tạo ổ C: này, các tệp lưu trò chơi của bạn và các tệp phụ thuộc được cài đặt qua winetricks sẽ được lưu trữ."
         },
@@ -634,13 +567,9 @@
     },
     "login": {
         "alternative_method": "Phương Thức Đăng Nhập Thay Thế",
-        "epic": "Đăng Nhập Epic Games",
         "gog": "Đăng Nhập GOG",
         "message": "Đăng nhập với nền tảng của bạn. Bạn có thể đăng nhập vào nhiều nền tảng cùng một lúc.",
-        "amazon": "Đăng Nhập Amazon",
         "old-mac": "Phiên bản macOS của bạn là {{version}}. Cần có macOS 12 hoặc mới hơn để đăng nhập.",
-        "zoom": "Đăng nhập Zoom",
-        "itchio": "",
         "button": "Log in",
         "logout_confirm": {
             "message": "Xác nhận đăng xuất?",
@@ -656,7 +585,6 @@
                 "message": ""
             }
         },
-        "logged_in": "Log in",
         "title_steam": "",
         "description_amazon": "",
         "description_steam": "",
@@ -668,7 +596,6 @@
         "description_itchio": "",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": "",
         "status": {
             "connected": "",
             "connected_as": "",
@@ -717,7 +644,6 @@
         },
         "moved": "Đã Di Chuyển Xong",
         "moving": "Đang Di Chuyển Trò Chơi",
-        "new-heroic-version": "Một phiên bản Heroic mới đã được phát hành!",
         "refresh": {
             "error": "Không thể tìm nạp các bản phát hành từ thượng nguồn, có thể do các hạn chế của API Github! Hãy thử lại sau."
         },
@@ -746,7 +672,6 @@
         "advanced": {
             "key": "Tên Biến",
             "placeHolderKey": "TÊN",
-            "placeHolderValue": "Ví dụ: Đường dẫn/Tới/TệpBổSung",
             "title": "Biến Môi Trường",
             "value": "Giá Trị",
             "placeHolderV": ""
@@ -854,7 +779,6 @@
         "autosync": "Tự Động Lưu",
         "autovkd3d": "Tự Động Cài Đặt/Cập Nhật VKD3D trên Tiền Tố",
         "change-target-exe": "Chọn một EXE thay thế để chạy",
-        "checkForUpdatesOnStartup": "Kiểm tra Heroic Updates khi Khởi Động",
         "crossover-version": "Phiên Bản Crossover/Wine",
         "custom_themes_path": "Đường Dẫn Chủ Đề Tùy Chỉnh",
         "customWineProton": "Đường Dẫn Wine/Proton Tùy Chọn",
@@ -865,7 +789,6 @@
         "disable_controller": "Tắt điều hướng Heroic bằng bộ điều khiển",
         "discordRPC": "Bật Discord Rich Presence",
         "download-no-https": "Tải xuống trò chơi không có HTTPS (hữu ích cho CDN, ví dụ: LanCache)",
-        "dxvkfpslimit": "Limit FPS (DX9, 10 and 11)",
         "egs-sync": "Đồng bộ hóa với Epic Games đã cài đặt",
         "enableFSRHack": "Bật FSR Hack (Phiên bản Wine cần hỗ trợ)",
         "eosOverlay": {
@@ -904,11 +827,8 @@
         },
         "library_top_section": "Phần Trên Cùng Của Thư Viện",
         "log": {
-            "copy-to-clipboard": "Sao chép nội dung log vào bộ nhớ tạm",
-            "current-log": "Log hiện tại",
             "instructions": "Tham gia Discord của chúng tôi và tìm phần \"#-support\". Đọc chuỗi \"Đọc Tôi Trước | Câu Hỏi Thường Gặp\" được ghim và làm theo hướng dẫn để chia sẻ các nhật ký này cũng như mọi thông tin liên quan về vấn đề của bạn.",
             "instructions_title": "Làm thế nào để báo cáo một vấn đề?",
-            "last-log": "Log lần trước",
             "no-file": "Không tìm thấy tệp nhật ký",
             "show-in-folder": "Hiển thị tệp nhật ký trong thư mục",
             "upload": {
@@ -974,7 +894,6 @@
         "prefered_language": "Ngôn Ngữ Ưa Thích (Mã Ngôn Ngữ)",
         "preferSystemLibs": "Ưu tiên thư viện hệ thống",
         "runexe": {
-            "message": "Kéo thả file vào đây",
             "title": "Chạy EXE trên Tiền Tố",
             "description": ""
         },
@@ -989,7 +908,6 @@
         "select_theme": "Chọn Chủ Đề",
         "showfps": "Hiển Thị FPS (DX9, 10 và 11)",
         "start-in-tray": "Thu Nhỏ Khi Khởi Động",
-        "steamruntime": "Sử Dụng Steam Runtime",
         "winecrossoverbottle": "CrossOver Bottle",
         "wineprefix": "Thư Mục WinePrefix",
         "wineversion": "Phiên bản Wine",
@@ -1024,7 +942,6 @@
             "cometSupport": "Hỗ trợ Comet",
             "enableHelp": "Thành phần trợ giúp",
             "enableNewDesign": "Thiết kế mới",
-            "zoomPlatform": "Hỗ trợ nền tảng Zoom (chỉ Linux)",
             "steamExperimentalSupport": ""
         },
         "frameless-window": {
@@ -1067,7 +984,6 @@
         "wineWayland": "Kích hoạt Wine-Wayland (Thử nghiệm) (Phiên bản Wine cần hỗ trợ)",
         "WoW64": "Kích hoạt WoW64 (Thử nghiệm)",
         "scripts": "Kịch bản:",
-        "enable-quick-sync-menu": "",
         "start-in-console-mode": "",
         "disable_gog_presence": "",
         "steamRuntime": {
@@ -1095,7 +1011,6 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
@@ -1114,7 +1029,6 @@
         "wow64": {
             "description": ""
         },
-        "hdr-description": "",
         "showfps-description": "",
         "hideChangelogsOnStartup-description": "",
         "disableGOGAffiliate": "",
@@ -1152,14 +1066,11 @@
         },
         "enableFSRHack-description": "",
         "offlinemode-description": "",
-        "checkForUpdatesOnStartup-description": "",
         "disableUMU-description": "",
         "gamemode-description": "",
         "alt-aurelia-bin": "Chọn Legendary binary thay thế để sử dụng",
         "steamLaunchTarget": {
             "downloadBuild": "Download",
-            "missingBuild": "Tổng số đã tải",
-            "missingRuntime": "VCRuntime not installed",
             "info": {
                 "none": "",
                 "runtime": "",
@@ -1227,7 +1138,6 @@
         "backups-restored-body": "",
         "gamepad-deadzone": "",
         "fsr4Upgrade-description": "",
-        "backupSize": "",
         "dlssUpgrade-description": "",
         "backups-error-incomplete": "",
         "backups-restored-title": "",
@@ -1330,7 +1240,6 @@
             "log": "Nhật Ký",
             "other": "Khác",
             "sync": "Đồng Bộ Hóa Lưu Trữ Đám Mây",
-            "wineExt": "Wine Extensions",
             "gamescope": "Gamescope",
             "systemInformation": "Thông Tin Hệ Thống",
             "legacy": "",
@@ -1343,8 +1252,6 @@
         "open-config-file": "Mở Tệp Cấu Hình",
         "reset-heroic": "Đặt Lại Heroic",
         "saves": {
-            "label": "Save Location:",
-            "warning": "Tính năng Cloud Saves đang ở giai đoạn Beta, vui lòng sao lưu các bản lưu của bạn trước khi đồng bộ hóa (phòng trường hợp có sự cố)",
             "gog_linux_native_warning": "Các trò chơi gốc của Linux không hỗ trợ tính năng Cloud Saves của GOG. Thay vào đó hãy sử dụng phiên bản Windows.",
             "not_supported": "Trò chơi này không hỗ trợ Cloud Save."
         },
@@ -1362,7 +1269,6 @@
                 "help7": "Đăng nhập cửa hàng",
                 "description": ""
             },
-            "details": "Chi Tiết",
             "title": {
                 "resetHeroic": "Đặt Lại Heroic",
                 "clearCache": "Xóa Bộ Nhớ Đệm",
@@ -1378,25 +1284,16 @@
         },
         "systemInformation": {
             "copyToClipboard": "Sao chép vào bộ nhớ tạm",
-            "cometVersion": "Comet: {{cometVersion}}",
             "cpu": "CPU:",
-            "cpuDescription": "{{numOfCores}}x {{modelName}}",
-            "gogdlVersion": "Gogdl: {{gogdlVersion}}",
             "gpu": "GPU:",
             "gpuDriver": "Driver: {{driverVersion}}",
             "gpuWithNumber": "GPU {{number}}:",
-            "heroicVersion": "Heroic: {{heroicVersion}}",
-            "legendaryVersion": "Legendary: {{legendaryVersion}}",
             "memory": "Bộ Nhớ:",
-            "memoryStats": "Đã sử dụng {{percentUsed}}% ({{usedGib}} / {{totalGib}}",
             "os": "Hệ Điều Hành:",
             "osNameFlatpak": "{{osName}} (bên trong Flatpak)",
             "osVersion": "Phiên bản {{versionNumber}}",
-            "showDetailed": "Hiển thị thông số kỹ thuật chi tiết của hệ thống",
             "software": "Phần mềm:",
             "systemModel": "Mô Hình Hệ Thống:",
-            "systemSpecifications": "Thông Số Hệ Thống:",
-            "nileVersion": "Nile: {{nileVersion}}",
             "steamDeck": "Steam Deck {{model}}",
             "memoryUsage": "",
             "cpuCores": "",
@@ -1404,9 +1301,6 @@
         },
         "custom_css": {
             "title": "Kiểu CSS Tùy Chỉnh"
-        },
-        "experimental_features": {
-            "title": "Tính Năng Thử Nghiệm"
         },
         "gamescope": {
             "searchMsg": "Đang tìm kiếm gamescope có thể thực thi được."
@@ -1435,7 +1329,6 @@
             "system": "",
             "maintenance": "",
             "behaviour": "",
-            "binaries": "",
             "graphics": "",
             "runtimes": "",
             "gameplay": "",
@@ -1525,10 +1418,7 @@
     },
     "Settings": "Cài Đặt",
     "sidebar": {
-        "collapse": "Thu gọn sidebar",
-        "uncollapse": "Hủy thu gọn sidebar",
-        "console": "",
-        "storesLogin": "Đăng nhập cửa hàng"
+        "console": ""
     },
     "status": {
         "installing": "Đang Cài Đặt",
@@ -1545,7 +1435,6 @@
     },
     "toolbox": {
         "settings": {
-            "default-wineprefix": "Chọn thư mục prefix mặc định cho các cấu hình mới",
             "wineprefix": "Chọn Thư Mục cho Tiền Tố Wine mới"
         }
     },
@@ -1565,17 +1454,12 @@
         "edit": "",
         "remove": ""
     },
-    "Update Available!": "Cập Nhật Có Sẵn!",
     "userselector": {
-        "discord": "Discord",
         "logging_out": "Đăng xuất",
         "logout": "Đăng xuất",
-        "logout_confirmation": "Bạn có chắc chắn muốn đăng xuất không?",
-        "manageaccounts": "Quản Lý Tài Khoản",
         "quit": "Thoát",
         "cancel": "Hủy",
-        "quitMessage": "Bạn có chắc muốn thoát?",
-        "manage": ""
+        "quitMessage": "Bạn có chắc muốn thoát?"
     },
     "webview": {
         "controls": {
@@ -1596,7 +1480,6 @@
             "title": "Trình Quản Lý Wine (thử nghiệm)",
             "unzipping": "Đang Giải Nén",
             "search": "",
-            "loading": "",
             "open_folder": "",
             "update": "Update",
             "settings": "Cài đặt",
@@ -1607,13 +1490,6 @@
         "size": "Kích Thước",
         "notes": "Ghi chú"
     },
-    "externalLink": {
-        "dontAskAgain": "Đừng hỏi lại",
-        "warning": "Bạn sắp mở một liên kết bên ngoài."
-    },
-    "wiki_info": {
-        "not_found": "Chúng tôi không thể tìm thấy thêm thông tin."
-    },
     "dlc": {
         "actions": "Hành Động",
         "installDlcs": "Cài đặt tất cả các DLC",
@@ -1623,7 +1499,6 @@
     },
     "amazon": "amazon",
     "Amazon Games": "Trò Chơi Amazon",
-    "prime-gaming": "Trò chơi chính",
     "winetricks": {
         "install": "Cài Đặt",
         "loading": "Đang Tải",
@@ -1653,24 +1528,13 @@
         "back": "Lui",
         "done": "Xong",
         "library": {
-            "addGame": "Thêm trò chơi hoặc ứng dụng của riêng bạn vào thư viện bằng cách nhấp vào đây. Về cơ bản chúng có thể là bất cứ thứ gì, thậm chí là URL trình duyệt.",
-            "categories": "Sắp xếp trò chơi của bạn thành các danh mục để giữ mọi thứ ngăn nắp.",
             "end": {
-                "intro": "Thế thôi! Thưởng thức trò chơi của bạn và vui vẻ nha!",
-                "title": "Thưởng thức trò chơi của bạn!"
+                "intro": "Thế thôi! Thưởng thức trò chơi của bạn và vui vẻ nha!"
             },
-            "filters": "Lọc trò chơi của bạn theo cửa hàng, nền tảng, mục yêu thích và hơn thế nữa bằng cách sử dụng các tùy chọn này.",
             "gameCard": "Nhấp chuột trái vào thẻ trò chơi để điều hướng đến trang trò chơi và xem chi tiết và điều chỉnh cài đặt hoặc Nhấp chuột phải để mở menu ngữ cảnh.",
-            "refresh": "Làm mới thư viện của bạn để kiểm tra các trò chơi hoặc bản cập nhật mới.",
             "search": "Sử dụng thanh Tìm Kiếm để tìm kiếm trò chơi của bạn.",
-            "sortInstalled": "Sắp xếp trò chơi theo trạng thái cài đặt.",
-            "sortOptions": "Bấm vào đây để sắp xếp các trò chơi theo thứ tự bảng chữ cái.",
-            "viewToggle": "Chuyển đổi giữa chế độ xem dạng lưới và danh sách cho trò chơi của bạn.",
             "welcome": {
-                "intro": "Chào mừng đến với Thư viện anh hùng! Đây là nơi bạn có thể xem tất cả các trò chơi của mình trên các cửa hàng khác nhau.",
-                "intro2": "Nếu thư viện trống, hãy đảm bảo đăng nhập bằng tài khoản của bạn bằng cách sử dụng Quản lý tài khoản trên thanh bên hoặc thêm trò chơi của riêng bạn bằng nút Thêm Trò Chơi ở trên.",
-                "title": "Chào mừng đến Heroic!",
-                "title2": "Quản lý thư viện!"
+                "intro": "Chào mừng đến với Thư viện anh hùng! Đây là nơi bạn có thể xem tất cả các trò chơi của mình trên các cửa hàng khác nhau."
             },
             "sectionActionsTitle": "",
             "filterControls": "",
@@ -1687,26 +1551,12 @@
         },
         "next": "Tiếp",
         "sidebar": {
-            "accessibility": "Truy cập các tính năng trợ năng để tùy chỉnh trải nghiệm của bạn.",
-            "accounts": "Quản lý các tài khoản cửa hàng được kết nối của bạn (Epic, GOG, Amazon), đăng xuất hoặc đăng nhập vào chúng.",
-            "community": "Tham gia cộng đồng của chúng tôi trên Discord và hỗ trợ phát triển của Heroic.",
-            "docs": "Đọc tài liệu để được trợ giúp sử dụng Heroic.",
-            "downloads": "Theo dõi và quản lý việc tải xuống và cài đặt trò chơi của bạn.",
-            "library": "Truy cập thư viện trò chơi của bạn từ các cửa hàng khác nhau ở cùng một nơi.",
-            "login": "Đăng nhập vào tài khoản cửa hàng trò chơi của bạn để truy cập thư viện của bạn.",
-            "quit": "Thoát khỏi ứng dụng một cách an toàn.",
-            "settings": "Định cấu hình cài đặt của Heroic, mặc định của trò chơi, nhật ký kiểm tra và hơn thế nữa.",
-            "stores": "Duyệt và mua trò chơi trong các cửa hàng khác nhau bao gồm Epic, GOG và Amazon.",
             "version": "Kiểm tra phiên bản Heroic hiện tại của bạn, nhấp vào phiên bản đó để xem nhật ký thay đổi mới nhất và truy cập chuyến tham quan này từ biểu tượng trợ giúp.",
             "welcome": {
-                "intro": "Chào mừng đến với Heroic! Thanh bên này chứa tất cả các tùy chọn điều hướng để khám phá ứng dụng.",
-                "title": "Điều Hướng Thanh Bên"
+                "intro": "Chào mừng đến với Heroic! Thanh bên này chứa tất cả các tùy chọn điều hướng để khám phá ứng dụng."
             },
-            "wine": "Quản lý hoặc tải xuống phiên bản Wine/Proton/GPTK mới để chạy trò chơi Windows trên Linux hoặc macOS.",
-            "communityIntro": "",
             "general": "",
             "versionTitle": "",
-            "communitySectionTitle": "",
             "welcomeTitle": "Chào mừng đến Heroic!",
             "generalTitle": "Tổng quan"
         },
@@ -1732,7 +1582,6 @@
         "dont-show-again": "Đừng hiển thị cảnh báo này nữa",
         "title": "Adtraction bị chặn"
     },
-    "amazon-luna": "Amazon Luna",
     "categories-manager": {
         "rename": "Đổi tên \"{{name}}\"",
         "title": "Quản Lý Danh Mục",
@@ -1746,7 +1595,6 @@
         "remove": "Xóa \"{{name}}\""
     },
     "emptyLibrary": {
-        "noGames": "Thư viện của bạn trống.<br /><br />Nhấp vào <4>đây</4> để đăng nhập bằng tài khoản Epic, GOG.com hoặc Amazon của bạn. Sau đó, trò chơi của bạn sẽ hiển thị tại đây trong Thư Viện.<br /><br />Để sử dụng trò chơi hoặc ứng dụng từ các nguồn khác, hãy nhấp vào <br /> để thêm chúng theo cách thủ công.",
         "noResults": "Các bộ lọc hiện tại không cho ra kết quả nào.",
         "noResultsTitle": "Không tìm thấy game nào",
         "description": "",
@@ -1760,7 +1608,6 @@
         "wine-staging-macos": "",
         "proton-cachyos": ""
     },
-    "zoom-store": "Cửa hàng Zoom",
     "launch": {
         "options": "Khởi Chạy Tuỳ Chọn ..."
     },
@@ -1802,16 +1649,11 @@
             "label": ""
         },
         "filters": {
-            "moreFilters": "",
             "ageRating": "",
-            "os": "Hệ Điều Hành:",
             "price": "",
-            "activeCount_other": "",
             "hideDlcs": "",
             "ageRatingOption": "",
             "genres": "",
-            "activeCount_one": "",
-            "lessFilters": "",
             "rating": "",
             "sort": "",
             "genresPlaceholder": "",
@@ -1857,11 +1699,6 @@
         "currency": {
             "label": ""
         },
-        "view": {
-            "label": "",
-            "list": "",
-            "grid": ""
-        },
         "storeBadge": {
             "gmgDrmHint": "",
             "gmgHint": "",
@@ -1883,12 +1720,6 @@
         }
     },
     "console": {
-        "update": {
-            "hintPrefix": "",
-            "body": "",
-            "title": "",
-            "hintSuffix": ""
-        },
         "sort": {
             "last_played": "Lần chơi trước",
             "label": "",
@@ -1904,7 +1735,6 @@
             "launch": "",
             "sort": "",
             "navigate": "",
-            "quit": "Thoát",
             "change_store": "",
             "hold_quit": "",
             "toggle_installed": ""
@@ -1983,64 +1813,6 @@
         }
     },
     "Accounts": "",
-    "itchio-store": "",
-    "Update available!": "Update Available!",
-    "support": {
-        "actions": {
-            "open": "Mở",
-            "sendEmail": "",
-            "shop": "",
-            "copyEmail": ""
-        },
-        "donations": {
-            "github": {
-                "description": ""
-            },
-            "kofi": {
-                "description": ""
-            },
-            "description": "",
-            "paypal": {
-                "description": ""
-            },
-            "patreon": {
-                "description": ""
-            },
-            "title": ""
-        },
-        "affiliates": {
-            "title": "",
-            "gmg": {
-                "description": ""
-            },
-            "humble": {
-                "description": ""
-            },
-            "description": "",
-            "gog": {
-                "description": ""
-            }
-        },
-        "email": {
-            "label": ""
-        },
-        "title": "",
-        "tags": {
-            "gameKeys": "",
-            "tip": "",
-            "bundles": "",
-            "sponsor": "",
-            "membership": "",
-            "drmFree": "",
-            "donation": ""
-        },
-        "description": "",
-        "partnerships": {
-            "title": "",
-            "description": ""
-        },
-        "headline": ""
-    },
     "cloudSync": {
         "back": "Back",
         "button": {

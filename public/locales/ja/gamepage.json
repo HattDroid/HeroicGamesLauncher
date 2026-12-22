@@ -11,7 +11,6 @@
             "message": "これには長い時間がかかる場合があります。よろしいですか?",
             "path": "移動先を選択してください",
             "title": "ゲームのインストール場所を移動",
-            "steamMessage": "",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -104,7 +103,6 @@
         },
         "remove_from_favourites": "お気に入りから削除",
         "remove_from_recent": "最近のゲームから削除",
-        "run-exe-first": "最初にインストーラを実行",
         "running-setup": "セットアップを実行中",
         "sideload": {
             "edit": "App/ゲームを編集"
@@ -167,11 +165,9 @@
         "changelogFor": "{{gameTitle}}の変更履歴",
         "modify": "インストールの変更",
         "extra_info": "追加情報",
-        "install_info": "インストール情報",
         "achievements": "実績",
         "details": "ゲームの詳細",
         "tabs": "",
-        "overview": "",
         "hoursPlayedShort": "",
         "about": "Heroicについて",
         "detailsSection": "詳細",
@@ -209,14 +205,11 @@
         "size": "サイズ",
         "syncsaves": "セーブデータ同期",
         "version": "バージョン",
-        "apple-gaming-wiki": "AppleGamingWikiの評価",
         "clickToOpen": "クリックして開く",
         "game-scores": "ゲームの評価",
-        "installedInfo": "インストール情報",
         "protondb-compatibility-info": "Proton互換性レベル",
         "steamdeck-compatibility-info": "SteamDeck の互換性",
         "third-party-app": "サードパーティマネージャー",
-        "genres": "ジャンル",
         "steamdeck": {
             "unsupported": "非対応",
             "verified": "",
@@ -224,7 +217,6 @@
             "playable": ""
         },
         "developer": "",
-        "dlcs": "DLC一覧",
         "dlc": {
             "enabled": "",
             "notBought": "",
@@ -242,7 +234,6 @@
         "wineversion": "Wineバージョン",
         "anticheat-warning": {
             "cancel": "いいえ",
-            "message": "アンチチートサポートは機能しないか拒否されます。ゲームは正常に動作しません。それでもインストールしますか？",
             "install": "はい（正しく機能しないことは理解しています）",
             "title": "アンチチート 破損/拒否",
             "ok": "Ok",
@@ -305,15 +296,8 @@
             "syncing": "セーブデータを同期中"
         },
         "launching": "起動中",
-        "ubisoft": "Ubisoft Connectをインストール中",
-        "prerequisites": "前提条件のインストール",
         "winetricks": "Winetricksパッケージのインストール",
         "redist": "再頒布可能ファイルのインストール",
-        "steam": {
-            "installing": "Installing",
-            "pleaseWait": "Please wait...",
-            "installation": "インストールを停止する"
-        },
         "releaseDate": "リリース日",
         "steam-family-share": ""
     },
@@ -376,7 +360,6 @@
             "title": "重要! Epic/GOG/Amazonからゲームを追加しますか? ここをクリックしてください!"
         },
         "images": {
-            "summary": "画像",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -507,7 +490,6 @@
         "other": "その他"
     },
     "status": {
-        "clickToUpdate": "クリックしてアップデート",
         "gameNotAvailable": "ゲームは利用できません",
         "hasUpdates": "新しいバージョンが利用可能です!",
         "installed": "インストール済み",
@@ -524,15 +506,12 @@
         "uninstalling": "アンインストール中",
         "updating": "ゲームをアップデート中",
         "playing": "プレイ中",
-        "moving-files": "ファイル '{{file}}' を移動中: {{percent}} %",
         "syncingSaves": "セーブデータを同期中",
         "launching": "起動中",
-        "ubisoft": "Ubisoftをインストール中",
         "downloading": "ダウンロード中",
         "extracting": "展開中",
         "gog-goodie": "このゲームをインストールできません。https://gog.com/account でダウンロード可能なコンテンツを確認してください。",
         "goodie": "インストール不可",
-        "prerequisites": "前提条件のインストール",
         "winetricks": "Winetricksの修正を適用する",
         "redist": "再頒布可能ファイルのインストール ({{redist}})",
         "importing": "インポート中",
@@ -556,10 +535,8 @@
         "settings": "設定",
         "store": "ストアページ",
         "verify": "検証と修復",
-        "extraInfo": "追加情報",
         "logs": "ログ",
         "categories": "カテゴリー",
-        "more": "",
         "options": "オプション"
     },
     "help": {

@@ -19,10 +19,6 @@
         "part7": "authorization code 号码",
         "part8": "到下面的输入框中并单击登录按钮。"
     },
-    "status": {
-        "error": "错误",
-        "loading": "正在加载游戏列表，请稍后"
-    },
     "welcome": "欢迎你！",
     "itchio": {
         "paste_and_login": "",

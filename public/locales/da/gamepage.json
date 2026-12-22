@@ -9,7 +9,6 @@
             "path": "Vælg hvor du vil flytte til",
             "title": "Flyt spilinstallation",
             "message": "Dette kan tage lang tid. Er du sikker?",
-            "steamMessage": "",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -40,7 +39,6 @@
         },
         "uninstall": {
             "checkbox": "Fjern præfiks: {{prefix}}{{newLine}}Bemærk: Dette kan ikke fortrydes og vil også fjerne ikke sikkerhedskopierede gemte data.",
-            "checkbox_prefix": "Prefix",
             "message": "Vil du afinstallere \"{{title}}\"?",
             "title": "Afinstallér",
             "settingcheckbox": "Slet indstillinger og fjern log{{newLine}}Bemærk: Dette kan ikke fortrydes. Alle ændrede indstillinger vil blive glemt, og log vil blive slettet.",
@@ -108,7 +106,6 @@
         "finish": "Afslut",
         "force-innstall": "Tving Installation",
         "no-path-selected": "Ingen sti valgt",
-        "run-exe-first": "Kør Installation Først",
         "running-setup": "Kører Opsætning",
         "sideload": {
             "edit": "Redigér App/Spil"
@@ -152,7 +149,6 @@
         "info": "Info",
         "platform": "Vælg platformsversion, der skal installeres",
         "requirements": "System Krav",
-        "tools": "Værktøjer",
         "getting-download-size": "Beregner overførselsstørrelse",
         "getting-install-size": "Får installationsstørrelse",
         "dlcs": "DLC'er",
@@ -168,12 +164,10 @@
             "toggle": "Hold spillet på en specifik version"
         },
         "extra_info": "Ekstra info",
-        "install_info": "Installations infomation",
         "modify": "Ændre installation",
         "changelogFor": "Ændringslog for {{gameTitle}}",
         "achievements": "Bedrifter",
         "tabs": "",
-        "overview": "",
         "details": "",
         "hoursPlayedShort": "",
         "about": "",
@@ -200,10 +194,8 @@
         "syncsaves": "Synkroniser Saves",
         "version": "Version",
         "installedPlatform": "Installeret platform",
-        "apple-gaming-wiki": "AppleGamingWiki-vurdering",
         "clickToOpen": "Klik for at åbne",
         "game-scores": "Spilscore",
-        "installedInfo": "Installeret information",
         "protondb-compatibility-info": "Protonkompatibilitetsniveau",
         "steamdeck-compatibility-info": "SteamDeck-kompatibilitet",
         "third-party-app": "Tredjeparts-manager",
@@ -214,8 +206,6 @@
             "playable": ""
         },
         "developer": "",
-        "genres": "",
-        "dlcs": "DLC'er",
         "dlc": {
             "enabled": "",
             "notBought": "",
@@ -294,13 +284,8 @@
             "not-installable-game": "Spillet kan IKKE installeres"
         },
         "launching": "Lancering",
-        "ubisoft": "Installation af Ubisoft Connect",
         "redist": "Installere Redistributables",
         "winetricks": "Installere Winetricks pakker",
-        "steam": {
-            "installing": "Installerer",
-            "installation": "Stop installationen"
-        },
         "releaseDate": "Udgivelsesdato",
         "steam-family-share": ""
     },
@@ -318,7 +303,6 @@
         "notes": ""
     },
     "status": {
-        "clickToUpdate": "Klik for at opdatere",
         "hasUpdates": "Ny Version Tilgængelig!",
         "installed": "Installeret",
         "installing": "Installerer",
@@ -335,10 +319,8 @@
         "notSupportedGame": "Ikke understøttet",
         "this-game-uses-third-party": "Dette spil bruger tredjeparts launcher, og det er ikke understøttet endnu",
         "playing": "Spiller",
-        "moving-files": "Flytter fil '{{file}}': {{percent}}%",
         "syncingSaves": "Synkroniserer Saves",
         "launching": "Lancering",
-        "ubisoft": "Installation af Ubisoft",
         "downloading": "Downloader",
         "extracting": "Udvinding",
         "gog-goodie": "Dette spil ser ikke ud til at kunne installeres. Tjek downloadbart indhold på https://gog.com/account",
@@ -367,10 +349,8 @@
         "addToSteam": "Tilføj til Steam",
         "disableEosOverlay": "Deaktivér EOS Overlejring",
         "enableEosOverlay": "Aktivér EOS Overlejring",
-        "extraInfo": "Ekstra info",
         "logs": "Logger",
         "categories": "Kategorier",
-        "more": "",
         "options": ""
     },
     "generic": {
@@ -432,7 +412,6 @@
             "title": "Vigtigt! Vil du tilfølge et spil fra Epic/GOG/Amazon? Klik her!"
         },
         "images": {
-            "summary": "",
             "preview": "",
             "heading": "",
             "subheading": ""

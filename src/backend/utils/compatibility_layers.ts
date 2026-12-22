@@ -7,8 +7,10 @@ import { existsSync, mkdirSync, readFileSync, readdirSync } from 'graceful-fs'
 import { homedir } from 'os'
 import { dirname, join } from 'path'
 import { PlistObject, parse as plistParse } from 'plist'
-import LaunchCommand from '../storeManagers/legendary/commands/launch'
-import { NonEmptyString } from '../storeManagers/legendary/commands/base'
+import {
+  LaunchCommand,
+  NonEmptyString
+} from '../storeManagers/legendary/commands'
 import { Path } from 'backend/schemas'
 import { searchForExecutableOnPath } from './os/path'
 import {

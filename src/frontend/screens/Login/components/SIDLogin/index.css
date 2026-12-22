@@ -141,27 +141,6 @@
   margin: 0;
 }
 
-.sid-modal .icon-button {
-  color: var(--accent);
-  border-color: var(--accent);
-  white-space: nowrap;
-}
-
-.sid-modal .icon-button:hover {
-  color: var(--accent-overlay);
-  border-color: var(--accent-overlay);
-}
-
-.sid-modal .icon-button-success {
-  color: var(--success);
-  border-color: var(--success);
-}
-
-.sid-modal .icon-button-success:hover {
-  color: var(--success-hover);
-  border-color: var(--success-hover);
-}
-
 .sid-input-wrapper {
   position: relative;
   display: flex;

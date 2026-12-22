@@ -12,7 +12,6 @@
             "message": "อาจจะใช้เวลานาน, คุณแน่ใจไหม?",
             "path": "เลือกที่ที่คุณจะย้ายไป",
             "title": "ย้ายข้อมูลไฟล์เกม",
-            "steamMessage": "",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -102,7 +101,6 @@
         },
         "remove_from_favourites": "ลบออกจากรายการโปรด",
         "remove_from_recent": "ลบออกจากล่าสุด",
-        "run-exe-first": "เรียกใช้ตัวติดตั้งก่อน",
         "uninstall": "ถอนการติดตั้ง",
         "update": "อัปเดต",
         "unhide_game": "ซ่อนเกม",
@@ -150,7 +148,6 @@
             "toggle": ""
         },
         "downloadSize": "ขนาดดาวน์โหลด",
-        "install_info": "รายละเอียดการติดตั้ง",
         "installSize": "ขนาดการติดตั้ง",
         "language": "ภาษา",
         "lastPlayed": "เล่นไปล่าสุดเมื่อ",
@@ -166,7 +163,6 @@
         "platform": "",
         "achievements": "",
         "tabs": "",
-        "overview": "",
         "details": "",
         "hoursPlayedShort": "",
         "about": "",
@@ -211,10 +207,8 @@
         "steamdeck-compatibility-info": "ความเข้ากันได้กับ SteamDeck",
         "version": "เวอร์ชั่น",
         "syncsaves": "",
-        "installedInfo": "",
         "path": "",
         "protondb-compatibility-info": "",
-        "apple-gaming-wiki": "",
         "third-party-app": "",
         "installedPlatform": "",
         "steamdeck": {
@@ -224,13 +218,11 @@
             "playable": ""
         },
         "developer": "",
-        "genres": "",
         "dlc": {
             "enabled": "",
             "notBought": "",
             "disabled": ""
         },
-        "dlcs": "",
         "scoreNotAvailable": ""
     },
     "label": {
@@ -312,7 +304,6 @@
             "title": ""
         },
         "images": {
-            "summary": "",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -443,7 +434,6 @@
         "other": ""
     },
     "status": {
-        "clickToUpdate": "คลิกเพื่ออัปเดต",
         "downloading": "กำลังดาวน์โหลด",
         "extracting": "กำลังแยกไฟล์",
         "gameNotAvailable": "เกมไม่พร้อมใช้งาน",
@@ -463,7 +453,6 @@
         "notinstalled": "",
         "totalDownloaded": "",
         "this-game-uses-third-party": "",
-        "moving-files": "",
         "reparing": "",
         "playing": "",
         "queued": "",
@@ -492,7 +481,6 @@
         "logs": "",
         "enableEosOverlay": "",
         "disableEosOverlay": "",
-        "more": "",
         "options": ""
     },
     "third-party-managed": {

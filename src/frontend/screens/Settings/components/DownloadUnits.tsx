@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { MenuItem } from '@mui/material'
 import { SelectField } from 'frontend/components/UI'
 import useSetting from 'frontend/hooks/useSetting'
-import { useDisplayUnits } from 'frontend/state/DisplayUnits'
+import { useDisplayUnits } from 'frontend/state/InstallProgress'
 import type { DisplayUnits } from 'common/format'
 import { MEBIBYTES, MEGABYTES } from 'common/format'
 

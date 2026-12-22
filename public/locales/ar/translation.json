@@ -1,8 +1,6 @@
 {
     "accessibility": {
-        "actions_font_family_no_default": "مجموعة خطوط الإجراءات (الافتراضية):",
         "all_tiles_in_color": "اظهر جميع عناوين الألعاب ملونة",
-        "content_font_family_no_default": "مجموعة خطوط المحتوى (الافتراضي: ",
         "fonts": "الخطوط",
         "title": "إمكانية الوصول",
         "zoom": "تكبير",
@@ -23,7 +21,6 @@
     "All": "الكل",
     "anticheat": {
         "anticheats": "برامج مكافحة الغش",
-        "may_not_work": "قد لا يعمل بسبب عدم توفر دعم برنامج مكافحة الغش.",
         "reference": "المرجع",
         "source": "المصدر",
         "status": "الحالة",
@@ -66,10 +63,6 @@
                 "message": "قارورة كروس.أوفر {{bottle_name}} ليس موجودة، لا يمكن بدء التشغيل!",
                 "title": "لم يُعثر على قارورة كروس.أوفر"
             },
-            "diskspace": {
-                "message": "لا تتوفر مساحة كافية في القرص",
-                "title": "لا تتوفر المساحة"
-            },
             "dxvk": {
                 "message": "خطأ في تثبيت دي.إكس.في.كي/في.كي.دي.ثري.دي! تحقق من اتصالك!",
                 "title": "خطأ دي.إكس.في.كي/في.كي.دي.ثري.دي"
@@ -87,24 +80,11 @@
                 "message": "حدث استثناء غير معلوم: {{newLine}} {{error}} {{newLine}} {{newLine}}، أبلغ عن الاستثناء في مستودعنا على قت.هب.",
                 "title": "حدث استثناء غير معلوم!"
             },
-            "update": {
-                "message": "حدث خطأ في التحديث، من فضلك راجع السجل أو حاول في وقت لاحق!",
-                "title": "خطأ في التحديث"
-            },
-            "wine-not-found": {
-                "invalid": "لم يُعثر على نسخة واين المختارة، قم بتثبيتها أو حدد إصدارًا مختلفًا في إعدادات اللعبة {{newline}} الإصدار: {{version}} {{newline}} المسار: {{path}}",
-                "message": "لم تُحدد نسخة واين. تحقق من الإعدادات!",
-                "title": "لم يُعثر على واين"
-            },
             "winetricks": {
                 "message": "أرجع واين.تركس الخطأ التالي أثناء التنفيذ: {{newLine}} {{error}}",
                 "title": "خطأ واين.تركس"
             },
             "moving": "خطأ في نقل اللعبة {{error}}",
-            "ubisoft-connect": {
-                "title": "يوبيسوفت كنكت",
-                "message": "فشل تثبيت يوبيسوفت كنكت في سابقة اللعبة. طالع صفحة الوِيكي https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/How-to-install-Ubisoft-Connect-on-Linux-and-Mac لتثبِّته يدويًّا."
-            },
             "legendary": {
                 "generic": "حدث خطأ! حاول تسجيل الخروج وتسجيل الدخول في حسابك لدى أبِك. {{newline}}  {{error}}"
             },
@@ -134,17 +114,6 @@
                 "title": ""
             },
             "steam-move-no-library": ""
-        },
-        "info": {
-            "update": {
-                "changelog": "أفتح سجل التغييرات",
-                "detail": "هل تريد تحميل التحديث في الخلفية؟",
-                "message": "يتوفر إصدار جديد!",
-                "message-finished": "هل تريد إعادة تشغيل هِرُوِك الأن؟",
-                "title": "مشغل الألعاب هِرُوِك",
-                "title-finished": "انتهى التحديث",
-                "detailNoAutoupdate": "التنسيق الذي تستخدمه غير مدعوم في التحديث التلقائي، للتحديث استخدم مدير الحزم."
-            }
         },
         "no": "لا",
         "ok": "حسنًا",
@@ -179,7 +148,6 @@
             "title": "الاختصارات"
         },
         "sync": {
-            "button": "اختر",
             "error": "مسار غير صالح",
             "title": "اختر دليل المحفوظات"
         },
@@ -228,8 +196,6 @@
         "dontShowAgain": "لا تظهر مرَّةً أخرى",
         "choose-nile-binary": "حدِّد ملفَّ تشغيل النيل",
         "update": "حدّث",
-        "changelog": "سجل التغيرات",
-        "postpone": "أجِّل",
         "cancel": "ألغِ",
         "steam": {
             "cloudIncomplete": {
@@ -256,11 +222,8 @@
     },
     "button": {
         "cancel": "ألغِ",
-        "go_to_library": "اذهب إلى المكتبة",
         "login": "سجل الدخول",
         "sync": "زامن",
-        "syncing": "يزامن",
-        "unsync": "ألغ المزامنة",
         "continue": "تابِع",
         "close": "أغلق",
         "backToLibrary": "العودة إلى المكتبة"
@@ -302,7 +265,6 @@
         "label": {
             "disk": "القرص",
             "speed": "التنزيل",
-            "unit": "",
             "disk-write": ""
         },
         "link": "التنزيلات",
@@ -330,18 +292,7 @@
             "unlimited": "",
             "tooltip": "",
             "short": ""
-        },
-        "screen-off-error": {
-            "message": "",
-            "title": ""
-        },
-        "post-action": {
-            "shutdown": "",
-            "suspend": "",
-            "none": "",
-            "enable": ""
-        },
-        "screen-off": ""
+        }
     },
     "epic": {
         "offline-notification-body": "قد لا تعمل الخدمات عبر الإنترنت بشكل كامل لأن خوادم أَبِك جيمز غير متصلة بالإنترنت!",
@@ -429,20 +380,11 @@
     },
     "globalSettings": "الإعدادات العامة",
     "GOG": "جي.أو.جي",
-    "gog-store": "متجر جي.أو.جي",
     "header": {
-        "hide_non_available_games": "أخفِ الألعاب الغير متوفِّرة",
-        "ignore_hidden": "تجاهل المخفي",
         "platform": "منصة",
-        "show_all_games": "اعرض كل الألعاب",
-        "show_available_games": "اعرض الألعاب الغير متوفِّرة",
         "show_favourites_only": "أظهر المفضلة فقط",
-        "show_hidden": "أظهر المخفي",
-        "store": "صفِّ المتجر",
         "filters": "التصفية",
-        "all_categories": "كلُّ الفئات",
         "show_installed_only": "أظهر المُثبَّت فقط",
-        "uncategorized": "ليست من فئة",
         "categories": "الفئات",
         "select_all": "حدِّد الكلَّ",
         "only": "فقط",
@@ -452,7 +394,6 @@
         "show_third_party_managed_only": "أظهر من الأطراف الثالثة فقط",
         "show_updates_only": "أظهر الألعاب التي تحتاج تحديثًا فقط",
         "platforms": "منصة",
-        "stores": "المتاجر",
         "display": "",
         "hidden": "",
         "non_available": "",
@@ -470,7 +411,6 @@
         "custom_themes_path": "لا تستخدم ملفات سي.إس.إس من مصادر غير موثوقة. إن شككت، اطلب مراجعةً في قناتنا في دِسكُورد.",
         "custom_themes_wiki": "تحقق من الويكي لمزيد من التفاصيل حول إضافة سمات مخصصة. انقر هنا.",
         "dxvk": "دي.إكس.في.كي هي طبقة ترجمة تعتمد على فولكَن لألعاب دايركت.إكس 9 و 10 و 11. قد يحسن التمكين التوافق وقد يتسبب في حدوث مشكلات لألعاب دايركت.إكس القديمة.",
-        "dxvkfpslimit": "يضبط حدًّا لمعدل الإطارات لألعاب DXVK",
         "esync": "تهدف تقنية إي.سِنك إلى تقليل الحمل على خادم واين في الألعاب كثيفة الاستخدام لوحدة المعالجة المركزية. قد يؤدي التمكين إلى تحسين الأداء.",
         "fsync": "يهدف إف.سنك إلى تقليل الحمل على خادم واين في الألعاب كثيفة الاستخدام لوحدة المعالجة المركزية. قد يؤدي التمكين إلى تحسين الأداء على أنوية لينكس المدعومة.",
         "game_language": {
@@ -488,7 +428,6 @@
             "part7": " لتخطي المشغل في بعض الألعاب وما إلى ذلك."
         },
         "preferSystemLibs": "تُشحن إصدارات واين المخصصة (واين-جي.إي، واين-لوترس) مع تبعيات المكتبات الخاصة بهم. من خلال تمكين هذا الخيار، سيتم تجاهل هذه المكتبات المشحونة وسيقوم واين بتحميل مكتبات النظام بدلًا منها. تحذير! قد تحدث مشكلات إذا لم تُستوف التبعيات.",
-        "primerun": "استخدم بطاقة رسوميات مخصصة لعرض اللعبة على أنظمة متعددة وحدات معالجة الرسوميات. مطلوب فقط على أجهزة الكمبيوتر المحمولة أو أجهزة الكمبيوتر المكتبية المخصصة للألعاب التي تستخدم وحدة معالجة رسوميات بدون رأس للعرض (إنفيديا.أُبتِمُس و أي.إم.دي كُرُوسفَيَر)",
         "steam_path": {
             "info": "يتيح هذا المسار لهِرُوِك تحديد إصدار ستيم بروتون الذي يستخدمه لإضافة ألعاب من خارج ستيم لستيم."
         },
@@ -547,7 +486,6 @@
         "msync": "يهدف إف.سنك إلى تقليل الحمل على خادم واين في الألعاب كثيفة الاستخدام لوحدة المعالجة المركزية. قد يؤدي التمكين إلى تحسين الأداء على أنوية لينكس المدعومة.",
         "dxfpslimit": "يضبط حدًّا لمعدل الإطارات لألعاب DXVK",
         "download_proton_steam": "",
-        "wine-hdr": "",
         "WoW64": "",
         "wine-wayland": "",
         "advertiseAvxForRosetta": "",
@@ -570,10 +508,7 @@
     },
     "info": {
         "heroic": {
-            "beta": "بيتا",
             "click-to-see-changelog": "انقر لرؤية سجل التغييرات",
-            "newReleases": "يتوفَّر تحديث!",
-            "stable": "مستقر",
             "version": "إصدار هِرُوِك"
         },
         "save-sync": {
@@ -587,9 +522,6 @@
         "requirements": "متطلبات النظام",
         "warning": "تحذير",
         "wine-path": "مسار واين",
-        "wine-prefix": {
-            "title": "سابقة واين"
-        },
         "wine-repfix": {
             "message": "يستخدم واين ما يسمى سابقة واين (WINEPREFIX) لتغليف تطبيقات ويندوز. تحتوي هذه السابقة على ملفات تكوين واين ونسخة من التسلسل الهرمي لملفات القرص :C (القرص الرئيس في نظام تشغيل ويندوز). تُخزن ملفات التخزين لألعابك والتبعيات المثبتة عبر واين.تركس في هذا النسخة من محرك الأقراص :C."
         },
@@ -635,13 +567,9 @@
     },
     "login": {
         "alternative_method": "طريقة تسجيل الدخول البديلة",
-        "epic": "تسجيل الدخول إلى أَبِك جيمز",
         "gog": "تسجيل الدخول لجي.أو.جي",
         "message": "سجل الدخول باستخدام منصة من اختيارك. يمكنك تسجيل الدخول بأكثر من منصة في نفس الوقت.",
-        "amazon": "الولوج في أمازون",
         "old-mac": "إصدار ماك عندك هو {{version}}، والإصدارات من بعد ١٢ تتطلَّب الولوج.",
-        "zoom": "",
-        "itchio": "",
         "button": "سجل الدخول",
         "logout_confirm": {
             "message": "هل أنت متأكد أنك تريد تسجيل الخروج ؟",
@@ -666,10 +594,8 @@
         "title_amazon": "",
         "description_zoom": "",
         "description_itchio": "",
-        "logged_in": "سجل الدخول",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": "",
         "status": {
             "connected": "",
             "connected_as": "",
@@ -718,7 +644,6 @@
         },
         "moved": "اُنتهي من النقل",
         "moving": "قيد تحريك اللعبة",
-        "new-heroic-version": "أُصدرت نسخة جديدة من هِرُوِك!",
         "refresh": {
             "error": "تعذر جلب الإصدارات من المصدر، ربما بسبب قيود واجهة برمجة التطبيقات لجت.هب! ترجى المحاولة لاحقًا."
         },
@@ -747,7 +672,6 @@
         "advanced": {
             "key": "اسم المتغير",
             "placeHolderKey": "الاسم",
-            "placeHolderValue": "على سبيل المثال: المسار/إلى/الملفات الإضافية",
             "title": "الخيارات المتقدمة (Environment Variables):",
             "value": "القيمة",
             "placeHolderV": ""
@@ -855,7 +779,6 @@
         "autosync": "زامن ملفات التخزين تلقائيًا",
         "autovkd3d": "التثبيت/التحديث تلقائي لفي.كي.دي.ثري.دي على السابقة",
         "change-target-exe": "اختر ملفًا تنفيذيًا آخر للتشغيل",
-        "checkForUpdatesOnStartup": "تحقق من وجود تحديثات لهِرُوِك عند بدء التشغيل",
         "crossover-version": "إصدار كروس‌أوفر\\واين",
         "custom_themes_path": "مسار السمات المخصصة",
         "customWineProton": "خصص مسارات واين/بروتون",
@@ -866,7 +789,6 @@
         "disable_controller": "عطل التنقل في هِرُوِك باستخدام يد التحكم",
         "discordRPC": "مكن خاصية التواجد الغني المقدمة من دِسكُورْد",
         "download-no-https": "تنزيل الألعاب بدون إتش.تي.تي.بي.إس (مفيد لشبكات سي.دي.إن مثل لان.كاش)",
-        "dxvkfpslimit": "حُدَّ معدّل الإطارات (DX9 و 10 و 11)",
         "egs-sync": "زامن مع ألعاب أََبِك المثبتة",
         "enableFSRHack": "مكِّن هاك إف.إس.آر (يجب أن يدعمه إصدار واين)",
         "eosOverlay": {
@@ -905,11 +827,8 @@
         },
         "library_top_section": "القسم العلوي للمكتبة",
         "log": {
-            "copy-to-clipboard": "نسخ محتوى السجل إلى الحافظة",
-            "current-log": "السجل الحالي",
             "instructions": "انضمَّ إلى خادومنا في دسكورد وجِد قسم «support-#»، واقرأ فيه «Read Me First | Frequently Asked Questions» ثم نفِّذ تعليمات مشاركة السجلات وأي معلومات ذات صلة بمشكلتك.",
             "instructions_title": "كيفية التبليغ عن مشكلة؟",
-            "last-log": "آخر سجل",
             "no-file": "لم يُعثر على ملف سجل",
             "show-in-folder": "إظهار ملف السجل في المجلد",
             "join-heroic-discord": "انضم إلى Discord",
@@ -975,7 +894,6 @@
         "prefered_language": "اللغة المفضلة (رمز اللغة)",
         "preferSystemLibs": "فضّل مكتبات النظام",
         "runexe": {
-            "message": "اسحب الملفات وأفلتها هنا",
             "title": "قم بتشغيل الملف التنفيذي في السابقة",
             "description": ""
         },
@@ -990,7 +908,6 @@
         "select_theme": "اختر سِمة",
         "showfps": "عرض معدل الإطارات (دايركت.إكس 9 و 10 و 11)",
         "start-in-tray": "ابدأ مصغرًا",
-        "steamruntime": "استخدم بيئة تشغيل ستيم",
         "winecrossoverbottle": "قارورة كروس‌أوفر",
         "wineprefix": "مجلد سابقة واين",
         "wineversion": "إصدار واين",
@@ -1002,13 +919,9 @@
         "alt-nile-bin": "اختر ملفَّ تنفيذ بديلًا لنيل",
         "autodxvknvapi": "ثبِّت وحدِّث DXVK-NVAPI في السابقة",
         "experimental_features": {
-            "enableNewShinyFeature": "ميزة جديدة",
             "enableNewDesign": "تصميم جديد",
-            "automaticWinetricksFixes": "قم بتطبيق الإصلاحات المعروفة تلقائيًا",
             "enableHelp": "مكون المساعدة",
             "cometSupport": "دعم كوميت",
-            "umuSupport": "استخدم يو.إم.يو. كمشغّل بروتون",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "disablePlaytimeSync": "يعطِّل مزامنة وقت اللعب",
@@ -1043,11 +956,6 @@
         },
         "after-launch-script-path": "اختر سكريبتاً للتّنفيذ بعد إغلاق اللّعبة",
         "before-launch-script-path": "إختر سكريبتاً للتّنفيذ قبل تشغيل اللّعبة",
-        "allow_non_ge_proton": {
-            "confirmation": {
-                "title": "هل أنت متأكّد؟"
-            }
-        },
         "show_valve_proton": {
             "confirmation": {
                 "title": "هل أنت متأكّد؟",
@@ -1065,7 +973,6 @@
         "wineWayland": "",
         "hdr": "",
         "dxfpslimit": "",
-        "enable-quick-sync-menu": "",
         "no-tray-icon": "",
         "analyticsOptIn": "",
         "verboseLogs": {
@@ -1104,7 +1011,6 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
@@ -1123,7 +1029,6 @@
         "wow64": {
             "description": ""
         },
-        "hdr-description": "",
         "showfps-description": "",
         "hideChangelogsOnStartup-description": "",
         "disableGOGAffiliate": "",
@@ -1161,14 +1066,11 @@
         },
         "enableFSRHack-description": "",
         "offlinemode-description": "",
-        "checkForUpdatesOnStartup-description": "",
         "disableUMU-description": "",
         "gamemode-description": "",
         "alt-aurelia-bin": "اختر ملفَّ تنفيذ بديلًا لنيل",
         "steamLaunchTarget": {
             "downloadBuild": "التنزيل",
-            "missingBuild": "إجمالي التنزيلات",
-            "missingRuntime": "في.سي.رنتايم ليس مثبتًا",
             "info": {
                 "none": "",
                 "runtime": "",
@@ -1236,7 +1138,6 @@
         "backups-restored-body": "",
         "gamepad-deadzone": "",
         "fsr4Upgrade-description": "",
-        "backupSize": "",
         "dlssUpgrade-description": "",
         "backups-error-incomplete": "",
         "backups-restored-title": "",
@@ -1339,7 +1240,6 @@
             "log": "السجل",
             "other": "آخر",
             "sync": "مزامنة ملفَّات التخزين من السحابة",
-            "wineExt": "إضافات واين",
             "systemInformation": "معلومات النظام",
             "gamescope": "Gamescope",
             "legacy": "",
@@ -1352,36 +1252,22 @@
         "open-config-file": "افتح ملف التكوين",
         "reset-heroic": "إعادة تعيين هِرُوِك",
         "saves": {
-            "label": "موقع حفظ ملفات التخزين:",
-            "warning": "ميزة حفظ ملفات التخزين عبر السحابة متوفرة في النسخة التجريبية، يرجى الاحتفاظ بنسخة احتياطية من ملفات التخزين قبل المزامنة (في حالة حدوث خطأ ما)",
             "not_supported": "",
             "gog_linux_native_warning": ""
-        },
-        "experimental_features": {
-            "title": "مزايا تجريبية"
         },
         "systemInformation": {
             "cpu": "المعالج:",
             "gpuWithNumber": "معالج الرسوميات {{number}}:",
-            "cpuDescription": "{{numOfCores}} x {{modelName}}",
-            "legendaryVersion": "لجندري: {{legendaryVersion}}",
-            "systemSpecifications": "مواصفات النظام:",
             "steamDeck": "لوح ستيم {{model}}",
             "gpuDriver": "التعريف: {{driverVersion}}",
             "os": "نظام التشغيل:",
             "gpu": "معالج الرسوميات:",
-            "gogdlVersion": "Gogdl: {{gogdlVersion}}",
             "osVersion": "الإصدار {{versionNumber}}",
             "osNameFlatpak": "{{osName}} (في فلاتباك)",
             "software": "البرمجية:",
-            "memoryStats": "يُستخدَم بنسبة {{percentUsed}}٪ ({{usedGib}} \\ {{totalGib}})",
             "systemModel": "طراز النظام:",
-            "showDetailed": "أظهر تفاصيل مواصفات النظام",
             "memory": "الذاكرة:",
             "copyToClipboard": "انسخه",
-            "heroicVersion": "هِرُوِك: {{heroicVersion}}",
-            "nileVersion": "النِّيل: {{nileVersion}}",
-            "cometVersion": "كوميت: {{cometVersion}}",
             "memoryUsage": "",
             "cpuCores": "",
             "memoryPercent": ""
@@ -1403,7 +1289,6 @@
                 "help6": "لن يؤدي هذا إلى حذف:",
                 "description": ""
             },
-            "details": "التفاصيل",
             "title": {
                 "resetHeroic": "إعادة تعيين هِرُوِك",
                 "clearCache": "مسح ذاكرة التخزين المؤقت",
@@ -1445,7 +1330,6 @@
             "system": "",
             "maintenance": "",
             "behaviour": "",
-            "binaries": "",
             "graphics": "",
             "runtimes": "",
             "gameplay": "",
@@ -1534,10 +1418,7 @@
     },
     "Settings": "الإعدادات",
     "sidebar": {
-        "collapse": "اطوِ الشريط الجانبي",
-        "uncollapse": "اكشف الشريط الجانبي",
-        "console": "",
-        "storesLogin": "تسجيل الدخول للمتجر"
+        "console": ""
     },
     "status": {
         "installing": "قيد التثبيت",
@@ -1554,7 +1435,6 @@
     },
     "toolbox": {
         "settings": {
-            "default-wineprefix": "حدد مجلد السابقة الافتراضي للتكوينات الجديدة",
             "wineprefix": "حدد مجلدًا لسابقات واين الجديدة"
         }
     },
@@ -1574,17 +1454,12 @@
         "edit": "",
         "remove": ""
     },
-    "Update Available!": "يتوفَّر تحديث!",
     "userselector": {
-        "discord": "دِسكُورد",
         "logging_out": "تسجيل الخروج",
         "logout": "سجل الخروج",
-        "logout_confirmation": "هل أنت متأكد أنك تريد تسجيل الخروج ؟",
-        "manageaccounts": "أدر الحسابات",
         "quit": "اخرج",
         "cancel": "ألغِ",
-        "quitMessage": "هل أنت متأكد من إرادتك للخروج؟",
-        "manage": ""
+        "quitMessage": "هل أنت متأكد من إرادتك للخروج؟"
     },
     "webview": {
         "controls": {
@@ -1605,7 +1480,6 @@
             "title": "مدير واين",
             "unzipping": "جارٍ فك الضغط",
             "search": "",
-            "loading": "",
             "open_folder": "",
             "update": "حدّث",
             "settings": "الإعدادات",
@@ -1616,13 +1490,6 @@
         "size": "الحجم",
         "notes": ""
     },
-    "externalLink": {
-        "dontAskAgain": "لا تسأل مرةً أخرى",
-        "warning": "أنت على وشك فتح رابط خارجيٍّ."
-    },
-    "wiki_info": {
-        "not_found": "لم نتمكن من العثور على معلومات إضافية."
-    },
     "dlc": {
         "actions": "إجراءات",
         "installDlcs": "ثبِّت كلَّ المحتوى القابل للتنزيل",
@@ -1632,7 +1499,6 @@
     },
     "amazon": "أمازون",
     "Amazon Games": "ألعاب أمازون",
-    "prime-gaming": "لعب برايم",
     "winetricks": {
         "install": "ثبِّت",
         "loading": "يحمَّل",
@@ -1660,7 +1526,6 @@
     },
     "emptyLibrary": {
         "noResults": "لم تسفر التصنيفات الحالية عن أية نتائج.",
-        "noGames": "",
         "noResultsTitle": "لم يتم العثور على ألعاب",
         "description": "",
         "title": "",
@@ -1704,55 +1569,29 @@
         },
         "title": "أرسل التحليلات مجهولة الهوية"
     },
-    "amazon-luna": "أمازون لونا",
     "launch": {
         "options": "خيارات التشغيل..."
     },
     "tour": {
         "sidebar": {
             "welcome": {
-                "title": "",
                 "intro": ""
             },
-            "quit": "",
-            "docs": "",
-            "library": "",
-            "community": "",
-            "accessibility": "",
-            "wine": "",
-            "login": "",
-            "settings": "",
-            "downloads": "",
-            "accounts": "",
-            "stores": "",
             "version": "",
-            "communityIntro": "",
             "welcomeTitle": "",
             "general": "",
             "versionTitle": "",
-            "communitySectionTitle": "",
             "generalTitle": "عام"
         },
         "library": {
             "gameCard": "",
             "welcome": {
-                "title": "",
-                "intro2": "",
-                "intro": "",
-                "title2": ""
+                "intro": ""
             },
-            "filters": "",
             "search": "",
-            "refresh": "",
             "end": {
-                "intro": "",
-                "title": ""
+                "intro": ""
             },
-            "viewToggle": "",
-            "categories": "",
-            "sortInstalled": "",
-            "sortOptions": "",
-            "addGame": "",
             "sectionActionsTitle": "",
             "filterControls": "",
             "welcomeTitle": "",
@@ -1772,7 +1611,6 @@
         "skip": "",
         "done": ""
     },
-    "zoom-store": "",
     "discounts": {
         "region": {
             "countries": {
@@ -1811,16 +1649,11 @@
             "label": ""
         },
         "filters": {
-            "moreFilters": "",
             "ageRating": "مناسب لعمر",
-            "os": "نظام التشغيل:",
             "price": "",
-            "activeCount_other": "{{count}} فعّال",
             "hideDlcs": "أخفي المحتوى القابل للتحميل",
             "ageRatingOption": "أظهر الالعاب المقيمة لعمر {{age}} او أقل من قبل PEGI",
             "genres": "التصنيفات",
-            "activeCount_one": "{{count}} فعّال",
-            "lessFilters": "",
             "rating": "",
             "sort": "",
             "genresPlaceholder": "أي تصنيف",
@@ -1866,11 +1699,6 @@
         "currency": {
             "label": "العملة"
         },
-        "view": {
-            "label": "",
-            "list": "",
-            "grid": ""
-        },
         "storeBadge": {
             "gmgDrmHint": "",
             "gmgHint": "",
@@ -1892,12 +1720,6 @@
         }
     },
     "console": {
-        "update": {
-            "hintPrefix": "",
-            "body": "",
-            "title": "",
-            "hintSuffix": ""
-        },
         "sort": {
             "label": "رتب",
             "last_played": "لُعِبت آخر مرة في",
@@ -1913,7 +1735,6 @@
             "launch": "شغِّل",
             "sort": "رتب",
             "navigate": "",
-            "quit": "اخرج",
             "change_store": "غيّر المتجر",
             "hold_quit": "",
             "toggle_installed": ""
@@ -1992,64 +1813,6 @@
         }
     },
     "Accounts": "",
-    "itchio-store": "",
-    "Update available!": "يتوفَّر تحديث!",
-    "support": {
-        "actions": {
-            "open": "افتح",
-            "sendEmail": "",
-            "shop": "",
-            "copyEmail": ""
-        },
-        "donations": {
-            "github": {
-                "description": ""
-            },
-            "kofi": {
-                "description": ""
-            },
-            "description": "",
-            "paypal": {
-                "description": ""
-            },
-            "patreon": {
-                "description": ""
-            },
-            "title": ""
-        },
-        "affiliates": {
-            "title": "",
-            "gmg": {
-                "description": ""
-            },
-            "humble": {
-                "description": ""
-            },
-            "description": "",
-            "gog": {
-                "description": ""
-            }
-        },
-        "email": {
-            "label": ""
-        },
-        "title": "",
-        "tags": {
-            "gameKeys": "",
-            "tip": "",
-            "bundles": "",
-            "sponsor": "",
-            "membership": "",
-            "drmFree": "",
-            "donation": ""
-        },
-        "description": "",
-        "partnerships": {
-            "title": "",
-            "description": ""
-        },
-        "headline": ""
-    },
     "cloudSync": {
         "button": {
             "download": "التنزيل",

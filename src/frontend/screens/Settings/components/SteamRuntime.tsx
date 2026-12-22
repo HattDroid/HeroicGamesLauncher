@@ -6,7 +6,7 @@ import ContextProvider from 'frontend/state/ContextProvider'
 import SettingsContext from '../SettingsContext'
 import InfoTooltip from 'frontend/components/UI/InfoTooltip'
 import { Box, MenuItem, Stack, Typography } from '@mui/material'
-import type { SteamRuntimeName } from 'common/types/umu'
+import type { SteamRuntimeName } from 'common/types'
 
 // Names as they appear in the Steam client
 const RUNTIME_NAMES = {

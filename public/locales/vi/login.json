@@ -19,10 +19,6 @@
         "part7": "mã xác minh",
         "part8": "trong ô bên dưới và nhấp vào nút đăng nhập."
     },
-    "status": {
-        "error": "Lỗi",
-        "loading": "Đang tải danh sách game, vui lòng đợi"
-    },
     "welcome": "Chào mừng!",
     "itchio": {
         "paste_and_login": "",

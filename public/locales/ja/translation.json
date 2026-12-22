@@ -1,8 +1,6 @@
 {
     "accessibility": {
-        "actions_font_family_no_default": "アクションに使用するフォントファミリー (デフォルト:",
         "all_tiles_in_color": "すべてのゲームタイルをカラーで表示",
-        "content_font_family_no_default": "コンテンツに使用するフォントファミリー (デフォルト: ",
         "fonts": "フォント",
         "title": "アクセシビリティ",
         "zoom": "拡大/縮小",
@@ -23,7 +21,6 @@
     "All": "すべて",
     "anticheat": {
         "anticheats": "アンチチート",
-        "may_not_work": "アンチチート対応が許可されていないか破損しているため、機能しない可能性があります。",
         "reference": "参照",
         "source": "ソース",
         "status": "状態",
@@ -66,10 +63,6 @@
                 "message": "ChrossOverボトル \"{{bottle_name}}\" が存在しないため起動できません!",
                 "title": "CrossOverボトルが見つかりません"
             },
-            "diskspace": {
-                "message": "利用可能なディスク領域が不足しています",
-                "title": "ディスク領域がありません"
-            },
             "dxvk": {
                 "message": "DXVK/VKD3Dのインストール中にエラーが発生しました! 接続を確認してください!",
                 "title": "DXVK/VKD3Dエラー"
@@ -87,29 +80,15 @@
                 "message": "未処理の例外が発生しました:{{newLine}}{{error}}{{newLine}}{{newLine}} GitHubリポジトリで例外を報告してください。",
                 "title": "未処理の例外が発生しました!"
             },
-            "update": {
-                "message": "アップデートで問題が発生しました。ログを確認するか、しばらく待ってからもう一度お試しください!",
-                "title": "アップデートエラー"
-            },
-            "wine-not-found": {
-                "invalid": "The selected wine version was not found. Install it or select a different version in the game's settings{{newline}}Version: {{version}}{{newline}}Path: {{path}}",
-                "message": "No Wine Version Selected. Check Game Settings!",
-                "title": "Wine Not Found"
-            },
             "winetricks": {
                 "message": "Winetricksが実行中に次のエラーを返しました:{{newLine}}{{error}}",
                 "title": "Winetricksエラー"
             },
             "moving": "ゲームの移動中にエラーが発生しました: {{error}}",
-            "ubisoft-connect": {
-                "message": "ゲーム環境へのUbisoft Connectのインストールに失敗しました。Wikiページ（ https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/How-to-install-Ubisoft-Connect-on-Linux-and-Mac ）を確認して、手動でインストールしてください。",
-                "title": "Ubisoft Connect"
-            },
             "legendary": {
                 "generic": "エラーが発生しました! Epicアカウントをログアウトして、再度ログインしてみてください。{{newline}}  {{error}}"
             },
             "steam": {
-                "message": "Steamのインストールに失敗しました！説明をよく読んで、もう一度お試しください！",
                 "running": "Steamが実行中です。Steamを終了してから再試行するか、Steamを一度再起動して、Steamの実行中にHeroicがショートカットを管理できるようにしてください。",
                 "running-gamemode": "このデバイスでHeroicがSteamのショートカットを管理できるようになる前に、Steamを一度再起動する必要があります。Steamを再起動して、もう一度お試しください。",
                 "exe-not-found": "",
@@ -135,17 +114,6 @@
                 "title": ""
             },
             "steam-move-no-library": ""
-        },
-        "info": {
-            "update": {
-                "changelog": "変更履歴を開く",
-                "detail": "バックグラウンドでアップデートをダウンロードしますか?",
-                "message": "新しいバージョンが利用可能になりました!",
-                "message-finished": "今すぐHeroicを再起動しますか?",
-                "title": "Heroicゲームランチャー",
-                "title-finished": "アップデートが完了しました",
-                "detailNoAutoupdate": "お使いのパッケージ形式では、自動更新はサポートされていません。パッケージマネージャーを使用して更新してください。"
-            }
         },
         "no": "いいえ",
         "ok": "OK",
@@ -180,7 +148,6 @@
             "title": "ショートカット"
         },
         "sync": {
-            "button": "選ぶ",
             "error": "無効なパス",
             "title": "セーブデータのディレクトリを選択してください"
         },
@@ -229,8 +196,6 @@
         "dontShowAgain": "次回から確認しない",
         "choose-nile-binary": "Nileバイナリを選択",
         "update": "Update",
-        "postpone": "延期",
-        "changelog": "変更履歴",
         "cancel": "キャンセル",
         "steam": {
             "cloudIncomplete": {
@@ -257,11 +222,8 @@
     },
     "button": {
         "cancel": "キャンセル",
-        "go_to_library": "ライブラリに移動",
         "login": "ログイン",
         "sync": "同期",
-        "syncing": "同期しています",
-        "unsync": "非同期",
         "continue": "続ける",
         "close": "閉じる",
         "backToLibrary": ""
@@ -303,7 +265,6 @@
         "label": {
             "disk": "ディスク",
             "speed": "ダウンロード",
-            "unit": "",
             "disk-write": ""
         },
         "link": "ダウンロード",
@@ -331,18 +292,7 @@
             "unlimited": "",
             "tooltip": "",
             "short": ""
-        },
-        "screen-off-error": {
-            "message": "",
-            "title": ""
-        },
-        "post-action": {
-            "shutdown": "",
-            "suspend": "",
-            "none": "",
-            "enable": ""
-        },
-        "screen-off": ""
+        }
     },
     "epic": {
         "offline-notification-body": "Epic Gamesサーバーがオフラインであるため、オンラインサービスが完全には機能しない可能性があります!",
@@ -430,20 +380,11 @@
     },
     "globalSettings": "グローバル設定",
     "GOG": "GOG",
-    "gog-store": "GOG Store",
     "header": {
-        "hide_non_available_games": "利用できないゲームを非表示",
-        "ignore_hidden": "非表示を無視",
         "platform": "プラットホーム",
-        "show_all_games": "すべてのゲームを表示",
-        "show_available_games": "利用できないゲームを表示する",
         "show_favourites_only": "お気に入りのみ表示する",
-        "show_hidden": "非表示のゲームを表示",
-        "store": "ストアフィルタ",
         "filters": "フィルター",
-        "all_categories": "すべてのカテゴリー",
         "show_installed_only": "インストール済みのゲームのみ表示する",
-        "uncategorized": "未分類",
         "categories": "カテゴリー",
         "select_all": "すべて選択",
         "reset": "リセット",
@@ -453,7 +394,6 @@
         "show_third_party_managed_only": "サードパーティで管理しているゲームのみ表示",
         "show_updates_only": "更新のあるゲームのみを表示する",
         "platforms": "Platform",
-        "stores": "ストア",
         "display": "",
         "hidden": "",
         "non_available": "",
@@ -471,7 +411,6 @@
         "custom_themes_path": "信頼できないソースからのCSSファイルは使用しないでください。確証が持てない場合は、Discordチャンネルでレビューを依頼してください。",
         "custom_themes_wiki": "カスタムテーマの追加の詳細については、ここをクリックしてWikiを確認してください。",
         "dxvk": "DXVKは、DirectX 9、10、および11ゲーム用のVulkanベースの翻訳レイヤです。有効にすると、互換性が向上する可能性があります。ただし、特に古いDirectXゲームでは問題が発生する可能性があります。",
-        "dxvkfpslimit": "DXVKゲームのフレームレート上限を設定します",
         "esync": "Esyncは、CPU負荷の高いゲームにおけるWineサーバのオーバーヘッドを削減することを目的としています。有効にすると、パフォーマンスが向上する可能性があります。",
         "fsync": "Fsyncは、CPU負荷の高いゲームにおけるWineサーバのオーバーヘッドを削減することを目的としています。有効にすると、対応したLinuxカーネルのパフォーマンスが向上する可能性があります。",
         "game_language": {
@@ -489,7 +428,6 @@
             "part7": " で一部のゲームでランチャーをスキップする、など"
         },
         "preferSystemLibs": "カスタムWineバージョン（Wine-GE、Wine-Lutris）は、ライブラリの依存関係が同梱されています。このオプションを有効にすると、それらの同梱されたライブラリを無視し、代わりにWineがシステムライブラリを読み込みます。警告！依存関係が満たされていない場合、問題が発生する可能性があります。",
-        "primerun": "マルチGPUシステムでゲームを描画するには、専用のグラフィックカードを使用します。描画にヘッドレスGPU（NVIDIA Optimus、AMD CrossFire）を使用するゲーミングノートまたはデスクトップでのみ必要です",
         "steam_path": {
             "info": "このパスにより、Heroicが非SteamゲームをSteamに追加するためにどのバージョンのProton Steamを使用するかを指定できます。"
         },
@@ -548,7 +486,6 @@
         "msync": "Fsync aims to reduce wineserver overhead in CPU-intensive games. Enabling may improve performance on supported Linux kernels.",
         "dxfpslimit": "DXVKゲームのフレームレート上限を設定します",
         "download_proton_steam": "この機能を有効にすると、GE-ProtonはデフォルトのHeroicパスではなく、Steam互換性ツールのディレクトリに直接ダウンロードされます。この際、上記の「デフォルトのSteamパス」設定で指定されたパスが使用されます。",
-        "wine-hdr": "HDRは、ハイライト部分をより明るく、コントラストをより鮮明にすることで、色彩を際立たせます。HDRを利用するには、ディスプレイとゲームの両方がHDRに対応している必要があります。",
         "WoW64": "WineのWoW64モードを使用すると、64ビット版のWine上で32ビット版のWindowsゲームを実行できます。このモードを有効にするとパフォーマンスが向上する可能性がありますが、古い32ビット版のゲームが正常に動作しなくなる恐れもあります。",
         "wine-wayland": "Wine-Wayland実験用ドライバーを使用すると、Waylandディスプレイプロトコル上でゲームをネイティブに実行できるようになります。有効にすると、一部のゲームが正常に動作しなくなる可能性があります。",
         "advertiseAvxForRosetta": "Apple Silicon搭載MacでRosetta経由でWindowsゲームを実行する際、AVX命令セットのサポートを有効にします。これは、『Death Stranding』のようにAVXサポートを必要とする一部のゲームで必要となる場合があります。",
@@ -571,10 +508,7 @@
     },
     "info": {
         "heroic": {
-            "beta": "ベータ版",
             "click-to-see-changelog": "クリックして変更履歴を表示",
-            "newReleases": "アップデートが利用可能です!",
-            "stable": "安定版",
             "version": "Heroicバージョン"
         },
         "save-sync": {
@@ -588,9 +522,6 @@
         "requirements": "システム要件",
         "warning": "警告",
         "wine-path": "Wineパス",
-        "wine-prefix": {
-            "title": "Wine環境"
-        },
         "wine-repfix": {
             "message": "Wineは、Wine環境（WINEPREFIX）と呼ばれるものを使用してWindowsアプリケーションをカプセル化します。この環境には、Wine構成ファイルとC:（Windows OSのメインディスク）を再現したファイル階層が含まれています。このC:ドライブの再現には、ゲームのセーブデータファイルとWinetricks経由でインストールされた依存関係が保存されます。"
         },
@@ -636,13 +567,9 @@
     },
     "login": {
         "alternative_method": "別のログイン方法",
-        "epic": "Epic Games ログイン",
         "gog": "GOGログイン",
         "message": "お使いのプラットフォームにログインします。同時に複数のプラットフォームにログインすることができます。",
-        "amazon": "Amazonログイン",
         "old-mac": "このmacOSのバージョンは {{version}} です。 ログインするにはmacOS 12以降が必要です。",
-        "zoom": "Zoomへのログイン",
-        "itchio": "",
         "button": "ログイン",
         "logout_confirm": {
             "message": "ログアウトしてもよろしいですか?",
@@ -658,7 +585,6 @@
                 "message": ""
             }
         },
-        "logged_in": "ログイン",
         "title_steam": "",
         "description_amazon": "",
         "description_steam": "",
@@ -670,7 +596,6 @@
         "description_itchio": "",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": "",
         "status": {
             "connected": "",
             "connected_as": "",
@@ -719,7 +644,6 @@
         },
         "moved": "移動が完了されました",
         "moving": "ゲームを移動中",
-        "new-heroic-version": "新しいHeroicバージョンがリリースされました!",
         "refresh": {
             "error": "おそらくGitHub APIの制限のため、アップストリームからリリースを取得できませんでした! しばらく待ってからもう一度お試しください。"
         },
@@ -748,7 +672,6 @@
         "advanced": {
             "key": "変数名",
             "placeHolderKey": "NAME",
-            "placeHolderValue": "例: Path/To/ExtraFiles",
             "title": "環境変数",
             "value": "値",
             "placeHolderV": "VALUE"
@@ -856,7 +779,6 @@
         "autosync": "セーブデータを自動同期",
         "autovkd3d": "環境にVKD3Dを自動インストール/アップデート",
         "change-target-exe": "実行する別のEXEを選択してください",
-        "checkForUpdatesOnStartup": "起動時にHeroicのアップデートを確認",
         "crossover-version": "CrossOver/Wineバージョン",
         "custom_themes_path": "カスタムテーマパス",
         "customWineProton": "カスタムWine/Protonパス",
@@ -867,7 +789,6 @@
         "disable_controller": "コントローラを使用したHeroicナビゲーションを無効にする",
         "discordRPC": "Discordのアクティビティステータス（リッチプレゼンス）を有効にする",
         "download-no-https": "HTTPSを使用せずにゲームをダウンロード（LanCacheなどのCDNで有用）",
-        "dxvkfpslimit": "FPSを制限（DX9、10、11）",
         "egs-sync": "インストールされているEpic Gamesと同期する",
         "enableFSRHack": "FSRハックを有効にする（Wineバージョンが対応している必要があります）",
         "eosOverlay": {
@@ -906,11 +827,8 @@
         },
         "library_top_section": "ライブラリの上部セクション",
         "log": {
-            "copy-to-clipboard": "ログの内容をクリップボードにコピー",
-            "current-log": "現在のログ",
             "instructions": "Discordに参加し、\"#-support \"セクションを探してください。ピン留めされている \"Read Me First | Frequently Asked Questions \"スレッドを読み、指示に従ってこれらのログと問題についての関連情報を共有してください。",
             "instructions_title": "問題を報告する方法",
-            "last-log": "最後のログ",
             "no-file": "ログファイルが見つかりません",
             "show-in-folder": "ログファイルをフォルダに表示",
             "join-heroic-discord": "Discordに参加する",
@@ -976,7 +894,6 @@
         "prefered_language": "優先言語（言語コード）",
         "preferSystemLibs": "システムライブラリを優先",
         "runexe": {
-            "message": "ここにファイルをドラッグアンドドロップ",
             "title": "環境上でEXEを実行",
             "description": ""
         },
@@ -991,7 +908,6 @@
         "select_theme": "テーマを選択",
         "showfps": "FPSを表示（DX9、10、11）",
         "start-in-tray": "最小化を開始",
-        "steamruntime": "Steamランタイムを使用",
         "winecrossoverbottle": "CrossOverボトル",
         "wineprefix": "Wine環境フォルダ",
         "wineversion": "Wineバージョン",
@@ -1014,7 +930,6 @@
             "enableUpscaling": "アップスケーリングを有効",
             "missingMsg": "PATHにGamescopeが見つかりません。インストールするか、PATHに追加してください。",
             "enableForceGrabCursor": "強制的にグラブカーソルを有効にする",
-            "missingMsgFlatpak": "互換性のあるバージョンのGamescopeが見つかりませんでした。Gamescopeのflatpakパッケージとランタイム25.08をインストールし、Heroicを再起動してください。",
             "warningFlatpak": "互換性のあるバージョンのGamescopeが見つかりませんでした。Gamescopeのflatpakパッケージとランタイム25.08をインストールし、Heroicを再起動してください。",
             "enableHDR": "HDRを有効化",
             "additionalOptionsWarning": "",
@@ -1027,10 +942,7 @@
         "experimental_features": {
             "enableNewDesign": "新デザイン",
             "enableHelp": "ヘルプコンポーネント",
-            "automaticWinetricksFixes": "既存の修正を自動的に適用",
             "cometSupport": "Cometサポート",
-            "umuSupport": "umuをProtonのランタイムとして使用",
-            "zoomPlatform": "Zoomプラットフォームのサポート（Linuxのみ）",
             "steamExperimentalSupport": ""
         },
         "msync": "Esyncを有効にする",
@@ -1056,11 +968,6 @@
         "wineWayland": "【実験的機能】Wine-Waylandを有効にする（Wineのバージョンがサポートしている必要があります）",
         "dxfpslimit": "DirectXゲームのFPSを制限する",
         "download-proton-steam": "GE-ProtonをSteamディレクトリにダウンロードする",
-        "allow_non_ge_proton": {
-            "confirmation": {
-                "title": "本当によろしいですか？"
-            }
-        },
         "show_valve_proton": {
             "confirmation": {
                 "title": "本当によろしいですか？",
@@ -1074,7 +981,6 @@
         },
         "WoW64": "WoW64 を有効にする（実験的機能）",
         "scripts": "スクリプト:",
-        "enable-quick-sync-menu": "ゲームページで「クイックセーブ・同期」メニューを有効にする",
         "no-tray-icon": "システムトレイのアイコンを非表示にする（再起動が必要）",
         "analyticsOptIn": "Heroicの開発に役立てるために匿名データを送信する",
         "advertiseAvxForRosetta": "Rosetta に AVX を通知する",
@@ -1111,7 +1017,6 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
@@ -1128,7 +1033,6 @@
         "wow64": {
             "description": ""
         },
-        "hdr-description": "",
         "showfps-description": "",
         "hideChangelogsOnStartup-description": "",
         "disableGOGAffiliate": "",
@@ -1162,14 +1066,11 @@
         },
         "enableFSRHack-description": "",
         "offlinemode-description": "",
-        "checkForUpdatesOnStartup-description": "",
         "disableUMU-description": "",
         "gamemode-description": "",
         "alt-aurelia-bin": "代替のNileバイナリを選択する",
         "steamLaunchTarget": {
             "downloadBuild": "Download",
-            "missingBuild": "合計ダウンロード",
-            "missingRuntime": "VCRuntimeがインストールされていません",
             "info": {
                 "none": "",
                 "runtime": "",
@@ -1237,7 +1138,6 @@
         "backups-restored-body": "",
         "gamepad-deadzone": "",
         "fsr4Upgrade-description": "",
-        "backupSize": "",
         "dlssUpgrade-description": "",
         "backups-error-incomplete": "",
         "backups-restored-title": "",
@@ -1340,7 +1240,6 @@
             "log": "ログ",
             "other": "その他",
             "sync": "クラウドセーブ同期",
-            "wineExt": "Wine Extensions",
             "gamescope": "Gamescope",
             "systemInformation": "システム情報",
             "legacy": "レガシー設定",
@@ -1353,39 +1252,25 @@
         "open-config-file": "構成ファイルを開く",
         "reset-heroic": "Heroicをリセット",
         "saves": {
-            "label": "Save Location:",
-            "warning": "クラウドセーブ機能は実験的な機能です。同期する前にセーブデータをバックアップしてください（何か問題が発生した場合に備えて）",
             "not_supported": "このゲームはクラウドセーブをサポートしていません。",
             "gog_linux_native_warning": "LinuxネイティブゲームはGOGのクラウドセーブ機能をサポートしていません。代わりにWindows版を使用してください。"
         },
         "systemInformation": {
             "cpu": "CPU:",
             "gpuWithNumber": "GPU {{number}}:",
-            "cpuDescription": "{{numOfCores}}x {{modelName}}",
-            "legendaryVersion": "Legendary: {{legendaryVersion}}",
-            "systemSpecifications": "システム仕様:",
             "steamDeck": "Steam Deck {{model}}",
             "gpuDriver": "ドライバー: {{driverVersion}}",
             "os": "オペレーティングシステム:",
             "gpu": "GPU:",
-            "gogdlVersion": "Gogdl: {{gogdlVersion}}",
             "osVersion": "バージョン {{versionNumber}}",
             "osNameFlatpak": "{{osName}} （Flatpak内）",
             "software": "ソフトウェア：",
-            "memoryStats": "{{percentUsed}}% 使用中 ({{usedGib}} / {{totalGib}}",
             "systemModel": "システムモデル:",
-            "showDetailed": "詳細なシステム仕様を表示",
             "memory": "メモリー:",
             "copyToClipboard": "クリップボードにコピー",
-            "heroicVersion": "Heroic: {{heroicVersion}}",
-            "nileVersion": "Nile: {{nileVersion}}",
-            "cometVersion": "Comet: {{cometVersion}}",
             "memoryUsage": "",
             "cpuCores": "",
             "memoryPercent": ""
-        },
-        "experimental_features": {
-            "title": "実験的機能"
         },
         "gamescope": {
             "searchMsg": "Gamescope実行ファイルを検索しています。"
@@ -1394,7 +1279,6 @@
             "warning": "このゲームは明確にオフラインモードを許可していません。ゲームが動作しない場合があります。"
         },
         "advanced": {
-            "details": "詳細",
             "title": {
                 "resetHeroic": "Reset Heroic",
                 "clearCache": "キャッシュクリア",
@@ -1447,7 +1331,6 @@
             "system": "",
             "maintenance": "",
             "behaviour": "",
-            "binaries": "",
             "graphics": "",
             "runtimes": "",
             "gameplay": "",
@@ -1535,10 +1418,7 @@
     },
     "Settings": "設定",
     "sidebar": {
-        "collapse": "Collapse sidebar",
-        "uncollapse": "Uncollapse sidebar",
-        "console": "コンソールモード",
-        "storesLogin": "ログイン情報の保存"
+        "console": "コンソールモード"
     },
     "status": {
         "installing": "インストール中",
@@ -1555,7 +1435,6 @@
     },
     "toolbox": {
         "settings": {
-            "default-wineprefix": "Select the default prefix folder for new configs",
             "wineprefix": "新しいWine環境のフォルダを選択"
         }
     },
@@ -1575,17 +1454,12 @@
         "edit": "編集",
         "remove": "削除"
     },
-    "Update Available!": "アップデートが利用可能です!",
     "userselector": {
-        "discord": "Discord",
         "logging_out": "ログアウト中",
         "logout": "ログアウト",
-        "logout_confirmation": "ログアウトしてもよろしいですか?",
-        "manageaccounts": "アカウント管理",
         "quit": "終了",
         "cancel": "キャンセル",
-        "quitMessage": "終了してもよろしいですか?",
-        "manage": ""
+        "quitMessage": "終了してもよろしいですか?"
     },
     "webview": {
         "controls": {
@@ -1606,7 +1480,6 @@
             "title": "Wineマネージャー",
             "unzipping": "展開中",
             "search": "バージョンを検索...",
-            "loading": "Wineのバージョンを読み込んでいます...",
             "open_folder": "フォルダを開く",
             "update": "Update",
             "settings": "設定",
@@ -1617,13 +1490,6 @@
         "size": "サイズ",
         "notes": "注記"
     },
-    "externalLink": {
-        "dontAskAgain": "次回から確認しない",
-        "warning": "外部のリンクを開こうとしています。"
-    },
-    "wiki_info": {
-        "not_found": "追加情報は見つかりませんでした。"
-    },
     "dlc": {
         "title": "タイトル",
         "actions": "操作",
@@ -1633,7 +1499,6 @@
     },
     "Amazon Games": "Amazon Games",
     "amazon": "アマゾン",
-    "prime-gaming": "omPrime Gaming",
     "winetricks": {
         "install": "インストール",
         "loading": "読み込み中",
@@ -1685,7 +1550,6 @@
     },
     "emptyLibrary": {
         "noResults": "現在のフィルターでは検索結果がありません。",
-        "noGames": "ライブラリが空です。<br /><br /><4>こちら</4>をクリックして、Epic、GOG.com、またはAmazonアカウントでログインしてください。<br /><br />その他のゲームやアプリを登録するには、「ゲームの追加」をクリックして手動で追加してください。",
         "noResultsTitle": "ゲームが見つかりません",
         "description": "",
         "title": "",
@@ -1695,26 +1559,14 @@
         "done": "完了",
         "back": "戻る",
         "library": {
-            "categories": "ゲームをカテゴリ別に整理しましょう。",
             "end": {
-                "intro": "以上です！ゲームを楽しんでください！",
-                "title": "ゲームを楽しんでください！"
+                "intro": "以上です！ゲームを楽しんでください！"
             },
-            "addGame": "ここをクリックして、ライブラリに手持ちのゲームやアプリを追加してください。それらは基本的に何でも構いません、ブラウザのURLでも可能です。",
-            "filters": "これらのオプションを使用して、ストア、プラットフォーム、お気に入りなどでゲームをフィルタリングします。",
             "gameCard": "ゲームカードを左クリックすると、ゲームページに移動して詳細の表示や設定の調整ができます。また、右クリックするとコンテキストメニューが開きます。",
             "search": "検索バーを使用してゲームを検索します。",
-            "sortOptions": "ゲームをアルファベット順に並べ替えるには、ここをクリックしてください。",
-            "viewToggle": "ゲームのグリッド表示とリスト表示を切り替えます。",
-            "sortInstalled": "ゲームをインストールの状態別に並べ替えます。",
             "welcome": {
-                "intro": "Heroic ライブラリへようこそ! ここでは、さまざまなストアにあるすべてのゲームを見ることができます。",
-                "intro2": "ライブラリが空の場合は、サイドバーの「アカウントの管理」を使用して自分のアカウントでログインするか、上の「ゲームの追加」ボタンを使用して手持ちのゲームを追加してください。",
-                "title": "Heroicへようこそ！",
-                "title2": "ライブラリを管理します！"
+                "intro": "Heroic ライブラリへようこそ! ここでは、さまざまなストアにあるすべてのゲームを見ることができます。"
             },
-            "refresh": "ライブラリを更新して、新しいゲームやアップデートがあるかどうかを確認します。",
-            "steamInstall": "SteamのWindows版をインストールし、Crossover、Wine、またはGPTKを使用してWindowsゲームをプレイするには、このボタンを使用します。",
             "sectionActionsTitle": "",
             "filterControls": "",
             "welcomeTitle": "",
@@ -1730,37 +1582,17 @@
         },
         "next": "進む",
         "sidebar": {
-            "accessibility": "アクセシビリティ機能から、自分好みにカスタマイズできます。",
-            "community": "Discordのコミュニティに参加して、Heroicの開発をサポートしてください。",
-            "docs": "Heroicの使用に関するヘルプについてはドキュメントをご確認ください。",
-            "downloads": "ゲームのダウンロード・インストール状況の確認と管理ができます。",
-            "library": "さまざまなストアのゲームライブラリに 1か所でアクセスできます。",
-            "login": "ライブラリにアクセスするには、各ゲームストアのアカウントにログインしてください。",
-            "quit": "アプリケーションを安全に終了します。",
-            "settings": "Heroicの設定、ゲームのデフォルト設定、ログの確認などを行います。",
-            "stores": "Epic、GOG、Amazonなどのさまざまなストアでゲームを閲覧して購入できます。",
             "welcome": {
-                "intro": "Heroic へようこそ! このサイドバーには、アプリを探索するためのすべてのナビゲーションオプションが含まれています。",
-                "title": "サイドバーナビゲーション"
+                "intro": "Heroic へようこそ! このサイドバーには、アプリを探索するためのすべてのナビゲーションオプションが含まれています。"
             },
-            "wine": "LinuxまたはmacOSで Windowsゲームを実行するための Wine/Proton/GPTK の新しいバージョンの管理やダウンロードができます。",
             "version": "現在のHeroic バージョンを確認し、それをクリックして最新の変更ログを表示し、ヘルプアイコンからこのツアーにアクセスします。",
-            "accounts": "接続されているストアのアカウント（Epic、GOG、Amazon）を管理し、ログアウトまたはログインできます。",
-            "communityIntro": "",
             "general": "",
             "versionTitle": "",
-            "communitySectionTitle": "",
             "welcomeTitle": "Heroicへようこそ！",
             "generalTitle": "一般"
         },
         "startTour": "ツアーを開始",
         "skip": "スキップ"
-    },
-    "notification": {
-        "steam": {
-            "success": "Steam for Windows が正常にインストールされました！",
-            "error": "Steamのインストールに失敗しました！説明をよく読んで、もう一度お試しください！"
-        }
     },
     "analyticsModal": {
         "disable": "Disable",
@@ -1776,11 +1608,9 @@
         },
         "title": "匿名アナリティクスを送信"
     },
-    "amazon-luna": "Amazon Luna",
     "launch": {
         "options": "Launch Options..."
     },
-    "zoom-store": "Zoom ストア",
     "console": {
         "cancel": {
             "hintSuffix": "3秒間長押しでキャンセル",
@@ -1799,7 +1629,6 @@
             "change_store": "ストアを変更する",
             "launch": "起動",
             "navigate": "ナビゲート",
-            "quit": "終了",
             "sort": "並び替え",
             "hold_quit": "",
             "toggle_installed": ""
@@ -1813,12 +1642,6 @@
             "last_played": "最終プレイ日時",
             "alpha_asc": "",
             "alpha_desc": ""
-        },
-        "update": {
-            "body": "このゲームのアップデートが利用可能です。起動する前に、コンソールモードを終了してゲームをアップデートしてください。",
-            "hintPrefix": "押す",
-            "hintSuffix": "戻る",
-            "title": "更新が必要です"
         },
         "install": {
             "platform": "Platform",
@@ -1893,16 +1716,11 @@
             "label": "販売地域"
         },
         "filters": {
-            "moreFilters": "その他のフィルター",
             "ageRating": "対象年齢",
-            "os": "オペレーティングシステム:",
             "price": "価格",
-            "activeCount_other": "{{count}}件を表示",
             "hideDlcs": "DLCを非表示",
             "ageRatingOption": "PEGI {{age}} またはそれ以下の年齢指定のゲームを表示",
             "genres": "ジャンル",
-            "activeCount_one": "{{count}}件を表示",
-            "lessFilters": "フィルターを隠す",
             "rating": "評価",
             "sort": "並べ替え",
             "genresPlaceholder": "すべてのジャンル",
@@ -1953,11 +1771,6 @@
             "gmgHint": "Green Man Gaming — 外部ストア用キー、Heroic経由でインストール不可",
             "humbleHint": "Humble Bundle — 外部ストア用キー、Heroic経由でインストール不可"
         },
-        "view": {
-            "grid": "グリッド",
-            "label": "表示モード",
-            "list": "リスト"
-        },
         "affiliateBanner": ""
     },
     "steamgriddb": {
@@ -2000,64 +1813,6 @@
         }
     },
     "Accounts": "",
-    "itchio-store": "",
-    "Update available!": "アップデートが利用可能です!",
-    "support": {
-        "actions": {
-            "open": "開く",
-            "sendEmail": "",
-            "shop": "",
-            "copyEmail": ""
-        },
-        "title": "サポートしてください",
-        "donations": {
-            "github": {
-                "description": ""
-            },
-            "kofi": {
-                "description": ""
-            },
-            "description": "",
-            "paypal": {
-                "description": ""
-            },
-            "patreon": {
-                "description": ""
-            },
-            "title": ""
-        },
-        "affiliates": {
-            "title": "",
-            "gmg": {
-                "description": ""
-            },
-            "humble": {
-                "description": ""
-            },
-            "description": "",
-            "gog": {
-                "description": ""
-            }
-        },
-        "email": {
-            "label": ""
-        },
-        "tags": {
-            "gameKeys": "",
-            "tip": "",
-            "bundles": "",
-            "sponsor": "",
-            "membership": "",
-            "drmFree": "",
-            "donation": ""
-        },
-        "description": "",
-        "partnerships": {
-            "title": "",
-            "description": ""
-        },
-        "headline": ""
-    },
     "cloudSync": {
         "back": "戻る",
         "button": {

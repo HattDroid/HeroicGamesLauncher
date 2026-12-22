@@ -62,17 +62,6 @@ const SidebarTour: React.FC<SidebarTourProps> = ({ isCollapsed = false }) => {
       title: t('tour.sidebar.generalTitle', 'General'),
       position
     },
-    {
-      element: isCollapsed
-        ? '[data-tour="sidebar-community"]'
-        : '[data-tour="sidebar-community-label"]',
-      intro: t(
-        'tour.sidebar.communityIntro',
-        'Community opens the Heroic documentation, the Discord server and the Support us page.'
-      ),
-      title: t('tour.sidebar.communitySectionTitle', 'Community'),
-      position
-    },
     ...(isLibrary ? buildLibraryTourSteps({ t, hasGames }) : []),
     {
       element: '[data-tour="sidebar-version"]',

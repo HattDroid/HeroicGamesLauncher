@@ -19,10 +19,6 @@
         "part7": "nomor kode otorisasi",
         "part8": "di kotak input di bawah dan klik tombol masuk."
     },
-    "status": {
-        "error": "Galat",
-        "loading": "Memuat daftar permainan, mohon tunggu"
-    },
     "welcome": "Selamat Datang!",
     "itchio": {
         "paste_and_login": "",

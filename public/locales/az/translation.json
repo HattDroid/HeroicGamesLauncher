@@ -1,8 +1,6 @@
 {
     "accessibility": {
-        "actions_font_family_no_default": "Hərəkət Yazıtipi Ailəsi (Default):",
         "all_tiles_in_color": "Bütün oyun plitələrini rəngli göstərin",
-        "content_font_family_no_default": "Content Font Family (Default: ",
         "fonts": "Şriftlər",
         "title": "Əlçatanlıq",
         "zoom": "Zoom",
@@ -23,7 +21,6 @@
     "All": "Hamısı",
     "anticheat": {
         "anticheats": "Antifırıldaqçılar",
-        "may_not_work": "Bu, rədd edilmiş və ya pozulmuş anticheat dəstəyi səbəbindən işləməyə bilər.",
         "reference": "İstinad",
         "source": "Mənbə",
         "status": "Vəziyyət",
@@ -66,10 +63,6 @@
                 "message": "CrossOver şüşəsi \"{{bottle_name}}\" mövcud deyil, işə salına bilməz!",
                 "title": "CrossOver şüşə tapılmadı"
             },
-            "diskspace": {
-                "message": "Kifayət qədər mövcud disk sahəsi yoxdur",
-                "title": "Yer yoxdur"
-            },
             "dxvk": {
                 "message": "DXVK/VKD3D quraşdırarkən xəta baş verdi! Zəhmət olmasa əlaqənizi yoxlayın!",
                 "title": "DXVK/VKD3D xətası"
@@ -87,24 +80,11 @@
                 "message": "A uncaught exception occured:{{newLine}}{{error}}{{newLine}}{{newLine}} Report the exception on our Github repository.",
                 "title": "Tutulmamış İstisna baş verdi!"
             },
-            "update": {
-                "message": "Güncəlləmə ilə nəsə xəta baş verdi, qeydləri yoxlayın və ya daha sonra yenidən cəhd edin!",
-                "title": "Yeniləmə xətası"
-            },
-            "wine-not-found": {
-                "invalid": "The selected wine version was not found. Install it or select a different version in the game's settings{{newline}}Version: {{version}}{{newline}}Path: {{path}}",
-                "message": "Şərab Versiyası Seçilməyib. Oyun Parametrlərini yoxlayın!",
-                "title": "Şərab tapılmadı"
-            },
             "winetricks": {
                 "message": "Winetricks icra zamanı aşağıdakı xətanı qaytardı:{{newLine}}{{error}}",
                 "title": "Winetricks xətası"
             },
             "moving": "Oyunun köçürülməsi xətası {{error}}",
-            "ubisoft-connect": {
-                "message": "Ubisoft Connect-in oyun prefiksində quraşdırılması uğursuz oldu. Onu əl ilə quraşdırmaq üçün https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/How-to-install-Ubisoft-Connect-on-Linux-and-Mac ünvanında wiki səhifəmizi yoxlayın.",
-                "title": "Ubisoft Connect"
-            },
             "legendary": {
                 "generic": "Bir səhv baş verdi! Epic hesabınızdan çıxmağa və daxil olmağa çalışın. {{newline}} {{error}}"
             },
@@ -134,17 +114,6 @@
                 "title": ""
             },
             "steam-move-no-library": ""
-        },
-        "info": {
-            "update": {
-                "changelog": "Dəyişikliklər jurnalını açın",
-                "detail": "Güncəlləməni arxa planda yükləmək istəyirsiniz?",
-                "message": "Yeni Versiya mövcuddur!",
-                "message-finished": "İndi Heroic-i yenidən başlatmaq istəyirsiniz?",
-                "title": "Qəhrəmanlıq Oyunları Başlatıcısı",
-                "title-finished": "Yeniləmə Tamamlandı",
-                "detailNoAutoupdate": ""
-            }
         },
         "no": "YOX",
         "ok": "tamam",
@@ -179,7 +148,6 @@
             "title": "Qısa yollar"
         },
         "sync": {
-            "button": "Seçin",
             "error": "Yanlış Yol",
             "title": "Saxlama qovluğunu seçin"
         },
@@ -228,8 +196,6 @@
         "dontShowAgain": "Bir daha göstərmə",
         "choose-nile-binary": "Nil binarını seçin",
         "update": "Update",
-        "changelog": "",
-        "postpone": "",
         "cancel": "Cancel",
         "steam": {
             "cloudIncomplete": {
@@ -256,11 +222,8 @@
     },
     "button": {
         "cancel": "Cancel",
-        "go_to_library": "Kitabxanaya gedin",
         "login": "Daxil ol",
         "sync": "Sinxronizasiya",
-        "syncing": "Sinxronizasiya",
-        "unsync": "Sinxronizasiyadan çıxarın",
         "continue": "Davam et",
         "close": "Bağla",
         "backToLibrary": ""
@@ -302,7 +265,6 @@
         "label": {
             "disk": "Disk",
             "speed": "Download",
-            "unit": "",
             "disk-write": ""
         },
         "link": "Downloads",
@@ -330,18 +292,7 @@
             "unlimited": "",
             "tooltip": "",
             "short": ""
-        },
-        "screen-off-error": {
-            "message": "",
-            "title": ""
-        },
-        "post-action": {
-            "shutdown": "",
-            "suspend": "",
-            "none": "",
-            "enable": ""
-        },
-        "screen-off": ""
+        }
     },
     "epic": {
         "offline-notification-body": "Epic Games serverləri oflayn olduğu üçün onlayn xidmətlər tam işləməyə bilər!",
@@ -429,16 +380,9 @@
     },
     "globalSettings": "Qlobal Parametrlər",
     "GOG": "GOG",
-    "gog-store": "GOG Mağazası",
     "header": {
-        "hide_non_available_games": "Hide non-available games",
-        "ignore_hidden": "Gizləməyə məhəl qoyma",
         "platform": "Platforma",
-        "show_all_games": "Bütün oyunları göstərin",
-        "show_available_games": "Show non-Available games",
         "show_favourites_only": "Yalnız Sevimliləri göstərin",
-        "show_hidden": "Gizli göstər",
-        "store": "Filtr Mağazası",
         "categories": "Kateqoriyalar",
         "show_support_offline_only": "",
         "select_all": "",
@@ -449,9 +393,7 @@
         "reset": "",
         "show_installed_only": "",
         "no_categories": "",
-        "uncategorized": "",
         "platforms": "Platform",
-        "stores": "Store",
         "display": "",
         "hidden": "",
         "non_available": "",
@@ -469,7 +411,6 @@
         "custom_themes_path": "Do not use CSS files from untrusted sources. When in doubt, ask for a review in our Discord channel.",
         "custom_themes_wiki": "Check the Wiki for more details on adding custom themes. Click here.",
         "dxvk": "DXVK DirectX 9, 10 və 11 oyunları üçün Vulkan əsaslı tərcümə qatıdır. Aktivləşdirmə uyğunluğu yaxşılaşdıra bilər. Xüsusilə köhnə DirectX oyunları üçün problemlər yarada bilər.",
-        "dxvkfpslimit": "Sets a frame rate cap for DXVK games",
         "esync": "Esync, intensiv CPU tələb edən oyunlarda şərab serverinin yükünü azaltmağı hədəfləyir. Aktivləşdirmək performansı yaxşılaşdıra bilər.",
         "fsync": "Fsync, intensiv CPU tələb edən oyunlarda şərab serverinin yükünü azaltmağı hədəfləyir. Aktivləşdirilməsi dəstəklənən Linux nüvələrində performansı yaxşılaşdıra bilər.",
         "game_language": {
@@ -487,7 +428,6 @@
             "part7": " bəzi oyunlarda başlatma qurğusundan keçmək və s."
         },
         "preferSystemLibs": "Fərdi Şərab versiyaları (Wine-GE, Wine-Lutris) kitabxana asılılıqları ilə göndərilir. Bu seçimi aktiv etməklə, bu göndərilmiş kitabxanalar nəzərə alınmayacaq və Wine əvəzinə sistem kitabxanalarını yükləyəcək. Xəbərdarlıq! Asılılıqlar təmin edilmədikdə problemlər yarana bilər.",
-        "primerun": "Multi-GPU sistemlərində oyunu göstərmək üçün xüsusi qrafik kartdan istifadə edin. Yalnız göstərmə üçün başsız GPU istifadə edən oyun noutbukları və ya stolüstü kompüterlərdə lazımdır (NVIDIA Optimus, AMD CrossFire)",
         "steam_path": {
             "info": "This path lets Heroic determine what version of Proton Steam uses, for adding non-Steam games to Steam."
         },
@@ -544,7 +484,6 @@
             "close": ""
         },
         "download_proton_steam": "",
-        "wine-hdr": "",
         "dxvknvapi": "",
         "disablePlaytimeSync": "",
         "WoW64": "",
@@ -569,10 +508,7 @@
     },
     "info": {
         "heroic": {
-            "beta": "Beta",
             "click-to-see-changelog": "Click to see changelog",
-            "newReleases": "Yeniləmə Mövcuddur!",
-            "stable": "Stabil",
             "version": "Qəhrəmanlıq versiyası"
         },
         "save-sync": {
@@ -586,9 +522,6 @@
         "requirements": "Sistem Tələbləri",
         "warning": "Warning",
         "wine-path": "Şərab yolu",
-        "wine-prefix": {
-            "title": "Şərab prefiksi"
-        },
         "wine-repfix": {
             "message": "Wine, Windows proqramlarını əhatə etmək üçün WINEPREFIX adlanandan istifadə edir. Bu prefiks Şərab konfiqurasiya fayllarını və C: fayl iyerarxiyasının reproduksiyasını ehtiva edir (Windows OS-də əsas disk). C: sürücüsünün bu reproduksiyasında oyun saxlama faylları və winetricks vasitəsilə quraşdırılmış asılılıqlar saxlanılır."
         },
@@ -634,13 +567,9 @@
     },
     "login": {
         "alternative_method": "Alternative Login Method",
-        "epic": "Epic Games Login",
         "gog": "GOG Login",
         "message": "Login with your platform. You can login to more than one platform at the same time.",
-        "amazon": "Amazon Giriş",
         "old-mac": "",
-        "zoom": "",
-        "itchio": "",
         "button": "Daxil ol",
         "title_steam": "",
         "title_epic": "",
@@ -665,10 +594,8 @@
         "title_amazon": "",
         "description_zoom": "",
         "description_itchio": "",
-        "logged_in": "Daxil ol",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": "",
         "status": {
             "connected": "",
             "connected_as": "",
@@ -717,7 +644,6 @@
         },
         "moved": "Hərəkət tamamlandı",
         "moving": "Hərəkətli Oyun",
-        "new-heroic-version": "Yeni \"Heroic\" versiyası təqdim edildi!",
         "refresh": {
             "error": "Github API məhdudiyyətlərinə görə ola bilsin ki, yuxarıdan buraxılışları əldə etmək mümkün olmadı! Biraz sonra yenidən cəhd edin."
         },
@@ -746,7 +672,6 @@
         "advanced": {
             "key": "Dəyişən adı",
             "placeHolderKey": "NAME",
-            "placeHolderValue": "Məsələn: Path/To/ExtraFiles",
             "title": "Qabaqcıl Seçimlər (Ətraf Mühit Dəyişənləri):",
             "value": "Dəyər",
             "placeHolderV": ""
@@ -854,7 +779,6 @@
         "autosync": "Avtosinxronizasiya Saxlayır",
         "autovkd3d": "Prefiksdə VKD3D-ni Avtomatik Quraşdırın/Yeniləyin",
         "change-target-exe": "Çalıştırmaq üçün alternativ EXE seçin",
-        "checkForUpdatesOnStartup": "Başlanğıcda qəhrəmanlıq yenilənmələrini yoxlayın",
         "crossover-version": "Krossover versiyası",
         "custom_themes_path": "Custom Themes Path",
         "customWineProton": "Xüsusi Şərab/Proton Yolları",
@@ -865,7 +789,6 @@
         "disable_controller": "Nəzarətçidən istifadə edərək Qəhrəman naviqasiyasını söndürün",
         "discordRPC": "Discord Rich Presence-i aktivləşdirin",
         "download-no-https": "HTTPS olmadan oyunları endirin (CDN-lər üçün faydalıdır, məsələn, LanCache)",
-        "dxvkfpslimit": "Limit FPS (DX9, 10 and 11)",
         "egs-sync": "Quraşdırılmış Epic Games ilə sinxronizasiya edin",
         "enableFSRHack": "FSR Hack'i aktivləşdirin (Şərab versiyası onu dəstəkləməlidir)",
         "eosOverlay": {
@@ -904,11 +827,8 @@
         },
         "library_top_section": "Kitabxananın yuxarı bölməsi",
         "log": {
-            "copy-to-clipboard": "Giriş məzmununu panoya kopyalayın",
-            "current-log": "Cari Qeyd",
             "instructions": "Discordumuza qoşulun və əməliyyat sisteminizə uyğun kanalı axtarın. Burada göstərilən qeydlərin məzmununu paylaşın və hər hansı müvafiq məlumat və detallarla problemin aydın təsvirini daxil edin.",
             "instructions_title": "Problemi necə bildirmək olar?",
-            "last-log": "Son Giriş",
             "no-file": "Heç bir jurnal faylı tapılmadı",
             "show-in-folder": "Günlük faylını qovluqda göstərin",
             "upload": {
@@ -974,7 +894,6 @@
         "prefered_language": "Üstünlük Verilən Dil (Dil Kodu)",
         "preferSystemLibs": "Sistem kitabxanalarına üstünlük verin",
         "runexe": {
-            "message": "Faylları buraya sürükləyin və buraxın",
             "title": "Prefiksdə EXE-ni işə salın",
             "description": ""
         },
@@ -989,7 +908,6 @@
         "select_theme": "Mövzu seçin",
         "showfps": "FPS göstərin (DX9, 10 və 11)",
         "start-in-tray": "Minimallaşdırılmış başlayın",
-        "steamruntime": "Steam Runtime istifadə edin",
         "winecrossoverbottle": "Krossover şüşə",
         "wineprefix": "WinePrefix qovluğu",
         "wineversion": "Şərab versiyası",
@@ -1015,7 +933,6 @@
             "cometSupport": "",
             "enableNewDesign": "",
             "enableHelp": "",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "hdr": "",
@@ -1053,7 +970,6 @@
             "enableHDR": "",
             "enableUpscaling-description": ""
         },
-        "enable-quick-sync-menu": "",
         "no-tray-icon": "",
         "analyticsOptIn": "",
         "disablePlaytimeSync": "",
@@ -1085,7 +1001,6 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
@@ -1104,7 +1019,6 @@
         "wow64": {
             "description": ""
         },
-        "hdr-description": "",
         "showfps-description": "",
         "hideChangelogsOnStartup-description": "",
         "disableGOGAffiliate": "",
@@ -1152,12 +1066,10 @@
         },
         "enableFSRHack-description": "",
         "offlinemode-description": "",
-        "checkForUpdatesOnStartup-description": "",
         "disableUMU-description": "",
         "gamemode-description": "",
         "steamLaunchTarget": {
             "downloadBuild": "Download",
-            "missingBuild": "",
             "info": {
                 "none": "",
                 "runtime": "",
@@ -1171,7 +1083,6 @@
             "fallback": "",
             "title": "",
             "host": "",
-            "missingRuntime": "",
             "installDone": "",
             "platformSwitchNoteNow": "",
             "steamRunning": "",
@@ -1227,7 +1138,6 @@
         "backups-restored-body": "",
         "gamepad-deadzone": "",
         "fsr4Upgrade-description": "",
-        "backupSize": "",
         "dlssUpgrade-description": "",
         "backups-error-incomplete": "",
         "backups-restored-title": "",
@@ -1330,7 +1240,6 @@
             "log": "Giriş",
             "other": "Digər",
             "sync": "Saxla-Sinxronizasiya",
-            "wineExt": "Şərab uzantıları",
             "gamescope": "",
             "systemInformation": "",
             "legacy": "",
@@ -1343,13 +1252,10 @@
         "open-config-file": "Konfiqurasiya faylını açın",
         "reset-heroic": "Qəhrəmanı sıfırlayın",
         "saves": {
-            "label": "Məkanı Saxla:",
-            "warning": "Bulud Saxlama funksiyası Beta-dadır, lütfən, sinxronizasiya etməzdən əvvəl yaddaşı ehtiyat nüsxəsini çıxarın (nəsə səhv olarsa)",
             "not_supported": "",
             "gog_linux_native_warning": ""
         },
         "advanced": {
-            "details": "Təfərrüatlar",
             "clearCache": {
                 "help9": "Game Settings",
                 "help1": "",
@@ -1381,31 +1287,19 @@
         "systemInformation": {
             "cpu": "",
             "gpuWithNumber": "",
-            "cpuDescription": "",
-            "legendaryVersion": "",
-            "systemSpecifications": "",
             "steamDeck": "",
             "gpuDriver": "",
             "os": "",
             "gpu": "",
-            "gogdlVersion": "",
             "osVersion": "",
             "osNameFlatpak": "",
             "software": "",
-            "cometVersion": "",
-            "memoryStats": "",
             "systemModel": "",
-            "showDetailed": "",
             "memory": "",
             "copyToClipboard": "",
-            "heroicVersion": "",
-            "nileVersion": "",
             "memoryUsage": "",
             "cpuCores": "",
             "memoryPercent": ""
-        },
-        "experimental_features": {
-            "title": ""
         },
         "offline": {
             "warning": ""
@@ -1434,7 +1328,6 @@
             "maintenance": "",
             "behaviour": "",
             "experimental": "",
-            "binaries": "",
             "graphics": "",
             "wineTools": "",
             "runtimes": "",
@@ -1525,10 +1418,7 @@
     },
     "Settings": "Parametrlər",
     "sidebar": {
-        "collapse": "Yan paneli yığcamlaşdırın",
-        "uncollapse": "Kenar çubuğunu yığışdırın",
-        "console": "",
-        "storesLogin": ""
+        "console": ""
     },
     "status": {
         "installing": "Quraşdırılır",
@@ -1545,7 +1435,6 @@
     },
     "toolbox": {
         "settings": {
-            "default-wineprefix": "Yeni konfiqurasiyalar üçün standart prefiks qovluğunu seçin",
             "wineprefix": "Yeni Şərab Prefiksləri üçün Qovluq seçin"
         }
     },
@@ -1565,17 +1454,12 @@
         "edit": "",
         "remove": ""
     },
-    "Update Available!": "Yeniləmə Mövcuddur!",
     "userselector": {
-        "discord": "Mübahisə",
         "logging_out": "Logging out",
         "logout": "Çıxış",
-        "logout_confirmation": "Çıxmaq istədiyinizə əminsiniz?",
-        "manageaccounts": "Hesabları idarə et",
         "quit": "Çıxın",
         "cancel": "Cancel",
-        "quitMessage": "Çıxmaq istədiyinizə əminsiniz?",
-        "manage": ""
+        "quitMessage": "Çıxmaq istədiyinizə əminsiniz?"
     },
     "webview": {
         "controls": {
@@ -1596,7 +1480,6 @@
             "title": "Şərab meneceri",
             "unzipping": "Açma",
             "search": "",
-            "loading": "",
             "open_folder": "",
             "update": "Update",
             "settings": "",
@@ -1607,13 +1490,6 @@
         "size": "Ölçü",
         "notes": ""
     },
-    "externalLink": {
-        "dontAskAgain": "Bir daha soruşma",
-        "warning": "Siz xarici keçid açmaq üzrəsiniz."
-    },
-    "wiki_info": {
-        "not_found": "Əlavə məlumat tapa bilmədik."
-    },
     "dlc": {
         "actions": "Tədbirlər",
         "installDlcs": "Bütün DLC-ləri quraşdırın",
@@ -1623,7 +1499,6 @@
     },
     "amazon": "Amazon",
     "Amazon Games": "Amazon Oyunları",
-    "prime-gaming": "Baş Oyun",
     "winetricks": {
         "install": "Install",
         "loading": "Loading",
@@ -1669,48 +1544,23 @@
     "tour": {
         "sidebar": {
             "welcome": {
-                "title": "",
                 "intro": ""
             },
-            "quit": "",
-            "docs": "",
-            "library": "",
-            "community": "",
-            "accessibility": "",
-            "wine": "",
-            "login": "",
-            "settings": "",
-            "downloads": "",
-            "accounts": "",
-            "stores": "",
             "version": "",
-            "communityIntro": "",
             "welcomeTitle": "",
             "general": "",
             "versionTitle": "",
-            "communitySectionTitle": "",
             "generalTitle": ""
         },
         "library": {
             "gameCard": "",
             "welcome": {
-                "title": "",
-                "intro2": "",
-                "intro": "",
-                "title2": ""
+                "intro": ""
             },
-            "filters": "",
             "search": "",
-            "refresh": "",
             "end": {
-                "intro": "",
-                "title": ""
+                "intro": ""
             },
-            "viewToggle": "",
-            "categories": "",
-            "sortInstalled": "",
-            "sortOptions": "",
-            "addGame": "",
             "sectionActionsTitle": "",
             "filterControls": "",
             "welcomeTitle": "",
@@ -1747,16 +1597,13 @@
         "add": "",
         "rename": ""
     },
-    "amazon-luna": "",
     "emptyLibrary": {
-        "noGames": "",
         "noResults": "",
         "description": "",
         "noResultsTitle": "",
         "title": "",
         "backupHint": ""
     },
-    "zoom-store": "",
     "wineExplanation": {
         "proton-ge": "",
         "gpt": "",
@@ -1802,16 +1649,11 @@
             "label": ""
         },
         "filters": {
-            "moreFilters": "",
             "ageRating": "",
-            "os": "",
             "price": "",
-            "activeCount_other": "",
             "hideDlcs": "",
             "ageRatingOption": "",
             "genres": "",
-            "activeCount_one": "",
-            "lessFilters": "",
             "rating": "",
             "sort": "",
             "genresPlaceholder": "",
@@ -1857,11 +1699,6 @@
         "currency": {
             "label": ""
         },
-        "view": {
-            "label": "",
-            "list": "",
-            "grid": ""
-        },
         "storeBadge": {
             "gmgDrmHint": "",
             "gmgHint": "",
@@ -1883,12 +1720,6 @@
         }
     },
     "console": {
-        "update": {
-            "hintPrefix": "",
-            "body": "",
-            "title": "",
-            "hintSuffix": ""
-        },
         "sort": {
             "label": "",
             "last_played": "",
@@ -1904,7 +1735,6 @@
             "launch": "",
             "sort": "",
             "navigate": "",
-            "quit": "",
             "change_store": "",
             "hold_quit": "",
             "toggle_installed": ""
@@ -1983,7 +1813,6 @@
     },
     "Accounts": "",
     "General": "",
-    "itchio-store": "",
     "cloudSync": {
         "button": {
             "download": "Download",
@@ -2042,66 +1871,9 @@
         "never": "",
         "lastSync": ""
     },
-    "support": {
-        "donations": {
-            "github": {
-                "description": ""
-            },
-            "kofi": {
-                "description": ""
-            },
-            "description": "",
-            "paypal": {
-                "description": ""
-            },
-            "patreon": {
-                "description": ""
-            },
-            "title": ""
-        },
-        "affiliates": {
-            "title": "",
-            "gmg": {
-                "description": ""
-            },
-            "humble": {
-                "description": ""
-            },
-            "description": "",
-            "gog": {
-                "description": ""
-            }
-        },
-        "email": {
-            "label": ""
-        },
-        "title": "",
-        "tags": {
-            "gameKeys": "",
-            "tip": "",
-            "bundles": "",
-            "sponsor": "",
-            "membership": "",
-            "drmFree": "",
-            "donation": ""
-        },
-        "actions": {
-            "sendEmail": "",
-            "shop": "",
-            "copyEmail": "",
-            "open": ""
-        },
-        "description": "",
-        "partnerships": {
-            "title": "",
-            "description": ""
-        },
-        "headline": ""
-    },
     "changelog": {
         "view_full": ""
     },
-    "Update available!": "",
     "import-export": {
         "action": {
             "download": "Downloading",

@@ -5,7 +5,7 @@ import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile'
 
 import { Alert, PathSelectionBox } from 'frontend/components/UI'
 import { formatSize } from 'common/format'
-import { useDisplayUnits } from 'frontend/state/DisplayUnits'
+import { useDisplayUnits } from 'frontend/state/InstallProgress'
 
 import type { HeroicBackupDiscoveryResult } from 'common/types/importExport'
 

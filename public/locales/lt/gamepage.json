@@ -24,7 +24,6 @@
             "title": "Perkelti žaidimo įdiegimą",
             "message": "Šis veiksmas gali užtrukti ganėtinai ilgai, ar Jūs esate tikra/-s?",
             "path": "Pasirinkite kur Jūs norite perkelti",
-            "steamMessage": "",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -69,7 +68,6 @@
             "messageQueued": ""
         },
         "wineprefix": "Pasirinkti „Wine“ prielinksnio/priešdėlio aplanką",
-        "select-install-path": "Pasirinkite „Steam“ įdiegties kelią",
         "warning": {
             "title": "Įspėjimas"
         },
@@ -114,7 +112,6 @@
         "details": "Išsamumas",
         "no-path-selected": "Joks kelias nepažymėtas",
         "remove_from_recent": "Pašalinti iš paskiausių",
-        "run-exe-first": "Pirmiausiai vykdyti įdiegiklį",
         "browse_files": "Naršyti failus",
         "browse_wine_prefix": "Naršyti „Wine“ prielinksnį/priešdėlį",
         "play": "ŽAISTI",
@@ -147,7 +144,6 @@
         "downloadSize": "Atsisiuntimo dydis",
         "extra_info": "Papildoma informacija",
         "firstPlayed": "Pirma kartą žaista",
-        "install_info": "Įdiegimo informacija",
         "installSize": "Įdiegimo dydis",
         "lastPlayed": "Paskutinį kartą žaista",
         "requirements": "Sistemos reikalavimai",
@@ -166,7 +162,6 @@
         "achievements": "Pasiekimai",
         "details": "Žaidimo išsamumas",
         "tabs": "",
-        "overview": "",
         "hoursPlayedShort": "",
         "about": "Apie",
         "detailsSection": "Išsamumas",
@@ -265,11 +260,6 @@
         },
         "winetricks": "Įdiegiami „Winetricks“ paketai",
         "redist": "Įdiegiami įterptiniai taikomieji komponentai",
-        "steam": {
-            "installing": "Įdiegiama",
-            "pleaseWait": "Prašome palaukti...",
-            "installation": "Stabdyti įdiegimą"
-        },
         "releaseDate": "Išleidimo data",
         "steam-family-share": ""
     },
@@ -302,8 +292,6 @@
         "completionist": "Užbaigikas"
     },
     "info": {
-        "apple-gaming-wiki": "„AppleGamingWiki“ įvertinimas",
-        "installedInfo": "Įdiegta informacija",
         "installedPlatform": "Įdiegta platforma",
         "steamdeck-compatibility-info": "„SteamDeck“ palaikymas",
         "syncsaves": "Sinchronizuoti (žaidimo) išsaugojimus",
@@ -315,7 +303,6 @@
         "game-scores": "Žaidimo taškai",
         "protondb-compatibility-info": "„Proton“ palaikymo sluoksnis/pakopa",
         "third-party-app": "Trečiosios šalies tvarkytuvas/-ė",
-        "genres": "Žanrai",
         "steamdeck": {
             "unsupported": "Nepalaikoma/-s",
             "verified": "",
@@ -323,7 +310,6 @@
             "playable": ""
         },
         "developer": "",
-        "dlcs": "„DLC“",
         "dlc": {
             "enabled": "",
             "notBought": "",
@@ -368,7 +354,6 @@
             "title": "Svarbu! Ar Jūs pridedate žaidimą iš „Epic“/„GOG“/„Amazon“? Spauskite/Spustelėkite čia!"
         },
         "images": {
-            "summary": "Atvaizdai",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -505,7 +490,6 @@
         "installing": "Įdiegiama",
         "launching": "Paleidžiama",
         "goodie": "Neįdiegta",
-        "clickToUpdate": "Paspauskite, kad atnaujintumėte",
         "gameNotAvailable": "Žaidimas nepasiekiamas",
         "hasUpdates": "Nauja versija pasiekiama!",
         "moving": "Perkeliamas įdiegimas, prašome palaukti",
@@ -513,7 +497,6 @@
         "notSupportedGame": "Nepalaikoma/-s",
         "syncingSaves": "Sinchronizuojami (žaidimo) išsaugojimai",
         "updating": "Atnaujinamas žaidimas",
-        "moving-files": "Perkeliamas failas – „'{{file}};“: {{percent}}%",
         "processing": "Apdorojami failai, prašome palaukti",
         "reparing": "Sutaisomas žaidimas, prašome palaukti",
         "notinstalled": "Šis žaidimas nėra įdiegtas",
@@ -566,7 +549,6 @@
         "verify": "Patikrinti/Patvirtinti ir sutaisyti",
         "disableEosOverlay": "Išjungti „EOS“ uždangą",
         "enableEosOverlay": "Įjungti „EOS“ uždangą",
-        "more": "",
         "options": "Parinktys"
     },
     "launch": {

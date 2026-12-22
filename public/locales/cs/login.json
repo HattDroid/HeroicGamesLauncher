@@ -19,10 +19,6 @@
         "part7": "číslo authorization code",
         "part8": "do pole níže a klikněte na tlačítko přihlásit."
     },
-    "status": {
-        "error": "Chyba",
-        "loading": "Načítám seznam her, čekejte prosím"
-    },
     "welcome": "Vítejte!",
     "itchio": {
         "paste_and_login": "Vložte obsah ze schránky a přihlaste se",

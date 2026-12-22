@@ -56,12 +56,6 @@ export const generalSearchEntries: SettingsSearchEntry[] = [
     titleKey: 'setting.autoUpdateGames'
   },
   {
-    id: 'checkForUpdatesOnStartup',
-    tab: 'general',
-    sectionKey: 'settings.section.downloads',
-    titleKey: 'setting.checkForUpdatesOnStartup'
-  },
-  {
     id: 'max_workers',
     tab: 'general',
     sectionKey: 'settings.section.downloads',

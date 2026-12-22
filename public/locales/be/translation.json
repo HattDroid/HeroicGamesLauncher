@@ -1,8 +1,6 @@
 {
     "accessibility": {
-        "actions_font_family_no_default": "Шрыфт для дзеянняў (Па змаўчанні):",
         "all_tiles_in_color": "Паказваць усе пліткі гульняў у колеры",
-        "content_font_family_no_default": "Шрыфт для змесціва (Па змаўчанні: ",
         "fonts": "Шрыфты",
         "title": "Даступнасць",
         "zoom": "Маштаб",
@@ -23,7 +21,6 @@
     "All": "Усе",
     "anticheat": {
         "anticheats": "Антычыты",
-        "may_not_work": "Ён можа не працаваць з-за адмоўленай або парушанай падтрымкі антычытаў.",
         "reference": "Спасылка",
         "source": "Крыніца",
         "status": "Стан",
@@ -66,10 +63,6 @@
                 "message": "Бутэлька CrossOver «{{bottle_name}}» не існуе, немагчыма запусціць!",
                 "title": "Бутэлька CrossOver не знойдзена"
             },
-            "diskspace": {
-                "message": "Недастаткова вольнага месца на дыску",
-                "title": "Няма месца"
-            },
             "dxvk": {
                 "message": "Памылка ўсталявання DXVK/VKD3D! Праверце сваё злучэнне!",
                 "title": "Памылка DXVK/VKD3D"
@@ -87,31 +80,15 @@
                 "message": "Адбылося непадхопленае выключэнне:{{newLine}}{{error}}{{newLine}}{{newLine}} Паведаміце аб выключэнні ў нашым рэпазітары Github.",
                 "title": "Адбылося неўлоўленае выключэнне!"
             },
-            "update": {
-                "message": "Нешта пайшло не так з абнаўленнем, праверце журналы або паўтарыце спробу пазней!",
-                "title": "Памылка абнаўлення"
-            },
-            "wine-not-found": {
-                "invalid": "The selected wine version was not found. Install it or select a different version in the game's settings{{newline}}Version: {{version}}{{newline}}Path: {{path}}",
-                "message": "No Wine Version Selected. Check Game Settings!",
-                "title": "Wine Not Found"
-            },
             "winetricks": {
                 "message": "Winetricks вярнуў наступную памылку падчас выканання:{{newLine}}{{error}}",
                 "title": "Памылка Winetricks"
             },
             "moving": "Памылка пры перамяшчэнні гульні {{error}}",
-            "ubisoft-connect": {
-                "message": "Збой усталявання Ubisoft Connect у прэфікс гульні. Праверце нашу вікі-старонку па адрасе https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/How-to-install-Ubisoft-Connect-on-Linux-and-Mac, каб усталяваць яго ўручную.",
-                "title": "Ubisoft Connect"
-            },
             "legendary": {
                 "generic": "Адбылася памылка! Паспрабуйце выйсці і ўвайсці ў свой уліковы запіс Epic. {{newline}}  {{error}}"
             },
             "steam": {
-                "error": "Выконвальны файл Steam не знойдзены. Магчыма ўсталяванне было скасавана карыстальнікам або адбыўся збой на баку Steam.",
-                "message": "Не ўдалося выканаць ўсталяванне Steam! Уважліва прачытайце інструкцыі і паспрабуйце яшчэ раз! {{paragraph}} {{error}}",
-                "title": "Памылка Steam",
                 "running": "",
                 "running-gamemode": "",
                 "exe-not-found": "",
@@ -137,17 +114,6 @@
                 "title": ""
             },
             "steam-move-no-library": ""
-        },
-        "info": {
-            "update": {
-                "changelog": "Адкрыць журнал змяненняў",
-                "detail": "Спампаваць абнаўленне ў фонавым рэжыме?",
-                "message": "Даступна новая версія!",
-                "message-finished": "Перазапусціць Heroic зараз?",
-                "title": "Heroic Games Launcher",
-                "title-finished": "Абнаўленне скончана",
-                "detailNoAutoupdate": "Аўтаматычныя абнаўленні не падтрымліваюцца для вашага фармату ўпакоўкі. Калі ласка, скарыстайцеся вашым менеджарам пакетаў для абнаўлення."
-            }
         },
         "no": "НЕ",
         "ok": "ОК",
@@ -182,7 +148,6 @@
             "title": "Ярлыкі"
         },
         "sync": {
-            "button": "Выбіраць",
             "error": "Няправільны шлях",
             "title": "Выберыце каталог захаванняў"
         },
@@ -231,11 +196,6 @@
         "dontShowAgain": "Больш не паказваць",
         "choose-nile-binary": "Выберыце выконвальны файл Nile",
         "update": "Абнаўленне",
-        "postpone": "Адкласці",
-        "changelog": "Журнал змяненняў",
-        "launchAnyway": "Усё адно запусціць гульню",
-        "shaderPreCachingDisabledMessage": "Папярэдняе кэшаванне шэйдараў Steam адключана. Каб гульня працавала належным чынам з UMU, уключыце яго ў наладах Steam у рэжыме працоўнага стала.",
-        "shaderPreCachingDisabledTitle": "Папярэдняе кэшаванне шэйдараў адключана",
         "cancel": "Скасаваць",
         "steam": {
             "cloudIncomplete": {
@@ -262,11 +222,8 @@
     },
     "button": {
         "cancel": "Скасаваць",
-        "go_to_library": "Перайсці ў бібліятэку",
         "login": "Увайсці",
         "sync": "Сінхранізацыя",
-        "syncing": "Сінхранізацыя",
-        "unsync": "Адмяніць сінхранізацыю",
         "continue": "Працягнуць",
         "close": "Закрыць",
         "backToLibrary": ""
@@ -308,7 +265,6 @@
         "label": {
             "disk": "Дыск",
             "speed": "Спампоўванне",
-            "unit": "",
             "disk-write": ""
         },
         "link": "Спампоўкі",
@@ -336,18 +292,7 @@
             "unlimited": "",
             "tooltip": "",
             "short": ""
-        },
-        "screen-off-error": {
-            "message": "",
-            "title": ""
-        },
-        "post-action": {
-            "shutdown": "",
-            "suspend": "",
-            "none": "",
-            "enable": ""
-        },
-        "screen-off": ""
+        }
     },
     "epic": {
         "offline-notification-body": "Анлайн-сэрвісы могуць часткова не працаваць, бо серверы Epic Games недаступны!",
@@ -435,20 +380,11 @@
     },
     "globalSettings": "Глабальныя налады",
     "GOG": "GOG",
-    "gog-store": "Крама GOG",
     "header": {
-        "hide_non_available_games": "Схаваць недаступныя гульні",
-        "ignore_hidden": "Ігнараваць схаванае",
         "platform": "Platform",
-        "show_all_games": "Паказаць усе гульні",
-        "show_available_games": "Паказаць недаступныя гульні",
         "show_favourites_only": "Паказаць толькі абранае",
-        "show_hidden": "Паказаць схаванае",
-        "store": "Адфільтраваць краму",
         "filters": "Фільтры",
-        "all_categories": "Усе катэгорыі",
         "show_installed_only": "Паказаць толькі ўсталяваныя",
-        "uncategorized": "Без катэгорыі",
         "categories": "Катэгорыі",
         "select_all": "Выбраць усё",
         "only": "толькі",
@@ -458,7 +394,6 @@
         "show_third_party_managed_only": "Паказваць толькі пад кіраваннем старонніх праграм",
         "show_updates_only": "Паказаць толькі гульні з абнаўленнямі",
         "platforms": "Platform",
-        "stores": "Крамы",
         "display": "",
         "hidden": "",
         "non_available": "",
@@ -476,7 +411,6 @@
         "custom_themes_path": "Не выкарыстоўвайце файлы CSS з ненадзейных крыніц. Калі вы сумняваецеся, папрасіце агляд на нашым канале Discord.",
         "custom_themes_wiki": "Праверце Wiki для атрымання больш падрабязнай інфармацыі аб даданні карыстальніцкіх тэм. Клікніце тут.",
         "dxvk": "DXVK - гэта ўзровень трансляцыі на аснове Vulkan для гульняў, якія працуюць на DirectX 9, 10 і 11. Уключэнне можа палепшыць сумяшчальнасць. Можа выклікаць праблемы, асабліва для старых гульняў DirectX.",
-        "dxvkfpslimit": "Усталёўвае абмежаванне частаты кадраў для гульняў DXVK",
         "esync": "Esync імкнецца паменшыць накладныя выдаткі на wineserver у гульнях з інтэнсіўнай загрузкай працэсара. Уключэнне можа палепшыць прадукцыйнасць.",
         "fsync": "Fsync накіраваны на памяншэнне накладных выдаткаў на wineserver у гульнях з інтэнсіўнай загрузкай працэсара. Уключэнне можа палепшыць прадукцыйнасць падтрымоўваных ядраў Linux.",
         "game_language": {
@@ -494,7 +428,6 @@
             "part7": " каб прапусціць праграму запуску ў некаторых гульнях і г.д."
         },
         "preferSystemLibs": "Карыстальніцкія версіі Wine (Wine-GE, Wine-Lutris) пастаўляюцца разам з залежнасцямі бібліятэкі. Пры ўключэнні гэтай опцыі гэтыя дастаўленыя бібліятэкі будуць ігнаравацца, і замест іх Wine загрузіць сістэмныя бібліятэкі. Папярэджанне! Калі залежнасці не выконваюцца, могуць узнікнуць праблемы.",
-        "primerun": "Выкарыстоўвайце спецыяльную відэакарту для візуалізацыі гульні ў сістэмах з некалькімі графічнымі працэсарамі. Патрэбны толькі на гульнявых наўтбуках або настольных кампутарах, якія выкарыстоўваюць абезгалоўлены графічны працэсар для візуалізацыі (NVIDIA Optimus, AMD CrossFire)",
         "steam_path": {
             "info": "Гэты шлях дазваляе Heroic вызначаць, якую версію Proton Steam выкарыстоўвае для дадання ў Steam гульняў, не звязаных з Steam."
         },
@@ -555,7 +488,6 @@
         "advertiseAvxForRosetta": "Уключае падтрымку набору інструкцый AVX пры запуску гульняў Windows праз Rosetta на камп'ютарах Apple Silicon Mac. Гэта можа спатрэбіцца для некаторых гульняў, такіх як Death Stranding, якім патрэбна падтрымка AVX.",
         "download_proton_steam": "Калі ўключана, GE-Proton будзе спампоўвацца непасрэдна ў каталог інструментаў сумяшчальнасці Steam замест шляху Heroic па змаўчанні. Будзе выкарыстоўвацца шлях Steam, зададзены ў наладзе «Шлях Steam па змаўчанні» вышэй.",
         "analytics": "Дазваляе Heroic збіраць 100% ананімныя даныя аб выкарыстанні, каб палепшыць праграму. Для ўступлення ў сілу патрабуецца перазапуск.",
-        "wine-hdr": "HDR паляпшае колеры, забяспечваючы больш яркія блікі і больш глыбокую кантрастнасць. Каб HDR працаваў, яго павінны падтрымліваць і дысплей, і гульня.",
         "wine-wayland": "Эксперыментальны драйвер Wine-Wayland дазваляе гульням запускацца з выкарыстаннем пратакола дысплея Wayland. Уключэнне драйвера можа прывесці да збою некаторых гульняў.",
         "WoW64": "Рэжым Wine WoW64 дазваляе запускаць 32-бітныя гульні Windows на 64-бітным Wine. Уключэнне можа палепшыць прадукцыйнасць, але таксама можа прывесці да збою старых 32-бітных гульняў.",
         "nvidiaprime": {
@@ -576,10 +508,7 @@
     },
     "info": {
         "heroic": {
-            "beta": "Beta",
             "click-to-see-changelog": "Націсніце, каб убачыць журнал змяненняў",
-            "newReleases": "Даступна абнаўленне!",
-            "stable": "Стабільны",
             "version": "Heroic Version"
         },
         "save-sync": {
@@ -593,9 +522,6 @@
         "requirements": "Сістэмныя патрабаванні",
         "warning": "Папярэджанне",
         "wine-path": "Шлях Wine",
-        "wine-prefix": {
-            "title": "Прэфікс Wine"
-        },
         "wine-repfix": {
             "message": "Wine выкарыстоўвае тое, што называецца WINEPREFIX для інкапсуляцыі праграм Windows. Гэты прэфікс змяшчае файлы канфігурацыі Wine і прайграванне іерархіі файлаў C: (асноўнага дыска ў АС Windows). У гэтай копіі дыска C: захоўваюцца файлы захавання гульні і залежнасці, усталяваныя праз winetricks."
         },
@@ -641,13 +567,9 @@
     },
     "login": {
         "alternative_method": "Альтэрнатыўны метад уваходу",
-        "epic": "Уваход у Epic Games",
         "gog": "Уваход у GOG",
         "message": "Увайдзіце са сваёй платформы. Вы можаце ўвайсці на больш чым адну платформу адначасова.",
-        "amazon": "Уваход у Amazon",
         "old-mac": "Ваша версія macOS: {{version}}. Для ўваходу патрабуецца macOS 12 або навей.",
-        "zoom": "",
-        "itchio": "",
         "button": "Увайсці",
         "logout_confirm": {
             "message": "Вы ўпэўнены, што хочаце выйсці?",
@@ -663,7 +585,6 @@
                 "message": ""
             }
         },
-        "logged_in": "Увайсці",
         "title_steam": "",
         "description_amazon": "",
         "description_steam": "",
@@ -675,7 +596,6 @@
         "description_itchio": "",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": "",
         "status": {
             "connected": "",
             "connected_as": "",
@@ -724,7 +644,6 @@
         },
         "moved": "Перамяшчэнне завершана",
         "moving": "Перамяшчэнне гульні",
-        "new-heroic-version": "Выйшла новая версія Heroic!",
         "refresh": {
             "error": "Немагчыма атрымаць выпускі з апстрыму, магчыма, з-за абмежаванняў Github API! Паўтарыце спробу пазней."
         },
@@ -753,7 +672,6 @@
         "advanced": {
             "key": "Назва пераменнай",
             "placeHolderKey": "NAME",
-            "placeHolderValue": "Напрыклад: Шлях/Да/Дадатковыя файлы",
             "title": "Пераменныя асяроддзя",
             "value": "Значэнне",
             "placeHolderV": ""
@@ -861,7 +779,6 @@
         "autosync": "Аўтасінхранізацыя захоўвае",
         "autovkd3d": "Аўтаматычнае ўсталяванне/абнаўленне VKD3D на прэфіксе",
         "change-target-exe": "Выберыце альтэрнатыўны EXE для запуску",
-        "checkForUpdatesOnStartup": "Правяраць наяўнасць абнаўленняў Heroic пры запуску",
         "crossover-version": "Версія Crossover/Wine",
         "custom_themes_path": "Шлях карыстальніцкіх тэм",
         "customWineProton": "Карыстальніцкія шляхі Wine/Proton",
@@ -872,7 +789,6 @@
         "disable_controller": "Адключыць навігацыю Heroic з дапамогай кантролера",
         "discordRPC": "Уключыць Discord Rich Presence",
         "download-no-https": "Спампоўваць гульні без выкарыстання HTTPS (карысна для CDN, напрыклад, LanCache)",
-        "dxvkfpslimit": "Ліміт FPS (DX9, 10 і 11)",
         "egs-sync": "Сінхранізаваць з усталяванымі гульнямі EGS.",
         "enableFSRHack": "Уключыць FSR Hack (версія Wine павінна падтрымліваць гэта)",
         "eosOverlay": {
@@ -911,11 +827,8 @@
         },
         "library_top_section": "Верхні раздзел бібліятэкі",
         "log": {
-            "copy-to-clipboard": "Скапіраваць змесціва журнала ў буфер абмену",
-            "current-log": "Current log",
             "instructions": "Далучайцеся да нашага Discord і шукайце раздзел «#-падтрымка». Прачытайце замацаваную тэму \"Спачатку прачытайце мяне | Часта задаваныя пытанні\" і выконвайце інструкцыі, каб падзяліцца гэтымі журналамі і любой адпаведнай інфармацыяй аб вашай праблеме.",
             "instructions_title": "Як паведаміць аб праблеме?",
-            "last-log": "Апошні часопіс",
             "no-file": "Файл журнала не знойдзены",
             "show-in-folder": "Паказаць файл журнала ў папке",
             "join-heroic-discord": "Далучайцеся да нашага Discord",
@@ -981,7 +894,6 @@
         "prefered_language": "Пажаданая мова (код мовы)",
         "preferSystemLibs": "Аддаю перавагу сістэмным бібліятэкам",
         "runexe": {
-            "message": "Перацягніце файлы сюды",
             "title": "Select EXE to Run",
             "description": ""
         },
@@ -996,7 +908,6 @@
         "select_theme": "Выберыце тэму",
         "showfps": "Паказаць FPS (DX9, 10 і 11)",
         "start-in-tray": "Пачаць у згорнутым выглядзе",
-        "steamruntime": "Выкарыстоўвайце Steam Runtime",
         "winecrossoverbottle": "Бутэлька CrossOver",
         "wineprefix": "Папка WinePrefix",
         "wineversion": "Версія Wine",
@@ -1008,13 +919,9 @@
         "alt-nile-bin": "Выберыце альтэрнатыўны двайковы файл Nile",
         "autodxvknvapi": "Аўтаматычнае ўсталяванне/абнаўленне DXVK-NVAPI на прэфіксе",
         "experimental_features": {
-            "enableNewShinyFeature": "Новая бліскучая функцыя",
-            "automaticWinetricksFixes": "Аўтаматычнае ўжыванне вядомых выпраўленняў",
             "enableHelp": "Кампанент даведкі",
-            "umuSupport": "Выкарыстоўваць umu у якасці асяроддзя выканання Proton",
             "enableNewDesign": "Новы дызайн",
             "cometSupport": "Падтрымка Comet",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "disablePlaytimeSync": "Адключыць сінхранізацыю часу гульні",
@@ -1030,7 +937,6 @@
             "enableUpscaling": "Уключыць маштабаванне",
             "missingMsg": "Нам не ўдалося знайсці gamescope у PATH. Усталюйце яго ці дадайце ў PATH.",
             "enableForceGrabCursor": "Уключыць прымусовае захопліванне курсора",
-            "missingMsgFlatpak": "Нам не ўдалося знайсці сумяшчальную версію Gamescope. Усталюйце flatpak-пакет Gamescope з асяроддзем выканання версіі 25.08 і перазапусціце Heroic.",
             "warningFlatpak": "Нам не ўдалося знайсці сумяшчальную версію Gamescope. Усталюйце flatpak-пакет Gamescope з асяроддзем выканання версіі 25.08 і перазапусціце Heroic.",
             "enableHDR": "Уключыць HDR",
             "additionalOptionsWarning": "",
@@ -1061,11 +967,6 @@
             "warning": "Папярэджанне: гэта тычыцца ўсяго фронтэнда. Гэта азначае, що няправільны стыль можа зрабіць Heroic непрыдатным для выкарыстання. Пры неабходнасці налады можна змяніць уручную ў `~/.config/heroic/config.json`. НЕ капіюйце стылі з крыніц, якім вы не давяраеце."
         },
         "dxfpslimit": "Абмежаваць FPS у гульнях DirectX",
-        "allow_non_ge_proton": {
-            "confirmation": {
-                "title": "Вы ўпэўнены?"
-            }
-        },
         "show_valve_proton": {
             "confirmation": {
                 "title": "Вы ўпэўнены?",
@@ -1083,7 +984,6 @@
         "wineWayland": "Уключыць Wine-Wayland (эксперыментальная версія) (версія Wine павінна падтрымліваць гэтую функцыю)",
         "WoW64": "Уключыць WoW64 (эксперыментальная версія)",
         "scripts": "",
-        "enable-quick-sync-menu": "",
         "start-in-console-mode": "",
         "disable_gog_presence": "",
         "steamRuntime": {
@@ -1111,7 +1011,6 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
@@ -1130,7 +1029,6 @@
         "wow64": {
             "description": ""
         },
-        "hdr-description": "",
         "showfps-description": "",
         "hideChangelogsOnStartup-description": "",
         "disableGOGAffiliate": "",
@@ -1168,14 +1066,11 @@
         },
         "enableFSRHack-description": "",
         "offlinemode-description": "",
-        "checkForUpdatesOnStartup-description": "",
         "disableUMU-description": "",
         "gamemode-description": "",
         "alt-aurelia-bin": "Выберыце альтэрнатыўны двайковы файл Legendary",
         "steamLaunchTarget": {
             "downloadBuild": "Спампоўванне",
-            "missingBuild": "Усяго спампавана",
-            "missingRuntime": "VCRuntime не ўсталяваны",
             "info": {
                 "none": "",
                 "runtime": "",
@@ -1243,7 +1138,6 @@
         "backups-restored-body": "",
         "gamepad-deadzone": "",
         "fsr4Upgrade-description": "",
-        "backupSize": "",
         "dlssUpgrade-description": "",
         "backups-error-incomplete": "",
         "backups-restored-title": "",
@@ -1346,7 +1240,6 @@
             "log": "Журнал",
             "other": "Іншае",
             "sync": "Сінхранізацыя захаванняў з воблакам",
-            "wineExt": "Wine Extensions",
             "systemInformation": "Інфармацыя аб сістэме",
             "gamescope": "Gamescope",
             "legacy": "",
@@ -1359,39 +1252,25 @@
         "open-config-file": "Адкрыйце файл канфігурацыі",
         "reset-heroic": "Скінуць Heroic",
         "saves": {
-            "label": "Save Location:",
-            "warning": "Функцыя захавання ў воблаку знаходзіцца ў стане бэта-тэставання, зрабіце рэзервовую копію захаванняў перад сінхранізацыяй (на выпадак, калі нешта пойдзе не так)",
             "not_supported": "Гэтая гульня не падтрымлівае захаванні ў воблаку.",
             "gog_linux_native_warning": "Гульні для Linux не падтрымліваюць функцыю захавання ў воблаку GOG. Замест гэтага выкарыстоўвайце версію для Windows."
         },
         "systemInformation": {
             "cpu": "ЦП:",
             "gpuWithNumber": "ГП {{number}}:",
-            "cpuDescription": "{{numOfCores}}x {{modelName}}",
-            "legendaryVersion": "Legendary: {{legendaryVersion}}",
-            "systemSpecifications": "Характарыстыкі сістэмы:",
             "steamDeck": "Steam Deck {{model}}",
             "gpuDriver": "Драйвер: {{driverVersion}}",
             "os": "Аперацыйная сістэма:",
             "gpu": "ГП:",
-            "gogdlVersion": "Gogdl: {{gogdlVersion}}",
             "osVersion": "Версія {{versionNumber}}",
             "osNameFlatpak": "{{osName}} (унутры Flatpak)",
             "software": "ПЗ:",
-            "memoryStats": "{{percentUsed}}% выкарыстана ({{usedGib}} / {{totalGib}}",
             "systemModel": "Мадэль сістэмы:",
-            "showDetailed": "Паказаць падрабязныя характарыстыкі сістэмы",
             "memory": "Аб'ём памяці:",
             "copyToClipboard": "Скапіяваць у буфер абмену",
-            "heroicVersion": "Heroic: {{heroicVersion}}",
-            "nileVersion": "Nile: {{nileVersion}}",
-            "cometVersion": "Версія Comet: {{cometVersion}}",
             "memoryUsage": "",
             "cpuCores": "",
             "memoryPercent": ""
-        },
-        "experimental_features": {
-            "title": "Эксперыментальныя асаблівасці"
         },
         "gamescope": {
             "searchMsg": "Ідзе пошук выконвальнага файла gamescope."
@@ -1418,7 +1297,6 @@
                 "help5": "Інфармацыя пра бібліятэку Amazon (спіс гульняў, інфармацыя пра дыялог усталёўкі)",
                 "description": ""
             },
-            "details": "Падрабязнасці",
             "resetHeroic": {
                 "help": "Гэта выдаліць усе налады і кэшаванне, але не выдаліць усталяваныя гульні або ўліковыя даныя Epic. Пасля гэтага партатыўныя версіі (AppImage, WinPortable, ...) Heroic трэба перазапусціць уручную.",
                 "description": ""
@@ -1451,7 +1329,6 @@
             "system": "",
             "maintenance": "",
             "behaviour": "",
-            "binaries": "",
             "graphics": "",
             "runtimes": "",
             "gameplay": "",
@@ -1541,10 +1418,7 @@
     },
     "Settings": "Налады",
     "sidebar": {
-        "collapse": "Collapse sidebar",
-        "uncollapse": "Uncollapse sidebar",
-        "console": "",
-        "storesLogin": "Уваход у краму"
+        "console": ""
     },
     "status": {
         "installing": "Усталяванне",
@@ -1561,7 +1435,6 @@
     },
     "toolbox": {
         "settings": {
-            "default-wineprefix": "Выберыце тэчку прэфікса па змаўчанні для новых канфігурацый",
             "wineprefix": "Выберыце папку для новых прэфіксаў Wine"
         }
     },
@@ -1581,17 +1454,12 @@
         "edit": "",
         "remove": ""
     },
-    "Update Available!": "Даступна абнаўленне!",
     "userselector": {
-        "discord": "Discord",
         "logging_out": "Выхад з сістэмы",
         "logout": "Выйсці з уліковага запісу",
-        "logout_confirmation": "Вы ўпэўнены, што хочаце выйсці?",
-        "manageaccounts": "Кіраванне ўліковымі запісамі",
         "quit": "Выйсці",
         "cancel": "Скасаваць",
-        "quitMessage": "Сапраўды хочаце выйсці?",
-        "manage": ""
+        "quitMessage": "Сапраўды хочаце выйсці?"
     },
     "webview": {
         "controls": {
@@ -1612,7 +1480,6 @@
             "title": "Менеджар Wine",
             "unzipping": "Распакоўка",
             "search": "",
-            "loading": "",
             "open_folder": "",
             "update": "Абнаўленне",
             "settings": "Налады",
@@ -1623,13 +1490,6 @@
         "size": "Памер",
         "notes": ""
     },
-    "externalLink": {
-        "dontAskAgain": "Больш не пытаць",
-        "warning": "Вы збіраецеся адкрыць знешнюю спасылку."
-    },
-    "wiki_info": {
-        "not_found": "Мы не змаглі знайсці дадатковую інфармацыю."
-    },
     "dlc": {
         "actions": "Дзеянні",
         "size": "Памер",
@@ -1638,7 +1498,6 @@
         "noDlcFound": "DLC не знойдзены"
     },
     "amazon": "Amazon",
-    "prime-gaming": "Prime Gaming",
     "Amazon Games": "Amazon Games",
     "winetricks": {
         "install": "Усталяваць",
@@ -1674,7 +1533,6 @@
     },
     "emptyLibrary": {
         "noResults": "Бягучыя фільтры не далі вынікаў.",
-        "noGames": "Ваша бібліятэка пустая.<br /><br />Націсніце тут, каб увайсці ў сістэму з дапамогай сваіх уліковых запісаў Epic, GOG.com або Amazon. Пасля гэтага вашы гульні з'явяцца тут, у бібліятэцы.<br /><br />Каб выкарыстоўваць гульні або праграмы з іншых крыніц, націсніце, каб дадаць іх уручную.",
         "description": "",
         "noResultsTitle": "",
         "title": "",
@@ -1701,50 +1559,24 @@
         "back": "Назад",
         "next": "Далей",
         "sidebar": {
-            "downloads": "Назіранне за спампоўваннем і ўсталяваннем гульняў, а таксама кіраванне працэсам.",
-            "settings": "Наладзьце параметры Heroic, налады гульні па змаўчанні, праверце журналы і шмат іншага.",
             "version": "Праверце бягучую версію Heroic, націсніце на яе, каб убачыць апошні спіс змяненняў, і атрымайце доступ да гэтага тура праз значок даведкі.",
             "welcome": {
-                "title": "Бакавая панэль навігацыі",
                 "intro": "Вітаем у Heroic! Гэтая бакавая панэль змяшчае ўсе параметры навігацыі для вывучэння праграмы."
             },
-            "wine": "Кіруйце або спампуйце новую версію Wine/Proton/GPTK для запуску гульняў Windows на Linux або macOS.",
-            "accessibility": "Атрымайце доступ да функцый даступнасці, каб наладзіць свой досвед.",
-            "library": "Атрымайце доступ да сваёй бібліятэкі гульняў з розных крам у адным месцы.",
-            "docs": "Азнаёмцеся з дакументацыяй, каб атрымаць дапамогу па выкарыстанні Heroic.",
-            "login": "Увайдзіце ў свае акаўнты ў краме гульняў, каб атрымаць доступ да сваёй бібліятэкі.",
-            "accounts": "Кіруйце падлучанымі ўліковымі запісамі крам (Epic, GOG, Amazon), выходзьце з іх або ўваходзьце ў іх.",
-            "community": "Далучайцеся да нашай суполкі на Discord і падтрымайце развіццё Heroic.",
-            "quit": "Бяспечна выйсці з праграмы.",
-            "stores": "Праглядайце і купляйце гульні ў розных крамах, у тым ліку Epic, GOG і Amazon.",
-            "communityIntro": "",
             "general": "",
             "versionTitle": "",
-            "communitySectionTitle": "",
             "welcomeTitle": "Вітаем у Heroic!",
             "generalTitle": "Агульныя"
         },
         "library": {
-            "sortOptions": "Націсніце тут, каб адсартаваць гульні ў алфавітным парадку.",
-            "steamInstall": "Выкарыстоўвайце гэту кнопку, каб усталяваць версію Steam для Windows і гуляць у гульні Windows з дапамогай Crossover, Wine або GPTK.",
             "welcome": {
-                "intro2": "Калі бібліятэка пустая, абавязкова ўвайдзіце ў сістэму са сваімі ўліковымі запісамі, выкарыстоўваючы раздзел «Кіраванне ўліковымі запісамі» на бакавой панэлі, або дадайце свае ўласныя гульні, націснуўшы кнопку «Дадаць гульню» вышэй.",
-                "title": "Вітаем у Heroic!",
-                "title2": "Кіраванне бібліятэкай!",
                 "intro": "Вітаем у бібліятэцы Heroic! Тут можна паглядзець усе свае гульні з розных крам."
             },
-            "filters": "Фільтруйце гульні па краме, платформе, улюбёным і іншым, выкарыстоўваючы гэтыя параметры.",
             "end": {
-                "title": "Прыемных вам гульняў!",
                 "intro": "Вось і ўсё! Атрымлівайце асалоду ад гульняў і весяліцеся!"
             },
             "search": "Выкарыстоўвайце радок пошуку, каб знайсці свае гульні.",
-            "sortInstalled": "Сартаваць гульні па статусе ўсталявання.",
-            "categories": "Арганізуйце свае гульні па катэгорыях, каб падтрымліваць парадак.",
-            "refresh": "Абнавіце сваю бібліятэку, каб праверыць наяўнасць новых гульняў або абнаўленняў.",
             "gameCard": "Націсніце левай кнопкай мышы на карту гульні, каб перайсці на старонку гульні і паглядзець падрабязную інфармацыю і змяніць налады, або націсніце правай кнопкай мышы, каб адкрыць кантэкстнае меню.",
-            "viewToggle": "Пераключэнне выгляду вашых гульняў паміж сеткай і спісам.",
-            "addGame": "Дадайце свае ўласныя гульні або праграмы ў бібліятэку, націснуўшы тут. Гэта можа быць што заўгодна, нават URL-адрасы браўзера.",
             "sectionActionsTitle": "",
             "filterControls": "",
             "welcomeTitle": "",
@@ -1761,12 +1593,6 @@
         "skip": "Прапусціць",
         "startTour": "Пачаць азнаямленне",
         "done": "Гатова"
-    },
-    "notification": {
-        "steam": {
-            "error": "Не ўдалося выканаць ўсталяванне Steam! Уважліва прачытайце інструкцыі і паспрабуйце яшчэ раз!",
-            "success": "Steam для Windows паспяхова ўсталяваны!"
-        }
     },
     "analyticsModal": {
         "disable": "Адключыць",
@@ -1785,8 +1611,6 @@
     "launch": {
         "options": "Параметры запуску..."
     },
-    "amazon-luna": "",
-    "zoom-store": "",
     "discounts": {
         "region": {
             "countries": {
@@ -1825,16 +1649,11 @@
             "label": ""
         },
         "filters": {
-            "moreFilters": "",
             "ageRating": "",
-            "os": "Аперацыйная сістэма:",
             "price": "",
-            "activeCount_other": "",
             "hideDlcs": "",
             "ageRatingOption": "",
             "genres": "",
-            "activeCount_one": "",
-            "lessFilters": "",
             "rating": "",
             "sort": "",
             "genresPlaceholder": "",
@@ -1880,11 +1699,6 @@
         "currency": {
             "label": ""
         },
-        "view": {
-            "label": "",
-            "list": "",
-            "grid": ""
-        },
         "storeBadge": {
             "gmgDrmHint": "",
             "gmgHint": "",
@@ -1906,12 +1720,6 @@
         }
     },
     "console": {
-        "update": {
-            "hintPrefix": "",
-            "body": "",
-            "title": "",
-            "hintSuffix": ""
-        },
         "sort": {
             "last_played": "Апошні запуск",
             "label": "",
@@ -1927,7 +1735,6 @@
             "launch": "",
             "sort": "",
             "navigate": "",
-            "quit": "Выйсці",
             "change_store": "",
             "hold_quit": "",
             "toggle_installed": ""
@@ -2006,64 +1813,6 @@
         }
     },
     "Accounts": "",
-    "itchio-store": "",
-    "Update available!": "Даступна абнаўленне!",
-    "support": {
-        "actions": {
-            "open": "Адкрыць",
-            "sendEmail": "",
-            "shop": "",
-            "copyEmail": ""
-        },
-        "donations": {
-            "github": {
-                "description": ""
-            },
-            "kofi": {
-                "description": ""
-            },
-            "description": "",
-            "paypal": {
-                "description": ""
-            },
-            "patreon": {
-                "description": ""
-            },
-            "title": ""
-        },
-        "affiliates": {
-            "title": "",
-            "gmg": {
-                "description": ""
-            },
-            "humble": {
-                "description": ""
-            },
-            "description": "",
-            "gog": {
-                "description": ""
-            }
-        },
-        "email": {
-            "label": ""
-        },
-        "title": "",
-        "tags": {
-            "gameKeys": "",
-            "tip": "",
-            "bundles": "",
-            "sponsor": "",
-            "membership": "",
-            "drmFree": "",
-            "donation": ""
-        },
-        "description": "",
-        "partnerships": {
-            "title": "",
-            "description": ""
-        },
-        "headline": ""
-    },
     "cloudSync": {
         "back": "Назад",
         "button": {
@@ -2287,7 +2036,6 @@
     "uncategorized": "Без катэгорыі",
     "zoom": {
         "collections": {
-            "back": "Назад",
             "gameGroup": "Назва гульні",
             "close": "Закрыць",
             "extrasSummary_other": "",

@@ -19,10 +19,6 @@
         "part7": "valtuutuskoodinumero",
         "part8": "syötelaatikkoon alla sekä napsauta sisäänkirjautumisen painiketta."
     },
-    "status": {
-        "error": "Virhe",
-        "loading": "Ladataan pelilistaa, odota hetki"
-    },
     "welcome": "Tervetuloa!",
     "itchio": {
         "paste_and_login": "",

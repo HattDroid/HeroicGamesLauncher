@@ -1,5 +1,4 @@
-import { buildMacOsShortcutLaunchCommand } from '../macos_shortcut'
-import { addShortcuts } from '../shortcuts'
+import { buildMacOsShortcutLaunchCommand, addShortcuts } from '../shortcuts'
 import { addNonSteamGame } from '../../nonesteamgame/nonesteamgame'
 import { GlobalConfig } from 'backend/config'
 import type { Game } from 'common/types/game_manager'

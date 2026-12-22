@@ -19,10 +19,6 @@
         "part7": "authorization code nummer",
         "part8": "in het invoervak hier onder, en klik op de login knop."
     },
-    "status": {
-        "error": "Error",
-        "loading": "Spellen lijst word geladen, geduld alstublieft"
-    },
     "welcome": "Welkom!",
     "itchio": {
         "paste_and_login": "",

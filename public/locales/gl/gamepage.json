@@ -11,7 +11,6 @@
             "message": "Isto pode levar moito tempo, estás seguro?",
             "path": "Selecciona a localización de destino",
             "title": "Mover instalación do xogo",
-            "steamMessage": "",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -69,7 +68,6 @@
         "wineprefix": "Seleccione o cartafol co Prefixo de Wine",
         "yes": "Sí",
         "close": "Pechar",
-        "select-install-path": "Seleccionar localización da instalación de Steam",
         "selectLaunchOption": {
             "title": "Seleccione opción de arranque ({{seconds}}s)",
             "body": "Por favor, selecciona unha opción de arranque para este xogo (pódese modificar máis adiante na configuración do xogo):"
@@ -105,7 +103,6 @@
         },
         "remove_from_favourites": "Eliminar dos favoritos",
         "remove_from_recent": "Eliminar de recentes",
-        "run-exe-first": "Executar instalador primeiro",
         "running-setup": "Executando configuración",
         "sideload": {
             "edit": "Editar aplicación/xogo"
@@ -168,11 +165,9 @@
         "modify": "Modificar instalación",
         "changelogFor": "Rexistro de cambios para {{gameTitle}}",
         "extra_info": "Información adicional",
-        "install_info": "Información sobre a instación",
         "achievements": "Logros",
         "details": "Detalles do xogo",
         "tabs": "",
-        "overview": "",
         "hoursPlayedShort": "",
         "about": "Sobre",
         "detailsSection": "Detalles",
@@ -210,14 +205,11 @@
         "size": "Tamaño",
         "syncsaves": "Sincronizar gardados",
         "version": "Versión",
-        "apple-gaming-wiki": "Clasificación de AppleGamingWiki",
         "clickToOpen": "Fai clic para abrir",
         "game-scores": "Puntuacións do xogo",
-        "installedInfo": "Información instalada",
         "protondb-compatibility-info": "Nivel de compatibilidade de Proton",
         "steamdeck-compatibility-info": "Compatibilidade con SteamDeck",
         "third-party-app": "Administrador de terceiros",
-        "genres": "Xéneros",
         "steamdeck": {
             "unsupported": "Non compatible",
             "verified": "",
@@ -225,7 +217,6 @@
             "playable": ""
         },
         "developer": "",
-        "dlcs": "DLCs",
         "dlc": {
             "enabled": "",
             "notBought": "",
@@ -304,33 +295,6 @@
             "syncing": "Sincronización de gardados"
         },
         "launching": "Lanzando",
-        "ubisoft": "Instalación de Ubisoft Connect",
-        "steam": {
-            "installing": "Instalando",
-            "pleaseWait": "Por favor, espere...",
-            "installation": "Instalación de Steam",
-            "abort": "Abortar Instalación",
-            "cancel": "Cancelar Instalación",
-            "compatibility": "Ten en conta que non todos os xogos van funcionar e, aínda que o fagan, pode que non o fagan correctamente.",
-            "compatibility-layer-not-available": "Capa de compatibilidade non dispoñible. Por favor, descarga unha desde \"Axustes > Wine Manager\" primeiro.",
-            "crossover": "Se Crossover está instalado non é necesario usar esta función, xa que Crossover pode executar Steam.",
-            "downloading": "Descargando {{percent}}%",
-            "hardware": "Apple Silicon M1+ (para Macs con chip Intel, Steam funciona usando Crossover)",
-            "install": "Instalar Steam",
-            "install-path": "Localización da Instalación de Steam",
-            "install-tooltip": "Isto vai instalar a versión de Windows de Steam, que se executará usando unha capa de compatibilidade de Heroic.\n\n    Algúns xogos, especialmente títulos antigos, xogos novos en 3D, ou xogos con software antitrampas poden non funcionar correctamente. \n\n    ",
-            "launch": "Executar Steam usando a capa de compatibilidade de Heroic",
-            "launching": "Executando Steam...",
-            "macOS": "macOS 14.0 ou máis novo",
-            "notification": "Heroic notificará cando remate a instalación.",
-            "patience": "Se desexa continuar, por favor sexa paciente xa que pode levar uns minutos para rematar dependendo da súa conexión a internet e configuración do sistema.",
-            "ram": "8GB de RAM",
-            "recommended": "Características recomendadas para unha mellor experiencia",
-            "select-path": "Selecionar localización da instación de Steam",
-            "specificVersion-pt1": "Isto descargará unha versión específica de Steam desde",
-            "specificVersion-pt2": "archive.org",
-            "specificVersion-pt3": "feita para que funcione a través de Heroic, xa que as novas versións de Steam non funcionan en macOS."
-        },
         "redist": "Instalando redistribuíbles",
         "winetricks": "Instalando paquetes de Winetricks",
         "releaseDate": "Data de publicación",
@@ -395,7 +359,6 @@
             "title": "Importante! Estás engadindo un xogo de Epic/GOG/Amazon? Fai clic aquí!"
         },
         "images": {
-            "summary": "Abrir cartafol de gardados",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -526,7 +489,6 @@
         "other": "Outros"
     },
     "status": {
-        "clickToUpdate": "Premer para actualizar",
         "gameNotAvailable": "Xogo non dispoñible",
         "hasUpdates": "Nova versión dispoñíbel!",
         "installed": "Instalado",
@@ -543,10 +505,8 @@
         "uninstalling": "Desinstalando",
         "updating": "Actualización do xogo",
         "playing": "Xogando",
-        "moving-files": "Movendo o ficheiro '{{file}}': {{percent}}%",
         "syncingSaves": "Sincronizando gardados",
         "launching": "Lanzando",
-        "ubisoft": "Instalación de Ubisoft",
         "downloading": "Descargando",
         "extracting": "Extraendo",
         "goodie": "Non instalable",
@@ -574,10 +534,8 @@
         "settings": "Axustes",
         "store": "Páxina da tenda",
         "verify": "Verificar e reparar",
-        "extraInfo": "Información extra",
         "logs": "Rexistros",
         "categories": "Categorías",
-        "more": "",
         "options": "Options"
     },
     "help": {

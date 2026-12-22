@@ -1,5 +1,5 @@
 import { ProductsEndpointData } from 'common/types/gog'
-import { productToGameInfo } from '../unified_info'
+import { productToGameInfo } from '../metadata'
 
 describe('productToGameInfo', () => {
   it('maps product API metadata into a usable GOG library entry', () => {

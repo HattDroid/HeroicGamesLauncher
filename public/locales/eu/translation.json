@@ -1,8 +1,6 @@
 {
     "accessibility": {
-        "actions_font_family_no_default": "Actions Font Family (Default: ",
         "all_tiles_in_color": "Erakutsi joko-lauza guztiak koloreekin",
-        "content_font_family_no_default": "Content Font Family (Default: ",
         "fonts": "Letra-tipoak",
         "title": "Erabilerraztasuna",
         "zoom": "Zoom",
@@ -23,7 +21,6 @@
     "All": "Dena",
     "anticheat": {
         "anticheats": "Antitranpak",
-        "may_not_work": "Posible da ez funtzionatzea antitranpa sistema ukatu edo apurtutako batengatik.",
         "reference": "Erreferentzia",
         "source": "Iturria",
         "status": "Egoera",
@@ -66,10 +63,6 @@
                 "message": "CrossOver botila \"{{bottle_name}}\" ez da existitzen, ezin da abiarazi!",
                 "title": "Ez da CrossOver botila aurkitu"
             },
-            "diskspace": {
-                "message": "Ez dago espazio nahikorik diskoan",
-                "title": "Espaziorik ez"
-            },
             "dxvk": {
                 "message": "Errorea DXVK/VKD3D instalatzean! Egiaztatu zure konexioa mesedez!",
                 "title": "DXVK/VKD3D errorea"
@@ -87,24 +80,11 @@
                 "message": "Errore bat gertatu da: {{newLine}} {{error}} {{newLine}} {{newLine}} Eman errorea gure GitHub biltegian.",
                 "title": "Harrapatu gabeko Salbuespena gertatu da!"
             },
-            "update": {
-                "message": "Zerbait gaizki joan da eguneratzean, mesedez egiaztatu erregistroak edo saiatu berriz geroago!",
-                "title": "Eguneraketa errorea"
-            },
-            "wine-not-found": {
-                "invalid": "Wine bertsio hautatua ez da aurkitu. Instalatu edo hautatu beste bat {{newline}} Bertsioa: {{version}} {{newline}} Kokapena: {{path}}",
-                "message": "Ez da Wine bertsioa hautatu. Egiaztatu jokoaren konfigurazioa!",
-                "title": "Wine ez da aurkitu"
-            },
             "winetricks": {
                 "message": "Winetricks-ek errore hau itzuli du exekuzioan:{{newLine}}{{error}}",
                 "title": "Winetricks errorea"
             },
             "moving": "Errorea jokoa mugitzean {{error}}",
-            "ubisoft-connect": {
-                "title": "Ubisoft Connect",
-                "message": "Ezin izan da instalatu Ubisoft Connect jokoaren aurrizkian. Begiratu gure wiki orria https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/How-to-install-Ubisoft-Connect-on-Linux-and-Mac helbidean modu egokian instalatzeko."
-            },
             "legendary": {
                 "generic": "Akats bat gertatu da! Saiatu saioa amaitzen eta saioa hasten zure Epic kontuan. {{newline}} {{error}}"
             },
@@ -134,17 +114,6 @@
                 "title": ""
             },
             "steam-move-no-library": ""
-        },
-        "info": {
-            "update": {
-                "changelog": "Ireki aldaketa erregistroa",
-                "detail": "Eguneraketa atzeko planoan deskargatu nahi duzu?",
-                "message": "Bertsio berri bat eskuragarri dago!",
-                "message-finished": "Heroic berrabiarazi nahi duzu?",
-                "title": "Heroic Games Launcher",
-                "title-finished": "Eguneraketa bukatu da",
-                "detailNoAutoupdate": ""
-            }
         },
         "no": "EZ",
         "ok": "Adoz",
@@ -179,7 +148,6 @@
             "title": "Lasterbideak"
         },
         "sync": {
-            "button": "Aukeratu",
             "error": "Ibilbideak ez du balio",
             "title": "Aukeratu gordetzeko direktorioa"
         },
@@ -228,8 +196,6 @@
         "dontShowAgain": "Ez erakutsi berriro",
         "choose-nile-binary": "Hautatu Nile bitarra",
         "update": "Update",
-        "changelog": "",
-        "postpone": "",
         "cancel": "Ezeztatu",
         "steam": {
             "cloudIncomplete": {
@@ -256,11 +222,8 @@
     },
     "button": {
         "cancel": "Ezeztatu",
-        "go_to_library": "Joan liburutegira",
         "login": "Hasi saioa",
         "sync": "Sinkronizatu",
-        "syncing": "Sinkronizatzen",
-        "unsync": "Desinkronizatu",
         "continue": "Jarraitu",
         "close": "Itxi",
         "backToLibrary": ""
@@ -302,7 +265,6 @@
         "label": {
             "disk": "Diskoa",
             "speed": "Download",
-            "unit": "",
             "disk-write": ""
         },
         "link": "Downloads",
@@ -330,18 +292,7 @@
             "unlimited": "",
             "tooltip": "",
             "short": ""
-        },
-        "screen-off-error": {
-            "message": "",
-            "title": ""
-        },
-        "post-action": {
-            "shutdown": "",
-            "suspend": "",
-            "none": "",
-            "enable": ""
-        },
-        "screen-off": ""
+        }
     },
     "epic": {
         "offline-notification-body": "Baliteke lineako zerbitzuak guztiz ez funtzionatzea Epic Games zerbitzariak lineaz kanpo daudelako!",
@@ -429,16 +380,9 @@
     },
     "globalSettings": "Ezarpen globalak",
     "GOG": "GOG",
-    "gog-store": "GOG denda",
     "header": {
-        "hide_non_available_games": "Hide non-available games",
-        "ignore_hidden": "Ezikusi ezkutatutakoak",
         "platform": "Plataforma",
-        "show_all_games": "Erakutsi joko guztiak",
-        "show_available_games": "Show non-Available games",
         "show_favourites_only": "Erakutsi gogokoenak soilik",
-        "show_hidden": "Erakutsi ezkutatutakoak",
-        "store": "Iragazi denda",
         "filters": "Iragazkiarekin",
         "show_support_offline_only": "",
         "select_all": "",
@@ -449,9 +393,7 @@
         "reset": "",
         "show_installed_only": "",
         "no_categories": "",
-        "uncategorized": "",
         "platforms": "Platform",
-        "stores": "Store",
         "display": "",
         "hidden": "",
         "non_available": "",
@@ -469,7 +411,6 @@
         "custom_themes_path": "Ez erabili iturri ez-fidagarrien CSS fitxategiak. Zalantza izanez gero, eskatu azterketa bat gure Discord zerbitzarian.",
         "custom_themes_wiki": "Check the Wiki for more details on adding custom themes. Click here.",
         "dxvk": "DXVK DirectX 9, 10 eta 11 jokoetarako Vulkan-en oinarritutako translazio-geruza da. Gaitzeak bateragarritasuna hobetu dezake. Arazoak sor ditzake bereziki DirectX joko zaharretan.",
-        "dxvkfpslimit": "Sets a frame rate cap for DXVK games",
         "esync": "Esync-ek ardo-zerbitzariaren gainkostua murriztea du helburu PUZa duten jokoetan. Gaitzeak errendimendua hobe dezake.",
         "fsync": "Fsync-ek ardo-zerbitzariaren gainkostua murriztea du helburu PUZa duten jokoetan. Gaitzeak errendimendua hobetu dezake onartzen diren Linux nukleoetan.",
         "game_language": {
@@ -487,7 +428,6 @@
             "part7": " jaurtigailua ez erabiltzea joko batzuetan, etab."
         },
         "preferSystemLibs": "Wine bertsio pertsonalizatuak (Wine-GE, Wine-Lutris) beren liburutegiko mendekotasunekin bidaltzen dira. Aukera hau gaituz gero, bidaltzen diren liburutegi hauek ez ikusi egingo dira eta Wine-k sistemako liburutegiak kargatuko ditu ordez. Kontuz! Arazoak gerta daitezke mendekotasunak betetzen ez badira.",
-        "primerun": "Erabili txartel grafiko dedikatua jokoa errendatzeko GPU anitzeko sistemetan. Errendatzeko bururik gabeko GPU bat erabiltzen duten joko-ordenagailu eramangarrietan edo mahaigainetan bakarrik behar da (NVIDIA Optimus, AMD CrossFire)",
         "steam_path": {
             "info": "This path lets Heroic determine what version of Proton Steam uses, for adding non-Steam games to Steam."
         },
@@ -544,7 +484,6 @@
             "close": ""
         },
         "download_proton_steam": "",
-        "wine-hdr": "",
         "dxvknvapi": "",
         "disablePlaytimeSync": "",
         "WoW64": "",
@@ -569,10 +508,7 @@
     },
     "info": {
         "heroic": {
-            "beta": "Beta",
             "click-to-see-changelog": "Egin klik aldaketen erregistroa ikusteko",
-            "newReleases": "Eguneraketa eskuragarri!",
-            "stable": "Egonkorra",
             "version": "Heroic bertsioa"
         },
         "save-sync": {
@@ -586,9 +522,6 @@
         "requirements": "Sistemaren betekizunak",
         "warning": "Oharra",
         "wine-path": "Ardoaren Bidea",
-        "wine-prefix": {
-            "title": "Ardoaren aurrizkia"
-        },
         "wine-repfix": {
             "message": "Wine-k WINEPREFIX deritzona erabiltzen du Windows aplikazioak kapsulatzeko. Aurrizki honek Wine konfigurazio-fitxategiak eta C:-ren fitxategi-hierarkiaren erreprodukzioa ditu (Windows OS bateko disko nagusia). C: diskoaren erreprodukzio honetan, zure jokoa gordetzeko fitxategiak eta winetricks bidez instalatutako mendekotasunak gordetzen dira."
         },
@@ -634,13 +567,9 @@
     },
     "login": {
         "alternative_method": "Alternative Login Method",
-        "epic": "Hasi Epic Games saioa",
         "gog": "Hasi GOG saioa",
         "message": "Hasi saioa zure plataformetan. Saioa behin baino gehiagotan batera has dezakezu.",
-        "amazon": "Amazon-en saioa",
         "old-mac": "",
-        "zoom": "",
-        "itchio": "",
         "button": "Log in",
         "title_epic": "Epic Games",
         "title_gog": "GOG",
@@ -667,8 +596,6 @@
         "description_itchio": "",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": "",
-        "logged_in": "Log in",
         "status": {
             "connected": "",
             "connected_as": "",
@@ -717,7 +644,6 @@
         },
         "moved": "Mugitzen amaitu",
         "moving": "Mugimendu Jokoa",
-        "new-heroic-version": "Bertsio heroiko berri bat kaleratu zen!",
         "refresh": {
             "error": "Ezin izan dira igoko bertsioak eskuratu, agian Github APIaren murrizketak direla eta! Saiatu berriro geroago."
         },
@@ -746,7 +672,6 @@
         "advanced": {
             "key": "Aldagaiaren izena",
             "placeHolderKey": "IZENA",
-            "placeHolderValue": "Adib.: Path/To/ExtraFiles",
             "title": "Aukera aurreratuak (inguruko aldagaiak):",
             "value": "Balioa",
             "placeHolderV": ""
@@ -854,7 +779,6 @@
         "autosync": "Sinkronizazio automatikoa gordetzen du",
         "autovkd3d": "Instalatu/Eguneratu automatikoki VKD3D aurrizkian",
         "change-target-exe": "Hautatu exekutatzeko EXE alternatibo bat",
-        "checkForUpdatesOnStartup": "Hasieran eguneraketak bilatu",
         "crossover-version": "Crossover/Wine bertsioa",
         "custom_themes_path": "Custom Themes Path",
         "customWineProton": "Ardo/Protoien bideak pertsonalizatuak",
@@ -865,7 +789,6 @@
         "disable_controller": "Desgaitu nabigazio heroikoa kontrolagailua erabiliz",
         "discordRPC": "Gaitu Discord presentzia aberatsa",
         "download-no-https": "Deskargatu jokoak HTTPS gabe (CDNetarako erabilgarria, adibidez, LanCache)",
-        "dxvkfpslimit": "Limit FPS (DX9, 10 and 11)",
         "egs-sync": "Sinkronizatu instalatutako Epic Games-ekin",
         "enableFSRHack": "Gaitu FSR Hack (Wine bertsioak onartu behar du)",
         "eosOverlay": {
@@ -904,11 +827,8 @@
         },
         "library_top_section": "Liburutegiaren Goiko Atala",
         "log": {
-            "copy-to-clipboard": "Kopiatu erregistroko edukia arbelean",
-            "current-log": "Uneko erregistroa",
             "instructions": "Sartu gure Discord eta bilatu zure sistema eragilearekin bat datorren kanala. Partekatu hemen bistaratzen diren erregistroen edukia eta sartu arazoaren deskribapen argia informazio eta xehetasun garrantzitsuekin.",
             "instructions_title": "Nola salatu arazo bat?",
-            "last-log": "Azken erregistroa",
             "no-file": "Ez da aurkitu erregistro-fitxategirik",
             "show-in-folder": "Erakutsi erregistro-fitxategia karpetan",
             "upload": {
@@ -974,7 +894,6 @@
         "prefered_language": "Lehenetsitako hizkuntza (Hizkuntza-kodea)",
         "preferSystemLibs": "Sistemaren liburutegiak hobetsi",
         "runexe": {
-            "message": "Arrastatu eta Jaregin Fitxategiak hemen",
             "title": "Exekutatu EXE aurrizkian",
             "description": ""
         },
@@ -989,7 +908,6 @@
         "select_theme": "Hautatu Gaia",
         "showfps": "Erakutsi FPS (DX9, 10 eta 11)",
         "start-in-tray": "Hasi minimizatua",
-        "steamruntime": "Erabili Steam Runtime",
         "winecrossoverbottle": "CrossOver botila",
         "wineprefix": "WinePrefix karpeta",
         "wineversion": "Ardoaren Bertsioa",
@@ -1015,7 +933,6 @@
             "cometSupport": "",
             "enableNewDesign": "",
             "enableHelp": "",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "hdr": "",
@@ -1053,7 +970,6 @@
             "enableHDR": "",
             "enableUpscaling-description": ""
         },
-        "enable-quick-sync-menu": "",
         "no-tray-icon": "",
         "analyticsOptIn": "",
         "disablePlaytimeSync": "",
@@ -1090,7 +1006,6 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
@@ -1109,7 +1024,6 @@
         "wow64": {
             "description": ""
         },
-        "hdr-description": "",
         "showfps-description": "",
         "hideChangelogsOnStartup-description": "",
         "disableGOGAffiliate": "",
@@ -1152,12 +1066,10 @@
         },
         "enableFSRHack-description": "",
         "offlinemode-description": "",
-        "checkForUpdatesOnStartup-description": "",
         "disableUMU-description": "",
         "gamemode-description": "",
         "steamLaunchTarget": {
             "downloadBuild": "Download",
-            "missingBuild": "",
             "info": {
                 "none": "",
                 "runtime": "",
@@ -1171,7 +1083,6 @@
             "fallback": "",
             "title": "",
             "host": "",
-            "missingRuntime": "",
             "installDone": "",
             "platformSwitchNoteNow": "",
             "steamRunning": "",
@@ -1227,7 +1138,6 @@
         "backups-restored-body": "",
         "gamepad-deadzone": "",
         "fsr4Upgrade-description": "",
-        "backupSize": "",
         "dlssUpgrade-description": "",
         "backups-error-incomplete": "",
         "backups-restored-title": "",
@@ -1330,7 +1240,6 @@
             "log": "Erregistroa",
             "other": "Bestela",
             "sync": "Hodeiko gordetzeen sinkronizazioa",
-            "wineExt": "Ardoaren luzapenak",
             "gamescope": "",
             "systemInformation": "",
             "legacy": "",
@@ -1343,13 +1252,10 @@
         "open-config-file": "Ireki Konfigurazio fitxategia",
         "reset-heroic": "Berrezarri Heroic",
         "saves": {
-            "label": "Gorde kokapena:",
-            "warning": "Hodeiko Gordeen eginbidea beta-n dago. Sinkronizatu aurretik gordetako babeskopiak egin behar dira (zerbait gaizki gertatzen bada)",
             "not_supported": "",
             "gog_linux_native_warning": ""
         },
         "advanced": {
-            "details": "Xehetasunak",
             "title": {
                 "resetHeroic": "Berrezarri Heroic",
                 "clearCache": "",
@@ -1381,31 +1287,19 @@
         "systemInformation": {
             "cpu": "",
             "gpuWithNumber": "",
-            "cpuDescription": "",
-            "legendaryVersion": "",
-            "systemSpecifications": "",
             "steamDeck": "",
             "gpuDriver": "",
             "os": "",
             "gpu": "",
-            "gogdlVersion": "",
             "osVersion": "",
             "osNameFlatpak": "",
             "software": "",
-            "cometVersion": "",
-            "memoryStats": "",
             "systemModel": "",
-            "showDetailed": "",
             "memory": "",
             "copyToClipboard": "",
-            "heroicVersion": "",
-            "nileVersion": "",
             "memoryUsage": "",
             "cpuCores": "",
             "memoryPercent": ""
-        },
-        "experimental_features": {
-            "title": ""
         },
         "offline": {
             "warning": ""
@@ -1435,7 +1329,6 @@
             "maintenance": "",
             "behaviour": "",
             "experimental": "",
-            "binaries": "",
             "graphics": "",
             "runtimes": "",
             "gameplay": "",
@@ -1525,10 +1418,7 @@
     },
     "Settings": "Ezarpenak",
     "sidebar": {
-        "collapse": "Tolestu alboko barra",
-        "uncollapse": "Tolestu alboko barra",
-        "console": "",
-        "storesLogin": ""
+        "console": ""
     },
     "status": {
         "installing": "Instalatzen",
@@ -1545,7 +1435,6 @@
     },
     "toolbox": {
         "settings": {
-            "default-wineprefix": "Hautatu aurrizkiaren karpeta lehenetsia konfigurazio berrietarako",
             "wineprefix": "Hautatu Karpeta bat Ardo-aurrizki berrietarako"
         }
     },
@@ -1565,17 +1454,12 @@
         "edit": "",
         "remove": ""
     },
-    "Update Available!": "Eguneraketa eskuragarri!",
     "userselector": {
-        "discord": "Discordia",
         "logging_out": "Logging out",
         "logout": "Saioa amaitu",
-        "logout_confirmation": "Ziur saioa amaitu nahi duzula?",
-        "manageaccounts": "Kudeatu Kontuak",
         "quit": "Irten",
         "cancel": "Ezeztatu",
-        "quitMessage": "Ziur utzi nahi duzula?",
-        "manage": ""
+        "quitMessage": "Ziur utzi nahi duzula?"
     },
     "webview": {
         "controls": {
@@ -1596,7 +1480,6 @@
             "title": "Ardo kudeatzailea",
             "unzipping": "Deskonprimitzea",
             "search": "",
-            "loading": "",
             "open_folder": "",
             "update": "Update",
             "settings": "",
@@ -1607,13 +1490,6 @@
         "size": "Tamaina",
         "notes": ""
     },
-    "externalLink": {
-        "warning": "Kanpoko esteka bat irekitzera zoaz.",
-        "dontAskAgain": "Ez galdetu berriro"
-    },
-    "wiki_info": {
-        "not_found": "Ezin izan dugu informazio gehigarririk aurkitu."
-    },
     "dlc": {
         "actions": "Ekintzak",
         "installDlcs": "Instalatu DLC guztiak",
@@ -1623,7 +1499,6 @@
     },
     "amazon": "Amazon",
     "Amazon Games": "Amazon Jokoak",
-    "prime-gaming": "Prime Gaming",
     "winetricks": {
         "install": "Install",
         "loading": "Kargatzen",
@@ -1669,48 +1544,23 @@
     "tour": {
         "sidebar": {
             "welcome": {
-                "title": "",
                 "intro": ""
             },
-            "quit": "",
-            "docs": "",
-            "library": "",
-            "community": "",
-            "accessibility": "",
-            "wine": "",
-            "login": "",
-            "settings": "",
-            "downloads": "",
-            "accounts": "",
-            "stores": "",
             "version": "",
-            "communityIntro": "",
             "welcomeTitle": "",
             "general": "",
             "versionTitle": "",
-            "communitySectionTitle": "",
             "generalTitle": ""
         },
         "library": {
             "gameCard": "",
             "welcome": {
-                "title": "",
-                "intro2": "",
-                "intro": "",
-                "title2": ""
+                "intro": ""
             },
-            "filters": "",
             "search": "",
-            "refresh": "",
             "end": {
-                "intro": "",
-                "title": ""
+                "intro": ""
             },
-            "viewToggle": "",
-            "categories": "",
-            "sortInstalled": "",
-            "sortOptions": "",
-            "addGame": "",
             "sectionActionsTitle": "",
             "filterControls": "",
             "welcomeTitle": "",
@@ -1747,16 +1597,13 @@
         "add": "",
         "rename": ""
     },
-    "amazon-luna": "",
     "emptyLibrary": {
-        "noGames": "",
         "noResults": "",
         "description": "",
         "noResultsTitle": "",
         "title": "",
         "backupHint": ""
     },
-    "zoom-store": "",
     "wineExplanation": {
         "proton-ge": "",
         "gpt": "",
@@ -1802,16 +1649,11 @@
             "label": ""
         },
         "filters": {
-            "moreFilters": "",
             "ageRating": "",
-            "os": "",
             "price": "",
-            "activeCount_other": "",
             "hideDlcs": "",
             "ageRatingOption": "",
             "genres": "",
-            "activeCount_one": "",
-            "lessFilters": "",
             "rating": "",
             "sort": "",
             "genresPlaceholder": "",
@@ -1857,11 +1699,6 @@
         "currency": {
             "label": ""
         },
-        "view": {
-            "label": "",
-            "list": "",
-            "grid": ""
-        },
         "storeBadge": {
             "gmgDrmHint": "",
             "gmgHint": "",
@@ -1883,12 +1720,6 @@
         }
     },
     "console": {
-        "update": {
-            "hintPrefix": "",
-            "body": "",
-            "title": "",
-            "hintSuffix": ""
-        },
         "sort": {
             "label": "",
             "last_played": "",
@@ -1904,7 +1735,6 @@
             "launch": "",
             "sort": "",
             "navigate": "",
-            "quit": "",
             "change_store": "",
             "hold_quit": "",
             "toggle_installed": ""
@@ -1983,8 +1813,6 @@
     },
     "Accounts": "",
     "General": "",
-    "itchio-store": "",
-    "Update available!": "Eguneraketa eskuragarri!",
     "cloudSync": {
         "button": {
             "download": "Download",
@@ -2042,62 +1870,6 @@
         "push": "",
         "never": "",
         "lastSync": ""
-    },
-    "support": {
-        "donations": {
-            "github": {
-                "description": ""
-            },
-            "kofi": {
-                "description": ""
-            },
-            "description": "",
-            "paypal": {
-                "description": ""
-            },
-            "patreon": {
-                "description": ""
-            },
-            "title": ""
-        },
-        "affiliates": {
-            "title": "",
-            "gmg": {
-                "description": ""
-            },
-            "humble": {
-                "description": ""
-            },
-            "description": "",
-            "gog": {
-                "description": ""
-            }
-        },
-        "email": {
-            "label": ""
-        },
-        "title": "",
-        "tags": {
-            "gameKeys": "",
-            "tip": "",
-            "bundles": "",
-            "sponsor": "",
-            "membership": "",
-            "drmFree": "",
-            "donation": ""
-        },
-        "actions": {
-            "sendEmail": "",
-            "shop": "",
-            "copyEmail": "",
-            "open": ""
-        },
-        "description": "",
-        "partnerships": {
-            "title": "",
-            "description": ""
-        },
-        "headline": ""
     },
     "changelog": {
         "view_full": ""

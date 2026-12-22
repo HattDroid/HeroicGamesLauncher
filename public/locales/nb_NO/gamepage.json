@@ -11,7 +11,6 @@
             "message": "Dette kan ta lang tid, er du sikker?",
             "path": "Velg hvor du ønsker å flytte filene",
             "title": "Flytt spill-installasjon",
-            "steamMessage": "Steams lagringshåndterer vil nå flytte spillet til en annen diskstasjon. Heroic vil oppdatere seg når Steam er ferdig.",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -53,7 +52,6 @@
         },
         "uninstall": {
             "checkbox": "Fjern prefix: {{prefix}}{{newLine}}Merk: Dette kan ikke angres og vil også slette ikke-sikkerhetskopierte lagringsfiler.",
-            "checkbox_prefix": "Prefiks",
             "message": "Vil du avinstallere \"{{title}}\"?",
             "settingcheckbox": "Slett innstillinger og fjern logg {{newLine}}Merk: Dette kan ikke angres. Endrede innstillinger vil bli glemt, og loggen vil bli slettet.",
             "title": "Avinstaller",
@@ -70,7 +68,6 @@
         "wineprefix": "Velg Wine-prefiksmappe",
         "yes": "Ja",
         "close": "Lukk",
-        "select-install-path": "Velg installasjonssti for Steam",
         "warning": {
             "title": "Advarsel"
         },
@@ -106,7 +103,6 @@
         },
         "remove_from_favourites": "Fjern fra favoritter",
         "remove_from_recent": "Fjern fra nylige",
-        "run-exe-first": "Kjør installasjon først",
         "running-setup": "Kjører oppsett",
         "sideload": {
             "edit": "Rediger app/spill"
@@ -169,13 +165,11 @@
         "modify": "Endre installasjonen",
         "changelogFor": "Endringslogg for {{gameTitle}}",
         "extra_info": "Ekstra",
-        "install_info": "Installasjonsinfo",
         "achievements": "Prestasjoner",
         "hoursPlayed": "{{hours}} timer spilt",
         "about": "Om",
         "details": "Spilldetaljer",
         "hoursPlayedShort": "{{hours}} timer",
-        "overview": "Oversikt",
         "tabs": "Spillinformasjon",
         "detailsSection": "Detaljer",
         "installation": "Stopp installasjon",
@@ -212,22 +206,18 @@
         "size": "Størrelse",
         "syncsaves": "Synkroniser lagrer",
         "version": "Versjon",
-        "apple-gaming-wiki": "AppleGamingWiki-vurdering",
         "clickToOpen": "Klikk for å åpne",
         "game-scores": "Spillresultater",
-        "installedInfo": "Installert informasjon",
         "protondb-compatibility-info": "Proton-kompatibilitetsnivå",
         "steamdeck-compatibility-info": "SteamDeck-kompatibilitet",
         "third-party-app": "Tredjepartsbehandler",
         "developer": "Utvikler",
-        "genres": "Sjanger",
         "steamdeck": {
             "playable": "Spillbart",
             "unknown": "Ukjent",
             "unsupported": "Ikke kompatibelt",
             "verified": "Verifisert"
         },
-        "dlcs": "DLC",
         "dlc": {
             "disabled": "Deaktivert — trykk for å aktivere",
             "enabled": "Aktivert — trykk for å deaktivere",
@@ -306,35 +296,8 @@
             "syncing": "Synkroniserer spill-lagringer"
         },
         "launching": "Starter",
-        "ubisoft": "Installerer Ubisoft Connect",
         "redist": "Installerer redistributables",
         "winetricks": "Installerer Winetricks-pakker",
-        "steam": {
-            "pleaseWait": "Please wait",
-            "abort": "Avbryt installering",
-            "cancel": "Avbryt installering",
-            "compatibility": "Vær oppmerksom på at ikke alle spill kommer til å fungere, og til og med hvis de gjør det, er det ikke garantert at de fungerer som forventet.",
-            "compatibility-layer-not-available": "Kompatibilitetslag er ikke tilgjengelig. Installer en fra menyen først. «Innstillinger» -> «Wine Manager».",
-            "crossover": "Hvis du har Crossover installert, trenger du ikke dette, siden det kan da kjøre gjennom Steam som vanlig.",
-            "downloading": "Laster ned {{percent}}%",
-            "hardware": "Apple Silicon M1+ (på Intel Mac-er funker Steam med Crossover)",
-            "install": "Installer Steam",
-            "install-path": "Installasjonssti for Steam",
-            "installation": "Steam-installasjon",
-            "installing": "Installerer",
-            "launch": "Start Steam med Heroics kompatibilitetslag",
-            "launching": "Starter Steam...",
-            "macOS": "macOS 14.0 eller nyere",
-            "install-tooltip": "Dette installerer Windows-versjonen av Steam og kjører det gjennom et Heroic-kompatibilitetslag. \n\n    Noen spill, spesielt eldre spill, nyere 3D-spill, eller de med antijukseprogramvare, kan hende at ikke fungerer riktig. \n\n    ",
-            "notification": "Heroic vil si ifra når installasjonen er ferdig.",
-            "patience": "Hvis du ønsker å fortsette, bemerk at det kan ta noen minutter å fullføre, avhengig av internetthastigheten og systemkonfigurasjonen din.",
-            "ram": "8 GB RAM",
-            "recommended": "Anbefalte spesifikasjoner for en bedre opplevelse",
-            "select-path": "Velg innstallasjonsmappe for Steam",
-            "specificVersion-pt1": "Dette vil laste den en spesifikk versjon av Steam fra",
-            "specificVersion-pt2": "archive.org",
-            "specificVersion-pt3": "som har blitt modifisert for å fungere gjennom Heroic, siden nyere versjoner av Steam ikke fungerer på macOS."
-        },
         "releaseDate": "Utgivelsesdato",
         "steam-family-share": "Steam Familiedeling"
     },
@@ -397,7 +360,6 @@
             "title": "Viktig! Legger du til et spill fra Epic/GOG/Amazon? Klikk her!"
         },
         "images": {
-            "summary": "Bilder",
             "preview": "",
             "heading": "",
             "subheading": ""
@@ -528,7 +490,6 @@
         "other": "Other"
     },
     "status": {
-        "clickToUpdate": "Klikk for å oppdatere",
         "gameNotAvailable": "Spill ikke tilgjengelig",
         "hasUpdates": "Ny versjon tilgjengelig!",
         "installed": "Installert",
@@ -545,10 +506,8 @@
         "uninstalling": "Avinstallerer",
         "updating": "Oppdaterer spillet",
         "playing": "Spiller",
-        "moving-files": "Flytter filen «{{file}}»: {{percent}}%",
         "syncingSaves": "Synkroniserer lagringsfiler",
         "launching": "Starter",
-        "ubisoft": "Installerer Ubisoft",
         "downloading": "Laster ned",
         "extracting": "Pakker ut",
         "gog-goodie": "Dette spillet ser ikke ut til å være installerbart. Sjekk nedlastbart innhold på https://gog.com/account",
@@ -576,10 +535,8 @@
         "settings": "Innstillinger",
         "store": "Butikkside",
         "verify": "Bekreft og reparer",
-        "extraInfo": "Ekstra info",
         "logs": "Logger",
         "categories": "Kategorier",
-        "more": "Mer",
         "options": "Options"
     },
     "help": {

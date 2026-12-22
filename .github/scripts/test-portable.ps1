@@ -7,41 +7,41 @@ function Note($kind, $text) {
   Write-Host "::${kind}::$("$text".Replace('%', '%25').Replace("`r", '').Replace("`n", '%0A'))"
 }
 trap { Note 'error' "script line $($_.InvocationInfo.ScriptLineNumber): $_"; exit 1 }
-if (-not (Test-Path "$App\Heroic.exe")) {
-  Note 'error' "No Heroic.exe in $App. dist has: $((Get-ChildItem dist -ErrorAction Ignore).Name -join ', ')"
+if (-not (Test-Path "$App\Zero.exe")) {
+  Note 'error' "No Zero.exe in $App. dist has: $((Get-ChildItem dist -ErrorAction Ignore).Name -join ', ')"
   exit 1
 }
 
-$root = Join-Path $env:RUNNER_TEMP 'moved here (1)\Heroic'
+$root = Join-Path $env:RUNNER_TEMP 'moved here (1)\Zero'
 New-Item -ItemType Directory -Force (Split-Path $root) | Out-Null
 Copy-Item -Recurse $App $root
-$exe = "$root\Heroic.exe"
+$exe = "$root\Zero.exe"
 $data = "$root\data"
 Note 'notice' ('{0:N0} MB unpacked' -f ((Get-ChildItem -Recurse $root | Measure-Object Length -Sum).Sum / 1MB))
 $largest = Get-ChildItem -Recurse -File $root | Sort-Object Length -Descending | Select-Object -First 22 |
   ForEach-Object { '{0,6:N1} MB  {1}' -f ($_.Length / 1MB), $_.FullName.Substring($root.Length + 1) }
 Note 'notice' ("Largest files`n" + ($largest -join "`n"))
 
-# import-config.bat, with a made up AppData and an existing portable config
+# import-from-heroic.bat, with a made up AppData and an existing portable config
 $import = Join-Path $env:RUNNER_TEMP 'import (1)'
 $fake = Join-Path $env:RUNNER_TEMP 'fake appdata'
 New-Item -ItemType Directory -Force "$fake\heroic\store", "$fake\heroic\Cache", "$import\data\heroic" | Out-Null
-Set-Content "$import\Heroic.exe" ''
+Set-Content "$import\Zero.exe" ''
 Set-Content "$import\data\heroic\old.txt" 'old'
 Set-Content "$fake\heroic\Cache\junk" 'junk'
 @{ inside = "$fake\heroic\icons\a.png"; outside = 'D:\Games\b' } | ConvertTo-Json | Set-Content "$fake\heroic\store\config.json"
-Copy-Item import-config.bat $import
+Copy-Item import-from-heroic.bat $import
 $realAppData = $env:APPDATA
 $env:APPDATA = $fake
-$output = '' | & "$import\import-config.bat" | Out-String
+$output = '' | & "$import\import-from-heroic.bat" | Out-String
 $code = $LASTEXITCODE
 $env:APPDATA = $realAppData
-if ($code) { Note 'error' "import-config.bat failed: $output"; exit 1 }
+if ($code) { Note 'error' "import-from-heroic.bat failed: $output"; exit 1 }
 $config = Get-Content -Raw "$import\data\heroic\store\config.json" | ConvertFrom-Json
-if ($config.inside -ne "$import\data\heroic\icons\a.png" -or $config.outside -ne 'D:\Games\b') { Note 'error' "import-config.bat wrote wrong paths: $config"; exit 1 }
-if (Test-Path "$import\data\heroic\Cache") { Note 'error' 'import-config.bat copied a cache'; exit 1 }
-if (-not (Test-Path "$import\data\heroic.backup-*\old.txt")) { Note 'error' 'import-config.bat lost the existing config'; exit 1 }
-Note 'notice' 'ok  import-config.bat'
+if ($config.inside -ne "$import\data\heroic\icons\a.png" -or $config.outside -ne 'D:\Games\b') { Note 'error' "import-from-heroic.bat wrote wrong paths: $config"; exit 1 }
+if (Test-Path "$import\data\heroic\Cache") { Note 'error' 'import-from-heroic.bat copied a cache'; exit 1 }
+if (-not (Test-Path "$import\data\heroic.backup-*\old.txt")) { Note 'error' 'import-from-heroic.bat lost the existing config'; exit 1 }
+Note 'notice' "ok  import-from-heroic.bat prints:`n$output"
 
 # A sideloaded .bat, stored with the path of a folder that no longer exists
 $game = "$root\Games\my game (test)"
@@ -49,27 +49,27 @@ New-Item -ItemType Directory -Force $game, "$data\heroic\sideload_apps", "$data\
 # Every start adds a line: interface processes, graphics processes and the
 # memory of the latter in MB at that moment
 @'
-$all = @(Get-CimInstance Win32_Process -Filter "Name='Heroic.exe'")
+$all = @(Get-CimInstance Win32_Process -Filter "Name='Zero.exe'")
 $gpu = @($all | Where-Object { $_.CommandLine -match '--type=gpu-process' })
 $size = ($gpu | Measure-Object PrivatePageCount -Sum).Sum / 1MB
 '{0} {1} {2:N0} {3}' -f @($all | Where-Object { $_.CommandLine -match '--type=renderer' }).Count, $gpu.Count, $size, ($gpu.ProcessId -join ',')
 '@ | Set-Content "$game\count.ps1"
 Set-Content "$game\start game.bat" "@echo off`r`npowershell -NoProfile -ExecutionPolicy Bypass -File `"%~dp0count.ps1`" >>`"%~dp0marker.txt`""
-[IO.File]::WriteAllText("$data\location.txt", 'Q:\old place\Heroic')
+[IO.File]::WriteAllText("$data\location.txt", 'Q:\old place\Zero')
 @{ games = @(@{
   runner = 'sideload'; app_name = 'ci-bat'; title = 'CI bat'
-  install = @{ executable = 'Q:\old place\Heroic\Games\my game (test)\start game.bat'; platform = 'Windows'; is_dlc = $false }
+  install = @{ executable = 'Q:\old place\Zero\Games\my game (test)\start game.bat'; platform = 'Windows'; is_dlc = $false }
   art_cover = ''; art_square = ''; is_installed = $true; canRunOffline = $true
 }) } | ConvertTo-Json -Depth 5 | Set-Content "$data\heroic\sideload_apps\library.json"
 '{"skipVcRuntime": true}' | Set-Content "$data\heroic\store\config.json"
 
 function Fail($text) {
-  $running = @(Get-CimInstance Win32_Process -Filter "Name='Heroic.exe'").CommandLine -join "`n"
+  $running = @(Get-CimInstance Win32_Process -Filter "Name='Zero.exe'").CommandLine -join "`n"
   Note 'error' "$text`nrunning:`n$running`ndata: $((Get-ChildItem $data -ErrorAction Ignore).Name -join ', ')"
   Get-ChildItem -Recurse "$data\logs" -Filter *.log -ErrorAction Ignore | Select-Object -First 5 | ForEach-Object {
     Note 'warning' "$($_.FullName)`n$((Get-Content $_.FullName -Tail 45) -join "`n")"
   }
-  Get-Process Heroic -ErrorAction Ignore | Stop-Process -Force
+  Get-Process Zero -ErrorAction Ignore | Stop-Process -Force
   exit 1
 }
 function WaitFor($seconds, [scriptblock]$condition) {
@@ -79,9 +79,9 @@ function WaitFor($seconds, [scriptblock]$condition) {
 }
 function Starts { if (Test-Path "$game\marker.txt") { @(Get-Content "$game\marker.txt").Count } else { 0 } }
 function Renderers {
-  @(Get-CimInstance Win32_Process -Filter "Name='Heroic.exe'" | Where-Object CommandLine -Match '--type=renderer').Count
+  @(Get-CimInstance Win32_Process -Filter "Name='Zero.exe'" | Where-Object CommandLine -Match '--type=renderer').Count
 }
-function Memory { '{0:N0} MB' -f ((Get-Process Heroic | Measure-Object PrivateMemorySize64 -Sum).Sum / 1MB) }
+function Memory { '{0:N0} MB' -f ((Get-Process Zero | Measure-Object PrivateMemorySize64 -Sum).Sum / 1MB) }
 
 # 1. Launch without interface: works after a move, then exits by itself
 $p = Start-Process $exe '--no-gui', '"heroic://launch?appName=ci-bat&runner=sideload"' -PassThru
@@ -89,7 +89,7 @@ if (-not (WaitFor 90 { (Starts) -eq 1 })) { Fail 'the bat file did not start' }
 if (-not $p.WaitForExit(60000)) { Fail 'the app did not exit after the game' }
 Note 'notice' 'ok  bat file starts after the folder moved'
 
-function Graphics { @(Get-CimInstance Win32_Process -Filter "Name='Heroic.exe'" | Where-Object CommandLine -Match '--type=gpu-process') }
+function Graphics { @(Get-CimInstance Win32_Process -Filter "Name='Zero.exe'" | Where-Object CommandLine -Match '--type=gpu-process') }
 function GraphicsMode { ((Graphics).CommandLine | Select-String '--use-(gl|angle)=\S+' -AllMatches).Matches.Value -join ' ' }
 
 # Runs code inside the interface, like a click would
@@ -169,11 +169,11 @@ if ($crashes -ne '0') { Fail "Chromium counted $crashes graphics crashes`n$histo
 if (@($accel | Sort-Object -Unique).Count -ne 1) { Fail "hardware acceleration changed while running`n$history" }
 Note 'notice' "ok  no graphics crashes counted after 7 launches`n$history"
 
-Get-Process Heroic | Stop-Process -Force
+Get-Process Zero | Stop-Process -Force
 Start-Sleep 2
 
 # 7. Nothing written outside the folder
-$leaks = @("$env:APPDATA\heroic", "$env:APPDATA\Heroic Games Launcher", "$env:LOCALAPPDATA\Heroic",
+$leaks = @("$env:APPDATA\heroic", "$env:APPDATA\Heroic Games Launcher", "$env:LOCALAPPDATA\Heroic", "$env:APPDATA\Zero*", "$env:LOCALAPPDATA\Zero*",
   "$env:USERPROFILE\Games\Heroic", 'HKCU:\Software\Classes\heroic') | Where-Object { Test-Path $_ }
 if ($leaks) { Get-ChildItem -Recurse $leaks -ErrorAction Ignore | Select-Object -First 20 | Out-String | Write-Host; Fail "written outside the app folder: $leaks" }
 Note 'notice' 'ok  nothing written outside the app folder'

@@ -3,12 +3,12 @@ import { GlobalConfig } from 'backend/config'
 import { formatSystemInfo, getSystemInfo } from 'backend/utils/systeminfo'
 import { backendEvents } from 'backend/backend_events'
 
-import { LogPrefix, RunnerToLogPrefixMap } from './constants'
+import { LogPrefix, RunnerToLogPrefixMap } from './formatter'
+import type { RunnerOrComet } from './formatter'
 import LogWriter from './log_writer'
 import { GameLogType, getLogFilePath } from './paths'
 
 import type { Runner } from 'common/types'
-import type { RunnerOrComet } from './types'
 
 let heroicLogWriter: LogWriter
 const runnerLogWriters = new Map<RunnerOrComet, LogWriter>()

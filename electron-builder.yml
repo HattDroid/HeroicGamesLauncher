@@ -1,5 +1,5 @@
 appId: com.heroicgameslauncher.hgl
-productName: Heroic
+productName: Zero Game Launcher
 npmRebuild: false
 # Chromium's own strings only, Heroic keeps all its languages
 electronLanguages:
@@ -9,7 +9,6 @@ files:
   - node_modules/**/*
   - '!build/bin/*'
   - build/bin/legendary.LICENSE
-  - '!build/icons/*'
 
 asarUnpack:
   - build/icon.png
@@ -21,6 +20,7 @@ asarUnpack:
   - build/preload/webviewPreload.js
 
 win:
+  executableName: Zero
   icon: build/win_icon.ico
   target:
     - dir

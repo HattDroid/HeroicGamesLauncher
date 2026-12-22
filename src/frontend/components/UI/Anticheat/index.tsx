@@ -1,7 +1,7 @@
 import { MouseEvent, useContext, useId, useState } from 'react'
 import { AntiCheatInfo, Runner } from 'common/types'
 import { createNewWindow } from 'frontend/helpers'
-import { isFortniteOnLinux } from 'frontend/helpers/anticheat'
+import { isFortniteOnLinux } from 'frontend/helpers/games'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import './index.scss'

@@ -1,8 +1,6 @@
 {
     "accessibility": {
-        "actions_font_family_no_default": "Ενέργειες Οικογένεια γραμματοσειράς (προεπιλογή):",
         "all_tiles_in_color": "Εμφάνιση όλων των πλακιδίων παιχνιδιού με χρώμα",
-        "content_font_family_no_default": "Content Font Family (Default: ",
         "fonts": "Γραμματοσειρές",
         "title": "Προσβασιμότητα",
         "zoom": "Μεγέθυνση",
@@ -23,7 +21,6 @@
     "All": "Όλα",
     "anticheat": {
         "anticheats": "Συστήματα anti-cheat",
-        "may_not_work": "Μπορεί να μην λειτουργεί λόγω άρνησης ή ελλειπής υποστήριξης anticheat.",
         "reference": "Αναφορά",
         "source": "Πηγή",
         "status": "Κατάσταση",
@@ -66,10 +63,6 @@
                 "message": "Το μπουκάλι CrossOver \"{{bottle_name}}\" δεν υπάρχει, δεν μπορεί να εκκινήσει!",
                 "title": "Το μπουκάλι CrossOver δεν βρέθηκε"
             },
-            "diskspace": {
-                "message": "Δεν υπάρχει αρκετός διαθέσιμος χώρος στο δίσκο",
-                "title": "Ανεπαρκής χώρος"
-            },
             "dxvk": {
                 "message": "Σφάλμα κατά την εγκατάσταση του DXVK/VKD3D! Παρακαλώ ελέγξτε τη σύνδεσή σας!",
                 "title": "Σφάλμα DXVK/VKD3D"
@@ -87,24 +80,11 @@
                 "message": "Παρουσιάστηκε μη διαχειριζόμενη εξαίρεση:{{newLine}}{{error}}{{newLine}}{{newLine}} Αναφέρετε την εξαίρεση στο αποθετήριό μας στο GitHub.",
                 "title": "Συνέβη μια μη διαχειρίσιμη εξαίρεση!"
             },
-            "update": {
-                "message": "Κάτι πήγε στραβά με την ενημέρωση, ελέγξτε τα αρχεία καταγραφής ή δοκιμάστε ξανά αργότερα!",
-                "title": "Σφάλμα ενημέρωσης"
-            },
-            "wine-not-found": {
-                "invalid": "The selected wine version was not found. Install it or select a different version in the game's settings{{newline}}Version: {{version}}{{newline}}Path: {{path}}",
-                "message": "Δεν επιλέχθηκε έκδοση Wine. Ελέγξτε τις ρυθμίσεις παιχνιδιού!",
-                "title": "Το Wine δεν βρέθηκε"
-            },
             "winetricks": {
                 "message": "Το Winetricks επέστρεψε το ακόλουθο σφάλμα κατά την εκτέλεση:{{newLine}}{{error}}",
                 "title": "Σφάλμα του Winetricks"
             },
             "moving": "Σφάλμα κατά τη μετακίνηση του παιχνιδιού {{error}}",
-            "ubisoft-connect": {
-                "message": "Η εγκατάσταση του Ubisoft Connect στο πρόθεμα του παιχνιδιού απέτυχε. Ελέγξτε τη σελίδα wiki μας στη διεύθυνση https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/How-to-install-Ubisoft-Connect-on-Linux-and-Mac για να την εγκαταστήσετε μη αυτόματα.",
-                "title": "Ubisoft Connect"
-            },
             "legendary": {
                 "generic": "Παρουσιάστηκε σφάλμα! Δοκιμάστε να αποσυνδεθείτε και να συνδεθείτε στον λογαριασμό σας Epic. {{newline}} {{error}}"
             },
@@ -134,17 +114,6 @@
                 "title": ""
             },
             "steam-move-no-library": ""
-        },
-        "info": {
-            "update": {
-                "changelog": "Άνοιγμα αρχείου καταγραφής αλλαγών",
-                "detail": "Θέλετε να κάνετε λήψη της ενημέρωσης στο παρασκήνιο;",
-                "message": "Υπάρχει μια νέα έκδοση διαθέσιμη!",
-                "message-finished": "Θέλετε να επανεκκινήσετε το Heroic τώρα;",
-                "title": "Heroic Games Launcher",
-                "title-finished": "Η ενημέρωση ολοκληρώθηκε",
-                "detailNoAutoupdate": "Οι αυτόματες ενημερώσεις δεν υποστηρίζονται για τη μορφή συσκευασίας της εφαρμογής. Χρησιμοποιήστε τον διαχειριστή πακέτων σας για ενημέρωση."
-            }
         },
         "no": "ΟΧΙ",
         "ok": "ΟΚ",
@@ -179,7 +148,6 @@
             "title": "Συντομεύσεις"
         },
         "sync": {
-            "button": "Επιλέξτε",
             "error": "Μη έγκυρη διαδρομή",
             "title": "Επιλέξτε την διαδρομή αποθήκευσης"
         },
@@ -228,8 +196,6 @@
         "dontShowAgain": "Μην εμφανιστεί ξανά",
         "choose-nile-binary": "Επιλέξτε Nile binary",
         "update": "Ενημέρωση",
-        "postpone": "Αναβολή",
-        "changelog": "Αρχείο Αλλαγών",
         "cancel": "Ακύρωση",
         "steam": {
             "cloudIncomplete": {
@@ -256,11 +222,8 @@
     },
     "button": {
         "cancel": "Ακύρωση",
-        "go_to_library": "Μετάβαση στη Συλλογή",
         "login": "Σύνδεση",
         "sync": "Συγχρονισμός",
-        "syncing": "Συγχρονισμός",
-        "unsync": "Αποσυγχρονισμός",
         "continue": "Συνέχεια",
         "close": "Kλείσιμο",
         "backToLibrary": ""
@@ -302,7 +265,6 @@
         "label": {
             "disk": "Δίσκος",
             "speed": "Download",
-            "unit": "",
             "disk-write": ""
         },
         "link": "Λήψεις",
@@ -330,18 +292,7 @@
             "unlimited": "",
             "tooltip": "",
             "short": ""
-        },
-        "screen-off-error": {
-            "message": "",
-            "title": ""
-        },
-        "post-action": {
-            "shutdown": "",
-            "suspend": "",
-            "none": "",
-            "enable": ""
-        },
-        "screen-off": ""
+        }
     },
     "epic": {
         "offline-notification-body": "Οι διαδικτυακές υπηρεσίες πιθανό να μη λειτουργούν πλήρως καθώς οι διακομιστές Epic Games ειναι εκτός σύνδεσης!",
@@ -429,18 +380,10 @@
     },
     "globalSettings": "Καθολικές Ρυθμίσεις",
     "GOG": "GOG",
-    "gog-store": "Κατάστημα GOG",
     "header": {
-        "hide_non_available_games": "Hide non-available games",
-        "ignore_hidden": "Παράλειψη κρυφών στοιχείων",
         "platform": "Πλατφόρμα",
-        "show_all_games": "Εμφάνιση όλων των παιχνιδιών",
-        "show_available_games": "Εμφάνιση μη διαθέσιμων παιχνιδιών",
         "show_favourites_only": "Εμφάνιση μόνο αγαπημένων",
-        "show_hidden": "Εμφάνιση κρυφών",
-        "store": "Φιλτράρισμα καταστήματος",
         "categories": "Κατηγορίες",
-        "uncategorized": "Χωρίς κατηγοριοποίηση",
         "filters": "Φίλτρα",
         "reset": "Επαναφορά",
         "select_all": "Επιλογή Όλων",
@@ -451,7 +394,6 @@
         "show_support_offline_only": "Εμφάνιση μόνο όσων υποστηρίζονται εκτός σύνδεσης",
         "show_third_party_managed_only": "Εμφάνιση μόνο όσων διαχειρίζονται τρίτοι",
         "platforms": "Platform",
-        "stores": "Καταστήματα",
         "display": "",
         "hidden": "",
         "non_available": "",
@@ -469,7 +411,6 @@
         "custom_themes_path": "Μην χρησιμοποιείτε αρχεία CSS από μη αξιόπιστες πηγές. Σε περίπτωση αμφιβολίας, ζητήστε μια αξιολόγηση στο κανάλι μας στο Discord.",
         "custom_themes_wiki": "Ελέγξτε το Wiki για περισσότερες λεπτομέρειες σχετικά με την προσθήκη προσαρμοσμένων θεμάτων. Κάντε κλικ εδώ.",
         "dxvk": "Το DXVK είναι ένα πρόγραμμα μετάφρασης που βασίζεται σε Vulkan για παιχνίδια DirectX 9, 10 και 11. Η ενεργοποίηση μπορεί να βελτιώσει τη συμβατότητα. Μπορεί να προκαλέσει προβλήματα ειδικά για παλαιότερα παιχνίδια DirectX.",
-        "dxvkfpslimit": "Sets a frame rate cap for DXVK games",
         "esync": "Το Esync στοχεύει να μειώσει το κόστος του wineserver σε παιχνίδια που χρησιμοποιούν εντατικά τη CPU. Η ενεργοποίηση μπορεί να βελτιώσει την απόδοση.",
         "fsync": "Το Fsync στοχεύει να μειώσει το κόστος του wineserver σε παιχνίδια που χρησιμοποιούν εντατικά τη CPU. Η ενεργοποίηση μπορεί να βελτιώσει την απόδοση σε υποστηριζόμενους πυρήνες Linux.",
         "game_language": {
@@ -487,7 +428,6 @@
             "part7": " για παράλειψη του εκκινητή σε κάποια παιχνίδια, κτλ."
         },
         "preferSystemLibs": "Οι προσαρμοσμένες εκδόσεις Wine (Wine-GE, Wine-Lutris) αποστέλλονται με τις εξαρτήσεις της βιβλιοθήκης τους. Με την ενεργοποίηση αυτής της επιλογής, αυτές οι αποσταλμένες βιβλιοθήκες θα αγνοηθούν και το Wine θα φορτώσει τις βιβλιοθήκες του συστήματος. Προειδοποίηση! Ενδέχεται να προκύψουν προβλήματα εάν δεν ικανοποιηθούν οι εξαρτήσεις.",
-        "primerun": "Use dedicated graphics card to render game on multi-GPU systems. Only needed on gaming laptops or desktops that use a headless GPU for rendering (NVIDIA Optimus, AMD CrossFire)",
         "steam_path": {
             "info": "Αυτή η διαδρομή επιτρέπει στο Heroic να καθορίσει ποια έκδοση του Proton που χρησιμοποιεί το Steam για την προσθήκη παιχνιδιών εκτός του Steam."
         },
@@ -548,7 +488,6 @@
             "windowType": "",
             "adaptiveSync": ""
         },
-        "wine-hdr": "Το HDR βελτιώνει τα χρώματα παρέχοντας πιο φωτεινά σημεία και βαθύτερες αντιθέσεις. Για να λειτουργήσει το HDR, πρέπει να το υποστηρίζει τόσο η οθόνη όσο και το παιχνίδι.",
         "wine-wayland": "Το πειραματικό πρόγραμμα οδήγησης Wine-Wayland επιτρέπει στα παιχνίδια να εκτελούνται εγγενώς με το πρωτόκολλο εμφάνισης Wayland. Η ενεργοποίησή του ενδέχεται να προκαλέσει προβλήματα σε ορισμένα παιχνίδια.",
         "WoW64": "Η λειτουργία Wine WoW64 επιτρέπει την εκτέλεση παιχνιδιών 32-bit Windows σε Wine 64-bit. Η ενεργοποίησή της μπορεί να βελτιώσει την απόδοση, αλλά θα μπορούσε επίσης να προκαλέσει προβλήματα σε παλαιότερα 32-bit παιχνίδια.",
         "nvidiaprime": {
@@ -569,10 +508,7 @@
     },
     "info": {
         "heroic": {
-            "beta": "Beta",
             "click-to-see-changelog": "Κάντε κλικ για να δείτε το αρχείο καταγραφής αλλαγών",
-            "newReleases": "Ενημέρωση διαθέσιμη!",
-            "stable": "Σταθερή",
             "version": "Έκδοση Heroic"
         },
         "save-sync": {
@@ -586,9 +522,6 @@
         "requirements": "Απαιτήσεις Συστήματος",
         "warning": "Προειδοποίηση",
         "wine-path": "Διαδρομή Wine",
-        "wine-prefix": {
-            "title": "Πρόθεμα Wine"
-        },
         "wine-repfix": {
             "message": "Το Wine χρησιμοποιεί αυτό που ονομάζεται WINEPREFIX για να ενσωματώσει εφαρμογές των Windows. Αυτό το prefix περιέχει τα αρχεία ρύθμισης παραμέτρων του Wine και μια αναπαράσταση των αρχείων του C: (του κύριου δίσκου των Windows). Σε αυτήν την αναπαράσταση του δίσκου C:, αποθηκεύονται τα αρχεία αποθήκευσης του παιχνιδιού σας και άλλα απαιτούμενα που έχουν εγκατασταθεί μέσω του winetricks."
         },
@@ -634,13 +567,9 @@
     },
     "login": {
         "alternative_method": "Εναλλακτική Μέθοδος Σύνδεσης",
-        "epic": "Σύνδεση στο Epic Games",
         "gog": "Σύνδεση στο GOG",
         "message": "Συνδεθείτε με την πλατφόρμα σας. Μπορείτε να συνδεθείτε σε περισσότερες από μία πλατφόρμες ταυτόχρονα.",
-        "amazon": "Είσοδος Amazon",
         "old-mac": "Η έκδοση του macOS σας είναι η {{version}}. Απαιτείται macOS 12 ή νεότερο για να συνδεθείτε.",
-        "zoom": "Σύνδεση στο Zoom",
-        "itchio": "",
         "button": "Σύνδεση",
         "logout_confirm": {
             "message": "Είστε σίγουροι πως θέλετε να αποσυνδεθείτε;",
@@ -655,7 +584,6 @@
                 "message": ""
             }
         },
-        "logged_in": "Σύνδεση",
         "title_steam": "",
         "description_amazon": "",
         "description_steam": "",
@@ -668,7 +596,6 @@
         "description_itchio": "",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": "",
         "status": {
             "connected": "",
             "connected_as": "",
@@ -717,7 +644,6 @@
         },
         "moved": "Η μετακίνηση ολοκληρώθηκε",
         "moving": "Μετακίνηση παιχνιδιού",
-        "new-heroic-version": "Μια νέα έκδοση του Heroic κυκλοφόρησε!",
         "refresh": {
             "error": "Δεν ήταν δυνατή η ανάκτηση εκδόσεων από το upstream, ίσως λόγω περιορισμών στο Github API! Προσπαθήστε ξανά αργότερα."
         },
@@ -746,7 +672,6 @@
         "advanced": {
             "key": "Variable Name",
             "placeHolderKey": "NAME",
-            "placeHolderValue": "Π.χ..: Διαδρομή/Στα/ΕπιπλέονΑρχεία",
             "title": "Μεταβλητές Περιβάλλοντος",
             "value": "Τιμή",
             "placeHolderV": ""
@@ -854,7 +779,6 @@
         "autosync": "Αυτόματος συγχρονισμός δεδομένων",
         "autovkd3d": "Αυτόματη Εγκατάσταση/Ενημέρωση VKD3D με Πρόθημα",
         "change-target-exe": "Επιλέξτε ένα εναλλακτικό αρχείο EXE προς εκτέλεση",
-        "checkForUpdatesOnStartup": "Έλεγχος για ενημερώσεις του Heroic κατά την εκκίνηση",
         "crossover-version": "Έκδοση Crossover/Wine",
         "custom_themes_path": "Διαδρομή Προσαρμοσμένων Θεμάτων",
         "customWineProton": "Ειδικές διαδρομές Wine/Proton",
@@ -865,7 +789,6 @@
         "disable_controller": "Απενεργοποίηση πλοήγησης με χρήση χειριστηρίου στο Heroic",
         "discordRPC": "Ενεργοποίηση Discord Rich Presence",
         "download-no-https": "Λήψη παιχνιδιών χωρίς HTTPS (χρήσιμο για CDN π.χ. LanCache)",
-        "dxvkfpslimit": "Limit FPS (DX9, 10 and 11)",
         "egs-sync": "Συγχρονισμός με εγκατεστημένο Epic Games",
         "enableFSRHack": "Ενεργοποίηση FSR Hack (η έκδοση Wine πρέπει να το υποστηρίζει)",
         "eosOverlay": {
@@ -904,11 +827,8 @@
         },
         "library_top_section": "Πάνω Τμήμα Συλλογής",
         "log": {
-            "copy-to-clipboard": "Αντιγραφή αρχείου καταγραφής στο πρόχειρο",
-            "current-log": "Τρέχων Αρχείο Καταγραφής",
             "instructions": "Γίνετε μέλος του Discord μας και αναζητήστε την ενότητα \"#-support\". Διαβάστε το καρφιτσωμένο νήμα \"Read Me First | Frequently Asked Questions\" και ακολουθήστε τις οδηγίες για να κοινοποιήσετε αυτά τα αρχεία καταγραφής και σχετικές πληροφορίες για το πρόβλημά σας.",
             "instructions_title": "Πώς να αναφέρετε ένα πρόβλημα;",
-            "last-log": "Τελευταίο Αρχείο Καταγραφής",
             "no-file": "Δεν βρέθηκε αρχείο σύνδεσης",
             "show-in-folder": "Εμφάνιση αρχείου καταγραφής στον φάκελο",
             "upload": {
@@ -974,7 +894,6 @@
         "prefered_language": "Προτιμώμενη γλώσσα (Κωδικός γλώσσας)",
         "preferSystemLibs": "Προτίμηση βιβλιοθηκών συστήματος",
         "runexe": {
-            "message": "Εναποθέστε αρχεία εδώ",
             "title": "Εκτέλεση EXE με Πρόθημα",
             "description": ""
         },
@@ -989,7 +908,6 @@
         "select_theme": "Επιλογή θέματος",
         "showfps": "Ένδειξη ταχύτητας καρέ (DX9, 10 και 11)",
         "start-in-tray": "Ελαχιστοποιημένη Έναρξη",
-        "steamruntime": "Χρήση Steam Runtime",
         "winecrossoverbottle": "CrossOver Περιβάλλον",
         "wineprefix": "Φάκελος Προθημάτων Wine",
         "wineversion": "Έκδοση Wine",
@@ -1022,13 +940,7 @@
             "cometSupport": "Υποστήριξη Comet",
             "enableNewDesign": "Νέα σχεδίαση",
             "enableHelp": "Στοιχείο βοήθειας",
-            "zoomPlatform": "Υποστήριξη πλατφόρμας Zoom (μόνο για Linux)",
             "steamExperimentalSupport": ""
-        },
-        "allow_non_ge_proton": {
-            "confirmation": {
-                "title": "Είστε σίγουροι;"
-            }
         },
         "show_valve_proton": {
             "confirmation": {
@@ -1072,7 +984,6 @@
         },
         "wineWayland": "Ενεργοποίηση του Wine-Wayland (Experimental) (η έκδοση Wine πρέπει να την υποστηρίζει)",
         "WoW64": "Ενεργοποίηση του WoW64 (Experimental)",
-        "enable-quick-sync-menu": "Ενεργοποίηση Quick Save-Sync Menu στο game page",
         "disable_gog_presence": "Απενεργοποίηση ενημερώσεων GOG Presence",
         "start-in-console-mode": "",
         "steamRuntime": {
@@ -1100,7 +1011,6 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
@@ -1119,7 +1029,6 @@
         "wow64": {
             "description": ""
         },
-        "hdr-description": "",
         "showfps-description": "",
         "hideChangelogsOnStartup-description": "",
         "disableGOGAffiliate": "",
@@ -1157,14 +1066,11 @@
         },
         "enableFSRHack-description": "",
         "offlinemode-description": "",
-        "checkForUpdatesOnStartup-description": "",
         "disableUMU-description": "",
         "gamemode-description": "",
         "alt-aurelia-bin": "Επιλέξτε ένα εναλλακτικό δυαδικό αρχείο Legendary",
         "steamLaunchTarget": {
             "downloadBuild": "Download",
-            "missingRuntime": "Το VCRuntime δεν είναι εγκατεστημένο",
-            "missingBuild": "",
             "info": {
                 "none": "",
                 "runtime": "",
@@ -1232,7 +1138,6 @@
         "backups-restored-body": "",
         "gamepad-deadzone": "",
         "fsr4Upgrade-description": "",
-        "backupSize": "",
         "dlssUpgrade-description": "",
         "backups-error-incomplete": "",
         "backups-restored-title": "",
@@ -1335,7 +1240,6 @@
             "log": "Αρχεία καταγραφής",
             "other": "Άλλα",
             "sync": "Συγχρονισμός αρχείων αποθήκευσης στο cloud",
-            "wineExt": "Wine Extensions",
             "gamescope": "Gamescope",
             "systemInformation": "Πληροφορίες Συστήματος",
             "legacy": "Legacy",
@@ -1348,8 +1252,6 @@
         "open-config-file": "Άνοιγμα αρχείου παραμετροποίησης",
         "reset-heroic": "Επαναφορά Heroic",
         "saves": {
-            "label": "Save Location:",
-            "warning": "Η λειτουργία Cloud Saves είναι σε Beta, δημιουργήστε αντίγραφα ασφαλείας των αποθηκευμένων παιχνιδιών σας πριν από τον συγχρονισμό (σε περίπτωση που κάτι πάει στραβά)",
             "gog_linux_native_warning": "Τα παιχνίδια που είναι εγγενώς συμβατά με Linux δεν υποστηρίζουν τη λειτουργία Αρχείων Αποθήκευσης στο Cloud του GOG. Χρησιμοποιήστε την έκδοση για Windows.",
             "not_supported": "Αυτό το παιχνίδι δεν υποστηρίζει Αρχεία Αποθήκευσης στο Cloud."
         },
@@ -1367,7 +1269,6 @@
                 "help7": "Σύνδεση στο κατάστημα",
                 "description": ""
             },
-            "details": "Λεπτομέριες",
             "title": {
                 "resetHeroic": "Επαναφορά Heroic",
                 "clearCache": "Εκκαθάριση προσωρινής μνήμης",
@@ -1383,26 +1284,17 @@
         },
         "systemInformation": {
             "copyToClipboard": "Αντιγραφή στο πρόχειρο",
-            "cometVersion": "Comet: {{cometVersion}}",
             "cpu": "Επεξεργαστής:",
-            "cpuDescription": "{{numOfCores}}x {{modelName}}",
-            "gogdlVersion": "Gogdl: {{gogdlVersion}}",
             "gpu": "Επεξεργαστής:",
             "gpuDriver": "Πρόγραμμα οδήγησης: {{driverVersion}}",
             "gpuWithNumber": "Επεξεργαστής {{number}}:",
-            "heroicVersion": "Heroic: {{heroicVersion}}",
-            "legendaryVersion": "Legendary: {{legendaryVersion}}",
             "memory": "Μνήμη:",
-            "memoryStats": "χρησιμοποιείται {{percentUsed}}% ({{usedGib}} / {{totalGib}}",
-            "nileVersion": "Nile: {{nileVersion}}",
             "os": "Λειτουργικό σύστημα:",
             "osNameFlatpak": "{{osName}} (εντός Flatpak)",
             "osVersion": "Έκδοση {{versionNumber}}",
-            "showDetailed": "Εμφάνιση λεπτομερών προδιαγραφών συστήματος",
             "software": "Λογισμικό:",
             "steamDeck": "Steam Deck {{model}}",
             "systemModel": "Μοντέλο συστήματος:",
-            "systemSpecifications": "Προδιαγραφές συστήματος:",
             "memoryUsage": "",
             "cpuCores": "",
             "memoryPercent": ""
@@ -1410,9 +1302,6 @@
         "launchOptions": "Ρυθμίσεις Εκκίνησης",
         "custom_css": {
             "title": "Προσαρμοσμένο στυλ CSS"
-        },
-        "experimental_features": {
-            "title": "Πειραματικές Λειτουργίες"
         },
         "gamescope": {
             "searchMsg": "Αναζήτηση για το εκτελέσιμο αρχείο του gamescope."
@@ -1440,7 +1329,6 @@
             "system": "",
             "maintenance": "",
             "behaviour": "",
-            "binaries": "",
             "graphics": "",
             "runtimes": "",
             "gameplay": "",
@@ -1530,10 +1418,7 @@
     },
     "Settings": "Ρυθμίσεις",
     "sidebar": {
-        "collapse": "Σύμπτυξη πλαϊνής γραμμής",
-        "uncollapse": "Κατάργηση σύμπτυξης πλαϊνής γραμμής",
-        "console": "Λειτουργία κονσόλας",
-        "storesLogin": "Σύνδεση στο κατάστημα"
+        "console": "Λειτουργία κονσόλας"
     },
     "status": {
         "installing": "Εγκατάσταση",
@@ -1550,7 +1435,6 @@
     },
     "toolbox": {
         "settings": {
-            "default-wineprefix": "Επιλέξτε τον βασικό φάκελο προθημάτων για νέες παραμετροποιήσεις",
             "wineprefix": "Επιλέξτε έναν φάκελο για νέα Προθήματα Wine"
         }
     },
@@ -1570,17 +1454,12 @@
         "edit": "",
         "remove": ""
     },
-    "Update Available!": "Ενημέρωση διαθέσιμη!",
     "userselector": {
-        "discord": "Discord",
         "logging_out": "Αποσύνδεση",
         "logout": "Αποσύνδεση",
-        "logout_confirmation": "Είστε σίγουροι πως θέλετε να αποσυνδεθείτε;",
-        "manageaccounts": "Λογαριασμοί",
         "quit": "Έξοδος",
         "cancel": "Ακύρωση",
-        "quitMessage": "Είσαι σίγουρος ότι θέλεις να παραιτηθείς?",
-        "manage": ""
+        "quitMessage": "Είσαι σίγουρος ότι θέλεις να παραιτηθείς?"
     },
     "webview": {
         "controls": {
@@ -1601,7 +1480,6 @@
             "title": "Διαχειριστής Wine",
             "unzipping": "Αποσυμπίεση",
             "search": "",
-            "loading": "",
             "open_folder": "",
             "update": "Ενημέρωση",
             "settings": "Ρυθμίσεις",
@@ -1612,13 +1490,6 @@
         "size": "Μέγεθος",
         "notes": "Σημειώσεις"
     },
-    "externalLink": {
-        "dontAskAgain": "Μην ξαναρωτήσεις",
-        "warning": "Πρόκειται να ανοίξετε έναν εξωτερικό σύνδεσμο."
-    },
-    "wiki_info": {
-        "not_found": "Δεν μπορέσαμε να βρούμε επιπλέον πληροφορίες."
-    },
     "dlc": {
         "size": "Μέγεθος",
         "actions": "Ενέργειες",
@@ -1628,7 +1499,6 @@
     },
     "amazon": "Αμαζόνα",
     "Amazon Games": "Παιχνίδια Amazon",
-    "prime-gaming": "Prime Gaming",
     "winetricks": {
         "install": "Εγκατάσταση",
         "loading": "Φόρτωση",
@@ -1667,7 +1537,6 @@
     },
     "emptyLibrary": {
         "noResults": "Τα τρέχοντα φίλτρα δεν παρήγαγαν κανένα αποτέλεσμα.",
-        "noGames": "Η βιβλιοθήκη σας είναι κενή.<br /><br />Κάντε κλικ <4>εδώ</4> για να συνδεθείτε με τους λογαριασμούς σας Epic, GOG.com ή Amazon. Στη συνέχεια, τα παιχνίδια σας θα εμφανιστούν εδώ στη Βιβλιοθήκη.<br /><br />Για να χρησιμοποιήσετε παιχνίδια ή εφαρμογές από άλλες πηγές, κάντε κλικ <br /> για να τα προσθέσετε χειροκίνητα.",
         "description": "",
         "noResultsTitle": "",
         "title": "",
@@ -1683,24 +1552,13 @@
         "back": "Πίσω",
         "library": {
             "welcome": {
-                "intro2": "Εάν η βιβλιοθήκη είναι άδεια, φροντίστε να συνδεθείτε με τους λογαριασμούς από το \"Λογαριασμοί\" στην πλαϊνή γραμμή ή προσθέστε τα δικά σας παιχνίδια χρησιμοποιώντας το κουμπί \"Προσθήκη Παιχνιδιού\" παραπάνω.",
-                "intro": "Καλώς ορίσατε στη Heroic Συλλογή σας! Εδώ μπορείτε να δείτε όλα τα παιχνίδια σας σε διαφορετικά καταστήματα.",
-                "title": "Καλώς ορίσατε στο Heroic!",
-                "title2": "Διαχείριση της συλλογής!"
+                "intro": "Καλώς ορίσατε στη Heroic Συλλογή σας! Εδώ μπορείτε να δείτε όλα τα παιχνίδια σας σε διαφορετικά καταστήματα."
             },
-            "addGame": "Προσθέστε τα δικά σας παιχνίδια ή εφαρμογές στη συλλογή κάνοντας κλικ εδώ. Μπορούν να είναι οτιδήποτε, ακόμα και σύνδεσμοι URL.",
-            "categories": "Οργανώστε τα παιχνίδια σας σε κατηγορίες για να τα διατηρείτε τακτοποιημένα.",
             "end": {
-                "intro": "Αυτό είναι όλο! Απολαύστε τα παιχνίδια σας και διασκεδάστε!",
-                "title": "Απολαύστε τα παιχνίδια σας!"
+                "intro": "Αυτό είναι όλο! Απολαύστε τα παιχνίδια σας και διασκεδάστε!"
             },
-            "filters": "Φιλτράρετε τα παιχνίδια σας ανά κατάστημα, πλατφόρμα, αγαπημένα και άλλα χρησιμοποιώντας αυτές τις επιλογές.",
             "gameCard": "Κάντε αριστερό κλικ στην κάρτα παιχνιδιού για να μεταβείτε στη σελίδα του παιχνιδιού και να δείτε λεπτομέρειες και να προσαρμόσετε τις ρυθμίσεις ή κάντε δεξί κλικ για να ανοίξετε το μενού περιβάλλοντος.",
-            "refresh": "Ανανεώστε τη συλλογή σας για να ελέγξετε για νέα παιχνίδια ή ενημερώσεις.",
             "search": "Χρησιμοποιήστε τη γραμμή αναζήτησης για να αναζητήσετε τα παιχνίδια σας.",
-            "sortInstalled": "Ταξινόμηση παιχνιδιών κατά κατάσταση εγκατάστασης.",
-            "sortOptions": "Κάντε κλικ εδώ για να ταξινομήσετε τα παιχνίδια αλφαβητικά.",
-            "viewToggle": "Εναλλαγή μεταξύ προβολής των παιχνίδια σας σε πλέγμα ή λίστα.",
             "sectionActionsTitle": "",
             "filterControls": "",
             "welcomeTitle": "",
@@ -1717,26 +1575,12 @@
         "done": "Ολοκληρώθηκε",
         "next": "Επόμενο",
         "sidebar": {
-            "accessibility": "Αποκτήστε πρόσβαση σε λειτουργίες προσβασιμότητας για να προσαρμόσετε την εμπειρία σας.",
-            "accounts": "Διαχειριστείτε τους συνδεδεμένους λογαριασμούς καταστημάτων σας (Epic, GOG, Amazon), αποσυνδεθείτε ή συνδεθείτε σε αυτούς.",
-            "community": "Γίνετε μέλος της κοινότητάς μας στο Discord και υποστηρίξτε την ανάπτυξη του Heroic.",
-            "docs": "Διαβάστε το documentation για βοήθεια σχετικά με τη χρήση του Heroic.",
-            "downloads": "Παρακολουθήστε και διαχειριστείτε τις λήψεις και τις εγκαταστάσεις των παιχνιδιών σας.",
-            "library": "Αποκτήστε πρόσβαση στη συλλογή παιχνιδιών σας από διαφορετικά καταστήματα σε ένα μέρος.",
-            "login": "Συνδεθείτε στους λογαριασμούς σας στο κατάστημα παιχνιδιών για να αποκτήσετε πρόσβαση στη συλλογή σας.",
-            "quit": "Κλείστε την εφαρμογή με ασφάλεια.",
-            "settings": "Ρυθμίστε το Heroic, τις προεπιλογές παιχνιδιών, τα αρχεία καταγραφής ελέγχου και πολλά άλλα.",
-            "stores": "Περιηγηθείτε και αγοράστε παιχνίδια σε διάφορα καταστήματα, όπως τα Epic, GOG και Amazon.",
             "version": "Ελέγξτε την τρέχουσα έκδοση του Heroic, κάντε κλικ σε αυτήν για να δείτε το τελευταίο αρχείο αλλαγών και αποκτήστε πρόσβαση σε αυτήν την περιήγηση από το εικονίδιο βοήθειας.",
             "welcome": {
-                "intro": "Καλώς ορίσατε στο Heroic! Αυτή η πλαϊνή μπάρα περιέχει όλες τις επιλογές πλοήγησης για να εξερευνήσετε την εφαρμογή.",
-                "title": "Πλαϊνή Μπάρα Πλοήγησης"
+                "intro": "Καλώς ορίσατε στο Heroic! Αυτή η πλαϊνή μπάρα περιέχει όλες τις επιλογές πλοήγησης για να εξερευνήσετε την εφαρμογή."
             },
-            "wine": "Διαχειριστείτε ή κατεβάστε νέα έκδοση του Wine/Proton/GPTK για την εκτέλεση παιχνιδιών Windows σε Linux ή macOS.",
-            "communityIntro": "",
             "general": "",
             "versionTitle": "",
-            "communitySectionTitle": "",
             "generalTitle": "",
             "welcomeTitle": "Καλώς ορίσατε στο Heroic!"
         },
@@ -1757,7 +1601,6 @@
         },
         "title": "Αποστολή Ανώνυμων Αναλυτικών Στοιχείων"
     },
-    "amazon-luna": "Amazon Luna",
     "wineExplanation": {
         "proton-ge": "Το GE-Proton είναι μια παραλλαγή του Proton που δημιουργήθηκε από το Glorious Eggroll. Προορίζεται για χρήση μαζί με τον umu launcher (προεπιλογή στο Heroic).",
         "gpt": "",
@@ -1765,7 +1608,6 @@
         "wine-staging-macos": "",
         "proton-cachyos": ""
     },
-    "zoom-store": "Κατάστημα Zoom",
     "launch": {
         "options": "Ρυθμίσεις εκκίνησης..."
     },
@@ -1807,16 +1649,11 @@
             "label": ""
         },
         "filters": {
-            "moreFilters": "",
             "ageRating": "",
-            "os": "Λειτουργικό σύστημα:",
             "price": "",
-            "activeCount_other": "",
             "hideDlcs": "",
             "ageRatingOption": "",
             "genres": "",
-            "activeCount_one": "",
-            "lessFilters": "",
             "rating": "",
             "sort": "",
             "genresPlaceholder": "",
@@ -1862,11 +1699,6 @@
         "currency": {
             "label": ""
         },
-        "view": {
-            "label": "",
-            "list": "",
-            "grid": ""
-        },
         "storeBadge": {
             "gmgDrmHint": "",
             "gmgHint": "",
@@ -1888,12 +1720,6 @@
         }
     },
     "console": {
-        "update": {
-            "hintPrefix": "",
-            "body": "",
-            "title": "",
-            "hintSuffix": ""
-        },
         "sort": {
             "last_played": "Παίχτηκε Τελευταία φορά",
             "label": "",
@@ -1909,7 +1735,6 @@
             "launch": "",
             "sort": "",
             "navigate": "",
-            "quit": "",
             "change_store": "",
             "hold_quit": "",
             "toggle_installed": ""
@@ -1988,64 +1813,6 @@
     },
     "Accounts": "",
     "General": "",
-    "itchio-store": "",
-    "Update available!": "Ενημέρωση διαθέσιμη!",
-    "support": {
-        "actions": {
-            "open": "Άνοιγμα",
-            "sendEmail": "",
-            "shop": "",
-            "copyEmail": ""
-        },
-        "donations": {
-            "github": {
-                "description": ""
-            },
-            "kofi": {
-                "description": ""
-            },
-            "description": "",
-            "paypal": {
-                "description": ""
-            },
-            "patreon": {
-                "description": ""
-            },
-            "title": ""
-        },
-        "affiliates": {
-            "title": "",
-            "gmg": {
-                "description": ""
-            },
-            "humble": {
-                "description": ""
-            },
-            "description": "",
-            "gog": {
-                "description": ""
-            }
-        },
-        "email": {
-            "label": ""
-        },
-        "title": "",
-        "tags": {
-            "gameKeys": "",
-            "tip": "",
-            "bundles": "",
-            "sponsor": "",
-            "membership": "",
-            "drmFree": "",
-            "donation": ""
-        },
-        "description": "",
-        "partnerships": {
-            "title": "",
-            "description": ""
-        },
-        "headline": ""
-    },
     "cloudSync": {
         "back": "Πίσω",
         "button": {
@@ -2269,7 +2036,6 @@
     "uncategorized": "Χωρίς κατηγοριοποίηση",
     "zoom": {
         "collections": {
-            "back": "Πίσω",
             "gameGroup": "Τίτλος παιχνιδιού",
             "close": "Kλείσιμο",
             "extrasSummary_other": "",

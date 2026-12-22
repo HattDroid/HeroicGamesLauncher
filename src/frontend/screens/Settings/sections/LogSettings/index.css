@@ -149,11 +149,6 @@ dialog .logs-wrapper {
   animation: refreshing 1.5s infinite;
 }
 
-.report-problem-instructions {
-  text-align: start;
-  max-width: 513px;
-}
-
 .log-jump,
 .log-wrap {
   position: absolute;

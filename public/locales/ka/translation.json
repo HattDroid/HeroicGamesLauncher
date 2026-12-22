@@ -9,7 +9,6 @@
         },
         "yes": "დიახ",
         "update": "განახლება",
-        "changelog": "ცვლილებების ჟურნალი",
         "error": {
             "title": "შეცდომა",
             "generic": {
@@ -29,10 +28,6 @@
             },
             "executableNotFound": "",
             "dxvk": {
-                "message": "",
-                "title": ""
-            },
-            "update": {
                 "message": "",
                 "title": ""
             },
@@ -81,7 +76,6 @@
             "steam-move-no-library": ""
         },
         "ok": "დიახ",
-        "postpone": "გადადება",
         "quit": {
             "title": "გასვლა",
             "message": ""
@@ -129,16 +123,6 @@
             "title": "აირჩიეთ გასაშვები EXE"
         },
         "choose-gogdl-binary": "",
-        "info": {
-            "update": {
-                "detail": "",
-                "title-finished": "",
-                "message-finished": "",
-                "message": "",
-                "detailNoAutoupdate": "",
-                "title": ""
-            }
-        },
         "choose-legendary-binary": "",
         "reset-heroic": {
             "question": {
@@ -337,7 +321,6 @@
             "cometSupport": "",
             "enableNewDesign": "",
             "enableHelp": "",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "egs-sync": "",
@@ -393,7 +376,6 @@
             "enableHDR": "",
             "enableUpscaling-description": ""
         },
-        "enable-quick-sync-menu": "",
         "runexe": {
             "title": "",
             "description": ""
@@ -425,7 +407,6 @@
         "before-launch-script-path": "",
         "default-steam-path": "",
         "maxworkers": "",
-        "steamruntime": "",
         "disableUMU": "",
         "defaultWinePrefix": "",
         "discordRPC": "",
@@ -439,7 +420,6 @@
         "wineprefix": "",
         "advertiseAvxForRosetta": "",
         "darktray": "",
-        "checkForUpdatesOnStartup": "",
         "prefered_language": "",
         "hideChangelogsOnStartup": "",
         "showMetalOverlay": "",
@@ -468,7 +448,6 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": "",
             "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
@@ -487,7 +466,6 @@
         "wow64": {
             "description": ""
         },
-        "hdr-description": "",
         "showfps-description": "",
         "hideChangelogsOnStartup-description": "",
         "disableGOGAffiliate": "",
@@ -530,12 +508,10 @@
         },
         "enableFSRHack-description": "",
         "offlinemode-description": "",
-        "checkForUpdatesOnStartup-description": "",
         "disableUMU-description": "",
         "gamemode-description": "",
         "steamLaunchTarget": {
             "downloadBuild": "გადმოწერა",
-            "missingBuild": "",
             "info": {
                 "none": "",
                 "runtime": "",
@@ -549,7 +525,6 @@
             "fallback": "",
             "title": "",
             "host": "",
-            "missingRuntime": "",
             "installDone": "",
             "platformSwitchNoteNow": "",
             "steamRunning": "",
@@ -605,7 +580,6 @@
         "backups-restored-body": "",
         "gamepad-deadzone": "",
         "fsr4Upgrade-description": "",
-        "backupSize": "",
         "dlssUpgrade-description": "",
         "backups-error-incomplete": "",
         "backups-restored-title": "",
@@ -702,7 +676,6 @@
         "label": {
             "disk": "დისკი",
             "speed": "გადმოწერა",
-            "unit": "",
             "disk-write": ""
         },
         "link": "გადმოწერები",
@@ -730,35 +703,20 @@
             "unlimited": "",
             "tooltip": "",
             "short": ""
-        },
-        "screen-off-error": {
-            "message": "",
-            "title": ""
-        },
-        "post-action": {
-            "shutdown": "",
-            "suspend": "",
-            "none": "",
-            "enable": ""
-        },
-        "screen-off": ""
+        }
     },
     "header": {
         "categories": "კატეგორიები",
         "filters": "ფილტრები",
         "only": "მხოლოდ",
         "reset": "ჩამოყრა",
-        "uncategorized": "უკატეგორიო",
         "show_support_offline_only": "",
         "select_all": "",
-        "show_hidden": "",
         "show_favourites_only": "",
         "show_third_party_managed_only": "",
         "show_updates_only": "",
         "show_installed_only": "",
-        "show_available_games": "",
         "no_categories": "",
-        "stores": "მაღაზიები",
         "display": "",
         "hidden": "",
         "non_available": "",
@@ -829,7 +787,6 @@
         },
         "preferSystemLibs": "",
         "download_proton_steam": "",
-        "wine-hdr": "",
         "game_language": {
             "valid_codes": "",
             "in_game_config": "",
@@ -918,7 +875,6 @@
             "error": "",
             "imported": ""
         },
-        "new-heroic-version": "",
         "moved": "",
         "refresh": {
             "error": ""
@@ -937,7 +893,6 @@
     },
     "settings": {
         "advanced": {
-            "details": "დეტალები",
             "clearCache": {
                 "help9": "",
                 "help1": "",
@@ -986,22 +941,13 @@
             "memory": "მეხსიერება:",
             "software": "პროგრამა:",
             "gpuWithNumber": "",
-            "cpuDescription": "",
-            "legendaryVersion": "",
-            "systemSpecifications": "",
             "steamDeck": "",
             "gpuDriver": "",
             "os": "",
-            "gogdlVersion": "",
             "osVersion": "",
             "osNameFlatpak": "",
-            "cometVersion": "",
-            "memoryStats": "",
             "systemModel": "",
-            "showDetailed": "",
             "copyToClipboard": "",
-            "heroicVersion": "",
-            "nileVersion": "",
             "memoryUsage": "",
             "cpuCores": "",
             "memoryPercent": ""
@@ -1016,9 +962,6 @@
             },
             "hint": ""
         },
-        "experimental_features": {
-            "title": ""
-        },
         "reset-heroic": "",
         "default_hint": "",
         "gameMode": {
@@ -1028,7 +971,6 @@
             }
         },
         "saves": {
-            "warning": "",
             "not_supported": "",
             "gog_linux_native_warning": ""
         },
@@ -1071,7 +1013,6 @@
             "maintenance": "",
             "behaviour": "",
             "experimental": "",
-            "binaries": "",
             "graphics": "",
             "launch": "",
             "wineTools": "",
@@ -1171,7 +1112,6 @@
             "title": "",
             "not-found": "",
             "search": "",
-            "loading": "",
             "open_folder": "",
             "update": "განახლება",
             "settings": "პარამეტრები",
@@ -1230,10 +1170,7 @@
     "info": {
         "version": "Wine-ის ვერსია",
         "heroic": {
-            "beta": "ბეტა",
-            "stable": "სტაბილური",
             "version": "",
-            "newReleases": "",
             "click-to-see-changelog": ""
         },
         "settings": "",
@@ -1244,7 +1181,6 @@
     "button": {
         "cancel": "გაუქმება",
         "continue": "გაგრძელება",
-        "go_to_library": "",
         "login": "შესვლა",
         "close": "დახურვა",
         "backToLibrary": ""
@@ -1348,9 +1284,6 @@
         "warning": "გაფრთხილება",
         "requirements": "სისტემური მოთხოვნები",
         "wine-path-none-found": "",
-        "wine-prefix": {
-            "title": "Wine-ის პრეფიქსი"
-        },
         "wine-repfix": {
             "message": ""
         },
@@ -1381,7 +1314,6 @@
             "value": "მნიშვნელობა",
             "title": "",
             "key": "",
-            "placeHolderValue": "",
             "placeHolderV": ""
         },
         "gamescope": {
@@ -1450,48 +1382,23 @@
         "skip": "გამოტოვება",
         "sidebar": {
             "welcome": {
-                "title": "",
                 "intro": ""
             },
-            "quit": "",
-            "docs": "",
-            "library": "",
-            "community": "",
-            "accessibility": "",
-            "wine": "",
-            "login": "",
-            "settings": "",
-            "downloads": "",
-            "accounts": "",
-            "stores": "",
             "version": "",
             "generalTitle": "ზოგადი",
-            "communityIntro": "",
             "welcomeTitle": "",
             "general": "",
-            "versionTitle": "",
-            "communitySectionTitle": ""
+            "versionTitle": ""
         },
         "library": {
             "gameCard": "",
             "welcome": {
-                "title": "",
-                "intro2": "",
-                "intro": "",
-                "title2": ""
+                "intro": ""
             },
-            "filters": "",
             "search": "",
-            "refresh": "",
             "end": {
-                "intro": "",
-                "title": ""
+                "intro": ""
             },
-            "viewToggle": "",
-            "categories": "",
-            "sortInstalled": "",
-            "sortOptions": "",
-            "addGame": "",
             "sectionActionsTitle": "",
             "filterControls": "",
             "welcomeTitle": "",
@@ -1515,14 +1422,10 @@
     },
     "userselector": {
         "cancel": "გაუქმება",
-        "discord": "Discord",
         "quit": "გასვლა",
         "logout": "",
-        "manageaccounts": "",
-        "logout_confirmation": "",
         "quitMessage": "",
-        "logging_out": "",
-        "manage": ""
+        "logging_out": ""
     },
     "analyticsModal": {
         "disable": "გათიშულია",
@@ -1561,10 +1464,6 @@
     "title": {
         "allGames": ""
     },
-    "externalLink": {
-        "dontAskAgain": "",
-        "warning": ""
-    },
     "library": {
         "toggleLayout": {
             "list": "",
@@ -1581,7 +1480,6 @@
         "backToTop": ""
     },
     "Epic Games": "",
-    "Update Available!": "",
     "globalSettings": "",
     "other": {
         "nile-version": "",
@@ -1609,8 +1507,6 @@
         "unsync": "",
         "sync": ""
     },
-    "amazon-luna": "",
-    "gog-store": "",
     "two_col_table": {
         "save_hint": "",
         "add": "დამატება",
@@ -1618,14 +1514,10 @@
         "remove": ""
     },
     "login": {
-        "amazon": "",
         "alternative_method": "",
         "message": "",
         "gog": "",
-        "epic": "",
         "old-mac": "",
-        "zoom": "",
-        "itchio": "",
         "button": "შესვლა",
         "title_gog": "GOG",
         "title_steam": "",
@@ -1650,10 +1542,8 @@
         "title_amazon": "",
         "description_zoom": "",
         "description_itchio": "",
-        "logged_in": "",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": "",
         "status": {
             "connected": "",
             "connected_as": "",
@@ -1670,7 +1560,6 @@
     "please-wait": "",
     "Recent": "",
     "emptyLibrary": {
-        "noGames": "",
         "noResults": "",
         "description": "",
         "noResultsTitle": "",
@@ -1690,7 +1579,6 @@
     },
     "search": "",
     "store": "",
-    "zoom-store": "",
     "wineExplanation": {
         "proton-ge": "",
         "gpt": "",
@@ -1737,16 +1625,11 @@
             "label": ""
         },
         "filters": {
-            "moreFilters": "",
             "ageRating": "",
-            "os": "",
             "price": "",
-            "activeCount_other": "",
             "hideDlcs": "",
             "ageRatingOption": "",
             "genres": "",
-            "activeCount_one": "",
-            "lessFilters": "",
             "rating": "",
             "sort": "",
             "genresPlaceholder": "",
@@ -1792,11 +1675,6 @@
         "currency": {
             "label": ""
         },
-        "view": {
-            "label": "",
-            "list": "",
-            "grid": ""
-        },
         "storeBadge": {
             "gmgDrmHint": "",
             "gmgHint": "",
@@ -1818,12 +1696,6 @@
         }
     },
     "console": {
-        "update": {
-            "hintPrefix": "",
-            "body": "",
-            "title": "",
-            "hintSuffix": ""
-        },
         "sort": {
             "last_played": "ბოლო გაშვება",
             "label": "",
@@ -1839,7 +1711,6 @@
             "launch": "ეშვება",
             "sort": "",
             "navigate": "",
-            "quit": "გასვლა",
             "change_store": "",
             "hold_quit": "",
             "toggle_installed": ""
@@ -1893,8 +1764,7 @@
     },
     "next": "შემდეგი",
     "sidebar": {
-        "console": "",
-        "storesLogin": ""
+        "console": ""
     },
     "common": {
         "add": "დამატება",
@@ -1922,63 +1792,6 @@
         }
     },
     "Accounts": "",
-    "itchio-store": "",
-    "support": {
-        "actions": {
-            "open": "გახსნა",
-            "sendEmail": "",
-            "shop": "",
-            "copyEmail": ""
-        },
-        "donations": {
-            "github": {
-                "description": ""
-            },
-            "kofi": {
-                "description": ""
-            },
-            "description": "",
-            "paypal": {
-                "description": ""
-            },
-            "patreon": {
-                "description": ""
-            },
-            "title": ""
-        },
-        "affiliates": {
-            "title": "",
-            "gmg": {
-                "description": ""
-            },
-            "humble": {
-                "description": ""
-            },
-            "description": "",
-            "gog": {
-                "description": ""
-            }
-        },
-        "email": {
-            "label": ""
-        },
-        "title": "",
-        "tags": {
-            "gameKeys": "",
-            "tip": "",
-            "bundles": "",
-            "sponsor": "",
-            "membership": "",
-            "drmFree": "",
-            "donation": ""
-        },
-        "description": "",
-        "partnerships": {
-            "title": "",
-            "description": ""
-        },
-        "headline": ""
-    },
     "cloudSync": {
         "back": "უკან",
         "button": {
@@ -2040,7 +1853,6 @@
     "changelog": {
         "view_full": ""
     },
-    "Update available!": "",
     "import-export": {
         "action": {
             "browse": "ბრაუზერი",

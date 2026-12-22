@@ -2,7 +2,7 @@ import { logError, logWarning } from 'backend/logger'
 import {
   DesktopEntry,
   ParsedProtonShorctut
-} from 'common/types/proton_shorctuts'
+} from 'common/types'
 import { readdir, readFile, readlink, stat } from 'fs/promises'
 import { parse as iniParse } from 'ini'
 import { join, resolve } from 'path'

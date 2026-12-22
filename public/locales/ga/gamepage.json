@@ -18,7 +18,6 @@
         "firstPlayed": "Imríodh ar dtús",
         "getting-download-size": "Méid íoslódála á fháil",
         "getting-install-size": "Méid suiteála á fháil",
-        "install_info": "Eolas faoi Shuiteáil",
         "installSize": "Méid Suiteála",
         "language": "Teanga",
         "lastPlayed": "Imríodh go deireanach",
@@ -31,7 +30,6 @@
         "details": "Sonraí an chluiche",
         "about": "Maidir",
         "hoursPlayedShort": "{{hours}} uair an chloig",
-        "overview": "Forléargas",
         "tabs": "Eolas faoin gcluiche",
         "dlcs": "Ábhar In-íoslódáilte",
         "detailsSection": "Sonraí",
@@ -60,7 +58,6 @@
             "message": "D’fhéadfadh sé seo tamall fada a thógáil, an bhfuil tú cinnte?",
             "path": "Roghnaigh cá háit ar mhaith leat bogadh",
             "title": "Suiteáil Cluiche Bog",
-            "steamMessage": "Osclófar Bainisteoir Stórála Steam chun an cluiche seo a aistriú chuig tiomántán eile. Déanann Heroic athnuachan nuair a bhíonn sé críochnaithe.",
             "steam-warning": "Tabhair faoi deara go bhféadfadh sé seo tamall fada a thógáil. Caithfear Steam a dhúnadh le linn an aistrithe.",
             "steam-duplicate": {
                 "keep-destination": "Coinnigh cóip an chinn scríbe",
@@ -97,7 +94,6 @@
             "button": "Roghnaigh",
             "image": "Roghnaigh Íomhá"
         },
-        "select-install-path": "Roghnaigh Cosán Suiteála Steam",
         "sideload": {
             "exe": "Roghnaigh Inrite",
             "launcher-exe": "Roghnaigh an comhad inrite seolta"
@@ -157,7 +153,6 @@
         },
         "remove_from_favourites": "Bain De Cheanáin",
         "remove_from_recent": "Bain as Le Déanaí",
-        "run-exe-first": "Rith an Suiteálaí Ar dtús",
         "running-setup": "Ag rith an suiteálaí...",
         "sideload": {
             "edit": "Cuir Aip/Cluiche in Eagar"
@@ -210,11 +205,9 @@
     },
     "howLongToBeat": "Cá fhad a bhualadh",
     "info": {
-        "apple-gaming-wiki": "Rátáil AppleGamingWiki",
         "canRunOffline": "Ar Líne Riachtanach",
         "clickToOpen": "Cliceáil chun oscailt",
         "game-scores": "Scóir Cluiche",
-        "installedInfo": "Faisnéis Suiteáilte",
         "installedPlatform": "Ardán Suiteáilte",
         "path": "Cosán Suiteála",
         "protondb-compatibility-info": "Sraith Chomhoiriúnachta Prótóin",
@@ -223,7 +216,6 @@
         "syncsaves": "Sioncrónaigh Sábhálacha",
         "third-party-app": "Bainisteoir Tríú Páirtí",
         "version": "Leagan",
-        "genres": "Seánraí",
         "steamdeck": {
             "unsupported": "Gan tacaíocht",
             "playable": "In-imeartha",
@@ -231,7 +223,6 @@
             "verified": "Fíoraithe"
         },
         "developer": "Forbróir",
-        "dlcs": "DLC",
         "dlc": {
             "enabled": "Cumasaithe — cliceáil chun díchumasú",
             "notBought": "Gan úinéir",
@@ -310,32 +301,6 @@
         "redist": "Suiteáil In-athdháilte",
         "saves": {
             "syncing": "Sioncrónú Sábhálacha"
-        },
-        "steam": {
-            "abort": "Cuir Ceal ar an Suiteáil",
-            "cancel": "Cealaigh an Suiteáil",
-            "compatibility": "Bíodh a fhios agat nach n-oibreoidh gach cluiche, agus fiú má oibreoidh, b'fhéidir nach rithfidh siad mar a bhíothas ag súil leis.",
-            "crossover": "Mura bhfuil Crossover suiteáilte agat, ní bheidh gá agat leis seo ós rud é go rithfidh sé an gnáth-Steam go breá.",
-            "downloading": "Ag íoslódáil {{percent}}%",
-            "hardware": "Apple Silicon M1+ (do ríomhairí Mac Intel oibreoidh Steam le Crossover)",
-            "install": "Suiteáil Steam",
-            "install-path": "Cosán Suiteála Gaile",
-            "install-tooltip": "Suiteálfaidh sé seo leagan Windows de Steam agus rithfidh sé ag baint úsáide as Sraith Chomhoiriúnachta Heroic.\n\nB’fhéidir nach n-oibreoidh roinnt cluichí i gceart, go háirithe teidil níos sine, cluichí 3D níos nuaí, nó iad siúd a bhfuil bogearraí frith-cheat orthu. \n\n    ",
-            "installation": "Suiteáil Steam",
-            "installing": "Ag suiteáil",
-            "launch": "Seoladh Gaile ag baint úsáide as an gCiseal Comhoiriúnachta Heroic",
-            "launching": "Ag lainseáil Steam...",
-            "macOS": "macOS 14.0 nó níos airde",
-            "notification": "Cuirfidh Heroic in iúl duit nuair a bheidh an suiteáil déanta.",
-            "patience": "Más mian leat leanúint ar aghaidh, bí foighneach le do thoil mar d’fhéadfadh sé cúpla nóiméad a thógáil le críochnú ag brath ar do nasc idirlín agus ar chumraíocht an chórais.",
-            "pleaseWait": "Fan le do thoil",
-            "ram": "8GB RAM",
-            "recommended": "Sonraíochtaí molta le haghaidh eispéireas níos fearr",
-            "select-path": "Roghnaigh fillteán suiteála do Steam",
-            "specificVersion-pt1": "Íoslódálfaidh sé seo leagan sonrach de Steam ó",
-            "specificVersion-pt2": "archive.org",
-            "specificVersion-pt3": "déanta chun oibriú trí Heroic ós rud é nach n-oibreoidh leaganacha nua de Steam ar macOS.",
-            "compatibility-layer-not-available": "Níl an ciseal comhoiriúnachta ar fáil. Suiteáil ceann ó \"Socruithe > Bainisteoir Fíona\" ar dtús."
         },
         "winetricks": "Ag Suiteáil Pacáistí Winetricks",
         "releaseDate": "Dáta Eisiúna",
@@ -423,7 +388,6 @@
             "useragent": "Scríobh gníomhaire úsáideora saincheaptha anseo le húsáid ar an aip/cluiche brabhsálaí seo"
         },
         "images": {
-            "summary": "Íomhánna",
             "heading": "Roghnaigh ealaín chlúdaigh an chluiche",
             "preview": "Réamhamharc",
             "subheading": "Roghnaigh clúdach cearnach agus meirgí laochra, nó déan cuardach ar SteamGridDB"
@@ -554,7 +518,6 @@
         "other": "Eile"
     },
     "status": {
-        "clickToUpdate": "Cliceáil chun Nuashonrú",
         "downloading": "Ag íoslódáil",
         "extracting": "Ag eastóscadh",
         "gameNotAvailable": "Níl an cluiche ar fáil",
@@ -566,7 +529,6 @@
         "installing": "Ag suiteáil",
         "launching": "Ag lainseáil",
         "moving": "Suiteáil ag Bogadh, fan le do thoil",
-        "moving-files": "Ag bogadh comhaid '{{file}}': {{percent}}%",
         "notinstalled": "Níl an cluiche seo suiteáilte",
         "notSupported": "Ní thacaítear leis",
         "notSupportedGame": "Ní Thacaítear leis",
@@ -603,7 +565,6 @@
         "settings": "Socruithe",
         "store": "Leathanach Siopa",
         "verify": "Fíoraigh agus Deisigh",
-        "more": "Tuilleadh",
         "options": "Roghanna"
     },
     "third-party-managed": {

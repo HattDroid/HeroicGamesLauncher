@@ -207,10 +207,6 @@
     0 0 28px -6px var(--navbar-accent, var(--accent));
 }
 
-.gameActions__uninstall svg {
-  color: var(--danger, #ef4444);
-}
-
 .gameActions__favourite[aria-pressed='true'] svg {
   color: var(--danger, #ef4444);
 }

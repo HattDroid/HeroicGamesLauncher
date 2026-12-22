@@ -45,8 +45,11 @@ import { callRunner } from '../../launcher'
 import { GlobalConfig } from 'backend/config'
 import { dirname, join } from 'path'
 import { isOnline } from 'backend/online_monitor'
-import { LegendaryCommand } from './commands'
-import { LegendaryAppName, LegendaryPlatform } from './commands/base'
+import {
+  LegendaryCommand,
+  LegendaryAppName,
+  LegendaryPlatform
+} from './commands'
 import { Path } from 'backend/schemas'
 import shlex from 'shlex'
 import thirdParty from './thirdParty'

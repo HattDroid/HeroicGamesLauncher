@@ -1,4 +1,4 @@
-import { getIntlLocale } from './intlLocale'
+import { getIntlLocale } from './games'
 import type {
   GameInfo,
   InstallProgress,

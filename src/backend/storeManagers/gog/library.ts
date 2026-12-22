@@ -43,8 +43,9 @@ import {
   clientIdFromManifest,
   GOG_REMOTE_CONFIG_COMPONENT_VERSION,
   GOG_REMOTE_CONFIG_TTL,
-  parseGOGCloudStorage
-} from './save_locations'
+  parseGOGCloudStorage,
+  productToGameInfo
+} from './metadata'
 import {
   libraryStore,
   installedGamesStore,
@@ -69,7 +70,6 @@ import {
 import { BACKUP_PATHS } from 'backend/importExport/constants'
 import { userDataPath } from 'backend/constants/paths'
 import GOGGame from './games'
-import { productToGameInfo } from './unified_info'
 import type {
   LibraryManager,
   RunnerBackupPaths

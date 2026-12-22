@@ -1,7 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import os from 'os'
-import { readLastBytes } from '../read_last_bytes'
+import { readLastBytes } from '..'
 import { logError } from 'backend/logger'
 
 jest.mock('backend/logger', () => ({

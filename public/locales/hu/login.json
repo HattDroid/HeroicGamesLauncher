@@ -19,10 +19,6 @@
         "part7": "hitelesítőkód számodat",
         "part8": "a lenti beviteli mezőbe, kattints a bejelentkezés gombra, majd várj."
     },
-    "status": {
-        "error": "Hiba",
-        "loading": "Játéklista betöltése, kérlek várj"
-    },
     "welcome": "Üdvözlünk!",
     "itchio": {
         "api_key_placeholder": "Illeszd be az API-kulcsodat",

@@ -11,7 +11,6 @@
             "message": "Ez eltarthat egy ideig, biztos vagy benne?",
             "path": "Válaszd ki az áthelyezés célját",
             "title": "Játéktelepítés áthelyezése",
-            "steamMessage": "Megnyílik a Steam tárhelykezelője, ahol áthelyezheted a játékot egy másik meghajtóra. A Heroic a művelet befejezése után újratölt.",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -69,7 +68,6 @@
         "wineprefix": "Wine-környezetmappa kiválasztása",
         "yes": "IGEN",
         "close": "Bezárás",
-        "select-install-path": "Steam telepítési útvonalának kiválasztása",
         "selectLaunchOption": {
             "body": "Válassz indítási kapcsolót ehhez a játékhoz (később a játék beállításaiban módosítható):",
             "title": "Indítási kapcsoló kiválasztása ({{seconds}} mp)"
@@ -105,7 +103,6 @@
         },
         "remove_from_favourites": "Eltávolítás a kedvencek közül",
         "remove_from_recent": "Eltávolítás a legutóbbiak közül",
-        "run-exe-first": "Először a telepítő futtatása",
         "running-setup": "Telepítő futtatása…",
         "sideload": {
             "edit": "Alkalmazás/játék szerkesztése"
@@ -168,11 +165,9 @@
         "changelogFor": "Változásnapló a(z) {{gameTitle}} játékhoz",
         "modify": "Telepítés módosítása",
         "extra_info": "További információk",
-        "install_info": "Telepítési információk",
         "achievements": "Eredmények",
         "details": "Játék adatai",
         "hoursPlayedShort": "{{hours}} óra",
-        "overview": "Áttekintés",
         "tabs": "Játékinformációk",
         "about": "Névjegy",
         "detailsSection": "Részletek",
@@ -210,14 +205,11 @@
         "size": "Méret",
         "syncsaves": "Mentések szinkronizálása",
         "version": "Verzió",
-        "apple-gaming-wiki": "AppleGamingWiki értékelés",
         "clickToOpen": "Kattints a megnyitáshoz",
         "game-scores": "Játékpontszámok",
-        "installedInfo": "Telepített információk",
         "protondb-compatibility-info": "Proton kompatibilitási szint",
         "steamdeck-compatibility-info": "Steam Deck-kompatibilitás",
         "third-party-app": "Külső kezelő",
-        "genres": "Műfajok",
         "steamdeck": {
             "unsupported": "Nem támogatott",
             "playable": "Játszható",
@@ -225,7 +217,6 @@
             "verified": "Ellenőrizve"
         },
         "developer": "Fejlesztő",
-        "dlcs": "DLC-k",
         "dlc": {
             "enabled": "Engedélyezve – kattints a letiltáshoz",
             "notBought": "Nincs megvásárolva",
@@ -244,7 +235,6 @@
         "anticheat-warning": {
             "cancel": "Nem",
             "install": "Igen (megértettem, hogy nem fog működni)",
-            "message": "A csalás elleni védelem támogatása hibás vagy le van tiltva. A játék nem fog működni. Mindenképp telepíti?",
             "title": "A csalás elleni védelem hibás vagy tiltásra került",
             "ok": "Ok",
             "install_anyway": "Igen (Megértettem, hogy a többjátékos funkciók nem fognak működni)",
@@ -306,35 +296,8 @@
             "syncing": "Mentések szinkronizálása"
         },
         "launching": "Indítás…",
-        "ubisoft": "A Ubisoft Connect telepítése",
         "winetricks": "Winetricks csomagok telepítése",
         "redist": "Terjeszthető csomagok telepítése",
-        "steam": {
-            "pleaseWait": "Kis türelmet…",
-            "installing": "Telepítés…",
-            "compatibility-layer-not-available": "Nem érhető el kompatibilitási réteg. Először telepítsen egyet a „Beállítások > Wine kezelő” oldalról.",
-            "crossover": "Ha a Crossover telepítve van, akkor erre nincs szükség, mert működni fog a normál Steam.",
-            "hardware": "Apple Silicon M1+ (az inteles Macre készült Steam nem fog működni a Crossoverrel)",
-            "install": "Steam telepítése",
-            "install-path": "A Steam telepítési útvonala",
-            "install-tooltip": "Ez telepíti a Steam windowsos verzióját, és a Heroic kompatibilitási rétegével lesz futtatva. \n\n    Egyes játékok, különösen régebbi címek, újabb 3D-s játékok, vagy a csalás elleni szoftvert használók, lehet hogy nem fognak megfelelően működni. \n\n    ",
-            "installation": "A Steam telepítése",
-            "patience": "Ha folytatná, akkor legyen türelemmel, mert az internetkapcsolatától és a rendszer beállításaitól függően ez percekig is eltarthat.",
-            "specificVersion-pt2": "archive.org-ról,",
-            "specificVersion-pt3": "amely a Heroicon keresztül működik, mert a Steam új verziói nem fognak működni macOS-en.",
-            "abort": "Telepítés megszakítása",
-            "cancel": "Telepítés megszakítása",
-            "compatibility": "Vegye figyelembe, hogy nem minden játék fog működni, és ha működik is, nem biztos hogy a várt módon.",
-            "downloading": "Letöltés: {{percent}}%",
-            "launch": "A Steam indítása a Heroic kompatibilitási réteggel",
-            "launching": "A Steam indítása…",
-            "macOS": "macOS 14.0 vagy újabb",
-            "notification": "A Heroic értesíteni fogja, ha a telepítés elkészült.",
-            "ram": "8GB RAM",
-            "recommended": "A jobb élmény érdekében javasolt specifikációk",
-            "select-path": "A Steam telepítési mappájának kiválasztása",
-            "specificVersion-pt1": "Ez letölti a Steam egy olyan verzióját az"
-        },
         "releaseDate": "Kiadás dátuma",
         "steam-family-share": "Steam családi megosztás"
     },
@@ -397,7 +360,6 @@
             "content": "NE használd erre ezt a funkciót.<br />Helyette <3>jelentkezz be</3> az áruházba, keresd meg a játékot a könyvtáradban, nyisd meg a telepítési párbeszédablakot, és kattints a „Játék importálása” gombra."
         },
         "images": {
-            "summary": "Képek",
             "preview": "Előnézet",
             "heading": "Játékborító kiválasztása",
             "subheading": "Válassz négyzetes borítóképet és kiemelt képet, vagy keress a SteamGridDB-n"
@@ -528,7 +490,6 @@
         "other": "Egyéb"
     },
     "status": {
-        "clickToUpdate": "Kattints a frissítéshez",
         "gameNotAvailable": "A játék nem érhető el",
         "hasUpdates": "Új verzió érhető el!",
         "installed": "Telepítve",
@@ -545,10 +506,8 @@
         "uninstalling": "Eltávolítás",
         "updating": "Játék frissítése",
         "playing": "Játékban",
-        "moving-files": "A(z) „{{file}}” fájl áthelyezése: {{percent}}%",
         "syncingSaves": "Mentések szinkronizálása",
         "launching": "Indítás",
-        "ubisoft": "Ubisoft telepítése",
         "downloading": "Letöltés folyamatban",
         "extracting": "Kibontás",
         "gog-goodie": "Úgy tűnik, hogy ez a játék nem telepíthető. Ellenőrizd a letölthető tartalmat a https://gog.com/account oldalon.",
@@ -576,10 +535,8 @@
         "settings": "Beállítások",
         "store": "Áruházi oldal",
         "verify": "Ellenőrzés és javítás",
-        "extraInfo": "Extra Info",
         "logs": "Naplók",
         "categories": "Kategóriák",
-        "more": "Továbbiak",
         "options": "Beállítások"
     },
     "help": {

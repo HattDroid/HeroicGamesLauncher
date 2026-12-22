@@ -1,5 +1,5 @@
 import type { WineInstallation } from 'common/types'
-import { isGptkRunner, selectSteamRuntimeRunner } from '../runtime_runner'
+import { isGptkRunner, selectSteamRuntimeRunner } from '../launch_options'
 
 function wine(
   name: string,

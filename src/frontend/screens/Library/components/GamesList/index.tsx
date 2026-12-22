@@ -1,6 +1,5 @@
 import React, { useContext, useEffect, useRef } from 'react'
-import { GameInfo, Runner } from 'common/types'
-import { supportsCapability } from 'common/runnerCapabilities'
+import { GameInfo, Runner, supportsCapability } from 'common/types'
 import cx from 'classnames'
 import GameCard from '../GameCard'
 import { handleNonAvailableGames } from 'frontend/hooks/constants'

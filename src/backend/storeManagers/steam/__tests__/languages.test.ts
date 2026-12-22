@@ -2,7 +2,7 @@ import {
   dryRunLanguages,
   installLanguageArgs,
   toSteamApiLanguage
-} from '../languages'
+} from '../helpers'
 
 describe('toSteamApiLanguage', () => {
   it.each([

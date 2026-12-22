@@ -220,7 +220,7 @@ body.heroicHexa {
   --osk-button-background: var(--input-background);
   --osk-button-border: var(--color-hexa-warm-600);
 
-  .Sidebar .Sidebar__item.active:not(.SidebarLinks__subItem) {
+  .Sidebar .Sidebar__item.active {
     background-color: var(--navbar-accent);
     color: var(--ink-on-accent);
 
@@ -342,7 +342,7 @@ body.heroicHexaLight {
   --osk-button-background: var(--input-background);
   --osk-button-border: var(--color-hexa-warm-300);
 
-  .Sidebar .Sidebar__item.active:not(.SidebarLinks__subItem) {
+  .Sidebar .Sidebar__item.active {
     background-color: color-mix(
       in oklab,
       var(--color-hexa-yellow-400) 26%,
@@ -684,18 +684,13 @@ body.nord-light {
   --tour-popup-background: var(--input-background);
 
   .developer,
-  .releaseDate,
-  .timeContainerLabel {
+  .releaseDate {
     color: var(--text-default) !important;
   }
 
   .MuiDialog-paper {
     background-color: var(--background-light);
     color: var(--text-default);
-  }
-
-  .runnerIcon {
-    background: #88c0d0;
   }
 
   .genre {
@@ -1354,14 +1349,12 @@ body.onePiece {
 
   .Sidebar {
     .heroicVersion:hover,
-    .heroicNewReleases > a,
-    .heroicNewReleases > a:hover,
     .sidebar-tour-button,
     .sidebar-tour-button:hover {
       color: var(--on-nav-accent);
     }
 
-    .Sidebar__item.active:not(.SidebarLinks__subItem) {
+    .Sidebar__item.active {
       background-color: #a83a3a;
       box-shadow: none;
     }

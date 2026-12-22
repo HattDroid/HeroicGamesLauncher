@@ -11,7 +11,6 @@
             "message": "To może zająć dłuższą chwilę, jesteś pewien?",
             "path": "Wybierz gdzie chcesz przenieść",
             "title": "Przenieś pliki gry",
-            "steamMessage": "Aby przenieść tę grę na inny dysk, uruchomimy Menedżer pamięci Steama. Heroic odświeży dane, gdy proces się zakończy.",
             "steam-warning": "Uwaga: to może zająć dużo czasu. Podczas przenoszenia Steam musi być zamknięty.",
             "steam-duplicate": {
                 "keep-destination": "Zachowaj kopię z miejsca docelowego",
@@ -69,7 +68,6 @@
         "wineprefix": "Wybierz folder z prefiksem Wine",
         "yes": "TAK",
         "close": "Zamknij",
-        "select-install-path": "Wybierz ścieżkę instalacji Steam",
         "selectLaunchOption": {
             "body": "Wybierz opcję uruchomienia tej gry (można to później zmienić w ustawieniach gry):",
             "title": "Wybierz opcję uruchomienia ({{seconds}}s)"
@@ -105,7 +103,6 @@
         },
         "remove_from_favourites": "Usuń z ulubionych",
         "remove_from_recent": "Usuń z ostatnio uruchamianych",
-        "run-exe-first": "Najpierw uruchom instalator",
         "running-setup": "Uruchamianie instalatora...",
         "sideload": {
             "edit": "Edytuj aplikację/grę"
@@ -168,12 +165,10 @@
         "changelogFor": "Lista zmian dla {{gameTitle}}",
         "modify": "Modyfikuj instalację",
         "extra_info": "Dodatkowe dane",
-        "install_info": "Informacje o instalacji",
         "achievements": "Osiągnięcia",
         "details": "Szczegóły gry",
         "about": "O grze",
         "hoursPlayedShort": "{{hours}} godz.",
-        "overview": "Przegląd",
         "tabs": "Informacje dot. gry",
         "detailsSection": "Szczegóły",
         "heroicLogoAlt": "Logo Heroic Games Launcher",
@@ -210,14 +205,11 @@
         "size": "Rozmiar",
         "syncsaves": "Synchronizacja zapisów gry",
         "version": "Wersja",
-        "apple-gaming-wiki": "Ocena AppleGamingWiki",
         "clickToOpen": "Kliknij, aby otworzyć",
         "game-scores": "Oceny gier",
-        "installedInfo": "Zainstalowane informacje",
         "protondb-compatibility-info": "Poziom zgodności Proton",
         "steamdeck-compatibility-info": "Zgodność ze SteamDeck",
         "third-party-app": "Menedżer zewnętrzny",
-        "genres": "Gatunki",
         "steamdeck": {
             "unsupported": "Niewspierana",
             "playable": "Grywalna",
@@ -225,7 +217,6 @@
             "verified": "Zweryfikowana"
         },
         "developer": "Producent",
-        "dlcs": "DLC",
         "dlc": {
             "disabled": "Wyłączone — kliknij, aby włączyć",
             "enabled": "Aktywne — kliknij, aby wyłączyć",
@@ -243,7 +234,6 @@
         "wineversion": "Wersja Wine",
         "anticheat-warning": {
             "cancel": "Nie",
-            "message": "Wsparcie dla systemów Anticheat nie działa poprawnie lub nie istnieje. Gra nie będzie działać. Czy chcesz zainstalować ją mimo wszystko?",
             "install": "Tak (Rozumiem, że to nie zadziała)",
             "title": "Niewspierany/Zepsuty antycheat",
             "ok": "Ok",
@@ -306,36 +296,8 @@
             "syncing": "Synchronizowanie zapisów"
         },
         "launching": "Uruchamianie",
-        "ubisoft": "Instalowanie Ubisoft Connect",
-        "prerequisites": "Instalowanie Wstępnych Wymagań",
         "winetricks": "Instalowanie pakietów Winetricks",
         "redist": "Instalowanie pakietów redystrybucyjnych",
-        "steam": {
-            "installing": "Instalowanie",
-            "pleaseWait": "Proszę czekać",
-            "crossover": "Jeśli masz zainstalowany program Crossover, nie będzie ci to potrzebne, ponieważ potrafi on uruchamiać zwykły Steam bez problemu.",
-            "abort": "Przerwij instalację",
-            "recommended": "Zalecane specyfikacje dla lepszego komfortu",
-            "compatibility": "Instalacja Steam nie powiodła się! Przeczytaj dokładnie instrukcje i spróbuj ponownie.",
-            "install-tooltip": "To zainstaluje windowsową wersję programu Steam i będzie ona działać przy użyciu warstwy kompatybilności programu Heroic. \n\n    Niektóre gry, zwłaszcza starsze tytuły, nowsze gry 3D lub te z oprogramowaniem antycziterskim, mogą nie działać poprawnie. \n\n    ",
-            "specificVersion-pt1": "Spowoduje to pobranie określonej wersji Steam z",
-            "launching": "Uruchamianie Steam...",
-            "macOS": "macOS 14.0 lub nowszy",
-            "cancel": "Anuluj instalację",
-            "compatibility-layer-not-available": "Warstwa zgodności jest niedostępna. Zainstaluj ją najpierw z 'Ustawienia > Menedżer Wine'.",
-            "downloading": "Pobieranie {{percent}}%",
-            "hardware": "Apple Silicon M1+ (dla Maców z procesorami Intel Steam będzie działał z programem Crossover)",
-            "install": "Zainstaluj Steam",
-            "install-path": "Ścieżka instalacji Steam",
-            "installation": "Instalacja Steam",
-            "launch": "Uruchom Steam, używając warstwy zgodności programu Heroic",
-            "notification": "Heroic powiadomi cię, gdy instalacja zostanie zakończona.",
-            "patience": "Jeśli chcesz kontynuować, prosimy o cierpliwość, ponieważ może to potrwać kilka minut, w zależności od połączenia internetowego i konfiguracji systemu.",
-            "ram": "8 GB pamięci RAM",
-            "select-path": "Wybierz katalog instalacji dla Steam",
-            "specificVersion-pt2": "archive.org",
-            "specificVersion-pt3": "zoptymalizowanej do działania poprzez program Heroic, ponieważ nowe wersje Steam nie będą działać na macOS."
-        },
         "releaseDate": "Data wydania",
         "steam-family-share": "Udostępnianie rodzinne Steama"
     },
@@ -398,7 +360,6 @@
             "content": "NIE używaj do tego tej funkcjonalności.<br />. Zamiast tego <3>zaloguj się</3> do sklepu, poszukaj gry w swojej bibliotece, otwórz okno dialogowe instalacji i kliknij przycisk &quot;Import Game&quot;"
         },
         "images": {
-            "summary": "Obrazy",
             "heading": "Wybierz okładkę gry",
             "preview": "Podgląd",
             "subheading": "Wybierz kwadratową okładkę i hero banner bądź poszukaj ich w SteamGridDB"
@@ -529,7 +490,6 @@
         "other": "Inne"
     },
     "status": {
-        "clickToUpdate": "Kliknij, by zaktualizować",
         "gameNotAvailable": "Gra nie jest dostępna",
         "hasUpdates": "Nowa wersja dostępna!",
         "installed": "Zainstalowano",
@@ -546,15 +506,12 @@
         "uninstalling": "Odinstalowywanie",
         "updating": "Aktualizowanie gry",
         "playing": "W grze",
-        "moving-files": "Przenoszenie pliku „{{file}}”: {{percent}}%",
         "syncingSaves": "Synchronizowanie zapisów",
         "launching": "Uruchamianie",
-        "ubisoft": "Instalowanie Ubisoft",
         "downloading": "Pobieranie",
         "extracting": "Wypakowywanie",
         "gog-goodie": "Wygląda na to, że tej gry nie da się zainstalować. Sprawdź zawartość do pobrania na https://gog.com/account",
         "goodie": "Nie do zainstalowania",
-        "prerequisites": "Status instalacji wstępnych wymagań",
         "winetricks": "Zastosowywanie poprawek Winetricks",
         "redist": "Instalowanie pakietów redystrybucyjnych ({{redist}})",
         "importing": "Importowanie",
@@ -578,10 +535,8 @@
         "settings": "Ustawienia",
         "store": "Strona w sklepie",
         "verify": "Sprawdź spójność plików gry i napraw",
-        "extraInfo": "Informacje dodatkowe",
         "logs": "Logi",
         "categories": "Kategorie",
-        "more": "Więcej",
         "options": "Opcje"
     },
     "help": {

@@ -14,6 +14,7 @@ import { app, dialog, shell, Notification, BrowserWindow } from 'electron'
 import {
   type ChildProcess,
   exec,
+  execFile,
   spawn,
   SpawnOptions,
   spawnSync
@@ -64,7 +65,7 @@ import {
 } from './storeManagers/steam/electronStores'
 import * as fileSize from 'filesize'
 import { Client as discordClient } from '@xhayper/discord-rpc'
-import { notify, showDialogBoxModalAuto } from './dialog/dialog'
+import { showDialogBoxModalAuto } from './dialog/dialog'
 import { getMainWindow } from './main_window'
 import { sendFrontendMessage } from './ipc'
 import { GlobalConfig } from './config'
@@ -86,12 +87,12 @@ import EasyDl from 'easydl'
 import {
   deviceNameCache,
   vendorNameCache
-} from './utils/systeminfo/gpu/pci_ids'
+} from './utils/systeminfo/gpu'
 import type { AppSettings, WineManagerStatus } from 'common/types'
 import { isUmuSupported } from './utils/compatibility_layers'
 import { getSystemInfo } from './utils/systeminfo'
 import { configStore } from './constants/key_value_stores'
-import { GITHUB_API } from './constants/urls'
+import { GITHUB_API } from './constants/others'
 import { isLinux, isMac, isIntelMac, isWindows } from './constants/environment'
 import {
   configPath,
@@ -110,56 +111,10 @@ import { isOnline } from './online_monitor'
 import type { Game } from 'common/types/game_manager'
 
 const execAsync = promisify(exec)
+const execFileAsync = promisify(execFile)
 
 function getGame(id: string, runner: Runner): Game {
   return libraryManagerMap[runner].getGame(id)
-}
-
-/**
- * Compares 2 SemVer strings following "major.minor.patch".
- * Checks if target is newer than base.
- */
-function semverGt(target: string, base: string) {
-  if (!target || !base) {
-    return false
-  }
-  target = target.replace('v', '')
-
-  // beta to beta
-  if (base.includes('-beta') && target.includes('-beta')) {
-    const bSplit = base.split('-beta.')
-    const tSplit = target.split('-beta.')
-
-    // same major beta?
-    if (bSplit[0] === tSplit[0]) {
-      base = bSplit[1]
-      target = tSplit[1]
-      return target > base
-    } else {
-      base = bSplit[0]
-      target = tSplit[0]
-    }
-  }
-
-  // beta to stable
-  if (base.includes('-beta')) {
-    base = base.split('-beta.')[0]
-  }
-
-  // stable to beta
-  if (target.includes('-beta')) {
-    target = target.split('-beta.')[0]
-  }
-
-  const [bmajor, bminor, bpatch] = base.split('.').map(Number)
-  const [tmajor, tminor, tpatch] = target.split('.').map(Number)
-
-  let isGE = false
-  // A pretty nice piece of logic if you ask me. :P
-  isGE ||= tmajor > bmajor
-  isGE ||= tmajor === bmajor && tminor > bminor
-  isGE ||= tmajor === bmajor && tminor === bminor && tpatch > bpatch
-  return isGE
 }
 
 const getFileSize = fileSize.partial({ base: 2 }) as (arg: unknown) => string
@@ -718,7 +673,7 @@ function removeQuoteIfNecessary(stringToUnquote: string) {
  *
  * Only works on Windows of course
  */
-function detectVCRedist(mainWindow: BrowserWindow) {
+async function detectVCRedist(mainWindow: BrowserWindow) {
   if (!isWindows) {
     return
   }
@@ -729,53 +684,24 @@ function detectVCRedist(mainWindow: BrowserWindow) {
     return
   }
 
-  // According to this article avoid using wmic and Win32_Product
-  // https://xkln.net/blog/please-stop-using-win32product-to-find-installed-software-alternatives-inside/
-  // wmic is also deprecated
-  const detectedVCRInstallations: string[] = []
-  let stderr = ''
-
-  // get applications
-  const child = spawn('powershell.exe', [
-    'Get-ItemProperty',
-    'HKLM:\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*,',
-    'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*',
-    '|',
-    'Select-Object',
-    'DisplayName',
-    '|',
-    'Format-Table',
-    '-AutoSize'
-  ])
-
-  child.stdout.setEncoding('utf-8')
-  child.stdout.on('data', (data: string) => {
-    const splitData = data.split('\n')
-    for (const installation of splitData) {
-      if (installation && installation.includes('Microsoft Visual C++ 2022')) {
-        detectedVCRInstallations.push(installation)
-      }
-    }
-  })
-
-  child.stderr.setEncoding('utf-8')
-  child.stderr.on('data', (data: string) => {
-    stderr += data
-  })
-
-  child.on('error', (error: Error) => {
-    logError(['Check of VCRuntime crashed with:', error], LogPrefix.Backend)
-    return
-  })
-
-  child.on('close', async (code: number) => {
-    if (code) {
-      logError(
-        `Failed to check for VCRuntime installations\n${stderr}`,
-        LogPrefix.Backend
+  // Reads the list of installed programs, without starting PowerShell for it
+  const uninstallKey = 'Microsoft\\Windows\\CurrentVersion\\Uninstall'
+  const keys = [
+    `HKLM\\Software\\${uninstallKey}`,
+    `HKLM\\Software\\WOW6432Node\\${uninstallKey}`
+  ]
+  try {
+    const results = await Promise.all(
+      keys.map((key) =>
+        execFileAsync('reg', ['query', key, '/s', '/v', 'DisplayName'], {
+          windowsHide: true,
+          maxBuffer: 16 * 1024 * 1024
+        })
       )
-      return
-    }
+    )
+    const detectedVCRInstallations = results
+      .flatMap(({ stdout }) => stdout.split('\n'))
+      .filter((line) => line.includes('Microsoft Visual C++ 2022'))
     // VCR installers install both the "Minimal" and "Additional" runtime, and we have 2 installers (x86 and x64) -> 4 installations in total
     if (detectedVCRInstallations.length < 4) {
       const { response } = await dialog.showMessageBox(mainWindow, {
@@ -808,50 +734,8 @@ function detectVCRedist(mainWindow: BrowserWindow) {
     } else {
       logInfo('VCRuntime is installed', LogPrefix.Backend)
     }
-  })
-}
-
-const getLatestReleases = async (): Promise<Release[]> => {
-  const newReleases: Release[] = []
-  logInfo('Checking for new Heroic Updates', LogPrefix.Backend)
-
-  try {
-    const { data: releases } = await axiosClient.get<Release[]>(GITHUB_API)
-    const latestStable = releases
-      .filter((rel) => rel.prerelease === false)
-      .at(0)
-    const latestBeta = releases.filter((rel) => rel.prerelease === true).at(0)
-
-    const current = app.getVersion()
-
-    const thereIsNewStable =
-      latestStable && semverGt(latestStable.tag_name, current)
-    const thereIsNewBeta = latestBeta && semverGt(latestBeta.tag_name, current)
-
-    if (thereIsNewStable) {
-      newReleases.push({ ...latestStable, type: 'stable' })
-    }
-    if (thereIsNewBeta) {
-      newReleases.push({ ...latestBeta, type: 'beta' })
-    }
-
-    if (newReleases.length) {
-      notify({
-        title: t('Update available!'),
-        body: t(
-          'notify.new-heroic-version',
-          'A new Heroic version was released!'
-        )
-      })
-    }
-
-    return newReleases
   } catch (error) {
-    logError(
-      ['Error when checking for Heroic updates', error],
-      LogPrefix.Backend
-    )
-    return []
+    logError(['Check of VCRuntime failed with:', error], LogPrefix.Backend)
   }
 }
 
@@ -1494,7 +1378,7 @@ function focusGameWindow() {
             '  $p = Get-Process | Where-Object {',
             '    $_.MainWindowHandle -ne 0 -and',
             '    $_.ProcessName -ne "Heroic" -and',
-            '    $_.ProcessName -ne "HeroicGamesLauncher"',
+            '    $_.ProcessName -ne "Zero"',
             '  } | Sort-Object StartTime -Descending | Select-Object -First 1;',
             '  if ($p -and [Microsoft.VisualBasic.Interaction]::AppActivate($p.Id)) { break };',
             '  Start-Sleep -Milliseconds 500',
@@ -1859,7 +1743,6 @@ export {
   killPattern,
   shutdownWine,
   getShellPath,
-  getLatestReleases,
   getWineFromProton,
   getFileSize,
   memoryLog,
@@ -1874,10 +1757,4 @@ export {
   parseSize,
   getGame,
   focusGameWindow
-}
-
-// Exported only for testing purpose
-// ts-prune-ignore-next
-export const testingExportsUtils = {
-  semverGt
 }

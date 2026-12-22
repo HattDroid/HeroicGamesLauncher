@@ -2,6 +2,7 @@ import type { OpenDialogOptions, TitleBarOverlay } from 'electron'
 
 import type { SystemInformation } from 'backend/utils/systeminfo'
 
+import { ParsedProtonShorctut } from '.'
 import type {
   AntiCheatInfo,
   AppSettings,
@@ -48,7 +49,7 @@ import type {
   WineInstallation,
   WineManagerStatus,
   WineVersionInfo
-} from '../types'
+} from '.'
 import type {
   MissingSideloadGame,
   ScannedSideloadGame
@@ -93,7 +94,6 @@ import type {
   SteamLoginData,
   SteamWindowsRuntimeStatus
 } from './steam'
-import { ParsedProtonShorctut } from './proton_shorctuts'
 import type { IOptions as SanitizeHtmlOptions } from 'sanitize-html'
 import { HumbleBundleUserInfo } from './humble_bundle'
 
@@ -113,9 +113,6 @@ interface SyncIPCFunctions {
   focusMainWindow: () => void
   openLoginPage: () => void
   openDiscordLink: () => void
-  openPatreonPage: () => void
-  openKofiPage: () => void
-  openGithubSponsorsPage: () => void
   openWinePrefixFAQ: () => void
   openWebviewPage: (url: string) => void
   openSidInfoPage: () => void
@@ -210,7 +207,6 @@ interface AsyncIPCFunctions {
   isFullscreen: () => boolean
   isFrameless: () => boolean
   isMaximized: () => boolean
-  getLatestReleases: () => Promise<Release[]>
   getCurrentChangelog: () => Promise<Release | null>
   getGameInfo: (appName: string, runner: Runner) => Promise<GameInfo | null>
   getAchievements: (

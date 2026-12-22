@@ -5,7 +5,7 @@ import { isMac, isWindows } from '../constants/environment'
 import { portableData } from '../constants/portable'
 
 import type { Runner } from 'common/types'
-import type { RunnerOrComet } from './types'
+import type { RunnerOrComet } from './formatter'
 
 /**
  * Returns the base directory to store all logs

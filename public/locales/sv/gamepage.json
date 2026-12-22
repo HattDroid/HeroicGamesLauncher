@@ -11,7 +11,6 @@
             "message": "Detta kan ta lång tid. Vill du fortsätta?",
             "path": "Välj vart spelet ska flyttas",
             "title": "Flytta spelinstallationen",
-            "steamMessage": "Steams lagringshanterare öppnas så att du kan flytta spelet till en annan enhet. När flytten är klar uppdateras vyn i Heroic.",
             "steam-warning": "",
             "steam-duplicate": {
                 "keep-destination": "",
@@ -104,7 +103,6 @@
         },
         "remove_from_favourites": "Ta bort från favoriter",
         "remove_from_recent": "Ta bort från nyligen spelade",
-        "run-exe-first": "Kör installationsprogrammet först",
         "running-setup": "Installationsprogrammet körs …",
         "sideload": {
             "edit": "Redigera program/spel"
@@ -167,11 +165,9 @@
         "changelogFor": "Ändringslogg för {{gameTitle}}",
         "modify": "Ändra installation",
         "extra_info": "Ytterligare information",
-        "install_info": "Installationsinformation",
         "achievements": "Prestationer",
         "details": "Information om spelet",
         "tabs": "Spelinformation",
-        "overview": "Översikt",
         "hoursPlayedShort": "{{hours}} h",
         "about": "Om",
         "detailsSection": "Detaljer",
@@ -209,14 +205,11 @@
         "size": "Storlek",
         "syncsaves": "Synkronisera sparfiler",
         "version": "Version",
-        "apple-gaming-wiki": "AppleGamingWiki-betyg",
         "clickToOpen": "Klicka för att öppna",
         "game-scores": "Spelbetyg",
-        "installedInfo": "Information om installationen",
         "protondb-compatibility-info": "Kompatibilitetsnivå för Proton",
         "steamdeck-compatibility-info": "Kompatibilitet med Steam Deck",
         "third-party-app": "Tredjepartshanterare",
-        "genres": "Genrer",
         "steamdeck": {
             "unsupported": "Stöds inte",
             "verified": "Verifierat",
@@ -224,7 +217,6 @@
             "playable": "Spelbart"
         },
         "developer": "Utvecklare",
-        "dlcs": "Speltillägg",
         "dlc": {
             "disabled": "Inaktiverat – klicka för att aktivera",
             "enabled": "Aktiverat – klicka för att inaktivera",
@@ -242,7 +234,6 @@
         "wineversion": "Wine-version",
         "anticheat-warning": {
             "cancel": "Nej",
-            "message": "Antifusk stödet är trasigt eller nekat. Spelet kommer inte att fungera. Vill du installera det ändå?",
             "install": "Ja (jag förstår att det inte kommer att fungera)",
             "title": "Fuskskyddet fungerar inte eller saknar stöd för plattformen",
             "install_anyway": "Ja, jag förstår att flerspelarläget inte kommer att fungera",
@@ -305,17 +296,8 @@
             "syncing": "Synkroniserar sparfiler"
         },
         "launching": "Startar",
-        "ubisoft": "Installera Ubisoft Connect",
         "winetricks": "Installerar Winetricks-paket",
-        "prerequisites": "Installerar krav",
         "redist": "Installerar redistribuerbara komponenter",
-        "steam": {
-            "installing": "Installing",
-            "pleaseWait": "Var god dröj...",
-            "compatibility": "Var medveten om att alla spel inte fungerar, även om de fungerar kanske de inte fungerar som förväntat.",
-            "abort": "Avbryt installation",
-            "installation": "Avbryt installationen"
-        },
         "releaseDate": "Utgivningsdatum",
         "steam-family-share": "Familjedelning på Steam"
     },
@@ -378,7 +360,6 @@
             "content": "Använd inte den här funktionen för det.<br /><3>Logga in</3> i butiken, leta upp spelet i ditt bibliotek, öppna installationsdialogen och klicka på ”Importera spel”."
         },
         "images": {
-            "summary": "Bilder",
             "preview": "Förhandsvisning",
             "heading": "Välj spelomslag",
             "subheading": "Välj en kvadratisk omslagsbild och en bannerbild, eller sök efter bilder på SteamGridDB."
@@ -509,7 +490,6 @@
         "other": "Övrigt"
     },
     "status": {
-        "clickToUpdate": "Klicka för att uppdatera",
         "gameNotAvailable": "Spelet är inte tillgängligt",
         "hasUpdates": "Ny version tillgänglig!",
         "installed": "Installerat",
@@ -526,15 +506,12 @@
         "uninstalling": "Avinstallerar",
         "updating": "Uppdaterar spelet",
         "playing": "Spelar",
-        "moving-files": "Flyttar filen ”{{file}}”: {{percent}} %",
         "syncingSaves": "Synkroniserar sparfiler",
         "launching": "Startar",
-        "ubisoft": "Installerar Ubisoft",
         "downloading": "Hämtar",
         "extracting": "Packar upp",
         "gog-goodie": "Det här spelet verkar inte gå att installera. Se vilket innehåll du kan hämta på https://gog.com/account",
         "goodie": "Kan inte installeras",
-        "prerequisites": "Installerar krav",
         "winetricks": "Tillämpar Winetricks-korrigeringar",
         "redist": "Installerar redistribuerbara komponenter ({{redist}})",
         "importing": "Importerar",
@@ -558,10 +535,8 @@
         "settings": "Inställningar",
         "store": "Butikssida",
         "verify": "Verifiera och reparera",
-        "extraInfo": "Ytterligare information",
         "logs": "Loggar",
         "categories": "Kategorier",
-        "more": "Mer",
         "options": "Alternativ"
     },
     "help": {

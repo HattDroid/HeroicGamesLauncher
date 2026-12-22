@@ -19,10 +19,6 @@
         "part7": "kod autoryzacji",
         "part8": "w pole poniżej i kliknij na przycisk Zaloguj się."
     },
-    "status": {
-        "error": "Błąd",
-        "loading": "Ładowanie listy gier, proszę czekać"
-    },
     "welcome": "Witaj!",
     "itchio": {
         "api_key_placeholder": "Wklej swój klucz API",

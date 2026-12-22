@@ -1,5 +1,5 @@
 import type { GameInfo } from 'common/types'
-import { isGameHidden } from '../hiddenGames'
+import { isGameHidden } from '../games'
 
 const game = (extra: Partial<GameInfo> = {}) =>
   ({ app_name: '570', title: 'Dota 2', ...extra }) as GameInfo

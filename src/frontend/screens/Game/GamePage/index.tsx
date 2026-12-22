@@ -36,9 +36,9 @@ import {
   Runner,
   WikiInfo,
   InstallInfo,
-  GameAchievement
+  GameAchievement,
+  supportsCapability
 } from 'common/types'
-import { supportsCapability } from 'common/runnerCapabilities'
 
 import { hasProgress } from 'frontend/hooks/hasProgress'
 import ErrorComponent from 'frontend/components/UI/ErrorComponent'

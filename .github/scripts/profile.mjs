@@ -5,7 +5,7 @@ import { copyFileSync, cpSync, mkdirSync, readFileSync, writeFileSync } from 'no
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const root = join(process.env.RUNNER_TEMP, 'profile', 'Heroic')
+const root = join(process.env.RUNNER_TEMP, 'profile', 'Zero')
 cpSync(resolve(process.argv[2]), root, { recursive: true })
 const data = join(root, 'data', 'heroic')
 for (const dir of ['sideload_apps', 'store']) mkdirSync(join(data, dir), { recursive: true })
@@ -13,7 +13,7 @@ copyFileSync('src/frontend/assets/heroic_card.jpg', join(root, 'cover.jpg'))
 const cover = pathToFileURL(join(root, 'cover.jpg')).href
 const games = Array.from({ length: 1500 }, (_, n) => ({
   runner: 'sideload', app_name: `game-${n}`, title: `Game number ${n}`,
-  install: { executable: join(root, 'Heroic.exe'), platform: 'Windows', is_dlc: false },
+  install: { executable: join(root, 'Zero.exe'), platform: 'Windows', is_dlc: false },
   art_cover: `${cover}?game=${n}`, art_square: `${cover}?game=${n}`,
   is_installed: true, canRunOffline: true
 }))
@@ -80,7 +80,7 @@ function summarize({ nodes, samples, timeDeltas }) {
   return [`busy ${busy.toFixed(0)} ms`, '-- own time', ...top(own, 22), '-- including calls', ...top(total, 45)]
 }
 
-const app = spawn(join(root, 'Heroic.exe'), ['--inspect-brk=9335', '--remote-debugging-port=9336'], { stdio: 'ignore' })
+const app = spawn(join(root, 'Zero.exe'), ['--inspect-brk=9335', '--remote-debugging-port=9336'], { stdio: 'ignore' })
 const backend = await connect(9335, () => true)
 await backend('Profiler.enable')
 await backend('Profiler.setSamplingInterval', { interval: 1000 })

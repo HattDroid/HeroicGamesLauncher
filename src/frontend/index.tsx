@@ -8,9 +8,8 @@ import { initGamepad } from './helpers/gamepad'
 import './index.scss'
 import './themes.scss'
 import GlobalState from './state/GlobalState'
-import { initShortcuts } from './helpers/shortcuts'
+import { initShortcuts, initOnlineMonitor } from './helpers/startup'
 import { configStore } from './helpers/electronStores'
-import { initOnlineMonitor } from './helpers/onlineMonitor'
 import {
   DEFAULT_THEME,
   isBuiltinTheme,

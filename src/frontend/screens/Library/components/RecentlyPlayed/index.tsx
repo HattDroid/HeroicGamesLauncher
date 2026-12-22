@@ -6,7 +6,7 @@ import GamesList from '../GamesList'
 import { SectionHeader } from 'frontend/components/UI'
 import LibraryContext from '../../LibraryContext'
 import { countGames } from 'frontend/helpers/library'
-import { isGameHidden } from 'frontend/helpers/hiddenGames'
+import { isGameHidden } from 'frontend/helpers/games'
 import { configStore } from 'frontend/helpers/electronStores'
 
 interface Props {
