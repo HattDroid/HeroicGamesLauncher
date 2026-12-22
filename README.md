@@ -10,6 +10,10 @@ Less memory in use while you play, TRULY portable with nothing to install and ex
 
 **[Download the latest release](https://github.com/HattDroid/HeroicGamesLauncher/releases/latest)**
 
+> [!IMPORTANT]
+> **When you update, keep the `data` folder!** It holds your logins, settings and
+> library. Delete it and they are gone.
+
 > The program file is still called `Heroic.exe`, and the app still shows the
 > Heroic name.
 
@@ -98,8 +102,14 @@ Sideloaded `.bat` files start again. They stopped working in Heroic 2.22.2
 2. Unzip it anywhere writable, a USB drive included.
 3. Run `Heroic.exe`. It is not signed, so Windows may show a warning.
 
-To update, quit the launcher and copy the new files over the old ones. `data`
-and `Games` are not part of the zip and stay as they are.
+**To update, keep your `data` folder:**
+
+1. Quit the launcher from the tray icon.
+2. Unzip the new version over the old folder and replace the files.
+3. Do not delete `data` (logins, settings, library) or `Games` (installed games).
+	The zip contains neither, so both stay as they are.
+
+If you prefer a new folder, move `data` and `Games` into it before the first start.
 
 This fork is based on Heroic 3.0.0 beta 3, so expect beta bugs.
 
