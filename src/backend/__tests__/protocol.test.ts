@@ -101,19 +101,6 @@ jest.mock('../launcher', () => ({
   launchEventCallback: jest.fn()
 }))
 
-// Mock additional dependencies to avoid import issues
-jest.mock('../storeManagers/legendary/constants', () => ({
-  legendaryConfigPath: '/mock/legendary/config',
-  legendaryUserInfo: '/mock/legendary/user.json',
-  legendaryInstalled: '/mock/legendary/installed.json'
-}))
-
-jest.mock('process', () => ({
-  env: {
-    XDG_CONFIG_HOME: '/mock/xdg/config'
-  }
-}))
-
 describe('protocol.ts --no-gui behavior', () => {
   const mockMainWindow = {
     show: jest.fn(),

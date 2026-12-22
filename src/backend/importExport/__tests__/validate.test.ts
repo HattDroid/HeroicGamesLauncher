@@ -5,7 +5,6 @@ import { join } from 'path'
 
 const tmpRoot = mkdtempSync(join(tmpdir(), 'heroic-validate-test-'))
 
-jest.mock('electron-store')
 jest.mock('backend/logger', () => ({
   logInfo: jest.fn(),
   logWarning: jest.fn(),

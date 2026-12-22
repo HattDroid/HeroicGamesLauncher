@@ -3,7 +3,6 @@ import { tmpdir } from 'os'
 import { join } from 'path'
 import AdmZip from 'adm-zip'
 
-jest.mock('electron-store')
 jest.mock('backend/logger', () => ({
   logInfo: jest.fn(),
   logWarning: jest.fn(),

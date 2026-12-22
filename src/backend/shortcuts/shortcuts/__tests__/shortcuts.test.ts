@@ -7,7 +7,6 @@ import type { Runner } from 'common/types'
 jest.mock('electron')
 jest.mock('backend/logger')
 jest.mock('backend/config')
-jest.mock('backend/utils')
 jest.mock('backend/storeManagers', () => ({ libraryManagerMap: {} }))
 jest.mock('../../nonesteamgame/nonesteamgame', () => ({
   addNonSteamGame: jest.fn()

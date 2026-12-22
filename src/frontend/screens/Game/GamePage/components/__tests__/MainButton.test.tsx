@@ -15,10 +15,6 @@ jest.mock('react-i18next', () => ({
   })
 }))
 
-jest.mock('frontend/helpers', () => ({
-  getProgress: () => 0
-}))
-
 const mockReact = React
 
 jest.mock('frontend/components/UI', () => ({
