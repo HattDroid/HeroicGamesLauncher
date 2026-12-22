@@ -36,10 +36,9 @@ import {
   ToggleSwitch
 } from 'frontend/components/UI'
 import type { TabItem } from 'frontend/components/UI/Tabs'
-import Anticheat from 'frontend/components/UI/Anticheat'
-import {
+import Anticheat, {
   getFortniteLinuxConfirmOptions
-} from 'frontend/components/UI/Anticheat/FortniteLinux'
+} from 'frontend/components/UI/Anticheat'
 import {
   ModalHeader,
   ModalFooter,
@@ -85,7 +84,7 @@ import {
   SteamInstallLibrary,
   SteamWindowsRuntimeStatus
 } from 'common/types/steam'
-import { hasAnticheatInfo } from 'frontend/hooks/hasAnticheatInfo'
+import { hasAnticheatInfo } from 'frontend/hooks/game'
 import { anticheatConfirmationFor } from 'frontend/helpers/games'
 import BranchSelector from './BranchSelector'
 import ZoomCollections, { type ZoomCollectionsStatus } from './ZoomCollections'

@@ -17,7 +17,7 @@ import {
   toggleControllerIsDisabled,
   updateGamepadActions
 } from 'frontend/helpers/gamepad'
-import useSetting from 'frontend/hooks/useSetting'
+import { useSetting } from 'frontend/hooks'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import { ContextType } from 'frontend/types'

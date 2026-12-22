@@ -7,7 +7,7 @@ import type {
   ScannedSideloadGame
 } from 'common/sideload_presets'
 import { Alert, Badge, Button, Icon, Tooltip } from 'frontend/components/UI'
-import Checkbox from 'frontend/components/UI/Checkbox'
+import { Checkbox } from 'frontend/components/UI/fields'
 import {
   Modal,
   ModalContent,

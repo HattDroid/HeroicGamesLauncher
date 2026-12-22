@@ -1,7 +1,7 @@
-import { GameAchievement, GameInfo } from 'common/types'
-import { useMemo, useContext, useState } from 'react'
-import { useTranslation } from 'react-i18next'
 import {
+  Flag,
+  ListChecks,
+  Trophy,
   CircleCheck,
   CircleHelp,
   CircleSlash,
@@ -16,6 +16,13 @@ import {
   Package,
   Gauge
 } from 'lucide-react'
+import type {
+  HeroicHowLongToBeatEntry
+} from 'backend/wiki_game_info/howlongtobeat/utils'
+import { StatCard, type DetailItem } from 'frontend/components/UI/layout'
+import { GameAchievement, GameInfo } from 'common/types'
+import { useMemo, useContext, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { createNewWindow, size } from 'frontend/helpers'
 import {
   DetailList,
@@ -24,14 +31,53 @@ import {
   Icon,
   Button
 } from 'frontend/components/UI'
-import { type DetailItem } from 'frontend/components/UI/DetailList'
-import GameContext from '../../GameContext'
+import GameContext from 'frontend/screens/Game/GameContext'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { SteamDLCInfo } from 'common/types/steam'
 import ContextProvider from 'frontend/state/ContextProvider'
-import HowLongToBeat from 'frontend/components/UI/WikiGameInfo/components/HowLongToBeat'
 import useGlobalState from 'frontend/state/GlobalStateV2'
-import { ScoreValue } from 'frontend/components/UI/Score'
+import { ScoreValue } from 'frontend/components/UI/basics'
+
+type Props = {
+  info: HeroicHowLongToBeatEntry
+}
+
+export function HowLongToBeat({ info }: Props) {
+  const { t } = useTranslation('gamepage')
+
+  if (!info) {
+    return null
+  }
+
+  const { completionist, mainExtra, mainStory, gameWebLink = '' } = info
+  const openWebLink = gameWebLink
+    ? () => createNewWindow(gameWebLink)
+    : undefined
+  const hours = (value: number) => `${value} ${t('hours', 'Hours')}`
+
+  return (
+    <div className="howLongToBeat">
+      <StatCard
+        glyph={Flag}
+        label={t('how-long-to-beat.main-story', 'Main Story')}
+        value={hours(mainStory)}
+        onClick={openWebLink}
+      />
+      <StatCard
+        glyph={ListChecks}
+        label={t('how-long-to-beat.main-plus-extras', 'Main + Extras')}
+        value={hours(mainExtra)}
+        onClick={openWebLink}
+      />
+      <StatCard
+        glyph={Trophy}
+        label={t('how-long-to-beat.completionist', 'Completionist')}
+        value={hours(completionist)}
+        onClick={openWebLink}
+      />
+    </div>
+  )
+}
 
 interface AchievementsProps {
   achievements: GameAchievement[]

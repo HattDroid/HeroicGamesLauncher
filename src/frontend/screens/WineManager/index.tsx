@@ -22,7 +22,7 @@ import type { Type, WineVersionInfo } from 'common/types'
 import SearchBar from 'frontend/components/UI/SearchBar'
 import WineManagerSettingsModal from './WineManagerSettingsModal'
 import { VersionActions, VersionSize } from './versions'
-import { hasHelp } from 'frontend/hooks/hasHelp'
+import { hasHelp } from 'frontend/hooks'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 
 const getReleases = () => wineDownloaderInfoStore.get('wine-releases', [])

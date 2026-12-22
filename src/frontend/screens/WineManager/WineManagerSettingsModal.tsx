@@ -3,7 +3,7 @@ import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import { DownloadProtonToSteam } from 'frontend/screens/Settings/components/toggles'
 import { CustomWineProton } from 'frontend/screens/Settings/components/wine'
 import SettingsContext from 'frontend/screens/Settings/SettingsContext'
-import useSettingsContext from 'frontend/hooks/useSettingsContext'
+import { useSettingsContext } from 'frontend/hooks'
 import { UpdateComponent } from 'frontend/components/UI'
 
 interface Props {

@@ -35,8 +35,10 @@ import {
   Monitor,
   ShieldCheck
 } from 'lucide-react'
-import LanguageSelector from 'frontend/components/UI/LanguageSelector'
-import { ThemeSelector } from 'frontend/components/UI/ThemeSelector'
+import {
+  LanguageSelector,
+  ThemeSelector
+} from 'frontend/components/UI/selectors'
 import { SettingsCard } from 'frontend/components/UI'
 
 export default function GeneralSettings() {

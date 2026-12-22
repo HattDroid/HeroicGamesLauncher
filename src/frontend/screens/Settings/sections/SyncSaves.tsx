@@ -15,15 +15,15 @@ import {
   EmptyState
 } from 'frontend/components/UI'
 import { ProgressDialog } from 'frontend/components/UI/ProgressDialog'
-import TextWithProgress from 'frontend/components/UI/TextWithProgress'
+import { TextWithProgress } from 'frontend/components/UI/basics'
 import { syncSaves } from 'frontend/helpers'
-import useSetting from 'frontend/hooks/useSetting'
+import { useSetting } from 'frontend/hooks'
 import ContextProvider from 'frontend/state/ContextProvider'
 import SettingsContext from '../SettingsContext'
 import { defaultWineVersion } from '../util'
 import SaveBackups from './SaveBackups'
 import type { SteamCloudSyncStatus } from 'common/types/steam'
-import SteamCloudSyncPanel from 'frontend/components/UI/CloudSyncStatus/SteamCloudSyncPanel'
+import { SteamCloudSyncPanel } from 'frontend/components/UI/CloudSyncStatus'
 
 function AutoSync({ disabled }: { disabled?: boolean }) {
   const { t } = useTranslation()

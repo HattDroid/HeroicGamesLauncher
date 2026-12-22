@@ -8,14 +8,13 @@ import {
   EllipsisVertical,
   ExternalLink,
   FolderOpen,
-  TriangleAlert
+  TriangleAlert,
+  type LucideIcon
 } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
 
-import Badge from '../Badge'
+import { Badge, Icon } from '../basics'
 import Button from '../Button'
-import Icon from '../Icon'
-import Panel from '../Panel'
+import { Panel } from '../layout'
 import { isLogTooLarge } from '../AppErrorBoundary/logReport'
 import { scrubSensitive } from './scrub'
 

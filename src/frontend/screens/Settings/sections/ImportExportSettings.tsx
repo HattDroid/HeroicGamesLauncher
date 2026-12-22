@@ -11,14 +11,14 @@ import {
   SettingRow,
   SettingsCard
 } from 'frontend/components/UI'
-import Checkbox from 'frontend/components/UI/Checkbox'
+import { Checkbox } from 'frontend/components/UI/fields'
 import ImportExportWizard from 'frontend/components/UI/ImportExportWizard'
 import ContextProvider from 'frontend/state/ContextProvider'
 import {
   ALL_STAGES,
   stageLabels,
   timestampedBackupName
-} from 'frontend/components/UI/ImportExportWizard/labels'
+} from 'frontend/components/UI/ImportExportWizard/steps'
 
 import type {
   HeroicApplyResult,

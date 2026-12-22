@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import Button from '../Button'
 import CachedImage from '../CachedImage'
-import Icon from '../Icon'
+import { Icon } from '../basics'
 import type { CarouselImage } from '.'
 
 interface FullscreenViewerProps {

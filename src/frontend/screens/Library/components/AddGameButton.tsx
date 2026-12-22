@@ -1,0 +1,22 @@
+import { useContext } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Plus } from 'lucide-react'
+import { Button } from 'frontend/components/UI'
+import LibraryContext from '../LibraryContext'
+
+export default function AddGameButton() {
+  const { t } = useTranslation()
+  const { handleAddGameButtonClick } = useContext(LibraryContext)
+
+  return (
+    <Button
+      variant="secondary"
+      size="md"
+      icon={<Plus size={16} strokeWidth={2} aria-hidden />}
+      onClick={handleAddGameButtonClick}
+      data-tour="library-add-game"
+    >
+      {t('add_game', 'Add game')}
+    </Button>
+  )
+}

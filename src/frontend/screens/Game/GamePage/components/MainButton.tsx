@@ -18,7 +18,7 @@ import { GameInfo } from 'common/types'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 import { Button, Icon } from 'frontend/components/UI'
 import type { ButtonVariant } from 'frontend/components/UI/Button'
-import useSetting from 'frontend/hooks/useSetting'
+import { useSetting } from 'frontend/hooks'
 import GameContext from '../../GameContext'
 
 interface Props {

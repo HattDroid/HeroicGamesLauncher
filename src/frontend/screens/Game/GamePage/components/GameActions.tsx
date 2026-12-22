@@ -17,7 +17,7 @@ import {
 } from 'common/sideload_presets'
 import ContextProvider from 'frontend/state/ContextProvider'
 import MainButton from './MainButton'
-import CloudSyncStatus from 'frontend/components/UI/CloudSyncStatus'
+import { CloudSyncStatus } from 'frontend/components/UI/CloudSyncStatus'
 import ScanGamesButton from './ScanGames'
 
 interface SettingsButtonProps {

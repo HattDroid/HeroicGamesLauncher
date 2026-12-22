@@ -13,11 +13,10 @@ import {
   SelectField,
   Button
 } from 'frontend/components/UI'
-import useSetting from 'frontend/hooks/useSetting'
-import SliderField from 'frontend/components/UI/SliderField'
+import { useSetting, hasHelp } from 'frontend/hooks'
+import { SliderField } from 'frontend/components/UI/fields'
 import ContextProvider from 'frontend/state/ContextProvider'
 import SettingsContext from '../SettingsContext'
-import { hasHelp } from 'frontend/hooks/hasHelp'
 import { MenuItem, SelectChangeEvent } from '@mui/material'
 import {
   type SteamLinuxRuntimeSettings as Settings,

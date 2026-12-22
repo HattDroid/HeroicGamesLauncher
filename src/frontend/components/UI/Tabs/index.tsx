@@ -1,7 +1,7 @@
 import { KeyboardEvent, useEffect, useRef } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import classNames from 'classnames'
-import Icon from '../Icon'
+import { Icon } from '../basics'
 import {
   focusFirstControlIn,
   focusTabControl,

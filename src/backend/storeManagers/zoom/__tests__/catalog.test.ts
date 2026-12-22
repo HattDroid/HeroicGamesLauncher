@@ -1,12 +1,9 @@
 import { readFileSync } from 'fs'
 import { join } from 'node:path'
 
-const catalog = JSON.parse(
-  readFileSync(
-    join(process.cwd(), 'public/locales/en.json'),
-    'utf-8'
-  )
-) as Record<string, unknown>
+const { translation: catalog } = JSON.parse(
+  readFileSync(join(process.cwd(), 'public/locales/en.json'), 'utf-8')
+) as { translation: Record<string, unknown> }
 
 interface CatalogNode {
   [key: string]: string | CatalogNode

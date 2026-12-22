@@ -11,7 +11,7 @@ import {
   ModalHeader
 } from 'frontend/components/UI/Modal'
 import Button from 'frontend/components/UI/Button'
-import Icon from 'frontend/components/UI/Icon'
+import { Icon } from 'frontend/components/UI/basics'
 import { Trash2 } from 'lucide-react'
 
 const CategorySettings = () => {

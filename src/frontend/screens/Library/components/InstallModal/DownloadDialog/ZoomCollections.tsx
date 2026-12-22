@@ -8,10 +8,9 @@ import {
 } from 'common/zoomFiles'
 import { formatSize } from 'common/format'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
-import Alert from 'frontend/components/UI/Alert'
+import { Alert, Icon } from 'frontend/components/UI/basics'
 import Button from 'frontend/components/UI/Button'
-import Icon from 'frontend/components/UI/Icon'
-import SettingsCard from 'frontend/components/UI/SettingsCard'
+import { SettingsCard } from 'frontend/components/UI/layout'
 
 export type ZoomCollectionsStatus = 'loading' | 'error' | 'empty' | 'ready'
 

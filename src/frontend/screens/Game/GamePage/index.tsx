@@ -41,14 +41,14 @@ import {
 } from 'common/types'
 
 import { hasProgress } from 'frontend/hooks/hasProgress'
-import ErrorComponent from 'frontend/components/UI/ErrorComponent'
+import { ErrorComponent } from 'frontend/components/UI/layout'
 import Anticheat from 'frontend/components/UI/Anticheat'
 import AppErrorPanel, {
   type AppErrorMenuAction
 } from 'frontend/components/UI/AppErrorPanel'
 import { ArrowLeft, Brush, RefreshCw, Trash2 } from 'lucide-react'
 
-import { hasStatus } from 'frontend/hooks/hasStatus'
+import { hasStatus, hasAnticheatInfo, useKnownFixes } from 'frontend/hooks/game'
 import { getMissingInstallInfoAction, isGoodieInstallInfo } from './installInfo'
 import GameContext from '../GameContext'
 import { GameContextType } from 'frontend/types'
@@ -73,11 +73,8 @@ import GameRequirements from '../GameRequirements'
 import SteamLoginBanner, {
   useSteamDataFailures
 } from './components/SteamLoginBanner'
-import { hasAnticheatInfo } from 'frontend/hooks/hasAnticheatInfo'
-import { hasHelp } from 'frontend/hooks/hasHelp'
-import { useKnownFixes } from 'frontend/hooks/hasKnownFixes'
+import { hasHelp, useSettingsContext } from 'frontend/hooks'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
-import useSettingsContext from 'frontend/hooks/useSettingsContext'
 import SettingsContext from 'frontend/screens/Settings/SettingsContext'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 import { LaunchOptionSelector } from 'frontend/screens/Settings/components/launch'

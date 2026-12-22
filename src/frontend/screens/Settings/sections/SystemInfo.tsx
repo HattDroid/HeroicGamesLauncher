@@ -7,7 +7,7 @@ import { SpecCard, ProgressBar, Skeleton } from 'frontend/components/UI'
 import { type SystemInformation } from 'backend/utils/systeminfo'
 import { useTranslation } from 'react-i18next'
 import HeroicIcon from 'frontend/assets/heroic-icon.svg?react'
-import { useAwaited } from 'frontend/hooks/useAwaited'
+import { useAwaited } from 'frontend/hooks'
 import SteamDeckLogo from 'frontend/assets/steam-deck-logo.svg?react'
 
 interface vendorLogoProps {

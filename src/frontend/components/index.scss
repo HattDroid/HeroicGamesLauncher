@@ -2893,44 +2893,6 @@ body.gamepad-active
   flex-shrink: 0;
 }
 
-.IconBadge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  border-radius: var(--radius-sm);
-  color: var(--on-panel, var(--text-neutral));
-}
-
-.IconBadge--md {
-  width: 40px;
-  height: 40px;
-}
-
-.IconBadge--lg {
-  width: 48px;
-  height: 48px;
-}
-
-.IconBadge--surface {
-  background: var(--bg-surface-raised, var(--panel-base));
-}
-
-.IconBadge--accent {
-  background: color-mix(in oklab, var(--role-accent) 16%, transparent);
-  color: var(--role-accent);
-}
-
-.IconBadge svg {
-  width: 20px;
-  height: 20px;
-}
-
-.IconBadge--lg svg {
-  width: 22px;
-  height: 22px;
-}
-
 .Panel {
   border-radius: var(--radius-sm);
   isolation: isolate;
@@ -3602,31 +3564,6 @@ body.gamepad-active
 
 .SettingsCard:not(:has(.SettingsCard__body > *)) {
   display: none;
-}
-
-.Score {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--space-xs-fixed);
-  border: none;
-  background: none;
-  padding: 0;
-  font-family: var(--primary-font-family);
-  font-size: var(--body-md);
-  color: var(--on-panel-muted, var(--text-secondary));
-}
-
-.Score--clickable {
-  cursor: pointer;
-}
-
-.Score--clickable:hover .Score__label {
-  color: var(--on-panel, var(--text-default));
-}
-
-.Score__label {
-  font-weight: var(--medium);
-  transition: color 150ms ease;
 }
 
 .Score__value {

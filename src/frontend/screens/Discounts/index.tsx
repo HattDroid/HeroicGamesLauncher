@@ -6,8 +6,8 @@ import { MenuItem } from '@mui/material'
 
 import type { CatalogProduct, GogDealsRegion } from 'common/types/discounts'
 import { DismissibleBanner, UpdateComponent } from 'frontend/components/UI'
-import SegmentedControl from 'frontend/components/UI/SegmentedControl'
-import SelectField from 'frontend/components/UI/SelectField'
+import { SegmentedControl } from 'frontend/components/UI/layout'
+import { SelectField } from 'frontend/components/UI/fields'
 import ContextProvider from 'frontend/state/ContextProvider'
 import DiscountFilters from './Filters'
 import {

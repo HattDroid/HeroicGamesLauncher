@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Launch } from '@mui/icons-material'
 
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
-import SvgButton from 'frontend/components/UI/SvgButton'
+import { SvgButton } from 'frontend/components/UI/basics'
 
 import useUploadedLogFiles from 'frontend/state/UploadedLogFiles'
 import type { UploadedLogData } from 'common/types'

@@ -1,7 +1,7 @@
 import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import SettingsContext from '../SettingsContext'
-import useSetting from 'frontend/hooks/useSetting'
+import { useSetting } from 'frontend/hooks'
 import {
   PathSelectionBox,
   SelectField,
@@ -9,7 +9,7 @@ import {
 } from 'frontend/components/UI'
 import { MenuItem, SelectChangeEvent } from '@mui/material'
 import { LaunchOption, WrapperVariable } from 'common/types'
-import { useLaunchOptions } from 'frontend/hooks/useLaunchOptions'
+import { useLaunchOptions } from 'frontend/hooks/launchOptions'
 import {
   ColumnProps,
   TableInput

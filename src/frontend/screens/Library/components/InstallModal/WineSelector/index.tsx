@@ -15,7 +15,7 @@ import {
   WineVersionListItem
 } from 'frontend/screens/Settings/components/WineVersionSelector'
 import { MenuItem } from '@mui/material'
-import { useAwaited } from 'frontend/hooks/useAwaited'
+import { useAwaited } from 'frontend/hooks'
 import { repickWineVersion } from './selectDefaultWineVersion'
 
 type Props = {

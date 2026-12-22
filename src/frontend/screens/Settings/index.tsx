@@ -33,7 +33,7 @@ import {
   UpdateComponent
 } from 'frontend/components/UI'
 import type { TabItem } from 'frontend/components/UI/Tabs'
-import useMediaQuery from 'frontend/hooks/useMediaQuery'
+import { useMediaQuery, useSettingsContext, hasHelp } from 'frontend/hooks'
 import {
   beginSettingsGamepadFocus,
   focusFirstSettingsControl,
@@ -52,8 +52,6 @@ import {
   Wrench
 } from 'lucide-react'
 import ContextProvider from 'frontend/state/ContextProvider'
-import useSettingsContext from 'frontend/hooks/useSettingsContext'
-import { hasHelp } from 'frontend/hooks/hasHelp'
 import { ContentCopy, FileOpen } from '@mui/icons-material'
 
 function Settings() {

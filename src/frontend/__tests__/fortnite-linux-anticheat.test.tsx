@@ -5,8 +5,9 @@ import { render, screen } from '@testing-library/react'
 import { createInstance } from 'i18next'
 import { I18nextProvider } from 'react-i18next'
 
-import Anticheat from 'frontend/components/UI/Anticheat'
-import { getFortniteLinuxConfirmOptions } from 'frontend/components/UI/Anticheat/FortniteLinux'
+import Anticheat, {
+  getFortniteLinuxConfirmOptions
+} from 'frontend/components/UI/Anticheat'
 import { anticheatConfirmationFor } from 'frontend/helpers/games'
 import { AntiCheatInfo } from 'common/types'
 import { translation } from '../../../public/locales/en.json'

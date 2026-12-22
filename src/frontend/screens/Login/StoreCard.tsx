@@ -11,11 +11,9 @@ import {
   Store
 } from 'lucide-react'
 import { Runner } from 'common/types'
-import FeatureCard from 'frontend/components/UI/FeatureCard'
-import Badge from 'frontend/components/UI/Badge'
+import { FeatureCard } from 'frontend/components/UI/layout'
+import { Badge, Icon, StoreBadge } from 'frontend/components/UI/basics'
 import Button from 'frontend/components/UI/Button'
-import Icon from 'frontend/components/UI/Icon'
-import StoreBadge from 'frontend/components/UI/StoreBadge'
 import ContextProvider from 'frontend/state/ContextProvider'
 
 export interface StoreCardProps {

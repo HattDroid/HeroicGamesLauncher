@@ -11,7 +11,7 @@ import { Folder, LoaderCircle, Search } from 'lucide-react'
 import fallbackImage from 'frontend/assets/heroic_card.jpg'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import TextInputWithIconField from 'frontend/components/UI/TextInputWithIconField'
+import { TextInputWithIconField } from 'frontend/components/UI/fields'
 import { pressable } from 'frontend/helpers/pressable'
 
 type Props = {

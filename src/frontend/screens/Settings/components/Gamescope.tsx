@@ -9,7 +9,7 @@ import {
   ToggleSwitch,
   UpdateComponent
 } from 'frontend/components/UI'
-import useSetting from 'frontend/hooks/useSetting'
+import { useSetting } from 'frontend/hooks'
 import type { GameScopeSettings } from 'common/types'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { MenuItem } from '@mui/material'

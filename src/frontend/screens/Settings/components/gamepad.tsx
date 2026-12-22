@@ -1,6 +1,6 @@
-import SliderField from 'frontend/components/UI/SliderField'
+import { SliderField } from 'frontend/components/UI/fields'
 import { updateGamepadActions } from 'frontend/helpers/gamepad'
-import useSetting from 'frontend/hooks/useSetting'
+import { useSetting, useControllerBattery } from 'frontend/hooks'
 import { useTranslation } from 'react-i18next'
 import { Button, SelectField, SettingRow } from 'frontend/components/UI'
 import {
@@ -11,7 +11,6 @@ import {
 import { type RemappableGamepadAction } from 'common/types'
 import { MenuItem } from '@mui/material'
 import { useEffect, useState } from 'react'
-import { useControllerBattery } from 'frontend/hooks/useControllerBattery'
 
 export const GamepadDeadzone = () => {
   const { t } = useTranslation()

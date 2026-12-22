@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import useSetting from 'frontend/hooks/useSetting'
+import { useSetting, hasHelp } from 'frontend/hooks'
 import {
   PathSelectionBox,
   SelectField,
@@ -11,7 +11,6 @@ import {
   SettingRow,
   TextInputField
 } from 'frontend/components/UI'
-import { hasHelp } from 'frontend/hooks/hasHelp'
 import { useContext, useEffect, useState, ChangeEvent } from 'react'
 import ContextProvider from 'frontend/state/ContextProvider'
 import {

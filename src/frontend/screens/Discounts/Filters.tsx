@@ -3,11 +3,13 @@ import { useTranslation } from 'react-i18next'
 import { MenuItem } from '@mui/material'
 import { Eye, EyeOff, Heart, Layers, type LucideIcon } from 'lucide-react'
 import { Button, Chip, FilterSection } from 'frontend/components/UI'
-import Icon from 'frontend/components/UI/Icon'
-import MultiSelectField from 'frontend/components/UI/MultiSelectField'
-import RangeSlider from 'frontend/components/UI/RangeSlider'
+import { Icon } from 'frontend/components/UI/basics'
+import {
+  MultiSelectField,
+  RangeSlider,
+  SelectField
+} from 'frontend/components/UI/fields'
 import SearchBar from 'frontend/components/UI/SearchBar'
-import SelectField from 'frontend/components/UI/SelectField'
 import {
   PAGE_SIZE_OPTIONS,
   PEGI_AGE_OPTIONS,

@@ -16,7 +16,7 @@ import {
   UpdateComponent
 } from 'frontend/components/UI'
 import { downloadManagerStore } from 'frontend/helpers/electronStores'
-import { hasHelp } from 'frontend/hooks/hasHelp'
+import { hasHelp } from 'frontend/hooks'
 import type { DMQueue } from 'frontend/types'
 import DownloadItem from './DownloadItem'
 import DownloadLimit from './DownloadLimit'

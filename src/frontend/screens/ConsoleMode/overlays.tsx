@@ -4,7 +4,7 @@ import classNames from 'classnames'
 import { sendKill, writeConfig } from 'frontend/helpers'
 import { install, launch } from 'frontend/helpers/library'
 import { hasProgress } from 'frontend/hooks/hasProgress'
-import { hasStatus } from 'frontend/hooks/hasStatus'
+import { hasStatus } from 'frontend/hooks/game'
 import ContextProvider from 'frontend/state/ContextProvider'
 import type { GameInfo, InstallPlatform, WineInstallation } from 'common/types'
 import {

@@ -1,7 +1,7 @@
 import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
-import useSetting from 'frontend/hooks/useSetting'
+import { useSetting } from 'frontend/hooks'
 import {
   Alert,
   PathSelectionBox,
@@ -20,7 +20,7 @@ import {
   type NVAPIMode,
   type SteamRuntimeName
 } from 'common/types'
-import InfoTooltip from 'frontend/components/UI/InfoTooltip'
+import { InfoTooltip } from 'frontend/components/UI/basics'
 import {
   type SteamLinuxRuntimeChoice,
   type SteamLinuxRuntimeGame

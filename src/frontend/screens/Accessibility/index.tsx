@@ -15,12 +15,10 @@ import {
   SliderField,
   ToggleSwitch
 } from 'frontend/components/UI'
-import { ThemeSelector } from 'frontend/components/UI/ThemeSelector'
-import useSetting from '../../hooks/useSetting'
+import { ThemeSelector } from 'frontend/components/UI/selectors'
+import { useSetting, useSettingsContext, hasHelp } from 'frontend/hooks'
 import SettingsContext from '../Settings/SettingsContext'
-import useSettingsContext from '../../hooks/useSettingsContext'
 import './index.css'
-import { hasHelp } from 'frontend/hooks/hasHelp'
 import { MenuItem, SelectChangeEvent } from '@mui/material'
 
 const ZOOM_MARKS = [60, 100, 150, 200].map((value) => ({

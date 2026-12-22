@@ -13,7 +13,7 @@ import {
 } from 'lucide-react'
 import { GameInfo } from 'common/types'
 import { DetailList } from 'frontend/components/UI'
-import type { DetailItem } from 'frontend/components/UI/DetailList'
+import type { DetailItem } from 'frontend/components/UI/layout'
 import GameContext from '../../GameContext'
 import { steamCompatdataPrefix } from 'common/steamPrefix'
 import { useCloudSaveDetail } from './CloudSavesSync'

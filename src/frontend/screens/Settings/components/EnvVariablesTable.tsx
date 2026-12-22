@@ -20,7 +20,7 @@ import {
   Modal,
   ModalHeader
 } from 'frontend/components/UI/Modal'
-import useSetting from 'frontend/hooks/useSetting'
+import { useSetting } from 'frontend/hooks'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { Eraser, ListChecks, Plus } from 'lucide-react'
 
