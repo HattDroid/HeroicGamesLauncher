@@ -15,14 +15,10 @@ Less memory in use while you play, TRULY nothing to install and extra fixes.
 
 ## Differences from Heroic
 
-<dl><dd>
-
 Click a section to open it.
 
 <details>
-<summary><b>Performance: memory and video memory are freed before your game starts</b></summary>
-
-<dl><dd>
+	<summary><b>Performance: memory and video memory are freed before your game starts</b></summary>
 
 Some games pick their settings from the video memory that is free when they
 start. Zero gives it back before they look.
@@ -51,50 +47,34 @@ Heroic.** Open, it uses about the same memory and 23% less video memory.
 
 Browser games run inside the launcher, so nothing is unloaded when you start one.
 
-</dd></dl>
-
 </details>
 
 <details>
-<summary><b>Really portable: everything stays in one folder</b></summary>
-
-<dl><dd>
+	<summary><b>Really portable: everything stays in one folder</b></summary>
 
 - Settings, logins, caches and logs are in `data`, next to `Heroic.exe`.
 - New games go to `Games`, next to `Heroic.exe`, unless you pick another folder.
 - Move the folder or change the drive letter, and saved paths are updated at the
-  next start.
+	next start.
 - Nothing to install, and no `heroic://` registration on the computer.
 
 `data` holds your store logins, so do not share that folder. Games can still
 write their own saves and settings to the Windows profile.
 
-</dd></dl>
-
 </details>
 
 <details>
-<summary><b>Fixes: .bat games start again</b></summary>
-
-<dl><dd>
+	<summary><b>Fixes: .bat games start again</b></summary>
 
 Sideloaded `.bat` files start again. They stopped working in Heroic 2.22.2
 ([#5926](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/issues/5926)).
 
-</dd></dl>
-
 </details>
-
-</dd></dl>
 
 ## Get started
 
-<dl><dd>
-
 <details>
-<summary>Show the steps</summary>
-
-<dl><dd>
+	<summary>Show the steps</summary>
 
 1. Download `Heroic-Windows-Portable.zip`.
 2. Unzip it anywhere writable, a USB drive included.
@@ -105,20 +85,12 @@ and `Games` are not part of the zip and stay as they are.
 
 This fork is based on Heroic 3.0.0 beta 3, so expect beta bugs.
 
-</dd></dl>
-
 </details>
-
-</dd></dl>
 
 ## Bring your data from Heroic
 
-<dl><dd>
-
 <details>
-<summary>Show the steps</summary>
-
-<dl><dd>
+	<summary>Show the steps</summary>
 
 1. Quit Heroic from the tray icon.
 2. Run `import-config.bat`, next to the new `Heroic.exe`.
@@ -128,34 +100,22 @@ The script copies your Heroic logins, settings, library and playtime from
 
 - Your Heroic setup is only read. Heroic keeps working as before.
 - If Zero already has data, it is renamed to `data\heroic.backup-<date>` first, so
-  you can go back to it.
+	you can go back to it.
 - Your games are not moved or downloaded again. Zero starts them from the folder
-  they are already in.
+	they are already in.
 - New games keep going to the folder you used in Heroic. To use Zero's `Games`
-  folder instead, change the default install path in the settings.
-
-</dd></dl>
+	folder instead, change the default install path in the settings.
 
 </details>
 
-</dd></dl>
-
 ## Removed
-
-<dl><dd>
 
 - Installer and auto updater
 - `heroic://` links. New game shortcuts open `Heroic.exe` directly.
 - Linux, macOS and Windows ARM builds. They are not built right now, but will be
-  eventually.
-
-</dd></dl>
+	eventually.
 
 ## License
 
-<dl><dd>
-
 GPL-3.0, see [COPYING](COPYING). This is an unofficial fork, not affiliated with
 the Heroic team. Credit for Heroic goes to its contributors.
-
-</dd></dl>
