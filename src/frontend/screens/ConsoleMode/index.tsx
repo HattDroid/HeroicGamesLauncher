@@ -91,15 +91,8 @@ export default function ConsoleMode() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const {
-    epic,
-    gog,
-    amazon,
-    steam,
-    zoom,
-    itchio,
-    humbleBundle,
+    allGames,
     libraryStatus,
-    sideloadedLibrary,
     refreshLibrary,
     refreshing,
     gameUpdates,
@@ -150,13 +143,7 @@ export default function ConsoleMode() {
     window.api.setFullscreen(true)
     if (
       !refreshing &&
-      epic.library.length === 0 &&
-      gog.library.length === 0 &&
-      amazon.library.length === 0 &&
-      zoom.library.length === 0 &&
-      itchio.library.length === 0 &&
-      steam.library.length === 0 &&
-      humbleBundle.library.length === 0
+      allGames.every(({ runner }) => runner === 'sideload')
     ) {
       void refreshLibrary({ runInBackground: true })
     }
@@ -166,21 +153,11 @@ export default function ConsoleMode() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const allGames = useMemo<GameInfo[]>(() => {
+  const consoleGames = useMemo<GameInfo[]>(() => {
     // Match normal library: respect games hidden from the library view.
     // See https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/issues/5783
     const hiddenAppNames = new Set(hiddenGames.list.map((game) => game.appName))
-    const all: GameInfo[] = [
-      ...epic.library,
-      ...gog.library,
-      ...amazon.library,
-      ...steam.library,
-      ...zoom.library,
-      ...itchio.library,
-      ...humbleBundle.library,
-      ...sideloadedLibrary
-    ]
-    return all.filter(
+    return allGames.filter(
       (g) =>
         !g.install?.is_dlc &&
         !hiddenAppNames.has(g.app_name) &&
@@ -188,23 +165,13 @@ export default function ConsoleMode() {
         // TODO: This should probably be abstracted
         (!g.thirdPartyManagedApp || g.isEAManaged || g.isUbisoftManaged)
     )
-  }, [
-    epic.library,
-    gog.library,
-    amazon.library,
-    steam.library,
-    zoom.library,
-    itchio.library,
-    humbleBundle.library,
-    sideloadedLibrary,
-    hiddenGames
-  ])
+  }, [allGames, hiddenGames])
 
   const visibleGames = useMemo(() => {
     // reset card refs to rebuild them
     cardRefs.current = []
 
-    let filteredGames = allGames
+    let filteredGames = consoleGames
 
     if (filteringByInstalled) {
       filteredGames = filteredGames.filter((g) => g.is_installed)
@@ -226,13 +193,13 @@ export default function ConsoleMode() {
       const cmp = a.title.localeCompare(b.title)
       return sortMode === 'alpha_asc' ? cmp : -cmp
     })
-  }, [allGames, filteringByInstalled, activeStore, sortMode])
+  }, [consoleGames, filteringByInstalled, activeStore, sortMode])
 
   const storesWithGames = useMemo(() => {
     const set = new Set<Runner>()
-    for (const g of allGames) set.add(g.runner)
+    for (const g of consoleGames) set.add(g.runner)
     return set
-  }, [allGames])
+  }, [consoleGames])
 
   const storeFilters = useMemo<
     { key: StoreKey; label: string; enabled: boolean }[]
@@ -241,7 +208,7 @@ export default function ConsoleMode() {
       {
         key: 'all',
         label: t('console.filter.all', 'All'),
-        enabled: allGames.length > 0
+        enabled: consoleGames.length > 0
       },
       {
         key: 'legendary',
@@ -268,7 +235,7 @@ export default function ConsoleMode() {
         enabled: storesWithGames.has('itchio')
       }
     ],
-    [t, storesWithGames, allGames.length]
+    [t, storesWithGames, consoleGames.length]
   )
 
   const enabledStoreKeys = useMemo(

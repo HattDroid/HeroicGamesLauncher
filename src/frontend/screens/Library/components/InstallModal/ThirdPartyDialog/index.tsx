@@ -1,10 +1,10 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   GameInfo,
   InstallPlatform,
   Runner,
   WineInstallation
 } from 'common/types'
+import { PlatformIcons, saveWineSettings } from '../shared'
 import Anticheat from 'frontend/components/UI/Anticheat'
 import {
   ModalFooter,
@@ -12,12 +12,10 @@ import {
   ModalContent
 } from 'frontend/components/UI/Modal'
 import Button from 'frontend/components/UI/Button'
-import { writeConfig } from 'frontend/helpers'
 import { install } from 'frontend/helpers/library'
 import { hasAnticheatInfo } from 'frontend/hooks/hasAnticheatInfo'
-import ContextProvider from 'frontend/state/ContextProvider'
 import { InstallProgress } from 'frontend/types'
-import React, { useCallback, useContext } from 'react'
+import React from 'react'
 import { useTranslation } from 'react-i18next'
 import AllowedIcon from 'frontend/assets/rounded_checkmark_icon.svg?react'
 import { AvailablePlatforms } from '..'
@@ -49,55 +47,32 @@ export default function ThirdPartyDialog({
   platformToInstall
 }: Props) {
   const { t } = useTranslation('gamepage')
-  const { platform } = useContext(ContextProvider)
-  const isWin = platform === 'win32'
-  const progress = {} as InstallProgress
-
   const anticheatInfo = hasAnticheatInfo(gameInfo)
 
-  const handleInstall = useCallback(async () => {
-    // Write Default game config with prefix on linux
-    if (!isWin) {
-      const gameSettings = await window.api.requestGameSettings(appName)
-
-      if (wineVersion) {
-        writeConfig({
-          appName,
-          config: {
-            ...gameSettings,
-            winePrefix,
-            wineVersion,
-            wineCrossoverBottle: crossoverBottle
-          }
-        })
-      }
-    }
-
+  const handleInstall = async () => {
+    await saveWineSettings(appName, {
+      winePrefix,
+      wineVersion,
+      wineCrossoverBottle: crossoverBottle
+    })
     backdropClick()
-
     return install({
       gameInfo,
-      previousProgress: progress,
-      progress,
+      previousProgress: {} as InstallProgress,
+      progress: {} as InstallProgress,
       installPath: 'thirdParty',
       isInstalling: false,
       t,
       platformToInstall,
       showDialogModal: () => backdropClick()
     })
-  }, [appName, t, winePrefix, wineVersion, crossoverBottle, platformToInstall])
+  }
 
   return (
     <>
       <ModalHeader>
         {gameInfo.overrides?.title || gameInfo.title}
-        {availablePlatforms.map((p) => (
-          <FontAwesomeIcon
-            className="InstallModal__platformIcon"
-            icon={p.icon}
-            key={p.value}
-          />
-        ))}
+        <PlatformIcons platforms={availablePlatforms} />
       </ModalHeader>
       <ModalContent>
         <div className="thirdPartyNotice">

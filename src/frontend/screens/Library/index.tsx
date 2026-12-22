@@ -1,13 +1,6 @@
 import './index.css'
 
-import React, {
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useLayoutEffect
-} from 'react'
+import React, { useContext, useEffect, useMemo, useState, useLayoutEffect } from 'react'
 
 import ArrowDropUp from '@mui/icons-material/ArrowDropUpOutlined'
 import { SectionHeader, Tooltip, UpdateComponent } from 'frontend/components/UI'
@@ -17,31 +10,19 @@ import Fuse from 'fuse.js'
 import ContextProvider from 'frontend/state/ContextProvider'
 
 import GamesList from './components/GamesList'
-import { FavouriteGame, GameInfo, HiddenGame, Runner } from 'common/types'
-import ErrorComponent from 'frontend/components/UI/ErrorComponent'
+import type { GameInfo } from 'common/types'
 import LibraryHeader from './components/LibraryHeader'
-import {
-  amazonCategories,
-  epicCategories,
-  gogCategories,
-  sideloadedCategories,
-  zoomCategories,
-  humbleBundleCategories,
-  itchioCategories,
-  steamCategories,
-  normalizeTitle,
-  countGames
-} from 'frontend/helpers/library'
+import { normalizeTitle, countGames } from 'frontend/helpers/library'
 import { isGameHidden, normalizeStoresFilters } from 'frontend/helpers/games'
 import RecentlyPlayed from './components/RecentlyPlayed'
 import LibraryContext from './LibraryContext'
 import { matchesItchioFilters } from './itchioFilters'
-import { Category, PlatformsFilters, StoresFilters } from 'frontend/types'
+import type { LibraryContextType, PlatformsFilters, StoresFilters } from 'frontend/types'
 import { hasHelp } from 'frontend/hooks/hasHelp'
 import EmptyLibraryMessage from './components/EmptyLibrary'
 import CategoriesManager from './components/CategoriesManager'
 import LibraryTour from './components/LibraryTour'
-import AlphabetFilter from './components/AlphabetFilter'
+import AlphabetFilter, { getFirstLetter } from './components/AlphabetFilter'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
 const storage = window.localStorage
@@ -63,16 +44,71 @@ function sortByTitle(games: GameInfo[], descending = false): GameInfo[] {
     .map(({ game }) => game)
 }
 
-type SearchableGame = {
-  original: GameInfo
-  title: string
-  normalizedTitle: string
+const backToTop = () =>
+  document
+    .getElementById('top')
+    ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+
+const addGame = () =>
+  openInstallGameModal({ appName: '', runner: 'sideload', gameInfo: null })
+
+const gameId = ({ app_name, runner }: GameInfo) => `${app_name}_${runner}`
+
+const readStored = <T,>(key: string, fallback: T): T => {
+  const stored = storage.getItem(key)
+  return stored === null ? fallback : (JSON.parse(stored) as T)
+}
+
+/** A state that is still there the next time */
+function useStored<T>(key: string, fallback: T) {
+  const [value, setValue] = useState(() => readStored(key, fallback))
+  const store = (next: T) => {
+    storage.setItem(key, JSON.stringify(next))
+    setValue(next)
+  }
+  return [value, store] as const
+}
+
+function filterByPlatform(
+  games: GameInfo[],
+  filters: PlatformsFilters,
+  platform: string
+) {
+  const all = Object.keys(filters) as (keyof PlatformsFilters)[]
+  const usable = { win: true, browser: true, mac: platform === 'darwin', linux: platform === 'linux' }
+  const chosen = all.filter((name) => filters[name] && usable[name])
+  const names = { win: ['windows', 'win'], mac: ['mac', 'osx'], linux: ['linux'], browser: ['browser'] }
+  const shown = new Set((chosen.length ? chosen : all).flatMap((name) => names[name]))
+
+  return games.filter((game) =>
+    game.is_installed
+      ? shown.has(game.install.platform?.toLowerCase() || 'windows')
+      : shown.has('windows') ||
+        (usable.linux && game.is_linux_native && shown.has('linux')) ||
+        (usable.mac && game.is_mac_native && shown.has('mac'))
+  )
+}
+
+function searchByTitle(games: GameInfo[], text: string) {
+  const searchable = games.map((game) => {
+    const title = game.overrides?.title || game.title
+    return { game, title, normalizedTitle: normalizeTitle(title) }
+  })
+  return new Fuse(searchable, {
+    minMatchCharLength: 1,
+    threshold: 0.4,
+    useExtendedSearch: true,
+    keys: ['title', 'normalizedTitle']
+  })
+    .search(text)
+    .map(({ item }) => item.game)
 }
 
 export default React.memo(function Library(): JSX.Element {
   const { t } = useTranslation()
 
   const {
+    allGames,
     libraryStatus,
     refreshing,
     refreshingInTheBackground,
@@ -83,7 +119,6 @@ export default React.memo(function Library(): JSX.Element {
     itchio,
     steam,
     humbleBundle,
-    sideloadedLibrary,
     favouriteGames,
     libraryTopSection,
     platform,
@@ -105,191 +140,65 @@ export default React.memo(function Library(): JSX.Element {
     setLayout(layout)
   }
 
-  let initialStoresfilters
-  const storesFiltersString = storage.getItem('storesFilters')
-  if (storesFiltersString) {
-    // If we have something stored, use that
-    initialStoresfilters = normalizeStoresFilters(
-      JSON.parse(storesFiltersString) as Partial<StoresFilters>
-    )
-  } else {
-    // Else, use the old `category` filter
-    // TODO: we can remove this eventually after a few releases and just use the code of the if
-    const storedCategory = (storage.getItem('category') as Category) || 'all'
-    initialStoresfilters = {
-      legendary: epicCategories.includes(storedCategory),
-      gog: gogCategories.includes(storedCategory),
-      nile: amazonCategories.includes(storedCategory),
-      sideload: sideloadedCategories.includes(storedCategory),
-      zoom: zoomCategories.includes(storedCategory),
-      itchio: itchioCategories.includes(storedCategory),
-      steam: steamCategories.includes(storedCategory),
-      'humble-bundle': humbleBundleCategories.includes(storedCategory)
-    }
-  }
-
-  const [storesFilters, setStoresFilters_] =
-    useState<StoresFilters>(initialStoresfilters)
-
-  const setStoresFilters = (newFilters: StoresFilters) => {
-    storage.setItem('storesFilters', JSON.stringify(newFilters))
-    setStoresFilters_(newFilters)
-  }
-
-  let initialPlatformsfilters
-  const plaformsFiltersString = storage.getItem('platformsFilters')
-  if (plaformsFiltersString) {
-    // If we have something stored, use that
-    initialPlatformsfilters = JSON.parse(
-      plaformsFiltersString
-    ) as PlatformsFilters
-  } else {
-    // Else, use the old `category` filter
-    // TODO: we can remove this eventually after a few releases and just use the code of the if
-    const storedCategory = storage.getItem('filterPlatform') || 'all'
-    initialPlatformsfilters = {
-      win: ['all', 'win'].includes(storedCategory),
-      linux: ['all', 'linux'].includes(storedCategory),
-      mac: ['all', 'mac'].includes(storedCategory),
-      browser: ['all', 'browser'].includes(storedCategory)
-    }
-  }
-
-  const [platformsFilters, setPlatformsFilters_] = useState<PlatformsFilters>(
-    initialPlatformsfilters
+  const [storedStores, setStoresFilters] = useStored<Partial<StoresFilters>>(
+    'storesFilters',
+    {}
   )
-
-  const setPlatformsFilters = (newFilters: PlatformsFilters) => {
-    storage.setItem('platformsFilters', JSON.stringify(newFilters))
-    setPlatformsFilters_(newFilters)
-  }
+  const storesFilters = normalizeStoresFilters(storedStores)
+  const [platformsFilters, setPlatformsFilters] = useStored<PlatformsFilters>(
+    'platformsFilters',
+    { win: true, linux: true, mac: true, browser: true }
+  )
+  const [showHidden, setShowHidden] = useStored('show_hidden', false)
+  const [showFavouritesLibrary, setShowFavourites] = useStored(
+    'show_favorites',
+    false
+  )
+  const [showInstalledOnly, setShowInstalledOnly] = useStored(
+    'show_installed_only',
+    false
+  )
+  const [showNonAvailable, setShowNonAvailable] = useStored(
+    'show_non_available',
+    true
+  )
+  const [showSupportOfflineOnly, setShowSupportOfflineOnly] = useStored(
+    'show_support_offline_only',
+    false
+  )
+  const [showThirdPartyManagedOnly, setShowThirdPartyManagedOnly] = useStored(
+    'show_third_party_managed_only',
+    false
+  )
+  const [showUpdatesOnly, setShowUpdatesOnly] = useStored(
+    'show_updates_only',
+    false
+  )
+  const [showSteamOwnedOnly, setShowSteamOwnedOnly] = useStored(
+    'show_steam_owned_only',
+    false
+  )
+  const [showFreeOnly, setShowFreeOnly] = useStored('show_free_only', false)
+  const [showBundlesOnly, setShowBundlesOnly] = useStored(
+    'show_bundles_only',
+    false
+  )
+  const [showItchioSoftwareOnly, setShowItchioSoftwareOnly] = useStored(
+    'show_itchio_software_only',
+    false
+  )
+  const [showAlphabetFilter, setShowAlphabetFilter] = useStored(
+    'showAlphabetFilter',
+    true
+  )
+  const [sortDescending, setSortDescending] = useStored('sortDescending', false)
+  const [sortInstalled, setSortInstalled] = useStored('sortInstalled', true)
 
   const [filterText, setFilterText] = useState('')
-
-  const [showHidden, setShowHidden] = useState(
-    JSON.parse(storage.getItem('show_hidden') || 'false')
-  )
-  const handleShowHidden = (value: boolean) => {
-    storage.setItem('show_hidden', JSON.stringify(value))
-    setShowHidden(value)
-  }
-
-  const [showFavouritesLibrary, setShowFavourites] = useState(
-    JSON.parse(storage.getItem('show_favorites') || 'false')
-  )
-  const handleShowFavourites = (value: boolean) => {
-    storage.setItem('show_favorites', JSON.stringify(value))
-    setShowFavourites(value)
-  }
-
-  const [showInstalledOnly, setShowInstalledOnly] = useState(
-    JSON.parse(storage.getItem('show_installed_only') || 'false')
-  )
-  const handleShowInstalledOnly = (value: boolean) => {
-    storage.setItem('show_installed_only', JSON.stringify(value))
-    setShowInstalledOnly(value)
-  }
-
-  const [showNonAvailable, setShowNonAvailable] = useState(
-    JSON.parse(storage.getItem('show_non_available') || 'true')
-  )
-  const handleShowNonAvailable = (value: boolean) => {
-    storage.setItem('show_non_available', JSON.stringify(value))
-    setShowNonAvailable(value)
-  }
-
-  const [showSupportOfflineOnly, setSupportOfflineOnly] = useState(
-    JSON.parse(storage.getItem('show_support_offline_only') || 'false')
-  )
-  const handleShowSupportOfflineOnly = (value: boolean) => {
-    storage.setItem('show_support_offline_only', JSON.stringify(value))
-    setSupportOfflineOnly(value)
-  }
-
-  const [showThirdPartyManagedOnly, setShowThirdPartyManagedOnly] = useState(
-    JSON.parse(storage.getItem('show_third_party_managed_only') || 'false')
-  )
-  const handleShowThirdPartyOnly = (value: boolean) => {
-    storage.setItem('show_third_party_managed_only', JSON.stringify(value))
-    setShowThirdPartyManagedOnly(value)
-  }
-
-  const [showUpdatesOnly, setShowUpdatesOnly] = useState(
-    JSON.parse(storage.getItem('show_updates_only') || 'false')
-  )
-  const handleShowUpdatesOnly = (value: boolean) => {
-    storage.setItem('show_updates_only', JSON.stringify(value))
-    setShowUpdatesOnly(value)
-  }
-
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-  const [showSteamOwnedOnly, setShowSteamOwnedOnly] = useState(
-    JSON.parse(storage.getItem('show_steam_owned_only') || 'false')
-  )
-  const handleShowSteamOwnedOnly = (value: boolean) => {
-    storage.setItem('show_steam_owned_only', JSON.stringify(value))
-    setShowSteamOwnedOnly(value)
-  }
-
-  // Provenance of itch.io games: free, bundle and software games are owned
-  // like any other, so these narrow the list instead of adding a store.
-  // Bundle and software games are hidden unless their filter is on, so
-  // libraries with large bundles are not flooded by them.
-  const [showFreeOnly, setShowFreeOnly] = useState(
-    JSON.parse(storage.getItem('show_free_only') || 'false')
-  )
-  const handleShowFreeOnly = (value: boolean) => {
-    storage.setItem('show_free_only', JSON.stringify(value))
-    setShowFreeOnly(value)
-  }
-
-  const [showBundlesOnly, setShowBundlesOnly] = useState(
-    JSON.parse(storage.getItem('show_bundles_only') || 'false')
-  )
-  const handleShowBundlesOnly = (value: boolean) => {
-    storage.setItem('show_bundles_only', JSON.stringify(value))
-    setShowBundlesOnly(value)
-  }
-
-  const [showItchioSoftwareOnly, setShowItchioSoftwareOnly] = useState(
-    JSON.parse(storage.getItem('show_itchio_software_only') || 'false')
-  )
-  const handleShowItchioSoftwareOnly = (value: boolean) => {
-    storage.setItem('show_itchio_software_only', JSON.stringify(value))
-    setShowItchioSoftwareOnly(value)
-  }
-
   const [showCategories, setShowCategories] = useState(false)
-
-  const [showAlphabetFilter, setShowAlphabetFilter] = useState(
-    JSON.parse(storage.getItem('showAlphabetFilter') || 'true')
-  )
-  const handleToggleAlphabetFilter = () => {
-    const newValue = !showAlphabetFilter
-    storage.setItem('showAlphabetFilter', JSON.stringify(newValue))
-    setShowAlphabetFilter(newValue)
-  }
   const [alphabetFilterLetter, setAlphabetFilterLetter] = useState<
     string | null
   >(null)
-
-  const [sortDescending, setSortDescending] = useState(
-    JSON.parse(storage?.getItem('sortDescending') || 'false')
-  )
-  function handleSortDescending(value: boolean) {
-    storage.setItem('sortDescending', JSON.stringify(value))
-    setSortDescending(value)
-  }
-
-  const [sortInstalled, setSortInstalled] = useState(
-    JSON.parse(storage?.getItem('sortInstalled') || 'true')
-  )
-  function handleSortInstalled(value: boolean) {
-    storage.setItem('sortInstalled', JSON.stringify(value))
-    setSortInstalled(value)
-  }
-
-  const backToTopElement = useRef(null)
 
   //Remember scroll position
   useLayoutEffect(() => {
@@ -332,338 +241,111 @@ export default React.memo(function Library(): JSX.Element {
     return () => observer.disconnect()
   }, [])
 
-  const backToTop = () => {
-    const anchor = document.getElementById('top')
-    if (anchor) {
-      anchor.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    }
-  }
-
-  function handleModal(
-    appName: string,
-    runner: Runner,
-    gameInfo: GameInfo | null
-  ) {
-    openInstallGameModal({ appName, runner, gameInfo })
-  }
-
-  // cache list of games being installed
-  const installing = useMemo(
-    () =>
-      libraryStatus
-        .filter((st) => st.status === 'installing')
-        .map((st) => st.appName),
-    [libraryStatus]
-  )
-
-  const filterByPlatform = (library: GameInfo[]) => {
-    if (!library) {
-      return []
-    }
-
-    // check which platforms are turned on if valid for current platform
-    let displayedPlatforms: string[] = []
-    if (platformsFilters['win']) {
-      displayedPlatforms.push('win')
-    }
-    if (platformsFilters['mac'] && platform === 'darwin') {
-      displayedPlatforms.push('mac')
-    }
-    if (platformsFilters['linux'] && platform === 'linux') {
-      displayedPlatforms.push('linux')
-    }
-    if (platformsFilters['browser']) {
-      displayedPlatforms.push('browser')
-    }
-
-    // if all are turned off, display all instead
-    if (!displayedPlatforms.length) {
-      displayedPlatforms = Object.keys(platformsFilters)
-    }
-
-    // add platform variants to check with game info
-    if (displayedPlatforms.includes('win')) {
-      displayedPlatforms.push('windows')
-    }
-    if (displayedPlatforms.includes('mac')) {
-      displayedPlatforms.push('osx', 'Mac')
-    }
-
-    return library.filter((game) => {
-      let gamePlatforms: string[] = []
-
-      if (game?.is_installed) {
-        gamePlatforms = [game?.install?.platform?.toLowerCase() || 'windows']
-      } else {
-        if (game.is_linux_native && platform === 'linux') {
-          gamePlatforms.push('linux')
-        }
-        if (game.is_mac_native && platform === 'darwin') {
-          gamePlatforms.push('mac')
-        }
-        gamePlatforms.push('windows')
-      }
-      return gamePlatforms.some((plat) => displayedPlatforms.includes(plat))
-    })
-  }
-
-  // top section
-  const showRecentGames = libraryTopSection.startsWith('recently_played')
-
-  const favouriteGamesList = useMemo(() => {
-    if (showHidden) {
-      return favouriteGames.list
-    }
-
-    const hiddenAppNames = new Set(
-      hiddenGames.list.map((hidden: HiddenGame) => hidden.appName)
-    )
-
-    return favouriteGames.list.filter(
-      (game) => !hiddenAppNames.has(game.appName)
-    )
-  }, [favouriteGames, showHidden, hiddenGames])
-
-  const showFavourites =
-    libraryTopSection === 'favourites' && !!favouriteGamesList.length
+  // As text, since every progress report comes with a new list
+  const installing = libraryStatus
+    .filter(({ status }) => status === 'installing')
+    .map(({ appName }) => appName)
+    .join()
 
   const favourites = useMemo(() => {
-    if (!showFavourites && !showFavouritesLibrary) return []
-
-    const favouriteAppNames = new Set(
-      favouriteGamesList.map((favourite: FavouriteGame) => favourite.appName)
+    const hidden = new Set(
+      showHidden ? [] : hiddenGames.list.map(({ appName }) => appName)
     )
-    return sortByTitle(
-      [
-        epic.library,
-        gog.library,
-        sideloadedLibrary,
-        amazon.library,
-        zoom.library,
-        itchio.library,
-        steam.library,
-        humbleBundle.library
-      ].flatMap((library) =>
-        library.filter((game) => favouriteAppNames.has(game.app_name))
-      )
+    const names = new Set(
+      favouriteGames.list
+        .map(({ appName }) => appName)
+        .filter((appName) => !hidden.has(appName))
     )
-  }, [
-    showFavourites,
-    showFavouritesLibrary,
-    favouriteGamesList,
-    epic,
-    gog,
-    amazon,
-    sideloadedLibrary,
-    zoom,
-    itchio,
-    steam,
-    humbleBundle
-  ])
+    return sortByTitle(allGames.filter((game) => names.has(game.app_name)))
+  }, [favouriteGames, showHidden, hiddenGames, allGames])
 
-  const favouritesIds = useMemo(() => {
-    return new Set(favourites.map((game) => `${game.app_name}_${game.runner}`))
-  }, [favourites])
+  const showRecentGames = libraryTopSection.startsWith('recently_played')
+  const showFavourites =
+    libraryTopSection === 'favourites' && !!favourites.length
 
-  const makeLibrary = () => {
-    let displayedStores: string[] = []
-    if (storesFilters['gog'] && gog.username) {
-      displayedStores.push('gog')
-    }
-    if (storesFilters['legendary'] && epic.username) {
-      displayedStores.push('legendary')
-    }
-    if (storesFilters['nile'] && (amazon.user_id || amazon.username)) {
-      displayedStores.push('nile')
-    }
-    if (storesFilters['humble-bundle'] && humbleBundle.email) {
-      displayedStores.push('humble-bundle')
-    }
-    if (storesFilters['sideload']) {
-      displayedStores.push('sideload')
-    }
-    if (storesFilters['zoom'] && zoom.username) {
-      displayedStores.push('zoom')
-    }
-    if (storesFilters['itchio'] && itchio.username) {
-      displayedStores.push('itchio')
-    }
-    if (storesFilters['steam'] && steam.enabled) {
-      displayedStores.push('steam')
-    }
-
-    if (!displayedStores.length) {
-      displayedStores = Object.keys(storesFilters)
-    }
-
-    const showEpic = epic.username && displayedStores.includes('legendary')
-    const showGog = gog.username && displayedStores.includes('gog')
-    const showAmazon =
-      (amazon.user_id || amazon.username) && displayedStores.includes('nile')
-    const showHumbleBundle =
-      humbleBundle.email && displayedStores.includes('humble-bundle')
-    const showSideloaded = displayedStores.includes('sideload')
-    const showZoom = zoom.username && displayedStores.includes('zoom')
-    const showItchio = itchio.username && displayedStores.includes('itchio')
-    const showSteam = steam.enabled && displayedStores.includes('steam')
-
-    const epicLibrary = showEpic ? epic.library : []
-    const gogLibrary = showGog ? gog.library : []
-    const sideloadedApps = showSideloaded ? sideloadedLibrary : []
-    const amazonLibrary = showAmazon ? amazon.library : []
-    const zoomLibrary = showZoom ? zoom.library : []
-    const itchioLibrary = showItchio ? itchio.library : []
-    const steamLibrary = showSteam ? steam.library : []
-    const humbleBundleLibrary = showHumbleBundle ? humbleBundle.library : []
-
-    return [
-      ...sideloadedApps,
-      ...epicLibrary,
-      ...gogLibrary,
-      ...amazonLibrary,
-      ...zoomLibrary,
-      ...itchioLibrary,
-      ...steamLibrary,
-      ...humbleBundleLibrary
-    ]
-  }
+  const usedStores = [
+    'sideload',
+    epic.username && 'legendary',
+    gog.username && 'gog',
+    (amazon.user_id || amazon.username) && 'nile',
+    zoom.username && 'zoom',
+    itchio.username && 'itchio',
+    steam.enabled && 'steam',
+    humbleBundle.email && 'humble-bundle'
+  ].filter((store): store is keyof StoresFilters => !!store)
+  const chosenStores = usedStores.filter((store) => storesFilters[store])
+  const stores = (chosenStores.length ? chosenStores : usedStores).join()
 
   const gamesForAlphabetFilter = useMemo(() => {
-    let library: Array<GameInfo> = makeLibrary()
+    const conditions: ((game: GameInfo) => boolean | undefined)[] = [
+      (game) => stores.split(',').includes(game.runner)
+    ]
 
     if (showFavouritesLibrary) {
-      library = library.filter((game) =>
-        favouritesIds.has(`${game.app_name}_${game.runner}`)
-      )
+      const favouriteIds = new Set(favourites.map(gameId))
+      conditions.push((game) => favouriteIds.has(gameId(game)))
     } else {
-      library = library.filter((game) => !game.install.is_dlc)
+      conditions.push((game) => !game.install.is_dlc)
 
-      if (currentCustomCategories && currentCustomCategories.length > 0) {
-        const gamesInSelectedCategories = new Set<string>()
-        const categorizedGames = new Set(
-          Object.values(customCategories.list).flat()
+      if (currentCustomCategories?.length) {
+        const chosen = new Set(
+          currentCustomCategories.flatMap(
+            (category) => customCategories.list[category] ?? []
+          )
         )
-
-        // loop through selected categories and add all games in all those categories
-        currentCustomCategories.forEach((category) => {
-          if (category === 'preset_uncategorized') {
-            // in the case of the special "uncategorized" category, we read all
-            // the categorized games and add the others to the list to show
-            library.forEach((game) => {
-              const gameId = `${game.app_name}_${game.runner}`
-              if (!categorizedGames.has(gameId)) {
-                gamesInSelectedCategories.add(gameId)
-              }
-            })
-          } else {
-            const gamesInCustomCategory = customCategories.list[category]
-
-            if (gamesInCustomCategory) {
-              gamesInCustomCategory.forEach((game) => {
-                gamesInSelectedCategories.add(game)
-              })
-            }
-          }
-        })
-
-        library = library.filter((game) =>
-          gamesInSelectedCategories.has(`${game.app_name}_${game.runner}`)
+        const withUncategorized = currentCustomCategories.includes(
+          'preset_uncategorized'
+        )
+        const categorized = new Set(
+          withUncategorized ? Object.values(customCategories.list).flat() : []
+        )
+        conditions.push(
+          (game) =>
+            chosen.has(gameId(game)) ||
+            (withUncategorized && !categorized.has(gameId(game)))
         )
       }
-
-      if (showSupportOfflineOnly) {
-        library = library.filter((game) => game.canRunOffline)
-      }
-
+      if (showSupportOfflineOnly) conditions.push((game) => game.canRunOffline)
       if (showThirdPartyManagedOnly) {
-        library = library.filter((game) => !!game.thirdPartyManagedApp)
+        conditions.push((game) => !!game.thirdPartyManagedApp)
       }
-
       if (showUpdatesOnly) {
-        library = library.filter((game) => gameUpdates.includes(game.app_name))
+        conditions.push((game) => gameUpdates.includes(game.app_name))
       }
-
-      if (showSteamOwnedOnly) {
-        // Only hides Steam family-shared games; games from other stores (and
-        // owned Steam games) are left untouched.
-        library = library.filter((game) => !game.isFamilyShare)
-      }
-
-      if (showFreeOnly && itchio.username) {
-        library = library.filter((game) => game.itchio_status === 'free')
-      }
-
+      if (showSteamOwnedOnly) conditions.push((game) => !game.isFamilyShare)
       if (itchio.username) {
-        library = library.filter((game) =>
+        if (showFreeOnly) {
+          conditions.push((game) => game.itchio_status === 'free')
+        }
+        conditions.push((game) =>
           matchesItchioFilters(game, showBundlesOnly, showItchioSoftwareOnly)
         )
       }
-
-      if (showInstalledOnly) {
-        library = library.filter((game) => game.is_installed)
-      }
-
+      if (showInstalledOnly) conditions.push((game) => game.is_installed)
       if (!showNonAvailable) {
-        const nonAvailbleGames = storage.getItem('nonAvailableGames') || '[]'
-        const nonAvailbleGamesArray = JSON.parse(nonAvailbleGames)
-        library = library.filter(
-          (game) => !nonAvailbleGamesArray.includes(game.app_name)
-        )
+        const notAvailable = readStored<string[]>('nonAvailableGames', [])
+        conditions.push((game) => !notAvailable.includes(game.app_name))
       }
     }
+    if (!showHidden) conditions.push((game) => !isGameHidden(game, hiddenGames))
 
-    // filter
-    try {
-      library = filterByPlatform(library)
-      if (filterText) {
-        const searchableLibrary: SearchableGame[] = library.map((game) => {
-          const title = game.overrides?.title || game.title
-          return {
-            original: game,
-            title,
-            normalizedTitle: normalizeTitle(title)
-          }
-        })
-        library = new Fuse(searchableLibrary, {
-          minMatchCharLength: 1,
-          threshold: 0.4,
-          useExtendedSearch: true,
-          keys: ['title', 'normalizedTitle']
-        })
-          .search(filterText)
-          .map((result) => result.item.original)
-      }
-    } catch (error) {
-      console.log(error)
-    }
-
-    // hide hidden
-    if (!showHidden) {
-      library = library.filter(
-        (game) => !!game && !isGameHidden(game, hiddenGames)
-      )
-    }
-
-    return library
+    const games = filterByPlatform(
+      allGames.filter((game) => conditions.every((matches) => matches(game))),
+      platformsFilters,
+      platform
+    )
+    return filterText ? searchByTitle(games, filterText) : games
   }, [
-    storesFilters,
+    allGames,
+    stores,
     platformsFilters,
-    epic.library,
-    gog.library,
-    amazon.library,
-    zoom.library,
-    itchio.library,
     itchio.username,
-    steam.library,
-    steam.enabled,
-    humbleBundle.library,
-    sideloadedLibrary,
     platform,
     filterText,
     showHidden,
     hiddenGames,
     showFavouritesLibrary,
-    favouritesIds,
+    favourites,
     currentCustomCategories,
     customCategories,
     showInstalledOnly,
@@ -678,44 +360,24 @@ export default React.memo(function Library(): JSX.Element {
     gameUpdates
   ])
 
-  // select library
   const libraryToShow = useMemo(() => {
-    let library = gamesForAlphabetFilter
-
-    // Alphabetical filter
-    if (alphabetFilterLetter) {
-      library = library.filter((game) => {
-        const title = game.overrides?.title || game.title
-        if (!title) return false
-
-        const processedTitle = title.replace(/^the\s/i, '')
-        const firstCharMatch = processedTitle.match(/[a-zA-Z0-9]/)
-        if (!firstCharMatch) return false
-        const firstChar = firstCharMatch[0].toUpperCase()
-
-        if (alphabetFilterLetter === '#') {
-          return /[0-9]/.test(firstChar)
-        } else {
-          return firstChar === alphabetFilterLetter
-        }
-      })
-    }
-
-    // sort
-    library = sortByTitle(library, sortDescending)
-    const installed = library.filter((game) => game?.is_installed)
-    const notInstalled = library.filter(
-      (game) => !game?.is_installed && !installing.includes(game?.app_name)
+    const games = sortByTitle(
+      alphabetFilterLetter
+        ? gamesForAlphabetFilter.filter(
+            (game) => getFirstLetter(game) === alphabetFilterLetter
+          )
+        : gamesForAlphabetFilter,
+      sortDescending
     )
-    const installingGames = library.filter(
-      (g) => !g.is_installed && installing.includes(g.app_name)
+    if (!sortInstalled) return games
+
+    // Installed ones first, then the ones being installed
+    const names = installing.split(',')
+    const rank = (game: GameInfo) =>
+      game.is_installed ? 0 : names.includes(game.app_name) ? 1 : 2
+    return [0, 1, 2].flatMap((place) =>
+      games.filter((game) => rank(game) === place)
     )
-
-    library = sortInstalled
-      ? [...installed, ...installingGames, ...notInstalled]
-      : library
-
-    return library
   }, [
     gamesForAlphabetFilter,
     alphabetFilterLetter,
@@ -724,63 +386,60 @@ export default React.memo(function Library(): JSX.Element {
     installing
   ])
 
-  if (!epic && !gog && !amazon && !zoom) {
-    return (
-      <ErrorComponent
-        message={t(
-          'generic.error.component',
-          'No Games found - Try to logout and login again or one of the options bellow'
-        )}
-      />
-    )
+  const isLoading = refreshing && !refreshingInTheBackground
+  const gamesCount = (games: GameInfo[]) =>
+    t('library.gamesCount', {
+      count: countGames(games),
+      defaultValue_one: '{{count}} game',
+      defaultValue_other: '{{count}} games'
+    })
+
+  const context: LibraryContextType = {
+    storesFilters,
+    setStoresFilters,
+    platformsFilters,
+    setPlatformsFilters,
+    layout,
+    handleLayout,
+    filterText,
+    handleSearch: setFilterText,
+    showHidden,
+    setShowHidden,
+    showFavourites: showFavouritesLibrary,
+    setShowFavourites,
+    showInstalledOnly,
+    setShowInstalledOnly,
+    showNonAvailable,
+    setShowNonAvailable,
+    showSupportOfflineOnly,
+    setShowSupportOfflineOnly,
+    showThirdPartyManagedOnly,
+    setShowThirdPartyManagedOnly,
+    showUpdatesOnly,
+    setShowUpdatesOnly,
+    showSteamOwnedOnly,
+    setShowSteamOwnedOnly,
+    showFreeOnly,
+    setShowFreeOnly,
+    showBundlesOnly,
+    setShowBundlesOnly,
+    showItchioSoftwareOnly,
+    setShowItchioSoftwareOnly,
+    sortDescending,
+    setSortDescending,
+    sortInstalled,
+    setSortInstalled,
+    handleAddGameButtonClick: addGame,
+    setShowCategories,
+    showAlphabetFilter,
+    onToggleAlphabetFilter: () => setShowAlphabetFilter(!showAlphabetFilter),
+    gamesForAlphabetFilter,
+    alphabetFilterLetter,
+    setAlphabetFilterLetter
   }
 
   return (
-    <LibraryContext.Provider
-      value={{
-        storesFilters,
-        platformsFilters,
-        layout,
-        showHidden,
-        showFavourites: showFavouritesLibrary,
-        showInstalledOnly,
-        showNonAvailable,
-        filterText,
-        setStoresFilters,
-        handleLayout: handleLayout,
-        setPlatformsFilters,
-        handleSearch: setFilterText,
-        setShowHidden: handleShowHidden,
-        setShowFavourites: handleShowFavourites,
-        setShowInstalledOnly: handleShowInstalledOnly,
-        setShowNonAvailable: handleShowNonAvailable,
-        setSortDescending: handleSortDescending,
-        setSortInstalled: handleSortInstalled,
-        showSupportOfflineOnly,
-        setShowSupportOfflineOnly: handleShowSupportOfflineOnly,
-        showThirdPartyManagedOnly,
-        setShowThirdPartyManagedOnly: handleShowThirdPartyOnly,
-        showUpdatesOnly,
-        setShowUpdatesOnly: handleShowUpdatesOnly,
-        showSteamOwnedOnly,
-        setShowSteamOwnedOnly: handleShowSteamOwnedOnly,
-        showFreeOnly,
-        setShowFreeOnly: handleShowFreeOnly,
-        showBundlesOnly,
-        setShowBundlesOnly: handleShowBundlesOnly,
-        showItchioSoftwareOnly,
-        setShowItchioSoftwareOnly: handleShowItchioSoftwareOnly,
-        sortDescending,
-        sortInstalled,
-        handleAddGameButtonClick: () => handleModal('', 'sideload', null),
-        setShowCategories,
-        showAlphabetFilter: showAlphabetFilter,
-        onToggleAlphabetFilter: handleToggleAlphabetFilter,
-        gamesForAlphabetFilter,
-        alphabetFilterLetter,
-        setAlphabetFilterLetter
-      }}
-    >
+    <LibraryContext.Provider value={context}>
       <LibraryTour />
 
       <div className="listing">
@@ -793,7 +452,6 @@ export default React.memo(function Library(): JSX.Element {
 
         {showRecentGames && (
           <RecentlyPlayed
-            handleModal={handleModal}
             onlyInstalled={libraryTopSection.endsWith('installed')}
             showHidden={showHidden}
           />
@@ -804,50 +462,36 @@ export default React.memo(function Library(): JSX.Element {
             <SectionHeader
               className="librarySectionHeader"
               title={t('favourites', 'Favourites')}
-              subtitle={t('library.gamesCount', {
-                count: countGames(favourites),
-                defaultValue_one: '{{count}} game',
-                defaultValue_other: '{{count}} games'
-              })}
+              subtitle={gamesCount(favourites)}
             />
             <GamesList
               library={favourites}
-              handleGameCardClick={handleModal}
               isFavourite
               isFirstLane
             />
           </>
         )}
 
-        {refreshing && !refreshingInTheBackground && <UpdateComponent />}
-
-        {(!refreshing || refreshingInTheBackground) && (
-          <SectionHeader
-            className="librarySectionHeader"
-            title={
-              showFavourites
-                ? t('favourites', 'Favourites')
-                : t('title.allGames', 'All games')
-            }
-            subtitle={t('library.gamesCount', {
-              count: countGames(libraryToShow),
-              defaultValue_one: '{{count}} game',
-              defaultValue_other: '{{count}} games'
-            })}
-          />
-        )}
-
-        {libraryToShow.length === 0 &&
-          (!refreshing || refreshingInTheBackground) && <EmptyLibraryMessage />}
-
-        {libraryToShow.length > 0 &&
-          (!refreshing || refreshingInTheBackground) && (
-            <GamesList
-              library={libraryToShow}
-              layout={layout}
-              handleGameCardClick={handleModal}
+        {isLoading ? (
+          <UpdateComponent />
+        ) : (
+          <>
+            <SectionHeader
+              className="librarySectionHeader"
+              title={
+                showFavouritesLibrary
+                  ? t('favourites', 'Favourites')
+                  : t('title.allGames', 'All games')
+              }
+              subtitle={gamesCount(libraryToShow)}
             />
-          )}
+            {libraryToShow.length ? (
+              <GamesList library={libraryToShow} layout={layout} />
+            ) : (
+              <EmptyLibraryMessage />
+            )}
+          </>
+        )}
       </div>
 
       <Tooltip content={t('library.backToTop', 'Back to top')} asChild>
@@ -856,7 +500,6 @@ export default React.memo(function Library(): JSX.Element {
           type="button"
           aria-label={t('library.backToTop', 'Back to top')}
           onClick={backToTop}
-          ref={backToTopElement}
         >
           <ArrowDropUp id="backToTopArrow" className="material-icons" />
         </button>

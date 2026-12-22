@@ -55,6 +55,7 @@ const initialContext: ContextType = {
   },
   installingEpicGame: false,
   sideloadedLibrary: [],
+  allGames: [],
   error: false,
   gameUpdates: [],
   libraryStatus: [],

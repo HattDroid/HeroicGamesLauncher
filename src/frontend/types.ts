@@ -25,18 +25,9 @@ import {
 } from 'common/types/itchio'
 import { SteamAccount, SteamLoginData } from 'common/types/steam'
 
-export type Category =
-  | 'all'
-  | 'legendary'
-  | 'gog'
-  | 'sideload'
-  | 'nile'
-  | 'zoom'
-  | 'itchio'
-  | 'steam'
-  | 'humble-bundle'
-
 export interface ContextType {
+  /** The games of every store and the added ones */
+  allGames: GameInfo[]
   error: boolean
   gameUpdates: string[]
   isRTL: boolean

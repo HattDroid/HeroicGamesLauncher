@@ -18,7 +18,7 @@ import ContextProvider from 'frontend/state/ContextProvider'
 import React, { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AvailablePlatforms } from '../index'
-import { configStore } from 'frontend/helpers/electronStores'
+import { getDefaultInstallPath, PlatformIcons } from '../shared'
 
 interface Props {
   backdropClick: () => void
@@ -31,15 +31,6 @@ interface Props {
   wineVersion: WineInstallation | undefined
   children: React.ReactNode
   gameInfo: GameInfo
-}
-
-const userHome = configStore.get('userHome', '')
-
-function getDefaultInstallPath() {
-  const { defaultInstallPath = `${userHome}/Games/Heroic` } = {
-    ...configStore.get_nodefault('settings')
-  }
-  return defaultInstallPath
 }
 
 export default function ImportDialog({
@@ -59,7 +50,6 @@ export default function ImportDialog({
 
   const [importPath, setImportPath] = React.useState('')
 
-  const title = gameInfo?.title
   const isImportingThisGame = libraryStatus.some(
     (game) => game.appName === appName && game.status === 'importing'
   )
@@ -85,14 +75,8 @@ export default function ImportDialog({
   return (
     <>
       <ModalHeader>
-        {title ? title : '...'}
-        {availablePlatforms.map((p) => (
-          <FontAwesomeIcon
-            className="InstallModal__platformIcon"
-            icon={p.icon}
-            key={p.value}
-          />
-        ))}
+        {gameInfo.title || '...'}
+        <PlatformIcons platforms={availablePlatforms} />
       </ModalHeader>
       <ModalContent>
         <PathSelectionBox

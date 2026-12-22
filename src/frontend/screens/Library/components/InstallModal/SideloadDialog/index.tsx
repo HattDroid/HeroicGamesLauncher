@@ -23,14 +23,7 @@ import {
   ToggleSwitch
 } from 'frontend/components/UI'
 import { getGameInfo, getGameSettings, writeConfig } from 'frontend/helpers'
-import React, {
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState
-} from 'react'
+import React, { useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { AvailablePlatforms } from '..'
@@ -43,6 +36,7 @@ import ImagesStep from './steps/ImagesStep'
 import PresetInstallStep, {
   type PresetInstallPhase
 } from './steps/PresetInstallStep'
+import { askToLeaveInstaller } from '../PresetPicker'
 import SideloadAdvanced from '../SideloadAdvanced'
 import Winetricks from 'frontend/components/UI/Winetricks'
 
@@ -65,6 +59,36 @@ type Props = {
 }
 
 type SupportedSteps = 'meta' | 'images' | 'compat' | 'install' | 'finish'
+
+const ALL_FILES = { name: 'All', extensions: ['*'] }
+const OTHER_BINARIES = {
+  name: 'Other Binaries',
+  extensions: ['sh', 'py', 'bin']
+}
+
+function fileFilters(platform: InstallPlatform) {
+  switch (platform) {
+    case 'Windows':
+    case 'windows':
+    case 'Win32':
+      return [
+        { name: 'Executables', extensions: ['exe', 'msi'] },
+        { name: 'Scripts', extensions: ['bat'] },
+        ALL_FILES
+      ]
+    case 'linux':
+      return [
+        { name: 'AppImages', extensions: ['AppImage'] },
+        OTHER_BINARIES,
+        ALL_FILES
+      ]
+    case 'osx':
+    case 'Mac':
+      return [{ name: 'Apps', extensions: ['App'] }, OTHER_BINARIES, ALL_FILES]
+    default:
+      return []
+  }
+}
 
 export default function SideloadDialog({
   availablePlatforms,
@@ -122,53 +146,32 @@ export default function SideloadDialog({
   const activePresetId = preset?.id
   const presetText = preset ? getSideloadPresetText(t, preset) : undefined
 
-  const withAdvancedSettings = useCallback(
-    (settings: GameSettings): GameSettings => ({
-      ...settings,
-      winePrefix,
-      wineVersion: wineVersion || settings.wineVersion,
-      wineCrossoverBottle: crossoverBottle,
-      ...(environmentOptions.length
-        ? { enviromentOptions: environmentOptions }
-        : {}),
-      ...(umuGameId.trim() ? { umuGameId } : {})
-    }),
-    [winePrefix, wineVersion, crossoverBottle, environmentOptions, umuGameId]
-  )
+  // Only write per-game values the user explicitly set. Empty values must
+  // inherit the global configuration instead of freezing it.
+  const perGameSettings = {
+    winePrefix,
+    wineVersion,
+    wineCrossoverBottle: crossoverBottle,
+    ...(environmentOptions.length
+      ? { enviromentOptions: environmentOptions }
+      : {}),
+    ...(umuGameId.trim() ? { umuGameId } : {})
+  }
 
-  const getConfigOverride = useCallback(
-    (settings: GameSettings): Partial<GameSettings> => {
-      // Only write per-game values the user explicitly set. Empty values must
-      // inherit the global configuration instead of freezing it.
-      const advanced = Object.fromEntries(
-        Object.entries(settings).filter(
-          ([key]) => key !== 'enviromentOptions' && key !== 'umuGameId'
-        )
-      ) as Partial<GameSettings>
-
-      return {
-        ...advanced,
-        ...(environmentOptions.length
-          ? { enviromentOptions: environmentOptions }
-          : {}),
-        ...(umuGameId.trim() ? { umuGameId } : {})
-      }
-    },
-    [environmentOptions, umuGameId]
-  )
-
-  const perGameSettings = useMemo(
-    () => ({
-      winePrefix,
-      wineVersion,
-      wineCrossoverBottle: crossoverBottle,
-      ...(environmentOptions.length
-        ? { enviromentOptions: environmentOptions }
-        : {}),
-      ...(umuGameId.trim() ? { umuGameId } : {})
-    }),
-    [winePrefix, wineVersion, crossoverBottle, environmentOptions, umuGameId]
-  )
+  /** Stores the Wine setup and returns all settings to run something with */
+  const saveSettings = async () => {
+    const settings = await getGameSettings(app_name, 'sideload')
+    if (!settings) return
+    const own = {
+      ...perGameSettings,
+      wineVersion: wineVersion || settings.wineVersion
+    }
+    const config: Partial<GameSettings> = { ...settings }
+    delete config.enviromentOptions
+    delete config.umuGameId
+    await writeConfig({ appName: app_name, config: { ...config, ...own } })
+    return { ...settings, ...own }
+  }
 
   useEffect(() => {
     void window.api.steamgriddb.hasApiKey().then(setHasSgdbKey)
@@ -303,113 +306,57 @@ export default function SideloadDialog({
 
     setAddingApp(false)
 
-    // When a launcher preset is added, check right away whether the prefix
-    // already contains games. If it does, take the user to the launcher page
-    // with the scan dialog open; if not, just close without an empty dialog.
-    if (preset?.kind === 'launcher' && !editMode) {
-      try {
-        const scan = await window.api.scanSideloadPresetGames(preset.id)
-        if (scan.games.length > 0) {
-          const info = await window.api.getGameInfo(app_name, 'sideload')
-          if (info) {
-            backdropClick()
-            navigate(`/gamepage/sideload/${app_name}`, {
-              state: { gameInfo: info, autoScanGames: true }
-            })
-            return
-          }
-        }
-      } catch (scanError) {
-        window.api.logError(String(scanError))
-      }
-      return backdropClick()
-    }
-
-    backdropClick()
-
-    if (editMode || preset) {
-      return
-    }
-
-    try {
+    const openGamePage = async (state: object = {}) => {
       const info = await window.api.getGameInfo(app_name, 'sideload')
       if (info) {
         void navigate(`/gamepage/sideload/${app_name}`, {
-          state: { gameInfo: info }
+          state: { gameInfo: info, ...state }
         })
       }
+    }
+
+    // When a launcher preset is added, check right away whether the prefix
+    // already contains games. If it does, take the user to the launcher page
+    // with the scan dialog open; if not, just close without an empty dialog.
+    const isLauncher = !editMode && preset?.kind === 'launcher'
+    try {
+      const hasGames =
+        isLauncher &&
+        !!(await window.api.scanSideloadPresetGames(preset.id)).games.length
+      backdropClick()
+      if (hasGames) await openGamePage({ autoScanGames: true })
+      else if (!editMode && !preset) await openGamePage()
     } catch (error) {
       window.api.logError(String(error))
+      if (isLauncher) backdropClick()
     }
   }
 
-  const fileFilters = useCallback((platform: InstallPlatform) => {
-    switch (platform) {
-      case 'Windows':
-      case 'windows':
-      case 'Win32':
-        return [
-          { name: 'Executables', extensions: ['exe', 'msi'] },
-          { name: 'Scripts', extensions: ['bat'] },
-          { name: 'All', extensions: ['*'] }
-        ]
-      case 'linux':
-        return [
-          { name: 'AppImages', extensions: ['AppImage'] },
-          { name: 'Other Binaries', extensions: ['sh', 'py', 'bin'] },
-          { name: 'All', extensions: ['*'] }
-        ]
-      case 'osx':
-      case 'Mac':
-        return [
-          { name: 'Apps', extensions: ['App'] },
-          { name: 'Other Binaries', extensions: ['sh', 'py', 'bin'] },
-          { name: 'All', extensions: ['*'] }
-        ]
-      // FIXME: Can these happen?
-      case 'Android':
-      case 'iOS':
-      case 'Browser':
-        return []
-    }
-  }, [])
-
   const handleRunExe = async () => {
-    let exeToRun = ''
     const path = await window.api.openDialog({
       buttonLabel: t('box.select.button', 'Select'),
       properties: ['openFile'],
       title: t('box.runexe.title', 'Select EXE to Run'),
       filters: fileFilters(appPlatform)
     })
-    if (path) {
-      exeToRun = path
-      try {
-        setRunningSetup(true)
-        const gameSettings = await getGameSettings(app_name, 'sideload')
-        if (!gameSettings) {
-          return
-        }
-        const settingsWithAdvanced = withAdvancedSettings(gameSettings)
-        await writeConfig({
-          appName: app_name,
-          config: getConfigOverride(settingsWithAdvanced)
-        })
-        await window.api.runWineCommand({
-          commandParts: [exeToRun],
-          wait: true,
-          protonVerb: 'run',
-          gameSettings: settingsWithAdvanced,
-          logToApp: { appName: app_name, runner: 'sideload' }
-        })
-        setRunningSetup(false)
-        handleNextStepClick()
-      } catch (error) {
-        console.log('finished with error', error)
-        setRunningSetup(false)
-      }
+    if (!path) return
+    setRunningSetup(true)
+    try {
+      const gameSettings = await saveSettings()
+      if (!gameSettings) return
+      await window.api.runWineCommand({
+        commandParts: [path],
+        wait: true,
+        protonVerb: 'run',
+        gameSettings,
+        logToApp: { appName: app_name, runner: 'sideload' }
+      })
+      handleNextStepClick()
+    } catch (error) {
+      console.log('finished with error', error)
+    } finally {
+      setRunningSetup(false)
     }
-    return
   }
 
   async function detectAndContinue() {
@@ -433,56 +380,38 @@ export default function SideloadDialog({
     setPresetPhase('error')
   }
 
-  async function startPresetInstall(silentOverride?: boolean) {
+  async function startPresetInstall(silent = installSilently) {
     if (!preset?.launcher) {
       return
     }
-
+    presetStarted.current = true
     const runId = ++presetRunId.current
     const isStale = () => presetRunId.current !== runId
-
     setPresetError('')
     setPresetDownloadProgress(0)
     setPresetPhase('downloading')
-
     try {
       await window.api.downloadSideloadPresetInstaller(preset.id)
-      if (isStale()) {
-        return
-      }
+      if (isStale()) return
 
-      const gameSettings = await getGameSettings(app_name, 'sideload')
-      if (!gameSettings) {
+      // Windows installers run natively, so no Wine settings are needed there.
+      if (platform !== 'win32' && !(await saveSettings())) {
         throw new Error('Missing game settings')
       }
-      // Windows installers run natively, so no Wine settings are needed there.
-      if (platform !== 'win32') {
-        await writeConfig({
-          appName: app_name,
-          config: getConfigOverride(withAdvancedSettings(gameSettings))
-        })
-      }
-      if (isStale()) {
-        return
-      }
+      if (isStale()) return
 
       setPresetPhase('running')
       const result = await window.api.runSideloadPresetInstaller(
         preset.id,
-        silentOverride ?? installSilently
+        silent
       )
-      if (isStale()) {
-        return
-      }
+      if (isStale()) return
       if (result.status === 'error') {
         throw new Error(result.error ?? 'installer-failed')
       }
-
       await detectAndContinue()
     } catch (error) {
-      if (isStale()) {
-        return
-      }
+      if (isStale()) return
       setPresetError(String(error))
       setPresetPhase('error')
     }
@@ -493,36 +422,13 @@ export default function SideloadDialog({
     void detectAndContinue()
   }
 
-  function handlePresetRetry() {
-    presetStarted.current = true
-    void startPresetInstall()
-  }
-
   function handlePresetRetryInteractive() {
-    presetStarted.current = true
     setInstallSilently(false)
     void startPresetInstall(false)
   }
 
-  function handleSelectExecutableManually() {
-    goToStep('finish')
-  }
-
   async function handleOpenWinetricks() {
-    if (!app_name) {
-      return
-    }
-
-    const gameSettings = await getGameSettings(app_name, 'sideload')
-    if (!gameSettings) {
-      return
-    }
-
-    await writeConfig({
-      appName: app_name,
-      config: getConfigOverride(withAdvancedSettings(gameSettings))
-    })
-    setWinetricksOpen(true)
+    if (app_name && (await saveSettings())) setWinetricksOpen(true)
   }
 
   function platformIcon() {
@@ -593,49 +499,26 @@ export default function SideloadDialog({
     }
   }
 
-  const flowSteps: SupportedSteps[] = useMemo(() => {
+  const flowSteps = useMemo<SupportedSteps[]>(() => {
     if (preset) {
-      const steps: SupportedSteps[] = []
-      if (
-        preset.kind === 'launcher' &&
-        (platform !== 'win32' || preset.launcher?.installer.silentArgs)
-      ) {
-        steps.push('compat')
-      }
-      if (preset.kind === 'launcher') {
-        steps.push('install')
-      }
-      steps.push('finish')
-      return steps
+      if (preset.kind !== 'launcher') return ['finish']
+      return platform !== 'win32' || preset.launcher?.installer.silentArgs
+        ? ['compat', 'install', 'finish']
+        : ['install', 'finish']
     }
-
-    const steps: SupportedSteps[] = ['meta', 'images']
-    if (!editMode && shouldShowRunExe) {
-      steps.push('compat', 'install')
-    }
-    steps.push('finish')
-    return steps
+    return !editMode && shouldShowRunExe
+      ? ['meta', 'images', 'compat', 'install', 'finish']
+      : ['meta', 'images', 'finish']
   }, [preset, platform, editMode, shouldShowRunExe])
 
   useEffect(() => {
-    if (!preset?.launcher) {
-      return
+    if (flowSteps[activeStep] === 'install' && !presetStarted.current) {
+      void startPresetInstall()
     }
-    if (flowSteps[activeStep] !== 'install') {
-      return
-    }
-    if (presetStarted.current) {
-      return
-    }
-    presetStarted.current = true
-    void startPresetInstall()
-    // startPresetInstall reads the current prefix/Wine state. It is guarded by
-    // presetStarted, so re-running this effect does not restart the installer.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeStep, flowSteps, preset])
 
-  const numberOfSteps = flowSteps.length
-  const lastStepIndex = numberOfSteps - 1
+  const lastStepIndex = flowSteps.length - 1
 
   function goToStep(step: SupportedSteps) {
     const index = flowSteps.indexOf(step)
@@ -736,9 +619,9 @@ export default function SideloadDialog({
               downloadProgress={presetDownloadProgress}
               error={presetError}
               onContinue={handlePresetContinue}
-              onRetry={handlePresetRetry}
+              onRetry={() => void startPresetInstall()}
               onCheckAgain={() => void detectAndContinue()}
-              onSelectManually={handleSelectExecutableManually}
+              onSelectManually={() => goToStep('finish')}
               onCancel={handleCancelPreset}
               showInstallerNotice={Boolean(
                 preset?.installerOpensApp?.includes(
@@ -807,18 +690,12 @@ export default function SideloadDialog({
     }
   }
 
-  const showNextButton = useMemo(() => {
-    const step = flowSteps[activeStep]
-    if (step === 'install') {
-      // When the executable was already detected, allow going back to Options.
-      return preset?.kind === 'launcher' && presetPhase === 'done'
-    }
-    return true
-  }, [flowSteps, activeStep, preset, presetPhase])
+  // When the executable was already detected, allow going back to Options.
+  const showNextButton =
+    flowSteps[activeStep] !== 'install' ||
+    (preset?.kind === 'launcher' && presetPhase === 'done')
 
-  const noAppEntryPoint =
-    (appPlatform !== 'Browser' && !selectedExe) ||
-    (appPlatform === 'Browser' && !gameUrl)
+  const noAppEntryPoint = appPlatform === 'Browser' ? !gameUrl : !selectedExe
 
   const lastStep = lastStepIndex === activeStep
 
@@ -854,27 +731,7 @@ export default function SideloadDialog({
       return
     }
 
-    showDialogModal({
-      title: t(
-        'sideload.presets.closing.title',
-        'Installation is still running'
-      ),
-      message: t(
-        'sideload.presets.closing.message',
-        'The installer is still running. Close the window anyway? The installer may keep running in the background.'
-      ),
-      type: 'MESSAGE',
-      buttons: [
-        {
-          text: t('sideload.presets.closing.continue', 'Close anyway'),
-          variant: 'primary',
-          onClick: cancelPresetRun
-        },
-        {
-          text: t('sideload.presets.closing.cancel', 'Keep installing')
-        }
-      ]
-    })
+    askToLeaveInstaller(t, showDialogModal, cancelPresetRun)
   }
 
   const presetInstallStep =

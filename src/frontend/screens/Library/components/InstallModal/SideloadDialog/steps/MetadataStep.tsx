@@ -16,11 +16,6 @@ export default function MetadataStep({
 }: Props) {
   const { t, i18n } = useTranslation('gamepage')
 
-  function handleTitle(value: string) {
-    value = removeSpecialcharacters(value)
-    setTitle(value)
-  }
-
   return (
     <div className="sideloadMetadataForm">
       <Alert
@@ -51,7 +46,7 @@ export default function MetadataStep({
           'sideload.placeholder.title',
           'Add a title to your Game/App'
         )}
-        onChange={(newValue) => handleTitle(newValue)}
+        onChange={(value) => setTitle(removeSpecialcharacters(value))}
         htmlId="sideload-title"
         value={title}
         maxLength={40}

@@ -293,28 +293,12 @@ const updateGame = (args: UpdateParams) => {
   return window.api.updateGame(args)
 }
 
-export const countGames = (list: GameInfo[] | undefined) => {
-  if (!list) {
-    return 0
-  }
-  const dlcCount = list.filter(
-    (lib) => lib.runner !== 'sideload' && lib.install.is_dlc
-  ).length
-  const total = list.length - dlcCount
-  return total > 0 ? total : 0
-}
+export const countGames = (games: GameInfo[]) =>
+  games.filter((game) => !game.install.is_dlc).length
 
 export const normalizeTitle = (title: string) => {
   return title.replace(/[^\w\s]/g, '').toLowerCase()
 }
 
-export const epicCategories = ['all', 'legendary', 'epic']
-export const gogCategories = ['all', 'gog']
-export const humbleBundleCategories = ['all', 'humble-bundle']
-export const sideloadedCategories = ['all', 'sideload']
-export const amazonCategories = ['all', 'nile', 'amazon']
-export const zoomCategories = ['all', 'zoom']
-export const itchioCategories = ['all', 'itchio']
-export const steamCategories = ['all', 'steam']
 
 export { handleStopInstallation, install, launch, repair, updateGame }

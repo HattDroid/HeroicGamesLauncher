@@ -1,3 +1,5 @@
+import type { GameInfo } from 'common/types'
+import classNames from 'classnames'
 import React, {
   KeyboardEvent,
   useContext,
@@ -11,6 +13,14 @@ import LibraryContext from '../../LibraryContext'
 
 const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('')
 
+/** The letter a game is listed under, '#' for numbers */
+export function getFirstLetter({ overrides, title }: GameInfo) {
+  const letter = (overrides?.title || title)
+    ?.replace(/^the\s/i, '')
+    .match(/[a-zA-Z0-9]/)?.[0]
+  return letter && /\d/.test(letter) ? '#' : letter?.toUpperCase()
+}
+
 const AlphabetFilter: React.FC = () => {
   const { t } = useTranslation()
   const {
@@ -21,25 +31,10 @@ const AlphabetFilter: React.FC = () => {
   const buttonRefs = useRef<Record<string, HTMLButtonElement | null>>({})
   const [lastFocused, setLastFocused] = useState<string | null>(null)
 
-  const availableChars = useMemo(() => {
-    const chars = new Set<string>()
-    allGames.forEach((game) => {
-      const title = game.overrides?.title || game.title
-      if (title) {
-        const processedTitle = title.replace(/^the\s/i, '')
-        const firstCharMatch = processedTitle.match(/[a-zA-Z0-9]/)
-        if (firstCharMatch) {
-          const char = firstCharMatch[0]
-          if (/[0-9]/.test(char)) {
-            chars.add('#')
-          } else {
-            chars.add(char.toUpperCase())
-          }
-        }
-      }
-    })
-    return chars
-  }, [allGames])
+  const availableChars = useMemo(
+    () => new Set(allGames.map(getFirstLetter)),
+    [allGames]
+  )
 
   const interactableChars = CHARS.filter(
     (char) => availableChars.has(char) || char === currentFilter
@@ -49,16 +44,6 @@ const AlphabetFilter: React.FC = () => {
     [lastFocused, currentFilter].find(
       (char): char is string => !!char && interactableChars.includes(char)
     ) ?? interactableChars[0]
-
-  const getButtonClassName = (value: string) => {
-    let className = 'alphabet-filter-button'
-    if (value === currentFilter) {
-      className += ' alphabet-filter-button--active'
-    } else if (!availableChars.has(value)) {
-      className += ' alphabet-filter-button--disabled'
-    }
-    return className
-  }
 
   const handleClick = (value: string) => {
     if (value === currentFilter) {
@@ -112,7 +97,10 @@ const AlphabetFilter: React.FC = () => {
             data-char={char}
             onClick={() => handleClick(char)}
             onFocus={() => setLastFocused(char)}
-            className={getButtonClassName(char)}
+            className={classNames('alphabet-filter-button', {
+              'alphabet-filter-button--active': char === currentFilter,
+              'alphabet-filter-button--disabled': !isInteractable
+            })}
             disabled={!isInteractable}
             aria-pressed={char === currentFilter}
             tabIndex={char === tabStop ? 0 : -1}

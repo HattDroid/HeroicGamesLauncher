@@ -1,3 +1,4 @@
+import classNames from 'classnames'
 import { CircleCheck, MonitorX } from 'lucide-react'
 import {
   InstallPlatform,
@@ -139,7 +140,7 @@ export default function FinishStep({
               'sideload.placeholder.url',
               'Paste the Game URL here'
             )}
-            onChange={(newValue: string) => handleGameUrl(newValue)}
+            onChange={handleGameUrl}
             htmlId="sideload-game-url"
             value={gameUrl}
           />
@@ -149,7 +150,7 @@ export default function FinishStep({
               'sideload.placeholder.useragent',
               'Write a custom user agent here to be used on this browser app/game'
             )}
-            onChange={(newValue: string) => setCustomUserAgent(newValue)}
+            onChange={setCustomUserAgent}
             htmlId="sideload-user-agent"
             value={customUserAgent}
           />
@@ -184,6 +185,12 @@ function ProtonShorcutsSection({
   launcherTitle
 }: ProtonShorcutsSectionProps) {
   const { t } = useTranslation('gamepage')
+
+  const isLauncherTile = ({ name }: ParsedProtonShorctut) =>
+    name.localeCompare(launcherTitle ?? '', undefined, {
+      sensitivity: 'base'
+    }) === 0
+  const hasLauncherTile = protonShortcuts.some(isLauncherTile)
 
   return (
     <>
@@ -222,39 +229,19 @@ function ProtonShorcutsSection({
         )}
         {protonShortcuts.map((shortcut) => {
           const isSelected = selectedExe === shortcut.executable
-          const isLauncherShortcut =
-            !launcherMode ||
-            shortcut.name.localeCompare(launcherTitle ?? '', undefined, {
-              sensitivity: 'base'
-            }) === 0
-          const hasLauncherTile =
-            !launcherMode ||
-            protonShortcuts.some(
-              (candidate) =>
-                candidate.name.localeCompare(launcherTitle ?? '', undefined, {
-                  sensitivity: 'base'
-                }) === 0
-            )
           const isGameExecutable =
-            launcherMode && hasLauncherTile && !isLauncherShortcut
+            launcherMode && hasLauncherTile && !isLauncherTile(shortcut)
 
           return (
             <Button
               key={shortcut.name}
               variant="ghost"
-              className={[
-                'shortcutTile',
-                isSelected ? 'shortcutTile--selected' : '',
-                isGameExecutable ? 'shortcutTile--disabled' : ''
-              ]
-                .filter(Boolean)
-                .join(' ')}
+              className={classNames('shortcutTile', {
+                'shortcutTile--selected': isSelected,
+                'shortcutTile--disabled': isGameExecutable
+              })}
               disabled={isGameExecutable}
-              onClick={() => {
-                if (!isGameExecutable) {
-                  setSelectedExe(shortcut.executable)
-                }
-              }}
+              onClick={() => setSelectedExe(shortcut.executable)}
             >
               {shortcut.icon && (
                 <CachedImage

@@ -13,6 +13,7 @@ import fallbackImage from 'frontend/assets/heroic_card.jpg'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import TextInputWithIconField from 'frontend/components/UI/TextInputWithIconField'
+import { pressable } from 'frontend/helpers/pressable'
 
 type Props = {
   backdropClick: () => void
@@ -66,20 +67,11 @@ export default function ImagesStep({
     setSearching(true)
 
     try {
-      const response = await axios.get(
+      const { data } = await axios.get<string>(
         `https://steamgrid.usebottles.com/api/search/${title}`,
         { timeout: 3500 }
       )
-
-      if (response.status === 200) {
-        const steamGridImage = response.data as string
-
-        if (steamGridImage && steamGridImage.startsWith('http')) {
-          setImageUrl(steamGridImage)
-        }
-      } else {
-        throw new Error('Fetch failed')
-      }
+      if (data?.startsWith('http')) setImageUrl(data)
     } catch (error) {
       window.api.logError(`${error}`)
     } finally {
@@ -164,7 +156,7 @@ export default function ImagesStep({
               'sideload.placeholder.image',
               'Paste an URL of an Image or select one from your computer'
             )}
-            onChange={(newValue: string) => setImageUrl(newValue)}
+            onChange={setImageUrl}
             htmlId="sideload-image"
             value={imageUrl}
             icon={<Icon glyph={Folder} size="md" />}
@@ -179,7 +171,7 @@ export default function ImagesStep({
               'sideload.placeholder.image',
               'Paste an URL of an Image or select one from your computer'
             )}
-            onChange={(newValue: string) => setHeroUrl(newValue)}
+            onChange={setHeroUrl}
             htmlId="sideload-cover"
             value={heroUrl}
             icon={<Icon glyph={Folder} size="md" />}
@@ -198,21 +190,15 @@ export default function ImagesStep({
               searching,
               loading: imageLoading
             })}
-            onClick={() => hasSgdbKey && setSgdbTarget('square')}
-            onKeyDown={(event) => {
-              if (hasSgdbKey && (event.key === 'Enter' || event.key === ' ')) {
-                event.preventDefault()
-                setSgdbTarget('square')
-              }
-            }}
-            role={hasSgdbKey ? 'button' : undefined}
-            tabIndex={hasSgdbKey ? 0 : undefined}
+            {...pressable(
+              hasSgdbKey ? () => setSgdbTarget('square') : undefined
+            )}
           >
             <CachedImage
               className={classNames('appImage', {
                 blackWhiteImage: searching
               })}
-              src={imageUrl ? imageUrl : fallbackImage}
+              src={imageUrl || fallbackImage}
               onLoad={() => setImageLoading(false)}
               onError={() => setImageLoading(false)}
             />
@@ -231,15 +217,9 @@ export default function ImagesStep({
             className={classNames('appImageContainer heroImageContainer', {
               hasSgdbKey
             })}
-            onClick={() => hasSgdbKey && setSgdbTarget('cover')}
-            onKeyDown={(event) => {
-              if (hasSgdbKey && (event.key === 'Enter' || event.key === ' ')) {
-                event.preventDefault()
-                setSgdbTarget('cover')
-              }
-            }}
-            role={hasSgdbKey ? 'button' : undefined}
-            tabIndex={hasSgdbKey ? 0 : undefined}
+            {...pressable(
+              hasSgdbKey ? () => setSgdbTarget('cover') : undefined
+            )}
           >
             <CachedImage
               className="appImage heroImage"

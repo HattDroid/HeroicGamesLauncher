@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next'
 import { Alert, Icon, LogPanel, ProgressBar } from 'frontend/components/UI'
 import Button from 'frontend/components/UI/Button'
 
-import useInstallerLog from '../hooks/useInstallerLog'
+import useInstallerLog from '../useInstallerLog'
 
 export type PresetInstallPhase =
   | 'idle'

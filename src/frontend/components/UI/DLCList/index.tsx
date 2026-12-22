@@ -1,5 +1,4 @@
-import React from 'react'
-import { useContext, useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import { DLCInfo } from 'common/types/legendary'
 import './index.scss'
 import { useTranslation } from 'react-i18next'
@@ -15,7 +14,6 @@ import DownIcon from 'frontend/assets/down-icon.svg?react'
 import StopIcon from 'frontend/assets/stop-icon.svg?react'
 import StopIconAlt from 'frontend/assets/stop-icon-alt.svg?react'
 import SvgButton from '../SvgButton'
-import './index.scss'
 
 type DLCProps = {
   dlc: DLCInfo

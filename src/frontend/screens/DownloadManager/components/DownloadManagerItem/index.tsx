@@ -102,32 +102,13 @@ const DownloadManagerItem = ({
   showStatusColumn = false,
   reorder
 }: Props) => {
-  const {
-    amazon,
-    epic,
-    gog,
-    itchio,
-    zoom,
-    steam,
-    humbleBundle,
-    showDialogModal
-  } = useContext(ContextProvider)
+  const { allGames, showDialogModal } = useContext(ContextProvider)
   const { t, i18n } = useTranslation('gamepage')
   const { t: t2 } = useTranslation('translation')
   const isPaused = state && ['idle', 'paused'].includes(state)
   const isHero = variant === 'hero'
 
   const navigate = useNavigate()
-
-  const library = [
-    ...epic.library,
-    ...gog.library,
-    ...amazon.library,
-    ...itchio.library,
-    ...zoom.library,
-    ...steam.library,
-    ...humbleBundle.library
-  ]
 
   const { params, addToQueueTime, endTime, type, startTime } = element
   const {
@@ -328,7 +309,7 @@ const DownloadManagerItem = ({
     return null
   }
 
-  const currentApp = library.find(
+  const currentApp = allGames.find(
     (val) => val.app_name === appName && val.runner === runner
   )
 

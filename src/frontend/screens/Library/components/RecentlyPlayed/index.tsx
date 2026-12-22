@@ -1,7 +1,7 @@
-import { memo, useCallback, useContext, useEffect, useState } from 'react'
+import { memo, useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { GameInfo, Runner } from 'common/types'
+import type { GameInfo } from 'common/types'
 import GamesList from '../GamesList'
 import { SectionHeader } from 'frontend/components/UI'
 import LibraryContext from '../../LibraryContext'
@@ -10,113 +10,48 @@ import { isGameHidden } from 'frontend/helpers/games'
 import { configStore } from 'frontend/helpers/electronStores'
 
 interface Props {
-  handleModal: (appName: string, runner: Runner, gameInfo: GameInfo) => void
   onlyInstalled: boolean
   showHidden: boolean
 }
 
-function getRecentGames(
-  libraries: GameInfo[],
-  limit: number,
-  onlyInstalled: boolean
-): GameInfo[] {
-  const recentGames = configStore.get('games.recent', [])
-
-  const games: GameInfo[] = []
-
-  for (const recent of recentGames) {
-    const found = libraries.find((game) => game.app_name === recent.appName)
-    if (found) {
-      if (onlyInstalled && !found.is_installed) continue
-      if (found.install.is_dlc) continue
-      games.push(found)
-      if (games.length === limit) break
-    }
-  }
-
-  return games
-}
-
 export default memo(function RecentlyPlayed({
-  handleModal,
   onlyInstalled,
   showHidden
 }: Props) {
   const { t } = useTranslation()
-  const {
-    epic,
-    gog,
-    sideloadedLibrary,
-    amazon,
-    zoom,
-    itchio,
-    steam,
-    humbleBundle
-  } = useContext(ContextProvider)
+  const { allGames, hiddenGames } = useContext(ContextProvider)
   const { layout } = useContext(LibraryContext)
-  const [recentGames, setRecentGames] = useState<GameInfo[]>([])
-
-  const hiddenGames = useContext(ContextProvider).hiddenGames
-
-  const loadRecentGames = useCallback(async () => {
-    const { maxRecentGames } = await window.api.requestAppSettings()
-    let newRecentGames = getRecentGames(
-      [
-        ...epic.library,
-        ...gog.library,
-        ...sideloadedLibrary,
-        ...amazon.library,
-        ...zoom.library,
-        ...itchio.library,
-        ...steam.library,
-        ...humbleBundle.library
-      ],
-      maxRecentGames,
-      onlyInstalled
-    )
-    if (!showHidden) {
-      newRecentGames = newRecentGames.filter(
-        (game: GameInfo) => !isGameHidden(game, hiddenGames)
-      )
-    }
-    setRecentGames(newRecentGames)
-  }, [
-    epic.library,
-    gog.library,
-    sideloadedLibrary,
-    amazon.library,
-    zoom.library,
-    steam.library,
-    hiddenGames,
-    onlyInstalled,
-    showHidden
-  ])
+  const [recent, setRecent] = useState<{ names: string[]; limit: number }>({
+    names: [],
+    limit: 0
+  })
 
   useEffect(() => {
-    void loadRecentGames()
-
-    const onRecentGamesUpdated = () => {
-      void loadRecentGames()
+    const load = async () => {
+      const { maxRecentGames } = await window.api.requestAppSettings()
+      setRecent({
+        names: configStore.get('games.recent', []).map((game) => game.appName),
+        limit: maxRecentGames
+      })
     }
+    void load()
+    return window.api.handleRecentGamesChanged(() => void load())
+  }, [])
 
-    const recentGamesChangedRemoveListener =
-      window.api.handleRecentGamesChanged(onRecentGamesUpdated)
-
-    return () => {
-      recentGamesChangedRemoveListener()
-    }
-  }, [
-    epic.library,
-    gog.library,
-    amazon.library,
-    zoom.library,
-    itchio.library,
-    steam.library,
-    humbleBundle.library,
-    sideloadedLibrary,
-    hiddenGames,
-    showHidden
-  ])
+  const recentGames = useMemo(
+    () =>
+      recent.names
+        .map((name) => allGames.find((game) => game.app_name === name))
+        .filter(
+          (game): game is GameInfo =>
+            !!game &&
+            !game.install.is_dlc &&
+            (!onlyInstalled || game.is_installed)
+        )
+        .slice(0, recent.limit)
+        .filter((game) => showHidden || !isGameHidden(game, hiddenGames)),
+    [recent, allGames, hiddenGames, onlyInstalled, showHidden]
+  )
 
   if (!recentGames.length) {
     return null
@@ -137,9 +72,8 @@ export default memo(function RecentlyPlayed({
         library={recentGames}
         layout={layout}
         isFirstLane
-        handleGameCardClick={handleModal}
         onlyInstalled={onlyInstalled}
-        isRecent={true}
+        isRecent
       />
     </>
   )

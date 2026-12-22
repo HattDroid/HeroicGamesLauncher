@@ -6,12 +6,14 @@ import {
   Icon,
   Divider
 } from 'frontend/components/UI'
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo } from 'react'
 import { WineInstallation } from 'common/types'
 import { Trans, useTranslation } from 'react-i18next'
 import { removeSpecialcharacters } from 'frontend/helpers'
 import { TriangleAlert } from 'lucide-react'
-import { WineVersionListItem } from 'frontend/screens/Settings/components/WineVersionSelector'
+import {
+  WineVersionListItem
+} from 'frontend/screens/Settings/components/WineVersionSelector'
 import { MenuItem } from '@mui/material'
 import { useAwaited } from 'frontend/hooks/useAwaited'
 import { repickWineVersion } from './selectDefaultWineVersion'
@@ -113,8 +115,7 @@ export default function WineSelector({
     preferredWineType
   ])
 
-  const showPrefix = wineVersion?.type !== 'crossover'
-  const showBottle = wineVersion?.type === 'crossover'
+  const usesBottle = wineVersion?.type === 'crossover'
 
   const mainContent = (
     <>
@@ -141,7 +142,7 @@ export default function WineSelector({
         </div>
       )}
       {noDetails && <Divider className="sideloadWineDivider" />}
-      {showPrefix && (
+      {!usesBottle && (
         <PathSelectionBox
           type="directory"
           onPathChange={setWinePrefix}
@@ -153,12 +154,12 @@ export default function WineSelector({
           disabled={useSharedPrefix}
         />
       )}
-      {showBottle && (
+      {usesBottle && (
         <TextInputField
           label={t('setting.winecrossoverbottle', 'CrossOver bottle')}
           htmlId="crossoverBottle"
           value={crossoverBottle}
-          onChange={(newValue) => setCrossoverBottle(newValue)}
+          onChange={setCrossoverBottle}
           disabled={useSharedPrefix}
         />
       )}
@@ -175,8 +176,7 @@ export default function WineSelector({
           )
         }}
       >
-        {wineVersionList &&
-          wineVersionList.map((version, i) => (
+        {wineVersionList.map((version, i) => (
             <MenuItem key={i} value={version.name}>
               <WineVersionListItem version={version} />
             </MenuItem>
@@ -185,18 +185,14 @@ export default function WineSelector({
     </>
   )
 
-  const [detailsOpen, setDetailsOpen] = useState(!!initiallyOpen)
-
   if (noDetails) return mainContent
 
   return (
-    <>
-      <details open={detailsOpen} onChange={() => setDetailsOpen(detailsOpen)}>
+    <details open={initiallyOpen}>
         <summary>
           {t('setting.show-wine-settings', 'Show Wine settings')}
         </summary>
         {mainContent}
       </details>
-    </>
   )
 }

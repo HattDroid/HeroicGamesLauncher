@@ -24,13 +24,21 @@ export const attachGameOverrides = (
 export const isHiddenByDefault = (game: GameInfo) =>
   !!game.licenseOnly || game.storeStatus === 'removed'
 
+const appNames = new WeakMap<HiddenGame[], Set<string>>()
+
 /** Hidden by user or by default. */
 export const isGameHidden = (
   game: GameInfo,
   hidden: Pick<ContextType['hiddenGames'], 'list' | 'shown'>
 ) => {
-  const has = (list: HiddenGame[]) =>
-    list.some(({ appName }) => appName === game.app_name)
+  const has = (list: HiddenGame[]) => {
+    let names = appNames.get(list)
+    if (!names) {
+      names = new Set(list.map(({ appName }) => appName))
+      appNames.set(list, names)
+    }
+    return names.has(game.app_name)
+  }
   return has(hidden.list) || (isHiddenByDefault(game) && !has(hidden.shown))
 }
 

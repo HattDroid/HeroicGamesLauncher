@@ -1,6 +1,5 @@
 import './index.css'
-import React from 'react'
-import { ReactElement, useMemo, useEffect, useContext } from 'react'
+import React, { ReactElement, useMemo, useEffect, useContext } from 'react'
 import {
   Modal,
   ModalContent,

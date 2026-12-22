@@ -20,38 +20,20 @@ interface Props {
 }
 
 function ContextMenu({ children, items, className }: Props) {
-  const [contextMenu, setContextMenu] = React.useState<{
-    mouseX: number
-    mouseY: number
-  } | null>(null)
-  // The menu stays after its first use, for the closing animation
-  const [wasOpened, setWasOpened] = React.useState(false)
+  // The menu is only added once it is used, there is one for every card
+  const [position, setPosition] = React.useState<{ top: number; left: number }>()
+  const [isOpen, setIsOpen] = React.useState(false)
   const hasVisibleItems =
     typeof items === 'function' || items.some((item) => item.show)
 
   const handleContextMenu = (event: React.MouseEvent) => {
     if (!hasVisibleItems) return
-
     event.preventDefault()
-    setWasOpened(true)
-    setContextMenu(
-      contextMenu === null
-        ? {
-            mouseX: event.clientX,
-            mouseY: event.clientY - 2
-          }
-        : null
-    )
+    setPosition({ top: event.clientY - 2, left: event.clientX })
+    setIsOpen(!isOpen)
   }
 
-  const handleClose = () => {
-    setContextMenu(null)
-  }
-
-  const handleClick = (callback: { (): void }) => {
-    handleClose()
-    callback()
-  }
+  const handleClose = () => setIsOpen(false)
 
   return (
     <div
@@ -60,17 +42,13 @@ function ContextMenu({ children, items, className }: Props) {
       style={{ cursor: hasVisibleItems ? 'context-menu' : undefined }}
     >
       {children}
-      {wasOpened && (
+      {position && (
         <Menu
-          open={contextMenu !== null}
+          open={isOpen}
           onClose={handleClose}
           anchorReference="anchorPosition"
           className="contextMenu"
-          anchorPosition={
-            contextMenu !== null
-              ? { top: contextMenu.mouseY, left: contextMenu.mouseX }
-              : { top: 0, left: 0 }
-          }
+          anchorPosition={position}
         >
           {(typeof items === 'function' ? items() : items).map(
             ({ label, onclick, show, icon, tone = 'default' }, i) =>
@@ -80,7 +58,10 @@ function ContextMenu({ children, items, className }: Props) {
                   className={
                     tone === 'danger' ? 'contextMenu__item--danger' : undefined
                   }
-                  onClick={() => handleClick(onclick)}
+                  onClick={() => {
+                    handleClose()
+                    onclick()
+                  }}
                 >
                   <ListItemIcon>{icon}</ListItemIcon>
                   {label}

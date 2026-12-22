@@ -1,15 +1,16 @@
 import './index.css'
 
 import {
-  useContext,
+  ComponentProps,
   CSSProperties,
-  useMemo,
+  memo,
+  useContext,
+  useEffect,
   useRef,
-  useState,
-  useEffect
+  useState
 } from 'react'
 
-import { FavouriteGame, GameInfo, Runner } from 'common/types'
+import { GameInfo } from 'common/types'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   ArrowUpCircle,
@@ -55,11 +56,10 @@ import { hasProgress } from 'frontend/hooks/hasProgress'
 import classNames from 'classnames'
 import CloudSyncStatus from 'frontend/components/UI/CloudSyncStatus'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
-import { getCardStatus, getImageFormatting } from './constants'
+import { getImageFormatting } from './constants'
 import { hasStatus } from 'frontend/hooks/hasStatus'
 import { useIsNearViewport } from 'frontend/hooks/useIsNearViewport'
 import fallBackImage from 'frontend/assets/heroic_card.jpg'
-import LibraryContext from '../../LibraryContext'
 import { formatSize } from 'common/format'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import useGlobalState from 'frontend/state/GlobalStateV2'
@@ -67,17 +67,30 @@ import EditGameDialog from 'frontend/components/UI/EditGameDialog'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
 interface Card {
-  buttonClick: () => void
   hasUpdate: boolean
   isRecent: boolean
   justPlayed: boolean
   gameInfo: GameInfo
-  forceCard?: boolean
+  grid: boolean
   dataTour?: string
 }
 
-const storage: Storage = window.localStorage
-
+const STATUSES_ON_CARD = [
+  'installing',
+  'updating',
+  'extracting',
+  'repairing',
+  'moving',
+  'playing',
+  'queued',
+  'uninstalling',
+  'notAvailable',
+  'notSupportedGame',
+  'syncing-saves',
+  'launching',
+  'winetricks',
+  'redist'
+]
 const PENDING_STATUSES = ['launching', 'syncing-saves', 'uninstalling']
 
 /**
@@ -85,11 +98,9 @@ const PENDING_STATUSES = ['launching', 'syncing-saves', 'uninstalling']
  * full card needs backend calls, images and a lot of elements.
  */
 const GameCard = (props: Card) => {
-  const { forceCard, justPlayed, gameInfo, dataTour } = props
+  const { grid, justPlayed, gameInfo, dataTour } = props
   const wrapperRef = useRef<HTMLDivElement>(null)
   const { isNear, height } = useIsNearViewport(wrapperRef)
-  const { layout } = useContext(LibraryContext)
-
   return (
     <div className="gameCardWrapper" ref={wrapperRef}>
       {isNear ? (
@@ -97,7 +108,7 @@ const GameCard = (props: Card) => {
       ) : (
         <div
           className={classNames(
-            forceCard || layout === 'grid' ? 'gameCard' : 'gameListItem',
+            grid ? 'gameCard' : 'gameListItem',
             { installed: gameInfo.is_installed, justPlayed }
           )}
           style={{ minHeight: height }}
@@ -112,10 +123,9 @@ const GameCard = (props: Card) => {
 
 const FullGameCard = ({
   hasUpdate,
-  buttonClick,
-  forceCard,
-  isRecent = false,
-  justPlayed = false,
+  grid,
+  isRecent,
+  justPlayed,
   gameInfo: gameInfoFromProps,
   dataTour
 }: Card) => {
@@ -146,8 +156,6 @@ const FullGameCard = ({
       'openGameLogsModal',
       'openGameCategoriesModal'
     )
-
-  const { layout } = useContext(LibraryContext)
 
   const {
     art_logo: logo = undefined,
@@ -223,9 +231,8 @@ const FullGameCard = ({
     updateGameInfo()
   }, [status])
 
-  async function handleUpdate() {
-    if (gameInfo.runner !== 'sideload')
-      updateGame({ appName, runner, gameInfo })
+  const handleUpdate = () => {
+    if (gameInfo.runner !== 'sideload') void updateGame({ appName, runner, gameInfo })
   }
 
   const itchioBundle = gameInfo.itchio_source === 'bundle'
@@ -289,144 +296,105 @@ const FullGameCard = ({
     })
   }
 
-  const grid = forceCard || layout === 'grid'
-
-  const {
-    isInstalling,
-    isMoving,
-    notSupportedGame,
-    isUninstalling,
-    isQueued,
-    isPlaying,
-    notAvailable,
-    isUpdating,
-    haveStatus
-  } = getCardStatus(status)
+  const isInstalling = ['installing', 'updating', 'extracting'].includes(status!)
+  const isUpdating = status === 'updating'
+  const isPlaying = status === 'playing'
+  const isQueued = status === 'queued'
+  const isUninstalling = status === 'uninstalling'
+  const notAvailable = status === 'notAvailable'
+  const haveStatus = STATUSES_ON_CARD.includes(status!)
 
   // A move fills the cover in like an install does.
   const installingGrayscale =
-    isInstalling || isMoving ? `${125 - getProgress(progress)}%` : '100%'
+    isInstalling || status === 'moving' ? `${125 - getProgress(progress)}%` : '100%'
 
   const handleRemoveFromQueue = () => {
     window.api.removeFromDMQueue(appName)
   }
 
-  const renderIcon = () => {
-    if (!isInstallable) {
-      return (
-        <GameActionButton
-          iconOnly={grid}
-          action="unavailable"
-          label={t(
-            'label.game.not-installable-game',
-            'Game is NOT Installable'
-          )}
-        />
-      )
-    }
+  const openInstall = () => {
+    if (runner !== 'sideload') openInstallGameModal({ appName, runner, gameInfo })
+  }
 
-    if (notSupportedGame) {
-      return (
-        <GameActionButton
-          iconOnly={grid}
-          action="unavailable"
-          label={t(
-            'label.game.third-party-game',
-            'Third-Party Game NOT Supported'
-          )}
-        />
-      )
+  const play = () => void handlePlay()
+
+  const getAction = (): ComponentProps<typeof GameActionButton> => {
+    if (!isInstallable) {
+      return {
+        action: 'unavailable',
+        label: t(
+          'label.game.not-installable-game',
+          'Game is NOT Installable'
+        )
+      }
+    }
+    if (status === 'notSupportedGame') {
+      return {
+        action: 'unavailable',
+        label: t(
+          'label.game.third-party-game',
+          'Third-Party Game NOT Supported'
+        )
+      }
     }
     if (isUninstalling) {
-      return (
-        <GameActionButton
-          action="busy"
-          iconOnly={grid}
-          label={t('status.uninstalling')}
-        />
-      )
+      return { action: 'busy', label: t('status.uninstalling') }
     }
     if (isQueued) {
-      return (
-        <GameActionButton
-          iconOnly={grid}
-          action="queue"
-          label={t('button.queue.remove', 'Remove from Queue')}
-          onClick={() => handleRemoveFromQueue()}
-        />
-      )
+      return {
+        action: 'queue',
+        label: t('button.queue.remove', 'Remove from Queue'),
+        onClick: handleRemoveFromQueue
+      }
     }
     if (isPlaying) {
-      return (
-        <GameActionButton
-          iconOnly={grid}
-          action="stop"
-          label={t('label.playing.stop')}
-          title={`${t('label.playing.stop')} (${title})`}
-          onClick={() => handlePlay(runner)}
-        />
-      )
+      return {
+        action: 'stop',
+        label: t('label.playing.stop'),
+        title: `${t('label.playing.stop')} (${title})`,
+        onClick: play
+      }
     }
-    if (isInstalling || isQueued) {
-      return (
-        <GameActionButton
-          iconOnly={grid}
-          action="cancel"
-          label={t('button.cancel')}
-          title={`${t('button.cancel')} (${title})`}
-          onClick={() => handlePlay(runner)}
-        />
-      )
+    if (isInstalling) {
+      return {
+        action: 'cancel',
+        label: t('button.cancel'),
+        title: `${t('button.cancel')} (${title})`,
+        onClick: play
+      }
     }
     if (isInstalled) {
-      const disabled =
-        isLaunching ||
-        ['syncing-saves', 'launching', 'winetricks', 'redist'].includes(status!)
-      return (
-        <GameActionButton
-          iconOnly={grid}
-          action={notAvailable ? 'unavailable' : 'play'}
-          label={
-            notAvailable
-              ? t('status.unavailable', 'Not available')
-              : t('button.play', 'Play')
-          }
-          title={
-            notAvailable
-              ? t('status.unavailable', 'Not available')
-              : `${t('label.playing.start')} (${title})`
-          }
-          disabled={disabled}
-          onClick={() => handlePlay(runner)}
-        />
-      )
+      return {
+        action: notAvailable ? 'unavailable' : 'play',
+        label: notAvailable
+          ? t('status.unavailable', 'Not available')
+          : t('button.play', 'Play'),
+        title: notAvailable
+          ? t('status.unavailable', 'Not available')
+          : `${t('label.playing.start')} (${title})`,
+        disabled:
+          isLaunching ||
+          ['syncing-saves', 'launching', 'winetricks', 'redist'].includes(
+            status!
+          ),
+        onClick: play
+      }
     }
-    return (
-      <GameActionButton
-        iconOnly={grid}
-        action="install"
-        variant={grid ? undefined : 'ghost'}
-        label={t('button.install')}
-        title={`${t('button.install')} (${title})`}
-        onClick={() => buttonClick()}
-      />
-    )
+    return {
+      action: 'install',
+      variant: grid ? undefined : 'ghost',
+      label: t('button.install'),
+      title: `${t('button.install')} (${title})`,
+      onClick: openInstall
+    }
   }
 
-  const isHiddenGame = useMemo(
-    () => isGameHidden(gameInfo, hiddenGames),
-    [hiddenGames, gameInfo]
+  const isHiddenGame = isGameHidden(gameInfo, hiddenGames)
+
+  const isFavouriteGame = favouriteGames.list.some(
+    (game) => game.appName === appName
   )
 
-  const isFavouriteGame = useMemo(() => {
-    return !!favouriteGames.list.find(
-      (favouriteGame: FavouriteGame) => favouriteGame.appName === appName
-    )
-  }, [favouriteGames, appName])
-
-  const onUninstallClick = function () {
-    setShowUninstallModal(true)
-  }
 
   const isSideloaded = runner === 'sideload'
 
@@ -452,42 +420,42 @@ const FullGameCard = ({
     {
       // remove from install queue
       label: t('button.queue.remove'),
-      onclick: () => handleRemoveFromQueue(),
+      onclick: handleRemoveFromQueue,
       show: isQueued && !isInstalling,
       icon: <Icon glyph={X} size="md" />
     },
     {
       // stop if running
       label: t('label.playing.stop'),
-      onclick: async () => handlePlay(runner),
+      onclick: play,
       show: isPlaying,
       icon: <Icon glyph={X} size="md" />
     },
     {
       // launch game
       label: t('label.playing.start'),
-      onclick: async () => handlePlay(runner),
+      onclick: play,
       show: isInstalled && !isPlaying && !isUpdating && !isQueued,
       icon: <Icon glyph={Play} size="md" />
     },
     {
       // update
       label: t('button.update', 'Update'),
-      onclick: async () => handleUpdate(),
+      onclick: handleUpdate,
       show: hasUpdate && !isUpdating && !isQueued,
       icon: <Icon glyph={ArrowUpCircle} size="md" />
     },
     {
       // install
       label: t('button.install'),
-      onclick: () => buttonClick(),
+      onclick: openInstall,
       show: !isInstalled && !isQueued && isInstallable,
       icon: <Icon glyph={Download} size="md" />
     },
     {
       // cancel installation/update
       label: t('button.cancel'),
-      onclick: async () => handlePlay(runner),
+      onclick: play,
       show: isInstalling || isUpdating,
       icon: <Icon glyph={X} size="md" />
     },
@@ -564,7 +532,7 @@ const FullGameCard = ({
     {
       // uninstall
       label: t('button.uninstall'),
-      onclick: onUninstallClick,
+      onclick: () => setShowUninstallModal(true),
       show: isInstalled && !isUpdating && !isPlaying,
       icon: <Icon glyph={Trash2} size="md" />,
       tone: 'danger'
@@ -574,9 +542,9 @@ const FullGameCard = ({
   const wrapperClasses = classNames(grid ? 'gameCard' : 'gameListItem', {
     installed: isInstalled,
     hidden: isHiddenGame,
-    notAvailable: notAvailable,
+    notAvailable,
     gamepad: activeController,
-    justPlayed: justPlayed
+    justPlayed
   })
 
   const imgClasses = classNames('gameImg', { installed: isInstalled })
@@ -729,7 +697,7 @@ const FullGameCard = ({
                   label={t('button.update')}
                   title={`${t('button.update')} (${title})`}
                   iconOnly
-                  onClick={() => handleUpdate()}
+                  onClick={handleUpdate}
                 />
               )}
               <SvgButton
@@ -747,7 +715,7 @@ const FullGameCard = ({
               >
                 <Icon glyph={MoreVertical} strokeWidth={2} />
               </SvgButton>
-              {renderIcon()}
+              <GameActionButton iconOnly={grid} {...getAction()} />
             </span>
           </>
         </div>
@@ -755,7 +723,7 @@ const FullGameCard = ({
     </>
   )
 
-  async function handlePlay(runner: Runner) {
+  async function handlePlay() {
     if (!isInstalled && !isQueued && gameInfo.runner !== 'sideload') {
       return install({
         gameInfo,
@@ -773,7 +741,7 @@ const FullGameCard = ({
     }
 
     if (isQueued) {
-      storage.removeItem(appName)
+      localStorage.removeItem(appName)
       return window.api.removeFromDMQueue(appName)
     }
 
@@ -795,4 +763,4 @@ const FullGameCard = ({
   }
 }
 
-export default GameCard
+export default memo(GameCard)

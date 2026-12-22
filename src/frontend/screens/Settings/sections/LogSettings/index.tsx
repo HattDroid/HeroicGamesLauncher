@@ -187,39 +187,14 @@ export default function LogSettings() {
   const [refreshing, setRefreshing] = useState<boolean>(true)
   const [wrapLines, setWrapLines] = useState<boolean>(false)
 
-  const {
-    epic,
-    gog,
-    amazon,
-    zoom,
-    itchio,
-    steam,
-    humbleBundle,
-    sideloadedLibrary
-  } = useContext(ContextProvider)
+  const { allGames } = useContext(ContextProvider)
 
   const installedGames = useMemo<GameInfo[]>(
     () =>
-      [
-        ...epic.library,
-        ...gog.library,
-        ...amazon.library,
-        ...zoom.library,
-        ...itchio.library,
-        ...humbleBundle.library,
-        ...sideloadedLibrary
-      ]
-        .filter((game) => game.is_installed)
+      allGames
+        .filter((game) => game.is_installed && game.runner !== 'steam')
         .sort((a, b) => a.title.localeCompare(b.title)),
-    [
-      epic.library,
-      gog.library,
-      amazon.library,
-      sideloadedLibrary,
-      zoom.library,
-      itchio.library,
-      humbleBundle.library
-    ]
+    [allGames]
   )
 
   const isFetching = useRef<boolean>(false)

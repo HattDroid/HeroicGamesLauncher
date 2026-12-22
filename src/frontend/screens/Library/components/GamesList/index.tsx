@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useRef } from 'react'
-import { GameInfo, Runner, supportsCapability } from 'common/types'
+import { GameInfo, supportsCapability } from 'common/types'
 import cx from 'classnames'
 import GameCard from '../GameCard'
 import { handleNonAvailableGames } from 'frontend/hooks/constants'
@@ -9,11 +9,6 @@ interface Props {
   library: GameInfo[]
   layout?: string
   isFirstLane?: boolean
-  handleGameCardClick: (
-    app_name: string,
-    runner: Runner,
-    gameInfo: GameInfo
-  ) => void
   onlyInstalled?: boolean
   isRecent?: boolean
   isFavourite?: boolean
@@ -43,7 +38,6 @@ const scrollCardIntoView = (ev: FocusEvent) => {
 const GamesList = ({
   library = [],
   layout = 'grid',
-  handleGameCardClick,
   isFirstLane = false,
   onlyInstalled = false,
   isRecent = false,
@@ -75,20 +69,11 @@ const GamesList = ({
   }, [installedKey, isFirstLane])
 
   useEffect(() => {
-    if (listRef.current && activeController) {
-      listRef.current.addEventListener('focus', scrollCardIntoView, {
-        capture: true
-      })
-
-      return () => {
-        listRef.current?.removeEventListener('focus', scrollCardIntoView, {
-          capture: true
-        })
-      }
-    }
-
-    return () => ({})
-  }, [listRef.current, activeController])
+    const list = listRef.current
+    if (!list || !activeController) return
+    list.addEventListener('focus', scrollCardIntoView, true)
+    return () => list.removeEventListener('focus', scrollCardIntoView, true)
+  }, [activeController])
 
   return (
     <div
@@ -102,42 +87,26 @@ const GamesList = ({
       })}
       ref={listRef}
     >
-      {!!library.length &&
-        library.map((gameInfo, index) => {
-          const { app_name, is_installed, runner } = gameInfo
-          const isJustPlayed = (isFavourite || isRecent) && index === 0
-          let is_dlc = false
-          if (gameInfo.runner !== 'sideload') {
-            is_dlc = gameInfo.install.is_dlc ?? false
-          }
+      {library.map((gameInfo, index) => {
+        const { app_name, is_installed, runner, install } = gameInfo
+        if (install.is_dlc || (onlyInstalled && !is_installed)) return null
 
-          if (is_dlc) {
-            return null
-          }
-          if (!is_installed && onlyInstalled) {
-            return null
-          }
-
-          const hasUpdate =
-            supportsCapability(runner, 'update') &&
-            is_installed &&
-            gameUpdates?.includes(app_name)
-          return (
-            <GameCard
-              key={`${runner}_${app_name}${isFirstLane ? '_firstlane' : ''}`}
-              hasUpdate={hasUpdate}
-              buttonClick={() => {
-                if (gameInfo.runner !== 'sideload')
-                  handleGameCardClick(app_name, runner, gameInfo)
-              }}
-              forceCard={layout === 'grid'}
-              isRecent={isRecent}
-              gameInfo={gameInfo}
-              justPlayed={isJustPlayed}
-              dataTour={index === 0 ? 'library-game-card' : undefined}
-            />
-          )
-        })}
+        return (
+          <GameCard
+            key={`${runner}_${app_name}`}
+            hasUpdate={
+              is_installed &&
+              supportsCapability(runner, 'update') &&
+              gameUpdates.includes(app_name)
+            }
+            grid={layout === 'grid'}
+            isRecent={isRecent}
+            gameInfo={gameInfo}
+            justPlayed={(isFavourite || isRecent) && index === 0}
+            dataTour={index === 0 ? 'library-game-card' : undefined}
+          />
+        )
+      })}
     </div>
   )
 }

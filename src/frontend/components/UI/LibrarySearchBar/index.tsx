@@ -24,16 +24,7 @@ const RUNNER_TO_STORE: Partial<Record<Runner, string>> = {
 }
 
 export default function LibrarySearchBar() {
-  const {
-    epic,
-    gog,
-    sideloadedLibrary,
-    amazon,
-    zoom,
-    itchio,
-    steam,
-    humbleBundle
-  } = useContext(ContextProvider)
+  const { allGames } = useContext(ContextProvider)
   const { handleSearch, filterText } = useContext(LibraryContext)
   const navigate = useNavigate()
   const { t } = useTranslation()
@@ -42,34 +33,14 @@ export default function LibrarySearchBar() {
   const found = useMemo(() => {
     if (!filterText) return []
     const text = normalizeTitle(fixFilter(filterText))
-    return [
-      epic.library,
-      gog.library,
-      sideloadedLibrary,
-      amazon.library,
-      zoom.library,
-      itchio.library,
-      steam.library,
-      humbleBundle.library
-    ]
-      .flatMap((library) => library ?? [])
+    return allGames
       .filter(
         (game) =>
           !game.install.is_dlc && normalizeTitle(game.title).includes(text)
       )
       .sort((g1, g2) => (g1.title < g2.title ? -1 : 1))
       .slice(0, 8)
-  }, [
-    amazon.library,
-    epic.library,
-    gog.library,
-    sideloadedLibrary,
-    zoom.library,
-    itchio.library,
-    steam.library,
-    humbleBundle.library,
-    filterText
-  ])
+  }, [allGames, filterText])
 
   const handleClick = (game: GameInfo) => {
     handleSearch('')

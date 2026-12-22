@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next'
+import type { ContextType } from 'frontend/types'
 import './index.scss'
 import { useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -29,6 +31,32 @@ type Props = {
   onSelectPreset: (preset: SideloadPreset) => void
   onCustom: () => void
 }
+
+/** Closing does not stop an installer, so ask before leaving a running one */
+export const askToLeaveInstaller = (
+  t: TFunction<'gamepage'>,
+  showDialogModal: ContextType['showDialogModal'],
+  leave: () => void
+) =>
+  showDialogModal({
+    title: t(
+      'sideload.presets.closing.title',
+      'Installation is still running'
+    ),
+    message: t(
+      'sideload.presets.closing.message',
+      'The installer is still running. Close the window anyway? The installer may keep running in the background.'
+    ),
+    type: 'MESSAGE',
+    buttons: [
+      {
+        text: t('sideload.presets.closing.continue', 'Close anyway'),
+        variant: 'primary',
+        onClick: leave
+      },
+      { text: t('sideload.presets.closing.cancel', 'Keep installing') }
+    ]
+  })
 
 type PresetStatus = {
   installed: boolean

@@ -20,6 +20,7 @@ import {
   StoresFilters
 } from 'frontend/types'
 import { withTranslation } from 'react-i18next'
+import { shallow } from 'zustand/shallow'
 import { getGameInfo } from '../helpers'
 import { shouldCloseStopInstallationDialog } from '../helpers/stopInstallation'
 import { i18n, t, TFunction } from 'i18next'
@@ -255,6 +256,8 @@ const PENDING: Status[] = [
   'syncing-saves',
   'uninstalling'
 ]
+
+const NO_GAMES: GameInfo[] = []
 
 class GlobalState extends PureComponent<Props> {
   state: StateProps = {
@@ -1260,6 +1263,27 @@ class GlobalState extends PureComponent<Props> {
     })
   }
 
+  private kept: Record<string, object> = {}
+
+  // The last value for as long as its fields are the same, so that screens only
+  // redo work for what did change
+  keep = <T extends object>(name: string, next: T): T => {
+    const last = this.kept[name] as T | undefined
+    return last && shallow(last, next) ? last : (this.kept[name] = next)
+  }
+
+  private allGames: { libraries: GameInfo[][]; games: GameInfo[] } = {
+    libraries: [],
+    games: []
+  }
+
+  getAllGames = (...libraries: GameInfo[][]) => {
+    if (!shallow(this.allGames.libraries, libraries)) {
+      this.allGames = { libraries, games: libraries.flat() }
+    }
+    return this.allGames.games
+  }
+
   render() {
     const {
       language,
@@ -1284,62 +1308,84 @@ class GlobalState extends PureComponent<Props> {
       (game) => game.status === 'installing' && game.runner === 'legendary'
     )
 
+    const stores = {
+      epic: this.keep('epic', {
+        ...epic,
+        login: this.epicLogin,
+        logout: this.epicLogout
+      }),
+      gog: this.keep('gog', {
+        ...gog,
+        login: this.gogLogin,
+        logout: this.gogLogout
+      }),
+      amazon: this.keep('amazon', {
+        ...amazon,
+        getLoginData: this.getAmazonLoginData,
+        login: this.amazonLogin,
+        logout: this.amazonLogout
+      }),
+      zoom: this.keep('zoom', {
+        ...(zoom.enabled ? zoom : { library: NO_GAMES, enabled: false }),
+        login: this.zoomLogin,
+        logout: this.zoomLogout
+      }),
+      itchio: this.keep('itchio', {
+        ...itchio,
+        getLoginData: this.getItchioLoginData,
+        getOAuthUrl: this.getItchioOAuthUrl,
+        login: this.itchioLogin,
+        loginWithOAuthCode: this.itchioOAuthLogin,
+        logout: this.itchioLogout
+      }),
+      steam: this.keep('steam', {
+        ...(steam.enabled
+          ? steam
+          : { library: NO_GAMES, enabled: false, users: steam.users }),
+        login: this.steamLogin,
+        loginQr: this.steamLoginQr,
+        logout: this.steamLogout,
+        logoutUser: this.logoutSteamUser
+      }),
+      humbleBundle: this.keep('humbleBundle', {
+        ...humbleBundle,
+        login: this.humbleLogin,
+        logout: this.humbleLogout
+      })
+    }
+
     return (
       <ContextProvider.Provider
         value={{
           ...this.state,
-          epic: { ...epic, login: this.epicLogin, logout: this.epicLogout },
-          gog: { ...gog, login: this.gogLogin, logout: this.gogLogout },
-          amazon: {
-            ...amazon,
-            getLoginData: this.getAmazonLoginData,
-            login: this.amazonLogin,
-            logout: this.amazonLogout
-          },
-          zoom: {
-            ...(zoom.enabled ? zoom : { library: [], enabled: false }),
-            login: this.zoomLogin,
-            logout: this.zoomLogout
-          },
-          itchio: {
-            ...itchio,
-            getLoginData: this.getItchioLoginData,
-            getOAuthUrl: this.getItchioOAuthUrl,
-            login: this.itchioLogin,
-            loginWithOAuthCode: this.itchioOAuthLogin,
-            logout: this.itchioLogout
-          },
-          steam: {
-            ...(steam.enabled
-              ? steam
-              : { library: [], enabled: false, users: steam.users }),
-            login: this.steamLogin,
-            loginQr: this.steamLoginQr,
-            logout: this.steamLogout,
-            logoutUser: this.logoutSteamUser
-          },
-          humbleBundle: {
-            ...humbleBundle,
-            login: this.humbleLogin,
-            logout: this.humbleLogout
-          },
+          ...stores,
+          allGames: this.getAllGames(
+            this.state.sideloadedLibrary,
+            stores.epic.library,
+            stores.gog.library,
+            stores.amazon.library,
+            stores.zoom.library,
+            stores.itchio.library,
+            stores.steam.library,
+            stores.humbleBundle.library
+          ),
           installingEpicGame,
           setLanguage: this.setLanguage,
           isRTL,
           refresh: this.refresh,
           refreshLibrary: this.refreshLibrary,
-          hiddenGames: {
+          hiddenGames: this.keep('hiddenGames', {
             list: hiddenGames,
             shown: shownGames,
             add: this.hideGame,
             remove: this.unhideGame
-          },
-          favouriteGames: {
+          }),
+          favouriteGames: this.keep('favouriteGames', {
             list: favouriteGames,
             add: this.addGameToFavourites,
             remove: this.removeGameFromFavourites
-          },
-          customCategories: {
+          }),
+          customCategories: this.keep('customCategories', {
             list: customCategories,
             listCategories: this.getCustomCategories,
             addToGame: this.addGameToCustomCategory,
@@ -1347,7 +1393,7 @@ class GlobalState extends PureComponent<Props> {
             addCategory: this.setCustomCategory,
             removeCategory: this.removeCustomCategory,
             renameCategory: this.renameCustomCategory
-          },
+          }),
           handleLibraryTopSection: this.handleLibraryTopSection,
           handleExperimentalFeatures: this.handleExperimentalFeatures,
           setTheme: this.setTheme,
@@ -1366,11 +1412,11 @@ class GlobalState extends PureComponent<Props> {
           lastChangelogShown: lastChangelogShown,
           setLastChangelogShown: this.setLastChangelogShown,
           setCurrentCustomCategories: this.setCurrentCustomCategories,
-          help: {
+          help: this.keep('help', {
             items: this.state.helpItems,
             addHelpItem: this.addHelpItem,
             removeHelpItem: this.removeHelpItem
-          },
+          }),
           setDisableDialogBackdropClose: this.setDisableDialogBackdropClose,
           disableAnimations: this.state.disableAnimations,
           setDisableAnimations: this.setDisableAnimations

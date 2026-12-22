@@ -8,21 +8,10 @@ import './index.css'
 import AddGameButton from '../AddGameButton'
 
 function EmptyLibraryMessage() {
-  const { epic, gog, amazon, zoom, itchio, humbleBundle, sideloadedLibrary } =
-    useContext(ContextProvider)
+  const { allGames } = useContext(ContextProvider)
   const { t, i18n } = useTranslation()
 
-  const hasGames =
-    epic.library.length +
-      gog.library.length +
-      amazon.library.length +
-      zoom.library.length +
-      humbleBundle.library.length +
-      itchio.library.length +
-      sideloadedLibrary.length >
-    0
-
-  if (hasGames) {
+  if (allGames.length) {
     return (
       <EmptyState
         className="noResultsMessage"

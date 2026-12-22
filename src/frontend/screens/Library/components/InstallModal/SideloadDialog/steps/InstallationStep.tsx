@@ -3,7 +3,7 @@ import { LoaderCircle, MonitorDown, SkipForward } from 'lucide-react'
 import Button from 'frontend/components/UI/Button'
 import { Icon, LogPanel } from 'frontend/components/UI'
 import HorizontalSelector from 'frontend/components/UI/HorizontalSelector'
-import useInstallerLog from '../hooks/useInstallerLog'
+import useInstallerLog from '../useInstallerLog'
 
 type Props = {
   appName: string
