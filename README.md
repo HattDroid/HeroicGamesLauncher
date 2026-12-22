@@ -41,6 +41,9 @@ Measured on a real PC with a library of **1000+ games**:
 | Heroic Game Launcher - Minimized | about 740 MB | about 256 MB |
 | Zero Game Launcher - Minimized | 200 to 300 MB | about 40 MB |
 
+**Minimized, Zero uses about 60 to 73% less memory and 84% less video memory than
+Heroic.** Open, it uses about the same memory and 23% less video memory.
+
 Browser games run inside the launcher, so nothing is unloaded when you start one.
 
 </details>
