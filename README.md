@@ -114,15 +114,18 @@ This fork is based on Heroic 3.0.0 beta 3, so expect beta bugs.
 <dl><dd>
 
 <details>
-	<summary>Show the steps</summary>
+	<summary>One script, run once</summary>
 
 <dl><dd>
 
-1. Quit Heroic from the tray icon.
-2. Run `import-config.bat`, next to the new `Heroic.exe`.
+**It is fully automated: run one script, once, and you are done.** Nothing to copy,
+edit or set up by hand.
+
+Quit Heroic from the tray icon, then double-click `import-config.bat`, next to
+Zero's `Heroic.exe`.
 
 The script copies your Heroic logins, settings, library and playtime from
-`%APPDATA%\heroic` into Zero's `data` folder.
+`%APPDATA%\heroic` into Zero's `data` folder, and corrects the saved paths.
 
 - Your Heroic setup is only read. Heroic keeps working as before.
 - If Zero already has data, it is renamed to `data\heroic.backup-<date>` first, so
