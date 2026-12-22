@@ -32,11 +32,12 @@ start. Zero gives it back before they look.
 Launches, downloads and cloud saves run in the backend, so they carry on without
 the interface. Hardware acceleration stays on.
 
-With a library of 1000+ games:
+Measured on a real PC with a library of **1000+ games**:
 
-| | Memory | Video memory |
+| 1000+ games library | Memory | Video memory |
 |---|---|---|
 | Heroic, open | about 1 GB | about 650 MB |
+| Zero, open | about 1 GB | about 375 MB |
 | Heroic, minimized | about 740 MB | about 256 MB |
 | Zero, minimized | 200 to 300 MB | about 40 MB |
 
