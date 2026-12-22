@@ -53,13 +53,6 @@ export interface StoreStructure {
     disableDialogBackdropClose: boolean
     disableAnimations: boolean
     language: string
-    'general-logs': {
-      currentLogFile: string
-      lastLogFile: string
-      legendaryLogFile: string
-      gogdlLogFile: string
-      nileLogFile: string
-    }
     'window-props': WindowProps
     settings: AppSettings
     skipVcRuntime: boolean
@@ -82,9 +75,6 @@ export interface StoreStructure {
       lastPlayed: string
       totalPlayed: number
     }
-  }
-  fontsStore: {
-    fonts: string[]
   }
   gogConfigStore: {
     userData: UserData
@@ -142,11 +132,6 @@ export interface StoreStructure {
     finished: DMQueueElement[]
   }
   gogSyncStore: {
-    [appName: string]: {
-      [saveName: string]: string
-    }
-  }
-  zoomSyncStore: {
     [appName: string]: {
       [saveName: string]: string
     }

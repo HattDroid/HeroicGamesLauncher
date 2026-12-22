@@ -112,7 +112,6 @@ export type Release = {
   name: string
   tag_name: string
   published_at: string
-  prerelease: boolean
   id: number
   body_html?: string
 }
@@ -121,12 +120,6 @@ export type ExperimentalFeatures = {
   enableHelp: boolean
   cometSupport: boolean
   steamExperimentalSupport?: boolean
-  umuSupport?: boolean
-  /**
-   * @deprecated Zoom Platform is no longer experimental. Nothing reads this
-   * flag; it stays optional so old configs keep loading until it is removed.
-   */
-  zoomPlatform?: boolean
 }
 
 export interface AppSettings extends GameSettings {
@@ -226,7 +219,6 @@ export interface GameScreenshot {
   full: string
   thumbnail?: string
 }
-
 
 export type GOGAchievement = {
   achievement_id: string
@@ -342,7 +334,6 @@ export interface GameSettings {
   maxSharpness?: number
   nvidiaPrime: boolean
   offlineMode: boolean
-  otherOptions?: string //deprecated
   preferSystemLibs: boolean
   showFps: boolean
   showMangohud: boolean
@@ -561,7 +552,6 @@ export interface GOGLoginData {
   access_token: string
   refresh_token: string
   user_id: string
-  loginTime: number
   error?: boolean
 }
 
@@ -1114,7 +1104,6 @@ export interface DesktopEntry {
   Name: string
   Exec: string
   Icon?: string
-  StartupWMClass?: string
   Path?: string
 }
 

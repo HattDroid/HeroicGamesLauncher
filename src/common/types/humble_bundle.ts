@@ -15,7 +15,6 @@ export interface HumbleDownloadFile {
   md5?: string
   url: {
     web: string
-    bittorrent?: string
   }
 }
 

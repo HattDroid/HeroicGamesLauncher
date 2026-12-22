@@ -154,7 +154,6 @@ export interface SteamCloudFile {
   filename: string
   size: number
   timestamp: number
-  sha_hash?: string | null
 }
 
 export type SteamCloudSyncDirection = 'up' | 'down' | 'both'

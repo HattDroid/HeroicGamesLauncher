@@ -48,7 +48,6 @@ export interface GOGDLInstallInfo {
     items: Array<BuildItem>
     total_count: number
     count: number
-    has_private_branches: boolean
   }
 }
 
@@ -83,18 +82,13 @@ export interface GOGCloudSavesInfo {
 export interface GOGGameDotInfoFile {
   version: number
   gameId: string
-  rootGameId: string
   buildId?: string
   clientId?: string
   standalone: boolean
-  dependencyGameId: string
   language: string
   languages?: string[]
   name: string
   playTasks: (FileTask | URLTask)[]
-  supportTasks?: (FileTask | URLTask)[]
-  osBitness?: ['64']
-  overlaySupported?: true
 }
 
 interface TaskBase {
@@ -158,77 +152,32 @@ export type SaveFolderVariable =
 export interface UserData {
   id: string
   username: string
-  // ISO 8601 date and time with offset
-  created_date: string
-  avatar: UserAvatar
-  is_employee: boolean
   tags: string[]
   email: string
-  email_sha256_hash: string
-  roles: string[]
   status: number
   checksum: string
-  settings: UserSettings
-  password_set: boolean
-  marketing_consent: boolean
-}
-
-interface UserAvatar {
-  gog_image_id: string
-  small: string
-  small_2x: string
-  medium: string
-  medium_2x: string
-  large: string
-  large_2x: string
-  sdk_img_32: string
-  sdk_img_64: string
-  sdk_img_184: string
-  menu_small: string
-  menu_small_2: string
-  menu_big: string
-  menu_big_2: string
-}
-
-interface UserSettings {
-  allow_to_be_invited_by: 'anyone' | 'friend' | 'nobody'
-  allow_to_be_searched: boolean
-  use_two_step_authentication: boolean
-  use_two_factor_authentication: boolean
 }
 
 // Data returned by https://gamesdb.gog.com/platforms/$PLATFORM/external_releases/$APP_ID
 interface GamesDBDataBase {
   id: string
   game_id: string
-  dlcs_ids: string[]
-  // TODO; Was always `null` for all of my games, probably `string | null`
-  parent_id: null
-  first_release_date: string
   title: LanguageMapper<string>
-  sorting_title: LanguageMapper<string>
   type: 'game' | 'dlc' | 'spam' | 'mod'
   summary: LanguageMapper<string>
   videos: {
     provider: 'youtube'
-    video_id: string
-    thumbnail_id: string
     name: string | null
   }[]
-  game_modes: SingleLanguageDataObject[]
   logo: {
     url_format: string
   }
-  series: SingleLanguageDataObject
 }
 
 export interface GamesDBData extends GamesDBDataBase {
   platform_id: string
   external_id: string
   dlcs: Release[]
-  avaliable_languages: {
-    code: string
-  }[]
   supported_operating_systems: SingleLanguageDataObjectWithoutId[]
   game: GamesDBDataInner
   etag: string
@@ -236,13 +185,9 @@ export interface GamesDBData extends GamesDBDataBase {
 
 interface GamesDBDataInner extends GamesDBDataBase {
   releases: Release[]
-  developers_ids: string[]
   developers: SingleLanguageDataObject[]
-  publishers_ids: string[]
   publishers: SingleLanguageDataObject[]
-  genres_ids: string[]
   genres: MultiLanguageDataObject[]
-  themes_ids: string[]
   themes: MultiLanguageDataObject[]
   screenshots: {
     url_format: string
@@ -251,10 +196,6 @@ interface GamesDBDataInner extends GamesDBDataBase {
     url_format: string
   }[]
   visible_in_library: true
-  aggregated_rating: number | null
-  horizontal_artwork: {
-    url_format: string
-  }
   background?: {
     url_format: string
   }
@@ -270,8 +211,6 @@ interface GamesDBDataInner extends GamesDBDataBase {
   square_icon?: {
     url_format: string
   }
-  global_popularity_all_time: number
-  global_popularity_current: number
 }
 
 interface SingleLanguageDataObject {
@@ -298,7 +237,6 @@ interface Release {
   id: string
   platform_id: string
   external_id: string
-  release_per_platform_id: string
 }
 
 // Data returned from https://galaxy-library.gog.com/users/${credentials.user_id}/releases
@@ -315,15 +253,12 @@ export interface GalaxyLibraryEntry {
   external_id: string
   origin: string
   owned: boolean
-  date_created: number
-  owned_since: number | null
   certificate: string
 }
 
 // One item from https://content-system.gog.com/products/GAMEID/os/windows/builds?generation=2 endpoint
 export interface BuildItem {
   build_id: string
-  product_id: string
   os: 'windows' | 'osx' | 'linux' // Linux is not yet supported but it's good to have it here
   branch: string | null
   version_name: string
@@ -334,12 +269,9 @@ export interface BuildItem {
   link?: string
   // Visible only with _version=2 parameter
   urls?: {
-    endpoint_name: string
     url: string
     url_format: string
     parameters: string
-    fallback_only: boolean
-    max_fails: number
     priority: number
   }[]
 }
@@ -347,16 +279,6 @@ export interface BuildItem {
 interface ProductsEndpointFile {
   id: string
   size: number
-  downlink: string
-}
-
-interface ProductsEndpointBonusContent {
-  id: number
-  name: string
-  type: string
-  count: number
-  total_size: number
-  files: Array<ProductsEndpointFile>
 }
 
 interface ProductsEndpointInstaller {
@@ -364,7 +286,6 @@ interface ProductsEndpointInstaller {
   name: string
   os: 'windows' | 'osx' | 'linux'
   language: string
-  language_full: string
   version: string
   total_size: number
   files: Array<ProductsEndpointFile>
@@ -383,37 +304,22 @@ export interface ProductsEndpointData {
   languages: { [key: string]: string }
   links: {
     purchase_link: string
-    product_card: string
     support: string
-    forum: string
   }
-  in_development: {
-    active: boolean
-    until: number | null
-  }
-  is_secret: boolean
   is_installable: boolean
   game_type: 'game' | 'dlc' | 'pack'
-  is_pre_order: boolean
   release_date: string
   images: {
     background: string
     logo: string
-    logo2x: string
     icon: string
     sidebarIcon: string
-    sidebarIcon2x: string
-    menuNotificationAv: string
-    menuNotificationAv2: string
   }
   dlcs: {
     products: Array<{
       id: number
       link: string
-      expanded_link: string
     }>
-    all_products_url: string
-    expanded_all_products_url: string
   }
   // Requires expanded description
   description?: {
@@ -425,8 +331,6 @@ export interface ProductsEndpointData {
   downloads?: {
     installers: Array<ProductsEndpointInstaller>
     patches: Array<ProductsEndpointInstaller>
-    language_packs: Array<ProductsEndpointInstaller>
-    bonus_content: Array<ProductsEndpointBonusContent>
   }
   changelog?: string
 }
@@ -456,23 +360,19 @@ export interface GOGv1Manifest {
       systems: string[]
     }[]
     installDirectory: string
-    rootGameID: string
     gameIDs: {
       gameID: string
       name: { [lang: string]: string }
       dependencies: string[]
       standalone: boolean
     }[]
-    projectName: string
   }
 }
 
 export interface GOGv2Manifest {
   version: 2
-  baseProductId: string
   buildId: string
   clientId?: string
-  clientSecret?: string
   dependencies?: string[]
   depots: Array<{
     compressedSize: number
@@ -480,14 +380,12 @@ export interface GOGv2Manifest {
     manifest: string
     productId: string
     size: number
-    isGogDepot?: boolean
   }>
   platform: GogInstallPlatform
   installDirectory: string
   products: Array<{
     name: string
     productId: string
-    temp_arguments: string
     temp_executable: string
   }>
   tags?: string[]
@@ -499,7 +397,6 @@ export interface GOGRedistManifest {
     compressedSize: number
     dependencyId: string
     executable: { arguments: string; path: string }
-    internal: boolean
     readableName: string
     manifest: string
     signature: string
@@ -512,10 +409,8 @@ export interface GOGRedistManifest {
 export interface GOGCredentials {
   access_token: string
   expires_in: number
-  token_type: string
   scope: string
   session_id: string
   refresh_token: string
   user_id: string
-  loginType: number
 }

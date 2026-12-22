@@ -34,9 +34,7 @@ export interface ItchioUserData {
   displayName?: string
   url: string
   coverUrl?: string
-  pressUser?: boolean
   developer?: boolean
-  gamer?: boolean
 }
 
 export const ITCHIO_OAUTH_REDIRECT_URI = 'itch://oauth-callback'
@@ -111,8 +109,6 @@ export interface ItchioGameInteraction {
   userId: number
   gameId: number
   secondsRun: number
-  lastRunAt?: string
-  syncedAt?: string
 }
 
 export interface ItchioGameInteractionResult {

@@ -337,7 +337,7 @@ interface AsyncIPCFunctions {
     appName: string,
     runner: Runner,
     shouldRemovePrefix: boolean,
-    shoudlRemoveSetting: boolean
+    shouldRemoveSetting: boolean
   ) => Promise<void>
   repair: (appName: string, runner: Runner) => Promise<void>
   moveInstall: (args: MoveGameArgs) => Promise<MoveGameOutcome>

@@ -7,8 +7,6 @@ export interface AureliaProgressEvent {
   event?: string
   state?: string
   bytes_downloaded?: number
-  /** Part of `bytes_downloaded` reused from disk. */
-  reused_bytes?: number
   total_bytes?: number
   percent?: number
   speed_bps?: number
@@ -22,7 +20,6 @@ export interface AureliaInstallListEntry {
   name?: string
   /** `running`, `paused`, `aborted`, `interrupted`. */
   state?: string
-  downloaded_bytes?: number
   total_bytes?: number
   percent?: number
   status?: string
@@ -30,7 +27,6 @@ export interface AureliaInstallListEntry {
   platform?: string
   /** Backlog only: library root. */
   library?: string
-  error_type?: string | null
 }
 
 /** Artwork URLs baked into Aurelia's responses (see `aurelia list`/`info`). */
@@ -45,15 +41,11 @@ interface AureliaAssets {
 export interface AureliaLibraryGame {
   app_id: number
   name: string
-  playtime_forever_minutes?: number
   is_installed: boolean
   install_path?: string | null
   update_available?: boolean
-  update_queued?: boolean
   active_branch?: string
-  is_owned?: boolean
   is_family_shared?: boolean
-  online_required?: boolean | null
   assets?: AureliaAssets
   store_url?: string
   platform?: string
@@ -85,13 +77,11 @@ export interface AureliaInfoResponse {
   app_id: number
   name?: string
   type?: string
-  is_free?: boolean
   description?: string
   full_description?: string
   developers?: string[]
   publishers?: string[]
   release_date?: string | null
-  coming_soon?: boolean
   price?: string | null
   platforms?: string[]
   reviews?: string
@@ -168,10 +158,7 @@ export interface AureliaLibrariesResponse {
 
 /** Result of `aurelia steam-wine status --json`. */
 export interface AureliaSteamRuntimeStatus {
-  root_dir: string
   wine_prefix: string
-  layout_kind: string
-  steam_exe: string | null
   steam_exe_present: boolean
   logged_in: boolean
   saved_login?: boolean
@@ -188,7 +175,6 @@ export interface AureliaLaunchOption {
   arguments?: string
   working_dir?: string
   oslist?: string
-  osarch?: string
   type?: string
 }
 
@@ -263,7 +249,6 @@ interface AureliaAchievement {
   image_url_locked?: string
   rarity?: number
   unlocked?: boolean
-  unlock_time?: number | null
   date_unlocked?: string | null
 }
 
@@ -277,20 +262,11 @@ export interface AureliaAchievementsResponse {
 /** One save that diverged between Steam Cloud and disk (`cloud sync` JSON). */
 export interface AureliaCloudConflict {
   filename: string
-  local_path: string
-  local_hash: string
-  local_size: number
-  local_timestamp: number
-  cloud_hash: string
-  cloud_size: number
-  cloud_timestamp: number
 }
 
 /** Cloud file with no local path. */
 interface AureliaCloudSkip {
   filename: string
-  /** The root token that failed. */
-  root_token?: string | null
   reason: string
 }
 
@@ -305,7 +281,6 @@ interface AureliaCloudFailure {
 export interface AureliaCloudSyncResponse {
   app_id: number
   direction: 'up' | 'down' | 'both'
-  remote_root?: string
   /** Not `ok` means files are missing. */
   status: 'ok' | 'conflicts' | 'failed' | 'incomplete'
   downloaded?: string[]
@@ -327,15 +302,12 @@ export interface AureliaAccount {
   persona_name?: string | null
   country?: string
   email?: string
-  email_validated?: boolean
 }
 
 /** Final line of `aurelia move --json`. */
 export interface AureliaMoveResult {
   status: 'moved'
   library: string
-  /** Where the Proton prefix lives after the move, if the game has one. */
-  prefix_path?: string | null
   /** Notes the user should see, e.g. a destination without symlink support. */
   warnings?: string[]
 }
