@@ -1,0 +1,11 @@
+.NewCategoryInput {
+  padding: 0 !important;
+
+  > input[type='text'] {
+    height: 53px;
+  }
+}
+
+.CategorySettings__addButton {
+  place-self: end;
+}

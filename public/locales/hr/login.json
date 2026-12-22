@@ -1,0 +1,66 @@
+{
+    "button": {
+        "login": "Prijava",
+        "open": "Otvori link",
+        "copy": "Kopirati",
+        "copied": "Kopirano!",
+        "error": "Pogreška, pokušajte s drugim kodom",
+        "loading": "Učitavanje",
+        "close": "Zatvori",
+        "itchio_error": ""
+    },
+    "message": {
+        "part1": "Ukoliko se želite prijaviti i instalirati svoje igre, morate slijediti sljedeće korake:",
+        "part2": "Otvori",
+        "part3": "Epic Store ovdje",
+        "part4": ", prijavite se na vaš račun i kopirajte svoj",
+        "part5": "informacijski broj koda autorizacije",
+        "part6": "Zalijepite vaš",
+        "part7": "broj koda autorizacije",
+        "part8": "u donje polje i kliknite gumb za prijavu."
+    },
+    "status": {
+        "error": "Greška",
+        "loading": "Učitavanje liste igara, pričekajte"
+    },
+    "welcome": "Dobro došli!",
+    "itchio": {
+        "paste_and_login": "",
+        "api_key_placeholder": "",
+        "instructions": ""
+    },
+    "sid": {
+        "paste_and_login": "",
+        "placeholder": ""
+    },
+    "steam": {
+        "notice": {
+            "text": "",
+            "title": "",
+            "agree": ""
+        },
+        "qr": {
+            "denied": "",
+            "scanned": "",
+            "offline": "",
+            "expired": "",
+            "caption": "",
+            "title": "",
+            "error": ""
+        },
+        "error": "",
+        "username": "",
+        "guard": {
+            "email": "",
+            "device": "",
+            "placeholder": "",
+            "deviceConfirmation": ""
+        },
+        "submitCode": "",
+        "accountName": "",
+        "signingIn": "",
+        "password": "",
+        "welcome": "",
+        "loadingLibrary": ""
+    }
+}

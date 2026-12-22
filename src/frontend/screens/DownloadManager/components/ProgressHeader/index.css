@@ -1,0 +1,51 @@
+.DownloadStats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md-fixed);
+  width: 100%;
+  cursor: default;
+  background: var(--panel-surface);
+  border-radius: var(--radius-sm);
+  padding: var(--space-md-fixed);
+}
+
+.DownloadStats__chart {
+  width: 100%;
+  min-width: 0;
+}
+
+.DownloadStats__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm-fixed);
+}
+
+.DownloadStats__cards--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.DownloadStats__card {
+  min-width: 0;
+  align-items: flex-start;
+  text-align: start;
+}
+
+.DownloadStats__card .StatCard__value {
+  font-size: var(--title-sm);
+}
+
+.DownloadStats__card--download svg {
+  color: var(--success, #10b981);
+}
+
+.DownloadStats__card--disk svg {
+  color: var(--secondary, var(--accent));
+}
+
+.DownloadStats__card .StatCard__value {
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}

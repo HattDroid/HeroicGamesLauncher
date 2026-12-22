@@ -1,0 +1,16 @@
+.textWithProgress {
+  display: flex;
+  align-items: center;
+  margin: var(--space-md) 0;
+  color: var(--text-neutral);
+
+  .progress {
+    margin-inline-end: var(--space-xs-fixed);
+    color: var(--text-neutral);
+  }
+
+  .feedback-text {
+    font-family: var(--primary-font-family);
+    color: var(--text-neutral);
+  }
+}

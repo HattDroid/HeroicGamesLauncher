@@ -1,0 +1,62 @@
+{
+    "button": {
+        "copied": "Nukopijuota!",
+        "login": "Prisijungti",
+        "open": "Atidaryti nuorodą",
+        "copy": "Kopijuoti",
+        "error": "Klaida, pabandykite kitą kodą",
+        "loading": "Kraunama",
+        "close": "Uždaryti",
+        "itchio_error": "Klaida, pabandykite kitą kodą"
+    },
+    "message": {
+        "part1": "Norint prisijungti ir įdiegti žaidimus, Jums reikia sekti šiuos žingsnius:",
+        "part3": "„Epic“ parduotuvė čia –",
+        "part4": ", prisijunkite prie savo paskyros ir nukopijuokite savo",
+        "part5": "autorizavimo kodo informacijos numerį",
+        "part6": "Įklijuokite savo",
+        "part7": "autorizavimo kodo numeris",
+        "part2": "Atidaryti –",
+        "part8": "įvesties lauke (randamas apačioje); ir paspauskite – „prisijungti“ mygtuką."
+    },
+    "welcome": "Sveiki!",
+    "itchio": {
+        "paste_and_login": "",
+        "api_key_placeholder": "",
+        "instructions": ""
+    },
+    "sid": {
+        "paste_and_login": "",
+        "placeholder": ""
+    },
+    "steam": {
+        "notice": {
+            "text": "",
+            "title": "",
+            "agree": ""
+        },
+        "qr": {
+            "denied": "",
+            "scanned": "",
+            "offline": "",
+            "expired": "",
+            "caption": "",
+            "title": "",
+            "error": ""
+        },
+        "error": "",
+        "username": "",
+        "guard": {
+            "email": "",
+            "device": "",
+            "placeholder": "",
+            "deviceConfirmation": ""
+        },
+        "submitCode": "",
+        "accountName": "",
+        "signingIn": "",
+        "password": "",
+        "welcome": "",
+        "loadingLibrary": ""
+    }
+}

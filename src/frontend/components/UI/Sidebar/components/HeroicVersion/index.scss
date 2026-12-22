@@ -1,0 +1,92 @@
+.Sidebar {
+  .heroicVersionWrapper {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+    margin-block: var(--space-sm)
+      var(--sidebar-vertical-padding, var(--space-xs));
+
+    button {
+      padding: 0;
+    }
+  }
+
+  .heroicVersion {
+    display: flex;
+    gap: 5px;
+    min-width: 0;
+    font-size: var(--text-xs);
+    cursor: pointer;
+    transition: 300ms;
+    color: var(--on-nav-muted);
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  .heroicNewReleases {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    font-size: var(--text-xs);
+
+    & > a {
+      color: var(--accent);
+      transition: 300ms;
+      -webkit-app-region: no-drag;
+      cursor: pointer;
+
+      &:hover {
+        color: var(--accent-overlay);
+      }
+    }
+  }
+
+  &.collapsed {
+    .heroicVersionWrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+
+      svg {
+        width: 16px;
+        height: 16px;
+        margin-bottom: var(--space-xs);
+      }
+    }
+
+    .heroicVersion {
+      max-width: 100%;
+      font-size: var(--text-xs);
+      text-align: center;
+      overflow: hidden;
+
+      strong {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+
+    .heroicVersion__title {
+      display: none;
+    }
+
+    .heroicNewReleases {
+      display: none;
+    }
+  }
+}
+
+.sidebar-tour-button {
+  width: 24px;
+  height: 24px;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}

@@ -1,0 +1,16 @@
+name: Build on main/stable push
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main, stable]
+    tags:
+      - '!v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: ./.github/workflows/build-base.yml
+    secrets:
+      workflowToken: ${{ secrets.GITHUB_TOKEN }}

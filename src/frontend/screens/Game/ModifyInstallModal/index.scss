@@ -1,0 +1,50 @@
+.ModifyInstall {
+  &__dialog {
+    min-width: fit-content;
+    overflow-x: hidden;
+  }
+
+  &__gogDlcs .emptyState {
+    text-align: center;
+    margin: var(--space-lg) 0;
+    opacity: 0.5;
+    & svg {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  &__redMod {
+    margin-bottom: var(--space-md);
+    & .modsHelpWrapper {
+      margin: 0 var(--space-md);
+    }
+    & .modDraggable {
+      top: auto !important;
+      left: auto !important;
+      margin: var(--space-xs);
+      padding: 5px;
+      padding-right: 13px;
+      background: var(--input-background);
+      border-radius: var(--radius-xs);
+      font-size: var(--body-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+  &__hint {
+    margin: var(--space-md);
+    opacity: 0.7;
+  }
+
+  &__branchPassword {
+    width: 100%;
+  }
+
+  &__version,
+  &__languages,
+  &__branch {
+    margin: 0 var(--space-md);
+  }
+}

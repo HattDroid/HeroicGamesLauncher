@@ -1,0 +1,66 @@
+{
+    "button": {
+        "login": "سجل الدخول",
+        "copied": "نُسخ!",
+        "open": "افتح الرابط",
+        "copy": "انسخ",
+        "error": "خطأ، جرب رمزًا آخر",
+        "loading": "يحمل",
+        "close": "أغلق",
+        "itchio_error": "خطأ، جرب رمزًا آخر"
+    },
+    "message": {
+        "part1": "لتسجيل الدخول وتثبيت ألعابك، عليك أولًا اتباع الخطوات أدناه:",
+        "part2": "افتح",
+        "part3": "متجر أَبِك هنا",
+        "part4": "، سجل الدخول لحسابك وانسخ",
+        "part5": "رمز التفويض رمز المعلومات",
+        "part6": "الصق",
+        "part7": "رمز التفويض الخاص بك",
+        "part8": "في صندوق الإدخال أدناه، ثم انقر على زر تسجيل الدخول."
+    },
+    "status": {
+        "error": "خطأ",
+        "loading": "قيد تحميل قائمة الألعاب، يرجى الانتظار"
+    },
+    "welcome": "مرحبًا!",
+    "itchio": {
+        "paste_and_login": "",
+        "api_key_placeholder": "",
+        "instructions": ""
+    },
+    "sid": {
+        "paste_and_login": "",
+        "placeholder": ""
+    },
+    "steam": {
+        "notice": {
+            "text": "",
+            "title": "",
+            "agree": ""
+        },
+        "qr": {
+            "denied": "",
+            "scanned": "",
+            "offline": "",
+            "expired": "",
+            "caption": "",
+            "title": "",
+            "error": ""
+        },
+        "error": "",
+        "username": "",
+        "guard": {
+            "email": "",
+            "device": "",
+            "placeholder": "",
+            "deviceConfirmation": ""
+        },
+        "submitCode": "",
+        "accountName": "",
+        "signingIn": "",
+        "password": "",
+        "welcome": "",
+        "loadingLibrary": ""
+    }
+}

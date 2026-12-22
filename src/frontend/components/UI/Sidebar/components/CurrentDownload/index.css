@@ -1,0 +1,61 @@
+.Sidebar {
+  .currentDownload {
+    font-size: var(--body-sm);
+    padding: var(--space-md) 0;
+    transition: 300ms;
+    margin-top: var(--space-sm);
+    align-self: end;
+
+    .full-size {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3xs-fixed);
+      text-align: start;
+    }
+
+    .gameTitle {
+      font-size: var(--body-md);
+      font-weight: var(--medium);
+      transition: color 300ms;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &:hover .gameTitle {
+      color: var(--on-nav-accent, var(--accent-overlay));
+    }
+
+    .downloadStatus {
+      color: var(--on-nav-muted, var(--text-secondary));
+      font-family: var(--primary-font-family);
+      font-size: var(--body-sm);
+      line-height: var(--leading-snug, 1.3);
+    }
+
+    .ProgressBar {
+      margin-top: var(--space-3xs-fixed);
+    }
+
+    .ProgressBar__value {
+      color: var(--on-nav-muted, var(--text-secondary));
+    }
+
+    .statusIcon {
+      display: none;
+      margin-inline-end: 10px;
+      svg {
+        color: var(--success);
+      }
+    }
+  }
+
+  &.collapsed {
+    .statusIcon {
+      display: block;
+    }
+    .full-size {
+      display: none;
+    }
+  }
+}
