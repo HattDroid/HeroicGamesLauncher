@@ -20,7 +20,7 @@ import {
   shouldPreserveSavePaths
 } from './cloud_saves/migrate'
 import { resolveEpicSavePath } from './cloud_saves/epic_resolver'
-import { resolveWindowsPathInPrefix } from './cloud_saves/prefix_paths'
+import { resolveWindowsPathInPrefix } from './cloud_saves/paths'
 import { LegendaryUser } from './storeManagers/legendary/user'
 import { parseLegendaryOutput } from './cloud_saves/parse'
 import { isAbsolute } from 'path'

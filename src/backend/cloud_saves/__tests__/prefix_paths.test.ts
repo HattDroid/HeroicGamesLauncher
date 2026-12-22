@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 
-import { findPrefixUserDir, resolveWindowsPathInPrefix } from '../prefix_paths'
+import { findPrefixUserDir, resolveWindowsPathInPrefix } from '../paths'
 
 const directories: string[] = []
 

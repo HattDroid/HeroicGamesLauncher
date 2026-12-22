@@ -2,7 +2,7 @@ import { GameScoreInfo } from 'common/types'
 import { axiosClient } from 'backend/utils'
 import CacheStore from 'backend/cache'
 import { logWarning, LogPrefix } from 'backend/logger'
-import { pickBestTitleMatch } from 'backend/utils/title_match'
+import { pickBestTitleMatch } from 'backend/utils/text'
 
 const BASE_URL = 'https://backend.metacritic.com'
 // mcoTypeId=13 is Metacritic's id for games.

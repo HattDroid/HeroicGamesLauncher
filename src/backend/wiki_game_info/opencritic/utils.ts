@@ -2,7 +2,7 @@ import { GameScoreInfo } from 'common/types'
 import { axiosClient } from 'backend/utils'
 import CacheStore from 'backend/cache'
 import { logWarning, LogPrefix } from 'backend/logger'
-import { normalizeTitle } from 'backend/utils/title_match'
+import { normalizeTitle } from 'backend/utils/text'
 
 const BASE_URL = 'https://opencritic.com'
 const SITEMAP_URLS = [1, 2, 3, 4, 5].map(

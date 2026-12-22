@@ -6,11 +6,10 @@ import {
   readFileSync
 } from 'graceful-fs'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
-import { configStore } from './electronStores'
+import { configStore, tokenPath, apiUrl } from './electronStores'
 import { isOnline } from '../../online_monitor'
 import { ZoomCredentials } from 'common/types/zoom'
 import { clearCache } from 'backend/utils'
-import { tokenPath, apiUrl } from './constants'
 import { session } from 'electron'
 
 export class ZoomUser {

@@ -1,4 +1,4 @@
-import { httpStatus, summarizeError } from '../error_summary'
+import { httpStatus, summarizeError } from '../text'
 
 function axiosError(status?: number, url = 'https://example.com/api') {
   return {

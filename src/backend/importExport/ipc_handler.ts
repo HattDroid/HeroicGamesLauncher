@@ -1,11 +1,9 @@
+import './ipc_handler'
 import { existsSync } from 'graceful-fs'
-
 import { addHandler } from 'backend/ipc'
-
 import { importExportRollbackStore } from 'backend/constants/key_value_stores'
 import { handleExit } from 'backend/utils'
 import { userHome } from 'backend/constants/paths'
-
 import { exportHeroicBackup } from './export'
 import { discoverHeroicBackups } from './discover'
 import { validateHeroicBackup } from './validate'
@@ -14,6 +12,8 @@ import {
   getWineImportProgressSnapshot,
   rollbackLastImport
 } from './apply'
+
+
 
 addHandler('getHomeDir', () => Promise.resolve(userHome))
 

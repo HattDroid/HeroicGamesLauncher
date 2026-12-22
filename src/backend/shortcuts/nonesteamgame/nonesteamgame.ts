@@ -14,7 +14,6 @@ import {
 } from 'graceful-fs'
 import { readFileSync } from 'fs-extra'
 import { dirname, join } from 'path'
-import { ShortcutsResult } from '../types'
 import { getIcon } from '../utils'
 import {
   prepareImagesForSteam,
@@ -55,6 +54,11 @@ import {
 } from './steamClient'
 import type { GameInfo } from 'common/types'
 import type { Game } from 'common/types/game_manager'
+
+interface ShortcutsResult {
+  success: boolean
+  errors: string[]
+}
 
 const getSteamPath = async () => {
   const { defaultSteamPath } = GlobalConfig.get().getSettings()

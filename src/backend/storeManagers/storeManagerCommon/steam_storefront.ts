@@ -3,7 +3,7 @@ import { axiosClient } from 'backend/utils'
 import CacheStore from 'backend/cache'
 import { logWarning, LogPrefix } from 'backend/logger'
 import { getSteamScreenshots } from './screenshots'
-import { pickBestTitleMatch } from 'backend/utils/title_match'
+import { pickBestTitleMatch } from 'backend/utils/text'
 
 const STORE_SEARCH_URL = 'https://store.steampowered.com/api/storesearch/'
 const APP_DETAILS_URL = 'https://store.steampowered.com/api/appdetails'

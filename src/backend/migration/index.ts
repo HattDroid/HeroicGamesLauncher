@@ -1,12 +1,73 @@
+import { readdir, access, cp, mkdir } from 'fs/promises'
+import { parse, join } from 'path'
+import { gamesConfigPath, userHome } from 'backend/constants/paths'
+import { GameConfig } from 'backend/game_config'
+import { logDebug, logError, logInfo } from 'backend/logger'
+import { app } from 'electron'
+import { isLinux } from 'backend/constants/environment'
+import { portableRoot } from 'backend/constants/portable'
+import { legendaryConfigPath } from 'backend/storeManagers/legendary/constants'
+import type { PathLike } from 'fs'
 import { TypeCheckedStoreBackend } from '../electron_store'
-import { logError, logInfo } from '../logger'
-
-import { LegendaryGlobalConfigFolderMigration } from './migrations/legendary'
-import { UmuSteamRuntimeMigration } from './migrations/config'
-
 import type { TypeCheckedStore } from 'common/types/electron_store'
 
-export interface Migration {
+class UmuSteamRuntimeMigration implements Migration {
+  identifier = 'umu-steam-runtime'
+  async run() {
+    if (!isLinux) return true
+
+    for (const entry of await readdir(gamesConfigPath, {
+      withFileTypes: true
+    })) {
+      const filename = entry.name
+      if (!entry.isFile() || !filename.endsWith('.json')) continue
+      const appName = parse(filename).name
+      const config = GameConfig.get(appName)
+      const settings = (await config.getSettings()) as {
+        useSteamRuntime?: boolean
+      }
+      // NOTE: This will also set the option for non-native games, but the
+      //       option is not actually used for them, so it should be fine
+      if (settings.useSteamRuntime) {
+        config.setSetting('steamRuntime', 'umu-scout')
+        logDebug(['Enabled new Steam Runtime option for', appName])
+      }
+    }
+    return true
+  }
+}
+
+const exists = async (path: PathLike) =>
+  access(path).then(
+    () => true,
+    () => false
+  )
+
+class LegendaryGlobalConfigFolderMigration implements Migration {
+  identifier = 'legendary-move-global-config-folder'
+  async run(): Promise<boolean> {
+    // Never pick up accounts of the computer the portable folder is used on
+    if (portableRoot) return true
+
+    const hasHeroicSpecificConfig = await exists(legendaryConfigPath)
+    // Don't overwrite existing configuration
+    if (hasHeroicSpecificConfig) return true
+
+    const globalLegendaryConfig = isLinux
+      ? join(app.getPath('appData'), 'legendary')
+      : join(userHome, '.config', 'legendary')
+
+    const hasGlobalConfig = await exists(globalLegendaryConfig)
+    // Nothing to migrate
+    if (!hasGlobalConfig) return true
+
+    await mkdir(legendaryConfigPath, { recursive: true })
+    await cp(globalLegendaryConfig, legendaryConfigPath, { recursive: true })
+    return true
+  }
+}
+
+interface Migration {
   identifier: string
   run(): Promise<boolean>
 }

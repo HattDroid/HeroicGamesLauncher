@@ -1,7 +1,7 @@
 import { join } from 'path'
 import graceful_fs, { readFileSync } from 'graceful-fs'
 import { axiosClient } from 'backend/utils'
-import { downloadFile } from '../../util'
+import { downloadFile } from 'backend/wine/runtimes/runtimes'
 import { describeSkipOnWindows } from 'backend/__tests__/skip'
 
 jest.mock('backend/logger')

@@ -1,4 +1,4 @@
-import { resolveEpicTemplate } from '../epic_template'
+import { resolveEpicTemplate } from '../paths'
 
 const vars = {
   installPath: '/games/Game',

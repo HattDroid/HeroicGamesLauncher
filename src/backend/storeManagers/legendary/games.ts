@@ -28,7 +28,7 @@ import {
   LogPrefix,
   createGameLogWriter
 } from 'backend/logger'
-import { httpStatus, summarizeError } from 'backend/utils/error_summary'
+import { httpStatus, summarizeError } from 'backend/utils/text'
 import { launchCleanup, getWinePath } from '../../launcher'
 import {
   addShortcuts as addShortcutsUtil,
@@ -39,8 +39,7 @@ import { epicPlaytimeSyncQueue, gameInfoStore } from './electronStores'
 import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'
 import shlex from 'shlex'
 import { isOnline, runOnceWhenOnline } from '../../online_monitor'
-import { Catalog, Product } from 'common/types/epic-graphql'
-import { EpicPlaytimeSession } from 'common/types/legendary'
+import { Catalog, Product, EpicPlaytimeSession } from 'common/types/legendary'
 import { sendFrontendMessage } from '../../ipc'
 import { Game, InstallResult } from 'common/types/game_manager'
 import { parseLegendaryOutput } from 'backend/cloud_saves/parse'

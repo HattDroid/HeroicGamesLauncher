@@ -12,7 +12,7 @@ import { LegendaryUser } from 'backend/storeManagers/legendary/user'
 import { NileUser } from 'backend/storeManagers/nile/user'
 import { libraryStore } from 'backend/storeManagers/sideload/electronStores'
 import { ZoomUser } from 'backend/storeManagers/zoom/user'
-import { getOsInfo } from 'backend/utils/systeminfo/osInfo'
+import { getOsInfo } from 'backend/utils/systeminfo'
 import { app } from 'electron'
 import https from 'https'
 

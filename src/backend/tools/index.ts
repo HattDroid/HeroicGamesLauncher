@@ -52,7 +52,7 @@ import {
   downloadFile as downloadFileInet
 } from '../utils/inet/downloader'
 import { getUmuPath, isUmuSupported } from 'backend/utils/compatibility_layers'
-import { summarizeError } from 'backend/utils/error_summary'
+import { summarizeError } from 'backend/utils/text'
 import { toolsPath, userHome } from 'backend/constants/paths'
 import {
   isIntelMac,

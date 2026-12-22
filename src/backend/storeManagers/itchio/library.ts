@@ -14,7 +14,6 @@ import {
   ItchioInstallInfo,
   ItchioUpload
 } from 'common/types/itchio'
-import { ItchioGameInfo } from './types'
 import {
   Game,
   LibraryManager,
@@ -93,6 +92,9 @@ const CATALOG_COLLECTION_NAME = 'heroic'
 
 const MAX_PAGES = 50
 const PLAYTIME_CACHE_TTL_MS = 5 * 60 * 1000
+
+// butlerd identifies an install by its cave id
+type ItchioGameInfo = GameInfo & { caveId?: string }
 
 const inMemoryLibrary: Map<string, ItchioGameInfo> = new Map()
 const playtimeCache = new Map<string, { minutes: number; at: number }>()

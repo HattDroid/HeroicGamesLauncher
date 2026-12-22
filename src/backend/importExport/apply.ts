@@ -30,7 +30,10 @@ import type {
 import { LegendaryUser } from 'backend/storeManagers/legendary/user'
 import { NileUser } from 'backend/storeManagers/nile/user'
 import { configStore as gogConfigStore } from 'backend/storeManagers/gog/electronStores'
-import { configStore as zoomConfigStore } from 'backend/storeManagers/zoom/electronStores'
+import {
+  configStore as zoomConfigStore,
+  zoomConfigPath
+} from 'backend/storeManagers/zoom/electronStores'
 import {
   configStore as itchioConfigStore,
   libraryStore as itchioLibraryStore
@@ -42,7 +45,6 @@ import {
   gogConfigPath,
   gogInstalledConfigPath
 } from 'backend/storeManagers/gog/constants'
-import { zoomConfigPath } from 'backend/storeManagers/zoom/constants'
 import { sideloadLibraryPath } from 'backend/storeManagers/sideload/electronStores'
 import { libraryManagerMap } from 'backend/storeManagers'
 import { addToQueue } from 'backend/downloadmanager/downloadqueue'

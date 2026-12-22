@@ -181,7 +181,6 @@ import {
 import { supportedLanguages } from 'common/languages'
 import { translationsFrom } from 'common/translations'
 import MigrationSystem from './migration'
-import { shouldUpdateDxvkTools } from './utils/config_helper'
 
 if (isLinux) app.commandLine?.appendSwitch('--gtk-version', '3')
 
@@ -222,7 +221,11 @@ async function initializeWindow(): Promise<BrowserWindow> {
 
       const settings = GlobalConfig.get().getSettings()
 
-      if (shouldUpdateDxvkTools(settings)) {
+      if (
+        settings.autoInstallDxvk ||
+        settings.autoInstallVkd3d ||
+        settings.autoInstallDxvkNvapi
+      ) {
         void DXVK.getLatest()
       }
 

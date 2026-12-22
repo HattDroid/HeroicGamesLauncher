@@ -3,10 +3,14 @@ import { GlobalConfig } from 'backend/config'
 import { formatSystemInfo, getSystemInfo } from 'backend/utils/systeminfo'
 import { backendEvents } from 'backend/backend_events'
 
-import { LogPrefix, RunnerToLogPrefixMap } from './formatter'
-import type { RunnerOrComet } from './formatter'
+import {
+  LogPrefix,
+  RunnerToLogPrefixMap,
+  type RunnerOrComet,
+  GameLogType,
+  getLogFilePath
+} from './formatter'
 import LogWriter from './log_writer'
-import { GameLogType, getLogFilePath } from './paths'
 
 import type { Runner } from 'common/types'
 

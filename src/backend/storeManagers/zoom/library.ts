@@ -30,10 +30,12 @@ import {
   libraryStore,
   installedGamesStore,
   installInfoStore,
-  configStore
+  configStore,
+  apiUrl,
+  tokenPath,
+  zoomConfigPath
 } from './electronStores'
 import { isOnline } from '../../online_monitor'
-import { apiUrl, tokenPath, zoomConfigPath } from './constants'
 import { isAxiosError } from 'axios'
 import {
   installerLookupError,

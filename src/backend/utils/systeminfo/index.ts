@@ -1,16 +1,12 @@
-/**
- * @file Figures out system information (CPU, GPU, memory) and software versions (Heroic, Legendary, gogdl, etc.)
- */
-
-import os from 'os'
+import { app } from 'electron'
+import pkg_json from 'backend/../../package.json'
+import os, { type CpuInfo, release, version } from 'os'
+import { isSteamDeckGameMode } from 'backend/constants/environment'
+import { genericSpawnWrapper } from '../os/processes'
+import { readFile, stat } from 'fs/promises'
 import process from 'process'
 import { filesize } from 'filesize'
-
 import { getGpuInfo } from './gpu'
-import { getMemoryInfo } from './memory'
-import { getOsInfo } from './osInfo'
-import { getSteamDeckInfo, type SteamDeckInfo } from './steamDeck'
-import { getHeroicVersion } from './heroicVersion'
 import {
   getCometVersion,
   getGogdlVersion,
@@ -18,6 +14,215 @@ import {
   getNileVersion,
   getAureliaVersion
 } from '../helperBinaries'
+
+function getHeroicVersion(): string {
+  const VERSION_NUMBER = app.getVersion()
+  const BETA_VERSION_NAME = pkg_json.versionNames.beta
+  const STABLE_VERSION_NAME = pkg_json.versionNames.stable
+  const isBetaOrAlpha =
+    VERSION_NUMBER.includes('alpha') || VERSION_NUMBER.includes('beta')
+  const VERSION_NAME = isBetaOrAlpha ? BETA_VERSION_NAME : STABLE_VERSION_NAME
+
+  return `${VERSION_NUMBER} ${VERSION_NAME}`
+}
+
+export { getHeroicVersion }
+
+type SteamDeckInfo =
+  | { isDeck: true; model: string; mode: 'game' | 'desktop' }
+  | { isDeck: false; model?: undefined }
+
+function getSteamDeckInfo(cpus: CpuInfo[], gpus: GPUInfo[]): SteamDeckInfo {
+  if (
+    cpus[0]?.model !== 'AMD Custom APU 0405' &&
+    cpus[0]?.model !== 'AMD Custom APU 0932'
+  )
+    return { isDeck: false }
+
+  const primaryGpu = gpus.at(0)
+  if (!primaryGpu || primaryGpu.vendorId !== '1002') return { isDeck: false }
+
+  const mode = isSteamDeckGameMode ? 'game' : 'desktop'
+  switch (primaryGpu.deviceId) {
+    case '163f':
+      return { isDeck: true, model: 'LCD', mode }
+    case '1435':
+      return { isDeck: true, model: 'OLED', mode }
+    default:
+      return { isDeck: false }
+  }
+}
+
+export { getSteamDeckInfo }
+export type { SteamDeckInfo }
+
+async function getMemoryInfo_linux(): Promise<PartialMemoryInfo> {
+  const meminfo = await readFile('/proc/meminfo', 'utf-8')
+
+  const valueOf = (key: string) =>
+    Number(meminfo.match(new RegExp(`^${key}:\\s*(\\d+) kB`, 'm'))?.[1] ?? 0) *
+    1024
+
+  const total = valueOf('MemTotal')
+  const available = valueOf('MemAvailable')
+  return {
+    total,
+    used: total > 0 ? total - available : 0
+  }
+}
+
+export { getMemoryInfo_linux }
+
+const DEFAULT_PAGE_SIZE = 4096
+async function getPageSize(): Promise<number> {
+  const { stdout } = await genericSpawnWrapper('sysctl', ['-n', 'vm.pagesize'])
+  const pageSize = Number(stdout.trim())
+  return Number.isNaN(pageSize) ? DEFAULT_PAGE_SIZE : pageSize
+}
+
+async function getActiveAndWiredPages(): Promise<{
+  activePages: number
+  wiredPages: number
+}> {
+  const { stdout } = await genericSpawnWrapper('vm_stat')
+  const match = stdout.match(
+    /^Pages active:\s*(\d*)[\s\S]*^Pages wired down:\s*(\d*)/m
+  )
+  const activePagesString = match?.[1]
+  const wiredPagesString = match?.[2]
+  if (!activePagesString || !wiredPagesString)
+    return { activePages: 0, wiredPages: 0 }
+  return {
+    activePages: Number(activePagesString),
+    wiredPages: Number(wiredPagesString)
+  }
+}
+
+async function getMemoryInfo_macos(): Promise<PartialMemoryInfo> {
+  const total = os.totalmem()
+
+  const pageSize = await getPageSize()
+  const { activePages, wiredPages } = await getActiveAndWiredPages()
+  const used = activePages * pageSize + wiredPages * pageSize
+
+  return { total, used }
+}
+
+export { getMemoryInfo_macos }
+
+function getMemoryInfo_windows(): PartialMemoryInfo {
+  const { total, free } = process.getSystemMemoryInfo()
+  return {
+    total: total * 1024,
+    used: (total - free) * 1024
+  }
+}
+
+export { getMemoryInfo_windows }
+
+type PartialMemoryInfo = Omit<
+  SystemInformation['memory'],
+  'totalFormatted' | 'usedFormatted'
+>
+
+async function getMemoryInfo(): Promise<PartialMemoryInfo> {
+  switch (process.platform) {
+    case 'linux': {
+      return getMemoryInfo_linux()
+    }
+    case 'win32': {
+      return getMemoryInfo_windows()
+    }
+    case 'darwin': {
+      return getMemoryInfo_macos()
+    }
+    default:
+      return { total: 0, used: 0 }
+  }
+}
+
+export { getMemoryInfo }
+export type { PartialMemoryInfo }
+
+/**
+ * Strips specifically double quotes ("") from the start and end of a string
+ */
+function stripQuotes(stringMaybeWithQuotes: string): string {
+  if (
+    stringMaybeWithQuotes.startsWith('"') &&
+    stringMaybeWithQuotes.endsWith('"')
+  )
+    return stringMaybeWithQuotes.slice(1, -1)
+  return stringMaybeWithQuotes
+}
+
+async function osInfo_linux(): Promise<{ name: string; version?: string }> {
+  let os_release_path: string | null = null
+  for (const potPath of ['/run/host/os-release', '/etc/os-release']) {
+    try {
+      await stat(potPath)
+      os_release_path = potPath
+      break
+    } catch {
+      // We want to ignore errors here, since we're searching for a file that may not exist
+    }
+  }
+  if (!os_release_path) return { name: 'Unknown Linux Distribution' }
+
+  const os_release_contents = await readFile(os_release_path, 'utf-8')
+
+  // see https://www.freedesktop.org/software/systemd/man/os-release.html
+  const nameMatch = os_release_contents.match(/^NAME=(.*)/m)?.[1]
+  const prettyNameMatch = os_release_contents.match(/^PRETTY_NAME=(.*)/m)?.[1]
+  const versionMatch = os_release_contents.match(/^VERSION=(.*)/m)?.[1]
+  const versionId = os_release_contents.match(/^VERSION_ID=(.*)/m)?.[1]
+  const versionCodename = os_release_contents.match(
+    /^VERSION_CODENAME=(.*)/m
+  )?.[1]
+
+  // The spec isn't clear on whether some of these fields can or should include
+  // quotes, so we just accept everything and strip them out if they're there
+  const osName = nameMatch
+    ? stripQuotes(nameMatch)
+    : prettyNameMatch
+      ? stripQuotes(prettyNameMatch)
+      : 'Linux'
+  const osVersion = versionMatch
+    ? stripQuotes(versionMatch)
+    : versionId && versionCodename
+      ? `${versionId} ${versionCodename}`
+      : undefined
+  if (osVersion) return { name: osName, version: osVersion }
+  return { name: osName }
+}
+
+export { osInfo_linux }
+
+async function getOsInfo(): Promise<{ name: string; version?: string }> {
+  switch (process.platform) {
+    case 'win32': {
+      return { name: `Microsoft ${version()}`, version: release() }
+    }
+    case 'linux': {
+      return osInfo_linux()
+    }
+    case 'darwin':
+      // FIXME: I'd like to return the OS's codename ("Monterey", "Ventura", and
+      //        so on) here, but the only way for applications to obtain those
+      //        seems to be scraping a license file (https://unix.stackexchange.com/questions/234104/get-osx-codename-from-command-line)
+      return { name: 'macOS' }
+    default:
+      return { name: '' }
+  }
+}
+
+export { getOsInfo }
+
+/**
+ * @file Figures out system information (CPU, GPU, memory) and software versions (Heroic, Legendary, gogdl, etc.)
+ */
+
+
 
 type GPUInfo = {
   // The PCI device ID of the graphics card (hexadecimal)

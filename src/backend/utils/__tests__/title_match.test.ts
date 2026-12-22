@@ -1,4 +1,4 @@
-import { normalizeTitle, pickBestTitleMatch } from '../title_match'
+import { normalizeTitle, pickBestTitleMatch } from '../text'
 
 describe('normalizeTitle', () => {
   it('lowercases, strips accents and punctuation', () => {

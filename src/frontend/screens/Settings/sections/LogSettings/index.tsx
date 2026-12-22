@@ -31,7 +31,7 @@ import { faDiscord } from '@fortawesome/free-brands-svg-icons'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 import classNames from 'classnames'
 
-import type { GetLogFileArgs } from 'backend/logger/paths'
+import type { GetLogFileArgs } from 'backend/logger/formatter'
 
 interface LogBoxProps {
   logFileContent: string

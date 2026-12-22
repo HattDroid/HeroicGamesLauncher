@@ -5,7 +5,9 @@ import {
   Release,
   GameInfo,
   GameSettings,
-  GameStatus
+  GameStatus,
+  type AppSettings,
+  type WineManagerStatus
 } from 'common/types'
 import axios from 'axios'
 import https from 'node:https'
@@ -76,7 +78,7 @@ import {
   wineDownloaderInfoStore
 } from './wine/manager/utils'
 import { readdir, lstat } from 'fs/promises'
-import { getHeroicVersion } from './utils/systeminfo/heroicVersion'
+import { getHeroicVersion, getSystemInfo } from './utils/systeminfo'
 import { backendEvents } from './backend_events'
 import { wikiGameInfoStore } from './wiki_game_info/electronStore'
 import { clearImagesCache } from './images_cache'
@@ -86,9 +88,7 @@ import {
   deviceNameCache,
   vendorNameCache
 } from './utils/systeminfo/gpu'
-import type { AppSettings, WineManagerStatus } from 'common/types'
 import { isUmuSupported } from './utils/compatibility_layers'
-import { getSystemInfo } from './utils/systeminfo'
 import { configStore } from './constants/key_value_stores'
 import { GITHUB_API } from './constants/others'
 import { isLinux, isMac, isIntelMac, isWindows } from './constants/environment'

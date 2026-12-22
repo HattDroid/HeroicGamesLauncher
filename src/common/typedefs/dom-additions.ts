@@ -1,9 +1,12 @@
-// These changes are not in the official types yet as they're not widely supported yet
+type ApiType = typeof import('../../preload/api').default
+
+// The queryLocalFonts and overlay parts are not in the official types yet as they're not widely supported yet
 declare global {
   /** [MDN Reference](https://developer.mozilla.org/en-US/docs/Web/API/Window/queryLocalFonts) */
   function queryLocalFonts(): Promise<FontData[]>
 
   interface Window {
+    api: ApiType
     /** [MDN Reference](https://developer.mozilla.org/en-US/docs/Web/API/Window/queryLocalFonts) */
     queryLocalFonts(): Promise<FontData[]>
   }

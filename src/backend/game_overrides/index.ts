@@ -1,9 +1,28 @@
+import { TypeCheckedStoreBackend } from '../electron_store'
 import { GameInfo } from 'common/types'
-import { gameOverridesStore, GameMetadataOverride } from './electronStores'
 import { logInfo, logError, LogPrefix } from 'backend/logger'
 import { userDataPath } from 'backend/constants/paths'
 import { existsSync, readdirSync, unlinkSync } from 'graceful-fs'
 import { join } from 'node:path'
+
+/**
+ * Store for custom game metadata overrides (title, images)
+ * These overrides are applied on top of the game info from the store
+ */
+export interface GameMetadataOverride {
+  title?: string
+  art_cover?: string
+  art_square?: string
+}
+
+export const gameOverridesStore = new TypeCheckedStoreBackend(
+  'gameOverridesStore',
+  {
+    cwd: join(userDataPath, 'store'),
+    name: 'game-overrides',
+    clearInvalidConfig: true
+  }
+)
 
 const logPrefix: LogPrefix = 'GameOverrides'
 

@@ -1,4 +1,4 @@
-import { extractWinePath } from '../wine_path_output'
+import { extractWinePath } from '../paths'
 
 describe('extractWinePath', () => {
   test('returns a clean unix path', () => {

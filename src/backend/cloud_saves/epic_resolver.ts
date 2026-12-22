@@ -2,7 +2,7 @@ import { app } from 'electron'
 import { isAbsolute } from 'path'
 import type { GameInfo, GameSettings } from 'common/types'
 import { getWinePath } from '../launcher'
-import { resolveEpicTemplate } from './epic_template'
+import { resolveEpicTemplate } from './paths'
 
 const WINDOWS_VARS =
   /\{(?:appdata|userdir|userprofile|usersavedgames|locallow|roaming)\}/i

@@ -1,4 +1,4 @@
-import { decodeUTF8 } from '../strings'
+import { decodeUTF8 } from '../text'
 
 jest.mock('backend/logger', () => ({
   logError: jest.fn()

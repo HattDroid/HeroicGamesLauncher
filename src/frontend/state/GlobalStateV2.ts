@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
 
-import type { GetLogFileArgs } from 'backend/logger/paths'
+import type { GetLogFileArgs } from 'backend/logger/formatter'
 import type { GameInfo } from 'common/types'
 import type { GameSettingsModalType } from '../screens/Settings/components/SettingsModal'
 import { notify } from 'frontend/helpers'

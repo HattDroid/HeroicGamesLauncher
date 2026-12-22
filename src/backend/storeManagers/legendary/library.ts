@@ -71,7 +71,7 @@ import {
   isRetryableStatus,
   postPlaytimeSession
 } from './playtime'
-import { httpStatus, summarizeError } from 'backend/utils/error_summary'
+import { httpStatus, summarizeError } from 'backend/utils/text'
 import { randomUUID } from 'node:crypto'
 
 const fallBackImage = 'fallback'
