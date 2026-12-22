@@ -46,7 +46,9 @@ Note 'notice' 'ok  import-config.bat'
 # A sideloaded .bat, stored with the path of a folder that no longer exists
 $game = "$root\Games\my game (test)"
 New-Item -ItemType Directory -Force $game, "$data\heroic\sideload_apps", "$data\heroic\store" | Out-Null
-Set-Content "$game\start game.bat" "@echo off`r`necho started>>`"%~dp0marker.txt`""
+# Every start adds a line: how many interface processes existed at that moment
+Set-Content "$game\count.ps1" "@(Get-CimInstance Win32_Process -Filter `"Name='Heroic.exe'`" | Where-Object { `$_.CommandLine -match '--type=renderer' }).Count"
+Set-Content "$game\start game.bat" "@echo off`r`npowershell -NoProfile -ExecutionPolicy Bypass -File `"%~dp0count.ps1`" >>`"%~dp0marker.txt`""
 [IO.File]::WriteAllText("$data\location.txt", 'Q:\old place\Heroic')
 @{ games = @(@{
   runner = 'sideload'; app_name = 'ci-bat'; title = 'CI bat'
@@ -81,31 +83,63 @@ if (-not (WaitFor 90 { (Starts) -eq 1 })) { Fail 'the bat file did not start' }
 if (-not $p.WaitForExit(60000)) { Fail 'the app did not exit after the game' }
 Note 'notice' 'ok  bat file starts after the folder moved'
 
+# Runs code inside the interface, like a click would
+function Invoke-Interface($code) {
+  $page = (Invoke-RestMethod http://127.0.0.1:9333/json) | Where-Object type -EQ 'page' | Select-Object -First 1
+  $socket = [Net.WebSockets.ClientWebSocket]::new()
+  $none = [Threading.CancellationToken]::None
+  $socket.ConnectAsync($page.webSocketDebuggerUrl, $none).Wait()
+  $body = @{ id = 1; method = 'Runtime.evaluate'; params = @{ expression = "$code; 1" } } | ConvertTo-Json -Compress
+  $socket.SendAsync([Text.Encoding]::UTF8.GetBytes($body), 'Text', $true, $none).Wait()
+  $buffer = [byte[]]::new(65536)
+  $answer = $socket.ReceiveAsync($buffer, $none)
+  if ($answer.Wait(10000)) {
+    $text = [Text.Encoding]::UTF8.GetString($buffer, 0, $answer.Result.Count)
+    if ($text -match 'exceptionDetails|"error"') { Fail "interface code failed: $text" }
+  }
+  $socket.Dispose()
+}
+function WaitForInterface($what) {
+  if (-not (WaitFor 60 { (Renderers) -ge 1 })) { Fail "the interface did not start: $what" }
+  Start-Sleep 12
+  if ((Renderers) -lt 1) { Fail "the interface stopped: $what" }
+}
+
 # 2. Interface starts
-Start-Process $exe
-if (-not (WaitFor 60 { (Renderers) -ge 1 })) { Fail 'the interface did not start' }
-Start-Sleep 25
-if ((Renderers) -lt 1) { Fail 'the interface stopped' }
+Start-Process $exe '--remote-debugging-port=9333'
+WaitForInterface 'first start'
 Note 'notice' "ok  interface runs, memory: $(Memory)"
+$gpu = (Get-CimInstance Win32_Process -Filter "Name='Heroic.exe'" | Where-Object CommandLine -Match '--type=gpu-process').CommandLine
+Note 'notice' "gpu process: $(if ($gpu) { $gpu } else { 'none' })"
 
-# 3. Launching hidden starts the game and ends the interface process
-Start-Process $exe '"heroic://launch?appName=ci-bat&runner=sideload&gui=false"'
-if (-not (WaitFor 60 { (Starts) -eq 2 })) { Fail 'the second launch did not start' }
-if (-not (WaitFor 40 { (Renderers) -eq 0 })) { Fail 'the hidden interface kept running' }
+# 3. Minimizing ends the interface, opening the app brings it back
+Invoke-Interface 'window.api.minimizeWindow()'
+if (-not (WaitFor 25 { (Renderers) -eq 0 })) { Fail 'the minimized interface kept running' }
 Start-Sleep 3
-Note 'notice' "ok  interface unloaded while hidden, memory: $(Memory)"
-
-# 4. Opening the app again brings the interface back
+Note 'notice' "ok  interface unloaded while minimized, memory: $(Memory)"
 Start-Process $exe
-if (-not (WaitFor 40 { (Renderers) -ge 1 })) { Fail 'the interface did not come back' }
-Start-Sleep 10
-if ((Renderers) -lt 1) { Fail 'the interface stopped after coming back' }
-Note 'notice' 'ok  interface comes back'
+WaitForInterface 'after minimizing'
+Note 'notice' 'ok  interface comes back after minimizing'
+
+# 4. Play button: the interface is gone before the game starts, and returns after it
+Invoke-Interface "window.api.launch({ appName: 'ci-bat', runner: 'sideload' })"
+if (-not (WaitFor 60 { (Starts) -eq 2 })) { Fail 'the play button did not start the game' }
+$count = @(Get-Content "$game\marker.txt")[1].Trim()
+if ($count -ne '0') { Fail "interface processes at game start: $count" }
+Note 'notice' 'ok  interface gone before the game starts'
+WaitForInterface 'after the game'
+Note 'notice' 'ok  interface comes back after the game'
+
+# 5. Launch link that hides the window
+Start-Process $exe '"heroic://launch?appName=ci-bat&runner=sideload&gui=false"'
+if (-not (WaitFor 60 { (Starts) -eq 3 })) { Fail 'the launch link did not start the game' }
+if (-not (WaitFor 25 { (Renderers) -eq 0 })) { Fail 'the hidden interface kept running' }
+Note 'notice' 'ok  launch link'
 
 Get-Process Heroic | Stop-Process -Force
 Start-Sleep 2
 
-# 5. Nothing written outside the folder
+# 6. Nothing written outside the folder
 $leaks = @("$env:APPDATA\heroic", "$env:APPDATA\Heroic Games Launcher", "$env:LOCALAPPDATA\Heroic",
   "$env:USERPROFILE\Games\Heroic", 'HKCU:\Software\Classes\heroic') | Where-Object { Test-Path $_ }
 if ($leaks) { Get-ChildItem -Recurse $leaks -ErrorAction Ignore | Select-Object -First 20 | Out-String | Write-Host; Fail "written outside the app folder: $leaks" }

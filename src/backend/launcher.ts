@@ -61,6 +61,7 @@ import {
 } from './utils/aborthandler/aborthandler'
 import { download, isInstalled } from './wine/runtimes/runtimes'
 import { getMainWindow } from './main_window'
+import { releaseForGame } from './window_suspend'
 import { sendFrontendMessage } from './ipc'
 import { getUmuPath, isUmuSupported } from './utils/compatibility_layers'
 import { extractWinePath } from './cloud_saves/wine_path_output'
@@ -241,6 +242,11 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
     }
   }
 
+  // Browser games run inside Heroic, there is nothing to make room for
+  const restoreWindow = gameInfo.browserUrl
+    ? undefined
+    : await releaseForGame()
+
   await runBeforeLaunchScript(gameInfo, gameSettings, logWriter)
 
   sendGameStatusUpdate({
@@ -276,6 +282,7 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
       return false
     })
     .finally(async () => {
+      restoreWindow?.()
       await runAfterLaunchScript(gameInfo, gameSettings, logWriter)
       await logWriter.close()
     })

@@ -195,6 +195,10 @@ import { shouldUpdateDxvkTools } from './utils/config_helper'
 
 if (isLinux) app.commandLine?.appendSwitch('--gtk-version', '3')
 
+// Keeps Heroic out of video memory, which belongs to the games. Start with
+// --gpu to get hardware acceleration back, for example for browser games.
+if (!process.argv.includes('--gpu')) app.disableHardwareAcceleration()
+
 async function initializeWindow(): Promise<BrowserWindow> {
   createNecessaryFolders()
   configStore.set('userHome', userHome)

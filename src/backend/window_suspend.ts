@@ -42,6 +42,35 @@ function resume() {
   window.webContents.reload()
 }
 
+/**
+ * Gives memory back before a game starts, since some games choose their
+ * settings from what is free at that moment. Minimizes the window and ends
+ * the interface without the usual delay.
+ * @returns Function that brings the window back once the game ended
+ */
+export async function releaseForGame(): Promise<() => void> {
+  const gameWindow = window
+  if (!gameWindow || gameWindow.isDestroyed()) return () => undefined
+
+  const wasOpen = !isHidden()
+  if (wasOpen) gameWindow.minimize()
+
+  if (!suspended && isHidden()) {
+    const ended = new Promise<void>((resolve) => {
+      gameWindow.webContents.once('render-process-gone', () => resolve())
+      setTimeout(resolve, 3000)
+    })
+    suspend()
+    if (suspended) await ended
+  }
+
+  return () => {
+    if (wasOpen && !gameWindow.isDestroyed() && gameWindow.isMinimized()) {
+      gameWindow.restore()
+    }
+  }
+}
+
 export function initWindowSuspend(mainWindow: BrowserWindow) {
   window = mainWindow
   mainWindow.on('hide', schedule)
