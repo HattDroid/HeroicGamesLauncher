@@ -23,10 +23,9 @@ original untouched.
 - The interface is unloaded about 10 seconds after the window is hidden or
   minimized, and loads again when you open it. Games, downloads and cloud
   saves keep running.
-- Starting a game minimizes Heroic and unloads the interface before the game
-  runs. It comes back when the game ends.
-- Heroic draws without the graphics card, so it leaves video memory to games.
-  Start `Heroic.exe --gpu` to turn hardware acceleration back on.
+- Starting a game minimizes Heroic, then ends its interface and graphics
+  process before the game runs, which frees memory and video memory. Both come
+  back when the game ends. Hardware acceleration stays on.
 - Desktop shortcuts start `Heroic.exe` directly. The `heroic://` protocol is
   not registered on the computer.
 - No installer, no auto updater, no Linux or macOS builds.

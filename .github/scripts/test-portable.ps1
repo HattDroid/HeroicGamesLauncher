@@ -46,8 +46,14 @@ Note 'notice' 'ok  import-config.bat'
 # A sideloaded .bat, stored with the path of a folder that no longer exists
 $game = "$root\Games\my game (test)"
 New-Item -ItemType Directory -Force $game, "$data\heroic\sideload_apps", "$data\heroic\store" | Out-Null
-# Every start adds a line: how many interface processes existed at that moment
-Set-Content "$game\count.ps1" "@(Get-CimInstance Win32_Process -Filter `"Name='Heroic.exe'`" | Where-Object { `$_.CommandLine -match '--type=renderer' }).Count"
+# Every start adds a line: interface processes, graphics processes and the
+# memory of the latter in MB at that moment
+@'
+$all = @(Get-CimInstance Win32_Process -Filter "Name='Heroic.exe'")
+$gpu = @($all | Where-Object { $_.CommandLine -match '--type=gpu-process' })
+$size = ($gpu | Measure-Object PrivatePageCount -Sum).Sum / 1MB
+'{0} {1} {2:N0} {3}' -f @($all | Where-Object { $_.CommandLine -match '--type=renderer' }).Count, $gpu.Count, $size, ($gpu.ProcessId -join ',')
+'@ | Set-Content "$game\count.ps1"
 Set-Content "$game\start game.bat" "@echo off`r`npowershell -NoProfile -ExecutionPolicy Bypass -File `"%~dp0count.ps1`" >>`"%~dp0marker.txt`""
 [IO.File]::WriteAllText("$data\location.txt", 'Q:\old place\Heroic')
 @{ games = @(@{
@@ -109,8 +115,11 @@ function WaitForInterface($what) {
 Start-Process $exe '--remote-debugging-port=9333'
 WaitForInterface 'first start'
 Note 'notice' "ok  interface runs, memory: $(Memory)"
-$gpu = (Get-CimInstance Win32_Process -Filter "Name='Heroic.exe'" | Where-Object CommandLine -Match '--type=gpu-process').CommandLine
-Note 'notice' "gpu process: $(if ($gpu) { $gpu } else { 'none' })"
+function Graphics { @(Get-CimInstance Win32_Process -Filter "Name='Heroic.exe'" | Where-Object CommandLine -Match '--type=gpu-process') }
+function GraphicsMode { ((Graphics).CommandLine | Select-String '--use-(gl|angle)=\S+' -AllMatches).Matches.Value -join ' ' }
+$firstMode = GraphicsMode
+$firstGraphics = (Graphics).ProcessId
+Note 'notice' "graphics process $firstGraphics, $('{0:N0}' -f ((Graphics | Measure-Object PrivatePageCount -Sum).Sum / 1MB)) MB, mode: $firstMode"
 
 # 3. Minimizing ends the interface, opening the app brings it back
 Invoke-Interface 'window.api.minimizeWindow()'
@@ -121,12 +130,14 @@ Start-Process $exe
 WaitForInterface 'after minimizing'
 Note 'notice' 'ok  interface comes back after minimizing'
 
-# 4. Play button: the interface is gone before the game starts, and returns after it
+# 4. Play button: both processes end before the game starts, and return after it
+$beforeGame = "$((Graphics).ProcessId)"
 Invoke-Interface "window.api.launch({ appName: 'ci-bat', runner: 'sideload' })"
 if (-not (WaitFor 60 { (Starts) -eq 2 })) { Fail 'the play button did not start the game' }
-$count = @(Get-Content "$game\marker.txt")[1].Trim()
-if ($count -ne '0') { Fail "interface processes at game start: $count" }
-Note 'notice' 'ok  interface gone before the game starts'
+$state = @(Get-Content "$game\marker.txt")[1].Trim() -split ' '
+if ($state[0] -ne '0') { Fail "interface processes at game start: $($state[0])" }
+if ($state[3] -and $state[3] -eq $beforeGame) { Fail 'the graphics process was not ended before the game' }
+Note 'notice' "ok  interface and graphics process ended before the game starts. New graphics processes at that moment: $($state[1]), $($state[2]) MB"
 WaitForInterface 'after the game'
 Note 'notice' 'ok  interface comes back after the game'
 
@@ -135,11 +146,24 @@ Start-Process $exe '"heroic://launch?appName=ci-bat&runner=sideload&gui=false"'
 if (-not (WaitFor 60 { (Starts) -eq 3 })) { Fail 'the launch link did not start the game' }
 if (-not (WaitFor 25 { (Renderers) -eq 0 })) { Fail 'the hidden interface kept running' }
 Note 'notice' 'ok  launch link'
+Start-Process $exe
+WaitForInterface 'after the launch link'
+
+# 6. More launches than the number of crashes Chromium normally accepts
+foreach ($start in 4..7) {
+  Invoke-Interface "window.api.launch({ appName: 'ci-bat', runner: 'sideload' })"
+  if (-not (WaitFor 60 { (Starts) -eq $start })) { Fail "launch $start did not start the game" }
+  WaitForInterface "after launch $start"
+}
+if (-not (WaitFor 20 { (Graphics).Count -ge 1 })) { Fail 'no graphics process after many launches' }
+$mode = GraphicsMode
+if ($mode -ne $firstMode) { Fail "graphics mode changed from [$firstMode] to [$mode]" }
+Note 'notice' "ok  graphics mode unchanged after 7 launches: $mode"
 
 Get-Process Heroic | Stop-Process -Force
 Start-Sleep 2
 
-# 6. Nothing written outside the folder
+# 7. Nothing written outside the folder
 $leaks = @("$env:APPDATA\heroic", "$env:APPDATA\Heroic Games Launcher", "$env:LOCALAPPDATA\Heroic",
   "$env:USERPROFILE\Games\Heroic", 'HKCU:\Software\Classes\heroic') | Where-Object { Test-Path $_ }
 if ($leaks) { Get-ChildItem -Recurse $leaks -ErrorAction Ignore | Select-Object -First 20 | Out-String | Write-Host; Fail "written outside the app folder: $leaks" }

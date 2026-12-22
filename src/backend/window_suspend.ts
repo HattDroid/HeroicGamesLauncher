@@ -1,4 +1,4 @@
-import type { BrowserWindow } from 'electron'
+import { app, BrowserWindow } from 'electron'
 
 // The interface is the largest part of Heroic's memory use and is not needed
 // while nobody looks at it: launches, downloads and save syncs all run in the
@@ -33,6 +33,24 @@ function suspend() {
   suspended = true
   loading = false
   window.webContents.forcefullyCrashRenderer()
+  endGraphicsProcess()
+}
+
+/**
+ * Video memory belongs to Chromium's graphics process and is only fully given
+ * back when that ends. Chromium starts a new one when it has to draw again.
+ */
+function endGraphicsProcess() {
+  // Browser games have their own window and are still drawing
+  if (BrowserWindow.getAllWindows().length > 1) return
+  for (const { type, pid } of app.getAppMetrics()) {
+    if (type !== 'GPU') continue
+    try {
+      process.kill(pid)
+    } catch {
+      // Already gone
+    }
+  }
 }
 
 function resume() {
@@ -61,7 +79,11 @@ export async function releaseForGame(): Promise<() => void> {
       setTimeout(resolve, 3000)
     })
     suspend()
-    if (suspended) await ended
+    if (suspended) {
+      await ended
+      // Lets the driver finish handing the video memory back
+      await new Promise((resolve) => setTimeout(resolve, 500))
+    }
   }
 
   return () => {
