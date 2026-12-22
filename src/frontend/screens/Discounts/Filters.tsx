@@ -1,6 +1,5 @@
 import { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MenuItem } from '@mui/material'
 import { Eye, EyeOff, Heart, Layers, type LucideIcon } from 'lucide-react'
 import { Button, Chip, FilterSection } from 'frontend/components/UI'
 import { Icon } from 'frontend/components/UI/basics'
@@ -79,9 +78,9 @@ export default function DiscountFilters({
         extraClass="discountFilters__dropdown"
       >
         {options.map(([value, label]) => (
-          <MenuItem key={value} value={value}>
+          <option key={value} value={value}>
             {label}
-          </MenuItem>
+          </option>
         ))}
       </SelectField>
     </FilterSection>

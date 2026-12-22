@@ -97,7 +97,7 @@ export default function ControllerHints() {
         )
       }
     }
-    if (target.closest('.contextMenu')) {
+    if (target.closest('.Menu')) {
       return {
         main: select,
         back: t('controller.hints.back', 'Back'),
@@ -118,7 +118,7 @@ export default function ControllerHints() {
         back: t('controller.hints.close_dialog', 'Close dialog')
       }
     }
-    if (target.closest('.MuiList-root')) {
+    if (target.tagName === 'OPTION') {
       return {
         main: select,
         back: t('controller.hints.close_options', 'Close options')

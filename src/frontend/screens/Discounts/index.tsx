@@ -2,7 +2,6 @@ import './index.scss'
 
 import { useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MenuItem } from '@mui/material'
 
 import type { CatalogProduct, GogDealsRegion } from 'common/types/discounts'
 import { DismissibleBanner, UpdateComponent } from 'frontend/components/UI'
@@ -70,16 +69,15 @@ function Choice({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         extraClass="discountsScreen__regionSelect"
-        displayEmpty
       >
-        <MenuItem value="">
+        <option value="">
           {t('discounts.region.auto', 'Auto ({{code}})', { code: automatic })}
-        </MenuItem>
+        </option>
         {options.map(({ code, label, currency }) => (
-          <MenuItem key={code} value={code}>
+          <option key={code} value={code}>
             {label}
             <span className="discountsScreen__regionCurrency">{currency}</span>
-          </MenuItem>
+          </option>
         ))}
       </SelectField>
     </div>

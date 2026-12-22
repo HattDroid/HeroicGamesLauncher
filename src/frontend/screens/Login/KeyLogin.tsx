@@ -7,7 +7,6 @@ import {
   RefreshCw,
   X
 } from 'lucide-react'
-import { Paper, Stack, Typography } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import { Button, Icon } from 'frontend/components/UI'
 import { loginPage, sidInfoPage } from 'frontend/helpers'
@@ -102,11 +101,9 @@ function KeyLogin({
       <div className="loginInstructions">
         <strong>{t('welcome', 'Welcome!')}</strong>
         {children(
-          <Paper variant="outlined" className="login-link">
-            <Typography variant="subtitle1" paddingLeft={2}>
-              {url}
-            </Typography>
-            <Stack direction="row" spacing={1}>
+          <div className="login-link">
+            <span className="login-link__url">{url}</span>
+            <div className="login-link__actions">
               <Button
                 variant="secondary"
                 size="sm"
@@ -126,8 +123,8 @@ function KeyLogin({
               >
                 {t('button.open')}
               </Button>
-            </Stack>
-          </Paper>
+            </div>
+          </div>
         )}
       </div>
       <div className="sid-input-wrapper">

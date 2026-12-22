@@ -1,4 +1,5 @@
 import {
+  ChangeEvent,
   CSSProperties,
   useContext,
   useEffect,
@@ -20,12 +21,6 @@ import { useSetting, hasHelp } from 'frontend/hooks'
 import { useSettingsContext } from 'frontend/hooks/useSettingsContext'
 import SettingsContext from '../Settings/SettingsContext'
 import './index.css'
-import { MenuItem, SelectChangeEvent } from '@mui/material'
-
-const ZOOM_MARKS = [60, 100, 150, 200].map((value) => ({
-  value,
-  label: `${value}%`
-}))
 
 const getCssValue = (name: string) =>
   getComputedStyle(document.documentElement).getPropertyValue(name).trim()
@@ -78,12 +73,12 @@ function Accessibility() {
     )
   }, [])
 
-  const handleContentFontFamily = (event: SelectChangeEvent) => {
+  const handleContentFontFamily = (event: ChangeEvent<HTMLSelectElement>) => {
     setSecondaryFontFamily(event.target.value)
     setContentFont(event.target.value)
   }
 
-  const handleActionsFontFamily = (event: SelectChangeEvent) => {
+  const handleActionsFontFamily = (event: ChangeEvent<HTMLSelectElement>) => {
     setPrimaryFontFamily(event.target.value)
     setActionFont(event.target.value)
   }
@@ -92,9 +87,9 @@ function Accessibility() {
     return fonts.map((font) => {
       const style: CSSProperties = { fontFamily: font }
       return (
-        <MenuItem key={font} value={font} style={style}>
+        <option key={font} value={font} style={style}>
           {font}
-        </MenuItem>
+        </option>
       )
     })
   }, [fonts])
@@ -120,13 +115,16 @@ function Accessibility() {
           >
             <SliderField
               htmlId="zoomLevel"
-              label={`${t('accessibility.zoom', 'Zoom')} (${zoomPercent}%)`}
+              label={t('accessibility.zoom', 'Zoom')}
               value={zoomPercent}
               onChange={setZoomPercent}
               min={60}
               max={200}
               step={10}
-              marks={ZOOM_MARKS}
+              marks={[
+                { value: 60, label: '60%' },
+                { value: 200, label: '200%' }
+              ]}
             />
             <ThemeSelector />
           </SettingsCard>

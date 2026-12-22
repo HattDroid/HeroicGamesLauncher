@@ -138,9 +138,7 @@ describe('settingsFocus', () => {
       <div class="discountFilters">
         <button id="before">Before</button>
         <div class="rangeSlider">
-          <span class="MuiSlider-root">
-            <span class="MuiSlider-thumb" id="thumb" tabindex="0"></span>
-          </span>
+          <input type="range" class="Slider" id="thumb" />
         </div>
         <button id="after">After</button>
       </div>
@@ -175,9 +173,9 @@ describe('settingsFocus', () => {
         <button role="tab" aria-controls="tabpanel-store">Store</button>
       </div>
       <div role="tabpanel" id="tabpanel-library"><button id="card">Card</button></div>
-      <div class="MuiDialog-root">
-        <div class="MuiDialog-container">
-          <div class="MuiDialog-paper Modal" role="dialog">
+      <div class="Modal__backdrop">
+        <div class="container">
+          <div class="Modal" role="dialog">
             <button id="confirm">Uninstall</button>
           </div>
         </div>
@@ -198,8 +196,8 @@ describe('settingsFocus', () => {
         <button role="tab" aria-selected="true" aria-controls="tabpanel-page">Library</button>
         <button role="tab" aria-controls="tabpanel-page-two">Store</button>
       </div>
-      <div class="MuiDialog-root">
-        <div role="dialog" class="MuiDialog-paper">
+      <div class="Modal__backdrop">
+        <div role="dialog" class="Modal">
           <div role="tablist" id="dialog-tabs" data-gamepad-tabs="true">
             <button role="tab" aria-selected="true" aria-controls="tabpanel-game">Game</button>
             <button role="tab" aria-controls="tabpanel-saves">Saves</button>
@@ -222,8 +220,8 @@ describe('settingsFocus', () => {
         <button role="tab" aria-selected="true" aria-controls="tabpanel-library">Library</button>
         <button role="tab" aria-controls="tabpanel-store">Store</button>
       </div>
-      <div class="MuiDialog-root">
-        <div role="dialog" class="MuiDialog-paper">
+      <div class="Modal__backdrop">
+        <div role="dialog" class="Modal">
           <button id="confirm">Uninstall</button>
         </div>
       </div>
@@ -234,7 +232,7 @@ describe('settingsFocus', () => {
     )
     rememberGamepadTabListForFocus(document.getElementById('confirm'))
 
-    document.querySelector('.MuiDialog-root')?.remove()
+    document.querySelector('.Modal__backdrop')?.remove()
     expect(getPreferredTabList()).toBeNull()
   })
 

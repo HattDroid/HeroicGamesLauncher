@@ -1,17 +1,20 @@
 
 import React, {
+  KeyboardEvent,
   ReactNode,
-  useCallback,
   useContext,
-  useEffect,
+  useLayoutEffect,
   useRef,
   useState
 } from 'react'
-import { Dialog as MuiDialog, IconButton } from '@mui/material'
+import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import classNames from 'classnames'
 import { Icon } from 'frontend/components/UI/basics'
 import ContextProvider from 'frontend/state/ContextProvider'
+
+const FOCUSABLE =
+  'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])'
 
 type ModalSize = 'sm' | 'md' | 'lg'
 type ModalTone = 'default' | 'destructive' | 'error'
@@ -40,57 +43,90 @@ export const Modal: React.FC<ModalProps> = ({
   const [open, setOpen] = useState(true)
   const { disableDialogBackdropClose } = useContext(ContextProvider)
 
-  // Captured during the first render, before MUI moves focus into the dialog.
-  const previouslyFocused = useRef<HTMLElement | null>(null)
-  if (previouslyFocused.current === null) {
-    previouslyFocused.current = document.activeElement as HTMLElement | null
-  }
+  const dialog = useRef<HTMLDivElement>(null)
+  const isBackdropPressed = useRef(false)
 
-  useEffect(() => {
-    // MUI focuses the dialog paper on open; restore the opener on unmount so
-    // the gamepad does not end up with nothing focused.
-    const opener = previouslyFocused.current
+  // A field of the dialog can have the focus right after the first render
+  const [focusedBefore] = useState(() => document.activeElement)
+  useLayoutEffect(() => {
+    let opener = document.activeElement as HTMLElement | null
+    if (dialog.current?.contains(opener)) opener = focusedBefore as HTMLElement
+    else dialog.current?.focus()
+    // Or the gamepad ends up with nothing focused
     return () => {
       if (opener?.isConnected) opener.focus()
     }
   }, [])
 
-  const close = useCallback(() => {
+  const close = () => {
     setOpen(false)
     onClose()
-  }, [onClose])
+  }
 
-  return (
-    <MuiDialog
-      open={open}
-      onClose={(e, reason) => {
-        if (disableBackdropClose && reason === 'backdropClick') return
-        if (disableDialogBackdropClose && reason === 'backdropClick') return
-        close()
+  const onKeyDown = (event: KeyboardEvent) => {
+    const { key, shiftKey, target } = event
+    // An open select closes itself
+    if (key === 'Escape' && (target as Element).tagName !== 'OPTION') {
+      event.stopPropagation()
+      close()
+    } else if (key === 'Tab') {
+      event.stopPropagation()
+      const controls = Array.from(
+        dialog.current!.querySelectorAll<HTMLElement>(FOCUSABLE)
+      ).filter(
+        (control) =>
+          !control.matches(':disabled') && control.getClientRects().length
+      )
+      const isAtStart = target === dialog.current || target === controls[0]
+      if (shiftKey ? isAtStart : target === controls.at(-1)) {
+        event.preventDefault()
+        controls.at(shiftKey ? -1 : 0)?.focus()
+      }
+    }
+  }
+
+  if (!open) return null
+
+  return createPortal(
+    <div
+      className="Modal__backdrop"
+      onKeyDown={onKeyDown}
+      onMouseDown={({ target, currentTarget }) => {
+        isBackdropPressed.current = target === currentTarget
       }}
-      scroll="paper"
-      maxWidth={false}
-      PaperProps={{
-        className: classNames(
+      onClick={({ target, currentTarget }) => {
+        const isAllowed = !disableBackdropClose && !disableDialogBackdropClose
+        if (target === currentTarget && isBackdropPressed.current && isAllowed)
+          close()
+      }}
+    >
+      <div
+        ref={dialog}
+        role="dialog"
+        aria-modal="true"
+        tabIndex={-1}
+        className={classNames(
           'Modal',
           `Modal--${size}`,
           `Modal--${tone}`,
           { 'Modal--fullHeight': fullHeight },
           className
-        )
-      }}
-    >
-      <IconButton
-        aria-label="close"
-        className="Modal__closeButton"
-        onClick={close}
-        // showCloseButton used for gamepad back actions, should always be in DOM
-        sx={{ display: showCloseButton ? 'inline-flex' : 'none' }}
+        )}
       >
-        <Icon glyph={X} size="lg" />
-      </IconButton>
-      {children}
-    </MuiDialog>
+        <button
+          type="button"
+          aria-label="close"
+          className="Modal__closeButton"
+          onClick={close}
+          // Used by the gamepad to go back, so it always exists
+          hidden={!showCloseButton}
+        >
+          <Icon glyph={X} size="lg" />
+        </button>
+        {children}
+      </div>
+    </div>,
+    document.body
   )
 }
 

@@ -24,7 +24,6 @@ import { getGameInfo, handleQuit } from 'frontend/helpers'
 import { hasProgress } from 'frontend/hooks/hasProgress'
 import { useInstallProgress } from 'frontend/state/InstallProgress'
 import { DownloadManagerState, Runner, DMQueueElement } from 'common/types'
-import Badge from '@mui/material/Badge'
 import { Icon } from 'frontend/components/UI/basics'
 import { ProgressBar } from 'frontend/components/UI/UpdateComponent'
 import {
@@ -167,12 +166,10 @@ export const CurrentDownload = React.memo(function CurrentDownload({
       className="currentDownload"
     >
       <span className="statusIcon" title={`${getStatus()} - ${gameTitle}`}>
-        <Badge
-          badgeContent={`${Math.round(progress.percent ?? 0)}%`}
-          color="primary"
-        >
-          <Icon glyph={Download} size="xl" />
-        </Badge>
+        <Icon glyph={Download} size="xl" />
+        <span className="statusIcon__percent">
+          {Math.round(progress.percent ?? 0)}%
+        </span>
       </span>
 
       <div className="full-size">

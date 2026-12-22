@@ -4,12 +4,12 @@ import GameContext from '../../GameContext'
 import { Cloud, CloudOff } from 'lucide-react'
 import { GameInfo, SyncType } from 'common/types'
 import { GOGCloudSavesLocation } from 'common/types/gog'
-import { InfoIcon } from 'frontend/components/UI/basics'
+import { InfoIcon, MenuItem } from 'frontend/components/UI/basics'
+import { Menu } from 'frontend/components/UI/Menu'
 import type { DetailItem } from 'frontend/components/UI/layout'
 import { useSetting } from 'frontend/hooks'
 import { syncSaves } from 'frontend/helpers'
-import { Menu, MenuItem, Divider } from '@mui/material'
-import { ToggleSwitch } from 'frontend/components/UI'
+import { Divider, ToggleSwitch } from 'frontend/components/UI'
 import ContextProvider from 'frontend/state/ContextProvider'
 
 interface CloudSaveDetail {
@@ -31,9 +31,8 @@ export const useCloudSaveDetail = (gameInfo: GameInfo): CloudSaveDetail => {
   const [savesPath] = useSetting('savesPath', '')
   const [gogSaves] = useSetting('gogSaves', [])
 
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
+  const [position, setPosition] = useState<{ top: number; left: number }>()
   const [isSyncing, setIsSyncing] = useState(false)
-  const open = Boolean(anchorEl)
 
   const unavailable =
     !gameSettings ||
@@ -45,11 +44,12 @@ export const useCloudSaveDetail = (gameInfo: GameInfo): CloudSaveDetail => {
   const showCloudSaveInfo = cloud_save_enabled && !is.linuxNative
 
   const handleOpen = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(event.currentTarget)
+    const { bottom, left } = event.currentTarget.getBoundingClientRect()
+    setPosition({ top: bottom, left })
   }
 
   const handleClose = () => {
-    setAnchorEl(null)
+    setPosition(undefined)
   }
 
   const executeSync = async (syncType: SyncType) => {
@@ -159,7 +159,7 @@ export const useCloudSaveDetail = (gameInfo: GameInfo): CloudSaveDetail => {
         className="cloudSaves__trigger"
         onClick={handleOpen}
         aria-haspopup="menu"
-        aria-expanded={open}
+        aria-expanded={!!position}
       >
         {statusLabel}
       </button>
@@ -188,15 +188,8 @@ export const useCloudSaveDetail = (gameInfo: GameInfo): CloudSaveDetail => {
 
   return {
     item: showCloudSaveInfo ? supportedItem : unsupportedItem,
-    menu: showCloudSaveInfo ? (
-      <Menu
-        id="cloud-saves-menu"
-        anchorEl={anchorEl}
-        open={open}
-        onClose={handleClose}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-        transformOrigin={{ vertical: 'top', horizontal: 'left' }}
-      >
+    menu: showCloudSaveInfo && position && (
+      <Menu position={position} onClose={handleClose}>
         {syncCommands.map((command) => (
           <MenuItem
             key={command.value}
@@ -210,16 +203,14 @@ export const useCloudSaveDetail = (gameInfo: GameInfo): CloudSaveDetail => {
         <MenuItem onClick={handleOpenFolder} disabled={disableItem}>
           {t('open-saves-folder', 'Open Saves Folder')}
         </MenuItem>
-        <MenuItem>
-          <ToggleSwitch
-            title={tCommon('setting.autosync')}
-            htmlId="autosync"
-            value={autoSyncSaves}
-            handleChange={() => setAutoSyncSaves(!autoSyncSaves)}
-            disabled={disableItem || isSyncing}
-          />
-        </MenuItem>
+        <ToggleSwitch
+          title={tCommon('setting.autosync')}
+          htmlId="autosync"
+          value={autoSyncSaves}
+          handleChange={() => setAutoSyncSaves(!autoSyncSaves)}
+          disabled={disableItem || isSyncing}
+        />
       </Menu>
-    ) : null
+    )
   }
 }

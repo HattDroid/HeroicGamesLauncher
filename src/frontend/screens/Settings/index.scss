@@ -544,9 +544,6 @@ a {
   margin-block: var(--space-md);
 }
 
-.Settings .systeminfo .MuiPaper-root h3,
-.Settings .systeminfo .MuiPaper-root h4,
-.Settings .systeminfo .MuiPaper-root h5,
 .Settings .systeminfo .infoBox h3,
 .Settings .systeminfo .infoBox h4,
 .Settings .systeminfo .infoBox h5 {
@@ -556,9 +553,7 @@ a {
   color: var(--on-panel, var(--text-default));
 }
 
-.Settings .systeminfo .MuiPaper-root p,
 .Settings .systeminfo .infoBox p,
-.Settings .systeminfo .MuiPaper-root span,
 .Settings .systeminfo .infoBox span {
   color: var(--on-panel-muted, var(--text-secondary));
   line-height: 1.6;
@@ -582,58 +577,6 @@ a {
 }
 
 /* --- sliders --- */
-
-.Settings .MuiSlider-root {
-  width: 100%;
-  color: var(--navbar-accent, var(--accent));
-  padding-block: 6px;
-}
-
-.Settings .MuiSlider-rail {
-  height: 6px;
-  border-radius: 999px;
-  background: var(--input-background);
-  opacity: 1;
-}
-
-.Settings .MuiSlider-track {
-  height: 6px;
-  border: none;
-  border-radius: 999px;
-  background: var(--navbar-accent, var(--accent));
-}
-
-.Settings .MuiSlider-thumb {
-  width: 18px;
-  height: 18px;
-  background: var(--ink-on-accent, #ffffff);
-  border: 3px solid var(--navbar-accent, var(--accent));
-  box-shadow: none;
-}
-
-.Settings .MuiSlider-thumb:hover,
-.Settings .MuiSlider-thumb.Mui-focusVisible {
-  box-shadow: 0 0 0 6px color-mix(in oklab, var(--accent) 24%, transparent);
-}
-
-.Settings .MuiSlider-markLabel {
-  top: 24px;
-  font-family: var(--primary-font-family);
-  font-size: var(--text-xs);
-  color: var(--on-panel-muted, var(--text-secondary));
-}
-
-.Settings .MuiSlider-markLabel[data-index='0'] {
-  transform: translateX(0);
-}
-
-.Settings .MuiSlider-markLabel[data-index='1'] {
-  transform: translateX(-100%);
-}
-
-.Settings .MuiSlider-root + * {
-  margin-block-end: var(--space-2xs);
-}
 
 .SettingsCard .fieldCaption {
   display: flex;
@@ -981,6 +924,22 @@ details {
   > input[type='text'] {
     height: 53px;
   }
+}
+
+.CategorySettings__row {
+  display: flex;
+  gap: 16px;
+}
+
+.CategorySettings__divider {
+  margin-block: 32px;
+}
+
+.CategorySettings__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding-bottom: 32px;
 }
 
 .CategorySettings__addButton {

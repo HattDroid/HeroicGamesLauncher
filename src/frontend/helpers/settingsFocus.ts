@@ -11,16 +11,9 @@ export const GAMEPAD_TABLIST_EVENT = 'gamepad-tablist-changed'
 const CONTROL_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), ' +
   'select:not([disabled]), textarea:not([disabled]), ' +
-  '[tabindex]:not([tabindex="-1"]), .MuiSelect-select'
+  '[tabindex]:not([tabindex="-1"])'
 
-/*
- * MUI's Dialog puts `role="dialog"` on the paper and never sets `aria-modal`,
- * and it can also focus the portal root, so `.MuiDialog-root` is needed too.
- * The hand-rolled modals (login, console overlay) mark themselves with
- * `aria-modal="true"`. Keep every modal check on this one selector.
- */
-export const MODAL_SELECTOR =
-  '.MuiDialog-root, [role="dialog"], [aria-modal="true"]'
+export const MODAL_SELECTOR = '[role="dialog"], [aria-modal="true"]'
 
 function isGamepadFocusable(element: HTMLElement): boolean {
   if (element.closest(`[${GAMEPAD_SKIP_ATTR}]`)) return false
@@ -28,7 +21,7 @@ function isGamepadFocusable(element: HTMLElement): boolean {
   if (element.getAttribute('aria-disabled') === 'true') return false
   if (element.hidden || element.getClientRects().length === 0) return false
 
-  return element.tabIndex >= 0 || element.classList.contains('MuiSelect-select')
+  return element.tabIndex >= 0
 }
 
 export function getFocusableControls(scope: HTMLElement): HTMLElement[] {

@@ -16,7 +16,6 @@ import { ControllerHints, Help, OfflineMessage } from './components/UI'
 import DialogHandler from './components/UI/DialogHandler'
 import WindowControls from './components/UI/WindowControls'
 import classNames from 'classnames'
-import { ThemeProvider, createTheme } from '@mui/material/styles'
 import LogFileUploadDialog from './components/UI/LogFileUploadDialog'
 import UploadedLogFilesList from './screens/Settings/sections/LogSettings/UploadedLogFilesList'
 import { TourProvider } from './state/TourContext'
@@ -67,23 +66,6 @@ function Root() {
 
   const isConsoleMode = useLocation().pathname.startsWith('/console')
 
-  const theme = createTheme({
-    direction: isRTL ? 'rtl' : 'ltr',
-    typography: {
-      fontFamily: 'var(--primary-font-family)'
-    },
-    components: {
-      MuiPaper: {
-        styleOverrides: {
-          root: {
-            color: 'var(--text-default)',
-            backgroundColor: 'var(--background)'
-          }
-        }
-      }
-    }
-  })
-
   return (
     <div
       id="app"
@@ -99,45 +81,43 @@ function Root() {
       // disable dragging for all elements by default
       onDragStart={(e) => e.preventDefault()}
     >
-      <ThemeProvider theme={theme}>
-        {isConsoleMode ? (
-          <main className="content consoleContent">
-            {/* dialogs and the on-screen keyboard must be reachable from the
-                console UI too, e.g. launch-option pickers and errors */}
+      {isConsoleMode ? (
+        <main className="content consoleContent">
+          {/* dialogs and the on-screen keyboard must be reachable from the
+              console UI too, e.g. launch-option pickers and errors */}
+          <DialogHandler />
+          <LazyModals />
+          <StoreStatusWarning />
+          <LogFileUploadDialog />
+          <UploadedLogFilesList />
+          <Outlet />
+          <dialog className="simple-keyboard-wrapper">
+            <div className="simple-keyboard"></div>
+          </dialog>
+        </main>
+      ) : (
+        <TourProvider>
+          <ConsoleComboListener />
+          <OfflineMessage />
+          <Sidebar />
+          <main className="content">
             <DialogHandler />
             <LazyModals />
             <StoreStatusWarning />
             <LogFileUploadDialog />
             <UploadedLogFilesList />
             <Outlet />
+          </main>
+          <div className="controller">
+            <ControllerHints />
             <dialog className="simple-keyboard-wrapper">
               <div className="simple-keyboard"></div>
             </dialog>
-          </main>
-        ) : (
-          <TourProvider>
-            <ConsoleComboListener />
-            <OfflineMessage />
-            <Sidebar />
-            <main className="content">
-              <DialogHandler />
-              <LazyModals />
-              <StoreStatusWarning />
-              <LogFileUploadDialog />
-              <UploadedLogFilesList />
-              <Outlet />
-              </main>
-            <div className="controller">
-              <ControllerHints />
-              <dialog className="simple-keyboard-wrapper">
-                <div className="simple-keyboard"></div>
-              </dialog>
-            </div>
-            {showOverlayControls && <WindowControls />}
-            {experimentalFeatures.enableHelp && <Help items={help.items} />}
-          </TourProvider>
-        )}
-      </ThemeProvider>
+          </div>
+          {showOverlayControls && <WindowControls />}
+          {experimentalFeatures.enableHelp && <Help items={help.items} />}
+        </TourProvider>
+      )}
     </div>
   )
 }

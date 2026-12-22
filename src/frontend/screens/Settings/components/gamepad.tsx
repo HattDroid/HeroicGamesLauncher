@@ -9,7 +9,6 @@ import {
   type GamepadLayout
 } from 'frontend/helpers/gamepadLayouts'
 import { type RemappableGamepadAction } from 'common/types'
-import { MenuItem } from '@mui/material'
 import { useEffect, useState } from 'react'
 
 export const GamepadDeadzone = () => {
@@ -180,13 +179,13 @@ export const GamepadButtonMapping = () => {
           onChange={(event) => update(action, event.target.value)}
         >
           {BUTTONS.map((button) => (
-            <MenuItem key={button.value} value={String(button.value)}>
+            <option key={button.value} value={String(button.value)}>
               {button.label}
-            </MenuItem>
+            </option>
           ))}
-          <MenuItem value="none">
+          <option value="none">
             {t('settings.gamepad.button.unbound', 'Not bound')}
-          </MenuItem>
+          </option>
         </SelectField>
       ))}
       <Button variant="ghost" size="sm" onClick={reset}>

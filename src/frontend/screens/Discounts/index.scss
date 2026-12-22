@@ -55,16 +55,14 @@
   white-space: nowrap;
 }
 
-.discountsScreen__regionSelect .MuiSelect-select {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  min-width: 160px;
+.discountsScreen__regionSelect select {
+  min-width: 200px;
 }
 
 /* The borderless/rounded dropdown look now lives in SelectField itself; here we
    only tint the inputs with the Deals palette. */
-.discountsScreen .selectFieldWrapper .MuiOutlinedInput-root {
+.discountsScreen .selectFieldWrapper select,
+.discountsScreen .selectButton {
   min-height: 40px;
   color: var(--text-default);
 }
@@ -85,7 +83,7 @@
     width: 100%;
   }
 
-  .discountsScreen__regionSelect.MuiInputBase-root {
+  .discountsScreen__regionSelect {
     flex: 1;
   }
 }

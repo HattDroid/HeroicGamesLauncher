@@ -739,15 +739,6 @@
   cursor: pointer;
 }
 
-.submenu .MuiCircularProgress-root.is-link {
-  width: auto !important;
-  height: auto !important;
-}
-.submenu .MuiCircularProgress-root.is-link svg {
-  width: var(--line-height) !important;
-  height: var(--line-height) !important;
-}
-
 /* Keeps line breaks in move dialogs */
 .steamMoveMessage {
   white-space: pre-line;
@@ -788,13 +779,6 @@
 }
 
 /* Library paths can be long. */
-.SteamMoveModal .selectFieldWrapper .MuiSelect-select.MuiSelect-select {
-  display: block;
-  line-height: var(--field-height);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 
 .SteamMoveModal__text {
   margin: 0;

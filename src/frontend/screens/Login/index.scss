@@ -286,9 +286,12 @@
   margin-top: var(--space-xs);
 }
 
-.sid-modal .login-link .MuiTypography-subtitle1,
-.sid-modal .login-link h6 {
-  padding-inline-start: 0;
+.sid-modal .login-link__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.sid-modal .login-link__url {
   font-size: var(--body-sm);
   color: var(--text-secondary);
   word-break: break-all;

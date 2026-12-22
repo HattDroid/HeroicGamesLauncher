@@ -12,7 +12,6 @@ import {
 import { useSetting } from 'frontend/hooks'
 import type { GameScopeSettings } from 'common/types'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { MenuItem } from '@mui/material'
 import {
   Gauge,
   MonitorCog,
@@ -247,9 +246,9 @@ const Gamescope = () => {
               value={gamescope.upscaleMethod}
             >
               {upscaleMethods.map((el) => (
-                <MenuItem value={el.value} key={el.value}>
+                <option value={el.value} key={el.value}>
                   {el.name}
-                </MenuItem>
+                </option>
               ))}
             </SelectField>
             <div className="rowWithAction">
@@ -329,9 +328,9 @@ const Gamescope = () => {
               value={gamescope.windowType}
             >
               {windowTypes.map((el) => (
-                <MenuItem value={el.value} key={el.value}>
+                <option value={el.value} key={el.value}>
                   {el.name}
-                </MenuItem>
+                </option>
               ))}
             </SelectField>
           </>

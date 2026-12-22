@@ -17,7 +17,6 @@ import { useSetting, hasHelp } from 'frontend/hooks'
 import { SliderField } from 'frontend/components/UI/fields'
 import ContextProvider from 'frontend/state/ContextProvider'
 import SettingsContext from '../SettingsContext'
-import { MenuItem, SelectChangeEvent } from '@mui/material'
 import {
   type SteamLinuxRuntimeSettings as Settings,
   type SteamWindowsRuntimeStatus
@@ -320,7 +319,7 @@ export const AureliaDaemonIdleTimeout = () => {
 
   if (minutes === undefined) return <></>
 
-  const handleChange = async (event: SelectChangeEvent) => {
+  const handleChange = async (event: ChangeEvent<HTMLSelectElement>) => {
     const previous = { minutes, withHeroic }
     const linked = event.target.value === WITH_HEROIC
     setSaving(true)
@@ -366,18 +365,18 @@ export const AureliaDaemonIdleTimeout = () => {
       onChange={(event) => void handleChange(event)}
     >
       {withHeroic !== undefined && (
-        <MenuItem value={WITH_HEROIC}>
+        <option value={WITH_HEROIC}>
           {t('setting.aurelia-idle-timeout-heroic', 'Zero closes')}
-        </MenuItem>
+        </option>
       )}
       {options.map((value) => (
-        <MenuItem key={value} value={String(value)}>
+        <option key={value} value={String(value)}>
           {value === 0
             ? t('setting.aurelia-idle-timeout-never', 'Never')
             : t('setting.aurelia-idle-timeout-minutes', '{{count}} minutes', {
                 count: value
               })}
-        </MenuItem>
+        </option>
       ))}
     </SelectField>
   )
@@ -668,16 +667,16 @@ export function WindowsSteamRuntime() {
             onChange={(event) => void setRunner(event.target.value)}
             disabled={busy}
           >
-            <MenuItem value="">
+            <option value="">
               {t(
                 'setting.windowsSteamRuntime.wineVersionAutomatic',
                 'Automatic (recommended)'
               )}
-            </MenuItem>
+            </option>
             {runnerOptions.map((wine) => (
-              <MenuItem key={wine.bin} value={wine.bin}>
+              <option key={wine.bin} value={wine.bin}>
                 {wine.name}
-              </MenuItem>
+              </option>
             ))}
           </SelectField>
           {status.winePrefix && (

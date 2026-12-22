@@ -1,7 +1,6 @@
 import { ComponentType, ReactNode, useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
-import { MenuItem } from '@mui/material'
 import { TriangleAlert } from 'lucide-react'
 import { AppSettings, Runner, WineInstallation } from 'common/types'
 import { formatSize } from 'common/format'
@@ -253,9 +252,9 @@ const SaveBackupSize = () => {
       value={maxSize.toString()}
     >
       {[1, 2, 5, 10].map((gib) => (
-        <MenuItem key={gib} value={gib}>
+        <option key={gib} value={gib}>
           {formatSize(gib * 1024 ** 3, units)}
-        </MenuItem>
+        </option>
       ))}
     </SelectField>
   )
@@ -792,9 +791,9 @@ const FsrSharpness = () => {
       extraClass="smaller"
     >
       {[1, 2, 3, 4, 5].map((n) => (
-        <MenuItem key={n} value={n}>
+        <option key={n} value={n}>
           {n}
-        </MenuItem>
+        </option>
       ))}
     </SelectField>
   )

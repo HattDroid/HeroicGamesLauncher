@@ -53,6 +53,17 @@
   &.collapsed {
     .statusIcon {
       display: block;
+      position: relative;
+    }
+    .statusIcon__percent {
+      position: absolute;
+      top: -8px;
+      left: 60%;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--ink-on-accent, #000000);
+      font-size: 10px;
     }
     .full-size {
       display: none;
@@ -370,97 +381,178 @@
   grid-template-areas: 'label' 'select';
 }
 
-.selectFieldWrapper .MuiOutlinedInput-root {
-  border-radius: var(--field-radius);
+.selectFieldWrapper select,
+.selectButton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs-fixed);
   grid-area: select;
+  box-sizing: border-box;
   width: 100%;
+  min-width: 100px;
   height: var(--field-height);
-  background-color: var(--select-background);
-  font-family: var(--primary-font-family);
-  font-weight: var(--regular);
-  font-size: var(--body-md);
-  color: var(--field-color);
+  margin: 0;
+  padding: 0 var(--space-md-fixed);
+  overflow: hidden;
   border: 1px solid var(--select-border);
-  box-shadow: none;
+  border-radius: var(--field-radius);
+  background: var(--select-background);
+  color: var(--field-color);
+  font-family: var(--primary-font-family);
+  font-size: var(--body-md);
+  font-weight: var(--regular);
+  text-align: start;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background-color 150ms ease,
     border-color 150ms ease,
     box-shadow 150ms ease;
-  background-image:
-    linear-gradient(45deg, transparent 50%, var(--text-secondary) 50%),
-    linear-gradient(135deg, var(--text-secondary) 50%, transparent 50%),
-    linear-gradient(to right, #ccc, #ccc);
-  background-position:
-    calc(100% - 20px) calc(50% + 1px),
-    calc(100% - 15px) calc(50% + 1px),
-    calc(100% - 40px) 50%;
-  background-size:
-    5px 5px,
-    5px 5px,
-    1px 70%;
-  background-repeat: no-repeat;
-  margin: 0;
-  -webkit-box-sizing: border-box;
-  -moz-box-sizing: border-box;
-  box-sizing: border-box;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  min-width: 100px;
 }
 
-/* Borderless: drop MUI's outlined fieldset border too */
-.selectFieldWrapper .MuiOutlinedInput-notchedOutline {
-  border: none;
+.selectFieldWrapper select,
+.selectFieldWrapper select::picker(select) {
+  appearance: base-select;
 }
 
-.selectFieldWrapper .MuiSelect-select.MuiSelect-select.MuiSelect-select {
+.selectFieldWrapper select:hover,
+.selectButton:hover {
+  background-color: var(--select-background-hover);
+  border-color: var(--select-border-hover);
+}
+
+.selectFieldWrapper select:focus,
+.selectButton:focus {
+  outline: none;
+  border-color: var(--field-border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 20%, transparent);
+}
+
+.selectFieldWrapper select:disabled,
+.selectButton:disabled {
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.selectFieldWrapper select::picker-icon,
+.selectButton::after {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: -3px 2px 0 auto;
+  border: solid var(--text-secondary);
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+}
+
+.selectFieldWrapper.isRTL select::picker-icon,
+.selectFieldWrapper.isRTL .selectButton::after {
+  margin-inline: 2px auto;
+}
+
+.selectFieldWrapper__icon {
   display: flex;
-  align-items: center;
-  padding-inline: var(--space-md-fixed) 44px;
-}
-
-.selectFieldWrapper .MuiSelect-icon {
-  right: 14px;
-}
-
-/* Icon inset matches plain text */
-.selectFieldWrapper.hasStartIcon .MuiOutlinedInput-root {
-  padding-inline-start: var(--space-md-fixed);
-}
-
-.selectFieldWrapper.hasStartIcon
-  .MuiInputAdornment-root.MuiInputAdornment-positionStart {
-  margin: 0;
-  margin-inline-end: var(--space-xs-fixed);
+  grid-area: select;
+  z-index: 1;
+  align-self: center;
+  justify-self: start;
+  margin-inline-start: var(--space-md-fixed);
   color: var(--text-secondary);
+  pointer-events: none;
 }
 
-.selectFieldWrapper.hasStartIcon:not(.isRTL)
-  .MuiSelect-select.MuiSelect-select.MuiSelect-select {
-  /* Divider sits 40px from edge */
-  padding-inline: 0 calc(40px + var(--space-md-fixed));
+.selectFieldWrapper__icon svg {
+  width: 18px;
+  height: 18px;
 }
 
-.selectFieldWrapper.isRTL .MuiSelect-select.MuiSelect-select.MuiSelect-select {
-  padding-inline: var(--space-md-fixed) 44px;
+.selectFieldWrapper.hasStartIcon select {
+  padding-inline-start: calc(
+    var(--space-md-fixed) + 18px + var(--space-xs-fixed)
+  );
 }
 
-.selectFieldWrapper.isRTL .MuiSelect-icon {
-  right: auto;
-  left: 14px;
+.selectFieldWrapper select::picker(select),
+.Menu {
+  box-sizing: border-box;
+  padding: var(--space-2xs);
+  overflow: auto;
+  border: none;
+  border-radius: var(--field-radius);
+  background: var(--modal-background, var(--background));
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+  color: var(--text-default);
 }
 
-.MuiPopover-root .MuiPaper-root {
-  color: var(--text-secondary);
-  background-color: var(--input-background);
+.selectFieldWrapper select::picker(select) {
+  margin-block: var(--space-xs-fixed);
 }
 
-.selectFieldWrapper.isRTL .MuiOutlinedInput-root {
-  background-position:
-    15px calc(50% + 1px),
-    20px calc(50% + 1px),
-    40px 50%;
+.selectFieldWrapper option {
+  gap: var(--space-xs-fixed);
+  padding: var(--space-xs-fixed) var(--space-sm-fixed);
+  border-radius: 8px;
+  color: var(--text-default);
+}
+
+.selectFieldWrapper option::checkmark {
+  display: none;
+}
+
+.selectFieldWrapper option svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.selectFieldWrapper option:hover,
+.selectFieldWrapper option:focus {
+  outline: none;
+  background: color-mix(
+    in oklab,
+    var(--selected, var(--accent)) 12%,
+    var(--input-background)
+  );
+}
+
+.selectFieldWrapper option:checked {
+  background: color-mix(
+    in oklab,
+    var(--selected, var(--accent)) 18%,
+    var(--input-background)
+  );
+}
+
+.selectFieldWrapper option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.Menu__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+}
+
+.Menu {
+  position: fixed;
+  z-index: 1300;
+  min-width: 220px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+}
+
+.Menu .MenuItem:not(.MenuItem--danger) {
+  color: var(--text-default);
+}
+
+.Menu .MenuItem__icon svg {
+  fill: none;
+}
+
+.Menu .ToggleSwitch {
+  margin: var(--space-2xs) var(--space-sm-fixed);
 }
 
 .selectFieldWrapper label {
@@ -483,26 +575,7 @@
   grid-template-areas: 'label' 'description' 'select';
 }
 
-.selectFieldWrapper select:disabled {
-  cursor: not-allowed;
-}
-
 /* MUI's disabled text is unreadable */
-.selectFieldWrapper .MuiOutlinedInput-root.Mui-disabled,
-.selectFieldWrapper .MuiSelect-select.Mui-disabled {
-  color: var(--text-secondary);
-  -webkit-text-fill-color: var(--text-secondary);
-  cursor: not-allowed;
-}
-
-.selectFieldWrapper.small select {
-  width: clamp(150px, 10rem, 372px);
-}
-
-.selectFieldWrapper.smaller select {
-  width: 66px;
-  text-indent: 11px;
-}
 
 .selectFieldWrapper.small,
 .selectFieldWrapper.smaller {
@@ -513,15 +586,6 @@
 .selectFieldWrapper.small label,
 .selectFieldWrapper.smaller label {
   margin: 0px var(--space-md);
-}
-
-.selectFieldWrapper select > option {
-  background: var(--navbar-background);
-  height: 40px;
-  color: var(--text-secondary);
-  text-indent: 22px;
-  font-size: var(--body-md);
-  border-radius: var(--radius-sm);
 }
 
 .selectFieldWrapper.rightButtons {
@@ -548,66 +612,12 @@
   justify-self: center;
 }
 
-.selectFieldWrapper .MuiOutlinedInput-root:hover {
-  background-color: var(--select-background-hover);
-  border-color: var(--select-border-hover);
-}
-
-.selectFieldWrapper .MuiOutlinedInput-root.Mui-focused {
-  outline: none;
-  border-color: var(--field-border-focus);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 20%, transparent);
-}
-
 .selectFieldWrapper label {
   margin-bottom: var(--space-xs-fixed);
   font-family: var(--primary-font-family);
   font-size: var(--body-sm);
   font-weight: var(--medium);
   color: var(--field-label-color);
-}
-
-.MuiPopover-root .MuiPaper-root.MuiMenu-paper {
-  margin-top: var(--space-xs-fixed);
-  border-radius: var(--field-radius);
-  background: var(--modal-background, var(--background));
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
-}
-
-.MuiPopover-root .MuiPaper-root.MuiMenu-paper .MuiList-root {
-  padding: var(--space-2xs);
-}
-
-.MuiPopover-root .MuiPaper-root.MuiMenu-paper .MuiMenuItem-root {
-  gap: var(--space-xs-fixed);
-  padding: var(--space-xs-fixed) var(--space-sm-fixed);
-  border-radius: 8px;
-  font-family: var(--primary-font-family);
-  font-size: var(--body-md);
-  color: var(--text-default);
-  transition: background-color 150ms ease;
-}
-
-.MuiPopover-root .MuiPaper-root.MuiMenu-paper .MuiMenuItem-root:hover,
-.MuiPopover-root
-  .MuiPaper-root.MuiMenu-paper
-  .MuiMenuItem-root.Mui-focusVisible,
-.MuiMenuItem-root:hover,
-.MuiMenuItem-root.Mui-focusVisible {
-  background-color: color-mix(
-    in oklab,
-    var(--selected, var(--accent)) 12%,
-    var(--input-background)
-  ) !important;
-}
-
-.MuiPopover-root .MuiPaper-root.MuiMenu-paper .MuiMenuItem-root.Mui-selected {
-  background-color: color-mix(
-    in oklab,
-    var(--selected, var(--accent)) 18%,
-    var(--input-background)
-  ) !important;
-  color: var(--text-default) !important;
 }
 
 .wineVersionOption {
@@ -650,17 +660,70 @@
   color: var(--field-label-color, var(--text-secondary));
 }
 
-.sliderFieldWrapper .sliderStyle {
-  margin: 0;
-  padding-block: var(--space-xs-fixed);
+.sliderFieldWrapper output {
+  margin-inline-start: var(--space-2xs);
+  color: var(--accent);
 }
 
-.sliderFieldWrapper--withMarks .sliderStyle {
-  margin-block-end: var(--space-2xl-fixed);
-}
-
-.sliderFieldWrapper .MuiSlider-markLabel {
+.sliderFieldWrapper__marks {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--primary-font-family);
+  font-size: var(--text-xs);
   color: var(--on-panel-muted, var(--text-secondary));
+}
+
+.Slider {
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.Slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--navbar-accent, var(--accent)) var(--to),
+    var(--input-background) var(--to)
+  );
+}
+
+.Slider:dir(rtl)::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to left,
+    var(--navbar-accent, var(--accent)) var(--to),
+    var(--input-background) var(--to)
+  );
+}
+
+.Slider::-webkit-slider-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  margin-top: -6px;
+  border: 3px solid var(--navbar-accent, var(--accent));
+  border-radius: 50%;
+  background: var(--ink-on-accent, #ffffff);
+  transition: box-shadow 150ms ease;
+}
+
+.Slider:focus {
+  outline: none;
+}
+
+.Slider::-webkit-slider-thumb:hover,
+.Slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 6px color-mix(in oklab, var(--accent) 24%, transparent);
+}
+
+.Slider:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .textInputFieldWrapper {
@@ -736,9 +799,7 @@
   padding: var(--space-3xs) var(--space-2xs);
   &:disabled {
     opacity: 0.7;
-    .MuiSvgIcon-root {
-      cursor: not-allowed;
-    }
+    cursor: not-allowed;
   }
 }
 
@@ -1948,13 +2009,8 @@ body.gamepad-active
   margin-bottom: var(--space-sm-fixed);
 }
 
-.progressDialog.linearProgress {
+.progressDialog__bar {
   margin-top: var(--space-sm-fixed);
-  background-color: var(--primary);
-}
-
-.progressDialog.linearProgress > .MuiLinearProgress-bar {
-  background-color: var(--accent);
 }
 
 .LogPanel {
@@ -2017,7 +2073,24 @@ body.gamepad-active
   opacity: 1;
 }
 
-.MuiDialog-paper.Modal {
+.Modal__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  animation: modal-in 150ms ease;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.Modal__backdrop > .Modal {
   --modal-padding-inline: 32px;
   --modal-padding-block: 24px;
   --modal-gap: 24px;
@@ -2034,21 +2107,25 @@ body.gamepad-active
   background: var(--modal-background);
   color: var(--text-neutral);
   text-align: start;
+  box-sizing: border-box;
+  max-height: calc(100% - 64px);
+  outline: none;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
 }
 
-.MuiDialog-paper.Modal--sm {
+.Modal__backdrop > .Modal--sm {
   max-width: min(480px, 90vw);
 }
 
-.MuiDialog-paper.Modal--md {
+.Modal__backdrop > .Modal--md {
   max-width: min(700px, 85vw);
 }
 
-.MuiDialog-paper.Modal--lg {
+.Modal__backdrop > .Modal--lg {
   max-width: min(900px, 90vw);
 }
 
-.MuiDialog-paper.Modal--fullHeight {
+.Modal__backdrop > .Modal--fullHeight {
   height: 80vh;
 }
 
@@ -2056,7 +2133,12 @@ body.gamepad-active
   max-width: 100%;
 }
 
-.Modal__closeButton.MuiIconButton-root {
+.Modal__closeButton {
+  padding: 8px;
+  border: none;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
   position: absolute;
   top: 12px;
   right: 12px;
@@ -2065,7 +2147,7 @@ body.gamepad-active
   color: var(--text-neutral-muted);
 }
 
-.Modal__closeButton.MuiIconButton-root:hover {
+.Modal__closeButton:hover {
   color: var(--text-neutral);
 }
 
@@ -5501,57 +5583,58 @@ body.isRTL .dropdownContainer .dropdown {
   left: 0px;
 }
 
-.Checkbox.MuiCheckbox-root {
-  padding: var(--space-2xs);
-  border-radius: 8px;
-}
-
-.Checkbox__box {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.Checkbox {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  box-sizing: border-box;
   width: 18px;
   height: 18px;
-  box-sizing: border-box;
-  border-radius: 5px;
+  margin: var(--space-2xs);
   border: 1.5px solid color-mix(in oklab, var(--text-default) 42%, transparent);
+  border-radius: 5px;
   background: transparent;
-  color: transparent;
+  cursor: pointer;
   transition:
     background-color 150ms ease,
     border-color 150ms ease;
 }
 
-.Checkbox__box svg {
-  width: 14px;
-  height: 14px;
-  stroke-width: 3;
-}
-
-.Checkbox__box--checked {
-  border-color: var(--accent);
-  background: var(--accent);
-  /* Check mark ink that stays legible on any theme's accent: black on light
-     accents, white on dark ones (same technique as --ink-on-accent, but keyed
-     to --accent since that is the fill colour here). */
-  color: oklch(from var(--accent) clamp(0, (0.62 - l) * 1000, 1) 0 h);
-}
-
-.Checkbox.MuiCheckbox-root:hover .Checkbox__box {
+.Checkbox:hover {
   border-color: var(--text-default);
 }
 
-.Checkbox.MuiCheckbox-root:hover .Checkbox__box--checked {
+.Checkbox:checked,
+.Checkbox--checked {
   border-color: var(--accent);
+  background: var(--accent);
 }
 
-.Checkbox.MuiCheckbox-root.Mui-focusVisible .Checkbox__box {
+/* The check mark: black on light accents, white on dark ones */
+.Checkbox:checked::before,
+.Checkbox--checked::before {
+  content: '';
+  width: 4px;
+  height: 8px;
+  margin-top: -2px;
+  border: solid oklch(from var(--accent) clamp(0, (0.62 - l) * 1000, 1) 0 h);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+
+.Checkbox:focus-visible {
   outline: 2px solid color-mix(in oklab, var(--accent) 45%, transparent);
   outline-offset: 2px;
 }
 
-.Checkbox.MuiCheckbox-root.Mui-disabled {
+.Checkbox:disabled {
   opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.MenuItem > .Checkbox {
+  margin: 0;
 }
 
 .FilterOptionList {
@@ -5943,9 +6026,8 @@ body.isRTL .dropdownContainer .dropdown {
   margin: var(--space-md) 0;
   color: var(--text-neutral);
 
-  .progress {
+  .lucide-spin {
     margin-inline-end: var(--space-xs-fixed);
-    color: var(--text-neutral);
   }
 
   .feedback-text {
@@ -6267,44 +6349,46 @@ body.controllerLayout label:focus + .InfoIcon > span {
   font-weight: var(--semibold);
 }
 
-.rangeSlider__slider.MuiSlider-root {
-  color: var(--accent);
-  height: 4px;
-  padding-block: var(--space-xs);
+.rangeSlider__track {
+  position: relative;
+  height: 18px;
 }
 
-.rangeSlider__slider .MuiSlider-rail {
-  background-color: color-mix(in oklab, var(--accent) 22%, transparent);
-  opacity: 1;
+.rangeSlider__track::before {
+  content: '';
+  position: absolute;
+  inset: 7px 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--input-background) var(--from),
+    var(--accent) var(--from) var(--to),
+    var(--input-background) var(--to)
+  );
 }
 
-.rangeSlider__slider .MuiSlider-track {
-  background-color: var(--accent);
-  border: none;
+.rangeSlider__track:dir(rtl)::before {
+  background: linear-gradient(
+    to left,
+    var(--input-background) var(--from),
+    var(--accent) var(--from) var(--to),
+    var(--input-background) var(--to)
+  );
 }
 
-.rangeSlider__slider .MuiSlider-thumb {
-  width: 16px;
-  height: 16px;
-  background-color: var(--accent);
-  border: 2px solid var(--modal-background, #ffffff);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-  transition:
-    box-shadow 150ms ease,
-    transform 150ms ease;
+/* Only the 2 thumbs react to the mouse */
+.rangeSlider__track .Slider {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
-.rangeSlider__slider .MuiSlider-thumb:hover,
-.rangeSlider__slider .MuiSlider-thumb.Mui-focusVisible {
-  box-shadow: 0 0 0 6px color-mix(in oklab, var(--accent) 20%, transparent);
+.rangeSlider__track .Slider::-webkit-slider-runnable-track {
+  background: none;
 }
 
-.rangeSlider__slider .MuiSlider-thumb.Mui-active {
-  box-shadow: 0 0 0 10px color-mix(in oklab, var(--accent) 24%, transparent);
-}
-
-.rangeSlider__slider.Mui-disabled {
-  opacity: 0.5;
+.rangeSlider__track .Slider::-webkit-slider-thumb {
+  pointer-events: auto;
 }
 
 .rangeSlider__bounds {
@@ -6620,9 +6704,9 @@ body.controllerLayout label:focus + .InfoIcon > span {
   font-weight: var(--bold);
 }
 
-.ImportExportWizard__appRow .Checkbox.MuiCheckbox-root,
-.ImportExportWizard__selectAll .Checkbox.MuiCheckbox-root {
-  padding: 0;
+.ImportExportWizard__appRow .Checkbox,
+.ImportExportWizard__selectAll .Checkbox {
+  margin: 0;
 }
 
 .ImportExportWizard__appList,
@@ -7066,64 +7150,6 @@ body.controllerLayout label:focus + .InfoIcon > span {
 
 .changelogModalFullLink {
   margin-block-start: var(--space-md-fixed);
-}
-
-.contextMenu > .MuiPaper-root {
-  background: var(--modal-background, var(--background));
-  border-radius: var(--radius-sm);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
-  overflow: hidden;
-}
-
-.contextMenu > .MuiPaper-root > .MuiMenu-list {
-  background: transparent;
-  padding: var(--space-2xs);
-  min-width: 220px;
-}
-
-.contextMenu .MuiMenuItem-root {
-  gap: 10px;
-  padding: 9px 12px;
-  border-radius: 8px;
-  font-family: var(--primary-font-family);
-  font-size: var(--text-md);
-  font-weight: var(--medium);
-  color: var(--text-default);
-  transition:
-    background-color 150ms ease,
-    color 150ms ease;
-}
-
-.contextMenu .MuiMenuItem-root:hover,
-.contextMenu .MuiMenuItem-root.Mui-focusVisible {
-  background-color: var(--input-background);
-  color: var(--text-hover, var(--text-default));
-}
-
-.contextMenu .MuiMenuItem-root.Mui-focusVisible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
-}
-
-.contextMenu .MuiMenuItem-root .MuiListItemIcon-root {
-  min-width: 0;
-  color: var(--text-muted, var(--text-secondary));
-}
-
-.contextMenu .MuiMenuItem-root:hover .MuiListItemIcon-root {
-  color: var(--navbar-accent, var(--accent));
-}
-
-.contextMenu .MuiMenuItem-root.contextMenu__item--danger,
-.contextMenu .MuiMenuItem-root.contextMenu__item--danger .MuiListItemIcon-root,
-.contextMenu
-  .MuiMenuItem-root.contextMenu__item--danger:hover
-  .MuiListItemIcon-root {
-  color: var(--text-destructive);
-}
-
-.contextMenu .MuiListItemIcon-root svg {
-  fill: none;
 }
 
 .ModifyInstall__dialog {

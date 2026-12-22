@@ -8,7 +8,6 @@ import { useSetting } from 'frontend/hooks'
 import SettingsContext from '../SettingsContext'
 import { defaultWineVersion } from '../util'
 import { Link } from 'react-router-dom'
-import { MenuItem, SvgIcon } from '@mui/material'
 import ProtonLogo from 'frontend/assets/proton_logo.svg?react'
 import CodeweaversLogo from 'frontend/assets/codeweavers_icon.svg?react'
 import GELogo from 'frontend/assets/ge-logo.svg?react'
@@ -45,7 +44,7 @@ export const WineVersionListItem = React.memo(function WineVersionListItem({
 
   return (
     <span className="wineVersionOption">
-      <SvgIcon className="wineVersionOption__icon">{primaryIcon}</SvgIcon>
+      <span className="wineVersionOption__icon">{primaryIcon}</span>
       <span className="wineVersionOption__name">{substitutedName}</span>
     </span>
   )
@@ -222,13 +221,13 @@ export default function WineVersionSelector() {
       }
     >
       {altWine.map((version, i) => (
-        <MenuItem
+        <option
           key={i}
           value={version.name}
           disabled={protonOnly && version.type !== 'proton'}
         >
           <WineVersionListItem version={version} />
-        </MenuItem>
+        </option>
       ))}
     </SelectField>
   )

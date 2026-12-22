@@ -1,6 +1,5 @@
 import { useContext, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MenuItem } from '@mui/material'
 import { Cloud } from 'lucide-react'
 import { SyncType } from 'common/types'
 import { GOGCloudSavesLocation } from 'common/types/gog'
@@ -308,18 +307,18 @@ function StoreSync({ runner }: { runner: 'legendary' | 'gog' }) {
             value={syncType}
             disabled={!hasAllLocations}
           >
-            <MenuItem value="--skip-upload">
+            <option value="--skip-upload">
               {t('setting.manualsync.download')}
-            </MenuItem>
-            <MenuItem value="--skip-download">
+            </option>
+            <option value="--skip-download">
               {t('setting.manualsync.upload')}
-            </MenuItem>
-            <MenuItem value="--force-download">
+            </option>
+            <option value="--force-download">
               {t('setting.manualsync.forcedownload')}
-            </MenuItem>
-            <MenuItem value="--force-upload">
+            </option>
+            <option value="--force-upload">
               {t('setting.manualsync.forceupload')}
-            </MenuItem>
+            </option>
           </SelectField>
           <Button
             variant="ghost"

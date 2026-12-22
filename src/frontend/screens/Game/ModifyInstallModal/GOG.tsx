@@ -5,7 +5,8 @@ import {
   InfoBox,
   ToggleSwitch,
   UpdateComponent,
-  TabPanel
+  TabPanel,
+  Tabs
 } from 'frontend/components/UI'
 import { getInstallInfo, getPreferredInstallLanguage } from 'frontend/helpers'
 import {
@@ -17,7 +18,6 @@ import {
   DLCDownloadListing
 } from 'frontend/screens/Library/components/InstallModal/DownloadDialog/DLCDownloadListing'
 import { useEffect, useMemo, useState } from 'react'
-import { Tabs, Tab } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import { ModalContent, ModalFooter } from 'frontend/components/UI/Modal'
 import Button from 'frontend/components/UI/Button'
@@ -193,28 +193,27 @@ export default function GOGModifyInstallModal({
       <ModalContent>
         <Tabs
           value={currentTab}
-          onChange={(e, newVal) => setCurrentTab(newVal)}
+          onChange={setCurrentTab}
           aria-label="settings tabs"
-          variant="scrollable"
-        >
-          <Tab
-            value={'updates'}
-            label={t('modifyInstall.versionCollapsable', 'Game Version')}
-          />
-          <Tab
-            value={'dlc'}
-            label={t('modifyInstall.dlcsCollapsible', 'DLC')}
-          />
-          {redModInstalled && (
-            <Tab
-              value={'redmod'}
-              label={t(
-                'modifyInstall.redMod.collapsible',
-                'REDmod Integration'
-              )}
-            />
-          )}
-        </Tabs>
+          items={[
+            {
+              value: 'updates',
+              label: t('modifyInstall.versionCollapsable', 'Game Version')
+            },
+            { value: 'dlc', label: t('modifyInstall.dlcsCollapsible', 'DLC') },
+            ...(redModInstalled
+              ? [
+                  {
+                    value: 'redmod',
+                    label: t(
+                      'modifyInstall.redMod.collapsible',
+                      'REDmod Integration'
+                    )
+                  }
+                ]
+              : [])
+          ]}
+        />
         <TabPanel value={currentTab} index={'updates'}>
           {!!branches.length && (
             <div className="ModifyInstall__branch">

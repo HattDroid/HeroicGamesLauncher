@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react'
+import { ChangeEvent, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MenuItem, SelectChangeEvent } from '@mui/material'
 import { Gauge } from 'lucide-react'
 import { Icon, SelectField, Tooltip } from 'frontend/components/UI'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
@@ -22,7 +21,7 @@ export default function DownloadLimit() {
     }
   }, [])
 
-  const handleChange = async (event: SelectChangeEvent) => {
+  const handleChange = async (event: ChangeEvent<HTMLSelectElement>) => {
     const previous = limit
     const next = Number(event.target.value)
     setLimit(next)
@@ -76,11 +75,11 @@ export default function DownloadLimit() {
           extraClass="DownloadLimit__select"
           startIcon={<Icon glyph={Gauge} size="sm" />}
         >
-          <MenuItem value="0">{unlimitedLabel}</MenuItem>
+          <option value="0">{unlimitedLabel}</option>
           {presets.map((kbit) => (
-            <MenuItem key={kbit} value={String(kbit)}>
+            <option key={kbit} value={String(kbit)}>
               {limitText(kbit)}
-            </MenuItem>
+            </option>
           ))}
         </SelectField>
       </div>

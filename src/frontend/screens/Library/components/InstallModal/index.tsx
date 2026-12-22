@@ -26,7 +26,6 @@ import { isWineVersionListed } from './WineSelector/selectDefaultWineVersion'
 import { Alert, SelectField, PlatformGlyph } from 'frontend/components/UI'
 import { useTranslation } from 'react-i18next'
 import ThirdPartyDialog from './ThirdPartyDialog'
-import { Box, MenuItem, SvgIcon } from '@mui/material'
 import {
   closeInstallGameModal,
   useInstallGameModal
@@ -186,6 +185,7 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
           label={`${t('game.platform', 'Select Platform Version to Install')}:`}
           htmlId="platformPick"
           value={platformToInstall}
+          startIcon={<PlatformGlyph platform={platformToInstall} />}
           disabled={disabledPlatformSelection}
           onChange={(e) => {
             userPickedPlatform.current = true
@@ -193,14 +193,10 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
           }}
         >
           {availablePlatforms.map((p, i) => (
-            <MenuItem value={p.value} key={i}>
-              <Box sx={{ display: 'flex', placeItems: 'center' }}>
-                <SvgIcon sx={{ marginInlineEnd: 1 }}>
-                  <PlatformGlyph platform={p.value} />
-                </SvgIcon>
-                {p.name}
-              </Box>
-            </MenuItem>
+            <option value={p.value} key={i}>
+              <PlatformGlyph platform={p.value} />
+              {p.name}
+            </option>
           ))}
         </SelectField>
         {showArmWarning && (

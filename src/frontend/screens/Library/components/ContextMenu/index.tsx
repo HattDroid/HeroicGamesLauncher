@@ -1,7 +1,6 @@
 import React, { type ReactElement } from 'react'
-import Menu from '@mui/material/Menu'
-import MenuItem from '@mui/material/MenuItem'
-import { ListItemIcon } from '@mui/material'
+import { Menu } from 'frontend/components/UI/Menu'
+import { MenuItem } from 'frontend/components/UI/basics'
 
 export interface Item {
   icon: ReactElement
@@ -19,9 +18,7 @@ interface Props {
 }
 
 function ContextMenu({ children, items, className }: Props) {
-  // The menu is only added once it is used, there is one for every card
   const [position, setPosition] = React.useState<{ top: number; left: number }>()
-  const [isOpen, setIsOpen] = React.useState(false)
   const hasVisibleItems =
     typeof items === 'function' || items.some((item) => item.show)
 
@@ -29,10 +26,9 @@ function ContextMenu({ children, items, className }: Props) {
     if (!hasVisibleItems) return
     event.preventDefault()
     setPosition({ top: event.clientY - 2, left: event.clientX })
-    setIsOpen(!isOpen)
   }
 
-  const handleClose = () => setIsOpen(false)
+  const handleClose = () => setPosition(undefined)
 
   return (
     <div
@@ -42,27 +38,19 @@ function ContextMenu({ children, items, className }: Props) {
     >
       {children}
       {position && (
-        <Menu
-          open={isOpen}
-          onClose={handleClose}
-          anchorReference="anchorPosition"
-          className="contextMenu"
-          anchorPosition={position}
-        >
+        <Menu position={position} onClose={handleClose}>
           {(typeof items === 'function' ? items() : items).map(
-            ({ label, onclick, show, icon, tone = 'default' }, i) =>
+            ({ label, onclick, show, icon, tone }, i) =>
               show && (
                 <MenuItem
                   key={i}
-                  className={
-                    tone === 'danger' ? 'contextMenu__item--danger' : undefined
-                  }
+                  icon={icon}
+                  tone={tone}
                   onClick={() => {
                     handleClose()
                     onclick()
                   }}
                 >
-                  <ListItemIcon>{icon}</ListItemIcon>
                   {label}
                 </MenuItem>
               )

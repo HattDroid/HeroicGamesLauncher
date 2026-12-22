@@ -17,7 +17,6 @@ import {
   LibraryTopSectionOptions,
   ExperimentalFeatures as IExperimentalFeatures
 } from 'common/types'
-import { MenuItem, SelectChangeEvent } from '@mui/material'
 import SettingsContext from '../SettingsContext'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import { type DisplayUnits, MEBIBYTES, MEGABYTES } from 'common/format'
@@ -95,7 +94,7 @@ export const LibraryTopSection = () => {
     'disabled'
   )
 
-  const onSectionChange = (event: SelectChangeEvent) => {
+  const onSectionChange = (event: ChangeEvent<HTMLSelectElement>) => {
     const newValue = event.target.value as LibraryTopSectionOptions
     handleLibraryTopSection(newValue)
     setLibraryTopSection(newValue)
@@ -108,24 +107,24 @@ export const LibraryTopSection = () => {
       onChange={onSectionChange}
       value={libraryTopSection}
     >
-      <MenuItem value="recently_played">
+      <option value="recently_played">
         {t(
           'setting.library_top_option.recently_played',
           'Recently played games'
         )}
-      </MenuItem>
-      <MenuItem value="recently_played_installed">
+      </option>
+      <option value="recently_played_installed">
         {t(
           'setting.library_top_option.recently_played_installed',
           'Recently played games (only installed)'
         )}
-      </MenuItem>
-      <MenuItem value="favourites">
+      </option>
+      <option value="favourites">
         {t('setting.library_top_option.favourites', 'Favourite games')}
-      </MenuItem>
-      <MenuItem value="disabled">
+      </option>
+      <option value="disabled">
         {t('setting.library_top_option.disabled', 'Disabled')}
-      </MenuItem>
+      </option>
     </SelectField>
   )
 }
@@ -149,9 +148,9 @@ export const MaxRecentGames = () => {
       value={maxRecentGames.toString()}
     >
       {Array.from(Array(10).keys()).map((n) => (
-        <MenuItem key={n + 1} value={n + 1}>
+        <option key={n + 1} value={n + 1}>
           {n + 1}
-        </MenuItem>
+        </option>
       ))}
     </SelectField>
   )
@@ -183,13 +182,13 @@ export const MaxWorkers = () => {
       extraClass="smaller"
     >
       {Array.from(Array(maxCpus).keys()).map((n) => (
-        <MenuItem key={n + 1} value={n + 1}>
+        <option key={n + 1} value={n + 1}>
           {n + 1}
-        </MenuItem>
+        </option>
       ))}
-      <MenuItem key={0} value={0}>
+      <option key={0} value={0}>
         Max
-      </MenuItem>
+      </option>
     </SelectField>
   )
 }
@@ -223,16 +222,16 @@ export const DownloadUnits = () => {
       extraClass="downloadUnitsSelect"
       onChange={(event) => setUnitsSetting(event.target.value as DisplayUnits)}
     >
-      <MenuItem value="mib">
+      <option value="mib">
         {t('setting.units-option-mib', '{{unit}} (binary)', {
           unit: MEBIBYTES
         })}
-      </MenuItem>
-      <MenuItem value="mb">
+      </option>
+      <option value="mb">
         {t('setting.units-option-mb', '{{unit}} (decimal)', {
           unit: MEGABYTES
         })}
-      </MenuItem>
+      </option>
     </SelectField>
   )
 }

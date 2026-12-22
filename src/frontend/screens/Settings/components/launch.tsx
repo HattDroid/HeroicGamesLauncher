@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react'
+import { ChangeEvent, useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import SettingsContext from '../SettingsContext'
 import { useSetting } from 'frontend/hooks'
@@ -7,7 +7,6 @@ import {
   SelectField,
   TextInputField
 } from 'frontend/components/UI'
-import { MenuItem, SelectChangeEvent } from '@mui/material'
 import { LaunchOption, WrapperVariable } from 'common/types'
 import { useLaunchOptions } from 'frontend/hooks/launchOptions'
 import {
@@ -128,7 +127,7 @@ export const LaunchOptionSelector = ({
     isInstalled: gameInfo?.is_installed
   })
 
-  const handleSelectChange = (event: SelectChangeEvent) => {
+  const handleSelectChange = (event: ChangeEvent<HTMLSelectElement>) => {
     const value = event.target.value
     const index = Number(value)
     handleLaunchOptionChange(index)
@@ -150,14 +149,14 @@ export const LaunchOptionSelector = ({
           value={selectedIndex.toString()}
         >
           {selectedIndex === -1 ? (
-            <MenuItem key={'-1'} value={-1}>
+            <option key={'-1'} value={-1}>
               {t('launch.options', 'Launch options...')}
-            </MenuItem>
+            </option>
           ) : null}
           {launchOptions.map((option, index) => (
-            <MenuItem key={index} value={index.toString()}>
+            <option key={index} value={index.toString()}>
               {labelForLaunchOption(option)}
-            </MenuItem>
+            </option>
           ))}
         </SelectField>
       </div>

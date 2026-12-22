@@ -9,7 +9,6 @@ import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { NavLink } from 'react-router-dom'
 
-import { CircularProgress } from '@mui/material'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
 import SteamMoveModal from './SteamMoveModal'
 import { steamCompatdataPrefix } from 'common/steamPrefix'
@@ -27,6 +26,7 @@ import {
   HardDriveDownload,
   Info,
   List,
+  LoaderCircle,
   MonitorX,
   Pencil,
   PictureInPicture,
@@ -267,7 +267,7 @@ export default function GamesSubmenu({
     })
   }, [title, appName])
 
-  const refreshCircle = <CircularProgress className="MenuItem__spinner" />
+  const refreshCircle = <Icon glyph={LoaderCircle} size="md" className="lucide-spin" />
 
   const showModifyItem =
     !!onShowModifyInstall &&

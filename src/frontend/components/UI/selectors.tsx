@@ -8,7 +8,6 @@ import { AppSettings } from 'common/types'
 import { writeConfig } from 'frontend/helpers'
 import { DEFAULT_THEME, defaultThemes } from 'frontend/helpers/themes'
 import { hasHelp } from 'frontend/hooks'
-import { MenuItem } from '@mui/material'
 
 const storage: Storage = window.localStorage
 
@@ -34,9 +33,9 @@ export function LanguageSelector() {
       extraClass="languageSelector"
     >
       {Object.entries(languageLabels).map(([lang, label]) => (
-        <MenuItem key={lang} value={lang}>
+        <option key={lang} value={lang}>
           {label}
-        </MenuItem>
+        </option>
       ))}
     </SelectField>
   )
@@ -103,9 +102,9 @@ export const ThemeSelector = () => {
         value={selectedTheme}
       >
         {sortedThemes.map((key) => (
-          <MenuItem key={key} value={key}>
+          <option key={key} value={key}>
             {themeLabel(key)}
-          </MenuItem>
+          </option>
         ))}
       </SelectField>
 

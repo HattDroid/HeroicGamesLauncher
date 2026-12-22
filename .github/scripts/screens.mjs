@@ -100,30 +100,40 @@ await sleep(3000)
 await key('Escape', 27)
 
 const steps = {
-  library: async () => {},
+  library: () => mouse('mouseMoved', { x: 1300, y: 840 }),
   'library-hint': () => hover('.gameCard .icons button:last-child'),
   'library-menu': () => click('.gameCard', 'right'),
   sidebar: async () => { await key('Escape', 27); await hover('.Sidebar__item') },
   'sidebar-pinned': async () => { await click('.Sidebar__pin'); await mouse('mouseMoved', { x: 1300, y: 840 }); await sleep(400) },
   'add-game': async () => { await click('.Sidebar__pin'); await open('/'); await click('[data-tour="library-add-game"]') },
-  'game-page': async () => { await key('Escape', 27); await open('/gamepage/sideload/game-1') },
+  'game-page': async () => { await key('Escape', 27); await open('/'); await click('.gameCard.installed > a'); await sleep(1500) },
   'game-settings': async () => {
     await open('/')
     await click('.gameCard.installed', 'right')
-    await run("[...document.querySelectorAll('.contextMenu [role=menuitem]')].find((item) => item.textContent === 'Settings')?.click()")
+    await run("[...document.querySelectorAll('.Menu [role=menuitem]')].find((item) => item.textContent === 'Settings')?.click()")
     await sleep(1500)
   },
   'settings-general': async () => { await key('Escape', 27); await open('/settings/general') },
-  'settings-select': () => click('#languageSelector'),
+  'settings-select': async () => {
+    // As with a controller: the arrow opens it, the options get the focus
+    await run("document.querySelector('#languageSelector').focus()")
+    await key('ArrowDown', 40)
+    await key('ArrowDown', 40)
+    const tag = await run('document.activeElement.tagName')
+    if (tag !== 'OPTION') errors.push(`screens: the focus of an open select is on ${tag}`)
+  },
   'settings-general-end': async () => { await key('Escape', 27); await run("document.querySelector('.settingsWrapper, .Settings, .content').lastElementChild?.scrollIntoView({ block: 'end' })"); await sleep(400) },
   'settings-import': () => open('/settings/importexport'),
   'settings-gamepad': () => open('/settings/gamepad'),
+  'settings-gamepad-top': async () => { await run("document.querySelector('#gamepadDeadzone')?.scrollIntoView({ block: 'center' })"); await sleep(300) },
   'settings-advanced': () => open('/settings/advanced'),
   'settings-log': () => open('/settings/log'),
   'settings-system': () => open('/settings/systeminfo'),
   accessibility: () => open('/accessibility'),
   downloads: () => open('/download-manager'),
-  deals: () => open('/discounts'),
+  deals: async () => { await open('/discounts'); await sleep(8000) },
+  'deals-menu': () => click('.selectButton'),
+  'deals-end': async () => { await key('Escape', 27); await run("document.querySelectorAll('.rangeSlider')[0]?.scrollIntoView({ block: 'center' })"); await sleep(500) },
   login: () => open('/login'),
   console: () => open('/console')
 }

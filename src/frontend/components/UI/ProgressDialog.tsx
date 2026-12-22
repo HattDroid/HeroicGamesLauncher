@@ -3,7 +3,7 @@ import { ArrowDownToLine, ArrowUpToLine } from 'lucide-react'
 import Button from './Button'
 import { Icon } from './basics'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
-import { LinearProgress } from '@mui/material'
+import { ProgressBar } from './UpdateComponent'
 import classNames from 'classnames'
 import { useTranslation } from 'react-i18next'
 
@@ -142,7 +142,7 @@ export function ProgressDialog(props: {
             ))}
           </div>
           {!props.hideProgress && (
-            <LinearProgress className="progressDialog linearProgress" />
+            <ProgressBar className="progressDialog__bar" />
           )}
         </ModalContent>
       </Modal>

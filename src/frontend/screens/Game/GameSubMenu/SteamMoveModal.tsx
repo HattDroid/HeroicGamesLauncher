@@ -122,7 +122,6 @@ export default function SteamMoveModal({
             />
             <label className="SteamMoveModal__closeSteam">
               <Checkbox
-                size="small"
                 checked={closeSteam}
                 onChange={(event) => setCloseSteam(event.target.checked)}
               />

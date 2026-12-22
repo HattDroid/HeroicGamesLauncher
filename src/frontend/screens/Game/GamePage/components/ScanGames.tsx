@@ -360,11 +360,9 @@ function ScanGamesDialog({
                   checked={selected.has(game.id)}
                   disabled={game.added}
                   onChange={() => toggle(game)}
-                  inputProps={{
-                    'aria-label': t('scan-games.select', 'Select {{title}}', {
-                      title: game.title
-                    })
-                  }}
+                  aria-label={t('scan-games.select', 'Select {{title}}', {
+                    title: game.title
+                  })}
                 />
                 <span className="scanGamesDialog__game">
                   <span className="scanGamesDialog__gameTitle">

@@ -1,6 +1,5 @@
-import { useContext, useEffect, useState } from 'react'
+import { ChangeEvent, useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MenuItem, SelectChangeEvent } from '@mui/material'
 import {
   Button,
   InfoTooltip,
@@ -102,7 +101,7 @@ const SteamLaunchTarget = ({ state }: Props) => {
   const fallback = targets.find((target) => target.isDefault)
   const current = targets.find((target) => target.id === selected)
 
-  const handleChange = async (event: SelectChangeEvent) => {
+  const handleChange = async (event: ChangeEvent<HTMLSelectElement>) => {
     const value = event.target.value === AUTOMATIC ? '' : event.target.value
     setError('')
     setMessage('')
@@ -221,18 +220,18 @@ const SteamLaunchTarget = ({ state }: Props) => {
           value={selected || AUTOMATIC}
           onChange={handleChange}
         >
-          <MenuItem value={AUTOMATIC}>
+          <option value={AUTOMATIC}>
             <span className="steamLaunchTarget__label">
               {t('setting.steamLaunchTarget.automatic', 'Automatic')}
               {fallback && <>({labelFor(fallback)})</>}
             </span>
-          </MenuItem>
+          </option>
           {targets.map((target) => (
-            <MenuItem key={target.id} value={target.id}>
+            <option key={target.id} value={target.id}>
               <span className="steamLaunchTarget__option">
                 {labelFor(target)}
               </span>
-            </MenuItem>
+            </option>
           ))}
         </SelectField>
         {canDownload &&

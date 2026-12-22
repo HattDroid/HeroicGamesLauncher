@@ -345,9 +345,10 @@ export const initGamepad = () => {
       // check special cases for the different actions, more details on the wiki
       switch (action) {
         case 'mainAction':
-          if (isSelect() || isMuiSelect()) {
-            // selects open on Enter, which also works when the window is
-            // zoomed (a synthetic mouse click uses unzoomed coordinates)
+          if (isSelect()) {
+            // Opens it. A synthetic click would not.
+            action = 'padDown'
+          } else if (isOption()) {
             action = 'enter'
           } else if (isGameCard()) {
             break
@@ -357,9 +358,6 @@ export const initGamepad = () => {
             // open virtual keyboard if focusing a text input
             VirtualKeyboardController.initOrFocus()
             return
-          } else if (isMuiSlider()) {
-            // clicking a slider toggles it's focus
-            action = 'tab'
           }
           break
         case 'back':
@@ -367,23 +365,14 @@ export const initGamepad = () => {
             // closes the keyboard if present
             VirtualKeyboardController.destroy()
             return
-          } else if (el?.closest('.MuiDialog-root')) {
+          } else if (isOption() || el?.closest('.Menu')) {
+            action = 'esc'
+          } else if (el?.closest('.Modal')) {
             closeDialog()
             return
           } else if (el?.closest('.dropdown')) {
             closeDropdown()
             return
-          } else if (isSelect()) {
-            // closes the select dropdown and re-focus element
-            el?.blur()
-            el?.focus()
-            return
-          } else if (el?.closest('.MuiPopover-root')) {
-            action = 'tab'
-          } else if (isContextMenu()) {
-            action = 'rightClick'
-          } else if (insideMuiSlider()) {
-            action = 'shiftTab'
           }
           break
         case 'altAction':
@@ -431,16 +420,14 @@ export const initGamepad = () => {
               case 'padDown':
               case 'leftStickDown':
                 if (moveVerticalFocus(1)) return
-                // MUI Selects open on arrow down, which is usually not your intention
+                // Selects open on arrow down, which is usually not your intention
                 // when navigating down with the stick, so we change the action to tab
-                if (isMuiSelect() || isMuiDialogCloseButton()) action = 'tab'
+                if (isSelect() || hasClass('Modal__closeButton')) action = 'tab'
                 break
               case 'padUp':
               case 'leftStickUp':
                 if (moveVerticalFocus(-1)) return
-                if (isMuiSelect()) {
-                  action = 'shiftTab'
-                }
+                if (isSelect()) action = 'shiftTab'
                 break
             }
           }
@@ -513,17 +500,13 @@ export const initGamepad = () => {
     return el instanceof HTMLInputElement && el.type === 'text'
   }
   const isGameCard = () => parentHasClass('gameCard')
-  const isContextMenu = () => parentHasClass('MuiMenu-list')
-  const isMuiSelect = () => hasClass('MuiSelect-select')
-  const isMuiSlider = () => hasClass('MuiSlider-root')
-  const insideMuiSlider = () =>
-    hasClass('MuiSlider-thumb') || parentHasClass('MuiSlider-thumb')
-  const isMuiDialogCloseButton = () =>
-    hasClass('MuiIconButton-root') && parentHasClass('MuiDialog-paper')
+  const isOption = () => currentElement()?.tagName === 'OPTION'
+  const isSlider = () => hasClass('Slider')
 
   function isSettingsRow() {
     const el = currentElement()
-    if (!el || !el.closest('.Settings, .settingsDialogContent')) return false
+    if (!el || isOption()) return false
+    if (!el.closest('.Settings, .settingsDialogContent')) return false
 
     // An empty search field must not become a dead end: Down enters the
     // active panel, Up leaves it to the spatial navigation. With a query the
@@ -547,21 +530,16 @@ export const initGamepad = () => {
     // Multi-line fields and sliders keep the arrow keys. Single-line text
     // fields navigate vertically: up/down only moves the caret there, which
     // left fields like the Legendary binary path as dead ends.
-    if (el.tagName === 'TEXTAREA') return false
-    if (el.tagName === 'INPUT' && (el as HTMLInputElement).type === 'range') {
-      return false
-    }
-
-    return !insideMuiSlider()
+    return el.tagName !== 'TEXTAREA' && !isSlider()
   }
 
   /**
-   * Vertical focus step for the settings form and for MUI sliders. Returns
+   * Vertical focus step for the settings form and for sliders. Returns
    * true when the press belongs to the focus order (whether or not it moved)
    * so the caller does not send the arrow key to the control.
    */
   function moveVerticalFocus(direction: 1 | -1): boolean {
-    const onSlider = insideMuiSlider()
+    const onSlider = isSlider()
     if (!onSlider && !isSettingsRow()) return false
 
     if (moveSettingsFocus(direction)) {
@@ -579,7 +557,7 @@ export const initGamepad = () => {
 
   function closeDialog() {
     currentElement()
-      ?.closest('.MuiDialog-root')
+      ?.closest('.Modal')
       ?.querySelector<HTMLButtonElement>('[aria-label="close"]')
       ?.click()
   }

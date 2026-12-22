@@ -14,7 +14,6 @@ import { TriangleAlert } from 'lucide-react'
 import {
   WineVersionListItem
 } from 'frontend/screens/Settings/components/WineVersionSelector'
-import { MenuItem } from '@mui/material'
 import { useAwaited } from 'frontend/hooks'
 import { repickWineVersion } from './selectDefaultWineVersion'
 
@@ -177,9 +176,9 @@ export default function WineSelector({
         }}
       >
         {wineVersionList.map((version, i) => (
-            <MenuItem key={i} value={version.name}>
+            <option key={i} value={version.name}>
               <WineVersionListItem version={version} />
-            </MenuItem>
+            </option>
           ))}
       </SelectField>
     </>

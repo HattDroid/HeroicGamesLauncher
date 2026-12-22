@@ -1,8 +1,7 @@
 import ContextProvider from 'frontend/state/ContextProvider'
 import { useContext, useState } from 'react'
 import SettingsContext from '../SettingsContext'
-import { Box, Divider } from '@mui/material'
-import { TextInputField, ToggleSwitch } from 'frontend/components/UI'
+import { Divider, TextInputField, ToggleSwitch } from 'frontend/components/UI'
 import { useTranslation } from 'react-i18next'
 import {
   Modal,
@@ -76,7 +75,7 @@ const CategorySettings = () => {
           </ModalFooter>
         </Modal>
       )}
-      <Box sx={{ display: 'flex', gap: 2 }}>
+      <div className="CategorySettings__row">
         <TextInputField
           label={t('category-settings.new-category', 'New category')}
           htmlId="new-category-input"
@@ -93,18 +92,11 @@ const CategorySettings = () => {
         >
           {t('category-settings.add-new-category', 'Add new category')}
         </Button>
-      </Box>
-      <Divider sx={{ mt: 4, mb: 4, backgroundColor: 'var(--neutral-04)' }} />
-      <Box
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(2, 1fr)',
-          gap: 2,
-          paddingBottom: 4
-        }}
-      >
+      </div>
+      <Divider className="CategorySettings__divider" />
+      <div className="CategorySettings__list">
         {categories.map((category) => (
-          <Box key={category} sx={{ display: 'flex', gap: 2 }}>
+          <div key={category} className="CategorySettings__row">
             <ToggleSwitch
               title={category}
               htmlId={`category-checkbox-${category}`}
@@ -122,9 +114,9 @@ const CategorySettings = () => {
               onClick={() => setCategoryToDelete(category)}
               icon={<Icon glyph={Trash2} size="md" />}
             />
-          </Box>
+          </div>
         ))}
-      </Box>
+      </div>
     </>
   )
 }

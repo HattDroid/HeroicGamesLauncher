@@ -10,7 +10,6 @@ import { useEffect, useState, useMemo, type ReactNode } from 'react'
 import { Modal, ModalContent, ModalFooter } from 'frontend/components/UI/Modal'
 import Button from 'frontend/components/UI/Button'
 import { InstallPlatform } from 'common/types'
-import { MenuItem } from '@mui/material'
 import { SteamInstallLibrary } from 'common/types/steam'
 
 export function AnticheatDisabledMessage() {
@@ -86,12 +85,12 @@ export function BuildSelector({
           onChange={(e) => setSelectedBuild(e.target.value)}
         >
           {gameBuilds.map((build) => (
-            <MenuItem key={`build-${build.build_id}`} value={build.build_id}>
+            <option key={`build-${build.build_id}`} value={build.build_id}>
               <>
                 {t('game.builds.version', 'Version')} {build.version_name} -{' '}
                 {getFormattedDate(build.date_published)}
               </>
-            </MenuItem>
+            </option>
           ))}
         </SelectField>
       )}
@@ -186,16 +185,16 @@ export function BranchSelector({
         }}
       >
         {branches.map((branch) => (
-          <MenuItem value={String(branch)} key={String(branch)}>
+          <option value={String(branch)} key={String(branch)}>
             {branch || t('game.branch.disabled', 'Disabled')}
-          </MenuItem>
+          </option>
         ))}
-        <MenuItem value={'heroic-update-passwordOption'}>
+        <option value={'heroic-update-passwordOption'}>
           {t(
             'game.branch.setPrivateBranchPassword',
             'Set private channel password'
           )}
-        </MenuItem>
+        </option>
       </SelectField>
     </div>
   )
@@ -249,9 +248,9 @@ export function GameLanguageSelector({
     >
       {installLanguages &&
         installLanguages.map((value) => (
-          <MenuItem value={value} key={value}>
+          <option value={value} key={value}>
             {getLanguageName(value)}
-          </MenuItem>
+          </option>
         ))}
     </SelectField>
   )
@@ -347,14 +346,14 @@ export function SteamLibrarySelector({
       onChange={(e) => onChange(e.target.value)}
     >
       {libraries.map((lib) => (
-        <MenuItem key={lib.path} value={lib.path}>
+        <option key={lib.path} value={lib.path}>
           {lib.free_bytes !== null
             ? `${lib.path}  (${size(lib.free_bytes)} ${t(
                 'install.free',
                 'free'
               )})${sourceLabel(lib)}`
             : `${lib.path}${sourceLabel(lib)}`}
-        </MenuItem>
+        </option>
       ))}
     </SelectField>
   )

@@ -471,6 +471,3 @@ body.gamepad-active .DownloadItem__reorder {
   min-width: 220px;
 }
 
-.DownloadLimit__select .MuiSelect-select {
-  white-space: nowrap;
-}

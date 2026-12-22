@@ -630,7 +630,7 @@ body.nord-light {
     color: var(--text-default) !important;
   }
 
-  .MuiDialog-paper {
+  .Modal {
     background-color: var(--background-light);
     color: var(--text-default);
   }
@@ -666,10 +666,6 @@ body.nord-light {
     --success: var(--status-success);
   }
 
-  .selectFieldWrapper select > option {
-    background: var(--background);
-  }
-
   .searchBarInput {
     &::placeholder {
       color: var(--text-default);
@@ -680,13 +676,10 @@ body.nord-light {
   .heroicVersion:hover {
     color: var(--navbar-active);
   }
-  .contextMenu > .MuiPaper-root {
-    &,
-    & > .MuiMenu-list {
-      background-color: var(--input-background);
-      .MuiMenuItem-root:hover {
-        background-color: var(--navbar-accent);
-      }
+  .Menu {
+    background-color: var(--input-background);
+    .MenuItem:hover {
+      background-color: var(--navbar-accent);
     }
   }
   .progressDialog.log-box,

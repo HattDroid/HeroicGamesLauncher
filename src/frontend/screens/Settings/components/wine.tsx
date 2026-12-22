@@ -13,13 +13,12 @@ import {
 import SettingsContext from '../SettingsContext'
 import { defaultWineVersion } from '../util'
 import { steamCompatdataPrefix } from 'common/steamPrefix'
-import { MenuItem, Box, Stack, Typography } from '@mui/material'
 import {
   type HDRMode,
   type NVAPIMode,
   type SteamRuntimeName
 } from 'common/types'
-import { InfoTooltip } from 'frontend/components/UI/basics'
+import { Tooltip } from 'frontend/components/UI/basics'
 import {
   type SteamLinuxRuntimeChoice,
   type SteamLinuxRuntimeGame
@@ -217,9 +216,9 @@ export function CustomWineProton() {
       }
     >
       {customWinePaths.map((path: string) => (
-        <MenuItem key={path} value={path}>
+        <option key={path} value={path}>
           {path}
-        </MenuItem>
+        </option>
       ))}
     </SelectField>
   )
@@ -246,11 +245,11 @@ export const HdrMode = () => {
         'Auto lets the game and compositor negotiate HDR. Force is useful on compositors that do not report HDR headroom (for example KDE Plasma or Hyprland). Off disables HDR for games with washed-out or broken output.'
       )}
     >
-      <MenuItem value="auto">
+      <option value="auto">
         {t('setting.hdrMode.auto', 'Auto (recommended)')}
-      </MenuItem>
-      <MenuItem value="force">{t('setting.hdrMode.force', 'Force')}</MenuItem>
-      <MenuItem value="off">{t('setting.hdrMode.off', 'Off')}</MenuItem>
+      </option>
+      <option value="force">{t('setting.hdrMode.force', 'Force')}</option>
+      <option value="off">{t('setting.hdrMode.off', 'Off')}</option>
     </SelectField>
   )
 }
@@ -276,11 +275,11 @@ export const ProtonNvapi = () => {
         'Proton enables NVAPI by default. Turn it off if a game crashes or freezes on a non-NVIDIA GPU, or force it for games that do not enable DLSS automatically.'
       )}
     >
-      <MenuItem value="auto">
+      <option value="auto">
         {t('setting.nvapiMode.auto', 'Auto (recommended)')}
-      </MenuItem>
-      <MenuItem value="off">{t('setting.nvapiMode.off', 'Off')}</MenuItem>
-      <MenuItem value="force">{t('setting.nvapiMode.force', 'Force')}</MenuItem>
+      </option>
+      <option value="off">{t('setting.nvapiMode.off', 'Off')}</option>
+      <option value="force">{t('setting.nvapiMode.force', 'Force')}</option>
     </SelectField>
   )
 }
@@ -319,68 +318,39 @@ export function SteamRuntime() {
     return <></>
 
   return (
-    <>
-      <Stack
-        direction="row"
-        alignItems="center"
-        justifyContent="space-between"
-        gap={2}
-      >
-        <Typography>
-          {isDefault
-            ? t(
-                'setting.steamRuntime.defaultLabel',
-                'Default Steam runtime (native Linux games)'
-              )
-            : t(
-                'setting.steamRuntime.label',
-                'Steam runtime (native Linux games)'
-              )}
-        </Typography>
-        <Box
-          display="flex"
-          flexDirection="row"
-          alignItems="center"
-          gap={2}
-          width="60%"
-          sx={{
-            [`& .selectFieldWrapper`]: {
-              paddingTop: 0,
-              paddingBottom: 0
-            }
-          }}
-        >
-          <SelectField
-            htmlId="steamruntime"
-            onChange={({ target }) =>
-              setSteamRuntime(
-                target.value !== 'none' && (target.value as SteamRuntimeName)
-              )
-            }
-            value={steamRuntime || 'none'}
-          >
-            <MenuItem value={'none'}>
-              {t('setting.steamRuntime.noRuntimeOption', 'None (run on host)')}
-            </MenuItem>
-            {Object.entries(RUNTIME_NAMES).map(([id, name]) => (
-              <MenuItem key={id} value={id}>
-                {name}
-              </MenuItem>
-            ))}
-          </SelectField>
-          <InfoTooltip
-            content={t(
-              'help.steamruntime',
-              'Run native Linux games inside a Steam Linux Runtime container. The global default applies to games without an explicit per-game choice; Proton games are launched through umu automatically.'
-            )}
-            label={t(
+    <SelectField
+      label={
+        isDefault
+          ? t(
+              'setting.steamRuntime.defaultLabel',
+              'Default Steam runtime (native Linux games)'
+            )
+          : t(
               'setting.steamRuntime.label',
               'Steam runtime (native Linux games)'
-            )}
-          />
-        </Box>
-      </Stack>
-    </>
+            )
+      }
+      info={t(
+        'help.steamruntime',
+        'Run native Linux games inside a Steam Linux Runtime container. The global default applies to games without an explicit per-game choice; Proton games are launched through umu automatically.'
+      )}
+      htmlId="steamruntime"
+      onChange={({ target }) =>
+        setSteamRuntime(
+          target.value !== 'none' && (target.value as SteamRuntimeName)
+        )
+      }
+      value={steamRuntime || 'none'}
+    >
+      <option value={'none'}>
+        {t('setting.steamRuntime.noRuntimeOption', 'None (run on host)')}
+      </option>
+      {Object.entries(RUNTIME_NAMES).map(([id, name]) => (
+        <option key={id} value={id}>
+          {name}
+        </option>
+      ))}
+    </SelectField>
   )
 }
 
@@ -462,13 +432,13 @@ export function AureliaLinuxRuntime() {
       value={CHOICES.includes(choice) ? choice : 'auto'}
     >
       {CHOICES.map((id) => (
-        <MenuItem key={id} value={id}>
+        <option key={id} value={id}>
           {id === 'auto'
             ? autoLabel
             : id === 'none'
               ? t('setting.aureliaLinuxRuntime.none', 'None (run on host)')
               : AURELIA_RUNTIMES[id]}
-        </MenuItem>
+        </option>
       ))}
     </SelectField>
   )

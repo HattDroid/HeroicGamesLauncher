@@ -1,46 +1,33 @@
-import {
-  Checkbox as MuiCheckbox,
-  CheckboxProps,
-  InputAdornment,
-  Select,
-  MenuItem,
-  SelectChangeEvent,
-  ListItemText,
-  Slider
-} from '@mui/material'
-import { Check, ChevronDown, X } from 'lucide-react'
+import { ChevronDown, X } from 'lucide-react'
 import { Icon, InfoTooltip, SvgButton } from './basics'
+import { Menu } from './Menu'
 import React, {
+  Children,
+  CSSProperties,
+  InputHTMLAttributes,
+  isValidElement,
   KeyboardEvent,
   ReactNode,
   useContext,
   useEffect,
   useRef,
+  useState,
   FocusEvent,
+  ChangeEvent,
   ChangeEventHandler
 } from 'react'
-import { Mark } from '@mui/material/Slider/useSlider.types'
 import ContextProvider from 'frontend/state/ContextProvider'
 import classNames from 'classnames'
 import { SettingRow } from './layout'
 
-/**
- * App checkbox: a desktop-sized, lightly rounded box that fills with the theme
- * accent when checked. Uses custom icons so the corner radius and size stay
- * under our control (MUI's default SVG can't be rounded), and the check mark
- * comes from the shared Icon atom.
- */
-export function Checkbox({ className, ...rest }: CheckboxProps) {
+export function Checkbox({
+  className,
+  ...rest
+}: InputHTMLAttributes<HTMLInputElement>) {
   return (
-    <MuiCheckbox
-      disableRipple
+    <input
+      type="checkbox"
       className={classNames('Checkbox', className)}
-      icon={<span className="Checkbox__box" />}
-      checkedIcon={
-        <span className="Checkbox__box Checkbox__box--checked">
-          <Icon glyph={Check} />
-        </span>
-      }
       {...rest}
     />
   )
@@ -87,7 +74,7 @@ export function FilterOption({
   return (
     <li className="FilterOption">
       <label className="FilterOption__label" onKeyDown={handleKeyDown}>
-        <Checkbox size="small" checked={checked} onChange={onChange} />
+        <Checkbox checked={checked} onChange={onChange} />
         <span className="FilterOption__name">{label}</span>
       </label>
       {onOnly && onlyLabel && (
@@ -168,7 +155,8 @@ export const FormControl: React.FC<FormControlProps> = ({
 interface SelectFieldProps {
   htmlId: string
   value: string
-  onChange: (event: SelectChangeEvent) => void
+  onChange: (event: ChangeEvent<HTMLSelectElement>) => void
+  /** `option` elements */
   children: ReactNode
   afterSelect?: ReactNode
   ariaLabel?: string
@@ -178,7 +166,6 @@ interface SelectFieldProps {
   prompt?: string
   disabled?: boolean
   extraClass?: string
-  displayEmpty?: boolean
   /** Icon shown inside, before value. */
   startIcon?: ReactNode
 }
@@ -193,13 +180,19 @@ export function SelectField({
   prompt,
   disabled = false,
   extraClass = '',
-  displayEmpty = false,
   afterSelect,
   startIcon,
   ariaLabel,
   children
 }: SelectFieldProps) {
   const { isRTL } = useContext(ContextProvider)
+  const hasValue =
+    (prompt && value === '') ||
+    Children.toArray(children).some(
+      (option) =>
+        isValidElement<{ value: string | number }>(option) &&
+        String(option.props.value) === value
+    )
 
   return (
     <div
@@ -217,30 +210,21 @@ export function SelectField({
       {description && (
         <span className="selectFieldWrapper__description">{description}</span>
       )}
-      <Select
+      {startIcon && (
+        <span className="selectFieldWrapper__icon">{startIcon}</span>
+      )}
+      <select
         id={htmlId}
         value={value}
-        tabIndex={-1}
         onChange={onChange}
         disabled={disabled}
-        displayEmpty={displayEmpty}
-        inputProps={ariaLabel ? { 'aria-label': ariaLabel } : undefined}
-        startAdornment={
-          startIcon ? (
-            <InputAdornment position="start">{startIcon}</InputAdornment>
-          ) : undefined
-        }
-        sx={{
-          '& .MuiSelect-icon': { display: 'none' },
-          '& .MuiOutlinedInput-notchedOutline legend': { width: 0 },
-          '& .MuiSelect-select': {
-            textAlign: isRTL ? 'right' : 'left'
-          }
-        }}
+        aria-label={ariaLabel}
       >
-        {prompt && <MenuItem value="">{prompt}</MenuItem>}
+        {/* The browser would show the first option for an unknown value */}
+        {!hasValue && <option value={value} hidden />}
+        {prompt && <option value="">{prompt}</option>}
         {children}
-      </Select>
+      </select>
       {afterSelect}
     </div>
   )
@@ -262,11 +246,7 @@ interface MultiSelectFieldProps {
   extraClass?: string
 }
 
-/**
- * Multi-select sibling of SelectField: a dropdown whose menu items carry
- * checkboxes and whose closed state summarises the current selection. Shares
- * SelectField's visual styling so single- and multi-selects match.
- */
+/** Looks like SelectField, with a menu of checkboxes */
 export function MultiSelectField({
   htmlId,
   values,
@@ -278,21 +258,15 @@ export function MultiSelectField({
   extraClass = ''
 }: MultiSelectFieldProps) {
   const { isRTL } = useContext(ContextProvider)
+  const [position, setPosition] = useState<{ top: number; left: number }>()
+  const selected = options.filter(({ value }) => values.includes(value))
 
-  const handleChange = (event: SelectChangeEvent<string[]>) => {
-    const value = event.target.value
-    onChange(typeof value === 'string' ? value.split(',') : value)
-  }
-
-  const renderValue = (selected: string[]) => {
-    if (selected.length === 0) {
-      return <span className="selectFieldPlaceholder">{placeholder}</span>
-    }
-    return options
-      .filter((option) => selected.includes(option.value))
-      .map((option) => option.label)
-      .join(', ')
-  }
+  const toggle = (value: string) =>
+    onChange(
+      values.includes(value)
+        ? values.filter((other) => other !== value)
+        : [...values, value]
+    )
 
   return (
     <div
@@ -301,47 +275,69 @@ export function MultiSelectField({
       })}
     >
       {label && <label htmlFor={htmlId}>{label}</label>}
-      <Select
+      <button
+        type="button"
         id={htmlId}
-        multiple
-        displayEmpty
-        tabIndex={-1}
-        value={values}
-        onChange={handleChange}
+        className="selectButton"
         disabled={disabled}
-        renderValue={renderValue}
-        sx={{
-          '& .MuiSelect-icon': { display: 'none' },
-          '& .MuiOutlinedInput-notchedOutline legend': { width: 0 },
-          '& .MuiSelect-select': {
-            textAlign: isRTL ? 'right' : 'left'
-          }
+        aria-haspopup="menu"
+        aria-expanded={!!position}
+        onClick={({ currentTarget }) => {
+          const { bottom, left } = currentTarget.getBoundingClientRect()
+          setPosition({ top: bottom, left })
         }}
       >
-        {options.map((option) => (
-          <MenuItem key={option.value} value={option.value}>
-            <Checkbox size="small" checked={values.includes(option.value)} />
-            <ListItemText primary={option.label} />
-          </MenuItem>
-        ))}
-      </Select>
+        {selected.length ? (
+          selected.map(({ label }) => label).join(', ')
+        ) : (
+          <span className="selectFieldPlaceholder">{placeholder}</span>
+        )}
+      </button>
+      {position && (
+        <Menu position={position} onClose={() => setPosition(undefined)}>
+          {options.map(({ value, label }) => (
+            <button
+              key={value}
+              type="button"
+              role="menuitemcheckbox"
+              aria-checked={values.includes(value)}
+              className="MenuItem"
+              onClick={() => toggle(value)}
+            >
+              <span
+                className={classNames('Checkbox', {
+                  'Checkbox--checked': values.includes(value)
+                })}
+              />
+              <span className="MenuItem__label">{label}</span>
+            </button>
+          ))}
+        </Menu>
+      )}
     </div>
   )
+}
+
+interface SliderMark {
+  value: number
+  label: string
 }
 
 interface SliderFieldProps {
   htmlId: string
   value: number
-  onChange?: (value: number) => void
-  label?: string
+  onChange: (value: number) => void
+  label: string
   description?: ReactNode
-  disabled?: boolean
-  min?: number
-  max?: number
-  step?: number
-  marks?: Mark[]
-  showMinMaxMarks?: boolean
+  min: number
+  max: number
+  step: number
+  /** What the first and the last value are called */
+  marks: [SliderMark, SliderMark]
 }
+
+const sliderFill = (value: number, min: number, max: number) =>
+  `${max > min ? ((value - min) / (max - min)) * 100 : 0}%`
 
 export function SliderField({
   htmlId,
@@ -349,53 +345,40 @@ export function SliderField({
   onChange,
   label,
   description,
-  disabled = false,
   min,
   max,
   step,
-  marks,
-  showMinMaxMarks
+  marks
 }: SliderFieldProps) {
   const { isRTL } = useContext(ContextProvider)
-
-  const sliderMarks =
-    marks ??
-    (showMinMaxMarks
-      ? [min ?? 0, max ?? 0].map((value) => ({ value, label: `${value}` }))
-      : [])
+  // With the unit of the marks
+  const text = marks[1].label.replace(String(marks[1].value), String(value))
 
   return (
-    <div
-      tabIndex={-1}
-      className={classNames('sliderFieldWrapper Field', {
-        isRTL,
-        'sliderFieldWrapper--withMarks': sliderMarks.length > 0
-      })}
-    >
-      {label && (
-        <label tabIndex={-1} htmlFor={htmlId}>
-          {label}
-        </label>
-      )}
+    <div className={classNames('sliderFieldWrapper Field', { isRTL })}>
+      <label htmlFor={htmlId}>
+        {label} <output>{text}</output>
+      </label>
       {description && (
         <span className="sliderFieldWrapper__description">{description}</span>
       )}
-      <Slider
-        className="sliderStyle"
+      <input
+        type="range"
+        className="Slider"
         id={htmlId}
         value={value}
         min={min}
         max={max}
         step={step}
-        marks={sliderMarks}
-        valueLabelDisplay="auto"
-        onChange={(_event, value) => {
-          if (!onChange) return
-
-          onChange(Array.isArray(value) ? value[0] : value)
-        }}
-        disabled={disabled}
+        aria-valuetext={text}
+        style={{ '--to': sliderFill(value, min, max) } as CSSProperties}
+        onChange={(event) => onChange(event.target.valueAsNumber)}
       />
+      <div className="sliderFieldWrapper__marks">
+        {marks.map(({ label }) => (
+          <span key={label}>{label}</span>
+        ))}
+      </div>
     </div>
   )
 }
@@ -407,19 +390,15 @@ interface RangeSliderProps {
   max: number
   step?: number
   disabled?: boolean
-  /** Current selection shown above the track (e.g. "BRL 0 – 215") */
-  valueLabel?: ReactNode
+  /** Current selection shown above the track (e.g. "BRL 0 to 215") */
+  valueLabel: ReactNode
   /** Captions under the track ends */
-  minLabel?: ReactNode
-  maxLabel?: ReactNode
-  ariaLabel?: string
+  minLabel: ReactNode
+  maxLabel: ReactNode
+  ariaLabel: string
 }
 
-/**
- * Themed dual-handle range slider: the track and handles follow the accent
- * colour, the current selection is surfaced above the track and the bounds
- * sit underneath. Wraps MUI's Slider so screens don't restyle it each time.
- */
+/** Two sliders on one track */
 export function RangeSlider({
   value,
   onChange,
@@ -432,28 +411,50 @@ export function RangeSlider({
   maxLabel,
   ariaLabel
 }: RangeSliderProps) {
+  const [from, to] = value
+  const inputProps = {
+    type: 'range',
+    className: 'Slider',
+    min,
+    max,
+    step,
+    disabled,
+    'aria-label': ariaLabel
+  }
+
   return (
     <div className="rangeSlider">
-      {valueLabel !== undefined && (
-        <span className="rangeSlider__value">{valueLabel}</span>
-      )}
-      <Slider
-        size="small"
-        value={value}
-        onChange={(_, next) => onChange(next as [number, number])}
-        min={min}
-        max={max}
-        step={step}
-        disabled={disabled}
-        aria-label={ariaLabel}
-        className="rangeSlider__slider"
-      />
-      {(minLabel !== undefined || maxLabel !== undefined) && (
-        <div className="rangeSlider__bounds">
-          <span>{minLabel}</span>
-          <span>{maxLabel}</span>
-        </div>
-      )}
+      <span className="rangeSlider__value">{valueLabel}</span>
+      <div
+        className="rangeSlider__track"
+        style={
+          {
+            '--from': sliderFill(from, min, max),
+            '--to': sliderFill(to, min, max)
+          } as CSSProperties
+        }
+      >
+        <input
+          {...inputProps}
+          value={from}
+          // Both at the end: only this one can move
+          style={{ zIndex: from > (min + max) / 2 ? 1 : 0 }}
+          onChange={({ target }) =>
+            onChange([Math.min(target.valueAsNumber, to), to])
+          }
+        />
+        <input
+          {...inputProps}
+          value={to}
+          onChange={({ target }) =>
+            onChange([from, Math.max(target.valueAsNumber, from)])
+          }
+        />
+      </div>
+      <div className="rangeSlider__bounds">
+        <span>{minLabel}</span>
+        <span>{maxLabel}</span>
+      </div>
     </div>
   )
 }

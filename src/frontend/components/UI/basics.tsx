@@ -5,6 +5,7 @@ import {
   CircleAlert,
   CircleCheck,
   Info,
+  LoaderCircle,
   TriangleAlert,
   Globe
 } from 'lucide-react'
@@ -22,7 +23,6 @@ import React, {
   useState
 } from 'react'
 import { createPortal } from 'react-dom'
-import { CircularProgress } from '@mui/material'
 import { NavLink } from 'react-router-dom'
 import EpicLogo from 'frontend/assets/epic-logo.svg?react'
 import GOGLogo from 'frontend/assets/gog-logo.svg?react'
@@ -749,7 +749,7 @@ export function TextWithProgress({ text, onClick }: TextWithProgressProps) {
       role={onClick ? 'button' : 'status'}
       onClick={onClick}
     >
-      <CircularProgress className="progress" color="inherit" size={20} />
+      <Icon glyph={LoaderCircle} className="lucide-spin" />
       <span className="feedback-text">{text}</span>
     </div>
   )
