@@ -32,13 +32,12 @@ start. Zero gives it back before they look.
 Launches, downloads and cloud saves run in the backend, so they carry on without
 the interface. Hardware acceleration stays on.
 
-Measured:
+With a library of 1000+ games:
 
 | | Memory | Video memory |
 |---|---|---|
-| Test machine, window open | 229 MB | no graphics card |
-| Test machine, minimized | 147 MB | no graphics card |
-| Real PC with a full library, minimized | 200 to 300 MB | about 40 MB |
+| Heroic, open or minimized | about 1 GB | about 650 MB |
+| Zero, minimized | 200 to 300 MB | about 40 MB |
 
 Browser games run inside the launcher, so nothing is unloaded when you start one.
 
