@@ -52,44 +52,8 @@ export const useCloudSaveDetail = (gameInfo: GameInfo): CloudSaveDetail => {
     setAnchorEl(null)
   }
 
-  const handleSync = async (syncType: SyncType) => {
-    if (
-      (syncType as string) === '--force-download' ||
-      (syncType as string) === '--force-upload'
-    ) {
-      showDialogModal({
-        title: t('box.warning.title', 'Warning'),
-        message:
-          (syncType as string) === '--force-upload'
-            ? t(
-                'box.sync.force_upload_warning',
-                'Cloud saves will be overwritten. Do you want to proceed?'
-              )
-            : t(
-                'box.sync.force_download_warning',
-                'Local saves will be erased. Do you want to proceed?'
-              ),
-        buttons: [
-          {
-            text: t('box.yes'),
-            onClick: () => executeSync(syncType)
-          },
-          {
-            text: t('box.no'),
-            onClick: () => null // Close handled by dialog
-          }
-        ]
-      })
-      handleClose()
-      return
-    }
-
-    await executeSync(syncType)
-  }
-
   const executeSync = async (syncType: SyncType) => {
     setIsSyncing(true)
-
     try {
       await runSync(syncType)
     } catch (error) {
@@ -102,36 +66,56 @@ export const useCloudSaveDetail = (gameInfo: GameInfo): CloudSaveDetail => {
     }
   }
 
-  const runSync = async (syncType: SyncType) => {
-    if (gameInfo.runner === 'gog') {
-      let locations = gogSaves
-      if (!locations.length) {
-        locations = (await window.api.getDefaultSavePath(
-          gameInfo.app_name,
-          'gog',
-          []
-        )) as GOGCloudSavesLocation[]
-      }
-
-      await window.api
-        .syncGOGSaves(locations, gameInfo.app_name, syncType)
-        .then((result) => {
-          if (result.state !== 'ok') {
-            window.api.logError(result.output)
-          }
-        })
-    } else {
-      let path = savesPath
-      if (!path) {
-        path = (await window.api.getDefaultSavePath(
-          gameInfo.app_name,
-          'legendary',
-          []
-        )) as string
-      }
-
-      await syncSaves(path, gameInfo.app_name, gameInfo.runner, syncType)
+  const handleSync = (syncType: SyncType) => {
+    if (syncType !== '--force-download' && syncType !== '--force-upload') {
+      return executeSync(syncType)
     }
+    handleClose()
+    showDialogModal({
+      title: t('box.warning.title', 'Warning'),
+      message:
+        syncType === '--force-upload'
+          ? t(
+              'box.sync.force_upload_warning',
+              'Cloud saves will be overwritten. Do you want to proceed?'
+            )
+          : t(
+              'box.sync.force_download_warning',
+              'Local saves will be erased. Do you want to proceed?'
+            ),
+      buttons: [
+        { text: t('box.yes'), onClick: () => executeSync(syncType) },
+        { text: t('box.no') }
+      ]
+    })
+  }
+
+  const runSync = async (syncType: SyncType) => {
+    const { app_name, runner } = gameInfo
+    if (runner === 'gog') {
+      const locations = gogSaves.length
+        ? gogSaves
+        : ((await window.api.getDefaultSavePath(
+            app_name,
+            'gog',
+            []
+          )) as GOGCloudSavesLocation[])
+      const { state, output } = await window.api.syncGOGSaves(
+        locations,
+        app_name,
+        syncType
+      )
+      if (state !== 'ok') window.api.logError(output)
+      return
+    }
+    const path =
+      savesPath ||
+      ((await window.api.getDefaultSavePath(
+        app_name,
+        'legendary',
+        []
+      )) as string)
+    await syncSaves(path, app_name, runner, syncType)
   }
 
   const handleOpenFolder = () => {
@@ -145,7 +129,7 @@ export const useCloudSaveDetail = (gameInfo: GameInfo): CloudSaveDetail => {
     handleClose()
   }
 
-  const syncCommands = [
+  const syncCommands: { name: string; value: SyncType }[] = [
     { name: tCommon('setting.manualsync.download'), value: '--skip-upload' },
     { name: tCommon('setting.manualsync.upload'), value: '--skip-download' },
     {
@@ -215,7 +199,7 @@ export const useCloudSaveDetail = (gameInfo: GameInfo): CloudSaveDetail => {
         {syncCommands.map((command) => (
           <MenuItem
             key={command.value}
-            onClick={() => handleSync(command.value as SyncType)}
+            onClick={() => handleSync(command.value)}
             disabled={disableItem || isSyncing}
           >
             {command.name}

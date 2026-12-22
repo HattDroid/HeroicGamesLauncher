@@ -33,20 +33,3 @@ export function isGoodieInstallInfo(info: InstallInfo): boolean {
   )
 }
 
-/**
- * Try again for the install info lookup. A successful result replaces the
- * inline unavailable state; a failure keeps it so the user can retry again.
- */
-export async function retryInstallInfoLookup(
-  load: () => Promise<InstallInfo | null>,
-  onLoaded: (info: InstallInfo) => void
-): Promise<InstallInfo | null> {
-  const info = await load()
-
-  if (!info) {
-    return null
-  }
-
-  onLoaded(info)
-  return info
-}

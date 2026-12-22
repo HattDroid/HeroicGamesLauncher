@@ -3,27 +3,14 @@ import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import { UpdateComponent } from 'frontend/components/UI'
 import { GameInfo } from 'common/types'
 import { LegendaryInstallInfo } from 'common/types/legendary'
-import { GogInstallInfo } from 'common/types/gog'
-import { NileInstallInfo } from 'common/types/nile'
-import { ZoomInstallInfo, ZoomInstalledInfo } from 'common/types/zoom'
-import { ItchioInstallInfo } from 'common/types/itchio'
 import { useTranslation } from 'react-i18next'
-import LegendaryModifyInstallModal from './Legendary'
+import DLCList from 'frontend/components/UI/DLCList'
 import GOGModifyInstallModal from './GOG'
 import SteamModifyInstallModal from './Steam'
-import { SteamInstallInfo } from 'common/types/steam'
 
 interface ModifyInstallProps {
   gameInfo: GameInfo
-  gameInstallInfo:
-    | LegendaryInstallInfo
-    | GogInstallInfo
-    | NileInstallInfo
-    | ZoomInstalledInfo
-    | ZoomInstallInfo
-    | ItchioInstallInfo
-    | SteamInstallInfo
-    | null
+  gameInstallInfo: InstallInfo | null
   onClose: () => void
 }
 
@@ -38,7 +25,7 @@ export default function ModifyInstallModal({
     <Modal
       showCloseButton
       size="lg"
-      onClose={() => onClose()}
+      onClose={onClose}
       className={'ModifyInstall__dialog'}
     >
       <ModalHeader>{t('game.modify', 'Modify installation')}</ModalHeader>
@@ -51,11 +38,14 @@ export default function ModifyInstallModal({
             <GOGModifyInstallModal gameInfo={gameInfo} onClose={onClose} />
           )}
           {gameInfo.runner === 'legendary' && (
-            <LegendaryModifyInstallModal
-              dlcs={(gameInstallInfo as LegendaryInstallInfo)?.game.owned_dlc}
-              gameInfo={gameInfo}
-              onClose={onClose}
-            />
+            <ModalContent>
+              <DLCList
+                dlcs={(gameInstallInfo as LegendaryInstallInfo)?.game.owned_dlc}
+                runner="legendary"
+                mainAppInfo={gameInfo}
+                onClose={onClose}
+              />
+            </ModalContent>
           )}
         </>
       ) : (

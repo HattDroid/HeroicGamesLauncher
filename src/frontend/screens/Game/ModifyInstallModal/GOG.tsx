@@ -1,5 +1,5 @@
 import { GameInfo } from 'common/types'
-import { BuildItem, GogInstallInfo } from 'common/types/gog'
+import { GogInstallInfo } from 'common/types/gog'
 import {
   InfoBox,
   ToggleSwitch,
@@ -8,7 +8,7 @@ import {
 } from 'frontend/components/UI'
 import { getInstallInfo, getPreferredInstallLanguage } from 'frontend/helpers'
 import DLCDownloadListing from 'frontend/screens/Library/components/InstallModal/DownloadDialog/DLCDownloadListing'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Tabs, Tab } from '@mui/material'
 import { useTranslation } from 'react-i18next'
 import BuildSelector from 'frontend/screens/Library/components/InstallModal/DownloadDialog/BuildSelector'
@@ -36,12 +36,10 @@ export default function GOGModifyInstallModal({
   const isLinux = gameInfo.install.platform === 'linux'
   const [gameInstallInfo, setGameInstallInfo] = useState<GogInstallInfo>()
 
-  const [installLanguages, setInstallLanguages] = useState<string[]>([])
   const [installLanguage, setInstallLanguage] = useState<string>(
     gameInfo.install.language ?? 'en-US'
   )
 
-  const [branches, setBranches] = useState<Array<string | null>>([])
   const [branch, setBranch] = useState<string | undefined>(
     gameInfo.install.branch
   )
@@ -51,7 +49,6 @@ export default function GOGModifyInstallModal({
   const [selectedBuild, setSelectedBuild] = useState<string | undefined>(
     gameInfo.install.pinnedVersion ? gameInfo.install.buildId : undefined
   )
-  const [builds, setBuilds] = useState<BuildItem[]>([])
 
   const [installedDlcs, setInstalledDlcs] = useState<string[]>([])
 
@@ -74,31 +71,14 @@ export default function GOGModifyInstallModal({
     const languageModified = installLanguage !== gameInfo.install.language
     const branchModified = branch !== gameInfo.install.branch
 
-    const currentDlcs = (gameInfo.install.installedDLCs || []).sort()
-    const sortedChoice = installedDlcs.sort()
-    const dlcLengthModified = installedDlcs.length !== currentDlcs.length
-    let dlcIdsModified = false
-    if (!dlcLengthModified) {
-      for (const index in currentDlcs) {
-        if (currentDlcs[index] !== sortedChoice[index]) {
-          dlcIdsModified = true
-          break
-        }
-      }
-    }
-
-    const dlcModified = dlcLengthModified || dlcIdsModified
+    const dlcModified =
+      [...installedDlcs].sort().join() !==
+      [...(gameInfo.install.installedDLCs || [])].sort().join()
 
     if (redModInstalled) {
-      const sortedMods = []
-      for (const mod of detectedMods) {
-        if (enabledModsList.includes(mod)) {
-          sortedMods.push(mod)
-        }
-      }
       window.api.setCyberpunModConfig({
         enabled: modsEnabled,
-        modsToLoad: sortedMods
+        modsToLoad: detectedMods.filter((mod) => enabledModsList.includes(mod))
       })
     }
 
@@ -131,102 +111,72 @@ export default function GOGModifyInstallModal({
   }
 
   useEffect(() => {
-    async function get() {
-      const branchPassword = await window.api.getPrivateBranchPassword(
-        gameInfo.app_name
-      )
-      setSavedBranchPassword(branchPassword)
-    }
-    get()
+    void window.api
+      .getPrivateBranchPassword(gameInfo.app_name)
+      .then(setSavedBranchPassword)
   }, [])
 
   useEffect(() => {
-    async function get() {
-      const installInfo = (await getInstallInfo(
-        gameInfo.app_name,
-        'gog',
-        gameInfo.install.platform || 'windows',
-        undefined,
-        branch || gameInfo.install.branch
-      )) as GogInstallInfo | null
-      if (!installInfo) {
-        // TODO: Handle error
-        return
+    let isCurrent = true
+    void getInstallInfo(
+      gameInfo.app_name,
+      'gog',
+      gameInfo.install.platform || 'windows',
+      undefined,
+      branch || gameInfo.install.branch
+    ).then((info) => {
+      if (!info || !isCurrent) return
+      const { manifest } = info as GogInstallInfo
+      setGameInstallInfo(info as GogInstallInfo)
+      setInstalledDlcs(gameInfo.install.installedDLCs || [])
+      if (
+        manifest.languages &&
+        !manifest.languages.includes(installLanguage)
+      ) {
+        setInstallLanguage(
+          getPreferredInstallLanguage(manifest.languages, i18n.languages)
+        )
       }
-      setGameInstallInfo(installInfo)
+    })
+    return () => {
+      isCurrent = false
     }
-    get()
   }, [branch, savedBranchPassword])
 
-  useEffect(() => {
-    if (gameInstallInfo && 'builds' in gameInstallInfo.manifest) {
-      const currentBranch = branch || null
-      const newBuilds = (gameInstallInfo.manifest.builds || [])
-        .filter((build) => build.branch === currentBranch)
+  const manifest = gameInstallInfo?.manifest
+  const installLanguages = [...(manifest?.languages ?? [])].sort()
+  const branches = gameInstallInfo?.game.branches ?? []
+  const builds = useMemo(
+    () =>
+      (manifest?.builds ?? [])
+        .filter((build) => build.branch === (branch || null))
         .sort(
-          (a, b) =>
-            new Date(b.date_published).getTime() -
-            new Date(a.date_published).getTime()
-        )
-      const currentBuildInList = newBuilds.find(
-        (build) => build.build_id === gameInfo.install.buildId
-      )
-      /*if (branch === gameInfo.install.branch) {
-        setCurrentBuildNotAvailable(!currentBuildInList)
-      }*/
-      if (newBuilds.length > 0) {
-        const newBuild = currentBuildInList
-          ? gameInfo.install.buildId
-          : newBuilds[0].build_id
-        setSelectedBuild(selectedBuild ? newBuild : undefined)
-      }
-      setBuilds(newBuilds)
-    }
-  }, [gameInstallInfo, branch, gameInfo.install])
+          (a, b) => Date.parse(b.date_published) - Date.parse(a.date_published)
+        ),
+    [manifest, branch]
+  )
+
+  // A kept version has to be one of the chosen channel
+  useEffect(() => {
+    if (!builds.length) return
+    const { buildId } = gameInfo.install
+    setSelectedBuild(
+      (current) =>
+        current &&
+        (builds.some((build) => build.build_id === buildId)
+          ? buildId
+          : builds[0].build_id)
+    )
+  }, [builds, gameInfo.install])
 
   useEffect(() => {
-    if (gameInstallInfo) {
-      if ('languages' in gameInstallInfo.manifest) {
-        setInstallLanguages(gameInstallInfo.manifest.languages.sort())
-        if (!gameInstallInfo.manifest.languages.includes(installLanguage)) {
-          setInstallLanguage(
-            getPreferredInstallLanguage(
-              gameInstallInfo.manifest.languages,
-              i18n.languages
-            )
-          )
-        }
-      }
-
-      if ('branches' in gameInstallInfo.game) {
-        setBranches(gameInstallInfo.game.branches || [])
-      }
-
-      setInstalledDlcs(gameInfo.install.installedDLCs || [])
-    }
-  }, [gameInstallInfo, gameInfo.install])
-
-  // Mods
-  useEffect(() => {
-    const get = async () => {
-      if (redModInstalled) {
-        const mods = await window.api.getAvailableCyberpunkMods()
-        const sortedMods: string[] = []
-        // Apply sorting of enabled mods
-        for (const mod of enabledModsList) {
-          if (mods.includes(mod)) {
-            sortedMods.push(mod)
-          }
-        }
-        const rest = mods.filter((mod) => !sortedMods.includes(mod))
-        const detMods = [...sortedMods, ...rest]
-        setDetectedMods(detMods)
-        if (!enabledModsList.length) {
-          setEnabledModsList(detMods)
-        }
-      }
-    }
-    get()
+    if (!redModInstalled) return
+    void window.api.getAvailableCyberpunkMods().then((mods) => {
+      const ordered = enabledModsList.filter((mod) => mods.includes(mod))
+      const detected = [...new Set([...ordered, ...mods])]
+      setDetectedMods(detected)
+      if (!enabledModsList.length) setEnabledModsList(detected)
+    })
   }, [redModInstalled])
 
   const DLCList = gameInstallInfo?.game.owned_dlc || []
@@ -267,9 +217,7 @@ export default function GOGModifyInstallModal({
                 branch={branch}
                 setBranch={setBranch}
                 savedBranchPassword={savedBranchPassword}
-                onPasswordChange={(newPasswd) =>
-                  setSavedBranchPassword(newPasswd)
-                }
+                onPasswordChange={setSavedBranchPassword}
               />
             </div>
           )}
@@ -313,25 +261,11 @@ export default function GOGModifyInstallModal({
         {/* REDMod compatibility */}
         <TabPanel value={currentTab} index={'redmod'}>
           <DragDropContext
-            onDragEnd={(result) => {
-              const { source, destination } = result
-
-              if (!destination) {
-                return
-              }
-
-              if (
-                destination.droppableId === source.droppableId &&
-                destination.index === source.index
-              ) {
-                return
-              }
-
-              const newModsArray = [...detectedMods]
-              const removed = newModsArray.splice(source.index, 1)
-              newModsArray.splice(destination.index, 0, ...removed)
-
-              setDetectedMods(newModsArray)
+                        onDragEnd={({ source, destination }) => {
+              if (!destination || destination.index === source.index) return
+              const mods = [...detectedMods]
+              mods.splice(destination.index, 0, ...mods.splice(source.index, 1))
+              setDetectedMods(mods)
             }}
           >
             <div className="ModifyInstall__redMod">
@@ -387,25 +321,18 @@ export default function GOGModifyInstallModal({
                                 htmlId={`mod-${mod}`}
                                 title={mod}
                                 value={enabledModsList.includes(mod)}
-                                handleChange={() => {
-                                  const enabled = enabledModsList.includes(mod)
-                                  const enabledList = [...enabledModsList]
-                                  if (enabled) {
-                                    // We need to have at least one mod enabled for this feature to work
-                                    if (enabledModsList.length === 1) {
-                                      return
-                                    }
-                                    // Remove
-                                    const index = enabledList.findIndex(
-                                      (modL) => modL === mod
+                                handleChange={() =>
+                                  setEnabledModsList((enabled) => {
+                                    const others = enabled.filter(
+                                      (name) => name !== mod
                                     )
-                                    enabledList.splice(index, 1)
-                                  } else {
-                                    // Add
-                                    enabledList.push(mod)
-                                  }
-                                  setEnabledModsList(enabledList)
-                                }}
+                                    if (others.length === enabled.length) {
+                                      return [...enabled, mod]
+                                    }
+                                    // At least one has to stay
+                                    return others.length ? others : enabled
+                                  })
+                                }
                               />
                             </label>
                             <div {...provided.dragHandleProps}>

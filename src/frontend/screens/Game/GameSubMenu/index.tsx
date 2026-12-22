@@ -1,14 +1,8 @@
 import './index.css'
 
-import { useCallback, useContext, useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 
-import {
-  GameInfo,
-  GameStatus,
-  MoveUnify,
-  Runner,
-  supportsCapability
-} from 'common/types'
+import { GameInfo, MoveUnify, Runner, supportsCapability } from 'common/types'
 
 import { createNewWindow } from 'frontend/helpers'
 import { repair } from 'frontend/helpers/library'
@@ -60,6 +54,8 @@ interface Props {
   gameInfo: GameInfo
 }
 
+const EOS_OVERLAY = '98bc04bc842e4906993fd6d6644ffb8d'
+
 export default function GamesSubmenu({
   appName,
   isInstalled,
@@ -88,7 +84,6 @@ export default function GamesSubmenu({
   const [hasShortcuts, setHasShortcuts] = useState(false)
   const [eosOverlayEnabled, setEosOverlayEnabled] = useState<boolean>(false)
   const [eosOverlayRefresh, setEosOverlayRefresh] = useState<boolean>(false)
-  const eosOverlayAppName = '98bc04bc842e4906993fd6d6644ffb8d'
   const [showUninstallModal, setShowUninstallModal] = useState(false)
   const [showSteamMoveModal, setShowSteamMoveModal] = useState(false)
   const [protonDBurl, setProtonDBurl] = useState(
@@ -100,20 +95,26 @@ export default function GamesSubmenu({
   const canUpdate = supportsCapability(runner, 'update')
   const canRepair = supportsCapability(runner, 'repair')
 
-  async function onMoveInstallYesClick() {
+  const notManaged = !isSideloaded && !isThirdPartyManaged
+
+  const confirm = (title: string, message: string, onClick: () => void) =>
+    showDialogModal({
+      showDialog: true,
+      title,
+      message,
+      buttons: [{ text: t('box.yes'), onClick }, { text: t('box.no') }]
+    })
+
+  const pickFolder = async (title: string) => {
     const { defaultInstallPath } = await window.api.requestAppSettings()
-    const path = await window.api.openDialog({
+    return window.api.openDialog({
       buttonLabel: t('box.choose'),
       properties: ['openDirectory'],
-      title: t('box.move.path'),
+      title,
       defaultPath: defaultInstallPath
     })
-    if (path) {
-      await window.api.moveInstall({ appName, path, runner })
-    }
   }
 
-  // Progress and errors arrive through the game status, like other moves.
   async function moveSteamGame(path: string, unify?: MoveUnify) {
     const outcome = await window.api.moveInstall({
       appName,
@@ -168,72 +169,33 @@ export default function GamesSubmenu({
   }
 
   function handleMoveInstall() {
-    // Steam games only move between Steam libraries, picked in their own modal.
     if (runner === 'steam') {
       setShowSteamMoveModal(true)
       return
     }
-    showDialogModal({
-      showDialog: true,
-      message: t('box.move.message'),
-      title: t('box.move.title'),
-      buttons: [
-        { text: t('box.yes'), onClick: onMoveInstallYesClick },
-        { text: t('box.no') }
-      ]
+    confirm(t('box.move.title'), t('box.move.message'), async () => {
+      const path = await pickFolder(t('box.move.path'))
+      if (path) await window.api.moveInstall({ appName, path, runner })
     })
   }
 
-  async function onChangeInstallYesClick() {
-    const { defaultInstallPath } = await window.api.requestAppSettings()
-    const path = await window.api.openDialog({
-      buttonLabel: t('box.choose'),
-      properties: ['openDirectory'],
-      title: t('box.change.path'),
-      defaultPath: defaultInstallPath
-    })
-    if (path) {
+  const handleChangeInstall = () =>
+    confirm(t('box.change.title'), t('box.change.message'), async () => {
+      const path = await pickFolder(t('box.change.path'))
+      if (!path) return
       await window.api.changeInstallPath({ appName, path, runner })
       await refresh(runner)
-    }
-  }
-
-  function handleChangeInstall() {
-    showDialogModal({
-      showDialog: true,
-      message: t('box.change.message'),
-      title: t('box.change.title'),
-      buttons: [
-        { text: t('box.yes'), onClick: onChangeInstallYesClick },
-        { text: t('box.no') }
-      ]
     })
-  }
 
-  async function onRepairYesClick(appName: string) {
-    await repair(appName, runner)
-  }
-
-  function handleRepair(appName: string) {
-    showDialogModal({
-      showDialog: true,
-      message: t('box.repair.message'),
-      title: t('box.repair.title'),
-      buttons: [
-        { text: t('box.yes'), onClick: async () => onRepairYesClick(appName) },
-        { text: t('box.no') }
-      ]
-    })
-  }
+  const handleRepair = () =>
+    confirm(t('box.repair.title'), t('box.repair.message'), () =>
+      repair(appName, runner)
+    )
 
   function handleShortcuts() {
-    if (hasShortcuts) {
-      window.api.removeShortcut(appName, runner)
-      return setHasShortcuts(false)
-    }
-    window.api.addShortcut(appName, runner, true)
-
-    return setHasShortcuts(true)
+    if (hasShortcuts) window.api.removeShortcut(appName, runner)
+    else window.api.addShortcut(appName, runner, true)
+    setHasShortcuts(!hasShortcuts)
   }
 
   function handleEdit() {
@@ -260,60 +222,41 @@ export default function GamesSubmenu({
       await window.api.disableEosOverlay(appName)
       setEosOverlayEnabled(false)
     } else {
-      const initialEnableResult = await window.api.enableEosOverlay(appName)
-      const { installNow } = initialEnableResult
-      let { wasEnabled } = initialEnableResult
-
-      if (installNow) {
+      let result = await window.api.enableEosOverlay(appName)
+      if (result.installNow) {
         await window.api.installEosOverlay()
-        wasEnabled = (await window.api.enableEosOverlay(appName)).wasEnabled
+        result = await window.api.enableEosOverlay(appName)
       }
-      setEosOverlayEnabled(wasEnabled)
+      setEosOverlayEnabled(result.wasEnabled)
     }
     setEosOverlayRefresh(false)
   }
 
   async function handleAddToSteam() {
     setSteamRefresh(true)
-    if (addedToSteam) {
-      await window.api
-        .removeFromSteam(appName, runner)
-        .then((removed) => setAddedToSteam(!removed))
-    } else {
-      await window.api
-        .addToSteam(appName, runner)
-        .then((added) => setAddedToSteam(added))
-    }
+    setAddedToSteam(
+      addedToSteam
+        ? !(await window.api.removeFromSteam(appName, runner))
+        : await window.api.addToSteam(appName, runner)
+    )
     setSteamRefresh(false)
   }
 
   useEffect(() => {
-    // Check for game shortcuts on Steam
-    window.api.isAddedToSteam(appName, runner).then((added) => {
-      setAddedToSteam(added)
-    })
+    void window.api.isAddedToSteam(appName, runner).then(setAddedToSteam)
+    if (!isInstalled) return
 
-    if (!isInstalled) {
-      return
-    }
-
-    // Check for game shortcuts on desktop and start menu
-    window.api.shortcutsExists(appName, runner).then((added) => {
-      setHasShortcuts(added)
-    })
+    void window.api.shortcutsExists(appName, runner).then(setHasShortcuts)
 
     // only unix specific
     if (!isWin && runner === 'legendary') {
-      // check if eos overlay is enabled
-      const { status } =
-        libraryStatus.filter(
-          (game: GameStatus) => game.appName === eosOverlayAppName
-        )[0] || {}
-      setEosOverlayRefresh(status === 'installing')
-
-      window.api
-        .isEosOverlayEnabled(appName)
-        .then((enabled) => setEosOverlayEnabled(enabled))
+      setEosOverlayRefresh(
+        libraryStatus.some(
+          (game) =>
+            game.appName === EOS_OVERLAY && game.status === 'installing'
+        )
+      )
+      void window.api.isEosOverlayEnabled(appName).then(setEosOverlayEnabled)
     }
   }, [isInstalled])
 
@@ -327,12 +270,10 @@ export default function GamesSubmenu({
     })
   }, [title, appName])
 
-  const refreshCircle = () => {
-    return <CircularProgress className="MenuItem__spinner" />
-  }
+  const refreshCircle = <CircularProgress className="MenuItem__spinner" />
 
   const showModifyItem =
-    onShowModifyInstall &&
+    !!onShowModifyInstall &&
     ['legendary', 'gog', 'steam'].includes(runner) &&
     isInstalled &&
     !isThirdPartyManaged
@@ -343,27 +284,17 @@ export default function GamesSubmenu({
     !is.native &&
     gameSettings?.wineVersion.type !== 'crossover'
 
-  const onBrowseFiles = useCallback(() => {
-    const path = gameInfo.install.install_path || gameInfo.folder_name
-
-    if (path) {
-      window.api.openFolder(path)
-    }
-  }, [gameInfo])
-
-  const onBrowsePrefix = useCallback(() => {
-    // Steam games ignore Heroic's Wine prefix: they use the custom folder from
-    // their settings, else Steam's compatdata folder in the game's library.
-    const path =
+  const open = (path?: string) => {
+    if (path) window.api.openFolder(path)
+  }
+  const { install_path } = gameInfo.install
+  const onBrowseFiles = () => open(install_path || gameInfo.folder_name)
+  const onBrowsePrefix = () =>
+    open(
       runner === 'steam'
-        ? gameSettings?.steamPrefix ||
-          steamCompatdataPrefix(gameInfo.install.install_path, appName)
+        ? gameSettings?.steamPrefix || steamCompatdataPrefix(install_path, appName)
         : gameSettings?.winePrefix
-
-    if (path) {
-      window.api.openFolder(path)
-    }
-  }, [gameSettings, runner, gameInfo, appName])
+    )
 
   return (
     <>
@@ -383,63 +314,63 @@ export default function GamesSubmenu({
             onClose={() => setShowSteamMoveModal(false)}
           />
         )}
-        <div className={`submenu`}>
+        <div className="submenu">
           {isInstalled && (
             <>
-              <MenuItem glyph={Pencil} onClick={async () => handleEdit()}>
+              <MenuItem glyph={Pencil} onClick={handleEdit}>
                 {isSideloaded
                   ? t('button.sideload.edit', 'Edit app/game')
                   : t('button.edit-game', 'Edit game')}
-              </MenuItem>{' '}
-              <MenuItem glyph={ExternalLink} onClick={() => handleShortcuts()}>
+              </MenuItem>
+              <MenuItem glyph={ExternalLink} onClick={handleShortcuts}>
                 {hasShortcuts
                   ? t('submenu.removeShortcut', 'Remove shortcuts')
                   : t('submenu.addShortcut', 'Add shortcut')}
               </MenuItem>
               <MenuItem
                 glyph={Trash2}
-                onClick={async () => setShowUninstallModal(true)}
+                onClick={() => setShowUninstallModal(true)}
                 disabled={is.playing}
               >
                 {t('button.uninstall', 'Uninstall')}
-              </MenuItem>{' '}
-              {canUpdate && !isSideloaded && !isThirdPartyManaged && (
+              </MenuItem>
+              {canUpdate && notManaged && (
                 <MenuItem
                   glyph={ArrowUpCircle}
-                  onClick={async () => handleUpdate()}
+                  onClick={handleUpdate}
                   disabled={disableUpdate}
                 >
                   {t('button.force_update', 'Force update if available')}
                 </MenuItem>
-              )}{' '}
-              {!isSideloaded && !isThirdPartyManaged && (
+              )}
+              {notManaged && (
                 <MenuItem
                   glyph={HardDriveDownload}
-                  onClick={async () => handleMoveInstall()}
+                  onClick={handleMoveInstall}
                 >
                   {t('submenu.move', 'Move game')}
                 </MenuItem>
-              )}{' '}
-              {!isSideloaded && !isThirdPartyManaged && (
+              )}
+              {notManaged && (
                 <MenuItem
                   glyph={FileSearch}
-                  onClick={async () => handleChangeInstall()}
+                  onClick={handleChangeInstall}
                 >
                   {t('submenu.change', 'Change install path')}
                 </MenuItem>
-              )}{' '}
-              {canRepair && !isSideloaded && !isThirdPartyManaged && (
+              )}
+              {canRepair && notManaged && (
                 <MenuItem
                   glyph={CircleCheck}
-                  onClick={async () => handleRepair(appName)}
+                  onClick={handleRepair}
                 >
                   {t('submenu.verify', 'Verify and repair')}
                 </MenuItem>
-              )}{' '}
+              )}
               {isLinux &&
                 runner === 'legendary' &&
                 (eosOverlayRefresh ? (
-                  refreshCircle()
+                  refreshCircle
                 ) : (
                   <MenuItem glyph={PictureInPicture} onClick={handleEosOverlay}>
                     {eosOverlayEnabled
@@ -452,7 +383,7 @@ export default function GamesSubmenu({
           {/* Steam games already live in Steam */}
           {runner !== 'steam' &&
             (steamRefresh ? (
-              refreshCircle()
+              refreshCircle
             ) : (
               <MenuItem
                 icon={
@@ -460,7 +391,7 @@ export default function GamesSubmenu({
                     <FontAwesomeIcon icon={faSteam} />
                   </SvgIcon>
                 }
-                onClick={async () => handleAddToSteam()}
+                onClick={handleAddToSteam}
               >
                 {addedToSteam
                   ? t('submenu.removeFromSteam', 'Remove from Steam')
@@ -485,10 +416,10 @@ export default function GamesSubmenu({
             </NavLink>
           )}
           {!isSideloaded && !!changelog?.length && (
-            <MenuItem glyph={Info} onClick={() => handleChangeLog()}>
+            <MenuItem glyph={Info} onClick={handleChangeLog}>
               {t('button.changelog', 'Show changelog')}
             </MenuItem>
-          )}{' '}
+          )}
           {!isSideloaded && isLinux && (
             <MenuItem
               icon={
@@ -504,7 +435,7 @@ export default function GamesSubmenu({
           {onShowRequirements && (
             <MenuItem
               glyph={MonitorX}
-              onClick={async () => onShowRequirements()}
+              onClick={onShowRequirements}
             >
               {t('game.requirements', 'System requirements')}
             </MenuItem>
@@ -512,18 +443,18 @@ export default function GamesSubmenu({
           {showModifyItem && (
             <MenuItem
               glyph={HardDriveDownload}
-              onClick={async () => onShowModifyInstall()}
+              onClick={onShowModifyInstall}
             >
               {t('game.modify', 'Modify installation')}
             </MenuItem>
           )}
           {isInstalled && (
-            <MenuItem glyph={FolderOpen} onClick={async () => onBrowseFiles()}>
+            <MenuItem glyph={FolderOpen} onClick={onBrowseFiles}>
               {t('button.browse_files', 'Browse files')}
             </MenuItem>
           )}
           {hasWine && (
-            <MenuItem glyph={Wine} onClick={async () => onBrowsePrefix()}>
+            <MenuItem glyph={Wine} onClick={onBrowsePrefix}>
               {t('button.browse_wine_prefix', 'Browse Wine prefix')}
             </MenuItem>
           )}

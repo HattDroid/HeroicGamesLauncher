@@ -4,21 +4,11 @@ import { GameInfo } from 'common/types'
 import { Carousel, StoreBadge } from 'frontend/components/UI'
 import type { CarouselImage } from 'frontend/components/UI/Carousel'
 import HeroicIcon from 'frontend/assets/heroic-icon.svg?react'
-import { createNewWindow } from 'frontend/helpers'
+import { createNewWindow, getStoreName } from 'frontend/helpers'
 import GameContext from '../../GameContext'
 
 interface Props {
   gameInfo: GameInfo
-}
-
-const STORE_NAMES: Record<string, string> = {
-  legendary: 'Epic Games',
-  gog: 'GOG',
-  nile: 'Amazon Games',
-  zoom: 'ZOOM',
-  itchio: 'itch.io',
-  sideload: 'Sideloaded',
-  'humble-bundle': 'Humble Bundle'
 }
 
 const GameMedia = ({ gameInfo }: Props) => {
@@ -46,33 +36,27 @@ const GameMedia = ({ gameInfo }: Props) => {
       }))
     }
 
-    const artwork: CarouselImage[] = []
-    const addArtwork = (image: Omit<CarouselImage, 'src'>, src?: string) => {
-      if (src && !artwork.some((item) => item.src === src)) {
-        artwork.push({ ...image, src })
-      }
-    }
-
-    addArtwork(
-      { alt: t('game.backgroundAlt', '{{title}} artwork', { title }) },
-      background
-    )
-    addArtwork(
+    const artwork: (Omit<CarouselImage, 'src'> & { src?: string })[] = [
+      {
+        alt: t('game.backgroundAlt', '{{title}} artwork', { title }),
+        src: background
+      },
       {
         alt: t('game.coverAlt', '{{title}} cover art', { title }),
-        fit: 'contain'
+        fit: 'contain',
+        src: cover
       },
-      cover
-    )
-    addArtwork(
       {
         alt: t('game.logoAlt', '{{title}} logo', { title }),
-        fit: 'contain'
-      },
-      logo
+        fit: 'contain',
+        src: logo
+      }
+    ]
+    return artwork.filter(
+      (image, index): image is CarouselImage =>
+        !!image.src &&
+        artwork.findIndex(({ src }) => src === image.src) === index
     )
-
-    return artwork
   }, [screenshots, background, cover, logo, title, t])
 
   const storeBadge = storeUrl ? (
@@ -86,7 +70,7 @@ const GameMedia = ({ gameInfo }: Props) => {
       <StoreBadge runner={runner} />
     </button>
   ) : (
-    <StoreBadge runner={runner} title={STORE_NAMES[runner] ?? runner} />
+    <StoreBadge runner={runner} title={getStoreName(runner, runner)} />
   )
 
   return (

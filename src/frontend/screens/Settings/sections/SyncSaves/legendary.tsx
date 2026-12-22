@@ -10,7 +10,7 @@ import {
 } from 'frontend/components/UI'
 import { syncSaves } from 'frontend/helpers'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { SyncType } from 'frontend/types'
+import { SyncType } from 'common/types'
 import { ProgressDialog } from 'frontend/components/UI/ProgressDialog'
 import SettingsContext from '../../SettingsContext'
 import TextWithProgress from 'frontend/components/UI/TextWithProgress'
@@ -47,7 +47,7 @@ export default function LegendarySyncSaves({
 }: Props) {
   const [isSyncing, setIsSyncing] = useState(false)
   const [isLoading, setLoading] = useState(false)
-  const [syncType, setSyncType] = useState('--skip-upload')
+  const [syncType, setSyncType] = useState<SyncType>('--skip-upload')
   const [manuallyOutput, setManuallyOutput] = useState<string[]>([])
   const [manuallyOutputShow, setManuallyOutputShow] = useState<boolean>(false)
   const [retry, setRetry] = useState(0)

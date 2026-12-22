@@ -459,7 +459,11 @@ export interface Reqs {
   title: string
 }
 
-export type SyncType = 'Download' | 'Upload' | 'Force download' | 'Force upload'
+export type SyncType =
+  | '--skip-upload'
+  | '--skip-download'
+  | '--force-download'
+  | '--force-upload'
 
 export type CloudSyncState =
   | 'ok'

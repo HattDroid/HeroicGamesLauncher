@@ -187,7 +187,7 @@ export default function LogSettings() {
   const [refreshing, setRefreshing] = useState<boolean>(true)
   const [wrapLines, setWrapLines] = useState<boolean>(false)
 
-  const { allGames } = useContext(ContextProvider)
+  const { allGames, zoom, itchio, steam } = useContext(ContextProvider)
 
   const installedGames = useMemo<GameInfo[]>(
     () =>

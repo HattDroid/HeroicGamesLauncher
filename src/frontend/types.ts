@@ -196,8 +196,6 @@ type RefreshOptions = {
   runInBackground?: boolean
 }
 
-export type SyncType = 'Download' | 'Upload' | 'Force download' | 'Force upload'
-
 declare global {
   interface Window {
     imageData: (

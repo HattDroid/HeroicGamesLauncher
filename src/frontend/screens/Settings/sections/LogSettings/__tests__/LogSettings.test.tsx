@@ -26,14 +26,10 @@ jest.mock('frontend/state/GlobalStateV2', () => ({
 jest.mock('frontend/state/ContextProvider', () => {
   const React = jest.requireActual<typeof import('react')>('react')
   return React.createContext({
-    epic: { library: [] },
-    gog: { library: [] },
-    amazon: { library: [] },
-    zoom: { library: [], username: '' },
-    itchio: { library: [], username: '' },
-    steam: { library: [], enabled: false },
-    humbleBundle: { library: [] },
-    sideloadedLibrary: []
+    zoom: { username: '' },
+    itchio: { username: '' },
+    steam: { enabled: false },
+    allGames: []
   })
 })
 

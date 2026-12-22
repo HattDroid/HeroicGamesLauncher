@@ -1,8 +1,7 @@
 import { InstallInfo } from 'common/types'
 import {
   getMissingInstallInfoAction,
-  isGoodieInstallInfo,
-  retryInstallInfoLookup
+  isGoodieInstallInfo
 } from '../installInfo'
 
 describe('getMissingInstallInfoAction', () => {
@@ -25,34 +24,6 @@ describe('getMissingInstallInfoAction', () => {
       expect(getMissingInstallInfoAction(runner)).toBe('error')
     }
   )
-})
-
-describe('retryInstallInfoLookup', () => {
-  const info = { manifest: null } as unknown as InstallInfo
-
-  it('loads the info through the same apply callback', async () => {
-    const onLoaded = jest.fn()
-
-    const result = await retryInstallInfoLookup(
-      () => Promise.resolve(info),
-      onLoaded
-    )
-
-    expect(result).toBe(info)
-    expect(onLoaded).toHaveBeenCalledWith(info)
-  })
-
-  it('keeps the state when the retry has no info yet', async () => {
-    const onLoaded = jest.fn()
-
-    const result = await retryInstallInfoLookup(
-      () => Promise.resolve(null),
-      onLoaded
-    )
-
-    expect(result).toBeNull()
-    expect(onLoaded).not.toHaveBeenCalled()
-  })
 })
 
 describe('isGoodieInstallInfo', () => {

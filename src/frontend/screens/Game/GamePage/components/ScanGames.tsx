@@ -1,4 +1,4 @@
-import './index.css'
+import './ScanGames.css'
 import { useCallback, useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LoaderCircle, ScanSearch } from 'lucide-react'
@@ -93,33 +93,22 @@ function ScanGamesDialog({
 
   const scan = useCallback(async () => {
     setLoading(true)
-    setError('')
-    try {
-      const result = await window.api.scanSideloadPresetGames(presetId)
-      if (result.error) {
-        setError(result.error)
-        setGames([])
-        setMissing([])
-      } else {
-        setGames(result.games)
-        setMissing(result.missing ?? [])
-        setSelected((current) => {
-          const next = new Set<string>()
-          for (const game of result.games) {
-            if (!game.added && current.has(game.id)) {
-              next.add(game.id)
-            }
-          }
-          return next
-        })
-      }
-    } catch (scanError) {
-      setError(String(scanError))
-      setGames([])
-      setMissing([])
-    } finally {
-      setLoading(false)
-    }
+    const result = await window.api
+      .scanSideloadPresetGames(presetId)
+      .catch((error) => ({ games: [], missing: [], error: String(error) }))
+    const found = result.error ? [] : result.games
+    setError(result.error ?? '')
+    setGames(found)
+    setMissing((!result.error && result.missing) || [])
+    setSelected(
+      (current) =>
+        new Set(
+          found
+            .filter((game) => !game.added && current.has(game.id))
+            .map((game) => game.id)
+        )
+    )
+    setLoading(false)
   }, [presetId])
 
   useEffect(() => {
@@ -138,86 +127,66 @@ function ScanGamesDialog({
     }
   }, [autoOpened, loading, error, games.length, missing.length, onClose])
 
-  const toggle = (game: ScannedSideloadGame) => {
-    if (game.added) {
-      return
-    }
+  const toggle = ({ id }: ScannedSideloadGame) =>
     setSelected((current) => {
       const next = new Set(current)
-      if (next.has(game.id)) {
-        next.delete(game.id)
-      } else {
-        next.add(game.id)
-      }
+      if (!next.delete(id)) next.add(id)
       return next
     })
-  }
+
+  const tell = (type: 'ERROR' | 'MESSAGE', message: string | JSX.Element) =>
+    showDialogModal({
+      title:
+        type === 'ERROR'
+          ? t('scan-games.error.title', 'Could not add games')
+          : t('scan-games.success.title', 'Added to your library'),
+      message,
+      type,
+      buttons: [{ text: t('box.ok', 'OK') }]
+    })
 
   const addSelected = async () => {
-    if (!selected.size) {
-      return
-    }
-    const selectedGames = games.filter((game) => selected.has(game.id))
     setAdding(true)
     try {
-      const result = await window.api.addScannedSideloadGames(presetId, [
-        ...selected
-      ])
-      if (result.error) {
-        showDialogModal({
-          title: t('scan-games.error.title', 'Could not add games'),
-          message: t(
+      const { error, added } = await window.api.addScannedSideloadGames(
+        presetId,
+        [...selected]
+      )
+      if (error) {
+        tell(
+          'ERROR',
+          t(
             'scan-games.error.add',
             'Could not add the selected games: {{error}}',
-            { error: result.error }
-          ),
-          type: 'ERROR',
-          buttons: [{ text: t('box.ok', 'OK') }]
-        })
+            { error }
+          )
+        )
         return
       }
 
       onClose()
-
-      if (!result.added.length) {
-        showDialogModal({
-          title: t('scan-games.success.title', 'Added to your library'),
-          message: t(
-            'scan-games.success.none',
-            'No new games were added; they are already in your library.'
-          ),
-          type: 'MESSAGE',
-          buttons: [{ text: t('box.ok', 'OK') }]
-        })
-        return
-      }
-
-      showDialogModal({
-        title: t('scan-games.success.title', 'Added to your library'),
-        message: (
+      tell(
+        'MESSAGE',
+        added.length ? (
           <div>
-            <p>
-              {t('scan-games.success.message', {
-                count: result.added.length
-              })}
-            </p>
+            <p>{t('scan-games.success.message', { count: added.length })}</p>
             <ul className="scanGamesDialog__addedList">
-              {selectedGames.map((game) => (
-                <li key={game.id}>{game.title}</li>
-              ))}
+              {games
+                .filter((game) => selected.has(game.id))
+                .map((game) => (
+                  <li key={game.id}>{game.title}</li>
+                ))}
             </ul>
           </div>
-        ),
-        type: 'MESSAGE',
-        buttons: [{ text: t('box.ok', 'OK') }]
-      })
-    } catch (addError) {
-      showDialogModal({
-        title: t('scan-games.error.title', 'Could not add games'),
-        message: String(addError),
-        type: 'ERROR',
-        buttons: [{ text: t('box.ok', 'OK') }]
-      })
+        ) : (
+          t(
+            'scan-games.success.none',
+            'No new games were added; they are already in your library.'
+          )
+        )
+      )
+    } catch (error) {
+      tell('ERROR', String(error))
     } finally {
       setAdding(false)
     }
@@ -246,9 +215,6 @@ function ScanGamesDialog({
   }
 
   const askRemoveMissing = () => {
-    if (!missing.length) {
-      return
-    }
     setRemoveError('')
     setConfirmingRemoval(true)
   }

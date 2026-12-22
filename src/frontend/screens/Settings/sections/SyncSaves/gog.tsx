@@ -45,7 +45,7 @@ export default function GOGSyncSaves({
 }: Props) {
   const [isLoading, setIsLoading] = useState(true)
   const [isSyncing, setIsSyncing] = useState(false)
-  const [syncType, setSyncType] = useState('--skip-upload')
+  const [syncType, setSyncType] = useState<SyncType>('--skip-upload')
   const [manuallyOutput, setManuallyOutput] = useState<string[]>([])
   const [manuallyOutputShow, setManuallyOutputShow] = useState<boolean>(false)
   const [retry, setRetry] = useState(0)

@@ -26,6 +26,7 @@ const InstalledInfo = ({ gameInfo }: Props) => {
   const { t } = useTranslation('gamepage')
   const { t: t2 } = useTranslation()
   const { gameSettings, runner, is } = useContext(GameContext)
+  const units = useDisplayUnits((state) => state.units)
   const cloudSave = useCloudSaveDetail(gameInfo)
 
   if (!gameInfo.is_installed || !gameSettings) {
@@ -58,7 +59,6 @@ const InstalledInfo = ({ gameInfo }: Props) => {
   }
 
   const install_path = isSideloaded ? undefined : gameInfo.install.install_path
-  const units = useDisplayUnits((state) => state.units)
   const install_size = isSideloaded
     ? undefined
     : gameInfo.install.install_size_bytes !== undefined

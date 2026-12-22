@@ -1,22 +1,164 @@
-import { useContext, useMemo } from 'react'
+import { Settings, EllipsisVertical, Heart, RefreshCw } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Heart, RefreshCw } from 'lucide-react'
 import { GameInfo } from 'common/types'
+import { Button, Icon, Tooltip } from 'frontend/components/UI'
+import useGlobalState from 'frontend/state/GlobalStateV2'
+import { useContext, useEffect, useRef, useState, useMemo } from 'react'
+import GameContext from '../../GameContext'
+import GameSubMenu from '../../GameSubMenu'
+import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
+import GameRequirements from '../../GameRequirements'
+import GameChangeLog from '../../GameChangeLog'
+import ModifyInstallModal from '../../ModifyInstallModal'
 import {
   SIDELOAD_PRESETS,
   getSideloadPreset,
   getSideloadPresetAppName
 } from 'common/sideload_presets'
-import { Button, Icon, Tooltip } from 'frontend/components/UI'
 import ContextProvider from 'frontend/state/ContextProvider'
-import GameContext from '../../GameContext'
-import DotsMenu from './DotsMenu'
 import MainButton from './MainButton'
-import SettingsButton from './SettingsButton'
 import CloudSyncStatus from 'frontend/components/UI/CloudSyncStatus'
 import ScanGamesButton from './ScanGames'
 
-interface Props {
+interface SettingsButtonProps {
+  gameInfo: GameInfo
+}
+
+const SettingsButton = ({ gameInfo }: SettingsButtonProps) => {
+  const { t } = useTranslation()
+  const { openGameSettingsModal } = useGlobalState.keys('openGameSettingsModal')
+
+  if (!gameInfo.is_installed) {
+    return null
+  }
+
+  const label = t('game.settings', 'Game settings')
+
+  return (
+    <Tooltip content={label}>
+      <Button
+        variant="ghost"
+        className="settings-icon settingsIcon"
+        aria-label={label}
+        onClick={() => openGameSettingsModal(gameInfo)}
+        icon={<Icon glyph={Settings} size="lg" />}
+      />
+    </Tooltip>
+  )
+}
+
+interface DotsMenuProps {
+  gameInfo: GameInfo
+  handleUpdate: () => void
+}
+
+const DotsMenu = ({ gameInfo, handleUpdate }: DotsMenuProps) => {
+  const { t } = useTranslation('gamepage')
+  const { appName, gameExtraInfo, gameInstallInfo, is } =
+    useContext(GameContext)
+  const [showRequirements, setShowRequirements] = useState(false)
+  const [showChangelog, setShowChangelog] = useState(false)
+  const [showModifyInstallModal, setShowModifyInstallModal] = useState(false)
+  const [showMenu, setShowMenu] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!showMenu) return
+
+    const handlePointerDown = (event: MouseEvent) => {
+      if (!menuRef.current?.contains(event.target as Node)) {
+        setShowMenu(false)
+      }
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setShowMenu(false)
+    }
+
+    document.addEventListener('mousedown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [showMenu])
+
+  const { is_installed, title } = gameInfo
+
+  const hasRequirements = (gameExtraInfo?.reqs || []).length > 0
+
+  return (
+    <>
+      <div ref={menuRef} className={`game-actions ${showMenu ? 'open' : ''}`}>
+        <Tooltip content={t('submenu.options', 'Options')}>
+          <Button
+            variant="ghost"
+            className="toggle"
+            aria-label={t('submenu.options', 'Options')}
+            aria-haspopup="menu"
+            aria-expanded={showMenu}
+            onClick={() => setShowMenu((open) => !open)}
+            icon={<Icon glyph={EllipsisVertical} size="lg" />}
+          />
+        </Tooltip>
+
+        <div className="gameToolsWrapper" onClick={() => setShowMenu(false)}>
+          <GameSubMenu
+            appName={appName}
+            isInstalled={is_installed}
+            title={title}
+            storeUrl={
+              gameExtraInfo?.storeUrl ||
+              ('store_url' in gameInfo && gameInfo.store_url !== undefined
+                ? gameInfo.store_url
+                : '')
+            }
+            changelog={gameExtraInfo?.changelog}
+            runner={gameInfo.runner}
+            handleUpdate={handleUpdate}
+            handleChangeLog={() => setShowChangelog(true)}
+            disableUpdate={is.installing || is.updating}
+            onShowRequirements={
+              hasRequirements ? () => setShowRequirements(true) : undefined
+            }
+            onShowModifyInstall={() => setShowModifyInstallModal(true)}
+            gameInfo={gameInfo}
+          />
+        </div>
+      </div>
+
+      {showRequirements && (
+        <Modal showCloseButton onClose={() => setShowRequirements(false)}>
+          <ModalHeader>{t('game.requirements', 'Requirements')}</ModalHeader>
+          <ModalContent>
+            <GameRequirements reqs={gameExtraInfo?.reqs} />
+          </ModalContent>
+        </Modal>
+      )}
+
+      {showModifyInstallModal && (
+        <ModifyInstallModal
+          gameInfo={gameInfo}
+          gameInstallInfo={gameInstallInfo}
+          onClose={() => setShowModifyInstallModal(false)}
+        />
+      )}
+
+      {gameExtraInfo?.changelog && showChangelog && (
+        <GameChangeLog
+          title={gameInfo.overrides?.title || gameInfo.title}
+          changelog={gameExtraInfo.changelog}
+          backdropClick={() => {
+            setShowChangelog(false)
+          }}
+        />
+      )}
+    </>
+  )
+}
+
+interface GameActionsProps {
   gameInfo: GameInfo
   handlePlay: (gameInfo: GameInfo) => Promise<void>
   handleInstall: (
@@ -34,7 +176,7 @@ const GameActions = ({
   handleUpdate,
   hasUpdate,
   hideMainButton = false
-}: Props) => {
+}: GameActionsProps) => {
   const { t } = useTranslation('gamepage')
   const { favouriteGames, platform } = useContext(ContextProvider)
   const { appName } = useContext(GameContext)

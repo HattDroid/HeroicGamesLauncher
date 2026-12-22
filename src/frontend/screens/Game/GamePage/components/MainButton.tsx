@@ -10,9 +10,9 @@ import {
   ScrollText,
   Square,
   TriangleAlert,
-  X
+  X,
+  type LucideIcon
 } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
 import classNames from 'classnames'
 import { GameInfo } from 'common/types'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
@@ -61,39 +61,18 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
     is.notInstallable ||
     is.importing
 
+  const busy = (label: string, glyph: LucideIcon | null = null) =>
+    ({ glyph, label, variant: 'ghost', legacyClass: 'playIcon' }) as const
+
   function getPlayContent(): ButtonContent {
-    if (is.syncing) {
-      return {
-        glyph: CloudCog,
-        label: t('label.saves.syncing'),
-        variant: 'ghost',
-        legacyClass: 'playIcon'
-      }
-    }
+    if (is.syncing) return busy(t('label.saves.syncing'), CloudCog)
     if (is.installingRedist) {
-      return {
-        glyph: null,
-        label: t('label.redist', 'Installing Redistributables'),
-        variant: 'ghost',
-        legacyClass: 'playIcon'
-      }
+      return busy(t('label.redist', 'Installing Redistributables'))
     }
     if (is.installingWinetricksPackages) {
-      return {
-        glyph: null,
-        label: t('label.winetricks', 'Installing Winetricks Packages'),
-        variant: 'ghost',
-        legacyClass: 'playIcon'
-      }
+      return busy(t('label.winetricks', 'Installing Winetricks Packages'))
     }
-    if (is.launching) {
-      return {
-        glyph: null,
-        label: t('label.launching', 'Launching'),
-        variant: 'ghost',
-        legacyClass: 'playIcon'
-      }
-    }
+    if (is.launching) return busy(t('label.launching', 'Launching'))
     if (is.playing) {
       return {
         glyph: Square,
@@ -159,9 +138,14 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
     }
   }
 
-  // The main Play button launches with the game's verboseLogs setting as-is,
-  // so enabling it in the settings is not undone by pressing Play. Only
-  // "Play with logs" turns it on (and it is hidden while it is already on).
+  const openInstall = (action: 'install' | 'import') =>
+    openInstallGameModal({
+      appName: gameInfo.app_name,
+      runner: gameInfo.runner,
+      gameInfo,
+      action
+    })
+
   const launchWithLogs = async () => {
     if (!verboseLogs) {
       setVerboseLogs(true)
@@ -211,48 +195,34 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
     )
   }
 
-  if (!is_installed || is.queued) {
-    return (
-      <div className="installButtons">
-        {renderButton(getInstallContent(), {
-          disabled: disabledInstallButtons,
-          autoFocus: true,
-          onClick: async () => {
-            if (!is_installed && !is.queued && !is.installing) {
-              openInstallGameModal({
-                appName: gameInfo.app_name,
-                runner: gameInfo.runner,
-                gameInfo,
-                action: 'install'
-              })
-              return
-            }
-            handleInstall(is_installed)
-          }
-        })}
-        {/* FIXME: Steam manages its own installs */}
-        {gameInfo.runner !== 'steam' && (
-          <Button
-            variant="ghost"
-            className="mainBtn"
-            disabled={disabledInstallButtons || is.installing || is.importing}
-            onClick={() =>
-              openInstallGameModal({
-                appName: gameInfo.app_name,
-                runner: gameInfo.runner,
-                gameInfo,
-                action: 'import'
-              })
-            }
-          >
-            {t('button.import', 'Import Game')}
-          </Button>
-        )}
-      </div>
-    )
-  }
+  if (is_installed && !is.queued) return null
 
-  return null
+  return (
+    <div className="installButtons">
+      {renderButton(getInstallContent(), {
+        disabled: disabledInstallButtons,
+        autoFocus: true,
+        onClick: async () => {
+          if (!is_installed && !is.queued && !is.installing) {
+            void openInstall('install')
+            return
+          }
+          handleInstall(is_installed)
+        }
+      })}
+      {/* FIXME: Steam manages its own installs */}
+      {gameInfo.runner !== 'steam' && (
+        <Button
+          variant="ghost"
+          className="mainBtn"
+          disabled={disabledInstallButtons || is.installing || is.importing}
+          onClick={() => void openInstall('import')}
+        >
+          {t('button.import', 'Import Game')}
+        </Button>
+      )}
+    </div>
+  )
 }
 
 export default MainButton
