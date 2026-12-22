@@ -1,83 +1,55 @@
-import './index.scss'
-import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import { useTranslation } from 'react-i18next'
-import {
-  amazonLoginPath,
-  epicLoginPath,
-  gogLoginPath,
-  zoomLoginPath,
-  humbleBundleLoginPath
-} from '../..'
 import { useNavigate } from 'react-router-dom'
 import Button from 'frontend/components/UI/Button'
+import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 
-interface LoginWarningProps {
-  warnLoginForStore: null | 'epic' | 'gog' | 'amazon' | 'zoom' | 'humble-bundle'
-  onClose: () => void
-}
+export type WarnRunner = 'legendary' | 'gog' | 'nile' | 'zoom' | 'humble-bundle'
 
-const LoginWarning = function ({
-  warnLoginForStore,
+export default function LoginWarning({
+  runner,
   onClose
-}: LoginWarningProps) {
+}: {
+  runner: WarnRunner
+  onClose: () => void
+}) {
   const { t } = useTranslation('gamepage')
   const navigate = useNavigate()
 
-  if (!warnLoginForStore) {
-    return null
-  }
-
-  let textContent = ''
-  let loginPath = ''
-  if (warnLoginForStore === 'epic') {
-    textContent = t(
+  const texts: Record<WarnRunner, string> = {
+    legendary: t(
       'not_logged_in.epic',
       "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:"
-    )
-    loginPath = epicLoginPath
-  } else if (warnLoginForStore === 'gog') {
-    textContent = t(
+    ),
+    gog: t(
       'not_logged_in.gog',
       "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:"
-    )
-    loginPath = gogLoginPath
-  } else if (warnLoginForStore === 'amazon') {
-    textContent = t(
+    ),
+    nile: t(
       'not_logged_in.amazon',
       "You are not logged in with an Amazon account in Heroic. Don't use the store page to login, click the following button instead:"
-    )
-    loginPath = amazonLoginPath
-  } else if (warnLoginForStore === 'zoom') {
-    textContent = t(
+    ),
+    zoom: t(
       'not_logged_in.zoom',
       "You are not logged in with a Zoom account in Heroic. Don't use the store page to login, click the following button instead:"
-    )
-    loginPath = zoomLoginPath
-  } else if (warnLoginForStore === 'humble-bundle') {
-    textContent = t(
+    ),
+    'humble-bundle': t(
       'not_logged_in.humble-bundle',
       "You are not logged in with an Humble bundle account in Heroic. Don't use the store page to login, click the following button instead:"
     )
-    loginPath = humbleBundleLoginPath
   }
 
   return (
-    <Modal
-      onClose={onClose}
-      size="sm"
-      className="notLoggedIn"
-      showCloseButton={true}
-    >
+    <Modal onClose={onClose} size="sm" className="notLoggedIn" showCloseButton>
       <ModalHeader>
         {t('not_logged_in.title', 'You are NOT logged in')}
       </ModalHeader>
       <ModalContent>
-        <p>{textContent}</p>
+        <p>{texts[runner]}</p>
         <Button
           className="notLoggedIn__loginButton"
           onClick={() => {
             onClose()
-            navigate(loginPath)
+            void navigate(`/loginweb/${runner}`)
           }}
         >
           {t('not_logged_in.login', 'Log in')}
@@ -86,5 +58,3 @@ const LoginWarning = function ({
     </Modal>
   )
 }
-
-export default LoginWarning

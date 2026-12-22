@@ -22,7 +22,7 @@ import { useInstallGameModal } from './state/InstallGameModal'
 import useGlobalState from './state/GlobalStateV2'
 import StoreStatusWarning from './components/UI/StoreStatusWarning'
 import AnalyticsDialog from './screens/Settings/components/AnalyticsDialog'
-import ConsoleComboListener from './screens/ConsoleMode/components/ConsoleComboListener'
+import { ConsoleComboListener } from './screens/ConsoleMode/hooks'
 import AppErrorBoundary, {
   PageErrorBoundary
 } from './components/UI/AppErrorBoundary'

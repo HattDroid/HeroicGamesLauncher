@@ -96,13 +96,6 @@
         display: block;
       }
     }
-
-    .toggleRow {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-    }
   }
 
   h4 {
@@ -120,4 +113,32 @@
     width: 100%;
     padding: 16px;
   }
+}
+
+.WineVersionActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-xs-fixed);
+}
+
+.WineVersionSize {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs-fixed);
+  width: 100%;
+  min-width: 0;
+}
+
+.WineVersionSize__label {
+  font-size: var(--body-sm);
+  font-weight: var(--medium);
+  color: var(--on-panel-success, var(--success));
+}
+
+.WineVersionSize__value {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-panel-muted, var(--text-secondary));
 }

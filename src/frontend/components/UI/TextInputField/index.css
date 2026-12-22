@@ -86,7 +86,3 @@
   grid-template-columns: auto min-content;
   grid-column-gap: var(--space-xs-fixed);
 }
-
-.textInputFieldWrapper.withRightButton .rightButton {
-  grid-area: button;
-}

@@ -14,3 +14,7 @@
     display: none;
   }
 }
+
+.notLoggedIn__loginButton {
+  margin-top: var(--space-lg);
+}

@@ -9,24 +9,25 @@ import {
   Panel,
   Table,
   Tabs,
-  Tooltip
+  Tooltip,
+  type TableColumn
 } from 'frontend/components/UI'
-import type { TableColumn } from 'frontend/components/UI'
 import { formatReleaseDate } from './formatReleaseDate'
 
 import { useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { wineDownloaderInfoStore } from 'frontend/helpers/electronStores'
 import { RefreshCw, Settings } from 'lucide-react'
-import { WineVersionInfo, Type, WineManagerUISettings } from 'common/types'
+import type { Type, WineVersionInfo } from 'common/types'
 import SearchBar from 'frontend/components/UI/SearchBar'
-import WineManagerSettingsModal from './components/WineManagerSettingsModal'
-import WineVersionActions from './components/WineVersionActions'
-import WineVersionSize from './components/WineVersionSize'
+import WineManagerSettingsModal from './WineManagerSettingsModal'
+import { VersionActions, VersionSize } from './versions'
 import { hasHelp } from 'frontend/hooks/hasHelp'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 
-export default function WineManager(): JSX.Element | null {
+const getReleases = () => wineDownloaderInfoStore.get('wine-releases', [])
+
+export default function WineManager() {
   const { t, i18n } = useTranslation()
 
   hasHelp(
@@ -47,103 +48,65 @@ export default function WineManager(): JSX.Element | null {
     'refreshWineVersions'
   )
 
-  const repositories: WineManagerUISettings[] = useMemo(() => {
-    if (isLinux) {
-      return [
-        { type: 'Proton-CachyOS', value: 'proton-cachyos' },
-        { type: 'GE-Proton', value: 'protonge' }
+  const repositories: [Type, explanation: string][] = isLinux
+    ? [
+        [
+          'Proton-CachyOS',
+          t(
+            'wineExplanation.proton-cachyos',
+            'Proton-CachyOS is a Proton variant maintaned by the CachyOS team. It includes extra tools like DXVK-Sarek and D7VK.'
+          )
+        ],
+        [
+          'GE-Proton',
+          t(
+            'wineExplanation.proton-ge',
+            'GE-Proton is a Proton variant created by Glorious Eggroll. It is meant to be used along with the umu launcher (default in Heroic).'
+          )
+        ]
       ]
-    }
-    return [
-      { type: 'Game-Porting-Toolkit', value: 'gpt' },
-      { type: 'Wine-Crossover', value: 'winecrossover' },
-      { type: 'Wine-Staging-macOS', value: 'winestagingmacos' }
-    ]
-  }, [isLinux])
+    : [
+        [
+          'Game-Porting-Toolkit',
+          t(
+            'wineExplanation.gpt',
+            'Game Porting Toolkit is developed by Apple and it is recommended for Apple Silicon macs with the M1+ chips and works best for newer games that use DX12.'
+          )
+        ],
+        [
+          'Wine-Crossover',
+          t(
+            'wineExplanation.wine-crossover',
+            'Wine-Crossover is based on the Crossover OpenSource Wine project and is recommended for Intel macs and for DX11 or older games.'
+          )
+        ],
+        [
+          'Wine-Staging-macOS',
+          t(
+            'wineExplanation.wine-staging-macos',
+            'Wine-Staging-macOS is based on the mainline Wine project and is recommended for Intel macs and for DX11 or older games, especially when paired with the DXMT tool.'
+          )
+        ]
+      ]
 
-  const getDefaultRepository = (): WineManagerUISettings => {
-    if (isLinux) {
-      return repositories[0]
-    } else if (isIntelMac) {
-      return repositories[1]
-    } else {
-      return repositories[0]
-    }
-  }
-
-  const [repository, setRepository] = useState<WineManagerUISettings>(
-    getDefaultRepository()
+  const [repository, setRepository] = useState<string>(
+    repositories[!isLinux && isIntelMac ? 1 : 0][0]
   )
-
-  const getWineVersions = (repo: Type) => {
-    const versions = wineDownloaderInfoStore.get('wine-releases', [])
-
-    return versions.filter((version) => version.type === repo)
-  }
-
-  const [wineVersions, setWineVersions] = useState<WineVersionInfo[]>(
-    getWineVersions(repository.type)
-  )
-
+  const [releases, setReleases] = useState(getReleases)
   const [search, setSearch] = useState('')
   const [showSettingsModal, setShowSettingsModal] = useState(false)
 
-  const handleChangeTab = (value: string) => {
-    const repo = repositories.find((setting) => setting.value === value)
-    if (!repo) return
+  useEffect(
+    () =>
+      window.api.handleWineVersionsUpdated(() => setReleases(getReleases())),
+    []
+  )
 
-    setRepository(repo)
-    setWineVersions(getWineVersions(repo.type))
-    setSearch('')
-  }
-
-  useEffect(() => {
-    const removeListener = window.api.handleWineVersionsUpdated(() => {
-      setWineVersions(getWineVersions(repository.type))
-    })
-    return () => {
-      removeListener()
-    }
-  }, [repository])
-
-  const wineVersionExplanation = useMemo(() => {
-    switch (repository.type) {
-      case 'GE-Proton':
-        return t(
-          'wineExplanation.proton-ge',
-          'GE-Proton is a Proton variant created by Glorious Eggroll. It is meant to be used along with the umu launcher (default in Heroic).'
-        )
-      case 'Game-Porting-Toolkit':
-        return t(
-          'wineExplanation.gpt',
-          'Game Porting Toolkit is developed by Apple and it is recommended for Apple Silicon macs with the M1+ chips and works best for newer games that use DX12.'
-        )
-      case 'Wine-Crossover':
-        return t(
-          'wineExplanation.wine-crossover',
-          'Wine-Crossover is based on the Crossover OpenSource Wine project and is recommended for Intel macs and for DX11 or older games.'
-        )
-      case 'Wine-Staging-macOS':
-        return t(
-          'wineExplanation.wine-staging-macos',
-          'Wine-Staging-macOS is based on the mainline Wine project and is recommended for Intel macs and for DX11 or older games, especially when paired with the DXMT tool.'
-        )
-      case 'Proton-CachyOS':
-        return t(
-          'wineExplanation.proton-cachyos',
-          'Proton-CachyOS is a Proton variant maintaned by the CachyOS team. It includes extra tools like DXVK-Sarek and D7VK.'
-        )
-      default:
-        return null
-    }
-  }, [repository.type, t])
-
-  const filteredWineVersions = useMemo(() => {
-    if (!search) return wineVersions
-
-    const query = search.toLowerCase()
-    return wineVersions.filter((v) => v.version.toLowerCase().includes(query))
-  }, [wineVersions, search])
+  const query = search.toLowerCase()
+  const shownReleases = releases.filter(
+    ({ type, version }) =>
+      type === repository && version.toLowerCase().includes(query)
+  )
 
   const columns: TableColumn<WineVersionInfo>[] = useMemo(
     () => [
@@ -178,7 +141,7 @@ export default function WineManager(): JSX.Element | null {
         key: 'size',
         header: t('wine.size', 'Size'),
         width: '20%',
-        render: (wineVersion) => <WineVersionSize {...wineVersion} />
+        render: (wineVersion) => <VersionSize {...wineVersion} />
       },
       {
         key: 'actions',
@@ -186,17 +149,11 @@ export default function WineManager(): JSX.Element | null {
         width: '18%',
         align: 'end',
         render: (wineVersion) => (
-          <WineVersionActions wineVersion={wineVersion} />
+          <VersionActions wineVersion={wineVersion} />
         )
       }
     ],
     [t, i18n.language]
-  )
-
-  const tabItems = useMemo(
-    () =>
-      repositories.map(({ type, value }) => ({ value, label: type as string })),
-    [repositories]
   )
 
   return (
@@ -244,21 +201,24 @@ export default function WineManager(): JSX.Element | null {
       />
 
       <Tabs
-        items={tabItems}
-        value={repository.value}
-        onChange={handleChangeTab}
+        items={repositories.map(([type]) => ({ value: type, label: type }))}
+        value={repository}
+        onChange={(type) => {
+          setRepository(type)
+          setSearch('')
+        }}
         aria-label={t('wine.manager.title', 'Wine manager')}
         gamepadNavigation
       />
 
-      {wineVersionExplanation && (
-        <Alert variant="info">{wineVersionExplanation}</Alert>
-      )}
+      <Alert variant="info">
+        {repositories.find(([type]) => type === repository)?.[1]}
+      </Alert>
 
       <Panel padding="none" className="WineManager__panel">
         <Table
           columns={columns}
-          rows={filteredWineVersions}
+          rows={shownReleases}
           rowKey={(wineVersion) => wineVersion.version}
           caption={t('wine.manager.title', 'Wine manager')}
           loading={refreshingWineVersions}

@@ -1,91 +1,221 @@
 import './index.scss'
 
 import {
-  useCallback,
+  memo,
   useContext,
   useEffect,
   useMemo,
   useRef,
-  useState
+  useState,
+  type RefObject
 } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
-
-import ContextProvider from 'frontend/state/ContextProvider'
-import { sendKill } from 'frontend/helpers'
-import { updateGame } from 'frontend/helpers/library'
-import { useControllerBattery } from 'frontend/hooks/useControllerBattery'
-import { Icon } from 'frontend/components/UI'
 import {
   BatteryCharging,
   BatteryFull,
   BatteryLow,
   BatteryMedium
 } from 'lucide-react'
-import HeroicIcon from 'frontend/assets/heroic-icon.svg?react'
 
-import BackHint from './components/BackHint'
-import ConfirmDialog from './components/ConfirmDialog'
-import ConsoleCard from './components/ConsoleCard'
-import ControllerHints from './components/ControllerHints'
-import LaunchOverlay from './components/LaunchOverlay'
-import InstallOverlay from './InstallOverlay'
+import type { GameInfo, Runner, Status } from 'common/types'
+import fallBackImage from 'frontend/assets/heroic_card.jpg'
+import HeroicIcon from 'frontend/assets/heroic-icon.svg?react'
+import { CachedImage, Icon } from 'frontend/components/UI'
+import { getProgress, sendKill } from 'frontend/helpers'
+import { timestampStore } from 'frontend/helpers/electronStores'
+import { updateGame } from 'frontend/helpers/library'
+import { hasProgress } from 'frontend/hooks/hasProgress'
+import { hasStatus } from 'frontend/hooks/hasStatus'
+import { useControllerBattery } from 'frontend/hooks/useControllerBattery'
+import { getImageFormatting } from 'frontend/screens/Library/components/GameCard/constants'
+import ContextProvider from 'frontend/state/ContextProvider'
+
 import {
   BTN_L1,
-  BTN_R1,
   BTN_L2,
+  BTN_R1,
   BTN_R2,
   BTN_SELECT,
-  getActionButtonLabel,
-  getBackButtonLabel,
-  getR2ButtonLabel,
-  getSelectButtonLabel
+  type ControllerLayout
 } from './controller'
 import {
   isGamepadButtonHeld,
-  useCancelOnHold,
   useColumnCount,
+  useEscapeHold,
   useGamepadButtonPress,
-  useGamepadComboHold,
-  useGamepadInfo
+  useGamepadInfo,
+  useHold,
+  useQuitCombo
 } from './hooks'
+import {
+  BackHint,
+  ConfirmDialog,
+  InstallOverlay,
+  LaunchOverlay
+} from './overlays'
 
-import type { TFunction } from 'i18next'
-import type { GameInfo, Runner } from 'common/types'
-import { timestampStore } from 'frontend/helpers/electronStores'
+const SORT_MODES = ['last_played', 'alpha_asc', 'alpha_desc'] as const
 
-type ConsoleSortMode = 'last_played' | 'alpha_asc' | 'alpha_desc'
+// Statuses that we surface as an overlay on the card. Anything outside this set
+// (e.g. `installed`, `notInstalled`, `done`) is treated as idle.
+const ACTIVE_STATUSES = new Set<Status>([
+  'installing',
+  'updating',
+  'queued',
+  'launching',
+  'playing',
+  'uninstalling',
+  'moving',
+  'repairing',
+  'syncing-saves',
+  'extracting',
+  'redist',
+  'winetricks'
+])
 
-const SORT_MODE_ORDER: ConsoleSortMode[] = [
-  'last_played',
-  'alpha_asc',
-  'alpha_desc'
-]
+interface CardProps {
+  game: GameInfo
+  index: number
+  cards: RefObject<Array<HTMLButtonElement | null>>
+  focused: boolean
+  needsUpdate: boolean
+  onFocus: (index: number) => void
+  onActivate: (game: GameInfo) => void
+}
 
-type StoreKey = Runner | 'all'
+const ConsoleCard = memo(function ConsoleCard({
+  game,
+  index,
+  cards,
+  focused,
+  needsUpdate,
+  onFocus,
+  onActivate
+}: CardProps) {
+  const { t } = useTranslation()
+  const { status, label } = hasStatus(game)
+  const [progress] = hasProgress(game.app_name, game.runner)
+  const isAbove = useRef(false)
 
-const QUIT_HOLD_MS = 3000
+  const isProgressing = status === 'installing' || status === 'updating'
+  const showStatus = !!status && ACTIVE_STATUSES.has(status)
 
-const CANCEL_DOWNLOAD_COPY = {
-  update: {
-    title: (t: TFunction) => t('console.cancelUpdate.title', 'Cancel update?'),
-    message: (t: TFunction) =>
-      t(
-        'console.cancelUpdate.message',
-        'This game is currently downloading. Cancel the ongoing update?'
-      )
-  },
-  install: {
-    title: (t: TFunction) =>
-      t('console.cancelInstall.title', 'Cancel installation?'),
-    message: (t: TFunction) =>
-      t(
-        'console.cancelInstall.message',
-        'This game is currently installing. Cancel the installation?'
-      )
-  }
-} as const
+  return (
+    <button
+      ref={(el) => {
+        if (cards.current) cards.current[index] = el
+      }}
+      className={classNames('consoleCard', {
+        focused,
+        progressing: isProgressing
+      })}
+      tabIndex={focused ? 0 : -1}
+      onClick={() => (focused ? onActivate(game) : onFocus(index))}
+      onMouseMove={() => {
+        // only when moving, the page scrolling below the pointer enters
+        // cards too
+        if (isAbove.current) onFocus(index)
+      }}
+      onMouseEnter={() => (isAbove.current = true)}
+      onMouseLeave={() => (isAbove.current = false)}
+      onFocus={() => onFocus(index)}
+    >
+      <CachedImage
+        src={getImageFormatting(game.art_square, game.runner) || fallBackImage}
+        alt={game.title}
+        className="consoleCardArt"
+        loading="lazy"
+      />
+      {needsUpdate && !showStatus && (
+        <span className="consoleCardBadge">
+          {t('console.card.needsUpdate', 'Needs update')}
+        </span>
+      )}
+      {showStatus && (
+        <div className="consoleCardStatus">
+          <span className="consoleCardStatusText">{label}</span>
+          {isProgressing && (
+            <div className="consoleCardProgress" aria-hidden>
+              <div
+                className="consoleCardProgressFill"
+                style={{
+                  width: `${Math.max(0, Math.min(100, Math.round(getProgress(progress))))}%`
+                }}
+              />
+            </div>
+          )}
+        </div>
+      )}
+    </button>
+  )
+})
+
+function ControllerHints({ layout }: { layout: ControllerLayout }) {
+  const { t } = useTranslation()
+  const hints: [label: string, ...buttons: string[]][] = [
+    [t('console.hints.launch', 'Launch'), 'main-action'],
+    [t('console.hints.hold_quit', 'Hold to quit'), 'select', 'trigger-r'],
+    [
+      t('console.hints.change_store', 'Change store'),
+      'shoulder-l',
+      'shoulder-r'
+    ],
+    [t('console.hints.toggle_installed', 'Toggle Installed'), 'trigger-l'],
+    [t('console.hints.sort', 'Sort'), 'trigger-r'],
+    [t('console.hints.navigate', 'Navigate'), 'd-pad', 'left-stick']
+  ]
+
+  return (
+    <div className={`consoleButtonGlyphs consoleControllerHints ${layout}`}>
+      {hints.map(([label, ...buttons]) => (
+        <div className="hint" key={label}>
+          {buttons.map((button) => (
+            <i key={button} className={`buttonImage ${button}`} />
+          ))}
+          {label}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function Battery() {
+  const [battery] = useControllerBattery()
+  if (!battery) return null
+
+  const charging = battery.status === 'Charging'
+  const low = battery.capacity <= 20
+  return (
+    <span
+      className={classNames('consoleBattery', {
+        charging,
+        low: low && !charging
+      })}
+    >
+      <Icon
+        glyph={
+          charging
+            ? BatteryCharging
+            : low
+              ? BatteryLow
+              : battery.capacity <= 60
+                ? BatteryMedium
+                : BatteryFull
+        }
+        size="sm"
+      />
+      {battery.capacity}%
+    </span>
+  )
+}
+
+// What is shown above the games
+interface Dialog {
+  kind: 'launch' | 'install' | 'update' | 'updating' | 'installing' | 'queued'
+  game: GameInfo
+}
 
 export default function ConsoleMode() {
   const { t } = useTranslation()
@@ -100,154 +230,85 @@ export default function ConsoleMode() {
     isFullscreen,
     disableAnimations
   } = useContext(ContextProvider)
-
   // Remembered so leaving console mode restores the previous window state
   // instead of forcing windowed mode on a Steam Deck / `--fullscreen` session.
   const wasFullscreen = useRef(isFullscreen)
 
-  const [activeStore, setActiveStore] = useState<StoreKey>('all')
-  const [sortMode, setSortMode] = useState<ConsoleSortMode>('last_played')
-  const [filteringByInstalled, setFilteringByInstalled] = useState(true)
+  const [activeStore, setActiveStore] = useState<Runner | 'all'>('all')
+  const [sortMode, setSortMode] =
+    useState<(typeof SORT_MODES)[number]>('last_played')
+  const [onlyInstalled, setOnlyInstalled] = useState(true)
   const [focusedIndex, setFocusedIndex] = useState(0)
-  const [launchingGame, setLaunchingGame] = useState<GameInfo | null>(null)
-  const [installingGame, setInstallingGame] = useState<GameInfo | null>(null)
-  const [updateNoticeGame, setUpdateNoticeGame] = useState<GameInfo | null>(
-    null
-  )
-  const [cancelDownloadGame, setCancelDownloadGame] = useState<{
-    game: GameInfo
-    kind: 'install' | 'update'
-  } | null>(null)
-  const [queuedNoticeGame, setQueuedNoticeGame] = useState<GameInfo | null>(
-    null
-  )
+  const [dialog, setDialog] = useState<Dialog | null>(null)
+  const idle = !dialog
+  const isLaunching = dialog?.kind === 'launch'
 
-  const idle =
-    !launchingGame &&
-    !installingGame &&
-    !updateNoticeGame &&
-    !cancelDownloadGame &&
-    !queuedNoticeGame
-
-  const { connected: gamepadConnected, layout: controllerLayout } =
-    useGamepadInfo()
-  const [controllerBattery] = useControllerBattery()
-  const backButtonLabel = getBackButtonLabel(controllerLayout)
-  const actionButtonLabel = getActionButtonLabel(controllerLayout)
-
+  const { connected, layout } = useGamepadInfo()
   const cardRefs = useRef<Array<HTMLButtonElement | null>>([])
-  const gridRef = useRef<HTMLDivElement | null>(null)
   const topBarRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     window.api.setFullscreen(true)
-    if (
-      !refreshing &&
-      allGames.every(({ runner }) => runner === 'sideload')
-    ) {
+    if (!refreshing && allGames.every(({ runner }) => runner === 'sideload')) {
       void refreshLibrary({ runInBackground: true })
     }
-    return () => {
-      window.api.setFullscreen(wasFullscreen.current)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    return () => window.api.setFullscreen(wasFullscreen.current)
   }, [])
 
-  const consoleGames = useMemo<GameInfo[]>(() => {
+  const shownGames = useMemo(() => {
     // Match normal library: respect games hidden from the library view.
     // See https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/issues/5783
-    const hiddenAppNames = new Set(hiddenGames.list.map((game) => game.appName))
+    const hidden = new Set(hiddenGames.list.map((game) => game.appName))
     return allGames.filter(
       (g) =>
         !g.install?.is_dlc &&
-        !hiddenAppNames.has(g.app_name) &&
-        // Validate it's a supported 3rd party app
-        // TODO: This should probably be abstracted
+        !hidden.has(g.app_name) &&
         (!g.thirdPartyManagedApp || g.isEAManaged || g.isUbisoftManaged)
     )
   }, [allGames, hiddenGames])
 
   const visibleGames = useMemo(() => {
-    // reset card refs to rebuild them
-    cardRefs.current = []
-
-    let filteredGames = consoleGames
-
-    if (filteringByInstalled) {
-      filteredGames = filteredGames.filter((g) => g.is_installed)
-    }
-
-    if (activeStore !== 'all') {
-      filteredGames = filteredGames.filter((g) => g.runner === activeStore)
-    }
-
-    return filteredGames.sort((a, b) => {
-      if (sortMode === 'last_played') {
-        const ta = timestampStore.get_nodefault(a.app_name)?.lastPlayed ?? ''
-        const tb = timestampStore.get_nodefault(b.app_name)?.lastPlayed ?? ''
-        if (!ta && !tb) return a.title.localeCompare(b.title)
-        if (!ta) return 1
-        if (!tb) return -1
-        return tb.localeCompare(ta)
+    const games = shownGames.filter(
+      (g) =>
+        (g.is_installed || !onlyInstalled) &&
+        (activeStore === 'all' || g.runner === activeStore)
+    )
+    const lastPlayed = new Map<GameInfo, string>()
+    if (sortMode === 'last_played') {
+      for (const g of games) {
+        const played = timestampStore.get_nodefault(g.app_name)?.lastPlayed
+        lastPlayed.set(g, played ?? '')
       }
-      const cmp = a.title.localeCompare(b.title)
-      return sortMode === 'alpha_asc' ? cmp : -cmp
-    })
-  }, [consoleGames, filteringByInstalled, activeStore, sortMode])
+    }
+    const direction = sortMode === 'alpha_desc' ? -1 : 1
+    return games.sort(
+      (a, b) =>
+        (lastPlayed.get(b) ?? '').localeCompare(lastPlayed.get(a) ?? '') ||
+        a.title.localeCompare(b.title) * direction
+    )
+  }, [shownGames, onlyInstalled, activeStore, sortMode])
 
-  const storesWithGames = useMemo(() => {
-    const set = new Set<Runner>()
-    for (const g of consoleGames) set.add(g.runner)
-    return set
-  }, [consoleGames])
+  const stores = useMemo(() => {
+    const labels: [Runner | 'all', string][] = [
+      ['all', t('console.filter.all', 'All')],
+      ['legendary', 'Epic'],
+      ['gog', 'GOG'],
+      ['nile', 'Amazon'],
+      ['steam', 'Steam'],
+      ['sideload', t('console.filter.sideload', 'Other')],
+      ['zoom', 'ZOOM'],
+      ['humble-bundle', 'Humble'],
+      ['itchio', 'itch.io']
+    ]
+    const present = new Set<Runner | 'all'>(shownGames.map((g) => g.runner))
+    if (present.size) present.add('all')
+    return labels.filter(([key]) => present.has(key))
+  }, [t, shownGames])
 
-  const storeFilters = useMemo<
-    { key: StoreKey; label: string; enabled: boolean }[]
-  >(
-    () => [
-      {
-        key: 'all',
-        label: t('console.filter.all', 'All'),
-        enabled: consoleGames.length > 0
-      },
-      {
-        key: 'legendary',
-        label: 'Epic',
-        enabled: storesWithGames.has('legendary')
-      },
-      { key: 'gog', label: 'GOG', enabled: storesWithGames.has('gog') },
-      { key: 'nile', label: 'Amazon', enabled: storesWithGames.has('nile') },
-      { key: 'steam', label: 'Steam', enabled: storesWithGames.has('steam') },
-      {
-        key: 'sideload',
-        label: t('console.filter.sideload', 'Other'),
-        enabled: storesWithGames.has('sideload')
-      },
-      { key: 'zoom', label: 'ZOOM', enabled: storesWithGames.has('zoom') },
-      {
-        key: 'humble-bundle',
-        label: 'Humble',
-        enabled: storesWithGames.has('humble-bundle')
-      },
-      {
-        key: 'itchio',
-        label: 'itch.io',
-        enabled: storesWithGames.has('itchio')
-      }
-    ],
-    [t, storesWithGames, consoleGames.length]
-  )
-
-  const enabledStoreKeys = useMemo(
-    () => storeFilters.filter((f) => f.enabled).map((f) => f.key),
-    [storeFilters]
-  )
-
+  // if the active store runs out of games, fall back to all stores
   useEffect(() => {
-    if (activeStore !== 'all' && !enabledStoreKeys.includes(activeStore)) {
-      setActiveStore('all')
-    }
-  }, [enabledStoreKeys, activeStore])
+    if (!stores.some(([key]) => key === activeStore)) setActiveStore('all')
+  }, [stores, activeStore])
 
   const columns = useColumnCount(cardRefs, visibleGames.length)
 
@@ -255,258 +316,134 @@ export default function ConsoleMode() {
     // always make sane focused index, but we could be temporarily setting
     // the focused index to be negative if the user is in the top bar
     if (focusedIndex >= visibleGames.length) {
-      setFocusedIndex(Math.min(focusedIndex, visibleGames.length - 1))
+      setFocusedIndex(visibleGames.length - 1)
     }
   }, [visibleGames.length, focusedIndex])
 
   useEffect(() => {
     // also runs when `idle` flips back to true so focus returns to the grid
     // after an overlay/dialog closes
-    if (!idle) return
-    const btn = cardRefs.current[focusedIndex]
-    if (!btn) return
-    if (document.activeElement !== btn) {
-      btn.focus({ preventScroll: true })
-    }
-    btn.scrollIntoView({
+    const card = cardRefs.current[focusedIndex]
+    if (!idle || !card) return
+    if (document.activeElement !== card) card.focus({ preventScroll: true })
+    card.scrollIntoView({
       block: 'nearest',
       behavior: disableAnimations ? 'auto' : 'smooth'
     })
   }, [focusedIndex, visibleGames.length, idle, disableAnimations])
 
-  const cycleStore = useCallback(
-    (direction: 1 | -1) => {
-      if (enabledStoreKeys.length === 0) return
-      const idx = enabledStoreKeys.indexOf(activeStore)
-      const next =
-        (idx + direction + enabledStoreKeys.length) % enabledStoreKeys.length
-      setActiveStore(enabledStoreKeys[next])
-    },
-    [enabledStoreKeys, activeStore]
-  )
+  const cycleStore = (delta: 1 | -1) => {
+    const index = stores.findIndex(([key]) => key === activeStore)
+    const next = stores[(index + delta + stores.length) % stores.length]
+    if (next) setActiveStore(next[0])
+  }
 
-  const quit = useCallback(() => navigate('/'), [navigate])
-  const returnFocusToCard = () => cardRefs.current[focusedIndex]?.focus()
+  const cycleSort = () =>
+    setSortMode(
+      (mode) => SORT_MODES[(SORT_MODES.indexOf(mode) + 1) % SORT_MODES.length]
+    )
 
-  const activateGame = useCallback(
-    (game: GameInfo) => {
-      if (!idle) return
-      const status = libraryStatus.find(
-        (g) => g.appName === game.app_name
-      )?.status
-      if (status === 'queued') {
-        setQueuedNoticeGame(game)
-        return
-      }
-      if (status === 'installing') {
-        setCancelDownloadGame({ game, kind: 'install' })
-        return
-      }
-      if (status === 'updating') {
-        setCancelDownloadGame({ game, kind: 'update' })
-        return
-      }
-      if (!game.is_installed) {
-        setInstallingGame(game)
-        return
-      }
-      if (gameUpdates.includes(game.app_name)) {
-        setUpdateNoticeGame(game)
-        return
-      }
-      setLaunchingGame(game)
-    },
-    [idle, libraryStatus, gameUpdates]
-  )
+  const toggleInstalled = () => setOnlyInstalled((value) => !value)
 
-  const handleUpdateFromNotice = useCallback(() => {
-    if (!updateNoticeGame) return
-    const game = updateNoticeGame
-    setUpdateNoticeGame(null)
-    if (game.runner !== 'sideload') {
-      void updateGame({
-        appName: game.app_name,
-        runner: game.runner as Runner,
-        gameInfo: game
-      })
-    }
-  }, [updateNoticeGame])
+  const getDialogFor = (game: GameInfo): Dialog['kind'] => {
+    const status = libraryStatus.find(
+      ({ appName }) => appName === game.app_name
+    )?.status
+    if (status === 'queued' || status === 'installing' || status === 'updating')
+      return status
+    if (!game.is_installed) return 'install'
+    return gameUpdates.includes(game.app_name) ? 'update' : 'launch'
+  }
 
-  const handleLaunchWithoutUpdate = useCallback(() => {
-    if (!updateNoticeGame) return
-    const game = updateNoticeGame
-    setUpdateNoticeGame(null)
-    setLaunchingGame(game)
-  }, [updateNoticeGame])
+  const activateGame = (game: GameInfo) => {
+    if (idle) setDialog({ kind: getDialogFor(game), game })
+  }
 
-  const dismissUpdateNotice = useCallback(() => {
-    setUpdateNoticeGame(null)
-    returnFocusToCard()
-  }, [])
+  // The cards are only drawn again when something about them changes
+  const activateRef = useRef(activateGame)
+  activateRef.current = activateGame
+  const onActivate = useRef((game: GameInfo) =>
+    activateRef.current(game)
+  ).current
 
-  const handleCancelDownload = useCallback(() => {
-    if (!cancelDownloadGame) return
-    const { game } = cancelDownloadGame
-    setCancelDownloadGame(null)
-    void sendKill(game.app_name, game.runner)
-  }, [cancelDownloadGame])
-
-  const dismissCancelDownload = useCallback(() => {
-    setCancelDownloadGame(null)
-    returnFocusToCard()
-  }, [])
-
-  const handleRemoveFromQueue = useCallback(() => {
-    if (!queuedNoticeGame) return
-    const game = queuedNoticeGame
-    setQueuedNoticeGame(null)
-    window.localStorage.removeItem(game.app_name)
-    void window.api.removeFromDMQueue(game.app_name)
-  }, [queuedNoticeGame])
-
-  const dismissQueuedNotice = useCallback(() => setQueuedNoticeGame(null), [])
+  const closeDialog = () => setDialog(null)
+  const quit = () => navigate('/')
 
   const onTopBarKeyDown = (e: React.KeyboardEvent) => {
-    if (!idle) return
-    const root = topBarRef.current
-    if (!root) return
+    if (!idle || !topBarRef.current) return
 
     if (e.key === 'ArrowDown') {
       e.preventDefault()
       e.stopPropagation()
       // we should be between [-columns and -1] at this point,
       // make the focused index be somewhere in the middle
-      const returnFocusButton = Math.min(
-        focusedIndex + columns,
-        visibleGames.length - 1
-      )
-      cardRefs.current[returnFocusButton]?.focus()
-      setFocusedIndex(returnFocusButton)
-      return
-    }
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      const btns = Array.from(
-        root.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')
-      )
-      const active = document.activeElement as HTMLButtonElement | null
-      const idx = active ? btns.indexOf(active) : -1
-      if (idx === -1 || btns.length === 0) return
+      const index = Math.min(focusedIndex + columns, visibleGames.length - 1)
+      cardRefs.current[index]?.focus()
+      setFocusedIndex(index)
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      const buttons = Array.from(
+        topBarRef.current.querySelectorAll('button:not(:disabled)')
+      ) as HTMLButtonElement[]
+      const index = buttons.indexOf(document.activeElement as HTMLButtonElement)
+      if (index === -1) return
       e.preventDefault()
       e.stopPropagation()
       const delta = e.key === 'ArrowRight' ? 1 : -1
-      const next = (idx + delta + btns.length) % btns.length
-      btns[next].focus()
+      buttons[(index + delta + buttons.length) % buttons.length].focus()
     }
   }
 
   const onGridKeyDown = (e: React.KeyboardEvent) => {
-    if (visibleGames.length === 0 || !idle) return
-    const last = visibleGames.length - 1
+    if (!idle) return
+    const move = (delta: number) => {
+      e.preventDefault()
+      e.stopPropagation()
+      setFocusedIndex((i) =>
+        Math.max(0, Math.min(i + delta, visibleGames.length - 1))
+      )
+    }
 
-    if (e.key === 'ArrowRight') {
-      e.preventDefault()
-      e.stopPropagation()
-      setFocusedIndex((i) => Math.min(i + 1, last))
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault()
-      e.stopPropagation()
-      setFocusedIndex((i) => Math.max(i - 1, 0))
-    } else if (e.key === 'ArrowDown') {
-      e.preventDefault()
-      e.stopPropagation()
-      setFocusedIndex((i) => Math.min(i + columns, last))
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault()
-      e.stopPropagation()
-      if (focusedIndex < columns) {
-        const first = topBarRef.current?.querySelector<HTMLButtonElement>(
-          'button:not(:disabled)'
-        )
+    switch (e.key) {
+      case 'ArrowRight':
+        return move(1)
+      case 'ArrowLeft':
+        return move(-1)
+      case 'ArrowDown':
+        return move(columns)
+      case 'ArrowUp':
+        if (focusedIndex >= columns) return move(-columns)
+        e.preventDefault()
+        e.stopPropagation()
         // make the focused index negative to not focus on any card
-        setFocusedIndex((i) => i - columns)
-        first?.focus()
-      } else {
-        setFocusedIndex((i) => Math.max(i - columns, 0))
-      }
-    } else if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault()
-      const g = visibleGames[focusedIndex]
-      if (g) activateGame(g)
+        setFocusedIndex(focusedIndex - columns)
+        topBarRef.current
+          ?.querySelector<HTMLButtonElement>('button:not(:disabled)')
+          ?.focus()
+        return
+      case 'Enter':
+      case ' ':
+        e.preventDefault()
+        if (visibleGames[focusedIndex]) activateGame(visibleGames[focusedIndex])
     }
   }
 
-  // Quitting requires a deliberate hold
-  const {
-    holdStart: quitHoldStart,
-    startHold: startQuitHold,
-    stopHold: stopQuitHold
-  } = useCancelOnHold({
-    active: idle,
-    holdMs: QUIT_HOLD_MS,
-    onCancel: quit
-  })
-
-  // Hold Esc while idle to quit
-  useEffect(() => {
-    if (!idle) return
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return
-      e.preventDefault()
-      if (!e.repeat) startQuitHold()
-    }
-    const onKeyUp = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') stopQuitHold()
-    }
-    window.addEventListener('keydown', onKeyDown)
-    window.addEventListener('keyup', onKeyUp)
-    return () => {
-      window.removeEventListener('keydown', onKeyDown)
-      window.removeEventListener('keyup', onKeyUp)
-    }
-  }, [idle, startQuitHold, stopQuitHold])
-
-  // View+R2 hold quits Console Mode
-  useGamepadComboHold(
-    [BTN_SELECT, BTN_R2],
-    (held) => (held ? startQuitHold() : stopQuitHold()),
-    idle
-  )
-
-  // Read by gamepad.ts to block the Guide/back buttons during launch.
-  useEffect(() => {
-    if (!launchingGame) return
-    document.body.classList.add('console-launching', 'console-ignore-back')
-    return () =>
-      document.body.classList.remove('console-launching', 'console-ignore-back')
-  }, [launchingGame])
-
-  const cycleSort = useCallback(() => {
-    setSortMode((current) => {
-      const idx = SORT_MODE_ORDER.indexOf(current)
-      const next = (idx + 1) % SORT_MODE_ORDER.length
-      return SORT_MODE_ORDER[next]
-    })
-  }, [])
-
-  const toggleInstalledGames = useCallback(
-    () => setFilteringByInstalled((v) => !v),
-    []
-  )
+  // Quitting requires a deliberate hold of Esc or View+R2
+  const [isQuitting, setIsQuitting] = useHold(idle, quit)
+  useEscapeHold(setIsQuitting, idle)
+  useQuitCombo(setIsQuitting, idle)
 
   useGamepadButtonPress(BTN_L1, () => cycleStore(-1), idle)
   useGamepadButtonPress(BTN_R1, () => cycleStore(1), idle)
-  useGamepadButtonPress(BTN_L2, toggleInstalledGames, idle)
+  useGamepadButtonPress(BTN_L2, toggleInstalled, idle)
   // Skip sort during quit combo
   useGamepadButtonPress(
     BTN_R2,
-    () => {
-      if (!isGamepadButtonHeld(BTN_SELECT)) cycleSort()
-    },
+    () => !isGamepadButtonHeld(BTN_SELECT) && cycleSort(),
     idle
   )
 
   return (
-    <div className={classNames('ConsoleMode', { launching: !!launchingGame })}>
+    <div className={classNames('ConsoleMode', { launching: isLaunching })}>
       <div
         className="consoleTopBar"
         ref={topBarRef}
@@ -515,36 +452,33 @@ export default function ConsoleMode() {
         <HeroicIcon className="consoleLogo" />
         <div className="consoleFilters">
           <button
-            key={'installedGames'}
             className={classNames('consoleChip', {
-              active: filteringByInstalled
+              active: onlyInstalled
             })}
-            onClick={() => setFilteringByInstalled(!filteringByInstalled)}
+            onClick={toggleInstalled}
           >
             {t('status.installed', 'Installed')}
           </button>
           <div className="consoleDividerVertical" />
-          {storeFilters
-            .filter((f) => f.enabled)
-            .map((f) => (
-              <button
-                key={f.key}
-                className={classNames('consoleChip', {
-                  active: activeStore === f.key
-                })}
-                onClick={() => setActiveStore(f.key)}
-                disabled={!!launchingGame}
-              >
-                {f.label}
-              </button>
-            ))}
+          {stores.map(([key, label]) => (
+            <button
+              key={key}
+              className={classNames('consoleChip', {
+                active: activeStore === key
+              })}
+              onClick={() => setActiveStore(key)}
+              disabled={isLaunching}
+            >
+              {label}
+            </button>
+          ))}
         </div>
         <div className="consoleTopRight">
           <button
             className="consoleChip"
             onClick={cycleSort}
             aria-label={t('console.sort.label', 'Sort')}
-            disabled={!!launchingGame}
+            disabled={isLaunching}
           >
             {sortMode === 'last_played'
               ? t('console.sort.last_played', 'Last Played')
@@ -555,12 +489,12 @@ export default function ConsoleMode() {
           <button
             className="consoleQuitButton"
             onClick={quit}
-            disabled={!!launchingGame}
+            disabled={isLaunching}
           >
             {t('console.quit', 'Quit console')}
-            {gamepadConnected && (
+            {connected && (
               <span
-                className={`consoleButtonGlyphs consoleQuitCombo ${controllerLayout}`}
+                className={`consoleButtonGlyphs consoleQuitCombo ${layout}`}
               >
                 <i className="buttonImage select" />
                 <i className="buttonImage trigger-r" />
@@ -570,7 +504,7 @@ export default function ConsoleMode() {
           <button
             className="consoleQuitButton danger"
             onClick={() => window.api.quit()}
-            disabled={!!launchingGame}
+            disabled={isLaunching}
           >
             {t('console.quitApp', 'Quit app')}
           </button>
@@ -598,156 +532,152 @@ export default function ConsoleMode() {
         ) : (
           <div
             className="consoleGridScroller"
-            ref={gridRef}
             role="listbox"
             aria-label={t('console.games', 'Installed games')}
             onKeyDown={onGridKeyDown}
           >
             <div className="consoleGrid">
-              {visibleGames.map((game, i) => {
-                const isFocused = i === focusedIndex
-                return (
-                  <ConsoleCard
-                    key={`${game.runner}-${game.app_name}`}
-                    ref={(el) => {
-                      cardRefs.current[i] = el
-                    }}
-                    game={game}
-                    focused={isFocused}
-                    needsUpdate={gameUpdates.includes(game.app_name)}
-                    onClick={() => {
-                      if (isFocused) activateGame(game)
-                      else setFocusedIndex(i)
-                    }}
-                    onMouseEnter={() => setFocusedIndex(i)}
-                    onFocus={() => setFocusedIndex(i)}
-                  />
-                )
-              })}
+              {visibleGames.map((game, i) => (
+                <ConsoleCard
+                  key={`${game.runner}-${game.app_name}`}
+                  game={game}
+                  index={i}
+                  cards={cardRefs}
+                  focused={i === focusedIndex}
+                  needsUpdate={gameUpdates.includes(game.app_name)}
+                  onFocus={setFocusedIndex}
+                  onActivate={onActivate}
+                />
+              ))}
             </div>
           </div>
         )}
       </div>
 
       <div className="consoleFooter">
-        {gamepadConnected && !launchingGame && (
-          <ControllerHints layout={controllerLayout} />
-        )}
-        {!launchingGame && controllerBattery && (
-          <span
-            className={classNames('consoleBattery', {
-              charging: controllerBattery.status === 'Charging',
-              low:
-                controllerBattery.capacity <= 20 &&
-                controllerBattery.status !== 'Charging'
-            })}
-          >
-            <Icon
-              glyph={
-                controllerBattery.status === 'Charging'
-                  ? BatteryCharging
-                  : controllerBattery.capacity <= 20
-                    ? BatteryLow
-                    : controllerBattery.capacity <= 60
-                      ? BatteryMedium
-                      : BatteryFull
-              }
-              size="sm"
-            />
-            {controllerBattery.capacity}%
-          </span>
-        )}
+        {connected && !isLaunching && <ControllerHints layout={layout} />}
+        {!isLaunching && <Battery />}
       </div>
 
-      {launchingGame && (
-        <LaunchOverlay
-          game={launchingGame}
-          onDismiss={() => {
-            setLaunchingGame(null)
-            returnFocusToCard()
-          }}
-        />
-      )}
-
-      {quitHoldStart != null && (
+      {isQuitting && (
         <div className="consoleLaunchOverlay" role="status" aria-live="polite">
           <div className="consoleLaunchSpinner" />
           <div className="consoleLaunchText">
             {t('console.quitting', 'Quitting console')}
           </div>
-          {gamepadConnected && (
+          {connected && (
             <BackHint
               prefix={t('console.cancel.hintPrefix', 'Hold')}
               suffix={t('console.quitHold.hintSuffix', 'for 3s to quit')}
-              buttons={[
-                getSelectButtonLabel(controllerLayout),
-                getR2ButtonLabel(controllerLayout)
-              ]}
+              combo
               active
             />
           )}
         </div>
       )}
 
-      {installingGame && (
-        <InstallOverlay
-          game={installingGame}
-          onDismiss={() => {
-            setInstallingGame(null)
-            returnFocusToCard()
-          }}
-        />
-      )}
-
-      {updateNoticeGame && (
-        <ConfirmDialog
-          title={t('gamepage:box.update.title')}
-          message={t('gamepage:box.update.message')}
-          gameTitle={updateNoticeGame.title}
-          confirmLabel={t('gamepage:box.yes')}
-          cancelLabel={t('gamepage:box.no')}
-          dismissLabel={t('button.cancel', 'Cancel')}
-          onConfirm={handleUpdateFromNotice}
-          onCancel={handleLaunchWithoutUpdate}
-          onDismiss={dismissUpdateNotice}
-          gamepadConnected={gamepadConnected}
-          backButtonLabel={backButtonLabel}
-          actionButtonLabel={actionButtonLabel}
-        />
-      )}
-
-      {cancelDownloadGame && (
-        <ConfirmDialog
-          title={CANCEL_DOWNLOAD_COPY[cancelDownloadGame.kind].title(t)}
-          message={CANCEL_DOWNLOAD_COPY[cancelDownloadGame.kind].message(t)}
-          gameTitle={cancelDownloadGame.game.title}
-          confirmLabel={t('gamepage:box.yes')}
-          cancelLabel={t('gamepage:box.no')}
-          onConfirm={handleCancelDownload}
-          onCancel={dismissCancelDownload}
-          gamepadConnected={gamepadConnected}
-          backButtonLabel={backButtonLabel}
-          actionButtonLabel={actionButtonLabel}
-        />
-      )}
-
-      {queuedNoticeGame && (
-        <ConfirmDialog
-          title={t('gamepage:button.queue.remove')}
-          message={t(
-            'console.removeFromQueue.message',
-            'This game is queued for download. Remove it from the queue?'
-          )}
-          gameTitle={queuedNoticeGame.title}
-          confirmLabel={t('gamepage:box.yes')}
-          cancelLabel={t('gamepage:box.no')}
-          onConfirm={handleRemoveFromQueue}
-          onCancel={dismissQueuedNotice}
-          gamepadConnected={gamepadConnected}
-          backButtonLabel={backButtonLabel}
-          actionButtonLabel={actionButtonLabel}
+      {dialog && (
+        <GameDialog
+          {...dialog}
+          onLaunch={() => setDialog({ ...dialog, kind: 'launch' })}
+          onDismiss={closeDialog}
         />
       )}
     </div>
+  )
+}
+
+function GameDialog({
+  kind,
+  game,
+  onLaunch,
+  onDismiss
+}: Dialog & { onLaunch: () => void; onDismiss: () => void }) {
+  const { t } = useTranslation()
+
+  if (kind === 'launch') {
+    return <LaunchOverlay game={game} onDismiss={onDismiss} />
+  }
+  if (kind === 'install') {
+    return <InstallOverlay game={game} onDismiss={onDismiss} />
+  }
+
+  const yes = t('gamepage:box.yes')
+  const no = t('gamepage:box.no')
+  // Closes the dialog as well
+  const confirm = (action: () => unknown) => ({
+    label: yes,
+    onClick: () => {
+      onDismiss()
+      void action()
+    }
+  })
+
+  if (kind === 'update') {
+    return (
+      <ConfirmDialog
+        title={t('gamepage:box.update.title')}
+        message={t('gamepage:box.update.message')}
+        gameTitle={game.title}
+        choices={[
+          confirm(() => {
+            const { app_name: appName, runner } = game
+            if (runner !== 'sideload') {
+              return updateGame({ appName, runner, gameInfo: game })
+            }
+            return undefined
+          }),
+          { label: no, onClick: onLaunch },
+          { label: t('button.cancel', 'Cancel'), onClick: onDismiss }
+        ]}
+      />
+    )
+  }
+
+  if (kind === 'queued') {
+    return (
+      <ConfirmDialog
+        title={t('gamepage:button.queue.remove')}
+        message={t(
+          'console.removeFromQueue.message',
+          'This game is queued for download. Remove it from the queue?'
+        )}
+        gameTitle={game.title}
+        choices={[
+          confirm(() => {
+            window.localStorage.removeItem(game.app_name)
+            return window.api.removeFromDMQueue(game.app_name)
+          }),
+          { label: no, onClick: onDismiss }
+        ]}
+      />
+    )
+  }
+
+  const isUpdate = kind === 'updating'
+  return (
+    <ConfirmDialog
+      title={
+        isUpdate
+          ? t('console.cancelUpdate.title', 'Cancel update?')
+          : t('console.cancelInstall.title', 'Cancel installation?')
+      }
+      message={
+        isUpdate
+          ? t(
+              'console.cancelUpdate.message',
+              'This game is currently downloading. Cancel the ongoing update?'
+            )
+          : t(
+              'console.cancelInstall.message',
+              'This game is currently installing. Cancel the installation?'
+            )
+      }
+      gameTitle={game.title}
+      choices={[
+        confirm(() => sendKill(game.app_name, game.runner)),
+        { label: no, onClick: onDismiss }
+      ]}
+    />
   )
 }

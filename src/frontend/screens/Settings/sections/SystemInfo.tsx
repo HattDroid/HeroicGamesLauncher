@@ -1,4 +1,3 @@
-import React from 'react'
 import AMDLogo from 'frontend/assets/amd-logo.svg?react'
 import NVIDIALogo from 'frontend/assets/nvidia-logo.svg?react'
 import IntelLogo from 'frontend/assets/intel-logo.svg?react'

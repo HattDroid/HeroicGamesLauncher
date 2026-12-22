@@ -1006,11 +1006,6 @@ export type WineManagerStatus =
   | { status: 'idle' | 'unzipping' }
   | { status: 'downloading'; percentage: number; avgSpeed: number; eta: string }
 
-export interface WineManagerUISettings {
-  value: string
-  type: Type
-}
-
 export type DownloadManagerState = 'idle' | 'running' | 'paused' | 'stopped'
 
 export interface WindowProps extends Electron.Rectangle {

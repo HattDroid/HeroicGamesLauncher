@@ -1,53 +1,38 @@
 import type {
   CatalogLocaleSettings,
   CatalogProduct,
-  CatalogRating,
-  CatalogTag,
   DiscountStore,
   GogDealsRegion
 } from 'common/types/discounts'
 
-const GOG_AFFILIATE_ID = '1838482841'
-
-// Only country and currency vary by language. GOG's catalog API rejects
-// most locale values, so we always send en-US — the locale doesn't affect
-// the discount listings, only the storeLink language path.
-// GOG supports: AUD, BRL, CAD, CHF, CNY, CZK, DKK, EUR, GBP, HUF, NOK, PLN,
-// RON, RUB, SEK, TRY, ZAR (in their respective regions) and USD everywhere.
-// Unsupported native currencies fall back to USD.
-const COUNTRY_CURRENCY_MAP: Record<
-  string,
-  { countryCode: string; currencyCode: string }
-> = {
-  en: { countryCode: 'US', currencyCode: 'USD' },
-  pt_BR: { countryCode: 'BR', currencyCode: 'BRL' },
-  pt: { countryCode: 'PT', currencyCode: 'EUR' },
-  de: { countryCode: 'DE', currencyCode: 'EUR' },
-  es: { countryCode: 'ES', currencyCode: 'EUR' },
-  fr: { countryCode: 'FR', currencyCode: 'EUR' },
-  it: { countryCode: 'IT', currencyCode: 'EUR' },
-  nl: { countryCode: 'NL', currencyCode: 'EUR' },
-  pl: { countryCode: 'PL', currencyCode: 'PLN' },
-  ru: { countryCode: 'RU', currencyCode: 'RUB' },
-  uk: { countryCode: 'UA', currencyCode: 'USD' },
-  ja: { countryCode: 'JP', currencyCode: 'USD' },
-  ko: { countryCode: 'KR', currencyCode: 'USD' },
-  zh_Hans: { countryCode: 'CN', currencyCode: 'CNY' },
-  zh_Hant: { countryCode: 'TW', currencyCode: 'USD' },
-  tr: { countryCode: 'TR', currencyCode: 'TRY' },
-  cs: { countryCode: 'CZ', currencyCode: 'CZK' },
-  hu: { countryCode: 'HU', currencyCode: 'HUF' },
-  sv: { countryCode: 'SE', currencyCode: 'SEK' },
-  da: { countryCode: 'DK', currencyCode: 'DKK' },
-  nb_NO: { countryCode: 'NO', currencyCode: 'NOK' },
-  fi: { countryCode: 'FI', currencyCode: 'EUR' },
-  el: { countryCode: 'GR', currencyCode: 'EUR' },
-  ro: { countryCode: 'RO', currencyCode: 'RON' },
-  ar: { countryCode: 'SA', currencyCode: 'USD' },
-  he: { countryCode: 'IL', currencyCode: 'USD' }
+const LANGUAGE_COUNTRIES: Record<string, string> = {
+  en: 'US',
+  pt_BR: 'BR',
+  pt: 'PT',
+  de: 'DE',
+  es: 'ES',
+  fr: 'FR',
+  it: 'IT',
+  nl: 'NL',
+  pl: 'PL',
+  ru: 'RU',
+  uk: 'UA',
+  ja: 'JP',
+  ko: 'KR',
+  zh_Hans: 'CN',
+  zh_Hant: 'TW',
+  tr: 'TR',
+  cs: 'CZ',
+  hu: 'HU',
+  sv: 'SE',
+  da: 'DK',
+  nb_NO: 'NO',
+  fi: 'FI',
+  el: 'GR',
+  ro: 'RO',
+  ar: 'SA',
+  he: 'IL'
 }
-
-const DEFAULT_COUNTRY_CURRENCY = { countryCode: 'US', currencyCode: 'USD' }
 
 interface RegionOption {
   countryCode: string
@@ -138,182 +123,88 @@ export const GMG_CURRENCIES = [
   'USD'
 ] as const
 
-export const getGmgAutoCurrency = (regionCurrency: string): string =>
-  (GMG_CURRENCIES as readonly string[]).includes(regionCurrency)
-    ? regionCurrency
-    : 'USD'
-
-const GMG_CURRENCY_OVERRIDE_KEY = 'discounts.gmgCurrencyOverride'
-
-export const getStoredGmgCurrency = (): string | null => {
-  try {
-    const stored = localStorage.getItem(GMG_CURRENCY_OVERRIDE_KEY)
-    if (!stored) return null
-    return (GMG_CURRENCIES as readonly string[]).includes(stored)
-      ? stored
-      : null
-  } catch {
-    return null
-  }
+/** Reads a choice saved earlier, unless it isn't offered anymore */
+export const getSavedChoice = (key: string, offered: readonly string[]) => {
+  const saved = localStorage.getItem(key)
+  return saved && offered.includes(saved) ? saved : ''
 }
 
-export const setStoredGmgCurrency = (currency: string | null) => {
-  try {
-    if (currency) {
-      localStorage.setItem(GMG_CURRENCY_OVERRIDE_KEY, currency)
-    } else {
-      localStorage.removeItem(GMG_CURRENCY_OVERRIDE_KEY)
-    }
-  } catch {
-    // ignore storage errors (private mode, quota, etc.)
-  }
-}
-
-const LOCALE_OVERRIDE_KEY = 'discounts.regionOverride'
-
-export const getStoredRegionOverride = (): string | null => {
-  try {
-    const stored = localStorage.getItem(LOCALE_OVERRIDE_KEY)
-    if (!stored) return null
-    return REGION_OPTIONS.some((r) => r.countryCode === stored) ? stored : null
-  } catch {
-    return null
-  }
-}
-
-export const setStoredRegionOverride = (countryCode: string | null) => {
-  try {
-    if (countryCode) {
-      localStorage.setItem(LOCALE_OVERRIDE_KEY, countryCode)
-    } else {
-      localStorage.removeItem(LOCALE_OVERRIDE_KEY)
-    }
-  } catch {
-    // ignore storage errors (private mode, quota, etc.)
-  }
-}
-
+/**
+ * Only country and currency vary by language. GOG's catalog API rejects most
+ * locale values, so we always send en-US: the locale doesn't affect the
+ * discount listings, only the storeLink language path.
+ */
 export const getLocaleSettings = (
   language: string,
-  regionOverride?: string | null,
+  regionOverride: string,
   gogRegion?: GogDealsRegion | null
 ): CatalogLocaleSettings => {
-  if (regionOverride) {
-    const match = REGION_OPTIONS.find((r) => r.countryCode === regionOverride)
-    if (match) {
-      return {
-        countryCode: match.countryCode,
-        currencyCode: match.currencyCode,
-        locale: 'en-US'
-      }
-    }
+  const locale = 'en-US'
+  if (!regionOverride && gogRegion) {
+    const { countryCode, currencyCode } = gogRegion
+    return { countryCode, currencyCode, locale }
   }
-
-  if (gogRegion) {
-    return {
-      countryCode: gogRegion.countryCode,
-      currencyCode: gogRegion.currencyCode,
-      locale: 'en-US'
-    }
-  }
-
-  const baseLang = language.split(/[-_]/)[0]
-  const { countryCode, currencyCode } =
-    COUNTRY_CURRENCY_MAP[language] ??
-    COUNTRY_CURRENCY_MAP[baseLang] ??
-    DEFAULT_COUNTRY_CURRENCY
-
-  return { countryCode, currencyCode, locale: 'en-US' }
+  const countryCode =
+    regionOverride ||
+    LANGUAGE_COUNTRIES[language] ||
+    LANGUAGE_COUNTRIES[language.split(/[-_]/)[0]] ||
+    'US'
+  const currencyCode =
+    REGION_OPTIONS.find((r) => r.countryCode === countryCode)?.currencyCode ??
+    'USD'
+  return { countryCode, currencyCode, locale }
 }
 
-// GOG's affiliate program requires links to use the af.gog.com domain with
-// the path of the original www.gog.com URL preserved, plus the ?as=<id>
-// affiliate parameter. Links pointing at www.gog.com directly are not
-// tracked by GOG even if ?as= is present.
-const withGogAffiliate = (storeLink: string): string => {
-  try {
-    const url = new URL(storeLink)
-    url.hostname = 'af.gog.com'
-    url.searchParams.set('as', GOG_AFFILIATE_ID)
-    return url.toString()
-  } catch {
-    return storeLink
-  }
-}
+const getStore = (product: CatalogProduct) => product.store ?? 'gog'
 
-// Our Humble affiliate deeplink base. Humble's impact catalog links embed the
-// real store destination in their `u` param; we re-wrap that destination with
-// our own tracking link so clicks are attributed to Heroic.
-const HUMBLE_AFFILIATE_LINK = 'https://humblebundleinc.sjv.io/heroic'
-
-const withHumbleAffiliate = (storeLink: string): string => {
-  const destination = new URL(storeLink).searchParams.get('u') ?? storeLink
-  return `${HUMBLE_AFFILIATE_LINK}?u=${encodeURIComponent(destination)}`
-}
-
-// 'deeplink' feeds arrive already tagged with our affiliate code; rewriting
-// those links would break attribution. 'rewrite' feeds carry a store URL (or
-// an impact link we unwrap) that we tag with our own affiliate link.
-type AffiliateStrategy =
-  | { kind: 'rewrite'; rewrite: (storeLink: string) => string }
-  | { kind: 'deeplink' }
-
-const AFFILIATE_STRATEGIES: Record<DiscountStore, AffiliateStrategy> = {
-  gog: { kind: 'rewrite', rewrite: withGogAffiliate },
-  gmg: { kind: 'deeplink' },
-  humble: { kind: 'rewrite', rewrite: withHumbleAffiliate }
-}
-
+/** The products' store address, tagged for the affiliate programs in use */
 export const getAffiliateLink = (
   product: CatalogProduct,
   disableGOGAffiliate = true,
   disableHumbleAffiliate = true
 ): string => {
-  const store = product.store ?? 'gog'
-  if (store === 'gog' && disableGOGAffiliate) return product.storeLink
-  if (store === 'humble' && disableHumbleAffiliate) return product.storeLink
-  const strategy = AFFILIATE_STRATEGIES[store]
-  return strategy.kind === 'rewrite'
-    ? strategy.rewrite(product.storeLink)
-    : product.storeLink
+  const { storeLink } = product
+  const store = getStore(product)
+  if (!URL.canParse(storeLink)) return storeLink
+  const url = new URL(storeLink)
+
+  if (store === 'gog' && !disableGOGAffiliate) {
+    // GOG only tracks links on its af.gog.com domain, with the path of the
+    // original www.gog.com one
+    url.hostname = 'af.gog.com'
+    url.searchParams.set('as', '1838482841')
+    return url.toString()
+  }
+  if (store === 'humble' && !disableHumbleAffiliate) {
+    // The links of Humble's catalog have the real destination in `u`
+    const destination = url.searchParams.get('u') ?? storeLink
+    return `https://humblebundleinc.sjv.io/heroic?u=${encodeURIComponent(destination)}`
+  }
+  // GMG's links arrive already tagged
+  return storeLink
 }
 
-export const parseDiscountPercent = (discount: string): number => {
-  const match = /(\d+)/.exec(discount)
-  return match ? parseInt(match[1], 10) : 0
-}
+export const parseDiscountPercent = (discount: string) =>
+  parseInt(/\d+/.exec(discount)?.[0] ?? '0', 10)
 
-export const parsePriceAmount = (amount?: string): number => {
-  if (!amount) return 0
-  const parsed = parseFloat(amount)
-  return Number.isFinite(parsed) ? parsed : 0
-}
+const getPrice = (product: CatalogProduct) =>
+  parseFloat(product.price.finalMoney?.amount ?? '') || 0
 
-export type DiscountSort =
-  | 'trending'
-  | 'discount'
-  | 'price-asc'
-  | 'price-desc'
-  | 'release-asc'
-  | 'release-desc'
-  | 'rating-asc'
-  | 'rating-desc'
+const getReleaseYear = ({ releaseDate }: CatalogProduct) =>
+  releaseDate ? new Date(releaseDate).getFullYear() : NaN
 
-export const parseReleaseTimestamp = (releaseDate?: string): number => {
-  if (!releaseDate) return NaN
-  const t = new Date(releaseDate).getTime()
-  return Number.isFinite(t) ? t : NaN
-}
+// GOG's reviewsRating is on a 0-50 scale; we display it as 0-10.
+export const normalizeRating = (rating = 0) => Math.max(0, rating / 5)
 
-export const PAGE_SIZE_OPTIONS = [20, 50, 100] as const
-export const DEFAULT_PAGE_SIZE: (typeof PAGE_SIZE_OPTIONS)[number] = 50
+export const PAGE_SIZE_OPTIONS = [20, 50, 100]
 export const RATING_SCALE_MAX = 10
-export const OS_OPTIONS = ['windows', 'linux', 'osx', 'xbox'] as const
-export type OsOption = (typeof OS_OPTIONS)[number]
-export const STORE_OPTIONS: readonly DiscountStore[] = ['gog', 'gmg', 'humble']
-export type StoreTab = 'all' | DiscountStore
 
-export type ViewMode = 'grid' | 'list'
+const OS_LABELS: Record<string, string> = {
+  windows: 'Windows',
+  linux: 'Linux',
+  osx: 'macOS',
+  xbox: 'Xbox'
+}
 
 // Display names for the store tabs. GOG/GMG are acronyms; Humble is not.
 export const STORE_LABELS: Record<DiscountStore, string> = {
@@ -321,25 +212,14 @@ export const STORE_LABELS: Record<DiscountStore, string> = {
   gmg: 'GMG',
   humble: 'Humble'
 }
-
-// GOG's reviewsRating is on a 0-50 scale; we display it as 0-10.
-export const normalizeRating = (rating?: number): number => {
-  if (!rating || rating <= 0) return 0
-  return rating / 5
-}
+export type StoreTab = 'all' | DiscountStore
 
 // PEGI is the most granular of the rating systems GOG returns and covers most
 // of its catalog. We key the age-rating filter off PEGI for simplicity.
-export const PEGI_AGE_OPTIONS = [3, 7, 12, 16, 18] as const
-export type PegiAge = (typeof PEGI_AGE_OPTIONS)[number]
+export const PEGI_AGE_OPTIONS = [3, 7, 12, 16, 18]
 
-export const getPegiAge = (ratings?: CatalogRating[]): number | null => {
-  if (!ratings) return null
-  const pegi = ratings.find((r) => r.name === 'pegiRating')
-  if (!pegi) return null
-  const n = parseInt(pegi.ageRating, 10)
-  return Number.isFinite(n) ? n : null
-}
+const getPegiAge = ({ ratings }: CatalogProduct) =>
+  parseInt(ratings?.find((r) => r.name === 'pegiRating')?.ageRating ?? '', 10)
 
 // filter out sexual/adult content specifically
 const EXPLICIT_TAG_SLUGS = new Set([
@@ -351,56 +231,246 @@ const EXPLICIT_TAG_SLUGS = new Set([
   'sexual-violence'
 ])
 
-export const isMatureProduct = (
-  tags?: CatalogTag[],
-  ratings?: CatalogRating[]
-): boolean => {
-  if (!tags) return false
-  const hasExplicitTag = tags.some((tag) => EXPLICIT_TAG_SLUGS.has(tag.slug))
-  const isAdultRated = ratings?.some((r) => {
-    const n = parseInt(r.ageRating, 10)
-    return Number.isFinite(n) && n >= 18
-  })
-  return hasExplicitTag && !!isAdultRated
+const isMatureProduct = ({ tags, ratings }: CatalogProduct) =>
+  !!tags?.some((tag) => EXPLICIT_TAG_SLUGS.has(tag.slug)) &&
+  !!ratings?.some((r) => parseInt(r.ageRating, 10) >= 18)
+
+export type DiscountSort =
+  | 'trending'
+  | 'discount'
+  | `${'price' | 'release' | 'rating'}-${'asc' | 'desc'}`
+
+export type Range = [number, number]
+
+export interface Filters {
+  sortBy: DiscountSort
+  selectedGenres: string[]
+  selectedFeatures: string[]
+  selectedOS: string[]
+  ratingRange: Range
+  maxPegiAge: number | null
+  searchQuery: string
+  hideDlcs: boolean
+  showMature: boolean
+  hideOwned: boolean
+  wishlistOnly: boolean
+  // These two follow the loaded products (the tab, region and currency), so
+  // they are not saved. `null` is everything.
+  priceRange: Range | null
+  releaseYearRange: Range | null
 }
 
-// Persisted filter state (excluding regionOverride, which has its own key).
-// Stored in localStorage so filters survive navigation and page reloads.
-interface StoredDiscountFilters {
-  sortBy?: DiscountSort
-  selectedGenres?: string[]
-  selectedFeatures?: string[]
-  selectedOS?: OsOption[]
-  storeTab?: StoreTab
-  viewMode?: ViewMode
-  ratingRange?: [number, number]
-  maxPegiAge?: PegiAge | null
-  searchQuery?: string
-  hideDlcs?: boolean
-  showMature?: boolean
-  hideOwned?: boolean
-  wishlistOnly?: boolean
-  pageSize?: number
+export const DEFAULT_FILTERS: Filters = {
+  sortBy: 'trending',
+  selectedGenres: [],
+  selectedFeatures: [],
+  selectedOS: [],
+  ratingRange: [0, RATING_SCALE_MAX],
+  maxPegiAge: null,
+  searchQuery: '',
+  hideDlcs: false,
+  showMature: false,
+  hideOwned: false,
+  wishlistOnly: false,
+  priceRange: null,
+  releaseYearRange: null
+}
+
+/** What stays selected when the filters are reset */
+export interface View {
+  storeTab: StoreTab
+  pageSize: number
 }
 
 const FILTERS_STORAGE_KEY = 'discounts.filters'
 
-export const loadStoredFilters = (): StoredDiscountFilters => {
+export const loadFilters = (): Filters & View => {
+  const defaults = { ...DEFAULT_FILTERS, storeTab: 'all', pageSize: 50 } as const
   try {
-    const raw = localStorage.getItem(FILTERS_STORAGE_KEY)
-    if (!raw) return {}
-    const parsed = JSON.parse(raw) as unknown
-    if (typeof parsed !== 'object' || parsed === null) return {}
-    return parsed as StoredDiscountFilters
+    const saved = localStorage.getItem(FILTERS_STORAGE_KEY) ?? '{}'
+    return { ...defaults, ...(JSON.parse(saved) as Partial<Filters & View>) }
   } catch {
-    return {}
+    return defaults
   }
 }
 
-export const saveStoredFilters = (filters: StoredDiscountFilters) => {
-  try {
-    localStorage.setItem(FILTERS_STORAGE_KEY, JSON.stringify(filters))
-  } catch {
-    // ignore (private mode, quota, etc.)
+export const saveFilters = (filters: Filters & View) =>
+  localStorage.setItem(
+    FILTERS_STORAGE_KEY,
+    JSON.stringify({
+      ...filters,
+      priceRange: undefined,
+      releaseYearRange: undefined
+    })
+  )
+
+export interface Option {
+  value: string
+  label: string
+}
+
+const toKey = ({ name }: { name: string }) => name.trim().toLowerCase()
+
+// GOG sometimes returns multiple slugs for the same display name (e.g.
+// "Multi-player"), so the names are what tells them apart
+function getNames(products: CatalogProduct[], kind: 'genres' | 'features') {
+  const names = new Map<string, string>()
+  for (const product of products) {
+    for (const entry of product[kind] ?? []) {
+      const key = toKey(entry)
+      if (key && !names.has(key)) names.set(key, entry.name)
+    }
   }
+  return Array.from(names, ([value, label]): Option => ({ value, label })).sort(
+    (a, b) => a.label.localeCompare(b.label)
+  )
+}
+
+/** The products of a tab, with what they can be filtered by */
+export function getTab(products: CatalogProduct[], storeTab: StoreTab) {
+  const present = new Set(products.map(getStore))
+  const stores = (Object.keys(STORE_LABELS) as DiscountStore[]).filter(
+    (store) => present.has(store)
+  )
+  const hasOtherStores = stores.some((store) => store !== 'gog')
+  const shown =
+    storeTab === 'all'
+      ? products
+      : products.filter((p) => getStore(p) === storeTab)
+
+  let maxPrice = 1
+  let years: Range | undefined
+  const systems = new Set<string>()
+  for (const product of shown) {
+    maxPrice = Math.max(maxPrice, getPrice(product))
+    const year = getReleaseYear(product)
+    if (year) {
+      years = years
+        ? [Math.min(years[0], year), Math.max(years[1], year)]
+        : [year, year]
+    }
+    product.operatingSystems?.forEach((os) => systems.add(os))
+  }
+  const currentYear = new Date().getFullYear()
+
+  return {
+    products: shown,
+    stores,
+    // Rating/PEGI/genre/release-year/DLC data only exists on GOG items, so
+    // those filters are hidden AND skipped unless the shown set is GOG-only
+    isGogOnly: storeTab === 'gog' || !hasOtherStores,
+    // The price range needs a single currency
+    hasOneCurrency: storeTab !== 'all' || !hasOtherStores,
+    maxPrice: Math.ceil(maxPrice),
+    years: years ?? ([currentYear, currentYear] satisfies Range),
+    genres: getNames(shown, 'genres'),
+    features: getNames(shown, 'features'),
+    systems: Object.entries(OS_LABELS)
+      .filter(([os]) => systems.has(os))
+      .map(([value, label]): Option => ({ value, label }))
+  }
+}
+
+export type Tab = ReturnType<typeof getTab>
+
+const isNarrowed = (range: Range | null, [min, max]: Range) =>
+  !!range && (range[0] > min || range[1] < max)
+
+const isWithin = (value: number, [min, max]: Range) =>
+  value >= min && value <= max
+
+export const hasActiveFilters = (
+  filters: Filters,
+  tab: Tab,
+  isLoggedIn: boolean
+) =>
+  filters.selectedFeatures.length > 0 ||
+  filters.selectedOS.length > 0 ||
+  filters.sortBy !== 'trending' ||
+  filters.searchQuery.trim() !== '' ||
+  (tab.hasOneCurrency && isNarrowed(filters.priceRange, [0, tab.maxPrice])) ||
+  (tab.isGogOnly &&
+    (filters.selectedGenres.length > 0 ||
+      isNarrowed(filters.ratingRange, DEFAULT_FILTERS.ratingRange) ||
+      isNarrowed(filters.releaseYearRange, tab.years) ||
+      filters.maxPegiAge !== null ||
+      filters.hideDlcs ||
+      filters.showMature ||
+      (isLoggedIn && (filters.hideOwned || filters.wishlistOnly))))
+
+// What each order compares. Games for which it's unknown (NaN) come last in
+// either direction.
+const SORT_KEYS: Record<string, (product: CatalogProduct) => number> = {
+  discount: ({ price }) => parseDiscountPercent(price.discount),
+  price: getPrice,
+  release: ({ releaseDate }) => Date.parse(releaseDate ?? ''),
+  rating: ({ reviewsRating }) =>
+    reviewsRating && reviewsRating > 0 ? reviewsRating : NaN
+}
+
+/** Applies the filters. `wishlist` has the ids of the games to keep, if any. */
+export function filterProducts(
+  filters: Filters,
+  tab: Tab,
+  wishlist?: Set<string>
+) {
+  const { priceRange, ratingRange, releaseYearRange, maxPegiAge } = filters
+  const search = filters.searchQuery.trim().toLowerCase()
+  const genres = tab.isGogOnly ? filters.selectedGenres : []
+
+  // Only constrain by OS/feature values the active tab actually offers: a
+  // selection carried over from another tab (e.g. Linux, absent from GMG)
+  // must be ignored, not silently empty the grid.
+  const features = filters.selectedFeatures.filter((feature) =>
+    tab.features.some(({ value }) => value === feature)
+  )
+  const systems = filters.selectedOS.filter((os) =>
+    tab.systems.some(({ value }) => value === os)
+  )
+  const byRating = isNarrowed(ratingRange, DEFAULT_FILTERS.ratingRange)
+  const byYear = isNarrowed(releaseYearRange, tab.years)
+
+  const filtered = tab.products.filter((p) => {
+    if (search && !p.title.toLowerCase().includes(search)) return false
+    if (!filters.showMature && isMatureProduct(p)) return false
+    if (wishlist && getStore(p) === 'gog' && !wishlist.has(p.id)) return false
+    if (tab.hasOneCurrency && priceRange && !isWithin(getPrice(p), priceRange))
+      return false
+
+    if (tab.isGogOnly) {
+      if (filters.hideDlcs && p.productType === 'dlc') return false
+      if (byRating && !isWithin(normalizeRating(p.reviewsRating), ratingRange))
+        return false
+      if (byYear && !isWithin(getReleaseYear(p), releaseYearRange!))
+        return false
+      if (maxPegiAge !== null && !(getPegiAge(p) <= maxPegiAge)) return false
+    }
+
+    if (genres.length) {
+      const has = new Set(p.genres?.map(toKey))
+      if (!genres.some((genre) => has.has(genre))) return false
+    }
+    if (features.length) {
+      const has = new Set(p.features?.map(toKey))
+      if (!features.every((feature) => has.has(feature))) return false
+    }
+    return (
+      !systems.length || systems.some((os) => p.operatingSystems?.includes(os))
+    )
+  })
+
+  const [kind, order] = filters.sortBy.split('-')
+  // The stores' own order is by trending
+  const getKey = SORT_KEYS[kind]
+  if (!getKey) return filtered
+
+  const direction = order === 'asc' ? 1 : -1
+  return filtered
+    .map((product) => ({ product, key: getKey(product) }))
+    .sort((a, b) =>
+      isNaN(a.key) || isNaN(b.key)
+        ? Number(isNaN(a.key)) - Number(isNaN(b.key))
+        : (a.key - b.key) * direction
+    )
+    .map(({ product }) => product)
 }

@@ -1,5 +1,6 @@
+import './index.css'
+
 import {
-  useCallback,
   useContext,
   useEffect,
   useLayoutEffect,
@@ -10,53 +11,69 @@ import {
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useLocation, useParams } from 'react-router-dom'
 
+import { ITCHIO_OAUTH_REDIRECT_URI } from 'common/types/itchio'
+import type { NileLoginData } from 'common/types/nile'
 import { ToggleSwitch, UpdateComponent } from 'frontend/components/UI'
+import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import WebviewControls from 'frontend/components/UI/WebviewControls'
-import ContextProvider from 'frontend/state/ContextProvider'
 import {
   isUsingGamepad,
   setGamepadPassthrough,
   setWebviewInputTarget,
   toggleWebviewFocus
 } from 'frontend/helpers/gamepad'
-import './index.css'
-import LoginWarning from '../Login/components/LoginWarning'
-import { NileLoginData } from 'common/types/nile'
-import { ITCHIO_OAUTH_REDIRECT_URI } from 'common/types/itchio'
-import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
+import ContextProvider from 'frontend/state/ContextProvider'
+import LoginWarning, { type WarnRunner } from './LoginWarning'
 
-const GOG_AFFILIATE_PROMPT_KEY = 'gog-affiliate-prompt-shown'
-const HUMBLE_AFFILIATE_PROMPT_KEY = 'humble-affiliate-prompt-shown'
+const STORE_DOMAINS: Record<string, string> = {
+  epic: 'epicgames.com',
+  gog: 'gog.com',
+  amazon: 'gaming.amazon.com',
+  zoom: 'zoom-platform.com',
+  itchio: 'itch.io',
+  steam: 'steampowered.com',
+  'humble-bundle': 'humblebundle.com'
+}
 
-const isCloudflareChallengeUrl = (url: string) => url.includes('__cf_chl_')
+// A Cloudflare challenge is not worth coming back to
+const isStoreUrl = (url: string, store: string) =>
+  !url.includes('__cf_chl_') &&
+  store in STORE_DOMAINS &&
+  url.includes(STORE_DOMAINS[store])
 
-const validStoredUrl = (url: string, store: string) => {
-  if (isCloudflareChallengeUrl(url)) return false
+const isGogAffiliateUrl = (url: string) =>
+  /^https?:\/\/af\.gog\.com(?=[:/?#]|$)/i.test(url) ||
+  /[?&](?:utm_source=adtraction|as=1838482841)(?:&|#|$)/i.test(url)
 
-  switch (store) {
-    case 'epic':
-      return url.includes('epicgames.com')
-    case 'gog':
-      return url.includes('gog.com')
-    case 'amazon':
-      return url.includes('gaming.amazon.com')
-    case 'zoom':
-      return url.includes('zoom-platform.com')
-    case 'itchio':
-      return url.includes('itch.io')
-    case 'steam':
-      return url.includes('steampowered.com')
-    case 'humble-bundle':
-      return url.includes('humblebundle.com')
-    default:
-      return false
-  }
+const LOGIN_URLS: Record<string, string> = {
+  legendary: 'https://www.epicgames.com/id/login?responseType=code',
+  gog: 'https://auth.gog.com/auth?client_id=46899977096215655&redirect_uri=https%3A%2F%2Fembed.gog.com%2Fon_login_success%3Forigin%3Dclient&response_type=code&layout=galaxy',
+  zoom: 'https://www.zoom-platform.com/login?li=heroic&return_li_token=true',
+  'humble-bundle':
+    'https://auth.humblebundle.com/self-service/login/browser?return_to=' +
+    encodeURIComponent('https://www.humblebundle.com/home/library')
+}
+
+const EPIC_USER_AGENT =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) EpicGamesLauncher'
+
+// Adds the listeners, and returns what removes them
+function listen(
+  target: EventTarget,
+  listeners: Record<string, (event: never) => void>
+) {
+  const entries = Object.entries(listeners) as [string, EventListener][]
+  entries.forEach(([name, listener]) => target.addEventListener(name, listener))
+  return () =>
+    entries.forEach(([name, listener]) =>
+      target.removeEventListener(name, listener)
+    )
 }
 
 export default function WebView() {
-  const { i18n } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { pathname, search } = useLocation()
-  const { t } = useTranslation()
+  const navigate = useNavigate()
   const {
     epic,
     gog,
@@ -70,602 +87,310 @@ export default function WebView() {
     disableHumbleAffiliate,
     setDisableHumbleAffiliate
   } = useContext(ContextProvider)
-  const [loading, setLoading] = useState<{
-    refresh: boolean
-    message: string
-  }>(() => ({
-    refresh: true,
-    message: t('loading.website', 'Loading website')
-  }))
-  const [amazonLoginData, setAmazonLoginData] = useState<NileLoginData | null>(
-    null
-  )
-  const [itchioOAuthUrl, setItchioOAuthUrl] = useState('')
-  const itchioOAuthHandledRef = useRef(false)
-  const [gameInputMode, setGameInputMode] = useState(false)
-  const navigate = useNavigate()
-  // Keep the webview element in state (via a callback ref) instead of a plain
-  // ref so that mounting/remounting it — e.g. when switching stores — triggers
-  // a re-render and propagates the live element to children like
-  // WebviewControls. A mutable ref wouldn't, leaving them with a stale webview.
-  const [webview, setWebview] = useState<Electron.WebviewTag | null>(null)
-  const webviewRef = useCallback((node: Electron.WebviewTag | null) => {
-    setWebview(node)
-  }, [])
 
   // `store` is set to epic/gog/amazon depending on which storefront we're
   // supposed to show, `runner` is set to a runner if we're supposed to show its
   // login prompt
   const { store, runner } = useParams()
 
-  let lang = i18n.language
-  if (i18n.language === 'pt') {
-    lang = 'pt-BR'
-  }
+  // What is shown above the page while it loads
+  const [loading, setLoading] = useState<string | null>(() =>
+    t('loading.website', 'Loading website')
+  )
+  // Keep the webview element in state (via a callback ref) instead of a plain
+  // ref so that mounting/remounting it, e.g. when switching stores, triggers
+  // a re-render and propagates the live element to children like
+  // WebviewControls. A mutable ref wouldn't, leaving them with a stale webview.
+  const [webview, setWebview] = useState<Electron.WebviewTag | null>(null)
+  const [preloadPath, setPreloadPath] = useState('')
+  const [gameInputMode, setGameInputMode] = useState(false)
 
-  const epicLoginUrl = 'https://www.epicgames.com/id/login?responseType=code'
+  // Amazon and itch.io create their login page's address on request
+  const [requestedLoginUrl, setRequestedLoginUrl] = useState('')
+  const nileLogin = useRef<NileLoginData>()
+  // A callback URL can be observed by several navigation events
+  const isLoginHandled = useRef(false)
 
-  const epicStore = `https://www.epicgames.com/store/${lang}/`
-  const gogStore = disableGOGAffiliate
-    ? 'https://www.gog.com'
-    : `https://af.gog.com?as=1838482841`
-  const amazonStore = `https://gaming.amazon.com`
-  const itchioStore = `https://itch.io`
-  const zoomStore = `https://www.zoom-platform.com`
-  const steamStore = `https://store.steampowered.com/?l=${lang}`
-  const humbleBundleStore = disableHumbleAffiliate
+  const lang = i18n.language === 'pt' ? 'pt-BR' : i18n.language
+  const humbleStore = disableHumbleAffiliate
     ? 'https://www.humblebundle.com/store'
     : 'https://humblebundleinc.sjv.io/heroic'
-  const gogEmbedRegExp = new RegExp('https://embed.gog.com/on_login_success?')
-  const gogLoginUrl =
-    'https://auth.gog.com/auth?client_id=46899977096215655&redirect_uri=https%3A%2F%2Fembed.gog.com%2Fon_login_success%3Forigin%3Dclient&response_type=code&layout=galaxy'
-  const zoomLoginUrl =
-    'https://www.zoom-platform.com/login?li=heroic&return_li_token=true'
-
-  const humbleBundleLoginUrl =
-    'https://auth.humblebundle.com/self-service/login/browser?return_to=' +
-    encodeURIComponent('https://www.humblebundle.com/home/library')
-
-  const trueAsStr = 'true' as unknown as boolean | undefined
 
   const startUrl = useMemo(() => {
-    const urls: { [pathname: string]: string } = {
-      '/store/epic': epicStore,
-      '/store/gog': gogStore,
-      '/store/amazon': amazonStore,
-      '/store/itchio': itchioStore,
-      '/store/zoom': zoomStore,
-      '/store/steam': steamStore,
-      '/store/humble-bundle': humbleBundleStore,
-      '/loginEpic': epicLoginUrl,
-      '/loginGOG': gogLoginUrl,
-      '/loginweb/legendary': epicLoginUrl,
-      '/loginweb/gog': gogLoginUrl,
-      '/loginweb/nile': amazonLoginData ? amazonLoginData.url : '',
-      '/loginweb/zoom': zoomLoginUrl,
-      '/loginweb/itchio': itchioOAuthUrl,
-      '/loginweb/humble-bundle': humbleBundleLoginUrl
+    if (runner) return LOGIN_URLS[runner] ?? requestedLoginUrl
+    if (!store) return new URLSearchParams(search).get('store-url') ?? ''
+
+    sessionStorage.setItem('last-store', store)
+    const lastUrl = sessionStorage.getItem(`last-url-${store}`)
+    if (
+      lastUrl &&
+      isStoreUrl(lastUrl, store) &&
+      !(store === 'gog' && disableGOGAffiliate && isGogAffiliateUrl(lastUrl))
+    ) {
+      return lastUrl
     }
-    let url = urls[pathname]
-
-    if (store) {
-      sessionStorage.setItem('last-store', store)
-      const lastUrl = sessionStorage.getItem(`last-url-${store}`)
-      if (
-        lastUrl &&
-        validStoredUrl(lastUrl, store) &&
-        !(
-          store === 'gog' &&
-          disableGOGAffiliate &&
-          (/^https?:\/\/af\.gog\.com(?=[:/?#]|$)/i.test(lastUrl) ||
-            /[?&](?:utm_source=adtraction|as=1838482841)(?:&|#|$)/i.test(
-              lastUrl
-            ))
-        )
-      ) {
-        url = lastUrl
-      }
+    const storeUrls: Record<string, string> = {
+      epic: `https://www.epicgames.com/store/${lang}/`,
+      gog: disableGOGAffiliate
+        ? 'https://www.gog.com'
+        : 'https://af.gog.com?as=1838482841',
+      amazon: 'https://gaming.amazon.com',
+      itchio: 'https://itch.io',
+      zoom: 'https://www.zoom-platform.com',
+      steam: `https://store.steampowered.com/?l=${lang}`,
+      'humble-bundle': humbleStore
     }
-
-    if (pathname.match(/store-page/)) {
-      const queryParam = new URLSearchParams(search).get('store-url')
-      if (queryParam) url = queryParam
-    }
-    return url
-  }, [
-    pathname,
-    search,
-    store,
-    disableGOGAffiliate,
-    disableHumbleAffiliate,
-    humbleBundleStore,
-    epicStore,
-    gogStore,
-    amazonStore,
-    itchioStore,
-    zoomStore,
-    epicLoginUrl,
-    gogLoginUrl,
-    zoomLoginUrl,
-    amazonLoginData,
-    itchioOAuthUrl
-  ])
-
-  const epicUserAgent =
-    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) EpicGamesLauncher'
-
-  const isItchioPage =
-    store === 'itchio' ||
-    (pathname.includes('store-page') && !!startUrl?.includes('itch.io'))
+    return storeUrls[store]
+  }, [search, store, runner, disableGOGAffiliate, humbleStore, lang, requestedLoginUrl])
 
   useEffect(() => {
-    if (pathname !== '/loginweb/nile') return
-    console.log('Loading amazon login data')
-
-    setLoading({
-      refresh: true,
-      message: t('status.preparing_login', 'Preparing Login...')
-    })
-    amazon
-      .getLoginData()
-      .then((data) => {
-        setAmazonLoginData(data)
-        setLoading((previous) => ({ ...previous, refresh: false }))
-      })
-      .catch((error) => {
-        console.error('Could not get Amazon login data:', error)
-        setLoading((previous) => ({ ...previous, refresh: false }))
-        navigate('/login')
-      })
-  }, [pathname])
+    void window.api.getWebviewPreloadPath().then(setPreloadPath)
+  }, [])
 
   useEffect(() => {
-    if (pathname !== '/loginweb/itchio') return
-    console.log('Loading itch.io OAuth URL')
+    isLoginHandled.current = false
+    if (runner !== 'nile' && runner !== 'itchio') return
 
     let cancelled = false
-    itchioOAuthHandledRef.current = false
-    setItchioOAuthUrl('')
-    setLoading({
-      refresh: true,
-      message: t('status.preparing_login', 'Preparing Login...')
-    })
+    const getUrl = async () => {
+      if (runner === 'itchio') return (await itchio.getOAuthUrl()).url
+      nileLogin.current = await amazon.getLoginData()
+      return nileLogin.current.url
+    }
 
-    itchio
-      .getOAuthUrl()
-      .then((data) => {
-        if (cancelled) return
-        if (!data.url) {
-          setLoading((previous) => ({ ...previous, refresh: false }))
-          navigate('/login')
-          return
-        }
-        setItchioOAuthUrl(data.url)
-        setLoading((previous) => ({ ...previous, refresh: false }))
+    setRequestedLoginUrl('')
+    setLoading(t('status.preparing_login', 'Preparing Login...'))
+    getUrl()
+      .catch((error) => {
+        console.error(`Could not get the ${runner} login page:`, error)
+        return undefined
       })
-      .catch(() => {
+      .then((url) => {
         if (cancelled) return
-        setLoading((previous) => ({ ...previous, refresh: false }))
-        navigate('/login')
+        if (url) setRequestedLoginUrl(url)
+        else void navigate('/login')
       })
-
     return () => {
       cancelled = true
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname])
+  }, [runner])
 
-  const handleAmazonLogin = (code: string) => {
-    if (!amazonLoginData) {
-      console.error('Could not login to Amazon because login data is missing')
-      return
+  const finishLogin = async (login: Promise<unknown>) => {
+    setLoading(t('status.logging', 'Logging in...'))
+    await login
+    void navigate('/login')
+  }
+
+  // The stores which send back a code in the address of the page they end on
+  const handleLoginPage = (address: string) => {
+    const url = new URL(address)
+    const code = url.searchParams.get('code')
+
+    if (runner === 'gog') {
+      if (code && address.startsWith('https://embed.gog.com/on_login_success')) {
+        void finishLogin(gog.login(code))
+      }
+    } else if (runner === 'legendary') {
+      if (code && url.hostname === 'localhost') {
+        void finishLogin(epic.login(code))
+      }
+    } else if (runner === 'nile') {
+      const amazonCode = url.searchParams.get('openid.oa2.authorization_code')
+      if (amazonCode && nileLogin.current) {
+        const { client_id, code_verifier, serial } = nileLogin.current
+        void finishLogin(
+          amazon.login({ client_id, code: amazonCode, code_verifier, serial })
+        )
+      }
+    } else if (runner === 'humble-bundle') {
+      // Auth redirects back after login
+      if (url.hostname === 'www.humblebundle.com') {
+        void humbleBundle.login().then((status) => {
+          if (status === 'done') void navigate('/login')
+        })
+      }
     }
-
-    setLoading({
-      refresh: true,
-      message: t('status.logging', 'Logging in...')
-    })
-    amazon
-      .login({
-        client_id: amazonLoginData.client_id,
-        code: code,
-        code_verifier: amazonLoginData.code_verifier,
-        serial: amazonLoginData.serial
-      })
-      .then(() => {
-        handleSuccessfulLogin()
-      })
   }
 
-  const handleSuccessfulLogin = () => {
-    navigate('/login')
-  }
+  // The stores whose callback has to be read before the page loads: a redirect
+  // can strip the parameters (zoom), or there is no page at all (itch.io)
+  const handleLoginCallback = (address: string) => {
+    if (isLoginHandled.current || !URL.canParse(address)) return
+    const { searchParams } = new URL(address)
 
-  const handleItchioOAuthCallback = (callbackUrl: string) => {
-    if (
-      itchioOAuthHandledRef.current ||
-      !callbackUrl.startsWith(ITCHIO_OAUTH_REDIRECT_URI)
+    if (runner === 'zoom') {
+      if (!searchParams.get('li_token')) return
+      isLoginHandled.current = true
+      void finishLogin(zoom.login(address))
+    } else if (
+      runner === 'itchio' &&
+      address.startsWith(ITCHIO_OAUTH_REDIRECT_URI)
     ) {
-      return
-    }
-
-    let parsedUrl: URL
-    try {
-      parsedUrl = new URL(callbackUrl)
-    } catch {
-      return
-    }
-
-    const code = parsedUrl.searchParams.get('code')
-    const state = parsedUrl.searchParams.get('state')
-    const error = parsedUrl.searchParams.get('error')
-
-    if (error || !code || !state) {
-      itchioOAuthHandledRef.current = true
-      console.error(
-        `itch.io OAuth callback rejected: ${error ?? 'missing code/state'}`
+      isLoginHandled.current = true
+      const code = searchParams.get('code')
+      const state = searchParams.get('state')
+      const error = searchParams.get('error')
+      if (error || !code || !state) {
+        console.error(
+          `itch.io OAuth callback rejected: ${error ?? 'missing code/state'}`
+        )
+        void navigate('/login')
+        return
+      }
+      void finishLogin(
+        itchio.loginWithOAuthCode({ code, state }).catch(() => undefined)
       )
-      setLoading((previous) => ({ ...previous, refresh: false }))
-      navigate('/login')
-      return
     }
-
-    itchioOAuthHandledRef.current = true
-    setLoading({
-      refresh: true,
-      message: t('status.logging', 'Logging in...')
-    })
-
-    itchio
-      .loginWithOAuthCode({ code, state })
-      .then((status) => {
-        if (status === 'done') {
-          handleSuccessfulLogin()
-        } else {
-          setLoading((previous) => ({ ...previous, refresh: false }))
-          navigate('/login')
-        }
-      })
-      .catch(() => {
-        setLoading((previous) => ({ ...previous, refresh: false }))
-        navigate('/login')
-      })
   }
-
-  const [webviewPreloadPath, setWebviewPreloadPath] = useState('')
-  useEffect(() => {
-    const fetchWebviewPreloadPath = async () => {
-      const path = await window.api.getWebviewPreloadPath()
-      setWebviewPreloadPath(path)
-    }
-
-    void fetchWebviewPreloadPath()
-  }, [])
 
   useLayoutEffect(() => {
-    if (webview) {
-      const loadstop = () => {
-        setLoading({ ...loading, refresh: false })
+    if (!webview) return
 
-        if (startUrl === epicLoginUrl) {
-          webview.setUserAgent(epicUserAgent)
-        }
+    return listen(webview, {
+      'dom-ready': () => {
+        setLoading(null)
+
+        if (runner === 'legendary') webview.setUserAgent(EPIC_USER_AGENT)
 
         // Arm gamepad forwarding when the user got here with a controller so
         // the preload's spatial navigation takes effect. We must NOT focus the
-        // webview element — that blurs the host and stops its gamepad polling
+        // webview element: that blurs the host and stops its gamepad polling
         // (see the gamepad helper). Mouse users stay in the host so they can
-        // still click the sidebar / URL bar; a later mouse→controller hand-off
-        // is picked up by the gamepad helper's first-press detection.
-        if (gameInputMode) {
-          webview.focus()
-        } else if (isUsingGamepad()) {
+        // still click the sidebar / URL bar; a later switch from mouse to
+        // controller is picked up by the gamepad helper's first-press detection.
+        if (!gameInputMode && isUsingGamepad()) {
           toggleWebviewFocus(true)
           webview.send('heroic-webview', { type: 'enter' })
-        } else if (runner) {
+        } else if (gameInputMode || runner) {
           // Login pages need keyboard input as soon as they load
           webview.focus()
         }
-        // Ignore the login handling if not on login page
-        if (!runner) {
-          return
-        } else if (runner === 'gog') {
-          const pageUrl = webview.getURL()
-          if (pageUrl.match(gogEmbedRegExp)) {
-            const parsedURL = new URL(pageUrl)
-            const code = parsedURL.searchParams.get('code')
-            if (code) {
-              setLoading({
-                refresh: true,
-                message: t('status.logging', 'Logging in...')
-              })
-              gog.login(code).then(() => handleSuccessfulLogin())
-            }
-          }
-        } else if (runner === 'nile') {
-          const pageURL = webview.getURL()
-          const parsedURL = new URL(pageURL)
-          const code = parsedURL.searchParams.get(
-            'openid.oa2.authorization_code'
-          )
-          if (code) {
-            handleAmazonLogin(code)
-          }
-        } else if (runner == 'legendary') {
-          const pageUrl = webview.getURL()
-          const parsedUrl = new URL(pageUrl)
-          if (parsedUrl.hostname === 'localhost') {
-            const code = parsedUrl.searchParams.get('code')
-            if (code) {
-              setLoading({
-                refresh: true,
-                message: t('status.logging', 'Logging in...')
-              })
-              epic.login(code).then(() => handleSuccessfulLogin())
-            }
-          }
-        } else if (runner === 'humble-bundle') {
-          // Auth redirects back after login
-          const { hostname } = new URL(webview.getURL())
-          if (hostname === 'www.humblebundle.com') {
-            void humbleBundle.login().then((status) => {
-              if (status === 'done') handleSuccessfulLogin()
-            })
-          }
-        }
-      }
 
-      const onerror = ({ validatedURL }: Electron.DidFailLoadEvent) => {
-        if (validatedURL && validatedURL.match(/track\.adtraction\.com/)) {
-          const parsedUrl = new URL(validatedURL)
-          const redirectUrl = parsedUrl.searchParams.get('url')
-          const url = new URL(redirectUrl || 'https://gog.com')
-          // Remove any port definitions
-          // Recently GOG made a change where they started to provide a port
-          // in a URL that adtraction is supposed to redirect to.
-          // This leads to urls like https://gog.com:80
-          // That address is unreachable
-          //
-          // Add a entry below if you notice this line of code and cringe
-          // - username - DD/MM/YY
-          // - imLinguin - 01/07/24
-          url.port = ''
-          webview.loadURL(url.toString())
-          if (!localStorage.getItem('adtraction-warning')) {
-            setShowAdtractionWarning(true)
-          }
+        if (runner) handleLoginPage(webview.getURL())
+      },
+      'did-fail-load': ({ validatedURL }: Electron.DidFailLoadEvent) => {
+        if (!validatedURL?.includes('track.adtraction.com')) return
+        const redirect = new URL(validatedURL).searchParams.get('url')
+        const url = new URL(redirect || 'https://gog.com')
+        // GOG gives a port in this URL, like in https://gog.com:80, which is
+        // unreachable
+        url.port = ''
+        void webview.loadURL(url.toString())
+        if (!localStorage.getItem('adtraction-warning')) {
+          setShowAdtractionWarning(true)
         }
-      }
-
-      webview.addEventListener('dom-ready', loadstop)
-      webview.addEventListener('did-fail-load', onerror)
+      },
       // if the page title changed it's because the store loaded so there's
       // connectivity, we can update the status without waiting for the checks
-      const updateConnectivity = () => {
-        if (connectivity.status !== 'online') {
-          window.api.setConnectivityOnline()
-        }
+      'page-title-updated': () => {
+        if (connectivity.status !== 'online') window.api.setConnectivityOnline()
       }
-      webview.addEventListener('page-title-updated', updateConnectivity)
-
-      return () => {
-        webview.removeEventListener('dom-ready', loadstop)
-        webview.removeEventListener('did-fail-load', onerror)
-        webview.removeEventListener('page-title-updated', updateConnectivity)
-      }
-    }
-    return
-  }, [webview, amazonLoginData, runner, webviewPreloadPath, gameInputMode])
+    })
+  }, [webview, runner, preloadPath, gameInputMode])
 
   useEffect(() => {
-    if (webview) {
-      const onNavigate = () => {
-        if (store) {
-          const url = webview.getURL()
-          if (validStoredUrl(url, store)) {
-            sessionStorage.setItem(`last-url-${store}`, webview.getURL())
-          }
-        }
+    if (!webview) return
+
+    const onNavigate = () => {
+      const url = webview.getURL()
+      if (store && isStoreUrl(url, store)) {
+        sessionStorage.setItem(`last-url-${store}`, url)
       }
-
-      // Guards against processing the same login callback more than once (the
-      // callback URL can be observed by several navigation events).
-      let loginHandled = false
-
-      // Handles the OAuth/OpenID callback for runners that log in through the
-      // embedded webview. The callback URL is read from the navigation event so
-      // we capture every query parameter (e.g. Steam's `openid.sig`) *before*
-      // the storefront can redirect and strip them, which previously caused the
-      // login verification to fail.
-      const handleLoginCallback = (pageURL: string) => {
-        if (loginHandled || !pageURL) {
-          return
-        }
-
-        let parsedURL: URL
-        try {
-          parsedURL = new URL(pageURL)
-        } catch {
-          return
-        }
-
-        if (runner === 'zoom') {
-          const token = parsedURL.searchParams.get('li_token')
-          if (token) {
-            loginHandled = true
-            setLoading({
-              refresh: true,
-              message: t('status.logging', 'Logging in...')
-            })
-            zoom.login(pageURL).then(() => handleSuccessfulLogin())
-          }
-        }
-      }
-
-      const onLoginStartNavigation = (e: Electron.DidStartNavigationEvent) => {
-        if (e.isMainFrame) {
-          handleLoginCallback(e.url)
-        }
-      }
-
-      const onLoginNavigate = () => {
-        handleLoginCallback(webview.getURL())
-      }
-
-      // this one is needed for gog/amazon
-      webview.addEventListener('did-navigate', onNavigate)
-      // this one is needed for epic
-      webview.addEventListener('did-navigate-in-page', onNavigate)
-      // Catch the login callback as early as possible (before any storefront
-      // redirect strips the auth query parameters), with `did-navigate` as a
-      // fallback for callbacks that only surface once navigation has committed.
-      webview.addEventListener('did-start-navigation', onLoginStartNavigation)
-      webview.addEventListener('did-navigate', onLoginNavigate)
-
-      return () => {
-        webview.removeEventListener('did-navigate', onNavigate)
-        webview.removeEventListener('did-navigate-in-page', onNavigate)
-        webview.removeEventListener(
-          'did-start-navigation',
-          onLoginStartNavigation
-        )
-        webview.removeEventListener('did-navigate', onLoginNavigate)
-      }
+      handleLoginCallback(url)
     }
-
-    return
+    return listen(webview, {
+      'did-navigate': onNavigate,
+      'did-navigate-in-page': onNavigate,
+      'did-start-navigation': (event: Electron.DidStartNavigationEvent) => {
+        if (event.isMainFrame) handleLoginCallback(event.url)
+      },
+      'will-navigate': (event: Electron.WillNavigateEvent) =>
+        handleLoginCallback(event.url),
+      'did-redirect-navigation': (event: Electron.DidRedirectNavigationEvent) =>
+        handleLoginCallback(event.url),
+      'did-fail-load': (event: Electron.DidFailLoadEvent) =>
+        handleLoginCallback(event.validatedURL)
+    })
   }, [webview, store, runner])
 
   useEffect(() => {
-    if (!webview || runner !== 'itchio') return
-
-    const onWillNavigate = (event: Electron.WillNavigateEvent) => {
-      handleItchioOAuthCallback(event.url)
-    }
-    const onDidNavigate = (event: Electron.DidNavigateEvent) => {
-      handleItchioOAuthCallback(event.url)
-    }
-    const onDidNavigateInPage = (event: Electron.DidNavigateInPageEvent) => {
-      handleItchioOAuthCallback(event.url)
-    }
-    const onDidRedirect = (event: Electron.DidRedirectNavigationEvent) => {
-      handleItchioOAuthCallback(event.url)
-    }
-    const onDidFailLoad = (event: Electron.DidFailLoadEvent) => {
-      handleItchioOAuthCallback(event.validatedURL)
-    }
-
-    webview.addEventListener('will-navigate', onWillNavigate)
-    webview.addEventListener('did-navigate', onDidNavigate)
-    webview.addEventListener('did-navigate-in-page', onDidNavigateInPage)
-    webview.addEventListener('did-redirect-navigation', onDidRedirect)
-    webview.addEventListener('did-fail-load', onDidFailLoad)
-
-    return () => {
-      webview.removeEventListener('will-navigate', onWillNavigate)
-      webview.removeEventListener('did-navigate', onDidNavigate)
-      webview.removeEventListener('did-navigate-in-page', onDidNavigateInPage)
-      webview.removeEventListener('did-redirect-navigation', onDidRedirect)
-      webview.removeEventListener('did-fail-load', onDidFailLoad)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [webview, runner])
-
-  useEffect(() => {
     if (runner !== 'itchio') return
-
-    return window.api.onItchioOAuthCallback((_event, url) => {
-      handleItchioOAuthCallback(url)
-    })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    return window.api.onItchioOAuthCallback((_event, url) =>
+      handleLoginCallback(url)
+    )
   }, [runner])
 
-  const [showLoginWarningFor, setShowLoginWarningFor] = useState<
-    null | 'epic' | 'gog' | 'amazon' | 'zoom' | 'humble-bundle'
-  >(null)
-
-  const [showAdtractionWarning, setShowAdtractionWarning] =
-    useState<boolean>(false)
-
-  const [dontShowAdtractionWarning, setDontShowAdtractionWarning] =
-    useState<boolean>(false)
-
-  const [showGogAffiliatePrompt, setShowGogAffiliatePrompt] = useState(false)
+  const [warnLoginFor, setWarnLoginFor] = useState<WarnRunner | null>(null)
+  const [showAdtractionWarning, setShowAdtractionWarning] = useState(false)
+  const [hideAdtractionWarning, setHideAdtractionWarning] = useState(false)
 
   useEffect(() => {
-    if (pathname !== '/store/gog') return
-    if (!disableGOGAffiliate) return
-    if (localStorage.getItem(GOG_AFFILIATE_PROMPT_KEY) === 'true') return
-    setShowGogAffiliatePrompt(true)
-  }, [pathname, disableGOGAffiliate])
-
-  const closeGogAffiliatePrompt = () => {
-    localStorage.setItem(GOG_AFFILIATE_PROMPT_KEY, 'true')
-    setShowGogAffiliatePrompt(false)
-  }
-
-  const setGogAffiliatePreference = (enabled: boolean) => {
-    localStorage.setItem(GOG_AFFILIATE_PROMPT_KEY, 'true')
-    setDisableGOGAffiliate(!enabled)
-    window.api.setSetting({
-      appName: 'default',
-      key: 'enableGOGAffiliate',
-      value: enabled
-    })
-  }
-
-  const [showHumbleAffiliatePrompt, setShowHumbleAffiliatePrompt] =
-    useState(false)
-
-  useEffect(() => {
-    if (pathname !== '/store/humble-bundle') return
-    if (!disableHumbleAffiliate) return
-    if (localStorage.getItem(HUMBLE_AFFILIATE_PROMPT_KEY) === 'true') return
-    setShowHumbleAffiliatePrompt(true)
-  }, [pathname, disableHumbleAffiliate])
-
-  const closeHumbleAffiliatePrompt = () => {
-    localStorage.setItem(HUMBLE_AFFILIATE_PROMPT_KEY, 'true')
-    setShowHumbleAffiliatePrompt(false)
-  }
-
-  const setHumbleAffiliatePreference = (enabled: boolean) => {
-    localStorage.setItem(HUMBLE_AFFILIATE_PROMPT_KEY, 'true')
-    setDisableHumbleAffiliate(!enabled)
-    window.api.setSetting({
-      appName: 'default',
-      key: 'enableHumbleAffiliate',
-      value: enabled
-    })
-  }
-
-  useEffect(() => {
-    if (
-      startUrl.match(/epicgames\.com/) &&
-      startUrl.indexOf('/id/login') < 0 &&
-      !epic.username
-    ) {
-      setShowLoginWarningFor('epic')
-    } else if (
-      startUrl.match(/gog\.com/) &&
-      !startUrl.match(/auth\.gog\.com/) &&
-      !gog.username
-    ) {
-      setShowLoginWarningFor('gog')
-    } else if (startUrl.match(/gaming\.amazon\.com/) && !amazon.user_id) {
-      setShowLoginWarningFor('amazon')
-    } else if (startUrl.match(/zoom-platform\.com\/$/) && !zoom.username) {
-      setShowLoginWarningFor('zoom')
-    } else if (startUrl.startsWith(humbleBundleStore) && !humbleBundle.email) {
-      setShowLoginWarningFor('humble-bundle')
-    } else {
-      setShowLoginWarningFor(null)
+    const getWarning = (): WarnRunner | null => {
+      if (/epicgames\.com/.test(startUrl) && !startUrl.includes('/id/login')) {
+        return epic.username ? null : 'legendary'
+      }
+      if (/gog\.com/.test(startUrl) && !startUrl.includes('auth.gog.com')) {
+        return gog.username ? null : 'gog'
+      }
+      if (startUrl.includes('gaming.amazon.com')) {
+        return amazon.user_id ? null : 'nile'
+      }
+      if (/zoom-platform\.com\/$/.test(startUrl)) {
+        return zoom.username ? null : 'zoom'
+      }
+      if (startUrl.startsWith(humbleStore)) {
+        return humbleBundle.email ? null : 'humble-bundle'
+      }
+      return null
     }
+    setWarnLoginFor(getWarning())
   }, [startUrl])
 
-  const onLoginWarningClosed = () => {
-    setShowLoginWarningFor(null)
-  }
+  const affiliates = {
+    gog: {
+      promptKey: 'gog-affiliate-prompt-shown',
+      setting: 'enableGOGAffiliate',
+      isDisabled: disableGOGAffiliate,
+      setDisabled: setDisableGOGAffiliate,
+      title: t(
+        'affiliate.gogPrompt.title',
+        'Support Heroic with your GOG purchases'
+      ),
+      description: t(
+        'affiliate.gogPrompt.description',
+        "Heroic can use GOG affiliate links when you visit the GOG store. If you buy something after clicking through from Heroic, GOG shares a small commission with us — at no extra cost to you. We don't see or track which games you buy, or anything else about your purchases: GOG only knows that someone came from Heroic. This is off by default, and you can change it whenever you like in Heroic's advanced settings."
+      ),
+      toggle: t('affiliate.gogPrompt.toggle', 'Use GOG affiliate links')
+    },
+    'humble-bundle': {
+      promptKey: 'humble-affiliate-prompt-shown',
+      setting: 'enableHumbleAffiliate',
+      isDisabled: disableHumbleAffiliate,
+      setDisabled: setDisableHumbleAffiliate,
+      title: t(
+        'affiliate.humblePrompt.title',
+        'Support Heroic with your Humble purchases'
+      ),
+      description: t(
+        'affiliate.humblePrompt.description',
+        "Heroic can use Humble Bundle affiliate links when you visit the Humble store. If you buy something after clicking through from Heroic, Humble shares a small commission with us — at no extra cost to you. We don't see or track which games you buy. This is off by default, and you can change it whenever you like in Heroic's advanced settings."
+      ),
+      toggle: t(
+        'affiliate.humblePrompt.toggle',
+        'Use Humble Bundle affiliate links'
+      )
+    }
+  } as const
+  const affiliate =
+    store === 'gog' || store === 'humble-bundle' ? affiliates[store] : undefined
+  const [showAffiliatePrompt, setShowAffiliatePrompt] = useState(false)
+
+  useEffect(() => {
+    setShowAffiliatePrompt(
+      !!affiliate?.isDisabled &&
+        localStorage.getItem(affiliate.promptKey) !== 'true'
+    )
+  }, [store])
 
   useEffect(() => {
     setGameInputMode(false)
@@ -738,34 +463,34 @@ export default function WebView() {
   useEffect(() => {
     if (!webview) return
 
-    const handleMouseBackForward = (ev: MouseEvent) => {
-      // 3 and 4 are the typical `button` value for mouse back/forward buttons on mouseup events
-      switch (ev.button) {
-        case 3:
-          if (webview.canGoBack()) {
-            ev.preventDefault()
-            webview.goBack()
-          }
-          break
-        case 4:
-          if (webview.canGoForward()) {
-            ev.preventDefault()
-            webview.goForward()
-          }
-          break
+    return listen(document, {
+      mouseup: (event: MouseEvent) => {
+        // 3 and 4 are the usual back and forward buttons
+        if (event.button === 3 && webview.canGoBack()) {
+          event.preventDefault()
+          webview.goBack()
+        } else if (event.button === 4 && webview.canGoForward()) {
+          event.preventDefault()
+          webview.goForward()
+        }
       }
-    }
-
-    document.addEventListener('mouseup', handleMouseBackForward)
-
-    return () => {
-      document.removeEventListener('mouseup', handleMouseBackForward)
-    }
+    })
   }, [webview])
 
-  if (!webviewPreloadPath || (runner === 'itchio' && !itchioOAuthUrl)) {
-    return <></>
+  if (!preloadPath || !startUrl) {
+    return (
+      <div className="WebView">
+        {loading && <UpdateComponent message={loading} />}
+      </div>
+    )
   }
+
+  const partition =
+    store ??
+    (runner === 'legendary' ? 'epic' : runner === 'nile' ? 'amazon' : runner)
+  const isItchioPage =
+    store === 'itchio' ||
+    (pathname.includes('store-page') && startUrl.includes('itch.io'))
 
   return (
     <div className="WebView">
@@ -774,44 +499,38 @@ export default function WebView() {
           key={`controls-${store}`}
           webview={webview}
           initURL={startUrl}
-          openInBrowser={runner !== 'itchio' && !startUrl.startsWith('login')}
+          openInBrowser={runner !== 'itchio'}
           showInputToggle={isItchioPage}
           gameInputMode={gameInputMode}
           onToggleInput={() => setGameInputMode((enabled) => !enabled)}
         />
       )}
-      {loading.refresh && <UpdateComponent message={loading.message} />}
+      {loading && <UpdateComponent message={loading} />}
       <webview
-        key={
-          store === 'gog'
-            ? `${store}-${disableGOGAffiliate}`
-            : store === 'humble-bundle'
-              ? `${store}-${disableHumbleAffiliate}`
-              : store
-        }
-        ref={webviewRef}
+        // A changed affiliate preference opens the store again
+        key={affiliate ? `${store}-${affiliate.isDisabled}` : store}
+        ref={setWebview}
         className="WebView__webview"
-        partition={`persist:${store ?? (runner === 'legendary' ? 'epic' : runner === 'nile' ? 'amazon' : runner)}`}
+        partition={`persist:${partition}`}
         src={startUrl}
-        allowpopups={trueAsStr}
-        preload={webviewPreloadPath}
+        allowpopups={'true' as unknown as boolean}
+        preload={preloadPath}
       />
-      {showLoginWarningFor &&
-        !showGogAffiliatePrompt &&
-        !showHumbleAffiliatePrompt && (
-          <LoginWarning
-            warnLoginForStore={showLoginWarningFor}
-            onClose={onLoginWarningClosed}
-          />
-        )}
+      {warnLoginFor && !showAffiliatePrompt && (
+        <LoginWarning
+          runner={warnLoginFor}
+          onClose={() => setWarnLoginFor(null)}
+        />
+      )}
       {showAdtractionWarning && (
         <Modal
-          showCloseButton={true}
+          showCloseButton
           size="sm"
           onClose={() => {
             setShowAdtractionWarning(false)
-            if (dontShowAdtractionWarning)
+            if (hideAdtractionWarning) {
               localStorage.setItem('adtraction-warning', 'true')
+            }
           }}
         >
           <ModalHeader>
@@ -826,10 +545,8 @@ export default function WebView() {
             </p>
             <ToggleSwitch
               htmlId="dont-show-adtraction-warning-checkbox"
-              value={dontShowAdtractionWarning}
-              handleChange={(e) =>
-                setDontShowAdtractionWarning(e.target.checked)
-              }
+              value={hideAdtractionWarning}
+              handleChange={(e) => setHideAdtractionWarning(e.target.checked)}
               title={t(
                 'adtraction-locked.dont-show-again',
                 "Don't show this warning again"
@@ -838,63 +555,31 @@ export default function WebView() {
           </ModalContent>
         </Modal>
       )}
-      {showGogAffiliatePrompt && (
+      {affiliate && showAffiliatePrompt && (
         <Modal
-          showCloseButton={true}
+          showCloseButton
           size="sm"
-          onClose={closeGogAffiliatePrompt}
+          onClose={() => {
+            localStorage.setItem(affiliate.promptKey, 'true')
+            setShowAffiliatePrompt(false)
+          }}
         >
-          <ModalHeader>
-            {t(
-              'affiliate.gogPrompt.title',
-              'Support Heroic with your GOG purchases'
-            )}
-          </ModalHeader>
+          <ModalHeader>{affiliate.title}</ModalHeader>
           <ModalContent>
-            <p>
-              {t(
-                'affiliate.gogPrompt.description',
-                "Heroic can use GOG affiliate links when you visit the GOG store. If you buy something after clicking through from Heroic, GOG shares a small commission with us — at no extra cost to you. We don't see or track which games you buy, or anything else about your purchases: GOG only knows that someone came from Heroic. This is off by default, and you can change it whenever you like in Heroic's advanced settings."
-              )}
-            </p>
+            <p>{affiliate.description}</p>
             <ToggleSwitch
-              htmlId="enable-gog-affiliate"
-              value={!disableGOGAffiliate}
-              handleChange={(e) => setGogAffiliatePreference(e.target.checked)}
-              title={t('affiliate.gogPrompt.toggle', 'Use GOG affiliate links')}
-            />
-          </ModalContent>
-        </Modal>
-      )}
-      {showHumbleAffiliatePrompt && (
-        <Modal
-          showCloseButton={true}
-          size="sm"
-          onClose={closeHumbleAffiliatePrompt}
-        >
-          <ModalHeader>
-            {t(
-              'affiliate.humblePrompt.title',
-              'Support Heroic with your Humble purchases'
-            )}
-          </ModalHeader>
-          <ModalContent>
-            <p>
-              {t(
-                'affiliate.humblePrompt.description',
-                "Heroic can use Humble Bundle affiliate links when you visit the Humble store. If you buy something after clicking through from Heroic, Humble shares a small commission with us — at no extra cost to you. We don't see or track which games you buy. This is off by default, and you can change it whenever you like in Heroic's advanced settings."
-              )}
-            </p>
-            <ToggleSwitch
-              htmlId="enable-humble-affiliate"
-              value={!disableHumbleAffiliate}
-              handleChange={(e) =>
-                setHumbleAffiliatePreference(e.target.checked)
-              }
-              title={t(
-                'affiliate.humblePrompt.toggle',
-                'Use Humble Bundle affiliate links'
-              )}
+              htmlId="enable-affiliate"
+              value={!affiliate.isDisabled}
+              handleChange={(e) => {
+                localStorage.setItem(affiliate.promptKey, 'true')
+                affiliate.setDisabled(!e.target.checked)
+                window.api.setSetting({
+                  appName: 'default',
+                  key: affiliate.setting,
+                  value: e.target.checked
+                })
+              }}
+              title={affiliate.toggle}
             />
           </ModalContent>
         </Modal>

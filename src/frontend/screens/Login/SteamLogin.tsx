@@ -1,15 +1,13 @@
 import { useContext, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { QRCodeSVG } from 'qrcode.react'
-import { RefreshCw, X } from 'lucide-react'
+import { RefreshCw } from 'lucide-react'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { Alert, Button, Icon } from 'frontend/components/UI'
-import '../SIDLogin/index.css'
-import './index.css'
+import { LoginModal } from './KeyLogin'
 
 interface Props {
-  backdropClick: () => void
-  onSuccess?: () => void
+  onClose: () => void
 }
 
 /** State of the credentials column. */
@@ -56,7 +54,7 @@ export default function SteamLogin(props: Props) {
 /**
  * Credentials form for signing in to Steam
  */
-function SteamLoginForm({ backdropClick, onSuccess }: Props) {
+function SteamLoginForm({ onClose }: Props) {
   const { steam } = useContext(ContextProvider)
   const { t } = useTranslation('login')
 
@@ -80,9 +78,7 @@ function SteamLoginForm({ backdropClick, onSuccess }: Props) {
   const qrListeners = useRef<Array<() => void>>([])
 
   const finish = () => {
-    if (!mounted.current) return
-    onSuccess?.()
-    backdropClick()
+    if (mounted.current) onClose()
   }
 
   // Swap the form for a spinner
@@ -177,14 +173,6 @@ function SteamLoginForm({ backdropClick, onSuccess }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') backdropClick()
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [backdropClick])
-
   const handleLogin = async () => {
     setError(false)
     setStatusMessage(null)
@@ -243,17 +231,7 @@ function SteamLoginForm({ backdropClick, onSuccess }: Props) {
   const spinner = <Icon glyph={RefreshCw} size="sm" className="lucide-spin" />
 
   return (
-    <div className="SIDLoginModal" role="dialog" aria-modal="true">
-      <span className="backdrop" onClick={backdropClick}></span>
-      <div className="sid-modal steam-login-modal">
-        <button
-          className="sid-modal__close"
-          onClick={backdropClick}
-          aria-label={t('button.close', 'Close')}
-          type="button"
-        >
-          <Icon glyph={X} size="sm" />
-        </button>
+    <LoginModal onClose={onClose} className="steam-login-modal">
         <div className="loginInstructions">
           <strong>{t('steam.welcome', 'Sign in to Steam')}</strong>
         </div>
@@ -390,7 +368,6 @@ function SteamLoginForm({ backdropClick, onSuccess }: Props) {
             </div>
           </div>
         </div>
-      </div>
-    </div>
+    </LoginModal>
   )
 }

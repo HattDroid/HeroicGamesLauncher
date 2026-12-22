@@ -1,4 +1,4 @@
-import { ReactNode, useContext, useState } from 'react'
+import { useContext, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import classNames from 'classnames'
@@ -17,20 +17,18 @@ import Button from 'frontend/components/UI/Button'
 import Icon from 'frontend/components/UI/Icon'
 import StoreBadge from 'frontend/components/UI/StoreBadge'
 import ContextProvider from 'frontend/state/ContextProvider'
-import './index.css'
 
-interface StoreCardProps {
-  storeKey: string
+export interface StoreCardProps {
   runner: Runner
   title: string
   description: string
   isLoggedIn: boolean
   user?: string
-  loginUrl?: string
-  storeRoute: string
+  /** The store's name in our addresses, when it isn't the runner's */
+  store?: string
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   logout: () => any
-  /** Primary login via a custom action (e.g. a modal) instead of loginUrl */
+  /** Primary login via a custom action (e.g. a modal) instead of our browser */
   loginAction?: () => void
   alternativeLoginAction?: () => void
   disabled?: boolean
@@ -39,14 +37,12 @@ interface StoreCardProps {
 const maxNameLength = 20
 
 export default function StoreCard({
-  storeKey,
   runner,
   title,
   description,
   isLoggedIn,
   user,
-  loginUrl,
-  storeRoute,
+  store = runner,
   logout,
   loginAction,
   alternativeLoginAction,
@@ -58,12 +54,12 @@ export default function StoreCard({
   const [isLoggingOut, setIsLoggingOut] = useState(false)
 
   const openStore = () => {
-    void navigate(storeRoute)
+    void navigate(`/store/${store}`)
   }
 
   const login = () => {
     if (loginAction) loginAction()
-    else if (loginUrl) void navigate(loginUrl)
+    else void navigate(`/loginweb/${runner}`)
   }
 
   async function performLogout() {
@@ -93,17 +89,17 @@ export default function StoreCard({
     })
   }
 
-  const displayName = user
-    ? String(user).slice(0, maxNameLength) +
-      (String(user).length > maxNameLength ? '...' : '')
-    : ''
+  const displayName =
+    user && user.length > maxNameLength
+      ? `${user.slice(0, maxNameLength)}...`
+      : user
 
-  const status: ReactNode = isLoggedIn ? (
+  const status = isLoggedIn ? (
     <Badge
       variant="success"
       glyph={CircleCheck}
       className="storeCard__status"
-      title={user ? String(user) : undefined}
+      title={user}
     >
       {displayName
         ? t('login.status.connected_as', 'Connected as {{user}}', {
@@ -131,7 +127,7 @@ export default function StoreCard({
   )
 
   return (
-    <div className={classNames('storeCard', storeKey, { disabled })}>
+    <div className={classNames('storeCard', runner, { disabled })}>
       <FeatureCard
         className="storeCard__card"
         layout="stacked"

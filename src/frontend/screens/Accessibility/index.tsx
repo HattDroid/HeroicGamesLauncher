@@ -1,4 +1,4 @@
-import React, {
+import {
   CSSProperties,
   useContext,
   useEffect,
@@ -28,7 +28,10 @@ const ZOOM_MARKS = [60, 100, 150, 200].map((value) => ({
   label: `${value}%`
 }))
 
-const Accessibility = React.memo(function Accessibility() {
+const getCssValue = (name: string) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+
+function Accessibility() {
   const { t } = useTranslation()
   const {
     zoomPercent,
@@ -52,41 +55,28 @@ const Accessibility = React.memo(function Accessibility() {
   )
 
   const [fonts, setFonts] = useState<string[]>([])
-  const [contentFont, setContentFont] = useState('')
-  const [actionFont, setActionFont] = useState('')
+  const [contentFont, setContentFont] = useState(() =>
+    getCssValue('--secondary-font-family')
+  )
+  const [actionFont, setActionFont] = useState(() =>
+    getCssValue('--primary-font-family')
+  )
   const [smoothScrollingDisabled, setSmoothScrollingDisabled] = useSetting(
     'disableSmoothScrolling',
     false
   )
 
-  const defaultPrimaryFont = getComputedStyle(
-    document.documentElement
-  ).getPropertyValue('--default-primary-font-family')
-
-  const defaultSecondaryFont = getComputedStyle(
-    document.documentElement
-  ).getPropertyValue('--default-secondary-font-family')
-
-  const getFonts = async () => {
-    const systemFonts = await queryLocalFonts()
-    setFonts([
-      defaultSecondaryFont.trim(),
-      defaultPrimaryFont.trim(),
-      ...new Set(systemFonts.map((font) => font.family))
-    ])
-  }
+  const defaultPrimaryFont = getCssValue('--default-primary-font-family')
+  const defaultSecondaryFont = getCssValue('--default-secondary-font-family')
 
   useEffect(() => {
-    getFonts()
-    const primaryFont = getComputedStyle(
-      document.documentElement
-    ).getPropertyValue('--primary-font-family')
-    setActionFont(primaryFont.trim())
-
-    const secondaryFont = getComputedStyle(
-      document.documentElement
-    ).getPropertyValue('--secondary-font-family')
-    setContentFont(secondaryFont.trim())
+    void queryLocalFonts().then((systemFonts) =>
+      setFonts([
+        defaultSecondaryFont,
+        defaultPrimaryFont,
+        ...new Set(systemFonts.map((font) => font.family))
+      ])
+    )
   }, [])
 
   const handleContentFontFamily = (event: SelectChangeEvent) => {
@@ -150,7 +140,7 @@ const Accessibility = React.memo(function Accessibility() {
               label={t(
                 'accessibility.content_font_family_default',
                 'Content font family (default: {{fontFamily}})',
-                { fontFamily: defaultSecondaryFont.split(',')[0].trim() }
+                { fontFamily: defaultSecondaryFont.split(',')[0] }
               )}
             >
               {options}
@@ -163,7 +153,7 @@ const Accessibility = React.memo(function Accessibility() {
               label={t(
                 'accessibility.actions_font_family_default',
                 'Actions font family (default: {{fontFamily}})',
-                { fontFamily: defaultPrimaryFont.split(',')[0].trim() }
+                { fontFamily: defaultPrimaryFont.split(',')[0] }
               )}
             >
               {options}
@@ -234,7 +224,7 @@ const Accessibility = React.memo(function Accessibility() {
       </div>
     </div>
   )
-})
+}
 
 export default function AccessibilityWrapper() {
   const settingsContext = useSettingsContext({ appName: 'default' })

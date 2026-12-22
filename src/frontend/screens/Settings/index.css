@@ -57,16 +57,6 @@ body:has(.settingsWrapper) {
   margin-inline-start: 12px;
 }
 
-.settingsWrapper > .backButton {
-  position: absolute;
-  top: 2rem;
-  left: 25px;
-}
-.isRTL .settingsWrapper > .backButton {
-  right: 25px;
-  left: auto;
-}
-
 .save {
   cursor: default;
   margin-block: var(--space-md) 0;
@@ -133,20 +123,6 @@ body:has(.settingsWrapper) {
   white-space: break-spaces;
   padding-top: var(--space-3xs);
   font-weight: bold;
-}
-
-.smallLink {
-  font-size: var(--text-xs);
-  width: 100%;
-  max-width: 513px;
-  white-space: break-spaces;
-  padding-top: var(--space-3xs);
-  cursor: pointer;
-  transition: 300ms;
-}
-
-.smallLink:hover {
-  color: var(--text-secondary);
 }
 
 a {
