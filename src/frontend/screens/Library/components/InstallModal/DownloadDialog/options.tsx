@@ -6,7 +6,7 @@ import {
 } from 'frontend/components/UI'
 import { getIntlLocale, size } from 'frontend/helpers'
 import { BuildItem } from 'common/types/gog'
-import React, { useEffect, useState, useMemo, type ReactNode } from 'react'
+import { useEffect, useState, useMemo, type ReactNode } from 'react'
 import { Modal, ModalContent, ModalFooter } from 'frontend/components/UI/Modal'
 import Button from 'frontend/components/UI/Button'
 import { InstallPlatform } from 'common/types'
