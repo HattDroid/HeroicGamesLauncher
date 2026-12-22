@@ -75,16 +75,18 @@ import {
   saveWineSettings
 } from '../shared'
 import {
-  DLCDownloadListing,
   BuildSelector,
   GameLanguageSelector,
   SteamLibrarySelector,
   BranchSelector,
-  AnticheatDisabledMessage,
+  AnticheatDisabledMessage
+} from './options'
+import {
   getVisibleInstallTabs,
   InstallTab,
   selectedInstallSize
-} from './options'
+} from './installTabs'
+import { DLCDownloadListing } from './DLCDownloadListing'
 import {
   SteamInstallDlcInfo,
   SteamInstallLibrary,

@@ -1368,6 +1368,7 @@ class GlobalState extends PureComponent<Props> {
           installingEpicGame,
           setLanguage: this.setLanguage,
           isRTL,
+          refresh: this.refresh,
           refreshLibrary: this.refreshLibrary,
           hiddenGames: this.keep('hiddenGames', {
             list: hiddenGames,

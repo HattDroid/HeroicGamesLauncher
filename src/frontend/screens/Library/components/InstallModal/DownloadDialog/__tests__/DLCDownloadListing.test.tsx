@@ -6,7 +6,7 @@ import { createInstance } from 'i18next'
 import { I18nextProvider } from 'react-i18next'
 import { DLCInfo } from 'common/types/legendary'
 import { translation } from '../../../../../../../../public/locales/en.json'
-import { DLCDownloadListing } from '../options'
+import { DLCDownloadListing } from '../DLCDownloadListing'
 
 const dlcs = [
   { app_name: 'dlc-1', title: 'DLC One' },

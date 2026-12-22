@@ -39,7 +39,7 @@ import {
   sendFrontendMessage
 } from 'backend/ipc'
 import 'backend/discounts'
-import 'backend/importExport'
+import 'backend/importExport/ipc_handler'
 import { cpus } from 'os'
 import { existsSync, readdirSync, readFileSync } from 'graceful-fs'
 import { readFile } from 'fs/promises'

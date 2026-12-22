@@ -62,6 +62,7 @@ const initialContext: ContextType = {
   platform: 'unknown',
   isIntelMac: false,
   isLinuxArm: false,
+  refresh: async () => Promise.resolve(),
   refreshLibrary: async () => Promise.resolve(),
   refreshing: false,
   refreshingInTheBackground: true,

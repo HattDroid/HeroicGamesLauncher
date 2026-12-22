@@ -9,11 +9,13 @@ import {
 } from 'frontend/components/UI'
 import { getInstallInfo, getPreferredInstallLanguage } from 'frontend/helpers'
 import {
-  DLCDownloadListing,
   BuildSelector,
   GameLanguageSelector,
   BranchSelector
 } from 'frontend/screens/Library/components/InstallModal/DownloadDialog/options'
+import {
+  DLCDownloadListing
+} from 'frontend/screens/Library/components/InstallModal/DownloadDialog/DLCDownloadListing'
 import { useEffect, useMemo, useState } from 'react'
 import { Tabs, Tab } from '@mui/material'
 import { useTranslation } from 'react-i18next'

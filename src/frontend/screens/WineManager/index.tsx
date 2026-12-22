@@ -12,7 +12,8 @@ import {
   Tooltip,
   type TableColumn
 } from 'frontend/components/UI'
-import { formatReleaseDate, VersionActions, VersionSize } from './versions'
+import { VersionActions, VersionSize } from './versions'
+import { formatReleaseDate } from './formatReleaseDate'
 
 import { useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'

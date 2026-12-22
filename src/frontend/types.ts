@@ -41,6 +41,7 @@ export interface ContextType {
   platform: NodeJS.Platform | 'unknown'
   isIntelMac: boolean
   isLinuxArm: boolean
+  refresh: (library: Runner, checkUpdates?: boolean) => Promise<void>
   refreshLibrary: (options: RefreshOptions) => Promise<void>
   refreshing: boolean
   refreshingInTheBackground: boolean

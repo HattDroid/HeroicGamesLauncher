@@ -1,6 +1,6 @@
 import { useContext, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { AppSettings } from 'common/types'
+import type { AppSettings, GameInfo, Runner } from 'common/types'
 import type { SettingsContextType } from 'frontend/types'
 import ContextProvider from 'frontend/state/ContextProvider'
 import useGlobalState from 'frontend/state/GlobalStateV2'

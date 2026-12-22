@@ -45,7 +45,7 @@ import {
   getVisibleInstallTabs,
   selectedInstallSize,
   toggleAllDlcs
-} from '../screens/Library/components/InstallModal/DownloadDialog/options'
+} from '../screens/Library/components/InstallModal/DownloadDialog/installTabs'
 import {
   isWineVersionListed,
   repickWineVersion,
@@ -56,7 +56,7 @@ import {
   resolveSettingsSearchEntries,
   searchSettings
 } from '../screens/Settings/search'
-import { formatReleaseDate } from '../screens/WineManager/versions'
+import { formatReleaseDate } from '../screens/WineManager/formatReleaseDate'
 import { useDisplayUnits } from '../state/DisplayUnits'
 
 const makeLines = (count: number) =>
