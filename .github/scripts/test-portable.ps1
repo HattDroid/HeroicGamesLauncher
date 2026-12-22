@@ -2,12 +2,22 @@
 param([Parameter(Mandatory)][string]$App)
 $ErrorActionPreference = 'Stop'
 
+# Annotations are readable on the run page without opening the log
+function Note($kind, $text) {
+  Write-Host "::$kind::$("$text".Replace('%', '%25').Replace("`r", '').Replace("`n", '%0A'))"
+}
+trap { Note 'error' "script line $($_.InvocationInfo.ScriptLineNumber): $_"; exit 1 }
+if (-not (Test-Path "$App\Heroic.exe")) {
+  Note 'error' "No Heroic.exe in $App. dist has: $((Get-ChildItem dist -ErrorAction Ignore).Name -join ', ')"
+  exit 1
+}
+
 $root = Join-Path $env:RUNNER_TEMP 'moved here (1)\Heroic'
 New-Item -ItemType Directory -Force (Split-Path $root) | Out-Null
 Copy-Item -Recurse $App $root
 $exe = "$root\Heroic.exe"
 $data = "$root\data"
-'{0:N0} MB unpacked' -f ((Get-ChildItem -Recurse $root | Measure-Object Length -Sum).Sum / 1MB)
+Note 'notice' ('{0:N0} MB unpacked' -f ((Get-ChildItem -Recurse $root | Measure-Object Length -Sum).Sum / 1MB))
 
 # A sideloaded .bat, stored with the path of a folder that no longer exists
 $game = "$root\Games\my game (test)"
@@ -22,9 +32,10 @@ Set-Content -NoNewline "$data\location.txt" 'Q:\old place\Heroic'
 '{"skipVcRuntime": true}' | Set-Content "$data\heroic\store\config.json"
 
 function Fail($text) {
-  Write-Host "FAILED: $text"
-  Get-ChildItem -Recurse "$data\logs" -Filter *.log -ErrorAction Ignore | ForEach-Object {
-    Write-Host "--- $($_.FullName)"; Get-Content $_.FullName -Tail 80 | Write-Host
+  $running = @(Get-CimInstance Win32_Process -Filter "Name='Heroic.exe'").CommandLine -join "`n"
+  Note 'error' "$text`nrunning:`n$running`ndata: $((Get-ChildItem $data -ErrorAction Ignore).Name -join ', ')"
+  Get-ChildItem -Recurse "$data\logs" -Filter *.log -ErrorAction Ignore | Select-Object -First 5 | ForEach-Object {
+    Note 'warning' "$($_.FullName)`n$((Get-Content $_.FullName -Tail 45) -join "`n")"
   }
   Get-Process Heroic -ErrorAction Ignore | Stop-Process -Force
   exit 1
@@ -44,28 +55,28 @@ function Memory { '{0:N0} MB' -f ((Get-Process Heroic | Measure-Object PrivateMe
 $p = Start-Process $exe '--no-gui', '"heroic://launch?appName=ci-bat&runner=sideload"' -PassThru
 if (-not (WaitFor 90 { (Starts) -eq 1 })) { Fail 'the bat file did not start' }
 if (-not $p.WaitForExit(60000)) { Fail 'the app did not exit after the game' }
-Write-Host 'ok  bat file starts after the folder moved'
+Note 'notice' 'ok  bat file starts after the folder moved'
 
 # 2. Interface starts
 Start-Process $exe
 if (-not (WaitFor 60 { (Renderers) -ge 1 })) { Fail 'the interface did not start' }
 Start-Sleep 25
 if ((Renderers) -lt 1) { Fail 'the interface stopped' }
-Write-Host "ok  interface runs, memory: $(Memory)"
+Note 'notice' "ok  interface runs, memory: $(Memory)"
 
 # 3. Launching hidden starts the game and ends the interface process
 Start-Process $exe '"heroic://launch?appName=ci-bat&runner=sideload&gui=false"'
 if (-not (WaitFor 60 { (Starts) -eq 2 })) { Fail 'the second launch did not start' }
 if (-not (WaitFor 40 { (Renderers) -eq 0 })) { Fail 'the hidden interface kept running' }
 Start-Sleep 3
-Write-Host "ok  interface unloaded while hidden, memory: $(Memory)"
+Note 'notice' "ok  interface unloaded while hidden, memory: $(Memory)"
 
 # 4. Opening the app again brings the interface back
 Start-Process $exe
 if (-not (WaitFor 40 { (Renderers) -ge 1 })) { Fail 'the interface did not come back' }
 Start-Sleep 10
 if ((Renderers) -lt 1) { Fail 'the interface stopped after coming back' }
-Write-Host 'ok  interface comes back'
+Note 'notice' 'ok  interface comes back'
 
 Get-Process Heroic | Stop-Process -Force
 Start-Sleep 2
@@ -74,5 +85,5 @@ Start-Sleep 2
 $leaks = @("$env:APPDATA\heroic", "$env:APPDATA\Heroic Games Launcher", "$env:LOCALAPPDATA\Heroic",
   "$env:USERPROFILE\Games\Heroic", 'HKCU:\Software\Classes\heroic') | Where-Object { Test-Path $_ }
 if ($leaks) { Get-ChildItem -Recurse $leaks -ErrorAction Ignore | Select-Object -First 20 | Out-String | Write-Host; Fail "written outside the app folder: $leaks" }
-Write-Host 'ok  nothing written outside the app folder'
+Note 'notice' 'ok  nothing written outside the app folder'
 exit 0
