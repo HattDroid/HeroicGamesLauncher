@@ -5,7 +5,13 @@ import {
   getSideloadPresetLaunchEnv
 } from 'common/sideload_presets'
 import { GameConfig } from '../../game_config'
-import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
+import {
+  getRunnerLogWriter,
+  logError,
+  logInfo,
+  LogPrefix,
+  logWarning
+} from 'backend/logger'
 import { basename, dirname } from 'path'
 import { constants as FS_CONSTANTS } from 'graceful-fs'
 import i18next from 'i18next'
@@ -73,6 +79,18 @@ export function missingGameInfo(
     title: '',
     canRunOffline: false
   }
+}
+
+export function logGamesList(runner: 'gog' | 'zoom', games: GameInfo[]) {
+  const lines = games
+    .map(
+      ({ title, app_name, install }) =>
+        `* ${title} (App name: ${app_name})${install?.is_dlc ? ' - DLC' : ''}`
+    )
+    .sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()))
+  void getRunnerLogWriter(runner).logInfo(
+    `Games List:\n${lines.join('\n')}\n\nTotal: ${lines.length}\n`
+  )
 }
 
 export async function moveGameFiles(

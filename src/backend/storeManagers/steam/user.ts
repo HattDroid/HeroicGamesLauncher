@@ -46,6 +46,34 @@ function qrErrorCode(error: AureliaError): string | undefined {
   }
 }
 
+type LoginResult = { status: 'done' | 'error'; error?: string }
+
+function loginFailed(name: string, error: unknown): LoginResult {
+  const known = error instanceof AureliaError ? error : undefined
+  const message = known ? known.message : String(error)
+  if (known?.aborted || isCancellationError(message)) {
+    logInfo(`${name} cancelled`, LogPrefix.Steam)
+    return { status: 'error', error: 'cancelled' }
+  }
+  logError([`${name} failed`, message], LogPrefix.Steam)
+  return { status: 'error', error: message }
+}
+
+function loginEnded(name: string, loggedIn: boolean | undefined): LoginResult {
+  if (!loggedIn) {
+    logError(`${name} did not succeed`, LogPrefix.Steam)
+    return { status: 'error', error: 'Login was not successful' }
+  }
+  logInfo(`${name} successful`, LogPrefix.Steam)
+  configStore.set('isLoggedIn', true)
+  return { status: 'done' }
+}
+
+function forgetAccount() {
+  configStore.delete('isLoggedIn')
+  configStore.delete('username')
+}
+
 export class SteamUser {
   /**
    * login process
@@ -60,7 +88,7 @@ export class SteamUser {
    */
   static async login(
     credentials: SteamLoginData
-  ): Promise<{ status: 'done' | 'error'; error?: string }> {
+  ): Promise<LoginResult> {
     logInfo('Logging in to Steam through Aurelia', LogPrefix.Steam)
 
     const { username, password } = credentials
@@ -94,30 +122,10 @@ export class SteamUser {
           }
         }
       )
-      const result = parseAureliaJson<{
-        logged_in?: boolean
-        account?: string
-      }>(res)
-      if (!result.logged_in) {
-        logError('Steam login did not succeed', LogPrefix.Steam)
-        return { status: 'error', error: 'Login was not successful' }
-      }
-      logInfo('Steam login successful', LogPrefix.Steam)
-      configStore.set('isLoggedIn', true)
-      return { status: 'done' }
+      const { logged_in } = parseAureliaJson<{ logged_in?: boolean }>(res)
+      return loginEnded('Steam login', logged_in)
     } catch (error) {
-      if (error instanceof AureliaError && error.aborted) {
-        logInfo('Steam login cancelled', LogPrefix.Steam)
-        return { status: 'error', error: 'cancelled' }
-      }
-      const message =
-        error instanceof AureliaError ? error.message : String(error)
-      if (isCancellationError(message)) {
-        logInfo('Steam login cancelled', LogPrefix.Steam)
-        return { status: 'error', error: 'cancelled' }
-      }
-      logError(['Steam login failed', message], LogPrefix.Steam)
-      return { status: 'error', error: message }
+      return loginFailed('Steam login', error)
     } finally {
       this.loginProcess = null
     }
@@ -138,10 +146,7 @@ export class SteamUser {
     child.stdin.write(`${code.trim()}\n`)
   }
 
-  static async loginQr(): Promise<{
-    status: 'done' | 'error'
-    error?: string
-  }> {
+  static async loginQr(): Promise<LoginResult> {
     logInfo('Logging in to Steam through Aurelia (QR code)', LogPrefix.Steam)
 
     const onQr = makeAureliaQrHandler(
@@ -160,39 +165,24 @@ export class SteamUser {
       // Last line: `result` (v0.1.41+) or `logged_in`.
       const result = parseAureliaJson<{
         logged_in?: boolean
-        account?: string
         event?: string
         ok?: boolean
       }>(res)
-      const approved =
+      return loginEnded(
+        'Steam QR login',
         result.event === 'result' ? result.ok === true : result.logged_in
-      if (!approved) {
-        logError('Steam QR login did not succeed', LogPrefix.Steam)
-        return { status: 'error', error: 'Login was not successful' }
-      }
-      logInfo('Steam QR login successful', LogPrefix.Steam)
-      configStore.set('isLoggedIn', true)
-      return { status: 'done' }
+      )
     } catch (error) {
-      if (error instanceof AureliaError && error.aborted) {
-        logInfo('Steam QR login cancelled', LogPrefix.Steam)
-        return { status: 'error', error: 'cancelled' }
-      }
       // Typed outcome from v0.1.41 on.
       const code =
-        error instanceof AureliaError ? qrErrorCode(error) : undefined
+        error instanceof AureliaError && !error.aborted
+          ? qrErrorCode(error)
+          : undefined
       if (code) {
         logInfo(`Steam QR login ended: ${code}`, LogPrefix.Steam)
         return { status: 'error', error: code }
       }
-      const message =
-        error instanceof AureliaError ? error.message : String(error)
-      if (isCancellationError(message)) {
-        logInfo('Steam QR login cancelled', LogPrefix.Steam)
-        return { status: 'error', error: 'cancelled' }
-      }
-      logError(['Steam QR login failed', message], LogPrefix.Steam)
-      return { status: 'error', error: message }
+      return loginFailed('Steam QR login', error)
     } finally {
       this.qrProcess = null
     }
@@ -241,38 +231,26 @@ export class SteamUser {
   public static async getUserDetails(): Promise<
     { username: string } | undefined
   > {
-    const account = await this.getAccount()
+    const [account] = await this.getAccounts()
     if (!account) {
       logWarning('User is not logged in', LogPrefix.Steam)
-      configStore.delete('isLoggedIn')
-      configStore.delete('username')
       return
     }
-    // Prefer the public persona
-    const username = account.persona_name || account.account_name
-    configStore.set('isLoggedIn', true)
-    configStore.set('username', username)
-    return { username }
+    return { username: account.username }
   }
 
   public static async getAccounts(): Promise<SteamAccount[]> {
     const account = await this.getAccount()
     if (!account) {
-      configStore.delete('isLoggedIn')
-      configStore.delete('username')
+      forgetAccount()
       return []
     }
+    // Prefer the public persona
     const username = account.persona_name || account.account_name
     // Heals sessions predating the flag
     configStore.set('isLoggedIn', true)
     configStore.set('username', username)
     return [{ steamId: String(account.steam_id), username }]
-  }
-
-  // Aurelia is single-session, so the specific account id is irrelevant.
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  public static async logoutAccount(steamId: string): Promise<void> {
-    await this.logout()
   }
 
   public static async logout(): Promise<void> {
@@ -288,8 +266,7 @@ export class SteamUser {
       )
     }
     clearCache('steam')
-    configStore.delete('isLoggedIn')
-    configStore.delete('username')
+    forgetAccount()
     await notifyRecentGamesChanged()
     logInfo('Logging user out from Steam', LogPrefix.Steam)
   }

@@ -29,6 +29,15 @@ jobs:
           pnpm exec jest --shard=${{ matrix.part }}/3 --silent --json --outputFile=jest.json > jest.log 2>&1 || true
           node .github/scripts/report-tests.mjs
 
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/install-deps
+      - name: Check types and lint rules
+        run: node .github/scripts/report-code.mjs
+
   # Shows which functions take the time, with readable names
   profile:
     if: github.ref_type != 'tag'
@@ -66,6 +75,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/install-deps
       - name: Check types
+        if: github.ref_type == 'tag'
         run: pnpm codecheck
       - name: Build
         run: pnpm dist:win

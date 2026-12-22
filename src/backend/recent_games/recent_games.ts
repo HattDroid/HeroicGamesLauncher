@@ -84,9 +84,3 @@ export {
   tagRecentGames,
   notifyRecentGamesChanged
 }
-
-// Exported only for testing purpose
-// ts-prune-ignore-next
-export const testingExportsRecentGames = {
-  setRecentGames
-}

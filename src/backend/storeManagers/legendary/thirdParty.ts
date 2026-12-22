@@ -1,90 +1,44 @@
 import { LogPrefix, logWarning, logError } from 'backend/logger'
 import { InstalledJsonMetadata } from 'common/types/legendary'
 import { existsSync, readFileSync } from 'fs'
-import { readFile, writeFile } from 'fs/promises'
+import { writeFile } from 'fs/promises'
 import { thirdPartyInstalled } from './constants'
 
-const getInstalledGames = (): [string, InstalledJsonMetadata][] => {
-  if (existsSync(thirdPartyInstalled)) {
-    try {
-      const thirdPartyData = JSON.parse(
-        readFileSync(thirdPartyInstalled, 'utf-8')
-      ) as [string, string][]
-
-      const installObjects: [string, InstalledJsonMetadata][] =
-        thirdPartyData.map(([app_name, platform]) => [
-          app_name,
-          { app_name, platform } as InstalledJsonMetadata
-        ])
-
-      return installObjects
-    } catch (error) {
-      logWarning(
-        ['Failed to read third-party-installed.json', error],
-        LogPrefix.Legendary
-      )
-    }
-  }
-  return []
-}
-
-const addInstalledGame = async (appName: string, platform: string) => {
-  const installedAppNames = []
-
-  if (existsSync(thirdPartyInstalled)) {
-    try {
-      const buffer = await readFile(thirdPartyInstalled, 'utf-8')
-      installedAppNames.push(...(JSON.parse(buffer) as [string, string][]))
-    } catch (err) {
-      logWarning(
-        `Failed to read third-party-installed.json ${err}`,
-        LogPrefix.Legendary
-      )
-    }
-  }
-  installedAppNames.push([appName, platform])
-
+const readList = (): [appName: string, platform: string][] => {
+  if (!existsSync(thirdPartyInstalled)) return []
   try {
-    await writeFile(
-      thirdPartyInstalled,
-      JSON.stringify(installedAppNames),
-      'utf-8'
-    )
-  } catch (err) {
-    logError(
-      `Failed to write third-party-installed.json ${err}`,
-      LogPrefix.Legendary
-    )
-  }
-}
-
-const removeInstalledGame = async (appName: string) => {
-  const installedAppNames = []
-  try {
-    const buffer = await readFile(thirdPartyInstalled, 'utf-8')
-    installedAppNames.push(...(JSON.parse(buffer) as [string, string][]))
-  } catch (err) {
+    return JSON.parse(readFileSync(thirdPartyInstalled, 'utf-8'))
+  } catch (error) {
     logWarning(
-      ['Failed to read third-party-installed.json:', err],
+      ['Failed to read third-party-installed.json', error],
       LogPrefix.Legendary
     )
+    return []
   }
-  const index = installedAppNames.findIndex((a) => a[0] === appName)
-  installedAppNames.splice(index, 1)
+}
 
+const writeList = async (list: [string, string][]) => {
   try {
-    await writeFile(
-      thirdPartyInstalled,
-      JSON.stringify(installedAppNames),
-      'utf-8'
-    )
-  } catch (e) {
+    await writeFile(thirdPartyInstalled, JSON.stringify(list), 'utf-8')
+  } catch (error) {
     logError(
-      ['Failed to write third-party-installed.json:', e],
+      ['Failed to write third-party-installed.json', error],
       LogPrefix.Legendary
     )
   }
 }
+
+const getInstalledGames = () =>
+  readList().map(([app_name, platform]): [string, InstalledJsonMetadata] => [
+    app_name,
+    { app_name, platform } as InstalledJsonMetadata
+  ])
+
+const addInstalledGame = async (appName: string, platform: string) =>
+  writeList([...readList(), [appName, platform]])
+
+const removeInstalledGame = async (appName: string) =>
+  writeList(readList().filter(([name]) => name !== appName))
 
 export default { getInstalledGames, addInstalledGame, removeInstalledGame }
 

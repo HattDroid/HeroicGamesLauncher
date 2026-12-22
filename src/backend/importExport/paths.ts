@@ -1,5 +1,5 @@
-import { join } from 'path'
 import { existsSync } from 'graceful-fs'
+import { join } from 'path'
 import { app } from 'electron'
 import { appFolder, configPath, gamesConfigPath } from 'backend/constants/paths'
 import { GlobalConfig } from 'backend/config'

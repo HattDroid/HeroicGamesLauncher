@@ -73,34 +73,22 @@ export const legendarySetup = async (appName: string, logWriter: LogWriter) => {
     }
   }
 
-  if (gameInfo.isEAManaged) {
-    const installerPath = join(epicRedistPath, 'EAappInstaller.exe')
+  const installer = gameInfo.isEAManaged
+    ? ['EAappInstaller.exe', 'EAX_LAUNCH_CLIENT=0', 'IGNORE_INSTALLED=1']
+    : gameInfo.isUbisoftManaged
+      ? ['UbisoftConnectInstaller.exe', '/S']
+      : undefined
+  if (installer) {
+    const [exe, ...args] = installer
     try {
       await runWineCommand({
         gameSettings,
-        commandParts: [
-          installerPath,
-          'EAX_LAUNCH_CLIENT=0',
-          'IGNORE_INSTALLED=1'
-        ],
+        commandParts: [join(epicRedistPath, exe), ...args],
         wait: true,
         protonVerb: 'run'
       })
     } catch (e) {
-      logError(`Failed to run EA App installer ${e}`, LogPrefix.Legendary)
-    }
-  } else if (gameInfo.isUbisoftManaged) {
-    const installerPath = join(epicRedistPath, 'UbisoftConnectInstaller.exe')
-    console.log('Installing', installerPath)
-    try {
-      await runWineCommand({
-        gameSettings,
-        commandParts: [installerPath, '/S'],
-        wait: true,
-        protonVerb: 'run'
-      })
-    } catch (e) {
-      logError(`Failed to run Ubisoft installer ${e}`, LogPrefix.Legendary)
+      logError(`Failed to run ${exe}: ${e}`, LogPrefix.Legendary)
     }
   }
 

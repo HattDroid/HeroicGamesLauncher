@@ -22,7 +22,6 @@ import {
 } from 'common/types/game_manager'
 
 import { join, relative } from 'path'
-import { readFileSync } from 'graceful-fs'
 
 import {
   LogPrefix,
@@ -31,7 +30,7 @@ import {
   logInfo,
   logWarning
 } from 'backend/logger'
-import { BACKUP_PATHS } from 'backend/importExport/constants'
+import { BACKUP_PATHS, countInFile } from 'backend/importExport/constants'
 import { sendFrontendMessage } from 'backend/ipc'
 
 import { getClient } from './butlerd'
@@ -727,59 +726,19 @@ function getLaunchOptions(appName: string): LaunchOption[] {
 // Library-level manager. The functions above hold the implementation; this
 // class binds them to the class-based store-manager contract.
 export default class ItchioLibraryManager implements LibraryManager {
-  init(): Promise<void> {
-    return initItchioLibraryManager()
-  }
+  init = initItchioLibraryManager
+  refresh = refresh
+  getGameInfo = getGameInfo
+  getInstallInfo = getInstallInfo
+  listUpdateableGames = listUpdateableGames
+  changeGameInstallPath = changeGameInstallPath
+  changeVersionPinnedStatus = changeVersionPinnedStatus
+  installState = installState
+  getLaunchOptions = getLaunchOptions
+  getItchioPlaytime = getItchioPlaytime
 
   getGame(id: string): Game {
     return new ItchioGameManager(id)
-  }
-
-  refresh(): Promise<ExecResult | null> {
-    return refresh()
-  }
-
-  getGameInfo(appName: string): GameInfo | undefined {
-    return getGameInfo(appName)
-  }
-
-  getInstallInfo(
-    appName: string,
-    installPlatform: InstallPlatform,
-    // itch.io install info needs no branch/build/lang options
-    /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
-    options?: {
-      branch?: string
-      build?: string
-      lang?: string
-      retries?: number
-    }
-  ): Promise<InstallInfo | undefined> {
-    return getInstallInfo(appName, installPlatform)
-  }
-
-  listUpdateableGames(): Promise<string[]> {
-    return listUpdateableGames()
-  }
-
-  changeGameInstallPath(appName: string, newPath: string): Promise<void> {
-    return changeGameInstallPath(appName, newPath)
-  }
-
-  changeVersionPinnedStatus(appName: string, status: boolean): void {
-    changeVersionPinnedStatus(appName, status)
-  }
-
-  installState(appName: string, state: boolean): void {
-    installState(appName, state)
-  }
-
-  getLaunchOptions(appName: string): LaunchOption[] {
-    return getLaunchOptions(appName)
-  }
-
-  getItchioPlaytime(appName: string): Promise<number | undefined> {
-    return getItchioPlaytime(appName)
   }
 
   getBackupPaths(): RunnerBackupPaths {
@@ -809,20 +768,10 @@ export default class ItchioLibraryManager implements LibraryManager {
         // the entry that is already in the archive and just report a count.
         source: () => libraryStore.path,
         destInZip: BACKUP_PATHS.libraryCache.itchioLibrary,
-        countGames: () => {
-          try {
-            const data = JSON.parse(
-              readFileSync(libraryStore.path, 'utf-8')
-            ) as {
-              library?: Array<{ is_installed?: boolean }>
-            }
-            return Array.isArray(data.library)
-              ? data.library.filter((g) => g?.is_installed).length
-              : 0
-          } catch {
-            return 0
-          }
-        }
+        countGames: () =>
+          countInFile(libraryStore.path, (data) =>
+            data.library?.filter((game: GameInfo) => game?.is_installed)
+          )
       }
     }
   }

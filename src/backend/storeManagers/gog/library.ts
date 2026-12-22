@@ -1,3 +1,4 @@
+import { logGamesList } from '../storeManagerCommon/games'
 import { mapLimit } from 'backend/utils/with_timeout'
 import { sendFrontendMessage } from '../../ipc'
 import axios, { AxiosError, AxiosResponse } from 'axios'
@@ -32,7 +33,6 @@ import { dirname, join } from 'node:path'
 import { existsSync, readFileSync } from 'graceful-fs'
 
 import {
-  getRunnerLogWriter,
   logDebug,
   logError,
   logInfo,
@@ -68,7 +68,7 @@ import {
   gogdlAuthConfig,
   gogdlConfigPath
 } from './constants'
-import { BACKUP_PATHS } from 'backend/importExport/constants'
+import { BACKUP_PATHS, countInFile } from 'backend/importExport/constants'
 import { userDataPath } from 'backend/constants/paths'
 import GOGGame from './games'
 import type {
@@ -611,23 +611,10 @@ export default class GOGLibraryManager implements LibraryManager {
     apiInfoCache.commit() // Sync cache to drive
     libraryStore.set('games', gamesObjects)
 
-    void new Promise(() => {
-      const logLines: string[] = []
-      gamesObjects.forEach((gameData) => {
-        if (gameData.title == 'Galaxy Common Redistributables') return
-
-        let line = `* ${gameData.title} (App name: ${gameData.app_name})`
-        if (gameData.install.is_dlc) line += ' - DLC'
-        logLines.push(line)
-      })
-      const sortedTitles = logLines.sort((a, b) =>
-        a.toLowerCase().localeCompare(b.toLowerCase())
-      )
-
-      const logContent = `Games List:\n${sortedTitles.join('\n')}\n\nTotal: ${logLines.length}\n`
-      const gogLogWriter = getRunnerLogWriter('gog')
-      void gogLogWriter.logInfo(logContent)
-    })
+    logGamesList(
+      'gog',
+      gamesObjects.filter((game) => game !== redistGameInfo)
+    )
 
     logInfo('Saved games data', LogPrefix.Gog)
 
@@ -1658,16 +1645,8 @@ export default class GOGLibraryManager implements LibraryManager {
       installedGames: {
         source: () => gogInstalledConfigPath,
         destInZip: BACKUP_PATHS.libraryCache.gogInstalled,
-        countGames: () => {
-          try {
-            const data = JSON.parse(
-              readFileSync(gogInstalledConfigPath, 'utf-8')
-            ) as { installed?: unknown[] }
-            return Array.isArray(data.installed) ? data.installed.length : 0
-          } catch {
-            return 0
-          }
-        }
+        countGames: () =>
+          countInFile(gogInstalledConfigPath, (data) => data.installed)
       }
     }
   }

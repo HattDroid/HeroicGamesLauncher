@@ -557,56 +557,54 @@ export function parseAureliaJson<T>(res: ExecResult): T {
   return parsed as T
 }
 
-/**
- * Builds an `onOutput` handler that forwards Aurelia's NDJSON `progress` events
- * {@link sendProgressUpdate}. Shared by install, update, verify and move
- */
-export function makeAureliaProgressHandler(
-  appName: string,
-  status: Status
+/** `onOutput` handler which passes on each JSON line Aurelia prints */
+function onJsonLines<T extends object>(
+  handle: (event: Partial<T>) => void
 ): (data: string) => void {
-  return (data: string) => {
+  return (data) => {
     for (const rawLine of stripAnsi(data).split('\n')) {
       const line = rawLine.trim()
       if (!line.startsWith('{')) continue
-
-      let evt: AureliaProgressEvent
+      let event: Partial<T>
       try {
-        evt = JSON.parse(line)
+        event = JSON.parse(line)
       } catch {
         continue
       }
-      if (evt.event !== 'progress') continue
-
-      // Match the MiB/s unit the other runners report.
-      const downSpeed =
-        typeof evt.speed_bps === 'number'
-          ? evt.speed_bps / 1024 ** 2
-          : undefined
-      const eta =
-        typeof evt.eta_seconds === 'number'
-          ? formatTime(Math.floor(evt.eta_seconds))
-          : '--:--:--'
-
-      sendProgressUpdate({
-        appName,
-        runner: 'steam',
-        status,
-        progress: {
-          bytes: (evt.bytes_downloaded ?? 0) / 1024 ** 2,
-          eta,
-          percent:
-            typeof evt.percent === 'number'
-              ? Math.round(evt.percent * 100) / 100
-              : undefined,
-          downSpeed,
-          diskSpeed: downSpeed,
-          file: evt.file
-        }
-      })
+      handle(event)
     }
   }
 }
+
+/** Progress of install, update, verify and move */
+export const makeAureliaProgressHandler = (appName: string, status: Status) =>
+  onJsonLines<AureliaProgressEvent>((evt) => {
+    if (evt.event !== 'progress') return
+
+    // Match the MiB/s unit the other runners report.
+    const downSpeed =
+      typeof evt.speed_bps === 'number' ? evt.speed_bps / 1024 ** 2 : undefined
+
+    sendProgressUpdate({
+      appName,
+      runner: 'steam',
+      status,
+      progress: {
+        bytes: (evt.bytes_downloaded ?? 0) / 1024 ** 2,
+        eta:
+          typeof evt.eta_seconds === 'number'
+            ? formatTime(Math.floor(evt.eta_seconds))
+            : '--:--:--',
+        percent:
+          typeof evt.percent === 'number'
+            ? Math.round(evt.percent * 100) / 100
+            : undefined,
+        downSpeed,
+        diskSpeed: downSpeed,
+        file: evt.file
+      }
+    })
+  })
 
 /** `platform_install` event of `aurelia play --json`. */
 interface AureliaPlatformInstallEvent {
@@ -615,61 +613,34 @@ interface AureliaPlatformInstallEvent {
 }
 
 /**
- * Builds an `onOutput` handler reporting the game version Aurelia installs
- * before a launch, when Steam had swapped it for the other platform's.
+ * Reports the game version Aurelia installs before a launch, when Steam had
+ * swapped it for the other platform's.
  */
-export function makeAureliaPlatformInstallHandler(
+export const makeAureliaPlatformInstallHandler = (
   onEvent: (event: AureliaPlatformInstallEvent) => void
-): (data: string) => void {
-  return (data: string) => {
-    for (const rawLine of stripAnsi(data).split('\n')) {
-      const line = rawLine.trim()
-      if (!line.startsWith('{')) continue
-
-      let evt: { event?: string; state?: string; platform?: string }
-      try {
-        evt = JSON.parse(line)
-      } catch {
-        continue
-      }
-      if (evt.event !== 'platform_install') continue
-      if (
-        (evt.state === 'started' ||
-          evt.state === 'finished' ||
-          evt.state === 'failed') &&
-        typeof evt.platform === 'string'
-      ) {
-        onEvent({ state: evt.state, platform: evt.platform })
+) =>
+  onJsonLines<AureliaPlatformInstallEvent & { event: string }>(
+    ({ event, state, platform }) => {
+      if (event !== 'platform_install' || typeof platform !== 'string') return
+      if (state && ['started', 'finished', 'failed'].includes(state)) {
+        onEvent({ state, platform })
       }
     }
-  }
-}
+  )
 
-export function makeAureliaQrHandler(
+export const makeAureliaQrHandler = (
   onUrl: (url: string) => void,
   onScanned?: () => void
-): (data: string) => void {
-  return (data: string) => {
-    for (const rawLine of stripAnsi(data).split('\n')) {
-      const line = rawLine.trim()
-      if (!line.startsWith('{')) continue
-
-      let evt: { event?: string; url?: string }
-      try {
-        evt = JSON.parse(line)
-      } catch {
-        continue
-      }
-      if (evt.event === 'qr_challenge' && typeof evt.url === 'string') {
-        onUrl(evt.url)
-      } else if (evt.event === 'qr_scanned') {
-        onScanned?.()
-      }
+) =>
+  onJsonLines<{ event: string; url: string }>(({ event, url }) => {
+    if (event === 'qr_challenge' && typeof url === 'string') {
+      onUrl(url)
+    } else if (event === 'qr_scanned') {
+      onScanned?.()
     }
-  }
-}
+  })
 
-/** One NDJSON status line emitted by `aurelia login --json` while it runs. */
+/** One status line of `aurelia login --json` while it runs. */
 interface AureliaLoginEvent {
   event?: string
   /** For `guard_required`: `email` | `device` | `device_confirmation`. */
@@ -677,29 +648,12 @@ interface AureliaLoginEvent {
   message?: string
 }
 
-/**
- * Builds an `onOutput` handler
- */
-export function makeAureliaLoginHandler(
+export const makeAureliaLoginHandler = (
   onEvent: (event: AureliaLoginEvent) => void
-): (data: string) => void {
-  return (data: string) => {
-    for (const rawLine of stripAnsi(data).split('\n')) {
-      const line = rawLine.trim()
-      if (!line.startsWith('{')) continue
-
-      let evt: AureliaLoginEvent
-      try {
-        evt = JSON.parse(line)
-      } catch {
-        continue
-      }
-      if (typeof evt.event === 'string') {
-        onEvent(evt)
-      }
-    }
-  }
-}
+) =>
+  onJsonLines<AureliaLoginEvent>((event) => {
+    if (typeof event.event === 'string') onEvent(event)
+  })
 
 /**
  * Fetches Steam store details for one or more app ids via `aurelia info`.
@@ -736,32 +690,12 @@ export async function aureliaSupportsLaunchOption(): Promise<boolean> {
   }
 }
 
-/** Feature name for the enforced per-game platform. */
-const PINNED_PLATFORM_FEATURE = 'play.pinned_platform'
-// Per binary; failed reads are retried
-let pinSupport: { stamp: string; value: Promise<boolean> } | undefined
-
 /**
  * Does `play` enforce `config game --platform`, reinstalling a build Steam
- * swapped away? Cached per Aurelia binary: asked for every launch option
- * list. A failed read is not cached, so the next call asks again.
+ * swapped away?
  */
-export async function aureliaPinsPlatform(): Promise<boolean> {
-  const stamp = aureliaBinaryStamp()
-  if (pinSupport?.stamp === stamp) return pinSupport.value
-  const value = runAurelia<AureliaCapabilitiesResponse>(['capabilities']).then(
-    ({ features }) => (features ?? []).includes(PINNED_PLATFORM_FEATURE)
-  )
-  const entry = { stamp, value }
-  pinSupport = entry
-  try {
-    return await value
-  } catch (error) {
-    if (pinSupport === entry) pinSupport = undefined
-    logWarning(['Unable to read Aurelia capabilities', error], LogPrefix.Steam)
-    return false
-  }
-}
+export const aureliaPinsPlatform = () =>
+  aureliaHasFeature('play.pinned_platform')
 
 /** Outcome of turning Aurelia's sync off. */
 type AureliaCloudSyncOff = 'off' | 'game-override' | 'unsupported'

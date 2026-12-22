@@ -505,20 +505,14 @@ export default class SteamLibraryManager implements LibraryManager {
   }
 
   async markInstalled(appName: string): Promise<void> {
-    const marked = await steamCall<
-      | { installPath: string; platform: InstallPlatform; size: number }
-      | undefined
-    >(
+    const installed = await steamCall<InstalledInfo | undefined>(
       async () => {
         // `list -i` reports installed games with their full install info
         const games = await runAurelia<AureliaLibraryGame[]>(['list', '-i'])
         const game = games.find((value) => String(value.app_id) === appName)
-        if (!game?.is_installed || !game.install_path) return undefined
-        return {
-          installPath: game.install_path,
-          platform: installedPlatformFor(game.platform),
-          size: game.size_on_disk ?? 0
-        }
+        return game?.is_installed && game.install_path
+          ? this.toInstalledInfo(appName, game)
+          : undefined
       },
       {
         fallback: undefined,
@@ -526,20 +520,10 @@ export default class SteamLibraryManager implements LibraryManager {
         level: 'warning'
       }
     )
-    if (!marked) return
+    if (!installed) return
     // Installed language changed
     this.forgetInstallInfo(appName)
 
-    const installed: InstalledInfo = {
-      executable: '',
-      install_path: marked.installPath,
-      install_size: getFileSize(marked.size),
-      install_size_bytes: marked.size,
-      is_dlc: false,
-      version: '',
-      platform: marked.platform,
-      appName
-    }
     installedGames.set(appName, installed)
     installedGamesStore.set('installed', Array.from(installedGames.values()))
 

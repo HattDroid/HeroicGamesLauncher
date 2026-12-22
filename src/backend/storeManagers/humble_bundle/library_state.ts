@@ -1,3 +1,4 @@
+import { mapLimit } from 'backend/utils/with_timeout'
 import { InstallInfo, GameInfo, InstallPlatform } from 'common/types'
 import {
   HumbleDownloadFile,
@@ -312,30 +313,19 @@ export async function refreshLibrary(): Promise<void> {
     LogPrefix.HumbleBundle
   )
 
-  const concurrency = 4
-  const detailed: HumbleLibraryItem[] = []
-  for (let index = 0; index < items.length; index += concurrency) {
-    const batch = items.slice(index, index + concurrency)
-    const results = await Promise.all(
-      batch.map(async (item) => {
-        try {
-          const downloads = await fetchItemDownloads(item.id)
-          return downloads.length ? { ...item, downloads } : undefined
-        } catch (error) {
-          logWarning(
-            [`Could not load Humble downloads for ${item.title}:`, error],
-            LogPrefix.HumbleBundle
-          )
-          return undefined
-        }
-      })
-    )
-    for (const item of results) {
-      if (item) {
-        detailed.push(item)
-      }
+  const loaded = await mapLimit(items, 4, async (item) => {
+    try {
+      const downloads = await fetchItemDownloads(item.id)
+      return downloads.length ? { ...item, downloads } : undefined
+    } catch (error) {
+      logWarning(
+        [`Could not load Humble downloads for ${item.title}:`, error],
+        LogPrefix.HumbleBundle
+      )
+      return undefined
     }
-  }
+  })
+  const detailed = loaded.filter((item) => item !== undefined)
 
   itemsCache.set('items', detailed)
   loadItems(detailed)
@@ -534,19 +524,13 @@ async function enrichArtwork() {
     return
   }
 
-  const concurrency = 4
-  for (let index = 0; index < pending.length; index += concurrency) {
-    const batch = pending.slice(index, index + concurrency)
-    await Promise.all(
-      batch.map(async (item) => {
-        artworkAttempts.add(item.contentId)
-        const image = await searchImage(item.title)
-        if (image) {
-          gridImageCache.set(item.contentId, image)
-        }
-      })
-    )
-  }
+  await mapLimit(pending, 4, async (item) => {
+    artworkAttempts.add(item.contentId)
+    const image = await searchImage(item.title)
+    if (image) {
+      gridImageCache.set(item.contentId, image)
+    }
+  })
 
   rebuildLibrary()
   sendFrontendMessage('refreshLibrary')

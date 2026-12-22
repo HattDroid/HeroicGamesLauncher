@@ -1,3 +1,4 @@
+import { mapLimit } from 'backend/utils/with_timeout'
 import { session } from 'electron'
 import {
   HumbleActionIds,
@@ -30,26 +31,6 @@ async function fetchText(url: string, init?: RequestInit): Promise<string> {
   return response.text()
 }
 
-async function mapConcurrent<T, R>(
-  items: T[],
-  limit: number,
-  fn: (item: T) => Promise<R>
-): Promise<R[]> {
-  const results: R[] = new Array(items.length)
-  let next = 0
-  const workers = Array.from(
-    { length: Math.min(limit, items.length) },
-    async () => {
-      while (next < items.length) {
-        const index = next++
-        results[index] = await fn(items[index])
-      }
-    }
-  )
-  await Promise.all(workers)
-  return results
-}
-
 async function discoverActionId(
   html: string,
   actionName: string
@@ -66,7 +47,7 @@ async function discoverActionId(
     LogPrefix.HumbleBundle
   )
 
-  const results = await mapConcurrent(chunks, 6, async (chunk) => {
+  const results = await mapLimit(chunks, 6, async (chunk) => {
     try {
       const js = await fetchText(chunk)
       return parseActionId(js, actionName)

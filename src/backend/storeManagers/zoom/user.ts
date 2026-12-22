@@ -10,7 +10,7 @@ import { configStore } from './electronStores'
 import { isOnline } from '../../online_monitor'
 import { ZoomCredentials } from 'common/types/zoom'
 import { clearCache } from 'backend/utils'
-import { tokenPath, embedUrl, apiUrl } from './constants'
+import { tokenPath, apiUrl } from './constants'
 import { session } from 'electron'
 
 export class ZoomUser {
@@ -153,9 +153,5 @@ export class ZoomUser {
         throw error
       })
     return response.data
-  }
-
-  public static getLoginUrl(): string {
-    return `${embedUrl}/login?li=heroic&return_li_token=true`
   }
 }

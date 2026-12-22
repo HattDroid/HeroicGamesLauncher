@@ -34,7 +34,7 @@ import {
   addShortcuts as addShortcutsUtil,
   removeShortcuts as removeShortcutsUtil
 } from '../../shortcuts/shortcuts/shortcuts'
-import { join } from 'path'
+import { basename, join } from 'path'
 import { epicPlaytimeSyncQueue, gameInfoStore } from './electronStores'
 import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'
 import shlex from 'shlex'
@@ -42,7 +42,7 @@ import { isOnline, runOnceWhenOnline } from '../../online_monitor'
 import { Catalog, Product } from 'common/types/epic-graphql'
 import { EpicPlaytimeSession } from 'common/types/legendary'
 import { sendFrontendMessage } from '../../ipc'
-import { Game } from 'common/types/game_manager'
+import { Game, InstallResult } from 'common/types/game_manager'
 import { parseLegendaryOutput } from 'backend/cloud_saves/parse'
 import { backupSaves } from 'backend/cloud_saves/backup'
 import {
@@ -379,10 +379,6 @@ export default class LegendaryGame implements Game {
   // used when downloading games, store the download size read from Legendary's output
   private currentDownloadSize: number | undefined
 
-  getCurrentDownloadSize() {
-    return this.currentDownloadSize
-  }
-
   setCurrentDownloadSize(size: number) {
     this.currentDownloadSize = size
   }
@@ -513,9 +509,19 @@ export default class LegendaryGame implements Game {
     const gameInfo = this.getGameInfo()
     if (gameInfo.thirdPartyManagedApp) {
       if (gameInfo.isEAManaged) {
-        return this.installEA(gameInfo, platformToInstall)
+        return this.installThirdParty(
+          'EA App',
+          'https://origin-a.akamaihd.net/EA-Desktop-Client-Download/installer-releases/EAappInstaller.exe',
+          ['EAX_LAUNCH_CLIENT=0', 'IGNORE_INSTALLED=1'],
+          platformToInstall
+        )
       } else if (gameInfo.isUbisoftManaged) {
-        return this.installUbisoft(gameInfo, platformToInstall)
+        return this.installThirdParty(
+          'Ubisoft',
+          'https://static3.cdn.ubi.com/orbit/launcher_installer/UbisoftConnectInstaller.exe',
+          ['/S'],
+          platformToInstall
+        )
       }
 
       logError(
@@ -607,82 +613,31 @@ export default class LegendaryGame implements Game {
     return { status: 'done' }
   }
 
-  private async installEA(
-    gameInfo: GameInfo,
+  private async installThirdParty(
+    name: string,
+    url: string,
+    args: string[],
     platformToInstall: string
-  ): Promise<{
-    status: 'done' | 'error' | 'abort'
-    error?: string
-  }> {
-    logInfo('Getting EA App installer', LogPrefix.Legendary)
-    const installerPath = join(epicRedistPath, 'EAappInstaller.exe')
-
-    if (!existsSync(epicRedistPath)) {
-      mkdirSync(epicRedistPath, { recursive: true })
-    }
+  ): Promise<InstallResult> {
+    logInfo(`Getting ${name} installer`, LogPrefix.Legendary)
+    const installerPath = join(epicRedistPath, basename(url))
+    mkdirSync(epicRedistPath, { recursive: true })
 
     if (!existsSync(installerPath)) {
       try {
-        await downloadFile({
-          url: 'https://origin-a.akamaihd.net/EA-Desktop-Client-Download/installer-releases/EAappInstaller.exe',
-          dest: installerPath
-        })
+        await downloadFile({ url, dest: installerPath })
       } catch (e) {
         return { status: 'error', error: `${e}` }
       }
     }
 
+    // On Linux and macOS it runs while the prefix is set up
     if (isWindows) {
-      const process = await spawnAsync(installerPath, [
-        'EAX_LAUNCH_CLIENT=0',
-        'IGNORE_INSTALLED=1'
-      ])
-
-      if (process.code !== null && process.code === 3) {
-        return { status: 'abort' }
-      }
+      const { code } = await spawnAsync(installerPath, args)
+      if (code === 3) return { status: 'abort' }
     }
 
-    await thirdParty.addInstalledGame(gameInfo.app_name, platformToInstall)
-
-    return { status: 'done' }
-  }
-
-  async installUbisoft(
-    gameInfo: GameInfo,
-    platformToInstall: string
-  ): Promise<{
-    status: 'done' | 'error' | 'abort'
-    error?: string
-  }> {
-    logInfo('Getting Ubisoft installer', LogPrefix.Legendary)
-    const installerPath = join(epicRedistPath, 'UbisoftConnectInstaller.exe')
-
-    if (!existsSync(epicRedistPath)) {
-      mkdirSync(epicRedistPath, { recursive: true })
-    }
-
-    if (!existsSync(installerPath)) {
-      try {
-        await downloadFile({
-          url: 'https://static3.cdn.ubi.com/orbit/launcher_installer/UbisoftConnectInstaller.exe',
-          dest: installerPath
-        })
-      } catch (e) {
-        return { status: 'error', error: `${e}` }
-      }
-    }
-
-    if (isWindows) {
-      const process = await spawnAsync(installerPath, ['/S'])
-
-      if (process.code !== null && process.code === 3) {
-        return { status: 'abort' }
-      }
-    }
-
-    await thirdParty.addInstalledGame(gameInfo.app_name, platformToInstall)
-
+    await thirdParty.addInstalledGame(this.appName, platformToInstall)
     return { status: 'done' }
   }
 

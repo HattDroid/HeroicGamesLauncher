@@ -63,7 +63,7 @@ import {
 } from './constants'
 import { isWindows } from 'backend/constants/environment'
 import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
-import { BACKUP_PATHS } from 'backend/importExport/constants'
+import { BACKUP_PATHS, countInFile } from 'backend/importExport/constants'
 import LegendaryGame from './games'
 import {
   buildPlaytimeSession,
@@ -127,6 +127,22 @@ export default class LegendaryLibraryManager implements LibraryManager {
     })
   }
 
+  private lastListing?: { time: number; result: Promise<ExecResult> }
+
+  private async listGames(maxAge = 0): Promise<ExecResult> {
+    const last = this.lastListing
+    if (last && Date.now() - last.time < maxAge) {
+      const result = await last.result
+      if (!result.error && !result.abort) return result
+    }
+    const result = this.runRunnerCommand(
+      { subcommand: 'list', '--third-party': true },
+      { abortId: 'legendary-refresh' }
+    )
+    this.lastListing = { time: Date.now(), result }
+    return result
+  }
+
   /**
    * Refresh games in the user's library.
    */
@@ -141,15 +157,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
       return { stderr: 'Epic offline, unable to update game list', stdout: '' }
     }
 
-    const res = await this.runRunnerCommand(
-      {
-        subcommand: 'list',
-        '--third-party': true
-      },
-      {
-        abortId: 'legendary-refresh'
-      }
-    )
+    const res = await this.listGames()
 
     if (res.error) {
       logError(['Failed to refresh library:', res.error], LogPrefix.Legendary)
@@ -162,83 +170,44 @@ export default class LegendaryLibraryManager implements LibraryManager {
    * Refresh `installedGames` from file.
    */
   public refreshInstalled() {
-    const installedJSON = join(legendaryConfigPath, 'installed.json')
-
-    let installedCache: [string, InstalledJsonMetadata][] = []
-    if (existsSync(installedJSON)) {
+    let installed: Record<string, InstalledJsonMetadata> = {}
+    if (existsSync(legendaryInstalled)) {
       try {
-        installedCache = Object.entries(
-          JSON.parse(readFileSync(installedJSON, 'utf-8'))
-        )
+        installed = JSON.parse(readFileSync(legendaryInstalled, 'utf-8'))
       } catch (error) {
-        // disabling log here because its giving false positives on import command
         logError(
           ['Corrupted installed.json file, cannot load installed games', error],
           LogPrefix.Legendary
         )
-        installedCache = []
       }
-    } else {
-      installedCache = []
     }
-
-    const thirdPartyGames = thirdParty.getInstalledGames()
-    installedCache.push(...thirdPartyGames)
-
-    installedGames = new Map(installedCache)
+    installedGames = new Map([
+      ...Object.entries(installed),
+      ...thirdParty.getInstalledGames()
+    ])
   }
 
   async getEpicPlaytime(appName: string): Promise<number | undefined> {
     if (!isOnline()) {
       return
     }
-
     try {
-      let auth = await LegendaryUser.getAuthToken()
+      const auth = await LegendaryUser.getAuthToken()
       if (!auth) {
         return
       }
-
-      let totals: Record<string, number>
-
-      try {
-        totals = await getPlaytimeTotals(auth.accessToken, auth.accountId)
-      } catch (error) {
-        if (httpStatus(error) !== 401) {
-          logWarning(
-            ['Failed to fetch playtime from Epic:', summarizeError(error)],
-            LogPrefix.Legendary
-          )
-          return
-        }
-
-        auth = await LegendaryUser.getAuthToken(true)
-        if (!auth) {
-          return
-        }
-
-        try {
-          totals = await getPlaytimeTotals(auth.accessToken, auth.accountId, {
-            forceRefresh: true
-          })
-        } catch (retryError) {
-          logWarning(
-            [
-              'Failed to fetch playtime from Epic after refreshing token:',
-              summarizeError(retryError)
-            ],
-            LogPrefix.Legendary
-          )
-          return
-        }
-      }
-
-      const minutes = totals[appName]
-      if (!minutes) {
-        return
-      }
-
-      return minutes
+      const totals = await getPlaytimeTotals(
+        auth.accessToken,
+        auth.accountId
+      ).catch(async (error) => {
+        if (httpStatus(error) !== 401) throw error
+        const fresh = await LegendaryUser.getAuthToken(true)
+        if (!fresh) return undefined
+        return getPlaytimeTotals(fresh.accessToken, fresh.accountId, {
+          forceRefresh: true
+        })
+      })
+      return totals?.[appName] || undefined
     } catch (error) {
       logWarning(
         ['Failed to get playtime for', appName, summarizeError(error)],
@@ -514,13 +483,8 @@ export default class LegendaryLibraryManager implements LibraryManager {
       return []
     }
 
-    const res = await this.runRunnerCommand(
-      { subcommand: 'list', '--third-party': true },
-      {
-        abortId: 'legendary-check-updates',
-        logMessagePrefix: 'Checking for game updates'
-      }
-    )
+    // The library was usually refreshed just before, with the same command
+    const res = await this.listGames(60_000)
 
     if (res.abort) {
       return []
@@ -1104,7 +1068,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
     if (!installPlatform || gameInfo.thirdPartyManagedApp) return []
 
     const installInfo = await this.getInstallInfo(appName, installPlatform)
-    const launchOptions: LaunchOption[] = installInfo.game.launch_options
+    const launchOptions: LaunchOption[] = [...installInfo.game.launch_options]
 
     // Some DLCs are also launch-able
     for (const dlc of installInfo.game.owned_dlc) {
@@ -1186,16 +1150,8 @@ export default class LegendaryLibraryManager implements LibraryManager {
       installedGames: {
         source: () => legendaryInstalled,
         destInZip: BACKUP_PATHS.libraryCache.legendaryInstalled,
-        countGames: () => {
-          try {
-            const data = JSON.parse(
-              readFileSync(legendaryInstalled, 'utf-8')
-            ) as Record<string, unknown>
-            return Object.keys(data).length
-          } catch {
-            return 0
-          }
-        }
+        countGames: () =>
+          countInFile(legendaryInstalled, Object.keys)
       }
     }
   }

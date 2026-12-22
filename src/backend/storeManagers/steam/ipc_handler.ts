@@ -146,70 +146,52 @@ addHandler('getSteamRuntimeStatus', async () => {
   return status
 })
 
-// Opens the Windows Steam installer under Wine
-addHandler('installSteamWineRuntime', async () => {
+async function steamWineAction(failure: string, action: () => Promise<unknown>) {
   try {
+    await action()
+    return { status: 'done' as const }
+  } catch (error) {
+    logError([failure, describeError(error)], LogPrefix.Steam)
+    return { status: 'error' as const, error: describeError(error) }
+  }
+}
+
+// Opens the Windows Steam installer under Wine
+addHandler('installSteamWineRuntime', async () =>
+  steamWineAction('Failed to install the in-Wine Steam runtime', async () => {
     cancelSteamWineStop()
     await ensureSteamWineRunner()
     await runAurelia(['steam-wine', 'install'])
-    return { status: 'done' as const }
-  } catch (error) {
-    logError(
-      ['Failed to install the in-Wine Steam runtime', describeError(error)],
-      LogPrefix.Steam
-    )
-    return { status: 'error' as const, error: describeError(error) }
-  }
-})
+  })
+)
 
 // Opens the Windows Steam client so the user can sign in
-addHandler('loginSteamWineRuntime', async () => {
-  try {
+addHandler('loginSteamWineRuntime', async () =>
+  steamWineAction('Failed to open the in-Wine Steam sign-in', async () => {
     cancelSteamWineStop()
     await ensureSteamWineRunner()
     await runAurelia(['steam-wine', 'login'])
-    return { status: 'done' as const }
-  } catch (error) {
-    logError(
-      ['Failed to open the in-Wine Steam sign-in', describeError(error)],
-      LogPrefix.Steam
-    )
-    return { status: 'error' as const, error: describeError(error) }
-  }
-})
+  })
+)
 
 // Selected Wine used to install and run the Windows Steam client
-addHandler('setSteamWineRunner', async (_e, bin) => {
-  try {
+addHandler('setSteamWineRunner', async (_e, bin) =>
+  steamWineAction('Failed to set the Windows Steam Wine runner', async () => {
     if (bin && isGptkRunner(bin)) {
       throw new Error('Game Porting Toolkit cannot run Windows Steam.')
     }
     await runAurelia(['config', 'steam-wine-runner', bin || ''])
-    return { status: 'done' as const }
-  } catch (error) {
-    logError(
-      ['Failed to set the Windows Steam Wine runner', describeError(error)],
-      LogPrefix.Steam
-    )
-    return { status: 'error' as const, error: describeError(error) }
-  }
-})
+  })
+)
 
 // Stops the Windows Steam client, including one left running after sign-in
-addHandler('stopSteamWineRuntime', async () => {
-  try {
+addHandler('stopSteamWineRuntime', async () =>
+  steamWineAction('Failed to stop the in-Wine Steam client', async () => {
     cancelSteamWineStop()
     await runAurelia(['steam-wine', 'stop'])
-    return { status: 'done' as const }
-  } catch (error) {
-    logError(
-      ['Failed to stop the in-Wine Steam client', describeError(error)],
-      LogPrefix.Steam
-    )
-    return { status: 'error' as const, error: describeError(error) }
-  }
-})
+  })
+)
 
-addListener('logoutSteamAccount', (_e, steamId) => {
-  void SteamUser.logoutAccount(steamId)
+addListener('logoutSteamAccount', () => {
+  void SteamUser.logout()
 })

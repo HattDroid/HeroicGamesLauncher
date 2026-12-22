@@ -1,3 +1,5 @@
+import { readFileSync } from 'graceful-fs'
+
 export const BACKUP_FORMAT_VERSION = 1
 
 const BACKUP_MANIFEST_FILE = 'manifest.json'
@@ -48,3 +50,17 @@ export const BACKUP_PATHS = {
     store: 'wineMetadata/wine-downloader-info.json'
   }
 } as const
+
+/** Number of entries in the list which `getList` finds in a JSON file */
+export function countInFile(
+  path: string,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  getList: (data: any) => unknown[] | undefined
+): number {
+  try {
+    const list = getList(JSON.parse(readFileSync(path, 'utf-8')))
+    return Array.isArray(list) ? list.length : 0
+  } catch {
+    return 0
+  }
+}

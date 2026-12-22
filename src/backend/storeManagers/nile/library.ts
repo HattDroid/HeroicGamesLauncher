@@ -33,7 +33,7 @@ import type {
   LibraryManager,
   RunnerBackupPaths
 } from 'common/types/game_manager'
-import { BACKUP_PATHS } from 'backend/importExport/constants'
+import { BACKUP_PATHS, countInFile } from 'backend/importExport/constants'
 import { portableRoot } from 'backend/constants/portable'
 import { getUrlScreenshots } from '../storeManagerCommon/screenshots'
 
@@ -145,21 +145,28 @@ export default class NileLibraryManager implements LibraryManager {
    *
    * @param appName The id of the app entry to remove
    */
+  private readInstalled(): NileInstallMetadataInfo[] {
+    if (!existsSync(nileInstalled)) return []
+    try {
+      return JSON.parse(readFileSync(nileInstalled, 'utf-8'))
+    } catch (error) {
+      logError(
+        ['Corrupted installed.json file, cannot load installed games', error],
+        LogPrefix.Nile
+      )
+      return []
+    }
+  }
+
   removeFromInstalledConfig(appName: string) {
+    const installed = this.readInstalled()
     this.installedGames.clear()
-    if (existsSync(nileInstalled)) {
-      try {
-        const installed: NileInstallMetadataInfo[] = JSON.parse(
-          readFileSync(nileInstalled, 'utf-8')
-        )
-        const newInstalled = installed.filter((game) => game.id !== appName)
-        writeFileSync(nileInstalled, JSON.stringify(newInstalled), 'utf-8')
-      } catch (error) {
-        logError(
-          ['Corrupted installed.json file, cannot load installed games', error],
-          LogPrefix.Nile
-        )
-      }
+    if (installed.length) {
+      writeFileSync(
+        nileInstalled,
+        JSON.stringify(installed.filter((game) => game.id !== appName)),
+        'utf-8'
+      )
     }
   }
 
@@ -241,44 +248,16 @@ export default class NileLibraryManager implements LibraryManager {
   }
 
   getInstallMetadata(appName: string): NileInstallMetadataInfo | undefined {
-    if (!existsSync(nileInstalled)) {
-      return
-    }
-
-    try {
-      const installed: NileInstallMetadataInfo[] = JSON.parse(
-        readFileSync(nileInstalled, 'utf-8')
-      )
-      return installed.find((game) => game.id === appName)
-    } catch (error) {
-      logError(
-        ['Corrupted installed.json file, cannot load installed games', error],
-        LogPrefix.Nile
-      )
-    }
-    return
+    return this.readInstalled().find((game) => game.id === appName)
   }
 
   /**
    * Refresh `installedGames` from file.
    */
   refreshInstalled() {
-    this.installedGames.clear()
-    if (existsSync(nileInstalled)) {
-      try {
-        const installed: NileInstallMetadataInfo[] = JSON.parse(
-          readFileSync(nileInstalled, 'utf-8')
-        )
-        installed.forEach((metadata) => {
-          this.installedGames.set(metadata.id, metadata)
-        })
-      } catch (error) {
-        logError(
-          ['Corrupted installed.json file, cannot load installed games', error],
-          LogPrefix.Nile
-        )
-      }
-    }
+    this.installedGames = new Map(
+      this.readInstalled().map((metadata) => [metadata.id, metadata])
+    )
   }
 
   private defaultExecResult = {
@@ -539,16 +518,8 @@ export default class NileLibraryManager implements LibraryManager {
       installedGames: {
         source: () => nileInstalled,
         destInZip: BACKUP_PATHS.libraryCache.nileInstalled,
-        countGames: () => {
-          try {
-            const data = JSON.parse(
-              readFileSync(nileInstalled, 'utf-8')
-            ) as unknown
-            return Array.isArray(data) ? data.length : 0
-          } catch {
-            return 0
-          }
-        }
+        countGames: () =>
+          countInFile(nileInstalled, (data) => data)
       }
     }
   }
