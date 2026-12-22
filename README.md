@@ -70,7 +70,8 @@ Sideloaded `.bat` files start again. They stopped working in Heroic 2.22.2
 
 </details>
 
-## Get started
+<details>
+<summary><b>Get started</b></summary>
 
 1. Download `Heroic-Windows-Portable.zip`.
 2. Unzip it anywhere writable, a USB drive included.
@@ -81,7 +82,10 @@ and `Games` are not part of the zip and stay as they are.
 
 This fork is based on Heroic 3.0.0 beta 3, so expect beta bugs.
 
-## Bring your data from Heroic
+</details>
+
+<details>
+<summary><b>Bring your data from Heroic</b></summary>
 
 1. Quit Heroic from the tray icon.
 2. Run `import-config.bat`, next to the new `Heroic.exe`.
@@ -97,14 +101,22 @@ The script copies your Heroic logins, settings, library and playtime from
 - New games keep going to the folder you used in Heroic. To use Zero's `Games`
   folder instead, change the default install path in the settings.
 
-## Removed
+</details>
+
+<details>
+<summary><b>Removed</b></summary>
 
 - Installer and auto updater
 - `heroic://` links. New game shortcuts open `Heroic.exe` directly.
 - Linux, macOS and Windows ARM builds. They are not built right now, but will be
   eventually.
 
-## License
+</details>
+
+<details>
+<summary><b>License</b></summary>
 
 GPL-3.0, see [COPYING](COPYING). This is an unofficial fork, not affiliated with
 the Heroic team. Credit for Heroic goes to its contributors.
+
+</details>
