@@ -77,7 +77,8 @@ export const getSteamUsers = makeHandlerInvoker('getSteamUsers')
 export const focusGameWindow = makeHandlerInvoker('focusGameWindow')
 export const logoutSteamAccount = makeListenerCaller('logoutSteamAccount')
 
-import Store from 'electron-store'
+import type Store from 'electron-store'
+import CachedStore from 'common/cached_store'
 // FUTURE WORK
 // here is how the store methods can be refactored
 // in order to set nodeIntegration: false
@@ -98,12 +99,12 @@ import Store from 'electron-store'
 //   ipcRenderer.invoke('storeGet', name, key)
 
 interface StoreMap {
-  [key: string]: Store
+  [key: string]: CachedStore
 }
 const stores: StoreMap = {}
 
 export const storeNew = function (storeName: string, options: Store.Options<Record<string, unknown>>) {
-  stores[storeName] = new Store(options)
+  stores[storeName] = new CachedStore(options)
 }
 
 export const storeSet = (storeName: string, key: string, value?: unknown) => stores[storeName].set(key, value)
@@ -111,7 +112,8 @@ export const storeSet = (storeName: string, key: string, value?: unknown) => sto
 export const storeHas = (storeName: string, key: string) => stores[storeName].has(key)
 
 export const storeGet = (storeName: string, key: string, defaultValue?: unknown) =>
-  stores[storeName].get(key, defaultValue)
+  // Copied anyway on its way to the interface
+  stores[storeName].peek(key, defaultValue)
 
 export const storeDelete = (storeName: string, key: string) => stores[storeName].delete(key)
 

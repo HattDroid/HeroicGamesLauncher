@@ -3,6 +3,7 @@ import { GameInfo, Runner } from 'common/types'
 import { supportsCapability } from 'common/runnerCapabilities'
 import cx from 'classnames'
 import GameCard from '../GameCard'
+import { handleNonAvailableGames } from 'frontend/hooks/constants'
 import ContextProvider from 'frontend/state/ContextProvider'
 
 interface Props {
@@ -49,52 +50,24 @@ const GamesList = ({
   isRecent = false,
   isFavourite = false
 }: Props): JSX.Element => {
-  const { gameUpdates, allTilesInColor, titlesAlwaysVisible } =
-    useContext(ContextProvider)
+  const {
+    gameUpdates,
+    allTilesInColor,
+    titlesAlwaysVisible,
+    activeController
+  } = useContext(ContextProvider)
   const listRef = useRef<HTMLDivElement | null>(null)
-  const { activeController } = useContext(ContextProvider)
 
+  // The filter for unavailable games also needs to know about the installed
+  // games that are not on screen
   useEffect(() => {
-    if (library.length) {
-      const options = {
-        rootMargin: '500px',
-        threshold: 0
-      }
-
-      const callback: IntersectionObserverCallback = (entries, observer) => {
-        const entered: string[] = []
-        entries.forEach((entry) => {
-          if (entry.intersectionRatio > 0) {
-            // when a card is intersecting the viewport
-            const appName = (entry.target as HTMLDivElement).dataset
-              .appName as string
-
-            // store this appName for later
-            entered.push(appName)
-            // stop observing this element
-            observer.unobserve(entry.target)
-          }
-        })
-
-        // dispatch an event with the newly visible cards
-        // check GameCard for the other side of this detection
-        window.dispatchEvent(
-          new CustomEvent('visible-cards', { detail: { appNames: entered } })
-        )
-      }
-
-      const observer = new IntersectionObserver(callback, options)
-
-      document.querySelectorAll('[data-invisible]').forEach((card) => {
-        observer.observe(card)
-      })
-
-      return () => {
-        observer.disconnect()
+    if (isFirstLane) return
+    for (const { app_name, runner, is_installed, ...game } of library) {
+      if (is_installed && !game.thirdPartyManagedApp) {
+        void handleNonAvailableGames(app_name, runner)
       }
     }
-    return () => ({})
-  }, [library])
+  }, [library, isFirstLane])
 
   useEffect(() => {
     if (listRef.current && activeController) {

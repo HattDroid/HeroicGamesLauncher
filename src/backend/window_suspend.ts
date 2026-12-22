@@ -1,5 +1,7 @@
 import { execFile } from 'child_process'
 import { app, BrowserWindow } from 'electron'
+import { setFlagsFromString } from 'v8'
+import { runInNewContext } from 'vm'
 
 // The interface is the largest part of Heroic's memory use and is not needed
 // while nobody looks at it: launches, downloads and save syncs all run in the
@@ -36,6 +38,15 @@ function suspend() {
   loading = false
   window.webContents.forcefullyCrashRenderer()
   graphicsEnded = endGraphicsProcess()
+  releaseBackendMemory()
+}
+
+/** Loading the libraries leaves a lot behind that is not cleaned up while idle */
+function releaseBackendMemory() {
+  setFlagsFromString('--expose-gc')
+  const collectGarbage = runInNewContext('gc') as () => void
+  setFlagsFromString('--no-expose-gc')
+  collectGarbage()
 }
 
 /**

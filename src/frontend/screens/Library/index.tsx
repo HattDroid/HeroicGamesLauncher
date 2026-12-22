@@ -53,6 +53,16 @@ function sortTitle(game: GameInfo): string {
   return title.toUpperCase().replace('THE ', '')
 }
 
+const { compare } = new Intl.Collator()
+
+function sortByTitle(games: GameInfo[], descending = false): GameInfo[] {
+  const direction = descending ? -1 : 1
+  return games
+    .map((game) => ({ game, title: sortTitle(game) }))
+    .sort((a, b) => direction * compare(a.title, b.title))
+    .map(({ game }) => game)
+}
+
 type SearchableGame = {
   original: GameInfo
   title: string
@@ -285,18 +295,22 @@ export default React.memo(function Library(): JSX.Element {
   useLayoutEffect(() => {
     const scrollPosition = parseInt(storage?.getItem('scrollPosition') || '0')
 
-    const storeScrollPosition = () => {
-      storage?.setItem(
-        'scrollPosition',
-        document.body.scrollTop.toString() || '0'
-      )
+    let position: number | undefined
+    const trackPosition = () => (position = document.body.scrollTop)
+    // Writing on every scroll event would block scrolling
+    const storePosition = () => {
+      if (position === undefined) return
+      storage?.setItem('scrollPosition', position.toString())
     }
 
-    document.body.addEventListener('scroll', storeScrollPosition)
+    document.body.addEventListener('scroll', trackPosition)
+    document.body.addEventListener('scrollend', storePosition)
     document.body.scrollTo(0, scrollPosition || 0)
 
     return () => {
-      document.body.removeEventListener('scroll', storeScrollPosition)
+      document.body.removeEventListener('scroll', trackPosition)
+      document.body.removeEventListener('scrollend', storePosition)
+      storePosition()
     }
   }, [])
 
@@ -399,12 +413,12 @@ export default React.memo(function Library(): JSX.Element {
       return favouriteGames.list
     }
 
-    const hiddenAppNames = hiddenGames.list.map(
-      (hidden: HiddenGame) => hidden.appName
+    const hiddenAppNames = new Set(
+      hiddenGames.list.map((hidden: HiddenGame) => hidden.appName)
     )
 
     return favouriteGames.list.filter(
-      (game) => !hiddenAppNames.includes(game.appName)
+      (game) => !hiddenAppNames.has(game.appName)
     )
   }, [favouriteGames, showHidden, hiddenGames])
 
@@ -412,41 +426,25 @@ export default React.memo(function Library(): JSX.Element {
     libraryTopSection === 'favourites' && !!favouriteGamesList.length
 
   const favourites = useMemo(() => {
-    const tempArray: GameInfo[] = []
-    if (showFavourites || showFavouritesLibrary) {
-      const favouriteAppNames = favouriteGamesList.map(
-        (favourite: FavouriteGame) => favourite.appName
+    if (!showFavourites && !showFavouritesLibrary) return []
+
+    const favouriteAppNames = new Set(
+      favouriteGamesList.map((favourite: FavouriteGame) => favourite.appName)
+    )
+    return sortByTitle(
+      [
+        epic.library,
+        gog.library,
+        sideloadedLibrary,
+        amazon.library,
+        zoom.library,
+        itchio.library,
+        steam.library,
+        humbleBundle.library
+      ].flatMap((library) =>
+        library.filter((game) => favouriteAppNames.has(game.app_name))
       )
-      epic.library.forEach((game) => {
-        if (favouriteAppNames.includes(game.app_name)) tempArray.push(game)
-      })
-      gog.library.forEach((game) => {
-        if (favouriteAppNames.includes(game.app_name)) tempArray.push(game)
-      })
-      sideloadedLibrary.forEach((game) => {
-        if (favouriteAppNames.includes(game.app_name)) tempArray.push(game)
-      })
-      amazon.library.forEach((game) => {
-        if (favouriteAppNames.includes(game.app_name)) tempArray.push(game)
-      })
-      zoom.library.forEach((game) => {
-        if (favouriteAppNames.includes(game.app_name)) tempArray.push(game)
-      })
-      itchio.library.forEach((game) => {
-        if (favouriteAppNames.includes(game.app_name)) tempArray.push(game)
-      })
-      steam.library.forEach((game) => {
-        if (favouriteAppNames.includes(game.app_name)) tempArray.push(game)
-      })
-      humbleBundle.library.forEach((game) => {
-        if (favouriteAppNames.includes(game.app_name)) tempArray.push(game)
-      })
-    }
-    return tempArray.sort((a, b) => {
-      const gameA = sortTitle(a)
-      const gameB = sortTitle(b)
-      return gameA.localeCompare(gameB)
-    })
+    )
   }, [
     showFavourites,
     showFavouritesLibrary,
@@ -462,7 +460,7 @@ export default React.memo(function Library(): JSX.Element {
   ])
 
   const favouritesIds = useMemo(() => {
-    return favourites.map((game) => `${game.app_name}_${game.runner}`)
+    return new Set(favourites.map((game) => `${game.app_name}_${game.runner}`))
   }, [favourites])
 
   const makeLibrary = () => {
@@ -533,7 +531,7 @@ export default React.memo(function Library(): JSX.Element {
 
     if (showFavouritesLibrary) {
       library = library.filter((game) =>
-        favouritesIds.includes(`${game.app_name}_${game.runner}`)
+        favouritesIds.has(`${game.app_name}_${game.runner}`)
       )
     } else {
       library = library.filter((game) => !game.install.is_dlc)
@@ -599,14 +597,6 @@ export default React.memo(function Library(): JSX.Element {
         )
       }
 
-      if (!showNonAvailable) {
-        const nonAvailbleGames = storage.getItem('nonAvailableGames') || '[]'
-        const nonAvailbleGamesArray = JSON.parse(nonAvailbleGames)
-        library = library.filter(
-          (game) => !nonAvailbleGamesArray.includes(game.app_name)
-        )
-      }
-
       if (showInstalledOnly) {
         library = library.filter((game) => game.is_installed)
       }
@@ -622,33 +612,24 @@ export default React.memo(function Library(): JSX.Element {
 
     // filter
     try {
-      const filteredLibrary = filterByPlatform(library)
-      const searchableLibrary: SearchableGame[] = filteredLibrary.map(
-        (game) => {
+      library = filterByPlatform(library)
+      if (filterText) {
+        const searchableLibrary: SearchableGame[] = library.map((game) => {
           const title = game.overrides?.title || game.title
           return {
             original: game,
             title,
             normalizedTitle: normalizeTitle(title)
           }
-        }
-      )
-
-      const options = {
-        minMatchCharLength: 1,
-        threshold: 0.4,
-        useExtendedSearch: true,
-        keys: ['title', 'normalizedTitle']
-      }
-      const fuse = new Fuse(searchableLibrary, options)
-
-      if (filterText) {
-        const fuzzySearch = fuse
+        })
+        library = new Fuse(searchableLibrary, {
+          minMatchCharLength: 1,
+          threshold: 0.4,
+          useExtendedSearch: true,
+          keys: ['title', 'normalizedTitle']
+        })
           .search(filterText)
           .map((result) => result.item.original)
-        library = fuzzySearch
-      } else {
-        library = filteredLibrary
       }
     } catch (error) {
       console.log(error)
@@ -697,7 +678,7 @@ export default React.memo(function Library(): JSX.Element {
 
   // select library
   const libraryToShow = useMemo(() => {
-    let library = [...gamesForAlphabetFilter]
+    let library = gamesForAlphabetFilter
 
     // Alphabetical filter
     if (alphabetFilterLetter) {
@@ -719,13 +700,7 @@ export default React.memo(function Library(): JSX.Element {
     }
 
     // sort
-    library = library.sort((a, b) => {
-      const gameA = sortTitle(a)
-      const gameB = sortTitle(b)
-      return sortDescending
-        ? -gameA.localeCompare(gameB)
-        : gameA.localeCompare(gameB)
-    })
+    library = sortByTitle(library, sortDescending)
     const installed = library.filter((game) => game?.is_installed)
     const notInstalled = library.filter(
       (game) => !game?.is_installed && !installing.includes(game?.app_name)
@@ -738,7 +713,7 @@ export default React.memo(function Library(): JSX.Element {
       ? [...installed, ...installingGames, ...notInstalled]
       : library
 
-    return [...library]
+    return library
   }, [
     gamesForAlphabetFilter,
     alphabetFilterLetter,

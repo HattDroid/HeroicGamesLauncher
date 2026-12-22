@@ -1215,6 +1215,51 @@ class GlobalState extends PureComponent<Props> {
     }
   }
 
+  // A library refresh sends its games one by one. Applying them together saves
+  // filtering, sorting and rendering the whole library for each of them.
+  pushedGames = new Map<string, GameInfo>()
+  pushTimer?: ReturnType<typeof setTimeout>
+
+  applyPushedGames = () => {
+    const games = [...this.pushedGames.values()]
+    this.pushedGames.clear()
+    this.pushTimer = undefined
+
+    this.setState((prev) => {
+      // `prev` is typed via the component's (empty) State generic
+      const { gog, zoom, steam, itchio } = prev as StateProps
+      const merge = (runner: Runner, library: GameInfo[]) => {
+        const pushed = new Map(
+          games
+            .filter((game) => game.runner === runner)
+            .map((game) => [game.app_name, game])
+        )
+        if (!pushed.size) return null
+        const updated = library.map((game) => {
+          const update = pushed.get(game.app_name)
+          pushed.delete(game.app_name)
+          return update ?? game
+        })
+        return [...updated, ...pushed.values()]
+      }
+
+      const gogLibrary = merge('gog', gog.library)
+      const zoomLibrary = merge('zoom', zoom.library)
+      const steamLibrary = merge('steam', steam.library)
+      const itchioLibrary = merge('itchio', itchio.library)
+      return {
+        ...(gogLibrary && { gog: { ...gog, library: gogLibrary } }),
+        ...(zoomLibrary && {
+          zoom: { ...zoom, library: zoomLibrary, enabled: true }
+        }),
+        ...(steamLibrary && {
+          steam: { ...steam, library: steamLibrary, enabled: true }
+        }),
+        ...(itchioLibrary && { itchio: { ...itchio, library: itchioLibrary } })
+      }
+    })
+  }
+
   handleGameStatus = async ({
     appName,
     status,
@@ -1385,70 +1430,10 @@ class GlobalState extends PureComponent<Props> {
       this.updateGameOverrides(overrides)
     })
 
-    window.api.handleGamePush((e, args) => {
-      if (!args.app_name) return
-      // Use the functional setState form so a burst of pushes (e.g. hundreds of
-      // games streamed in during a library refresh) can't lose updates: each
-      // push must read the latest library, not a stale `this.state` snapshot
-      // from before the previous setState was applied.
-      const upsert = (library: GameInfo[]): GameInfo[] => {
-        const next = [...library]
-        const index = next.findIndex((game) => game.app_name === args.app_name)
-        if (index !== -1) {
-          next[index] = args
-        } else {
-          next.push(args)
-        }
-        return next
-      }
-      // `prevState` is typed via the component's (empty) State generic, while
-      // the real state shape is declared as `state: StateProps`; cast to read it.
-      if (args.runner === 'gog') {
-        this.setState((prev) => {
-          const prevState = prev as StateProps
-          return {
-            gog: { ...prevState.gog, library: upsert(prevState.gog.library) }
-          }
-        })
-      } else if (args.runner === 'zoom') {
-        this.setState((prev) => {
-          const prevState = prev as StateProps
-          return {
-            zoom: {
-              ...prevState.zoom,
-              library: upsert(prevState.zoom.library),
-              enabled: true
-            }
-          }
-        })
-      } else if (args.runner === 'steam') {
-        this.setState((prev) => {
-          const prevState = prev as StateProps
-          return {
-            steam: {
-              ...prevState.steam,
-              library: upsert(prevState.steam.library),
-              enabled: true
-            }
-          }
-        })
-      } else if (args.runner === 'itchio') {
-        const library = [...this.state.itchio.library]
-        const index = library.findIndex(
-          (game) => game.app_name === args.app_name
-        )
-        if (index !== -1) {
-          library[index] = args
-        } else {
-          library.push(args)
-        }
-        this.setState({
-          itchio: {
-            ...this.state.itchio,
-            library
-          }
-        })
-      }
+    window.api.handleGamePush((e, game) => {
+      if (!game.app_name) return
+      this.pushedGames.set(`${game.runner}_${game.app_name}`, game)
+      this.pushTimer ??= setTimeout(this.applyPushedGames, 100)
     })
 
     if (platform === 'darwin') {

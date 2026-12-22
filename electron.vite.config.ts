@@ -16,6 +16,8 @@ const dependenciesToNotExternalize = [
 
 export default defineConfig(({ mode }) => ({
   main: {
+    // Keeps names readable in logged errors
+    esbuild: { minifyIdentifiers: false },
     // Windows only: lets the bundler drop code for other platforms
     define:
       mode === 'development' ? {} : { 'process.platform': '"win32"' },
@@ -28,7 +30,7 @@ export default defineConfig(({ mode }) => ({
         }
       },
       outDir: 'build/main',
-      minify: false,
+      minify: mode !== 'development',
       sourcemap: mode === 'development' ? 'inline' : false
     },
     resolve: { alias: srcAliases },

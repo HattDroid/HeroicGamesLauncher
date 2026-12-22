@@ -57,6 +57,7 @@ import CloudSyncStatus from 'frontend/components/UI/CloudSyncStatus'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
 import { getCardStatus, getImageFormatting } from './constants'
 import { hasStatus } from 'frontend/hooks/hasStatus'
+import { useIsNearViewport } from 'frontend/hooks/useIsNearViewport'
 import fallBackImage from 'frontend/assets/heroic_card.jpg'
 import LibraryContext from '../../LibraryContext'
 import { formatSize } from 'common/format'
@@ -79,7 +80,37 @@ const storage: Storage = window.localStorage
 
 const PENDING_STATUSES = ['launching', 'syncing-saves', 'uninstalling']
 
-const GameCard = ({
+/**
+ * Only holds the place of a game until it gets close to the screen, since the
+ * full card needs backend calls, images and a lot of elements.
+ */
+const GameCard = (props: Card) => {
+  const { forceCard, justPlayed, gameInfo, dataTour } = props
+  const wrapperRef = useRef<HTMLDivElement>(null)
+  const { isNear, height } = useIsNearViewport(wrapperRef)
+  const { layout } = useContext(LibraryContext)
+
+  return (
+    <div className="gameCardWrapper" ref={wrapperRef}>
+      {isNear ? (
+        <FullGameCard {...props} />
+      ) : (
+        <div
+          className={classNames(
+            forceCard || layout === 'grid' ? 'gameCard' : 'gameListItem',
+            { installed: gameInfo.is_installed, justPlayed }
+          )}
+          style={{ minHeight: height }}
+          data-app-name={gameInfo.app_name}
+          data-invisible={true}
+          data-tour={dataTour}
+        ></div>
+      )}
+    </div>
+  )
+}
+
+const FullGameCard = ({
   hasUpdate,
   buttonClick,
   forceCard,
@@ -88,24 +119,6 @@ const GameCard = ({
   gameInfo: gameInfoFromProps,
   dataTour
 }: Card) => {
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    // render an empty div until the card enters the viewport
-    // check GameList for the other side of this detection
-    const callback = (e: CustomEvent<{ appNames: string[] }>) => {
-      if (e.detail.appNames.includes(gameInfoFromProps.app_name)) {
-        setVisible(true)
-      }
-    }
-
-    window.addEventListener('visible-cards', callback)
-
-    return () => {
-      window.removeEventListener('visible-cards', callback)
-    }
-  }, [])
-
   const [gameInfo, setGameInfo] = useState<GameInfo>(gameInfoFromProps)
   const [showUninstallModal, setShowUninstallModal] = useState(false)
   const [isLaunching, setIsLaunching] = useState(false)
@@ -199,6 +212,8 @@ const GameCard = ({
 
   useEffect(() => {
     setIsLaunching(false)
+    // The status is not known yet right after mounting
+    if (!status) return
     const updateGameInfo = async () => {
       const newInfo = await getGameInfo(appName, runner)
       if (newInfo) {
@@ -570,19 +585,8 @@ const GameCard = ({
   const showUpdateButton =
     hasUpdate && !isUpdating && !isQueued && !notAvailable
 
-  if (!visible) {
-    return (
-      <div
-        className={wrapperClasses}
-        data-app-name={appName}
-        data-invisible={true}
-        data-tour={dataTour}
-      ></div>
-    )
-  }
-
   return (
-    <div className="gameCardWrapper">
+    <>
       {showUninstallModal && (
         <UninstallModal
           appName={appName}
@@ -748,7 +752,7 @@ const GameCard = ({
           </>
         </div>
       </ContextMenu>
-    </div>
+    </>
   )
 
   async function handlePlay(runner: Runner) {

@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import React, { lazy, Suspense, useContext } from 'react'
 
 import './App.css'
 import {
@@ -19,14 +19,38 @@ import { ThemeProvider, createTheme } from '@mui/material/styles'
 import LogFileUploadDialog from './components/UI/LogFileUploadDialog'
 import UploadedLogFilesList from './screens/Settings/sections/LogSettings/components/UploadedLogFilesList'
 import { TourProvider } from './state/TourContext'
-import { InstallGameWrapper } from './screens/Library/components/InstallModal'
+import { useInstallGameModal } from './state/InstallGameModal'
+import useGlobalState from './state/GlobalStateV2'
 import StoreStatusWarning from './components/UI/StoreStatusWarning'
-import { SettingsModalWrapper } from './screens/Settings/components/SettingsModal'
 import AnalyticsDialog from './screens/Settings/components/AnalyticsDialog'
 import ConsoleComboListener from './screens/ConsoleMode/components/ConsoleComboListener'
 import AppErrorBoundary, {
   PageErrorBoundary
 } from './components/UI/AppErrorBoundary'
+
+const InstallModal = lazy(() =>
+  import('./screens/Library/components/InstallModal').then((module) => ({
+    default: module.InstallGameWrapper
+  }))
+)
+const SettingsModal = lazy(() =>
+  import('./screens/Settings/components/SettingsModal').then((module) => ({
+    default: module.SettingsModalWrapper
+  }))
+)
+
+// Their code is only loaded once one of them is opened
+function LazyModals() {
+  const isInstallOpen = useInstallGameModal((state) => state.isOpen)
+  const { settingsModalProps } = useGlobalState.keys('settingsModalProps')
+
+  return (
+    <Suspense fallback={null}>
+      {isInstallOpen && <InstallModal />}
+      {settingsModalProps.isOpen && <SettingsModal />}
+    </Suspense>
+  )
+}
 
 function Root() {
   const {
@@ -93,9 +117,8 @@ function Root() {
             {/* dialogs and the on-screen keyboard must be reachable from the
                 console UI too, e.g. launch-option pickers and errors */}
             <DialogHandler />
-            <InstallGameWrapper />
+            <LazyModals />
             <StoreStatusWarning />
-            <SettingsModalWrapper />
             <ExternalLinkDialog />
             <LogFileUploadDialog />
             <UploadedLogFilesList />
@@ -112,9 +135,8 @@ function Root() {
             <Sidebar />
             <main className="content">
               <DialogHandler />
-              <InstallGameWrapper />
+              <LazyModals />
               <StoreStatusWarning />
-              <SettingsModalWrapper />
               <ExternalLinkDialog />
               <LogFileUploadDialog />
               <UploadedLogFilesList />
@@ -137,10 +159,10 @@ function Root() {
 }
 
 function makeLazyFunc(
-  importedFile: Promise<Record<'default', React.ComponentType>>
+  importFile: () => Promise<Record<'default', React.ComponentType>>
 ) {
   return async () => {
-    const component = await importedFile
+    const component = await importFile()
     return { Component: component.default }
   }
 }
@@ -158,59 +180,59 @@ const router = createHashRouter([
         children: [
           {
             index: true,
-            lazy: makeLazyFunc(import('./screens/Library'))
+            lazy: makeLazyFunc(() => import('./screens/Library'))
           },
           {
             path: 'login',
-            lazy: makeLazyFunc(import('./screens/Login'))
+            lazy: makeLazyFunc(() => import('./screens/Login'))
           },
           {
             path: 'store/:store',
-            lazy: makeLazyFunc(import('./screens/WebView'))
+            lazy: makeLazyFunc(() => import('./screens/WebView'))
           },
           {
             path: 'wiki',
-            lazy: makeLazyFunc(import('./screens/WebView'))
+            lazy: makeLazyFunc(() => import('./screens/WebView'))
           },
           {
             path: 'gamepage/:runner/:appName',
-            lazy: makeLazyFunc(import('./screens/Game/GamePage'))
+            lazy: makeLazyFunc(() => import('./screens/Game/GamePage'))
           },
           {
             path: 'store-page',
-            lazy: makeLazyFunc(import('./screens/WebView'))
+            lazy: makeLazyFunc(() => import('./screens/WebView'))
           },
           {
             path: 'discounts',
-            lazy: makeLazyFunc(import('./screens/Discounts'))
+            lazy: makeLazyFunc(() => import('./screens/Discounts'))
           },
           {
             path: 'loginweb/:runner',
-            lazy: makeLazyFunc(import('./screens/WebView'))
+            lazy: makeLazyFunc(() => import('./screens/WebView'))
           },
           {
             path: 'settings/:type',
-            lazy: makeLazyFunc(import('./screens/Settings'))
+            lazy: makeLazyFunc(() => import('./screens/Settings'))
           },
           {
             path: 'wine-manager',
-            lazy: makeLazyFunc(import('./screens/WineManager'))
+            lazy: makeLazyFunc(() => import('./screens/WineManager'))
           },
           {
             path: 'download-manager',
-            lazy: makeLazyFunc(import('./screens/DownloadManager'))
+            lazy: makeLazyFunc(() => import('./screens/DownloadManager'))
           },
           {
             path: 'accessibility',
-            lazy: makeLazyFunc(import('./screens/Accessibility'))
+            lazy: makeLazyFunc(() => import('./screens/Accessibility'))
           },
           {
             path: 'support',
-            lazy: makeLazyFunc(import('./screens/Support'))
+            lazy: makeLazyFunc(() => import('./screens/Support'))
           },
           {
             path: 'console',
-            lazy: makeLazyFunc(import('./screens/ConsoleMode'))
+            lazy: makeLazyFunc(() => import('./screens/ConsoleMode'))
           },
           {
             path: '*',

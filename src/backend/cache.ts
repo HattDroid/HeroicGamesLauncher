@@ -1,5 +1,5 @@
 import './constants/portable'
-import Store from 'electron-store'
+import Store from 'common/cached_store'
 
 export default class CacheStore<ValueType, KeyType extends string = string> {
   private readonly store: Store

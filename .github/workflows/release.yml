@@ -17,12 +17,16 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
     steps:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/install-deps
-      - name: All unit tests
+      - name: Unit tests, part ${{ matrix.part }} of 3
         run: |
-          pnpm exec jest --silent --json --outputFile=jest.json > jest.log 2>&1 || true
+          pnpm exec jest --shard=${{ matrix.part }}/3 --silent --json --outputFile=jest.json > jest.log 2>&1 || true
           node .github/scripts/report-tests.mjs
 
   windows:
@@ -33,8 +37,6 @@ jobs:
       - uses: ./.github/actions/install-deps
       - name: Check types
         run: pnpm codecheck
-      - name: Unit tests
-        run: pnpm exec jest --selectProjects Backend -t "searchForExecutableOnPath|replacePathPrefix|buildPowerShellCommand" --testPathPattern "path.test|portable.test|__tests__.launcher.test"
       - name: Build
         run: pnpm dist:win
       - name: Test the packaged app

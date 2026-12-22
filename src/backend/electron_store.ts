@@ -1,5 +1,6 @@
 import './constants/portable'
-import Store from 'electron-store'
+import type Store from 'electron-store'
+import CachedStore from 'common/cached_store'
 
 import {
   StoreStructure,
@@ -12,11 +13,11 @@ import { Get } from 'type-fest'
 export class TypeCheckedStoreBackend<
   Name extends ValidStoreName
 > implements TypeCheckedStore<Name> {
-  private store: Store
+  private store: CachedStore
 
   constructor(name: Name, options: Store.Options<StoreStructure[Name]>) {
     // @ts-expect-error This looks like a bug in electron-store's type definitions
-    this.store = new Store(options)
+    this.store = new CachedStore(options)
   }
 
   public has(key: string) {
