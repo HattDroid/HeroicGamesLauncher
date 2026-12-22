@@ -10,8 +10,6 @@ files:
   - '!build/bin/*'
   - build/bin/legendary.LICENSE
   - '!build/icons/*'
-  # Already bundled into the interface
-  - '!node_modules/{fuse.js,intro.js,intro.js-react,react-markdown,rehype-raw,simple-keyboard}/**/*'
 
 asarUnpack:
   - build/icon.png
