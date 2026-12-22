@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'
 
 # Annotations are readable on the run page without opening the log
 function Note($kind, $text) {
-  Write-Host "::$kind::$("$text".Replace('%', '%25').Replace("`r", '').Replace("`n", '%0A'))"
+  Write-Host "::${kind}::$("$text".Replace('%', '%25').Replace("`r", '').Replace("`n", '%0A'))"
 }
 trap { Note 'error' "script line $($_.InvocationInfo.ScriptLineNumber): $_"; exit 1 }
 if (-not (Test-Path "$App\Heroic.exe")) {
@@ -18,12 +18,15 @@ Copy-Item -Recurse $App $root
 $exe = "$root\Heroic.exe"
 $data = "$root\data"
 Note 'notice' ('{0:N0} MB unpacked' -f ((Get-ChildItem -Recurse $root | Measure-Object Length -Sum).Sum / 1MB))
+$largest = Get-ChildItem -Recurse -File $root | Sort-Object Length -Descending | Select-Object -First 22 |
+  ForEach-Object { '{0,6:N1} MB  {1}' -f ($_.Length / 1MB), $_.FullName.Substring($root.Length + 1) }
+Note 'notice' ("Largest files`n" + ($largest -join "`n"))
 
 # A sideloaded .bat, stored with the path of a folder that no longer exists
 $game = "$root\Games\my game (test)"
 New-Item -ItemType Directory -Force $game, "$data\heroic\sideload_apps", "$data\heroic\store" | Out-Null
 Set-Content "$game\start game.bat" "@echo off`r`necho started>>`"%~dp0marker.txt`""
-Set-Content -NoNewline "$data\location.txt" 'Q:\old place\Heroic'
+[IO.File]::WriteAllText("$data\location.txt", 'Q:\old place\Heroic')
 @{ games = @(@{
   runner = 'sideload'; app_name = 'ci-bat'; title = 'CI bat'
   install = @{ executable = 'Q:\old place\Heroic\Games\my game (test)\start game.bat'; platform = 'Windows'; is_dlc = $false }
