@@ -160,11 +160,14 @@ foreach ($start in 4..7) {
   WaitForInterface "after launch $start"
 }
 if (-not (WaitFor 20 { (Graphics).Count -ge 1 })) { Fail 'no graphics process after many launches' }
-$mode = GraphicsMode
 $accel = @(Select-String -Path "$data\logs\heroic.log" -Pattern 'Hardware acceleration:.*' | ForEach-Object { $_.Matches[0].Value })
 $history = "$($modes -join "`n")`nlog:`n$($accel -join "`n")"
-if ($mode -ne $firstMode) { Fail "graphics mode changed from [$firstMode] to [$mode]`n$history" }
-Note 'notice' "ok  graphics mode unchanged after 7 launches`n$history"
+# Chromium gives up on acceleration once this counter gets too high. The mode
+# itself says nothing here, since the build machine has no graphics card.
+$crashes = ((Graphics).CommandLine | Select-String '--gpu-recent-crash-count=(\d+)').Matches[0].Groups[1].Value
+if ($crashes -ne '0') { Fail "Chromium counted $crashes graphics crashes`n$history" }
+if (@($accel | Sort-Object -Unique).Count -ne 1) { Fail "hardware acceleration changed while running`n$history" }
+Note 'notice' "ok  no graphics crashes counted after 7 launches`n$history"
 
 Get-Process Heroic | Stop-Process -Force
 Start-Sleep 2
