@@ -790,8 +790,7 @@ export default class LegendaryGame implements Game {
     const res = await libraryManagerMap['legendary'].runRunnerCommand(command, {
       abortId: this.appName,
       logMessagePrefix: `Syncing saves for ${this.getGameInfo().title}`,
-      onOutput: (output) => (fullOutput += output),
-      waitForChildProcesses: false
+      onOutput: (output) => (fullOutput += output)
     })
 
     if (res.error) {
@@ -921,7 +920,8 @@ export default class LegendaryGame implements Game {
         env,
         wrappers: wrappers,
         logMessagePrefix: `Launching ${gameInfo.title}`,
-        logWriters: gameSettings.verboseLogs ? [logWriter] : []
+        logWriters: gameSettings.verboseLogs ? [logWriter] : [],
+        waitForChildProcesses: true
       }
     )
 

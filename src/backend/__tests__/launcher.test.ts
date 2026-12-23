@@ -24,18 +24,11 @@ describe('callRunner', () => {
 })
 
 describe('buildPowerShellCommand', () => {
-  const backtick = '`'
-  const quote = (value: string) => `"${backtick}"${value}${backtick}""`
-
   it('builds the exact Start-Process invocation with quoting and ExitCode handling', () => {
     const runnerPath = 'C:\\Program Files & Games\\gogdl.exe'
-    const args = [
-      quote('download'),
-      quote('1207664643'),
-      quote('C:\\\\Games & Stuff')
-    ].join(',')
+    const args = `'"download"','"1207664643"','"C:\\Games & Stuff"'`
     const expectedScript =
-      `$process = Start-Process ${quote(runnerPath)} -Wait -NoNewWindow -PassThru ` +
+      `$process = Start-Process '"${runnerPath}"' -Wait -NoNewWindow -PassThru ` +
       `-ArgumentList ${args}; if ($null -eq $process) { exit 1 }; exit $process.ExitCode`
 
     expect(
@@ -44,6 +37,17 @@ describe('buildPowerShellCommand', () => {
         runnerPath
       )
     ).toEqual(['-NoProfile', '-Command', expectedScript])
+  })
+
+  it('passes special characters through unchanged', () => {
+    const [, , script] = buildPowerShellCommand(
+      ['$HOME `n', 'say "hi"', "it's", 'C:\\Games\\'],
+      'game.exe'
+    )
+
+    expect(script).toContain(
+      `'"$HOME \`n"','"say \\"hi\\""','"it''s"','"C:\\Games\\\\"'`
+    )
   })
 
   it('keeps credentials in the command that is executed', () => {

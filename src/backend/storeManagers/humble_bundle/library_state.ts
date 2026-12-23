@@ -533,5 +533,5 @@ async function enrichArtwork() {
   })
 
   rebuildLibrary()
-  sendFrontendMessage('refreshLibrary')
+  sendFrontendMessage('refreshLibrary', 'humble-bundle')
 }

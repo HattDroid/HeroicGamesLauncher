@@ -128,14 +128,13 @@ export default class SteamLibraryManager implements LibraryManager {
     }
 
     logInfo('Refreshing Steam library', LogPrefix.Steam)
-    library.clear()
-    installedGames.clear()
-
     const games = await runAurelia<unknown>(['list']).catch(describeError)
     if (!Array.isArray(games)) {
       logError(['Unable to list Steam games', games], LogPrefix.Steam)
       return { stdout: '', stderr: 'Unable to list Steam games' }
     }
+    library.clear()
+    installedGames.clear()
 
     let skipped = 0
     for (const game of games as Partial<AureliaLibraryGame>[]) {

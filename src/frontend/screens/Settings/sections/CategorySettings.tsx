@@ -14,11 +14,7 @@ import { Icon } from 'frontend/components/UI/basics'
 import { Trash2 } from 'lucide-react'
 
 const CategorySettings = () => {
-  const {
-    customCategories,
-    currentCustomCategories,
-    setCurrentCustomCategories
-  } = useContext(ContextProvider)
+  const { customCategories } = useContext(ContextProvider)
   const { appName, runner } = useContext(SettingsContext)
 
   const [newCategory, setNewCategory] = useState('')
@@ -38,9 +34,6 @@ const CategorySettings = () => {
   }
 
   const handleRemoveCategory = (category: string) => {
-    if (currentCustomCategories.join() === category) {
-      setCurrentCustomCategories([])
-    }
     customCategories.removeCategory(category)
     setCategoryToDelete('')
   }

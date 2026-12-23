@@ -27,6 +27,8 @@ import {
   errorHandler,
   removeQuoteIfNecessary,
   memoryLog,
+  quotePowerShell,
+  quoteWindowsArg,
   sendGameStatusUpdate,
   checkWineBeforeLaunch,
   isMacSonomaOrHigher,
@@ -1574,7 +1576,7 @@ interface RunnerProps {
 
 const commandsRunning: Record<string, Promise<ExecResult>> = {}
 
-let shouldUsePowerShell: boolean | null = null
+let hasPowerShell: boolean | undefined
 
 function appNameFromCommandParts(commandParts: string[], runner: Runner) {
   let appNameIndex = -1
@@ -1623,30 +1625,15 @@ function buildPowerShellCommand(
   commandParts: string[],
   fullRunnerPath: string
 ): string[] {
-  if (fullRunnerPath.toLowerCase().endsWith('.lnk')) {
-    const script =
-      `$process = Start-Process cmd.exe -ArgumentList '/c ""${fullRunnerPath}""' ` +
-      '-Wait -NoNewWindow -PassThru'
-    return [
-      '-NoProfile',
-      '-Command',
-      `${script}; if ($null -eq $process) { exit 1 }; exit $process.ExitCode`
-    ]
-  }
-
-  const argsAsString = commandParts
-    .map((part) => part.replaceAll('\\', '\\\\'))
-    .map((part) => `"\`"${part}\`""`)
-    .join(',')
-  const startProcessParts = [
-    'Start-Process',
-    `"\`"${fullRunnerPath}\`""`,
-    '-Wait',
-    '-NoNewWindow',
-    '-PassThru'
-  ]
-  let script = `$process = ${startProcessParts.join(' ')}`
-  if (argsAsString) script += ` -ArgumentList ${argsAsString}`
+  const isShortcut = fullRunnerPath.toLowerCase().endsWith('.lnk')
+  const file = isShortcut ? 'cmd.exe' : `"${fullRunnerPath}"`
+  const args = isShortcut
+    ? [`/c ""${fullRunnerPath}""`]
+    : commandParts.map(quoteWindowsArg)
+  let script =
+    `$process = Start-Process ${quotePowerShell(file)} ` +
+    '-Wait -NoNewWindow -PassThru'
+  if (args.length) script += ` -ArgumentList ${args.map(quotePowerShell).join(',')}`
   script += '; if ($null -eq $process) { exit 1 }; exit $process.ExitCode'
   return ['-NoProfile', '-Command', script]
 }
@@ -1667,7 +1654,7 @@ async function callRunner(
   commandParts = commandParts.filter(Boolean)
 
   let bin = runner.bin
-  let fullRunnerPath = runner.dir ? join(runner.dir, bin) : bin
+  const fullRunnerPath = runner.dir ? join(runner.dir, bin) : bin
 
   // macOS/Linux: `spawn`ing an executable in the current working directory
   // requires a "./"
@@ -1681,15 +1668,17 @@ async function callRunner(
     fullRunnerPath
   )
 
+  // Only the full path is found when the command runs in another folder
+  if (isWindows) bin = fullRunnerPath
+
   // On Windows: Use PowerShell's `Start-Process` to wait for the process and
   // its children to exit, provided PowerShell is available
-  if (shouldUsePowerShell === null)
-    shouldUsePowerShell =
-      isWindows && !!(await searchForExecutableOnPath('powershell'))
-
-  if (shouldUsePowerShell && options?.waitForChildProcesses !== false) {
-    commandParts = buildPowerShellCommand(commandParts, fullRunnerPath)
-    bin = fullRunnerPath = 'powershell'
+  if (isWindows && options.waitForChildProcesses) {
+    hasPowerShell ??= !!(await searchForExecutableOnPath('powershell'))
+    if (hasPowerShell) {
+      commandParts = buildPowerShellCommand(commandParts, fullRunnerPath)
+      bin = 'powershell'
+    }
   }
 
   const prefix = `${options.logMessagePrefix ?? 'Running command'}:`
@@ -1709,11 +1698,11 @@ async function callRunner(
   const abortController = createAbortController(abortId)
 
   let promise = new Promise<ExecResult>((res, rej) => {
-    // Ending only PowerShell would leave the game or download it started
-    // running. Registered before `spawn` adds its own listener, as the children
-    // can't be found anymore once PowerShell is gone. Steam's commands may
+    // Ending only the process itself would leave the game or download it
+    // started running. Registered before `spawn` adds its own listener, as the
+    // children can't be found anymore once it is gone. Steam's commands may
     // start the shared daemon, which has to stay.
-    if (bin === 'powershell' && runner.name !== 'steam') {
+    if (isWindows && runner.name !== 'steam') {
       abortController.signal.addEventListener('abort', () => {
         if (!child.pid) return
         spawnSync('taskkill', ['/F', '/T', '/PID', `${child.pid}`])

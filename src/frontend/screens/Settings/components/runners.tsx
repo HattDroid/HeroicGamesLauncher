@@ -214,7 +214,7 @@ export const EgsSettings = () => {
           title: 'EGS Sync'
         })
         setEgsPath(newPath === 'unlink' ? '' : newPath)
-        refreshLibrary({ fullRefresh: true, runInBackground: false })
+        refreshLibrary({ runInBackground: false })
       }
       setIsSyncing(false)
     })

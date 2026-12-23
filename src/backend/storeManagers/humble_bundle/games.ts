@@ -96,7 +96,7 @@ function saveInstall(
     install_size: download?.struct.fileSize ?? 0
   })
   updateLibraryEntry(appName)
-  sendFrontendMessage('refreshLibrary')
+  sendFrontendMessage('refreshLibrary', 'humble-bundle')
 }
 
 function showLaunchAborted(log: string, message: string) {
@@ -449,7 +449,7 @@ export default class HumbleBundleGame implements Game {
   async forceUninstall(): Promise<void> {
     removeInstalled(this.appName)
     updateLibraryEntry(this.appName)
-    sendFrontendMessage('refreshLibrary')
+    sendFrontendMessage('refreshLibrary', 'humble-bundle')
   }
 
   async stop(stopWine = true): Promise<void> {

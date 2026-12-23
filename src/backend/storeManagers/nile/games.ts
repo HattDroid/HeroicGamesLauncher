@@ -252,7 +252,8 @@ export default class NileGameManager implements Game {
         env,
         wrappers,
         logMessagePrefix: `Launching ${gameInfo.title}`,
-        logWriters: [logWriter]
+        logWriters: [logWriter],
+        waitForChildProcesses: true
       }
     )
 

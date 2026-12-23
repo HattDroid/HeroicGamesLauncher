@@ -139,8 +139,7 @@ async function getDefaultLegendarySavePath(appName: string): Promise<string> {
     {
       abortId: appName + '-savePath',
       logMessagePrefix: 'Getting default save path',
-      env: game.isNative() ? {} : setupWineEnvVars(gameSettings),
-      waitForChildProcesses: false
+      env: game.isNative() ? {} : setupWineEnvVars(gameSettings)
     }
   )
 

@@ -27,8 +27,7 @@ const node = { name: 'steam', logPrefix: 'Steam', bin: process.execPath }
 describe('callRunner', () => {
   it('keeps a large JSON result complete with fullOutput', async () => {
     const res = await callRunner(['-e', PRINT_GAMES], node as never, {
-      fullOutput: true,
-      waitForChildProcesses: false
+      fullOutput: true
     })
     expect(res.stdout.length).toBeGreaterThan(5 * 1024 * 1024)
     const games = parseAureliaJson<{ app_id: number; name: string }[]>(res)
@@ -38,9 +37,7 @@ describe('callRunner', () => {
   })
 
   it('still caps output without fullOutput', async () => {
-    const res = await callRunner(['-e', PRINT_GAMES, '--'], node as never, {
-      waitForChildProcesses: false
-    })
+    const res = await callRunner(['-e', PRINT_GAMES, '--'], node as never, {})
     expect(res.stdout.length).toBeLessThan(5 * 1024 * 1024)
   })
 })

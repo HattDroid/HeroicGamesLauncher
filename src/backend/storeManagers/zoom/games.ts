@@ -705,6 +705,7 @@ export default class ZoomGame implements Game {
           logMessagePrefix: `Launching ${gameInfo.title}`,
           logWriters: [logWriter],
           abortId: this.id,
+          waitForChildProcesses: true,
           cwd: gameInfo.install.install_path
         }
       )

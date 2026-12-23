@@ -728,6 +728,14 @@ export const spawnAsync = async (
   })
 }
 
+/** A literal string for PowerShell, which also ends one at curly quotes */
+export const quotePowerShell = (text: string) =>
+  `'${text.replace(/['\u2018-\u201b]/g, '$&$&')}'`
+
+/** Quotes an argument the way Windows programs split their command line */
+export const quoteWindowsArg = (arg: string) =>
+  `"${arg.replace(/(\\*)"/g, '$1$1\\"').replace(/\\+$/, '$&$&')}"`
+
 /**
  * Runs a Windows program and waits for it, optionally asking for administrator
  * rights. Everything is quoted: game folders often have spaces in their path.
@@ -737,12 +745,11 @@ export const startWindowsProcess = async (
   args: string[],
   { asAdmin = false, cwd }: { asAdmin?: boolean; cwd?: string } = {}
 ) => {
-  const quote = (text: string) => `'${text.replaceAll("'", "''")}'`
   const quotedArgs = args.map((arg) =>
-    quote(arg.includes(' ') ? `"${arg}"` : arg)
+    quotePowerShell(arg.includes(' ') ? quoteWindowsArg(arg) : arg)
   )
   const script = [
-    `$p = Start-Process -FilePath ${quote(exe)} -Wait -PassThru`,
+    `$p = Start-Process -FilePath ${quotePowerShell(exe)} -Wait -PassThru`,
     asAdmin && '-Verb RunAs',
     args.length && `-ArgumentList ${quotedArgs.join(',')}`
   ]

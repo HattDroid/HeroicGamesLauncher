@@ -35,7 +35,7 @@ function CategoryItem({ name }: { name: string }) {
         <Button
           size="sm"
           onClick={() => {
-            customCategories.renameCategory(name, newName)
+            customCategories.renameCategory(name, newName.trim())
             setMode(undefined)
           }}
           title={t(
@@ -43,7 +43,7 @@ function CategoryItem({ name }: { name: string }) {
             'Confirm rename of "{{oldName}}" as "{{newName}}"',
             { oldName: name, newName }
           )}
-          disabled={!newName.trim() || newName === name}
+          disabled={!newName.trim() || newName.trim() === name}
           icon={<Icon glyph={Check} size="md" />}
         />
       ) : (
@@ -100,7 +100,7 @@ function CategoriesManager() {
 
   const addCategory = () => {
     setNewCategoryName('')
-    customCategories.addCategory(newCategoryName)
+    customCategories.addCategory(newCategoryName.trim())
   }
 
   const categories = customCategories.listCategories()

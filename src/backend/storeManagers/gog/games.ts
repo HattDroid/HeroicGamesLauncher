@@ -619,7 +619,8 @@ export default class GOGGame implements Game {
         env,
         wrappers,
         logMessagePrefix: `Launching ${gameInfo.title}`,
-        logWriters: [logWriter]
+        logWriters: [logWriter],
+        waitForChildProcesses: true
       }
     )
 
@@ -810,8 +811,7 @@ export default class GOGGame implements Game {
         {
           abortId: this.id,
           logMessagePrefix: `Syncing saves for ${gameInfo.title}`,
-          onOutput: (chunk) => (output += chunk),
-          waitForChildProcesses: false
+          onOutput: (chunk) => (output += chunk)
         }
       )
 

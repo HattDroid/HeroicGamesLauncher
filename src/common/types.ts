@@ -606,6 +606,7 @@ export interface CallRunnerOptions {
   ) => void
   abortId?: string
   cwd?: string
+  /** For games: on Windows, also wait for what the program started */
   waitForChildProcesses?: boolean
   // Keep all of stdout, untrimmed
   fullOutput?: boolean
@@ -693,11 +694,8 @@ export type RecentGame = {
 
 export type HiddenGame = RecentGame
 
-export type FavouriteGame = HiddenGame
-
 export type RefreshOptions = {
   checkForUpdates?: boolean
-  fullRefresh?: boolean
   library?: Runner | 'all'
   runInBackground?: boolean
 }

@@ -1806,7 +1806,8 @@ export default class SteamGame implements Game {
           {
             abortId: this.id,
             logWriters: [logWriter],
-            onOutput: platformInstall.onOutput
+            onOutput: platformInstall.onOutput,
+            waitForChildProcesses: true
           }
         )
         await platformInstall.settle()

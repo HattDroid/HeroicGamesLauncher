@@ -2,7 +2,6 @@ import React, { PureComponent } from 'react'
 
 import {
   ConnectivityStatus,
-  FavouriteGame,
   GameInfo,
   GameStatus,
   HiddenGame,
@@ -112,7 +111,6 @@ interface StateProps {
     email?: string
   }
   wineVersions: WineVersionInfo[]
-  error: boolean
   gameUpdates: string[]
   language: string
   libraryStatus: GameStatus[]
@@ -124,7 +122,7 @@ interface StateProps {
   refreshingInTheBackground: boolean
   hiddenGames: HiddenGame[]
   shownGames: HiddenGame[]
-  favouriteGames: FavouriteGame[]
+  favouriteGames: HiddenGame[]
   customCategories: Record<string, string[]>
   currentCustomCategories: string[]
   theme: string
@@ -287,7 +285,6 @@ class GlobalState extends PureComponent<Props> {
       email: humbleBundleConfigStore.get_nodefault('userData.email')
     },
     wineVersions: wineDownloaderInfoStore.get('wine-releases', []),
-    error: false,
     gameUpdates: JSON.parse(storage.getItem('updates') || '[]'),
     language: this.props.i18n.language,
     libraryStatus: [],
@@ -491,84 +488,69 @@ class GlobalState extends PureComponent<Props> {
   getCurrentCustomCategories = () =>
     Array.from(new Set(this.state.currentCustomCategories)).sort()
 
+  private storeCustomCategories = (categories: Record<string, string[]>) => {
+    this.setState({ customCategories: categories })
+    configStore.set('games.customCategories', categories)
+  }
+
   setCustomCategory = (newCategory: string) => {
-    const newCustomCategories = {
-      ...this.state.customCategories,
-      [newCategory]: []
-    }
+    const { customCategories, currentCustomCategories } = this.state
+    // Adding it again must not empty it
+    if (customCategories[newCategory]) return
 
     // when adding a new category, if there are categories selected, select the new
     // one too so the game doesn't disappear form the library
-    let newCurrentCustomCategories = this.state.currentCustomCategories
-    if (this.state.currentCustomCategories.length > 0) {
-      newCurrentCustomCategories = [...newCurrentCustomCategories, newCategory]
+    if (currentCustomCategories.length > 0) {
+      this.setCurrentCustomCategories([...currentCustomCategories, newCategory])
     }
-
-    this.setState({
-      customCategories: newCustomCategories,
-      currentCustomCategories: newCurrentCustomCategories
-    })
-    configStore.set('games.customCategories', newCustomCategories)
+    this.storeCustomCategories({ ...customCategories, [newCategory]: [] })
   }
 
   removeCustomCategory = (category: string) => {
     if (!this.state.customCategories[category]) return
 
-    const newCustomCategories = { ...this.state.customCategories }
-    delete newCustomCategories[category]
-    this.setState({ customCategories: newCustomCategories })
-
-    const updatedCategories = this.getCurrentCustomCategories().filter(
-      (cat) => cat !== category
-    )
+    const others = { ...this.state.customCategories }
+    delete others[category]
+    this.storeCustomCategories(others)
     this.setCurrentCustomCategories(
-      updatedCategories.length ? updatedCategories : ['preset_uncategorized']
+      this.state.currentCustomCategories.filter((cat) => cat !== category)
     )
-    configStore.set('games.customCategories', newCustomCategories)
   }
 
   renameCustomCategory = (oldName: string, newName: string) => {
-    if (!this.state.customCategories[oldName]) return
+    const { [oldName]: games, ...others } = this.state.customCategories
+    if (!games) return
 
-    const newCustomCategories = { ...this.state.customCategories }
-    newCustomCategories[newName] = newCustomCategories[oldName]
-    delete newCustomCategories[oldName]
-
-    this.setState({ customCategories: newCustomCategories })
-    configStore.set('games.customCategories', newCustomCategories)
-
-    const newCurrentCustomCategories = this.state.currentCustomCategories.map(
-      (cat) => (cat === oldName ? newName : cat)
+    // Renaming to a category which exists puts the games of both together
+    this.storeCustomCategories({
+      ...others,
+      [newName]: Array.from(new Set([...(others[newName] ?? []), ...games]))
+    })
+    this.setCurrentCustomCategories(
+      this.state.currentCustomCategories.map((cat) =>
+        cat === oldName ? newName : cat
+      )
     )
-    this.setCurrentCustomCategories(newCurrentCustomCategories)
   }
 
   addGameToCustomCategory = (category: string, appName: string) => {
-    const newCustomCategories = {
-      ...this.state.customCategories,
-      [category]: [...(this.state.customCategories[category] || []), appName]
-    }
-
-    this.setState({
-      customCategories: newCustomCategories
+    const { customCategories } = this.state
+    this.storeCustomCategories({
+      ...customCategories,
+      [category]: Array.from(
+        new Set([...(customCategories[category] ?? []), appName])
+      )
     })
-    configStore.set('games.customCategories', newCustomCategories)
   }
 
   removeGameFromCustomCategory = (category: string, appName: string) => {
-    if (!this.state.customCategories[category]) return
+    const { customCategories } = this.state
+    if (!customCategories[category]) return
 
-    const newCustomCategories = {
-      ...this.state.customCategories,
-      [category]: this.state.customCategories[category].filter(
-        (game) => game !== appName
-      )
-    }
-
-    this.setState({
-      customCategories: newCustomCategories
+    this.storeCustomCategories({
+      ...customCategories,
+      [category]: customCategories[category].filter((game) => game !== appName)
     })
-    configStore.set('games.customCategories', newCustomCategories)
   }
 
   handleShowDialogModal = ({
@@ -619,19 +601,8 @@ class GlobalState extends PureComponent<Props> {
 
     if (!steamConfigStore.get('isLoggedIn', false)) return
 
-    // Refresh directly: a startup refresh may still be running and would make
-    // refreshLibrary bail out.
-    try {
-      await window.api.refreshLibrary('steam')
-    } catch (error) {
-      window.api.logError(`Steam library refresh failed: ${String(error)}`)
-      return
-    }
-
-    this.updateSteam({
-      username: steamConfigStore.get_nodefault('username'),
-      library: loadLibrary('steam')
-    })
+    this.updateSteam({ username: steamConfigStore.get_nodefault('username') })
+    await this.refreshLibrary({ library: 'steam' })
   }
 
   handleExperimentalFeatures = (value: ExperimentalFeatures) => {
@@ -783,15 +754,7 @@ class GlobalState extends PureComponent<Props> {
       })
 
       await this.loadSteamUsers()
-      this.enableStoreFilter('steam')
-      // The startup refresh may still be running; refresh Steam directly so the
-      // new session's library is not dropped by refreshLibrary's guard.
-      try {
-        await window.api.refreshLibrary('steam')
-      } catch (error) {
-        window.api.logError(`Steam library refresh failed: ${String(error)}`)
-      }
-      this.updateSteam({ library: loadLibrary('steam') })
+      this.handleSuccessfulLogin('steam')
     }
 
     return response
@@ -863,41 +826,51 @@ class GlobalState extends PureComponent<Props> {
     }[store]
   }
 
-  refresh = async (
-    library?: Runner | 'all',
-    checkUpdates = false
-  ): Promise<void> => {
-    let updates = this.state.gameUpdates
-    if (checkUpdates) {
-      try {
-        updates = await window.api.checkGameUpdates()
-      } catch (error) {
-        window.api.logError(`Game update check failed: ${String(error)}`)
-      }
-    }
+  private refreshTask?: Promise<void>
+  private nextRefresh?: RefreshOptions
 
-    this.updateLibraries(undefined, {
-      gameUpdates: updates,
-      refreshing: false,
-      refreshingInTheBackground: true
-    })
+  refreshLibrary = async (options: RefreshOptions): Promise<void> => {
+    if (this.refreshTask) {
+      // The running refresh may miss what just changed, so another one follows
+      const next = this.nextRefresh ?? options
+      this.nextRefresh = {
+        library: next.library === options.library ? next.library : 'all',
+        checkForUpdates: next.checkForUpdates || options.checkForUpdates,
+        runInBackground: true
+      }
+      return this.refreshTask
+    }
+    this.refreshTask = this.runRefreshes(options)
+    try {
+      await this.refreshTask
+    } finally {
+      this.refreshTask = undefined
+    }
   }
 
-  refreshLibrary = async ({
+  private runRefreshes = async (first: RefreshOptions) => {
+    let options: RefreshOptions | undefined = first
+    while (options) {
+      await this.runRefresh(options)
+      options = this.nextRefresh
+      this.nextRefresh = undefined
+    }
+  }
+
+  private runRefresh = async ({
     checkForUpdates,
     runInBackground = true,
-    library = undefined
-  }: RefreshOptions): Promise<void> => {
-    if (this.state.refreshing) return
-
+    library = 'all'
+  }: RefreshOptions) => {
     this.setState({
       refreshing: true,
       refreshingInTheBackground: runInBackground
     })
     window.api.logInfo(`Refreshing ${library} Library`)
+    const finished = { refreshing: false, refreshingInTheBackground: true }
     try {
       const runners = [library]
-      if (library && library !== 'all') {
+      if (library !== 'all') {
         // Stores with an account but without games did not load yet
         for (const store of storeKeys) {
           const { runner, read } = stores[store]
@@ -907,11 +880,24 @@ class GlobalState extends PureComponent<Props> {
         }
       }
       await Promise.all(runners.map((it) => window.api.refreshLibrary(it)))
-      return await this.refresh(library, checkForUpdates)
     } catch (error) {
       window.api.logError(`Library refresh failed: ${String(error)}`)
-      this.setState({ refreshing: false, refreshingInTheBackground: true })
+      this.setState(finished)
+      return
     }
+
+    let gameUpdates: string[] | undefined
+    if (checkForUpdates) {
+      try {
+        gameUpdates = await window.api.checkGameUpdates()
+      } catch (error) {
+        window.api.logError(`Game update check failed: ${String(error)}`)
+      }
+    }
+    this.updateLibraries(undefined, {
+      ...finished,
+      ...(gameUpdates && { gameUpdates })
+    })
   }
 
   // A library refresh sends its games one by one. Applying them together saves
@@ -1293,7 +1279,6 @@ class GlobalState extends PureComponent<Props> {
           installingEpicGame,
           setLanguage: this.setLanguage,
           isRTL,
-          refresh: this.refresh,
           refreshLibrary: this.refreshLibrary,
           hiddenGames: this.keep('hiddenGames', {
             list: hiddenGames,

@@ -544,6 +544,7 @@ export async function launchGame(
           wrappers,
           // Lets Stop end the game and everything it started
           abortId: appName,
+          waitForChildProcesses: true,
           logWriters: [logWriter],
           logMessagePrefix: LogPrefix.Backend
         }

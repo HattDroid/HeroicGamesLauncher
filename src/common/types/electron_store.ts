@@ -7,7 +7,6 @@ import {
   UserInfo,
   RecentGame,
   HiddenGame,
-  FavouriteGame,
   DMQueueElement,
   GOGLoginData,
   AppSettings,
@@ -41,7 +40,7 @@ export interface StoreStructure {
       hidden: HiddenGame[]
       // Unhidden games hidden by default
       shown?: HiddenGame[]
-      favourites: FavouriteGame[]
+      favourites: HiddenGame[]
       customCategories: Record<string, string[]>
     }
     theme: string

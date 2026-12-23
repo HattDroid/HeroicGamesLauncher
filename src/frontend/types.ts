@@ -11,6 +11,8 @@ import {
   DownloadManagerState,
   ExperimentalFeatures,
   GameSettings,
+  HiddenGame,
+  RefreshOptions,
   WikiInfo,
   ExtraInfo,
   Status,
@@ -28,7 +30,6 @@ import { SteamAccount, SteamLoginData } from 'common/types/steam'
 export interface ContextType {
   /** The games of every store and the added ones */
   allGames: GameInfo[]
-  error: boolean
   gameUpdates: string[]
   isRTL: boolean
   isFullscreen: boolean
@@ -41,7 +42,6 @@ export interface ContextType {
   platform: NodeJS.Platform | 'unknown'
   isIntelMac: boolean
   isLinuxArm: boolean
-  refresh: (library: Runner, checkUpdates?: boolean) => Promise<void>
   refreshLibrary: (options: RefreshOptions) => Promise<void>
   refreshing: boolean
   refreshingInTheBackground: boolean
@@ -171,23 +171,11 @@ export type DialogModalOptions = {
   stopInstallAppName?: string
 }
 
-interface HiddenGame {
-  appName: string
-  title: string
-}
-
 export interface InstallProgress {
   bytes?: number
   eta: string
   folder?: string
   percent: number
-}
-
-type RefreshOptions = {
-  checkForUpdates?: boolean
-  fullRefresh?: boolean
-  library?: Runner | 'all'
-  runInBackground?: boolean
 }
 
 declare global {
