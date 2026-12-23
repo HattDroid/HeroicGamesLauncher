@@ -336,7 +336,7 @@ interface AsyncIPCFunctions {
   ) => Promise<void>
   repair: (appName: string, runner: Runner) => Promise<void>
   moveInstall: (args: MoveGameArgs) => Promise<MoveGameOutcome>
-  importGame: (args: ImportGameArgs) => StatusPromise
+  importGame: (args: ImportGameArgs) => Promise<void>
   updateGame: (args: UpdateParams) => Promise<void>
   changeInstallPath: (args: MoveGameArgs) => Promise<void>
   egsSync: (arg: string) => Promise<string>

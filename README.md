@@ -127,6 +127,10 @@ to keep it open next to the page.
 - When Steam refuses to start a game, the reason is shown instead of nothing.
 - A Steam cloud save conflict you dismiss stays marked as open, and is no longer
 	reported as solved.
+- Removing a sideloaded game also removes its shortcuts.
+- Uninstalling a game no longer complains about Steam running when the game was
+  never added to it, and a failed uninstall is no longer reported as done.
+- Environment variables work for GOG, Amazon and Zoom games on Windows.
 - Importing a backup keeps sideloaded games in the library.
 - The Epic, itch.io and Steam login windows can be used with a controller.
 - Store pages open logged in.

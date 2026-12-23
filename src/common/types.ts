@@ -592,6 +592,7 @@ export interface CallRunnerOptions {
   logWriters?: LogWriter[]
   logSanitizer?: (line: string) => string
   env?: Record<string, string> | NodeJS.ProcessEnv
+  /** Programs to start the command with (MangoHud, GameMode, ...) */
   wrappers?: string[]
   onOutput?: (
     output: string,

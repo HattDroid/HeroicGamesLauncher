@@ -11,8 +11,6 @@ import {
   readFileSync,
   writeFileSync,
   readdirSync,
-  copyFile,
-  rm,
   mkdirSync,
   rmSync
 } from 'graceful-fs'
@@ -39,7 +37,7 @@ import {
 } from '../launcher'
 import {
   chmod,
-  copyFile as copyFilePromise,
+  copyFile,
   readFile,
   stat,
   writeFile
@@ -73,6 +71,10 @@ type ReleasesResponse = {
   }[]
 }
 
+/** The version in the first line of a file, empty if there is none */
+const readVersion = (file: string) =>
+  existsSync(file) ? readFileSync(file, 'utf-8').split('\n')[0] : ''
+
 export async function installOrUpdateTool(tool: Tool) {
   if (tool.os !== process.platform) return
 
@@ -90,30 +92,27 @@ export async function installOrUpdateTool(tool: Tool) {
   }
   const { name, browser_download_url: downloadUrl } = asset
 
-  const latestVersion = name.replace('.tar.gz', '').replace('.tar.xz', '')
-  const latestVersionArchivePath = `${toolsPath}/${tool.name}/${name}`
+  const latestVersion = name.replace(/\.tar\.[gx]z/, '')
+  const toolFolder = join(toolsPath, tool.name)
+  const archive = join(toolFolder, name)
+  const versionFile = join(toolFolder, `latest_${tool.name}`)
+  const extractDestination = join(toolFolder, latestVersion)
 
-  const installedVersionStorage = `${toolsPath}/${tool.name}/latest_${tool.name}`
-  let installedVersion = ''
-  if (existsSync(installedVersionStorage)) {
-    installedVersion = readFileSync(installedVersionStorage)
-      .toString()
-      .split('\n')[0]
+  if (
+    readVersion(versionFile) === latestVersion &&
+    existsSync(extractDestination)
+  ) {
+    return
   }
 
-  const alreadyUpToDate =
-    installedVersion === latestVersion &&
-    existsSync(join(toolsPath, tool.name, installedVersion))
-  if (alreadyUpToDate) return
-
-  mkdirSync(join(toolsPath, tool.name), { recursive: true })
+  mkdirSync(extractDestination, { recursive: true })
 
   logInfo([`Updating ${tool.name} to:`, latestVersion], LogPrefix.ToolInstaller)
 
   try {
     await downloadFile({
       url: downloadUrl,
-      dest: latestVersionArchivePath,
+      dest: archive,
       abortSignal: createAbortController(tool.name).signal
     })
   } catch (error) {
@@ -122,19 +121,17 @@ export async function installOrUpdateTool(tool: Tool) {
       LogPrefix.ToolInstaller
     )
 
-    let title = ''
-    let message = ''
-
-    if (tool.name === 'dxmt') {
-      title = i18next.t('box.error.dxmt.title')
-      message = i18next.t('box.error.dxmt.message')
-    } else {
-      title = i18next.t('box.error.dxvk.title')
-      message = i18next.t('box.error.dxvk.message')
-    }
+    // Would look like a finished installation
+    rmSync(extractDestination, { recursive: true, force: true })
     showDialogBoxModalAuto({
-      title,
-      message,
+      title: i18next.t(
+        tool.name === 'dxmt' ? 'box.error.dxmt.title' : 'box.error.dxvk.title'
+      ),
+      message: i18next.t(
+        tool.name === 'dxmt'
+          ? 'box.error.dxmt.message'
+          : 'box.error.dxvk.message'
+      ),
       type: 'ERROR'
     })
     return
@@ -142,17 +139,15 @@ export async function installOrUpdateTool(tool: Tool) {
 
   logInfo(`Downloaded ${tool.name}, extracting...`, LogPrefix.ToolInstaller)
 
-  const extractDestination = join(toolsPath, tool.name, latestVersion)
-  mkdirSync(extractDestination, { recursive: true })
   const { error } = await extractFiles({
-    path: latestVersionArchivePath,
+    path: archive,
     destination: extractDestination,
     strip: tool.strip ?? 1
   })
-  rmSync(latestVersionArchivePath)
+  rmSync(archive)
 
   if (!error) {
-    writeFileSync(installedVersionStorage, latestVersion)
+    writeFileSync(versionFile, latestVersion)
     logInfo(`${tool.name} updated!`, LogPrefix.ToolInstaller)
   }
 }
@@ -180,9 +175,7 @@ const setDllOverride = async (
 
 export const DXVK = {
   getLatest: async () => {
-    if (isWindows) {
-      return
-    }
+    if (isWindows) return
     if (!isOnline()) {
       logWarning(
         'App offline, skipping possible DXVK update.',
@@ -255,15 +248,10 @@ export const DXVK = {
       return true
     }
 
-    if (isMac && tool !== 'dxvk') {
-      return true
-    }
+    if (isMac && tool !== 'dxvk') return true
 
-    const prefix = gameSettings.winePrefix
-    const winePrefix = prefix.replace('~', userHome)
-    const isValidPrefix = existsSync(`${winePrefix}/.update-timestamp`)
-
-    if (!isValidPrefix) {
+    const winePrefix = gameSettings.winePrefix.replace('~', userHome)
+    if (!existsSync(join(winePrefix, '.update-timestamp'))) {
       logWarning(
         'DXVK cannot be installed on a Proton or a invalid prefix!',
         LogPrefix.ToolInstaller
@@ -272,89 +260,51 @@ export const DXVK = {
       return true
     }
 
-    tool = isMac ? 'dxvk-macOS' : tool
+    if (isMac) tool = 'dxvk-macOS'
+    const toolFolder = join(toolsPath, tool)
+    const latestFile = join(toolFolder, `latest_${tool}`)
+    if (!existsSync(latestFile)) {
+      logWarning(`${tool} not found!`, LogPrefix.ToolInstaller)
+      await DXVK.getLatest()
+    }
+    const version = readVersion(latestFile)
+    if (!version) return false
 
-    const is64bitPrefix = existsSync(`${winePrefix}/drive_c/windows/syswow64`)
-
+    const windows = join(winePrefix, 'drive_c', 'windows')
+    const is64bitPrefix = existsSync(join(windows, 'syswow64'))
     if (!is64bitPrefix) {
       logWarning('32-bit prefix detected!', LogPrefix.ToolInstaller)
     }
-
-    if (!existsSync(`${toolsPath}/${tool}/latest_${tool}`)) {
-      logWarning('dxvk not found!', LogPrefix.ToolInstaller)
-      await DXVK.getLatest()
-    }
-
-    const globalVersion = readFileSync(`${toolsPath}/${tool}/latest_${tool}`)
-      .toString()
-      .split('\n')[0]
-
-    const toolPathx32 = `${toolsPath}/${tool}/${globalVersion}/${
-      tool === 'vkd3d' ? 'x86' : 'x32'
-    }`
-
-    const dlls32 = readdirSync(toolPathx32)
-
-    const toolPathx64 = `${toolsPath}/${tool}/${globalVersion}/x64`
-    const dlls64 = readdirSync(toolPathx64)
-
-    const currentVersionCheck = `${winePrefix}/current_${tool}`
-    let currentVersion = ''
-
-    if (existsSync(currentVersionCheck)) {
-      currentVersion = readFileSync(currentVersionCheck)
-        .toString()
-        .split('\n')[0]
-    }
-
-    const dlls = is64bitPrefix ? [...dlls64, ...dlls32] : dlls32
+    const folder32 = tool === 'vkd3d' ? 'x86' : 'x32'
+    const folders = is64bitPrefix
+      ? [
+          ['x64', 'system32'],
+          [folder32, 'syswow64']
+        ]
+      : [[folder32, 'system32']]
+    const dlls = folders.flatMap(([folder, target]) =>
+      readdirSync(join(toolFolder, version, folder)).map((dll) => ({
+        dll,
+        source: join(toolFolder, version, folder, dll),
+        target: join(windows, target, dll)
+      }))
+    )
+    const dllNames = new Set(dlls.map(({ dll }) => dll))
+    const installedFile = join(winePrefix, `current_${tool}`)
 
     if (action === 'restore') {
-      logInfo(`Removing ${tool} version information`, LogPrefix.ToolInstaller)
-      if (existsSync(currentVersionCheck)) {
-        rm(currentVersionCheck, { force: true }, (err) => {
-          if (err) {
-            logError(
-              [`Error removing ${tool} version information`, err],
-              LogPrefix.ToolInstaller
-            )
-          }
-        })
-      }
-
-      logInfo('Removing DLL overrides', LogPrefix.ToolInstaller)
-
-      dlls.forEach((dll) => void setDllOverride(gameSettings, dll, 'delete'))
-
-      logInfo('Removing DXVK DLLs', LogPrefix.ToolInstaller)
-
-      // removing DXVK dlls
-      let dllsToRemove
-      if (is64bitPrefix) {
-        dllsToRemove = [
-          ...dlls64.map(
-            (dll) => `${winePrefix}/drive_c/windows/system32/${dll}`
-          ),
-          ...dlls32.map(
-            (dll) => `${winePrefix}/drive_c/windows/syswow64/${dll}`
-          )
-        ]
-      } else {
-        dllsToRemove = dlls32.map(
-          (dll) => `${winePrefix}/drive_c/windows/system32/${dll}`
-        )
-      }
-      dllsToRemove.forEach((dllFile) => {
+      logInfo(`Removing ${tool}`, LogPrefix.ToolInstaller)
+      rmSync(installedFile, { force: true })
+      dllNames.forEach((dll) => void setDllOverride(gameSettings, dll, 'delete'))
+      dlls.forEach(({ target }) => {
         try {
-          rmSync(dllFile)
+          rmSync(target)
         } catch (err) {
-          logError([`Error removing ${dllFile}`, err], LogPrefix.ToolInstaller)
+          logError([`Error removing ${target}`, err], LogPrefix.ToolInstaller)
         }
       })
 
-      // Restore stock Wine libraries
       logInfo('Restoring Wine stock DLLs', LogPrefix.ToolInstaller)
-
       await runWineCommand({
         gameSettings,
         commandParts: ['wineboot', '-u'],
@@ -364,148 +314,82 @@ export const DXVK = {
       return true
     }
 
-    logInfo([`installing ${tool} on...`, prefix], LogPrefix.ToolInstaller)
-
-    if (currentVersion === globalVersion) {
+    if (readVersion(installedFile) === version) {
       logInfo(`${tool} already installed!`, LogPrefix.ToolInstaller)
       return true
     }
 
-    // copy the new dlls to the prefix
-    const copyTasks: Promise<void>[] = []
-    if (is64bitPrefix) {
-      dlls32.forEach((dll) => {
-        copyTasks.push(
-          copyFilePromise(
-            `${toolPathx32}/${dll}`,
-            `${winePrefix}/drive_c/windows/syswow64/${dll}`
-          )
-        )
-      })
-      dlls64.forEach((dll) => {
-        copyTasks.push(
-          copyFilePromise(
-            `${toolPathx64}/${dll}`,
-            `${winePrefix}/drive_c/windows/system32/${dll}`
-          )
-        )
-      })
-    } else {
-      dlls32.forEach((dll) => {
-        copyTasks.push(
-          copyFilePromise(
-            `${toolPathx32}/${dll}`,
-            `${winePrefix}/drive_c/windows/system32/${dll}`
-          )
-        )
-      })
-    }
-
+    logInfo([`installing ${tool} on...`, winePrefix], LogPrefix.ToolInstaller)
     try {
-      await Promise.all(copyTasks)
-    } catch (err) {
-      logError(
-        [`Error when copying ${tool} DLLs`, err],
-        LogPrefix.ToolInstaller
+      await Promise.all(
+        dlls.map(({ source, target }) => copyFile(source, target))
       )
-      return false
-    }
-
-    dlls.forEach((dll) => void setDllOverride(gameSettings, dll, 'add'))
-
-    //locate and copy nvngx.dll to support DLSS on Nvidia GPUs
-    if (tool === 'dxvk-nvapi' && action === 'backup') {
-      try {
-        let nvngx_path = get_nvngx_path()
-        if (nvngx_path.length !== 0) {
-          nvngx_path += '/nvidia/wine'
-          const copyDlls = ['nvngx.dll', '_nvngx.dll']
-          copyDlls.forEach((dll) => {
-            copyFile(
-              `${nvngx_path}/${dll}`,
-              `${winePrefix}/drive_c/windows/system32/${dll}`,
-              (err) => {
-                if (err) {
-                  logError(
-                    [`Error when copying ${dll}`, err],
-                    LogPrefix.ToolInstaller
-                  )
-                }
-              }
-            )
-          })
-          const regModNvngx = [
-            'reg',
-            'add',
-            'HKEY_LOCAL_MACHINE\\SOFTWARE\\NVIDIA Corporation\\Global\\NGXCore',
-            '/v',
-            'FullPath',
-            '/d',
-            'C:\\windows\\system32',
-            '/f'
-          ]
-          await runWineCommand({
-            gameSettings,
-            commandParts: regModNvngx,
-            wait: true,
-            protonVerb: 'run'
-          })
-        } else {
-          logWarning(
-            'Could not find nvngx.dll for DLSS!',
-            LogPrefix.ToolInstaller
-          )
-        }
-      } catch (err) {
-        logError([`Error when finding nvngx.dll`, err], LogPrefix.ToolInstaller)
+      dllNames.forEach((dll) => void setDllOverride(gameSettings, dll, 'add'))
+      if (tool === 'dxvk-nvapi') {
+        await installDlss(gameSettings, join(windows, 'system32'))
       }
-    }
-
-    try {
-      writeFileSync(currentVersionCheck, globalVersion)
+      writeFileSync(installedFile, version)
+      return true
     } catch (err) {
-      logError(
-        [`Error when writing ${tool} version`, err],
-        LogPrefix.ToolInstaller
-      )
+      logError([`Error when installing ${tool}`, err], LogPrefix.ToolInstaller)
       return false
     }
-    return true
+  }
+}
+
+/** Copies the files of the Nvidia driver which DLSS needs into the prefix */
+async function installDlss(gameSettings: GameSettings, system32: string) {
+  try {
+    const driverFolder = get_nvngx_path()
+    if (!driverFolder) {
+      logWarning('Could not find nvngx.dll for DLSS!', LogPrefix.ToolInstaller)
+      return
+    }
+    await Promise.all(
+      ['nvngx.dll', '_nvngx.dll'].map((dll) =>
+        copyFile(join(driverFolder, 'nvidia/wine', dll), join(system32, dll))
+      )
+    )
+    await runWineCommand({
+      gameSettings,
+      commandParts: [
+        'reg',
+        'add',
+        'HKEY_LOCAL_MACHINE\\SOFTWARE\\NVIDIA Corporation\\Global\\NGXCore',
+        '/v',
+        'FullPath',
+        '/d',
+        'C:\\windows\\system32',
+        '/f'
+      ],
+      wait: true,
+      protonVerb: 'run'
+    })
+  } catch (err) {
+    logError(['Error when installing nvngx.dll', err], LogPrefix.ToolInstaller)
   }
 }
 
 let installingComponent = ''
 export const Winetricks = {
   download: async () => {
-    if (isWindows) {
-      return
-    }
+    if (isWindows || !isOnline()) return
 
-    const url =
-      'https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks'
     const path = `${toolsPath}/winetricks`
-
-    if (!isOnline()) {
-      return
-    }
-
     try {
-      logInfo('Downloading Winetricks', LogPrefix.WineTricks)
       const lastDownload = await stat(path).catch(() => null)
       const oneWeekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000
       if (!lastDownload || lastDownload.mtimeMs < oneWeekAgo) {
-        const { data } = await axiosClient.get<string>(url, {
-          responseType: 'text'
-        })
+        logInfo('Downloading Winetricks', LogPrefix.WineTricks)
+        const { data } = await axiosClient.get<string>(
+          'https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks',
+          { responseType: 'text' }
+        )
         await writeFile(path, data)
       }
       await chmod(path, 0o755)
-      return
     } catch (error) {
-      return logWarning(
-        ['Error Downloading Winetricks', error],
-        LogPrefix.WineTricks
-      )
+      logWarning(['Error Downloading Winetricks', error], LogPrefix.WineTricks)
     }
   },
   runWithArgs: async (
@@ -518,37 +402,24 @@ export const Winetricks = {
       libraryManagerMap[runner].getGame(appName)
     )
 
-    const { wineVersion } = gameSettings
-
-    if (!(await validWine(wineVersion))) {
-      return
-    }
+    if (!(await validWine(gameSettings.wineVersion))) return
 
     let winetricks = `${toolsPath}/winetricks`
     const gui = args.includes('--gui')
 
-    if (!existsSync(winetricks)) {
-      await Winetricks.download()
-    }
+    if (!existsSync(winetricks)) await Winetricks.download()
 
     if (await isUmuSupported(gameSettings)) {
       winetricks = await getUmuPath()
 
-      if (args.includes('-q')) {
-        args.splice(args.indexOf('-q'), 1)
-      }
-
-      if (gui) {
-        args.splice(args.indexOf('--gui'), 1)
-        args.unshift('')
-      } else {
-        args.unshift('winetricks')
-      }
+      // Umu has its own way to say these
+      args = args.filter((arg) => arg !== '-q' && arg !== '--gui')
+      args.unshift(gui ? '' : 'winetricks')
     }
 
     const { winePrefix, wineVersion: alwaysWine_wineVersion } =
       await getWineFromProton(gameSettings)
-    return new Promise<string[] | null>((resolve) => {
+    return new Promise<string[]>((resolve) => {
       const wineBin = alwaysWine_wineVersion.bin
       // We have to run Winetricks with an actual `wine` binary, meaning we
       // might need to set some environment variables differently than normal
@@ -596,20 +467,17 @@ export const Winetricks = {
       const appendMessage = (message: string) => {
         // Don't store more than 100 messages, to not
         // fill the storage and make render still fast
-        if (executeMessages.length > 100) {
-          executeMessages.shift()
-        }
+        if (executeMessages.length > 100) executeMessages.shift()
         executeMessages.push(message)
         progressUpdated = true
       }
       const sendProgress = setInterval(() => {
-        if (progressUpdated) {
-          sendFrontendMessage('progressOfWinetricks', {
-            messages: executeMessages,
-            installingComponent
-          })
-          progressUpdated = false
-        }
+        if (!progressUpdated) return
+        progressUpdated = false
+        sendFrontendMessage('progressOfWinetricks', {
+          messages: executeMessages,
+          installingComponent
+        })
       }, 1000)
 
       Winetricks.checkDependencies(envs, appendMessage)
@@ -618,12 +486,16 @@ export const Winetricks = {
 
       const child = spawn(winetricks, args, { env: envs })
 
-      const output: string[] = []
+      let output = ''
+      const finish = () => {
+        clearInterval(sendProgress)
+        resolve(output.split('\n').filter(Boolean))
+      }
 
       child.stdout.setEncoding('utf8')
       child.stdout.on('data', (data: string) => {
         if (returnOutput) {
-          output.push(data)
+          output += data
         } else {
           appendMessage(data)
           logInfo(data, LogPrefix.WineTricks)
@@ -646,22 +518,16 @@ export const Winetricks = {
           }),
           type: 'ERROR'
         })
-        clearInterval(sendProgress)
-        resolve(returnOutput ? output : null)
+        finish()
       })
 
-      child.on('exit', () => {
+      // What it started may go on writing, but a list has to be complete
+      child.on(returnOutput ? 'close' : 'exit', () => {
         sendFrontendMessage('progressOfWinetricks', {
           messages: ['Done'],
           installingComponent
         })
-        clearInterval(sendProgress)
-        resolve(returnOutput ? output : null)
-      })
-
-      child.on('close', () => {
-        clearInterval(sendProgress)
-        resolve(returnOutput ? output : null)
+        finish()
       })
     })
   },
@@ -669,47 +535,26 @@ export const Winetricks = {
     await Winetricks.runWithArgs(runner, appName, ['-q', '--gui'])
   },
   listAvailable: async (runner: Runner, appName: string) => {
-    try {
-      const dlls: string[] = []
-      const outputDlls = await Winetricks.runWithArgs(
+    const names: string[] = []
+    for (const category of ['dlls', 'fonts']) {
+      const lines = await Winetricks.runWithArgs(
         runner,
         appName,
-        ['dlls', 'list'],
+        [category, 'list'],
         true
       )
-      if (outputDlls) {
-        // the output is an array of strings, the first word is the component name
-        outputDlls.forEach((component: string) =>
-          dlls.push(component.split(' ', 1)[0])
-        )
-      }
-
-      const fonts: string[] = []
-      const outputFonts = await Winetricks.runWithArgs(
-        runner,
-        appName,
-        ['fonts', 'list'],
-        true
-      )
-      if (outputFonts) {
-        // the output is an array of strings, the first word is the font name
-        outputFonts.forEach((font: string) => fonts.push(font.split(' ', 1)[0]))
-      }
-      return [...dlls, ...fonts]
-    } catch {
-      return []
+      // The first word of each line is the name of the component
+      names.push(...(lines ?? []).map((line) => line.split(' ', 1)[0]))
     }
+    return names
   },
   listInstalled: async (game: Game) => {
     const gameSettings = await getToolSettings(game)
     const { winePrefix } = await getWineFromProton(gameSettings)
-    const winetricksLogPath = join(winePrefix, 'winetricks.log')
-    try {
-      const winetricksLog = await readFile(winetricksLogPath, 'utf8')
-      return winetricksLog.split('\n').filter(Boolean)
-    } catch {
-      return []
-    }
+    const log = await readFile(join(winePrefix, 'winetricks.log'), 'utf8').catch(
+      () => ''
+    )
+    return log.split('\n').filter(Boolean)
   },
   install: async (runner: Runner, appName: string, component: string) => {
     sendFrontendMessage('installing-winetricks-component', component)
@@ -752,9 +597,7 @@ export const Winetricks = {
  * (specifically their Vulkan support) into account
  */
 function getDxvkUrl(): string {
-  if (!isLinux) {
-    return ''
-  }
+  if (!isLinux) return ''
 
   if (any_gpu_supports_version([1, 4, 0])) {
     const instance_version = get_vulkan_instance_version()
@@ -794,9 +637,7 @@ function getDxvkUrl(): string {
  * (specifically their Vulkan support) into account
  */
 function getVkd3dUrl(): string {
-  if (!isLinux) {
-    return ''
-  }
+  if (!isLinux) return ''
 
   if (any_gpu_supports_version([1, 3, 0])) {
     const instance_version = get_vulkan_instance_version()

@@ -66,33 +66,23 @@ export const uninstallGameCallback = async (
   shouldRemovePrefix: boolean,
   shouldRemoveSetting: boolean
 ) => {
-  sendGameStatusUpdate({
-    appName,
-    runner,
-    status: 'uninstalling'
-  })
+  sendGameStatusUpdate({ appName, runner, status: 'uninstalling' })
 
   const game = libraryManagerMap[runner].getGame(appName)
   const { title } = game.getGameInfo()
 
   try {
-    await game.uninstall({ shouldRemovePrefix })
+    const { error } = await game.uninstall({ shouldRemovePrefix })
+    if (error) throw new Error(error)
     if (shouldRemovePrefix) await removePrefix(appName, runner)
     if (shouldRemoveSetting) removeSettingsAndLogs(appName, runner)
 
     notify({ title, body: i18next.t('notify.uninstalled') })
     logInfo('Finished uninstalling', LogPrefix.Backend)
   } catch (error) {
-    notify({
-      title,
-      body: i18next.t('notify.error.uninstall')
-    })
+    notify({ title, body: i18next.t('notify.error.uninstall') })
     logError(error, LogPrefix.Backend)
   }
 
-  sendGameStatusUpdate({
-    appName,
-    runner,
-    status: 'done'
-  })
+  sendGameStatusUpdate({ appName, runner, status: 'done' })
 }

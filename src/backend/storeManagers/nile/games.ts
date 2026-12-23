@@ -37,6 +37,7 @@ import { isLinux, isWindows } from 'backend/constants/environment'
 
 import {
   DownloadProgress,
+  execFailure,
   getAppSettings,
   launchParameters,
   missingGameInfo,
@@ -223,7 +224,6 @@ export default class NileGameManager implements Game {
       {
         abortId: this.id,
         env,
-        wrappers,
         logMessagePrefix: `Launching ${gameInfo.title}`,
         logWriters: [logWriter],
         waitForChildProcesses: true
@@ -255,7 +255,7 @@ export default class NileGameManager implements Game {
     if (!install_path) {
       const error = `Could not find install path for ${this.id}`
       logError(error, LogPrefix.Nile)
-      return { stderr: '', stdout: '', error }
+      return execFailure(error)
     }
 
     logDebug([this.id, 'is installed at', install_path], LogPrefix.Nile)

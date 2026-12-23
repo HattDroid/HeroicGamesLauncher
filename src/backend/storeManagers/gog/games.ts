@@ -77,6 +77,7 @@ import { installLanguageArgs } from './metadata'
 
 import {
   DownloadProgress,
+  execFailure,
   getAppSettings,
   launchParameters,
   missingGameInfo,
@@ -564,7 +565,6 @@ export default class GOGGame implements Game {
       {
         abortId: this.id,
         env,
-        wrappers,
         logMessagePrefix: `Launching ${gameInfo.title}`,
         logWriters: [logWriter],
         waitForChildProcesses: true
@@ -632,7 +632,7 @@ export default class GOGGame implements Game {
    */
   async repair(): Promise<ExecResult> {
     if (!(await GOGUser.getCredentials())) {
-      return { stderr: 'Unable to repair game, no credentials', stdout: '' }
+      return execFailure('Unable to repair game, no credentials')
     }
     // Most of the data provided here is discarded and read from manifest instead
     const { install } = this.getGameInfo()

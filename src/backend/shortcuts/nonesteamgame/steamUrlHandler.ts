@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, unlinkSync, writeFileSync } from 'graceful-fs'
+import { mkdirSync, rmSync, writeFileSync } from 'graceful-fs'
 import { join } from 'path'
 import { tmpdir } from 'os'
 import { logError, logInfo, logWarning, LogPrefix } from 'backend/logger'
@@ -50,15 +50,11 @@ async function addNonSteamGameViaUrlHandler(props: {
   launchOptions: string
   icon?: string
 }): Promise<boolean> {
-  if (!isLinux || isFlatpak) {
-    return false
-  }
+  if (!isLinux || isFlatpak) return false
 
   try {
     const wrapperFile = steamShortcutWrapperPath(props.gameInfo)
-    if (!existsSync(wrapperDir)) {
-      mkdirSync(wrapperDir, { recursive: true })
-    }
+    mkdirSync(wrapperDir, { recursive: true })
 
     const iconLine = props.icon
       ? `Icon=${escapeDesktopValue(props.icon)}\n`
@@ -103,11 +99,8 @@ function removeSteamShortcutWrapper(gameInfo: {
   runner: string
 }) {
   const wrapperFile = steamShortcutWrapperPath(gameInfo)
-  if (!existsSync(wrapperFile)) {
-    return
-  }
   try {
-    unlinkSync(wrapperFile)
+    rmSync(wrapperFile, { force: true })
   } catch (error) {
     logWarning(
       [`Failed to remove ${wrapperFile} with:`, error],

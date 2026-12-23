@@ -25,7 +25,6 @@ export interface InstallResult {
 
 export type RemoveArgs = {
   shouldRemovePrefix?: boolean
-  deleteFiles?: boolean
 }
 
 export interface Game {

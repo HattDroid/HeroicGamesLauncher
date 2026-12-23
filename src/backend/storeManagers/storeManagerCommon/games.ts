@@ -1,4 +1,5 @@
 import {
+  ExecResult,
   GameInfo,
   GameSettings,
   InstallProgress,
@@ -99,6 +100,13 @@ export function logGamesList(
     `Games List:\n${lines.join('\n')}\n\nTotal: ${lines.length}\n`
   )
 }
+
+/** The result of a command that could not do its work */
+export const execFailure = (error: string): ExecResult => ({
+  stdout: '',
+  stderr: error,
+  error
+})
 
 /** The parameters of a launch option, the other types change what is started */
 export const launchParameters = (option?: LaunchOption) =>
@@ -218,9 +226,7 @@ export async function prepareStoreLaunch(
   const env: NodeJS.ProcessEnv = {
     ...process.env,
     ...setupWrapperEnvVars({ appName, appRunner: runner }),
-    ...(isWindows && runner !== 'legendary'
-      ? {}
-      : setupEnvVars(gameSettings, gameInfo.install.install_path)),
+    ...setupEnvVars(gameSettings, gameInfo.install.install_path),
     ...getKnownFixesEnvVariables(appName, runner)
   }
 
@@ -229,8 +235,10 @@ export async function prepareStoreLaunch(
     prepared.mangoHudCommand,
     prepared.gameModeBin,
     prepared.gameScopeCommand,
-    // Zoom starts its Wine games with runWineCommand, which adds umu itself
-    steamRuntime?.length && (isNative || runner !== 'zoom')
+    // The other stores start Wine games with runWineCommand, which adds umu
+    // itself. Doing it here as well would run umu inside umu.
+    steamRuntime?.length &&
+      (isNative || ['legendary', 'gog', 'nile'].includes(runner))
       ? [...steamRuntime]
       : undefined
   )
@@ -373,38 +381,21 @@ export async function launchGame(
   args: string[] = []
 ): Promise<boolean> {
   const gameInfo = game.getGameInfo()
-  const appName = gameInfo.app_name
-  const runner = gameInfo.runner
-
-  let {
-    install: { executable }
-  } = gameInfo
-
-  const { browserUrl, customUserAgent, launchFullScreen, launchUrl } = gameInfo
-
-  const { targetExe } = await GameConfig.get(appName).getSettings()
-  if (targetExe) executable = targetExe
+  const { app_name: appName, runner, install, browserUrl, launchUrl } = gameInfo
+  const settings = await getAppSettings(appName)
+  const executable = settings.targetExe || install.executable
 
   if (browserUrl) {
-    sendGameStatusUpdate({
-      appName,
-      runner: gameInfo.runner,
-      status: 'playing'
-    })
-
+    sendGameStatusUpdate({ appName, runner, status: 'playing' })
     try {
       return await openNewBrowserGameWindow({
         browserUrl,
         abortId: appName,
-        customUserAgent,
-        launchFullScreen
+        customUserAgent: gameInfo.customUserAgent,
+        launchFullScreen: gameInfo.launchFullScreen
       })
     } finally {
-      sendGameStatusUpdate({
-        appName,
-        runner: gameInfo.runner,
-        status: 'done'
-      })
+      sendGameStatusUpdate({ appName, runner, status: 'done' })
     }
   }
 
@@ -418,145 +409,73 @@ export async function launchGame(
     )
     if (isWindows) {
       await shell.openExternal(launchUrl)
-      return true
+    } else {
+      await runWineCommand({
+        gameSettings: settings,
+        commandParts: ['start', launchUrl],
+        wait: false,
+        protonVerb: 'run'
+      })
     }
-
-    const gameSettings = await getAppSettings(appName)
-    await runWineCommand({
-      gameSettings,
-      commandParts: ['start', launchUrl],
-      wait: false,
-      protonVerb: 'run'
-    })
     return true
   }
+  if (!executable) return false
 
   const preset =
     runner === 'sideload' && gameInfo.presetId
       ? getSideloadPreset(gameInfo.presetId)
       : undefined
-  const presetLaunchArgs = preset
-    ? getSideloadPresetLaunchArgs(preset, process.platform)
-    : []
-  const presetLaunchEnv = preset ? getSideloadPresetLaunchEnv(preset) : {}
-
-  const gameSettings = await getAppSettings(appName)
-  const { launcherArgs } = gameSettings
-  const extraArgs = [
-    ...shlex.split(launcherArgs ?? ''),
-    ...presetLaunchArgs,
+  const commandParts = [
+    ...shlex.split(settings.launcherArgs ?? ''),
+    ...(preset ? getSideloadPresetLaunchArgs(preset, process.platform) : []),
     ...args
   ]
-  const extraArgsJoined = extraArgs.join(' ')
 
-  if (executable) {
-    const isNative = game.isNative()
-    const {
-      success: launchPrepSuccess,
-      failureReason: launchPrepFailReason,
-      rpcClient,
-      mangoHudCommand,
-      gameScopeCommand,
-      gameModeBin,
-      steamRuntime
-    } = await prepareLaunch(gameSettings, logWriter, gameInfo, isNative)
+  const prepared = await prepareStoreLaunch(game, appName, runner, logWriter)
+  if (!prepared) return false
+  const { gameSettings, isNative, rpcClient, env, wrappers } = prepared
 
-    if (!launchPrepSuccess) {
-      logWriter.logError(['Launch aborted:', launchPrepFailReason])
-      launchCleanup(rpcClient)
-      showDialogBoxModalAuto({
-        title: i18next.t('box.error.launchAborted'),
-        message: launchPrepFailReason!,
-        type: 'ERROR'
-      })
-      return false
-    }
+  sendGameStatusUpdate({ appName, runner, status: 'playing' })
+  logInfo(
+    `launching ${isNative ? '' : 'non-'}native: ${executable} ${commandParts.join(' ')}`,
+    LogPrefix.Backend
+  )
 
-    if (!isNative) {
-      await prepareWineLaunch(game, logWriter)
-    }
-
-    const wrappers = setupWrappers(
-      gameSettings,
-      mangoHudCommand,
-      gameModeBin,
-      gameScopeCommand,
-      // `steamRuntime` is the path to umu if the Steam runtime option is
-      // enabled. If we are running a game with Wine, we end up calling
-      // `runWineCommand` below. That function automatically adds an umu wrapper
-      // for us. If we thus add umu here again, we'd end up running umu inside
-      // umu, which won't go well. So, only add the wrapper here if we're
-      // running a native game
-      isNative && steamRuntime?.length ? [...steamRuntime] : undefined
-    )
-
-    const env = {
-      ...setupWrapperEnvVars({ appName, appRunner: runner }),
-      ...setupEnvVars(gameSettings, gameInfo.install.install_path),
-      ...getKnownFixesEnvVariables(appName, runner)
-    }
-
-    sendGameStatusUpdate({
-      appName,
-      runner: gameInfo.runner,
-      status: 'playing'
-    })
-
-    // Native
-    if (isNative) {
-      logInfo(
-        `launching native sideloaded game: ${executable} ${extraArgsJoined}`,
+  if (isNative) {
+    try {
+      await access(executable, FS_CONSTANTS.X_OK)
+    } catch {
+      logWarning(
+        'File not executable, changing permissions temporarily',
         LogPrefix.Backend
       )
-
-      try {
-        await access(executable, FS_CONSTANTS.X_OK)
-      } catch {
-        logWarning(
-          'File not executable, changing permissions temporarily',
-          LogPrefix.Backend
-        )
-        // On Mac, it gives an error when changing the permissions of the file inside the app bundle. But we need it for other executables like scripts.
-        if (isLinux || (isMac && !executable.endsWith('.app'))) {
-          await chmod(executable, 0o775)
-        }
+      // On Mac, it gives an error when changing the permissions of the file inside the app bundle. But we need it for other executables like scripts.
+      if (isLinux || (isMac && !executable.endsWith('.app'))) {
+        await chmod(executable, 0o775)
       }
-
-      if (wrappers.length > 0) {
-        extraArgs.unshift(...wrappers, executable)
-        executable = extraArgs.shift()!
-      }
-
-      await callRunner(
-        extraArgs,
-        {
-          name: runner,
-          logPrefix: LogPrefix.Backend,
-          bin: basename(executable),
-          dir: dirname(executable)
-        },
-        {
-          env,
-          wrappers,
-          // Lets Stop end the game and everything it started
-          abortId: appName,
-          waitForChildProcesses: true,
-          logWriters: [logWriter],
-          logMessagePrefix: LogPrefix.Backend
-        }
-      )
-
-      launchCleanup(rpcClient)
-      return true
     }
 
-    logInfo(
-      `launching non-native sideloaded: ${executable} ${extraArgsJoined}`,
-      LogPrefix.Backend
+    await callRunner(
+      commandParts,
+      {
+        name: runner,
+        logPrefix: LogPrefix.Backend,
+        bin: basename(executable),
+        dir: dirname(executable)
+      },
+      {
+        env,
+        wrappers,
+        // Lets Stop end the game and everything it started
+        abortId: appName,
+        waitForChildProcesses: true,
+        logWriters: [logWriter],
+        logMessagePrefix: LogPrefix.Backend
+      }
     )
-
+  } else {
     await runWineCommand({
-      commandParts: [executable, ...extraArgs],
+      commandParts: [executable, ...commandParts],
       gameSettings,
       wait: true,
       protonVerb: 'waitforexitandrun',
@@ -564,14 +483,12 @@ export async function launchGame(
       options: {
         wrappers,
         logWriters: [logWriter],
-        env: { ...env, ...presetLaunchEnv },
+        env: { ...env, ...(preset ? getSideloadPresetLaunchEnv(preset) : {}) },
         logMessagePrefix: LogPrefix.Backend
       }
     })
-
-    launchCleanup(rpcClient)
-
-    return true
   }
-  return false
+
+  launchCleanup(rpcClient)
+  return true
 }

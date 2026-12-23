@@ -70,6 +70,7 @@ import { libraryManagerMap } from '..'
 import { getZoomScreenshots } from './screenshots'
 
 import {
+  execFailure,
   getAppSettings,
   launchParameters,
   missingGameInfo,
@@ -129,7 +130,7 @@ export default class ZoomGame implements Game {
       `Import game not fully implemented for Zoom: ${this.id}`,
       LogPrefix.Zoom
     )
-    return { stdout: '', stderr: 'Import not fully implemented' }
+    return execFailure('Import not fully implemented')
   }
 
   async install({
@@ -726,7 +727,7 @@ export default class ZoomGame implements Game {
 
   async repair(): Promise<ExecResult> {
     logWarning(`Repair not implemented for Zoom: ${this.id}`, LogPrefix.Zoom)
-    return { stdout: '', stderr: 'Repair not implemented' }
+    return execFailure('Repair not implemented')
   }
 
   async syncSaves(): Promise<CloudSyncResult> {

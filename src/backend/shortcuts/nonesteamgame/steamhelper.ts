@@ -1,13 +1,12 @@
 import { crc32 } from 'zlib'
-import { existsSync, mkdirSync } from 'graceful-fs'
+import { mkdirSync, rmSync } from 'graceful-fs'
 import { join } from 'path'
 import { GameInfo } from 'common/types'
 import { logError, logInfo, LogPrefix } from 'backend/logger'
 import {
   checkImageExistsAlready,
   createImage,
-  downloadImage,
-  removeImage
+  downloadImage
 } from '../utils'
 import { nativeImage } from 'electron'
 import { getMainWindow } from 'backend/main_window'
@@ -26,27 +25,32 @@ const generateImage = async (
   )
 }
 
+export type GridAppIDs = {
+  /** Used for Big Picture grids */
+  bigPictureAppID: string
+  /** Used for all other grids */
+  otherGridAppID: string
+}
+
+const gridFiles = (steamUserConfigDir: string, { otherGridAppID }: GridAppIDs) => {
+  const file = join(steamUserConfigDir, 'grid', otherGridAppID)
+  return {
+    coverArt: file + coverArtSufix,
+    headerArt: file + pictureExt,
+    backGroundArt: file + backGroundArtSufix,
+    logoArt: file + logoArtSufix
+  }
+}
+
 async function prepareImagesForSteam(props: {
   steamUserConfigDir: string
-  appID: {
-    bigPictureAppID: string
-    otherGridAppID: string
-  }
+  appID: GridAppIDs
   gameInfo: GameInfo
   steamID: string | undefined
 }) {
-  const gridFolder = join(props.steamUserConfigDir, 'grid')
-  const coverArt = join(gridFolder, props.appID.otherGridAppID + coverArtSufix)
-  const headerArt = join(gridFolder, props.appID.otherGridAppID + pictureExt)
-  const backGroundArt = join(
-    gridFolder,
-    props.appID.otherGridAppID + backGroundArtSufix
-  )
-  const logoArt = join(gridFolder, props.appID.otherGridAppID + logoArtSufix)
-
-  if (!existsSync(gridFolder)) {
-    mkdirSync(gridFolder)
-  }
+  const files = gridFiles(props.steamUserConfigDir, props.appID)
+  const { coverArt, headerArt, backGroundArt, logoArt } = files
+  mkdirSync(join(props.steamUserConfigDir, 'grid'), { recursive: true })
 
   logInfo(
     `Prepare Steam images for ${props.gameInfo.title}`,
@@ -95,28 +99,15 @@ async function prepareImagesForSteam(props: {
       Buffer.from(transparentSteamLogoHex, 'hex'),
       logoArt
     )
-    if (error) {
-      errors.push(error)
-    }
+    if (error) errors.push(error)
   }
 
   for (const [key, imgUrl] of images) {
-    if (!checkImageExistsAlready(key) && imgUrl) {
-      if (!imgUrl.startsWith('data:')) {
-        const error = await downloadImage(imgUrl, key)
-        if (error) {
-          errors.push(error)
-        }
-      } else {
-        const image = nativeImage.createFromDataURL(imgUrl).toJPEG(90)
-
-        const error = createImage(image, key)
-
-        if (error) {
-          errors.push(error)
-        }
-      }
-    }
+    if (!imgUrl || checkImageExistsAlready(key)) continue
+    const error = imgUrl.startsWith('data:')
+      ? createImage(nativeImage.createFromDataURL(imgUrl).toJPEG(90), key)
+      : await downloadImage(imgUrl, key)
+    if (error) errors.push(error)
   }
 
   if (errors.length > 0) {
@@ -129,59 +120,23 @@ async function prepareImagesForSteam(props: {
     )
   }
 
-  return { coverArt, headerArt, backGroundArt, logoArt }
+  return files
 }
 
-function removeImagesFromSteam(props: {
-  steamUserConfigDir: string
-  appID: {
-    bigPictureAppID: string
-    otherGridAppID: string
-  }
-  gameInfo: GameInfo
-}) {
-  const gridFolder = join(props.steamUserConfigDir, 'grid')
-  const coverArt = join(gridFolder, props.appID.otherGridAppID + coverArtSufix)
-  const headerArt = join(gridFolder, props.appID.otherGridAppID + pictureExt)
-  const backGroundArt = join(
-    gridFolder,
-    props.appID.otherGridAppID + backGroundArtSufix
-  )
-  const bigPictureArt = join(
-    gridFolder,
-    props.appID.bigPictureAppID + pictureExt
-  )
-  const logoArt = join(gridFolder, props.appID.otherGridAppID + logoArtSufix)
-
-  if (!existsSync(gridFolder)) {
-    return
-  }
-
-  logInfo(
-    `Remove Steam images for ${props.gameInfo.title}`,
-    LogPrefix.Shortcuts
-  )
-
-  const errors: string[] = []
-  const images = [coverArt, headerArt, backGroundArt, bigPictureArt, logoArt]
-
-  images.forEach((image) => {
-    if (checkImageExistsAlready(image)) {
-      const error = removeImage(image)
-      if (error) {
-        errors.push(error)
-      }
+function removeImagesFromSteam(steamUserConfigDir: string, appID: GridAppIDs) {
+  const files = [
+    ...Object.values(gridFiles(steamUserConfigDir, appID)),
+    join(steamUserConfigDir, 'grid', appID.bigPictureAppID + pictureExt)
+  ]
+  for (const file of files) {
+    try {
+      rmSync(file, { force: true })
+    } catch (error) {
+      logError(
+        [`Could not remove the Steam image ${file}:`, error],
+        LogPrefix.Shortcuts
+      )
     }
-  })
-
-  if (errors.length > 0) {
-    logError(
-      [
-        `Removing Steam images for ${props.gameInfo.title} failed with:\n`,
-        errors.join('\n')
-      ],
-      LogPrefix.Shortcuts
-    )
   }
 }
 
@@ -195,14 +150,12 @@ function generatePreliminaryId(exe: string, appname: string) {
   return (BigInt(top) << BigInt(32)) | BigInt(0x02000000)
 }
 
-// Used for Big Picture Grids
-function generateAppId(exe: string, appname: string) {
-  return String(generatePreliminaryId(exe, appname))
-}
-
-// Used for all other Grids
-function generateShortAppId(exe: string, appname: string) {
-  return String(generatePreliminaryId(exe, appname) >> BigInt(32))
+function gridAppIDs(exe: string, appname: string): GridAppIDs {
+  const id = generatePreliminaryId(exe, appname)
+  return {
+    bigPictureAppID: String(id),
+    otherGridAppID: String(id >> BigInt(32))
+  }
 }
 
 // Used as appid in shortcuts.vdf
@@ -214,8 +167,7 @@ function generateShortcutId(exe: string, appname: string) {
 
 export {
   prepareImagesForSteam,
-  generateAppId,
-  generateShortAppId,
+  gridAppIDs,
   generateShortcutId,
   removeImagesFromSteam
 }

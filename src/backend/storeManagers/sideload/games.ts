@@ -7,23 +7,20 @@ import {
   CloudSyncResult
 } from 'common/types'
 import { libraryStore } from './electronStores'
-import { killPattern, sendGameStatusUpdate, shutdownWine } from '../../utils'
+import { killPattern, shutdownWine } from '../../utils'
 import { sendFrontendMessage } from '../../ipc'
-import { logInfo, LogPrefix, logWarning } from 'backend/logger'
-import { basename, dirname } from 'path'
-import { existsSync, rmSync } from 'graceful-fs'
-import i18next from 'i18next'
+import { logWarning } from 'backend/logger'
+import { basename } from 'path'
+import { existsSync } from 'graceful-fs'
 import {
   addShortcuts as addShortcutsUtil,
   removeShortcuts as removeShortcutsUtil
 } from '../../shortcuts/shortcuts/shortcuts'
-import { notify } from '../../dialog/dialog'
 import {
   getAppSettings,
   launchGame
 } from 'backend/storeManagers/storeManagerCommon/games'
-import { Game, InstallResult, RemoveArgs } from 'common/types/game_manager'
-import { removePrefix } from 'backend/utils/uninstaller'
+import { Game, InstallResult } from 'common/types/game_manager'
 import { removeRecentGame } from 'backend/recent_games/recent_games'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
@@ -79,60 +76,27 @@ export default class SideloadGame implements Game {
   }
 
   async stop(): Promise<void> {
-    const {
-      install: { executable = undefined },
-      launchUrl
-    } = this.getGameInfo()
+    const { install, launchUrl } = this.getGameInfo()
+    const executable = install?.executable
 
     if (executable) killPattern(basename(executable))
 
     if ((executable || launchUrl) && !this.isNative()) {
-      const gameSettings = await this.getSettings()
-      shutdownWine(gameSettings)
+      await shutdownWine(await this.getSettings())
     }
   }
 
-  async uninstall({
-    shouldRemovePrefix,
-    deleteFiles = false
-  }: RemoveArgs): Promise<ExecResult> {
-    sendGameStatusUpdate({
-      appName: this.id,
-      runner: 'sideload',
-      status: 'uninstalling'
-    })
+  async uninstall(): Promise<ExecResult> {
+    // These need the title and program of the game, which are gone afterwards
+    await removeShortcutsUtil(this)
+    await removeNonSteamGame(this)
+    await removeRecentGame(this.id)
 
-    const {
-      title,
-      install: { executable }
-    } = this.getGameInfo()
-
-    if (shouldRemovePrefix) {
-      removePrefix(this.id, 'sideload')
-    }
     libraryStore.set(
       'games',
       libraryStore.get('games', []).filter((game) => game.app_name !== this.id)
     )
     sendFrontendMessage('refreshLibrary', 'sideload')
-
-    if (deleteFiles && executable !== undefined) {
-      rmSync(dirname(executable), { recursive: true, force: true })
-    }
-
-    notify({ title, body: i18next.t('notify.uninstalled') })
-
-    removeShortcutsUtil(this)
-    removeRecentGame(this.id)
-    removeNonSteamGame(this)
-
-    sendGameStatusUpdate({
-      appName: this.id,
-      runner: 'sideload',
-      status: 'done'
-    })
-
-    logInfo('finished uninstalling', LogPrefix.Backend)
     return { stderr: '', stdout: '' }
   }
 
@@ -148,17 +112,13 @@ export default class SideloadGame implements Game {
   }
 
   async getExtraInfo(): Promise<ExtraInfo> {
-    const title = this.getGameInfo().title ?? ''
-    const screenshots = await getSteamScreenshotsByTitle(title)
-
     return {
-      about: {
-        description: '',
-        shortDescription: ''
-      },
+      about: { description: '', shortDescription: '' },
       reqs: [],
       storeUrl: '',
-      screenshots
+      screenshots: await getSteamScreenshotsByTitle(
+        this.getGameInfo().title ?? ''
+      )
     }
   }
 

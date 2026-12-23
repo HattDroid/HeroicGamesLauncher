@@ -1634,11 +1634,17 @@ async function callRunner(
   commandParts = commandParts.filter(Boolean)
 
   let bin = runner.bin
-  const fullRunnerPath = runner.dir ? join(runner.dir, bin) : bin
+  let fullRunnerPath = runner.dir ? join(runner.dir, bin) : bin
 
-  // macOS/Linux: `spawn`ing an executable in the current working directory
-  // requires a "./"
-  if (!isWindows && !isAbsolute(bin) && runner.dir) bin = './' + bin
+  if (options.wrappers?.length) {
+    // The first one is started, and starts everything after it
+    commandParts.unshift(...options.wrappers.slice(1), fullRunnerPath)
+    bin = fullRunnerPath = options.wrappers[0]
+  } else if (!isWindows && !isAbsolute(bin) && runner.dir) {
+    // macOS/Linux: `spawn`ing an executable in the current working directory
+    // requires a "./"
+    bin = './' + bin
+  }
 
   // Build the redacted command before any PowerShell rewriting: the
   // sensitive flags are part of the original arguments, not the wrapper.
@@ -1755,7 +1761,7 @@ async function callRunner(
         }
       }
 
-      errorHandler(error, appName, runner.name)
+      errorHandler(String(error?.message ?? error), appName, runner.name)
 
       logError(
         ['Error running', 'command', `"${safeCommand}":`, error],
@@ -1786,7 +1792,6 @@ async function callRunner(
  * @param command The runner command that's executed, e.g. install, list, etc.
  * Note that this will be modified, so pass a copy of your actual command parts
  * @param env Enviroment variables to use
- * @param wrappers Wrappers to use (gamemode, steam runtime, etc.)
  * @param runnerPath The full path to the runner executable
  * @returns
  */

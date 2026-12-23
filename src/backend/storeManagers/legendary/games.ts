@@ -778,7 +778,6 @@ export default class LegendaryGame implements Game {
       {
         abortId: this.appName,
         env,
-        wrappers,
         logMessagePrefix: `Launching ${gameInfo.title}`,
         logWriters: gameSettings.verboseLogs ? [logWriter] : [],
         waitForChildProcesses: true

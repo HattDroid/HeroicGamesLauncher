@@ -42,6 +42,7 @@ import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
 import { t } from 'i18next'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import {
+  execFailure,
   getAppSettings,
   launchGame,
   missingGameInfo
@@ -272,10 +273,10 @@ export default class HumbleBundleGame implements Game {
     const item = getLibraryItem(this.appName)
     if (!item) {
       logMissingItem(this.appName)
-      return { stdout: '', stderr: 'Humble item not found' }
+      return execFailure('Humble item not found')
     }
     if (!existsSync(path)) {
-      return { stdout: '', stderr: `Import path does not exist: ${path}` }
+      return execFailure(`Import path does not exist: ${path}`)
     }
 
     const humblePlatform = toHumblePlatform(platform)
@@ -380,8 +381,7 @@ export default class HumbleBundleGame implements Game {
     if (result.status === 'abort') {
       return { stdout: '', stderr: 'Repair aborted', abort: true }
     }
-    const error = result.error ?? 'Repair failed'
-    return { stdout: '', stderr: error, error }
+    return execFailure(result.error ?? 'Repair failed')
   }
 
   async syncSaves(): Promise<CloudSyncResult> {
@@ -401,7 +401,7 @@ export default class HumbleBundleGame implements Game {
         `Uninstall called for ${this.appName} but no install record exists`,
         LogPrefix.HumbleBundle
       )
-      return { stdout: '', stderr: 'Game is not installed' }
+      return execFailure('Game is not installed')
     }
 
     sendStatus(this.appName, 'uninstalling')

@@ -143,11 +143,19 @@ describe('NonSteamGame regressions', () => {
 
     await removeNonSteamGame(makeGameMock())
 
-    expect(removeImagesSpy).toBeCalledWith(
-      expect.objectContaining({
-        appID: { bigPictureAppID: '33554432', otherGridAppID: '0' }
-      })
-    )
+    expect(removeImagesSpy).toBeCalledWith(configDir, {
+      bigPictureAppID: '33554432',
+      otherGridAppID: '0'
+    })
+  })
+
+  test('does not complain about Steam running for a game that was never added', async () => {
+    ;(isSteamRunning as jest.Mock).mockReturnValue(true)
+    prepareUserConfigDir('steam_user')
+
+    await expect(removeNonSteamGame(makeGameMock())).resolves.toBe(true)
+
+    expect(showDialogBoxModalAuto).not.toBeCalled()
   })
 
   test('processes the userdata 0 folder', async () => {

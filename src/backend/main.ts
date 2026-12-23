@@ -12,7 +12,6 @@ import {
   GameStatus,
   MoveGameOutcome,
   Runner,
-  StatusPromise,
   ToolArgs,
   ValidGamepadAction,
   WineInstallation,
@@ -100,6 +99,7 @@ import {
   logError,
   logInfo,
   LogPrefix,
+  RunnerToLogPrefixMap,
   logWarning,
   createGameLogWriter
 } from './logger'
@@ -199,17 +199,11 @@ async function initializeWindow(): Promise<BrowserWindow> {
     setTimeout(async () => {
       // Will download Wine/GPTK if none was found
       const availableWine = await GlobalConfig.get().getAlternativeWine()
-      let shouldDownloadWine = !availableWine.length
-
-      if (isMac && !isIntelMac) {
-        const toolkitDownloaded = availableWine.some(
-          (wine) => wine.type === 'toolkit'
-        )
-
-        if (!toolkitDownloaded) {
-          shouldDownloadWine = true
-        }
-      }
+      const shouldDownloadWine =
+        !availableWine.length ||
+        (isMac &&
+          !isIntelMac &&
+          !availableWine.some(({ type }) => type === 'toolkit'))
 
       const settings = GlobalConfig.get().getSettings()
 
@@ -222,13 +216,8 @@ async function initializeWindow(): Promise<BrowserWindow> {
       }
 
       Winetricks.download()
-      if (shouldDownloadWine) {
-        downloadDefaultWine()
-      }
-
-      if (isMac) {
-        checkRosettaInstall()
-      }
+      if (shouldDownloadWine) downloadDefaultWine()
+      if (isMac) checkRosettaInstall()
     }, 2500)
   }
 
@@ -237,14 +226,6 @@ async function initializeWindow(): Promise<BrowserWindow> {
   mainWindow.setIcon(windowIcon)
   app.commandLine.appendSwitch('enable-spatial-navigation')
 
-  mainWindow.on('maximize', () => sendFrontendMessage('maximized'))
-  mainWindow.on('unmaximize', () => sendFrontendMessage('unmaximized'))
-  mainWindow.on('enter-full-screen', () =>
-    sendFrontendMessage('fullscreen', true)
-  )
-  mainWindow.on('leave-full-screen', () =>
-    sendFrontendMessage('fullscreen', false)
-  )
   mainWindow.on('close', async (e) => {
     e.preventDefault()
 
@@ -275,21 +256,15 @@ async function initializeWindow(): Promise<BrowserWindow> {
     (globalConf.rememberConsoleMode &&
       configStore.get('consoleModeOpen', false))
       ? '/console'
-      : undefined
+      : ''
 
   if (process.env.ELECTRON_RENDERER_URL) {
-    const devUrl = startHash
-      ? `${process.env.ELECTRON_RENDERER_URL}#${startHash}`
-      : process.env.ELECTRON_RENDERER_URL
-    mainWindow.loadURL(devUrl)
+    mainWindow.loadURL(`${process.env.ELECTRON_RENDERER_URL}#${startHash}`)
     // Open the DevTools.
     mainWindow.webContents.openDevTools()
   } else {
     Menu.setApplicationMenu(null)
-    mainWindow.loadFile(
-      join(publicDir, 'index.html'),
-      startHash ? { hash: startHash } : undefined
-    )
+    mainWindow.loadFile(join(publicDir, 'index.html'), { hash: startHash })
   }
 
   // Changelog links workaround
@@ -311,13 +286,25 @@ async function initializeWindow(): Promise<BrowserWindow> {
     setZoom(mainWindow, parseFloat(zoomFactor))
   )
 
+  // Electron resets the zoom each time
   const applyZoom = () => setZoom(mainWindow)
-
-  mainWindow.on('maximize', applyZoom)
-  mainWindow.on('unmaximize', applyZoom)
+  mainWindow.on('maximize', () => {
+    sendFrontendMessage('maximized')
+    applyZoom()
+  })
+  mainWindow.on('unmaximize', () => {
+    sendFrontendMessage('unmaximized')
+    applyZoom()
+  })
+  mainWindow.on('enter-full-screen', () => {
+    sendFrontendMessage('fullscreen', true)
+    applyZoom()
+  })
+  mainWindow.on('leave-full-screen', () => {
+    sendFrontendMessage('fullscreen', false)
+    applyZoom()
+  })
   mainWindow.on('restore', applyZoom)
-  mainWindow.on('enter-full-screen', applyZoom)
-  mainWindow.on('leave-full-screen', applyZoom)
   mainWindow.webContents.on('did-navigate', applyZoom)
 
   return mainWindow
@@ -395,9 +382,7 @@ if (!gotTheLock) {
     }
 
     runOnceWhenOnline(async () => {
-      const isLoggedIn = LegendaryUser.isLoggedIn()
-
-      if (!isLoggedIn) {
+      if (!LegendaryUser.isLoggedIn()) {
         logInfo('User Not Found, removing it from Store', {
           prefix: LogPrefix.Backend,
           forceLog: true
@@ -535,9 +520,7 @@ addOneTimeListener('frontendReady', () => {
   handleProtocol([openUrlArgument, ...process.argv])
 
   // skip the download queue if we are running in CLI mode
-  if (isCLINoGui) {
-    return
-  }
+  if (isCLINoGui) return
 
   setTimeout(() => {
     logInfo('Starting the Download Queue', LogPrefix.Backend)
@@ -559,51 +542,32 @@ process.on('uncaughtException', async (err) => {
   })
 })
 
-let powerId: number | undefined
-let displaySleepId: number | undefined
+type PowerSaveBlocker = Parameters<typeof powerSaveBlocker.start>[0]
+const powerSaveBlockers = new Map<PowerSaveBlocker, number>()
 
 addListener('lock', (e, playing: boolean) => {
-  const isSleepBlocked = powerId !== undefined
-  const isDisplaySleepBlocked = displaySleepId !== undefined
-
-  if (!playing && !isSleepBlocked) {
-    logInfo('Preventing machine to sleep', LogPrefix.Backend)
-    powerId = powerSaveBlocker.start('prevent-app-suspension')
-  }
-
-  if (playing && !isDisplaySleepBlocked) {
-    logInfo('Preventing display to sleep', LogPrefix.Backend)
-    displaySleepId = powerSaveBlocker.start('prevent-display-sleep')
-  }
+  const type = playing ? 'prevent-display-sleep' : 'prevent-app-suspension'
+  if (powerSaveBlockers.has(type)) return
+  logInfo(['Keeping the computer awake:', type], LogPrefix.Backend)
+  powerSaveBlockers.set(type, powerSaveBlocker.start(type))
 })
 
 addListener('unlock', () => {
-  if (powerId !== undefined) {
-    logInfo('Stopping Power Saver Blocker', LogPrefix.Backend)
-    powerSaveBlocker.stop(powerId)
-    powerId = undefined
-  }
-  if (displaySleepId !== undefined) {
-    logInfo('Stopping Display Sleep Blocker', LogPrefix.Backend)
-    powerSaveBlocker.stop(displaySleepId)
-    displaySleepId = undefined
-  }
+  if (!powerSaveBlockers.size) return
+  logInfo('The computer can sleep again', LogPrefix.Backend)
+  powerSaveBlockers.forEach((id) => powerSaveBlocker.stop(id))
+  powerSaveBlockers.clear()
 })
 
 addHandler('checkDiskSpace', async (_e, folder): Promise<DiskSpaceData> => {
   // FIXME: Propagate errors
-
-  const parsedPath = Path.parse(folder)
-
-  const { freeSpace, totalSpace } = await getDiskInfo(parsedPath)
-  const pathIsWritable = await isWritable(parsedPath)
-  const pathIsFlatpakAccessible = isAccessibleWithinFlatpakSandbox(parsedPath)
-
+  const path = Path.parse(folder)
+  const { freeSpace, totalSpace } = await getDiskInfo(path)
   return {
     free: freeSpace,
     diskSize: totalSpace,
-    validPath: pathIsWritable,
-    validFlatpakPath: pathIsFlatpakAccessible,
+    validPath: await isWritable(path),
+    validFlatpakPath: isAccessibleWithinFlatpakSandbox(path),
     message: `${getFileSize(freeSpace)} / ${getFileSize(totalSpace)}`
   }
 })
@@ -671,41 +635,42 @@ addListener('showConfigFileInFolder', async (event, appName) => {
 })
 
 addHandler('runWineCommand', async (e, args) => {
-  const { logToApp, ...rest } = args
+  const { logToApp, ...command } = args
   if (logToApp) {
     const logWriter = await createGameLogWriter(
       logToApp.appName,
       logToApp.runner,
       'install'
     )
-    return runWineCommand({
-      ...rest,
-      options: {
-        ...rest.options,
-        logWriters: [...(rest.options?.logWriters ?? []), logWriter]
-      }
-    })
+    command.options = {
+      ...command.options,
+      logWriters: [...(command.options?.logWriters ?? []), logWriter]
+    }
   }
-  return runWineCommand(rest)
+  return runWineCommand(command)
 })
 
 addHandler('checkGameUpdates', async (): Promise<string[]> => {
-  let oldGames: string[] = []
   const { autoUpdateGames } = GlobalConfig.get().getSettings()
-  for (const runner of Object.keys(
-    libraryManagerMap
-  ) as (keyof typeof libraryManagerMap)[]) {
-    // Stores without an update flow never contribute to the update badges
-    if (!canUpdateAndRepair(runner)) continue
-
-    let gamesToUpdate = await libraryManagerMap[runner].listUpdateableGames()
-    if (autoUpdateGames) {
-      gamesToUpdate = autoUpdate(runner, gamesToUpdate)
-    }
-    oldGames = [...oldGames, ...gamesToUpdate]
-  }
-
-  return oldGames
+  // Stores without an update flow never contribute to the update badges
+  const runners = (Object.keys(libraryManagerMap) as Runner[]).filter(
+    canUpdateAndRepair
+  )
+  const updates = await Promise.all(
+    runners.map(async (runner) => {
+      try {
+        const games = await libraryManagerMap[runner].listUpdateableGames()
+        return autoUpdateGames ? await autoUpdate(runner, games) : games
+      } catch (error) {
+        logError(
+          ['Could not check for updates:', error],
+          RunnerToLogPrefixMap[runner]
+        )
+        return []
+      }
+    })
+  )
+  return updates.flat()
 })
 
 addHandler('getMaxCpus', () => cpus().length)
@@ -758,9 +723,9 @@ addHandler('clearImagesCache', () => {
   logInfo('Image cache was cleared', LogPrefix.Backend)
 })
 
-addHandler('removeImageFromCache', (event, url: string) => {
+addHandler('removeImageFromCache', (event, url: string) =>
   removeImageFromCache(url)
-})
+)
 
 addListener('resetApp', () => resetApp())
 
@@ -768,10 +733,9 @@ addListener('createNewWindow', (e, url) => {
   new BrowserWindow({ height: 700, width: 1200 }).loadURL(url)
 })
 
-addHandler('isGameAvailable', async (e, args) => {
-  const { appName, runner } = args
-  return getGame(appName, runner).isGameAvailable()
-})
+addHandler('isGameAvailable', async (e, { appName, runner }) =>
+  getGame(appName, runner).isGameAvailable()
+)
 
 // A GOG game can be asked for as an Epic one, before it is known to be from GOG
 const isMissingEpicGame = (appName: string, runner: Runner) =>
@@ -791,9 +755,8 @@ addHandler('getGameInfo', async (event, appName, runner) => {
 
 addHandler(
   'getAchievements',
-  async (event, appName, runner, lang = 'en-US') => {
-    return getGame(appName, runner).getAchievements?.(lang) ?? []
-  }
+  async (event, appName, runner, lang = 'en-US') =>
+    getGame(appName, runner).getAchievements?.(lang) ?? []
 )
 
 addHandler('getExtraInfo', async (event, appName, runner, lang) => {
@@ -821,26 +784,17 @@ addHandler(
       })
       return { info: info ?? null }
     } catch (error) {
-      logError(
-        error,
-        runner === 'legendary' ? LogPrefix.Legendary : LogPrefix.Gog
-      )
+      logError(error, RunnerToLogPrefixMap[runner])
       return { info: null, error: serializeInstallInfoError(error) }
     }
   }
 )
 
-addHandler('getUserInfo', async () => {
-  return LegendaryUser.getUserInfo()
-})
-
+addHandler('getUserInfo', async () => LegendaryUser.getUserInfo())
 addHandler('getHumbleBundleUserInfo', async () =>
   HumbleBundleUser.getUserInfo()
 )
-
 addHandler('getAmazonUserInfo', async () => NileUser.getUserData())
-
-// Checks if the user have logged in with Legendary already
 
 addHandler('login', async (event, sid) => LegendaryUser.login(sid))
 addHandler('authGOG', async (event, code) => GOGUser.login(code))
@@ -951,15 +905,9 @@ addHandler('launch', (event, args) => launchEventCallback(args))
 
 addHandler('openDialog', async (e, args) => {
   const mainWindow = getMainWindow()
-  if (!mainWindow) {
-    return false
-  }
-
-  const { filePaths, canceled } = await dialog.showOpenDialog(mainWindow, args)
-  if (!canceled) {
-    return filePaths[0]
-  }
-  return false
+  if (!mainWindow) return false
+  const { filePaths } = await dialog.showOpenDialog(mainWindow, args)
+  return filePaths[0] ?? false
 })
 
 addListener('showItemInFolder', async (e, item) => showItemInFolder(item))
@@ -980,13 +928,8 @@ addHandler('repair', async (event, appName, runner) => {
   const { title } = getGame(appName, runner).getGameInfo()
 
   try {
-    const { error, stderr, stdout, abort } = await getGame(
-      appName,
-      runner
-    ).repair()
+    const { error, abort } = await getGame(appName, runner).repair()
     if (error) throw new Error(error)
-    // Some stores only tell what went wrong
-    if (!abort && !stdout && stderr) throw new Error(stderr)
     if (!abort) {
       notify({ title, body: i18next.t('notify.finished.reparing') })
       logInfo('Finished repairing', LogPrefix.Backend)
@@ -1077,55 +1020,40 @@ addHandler(
       wineVersion,
       wineCrossoverBottle
     }
-  ): StatusPromise => {
-    if (runner === 'legendary') {
-      const epicOffline = await isEpicServiceOffline()
-      if (epicOffline) {
-        showDialogBoxModalAuto({
-          event,
-          title: i18next.t('box.warning.title'),
-          message: i18next.t('box.warning.epic.import'),
-          type: 'ERROR'
-        })
-        return { status: 'error' }
-      }
+  ) => {
+    if (runner === 'legendary' && (await isEpicServiceOffline())) {
+      showDialogBoxModalAuto({
+        event,
+        title: i18next.t('box.warning.title'),
+        message: i18next.t('box.warning.epic.import'),
+        type: 'ERROR'
+      })
+      return
     }
 
-    const { title } = getGame(appName, runner).getGameInfo()
+    const game = getGame(appName, runner)
+    const { title } = game.getGameInfo()
     sendGameStatusUpdate({ appName, runner, status: 'importing' })
 
-    const abortMessage = () => {
-      notify({ title, body: i18next.t('notify.import.failed') })
-      sendGameStatusUpdate({ appName, runner, status: 'done' })
-    }
-
     try {
-      const { abort, error } = await getGame(appName, runner)
-        .importGame(path, platform)
-      if (abort || error) {
-        abortMessage()
-        return { status: 'done' }
+      const { abort, error } = await game.importGame(path, platform)
+      if (abort || error) throw new Error(error || 'Import was stopped')
+
+      if (winePrefix && wineVersion) {
+        await writeConfig(appName, {
+          ...(await game.getSettings()),
+          winePrefix,
+          wineVersion,
+          wineCrossoverBottle
+        })
       }
+      notify({ title, body: i18next.t('notify.install.imported') })
+      logInfo(`imported ${title}`, LogPrefix.Backend)
     } catch (error) {
-      abortMessage()
-      logError(error, LogPrefix.Backend)
-      return { status: 'error' }
+      notify({ title, body: i18next.t('notify.import.failed') })
+      logError([`Could not import ${title}:`, error], LogPrefix.Backend)
     }
-
-    if (winePrefix && wineVersion) {
-      const gameSettings = await getGame(appName, runner).getSettings()
-      writeConfig(appName, {
-        ...gameSettings,
-        winePrefix,
-        wineVersion,
-        wineCrossoverBottle
-      })
-    }
-
-    notify({ title, body: i18next.t('notify.install.imported') })
     sendGameStatusUpdate({ appName, runner, status: 'done' })
-    logInfo(`imported ${title}`, LogPrefix.Backend)
-    return { status: 'done' }
   }
 )
 
@@ -1182,42 +1110,21 @@ addHandler('getLaunchOptions', async (event, appName, runner) => {
 })
 
 addHandler('syncSaves', async (event, { arg = '', path, appName, runner }) => {
-  if (runner === 'legendary') {
-    const epicOffline = await isEpicServiceOffline()
-    if (epicOffline) {
-      logWarning(
-        'Epic is offline right now, cannot sync saves!',
-        LogPrefix.Backend
-      )
-      return {
-        appName,
-        runner,
-        state: 'failed',
-        reason: 'offline',
-        output: 'Epic is offline right now, cannot sync saves!'
-      }
-    }
-  }
-  if (!isOnline()) {
-    logWarning('App is offline, cannot sync saves!', LogPrefix.Backend)
-    return {
-      appName,
-      runner,
-      state: 'failed',
-      reason: 'offline',
-      output: 'App is offline, cannot sync saves!'
-    }
+  if (
+    runner === 'legendary' ? await isEpicServiceOffline() : !isOnline()
+  ) {
+    const output = 'Offline right now, cannot sync saves!'
+    logWarning(output, LogPrefix.Backend)
+    return { appName, runner, state: 'failed', reason: 'offline', output }
   }
 
   await refreshSavePathsIfConfigurationChanged(appName, runner)
+  const game = getGame(appName, runner)
   if (runner === 'legendary') {
-    path =
-      (await getGame(appName, runner).getSettings())
-        .savesPath || path
+    path = (await game.getSettings()).savesPath || path
   }
 
-  const result = await getGame(appName, runner)
-    .syncSaves(arg, path)
+  const result = await game.syncSaves(arg, path)
   logInfo(result.output, LogPrefix.Backend)
   return result
 })
@@ -1234,14 +1141,15 @@ addHandler('restoreSaveBackup', async (event, appName, runner, backupId) => {
   const settings = await game.getSettings()
   const currentLocations =
     runner === 'gog'
-      ? (settings.gogSaves ?? [])
-          .map((location) => location.location)
-          .filter((location) => location.length > 0)
-      : settings.savesPath
-        ? [settings.savesPath]
-        : []
+      ? (settings.gogSaves ?? []).map(({ location }) => location)
+      : [settings.savesPath]
 
-  return restoreSaveBackupById({ appName, title, backupId, currentLocations })
+  return restoreSaveBackupById({
+    appName,
+    title,
+    backupId,
+    currentLocations: currentLocations.filter(Boolean)
+  })
 })
 
 addHandler(
@@ -1314,45 +1222,30 @@ addHandler('getWebviewPreloadPath', () => webviewPreloadPath)
 
 addHandler('clipboardReadText', () => clipboard.readText())
 
-addListener('clipboardWriteText', async (e, text) => {
-  await clipboard.writeText(text)
-})
+addListener('clipboardWriteText', (e, text) => clipboard.writeText(text))
 
 addHandler('getCustomThemes', async () => {
   const { customThemesPath } = GlobalConfig.get().getSettings()
-
-  if (!existsSync(customThemesPath)) {
-    return []
-  }
-
-  return readdirSync(customThemesPath).filter((fileName) =>
-    fileName.endsWith('.css')
-  )
+  return existsSync(customThemesPath)
+    ? readdirSync(customThemesPath).filter((name) => name.endsWith('.css'))
+    : []
 })
 
 addHandler('getThemeCSS', async (event, theme) => {
   const { customThemesPath = '' } = GlobalConfig.get().getSettings()
-
   const cssPath = path.join(customThemesPath, theme)
-
-  if (!existsSync(cssPath)) {
-    return ''
-  }
-
-  return readFileSync(cssPath, 'utf-8')
+  return existsSync(cssPath) ? readFileSync(cssPath, 'utf-8') : ''
 })
 
-addHandler('getCustomCSS', async () => {
-  return GlobalConfig.get().getSettings().customCSS
-})
+addHandler(
+  'getCustomCSS',
+  async () => GlobalConfig.get().getSettings().customCSS
+)
 
-addListener('setTitleBarOverlay', (e, args) => {
-  const mainWindow = getMainWindow()
-  if (typeof mainWindow?.['setTitleBarOverlay'] === 'function') {
-    logDebug(`Setting titlebar overlay options ${JSON.stringify(args)}`)
-    mainWindow?.setTitleBarOverlay(args)
-  }
-})
+// Doesn't exist on macOS
+addListener('setTitleBarOverlay', (e, args) =>
+  getMainWindow()?.setTitleBarOverlay?.(args)
+)
 
 addListener('addNewApp', (e, args) =>
   libraryManagerMap['sideload'].addNewApp(args)
@@ -1390,13 +1283,10 @@ addListener('setGameMetadataOverride', (e, args) => {
   sendFrontendMessage('metadataChanged', getAllGameOverrides())
 })
 
-addHandler('isNative', (e, { appName, runner }) => {
-  return getGame(appName, runner).isNative()
-})
-
-addHandler('pathExists', async (e, path: string) => {
-  return existsSync(path)
-})
+addHandler('isNative', (e, { appName, runner }) =>
+  getGame(appName, runner).isNative()
+)
+addHandler('pathExists', async (e, path: string) => existsSync(path))
 
 const shortcuts: Record<string, () => void> = {
   'ctrl+r': () => getMainWindow()?.reload(),

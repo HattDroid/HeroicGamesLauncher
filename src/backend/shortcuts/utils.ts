@@ -2,7 +2,6 @@ import {
   copyFileSync,
   existsSync,
   mkdirSync,
-  unlinkSync,
   writeFileSync
 } from 'graceful-fs'
 import { GameInfo } from 'common/types'
@@ -18,9 +17,7 @@ function createImage(
   outputFilePath: string
 ): string | undefined {
   try {
-    writeFileSync(outputFilePath, buffer, {
-      encoding: 'ascii'
-    })
+    writeFileSync(outputFilePath, buffer)
   } catch (error) {
     return `${error}`
   }
@@ -40,15 +37,6 @@ async function downloadImage(
     await downloadFile({ url: imageURL, dest: outputFilePath })
   } catch (error) {
     return `Downloading of ${imageURL} failed with:\n${error}`
-  }
-  return
-}
-
-function removeImage(imagePath: string): string | undefined {
-  try {
-    unlinkSync(imagePath)
-  } catch (error) {
-    return `Removing of ${imagePath} failed with:\n${error}`
   }
   return
 }
@@ -88,7 +76,6 @@ async function getIcon(appName: string, gameInfo: GameInfo) {
 export {
   createImage,
   downloadImage,
-  removeImage,
   checkImageExistsAlready,
   getIcon
 }

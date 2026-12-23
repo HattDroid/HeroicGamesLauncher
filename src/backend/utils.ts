@@ -207,22 +207,13 @@ async function handleExit(relaunch = false) {
       title: i18next.t('box.quit.title')
     })
 
-    if (response === 0) {
-      return
-    }
+    if (response === 0) return
 
     // This is very hacky and can be removed if bineries handle SIGTERM and SIGKILL
     // FIXME: we should keep track of what we are doing and kill just that
     // this is really dangerous cause we can be killing other processes unrelated
     // to what we are doing x_x
-    const possibleChildren = ['legendary', 'gogdl', 'nile']
-    possibleChildren.forEach((procName) => {
-      try {
-        killPattern(procName)
-      } catch (error) {
-        logInfo([`Unable to kill ${procName}, ignoring.`, error])
-      }
-    })
+    ;['legendary', 'gogdl', 'nile'].forEach(killPattern)
   }
 
   mainWindow?.hide()
@@ -246,59 +237,37 @@ export async function askForceUninstall(game: Game) {
   return response
 }
 
+/** Asks or tells about the few errors the user can do something about */
 async function errorHandler(
-  error: unknown,
+  error: string,
   appName: string,
   runner: Runner
 ): Promise<void> {
-  const errStr =
-    typeof error === 'string'
-      ? error
-      : ((error as { message?: string } | null)?.message ?? String(error))
-  const plat = runner === 'legendary' ? 'Legendary (Epic Games)' : runner
-  const deletedFolderMsg = 'appears to be deleted'
-  const expiredCredentials = 'No saved credentials'
-  const legendaryRegex = /legendary.*\.py/
-  const ignoreMessages = [
-    // this message appears on macOS when no Crossover was found in the system, but it's a false alarm
-    'IndexError: list index out of range',
-    // Happens with the Zipapp build of Legendary on Linux, if the user updates
-    // dependencies requests relies on
-    'RequestsDependencyWarning'
-  ]
-
-  if (!errStr) return
-
-  if (ignoreMessages.some((msg) => errStr.includes(msg))) return
-
-  if (errStr.includes(deletedFolderMsg) && appName) {
+  if (error.includes('appears to be deleted') && appName) {
     await askForceUninstall(getGame(appName, runner))
     return
   }
 
-  if (legendaryRegex.test(errStr)) {
-    const MemoryError = 'MemoryError: '
-    if (errStr.includes(MemoryError)) {
-      return
-    }
+  const ignored = [
+    // this message appears on macOS when no Crossover was found in the system, but it's a false alarm
+    'IndexError: list index out of range',
+    // Happens with the Zipapp build of Legendary on Linux, if the user updates
+    // dependencies requests relies on
+    'RequestsDependencyWarning',
+    // It is started again with more memory
+    'MemoryError: '
+  ]
+  if (ignored.some((message) => error.includes(message))) return
 
-    return showDialogBoxModalAuto({
-      title: plat,
-      message: i18next.t('box.error.legendary.generic', {
-        error: errStr,
-        newline: '\n'
-      }),
-      type: 'ERROR'
-    })
-  }
-
-  if (errStr.includes(expiredCredentials)) {
-    return showDialogBoxModalAuto({
-      title: plat,
-      message: i18next.t('box.error.credentials.message'),
-      type: 'ERROR'
-    })
-  }
+  const isLegendaryCrash = /legendary.*\.py/.test(error)
+  if (!isLegendaryCrash && !error.includes('No saved credentials')) return
+  showDialogBoxModalAuto({
+    title: runner === 'legendary' ? 'Legendary (Epic Games)' : runner,
+    message: isLegendaryCrash
+      ? i18next.t('box.error.legendary.generic', { error, newline: '\n' })
+      : i18next.t('box.error.credentials.message'),
+    type: 'ERROR'
+  })
 }
 
 // If you ever modify this range of characters, please also add them to nile
@@ -315,41 +284,30 @@ async function openUrlOrFile(url: string): Promise<string | void> {
   return shell.openPath(url)
 }
 
-function clearCache(
-  library?: 'gog' | 'legendary' | 'nile' | 'zoom' | 'steam' | 'humble-bundle',
-  fromVersionChange = false
-) {
+const cachesOf: Partial<Record<Runner, { clear: () => void }[]>> = {
+  gog: [
+    GOGapiInfoCache,
+    GOGlibraryStore,
+    GOGinstallInfoStore,
+    GOGAchievementStore
+  ],
+  legendary: [installStore, libraryStore, gameInfoStore],
+  nile: [nileInstallStore, nileLibraryStore],
+  steam: [steamInstallInfoStore, steamLibraryStore, steamExtraInfoStore],
+  'humble-bundle': [humbleBundleLibraryStore, humbleBundleItemsCache]
+}
+
+/** Clears the caches of one store or all of them */
+function clearCache(runner?: Runner, fromVersionChange = false) {
   wikiGameInfoStore.clear()
-  if (library === 'gog' || !library) {
-    GOGapiInfoCache.clear()
-    GOGlibraryStore.clear()
-    GOGinstallInfoStore.clear()
-    GOGAchievementStore.clear()
-  }
-  if (library === 'legendary' || !library) {
-    installStore.clear()
-    libraryStore.clear()
-    gameInfoStore.clear()
+  const caches = runner ? cachesOf[runner] : Object.values(cachesOf).flat()
+  caches?.forEach((cache) => cache.clear())
+  if (!runner || runner === 'legendary') {
     libraryManagerMap['legendary'].runRunnerCommand(
       { subcommand: 'cleanup' },
       { abortId: 'legandary-cleanup' }
     )
   }
-  if (library === 'nile' || !library) {
-    nileInstallStore.clear()
-    nileLibraryStore.clear()
-  }
-  if (library === 'steam' || !library) {
-    steamInstallInfoStore.clear()
-    steamLibraryStore.clear()
-    steamExtraInfoStore.clear()
-  }
-
-  if (library == 'humble-bundle' || !library) {
-    humbleBundleLibraryStore.clear()
-    humbleBundleItemsCache.clear()
-  }
-
   if (!fromVersionChange) {
     deviceNameCache.clear()
     vendorNameCache.clear()
@@ -367,10 +325,9 @@ function clearAchievementCache(appName: string) {
 }
 
 function resetApp() {
-  const appFolders = [gamesConfigPath, configPath]
-  appFolders.forEach((folder) => {
+  for (const folder of [gamesConfigPath, configPath]) {
     rmSync(folder, { recursive: true, force: true })
-  })
+  }
   // wait a sec to avoid racing conditions
   setTimeout(() => {
     app.relaunch()
@@ -391,13 +348,10 @@ function showItemInFolder(item: string) {
   }
 }
 
-function splitPathAndName(fullPath: string): { dir: string; bin: string } {
-  const dir = dirname(fullPath)
-  const bin = basename(fullPath)
-  // Make sure to always return this as `dir, bin` to not break path
-  // resolution when using `join(...Object.values(...))`
-  return { dir, bin }
-}
+const splitPathAndName = (path: string) => ({
+  dir: dirname(path),
+  bin: basename(path)
+})
 
 function archSpecificBinary(binaryName: string) {
   // On Windows the helper binaries have .exe extension
@@ -561,15 +515,7 @@ function removeQuoteIfNecessary(text: string) {
  * Only works on Windows of course
  */
 async function detectVCRedist(mainWindow: BrowserWindow) {
-  if (!isWindows) {
-    return
-  }
-
-  const skip = configStore.get('skipVcRuntime', false)
-
-  if (skip) {
-    return
-  }
+  if (!isWindows || configStore.get('skipVcRuntime', false)) return
 
   // Reads the list of installed programs, without starting PowerShell for it
   const uninstallKey = 'Microsoft\\Windows\\CurrentVersion\\Uninstall'

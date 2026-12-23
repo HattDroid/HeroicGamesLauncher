@@ -11,7 +11,7 @@ import {
   LaunchOption,
   CloudSyncResult
 } from 'common/types'
-import { Game, InstallResult, RemoveArgs } from 'common/types/game_manager'
+import { Game, InstallResult } from 'common/types/game_manager'
 import type LogWriter from 'backend/logger/log_writer'
 import { dialog } from 'electron'
 import i18next from 'i18next'
@@ -33,6 +33,7 @@ import {
 } from 'backend/utils'
 import { sendFrontendMessage } from '../../ipc'
 import {
+  execFailure,
   getAppSettings,
   launchGame,
   missingGameInfo
@@ -431,10 +432,10 @@ async function importGame(
 ): Promise<ExecResult> {
   const info = getItchioLibraryGameInfo(appName)
   if (!info) {
-    return { stdout: '', stderr: '', error: `Unknown itch.io app ${appName}` }
+    return execFailure(`Unknown itch.io app ${appName}`)
   }
   if (!existsSync(path)) {
-    return { stdout: '', stderr: '', error: `Path does not exist: ${path}` }
+    return execFailure(`Path does not exist: ${path}`)
   }
 
   logInfo(`Importing ${appName} from ${path}`, LogPrefix.Itchio)
@@ -967,14 +968,13 @@ async function performCaveOperation(
 async function repair(appName: string): Promise<ExecResult> {
   const cached = getItchioLibraryGameInfo(appName)
   if (!cached?.is_installed) {
-    return { stdout: '', stderr: `${appName} is not installed` }
+    return execFailure(`${appName} is not installed`)
   }
   const caveId = getCaveId(appName)
   if (!caveId) {
-    return {
-      stdout: '',
-      stderr: `${appName} has no butlerd cave to repair from; reinstall instead`
-    }
+    return execFailure(
+      `${appName} has no butlerd cave to repair from; reinstall instead`
+    )
   }
   const result = await performCaveOperation(
     appName,
@@ -982,10 +982,9 @@ async function repair(appName: string): Promise<ExecResult> {
     'reinstall',
     'installing'
   )
-  return {
-    stdout: result.status,
-    stderr: result.status === 'error' ? (result.error ?? '') : ''
-  }
+  return result.status === 'error'
+    ? execFailure(result.error ?? 'Repair failed')
+    : { stdout: '', stderr: '', abort: result.status === 'abort' }
 }
 
 function getCaveId(appName: string): string | undefined {
@@ -1008,10 +1007,7 @@ function removeEmptyWrapper(folder: string) {
   }
 }
 
-async function uninstall(
-  appName: string,
-  { deleteFiles }: RemoveArgs
-): Promise<ExecResult> {
+async function uninstall(appName: string): Promise<ExecResult> {
   const caveId = getCaveId(appName)
   const removeFromLibrary = async () => {
     await removeShortcutsUtil(new ItchioGame(appName))
@@ -1027,13 +1023,10 @@ async function uninstall(
   // Capture the install path now so we can clean up the empty wrapper
   // ourselves after butlerd is done.
   const installPath = getItchioLibraryGameInfo(appName)?.install?.install_path
-  const shouldDeleteFiles = deleteFiles ?? true
   try {
     const client = await getClient()
-    await client.call('Uninstall.Perform', { caveId, hard: shouldDeleteFiles })
-    if (shouldDeleteFiles && installPath) {
-      removeEmptyWrapper(dirname(installPath))
-    }
+    await client.call('Uninstall.Perform', { caveId, hard: true })
+    if (installPath) removeEmptyWrapper(dirname(installPath))
     await removeFromLibrary()
     return { stdout: 'done', stderr: '' }
   } catch (err) {
@@ -1041,7 +1034,7 @@ async function uninstall(
       ['itch.io uninstall failed:', (err as Error).message],
       LogPrefix.Itchio
     )
-    return { stdout: '', stderr: (err as Error).message }
+    return execFailure((err as Error).message)
   }
 }
 
@@ -1179,8 +1172,8 @@ export default class ItchioGame implements Game {
     }
   }
 
-  uninstall(args: RemoveArgs): Promise<ExecResult> {
-    return uninstall(this.appName, args)
+  uninstall(): Promise<ExecResult> {
+    return uninstall(this.appName)
   }
 
   update(): Promise<InstallResult> {

@@ -18,9 +18,9 @@ import { getIcon } from '../utils'
 import {
   prepareImagesForSteam,
   generateShortcutId,
-  generateAppId,
-  generateShortAppId,
-  removeImagesFromSteam
+  gridAppIDs,
+  removeImagesFromSteam,
+  type GridAppIDs
 } from './steamhelper'
 import { app } from 'electron'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
@@ -58,34 +58,22 @@ const getSteamPath = async () => {
   return defaultSteamPath.replaceAll("'", '')
 }
 
-/**
- * Opens a error dialog in frontend with the error message
- * @param props
- */
-function showErrorInFrontend(props: {
-  gameTitle: string
-  error: string
-  adding: boolean
-}) {
-  const error = props.adding
-    ? i18next.t('box.error.add.steam.body', {
-        game: props.gameTitle,
-        newLine: '\n',
-        error: props.error,
-        interpolation: { escapeValue: false }
-      })
-    : i18next.t('box.error.remove.steam.body', {
-        game: props.gameTitle,
-        newLine: '\n',
-        error: props.error,
-        interpolation: { escapeValue: false }
-      })
-
-  const title = props.adding
-    ? i18next.t('box.error.add.steam.title')
-    : i18next.t('box.error.remove.steam.title')
-
-  showDialogBoxModalAuto({ title, message: error, type: 'ERROR' })
+function showErrorInFrontend(game: string, error: string, adding: boolean) {
+  const options = {
+    game,
+    newLine: '\n',
+    error,
+    interpolation: { escapeValue: false }
+  }
+  showDialogBoxModalAuto({
+    title: adding
+      ? i18next.t('box.error.add.steam.title')
+      : i18next.t('box.error.remove.steam.title'),
+    message: adding
+      ? i18next.t('box.error.add.steam.body', options)
+      : i18next.t('box.error.remove.steam.body', options),
+    type: 'ERROR'
+  })
 }
 
 type SteamMessage =
@@ -322,28 +310,23 @@ function enableSteamClientApiOnNextStart(steamPath: string) {
   }
 }
 
-function showSteamRunningError(props: {
-  steamPath: string
-  gameTitle: string
+function showSteamRunningError(
+  steamPath: string,
+  gameTitle: string,
   adding: boolean
-}) {
-  enableSteamClientApiOnNextStart(props.steamPath)
-
-  const error = isSteamDeckGameMode
-    ? i18next.t('box.error.steam.running-gamemode')
-    : i18next.t('box.error.steam.running')
-
+) {
+  enableSteamClientApiOnNextStart(steamPath)
   logError(
-    `Can't ${props.adding ? 'add' : 'remove'} "${props.gameTitle}" ${
-      props.adding ? 'to' : 'from'
-    } Steam while Steam is running.`,
+    `Can't change the Steam shortcut of "${gameTitle}" while Steam is running.`,
     LogPrefix.Shortcuts
   )
-  showErrorInFrontend({
-    gameTitle: props.gameTitle,
-    error,
-    adding: props.adding
-  })
+  showErrorInFrontend(
+    gameTitle,
+    isSteamDeckGameMode
+      ? i18next.t('box.error.steam.running-gamemode')
+      : i18next.t('box.error.steam.running'),
+    adding
+  )
 }
 
 /**
@@ -381,14 +364,24 @@ const findShortcut = (
   gameInfo: { app_name: string; runner?: string }
 ) => shortcuts.findIndex((entry) => isShortcutForGame(entry, gameInfo))
 
+const shortcutFilesOf = (steamUserdataDir: string) =>
+  checkSteamUserDataDir(steamUserdataDir)
+    .folders.map((folder) =>
+      join(steamUserdataDir, folder, 'config', 'shortcuts.vdf')
+    )
+    .filter((file) => existsSync(file))
+
+/** The config folders of all users of this Steam installation */
+const configFoldersOf = (steamUserdataDir: string) =>
+  checkSteamUserDataDir(steamUserdataDir)
+    .folders.map((folder) => join(steamUserdataDir, folder, 'config'))
+    .filter((folder) => existsSync(folder))
+
 /**
  * Derives the grid image ids used by Steam from the short app id
  * reported by the SteamClient API.
  */
-function gridAppIDsFromShortAppId(shortAppId: number): {
-  bigPictureAppID: string
-  otherGridAppID: string
-} {
+function gridAppIDsFromShortAppId(shortAppId: number): GridAppIDs {
   return {
     bigPictureAppID: String(
       (BigInt(shortAppId) << BigInt(32)) | BigInt(0x02000000)
@@ -405,22 +398,13 @@ async function prepareImagesForAllUsers(props: {
   game: Game
   gameInfo: GameInfo
   steamUserdataDir: string
-  appID: { bigPictureAppID: string; otherGridAppID: string }
+  appID: GridAppIDs
 }) {
   const steamID = await findSteamID(props.game)
-
-  const { folders, error } = checkSteamUserDataDir(props.steamUserdataDir)
-  if (error) {
-    logWarning(error, LogPrefix.Shortcuts)
-  }
   let images = undefined
-  for (const folder of folders) {
-    const configDir = join(props.steamUserdataDir, folder, 'config')
-    if (!existsSync(configDir)) {
-      continue
-    }
+  for (const steamUserConfigDir of configFoldersOf(props.steamUserdataDir)) {
     images = await prepareImagesForSteam({
-      steamUserConfigDir: configDir,
+      steamUserConfigDir,
       appID: props.appID,
       gameInfo: props.gameInfo,
       steamID
@@ -439,18 +423,8 @@ async function findWrapperShortcutAppId(
   steamUserdataDir: string,
   wrapperFile: string
 ): Promise<number | undefined> {
-  const { folders } = checkSteamUserDataDir(steamUserdataDir)
   for (let attempt = 0; attempt < 20; attempt++) {
-    for (const folder of folders) {
-      const shortcutsFile = join(
-        steamUserdataDir,
-        folder,
-        'config',
-        'shortcuts.vdf'
-      )
-      if (!existsSync(shortcutsFile)) {
-        continue
-      }
+    for (const shortcutsFile of shortcutFilesOf(steamUserdataDir)) {
       let entries: ShortcutEntry[]
       try {
         entries = readShortcutFile(shortcutsFile).shortcuts ?? []
@@ -577,11 +551,7 @@ async function addNonSteamGameViaSteamClient(props: {
       [`Failed to add ${gameInfo.title} to Steam with:`, error],
       LogPrefix.Shortcuts
     )
-    showErrorInFrontend({
-      gameTitle: gameInfo.title,
-      error: `${error}`,
-      adding: true
-    })
+    showErrorInFrontend(gameInfo.title, `${error}`, true)
     return false
   }
 }
@@ -617,11 +587,7 @@ async function addNonSteamGame(game: Game): Promise<boolean> {
       })
 
       if (!addedViaUrlHandler) {
-        showSteamRunningError({
-          steamPath,
-          gameTitle: gameInfo.title,
-          adding: true
-        })
+        showSteamRunningError(steamPath, gameInfo.title, true)
         return false
       }
 
@@ -657,11 +623,7 @@ async function addNonSteamGame(game: Game): Promise<boolean> {
 
   if (error) {
     logError(error, LogPrefix.Shortcuts)
-    showErrorInFrontend({
-      gameTitle: gameInfo.title,
-      error,
-      adding: true
-    })
+    showErrorInFrontend(gameInfo.title, error, true)
     return false
   }
 
@@ -699,10 +661,7 @@ async function addNonSteamGame(game: Game): Promise<boolean> {
     const appName = gameInfo.title
     await prepareImagesForSteam({
       steamUserConfigDir: configDir,
-      appID: {
-        bigPictureAppID: generateAppId(exe, appName),
-        otherGridAppID: generateShortAppId(exe, appName)
-      },
+      appID: gridAppIDs(exe, appName),
       gameInfo,
       steamID
     })
@@ -739,11 +698,7 @@ async function addNonSteamGame(game: Game): Promise<boolean> {
   if (!added) {
     const errorMessage = errors.join('\n')
     logError(errorMessage, LogPrefix.Shortcuts)
-    showErrorInFrontend({
-      gameTitle: gameInfo.title,
-      error: errorMessage,
-      adding: true
-    })
+    showErrorInFrontend(gameInfo.title, errorMessage, true)
     return false
   }
 
@@ -789,26 +744,12 @@ async function removeNonSteamGameViaSteamClient(props: {
     await removeShortcutViaSteamClient(existing.appid)
     removeSteamShortcutWrapper(gameInfo)
 
-    const shortAppId = existing.appid >>> 0
-    const { folders } = checkSteamUserDataDir(steamUserdataDir)
-    for (const folder of folders) {
-      const configDir = join(steamUserdataDir, folder, 'config')
-      if (!existsSync(configDir)) {
-        continue
-      }
-      removeImagesFromSteam({
-        steamUserConfigDir: configDir,
-        appID: gridAppIDsFromShortAppId(shortAppId),
-        gameInfo
-      })
-      removeImagesFromSteam({
-        steamUserConfigDir: configDir,
-        appID: {
-          bigPictureAppID: generateAppId(existing.exe, existing.appName),
-          otherGridAppID: generateShortAppId(existing.exe, existing.appName)
-        },
-        gameInfo
-      })
+    const ids = [
+      gridAppIDsFromShortAppId(existing.appid >>> 0),
+      gridAppIDs(existing.exe, existing.appName)
+    ]
+    for (const configDir of configFoldersOf(steamUserdataDir)) {
+      for (const id of ids) removeImagesFromSteam(configDir, id)
     }
 
     logInfo(
@@ -822,11 +763,7 @@ async function removeNonSteamGameViaSteamClient(props: {
       [`Failed to remove ${gameInfo.title} from Steam with:`, error],
       LogPrefix.Shortcuts
     )
-    showErrorInFrontend({
-      gameTitle: gameInfo.title,
-      error: `${error}`,
-      adding: false
-    })
+    showErrorInFrontend(gameInfo.title, `${error}`, false)
     return false
   }
 }
@@ -843,14 +780,12 @@ async function removeNonSteamGame(game: Game): Promise<boolean> {
   const steamUserdataDir = join(steamPath, 'userdata')
 
   if (isSteamRunning(steamPath)) {
+    // Every uninstalled game gets here, most of them were never added
+    if (!(await isAddedToSteam(game))) return true
     if (await isSteamClientApiAvailable()) {
       return removeNonSteamGameViaSteamClient({ gameInfo, steamUserdataDir })
     }
-    showSteamRunningError({
-      steamPath,
-      gameTitle: gameInfo.title,
-      adding: false
-    })
+    showSteamRunningError(steamPath, gameInfo.title, false)
     return false
   }
 
@@ -903,16 +838,12 @@ async function removeNonSteamGame(game: Game): Promise<boolean> {
     removed = true
 
     const appId = Number(shortcutObj.appid)
-    removeImagesFromSteam({
-      steamUserConfigDir: configDir,
-      appID: !Number.isNaN(appId)
-        ? gridAppIDsFromShortAppId(appId >>> 0)
-        : {
-            bigPictureAppID: generateAppId(exe, appName),
-            otherGridAppID: generateShortAppId(exe, appName)
-          },
-      gameInfo
-    })
+    removeImagesFromSteam(
+      configDir,
+      Number.isNaN(appId)
+        ? gridAppIDs(exe, appName)
+        : gridAppIDsFromShortAppId(appId >>> 0)
+    )
   }
 
   if (removed) {
@@ -967,11 +898,7 @@ async function isAddedToSteam(game: Game): Promise<boolean> {
     }
   }
 
-  const { folders } = checkSteamUserDataDir(steamUserdataDir)
-  return folders.some((folder) => {
-    const file = join(steamUserdataDir, folder, 'config', 'shortcuts.vdf')
-    if (!existsSync(file)) return false
-
+  return shortcutFilesOf(steamUserdataDir).some((file) => {
     const result = readValidShortcuts(file)
     if (Array.isArray(result)) {
       logWarning(

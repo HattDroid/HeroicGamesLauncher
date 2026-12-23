@@ -128,7 +128,11 @@ import type {
   SteamPendingDlcChange
 } from 'common/types/steam'
 
-import { getAppSettings, missingGameInfo } from '../storeManagerCommon/games'
+import {
+  execFailure,
+  getAppSettings,
+  missingGameInfo
+} from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
 
 const warn = (message: string, error: unknown) =>
@@ -1083,7 +1087,7 @@ export default class SteamGame implements Game {
 
   async importGame(path: string): Promise<ExecResult> {
     if (!isSteamSupported()) {
-      return { stdout: '', stderr: STEAM_UNSUPPORTED }
+      return execFailure(STEAM_UNSUPPORTED)
     }
     const importLogWriter = await createGameLogWriter(
       this.id,
@@ -1814,17 +1818,16 @@ export default class SteamGame implements Game {
 
   async repair(): Promise<ExecResult> {
     if (!isSteamSupported()) {
-      return { stdout: '', stderr: STEAM_UNSUPPORTED }
+      return execFailure(STEAM_UNSUPPORTED)
     }
     const result = await this.runStreamingCommand(
       ['verify', this.id],
       'repairing',
       'repair'
     )
-    return {
-      stdout: result.status === 'done' ? 'verified' : '',
-      stderr: result.error ?? ''
-    }
+    return result.status === 'error'
+      ? execFailure(result.error ?? 'Repair failed')
+      : { stdout: '', stderr: '', abort: result.status === 'abort' }
   }
 
   async syncSaves(arg: string, path: string): Promise<CloudSyncResult> {
@@ -1869,23 +1872,22 @@ export default class SteamGame implements Game {
     }
   }
 
-  async uninstall({ deleteFiles }: RemoveArgs): Promise<ExecResult> {
+  async uninstall({ shouldRemovePrefix }: RemoveArgs): Promise<ExecResult> {
     if (!isSteamSupported()) {
       logWarning(
         `Steam import is disabled, cannot uninstall ${this.id}`,
         LogPrefix.Steam
       )
-      return { stdout: '', stderr: STEAM_UNSUPPORTED }
+      return execFailure(STEAM_UNSUPPORTED)
     }
 
     const gameInfo = this.getGameInfo()
     logInfo(`Uninstalling ${gameInfo.title} (${this.id})`, LogPrefix.Steam)
 
-    // `deleteFiles` here means "remove the Wine prefix/compat data".
     const args = [
       'uninstall',
       this.id,
-      ...(deleteFiles ? ['--delete-prefix'] : [])
+      ...(shouldRemovePrefix ? ['--delete-prefix'] : [])
     ]
     const run = async (extra: string[]) =>
       runAureliaCommand([...args, ...extra, '--json'], { fullOutput: true })
