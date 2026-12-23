@@ -110,7 +110,7 @@ to keep it open next to the page.
 <dl><dd>
 
 <details>
-	<summary>Show the steps</summary>
+	<summary>How to run Zero Game Launcher</summary>
 
 <dl><dd>
 
@@ -118,6 +118,17 @@ to keep it open next to the page.
 2. Unzip it anywhere writable, a USB drive included.
 3. Run `Zero.exe`. It is not signed, so Windows may show a warning.
 
+</dd></dl>
+</details>
+
+
+
+<dl><dd>
+
+<details>
+	<summary>How to update</summary>
+
+<dl><dd>
 **To update, keep your `data` folder:**
 
 1. Quit the launcher from the tray icon.
@@ -126,17 +137,12 @@ to keep it open next to the page.
 	The zip contains neither, so both stay as they are.
 
 If you prefer a new folder, move `data` and `Games` into it before the first start.
-
-Up to `portable.2` the program was called `Heroic.exe`. When you update from one
-of those, delete that file and create your game shortcuts again.
-
-This fork is based on Heroic 3.0.0 beta 3, so expect beta bugs.
+<dl><dd>
 
 </dd></dl>
 
 </details>
 
-</dd></dl>
 
 ## Bring your data from Heroic
 
