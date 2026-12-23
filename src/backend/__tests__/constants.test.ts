@@ -1,10 +1,5 @@
 import { fixAsarPath } from 'backend/constants/paths'
-
-export function overrideProcessPlatform(os: string): string {
-  const original_os = process.platform
-  Object.defineProperty(process, 'platform', { value: os })
-  return original_os
-}
+import { overrideProcessPlatform } from './platform'
 
 jest.mock('../logger')
 

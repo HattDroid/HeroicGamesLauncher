@@ -747,7 +747,8 @@ class GlobalState extends PureComponent<Props> {
     this.setState((prev) => {
       const { steam } = prev as StateProps
       const users = steam.users.filter((user) => user.steamId !== steamId)
-      return { steam: { ...steam, users } }
+      const username = users.length ? steam.username : undefined
+      return { steam: { ...steam, users, username } }
     })
     void this.refreshLibrary({ runInBackground: true })
   }

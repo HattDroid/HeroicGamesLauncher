@@ -51,7 +51,7 @@
       "choose-nile-binary": "Select Nile binary",
       "customWine": "Select the Wine or Proton binary",
       "default-install-path": "Choose default install path",
-      "default-steam-path": "Steam path.",
+      "default-steam-path": "Select the Steam folder",
       "dontShowAgain": "Don't show again",
       "downloadNow": "Download now",
       "error": {
@@ -112,8 +112,8 @@
         "steam-running": "Steam is running. Close Steam, then try again.",
         "title": "Error",
         "uncaught-exception": {
-          "message": "A uncaught exception occured:{{newLine}}{{error}}{{newLine}}{{newLine}} Report the exception on our Github repository.",
-          "title": "Uncaught exception occured!"
+          "message": "An uncaught exception occurred:{{newLine}}{{error}}{{newLine}}{{newLine}} Report the exception on our GitHub repository.",
+          "title": "Uncaught exception!"
         },
         "winetricks": {
           "message": "Winetricks returned the following error during execution:{{newLine}}{{error}}",
@@ -136,7 +136,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Are you sure you want to reset Zero? This will remove all settings and caching but won't remove your installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of Zero needs to be restarted manually afterwards.",
+          "message": "Are you sure you want to reset Zero? This will remove all settings and caching but won't remove your installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of Zero need to be restarted manually afterwards.",
           "title": "Reset Zero"
         }
       },
@@ -693,7 +693,7 @@
         "defaultInstallPath": "This is the default path preselected when installing games.",
         "downloadManager": "Shows current and past downloads.",
         "library": "Shows all owned games.",
-        "login": "Log in into the different stores.",
+        "login": "Log in to the different stores.",
         "settingsDefault": "Shows all settings of Zero and defaults for games.",
         "wineManager": "Install different versions of Wine, Proton, Crossover, etc."
       },
@@ -701,7 +701,7 @@
       "custom_themes_wiki": "Check the Wiki for more details on adding custom themes. Click here.",
       "disable_logs": "Toggle this checkbox ON to disable most of the writes to log files (critical information is always logged). Make sure to turn OFF this setting before reporting any issue.",
       "disableNTSync": "NTSync is enabled automatically on kernels 6.14 and newer. Disabling it is only useful for troubleshooting regressions in specific games.",
-      "disablePlaytimeSync": "Disables playtime synchronization with given store's servers",
+      "disablePlaytimeSync": "Disables playtime synchronization with the store's servers",
       "disableProtonFixes": "Use this when a Proton fix breaks the game. It only affects fixes applied by umu, not Proton itself.",
       "dlssUpgrade": "Requires GE-Proton or Proton-CachyOS and an NVIDIA RTX GPU. Valve Proton ignores these variables.",
       "download_proton_steam": "When enabled, GE-Proton will be downloaded directly to the Steam compatibility tools directory instead of the default Zero path. It will use the Steam path set in the 'default Steam path' setting above.",
@@ -714,7 +714,7 @@
       "game_language": {
         "fallback": "Leave blank to use Zero's language.",
         "in_game_config": "Not all games support this configuration, some have in-game language setting.",
-        "valid_codes": "Valid language codes are game-dependant."
+        "valid_codes": "Valid language codes are game-dependent."
       },
       "gamemode": "Feral GameMode applies automatic and temporary tweaks to the system when running games. Enabling may improve performance.",
       "gamescope": {
@@ -753,10 +753,10 @@
       },
       "steamruntime": "Run native Linux games inside a Steam Linux Runtime container. The global default applies to games without an explicit per-game choice; Proton games are launched through umu automatically.",
       "sync": {
-        "part1": "Zero tries to guess the right save folder and this will work on the majority of cases. In case the folder is wrong, use the override box to change it.",
-        "part2": "In case you change the prefix folder for Wine or Proton, you will need to check the path again since Proton uses a different prefix (/pfx) and username (steamuser). So you can simple erase the current path get out of the sync settings page and get back again for Zero to guess the folder one more time with the right prefix.",
-        "part3": "Manual sync: Choose download to download the games saves stored on the cloud. Upload to upload the local ones to the cloud. Force download and force upload will ignore the version that is locally or on the cloud.",
-        "part4": "Sync saves automatically will sync the saves every time you start a game and after finishing playing."
+        "part1": "Zero tries to guess the right save folder and this will work in most cases. In case the folder is wrong, use the override box to change it.",
+        "part2": "In case you change the prefix folder for Wine or Proton, you will need to check the path again since Proton uses a different prefix (/pfx) and username (steamuser). Erase the current path, leave the sync settings page and come back, and Zero will look for the folder again with the right prefix.",
+        "part3": "Manual sync: Choose download to get the saves stored in the cloud, or upload to send the local ones there. Force download and force upload ignore which of the two is newer.",
+        "part4": "Autosync syncs the saves every time you start a game and after you finish playing."
       },
       "title": {
         "accessibility": "Accessibility",
@@ -1067,7 +1067,7 @@
       "moved": "Finished moving",
       "moving": "Moving game",
       "refresh": {
-        "error": "Couldn't fetch releases from upstream, maybe because of Github API restrictions! Try again later."
+        "error": "Couldn't fetch releases from upstream, maybe because of GitHub API restrictions! Try again later."
       },
       "uninstalled": "Uninstalled",
       "update": {
@@ -1145,7 +1145,7 @@
       }
     },
     "other": {
-      "aurelia-version": "Aurelia Version: ",
+      "aurelia-version": "Aurelia version: ",
       "gogdl-version": "GOGDL version: ",
       "legendary-version": "Legendary version: ",
       "nile-version": "Nile version: "
@@ -1208,8 +1208,8 @@
         },
         "label": "Allow installation of games with broken or denied anticheat"
       },
-      "alt-aurelia-bin": "Choose an Alternative Aurelia Binary",
-      "alt-gogdl-bin": "Choose an alternative GOGDL binary to use",
+      "alt-aurelia-bin": "Choose an alternative Aurelia binary",
+      "alt-gogdl-bin": "Choose an alternative GOGDL binary",
       "alt-legendary-bin": "Choose an alternative Legendary binary",
       "alt-nile-bin": "Choose an alternative Nile binary",
       "aurelia-idle-timeout": "Stop the Steam background service after",
@@ -1330,7 +1330,6 @@
       "experimental_features": {
         "cometSupport": "Comet support",
         "enableHelp": "Help component",
-        "enableNewDesign": "New design",
         "steamExperimentalSupport": "Steam integration (experimental)"
       },
       "experimental_features_description": {
@@ -1366,7 +1365,7 @@
         "enableHDR": "Enable HDR",
         "enableLimiter": "Enable FPS limiter",
         "enableLimiter-description": "Cap the frame rate through gamescope",
-        "enableUpscaling": "Enables upscaling",
+        "enableUpscaling": "Enable upscaling",
         "enableUpscaling-description": "Scale the game below native resolution and upscale it",
         "missingMsg": "We could not find gamescope on the PATH. Install it or add it to the PATH.",
         "warningFlatpak": "We could not find a compatible version of gamescope. Install gamescope's flatpak package with runtime {{runtimeVersion}} and restart Zero."
@@ -1484,7 +1483,7 @@
       },
       "offlinemode": "Run game offline",
       "offlinemode-description": "Launch this game without connecting to the store",
-      "prefered_language": "Prefered language (language code)",
+      "prefered_language": "Preferred language (language code)",
       "preferSystemLibs": "Prefer system libraries",
       "preferSystemLibs-description": "Use the libraries installed on your system instead of the bundled ones",
       "remember-console-mode": "Remember console mode",
@@ -1495,11 +1494,11 @@
       },
       "savefolder": {
         "detect-failed": "Could not detect the save folder automatically. Select it manually below or check the Zero log for details.",
-        "not-found": "Save folder not found, please select it manually (click to retry)",
+        "not-found": "Save folder not found, please select it manually",
         "placeholder": "Select the exact save games folder",
         "retry": "Detect again",
         "title": "Save folder",
-        "warning": "Please check twice if the path is correct (click to retry)"
+        "warning": "Please check twice that the path is correct"
       },
       "scripts": "Scripts",
       "select_theme": "Select theme",
@@ -1625,7 +1624,7 @@
           "help10": "Zero configuration",
           "help2": "Third-party game info (scores, steam compatibility, howlongtobeat, pcgamingwiki, applegamingwiki)",
           "help3": "Legendary library info (list of games, install dialog info, game info)",
-          "help4": "GOG library info (list of games, install dialog info, api info -i.e: requirements-)",
+          "help4": "GOG library info (list of games, install dialog info, API info such as requirements)",
           "help5": "Amazon library info (list of games, install dialog info)",
           "help6": "This will NOT delete:",
           "help7": "Store login",
@@ -1637,7 +1636,7 @@
         },
         "resetApp": {
           "description": "Restores Zero to its defaults. Installed games and store logins are kept.",
-          "help": "This will remove all settings and caching but won't remove your installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of Zero needs to be restarted manually afterwards."
+          "help": "This will remove all settings and caching but won't remove your installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of Zero need to be restarted manually afterwards."
         },
         "title": {
           "clearCache": "Clear cache",
@@ -1752,7 +1751,7 @@
       },
       "reset-app": "Reset Zero",
       "saves": {
-        "gog_linux_native_warning": "linux native games do not support GOG's cloud saves feature. Use the windows version instead.",
+        "gog_linux_native_warning": "Linux native games do not support GOG's cloud saves feature. Use the Windows version instead.",
         "not_supported": "This game does not support cloud saves."
       },
       "search": {
@@ -1955,7 +1954,7 @@
     },
     "wineExplanation": {
       "gpt": "Game Porting Toolkit is developed by Apple and it is recommended for Apple Silicon macs with the M1+ chips and works best for newer games that use DX12.",
-      "proton-cachyos": "Proton-CachyOS is a Proton variant maintaned by the CachyOS team. It includes extra tools like DXVK-Sarek and D7VK.",
+      "proton-cachyos": "Proton-CachyOS is a Proton variant maintained by the CachyOS team. It includes extra tools like DXVK-Sarek and D7VK.",
       "proton-ge": "GE-Proton is a Proton variant created by Glorious Eggroll. It is meant to be used along with the umu launcher (default in Zero).",
       "wine-crossover": "Wine-Crossover is based on the Crossover OpenSource Wine project and is recommended for Intel macs and for DX11 or older games.",
       "wine-staging-macos": "Wine-Staging-macOS is based on the mainline Wine project and is recommended for Intel macs and for DX11 or older games, especially when paired with the DXMT tool."
@@ -2172,7 +2171,7 @@
       "changelogFor": "Changelog for {{gameTitle}}",
       "coverAlt": "{{title}} cover art",
       "detailsSection": "Details",
-      "dlcs": "DLC's",
+      "dlcs": "DLCs",
       "downloadSize": "Download Size",
       "extra_info": "Extra",
       "firstPlayed": "First played",
@@ -2376,7 +2375,7 @@
       "amazon": "You are not logged in with an Amazon account in Zero. Don't use the store page to login, click the following button instead:",
       "epic": "You are not logged in with an Epic account in Zero. Don't use the store page to login, click the following button instead:",
       "gog": "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:",
-      "humble-bundle": "You are not logged in with an Humble bundle account in Zero. Don't use the store page to login, click the following button instead:",
+      "humble-bundle": "You are not logged in with a Humble Bundle account in Zero. Don't use the store page to login, click the following button instead:",
       "login": "Log in",
       "title": "You are NOT logged in",
       "zoom": "You are not logged in with a Zoom account in Zero. Don't use the store page to login, click the following button instead:"

@@ -205,7 +205,7 @@ function StoreSync({ runner }: { runner: 'legendary' | 'gog' }) {
         <div key={`saves-${name}`} className="saveFolderGroup">
           <PathSelectionBox
             type="directory"
-            htmlId="inputSavePath"
+            htmlId={`inputSavePath${index || ''}`}
             placeholder={t('setting.savefolder.placeholder')}
             path={location}
             canEditPath={!isSyncing}

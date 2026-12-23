@@ -54,7 +54,7 @@ const expectLogged = (log: unknown, ...messages: string[]) => {
 describe('NonSteamGame', () => {
   beforeEach(() => {
     tmpDir = dirSync({ unsafeCleanup: true })
-    GlobalConfig.setConfigValue('defaultSteamPath', tmpDir.name + "'")
+    GlobalConfig.setConfigValue('defaultSteamPath', `'${tmpDir.name}'`)
     userFile()
   })
 

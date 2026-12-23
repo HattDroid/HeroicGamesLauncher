@@ -42,8 +42,11 @@ const altBinary = (
     const { version: versionLabel, ...labels } = texts(t)
 
     useEffect(() => {
+      let active = true
       let timer: ReturnType<typeof setTimeout>
       void getVersion().then((found) => {
+        // The path was changed in the meantime
+        if (!active) return
         if (found !== 'invalid') return setVersion(found)
         setVersion('Invalid')
         timer = setTimeout(() => {
@@ -51,7 +54,10 @@ const altBinary = (
           setVersion('')
         }, 3000)
       })
-      return () => clearTimeout(timer)
+      return () => {
+        active = false
+        clearTimeout(timer)
+      }
     }, [path])
 
     return (

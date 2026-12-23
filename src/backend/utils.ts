@@ -65,10 +65,7 @@ import {
   installStore as nileInstallStore,
   libraryStore as nileLibraryStore
 } from './storeManagers/nile/electronStores'
-import {
-  installInfoStore as zoomInstallInfoStore,
-  libraryStore as zoomLibraryStore
-} from './storeManagers/zoom/electronStores'
+import { libraryStore as zoomLibraryStore } from './storeManagers/zoom/electronStores'
 import {
   installInfoStore as steamInstallInfoStore,
   libraryStore as steamLibraryStore,
@@ -300,7 +297,7 @@ const cachesOf: Partial<Record<Runner, { clear: () => void }[]>> = {
   ],
   legendary: [installStore, libraryStore, gameInfoStore],
   nile: [nileInstallStore, nileLibraryStore],
-  zoom: [zoomInstallInfoStore, zoomLibraryStore],
+  zoom: [zoomLibraryStore],
   steam: [steamInstallInfoStore, steamLibraryStore, steamExtraInfoStore],
   'humble-bundle': [humbleBundleLibraryStore, humbleBundleItemsCache]
 }

@@ -117,7 +117,8 @@ function EosOverlay() {
       : t('setting.eosOverlay.notInstalled')
   }
 
-  const canUpdate = version !== latestVersion && !isChecking
+  const canUpdate =
+    !!latestVersion && version !== latestVersion && !isChecking
 
   return (
     <SettingsCard
@@ -141,6 +142,7 @@ function EosOverlay() {
           <Button
             variant="primary"
             icon={<Icon glyph={Upload} size="md" />}
+            disabled={isBusy}
             onClick={install}
           >
             {isBusy
@@ -152,6 +154,7 @@ function EosOverlay() {
           <Button
             variant="primary"
             icon={<Icon glyph={RefreshCw} size="md" />}
+            disabled={isChecking}
             onClick={checkForUpdates}
           >
             {isChecking

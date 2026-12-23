@@ -6,7 +6,6 @@ jest.mock('../utils', () => ({
   updateQueueElement: jest.fn()
 }))
 jest.mock('../../utils', () => ({
-  getFileSize: () => '1 GB',
   removeFolder: jest.fn(),
   sendGameStatusUpdate: jest.fn()
 }))

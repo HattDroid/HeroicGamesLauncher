@@ -12,6 +12,8 @@ import { AnticheatDisabledMessage } from 'frontend/screens/Library/components/In
 import { gamepage as enGamepage } from '../../../public/locales/en.json'
 import { gamepage as esGamepage } from '../../../public/locales/es.json'
 
+jest.mock('frontend/helpers', () => ({}))
+
 type Language = 'en' | 'es'
 
 const catalogs = { en: enGamepage, es: esGamepage }

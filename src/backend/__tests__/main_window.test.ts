@@ -1,7 +1,7 @@
 import { buildTextContextMenuTemplate, createMainWindow } from '../main_window'
 import { sendFrontendMessage } from '../ipc'
 import { BrowserWindow, Display, screen } from 'electron'
-import { overrideProcessPlatform } from './constants.test'
+import { overrideProcessPlatform } from './platform'
 import { configStore } from 'backend/constants/key_value_stores'
 
 jest.mock('../logger')
