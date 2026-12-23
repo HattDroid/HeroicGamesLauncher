@@ -3,6 +3,7 @@ import React, {
   ReactNode,
   useContext,
   useEffect,
+  useRef,
   useState
 } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
@@ -390,6 +391,8 @@ export default React.memo(function Sidebar() {
   )
   const [width, setWidth] = useState(storedWidth)
   const [isHovered, setIsHovered] = useState(false)
+  // Leaving it for a moment does not close it
+  const closeTimer = useRef<ReturnType<typeof setTimeout>>()
   const [isFocused, setIsFocused] = useState(false)
   const [isResizing, setIsResizing] = useState(false)
   const isTourActive = useIsTourActive(SIDEBAR_TOUR_ID)
@@ -471,10 +474,14 @@ export default React.memo(function Sidebar() {
       <aside
         className={classNames('Sidebar', isOpen ? 'open' : 'collapsed')}
         // The checks leave out the windows that open from here, like the changelog
-        onMouseEnter={({ currentTarget }) =>
+        onMouseEnter={({ currentTarget }) => {
+          clearTimeout(closeTimer.current)
           setIsHovered(currentTarget.matches(':hover'))
-        }
-        onMouseLeave={() => setIsHovered(false)}
+        }}
+        onMouseLeave={() => {
+          clearTimeout(closeTimer.current)
+          closeTimer.current = setTimeout(() => setIsHovered(false), 400)
+        }}
         onFocus={({ target, currentTarget }) => {
           // Not after a click, or it would stay open
           const isInside = currentTarget.contains(target)
