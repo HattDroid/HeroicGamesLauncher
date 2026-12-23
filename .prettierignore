@@ -4,3 +4,4 @@ build
 coverage
 public/locales/
 pnpm-lock.yaml
+README.md
