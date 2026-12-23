@@ -39,14 +39,14 @@ start. Zero Game Launcher gives it back before they look and decide that your co
 Launches, downloads and cloud saves run in the backend, so they carry on without
 the interface. Hardware acceleration stays on.
 
-Measured on a real PC with a library of **1000+ games**:
+**24% less code and 58% fewer files than where we started.**
 
-| 1000+ games library | Memory | Video memory |
+Memory, measured on a real PC with 1000+ games:
+
+| | Heroic | Zero |
 |---|---|---|
-| Heroic Game Launcher - Open | about 1 GB | about 650 MB |
-| Zero Game Launcher - Open | about the same, at 1 GB | about 500 MB |
-| Heroic Game Launcher - Minimized | about 740 MB | about 256 MB |
-| Zero Game Launcher - Minimized | 112 MB | about 40 MB |
+| Open | 1 GB, 650 MB video | 1 GB, 500 MB video |
+| Minimized | 740 MB, 256 MB video | **112 MB, 40 MB video** |
 
 **Minimized, Zero uses about 85% less memory and 84% less video memory than
 Heroic.** Open, it uses about the same memory and 23% less video memory.
