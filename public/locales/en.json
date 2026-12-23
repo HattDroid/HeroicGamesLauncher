@@ -1912,7 +1912,7 @@
       },
       "next": "Next",
       "sidebar": {
-        "general": "General is where you access your Library, game Stores (including login), Free Games & Deals, Downloads, Accessibility and Zero Settings, with Quit at the bottom.",
+        "general": "General is where you access your Library, game Stores (including login), Free Games & Deals, Downloads and Zero Settings, with Quit at the bottom.",
         "generalTitle": "General",
         "version": "Click the version to read the changelog; the question-mark button beside it replays this tour.",
         "versionTitle": "Version and help",
