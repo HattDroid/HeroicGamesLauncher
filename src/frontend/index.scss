@@ -590,11 +590,7 @@ body {
   padding: 0;
 }
 
-body:has(.Modal__backdrop) {
-  overflow: hidden !important;
-}
-
-body:has(.CarouselFullscreen) {
+body:has(.Modal__backdrop, .CarouselFullscreen) {
   overflow: hidden !important;
 }
 

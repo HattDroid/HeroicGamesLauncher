@@ -40,7 +40,6 @@ export function SgdbKeyHint({ onLeave }: { onLeave: () => void }) {
           onLeave()
           navigate('/settings/advanced')
         })}
-        className="sgdbWarningLink"
       >
         {t('edit-game.sgdb.no-key-link')}
       </a>

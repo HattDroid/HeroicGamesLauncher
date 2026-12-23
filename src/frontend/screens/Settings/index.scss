@@ -857,27 +857,6 @@ details {
   text-transform: uppercase;
 }
 
-.env-var-add-inputs {
-  display: flex;
-  gap: var(--space-xs-fixed);
-  align-items: flex-end;
-}
-
-.env-var-add-inputs .Field.Field {
-  margin: 0;
-  padding-block: 0;
-  min-width: 0;
-}
-
-.env-var-add-inputs > .Button {
-  flex: 0 0 auto;
-  align-self: flex-end;
-  width: var(--field-height);
-  height: var(--field-height);
-  padding: 0;
-  border-radius: var(--field-radius);
-}
-
 .env-var-add-inputs .env-var-connector {
   display: flex;
   align-items: center;
