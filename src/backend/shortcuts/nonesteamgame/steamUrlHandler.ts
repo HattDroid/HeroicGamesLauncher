@@ -1,5 +1,5 @@
-import { mkdirSync, rmSync, writeFileSync } from 'graceful-fs'
-import { join } from 'path'
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'graceful-fs'
+import { dirname, join } from 'path'
 import { tmpdir } from 'os'
 import { logError, logInfo, logWarning, LogPrefix } from 'backend/logger'
 import { execAsync } from 'backend/utils'
@@ -16,16 +16,18 @@ import { isFlatpak, isLinux } from 'backend/constants/environment'
  * https://github.com/GloriousEggroll/steam-add-nonsteam-game
  */
 
-const wrapperDir = join(
-  userHome,
-  '.local/share/applications/heroic-steam-shortcuts'
-)
+const applications = join(userHome, '.local/share/applications')
 
 export function steamShortcutWrapperPath(gameInfo: {
   app_name: string
   runner: string
 }): string {
-  return join(wrapperDir, `${gameInfo.runner}-${gameInfo.app_name}.desktop`)
+  const name = `${gameInfo.runner}-${gameInfo.app_name}.desktop`
+  // Steam still starts the ones Heroic made
+  const heroicPath = join(applications, 'heroic-steam-shortcuts', name)
+  return existsSync(heroicPath)
+    ? heroicPath
+    : join(applications, 'zero-steam-shortcuts', name)
 }
 
 function escapeDesktopValue(value: string): string {
@@ -54,7 +56,7 @@ export async function addNonSteamGameViaUrlHandler(props: {
 
   try {
     const wrapperFile = steamShortcutWrapperPath(props.gameInfo)
-    mkdirSync(wrapperDir, { recursive: true })
+    mkdirSync(dirname(wrapperFile), { recursive: true })
 
     const iconLine = props.icon
       ? `Icon=${escapeDesktopValue(props.icon)}\n`

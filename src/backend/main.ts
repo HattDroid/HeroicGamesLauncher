@@ -175,9 +175,9 @@ import {
 } from './constants/environment'
 import {
   configPath,
+  defaultInstallFolder,
   gamesConfigPath,
   publicDir,
-  userHome,
   webviewPreloadPath
 } from './constants/paths'
 import { supportedLanguages } from 'common/languages'
@@ -188,7 +188,7 @@ if (isLinux) app.commandLine?.appendSwitch('--gtk-version', '3')
 
 async function initializeWindow(): Promise<BrowserWindow> {
   createNecessaryFolders()
-  configStore.set('userHome', userHome)
+  configStore.set('defaultInstallFolder', defaultInstallFolder)
   const mainWindow = createMainWindow()
   initWindowSuspend(mainWindow)
 

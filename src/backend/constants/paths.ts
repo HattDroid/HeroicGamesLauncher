@@ -1,4 +1,5 @@
 import { app } from 'electron'
+import { existsSync } from 'fs'
 import { homedir } from 'os'
 import { join, resolve } from 'path'
 import { env } from 'process'
@@ -20,13 +21,12 @@ export const gamesConfigPath = join(appFolder, 'GamesConfig')
 export const shortcutIconsFolder = join(appFolder, 'icons')
 export const defaultInstallFolder = portableRoot
   ? join(portableRoot, 'Games')
-  : join(userHome, 'Games', 'Heroic')
-export const defaultWinePrefixDir = join(
-  userHome,
-  'Games',
-  'Heroic',
-  'Prefixes'
-)
+  : join(userHome, 'Games', 'Zero')
+// The games of an imported Heroic setup keep using its prefixes
+const heroicPrefixDir = join(userHome, 'Games', 'Heroic', 'Prefixes')
+export const defaultWinePrefixDir = existsSync(heroicPrefixDir)
+  ? heroicPrefixDir
+  : join(userHome, 'Games', 'Zero', 'Prefixes')
 export const sharedWinePrefix = join(defaultWinePrefixDir, 'shared')
 export const defaultWinePrefix = join(defaultWinePrefixDir, 'default')
 

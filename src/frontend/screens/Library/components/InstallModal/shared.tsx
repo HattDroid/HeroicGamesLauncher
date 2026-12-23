@@ -26,7 +26,7 @@ export interface GameDialogProps {
 
 export const getDefaultInstallPath = () =>
   configStore.get_nodefault('settings')?.defaultInstallPath ??
-  `${configStore.get('userHome', '')}/Games/Heroic`
+  configStore.get('defaultInstallFolder', '')
 
 export const PlatformIcons = ({
   platforms

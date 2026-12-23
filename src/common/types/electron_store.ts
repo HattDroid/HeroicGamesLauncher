@@ -34,7 +34,7 @@ import {
 
 export interface StoreStructure {
   configStore: {
-    userHome: string
+    defaultInstallFolder: string
     userInfo: UserInfo
     games: {
       recent: RecentGame[]

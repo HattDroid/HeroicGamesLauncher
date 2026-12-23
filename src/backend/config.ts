@@ -188,6 +188,11 @@ export class GlobalConfig {
     // @ts-expect-error FIXME: Settings values don't work like this in other parts of the codebase
     const defaultWine: WineInstallation = isWindows ? {} : getDefaultWine()
 
+    const bottles = join(
+      userHome,
+      'Library/Application Support/CrossOver/Bottles'
+    )
+
     const settings: Partial<AppSettings> = {
       addDesktopShortcuts: false,
       addStartMenuShortcuts: false,
@@ -216,7 +221,9 @@ export class GlobalConfig {
       wrapperOptions: [],
       showFps: false,
       useGameMode: isFlatpak,
-      wineCrossoverBottle: 'Heroic',
+      wineCrossoverBottle: existsSync(join(bottles, 'Heroic'))
+        ? 'Heroic'
+        : 'Zero',
       winePrefix: isWindows ? '' : sharedWinePrefix,
       wineVersion: defaultWine,
       enableEsync: true,

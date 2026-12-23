@@ -110,7 +110,7 @@ export function CrossoverBottle() {
   const { t } = useTranslation()
   const [wineCrossoverBottle, setWineCrossoverBottle] = useSetting(
     'wineCrossoverBottle',
-    'Heroic'
+    'Zero'
   )
   const [wineVersion] = useSetting('wineVersion', defaultWineVersion)
 
