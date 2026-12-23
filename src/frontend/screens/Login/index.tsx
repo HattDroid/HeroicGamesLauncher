@@ -10,22 +10,11 @@ import SteamLogin from './SteamLogin'
 import StoreCard, { type StoreCardProps } from './StoreCard'
 
 export default function Login() {
-  const {
-    epic,
-    gog,
-    amazon,
-    zoom,
-    itchio,
-    steam,
-    humbleBundle
-  } = useContext(ContextProvider)
+  const { epic, gog, amazon, zoom, itchio, steam, humbleBundle } =
+    useContext(ContextProvider)
   const { t } = useTranslation()
 
-  hasHelp(
-    'login',
-    t('help.title.login'),
-    <p>{t('help.content.login')}</p>
-  )
+  hasHelp('login', t('help.title.login'), <p>{t('help.content.login')}</p>)
 
   const [dialog, setDialog] = useState<'epic' | 'itchio' | 'steam' | null>(null)
   const closeDialog = () => setDialog(null)

@@ -185,9 +185,7 @@ export default function Winetricks({
               </Button>
             </div>
           )}
-          {loadingAvailable && (
-            <span>{t('winetricks.loading-available')}</span>
-          )}
+          {loadingAvailable && <span>{t('winetricks.loading-available')}</span>}
           {!loadingAvailable && allComponents.length === 0 && (
             <span>{t('winetricks.no-components')}</span>
           )}

@@ -1,4 +1,3 @@
-
 import { useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
@@ -67,8 +66,9 @@ function Wizard({ onClose }: Pick<Props, 'onClose'>) {
 
   const [step, setStep] = useState<WizardStep>(0)
   const [filePath, setFilePath] = useState('')
-  const [validation, setValidation] =
-    useState<BackupValidationReport | null>(null)
+  const [validation, setValidation] = useState<BackupValidationReport | null>(
+    null
+  )
   const [validating, setValidating] = useState(false)
   const [validateError, setValidateError] = useState<string | null>(null)
 
@@ -375,9 +375,7 @@ function Wizard({ onClose }: Pick<Props, 'onClose'>) {
               onClick={onClose}
               disabled={wineBusy}
               title={
-                wineBusy
-                  ? t('import-export.step7.wine-busy-hint')
-                  : undefined
+                wineBusy ? t('import-export.step7.wine-busy-hint') : undefined
               }
             >
               {t('import-export.close')}

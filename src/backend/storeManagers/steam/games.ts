@@ -993,10 +993,7 @@ export default class SteamGame implements Game {
           '--restart-steam'
         ])
       } catch (error) {
-        warn(
-          `Unable to apply pending DLC change for ${ids.join(', ')}`,
-          error
-        )
+        warn(`Unable to apply pending DLC change for ${ids.join(', ')}`, error)
         for (const change of pending) {
           if (change.enable !== enable) continue
           const attempts = (change.attempts ?? 0) + 1

@@ -104,8 +104,7 @@ function CategoriesManager() {
         {categories.map((cat) => (
           <CategoryItem key={cat} name={cat} />
         ))}
-        {categories.length === 0 &&
-          t('categories-manager.no-categories')}
+        {categories.length === 0 && t('categories-manager.no-categories')}
         <hr />
         <TextInputField
           htmlId="new-category-name"

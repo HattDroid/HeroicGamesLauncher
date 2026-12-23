@@ -1,4 +1,3 @@
-
 import { useContext, useEffect, useRef, useState } from 'react'
 
 import ContextProvider from 'frontend/state/ContextProvider'

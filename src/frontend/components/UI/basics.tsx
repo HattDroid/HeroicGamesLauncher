@@ -159,7 +159,8 @@ function WithHint({ content, className, children }: WithHintProps) {
         onMouseEnter: (event: ReactMouseEvent) => set(event.currentTarget, 100),
         onMouseLeave: () => set(undefined, 150),
         onFocus: (event: ReactFocusEvent) => {
-          if (event.target.matches(':focus-visible')) set(event.currentTarget, 0)
+          if (event.target.matches(':focus-visible'))
+            set(event.currentTarget, 0)
         },
         onBlur: () => set(undefined, 0),
         'aria-describedby': anchor && id
@@ -457,10 +458,7 @@ const logos: Partial<Record<Runner, typeof EpicLogo>> = {
 
 type StoreLogosProps = { runner: Runner; className?: string }
 
-function StoreLogos({
-  runner,
-  className = 'store-icon'
-}: StoreLogosProps) {
+function StoreLogos({ runner, className = 'store-icon' }: StoreLogosProps) {
   const Logo = logos[runner] ?? SideLoad
   return <Logo className={className} />
 }
@@ -471,11 +469,7 @@ interface StoreBadgeProps {
   className?: string
 }
 
-export function StoreBadge({
-  runner,
-  title,
-  className
-}: StoreBadgeProps) {
+export function StoreBadge({ runner, title, className }: StoreBadgeProps) {
   return (
     <span
       className={classNames('StoreBadge', className)}
@@ -535,7 +529,10 @@ export function BrandIcon({
 /** Image of a controller button: 0 to 11, 12 d-pad, 13 and 14 the sticks */
 export function ButtonGlyph({ button }: { button: number }) {
   return (
-    <i className="buttonImage" style={{ '--button': button } as CSSProperties} />
+    <i
+      className="buttonImage"
+      style={{ '--button': button } as CSSProperties}
+    />
   )
 }
 

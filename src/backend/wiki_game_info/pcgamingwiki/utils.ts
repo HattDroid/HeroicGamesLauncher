@@ -9,10 +9,8 @@ import { GameScoreInfo, PCGamingWikiInfo } from 'common/types'
 import { httpStatus, summarizeError } from 'backend/utils/text'
 import { pcgwGet } from './client'
 
-const metacriticRegEx =
-  /game\/row\/reception\|Metacritic\|(\S+)\|([0-9]+)/m
-const opencriticRegEx =
-  /game\/row\/reception\|OpenCritic\|(\S+)\|([0-9]+)/m
+const metacriticRegEx = /game\/row\/reception\|Metacritic\|(\S+)\|([0-9]+)/m
+const opencriticRegEx = /game\/row\/reception\|OpenCritic\|(\S+)\|([0-9]+)/m
 const idgbRegEx = /game\/row\/reception\|IGDB\|(\S+)\|([0-9]+)/m
 const steamIDRegEx = /steam appid {2}= ([0-9]+)/m
 const coverRegEx = /\|\s*cover\s*=\s*([^\n<|]+)/m

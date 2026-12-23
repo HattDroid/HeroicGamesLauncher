@@ -217,7 +217,11 @@ export interface View {
 const FILTERS_STORAGE_KEY = 'discounts.filters'
 
 export const loadFilters = (): Filters & View => {
-  const defaults = { ...DEFAULT_FILTERS, storeTab: 'all', pageSize: 50 } as const
+  const defaults = {
+    ...DEFAULT_FILTERS,
+    storeTab: 'all',
+    pageSize: 50
+  } as const
   try {
     const saved = localStorage.getItem(FILTERS_STORAGE_KEY) ?? '{}'
     return { ...defaults, ...(JSON.parse(saved) as Partial<Filters & View>) }

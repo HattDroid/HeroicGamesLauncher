@@ -379,19 +379,14 @@ export default function DownloadDialog({
     )
 
     const manifest = info?.manifest
-    if (
-      manifest &&
-      'languages' in manifest &&
-      manifest.languages?.length
-    ) {
+    if (manifest && 'languages' in manifest && manifest.languages?.length) {
       const available = [...manifest.languages].sort()
       if (available.includes(installLanguage)) return
       // Steam: Aurelia's default goes first
       setInstallLanguage(
         ('default_language' in manifest
           ? manifest.default_language
-          : undefined) ??
-          getPreferredInstallLanguage(available, i18n.languages)
+          : undefined) ?? getPreferredInstallLanguage(available, i18n.languages)
       )
     } else if (isSteam) {
       // Older Aurelia lists no languages
@@ -927,8 +922,7 @@ export default function DownloadDialog({
                 {validPath && notEnoughDiskSpace && (
                   <span className="warning">
                     {' ('}
-                    {t('install.not-enough-disk-space')}
-                    )
+                    {t('install.not-enough-disk-space')})
                   </span>
                 )}
               </span>
@@ -1039,7 +1033,9 @@ export default function DownloadDialog({
             >
               {installationContent}
             </TabPanel>
-          ) : (installationContent)}
+          ) : (
+            installationContent
+          )}
           {haveSDL && (
             <TabPanel
               value={activeTab}
@@ -1086,9 +1082,7 @@ export default function DownloadDialog({
           disabled={!readyToInstall}
           aria-describedby={zoomSelectionHint ? 'zoom-select-hint' : undefined}
           icon={
-            showInstallSpinner ? (
-              <LoaderCircle className="lucide-spin" />
-            ) : null
+            showInstallSpinner ? <LoaderCircle className="lucide-spin" /> : null
           }
         >
           {getInstallLabel()}

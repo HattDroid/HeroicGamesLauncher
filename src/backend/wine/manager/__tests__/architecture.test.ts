@@ -158,7 +158,10 @@ const currentReleases = {
   }
 } as ReleasesInfo
 
-test.each([['arm64', 'x86_64', 'arm64'], ['x64', 'arm64', 'x86_64']])(
+test.each([
+  ['arm64', 'x86_64', 'arm64'],
+  ['x64', 'arm64', 'x86_64']
+])(
   'startup refreshes incompatible cached URLs on %s without a newer release',
   async (hostArch, oldArch, newArch) => {
     Object.defineProperty(process, 'arch', { value: hostArch })

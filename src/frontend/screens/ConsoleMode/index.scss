@@ -98,13 +98,8 @@
 .consoleChip {
   @extend %consoleButtonDisabled;
   appearance: none;
-  border: 1px solid
-    color-mix(in srgb, var(--text-default) 20%, transparent);
-  background: color-mix(
-    in srgb,
-    var(--background-darker) 60%,
-    transparent
-  );
+  border: 1px solid color-mix(in srgb, var(--text-default) 20%, transparent);
+  background: color-mix(in srgb, var(--background-darker) 60%, transparent);
   color: var(--text-default);
   padding: 10px 20px;
   border-radius: var(--radius-sm);
@@ -129,15 +124,13 @@
 
   &:hover.active,
   &:focus-visible.active {
-    border: 1px solid
-      color-mix(in srgb, var(--on-panel) 90%, transparent);
+    border: 1px solid color-mix(in srgb, var(--on-panel) 90%, transparent);
     background: color-mix(in srgb, var(--accent) 60%, transparent);
     outline: none;
   }
 
   &.active {
-    border: 1px solid
-      color-mix(in srgb, var(--on-panel) 70%, transparent);
+    border: 1px solid color-mix(in srgb, var(--on-panel) 70%, transparent);
     background: color-mix(in srgb, var(--accent) 30%, transparent);
     color: var(--on-panel);
   }
@@ -147,8 +140,7 @@
   height: 60%;
   margin-left: 0.2rem;
   margin-right: 0.2rem;
-  border: 1px solid
-    color-mix(in srgb, var(--on-panel) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--on-panel) 30%, transparent);
 }
 
 .consoleQuitButton {
@@ -226,11 +218,7 @@
     background: transparent;
   }
   &::-webkit-scrollbar-thumb {
-    background: color-mix(
-      in srgb,
-      var(--text-default) 25%,
-      transparent
-    );
+    background: color-mix(in srgb, var(--text-default) 25%, transparent);
     border-radius: var(--radius-xs);
   }
 }
@@ -484,11 +472,7 @@
 }
 
 .consoleModal {
-  background: color-mix(
-    in srgb,
-    var(--body-background) 90%,
-    transparent
-  );
+  background: color-mix(in srgb, var(--body-background) 90%, transparent);
   z-index: 20;
   gap: 16px;
   flex-direction: column;
@@ -543,11 +527,7 @@
   gap: var(--space-md);
   padding: 8px 12px;
   border-radius: var(--radius-sm);
-  background: color-mix(
-    in srgb,
-    var(--background-darker) 50%,
-    transparent
-  );
+  background: color-mix(in srgb, var(--background-darker) 50%, transparent);
 }
 
 .consoleInstallLabel {
@@ -637,11 +617,7 @@
   align-items: center;
   justify-content: center;
   gap: 16px;
-  background: color-mix(
-    in srgb,
-    var(--body-background) 70%,
-    transparent
-  );
+  background: color-mix(in srgb, var(--body-background) 70%, transparent);
   backdrop-filter: blur(10px);
   z-index: 10;
   animation: overlayFade 220ms ease;
@@ -652,8 +628,7 @@
   width: 120px;
   height: 120px;
   border-radius: var(--radius-circle);
-  border: 4px solid
-    color-mix(in srgb, var(--text-default) 20%, transparent);
+  border: 4px solid color-mix(in srgb, var(--text-default) 20%, transparent);
   border-top-color: var(--accent);
   animation: spin 900ms linear infinite;
 

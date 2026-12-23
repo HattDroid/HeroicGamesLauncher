@@ -16,6 +16,8 @@ const failed = testResults
     return [file, ...names, reason].join('\n')
   })
 const escape = (text) => text.replace(/%/g, '%25').replace(/\r?\n/g, '%0A')
-console.log(`::notice::${numPassedTests} tests passed, ${numFailedTests} failed`)
+console.log(
+  `::notice::${numPassedTests} tests passed, ${numFailedTests} failed`
+)
 for (const text of failed.slice(0, 9)) console.log(`::error::${escape(text)}`)
 if (failed.length) process.exit(1)

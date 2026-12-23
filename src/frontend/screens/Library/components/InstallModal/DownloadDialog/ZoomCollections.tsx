@@ -89,8 +89,7 @@ export default function ZoomCollections({
     return (
       <SettingsCard className="ZoomCollections" title={title}>
         <Alert variant="error">
-          {error ||
-            t('zoom.collections.loadError')}
+          {error || t('zoom.collections.loadError')}
         </Alert>
         <div className="ZoomCollections__stateActions">
           <Button onClick={onRetry}>{t('zoom.collections.retry')}</Button>

@@ -153,7 +153,10 @@ async function getGpuInfo_linux(): Promise<PartialGpuInfo[]> {
  * @param deviceId The device ID returned by {@link app.getGPUInfo}
  * @param vendorId The vendor ID returned by {@link app.getGPUInfo}
  */
-async function getLspciInfo(deviceId: number, vendorId: number): Promise<{
+async function getLspciInfo(
+  deviceId: number,
+  vendorId: number
+): Promise<{
   subvendorId?: string
   subdeviceId?: string
   driverVersion?: string

@@ -71,15 +71,8 @@ export default function WebView() {
   const { t, i18n } = useTranslation()
   const { pathname, search } = useLocation()
   const navigate = useNavigate()
-  const {
-    epic,
-    gog,
-    amazon,
-    zoom,
-    itchio,
-    humbleBundle,
-    connectivity
-  } = useContext(ContextProvider)
+  const { epic, gog, amazon, zoom, itchio, humbleBundle, connectivity } =
+    useContext(ContextProvider)
 
   // `store` is set to epic/gog/amazon depending on which storefront we're
   // supposed to show, `runner` is set to a runner if we're supposed to show its
@@ -170,7 +163,10 @@ export default function WebView() {
     const code = url.searchParams.get('code')
 
     if (runner === 'gog') {
-      if (code && address.startsWith('https://embed.gog.com/on_login_success')) {
+      if (
+        code &&
+        address.startsWith('https://embed.gog.com/on_login_success')
+      ) {
         void finishLogin(gog.login(code))
       }
     } else if (runner === 'legendary') {

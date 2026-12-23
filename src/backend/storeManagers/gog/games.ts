@@ -985,10 +985,9 @@ export default class GOGGame implements Game {
 
         for (const uninstallerFile of uninstallerIniList) {
           // Parse ini and find all uninstallers we need
-          const rawData = await readFile(
-            join(installPath, uninstallerFile),
-            { encoding: 'utf8' }
-          )
+          const rawData = await readFile(join(installPath, uninstallerFile), {
+            encoding: 'utf8'
+          })
           const parsedData = ini.parse(rawData)
           const productId = parsedData['InstallSettings']['productID']
           if (!removedDlcs.includes(productId)) continue

@@ -579,9 +579,8 @@ function LibraryFilters() {
   const activeFilterCount =
     stores.filter((s) => isShown(s) && !storesFilters[s.key]).length +
     platforms.filter((p) => isShown(p) && !platformsFilters[p.key]).length +
-    displayOptions.filter(
-      (o) => isShown(o) && o.checked !== !!o.defaultChecked
-    ).length
+    displayOptions.filter((o) => isShown(o) && o.checked !== !!o.defaultChecked)
+      .length
 
   return (
     <Dropdown
@@ -606,50 +605,46 @@ function LibraryFilters() {
     >
       <FilterSection label={t('stores')}>
         <FilterOptionList>
-          {stores
-            .filter(isShown)
-            .map((s) => (
-              <FilterOption
-                key={s.key}
-                label={s.label}
-                checked={storesFilters[s.key]}
-                onChange={() => setStoresFilters(toggle(storesFilters, s.key))}
-                onOnly={() => setStoresFilters(only(storesFilters, s.key))}
-                onlyLabel={onlyLabel}
-              />
-            ))}
+          {stores.filter(isShown).map((s) => (
+            <FilterOption
+              key={s.key}
+              label={s.label}
+              checked={storesFilters[s.key]}
+              onChange={() => setStoresFilters(toggle(storesFilters, s.key))}
+              onOnly={() => setStoresFilters(only(storesFilters, s.key))}
+              onlyLabel={onlyLabel}
+            />
+          ))}
         </FilterOptionList>
       </FilterSection>
 
       <FilterSection label={t('header.platforms')}>
         <FilterOptionList>
-          {platforms
-            .filter(isShown)
-            .map((p) => (
-              <FilterOption
-                key={p.key}
-                label={capitalize(p.label)}
-                checked={platformsFilters[p.key]}
-                onChange={() => setPlatformsFilters(toggle(platformsFilters, p.key))}
-                onOnly={() => setPlatformsFilters(only(platformsFilters, p.key))}
-                onlyLabel={onlyLabel}
-              />
-            ))}
+          {platforms.filter(isShown).map((p) => (
+            <FilterOption
+              key={p.key}
+              label={capitalize(p.label)}
+              checked={platformsFilters[p.key]}
+              onChange={() =>
+                setPlatformsFilters(toggle(platformsFilters, p.key))
+              }
+              onOnly={() => setPlatformsFilters(only(platformsFilters, p.key))}
+              onlyLabel={onlyLabel}
+            />
+          ))}
         </FilterOptionList>
       </FilterSection>
 
       <FilterSection label={t('header.display')}>
         <FilterOptionList>
-          {displayOptions
-            .filter(isShown)
-            .map((option) => (
-              <FilterOption
-                key={option.key}
-                label={option.label}
-                checked={option.checked}
-                onChange={() => option.set(!option.checked)}
-              />
-            ))}
+          {displayOptions.filter(isShown).map((option) => (
+            <FilterOption
+              key={option.key}
+              label={option.label}
+              checked={option.checked}
+              onChange={() => option.set(!option.checked)}
+            />
+          ))}
         </FilterOptionList>
       </FilterSection>
 

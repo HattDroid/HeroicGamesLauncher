@@ -705,9 +705,7 @@ export const initGamepad = () => {
   function emitControllerEvent(controllerIndex: number) {
     if (currentController === controllerIndex) return
     const controllerId =
-      controllerIndex === -1
-        ? ''
-        : navigator.getGamepads()[controllerIndex]?.id
+      controllerIndex === -1 ? '' : navigator.getGamepads()[controllerIndex]?.id
     if (controllerId === undefined) return
 
     currentController = controllerIndex
@@ -724,7 +722,9 @@ export const initGamepad = () => {
     if (gamepad) addGamepad(gamepad)
   }
   window.addEventListener('gamepadconnected', (e) => addGamepad(e.gamepad))
-  window.addEventListener('gamepaddisconnected', (e) => removeGamepad(e.gamepad))
+  window.addEventListener('gamepaddisconnected', (e) =>
+    removeGamepad(e.gamepad)
+  )
 
   window.addEventListener('pointerdown', clearGamepadActive, true)
 }

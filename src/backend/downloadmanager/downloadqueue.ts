@@ -150,10 +150,7 @@ function trackExternalDownload(
   const key = updateKey(appName, runner)
 
   const elements = getQueue()
-  if (
-    externalDownloads.has(key) ||
-    elements.some((el) => keyOf(el) === key)
-  ) {
+  if (externalDownloads.has(key) || elements.some((el) => keyOf(el) === key)) {
     logWarning(
       [appName, 'already has a queued download, not tracking another'],
       LogPrefix.DownloadManager
@@ -285,10 +282,7 @@ async function addToQueue(
 
   // Stores without an update flow never get update items in the queue, no
   // matter who asked: game page, menu, bulk action or auto-update.
-  if (
-    element.type === 'update' &&
-    !canUpdateAndRepair(element.params.runner)
-  ) {
+  if (element.type === 'update' && !canUpdateAndRepair(element.params.runner)) {
     logWarning(
       `Skipping update for ${element.params.appName}: ${element.params.runner} has no update flow`,
       LogPrefix.DownloadManager
@@ -413,7 +407,10 @@ function removeFromQueue(appName: string) {
   }
 
   sendGameStatusUpdate({ appName, status: 'done' })
-  logInfo([appName, 'removed from download manager.'], LogPrefix.DownloadManager)
+  logInfo(
+    [appName, 'removed from download manager.'],
+    LogPrefix.DownloadManager
+  )
   sendQueue(elements)
 }
 

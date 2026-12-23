@@ -57,9 +57,4 @@ function sendFrontendMessage<ChannelName extends keyof FrontendMessages>(
   return true
 }
 
-export {
-  addListener,
-  addOneTimeListener,
-  addHandler,
-  sendFrontendMessage
-}
+export { addListener, addOneTimeListener, addHandler, sendFrontendMessage }

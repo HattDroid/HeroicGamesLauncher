@@ -22,8 +22,8 @@ const UploadedLogFileItem = memo(function UploadedLogFileItem(
   const uploadedAgoText =
     minutesAgo > 60
       ? t('setting.log.upload.hours-ago', {
-        hoursAgo: -Math.round(minutesAgo / 60)
-      })
+          hoursAgo: -Math.round(minutesAgo / 60)
+        })
       : t('setting.log.upload.minutes-ago', { minutesAgo: -minutesAgo })
 
   return (
@@ -84,7 +84,9 @@ export default function UploadedLogFilesList() {
               ))}
             </tbody>
           </table>
-        ) : t('setting.log.upload.no-files')}
+        ) : (
+          t('setting.log.upload.no-files')
+        )}
       </ModalContent>
     </Modal>
   )

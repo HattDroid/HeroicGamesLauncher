@@ -57,10 +57,7 @@ export async function kwinActivateWindow(caption: string): Promise<void> {
       }
     }
   `
-  const file = join(
-    app.getPath('temp'),
-    `zero-kwin-activate-${Date.now()}.js`
-  )
+  const file = join(app.getPath('temp'), `zero-kwin-activate-${Date.now()}.js`)
   await writeFile(file, script)
   try {
     await unloadScript()

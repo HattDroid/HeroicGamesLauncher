@@ -25,9 +25,7 @@ import {
   addShortcuts as addShortcutsUtil,
   removeShortcuts as removeShortcutsUtil
 } from '../../shortcuts/shortcuts/shortcuts'
-import {
-  removeNonSteamGame
-} from 'backend/shortcuts/nonesteamgame/nonesteamgame'
+import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
 import { sendFrontendMessage } from '../../ipc'
 import setup from './setup'
 import { isLinux, isWindows } from 'backend/constants/environment'

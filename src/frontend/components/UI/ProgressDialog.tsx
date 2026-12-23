@@ -142,9 +142,7 @@ export function ProgressDialog({
       <ModalHeader>{title}</ModalHeader>
       {children}
       <ModalContent>
-        <div className="progressDialog__header">
-          {t('progress')}:
-        </div>
+        <div className="progressDialog__header">{t('progress')}:</div>
         <LogPanel content={progress.join('\n')} startAtEnd />
         {!hideProgress && <ProgressBar className="progressDialog__bar" />}
       </ModalContent>

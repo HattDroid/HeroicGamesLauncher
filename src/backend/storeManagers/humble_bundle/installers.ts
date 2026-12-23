@@ -35,8 +35,7 @@ interface DownloadProgress {
 
 type ProgressCallback = (progress: DownloadProgress) => void
 
-const getDownloadDir = (basePath: string) =>
-  join(basePath, '.zero-downloads')
+const getDownloadDir = (basePath: string) => join(basePath, '.zero-downloads')
 
 export async function downloadToFile({
   url,
@@ -155,16 +154,18 @@ export async function runInstaller(ctx: InstallContext): Promise<void> {
 
   // Humble's old Linux builds are often uploaded without a reliable extension,
   // so trust the file contents before the extension.
-  const kindOfExtension: Record<string, ReturnType<typeof detectArchiveKind>> =
-    {
-      '.zip': 'zip',
-      '.tar': 'tar',
-      '.gz': 'gzip',
-      '.bz2': 'bzip2',
-      '.xz': 'xz',
-      '.sh': 'script',
-      '.bin': 'elf'
-    }
+  const kindOfExtension: Record<
+    string,
+    ReturnType<typeof detectArchiveKind>
+  > = {
+    '.zip': 'zip',
+    '.tar': 'tar',
+    '.gz': 'gzip',
+    '.bz2': 'bzip2',
+    '.xz': 'xz',
+    '.sh': 'script',
+    '.bin': 'elf'
+  }
   switch (detectArchiveKind(ctx.archivePath) ?? kindOfExtension[ext]) {
     case 'zip':
       return extractZip(ctx.archivePath, ctx.installPath)

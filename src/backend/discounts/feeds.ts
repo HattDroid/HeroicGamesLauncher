@@ -83,18 +83,17 @@ const normalizeItem = (
     },
     productType: 'game',
     operatingSystems:
-      store === 'gmg'
-        ? platformFromSku(item.CatalogItemId ?? '')
-        : ['windows'],
+      store === 'gmg' ? platformFromSku(item.CatalogItemId ?? '') : ['windows'],
     // Text1 holds the key's redemption DRM ('steam', 'uplay', ...)
-    features: store === 'gmg' && item.Text1
-      ? [
-          {
-            name: item.Text1.charAt(0).toUpperCase() + item.Text1.slice(1),
-            slug: item.Text1.toLowerCase()
-          }
-        ]
-      : undefined,
+    features:
+      store === 'gmg' && item.Text1
+        ? [
+            {
+              name: item.Text1.charAt(0).toUpperCase() + item.Text1.slice(1),
+              slug: item.Text1.toLowerCase()
+            }
+          ]
+        : undefined,
     storeLink: item.Url,
     store
   }

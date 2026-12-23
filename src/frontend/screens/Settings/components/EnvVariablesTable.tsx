@@ -313,7 +313,9 @@ const EnvVariablesTable = ({
     newKey: string,
     newValue: string
   ): string | null => {
-    if (environmentOptions.some((env, i) => i !== index && env.key === newKey)) {
+    if (
+      environmentOptions.some((env, i) => i !== index && env.key === newKey)
+    ) {
       return t('options.env_variables.error.duplicate_key')
     }
     const updated = [...environmentOptions]

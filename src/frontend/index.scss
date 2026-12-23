@@ -167,7 +167,7 @@ button {
 }
 
 :root {
-/*
+  /*
 with 1.2 scale ratio and 16px root font size
 name px rem
 xs	11.11	0.69
@@ -468,11 +468,7 @@ body {
      and icon stand out, lifted only slightly towards white so themes with a
      dark accent still clear AA on the sidebar. Light-sidebar themes override
      this with their own --on-nav-accent. */
-  --on-nav-accent: color-mix(
-    in oklab,
-    var(--navbar-accent) 85%,
-    #ffffff
-  );
+  --on-nav-accent: color-mix(in oklab, var(--navbar-accent) 85%, #ffffff);
 
   /* Links keep the accent hue but borrow enough of the page text colour to
      clear AA on themes whose accent is close to their background. */
@@ -490,11 +486,7 @@ body {
     var(--success, #10b981) 68%,
     var(--on-panel)
   );
-  --on-panel-danger: color-mix(
-    in oklab,
-    var(--danger) 70%,
-    var(--on-panel)
-  );
+  --on-panel-danger: color-mix(in oklab, var(--danger) 70%, var(--on-panel));
 
   /* Ink for anything painted on the accent colour. The clamp resolves to 0
      (black) on light accents and 1 (white) on dark ones, so it stays legible

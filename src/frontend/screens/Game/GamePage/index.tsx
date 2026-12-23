@@ -394,9 +394,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
   const art_cover = gameInfo.overrides?.art_cover || gameInfo.art_cover
 
   const hasUpdate =
-    canUpdateAndRepair(runner) &&
-    is_installed &&
-    gameUpdates?.includes(appName)
+    canUpdateAndRepair(runner) && is_installed && gameUpdates?.includes(appName)
 
   const unknownStore = tGlobal('translation:error.unknown-store')
   const installInfoStore = getStoreName(runner, unknownStore)
@@ -572,10 +570,13 @@ export default React.memo(function GamePage(): JSX.Element | null {
                       <AppErrorPanel
                         variant="inline"
                         title={tGlobal('translation:error.install-info.title')}
-                        subtitle={tGlobal('translation:error.install-info.description', {
-                          game: title,
-                          store: installInfoStore
-                        })}
+                        subtitle={tGlobal(
+                          'translation:error.install-info.description',
+                          {
+                            game: title,
+                            store: installInfoStore
+                          }
+                        )}
                         error={installInfoError || undefined}
                         route={gameRoute}
                         context={[
@@ -593,7 +594,9 @@ export default React.memo(function GamePage(): JSX.Element | null {
                           }
                         ]}
                         primaryAction={{
-                          label: tGlobal('translation:error.install-info.try-again'),
+                          label: tGlobal(
+                            'translation:error.install-info.try-again'
+                          ),
                           icon: RefreshCw,
                           onClick: loadInstallInfo
                         }}

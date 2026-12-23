@@ -155,9 +155,7 @@ const Gamescope = () => {
   if (!isLinux) return <></>
 
   if (fetching) {
-    return (
-      <UpdateComponent message={t('settings.gamescope.searchMsg')} />
-    )
+    return <UpdateComponent message={t('settings.gamescope.searchMsg')} />
   }
 
   if (!isInstalled) {
@@ -165,8 +163,8 @@ const Gamescope = () => {
       <Alert variant="error">
         {window.isFlatpak
           ? t('setting.gamescope.warningFlatpak', {
-            runtimeVersion: window.flatpakRuntimeVersion
-          })
+              runtimeVersion: window.flatpakRuntimeVersion
+            })
           : t('setting.gamescope.missingMsg')}
       </Alert>
     )
@@ -219,7 +217,9 @@ const Gamescope = () => {
               label={t('options.gamescope.upscaleMethod')}
               htmlId="upscaleMethod"
               info={t('help.gamescope.upscaleMethod')}
-              onChange={(event) => update({ upscaleMethod: event.target.value })}
+              onChange={(event) =>
+                update({ upscaleMethod: event.target.value })
+              }
               value={gamescope.upscaleMethod}
             >
               {upscaleMethods.map((el) => (

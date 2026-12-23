@@ -167,11 +167,7 @@
       }
     }
     &.active {
-      background-color: color-mix(
-        in oklab,
-        var(--primary) 18%,
-        transparent
-      );
+      background-color: color-mix(in oklab, var(--primary) 18%, transparent);
     }
 
     &:hover {
@@ -897,11 +893,7 @@ body.heroicHexaLight {
    ring without the accent tint. */
 body.gamepad-active .SettingRow.gamepad-focus {
   border-radius: var(--radius-sm);
-  background-color: color-mix(
-    in oklab,
-    var(--accent) 8%,
-    transparent
-  );
+  background-color: color-mix(in oklab, var(--accent) 8%, transparent);
 }
 
 body.gamepad-active [data-gamepad-focused] {
@@ -974,12 +966,7 @@ body.gamepad-active
   padding: var(--space-2xs-fixed);
   border-radius: 999px;
   background: var(--input-background);
-  border: 1px solid
-    color-mix(
-      in oklab,
-      var(--on-panel) 52%,
-      var(--panel-base)
-    );
+  border: 1px solid color-mix(in oklab, var(--on-panel) 52%, var(--panel-base));
   cursor: pointer;
   transition:
     background-color 160ms ease,
@@ -3899,11 +3886,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
 }
 
 .NavList__item--active {
-  background-color: color-mix(
-    in oklab,
-    var(--navbar-accent) 12%,
-    transparent
-  );
+  background-color: color-mix(in oklab, var(--navbar-accent) 12%, transparent);
   color: var(--on-panel);
   font-weight: var(--semibold);
 }
@@ -5851,11 +5834,7 @@ body.controllerLayout label:focus + .InfoIcon > span {
     position: absolute;
     top: calc(var(--space-2xs) + 0.8rem - 1px);
     height: 2px;
-    background: color-mix(
-      in oklab,
-      var(--on-panel) 18%,
-      transparent
-    );
+    background: color-mix(in oklab, var(--on-panel) 18%, transparent);
   }
 
   &::before {

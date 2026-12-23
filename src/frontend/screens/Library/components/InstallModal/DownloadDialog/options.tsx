@@ -274,8 +274,7 @@ export function SteamLibrarySelector({
   emptyActions
 }: SteamLibrarySelectorProps) {
   const { t } = useTranslation('gamepage')
-  const label =
-    customLabel ?? t('install.steam-path')
+  const label = customLabel ?? t('install.steam-path')
 
   const sourceLabel = (library: SteamInstallLibrary) =>
     library.source === 'windows'
@@ -285,10 +284,7 @@ export function SteamLibrarySelector({
   if (!libraries.length) {
     return (
       <div className="InstallModal__steamLibraryNotice">
-        <span>
-          {emptyMessage ??
-            t('install.steam-no-libraries')}
-        </span>
+        <span>{emptyMessage ?? t('install.steam-no-libraries')}</span>
         {emptyActions && (
           <div className="InstallModal__steamLibraryActions">
             {emptyActions}

@@ -247,9 +247,7 @@ export default function Discounts() {
     )
   }
 
-  const loadingMessage = (
-    <UpdateComponent message={t('discounts.loading')} />
-  )
+  const loadingMessage = <UpdateComponent message={t('discounts.loading')} />
   const message = (text: string) => (
     <p className="discountsScreen__message">{text}</p>
   )
@@ -259,9 +257,7 @@ export default function Discounts() {
       return message(t('discounts.error'))
     }
     if (!products.length && !isActive) {
-      return loading
-        ? loadingMessage
-        : message(t('discounts.empty'))
+      return loading ? loadingMessage : message(t('discounts.empty'))
     }
     return (
       <div className="discountsScreen__body">
@@ -284,7 +280,9 @@ export default function Discounts() {
         <div className="discountsScreen__main">
           {loading ? (
             loadingMessage
-          ) : !shown.length ? (message(t('discounts.noMatches'))) : (
+          ) : !shown.length ? (
+            message(t('discounts.noMatches'))
+          ) : (
             <>
               <div className="discountsScreen__grid">
                 {shown
@@ -329,9 +327,7 @@ export default function Discounts() {
             items={(['all', ...tab.stores] as StoreTab[]).map((value) => ({
               value,
               label:
-                value === 'all'
-                  ? t('discounts.tabs.all')
-                  : STORE_LABELS[value]
+                value === 'all' ? t('discounts.tabs.all') : STORE_LABELS[value]
             }))}
           />
         )}

@@ -91,7 +91,11 @@ export default class LegendaryGame implements Game {
 
   constructor(appName: LegendaryAppName) {
     this.appName = appName
-    this.progress = new DownloadProgress(appName, 'legendary', LogPrefix.Legendary)
+    this.progress = new DownloadProgress(
+      appName,
+      'legendary',
+      LogPrefix.Legendary
+    )
   }
 
   /**

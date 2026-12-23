@@ -152,7 +152,10 @@ function CloudSyncAction({
  * Steam Cloud status, sync actions and file list, shared by the game-page
  * dialog and the per-game Cloud Saves settings tab.
  */
-export function SteamCloudSyncPanel({ appName, status }: SteamCloudSyncPanelProps) {
+export function SteamCloudSyncPanel({
+  appName,
+  status
+}: SteamCloudSyncPanelProps) {
   const { t, i18n } = useTranslation()
   const units = useDisplayUnits((state) => state.units)
 
@@ -262,9 +265,9 @@ export function SteamCloudSyncPanel({ appName, status }: SteamCloudSyncPanelProp
 
   const fileCountHint = cloudStats
     ? t('cloudSync.hint.fileCount', {
-      count: cloudStats.count,
-      size: formatSize(cloudStats.size, units)
-    })
+        count: cloudStats.count,
+        size: formatSize(cloudStats.size, units)
+      })
     : stillChecking
       ? checkingHint
       : cloudEmptyHint
@@ -343,8 +346,7 @@ export function SteamCloudSyncPanel({ appName, status }: SteamCloudSyncPanelProp
             </span>
             {hasIssue && (
               <span className="cloudSyncIssueText">
-                {current.message ??
-                  t('cloudSync.genericIssue')}
+                {current.message ?? t('cloudSync.genericIssue')}
               </span>
             )}
             {!!(current.conflicts || current.failed || current.skipped) && (
@@ -459,7 +461,9 @@ interface CloudSyncStatusProps {
 export function CloudSyncStatus(props: CloudSyncStatusProps) {
   const { runner, is_installed } = props.gameInfo
   // Every card of the library has one, so do nothing for the other stores
-  return runner === 'steam' && is_installed ? <SteamCloudBadge {...props} /> : null
+  return runner === 'steam' && is_installed ? (
+    <SteamCloudBadge {...props} />
+  ) : null
 }
 
 function SteamCloudBadge({ gameInfo, className }: CloudSyncStatusProps) {

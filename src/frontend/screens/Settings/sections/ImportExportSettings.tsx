@@ -40,9 +40,9 @@ export default function ImportExportSettings() {
     Boolean((location.state as ImportExportNavState | null)?.openImport)
   )
 
-  const [selectedStages, setSelectedStages] = useState<
-    Set<BackupStageId>
-  >(new Set(ALL_STAGES))
+  const [selectedStages, setSelectedStages] = useState<Set<BackupStageId>>(
+    new Set(ALL_STAGES)
+  )
   const [outputDir, setOutputDir] = useState('')
   const [outputName, setOutputName] = useState(timestampedBackupName())
   const [exportInFlight, setExportInFlight] = useState(false)
@@ -199,8 +199,7 @@ export default function ImportExportSettings() {
         )}
         {exportResult && !exportResult.success && (
           <Alert variant="error">
-            {t('import-export.export.failed')}:{' '}
-            {exportResult.error}
+            {t('import-export.export.failed')}: {exportResult.error}
           </Alert>
         )}
       </SettingsCard>

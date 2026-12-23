@@ -49,9 +49,7 @@ function AppErrorScreen({
   return (
     <AppErrorPanel
       variant={variant}
-      title={
-        isPage ? t('error.page.title') : t('error.boundary.title')
-      }
+      title={isPage ? t('error.page.title') : t('error.boundary.title')}
       subtitle={
         isPage ? t('error.page.subtitle') : t('error.boundary.subtitle')
       }

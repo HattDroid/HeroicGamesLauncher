@@ -308,9 +308,7 @@ export const DetectedControllers = () => {
         key={`${key}-mapping`}
         label={t('settings.gamepad.detected.mapping')}
       >
-        <span>
-          {pad.mapping || t('settings.gamepad.detected.custom')}
-        </span>
+        <span>{pad.mapping || t('settings.gamepad.detected.custom')}</span>
       </SettingRow>,
       <SettingRow
         key={`${key}-layout`}

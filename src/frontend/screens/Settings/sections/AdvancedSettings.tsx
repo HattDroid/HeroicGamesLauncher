@@ -127,8 +127,8 @@ function EosOverlay() {
         description={
           installed && !isBusy
             ? `${t('setting.eosOverlay.currentVersion', {
-              version
-            })} · ${t('setting.eosOverlay.latestVersion', {
+                version
+              })} · ${t('setting.eosOverlay.latestVersion', {
                 version: latestVersion
               })}`
             : undefined

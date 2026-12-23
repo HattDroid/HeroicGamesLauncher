@@ -51,7 +51,10 @@ export default function DownloadManager() {
   const { t } = useTranslation()
   const [queue, setQueue] = useState<Omit<DMQueue, 'finished'>>()
   const [finished, setFinished] = useState<DMQueueElement[]>([])
-  const [dropTarget, setDropTarget] = useState<{ appName: string; side: Side }>()
+  const [dropTarget, setDropTarget] = useState<{
+    appName: string
+    side: Side
+  }>()
   const [draggedApp, setDraggedApp] = useState<string>()
   // also read by the drag events which come before the next render
   const dragged = useRef<string>()

@@ -74,10 +74,7 @@ export interface PathChoice {
   prefixOverride?: string
 }
 
-function runnerLabel(
-  runner: Runner,
-  t: TFunction<'translation'>
-): string {
+function runnerLabel(runner: Runner, t: TFunction<'translation'>): string {
   switch (runner) {
     case 'legendary':
       return 'Epic Games'
@@ -182,8 +179,7 @@ export function StepPickFile({
 }: StepPickFileProps) {
   const { t } = useTranslation()
   const units = useDisplayUnits((state) => state.units)
-  const [discovery, setDiscovery] =
-    useState<BackupDiscoveryResult | null>(null)
+  const [discovery, setDiscovery] = useState<BackupDiscoveryResult | null>(null)
   const [scanning, setScanning] = useState(true)
 
   useEffect(() => {
@@ -464,20 +460,20 @@ export function StepGlobalSettings({
             <ToggleSwitch
               htmlId="ie-overwrite-global"
               title={t('import-export.step3.overwrite')}
-            description={t('import-export.step3.overwriteBody')}
-            value={overwriteGlobal}
-            handleChange={() => setOverwriteGlobal(!overwriteGlobal)}
-          />
-        )}
-      </>
-    )}
-    {hasCategories && (
-      <div className="ImportExportWizard__categoriesToggle">
-        <ToggleSwitch
-          htmlId="ie-include-categories"
-          title={t('import-export.step3.categories', {
-            count: manifest.counts.categories ?? 0
-          })}
+              description={t('import-export.step3.overwriteBody')}
+              value={overwriteGlobal}
+              handleChange={() => setOverwriteGlobal(!overwriteGlobal)}
+            />
+          )}
+        </>
+      )}
+      {hasCategories && (
+        <div className="ImportExportWizard__categoriesToggle">
+          <ToggleSwitch
+            htmlId="ie-include-categories"
+            title={t('import-export.step3.categories', {
+              count: manifest.counts.categories ?? 0
+            })}
             value={includeCategories}
             handleChange={() => setIncludeCategories(!includeCategories)}
           />
@@ -934,7 +930,10 @@ export function StepLibrarySystem({
             {validation.installedOK.map((game) => (
               <li key={game.appName} className="ImportExportWizard__appRow">
                 <div className="ImportExportWizard__okRow">
-                  <CircleCheck className="ImportExportWizard__okIcon" size={20} />
+                  <CircleCheck
+                    className="ImportExportWizard__okIcon"
+                    size={20}
+                  />
                   <GameTitle
                     title={game.title}
                     runner={game.runner}
@@ -1042,7 +1041,10 @@ export function StepDone({
 
       {wineBusy && (
         <div className="ImportExportWizard__wineProgress" role="status">
-          <Download className="ImportExportWizard__wineProgressIcon" size="1em" />
+          <Download
+            className="ImportExportWizard__wineProgressIcon"
+            size="1em"
+          />
           <div>
             <strong>
               {t('import-export.step7.wine-progress-title', {

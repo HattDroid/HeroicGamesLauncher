@@ -232,8 +232,7 @@ const SteamLaunchTarget = ({ state }: Props) => {
         <div className="steamLaunchTarget__hints">
           {current && !current.available && !downloadsItself && fallback && (
             <span className="smallInputInfo steamLaunchTarget__label">
-              {t('setting.steamLaunchTarget.fallback')}{' '}
-              {modeLabel(fallback)}
+              {t('setting.steamLaunchTarget.fallback')} {modeLabel(fallback)}
             </span>
           )}
           {current?.missing === 'steam-sign-in' && steamRunning && (

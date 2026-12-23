@@ -30,8 +30,4 @@ function deleteAbortController(id: string) {
   abortControllers.delete(id)
 }
 
-export {
-  createAbortController,
-  callAbortController,
-  deleteAbortController
-}
+export { createAbortController, callAbortController, deleteAbortController }

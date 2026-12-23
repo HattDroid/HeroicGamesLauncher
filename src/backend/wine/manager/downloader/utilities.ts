@@ -115,8 +115,7 @@ async function fetchReleases({
 
   // sort out specific versions like LoL or diablo wine
   const latest =
-    releases.find((release) => /\d+-\d+$/.test(release.version)) ??
-    releases[0]
+    releases.find((release) => /\d+-\d+$/.test(release.version)) ?? releases[0]
   return [{ ...latest, version: `${latest.type}-latest` }, ...releases]
 }
 

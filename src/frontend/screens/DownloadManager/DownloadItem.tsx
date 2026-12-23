@@ -147,11 +147,9 @@ export default function DownloadItem({
       : t('queue.label.remove')
   const pauseLabel = isPaused ? t('queue.label.resume') : t('queue.label.pause')
 
-  const getBadge = (): [
-    'warning' | 'success' | 'error',
-    typeof Loader,
-    string
-  ] | null => {
+  const getBadge = ():
+    | ['warning' | 'success' | 'error', typeof Loader, string]
+    | null => {
     if (isPreparing) {
       return ['warning', Loader, t2('queue.label.preparing')]
     }
@@ -171,9 +169,7 @@ export default function DownloadItem({
     if (status === 'error') {
       return ['error', CircleX, t2('queue.label.failed')]
     }
-    return canceled
-      ? ['error', CircleX, t('queue.label.canceled')]
-      : null
+    return canceled ? ['error', CircleX, t('queue.label.canceled')] : null
   }
   const badge = getBadge()
   const statusBadge = badge && (

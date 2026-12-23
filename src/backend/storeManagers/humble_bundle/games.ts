@@ -33,9 +33,7 @@ import {
   addShortcuts as addShortcutsUtil,
   removeShortcuts as removeShortcutsUtil
 } from '../../shortcuts/shortcuts/shortcuts'
-import {
-  removeNonSteamGame
-} from 'backend/shortcuts/nonesteamgame/nonesteamgame'
+import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
 import { removeRecentGame } from 'backend/recent_games/recent_games'
 import { removePrefix } from 'backend/utils/uninstaller'
 import { sendFrontendMessage } from 'backend/ipc'
@@ -48,9 +46,7 @@ import {
   missingGameInfo,
   moveGameFiles
 } from '../storeManagerCommon/games'
-import {
-  getSteamScreenshotsByTitle
-} from '../storeManagerCommon/steam_storefront'
+import { getSteamScreenshotsByTitle } from '../storeManagerCommon/steam_storefront'
 import { cleanDownloadDir, downloadToFile, runInstaller } from './installers'
 import { findGameExecutable, isThirtyTwoBitOnlyMachO } from './executable'
 import { fetchSignedUrls } from './api'
@@ -83,7 +79,10 @@ const sendStatus = (
 function saveInstall(
   appName: string,
   itemId: string,
-  install: Pick<HumbleInstalledInfo, 'install_path' | 'platform' | 'executable'>,
+  install: Pick<
+    HumbleInstalledInfo,
+    'install_path' | 'platform' | 'executable'
+  >,
   download: ReturnType<typeof getDownloadForApp>
 ) {
   const md5 = download?.struct.md5 ?? ''

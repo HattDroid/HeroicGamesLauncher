@@ -16,9 +16,7 @@ import {
   Package,
   Gauge
 } from 'lucide-react'
-import type {
-  HowLongToBeatInfo
-} from 'backend/wiki_game_info/howlongtobeat/utils'
+import type { HowLongToBeatInfo } from 'backend/wiki_game_info/howlongtobeat/utils'
 import { StatCard, type DetailItem } from 'frontend/components/UI/layout'
 import { GameAchievement, GameInfo } from 'common/types'
 import { useMemo, useContext, useState } from 'react'

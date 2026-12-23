@@ -92,8 +92,8 @@ export default function PresetInstallStep({
         >
           {notFound
             ? t('sideload.presets.not-found.description', {
-              title: presetTitle
-            })
+                title: presetTitle
+              })
             : t('sideload.presets.error.description', { title: presetTitle })}
           {!notFound && error ? (
             <span className="sideloadPresetInstall__errorDetail">{error}</span>

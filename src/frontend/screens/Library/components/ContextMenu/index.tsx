@@ -18,7 +18,10 @@ interface Props {
 }
 
 function ContextMenu({ children, items, className }: Props) {
-  const [position, setPosition] = React.useState<{ top: number; left: number }>()
+  const [position, setPosition] = React.useState<{
+    top: number
+    left: number
+  }>()
   const hasVisibleItems =
     typeof items === 'function' || items.some((item) => item.show)
 

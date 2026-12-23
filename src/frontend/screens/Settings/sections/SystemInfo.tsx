@@ -181,7 +181,9 @@ export default function SystemInfo() {
   return (
     <div className="systeminfo">
       <div className="systeminfo__grid">
-        {!info ? ([0, 1, 2, 3].map((i) => <SpecCardSkeleton key={i} />)) : (
+        {!info ? (
+          [0, 1, 2, 3].map((i) => <SpecCardSkeleton key={i} />)
+        ) : (
           <>
             <SoftwareInfo software={info.softwareInUse} />
             {info.steamDeckInfo.isDeck && (

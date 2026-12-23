@@ -75,9 +75,7 @@ const GameMedia = ({ gameInfo }: Props) => {
       className="gamePage__media"
       images={images}
       label={t('game.screenshots')}
-      placeholder={
-        <ZeroIcon role="img" aria-label={t('game.appLogoAlt')} />
-      }
+      placeholder={<ZeroIcon role="img" aria-label={t('game.appLogoAlt')} />}
       badge={storeBadge}
     />
   )

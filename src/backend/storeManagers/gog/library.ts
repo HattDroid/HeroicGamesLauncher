@@ -591,7 +591,10 @@ export default class GOGLibraryManager implements LibraryManager {
     apiInfoCache.commit() // Sync cache to drive
     libraryStore.set('games', gamesObjects)
 
-    logGamesList('gog', gamesObjects.filter((game) => game !== redistGameInfo))
+    logGamesList(
+      'gog',
+      gamesObjects.filter((game) => game !== redistGameInfo)
+    )
 
     logInfo('Saved games data', LogPrefix.Gog)
 

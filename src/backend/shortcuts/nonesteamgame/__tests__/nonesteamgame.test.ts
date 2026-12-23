@@ -5,7 +5,6 @@ import { addNonSteamGame, removeNonSteamGame } from '../nonesteamgame'
 import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
 import { GlobalConfig } from 'backend/config'
 import { logInfo, logError, logWarning } from 'backend/logger'
-import { app } from 'electron'
 import type { Game } from 'common/types/game_manager'
 
 jest.mock('electron')

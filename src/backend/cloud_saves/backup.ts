@@ -79,9 +79,7 @@ const collectFiles = (
   for (const [path, file] of Object.entries(files)) {
     const known = previous?.[path]
     file.hash =
-      known?.hash &&
-      known.size === file.size &&
-      known.mtimeMs === file.mtimeMs
+      known?.hash && known.size === file.size && known.mtimeMs === file.mtimeMs
         ? known.hash
         : fileHash(join(root, path))
   }

@@ -71,7 +71,11 @@ export default function WebviewControls({
       onClick: () => webview?.goForward(),
       disabled: !canGoForward
     },
-    { label: t('webview.controls.reload'), glyph: RotateCw, onClick: () => webview?.reload() },
+    {
+      label: t('webview.controls.reload'),
+      glyph: RotateCw,
+      onClick: () => webview?.reload()
+    },
     {
       label: t('webview.controls.home'),
       glyph: House,

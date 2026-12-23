@@ -251,7 +251,10 @@ async function setup(
         (depot) => depot.dependencyId === dep
       )
       if (!foundDep) {
-        logWarning(['SETUP: Was not able to find redist data for', dep], LogPrefix.Gog)
+        logWarning(
+          ['SETUP: Was not able to find redist data for', dep],
+          LogPrefix.Gog
+        )
         continue
       }
 
@@ -274,7 +277,10 @@ async function setup(
         commandParts.push('/qb')
       }
 
-      logInfo(['SETUP: Installing redist', foundDep.readableName], LogPrefix.Gog)
+      logInfo(
+        ['SETUP: Installing redist', foundDep.readableName],
+        LogPrefix.Gog
+      )
 
       sendRedistStatus(foundDep.readableName)
       await runCommand(commandParts, gogRedistPath)

@@ -7,9 +7,7 @@ import {
 } from 'frontend/components/UI/Modal'
 import Button from 'frontend/components/UI/Button'
 import { getInstallInfo } from 'frontend/helpers'
-import {
-  GameLanguageSelector
-} from 'frontend/screens/Library/components/InstallModal/DownloadDialog/options'
+import { GameLanguageSelector } from 'frontend/screens/Library/components/InstallModal/DownloadDialog/options'
 import { useEffect, useState } from 'react'
 import { UpdateComponent } from 'frontend/components/UI'
 import { GameInfo, InstallInfo } from 'common/types'

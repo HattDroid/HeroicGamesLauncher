@@ -1,7 +1,13 @@
 import { ChevronUp } from 'lucide-react'
 import './index.css'
 
-import React, { useContext, useEffect, useMemo, useState, useLayoutEffect } from 'react'
+import React, {
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  useLayoutEffect
+} from 'react'
 
 import { SectionHeader, Tooltip, UpdateComponent } from 'frontend/components/UI'
 import { useTranslation } from 'react-i18next'
@@ -17,7 +23,11 @@ import { isGameHidden, normalizeStoresFilters } from 'frontend/helpers/games'
 import RecentlyPlayed from './components/RecentlyPlayed'
 import LibraryContext from './LibraryContext'
 import { matchesItchioFilters } from './itchioFilters'
-import type { LibraryContextType, PlatformsFilters, StoresFilters } from 'frontend/types'
+import type {
+  LibraryContextType,
+  PlatformsFilters,
+  StoresFilters
+} from 'frontend/types'
 import { hasHelp } from 'frontend/hooks'
 import EmptyLibraryMessage from './components/EmptyLibrary'
 import CategoriesManager from './components/CategoriesManager'
@@ -75,10 +85,22 @@ function filterByPlatform(
   platform: string
 ) {
   const all = Object.keys(filters) as (keyof PlatformsFilters)[]
-  const usable = { win: true, browser: true, mac: platform === 'darwin', linux: platform === 'linux' }
+  const usable = {
+    win: true,
+    browser: true,
+    mac: platform === 'darwin',
+    linux: platform === 'linux'
+  }
   const chosen = all.filter((name) => filters[name] && usable[name])
-  const names = { win: ['windows', 'win'], mac: ['mac', 'osx'], linux: ['linux'], browser: ['browser'] }
-  const shown = new Set((chosen.length ? chosen : all).flatMap((name) => names[name]))
+  const names = {
+    win: ['windows', 'win'],
+    mac: ['mac', 'osx'],
+    linux: ['linux'],
+    browser: ['browser']
+  }
+  const shown = new Set(
+    (chosen.length ? chosen : all).flatMap((name) => names[name])
+  )
 
   return games.filter((game) =>
     game.is_installed

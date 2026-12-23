@@ -114,11 +114,13 @@ export async function getLinuxWines(
       // Only relevant to Lutris
       .filter((version) => !version.startsWith('UMU-Latest'))
       // Proton ships neither Wineboot nor Wineserver
-      .map((version): WineInstallation => ({
-        bin: join(folder, version, 'proton'),
-        name: version,
-        type: 'proton'
-      }))
+      .map(
+        (version): WineInstallation => ({
+          bin: join(folder, version, 'proton'),
+          name: version,
+          type: 'proton'
+        })
+      )
       .filter(({ bin }) => existsSync(bin))
   )
 

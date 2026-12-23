@@ -587,8 +587,4 @@ interface FrontendMessages {
   message: (...params: unknown[]) => void
 }
 
-export type {
-  SyncIPCFunctions,
-  AsyncIPCFunctions,
-  FrontendMessages
-}
+export type { SyncIPCFunctions, AsyncIPCFunctions, FrontendMessages }

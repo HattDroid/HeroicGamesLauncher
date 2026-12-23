@@ -237,8 +237,8 @@ export default function PresetPicker({
       showDialogModal({
         title: status.installed
           ? t('sideload.presets.installed-warning.title', {
-            title: preset.title
-          })
+              title: preset.title
+            })
           : t('sideload.presets.prefix-warning.title'),
         message: status.installed
           ? prefix

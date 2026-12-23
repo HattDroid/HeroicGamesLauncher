@@ -45,10 +45,9 @@ function usePlayStats(
   const firstPlayedDate = firstPlayed ? new Date(firstPlayed) : null
   const firstPlayedTitle =
     firstPlayedDate && !Number.isNaN(firstPlayedDate.getTime())
-      ? `${t('game.firstPlayed')}: ${new Intl.DateTimeFormat(
-          locale,
-          { dateStyle: 'medium' }
-        ).format(firstPlayedDate)}`
+      ? `${t('game.firstPlayed')}: ${new Intl.DateTimeFormat(locale, {
+          dateStyle: 'medium'
+        }).format(firstPlayedDate)}`
       : undefined
 
   const items: DetailItem[] = [

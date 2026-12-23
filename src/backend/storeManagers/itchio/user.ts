@@ -62,7 +62,10 @@ function saveProfile({ id, user }: ButlerdProfile): ItchioUserData {
   return user
 }
 
-async function loginWith(method: string, params: unknown): Promise<LoginResult> {
+async function loginWith(
+  method: string,
+  params: unknown
+): Promise<LoginResult> {
   try {
     const client = await getClient()
     const { profile } = await client.call<ProfileResult>(method, params)

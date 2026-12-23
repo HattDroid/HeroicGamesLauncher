@@ -11,9 +11,7 @@ import { WineInstallation } from 'common/types'
 import { Trans, useTranslation } from 'react-i18next'
 import { removeSpecialcharacters } from 'frontend/helpers'
 import { TriangleAlert } from 'lucide-react'
-import {
-  WineVersionListItem
-} from 'frontend/screens/Settings/components/WineVersionSelector'
+import { WineVersionListItem } from 'frontend/screens/Settings/components/WineVersionSelector'
 import { useAwaited } from 'frontend/hooks'
 import { repickWineVersion } from './selectDefaultWineVersion'
 
@@ -176,10 +174,10 @@ export default function WineSelector({
         }}
       >
         {wineVersionList.map((version, i) => (
-            <option key={i} value={version.name}>
-              <WineVersionListItem version={version} />
-            </option>
-          ))}
+          <option key={i} value={version.name}>
+            <WineVersionListItem version={version} />
+          </option>
+        ))}
       </SelectField>
     </>
   )
@@ -188,8 +186,8 @@ export default function WineSelector({
 
   return (
     <details open={initiallyOpen}>
-        <summary>{t('setting.show-wine-settings')}</summary>
-        {mainContent}
-      </details>
+      <summary>{t('setting.show-wine-settings')}</summary>
+      {mainContent}
+    </details>
   )
 }

@@ -62,12 +62,10 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     ['setting.library_top_section', 'library_top_section_selector'],
     ['setting.maxRecentGames', 'setMaxRecentGames']
   ),
-  ...section(
-    'general',
-    'settings.section.language',
-    undefined,
-    ['setting.language', 'languageSelector']
-  ),
+  ...section('general', 'settings.section.language', undefined, [
+    'setting.language',
+    'languageSelector'
+  ]),
   ...section(
     'general',
     'settings.section.locations',
@@ -106,12 +104,10 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     ['setting.remember-console-mode', 'rememberConsoleMode'],
     ['setting.hideChangelogsOnStartup', 'hideChangelogsOnStartup']
   ),
-  ...section(
-    'general',
-    'settings.section.privacy',
-    undefined,
-    ['setting.discordRPC', 'discordRPC']
-  ),
+  ...section('general', 'settings.section.privacy', undefined, [
+    'setting.discordRPC',
+    'discordRPC'
+  ]),
   ...section(
     'gamepad',
     'settings.section.controller',
@@ -153,12 +149,10 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     ['setting.alt-gogdl-bin', 'setting-alt-gogdl'],
     ['setting.disable_gog_presence', 'disableGOGPresence']
   ),
-  ...section(
-    'runners',
-    'settings.section.amazon',
-    undefined,
-    ['setting.alt-nile-bin', 'setting-alt-nile']
-  ),
+  ...section('runners', 'settings.section.amazon', undefined, [
+    'setting.alt-nile-bin',
+    'setting-alt-nile'
+  ]),
   ...section(
     'runners',
     'settings.section.steam',
@@ -168,12 +162,10 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     ['setting.show_valve_proton.label', 'showValveProton', 'linux'],
     ['setting.aurelia-idle-timeout', 'setting-aurelia-idle-timeout']
   ),
-  ...section(
-    'advanced',
-    'settings.section.integrations',
-    undefined,
-    ['settings.steamgriddb.apikey.title', 'steamgriddb-api-key']
-  ),
+  ...section('advanced', 'settings.section.integrations', undefined, [
+    'settings.steamgriddb.apikey.title',
+    'steamgriddb-api-key'
+  ]),
   ...section(
     'advanced',
     'settings.section.behaviour',
@@ -181,7 +173,10 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     ['setting.download-no-https', 'downloadNoHttps'],
     ['setting.disable_logs', 'disableLogs'],
     ['setting.disableDiscounts', 'disableDiscounts'],
-    ['setting.allow_installation_broken_anticheat.label', 'disableAnticheatCheck'],
+    [
+      'setting.allow_installation_broken_anticheat.label',
+      'disableAnticheatCheck'
+    ],
     ['setting.hide-window-on-protocol-launch', 'hideWindowOnProtocolLaunch']
   ),
   ...section(
@@ -191,12 +186,9 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     ['setting.experimental_features.enableHelp', 'enableHelp'],
     ['setting.experimental_features.cometSupport', 'cometSupport']
   ),
-  ...section(
-    'advanced',
-    'settings.section.eosOverlay',
-    undefined,
-    ['settings.section.eosOverlay']
-  ),
+  ...section('advanced', 'settings.section.eosOverlay', undefined, [
+    'settings.section.eosOverlay'
+  ]),
   ...section(
     'advanced',
     'settings.section.maintenance',
@@ -257,18 +249,28 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     ['setting.preferSystemLibs', 'systemLibsToggle', 'linux'],
     ['setting.steamRuntime.defaultLabel', 'steamruntime', 'linux']
   ),
-  ...section(
-    'games_settings',
-    'settings.section.launch',
-    'advanced',
-    ['setting.verboseLogs.description', 'verboseLogs', 'linux', 'darwin']
-  ),
+  ...section('games_settings', 'settings.section.launch', 'advanced', [
+    'setting.verboseLogs.description',
+    'verboseLogs',
+    'linux',
+    'darwin'
+  ]),
   ...section(
     'games_settings',
     'setting.scripts',
     'advanced',
-    ['setting.before-launch-script-path', 'before-launch-script-path', 'linux', 'darwin'],
-    ['setting.after-launch-script-path', 'after-launch-script-path', 'linux', 'darwin']
+    [
+      'setting.before-launch-script-path',
+      'before-launch-script-path',
+      'linux',
+      'darwin'
+    ],
+    [
+      'setting.after-launch-script-path',
+      'after-launch-script-path',
+      'linux',
+      'darwin'
+    ]
   ),
   ...section(
     'games_settings',
@@ -284,12 +286,12 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     ['setting.umuGameId', 'umuGameId', 'linux'],
     ['setting.disableProtonFixes', 'disableProtonFixes', 'linux']
   ),
-  ...section(
-    'games_settings',
-    'settings.section.language',
-    'advanced',
-    ['setting.prefered_language', 'prefered-language', 'linux', 'darwin']
-  ),
+  ...section('games_settings', 'settings.section.language', 'advanced', [
+    'setting.prefered_language',
+    'prefered-language',
+    'linux',
+    'darwin'
+  ]),
   ...section(
     'games_settings',
     'settings.section.gamescopeUpscaling',
@@ -314,9 +316,17 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     'games_settings',
     'settings.section.gamescopeDisplay',
     'gamescope',
-    ['setting.gamescope.enableForceGrabCursor', 'gamescopeForceGrabCursorToggle', 'linux'],
+    [
+      'setting.gamescope.enableForceGrabCursor',
+      'gamescopeForceGrabCursorToggle',
+      'linux'
+    ],
     ['setting.gamescope.enableHDR', 'gamescopeHDRToggle', 'linux'],
-    ['setting.gamescope.enableAdaptiveSync', 'gamescopeAdaptiveSyncToggle', 'linux']
+    [
+      'setting.gamescope.enableAdaptiveSync',
+      'gamescopeAdaptiveSyncToggle',
+      'linux'
+    ]
   ),
   ...section(
     'games_settings',
@@ -324,12 +334,11 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     'gamescope',
     ['options.gamescope.additionalOptions', 'additionalOptions', 'linux']
   ),
-  ...section(
-    'games_settings',
-    'settings.section.legacySync',
-    'legacy',
-    ['setting.esync', 'esyncToggle', 'linux']
-  ),
+  ...section('games_settings', 'settings.section.legacySync', 'legacy', [
+    'setting.esync',
+    'esyncToggle',
+    'linux'
+  ]),
   ...section(
     'games_settings',
     'settings.section.legacyGraphics',

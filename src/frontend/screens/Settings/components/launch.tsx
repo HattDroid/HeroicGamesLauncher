@@ -115,9 +115,7 @@ export const LaunchOptionSelector = ({
 
   return (
     <div className="Field">
-      {showTitle && (
-        <label>{t('settings.launchOptions')}</label>
-      )}
+      {showTitle && <label>{t('settings.launchOptions')}</label>}
       <div className="SettingsField">
         <SelectField
           htmlId="launch_options_settings"

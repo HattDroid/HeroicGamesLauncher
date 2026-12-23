@@ -1147,8 +1147,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
       installedGames: {
         source: () => legendaryInstalled,
         destInZip: BACKUP_PATHS.libraryCache.legendaryInstalled,
-        countGames: () =>
-          countInFile(legendaryInstalled, Object.keys)
+        countGames: () => countInFile(legendaryInstalled, Object.keys)
       }
     }
   }

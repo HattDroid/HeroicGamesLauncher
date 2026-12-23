@@ -48,7 +48,9 @@ export default function LogUploadDialog() {
       t('setting.log.upload.confirm.content', { name }),
       <>
         <Button onClick={doUpload}>{t('box.yes')}</Button>
-        <Button variant="secondary" onClick={onClose}>{t('box.no')}</Button>
+        <Button variant="secondary" onClick={onClose}>
+          {t('box.no')}
+        </Button>
       </>
     ],
     uploading: () => [
@@ -69,7 +71,9 @@ export default function LogUploadDialog() {
         {t('setting.log.upload.error.manual_upload')}
       </>,
       <>
-        <Button variant="secondary" onClick={onClose}>{t('box.ok')}</Button>
+        <Button variant="secondary" onClick={onClose}>
+          {t('box.ok')}
+        </Button>
       </>
     ],
     done: () => [

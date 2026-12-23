@@ -1,9 +1,7 @@
 import CacheStore from 'backend/cache'
 import { GameScreenshot } from 'common/types'
 import { logWarning, LogPrefix } from 'backend/logger'
-import {
-  getSteamScreenshotsByTitle
-} from '../storeManagerCommon/steam_storefront'
+import { getSteamScreenshotsByTitle } from '../storeManagerCommon/steam_storefront'
 import { apiUrl } from './electronStores'
 import { ZoomUser } from './user'
 import { buildScreenshots } from '../storeManagerCommon/screenshots'

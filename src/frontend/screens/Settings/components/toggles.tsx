@@ -1,10 +1,20 @@
-import { ComponentType, ReactNode, useContext, useEffect, useState } from 'react'
+import {
+  ComponentType,
+  ReactNode,
+  useContext,
+  useEffect,
+  useState
+} from 'react'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { TriangleAlert } from 'lucide-react'
 import { AppSettings, Runner, WineInstallation } from 'common/types'
 import { formatSize } from 'common/format'
-import { SelectField, TextInputField, ToggleSwitch } from 'frontend/components/UI'
+import {
+  SelectField,
+  TextInputField,
+  ToggleSwitch
+} from 'frontend/components/UI'
 import { getGameInfo } from 'frontend/helpers'
 import {
   setControllerEnabledInConsole,
@@ -151,8 +161,7 @@ const toggle = (
 
 const onLinuxWine = ({ isLinux, isLinuxNative }: State) =>
   isLinux && !isLinuxNative
-const onProton = ({ isLinux, wine }: State) =>
-  isLinux && wine.type === 'proton'
+const onProton = ({ isLinux, wine }: State) => isLinux && wine.type === 'proton'
 const onProtonFork = (state: State) =>
   onProton(state) && /GE-Proton|Proton-CachyOS|EM-/i.test(state.wine.name)
 const usesDxmt = ({ wine }: State) =>
@@ -438,9 +447,15 @@ export const AllowInstallationBrokenAnticheat = toggle(
   }),
   {
     confirm: (t) => ({
-      title: t('setting.allow_installation_broken_anticheat.confirmation.title'),
-      message: t('setting.allow_installation_broken_anticheat.confirmation.message'),
-      yes: t('setting.allow_installation_broken_anticheat.confirmation.understand'),
+      title: t(
+        'setting.allow_installation_broken_anticheat.confirmation.title'
+      ),
+      message: t(
+        'setting.allow_installation_broken_anticheat.confirmation.message'
+      ),
+      yes: t(
+        'setting.allow_installation_broken_anticheat.confirmation.understand'
+      ),
       no: t('box.no')
     })
   }

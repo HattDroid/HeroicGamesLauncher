@@ -11,8 +11,7 @@ import { dirname, join, parse } from 'path'
 // This module has to run before anything reads a path or opens a store, so
 // every module doing that imports it.
 
-const isPortable =
-  process.platform === 'win32' && Boolean(app?.isPackaged)
+const isPortable = process.platform === 'win32' && Boolean(app?.isPackaged)
 
 /** Folder containing Zero.exe, or null in development and tests */
 export const portableRoot = isPortable ? dirname(app.getPath('exe')) : null

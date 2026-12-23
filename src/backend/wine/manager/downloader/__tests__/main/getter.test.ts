@@ -21,11 +21,13 @@ describe('Main - GetAvailableVersions', () => {
   test('fetch releases succesfully', async () => {
     axiosClient.get = jest.fn().mockResolvedValue(test_data_release_list)
 
-    await getAvailableVersions(['GE-Proton'], 100).then((releases: VersionInfo[]) => {
-      expect(releases).not.toBe([])
-      expect(releases.length).toBeGreaterThan(0)
-      expect(releases[3].version).toContain('6.16-GE-1')
-    })
+    await getAvailableVersions(['GE-Proton'], 100).then(
+      (releases: VersionInfo[]) => {
+        expect(releases).not.toBe([])
+        expect(releases.length).toBeGreaterThan(0)
+        expect(releases[3].version).toContain('6.16-GE-1')
+      }
+    )
 
     expect(axiosClient.get).toBeCalledWith(
       'https://api.github.com/repos/GloriousEggroll/proton-ge-custom/releases?per_page=100'

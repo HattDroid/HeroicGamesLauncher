@@ -170,7 +170,9 @@ function ScanGamesDialog({
                 ))}
             </ul>
           </div>
-        ) : t('scan-games.success.none')
+        ) : (
+          t('scan-games.success.none')
+        )
       )
     } catch (error) {
       tell('ERROR', String(error))
@@ -334,8 +336,8 @@ function ScanGamesDialog({
                     <Badge variant={game.launchUrl ? 'info' : 'neutral'}>
                       {game.launchUrl
                         ? t('scan-games.launch-via', {
-                          launcher: launcherTitle
-                        })
+                            launcher: launcherTitle
+                          })
                         : t('scan-games.launch-direct')}
                     </Badge>
                     {game.added && (

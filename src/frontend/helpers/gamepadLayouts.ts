@@ -130,8 +130,7 @@ export function readGamepad(
   for (const [name, fallback] of Object.entries(layout.buttons)) {
     const action = name as RemappableGamepadAction
     const override = layout.mapped ? mapping[action] : undefined
-    const button =
-      override === null ? undefined : buttons[override ?? fallback]
+    const button = override === null ? undefined : buttons[override ?? fallback]
     // Triggers report how far they are pulled
     const isTrigger = action === 'prevTab' || action === 'nextTab'
     report(

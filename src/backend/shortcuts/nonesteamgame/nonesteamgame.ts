@@ -99,8 +99,7 @@ type SteamMessage =
 
 function notifyFrontend(kind: SteamMessage, game: string) {
   const messages: Record<SteamMessage, () => string> = {
-    already: () =>
-      i18next.t('notify.finished.add.steam.already', { game }),
+    already: () => i18next.t('notify.finished.add.steam.already', { game }),
     added: () =>
       i18next.t('notify.finished.add.steam.success-no-restart', { game }),
     'added-restart': () =>
@@ -370,7 +369,9 @@ function readValidShortcuts(
   const errors = shortcuts.flatMap((entry) =>
     ['AppName', 'Exe']
       .filter((name) => getProperty(entry, name.toLowerCase()) === undefined)
-      .map((name) => `One of the game entries is missing the ${name} parameter!`)
+      .map(
+        (name) => `One of the game entries is missing the ${name} parameter!`
+      )
   )
   return errors.length ? errors : { shortcuts, content }
 }
@@ -694,8 +695,7 @@ async function addNonSteamGame(game: Game): Promise<boolean> {
     alreadyAdded = false
 
     // add new Entry
-    const { exe, startDir, launchOptions } =
-      buildShortcutEntryConfig(gameInfo)
+    const { exe, startDir, launchOptions } = buildShortcutEntryConfig(gameInfo)
     const appName = gameInfo.title
     await prepareImagesForSteam({
       steamUserConfigDir: configDir,
@@ -974,7 +974,10 @@ async function isAddedToSteam(game: Game): Promise<boolean> {
 
     const result = readValidShortcuts(file)
     if (Array.isArray(result)) {
-      logWarning([`Failed to read ${file} with:`, ...result], LogPrefix.Shortcuts)
+      logWarning(
+        [`Failed to read ${file} with:`, ...result],
+        LogPrefix.Shortcuts
+      )
       return false
     }
     return findShortcut(result.shortcuts, gameInfo) > -1

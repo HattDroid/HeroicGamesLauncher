@@ -109,8 +109,7 @@ export default class SideloadLibraryManager implements LibraryManager {
       sideloadLibrary: {
         source: () => sideloadLibraryPath,
         destInZip: BACKUP_PATHS.sideloadLibrary.library,
-        countGames: () =>
-          countInFile(sideloadLibraryPath, (data) => data.games)
+        countGames: () => countInFile(sideloadLibraryPath, (data) => data.games)
       }
     }
   }

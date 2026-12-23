@@ -32,4 +32,3 @@ export function isGoodieInstallInfo(info: InstallInfo): boolean {
     info.manifest.download_size === 0
   )
 }
-

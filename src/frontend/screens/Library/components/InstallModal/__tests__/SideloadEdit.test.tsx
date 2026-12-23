@@ -15,7 +15,6 @@ jest.mock('react-router-dom', () => ({
     React.createElement('span', null, children)
 }))
 
-
 let mockModalState: Record<string, unknown> = {}
 
 jest.mock('frontend/state/InstallGameModal', () => ({

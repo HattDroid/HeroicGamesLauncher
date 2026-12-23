@@ -515,8 +515,7 @@ export default class NileLibraryManager implements LibraryManager {
       installedGames: {
         source: () => nileInstalled,
         destInZip: BACKUP_PATHS.libraryCache.nileInstalled,
-        countGames: () =>
-          countInFile(nileInstalled, (data) => data)
+        countGames: () => countInFile(nileInstalled, (data) => data)
       }
     }
   }

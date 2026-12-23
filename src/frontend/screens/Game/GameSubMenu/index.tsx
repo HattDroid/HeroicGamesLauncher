@@ -1,4 +1,3 @@
-
 import { useContext, useEffect, useState } from 'react'
 
 import { canUpdateAndRepair, GameInfo, MoveUnify, Runner } from 'common/types'
@@ -244,8 +243,7 @@ export default function GamesSubmenu({
     if (!isWin && runner === 'legendary') {
       setEosOverlayRefresh(
         libraryStatus.some(
-          (game) =>
-            game.appName === EOS_OVERLAY && game.status === 'installing'
+          (game) => game.appName === EOS_OVERLAY && game.status === 'installing'
         )
       )
       void window.api.isEosOverlayEnabled(appName).then(setEosOverlayEnabled)
@@ -262,7 +260,9 @@ export default function GamesSubmenu({
     })
   }, [title, appName])
 
-  const refreshCircle = <Icon glyph={LoaderCircle} size="md" className="lucide-spin" />
+  const refreshCircle = (
+    <Icon glyph={LoaderCircle} size="md" className="lucide-spin" />
+  )
 
   const showModifyItem =
     !!onShowModifyInstall &&
@@ -284,7 +284,8 @@ export default function GamesSubmenu({
   const onBrowsePrefix = () =>
     open(
       runner === 'steam'
-        ? gameSettings?.steamPrefix || steamCompatdataPrefix(install_path, appName)
+        ? gameSettings?.steamPrefix ||
+            steamCompatdataPrefix(install_path, appName)
         : gameSettings?.winePrefix
     )
 
@@ -352,7 +353,9 @@ export default function GamesSubmenu({
               )}
               {isLinux &&
                 runner === 'legendary' &&
-                (eosOverlayRefresh ? refreshCircle : (
+                (eosOverlayRefresh ? (
+                  refreshCircle
+                ) : (
                   <MenuItem glyph={PictureInPicture} onClick={handleEosOverlay}>
                     {eosOverlayEnabled
                       ? t('submenu.disableEosOverlay')
@@ -363,11 +366,11 @@ export default function GamesSubmenu({
           )}
           {/* Steam games already live in Steam */}
           {runner !== 'steam' &&
-            (steamRefresh ? refreshCircle : (
+            (steamRefresh ? (
+              refreshCircle
+            ) : (
               <MenuItem
-                icon={
-                  <BrandIcon name="steam" />
-                }
+                icon={<BrandIcon name="steam" />}
                 onClick={handleAddToSteam}
               >
                 {addedToSteam
@@ -399,9 +402,7 @@ export default function GamesSubmenu({
           )}
           {!isSideloaded && isLinux && (
             <MenuItem
-              icon={
-                <BrandIcon name="linux" />
-              }
+              icon={<BrandIcon name="linux" />}
               onClick={() => createNewWindow(protonDBurl)}
             >
               {t('submenu.protondb')}

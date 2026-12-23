@@ -29,7 +29,11 @@ function useDownload(version: string) {
     : undefined
 }
 
-export function VersionActions({ wineVersion }: { wineVersion: WineVersionInfo }) {
+export function VersionActions({
+  wineVersion
+}: {
+  wineVersion: WineVersionInfo
+}) {
   const { t } = useTranslation()
   const { version, isInstalled, hasUpdate, installDir } = wineVersion
   const isBusy = !!useDownload(version)
@@ -70,11 +74,8 @@ export function VersionActions({ wineVersion }: { wineVersion: WineVersionInfo }
           )}
           {hasUpdate &&
             button(t('wine.manager.update'), RefreshCw, 'secondary', install)}
-          {button(
-            t('generic.uninstall'),
-            Trash2,
-            'dangerSubtle',
-            () => window.api.removeWineVersion(wineVersion)
+          {button(t('generic.uninstall'), Trash2, 'dangerSubtle', () =>
+            window.api.removeWineVersion(wineVersion)
           )}
         </>
       )}

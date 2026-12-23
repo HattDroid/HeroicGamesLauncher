@@ -68,9 +68,7 @@ function SteamSync() {
   }, [appName])
 
   if (!status) {
-    return (
-      <EmptyState glyph={Cloud} title={t('cloudSync.hint.checking')} />
-    )
+    return <EmptyState glyph={Cloud} title={t('cloudSync.hint.checking')} />
   }
 
   return (
@@ -156,9 +154,7 @@ function StoreSync({ runner }: { runner: 'legendary' | 'gog' }) {
         }
       }
     } catch (error) {
-      window.api.logError(
-        `Could not detect save path for ${appName}: ${error}`
-      )
+      window.api.logError(`Could not detect save path for ${appName}: ${error}`)
     } finally {
       if (requestId === detectionId.current) setIsLoading(false)
     }

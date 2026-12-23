@@ -146,7 +146,10 @@ addHandler('getSteamRuntimeStatus', async () => {
   return status
 })
 
-async function steamWineAction(failure: string, action: () => Promise<unknown>) {
+async function steamWineAction(
+  failure: string,
+  action: () => Promise<unknown>
+) {
   try {
     await action()
     return { status: 'done' as const }

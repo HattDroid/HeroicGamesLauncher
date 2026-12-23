@@ -311,7 +311,9 @@ export const ExperimentalFeatures = () => {
   const descriptions: Partial<Record<keyof IExperimentalFeatures, string>> = {
     enableHelp: t('setting.experimental_features_description.enableHelp'),
     cometSupport: t('setting.experimental_features_description.cometSupport'),
-    steamExperimentalSupport: t('setting.experimental_features_description.steamExperimentalSupport')
+    steamExperimentalSupport: t(
+      'setting.experimental_features_description.steamExperimentalSupport'
+    )
   }
 
   return (

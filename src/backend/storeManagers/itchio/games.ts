@@ -403,7 +403,12 @@ async function adoptCaveFromScan(
       cave.id,
       cave.installInfo?.installFolder ?? path,
       installInfo ??
-        caveInstallInfo(getItchioLibraryGameInfo(appName), gameId, cave, upload),
+        caveInstallInfo(
+          getItchioLibraryGameInfo(appName),
+          gameId,
+          cave,
+          upload
+        ),
       platform
     )
     await addShortcuts(appName)
@@ -566,7 +571,10 @@ async function persistInstalledCave(
   const { cave } = await client
     .call<FetchCaveResult>('Fetch.Cave', { caveId })
     .catch((err): FetchCaveResult => {
-      warn('itch.io: Fetch.Cave after install failed (using queued values):', err)
+      warn(
+        'itch.io: Fetch.Cave after install failed (using queued values):',
+        err
+      )
       return {}
     })
   const installFolder =

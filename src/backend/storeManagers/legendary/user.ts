@@ -30,7 +30,10 @@ export class LegendaryUser {
     }
 
     if (failure) {
-      logError(['Failed to login with Legendary:', failure], LogPrefix.Legendary)
+      logError(
+        ['Failed to login with Legendary:', failure],
+        LogPrefix.Legendary
+      )
       return { status: 'failed', data: undefined }
     }
     return { status: 'done', data: this.getUserInfo() }

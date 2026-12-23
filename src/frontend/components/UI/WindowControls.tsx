@@ -52,9 +52,7 @@ export default function WindowControls() {
       </SvgButton>
       <SvgButton
         className="maximize"
-        title={
-          maximized ? t('window.restore') : t('window.maximize')
-        }
+        title={maximized ? t('window.restore') : t('window.maximize')}
         onClick={handleMaximize}
       >
         {maximized ? <RestoreWindow /> : <Icon glyph={Square} size="md" />}

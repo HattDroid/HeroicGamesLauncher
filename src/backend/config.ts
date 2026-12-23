@@ -82,11 +82,7 @@ export function migrateLegacyBooleans(
   }
 }
 
-type LegacyKeys =
-  | 'hdrMode'
-  | 'enableHDR'
-  | 'nvapiMode'
-  | 'autoInstallDxvkNvapi'
+type LegacyKeys = 'hdrMode' | 'enableHDR' | 'nvapiMode' | 'autoInstallDxvkNvapi'
 
 /** The global settings, kept in config.json. Use the static method get(). */
 class GlobalConfig {

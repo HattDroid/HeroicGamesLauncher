@@ -112,12 +112,11 @@ export function SelectField({
   children
 }: SelectFieldProps) {
   const { isRTL } = useContext(ContextProvider)
-  const hasValue =
-    Children.toArray(children).some(
-      (option) =>
-        isValidElement<{ value: string | number }>(option) &&
-        String(option.props.value) === value
-    )
+  const hasValue = Children.toArray(children).some(
+    (option) =>
+      isValidElement<{ value: string | number }>(option) &&
+      String(option.props.value) === value
+  )
 
   return (
     <div
@@ -212,7 +211,9 @@ export function MultiSelectField({
           setPosition({ top: bottom, left })
         }}
       >
-        {selected.length ? selected.map(({ label }) => label).join(', ') : (
+        {selected.length ? (
+          selected.map(({ label }) => label).join(', ')
+        ) : (
           <span className="selectFieldPlaceholder">{placeholder}</span>
         )}
       </button>

@@ -309,8 +309,7 @@ a {
   margin: 0;
   width: 100%;
   max-width: 100%;
-  border-bottom: 1px solid
-    color-mix(in oklab, var(--on-panel) 7%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--on-panel) 7%, transparent);
 }
 
 .Settings .SettingsCard__body > *:not(.Alert):first-child,

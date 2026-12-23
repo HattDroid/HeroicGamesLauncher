@@ -341,7 +341,6 @@ export default class ZoomGame implements Game {
         logError(error, LogPrefix.Zoom)
         return { status: 'error', error }
       }
-
     } else {
       // windows
 

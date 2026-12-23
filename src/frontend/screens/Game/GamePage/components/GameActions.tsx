@@ -220,9 +220,7 @@ const GameActions = ({
       {!isBrowserGame && <SettingsButton gameInfo={gameInfo} />}
 
       <Tooltip
-        content={
-          isFavourite ? t('button.unfavourite') : t('button.favourite')
-        }
+        content={isFavourite ? t('button.unfavourite') : t('button.favourite')}
         asChild
       >
         <Button

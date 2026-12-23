@@ -146,12 +146,7 @@ interface SpecCardProps {
   className?: string
 }
 
-export function SpecCard({
-  title,
-  media,
-  children,
-  className
-}: SpecCardProps) {
+export function SpecCard({ title, media, children, className }: SpecCardProps) {
   return (
     <Panel padding="md" className={classNames('SpecCard', className)}>
       <span className="SpecCard__title">{title}</span>
@@ -525,11 +520,7 @@ interface StepperProps {
 
 type StepStatus = 'completed' | 'active' | 'upcoming'
 
-export function Stepper({
-  steps,
-  activeStep,
-  className
-}: StepperProps) {
+export function Stepper({ steps, activeStep, className }: StepperProps) {
   return (
     <ol className={classNames('Stepper', className)}>
       {steps.map((step, idx) => {

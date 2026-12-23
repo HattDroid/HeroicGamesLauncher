@@ -14,9 +14,7 @@ import {
   GameLanguageSelector,
   BranchSelector
 } from 'frontend/screens/Library/components/InstallModal/DownloadDialog/options'
-import {
-  DLCDownloadListing
-} from 'frontend/screens/Library/components/InstallModal/DownloadDialog/DLCDownloadListing'
+import { DLCDownloadListing } from 'frontend/screens/Library/components/InstallModal/DownloadDialog/DLCDownloadListing'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ModalContent, ModalFooter } from 'frontend/components/UI/Modal'
@@ -136,10 +134,7 @@ export default function GOGModifyInstallModal({
       const { manifest } = info as GogInstallInfo
       setGameInstallInfo(info as GogInstallInfo)
       setInstalledDlcs(gameInfo.install.installedDLCs || [])
-      if (
-        manifest.languages &&
-        !manifest.languages.includes(installLanguage)
-      ) {
+      if (manifest.languages && !manifest.languages.includes(installLanguage)) {
         setInstallLanguage(
           getPreferredInstallLanguage(manifest.languages, i18n.languages)
         )
@@ -277,15 +272,15 @@ export default function GOGModifyInstallModal({
               <InfoBox text="infobox.help">
                 <p>The list below contains all mods detected by REDmod.</p>
                 <p>
-                  Mods can be reordered, which will alter the load order. E.g
-                  if two mods modify same file, the mod that is lower in the
-                  list will overwrite the changes of the other one.
+                  Mods can be reordered, which will alter the load order. E.g if
+                  two mods modify same file, the mod that is lower in the list
+                  will overwrite the changes of the other one.
                 </p>
                 <p>At least one mod has to be enabled</p>
                 <p>
                   Checkbox &quot;Enable mods&quot; decides whether the game
-                  should be launched with mods. Mod deployment log can be
-                  found within the game log
+                  should be launched with mods. Mod deployment log can be found
+                  within the game log
                 </p>
               </InfoBox>
             </div>

@@ -1,4 +1,3 @@
-
 import {
   ComponentProps,
   CSSProperties,
@@ -101,10 +100,10 @@ const GameCard = (props: Card) => {
         <FullGameCard {...props} />
       ) : (
         <div
-          className={classNames(
-            grid ? 'gameCard' : 'gameListItem',
-            { installed: gameInfo.is_installed, justPlayed }
-          )}
+          className={classNames(grid ? 'gameCard' : 'gameListItem', {
+            installed: gameInfo.is_installed,
+            justPlayed
+          })}
           style={{ minHeight: height }}
           data-app-name={gameInfo.app_name}
           data-invisible={true}
@@ -212,7 +211,8 @@ const FullGameCard = ({
   useEffect(() => setIsLaunching(false), [status])
 
   const handleUpdate = () => {
-    if (gameInfo.runner !== 'sideload') void updateGame({ appName, runner, gameInfo })
+    if (gameInfo.runner !== 'sideload')
+      void updateGame({ appName, runner, gameInfo })
   }
 
   const itchioBundle = gameInfo.itchio_source === 'bundle'
@@ -280,14 +280,17 @@ const FullGameCard = ({
 
   // A move fills the cover in like an install does.
   const installingGrayscale =
-    isInstalling || status === 'moving' ? `${125 - getProgress(progress)}%` : '100%'
+    isInstalling || status === 'moving'
+      ? `${125 - getProgress(progress)}%`
+      : '100%'
 
   const handleRemoveFromQueue = () => {
     window.api.removeFromDMQueue(appName)
   }
 
   const openInstall = () => {
-    if (runner !== 'sideload') openInstallGameModal({ appName, runner, gameInfo })
+    if (runner !== 'sideload')
+      openInstallGameModal({ appName, runner, gameInfo })
   }
 
   const play = () => void handlePlay()

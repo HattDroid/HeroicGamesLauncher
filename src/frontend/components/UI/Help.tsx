@@ -23,9 +23,7 @@ export default function Help({ items }: Props) {
         // @ts-ignore, this feature is new and not yet typed
         popovertarget="help_content"
         onClick={() => toggleOpen()}
-        title={
-          open ? t('help.button.close') : t('help.button.open')
-        }
+        title={open ? t('help.button.close') : t('help.button.open')}
       >
         ?
       </button>

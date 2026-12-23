@@ -192,7 +192,9 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
         <Button variant="dangerSubtle" onClick={uninstallGame}>
           {t('box.yes')}
         </Button>
-        <Button variant="secondary" onClick={onClose}>{t('box.no')}</Button>
+        <Button variant="secondary" onClick={onClose}>
+          {t('box.no')}
+        </Button>
       </ModalFooter>
     </Modal>
   )

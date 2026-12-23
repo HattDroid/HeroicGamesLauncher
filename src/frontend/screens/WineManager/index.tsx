@@ -137,9 +137,7 @@ export default function WineManager() {
         header: t('wine.actions'),
         width: '18%',
         align: 'end',
-        render: (wineVersion) => (
-          <VersionActions wineVersion={wineVersion} />
-        )
+        render: (wineVersion) => <VersionActions wineVersion={wineVersion} />
       }
     ],
     [t, i18n.language]

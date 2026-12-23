@@ -244,19 +244,22 @@ async function resolveGogSaveLocations(
 
     // Get all GOG-defined variables out of the path & resolve them
     let hasUnknownVariables = false
-    const path = location.replace(/<\?(\w+)\?>/g, (_match, variable: string) => {
-      if (gogVariableMap[variable]) return gogVariableMap[variable]
-      hasUnknownVariables = true
-      logWarning(
-        [
-          'Unknown save path variable:',
-          `${variable},`,
-          'User will have to manually set the path'
-        ],
-        LogPrefix.Gog
-      )
-      return variable
-    })
+    const path = location.replace(
+      /<\?(\w+)\?>/g,
+      (_match, variable: string) => {
+        if (gogVariableMap[variable]) return gogVariableMap[variable]
+        hasUnknownVariables = true
+        logWarning(
+          [
+            'Unknown save path variable:',
+            `${variable},`,
+            'User will have to manually set the path'
+          ],
+          LogPrefix.Gog
+        )
+        return variable
+      }
+    )
 
     // Path now contains no more GOG-defined variables, but might
     // still contain Windows (%NAME%) or Unix ($NAME) ones

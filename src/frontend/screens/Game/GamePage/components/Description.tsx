@@ -33,7 +33,8 @@ const Description = () => {
   const description =
     gameExtraInfo?.about?.shortDescription ||
     gameExtraInfo?.about?.description ||
-    gameInfo?.description || t('generic.noDescription')
+    gameInfo?.description ||
+    t('generic.noDescription')
 
   const isLong = description.length > DESCRIPTION_PREVIEW_LENGTH
   const [expanded, setExpanded] = useState(false)

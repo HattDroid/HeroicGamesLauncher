@@ -220,8 +220,10 @@ const stores: Record<StoreKey, { runner: Runner; read: () => GameInfo[] }> = {
 }
 const storeKeys = Object.keys(stores) as StoreKey[]
 
-const loadLibrary = (store: StoreKey, overrides?: Record<string, GameOverride>) =>
-  applyGameOverrides(stores[store].read(), overrides)
+const loadLibrary = (
+  store: StoreKey,
+  overrides?: Record<string, GameOverride>
+) => applyGameOverrides(stores[store].read(), overrides)
 
 const loadSideloaded = (overrides?: Record<string, GameOverride>) =>
   applyGameOverrides(sideloadLibrary.get('games', []), overrides)

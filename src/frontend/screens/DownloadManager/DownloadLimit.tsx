@@ -52,9 +52,9 @@ export default function DownloadLimit() {
 
   const tooltip = limit
     ? t('download-manager.limit.tooltip', {
-      limit: isolate(rateText(limit)),
-      speed: isolate(equivalentText(limit, units))
-    })
+        limit: isolate(rateText(limit)),
+        speed: isolate(equivalentText(limit, units))
+      })
     : label
 
   return (

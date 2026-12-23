@@ -170,7 +170,10 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
         gogSaves
       )
       if (state === 'ok') {
-        logInfo(`Finished ${direction} of saves for ${title}`, LogPrefix.Backend)
+        logInfo(
+          `Finished ${direction} of saves for ${title}`,
+          LogPrefix.Backend
+        )
       } else {
         logWarning(
           `Could not ${direction} saves for ${title}: ${state}${reason ? ` (${reason})` : ''}`,
@@ -234,9 +237,7 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
   const displayBlocker = powerSaveBlocker.start('prevent-display-sleep')
 
   // Browser games run inside Zero, there is nothing to make room for
-  const restoreWindow = gameInfo.browserUrl
-    ? undefined
-    : await releaseForGame()
+  const restoreWindow = gameInfo.browserUrl ? undefined : await releaseForGame()
 
   let launchErrorMsg: string | undefined = undefined
 
@@ -703,7 +704,10 @@ async function getCrossoverBottleFolder(gameSettings: GameSettings) {
   }
 }
 
-async function prepareWineLaunch(game: Game, logWriter: LogWriter): Promise<{
+async function prepareWineLaunch(
+  game: Game,
+  logWriter: LogWriter
+): Promise<{
   success: boolean
   failureReason?: string
   envVars?: Record<string, string>
@@ -1630,7 +1634,8 @@ function buildPowerShellCommand(
   let script =
     `$process = Start-Process ${quotePowerShell(file)} ` +
     '-Wait -NoNewWindow -PassThru'
-  if (args.length) script += ` -ArgumentList ${args.map(quotePowerShell).join(',')}`
+  if (args.length)
+    script += ` -ArgumentList ${args.map(quotePowerShell).join(',')}`
   script += '; if ($null -eq $process) { exit 1 }; exit $process.ExitCode'
   return ['-NoProfile', '-Command', script]
 }
@@ -1830,7 +1835,9 @@ function getRunnerCallWithoutCredentials(
 
   // Only add variables if they aren't already defined in our own env
   const formattedEnvVars = Object.entries(env)
-    .filter(([key, value]) => !(key in process.env && value === process.env[key]))
+    .filter(
+      ([key, value]) => !(key in process.env && value === process.env[key])
+    )
     .map(([key, value]) => `${key}=${quoteIfNecessary(value ?? '')}`)
 
   return [
