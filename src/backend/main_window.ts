@@ -41,6 +41,18 @@ export const buildTextContextMenuTemplate = (
   return []
 }
 
+/** Whether the title bar can be reached. The screen it was on may be gone */
+const isOnScreen = ({ x, y, width }: WindowProps) =>
+  screen
+    .getAllDisplays()
+    .some(
+      ({ workArea }) =>
+        x + width - 100 > workArea.x &&
+        x + 100 < workArea.x + workArea.width &&
+        y + 40 > workArea.y &&
+        y + 40 < workArea.y + workArea.height
+    )
+
 // creates the mainWindow based on the configuration
 export const createMainWindow = () => {
   windowProps = {
@@ -51,8 +63,11 @@ export const createMainWindow = () => {
     maximized: false
   }
 
-  if (configStore.has('window-props')) {
-    windowProps = configStore.get('window-props', windowProps)
+  const stored = configStore.has('window-props')
+    ? configStore.get('window-props', windowProps)
+    : null
+  if (stored && isOnScreen(stored)) {
+    windowProps = stored
   } else {
     // make sure initial screen size is not bigger than the available screen space
     const screenInfo = screen.getPrimaryDisplay()

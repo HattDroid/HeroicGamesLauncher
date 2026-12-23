@@ -1,5 +1,5 @@
-import { access, mkdtemp, rmdir, statfs } from 'fs/promises'
-import { closeSync, openSync, promises as fsp, readSync } from 'graceful-fs'
+import { access, mkdtemp, rmdir, stat, statfs } from 'fs/promises'
+import { closeSync, openSync, readSync } from 'graceful-fs'
 import { dirname, join } from 'path'
 import type { Path } from 'backend/schemas'
 import { logError } from 'backend/logger'
@@ -10,24 +10,8 @@ import { isFlatpak } from 'backend/constants/environment'
  * If the file is smaller than `n` bytes, the whole file is read.
  */
 export async function readLastBytes(path: string, n: number): Promise<Buffer> {
-  let fileHandle: fsp.FileHandle | undefined
-  try {
-    fileHandle = await fsp.open(path, 'r')
-    const { size: fileSize } = await fileHandle.stat()
-    const bytesToRead = Math.min(fileSize, n)
-    const position = fileSize - bytesToRead
-
-    const buffer = Buffer.alloc(bytesToRead)
-    await fileHandle.read(buffer, 0, bytesToRead, position)
-    return buffer
-  } catch (error) {
-    logError(`Error reading last bytes of ${path}: ${error}`)
-    throw error
-  } finally {
-    if (fileHandle !== undefined) {
-      await fileHandle.close()
-    }
-  }
+  const { size } = await stat(path)
+  return readBytes(path, Math.max(0, size - n), n)
 }
 
 /** Reads a part of a file, less if the file ends before or can't be read */

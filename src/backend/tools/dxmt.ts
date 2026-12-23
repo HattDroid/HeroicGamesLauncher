@@ -2,7 +2,7 @@ import { backendEvents } from 'backend/backend_events'
 import { isIntelMac, isMac } from 'backend/constants/environment'
 import { logDebug, logError, LogPrefix, logWarning } from 'backend/logger'
 import { isOnline } from 'backend/online_monitor'
-import { installOrUpdateTool } from '.'
+import { installOrUpdateTool, readVersion } from '.'
 import { Tool, WineVersionInfo } from 'common/types'
 import { join } from 'path'
 import {
@@ -56,14 +56,8 @@ const DXMT = {
       }
     }
   },
-  getCurrentDXMTVersion: () => {
-    const versionFilePath = join(toolsPath, 'dxmt', 'latest_dxmt')
-    if (existsSync(versionFilePath)) {
-      return readFileSync(versionFilePath).toString().split('\n')[0]
-    } else {
-      return ''
-    }
-  },
+  getCurrentDXMTVersion: () =>
+    readVersion(join(toolsPath, 'dxmt', 'latest_dxmt')),
   deleteWineCopy: async (versionInfo: WineVersionInfo) => {
     const dxmtVersionPath = `${versionInfo.installDir}-DXMT`
     if (versionInfo.installDir !== undefined && existsSync(dxmtVersionPath)) {

@@ -135,11 +135,8 @@ addHandler('isAddedToSteam', async (event, appName, runner) =>
   isAddedToSteam(getGame(appName, runner))
 )
 
-const readStoredApiKey = () =>
-  GlobalConfig.get().getSettings().steamGridDbApiKey ?? ''
-
 function getDecryptedApiKey(): string {
-  const stored = readStoredApiKey()
+  const stored = GlobalConfig.get().getSettings().steamGridDbApiKey
   if (!stored) return ''
 
   // Migrate legacy plaintext values on first read.
@@ -154,7 +151,8 @@ function getDecryptedApiKey(): string {
   return decryptApiKey(stored)
 }
 
-addHandler('steamgriddb.hasApiKey', () => !!readStoredApiKey())
+// Windows can only decrypt it on the computer it was entered on
+addHandler('steamgriddb.hasApiKey', () => !!getDecryptedApiKey())
 
 addHandler('steamgriddb.setApiKey', (event, key) => {
   const trimmed = key.trim()

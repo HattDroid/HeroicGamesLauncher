@@ -121,7 +121,6 @@ export const LogPrefix = {
   WineDownloader: 'WineDownloader',
   ToolInstaller: 'ToolInstaller',
   GlobalConfig: 'GlobalConfig',
-  GameConfig: 'GameConfig',
   ProtocolHandler: 'ProtocolHandler',
   Frontend: 'Frontend',
   Backend: 'Backend',

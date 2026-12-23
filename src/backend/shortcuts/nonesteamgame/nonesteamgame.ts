@@ -218,19 +218,14 @@ function matchesGame(
     exe?: string
     shortcutPath?: string
   },
-  gameInfo: { app_name: string; runner?: string }
+  gameInfo: GameInfo
 ): boolean {
-  if (gameInfo.runner) {
-    const wrapperPath = steamShortcutWrapperPath({
-      app_name: gameInfo.app_name,
-      runner: gameInfo.runner
-    })
-    if (
-      shortcut.exe?.includes(wrapperPath) ||
-      shortcut.shortcutPath?.includes(wrapperPath)
-    ) {
-      return true
-    }
+  const wrapperPath = steamShortcutWrapperPath(gameInfo)
+  if (
+    shortcut.exe?.includes(wrapperPath) ||
+    shortcut.shortcutPath?.includes(wrapperPath)
+  ) {
+    return true
   }
   if (shortcut.launchOptions.includes('heroic://launch')) {
     return (
@@ -248,7 +243,7 @@ function matchesGame(
 
 function isShortcutForGame(
   entry: ShortcutEntry,
-  gameInfo: { app_name: string; runner?: string }
+  gameInfo: GameInfo
 ): boolean {
   return matchesGame(
     {
@@ -355,23 +350,19 @@ function readValidShortcuts(
   return errors.length ? errors : { shortcuts, content }
 }
 
-const findShortcut = (
-  shortcuts: ShortcutEntry[],
-  gameInfo: { app_name: string; runner?: string }
-) => shortcuts.findIndex((entry) => isShortcutForGame(entry, gameInfo))
-
-const shortcutFilesOf = (steamUserdataDir: string) =>
-  checkSteamUserDataDir(steamUserdataDir)
-    .folders.map((folder) =>
-      join(steamUserdataDir, folder, 'config', 'shortcuts.vdf')
-    )
-    .filter((file) => existsSync(file))
+const findShortcut = (shortcuts: ShortcutEntry[], gameInfo: GameInfo) =>
+  shortcuts.findIndex((entry) => isShortcutForGame(entry, gameInfo))
 
 /** The config folders of all users of this Steam installation */
 const configFoldersOf = (steamUserdataDir: string) =>
   checkSteamUserDataDir(steamUserdataDir)
     .folders.map((folder) => join(steamUserdataDir, folder, 'config'))
     .filter((folder) => existsSync(folder))
+
+const shortcutFilesOf = (steamUserdataDir: string) =>
+  configFoldersOf(steamUserdataDir)
+    .map((folder) => join(folder, 'shortcuts.vdf'))
+    .filter((file) => existsSync(file))
 
 /**
  * Derives the grid image ids used by Steam from the short app id
@@ -589,10 +580,7 @@ export async function addNonSteamGame(game: Game): Promise<boolean> {
 
       const appId = await findWrapperShortcutAppId(
         steamUserdataDir,
-        steamShortcutWrapperPath({
-          app_name: gameInfo.app_name,
-          runner: gameInfo.runner
-        })
+        steamShortcutWrapperPath(gameInfo)
       )
       if (appId !== undefined) {
         await prepareImagesForAllUsers({

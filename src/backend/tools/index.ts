@@ -66,7 +66,7 @@ type ReleasesResponse = {
 }
 
 /** The version in the first line of a file, empty if there is none */
-const readVersion = (file: string) =>
+export const readVersion = (file: string) =>
   existsSync(file) ? readFileSync(file, 'utf-8').split('\n')[0] : ''
 
 export async function installOrUpdateTool(tool: Tool) {

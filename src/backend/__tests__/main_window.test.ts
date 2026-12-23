@@ -72,6 +72,15 @@ describe('createMainWindow', () => {
     expect(create(geometry)).toMatchObject(geometry)
   })
 
+  it('ignores a place on a screen which is gone', () => {
+    expect(create({ width: 800, height: 600, x: 2500, y: 20 })).toMatchObject({
+      width: 1200,
+      height: 690,
+      x: 0,
+      y: 0
+    })
+  })
+
   it('fits the default geometry on the screen', () => {
     const geometry = { width: 1200, height: 690, x: 0, y: 0 }
     expect(create()).toMatchObject(geometry)

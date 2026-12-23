@@ -79,9 +79,10 @@ export const getBackupFolderName = (
 ): string => {
   const sanitized = (title ?? '')
     .replace(INVALID_FILENAME_CHARS, '_')
-    .replace(/[. ]+$/g, '')
     .trim()
     .slice(0, 120)
+    // Windows cannot open folders which end like this
+    .replace(/[. ]+$/, '')
   return sanitized || appName
 }
 

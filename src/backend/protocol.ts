@@ -136,9 +136,7 @@ async function handleLaunch(url: URL) {
   const settings = await libraryManagerMap[gameInfo.runner]
     .getGame(appName)
     .getSettings()
-  const hideForThisLaunch =
-    urlRequestsNoGui(url) ||
-    GlobalConfig.get().getSettings().hideWindowOnProtocolLaunch === true
+  const hideForThisLaunch = shouldHideWindowForProtocolArgs([url.href])
 
   if (is_installed) {
     if (hideForThisLaunch) {

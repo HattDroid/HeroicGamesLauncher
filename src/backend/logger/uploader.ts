@@ -1,10 +1,10 @@
 import { app } from 'electron'
-import { open } from 'fs/promises'
 import { z } from 'zod'
 
 import { TypeCheckedStoreBackend } from '../electron_store'
 import { getLogFilePath, logError, logInfo, LogPrefix } from '../logger'
 import { sendFrontendMessage } from '../ipc'
+import { readBytes } from '../utils/filesystem'
 
 import type { UploadedLogData } from 'common/types'
 
@@ -16,23 +16,6 @@ const uploadedLogFileStore = new TypeCheckedStoreBackend('uploadedLogs', {
 
 const MAX_UPLOAD_SIZE = 10 * 1024 * 1024
 const EXPIRY_DAYS = 2
-
-/**
- * Reads the first `size` bytes of a file
- * @param file The file to read
- * @param size The maximum number of bytes to read
- */
-async function readPartOfFile(file: string, size: number) {
-  const fileHandle = await open(file, 'r')
-
-  const fileSize = (await fileHandle.stat()).size
-  size = Math.min(size, fileSize)
-
-  const buffer = Buffer.alloc(size)
-  await fileHandle.read(buffer, 0, size, 0)
-  await fileHandle.close()
-  return buffer
-}
 
 /**
  * Uploads the log file of a game / runner / Zero to https://dpaste.com/api/v2/
@@ -47,7 +30,8 @@ export async function uploadLogFile(
   const fileLocation = getLogFilePath(getLogFileArgs)
   let response: Response
   try {
-    const content = await readPartOfFile(fileLocation, MAX_UPLOAD_SIZE)
+    const content = readBytes(fileLocation, 0, MAX_UPLOAD_SIZE)
+    if (!content.length) throw new Error(`Nothing to read in ${fileLocation}`)
     response = await fetch('https://dpaste.com/api/v2/', {
       body: new URLSearchParams({
         content: content.toString(),

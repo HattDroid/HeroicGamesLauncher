@@ -210,10 +210,9 @@ export const showAboutWindow = () => {
 }
 
 export async function handleExit(relaunch = false) {
-  const isLocked = existsSync(join(gamesConfigPath, 'lock'))
   const mainWindow = getMainWindow()
 
-  if ((isLocked || isRunning()) && mainWindow) {
+  if (isRunning() && mainWindow) {
     const { response } = await dialog.showMessageBox(mainWindow, {
       buttons: [i18next.t('box.no'), i18next.t('box.yes')],
       message: i18next.t('box.quit.message'),
@@ -511,7 +510,6 @@ const cleanTitle = (title: string) =>
   title
     .replaceAll(specialCharactersRegex, '')
     .replaceAll(' ', '-')
-    .replaceAll('®', '')
     .toLowerCase()
     .split('--definitive')[0]
 

@@ -78,7 +78,10 @@ export const screen = {
         width: 1920
       }
     }
-  }
+  },
+  getAllDisplays: () => [
+    { workArea: { x: 0, y: 0, width: 1920, height: 1280 } }
+  ]
 }
 
 export class Tray {

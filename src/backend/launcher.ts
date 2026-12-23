@@ -543,14 +543,8 @@ export async function prepareLaunch(
   await logWriter.logInfo(['Native?', isNative])
 
   if (gameInfo.thirdPartyManagedApp) {
-    if (!isWindows) {
-      let prefixOrBottleFolder: string | null = gameSettings.winePrefix
-      if (isMac && gameSettings.wineVersion.type === 'crossover') {
-        prefixOrBottleFolder = await getCrossoverBottleFolder(gameSettings)
-      }
-      if (prefixOrBottleFolder)
-        await logWriter.logInfo(['Installed in:', prefixOrBottleFolder])
-    }
+    const folder = isWindows ? null : await getPrefixFolder(gameSettings)
+    if (folder) await logWriter.logInfo(['Installed in:', folder])
 
     await logWriter.logInfo([
       'Managed by a third-party app:',
@@ -732,9 +726,13 @@ function gamescopeArgs(
   return args
 }
 
-// Use Crossover's verbose output to extract the path of the game's configured bottle
-async function getCrossoverBottleFolder(gameSettings: GameSettings) {
+/** Null if the bottle of CrossOver is not configured properly */
+async function getPrefixFolder(gameSettings: GameSettings) {
+  if (!isMac || gameSettings.wineVersion.type !== 'crossover') {
+    return gameSettings.winePrefix
+  }
   try {
+    // The verbose output has the path of the bottle
     const { stderr } = await runWineCommand({
       commandParts: [
         '--bottle',
@@ -828,13 +826,8 @@ export async function prepareWineLaunch(
   const experimentalFeatures =
     GlobalConfig.get().getSettings().experimentalFeatures
 
-  let prefixOrBottleFolder: string | null = gameSettings.winePrefix
-  if (isMac && gameSettings.wineVersion.type === 'crossover') {
-    prefixOrBottleFolder = await getCrossoverBottleFolder(gameSettings)
-  }
-
-  // The path is null if Crossover's bottle is not configured properly
-  if (prefixOrBottleFolder && isNewInPrefix(prefixOrBottleFolder, gameInfo)) {
+  const prefixFolder = await getPrefixFolder(gameSettings)
+  if (prefixFolder && isNewInPrefix(prefixFolder, gameInfo)) {
     logInfo(
       ['Created/Updated Wineprefix at', gameSettings.winePrefix],
       LogPrefix.Backend

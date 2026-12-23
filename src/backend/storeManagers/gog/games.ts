@@ -65,7 +65,8 @@ import { sendFrontendMessage } from '../../ipc'
 import { getGogScreenshots } from '../storeManagerCommon/screenshots'
 import { Game, InstallResult, RemoveArgs } from 'common/types/game_manager'
 import { getWineFlagsArray } from 'backend/utils/compatibility_layers'
-import type { AxiosError, AxiosResponse } from 'axios'
+import { summarizeError } from 'backend/utils/text'
+import type { AxiosResponse } from 'axios'
 import { isOnline, runOnceWhenOnline } from 'backend/online_monitor'
 import { readdir, readFile, rm } from 'fs/promises'
 import ini from 'ini'
@@ -533,6 +534,7 @@ export default class GOGGame implements Game {
             message: `Following logs are also available in game log\n\nredMod log:\n ${stdout}\n\n\n${stderr}`,
             type: 'ERROR'
           })
+          launchCleanup(rpcClient)
           return true
         }
         commandParts.push('--prefer-task', '0')
@@ -557,6 +559,8 @@ export default class GOGGame implements Game {
       comet.kill()
     }
     launchCleanup(rpcClient)
+    // There may be new ones, they are kept when they can't be asked for again
+    if (isOnline()) achievementStore.delete(this.id)
 
     if (abort) {
       return true
@@ -1002,10 +1006,11 @@ export default class GOGGame implements Game {
           }
         }
       )
-      .catch((e: AxiosError) => {
-        logWarning(['Failed attempt to get playtime of', this.id, e.toJSON()], {
-          prefix: LogPrefix.Gog
-        })
+      .catch((error) => {
+        logWarning(
+          ['Failed attempt to get playtime of', this.id, summarizeError(error)],
+          LogPrefix.Gog
+        )
         return null
       })
 
