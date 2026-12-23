@@ -366,12 +366,11 @@
       },
       "games": "Installed games",
       "hints": {
+        "change_page": "Change page",
         "change_store": "Change store",
         "hold_quit": "Hold to quit",
         "launch": "Launch",
-        "navigate": "Navigate",
-        "sort": "Sort",
-        "toggle_installed": "Toggle Installed"
+        "navigate": "Navigate"
       },
       "install": {
         "path": "Install to",

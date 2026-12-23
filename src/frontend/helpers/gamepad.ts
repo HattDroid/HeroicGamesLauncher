@@ -369,8 +369,8 @@ export const initGamepad = () => {
       }
       if (webviewHasFocus && handleWebviewAction(action)) return
 
-      // L2/R2 switch tabs, or pages in the library. Console Mode owns R2 for
-      // sort/quit, so never take those presses there.
+      // L2/R2 switch tabs, or pages in the library. Console Mode reads
+      // both itself, so never take those presses there.
       if (isTab) {
         if (isTabSwitchingBlocked()) return
         if (turnsPages()) {

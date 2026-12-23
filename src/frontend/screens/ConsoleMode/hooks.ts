@@ -107,6 +107,26 @@ export const useGamepadButtonHold = (
   enabled = true
 ) => useHeldButtons([button], onChange, enabled, isInputBlocked)
 
+/** Acts when the button gets pressed, and again and again while it is held */
+export function useGamepadButtonRepeat(
+  button: number,
+  onPress: () => void,
+  enabled = true
+) {
+  const [isHeld, setIsHeld] = useState(false)
+  const latest = useRef(onPress)
+  latest.current = onPress
+  useGamepadButtonHold(button, setIsHeld, enabled)
+
+  useEffect(() => {
+    if (!enabled) setIsHeld(false)
+    if (!enabled || !isHeld) return
+    latest.current()
+    const timer = window.setInterval(() => latest.current(), 300)
+    return () => window.clearInterval(timer)
+  }, [isHeld, enabled])
+}
+
 /** View+R2, which also works while the window is in the background */
 export const useQuitCombo = (
   onChange: (held: boolean) => void,

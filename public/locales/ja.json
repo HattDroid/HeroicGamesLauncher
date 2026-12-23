@@ -1018,8 +1018,7 @@
       "hints": {
         "change_store": "ストアを変更する",
         "launch": "起動",
-        "navigate": "ナビゲート",
-        "sort": "並び替え"
+        "navigate": "ナビゲート"
       },
       "launching": "開始",
       "loading": "ライブラリを読み込んでいます…",

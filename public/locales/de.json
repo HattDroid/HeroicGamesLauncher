@@ -1164,7 +1164,6 @@
       "quit": "Beende Konsole",
       "hints": {
         "launch": "Starten",
-        "sort": "Sortieren",
         "navigate": "Navigieren",
         "change_store": "Wechsel Store",
         "hold_quit": "halten um zu beenden"

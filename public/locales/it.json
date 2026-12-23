@@ -1068,7 +1068,6 @@
       "quit": "Chiudi Console",
       "hints": {
         "launch": "Lancia",
-        "sort": "Ordina",
         "navigate": "Naviga",
         "change_store": "Cambia store"
       },

@@ -44,6 +44,7 @@ import {
   useColumnCount,
   useEscapeHold,
   useGamepadButtonPress,
+  useGamepadButtonRepeat,
   useGamepadInfo,
   useHold,
   useQuitCombo
@@ -154,8 +155,7 @@ function ControllerHints({ layout }: { layout: ControllerLayout }) {
     [t('console.hints.launch'), 0],
     [t('console.hints.hold_quit'), 8, 7],
     [t('console.hints.change_store'), 4, 5],
-    [t('console.hints.toggle_installed'), 6],
-    [t('console.hints.sort'), 7],
+    [t('console.hints.change_page'), 6, 7],
     [t('console.hints.navigate'), 12, 13]
   ]
 
@@ -344,6 +344,17 @@ export default function ConsoleMode() {
       (mode) => SORT_MODES[(SORT_MODES.indexOf(mode) + 1) % SORT_MODES.length]
     )
 
+  const turnPage = (direction: 1 | -1) => {
+    // It is negative in the top bar
+    const index = Math.max(0, focusedIndex)
+    const card = cardRefs.current[index]
+    if (!card) return
+    const { clientHeight } = card.closest('.consoleStage')!
+    const rows = Math.max(1, Math.floor(clientHeight / card.offsetHeight))
+    const next = index + direction * rows * columns
+    setFocusedIndex(Math.max(0, Math.min(next, visibleGames.length - 1)))
+  }
+
   const toggleInstalled = () => setOnlyInstalled((value) => !value)
 
   const getDialogFor = (game: GameInfo): Dialog['kind'] => {
@@ -437,11 +448,11 @@ export default function ConsoleMode() {
 
   useGamepadButtonPress(BTN_L1, () => cycleStore(-1), idle)
   useGamepadButtonPress(BTN_R1, () => cycleStore(1), idle)
-  useGamepadButtonPress(BTN_L2, toggleInstalled, idle)
-  // Skip sort during quit combo
-  useGamepadButtonPress(
+  useGamepadButtonRepeat(BTN_L2, () => turnPage(-1), idle)
+  // Not during the quit combo
+  useGamepadButtonRepeat(
     BTN_R2,
-    () => !isGamepadButtonHeld(BTN_SELECT) && cycleSort(),
+    () => !isGamepadButtonHeld(BTN_SELECT) && turnPage(1),
     idle
   )
 

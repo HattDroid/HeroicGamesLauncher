@@ -1085,7 +1085,6 @@
       "quit": "Sair do Console",
       "hints": {
         "launch": "Jogar",
-        "sort": "Ordenar",
         "navigate": "Navegar",
         "change_store": "Mudar de loja"
       },

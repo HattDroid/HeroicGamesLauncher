@@ -1123,7 +1123,6 @@
       "quit": "Surt del mode consola",
       "hints": {
         "launch": "Executa",
-        "sort": "Ordre",
         "navigate": "Navega",
         "change_store": "Canvia la botiga"
       },

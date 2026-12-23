@@ -1584,11 +1584,9 @@
       "quit": "Konzol bezárása",
       "hints": {
         "launch": "Indítás",
-        "sort": "Rendezés",
         "navigate": "Navigálás",
         "change_store": "Áruház váltása",
-        "hold_quit": "Tartsd nyomva a kilépéshez",
-        "toggle_installed": "Telepítettek be/ki"
+        "hold_quit": "Tartsd nyomva a kilépéshez"
       },
       "launching": "Indítás",
       "card": {

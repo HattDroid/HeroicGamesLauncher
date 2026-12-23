@@ -1108,7 +1108,6 @@
       "quit": "Sulje konsoli",
       "hints": {
         "launch": "Käynnistä",
-        "sort": "Lajittele",
         "navigate": "Navigoi",
         "change_store": "Vaihda kauppaa"
       },
