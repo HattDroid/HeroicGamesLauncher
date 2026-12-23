@@ -168,6 +168,32 @@ export const MaxRecentGames = () => {
   )
 }
 
+export const LaunchDelay = () => {
+  const { t } = useTranslation()
+  const { isDefault } = useContext(SettingsContext)
+  const [delay, setDelay] = useSetting('launchDelay', isDefault ? 0 : -1)
+
+  return (
+    <SelectField
+      htmlId="launchDelay"
+      label={t('setting.launch-delay.label')}
+      description={t('setting.launch-delay.description')}
+      onChange={({ target }) => setDelay(Number(target.value))}
+      value={delay.toString()}
+      extraClass="smaller"
+    >
+      {!isDefault && (
+        <option value={-1}>{t('setting.launch-delay.general')}</option>
+      )}
+      {[0, 1, 2, 3, 4, 5, 10, 15, 20, 30].map((seconds) => (
+        <option key={seconds} value={seconds}>
+          {seconds}
+        </option>
+      ))}
+    </SelectField>
+  )
+}
+
 export const MaxWorkers = () => {
   const { t } = useTranslation()
   const [maxWorkers, setMaxWorkers] = useSetting('maxWorkers', 0)

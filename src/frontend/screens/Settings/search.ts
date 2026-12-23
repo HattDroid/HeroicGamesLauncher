@@ -87,6 +87,7 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     'settings.section.gameplay',
     undefined,
     ['setting.minimize-on-launch', 'minimizeOnLaunch'],
+    ['setting.launch-delay.label', 'launchDelay'],
     ['setting.disablePlaytimeSync', 'disablePlaytimeSync'],
     ['setting.adddesktopshortcuts', 'shortcutsToDesktop', 'linux', 'win32'],
     ['setting.addgamestostartmenu', 'shortcutsToMenu', 'linux', 'win32'],

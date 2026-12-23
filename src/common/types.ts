@@ -326,6 +326,8 @@ export interface GameSettings {
   enviromentOptions: EnviromentVariable[]
   ignoreGameUpdates: boolean
   language: string
+  /** Seconds. A game without one, or with -1, follows the general setting */
+  launchDelay?: number
   launcherArgs: string
   lastUsedLaunchOption?: LaunchOption
   maxSharpness?: number

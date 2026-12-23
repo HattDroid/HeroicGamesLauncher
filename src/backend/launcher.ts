@@ -240,6 +240,14 @@ export const launchEventCallback = async ({
   // Browser games run inside Zero, there is nothing to make room for
   const restoreWindow = gameInfo.browserUrl ? undefined : await releaseForGame()
 
+  const { launchDelay: ownDelay = -1 } = gameSettings
+  const delay =
+    ownDelay < 0 ? GlobalConfig.get().getSettings().launchDelay : ownDelay
+  if (delay && !gameInfo.browserUrl) {
+    logInfo(`Waiting ${delay} s before the game starts`, LogPrefix.Backend)
+    await new Promise((resolve) => setTimeout(resolve, delay * 1000))
+  }
+
   let launchErrorMsg: string | undefined = undefined
 
   const launch = async () => {

@@ -62,6 +62,7 @@ import ContextProvider from 'frontend/state/ContextProvider'
 import {
   DefaultInstallPath,
   DownloadUnits,
+  LaunchDelay,
   LibraryTopSection,
   Logo,
   MaxRecentGames,
@@ -207,6 +208,7 @@ export function GeneralSettings() {
 
       <SettingsCard glyph={Gamepad2} title={t('settings.section.gameplay')}>
         <MinimizeOnGameLaunch />
+        <LaunchDelay />
         <PlaytimeSync />
         <BackupSaves />
         <DesktopShortcuts />

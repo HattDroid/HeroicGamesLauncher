@@ -155,11 +155,18 @@ Start-Process $exe
 WaitForInterface 'after the launch link'
 
 # 6. More launches than the number of crashes Chromium normally accepts
+# The last one waits first
 foreach ($start in 4..7) {
+  if ($start -eq 7) {
+    New-Item -ItemType Directory -Force "$data\heroic\GamesConfig" | Out-Null
+    '{"ci-bat": {"launchDelay": 5}, "version": "v0", "explicit": true}' | Set-Content "$data\heroic\GamesConfig\ci-bat.json"
+  }
   Invoke-Interface "window.api.launch({ appName: 'ci-bat', runner: 'sideload' })"
   if (-not (WaitFor 60 { (Starts) -eq $start })) { Fail "launch $start did not start the game" }
   WaitForInterface "after launch $start"
 }
+if (-not (Select-String -Path "$data\logs\heroic.log" -Pattern 'Waiting 5 s before the game starts' -Quiet)) { Fail 'the launch delay was not used' }
+Note 'notice' 'ok  launch delay'
 if (-not (WaitFor 20 { @(Graphics).Count -ge 1 })) { Fail 'no graphics process after many launches' }
 $accel = @(Select-String -Path "$data\logs\heroic.log" -Pattern 'Hardware acceleration:.*' | ForEach-Object { $_.Matches[0].Value })
 $history = "$($modes -join "`n")`nlog:`n$($accel -join "`n")"

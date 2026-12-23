@@ -1388,6 +1388,11 @@
         "label": "itch.io collections to show"
       },
       "language": "Choose app language",
+      "launch-delay": {
+        "description": "Gives Zero more time to free its video memory. Raise it if a game picks low settings because it checks the memory too early.",
+        "general": "Same as the general setting",
+        "label": "Wait before starting a game (seconds)"
+      },
       "legendary-api-timeout": "Epic API timeout (seconds)",
       "legendary-api-timeout-description": "How long Legendary waits for Epic's servers before giving up. Increase it if loading your Epic library fails with a timeout error, which can happen with large libraries.",
       "library_top_option": {

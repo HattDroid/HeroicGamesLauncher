@@ -44,6 +44,7 @@ import {
   UseOptiScaler,
   VerboseLogs
 } from '../components/toggles'
+import { LaunchDelay } from '../components/general'
 import Tools from '../components/Tools'
 import Gamescope from '../components/Gamescope'
 import WineVersionSelector from '../components/WineVersionSelector'
@@ -306,6 +307,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
               <OfflineMode />
             </>
           )}
+          {!isDefault && !isBrowserGame && <LaunchDelay />}
           <VerboseLogs />
           <AlternativeExe />
           <LaunchOptionSelector />
