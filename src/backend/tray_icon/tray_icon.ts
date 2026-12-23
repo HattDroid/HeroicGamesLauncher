@@ -12,8 +12,9 @@ import {
 import { handleExit, showAboutWindow } from '../utils'
 import { GlobalConfig } from '../config'
 import { backendEvents } from '../backend_events'
-import { join } from 'node:path'
-import { isMac } from 'backend/constants/environment'
+import { dirname, join } from 'node:path'
+import { appId, isMac, isWindows } from 'backend/constants/environment'
+import { zeroExe } from 'backend/constants/portable'
 import { fixAsarPath, publicDir } from 'backend/constants/paths'
 
 /** The path of an icon, in the logo picked in the settings */
@@ -24,8 +25,23 @@ const iconPath = (kind = '') => {
   return fixAsarPath(join(publicDir, name))
 }
 
-export const setWindowIcon = (mainWindow: BrowserWindow) =>
-  mainWindow.setIcon(iconPath())
+export const setWindowIcon = (mainWindow: BrowserWindow) => {
+  if (!isWindows) return mainWindow.setIcon(iconPath())
+
+  const { logo = 'worn', iconColors = 'red-on-black' } =
+    GlobalConfig.get().getSettings()
+  const folder = app.isPackaged ? dirname(app.getPath('exe')) : publicDir
+  const icon = join(folder, 'icons', `${logo}-${iconColors}.ico`)
+  mainWindow.setIcon(icon)
+  // What Windows uses when Zero gets pinned to the taskbar
+  mainWindow.setAppDetails({
+    appId,
+    appIconPath: icon,
+    appIconIndex: 0,
+    relaunchCommand: `"${zeroExe()}"`,
+    relaunchDisplayName: 'Zero'
+  })
+}
 
 export const initTrayIcon = (mainWindow: BrowserWindow) => {
   // Also without a tray icon, the window has the same logo

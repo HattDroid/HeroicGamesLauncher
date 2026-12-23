@@ -377,7 +377,7 @@ if (!gotTheLock) {
 
     // try to fix notification app name on windows
     if (isWindows) {
-      app.setAppUserModelId('Zero Game Launcher')
+      app.setAppUserModelId(appId)
     }
 
     runOnceWhenOnline(async () => {

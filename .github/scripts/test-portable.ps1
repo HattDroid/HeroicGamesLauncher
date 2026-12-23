@@ -19,6 +19,7 @@ $exe = "$root\Zero.exe"
 $top = (Get-ChildItem $root).Name -join ', '
 if ($top -ne 'Zero.exe, zero_files' -and $top -ne 'zero_files, Zero.exe') { Note 'error' "The top folder has more than two items: $top"; exit 1 }
 $data = "$root\data"
+if (@(Get-ChildItem "$root\zero_files\icons\*.ico").Count -ne 9) { Note 'error' 'The program icons are missing'; exit 1 }
 Note 'notice' ('{0:N0} MB unpacked' -f ((Get-ChildItem -Recurse $root | Measure-Object Length -Sum).Sum / 1MB))
 $largest = Get-ChildItem -Recurse -File $root | Sort-Object Length -Descending | Select-Object -First 22 |
   ForEach-Object { '{0,6:N1} MB  {1}' -f ($_.Length / 1MB), $_.FullName.Substring($root.Length + 1) }

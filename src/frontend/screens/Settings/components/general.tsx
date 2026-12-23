@@ -141,6 +141,31 @@ export const Logo = () => {
   )
 }
 
+export const IconColors = () => {
+  const { t } = useTranslation()
+  const { platform } = useContext(ContextProvider)
+  const [colors, setColors] = useSetting('iconColors', 'red-on-black')
+
+  if (platform !== 'win32') return <></>
+
+  return (
+    <SelectField
+      label={t('setting.icon-colors.title')}
+      description={t('setting.icon-colors.description')}
+      htmlId="icon_colors_selector"
+      onChange={(event) => {
+        setColors(event.target.value as typeof colors)
+        window.api.changeTrayColor()
+      }}
+      value={colors}
+    >
+      <option value="red-on-black">{t('setting.icon-colors.red')}</option>
+      <option value="white-on-black">{t('setting.icon-colors.white')}</option>
+      <option value="black-on-white">{t('setting.icon-colors.black')}</option>
+    </SelectField>
+  )
+}
+
 export const MaxRecentGames = () => {
   const { t } = useTranslation()
   const { isDefault } = useContext(SettingsContext)

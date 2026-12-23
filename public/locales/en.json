@@ -1379,6 +1379,13 @@
       "hide-window-on-protocol-launch": "Hide Zero window when launching games from heroic:// links",
       "hideChangelogsOnStartup": "Don't show changelogs on startup",
       "hideChangelogsOnStartup-description": "Skip the release notes shown after Zero updates",
+      "icon-colors": {
+        "black": "Black on white",
+        "description": "For the taskbar. If Zero is already pinned there, unpin it and pin it again while it runs. For a desktop shortcut, pick a file from zero_files\\icons in its properties.",
+        "red": "Red on black",
+        "title": "Program icon",
+        "white": "White on black"
+      },
       "ignoreGameUpdates": "Ignore game updates",
       "ignoreGameUpdates-description": "Never update this game, even when a new version is available",
       "itchio-collections": {

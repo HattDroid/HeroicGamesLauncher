@@ -62,6 +62,7 @@ import ContextProvider from 'frontend/state/ContextProvider'
 import {
   DefaultInstallPath,
   DownloadUnits,
+  IconColors,
   LaunchDelay,
   LibraryTopSection,
   Logo,
@@ -185,6 +186,7 @@ export function GeneralSettings() {
       <SettingsCard glyph={Monitor} title={t('settings.section.appearance')}>
         <ThemeSelector />
         <Logo />
+        <IconColors />
         <UseFramelessWindow />
         <LibraryTopSection />
         <MaxRecentGames />
