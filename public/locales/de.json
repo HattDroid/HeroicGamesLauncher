@@ -693,7 +693,6 @@
         "syncing": "Wird synchronisiert",
         "title": "Spielstände manuell synchronisieren"
       },
-      "maxRecentGames": "Zuletzt gespielte Spiele anzeigen",
       "maxworkers": "Maximale Anzahl gleichzeitiger Downloads",
       "minimize-on-launch": "Zero nach Spielstart minimieren",
       "offlinemode": "Spiel offline ausführen",

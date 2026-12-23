@@ -604,7 +604,6 @@
         "title": "수동 저장 동기화",
         "upload": "업로드"
       },
-      "maxRecentGames": "표시할 최근 플레이한 게임",
       "maxworkers": "다운로드할 때 최대 워커 수",
       "minimize-on-launch": "게임 실행 후 Zero 최소화",
       "offlinemode": "게임 오프라인으로 실행",

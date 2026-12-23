@@ -623,7 +623,6 @@
         "title": "Sincronización manual de guardados",
         "upload": "Subida"
       },
-      "maxRecentGames": "Cantidad de jugados recientemente a mostrar",
       "maxworkers": "Número máximo de procesos al descargar",
       "minimize-on-launch": "Minimizar Zero al ejecutar un juego",
       "offlinemode": "Ejecutar juego sin conexión",

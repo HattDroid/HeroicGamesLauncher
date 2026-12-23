@@ -712,7 +712,6 @@
         "title": "Synkronisera sparfiler manuellt",
         "upload": "Ladda upp"
       },
-      "maxRecentGames": "Antal nyligen spelade spel som visas",
       "maxworkers": "Högsta antal parallella processer per hämtning",
       "minimize-on-launch": "Minimera Zero efter spelstart",
       "offlinemode": "Kör spelet i offlineläge",

@@ -63,8 +63,7 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     ['setting.program-icon.light', 'lightIcon', 'win32'],
     ['setting.custom_themes_path', 'custom_themes_path'],
     ['setting.frameless-window.description', 'framelessWindow'],
-    ['setting.library_top_section', 'library_top_section_selector'],
-    ['setting.maxRecentGames', 'setMaxRecentGames']
+    ['setting.library_top_section', 'library_top_section_selector']
   ),
   ...section('general', 'settings.section.language', undefined, [
     'setting.language',

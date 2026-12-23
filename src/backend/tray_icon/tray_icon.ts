@@ -4,7 +4,6 @@ import { RecentGame } from 'common/types'
 import { handleProtocol } from '../protocol'
 import {
   getRecentGames,
-  maxRecentGames,
   visibleRecentGames
 } from '../recent_games/recent_games'
 import { handleExit, showAboutWindow } from '../utils'
@@ -12,6 +11,8 @@ import { GlobalConfig } from '../config'
 import { backendEvents } from '../backend_events'
 import { isMac } from 'backend/constants/environment'
 import { programIcon } from '../program_icon'
+
+const RECENT_GAMES = 5
 
 export const initTrayIcon = (mainWindow: BrowserWindow) => {
   const { noTrayIcon } = GlobalConfig.get().getSettings()
@@ -24,7 +25,7 @@ export const initTrayIcon = (mainWindow: BrowserWindow) => {
   const loadContextMenu = (recentGames = getRecentGames()) => {
     const newContextMenu = contextMenu(
       mainWindow,
-      visibleRecentGames(recentGames).slice(0, maxRecentGames())
+      visibleRecentGames(recentGames).slice(0, RECENT_GAMES)
     )
     appIcon.setContextMenu(newContextMenu)
     if (isMac) app.dock?.setMenu(newContextMenu)

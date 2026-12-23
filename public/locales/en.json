@@ -1472,7 +1472,6 @@
         "title": "Manual sync saves",
         "upload": "Upload"
       },
-      "maxRecentGames": "Recent games to show",
       "maxSaveBackupSize": "Backup size limit",
       "maxworkers": "Maximum number of workers when downloading",
       "maxworkers-description": "More workers download faster but use more CPU and bandwidth. Max uses every core.",

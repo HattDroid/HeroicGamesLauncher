@@ -1,4 +1,11 @@
-import React, { useContext, useEffect, useRef } from 'react'
+import React, {
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState
+} from 'react'
+import { flushSync } from 'react-dom'
 import { GameInfo, canUpdateAndRepair } from 'common/types'
 import cx from 'classnames'
 import GameCard from './GameCard'
@@ -11,6 +18,8 @@ interface Props {
   isFirstLane?: boolean
   onlyInstalled?: boolean
   isRecent?: boolean
+  /** Shows only the games which fit into this many rows */
+  rows?: number
 }
 
 // Keeps the focused card away from the edges
@@ -39,7 +48,8 @@ const GamesList = ({
   layout = 'grid',
   isFirstLane = false,
   onlyInstalled = false,
-  isRecent = false
+  isRecent = false,
+  rows
 }: Props): JSX.Element => {
   const {
     gameUpdates,
@@ -48,6 +58,19 @@ const GamesList = ({
     activeController
   } = useContext(ContextProvider)
   const listRef = useRef<HTMLDivElement | null>(null)
+  const [columns, setColumns] = useState(1)
+
+  useLayoutEffect(() => {
+    const list = listRef.current
+    if (!rows || !list) return
+    const measure = () =>
+      setColumns(getComputedStyle(list).gridTemplateColumns.split(' ').length)
+    measure()
+    // Before the next frame is drawn, or a second row would flash up
+    const observer = new ResizeObserver(() => flushSync(measure))
+    observer.observe(list)
+    return () => observer.disconnect()
+  }, [rows, layout])
 
   // The filter for unavailable games also needs to know about the installed
   // games that are not on screen. A refresh replaces the library many times, so
@@ -85,7 +108,7 @@ const GamesList = ({
       })}
       ref={listRef}
     >
-      {library.map((gameInfo, index) => {
+      {library.slice(0, rows && rows * columns).map((gameInfo, index) => {
         const { app_name, is_installed, runner, install } = gameInfo
         if (install.is_dlc || (onlyInstalled && !is_installed)) return null
 

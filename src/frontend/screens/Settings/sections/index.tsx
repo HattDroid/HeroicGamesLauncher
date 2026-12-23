@@ -65,7 +65,6 @@ import {
   LaunchDelay,
   LibraryTopSection,
   Logo,
-  MaxRecentGames,
   MaxWorkers,
   ProgramIcon,
   SteamPlatformSwitchInstall,
@@ -189,7 +188,6 @@ export function GeneralSettings() {
         <ProgramIcon />
         <UseFramelessWindow />
         <LibraryTopSection />
-        <MaxRecentGames />
       </SettingsCard>
 
       <SettingsCard glyph={Globe} title={t('settings.section.language')}>

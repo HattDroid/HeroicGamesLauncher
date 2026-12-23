@@ -5,9 +5,11 @@ import type { GameInfo } from 'common/types'
 import GamesList from './GamesList'
 import { SectionHeader } from 'frontend/components/UI'
 import LibraryContext from '../LibraryContext'
-import { countGames } from 'frontend/helpers/library'
 import { isGameHidden } from 'frontend/helpers/games'
 import { configStore } from 'frontend/helpers/electronStores'
+
+const getRecentNames = () =>
+  configStore.get('games.recent', []).map((game) => game.appName)
 
 interface Props {
   onlyInstalled: boolean
@@ -21,26 +23,17 @@ export default memo(function RecentlyPlayed({
   const { t } = useTranslation()
   const { allGames, hiddenGames } = useContext(ContextProvider)
   const { layout } = useContext(LibraryContext)
-  const [recent, setRecent] = useState<{ names: string[]; limit: number }>({
-    names: [],
-    limit: 0
-  })
+  const [names, setNames] = useState(getRecentNames)
 
-  useEffect(() => {
-    const load = async () => {
-      const { maxRecentGames } = await window.api.requestAppSettings()
-      setRecent({
-        names: configStore.get('games.recent', []).map((game) => game.appName),
-        limit: maxRecentGames
-      })
-    }
-    void load()
-    return window.api.handleRecentGamesChanged(() => void load())
-  }, [])
+  useEffect(
+    () =>
+      window.api.handleRecentGamesChanged(() => setNames(getRecentNames())),
+    []
+  )
 
   const recentGames = useMemo(
     () =>
-      recent.names
+      names
         .map((name) => allGames.find((game) => game.app_name === name))
         .filter(
           (game): game is GameInfo =>
@@ -48,9 +41,8 @@ export default memo(function RecentlyPlayed({
             !game.install.is_dlc &&
             (!onlyInstalled || game.is_installed)
         )
-        .slice(0, recent.limit)
         .filter((game) => showHidden || !isGameHidden(game, hiddenGames)),
-    [recent, allGames, hiddenGames, onlyInstalled, showHidden]
+    [names, allGames, hiddenGames, onlyInstalled, showHidden]
   )
 
   if (!recentGames.length) {
@@ -59,19 +51,15 @@ export default memo(function RecentlyPlayed({
 
   return (
     <>
-      <SectionHeader
-        className="librarySectionHeader"
-        title={t('Recent')}
-        subtitle={t('library.gamesCount', {
-          count: countGames(recentGames)
-        })}
-      />
+      <SectionHeader className="librarySectionHeader" title={t('Recent')} />
       <GamesList
         library={recentGames}
         layout={layout}
         isFirstLane
         onlyInstalled={onlyInstalled}
         isRecent
+        // A line of the list is much lower than a card
+        rows={layout === 'list' ? 3 : 1}
       />
     </>
   )

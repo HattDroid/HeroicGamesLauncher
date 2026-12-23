@@ -808,7 +808,6 @@
         "title": "手动同步存档",
         "upload": "上传"
       },
-      "maxRecentGames": "最近玩过的游戏显示数量",
       "maxworkers": "最大并发下载线程数",
       "minimize-on-launch": "游戏启动后最小化 Zero",
       "offlinemode": "离线运行游戏",

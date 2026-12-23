@@ -86,34 +86,6 @@ describe('TrayIcon', () => {
             separator
           ])
         })
-
-        it('limits the number games displayed based on config', () => {
-          // limits to maxRecentGames config
-          GlobalConfig.setConfigValue('maxRecentGames', 3)
-
-          setRecentGames([])
-
-          const appIcon = initTrayIcon(mainWindow)!
-
-          expect(appIcon.menu[0]).toEqual(separator)
-
-          backendEvents.emit('recentGamesChanged', [
-            { title: 'game 1', appName: '1' },
-            { title: 'game 2', appName: '2' },
-            { title: 'game 3', appName: '3' },
-            { title: 'game 4', appName: '4' },
-            { title: 'game 5', appName: '5' }
-          ])
-
-          const items = appIcon.menu
-
-          expect(items.slice(0, 4)).toEqual([
-            game('game 1'),
-            game('game 2'),
-            game('game 3'),
-            separator
-          ])
-        })
       })
 
       describe('when language changes', () => {
@@ -161,9 +133,6 @@ describe('TrayIcon', () => {
       ]
 
       setRecentGames(recentGames)
-
-      // defaults to 5
-      GlobalConfig.setConfigValue('maxRecentGames', undefined)
 
       const appIcon = initTrayIcon(mainWindow)!
 

@@ -212,33 +212,6 @@ export const ProgramIcon = () => {
   )
 }
 
-export const MaxRecentGames = () => {
-  const { t } = useTranslation()
-  const { isDefault } = useContext(SettingsContext)
-
-  const [maxRecentGames, setMaxRecentGames] = useSetting('maxRecentGames', 5)
-
-  if (!isDefault) {
-    return <></>
-  }
-
-  return (
-    <SelectField
-      label={t('setting.maxRecentGames')}
-      htmlId="setMaxRecentGames"
-      extraClass="smaller"
-      onChange={(event) => setMaxRecentGames(Number(event.target.value))}
-      value={maxRecentGames.toString()}
-    >
-      {Array.from(Array(10).keys()).map((n) => (
-        <option key={n + 1} value={n + 1}>
-          {n + 1}
-        </option>
-      ))}
-    </SelectField>
-  )
-}
-
 export const LaunchDelay = () => {
   const { t } = useTranslation()
   const { isDefault } = useContext(SettingsContext)

@@ -31,7 +31,8 @@ window.addEventListener('offline', () => {
 })
 
 window.addEventListener('error', (ev: ErrorEvent) => {
-  window.api.logError(ev.error)
+  // Notices about sizes that changed while they were measured have none
+  if (ev.error) window.api.logError(ev.error)
 })
 
 // `fetch` can't read local files, which the packaged interface consists of

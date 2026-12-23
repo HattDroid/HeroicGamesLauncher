@@ -509,7 +509,6 @@
         "title": "手動同步存檔",
         "upload": "上傳"
       },
-      "maxRecentGames": "要顯示最近遊玩的遊戲",
       "maxworkers": "下載時的最大 Worker 數量",
       "minimize-on-launch": "遊戲啟動後最小化 Zero",
       "offlinemode": "離線執行遊戲",

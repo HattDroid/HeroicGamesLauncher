@@ -647,7 +647,6 @@
         "title": "Sincronització manual de partides desades",
         "upload": "Puja"
       },
-      "maxRecentGames": "Jugats fa poc a mostrar",
       "maxworkers": "Nombre màxim de processos en baixar",
       "minimize-on-launch": "Minimitza l'Zero després d'executar un joc",
       "offlinemode": "Executa el joc sense connexió",

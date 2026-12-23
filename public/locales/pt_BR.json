@@ -618,7 +618,6 @@
         "syncing": "Sincronizando",
         "title": "Sincronizar manualmente os saves"
       },
-      "maxRecentGames": "Máximo de jogos em Jogados recentemente",
       "maxworkers": "Número máximo de workers ao baixar",
       "minimize-on-launch": "Minimizar Zero ao iniciar um jogo",
       "offlinemode": "Iniciar o jogo offline",

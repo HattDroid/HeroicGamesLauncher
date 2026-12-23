@@ -654,7 +654,6 @@
         "title": "Synchronisation manuelle des sauvegardes",
         "upload": "Téléverser"
       },
-      "maxRecentGames": "Nombre de jeux lancés récemment à afficher",
       "maxworkers": "Nombre maximum de processus pendant le téléchargement",
       "minimize-on-launch": "Minimiser Zero après le lancement d'un jeu",
       "offlinemode": "Lancer le jeu hors ligne",
