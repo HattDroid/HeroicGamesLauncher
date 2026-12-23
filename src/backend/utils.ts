@@ -316,11 +316,32 @@ export function clearCache(runner?: Runner, fromVersionChange = false) {
     deviceNameCache.clear()
     vendorNameCache.clear()
   }
+  if (!runner && !fromVersionChange) void clearBrowserCaches()
   // Clear the downloaded image cache so covers are re-fetched fresh.
   try {
     clearImagesCache()
   } catch (e) {
     logWarning(['Failed to clear images cache:', e], LogPrefix.Backend)
+  }
+}
+
+/** Empties the browser caches of Zero and the store pages, logins stay */
+async function clearBrowserCaches() {
+  const folder = join(app.getPath('sessionData'), 'Partitions')
+  const stores = existsSync(folder) ? readdirSync(folder) : []
+  const sessions = [
+    session.defaultSession,
+    ...stores.map((name) => session.fromPartition(`persist:${name}`))
+  ]
+  try {
+    await Promise.all(
+      sessions.flatMap((store) => [
+        store.clearCache(),
+        store.clearCodeCaches({})
+      ])
+    )
+  } catch (error) {
+    logWarning(['Could not clear browser caches:', error], LogPrefix.Backend)
   }
 }
 

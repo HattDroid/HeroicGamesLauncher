@@ -185,6 +185,8 @@ import { translationsFrom } from 'common/translations'
 import { applyMigrations } from './migration'
 
 if (isLinux) app.commandLine?.appendSwitch('--gtk-version', '3')
+// Every store page has its own browser cache, each may have 50 MB
+app.commandLine?.appendSwitch('disk-cache-size', `${50 * 1024 * 1024}`)
 
 async function initializeWindow(): Promise<BrowserWindow> {
   createNecessaryFolders()

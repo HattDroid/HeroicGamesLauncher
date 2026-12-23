@@ -1646,7 +1646,7 @@
     "settings": {
       "advanced": {
         "clearCache": {
-          "description": "Drops the cached game and store data so Zero fetches it again. Your games, logins and settings are kept.",
+          "description": "Drops the cached game, store and browser data so Zero fetches it again. Your games, logins and settings are kept.",
           "help1": "This action will clear the following caches:",
           "help10": "Zero configuration",
           "help2": "Third-party game info (scores, steam compatibility, howlongtobeat, pcgamingwiki, applegamingwiki)",
