@@ -37,19 +37,19 @@
   font-size: var(--body-md);
   font-weight: var(--medium);
   text-align: start;
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
   cursor: pointer;
   transition: color 150ms ease;
 }
 
 .WineManager__version:hover,
 .WineManager__version:focus-visible {
-  color: var(--on-panel-link, var(--accent));
+  color: var(--on-panel-link);
   text-decoration: underline;
 }
 
 .WineManager__date {
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -89,8 +89,7 @@
       label {
         cursor: default;
         margin-bottom: var(--space-md);
-        font: var(--font-secondary-regular);
-        font-size: var(--text-md);
+              font-size: var(--text-md);
         line-height: var(--space-lg);
         color: var(--text-secondary);
         display: block;
@@ -102,7 +101,7 @@
     margin-top: 0;
     margin-bottom: 16px;
     font-size: 1.1rem;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--panel-divider);
     padding-bottom: 8px;
   }
 }
@@ -133,12 +132,12 @@
 .WineVersionSize__label {
   font-size: var(--body-sm);
   font-weight: var(--medium);
-  color: var(--on-panel-success, var(--success));
+  color: var(--on-panel-success);
 }
 
 .WineVersionSize__value {
   direction: ltr;
   unicode-bidi: isolate;
   font-variant-numeric: tabular-nums;
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
 }

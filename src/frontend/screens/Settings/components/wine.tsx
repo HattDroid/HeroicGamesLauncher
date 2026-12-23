@@ -193,10 +193,7 @@ export function CustomWineProton() {
               />
             </Tooltip>
           </SvgButton>{' '}
-          <SvgButton
-            onClick={() => selectCustomPath()}
-            className={`is-primary`}
-          >
+          <SvgButton onClick={() => selectCustomPath()}>
             <Tooltip content={t('tooltip.addpath')} asChild>
               <SquarePlus
                 data-testid="addWinePath"

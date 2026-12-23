@@ -6,9 +6,12 @@
   width: 100%;
   border-radius: var(--radius-sm);
   grid-area: content;
-  padding: var(--space-xl-fixed) var(--space-5xl-fixed) var(--space-3xl-fixed);
   position: relative;
-  margin-bottom: 35px;
+  padding: var(--space-3xl-fixed) clamp(16px, 4vw, 48px);
+  padding-block: var(--space-lg) var(--space-5xl-fixed);
+  padding-inline: clamp(16px, 2.5vw, 32px);
+  margin-bottom: 0;
+  align-items: flex-start;
 }
 
 .Settings .Field,
@@ -25,7 +28,6 @@
 .ModifyInstall__dialog .Field label {
   cursor: default;
   margin-bottom: var(--space-md);
-  font: var(--font-secondary-regular);
   font-size: var(--text-md);
   line-height: 1.5;
   color: var(--text-secondary);
@@ -55,33 +57,6 @@ body:has(.settingsWrapper) {
 
 .headerTitle > svg {
   margin-inline-start: 12px;
-}
-
-.save {
-  cursor: default;
-  margin-block: var(--space-md) 0;
-  margin-inline: var(--space-md) 0;
-  padding-block-end: var(--space-xs);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font: var(--font-secondary-regular-italic);
-  font-size: var(--text-xs);
-  line-height: 1.4;
-  /* identical to box height */
-  color: var(--text-secondary);
-}
-
-.appName {
-  margin-inline-start: var(--space-md);
-  padding-block: var(--space-xs);
-  display: flex;
-  align-items: center;
-  font: var(--font-secondary-regular-italic);
-  font-size: var(--text-xs);
-  line-height: 1.4;
-  /* identical to box height */
-  color: #5a5e5f;
 }
 
 .appNameButton {
@@ -123,44 +98,6 @@ body:has(.settingsWrapper) {
 a {
   cursor: pointer;
 }
-.settingsWrapper > .button.is-text {
-  margin-inline: 8px;
-  padding-block: 8px;
-  color: var(--text-quartenary);
-}
-
-.button.is-footer {
-  margin-block: 8px;
-  min-width: 120px;
-  max-height: 80px;
-  background-color: transparent;
-  box-shadow: none;
-  color: var(--text-default);
-}
-
-.button.is-footer:hover,
-.button.is-footer:focus-visible {
-  background-color: var(--stop-button);
-  color: var(--text-hover);
-  box-shadow: 0px 0px 0px 3px var(--danger, var(--text-default));
-}
-
-.button.is-danger.is-footer {
-  background: var(--status-warning);
-  color: var(--text-tertiary);
-  font-weight: 700;
-}
-
-.button.is-danger.is-footer:hover,
-.button.is-danger.is-footer:focus-visible {
-  background: var(--status-warning-hover);
-}
-
-.button.is-danger:disabled,
-.button.is-danger.is-footer:disabled {
-  background: var(--icon-disabled);
-  color: var(--text-default);
-}
 
 .footerFlex {
   margin-inline-start: 6px;
@@ -174,12 +111,6 @@ a {
   min-width: none;
   max-width: none;
   margin: 0;
-}
-
-.settingsWrapper .button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .infoBox.saves-warning {
@@ -202,8 +133,8 @@ a {
   font-family: var(--primary-font-family);
   font-size: var(--body-md);
   font-weight: var(--regular);
-  line-height: var(--leading-snug, 1.3);
-  color: var(--on-panel, var(--text-default));
+  line-height: var(--leading-snug);
+  color: var(--on-panel);
 }
 
 .customCSSArea {
@@ -222,25 +153,12 @@ a {
   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
   cursor: pointer;
   margin: 0;
-  -webkit-box-sizing: border-box;
-  -moz-box-sizing: border-box;
   box-sizing: border-box;
   min-width: 100px;
   padding: 0.5rem;
 }
 
 /* --- redesigned settings layout --- */
-
-.Settings {
-  padding: var(--space-3xl-fixed) clamp(16px, 4vw, 48px);
-}
-
-.Settings {
-  padding-block: var(--space-lg) var(--space-5xl-fixed);
-  padding-inline: clamp(16px, 2.5vw, 32px);
-  margin-bottom: 0;
-  align-items: flex-start;
-}
 
 .Settings .settingsWrapper {
   --settings-nav-width: 232px;
@@ -320,7 +238,7 @@ a {
     top: var(--settings-sticky-header, var(--settings-header-block));
     z-index: 3;
     padding-block: var(--space-xs);
-    background: var(--body-background, var(--background));
+    background: var(--body-background);
   }
 
   /* Cover the gap between the sticky header and the search row so scrolled
@@ -392,7 +310,7 @@ a {
   width: 100%;
   max-width: 100%;
   border-bottom: 1px solid
-    color-mix(in oklab, var(--on-panel, var(--text-default)) 7%, transparent);
+    color-mix(in oklab, var(--on-panel) 7%, transparent);
 }
 
 .Settings .SettingsCard__body > *:not(.Alert):first-child,
@@ -432,7 +350,6 @@ a {
     'description select';
 }
 
-.SettingsCard .selectFieldWrapper.small,
 .SettingsCard .selectFieldWrapper.smaller {
   grid-template-columns: minmax(0, 1fr) minmax(0, 120px);
 }
@@ -446,8 +363,8 @@ a {
   font-family: var(--primary-font-family);
   font-size: var(--body-md);
   font-weight: var(--regular);
-  line-height: var(--leading-snug, 1.3);
-  color: var(--on-panel, var(--text-default));
+  line-height: var(--leading-snug);
+  color: var(--on-panel);
 }
 
 .SettingsCard .Field.selectFieldWrapper > label {
@@ -458,15 +375,15 @@ a {
   font-family: var(--primary-font-family);
   font-size: var(--body-md);
   font-weight: var(--regular);
-  line-height: var(--leading-snug, 1.3);
-  color: var(--on-panel, var(--text-default));
+  line-height: var(--leading-snug);
+  color: var(--on-panel);
 }
 
 .SettingsCard label.settingsSectionTitle {
   margin: 0 0 var(--space-2xs);
   font-size: var(--text-lg);
   font-weight: var(--regular);
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
 }
 
 .SettingsCard .infoBox,
@@ -511,13 +428,13 @@ a {
   z-index: 2;
   margin-block-end: var(--space-sm);
   padding-block: var(--space-2xs) 0;
-  background: var(--body-background, var(--background));
+  background: var(--body-background);
 }
 
 .Settings .systeminfo h3,
 .Settings .systeminfo h5 {
   margin: 0 0 var(--space-xs);
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
 }
 
 .Settings .systeminfo {
@@ -536,7 +453,7 @@ a {
 
 .Settings .systeminfo hr {
   border: none;
-  border-top: 1px solid var(--panel-divider, var(--divider));
+  border-top: 1px solid var(--panel-divider);
   margin-block: var(--space-md);
 }
 
@@ -546,12 +463,12 @@ a {
   margin: 0 0 var(--space-xs);
   font-size: var(--text-lg);
   font-weight: var(--semibold);
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
 }
 
 .Settings .systeminfo .infoBox p,
 .Settings .systeminfo .infoBox span {
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
   line-height: 1.6;
 }
 
@@ -573,11 +490,11 @@ a {
 }
 
 .SettingsCard .fieldCaption__label {
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
 }
 
 .SettingsCard .fieldCaption__value {
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
   font-weight: var(--medium);
 }
 
@@ -695,12 +612,7 @@ a {
 }
 
 .log-buttons:hover {
-  color: var(--text-hover);
-}
-
-.icon {
-  font-size: var(--text-4xl);
-  animation: refreshing 1.5s infinite;
+  color: var(--on-panel);
 }
 
 .helpIcon {
@@ -723,8 +635,7 @@ details {
   cursor: pointer;
   width: 100%;
 
-  button,
-  .button {
+  button {
     display: flex;
     justify-content: center;
     align-content: center;
@@ -732,9 +643,9 @@ details {
   }
 
   summary {
-    font-weight: var(--weight-bold);
+    font-weight: var(--bold);
     padding: var(--space-xs) 0;
-    font-size: var(--title);
+    font-size: var(--title-sm);
   }
 }
 
@@ -808,7 +719,7 @@ details {
   width: 100%;
   margin-block-start: var(--space-xl);
   padding-block-start: var(--space-md);
-  border-top: 1px solid var(--panel-divider, var(--divider));
+  border-top: 1px solid var(--panel-divider);
   text-align: center;
 }
 
@@ -817,13 +728,13 @@ details {
   font-size: var(--body-md);
   font-style: italic;
   line-height: 1.4;
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
 }
 
 .settingsFooter__appName {
   font-family: var(--primary-font-family);
   font-size: var(--body-sm);
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
 }
 
 .savesBackups__list {
@@ -1035,12 +946,12 @@ details {
   margin-top: 0;
   padding: var(--space-md-fixed);
   border-radius: var(--radius-sm);
-  background: var(--panel-background, var(--background-darker));
+  background: var(--panel-background);
 }
 
 .env-var-add-title {
   font-weight: var(--semibold);
-  color: var(--text-muted, var(--text-secondary));
+  color: var(--text-muted);
   font-size: var(--text-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1072,7 +983,7 @@ details {
   align-items: center;
   flex-shrink: 0;
   height: var(--field-height);
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
 }
 
 .bulk-edit-textarea {
@@ -1080,7 +991,7 @@ details {
   max-width: 100%;
   min-height: 300px;
   background: var(--background);
-  border: 1px solid var(--divider, var(--text-secondary));
+  border: 1px solid var(--panel-divider);
   color: var(--text-default);
   padding: var(--space-sm-fixed);
   font-family: monospace;
@@ -1128,16 +1039,16 @@ details {
   font-family: var(--primary-font-family);
   font-size: var(--title-md);
   font-weight: var(--medium);
-  line-height: var(--leading-tight, 1.15);
-  color: var(--on-panel, var(--text-default));
+  line-height: var(--leading-tight);
+  color: var(--on-panel);
 }
 
 .settingsModal__subtitle {
   font-family: var(--primary-font-family);
   font-size: var(--body-sm);
   font-weight: var(--regular);
-  line-height: var(--leading-snug, 1.3);
-  color: var(--on-panel-muted, var(--text-secondary));
+  line-height: var(--leading-snug);
+  color: var(--on-panel-muted);
 }
 
 .Modal__content.settingsDialogContent {
@@ -1189,7 +1100,6 @@ details {
   .Button svg {
     display: block;
   }
-
 }
 
 .uploadedLogFilesTable {

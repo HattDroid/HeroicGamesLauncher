@@ -222,7 +222,7 @@ const LAYOUT_LABELS: Record<GamepadLayout, string> = {
 
 const batteryStatusLabel = (
   status: string,
-  t: (key: string, fallback: string) => string
+  t: (key: string) => string
 ) => {
   switch (status) {
     case 'Charging':

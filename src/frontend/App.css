@@ -40,7 +40,7 @@ body {
   flex-direction: column;
   min-height: 100%;
   &:not(:has(.gameConfigContainer img.backgroundImage)) {
-    background: var(--gradient-body-background, var(--body-background));
+    background: var(--gradient-body-background);
   }
 }
 
@@ -105,12 +105,12 @@ to another page but still use the elements of the current page */
 
 .danger {
   font-weight: var(--bold);
-  color: var(--text-danger, var(--danger));
+  color: var(--danger);
 }
 
 .warning {
   font-weight: var(--bold);
-  color: var(--text-warning, var(--warning));
+  color: var(--text-warning);
 }
 
 .icons > * {

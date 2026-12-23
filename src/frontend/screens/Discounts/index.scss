@@ -201,7 +201,7 @@
 
 .discountFilters__regionSection .discountsScreen__regionLabel {
   font-size: var(--body-sm);
-  color: var(--text-muted, var(--text-secondary));
+  color: var(--text-muted);
 }
 
 /* Stacked layout: the sidebar grows naturally and scrolls with the page */
@@ -232,12 +232,6 @@
 
 /* Only the cover art is a rounded, shadowed card; the title and price sit as
    plain text on the page below it (no footer box). */
-.discountCard__cover {
-  border-radius: var(--space-3xs);
-  overflow: hidden;
-  box-shadow: 0px 0px 12px 4px #00000055;
-}
-
 .discountCard:hover,
 .discountCard:focus-visible {
   transform: scale(1.05);
@@ -267,7 +261,7 @@
   right: 8px;
   z-index: 2;
   background: var(--success, #18ad57);
-  color: var(--ink-on-success, #ffffff);
+  color: var(--ink-on-success);
   font-weight: var(--bold);
   font-size: var(--text-md);
   padding: var(--space-3xs) var(--space-xs);
@@ -277,6 +271,9 @@
 }
 
 .discountCard__cover {
+  border-radius: var(--space-3xs);
+  overflow: hidden;
+  box-shadow: 0px 0px 12px 4px #00000055;
   position: relative;
 }
 
@@ -349,12 +346,12 @@
 
 .discountCard__basePrice {
   text-decoration: line-through;
-  color: var(--text-log, var(--text-secondary));
+  color: var(--text-secondary);
   opacity: 0.7;
 }
 
 .discountCard__finalPrice {
-  color: var(--text-success, var(--success, #18ad57));
+  color: var(--text-success);
   font-weight: var(--bold);
   font-size: var(--text-md);
 }
@@ -402,7 +399,7 @@
 .discountPagination__page--active {
   background: var(--accent);
   color: var(--text-tertiary);
-  font-weight: var(--weight-bold);
+  font-weight: var(--bold);
 }
 
 .discountPagination__ellipsis {

@@ -204,11 +204,11 @@
 .gameActions .Button--primary {
   box-shadow:
     var(--button-highlight),
-    0 0 28px -6px var(--navbar-accent, var(--accent));
+    0 0 28px -6px var(--navbar-accent);
 }
 
 .gameActions__favourite[aria-pressed='true'] svg {
-  color: var(--danger, #ef4444);
+  color: var(--danger);
 }
 
 .gameActions__update {
@@ -292,7 +292,7 @@
   margin: 0 0 var(--space-md-fixed);
   font-size: var(--title-md);
   font-weight: var(--bold);
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
   text-align: start;
 }
 
@@ -329,8 +329,8 @@
   gap: 16px;
   font-size: var(--body-md);
   font-weight: var(--regular);
-  line-height: var(--leading-normal, 1.5);
-  color: var(--on-panel-muted, var(--text-secondary));
+  line-height: var(--leading-normal);
+  color: var(--on-panel-muted);
   text-align: start;
 }
 
@@ -358,7 +358,7 @@
   margin: 0 0 16px;
   font-size: var(--title-sm);
   font-weight: var(--semibold);
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
 }
 
 .infoTab .truncatedPath {
@@ -430,7 +430,7 @@
 .achievementsTab .achievement-title {
   font-size: var(--text-md);
   font-weight: var(--semibold);
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
 }
 
 .achievementsTab .achievement-desc {
@@ -440,7 +440,7 @@
 
 .achievementsTab .achievement-rarity {
   font-size: var(--text-xs);
-  color: var(--text-muted, var(--text-secondary));
+  color: var(--text-muted);
 }
 
 .achievementsTab .achievement-item.locked .achievement-text {
@@ -486,7 +486,7 @@
   visibility: hidden;
   pointer-events: none;
   border-radius: var(--radius-sm);
-  background: var(--background-darker, #0a0e13);
+  background: var(--background-darker);
   border: 1px solid transparent;
   transition: all 0.2s;
 }
@@ -497,11 +497,11 @@
   white-space: nowrap;
   font-size: var(--text-md);
   background: none;
-  color: var(--navbar-inactive);
+  color: var(--on-panel-muted);
 }
 
 .game-actions .gameTools .link:hover {
-  color: var(--navbar-active);
+  color: var(--on-panel);
 }
 
 .game-actions.open .gameTools {
@@ -510,7 +510,7 @@
   opacity: 1;
   visibility: visible;
   pointer-events: all;
-  border-color: var(--panel-divider, var(--divider));
+  border-color: var(--panel-divider);
   box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.9);
 }
 
@@ -561,14 +561,14 @@
 }
 
 .cloudSaves__trigger:hover {
-  color: var(--navbar-accent, var(--accent));
+  color: var(--navbar-accent);
 }
 
 .cloudSaves__unsupported {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--danger, #ef4444);
+  color: var(--danger);
 }
 
 .game-actions .gameTools .submenu {
@@ -594,14 +594,14 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3xs, 2px);
+  gap: var(--space-3xs);
 }
 
 .installationInfo .steamDlcRow {
   display: flex;
   align-items: center;
   gap: var(--space-md);
-  padding: var(--space-3xs, 2px) 0;
+  padding: var(--space-3xs) 0;
 }
 
 .installationInfo .steamDlcImage {
@@ -675,13 +675,13 @@
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   background: var(--input-background);
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
   transition: border-color 150ms ease;
 }
 
 .gameActions .gamePageCloudSync:hover,
 .gameActions .gamePageCloudSync:focus-visible {
-  border-color: var(--divider);
+  border-color: var(--panel-divider);
   color: var(--text-default);
 }
 
@@ -696,7 +696,7 @@
 }
 
 .submenu {
-  font-size: var(--title);
+  font-size: var(--title-sm);
   width: -webkit-fill-available;
   height: fit-content;
   display: flex;
@@ -708,15 +708,6 @@
   & .link {
     text-decoration: none;
   }
-}
-
-.dots {
-  position: absolute;
-  right: 46px;
-  top: 64px;
-  width: 25px;
-  z-index: 1;
-  cursor: pointer;
 }
 
 /* Keeps line breaks in move dialogs */
@@ -763,7 +754,7 @@
 .SteamMoveModal__text {
   margin: 0;
   color: var(--text-secondary);
-  line-height: var(--leading-normal, 1.5);
+  line-height: var(--leading-normal);
 }
 
 .SteamMoveModal__closeSteam {
@@ -840,7 +831,7 @@
   margin-bottom: var(--space-md);
   padding: var(--space-md);
   background: var(--background-darker);
-  border: 1px solid var(--status-warning, var(--accent));
+  border: 1px solid var(--status-warning);
   border-radius: var(--radius-sm);
 }
 
@@ -869,7 +860,7 @@
   margin-bottom: var(--space-md);
   padding: var(--space-md);
   background: var(--background-darker);
-  border: 1px solid var(--status-warning, var(--accent));
+  border: 1px solid var(--status-warning);
   border-radius: var(--radius-sm);
 }
 

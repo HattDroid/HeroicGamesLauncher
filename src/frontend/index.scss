@@ -15,6 +15,9 @@ body {
     sans-serif;
   font-style: normal;
   font-weight: var(--regular);
+  margin: 0;
+  color: var(--text-default);
+  background: var(--body-background);
 }
 
 code {
@@ -28,9 +31,11 @@ h2,
 h3,
 h4,
 h5,
-h6,
-.subtitle {
+h6 {
   font-family: var(--primary-font-family);
+  margin-block-start: 0;
+  margin-block-end: 0;
+  margin-bottom: var(--space-2xs);
 }
 
 h1 {
@@ -53,7 +58,6 @@ h5 {
   font-size: var(--body-lg);
 }
 
-.subtitle,
 .content,
 p,
 h6,
@@ -61,12 +65,6 @@ button {
   font-size: var(--body-md);
 }
 
-.caption,
-.status {
-  font-size: var(--eyebrow);
-}
-
-.subtitle,
 h5,
 h4 {
   font-weight: var(--medium);
@@ -78,29 +76,8 @@ h1 {
   font-weight: var(--bold);
 }
 
-.status,
 h6 {
   font-weight: var(--semibold);
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  margin-block-start: 0;
-  margin-block-end: 0;
-  margin-bottom: var(--space-2xs);
-}
-
-body {
-  margin: 0;
-}
-
-body {
-  color: var(--text-default);
-  background: var(--body-background);
 }
 
 a {
@@ -126,7 +103,7 @@ a {
   .hg-button.hg-shift-active {
     background: var(--accent);
     border-color: var(--accent);
-    color: var(--ink-on-accent, var(--background));
+    color: var(--ink-on-accent);
   }
 
   .hg-button:focus-visible {
@@ -142,193 +119,10 @@ h3 {
   color: var(--text-default);
 }
 
-@mixin buttonDefaultStyle {
+button {
   font-family: var(--secondary-font-family);
   border-radius: var(--space-3xs);
   color: #161616;
-}
-
-button {
-  @include buttonDefaultStyle();
-}
-
-.button {
-  @include buttonDefaultStyle();
-  --line-height: 17px;
-  cursor: pointer;
-  padding: var(--space-sm);
-  background: var(--primary);
-  color: var(--text-tertiary);
-  text-transform: uppercase;
-  font-style: normal;
-  font-weight: var(--medium);
-  font-size: var(--text-md);
-  line-height: var(--line-height);
-  border: none;
-  max-height: 40px;
-  text-align: center;
-  transition: 500ms;
-}
-
-.button:disabled {
-  cursor: not-allowed;
-}
-
-.button.is-small {
-  min-width: 130px;
-}
-
-.button.is-primary {
-  background: var(--brand-primary);
-}
-
-.button.is-primary:hover {
-  background: var(--primary-hover);
-}
-
-.button.is-primary:disabled {
-  color: var(--text-secondary);
-  background: var(--disabled-button, var(--background-secondary));
-  pointer-events: none;
-}
-
-.button.is-secondary {
-  background: var(--secondary-button);
-  color: var(--text-tertiary);
-  transition: 500ms;
-}
-
-.button.is-secondary:hover {
-  background: var(--secondary-button-overlay, var(--accent-overlay));
-}
-
-.button:disabled.is-secondary,
-.button:disabled:hover.is-secondary {
-  background-color: var(--disabled-button, var(--background-secondary));
-  color: var(--text-secondary);
-}
-
-.button.is-tertiary {
-  background: var(--tertiary-button, var(--neutral-04));
-  color: (var(--text-tertiary));
-}
-
-.button.is-tertiary:hover {
-  background: var(--tertiary-button-overlay, var(--body-background));
-  color: var(--text-tertiary);
-}
-
-.button.is-tools:hover,
-.button.is-tools:focus-visible {
-  background-color: var(--stop-button);
-}
-
-.button.is-empty {
-  background: transparent;
-  text-decoration: underline;
-}
-
-.button.is-danger {
-  background: var(--cancel-button, var(--status-danger));
-}
-
-.button.is-danger:hover,
-.button.is-danger:focus-visible {
-  background: var(--cancel-button-overlay, var(--status-danger));
-  box-shadow: 0px 0px 0px 3px var(--danger, var(--text-default));
-}
-
-.button.is-success {
-  background: var(--success-button, var(--status-success));
-}
-
-.button.is-success:hover:not(:disabled) {
-  box-shadow: 0px 0px 0px 3px var(--button-stroke, var(--text-default));
-}
-
-.button.is-success:hover:disabled,
-.button.is-success:disabled {
-  background: var(--background);
-  background: var(--disabled-button);
-  color: var(--text-default);
-}
-
-.button.outline {
-  background: transparent;
-  color: var(--accent);
-  border: 1px solid;
-}
-
-.button.outline:hover:disabled,
-.button.outline:disabled {
-  background-color: var(--background-secondary);
-  background: var(--disabled-button);
-  color: var(--text-secondary);
-  border: none;
-}
-
-.button:hover.outline,
-.button.outline.active {
-  background: transparent;
-  color: var(--accent-overlay) !important;
-  border: 2px solid;
-}
-
-.button.settings {
-  background: var(--text-secondary);
-}
-
-.button.settings:hover {
-  background: var(--secondary-hover);
-}
-
-.button.settings:disabled:hover,
-.button.settings:disabled {
-  background: var(--disabled-button);
-}
-
-.button.is-text {
-  background: var(--accent);
-  color: var(--background);
-  box-shadow: none;
-  text-transform: none;
-  min-width: fit-content;
-  font-family: var(--content-font-family);
-  font-size: var(--text-xs);
-  padding: var(--space-xs);
-  margin-inline-start: var(--space-sm);
-  margin-bottom: var(--space-sm);
-}
-
-.button.is-text:hover {
-  background: var(--primary-hover);
-}
-
-.button.is-link {
-  font-family: var(--secondary-font-family);
-  font-style: normal;
-  font-weight: normal;
-  font-size: var(--text-md);
-  line-height: 17px;
-  color: var(--text-default);
-  margin: var(--space-3xs) 0em;
-  cursor: pointer;
-  padding: var(--space-3xs);
-}
-
-.button.is-link:hover {
-  color: var(--accent);
-}
-
-.button.is-link[disabled] {
-  color: var(--icon-disabled);
-  cursor: wait;
-}
-
-.button:disabled {
-  background: var(--disabled-button);
-  color: var(--text-secondary);
-  cursor: not-allowed;
 }
 
 ::-webkit-scrollbar {
@@ -560,7 +354,6 @@ xl	23.04	1.44
   /* General Colors as on Figma. Do not add new colors here */
   /* Brand */
   --brand-primary: #1de8f5;
-  --brand-primary-hover: #0db4be;
   --brand-primary-tint-01: #caf3fd;
   --brand-primary-tint-02: #a5edfd;
   --brand-secondary: var(--color-secondary-300);
@@ -580,7 +373,6 @@ xl	23.04	1.44
   --status-info: #2ceac7;
   --primary-hover: #0db4be;
   --primary-active: #88ebf1;
-  --secondary-hover: #a7baff;
 
   /* Base */
 
@@ -603,12 +395,6 @@ xl	23.04	1.44
     180deg,
     var(--color-overlay-300) 1.8%,
     var(--gamecard-title-color) 45%
-  );
-  --gradient-body-background: linear-gradient(
-    90deg,
-    var(--background-darker) -32px,
-    var(--body-background) 64px,
-    var(--body-background) 100%
   );
 
   /* Effects */
@@ -643,7 +429,7 @@ body {
   --select-border: transparent;
   --select-border-hover: transparent;
   --field-color: var(--text-default);
-  --field-placeholder: var(--text-muted, var(--text-secondary));
+  --field-placeholder: var(--text-muted);
   --field-label-color: var(--text-secondary);
   --radius-none: 0;
   --radius-xs: 4px;
@@ -652,7 +438,7 @@ body {
   --radius-pill: 999px;
   --radius-circle: 50%;
 
-  --panel-base: var(--background-darker, var(--body-background));
+  --panel-base: var(--background-darker);
   --nav-base: var(--navbar-background, var(--body-background));
 
   /* Text is neutral in every theme: the hue is dropped (chroma 0) and the
@@ -684,7 +470,7 @@ body {
      this with their own --on-nav-accent. */
   --on-nav-accent: color-mix(
     in oklab,
-    var(--navbar-accent, var(--accent)) 85%,
+    var(--navbar-accent) 85%,
     #ffffff
   );
 
@@ -696,7 +482,7 @@ body {
      it stays legible on both light and dark surfaces. */
   --on-panel-warning: color-mix(
     in oklab,
-    var(--status-warning, #f59e0b) 52%,
+    var(--status-warning) 52%,
     var(--on-panel)
   );
   --on-panel-success: color-mix(
@@ -706,7 +492,7 @@ body {
   );
   --on-panel-danger: color-mix(
     in oklab,
-    var(--danger, #ef4444) 70%,
+    var(--danger) 70%,
     var(--on-panel)
   );
 
@@ -714,7 +500,7 @@ body {
      (black) on light accents and 1 (white) on dark ones, so it stays legible
      whatever the theme's accent is. */
   --ink-on-accent: oklch(
-    from var(--navbar-accent, var(--accent)) clamp(0, (0.62 - l) * 1000, 1) 0 h
+    from var(--navbar-accent) clamp(0, (0.62 - l) * 1000, 1) 0 h
   );
 
   /* Ink for text/icons painted on a solid status colour (e.g. the discount
@@ -743,7 +529,7 @@ body {
   --panel-border: color-mix(in oklab, var(--on-panel) 18%, transparent);
   --panel-divider: color-mix(in oklab, var(--on-panel) 16%, transparent);
 
-  --role-brand: var(--navbar-accent, var(--accent));
+  --role-brand: var(--navbar-accent);
   --role-accent: var(--brand-secondary);
   --role-warning: var(--status-warning);
   --role-destructive: var(--status-danger);
@@ -821,7 +607,7 @@ body {
     var(--on-panel) 40%,
     transparent
   );
-  --scrollbar-thumb-active: var(--navbar-accent, var(--accent));
+  --scrollbar-thumb-active: var(--navbar-accent);
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -919,7 +705,7 @@ select:focus-visible {
 .ProgressBar--md .ProgressBar__value {
   font-size: var(--body-md);
   font-weight: var(--medium);
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
 }
 
 .ProgressBar__fill {
@@ -935,11 +721,11 @@ select:focus-visible {
   font-family: var(--primary-font-family);
   font-size: var(--body-sm);
   font-variant-numeric: tabular-nums;
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
 }
 
 .ProgressBar--accent .ProgressBar__fill {
-  background: var(--navbar-accent, var(--accent));
+  background: var(--navbar-accent);
 }
 
 .ProgressBar--success .ProgressBar__fill {
@@ -1002,7 +788,7 @@ select:focus-visible {
 .UpdateComponent__message {
   font-family: var(--primary-font-family);
   font-size: var(--body-md);
-  line-height: var(--leading-snug, 1.3);
+  line-height: var(--leading-snug);
   text-align: center;
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
 }

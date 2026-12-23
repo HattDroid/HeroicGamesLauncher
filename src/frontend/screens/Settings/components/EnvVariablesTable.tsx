@@ -30,7 +30,7 @@ import {
 
 const validateEnvKey = (
   key: string,
-  t: (k: string, fallback: string) => string
+  t: (k: string) => string
 ): string => {
   const trimmedKey = key.trim()
   if (!trimmedKey) {

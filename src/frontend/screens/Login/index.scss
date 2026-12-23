@@ -32,7 +32,7 @@
   line-height: var(--leading-tight);
   letter-spacing: -0.02em;
   text-wrap: balance;
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
 }
 
 .storesPage__subtitle {
@@ -40,7 +40,7 @@
   max-width: 60ch;
   font-size: var(--body-lg);
   line-height: var(--leading-normal);
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
 }
 
 .storeCardGrid {
@@ -65,7 +65,7 @@
 .storeCard {
   display: flex;
   height: 100%;
-  background: var(--panel-surface, var(--background-darker));
+  background: var(--panel-surface);
   border: none;
   border-radius: var(--radius-sm);
   overflow: hidden;
@@ -211,7 +211,7 @@
 }
 
 .sid-modal__close:hover {
-  color: var(--text-hover);
+  color: var(--on-panel);
   background: var(--background);
 }
 
@@ -227,7 +227,7 @@
 }
 
 .loginInstructions > strong {
-  color: var(--text-hover);
+  color: var(--on-panel);
   font-size: var(--title-lg);
   font-weight: var(--semibold);
   text-align: center;
@@ -254,16 +254,16 @@
 }
 
 .loginInstructions li::marker {
-  color: var(--text-hover);
+  color: var(--on-panel);
   font-weight: var(--semibold);
 }
 
 .loginInstructions .epicLink {
-  color: var(--text-hover, var(--accent));
+  color: var(--on-panel);
   cursor: pointer;
 }
 .loginInstructions .epicLink:hover {
-  color: var(--link-highlight, var(--accent-overlay));
+  color: var(--on-panel-link);
 }
 
 .sid-modal .login-link {
@@ -381,13 +381,6 @@
   min-height: 24px;
 }
 
-.sid-modal > .button.is-primary {
-  width: 100%;
-  height: 44px;
-  max-height: none;
-  margin-top: var(--space-2xs);
-}
-
 /* Wider modal so the credentials and QR columns sit side by side*/
 .steam-login-modal {
   place-items: stretch;
@@ -423,7 +416,7 @@
   font-weight: var(--semibold);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
   margin-bottom: var(--space-2xs);
 }
 
@@ -440,7 +433,7 @@
 .steam-login-divider {
   align-self: stretch;
   width: 1px;
-  background: var(--panel-divider, var(--divider, var(--background)));
+  background: var(--panel-divider);
 }
 
 /* White quiet-zone backing so the code scans on any theme. */
@@ -481,7 +474,7 @@
 
 /* Notice text matches the heading */
 .steam-notice-modal .loginInstructions > p {
-  color: var(--text-hover);
+  color: var(--on-panel);
   white-space: pre-line;
 }
 

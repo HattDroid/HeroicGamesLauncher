@@ -23,14 +23,14 @@
     }
 
     &:hover .gameTitle {
-      color: var(--on-nav-accent, var(--accent-overlay));
+      color: var(--on-nav-accent);
     }
 
     .downloadStatus {
-      color: var(--on-nav-muted, var(--text-secondary));
+      color: var(--on-nav-muted);
       font-family: var(--primary-font-family);
       font-size: var(--body-sm);
-      line-height: var(--leading-snug, 1.3);
+      line-height: var(--leading-snug);
     }
 
     .ProgressBar {
@@ -38,7 +38,7 @@
     }
 
     .ProgressBar__value {
-      color: var(--on-nav-muted, var(--text-secondary));
+      color: var(--on-nav-muted);
     }
 
     .statusIcon {
@@ -62,7 +62,7 @@
       padding: 1px 5px;
       border-radius: 999px;
       background: var(--accent);
-      color: var(--ink-on-accent, #000000);
+      color: var(--ink-on-accent);
       font-size: 10px;
     }
     .full-size {
@@ -88,7 +88,7 @@
     font-weight: var(--semibold);
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--on-nav-muted, var(--navbar-inactive));
+    color: var(--on-nav-muted);
     opacity: 0.9;
     user-select: none;
   }
@@ -98,15 +98,9 @@
   }
 
   .Sidebar__item {
-    --sidebar-item-inactive-text-color: var(
-      --on-nav-muted,
-      var(--navbar-inactive, var(--navbar-accent))
-    );
-    --sidebar-hover-text-color: var(--on-nav-strong, var(--text-hover));
-    --sidebar-item-active-text-color: var(
-      --on-nav-accent,
-      var(--navbar-accent, var(--navbar-active, var(--accent)))
-    );
+    --sidebar-item-inactive-text-color: var(--on-nav-muted);
+    --sidebar-hover-text-color: var(--on-nav-strong);
+    --sidebar-item-active-text-color: var(--on-nav-accent);
 
     display: flex;
     align-items: center;
@@ -151,7 +145,7 @@
       height: 24px;
       padding: 0 9px;
       border-radius: var(--radius-sm);
-      background: var(--navbar-accent, var(--accent));
+      background: var(--navbar-accent);
       color: var(--ink-on-accent);
       font-family: var(--primary-font-family);
       font-size: var(--body-sm);
@@ -175,7 +169,7 @@
     &.active {
       background-color: color-mix(
         in oklab,
-        var(--primary, var(--brand-primary, var(--accent))) 18%,
+        var(--primary) 18%,
         transparent
       );
     }
@@ -246,7 +240,7 @@
 .helpLink {
   margin-block-start: var(--space-3xs);
   transition: 500ms;
-  color: var(--on-panel-link, var(--accent));
+  color: var(--on-panel-link);
   cursor: pointer;
   display: flex;
   height: 40px;
@@ -270,7 +264,7 @@
 
 .infoBox > strong {
   color: var(--accent);
-  font: var(--font-secondary-bold);
+  font-weight: var(--bold);
 }
 
 .popover-wrapper {
@@ -295,14 +289,14 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
   cursor: help;
   transition: color 150ms ease;
 }
 
 .InfoTooltip:hover,
 .InfoTooltip:focus-visible {
-  color: var(--on-panel-link, var(--accent));
+  color: var(--on-panel-link);
 }
 
 .InfoTooltip:focus-visible {
@@ -324,12 +318,12 @@
   max-width: 320px;
   padding: var(--space-sm-fixed);
   border-radius: var(--radius-sm);
-  background: var(--background-darker, #0a0e13);
-  color: var(--on-panel, var(--text-default));
+  background: var(--background-darker);
+  color: var(--on-panel);
   font-family: var(--primary-font-family);
   font-size: var(--body-md);
   font-weight: var(--regular);
-  line-height: var(--leading-normal, 1.5);
+  line-height: var(--leading-normal);
   overflow-wrap: break-word;
   box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.9);
 }
@@ -341,7 +335,7 @@
   left: var(--arrow);
   width: 10px;
   height: 10px;
-  background: var(--background-darker, #0a0e13);
+  background: var(--background-darker);
   transform: translateX(-50%) rotate(45deg);
 }
 
@@ -352,7 +346,7 @@
 
 .InfoTooltip__content a,
 .InfoTooltip__content .link {
-  color: var(--on-panel-link, var(--accent));
+  color: var(--on-panel-link);
   text-decoration: underline;
   cursor: pointer;
 }
@@ -371,7 +365,7 @@
 
 .Tooltip__content a,
 .Tooltip__content .link {
-  color: var(--on-panel-link, var(--accent));
+  color: var(--on-panel-link);
   text-decoration: underline;
   cursor: pointer;
 }
@@ -480,7 +474,7 @@
   overflow: auto;
   border: none;
   border-radius: var(--field-radius);
-  background: var(--modal-background, var(--background));
+  background: var(--modal-background);
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
   color: var(--text-default);
 }
@@ -558,19 +552,13 @@
   margin: var(--space-2xs) var(--space-sm-fixed);
 }
 
-.selectFieldWrapper label {
-  text-align: start;
-  grid-area: label;
-  align-self: center;
-}
-
 .selectFieldWrapper__description {
   grid-area: description;
   margin-top: var(--space-3xs);
   font-family: var(--primary-font-family);
   font-size: var(--body-sm);
-  line-height: var(--leading-normal, 1.5);
-  color: var(--field-label-color, var(--text-secondary));
+  line-height: var(--leading-normal);
+  color: var(--field-label-color);
 }
 
 /* Make room for the description row when one is present */
@@ -580,13 +568,11 @@
 
 /* MUI's disabled text is unreadable */
 
-.selectFieldWrapper.small,
 .selectFieldWrapper.smaller {
   grid-template-areas: 'select label';
   grid-template-columns: min-content 1fr;
 }
 
-.selectFieldWrapper.small label,
 .selectFieldWrapper.smaller label {
   margin: 0px var(--space-md);
 }
@@ -616,6 +602,9 @@
 }
 
 .selectFieldWrapper label {
+  text-align: start;
+  grid-area: label;
+  align-self: center;
   margin-bottom: var(--space-xs-fixed);
   font-family: var(--primary-font-family);
   font-size: var(--body-sm);
@@ -659,8 +648,8 @@
 .sliderFieldWrapper__description {
   font-family: var(--primary-font-family);
   font-size: var(--body-sm);
-  line-height: var(--leading-normal, 1.5);
-  color: var(--field-label-color, var(--text-secondary));
+  line-height: var(--leading-normal);
+  color: var(--field-label-color);
 }
 
 .sliderFieldWrapper output {
@@ -673,7 +662,7 @@
   justify-content: space-between;
   font-family: var(--primary-font-family);
   font-size: var(--text-xs);
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
 }
 
 .Slider {
@@ -690,7 +679,7 @@
   border-radius: 999px;
   background: linear-gradient(
     to right,
-    var(--navbar-accent, var(--accent)) var(--to),
+    var(--navbar-accent) var(--to),
     var(--input-background) var(--to)
   );
 }
@@ -698,7 +687,7 @@
 .Slider:dir(rtl)::-webkit-slider-runnable-track {
   background: linear-gradient(
     to left,
-    var(--navbar-accent, var(--accent)) var(--to),
+    var(--navbar-accent) var(--to),
     var(--input-background) var(--to)
   );
 }
@@ -709,9 +698,9 @@
   width: 18px;
   height: 18px;
   margin-top: -6px;
-  border: 3px solid var(--navbar-accent, var(--accent));
+  border: 3px solid var(--navbar-accent);
   border-radius: 50%;
-  background: var(--ink-on-accent, #ffffff);
+  background: var(--ink-on-accent);
   transition: box-shadow 150ms ease;
 }
 
@@ -810,20 +799,15 @@
   padding-inline-end: 50px;
 }
 
-:root {
-  --gamepad-focus-ring: var(--accent, var(--navbar-accent));
-}
-
-/* Themes set --accent on the body; declare the ring there so Hexa and high
-   contrast keep their own accent. :root stays as a fallback. */
+/* On the body, where the themes set --accent */
 body {
-  --gamepad-focus-ring: var(--accent, var(--navbar-accent));
+  --gamepad-focus-ring: var(--accent);
 }
 
 /* The yellow accent loses contrast on the warm light theme. Use its dark
    counterpart for the controller ring there. */
 body.heroicHexaLight {
-  --gamepad-focus-ring: var(--color-hexa-yellow-700, var(--accent));
+  --gamepad-focus-ring: var(--color-hexa-yellow-700);
 }
 
 .SettingRow {
@@ -871,8 +855,8 @@ body.heroicHexaLight {
   font-family: var(--primary-font-family);
   font-size: var(--body-md);
   font-weight: var(--regular);
-  line-height: var(--leading-snug, 1.3);
-  color: var(--on-panel, var(--text-default));
+  line-height: var(--leading-snug);
+  color: var(--on-panel);
   overflow-wrap: anywhere;
   white-space: pre-line;
 }
@@ -880,8 +864,8 @@ body.heroicHexaLight {
 .SettingRow__description {
   font-family: var(--primary-font-family);
   font-size: var(--body-sm);
-  line-height: var(--leading-normal, 1.5);
-  color: var(--on-panel-muted, var(--text-secondary));
+  line-height: var(--leading-normal);
+  color: var(--on-panel-muted);
 }
 
 .SettingRow--inline > .SettingRow__control {
@@ -915,7 +899,7 @@ body.gamepad-active .SettingRow.gamepad-focus {
   border-radius: var(--radius-sm);
   background-color: color-mix(
     in oklab,
-    var(--accent, var(--navbar-accent)) 8%,
+    var(--accent) 8%,
     transparent
   );
 }
@@ -993,7 +977,7 @@ body.gamepad-active
   border: 1px solid
     color-mix(
       in oklab,
-      var(--on-panel, var(--text-default)) 52%,
+      var(--on-panel) 52%,
       var(--panel-base)
     );
   cursor: pointer;
@@ -1006,7 +990,7 @@ body.gamepad-active
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--on-panel, var(--text-default));
+  background: var(--on-panel);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
   transition:
     transform 160ms ease,
@@ -1014,13 +998,13 @@ body.gamepad-active
 }
 
 .ToggleSwitch__input:checked + .ToggleSwitch__track {
-  background: var(--navbar-accent, var(--accent));
-  border-color: var(--navbar-accent, var(--accent));
+  background: var(--navbar-accent);
+  border-color: var(--navbar-accent);
 }
 
 .ToggleSwitch__input:checked + .ToggleSwitch__track .ToggleSwitch__thumb {
   transform: translateX(20px);
-  background: var(--ink-on-accent, var(--background-darker));
+  background: var(--ink-on-accent);
 }
 
 /* A checkbox that controls a list is mixed: partially filled track, and the
@@ -1028,16 +1012,16 @@ body.gamepad-active
 .ToggleSwitch__input:indeterminate + .ToggleSwitch__track {
   background: color-mix(
     in oklab,
-    var(--navbar-accent, var(--accent)) 32%,
+    var(--navbar-accent) 32%,
     var(--input-background)
   );
-  border-color: var(--navbar-accent, var(--accent));
+  border-color: var(--navbar-accent);
 }
 
 .ToggleSwitch__input:indeterminate + .ToggleSwitch__track .ToggleSwitch__thumb {
   position: relative;
   transform: none;
-  background: var(--navbar-accent, var(--accent));
+  background: var(--navbar-accent);
 }
 
 .ToggleSwitch__input:indeterminate
@@ -1049,7 +1033,7 @@ body.gamepad-active
   inset-inline: 5px;
   height: 2px;
   border-radius: 1px;
-  background: var(--ink-on-accent, var(--background-darker));
+  background: var(--ink-on-accent);
   transform: translateY(-50%);
 }
 
@@ -1087,16 +1071,12 @@ body.gamepad-active
 
 .ToggleSwitch--disabled .SettingRow__label,
 .ToggleSwitch--disabled .SettingRow__description {
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
 }
 
 .ToggleSwitch--disabled .ToggleSwitch__track {
   cursor: not-allowed;
   opacity: 0.5;
-}
-
-.ToggleSwitch.fading {
-  animation: fadeIn 300ms ease;
 }
 
 .svg-button {
@@ -1360,7 +1340,7 @@ body.gamepad-active
   background: color-mix(
     in oklab,
     var(--button-surface) 34%,
-    var(--panel-surface, var(--background-darker))
+    var(--panel-surface)
   );
   border-color: var(--button-surface);
 }
@@ -1378,7 +1358,7 @@ body.gamepad-active
   background: color-mix(
     in oklab,
     var(--button-surface) 34%,
-    var(--panel-surface, var(--background-darker))
+    var(--panel-surface)
   );
   border-color: var(--button-surface);
 }
@@ -1396,7 +1376,7 @@ body.gamepad-active
   background: color-mix(
     in oklab,
     var(--button-surface) 34%,
-    var(--panel-surface, var(--background-darker))
+    var(--panel-surface)
   );
   border-color: var(--button-surface);
 }
@@ -1810,7 +1790,7 @@ body.gamepad-active
     left: 0;
     right: 0;
     max-height: 280px;
-    background-color: var(--modal-background, var(--input-background));
+    background-color: var(--modal-background);
     overflow: auto;
     list-style: none;
     margin: 0;
@@ -1994,7 +1974,7 @@ body.gamepad-active
 
 .LogPanel__hint {
   font-style: italic;
-  color: var(--text-log);
+  color: var(--status-warning);
 }
 
 .LogPanel__wrapper {
@@ -2027,7 +2007,7 @@ body.gamepad-active
   }
 
   &.is-warning {
-    color: var(--text-log);
+    color: var(--status-warning);
   }
 
   &.is-info {
@@ -2233,7 +2213,7 @@ body.gamepad-active
   background: black;
   padding: 0.5rem 1rem;
   font-size: 2rem;
-  font-weight: var(--weight-bold);
+  font-weight: var(--bold);
   cursor: pointer;
 
   &.open {
@@ -2397,7 +2377,7 @@ body.gamepad-active
   background: color-mix(in oklab, var(--banner-color) 30%, var(--panel-base));
   font-family: var(--primary-font-family);
   font-size: var(--body-sm);
-  line-height: var(--leading-snug, 1.3);
+  line-height: var(--leading-snug);
   text-align: start;
 }
 
@@ -2478,7 +2458,7 @@ body.gamepad-active
   align-items: center;
   gap: var(--space-xs-fixed);
   background: var(--input-background);
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   padding: var(--space-xs-fixed) var(--space-md-fixed);
@@ -2494,8 +2474,8 @@ body.gamepad-active
 }
 
 .Chip:hover {
-  border-color: var(--divider);
-  color: var(--on-panel, var(--text-default));
+  border-color: var(--panel-divider);
+  color: var(--on-panel);
 }
 
 .Chip:focus-visible {
@@ -2515,7 +2495,7 @@ body.gamepad-active
     var(--selected, var(--accent)) 55%,
     transparent
   );
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
 }
 
 .Chip svg {
@@ -2530,7 +2510,7 @@ body.gamepad-active
 
 .FilterSection + .FilterSection {
   padding-top: var(--space-sm);
-  border-top: 1px solid var(--divider);
+  border-top: 1px solid var(--panel-divider);
 }
 
 .FilterSection__label {
@@ -2538,7 +2518,7 @@ body.gamepad-active
   font-size: var(--body-sm);
   font-weight: var(--semibold);
   text-align: start;
-  color: var(--text-muted, var(--text-secondary));
+  color: var(--text-muted);
 }
 
 .FilterSection__items {
@@ -2620,7 +2600,7 @@ body.gamepad-active
   background: color-mix(in oklab, var(--alert-tone) 14%, var(--panel-base));
   font-family: var(--primary-font-family);
   font-size: var(--body-md);
-  line-height: var(--leading-normal, 1.5);
+  line-height: var(--leading-normal);
   color: var(--text-neutral);
   text-align: start;
 }
@@ -2696,7 +2676,7 @@ body.gamepad-active
   height: 44px;
   padding: 0 var(--space-lg-fixed);
   border-radius: var(--radius-sm);
-  background: var(--background-darker, #0a0e13);
+  background: var(--background-darker);
   color: var(--text-default);
   font-family: var(--primary-font-family);
   font-size: var(--button-md);
@@ -2718,8 +2698,8 @@ body.gamepad-active
 
 .BackButton:hover,
 .BackButton:focus-visible {
-  background: var(--background-lighter, #1a2030);
-  color: var(--text-hover, #ffffff);
+  background: var(--bg-surface-raised);
+  color: var(--on-panel);
 }
 
 .Badge {
@@ -2739,7 +2719,7 @@ body.gamepad-active
   font-family: var(--primary-font-family);
   font-size: var(--eyebrow);
   font-weight: var(--semibold);
-  line-height: var(--leading-snug, 1.3);
+  line-height: var(--leading-snug);
   white-space: nowrap;
   background: var(--badge-surface);
   color: color-mix(in oklab, var(--badge-color) 62%, var(--on-panel));
@@ -2817,14 +2797,14 @@ body.gamepad-active
     var(--card-overlay-bg, rgba(10, 14, 19, 0.88))
   );
 
-  color: var(--ink-on-overlay, #f2f5fa);
+  color: var(--ink-on-overlay);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
 .Badge--onOverlay svg {
-  color: var(--ink-on-overlay, #f2f5fa);
+  color: var(--ink-on-overlay);
 }
 
 .CountBadge {
@@ -2836,7 +2816,7 @@ body.gamepad-active
   padding: 0 var(--space-2xs-fixed);
   border-radius: var(--radius-sm);
   background: color-mix(in oklab, var(--role-accent) 22%, transparent);
-  color: var(--text-accent, var(--role-accent));
+  color: var(--text-accent);
   font-family: var(--primary-font-family);
   font-size: var(--text-xs);
   font-weight: var(--bold);
@@ -2875,15 +2855,15 @@ body.gamepad-active
 }
 
 .Panel--translucent {
-  background: var(--panel-background, var(--background-darker));
+  background: var(--panel-background);
 }
 
 .Panel--solid {
-  background: var(--background, #141a24);
+  background: var(--background);
 }
 
 .Panel--glass {
-  background: var(--panel-glass, var(--panel-background));
+  background: var(--panel-glass);
 }
 
 .Panel--none {
@@ -2911,7 +2891,7 @@ body.gamepad-active
   flex-direction: column;
   gap: var(--space-md-fixed);
   border: none;
-  background: var(--panel-background, var(--background-darker));
+  background: var(--panel-background);
   height: 100%;
   text-align: start;
 }
@@ -2958,14 +2938,14 @@ body.gamepad-active
   font-weight: var(--bold);
   line-height: var(--leading-tight);
   letter-spacing: -0.01em;
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
 }
 
 .FeatureCard__description {
   margin: 0;
   font-size: var(--body-md);
   line-height: var(--leading-normal);
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
 }
 
 .FeatureCard__footer {
@@ -2984,7 +2964,7 @@ body.gamepad-active
   flex-wrap: wrap;
   flex-shrink: 0;
   font-size: var(--body-sm);
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
 }
 
 .DetailList {
@@ -3018,7 +2998,7 @@ body.gamepad-active
   align-items: start;
   padding: var(--space-md-fixed) 0;
   text-align: start;
-  border-bottom: 1px solid var(--panel-divider, var(--divider));
+  border-bottom: 1px solid var(--panel-divider);
   min-width: 0;
 }
 
@@ -3044,7 +3024,7 @@ body.gamepad-active
 }
 
 .DetailList__row--clickable:hover .DetailList__value {
-  color: var(--navbar-accent, var(--accent));
+  color: var(--navbar-accent);
 }
 
 .DetailList__icon {
@@ -3058,7 +3038,7 @@ body.gamepad-active
 }
 
 .DetailList__icon svg {
-  color: var(--accent-icon, var(--navbar-accent, var(--accent)));
+  color: var(--accent-icon, var(--navbar-accent));
 }
 
 .DetailList__label {
@@ -3066,8 +3046,8 @@ body.gamepad-active
   font-family: var(--primary-font-family);
   font-size: var(--body-md);
   font-weight: var(--regular);
-  line-height: var(--leading-snug, 1.3);
-  color: var(--text-muted, var(--text-secondary));
+  line-height: var(--leading-snug);
+  color: var(--text-muted);
 }
 
 .DetailList__value {
@@ -3076,7 +3056,7 @@ body.gamepad-active
   font-family: var(--primary-font-family);
   font-size: var(--body-lg);
   font-weight: var(--regular);
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
   overflow-wrap: anywhere;
   transition: color 150ms ease;
 }
@@ -3099,7 +3079,7 @@ body.gamepad-active
 }
 
 .DetailList--inline.DetailList--cols-1 .DetailList__row:last-child {
-  border-bottom: 1px solid var(--panel-divider, var(--divider));
+  border-bottom: 1px solid var(--panel-divider);
   padding-bottom: var(--space-sm-fixed);
 }
 
@@ -3124,7 +3104,7 @@ body.gamepad-active
   margin-block-end: var(--space-2xs-fixed);
   border-radius: 999px;
   background: var(--input-background);
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
 }
 
 .EmptyState__title {
@@ -3132,20 +3112,20 @@ body.gamepad-active
   font-family: var(--primary-font-family);
   font-size: var(--title-sm);
   font-weight: var(--medium);
-  line-height: var(--leading-tight, 1.15);
-  color: var(--on-panel, var(--text-default));
+  line-height: var(--leading-tight);
+  color: var(--on-panel);
 }
 
 .EmptyState__description {
   margin: 0;
   font-family: var(--primary-font-family);
   font-size: var(--body-md);
-  line-height: var(--leading-normal, 1.5);
-  color: var(--on-panel-muted, var(--text-secondary));
+  line-height: var(--leading-normal);
+  color: var(--on-panel-muted);
 }
 
 .EmptyState__description a {
-  color: var(--on-panel-link, var(--accent));
+  color: var(--on-panel-link);
 }
 
 .EmptyState__action {
@@ -3157,7 +3137,7 @@ body.gamepad-active
   height: 1px;
   margin: 0;
   border: none;
-  background: var(--divider, var(--panel-border));
+  background: var(--panel-divider);
 }
 
 .Stepper {
@@ -3255,7 +3235,7 @@ body.gamepad-active
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-3xs, 2px);
+  gap: var(--space-3xs);
   padding-inline: var(--space-xs);
   text-align: center;
 }
@@ -3313,7 +3293,7 @@ body.gamepad-active
   height: 36px;
   flex-shrink: 0;
   border-radius: var(--radius-sm);
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
   text-decoration: none;
   transition:
     background-color 150ms ease,
@@ -3323,7 +3303,7 @@ body.gamepad-active
 .PageHeader__back:hover,
 .PageHeader__back:focus-visible {
   background: var(--input-background);
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
 }
 
 .PageHeader__title {
@@ -3331,16 +3311,16 @@ body.gamepad-active
   font-family: var(--primary-font-family);
   font-size: var(--title-lg);
   font-weight: var(--regular);
-  line-height: var(--leading-tight, 1.15);
+  line-height: var(--leading-tight);
   letter-spacing: -0.02em;
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
 }
 
 .PageHeader__description {
   margin: 0;
   font-family: var(--primary-font-family);
   font-size: var(--body-md);
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
 }
 
 .PageHeader__text:has(.PageHeader__back) .PageHeader__description {
@@ -3371,7 +3351,7 @@ body.gamepad-active
   font-weight: var(--medium);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
 }
 
 .SpecCard__media {
@@ -3379,7 +3359,7 @@ body.gamepad-active
   align-items: center;
   justify-content: center;
   height: 48px;
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
 }
 
 .SpecCard__media svg {
@@ -3395,8 +3375,8 @@ body.gamepad-active
   width: 100%;
   min-width: 0;
   font-size: var(--body-md);
-  line-height: var(--leading-normal, 1.5);
-  color: var(--on-panel, var(--text-default));
+  line-height: var(--leading-normal);
+  color: var(--on-panel);
 }
 
 .SpecCard__body > .ProgressBar {
@@ -3410,7 +3390,7 @@ body.gamepad-active
 
 .SpecCard__meta {
   font-size: var(--body-sm);
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
   overflow-wrap: anywhere;
 }
 
@@ -3431,7 +3411,7 @@ body.gamepad-active
 
 .SpecCard__listKey {
   min-width: 0;
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
   text-align: end;
   overflow-wrap: anywhere;
 }
@@ -3447,9 +3427,9 @@ body.gamepad-active
   display: block;
   background: linear-gradient(
     90deg,
-    var(--panel-divider, rgba(255, 255, 255, 0.08)) 25%,
+    var(--panel-divider) 25%,
     color-mix(in oklab, var(--on-panel) 14%, transparent) 37%,
-    var(--panel-divider, rgba(255, 255, 255, 0.08)) 63%
+    var(--panel-divider) 63%
   );
   background-size: 400% 100%;
   animation: skeletonShimmer 1.4s ease infinite;
@@ -3471,7 +3451,7 @@ body.gamepad-active
 }
 
 .SettingsCard {
-  background: var(--panel-background-raised, var(--panel-background));
+  background: var(--panel-background);
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -3486,7 +3466,7 @@ body.gamepad-active
 }
 
 .SettingsCard__icon {
-  color: var(--accent-icon, var(--navbar-accent, var(--accent)));
+  color: var(--accent-icon, var(--navbar-accent));
   flex-shrink: 0;
 }
 
@@ -3496,8 +3476,8 @@ body.gamepad-active
   font-family: var(--primary-font-family);
   font-size: var(--title-md);
   font-weight: var(--medium);
-  line-height: var(--leading-tight, 1.15);
-  color: var(--on-panel, var(--text-default));
+  line-height: var(--leading-tight);
+  color: var(--on-panel);
 }
 
 .SettingsCard__header:has(.SettingsCard__meta) .SettingsCard__title {
@@ -3525,8 +3505,8 @@ body.gamepad-active
 .SettingsCard__description {
   margin: 0 0 var(--space-lg);
   font-size: var(--body-md);
-  line-height: var(--leading-normal, 1.5);
-  color: var(--on-panel-muted, var(--text-secondary));
+  line-height: var(--leading-normal);
+  color: var(--on-panel-muted);
 }
 
 .SettingsCard__body {
@@ -3549,19 +3529,19 @@ body.gamepad-active
 }
 
 .Score__value--high {
-  color: var(--on-panel-success, var(--success));
+  color: var(--on-panel-success);
 }
 
 .Score__value--mid {
-  color: var(--on-panel-warning, var(--status-warning));
+  color: var(--on-panel-warning);
 }
 
 .Score__value--low {
-  color: var(--on-panel-danger, var(--danger));
+  color: var(--on-panel-danger);
 }
 
 .Score__value--unknown {
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
 }
 
 .StatCard {
@@ -3597,7 +3577,7 @@ body.gamepad-active
   font-family: var(--primary-font-family);
   font-size: var(--body-md);
   font-weight: var(--regular);
-  color: var(--text-muted, var(--text-secondary));
+  color: var(--text-muted);
   white-space: nowrap;
 }
 
@@ -3606,7 +3586,7 @@ body.gamepad-active
   font-size: var(--title-md);
   font-weight: var(--bold);
   letter-spacing: -0.02em;
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
   white-space: nowrap;
 }
 
@@ -3615,7 +3595,7 @@ body.gamepad-active
   align-items: stretch;
   gap: var(--space-xs-fixed);
   overflow-x: auto;
-  border-bottom: 1px solid var(--panel-divider, var(--divider));
+  border-bottom: 1px solid var(--panel-divider);
 }
 
 .Tabs__tab {
@@ -3630,7 +3610,7 @@ body.gamepad-active
   font-family: var(--primary-font-family);
   font-size: var(--body-lg);
   font-weight: var(--medium);
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -3639,7 +3619,7 @@ body.gamepad-active
 }
 
 .Tabs__tab:hover {
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
   background-color: color-mix(
     in oklab,
     var(--selected, var(--accent)) 12%,
@@ -3656,7 +3636,7 @@ body.gamepad-active
 .Tabs__tab--active {
   color: var(--text-brand);
   font-weight: var(--semibold);
-  border-bottom-color: var(--selected, var(--navbar-accent, var(--accent)));
+  border-bottom-color: var(--selected, var(--navbar-accent));
 }
 
 /* Empty panels fall back to the tab itself, using the tab focus style rather
@@ -3681,8 +3661,8 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
   font-family: var(--primary-font-family);
   font-size: var(--body-md);
   font-weight: var(--medium);
-  line-height: var(--leading-snug, 1.3);
-  color: var(--on-panel-muted, var(--text-secondary));
+  line-height: var(--leading-snug);
+  color: var(--on-panel-muted);
   text-align: start;
   text-decoration: none;
   white-space: nowrap;
@@ -3714,7 +3694,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
 .MenuItem:hover:not(:disabled),
 .MenuItem:focus-visible:not(:disabled) {
   background: color-mix(in oklab, var(--on-panel) 8%, transparent);
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
   outline: none;
 }
 
@@ -3724,17 +3704,17 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
 }
 
 .MenuItem--danger {
-  color: var(--danger, #ef4444);
+  color: var(--danger);
 }
 
 .MenuItem--danger:hover:not(:disabled),
 .MenuItem--danger:focus-visible:not(:disabled) {
   background: color-mix(in oklab, var(--danger) 18%, transparent);
-  color: var(--danger-hover, var(--danger));
+  color: var(--danger-hover);
 }
 
 .MenuItem:disabled {
-  color: var(--text-faint, var(--text-secondary));
+  color: var(--text-faint);
   cursor: not-allowed;
 }
 
@@ -3774,15 +3754,15 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
 
 .Table__headCell {
   padding: var(--space-sm-fixed) var(--table-cell-padding-inline);
-  background: var(--panel-surface, var(--background-darker));
-  border-bottom: 1px solid var(--panel-divider, var(--divider));
+  background: var(--panel-surface);
+  border-bottom: 1px solid var(--panel-divider);
   font-family: var(--primary-font-family);
   font-size: var(--eyebrow);
   font-weight: var(--semibold);
-  line-height: var(--leading-snug, 1.3);
+  line-height: var(--leading-snug);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
   white-space: nowrap;
 }
 
@@ -3813,7 +3793,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
 }
 
 .Table__body .Table__row:not(:last-child) .Table__cell {
-  border-bottom: 1px solid var(--panel-divider, var(--divider));
+  border-bottom: 1px solid var(--panel-divider);
 }
 
 .Table__body .Table__row:hover {
@@ -3825,7 +3805,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
   padding: var(--table-cell-padding-block) var(--table-cell-padding-inline);
   font-family: var(--primary-font-family);
   font-size: var(--body-md);
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
   vertical-align: middle;
 }
 
@@ -3855,7 +3835,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
 .Table__emptyCell {
   padding: var(--space-3xl-fixed) var(--table-cell-padding-inline);
   text-align: center;
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
 }
 
 @container main-content (max-width: 760px) {
@@ -3921,7 +3901,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
 .NavList__item--active {
   background-color: color-mix(
     in oklab,
-    var(--navbar-accent, var(--accent)) 12%,
+    var(--navbar-accent) 12%,
     transparent
   );
   color: var(--on-panel);
@@ -4005,8 +3985,8 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
   &.open {
     /* Windows sends no mouse events for areas that drag the window */
     -webkit-app-region: no-drag;
-    border-start-end-radius: var(--radius-md, 12px);
-    border-end-end-radius: var(--radius-md, 12px);
+    border-start-end-radius: var(--radius-md);
+    border-end-end-radius: var(--radius-md);
     box-shadow: 0 0 32px rgb(0 0 0 / 0.45);
     backdrop-filter: blur(24px);
 
@@ -4042,17 +4022,17 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
     border: none;
     border-radius: var(--radius-sm);
     background: none;
-    color: var(--on-nav-muted, var(--navbar-inactive));
+    color: var(--on-nav-muted);
     cursor: pointer;
     -webkit-app-region: no-drag;
 
     &:hover,
     &:focus-visible {
-      color: var(--on-nav-strong, var(--text-hover));
+      color: var(--on-nav-strong);
     }
 
     &[aria-pressed='true'] {
-      color: var(--on-nav-accent, var(--navbar-accent, var(--accent)));
+      color: var(--on-nav-accent);
     }
   }
 
@@ -4154,7 +4134,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--action-icon, var(--text-neutral-muted));
+  color: var(--action-icon);
   cursor: pointer;
   transition:
     background-color 150ms ease,
@@ -4187,8 +4167,13 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
   color: var(--on-nav-muted);
 
   &:hover {
-    color: var(--on-nav-strong, var(--on-nav));
+    color: var(--on-nav-strong);
     background: color-mix(in oklab, var(--on-nav) 14%, transparent);
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
   }
 }
 
@@ -4318,16 +4303,6 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
   }
 }
 
-.sidebar-tour-button {
-  width: 24px;
-  height: 24px;
-
-  svg {
-    width: 18px;
-    height: 18px;
-  }
-}
-
 .errorDialog.error-box {
   background-color: #1e1e1e;
   border-radius: var(--radius-sm);
@@ -4403,7 +4378,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
   min-height: 100vh;
   padding: var(--space-xl-fixed);
   overflow-y: auto;
-  background: var(--gradient-body-background, var(--body-background));
+  background: var(--gradient-body-background);
   container-type: inline-size;
 }
 
@@ -4464,7 +4439,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
 }
 
 .AppError--inline .AppError__title {
-  font-size: var(--title-md, var(--title-lg));
+  font-size: var(--title-md);
 }
 
 .AppError__title:focus {
@@ -4743,7 +4718,7 @@ body.high-contrast .AppError__icon {
 
 .cloudSyncStatusButton.state-conflicts,
 .cloudSyncStatusButton.state-failed {
-  color: var(--danger, #f45460);
+  color: var(--danger);
 }
 
 .cloudSyncStatusButton.state-incomplete {
@@ -4765,8 +4740,8 @@ body.high-contrast .AppError__icon {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--danger, #f45460);
-  box-shadow: 0 0 0 2px var(--background-darker, #000);
+  background: var(--danger);
+  box-shadow: 0 0 0 2px var(--background-darker);
 }
 
 .cloudSyncStatusDot.warning {
@@ -4778,7 +4753,7 @@ body.high-contrast .AppError__icon {
 .cloudSyncPanel {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md-fixed, 1rem);
+  gap: var(--space-md-fixed);
   min-width: min(520px, 78vw);
 }
 
@@ -4793,15 +4768,15 @@ body.high-contrast .AppError__icon {
 .cloudSyncPanel .cloudSyncCounts {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2xs, 0.375rem);
-  margin-top: var(--space-2xs, 0.375rem);
+  gap: var(--space-2xs);
+  margin-top: var(--space-2xs);
 }
 
 /* Divided rows, like settings cards */
 .cloudSyncPanel .cloudSyncActions .SettingsCard__body > * {
   padding-block: 20px;
   margin: 0;
-  border-bottom: 1px solid var(--panel-divider, var(--divider));
+  border-bottom: 1px solid var(--panel-divider);
 }
 
 .cloudSyncPanel .cloudSyncActions .SettingsCard__body > *:first-child {
@@ -4821,10 +4796,10 @@ body.high-contrast .AppError__icon {
 .cloudSyncPanel .cloudSyncBusy {
   display: flex;
   align-items: center;
-  gap: var(--space-xs, 0.5rem);
+  gap: var(--space-xs);
   margin: 0;
   font-size: var(--text-sm);
-  color: var(--text-secondary, inherit);
+  color: var(--text-secondary);
 }
 
 .cloudSyncPanel .cloudSyncFileTable {
@@ -4975,16 +4950,12 @@ body.high-contrast .AppError__icon {
 .dropdownContainer {
   position: relative;
 
-  .button {
-    padding-inline: 2rem;
-  }
-
   .dropdownButton.pill {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     background: var(--input-background);
-    color: var(--text-default, var(--text-secondary));
+    color: var(--text-default);
     border: 1px solid transparent;
     border-radius: var(--radius-sm);
     padding: 0 18px;
@@ -4999,7 +4970,7 @@ body.high-contrast .AppError__icon {
       color 150ms ease;
 
     &:hover {
-      border-color: var(--divider);
+      border-color: var(--panel-divider);
       color: var(--text-default);
     }
 
@@ -5036,7 +5007,7 @@ body.high-contrast .AppError__icon {
     display: flex;
     border-radius: var(--radius-sm);
     flex-direction: column;
-    background: var(--modal-background, var(--background));
+    background: var(--modal-background);
     box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
     opacity: 0;
     visibility: hidden;
@@ -5149,7 +5120,7 @@ body.isRTL .dropdownContainer .dropdown {
   font-size: var(--body-md);
   font-weight: var(--regular);
   line-height: var(--leading-normal);
-  color: var(--on-panel, var(--text-default));
+  color: var(--on-panel);
 }
 
 .FilterOption__name {
@@ -5235,15 +5206,6 @@ body.isRTL .dropdownContainer .dropdown {
   display: flex;
   align-content: center;
   justify-content: center;
-}
-
-@keyframes refreshing {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
 }
 
 .anticheatInfo {
@@ -5402,7 +5364,7 @@ body.isRTL .dropdownContainer .dropdown {
   text-overflow: ellipsis;
   white-space: nowrap;
   text-align: start;
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
 }
 
 .tableFieldWrapper__rowActions {
@@ -5467,7 +5429,7 @@ body.isRTL .dropdownContainer .dropdown {
   margin: 0;
   text-align: end;
   font-size: var(--body-sm);
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--on-panel-muted);
 }
 
 .textWithProgress {
@@ -5625,7 +5587,7 @@ body.controllerLayout label:focus + .InfoIcon > span {
   width: inherit;
   height: 48px;
   padding: 0 var(--space-sm-fixed);
-  border-bottom: 1px solid var(--divider);
+  border-bottom: 1px solid var(--panel-divider);
   background: var(--background-darker);
   user-select: text;
 }
@@ -5697,7 +5659,7 @@ body.controllerLayout label:focus + .InfoIcon > span {
   max-width: 640px;
   height: 34px;
   padding: 0 var(--space-md-fixed);
-  border: 1px solid var(--divider);
+  border: 1px solid var(--panel-divider);
   border-radius: var(--radius-sm);
   background: var(--input-background);
   font-family: inherit;
@@ -5710,7 +5672,7 @@ body.controllerLayout label:focus + .InfoIcon > span {
 }
 
 .WebviewControls__urlInput:hover {
-  border-color: var(--border-subtle, var(--divider));
+  border-color: var(--border-subtle);
 }
 
 .WebviewControls__urlInput:focus {
@@ -5724,8 +5686,8 @@ body.controllerLayout label:focus + .InfoIcon > span {
 }
 
 .WebviewControls__urlInput--warning {
-  color: var(--text-danger);
-  border-color: var(--border-destructive, var(--danger));
+  color: var(--danger);
+  border-color: var(--border-destructive);
 }
 
 .WebviewControls__urlInput--warning::selection {
@@ -5891,7 +5853,7 @@ body.controllerLayout label:focus + .InfoIcon > span {
     height: 2px;
     background: color-mix(
       in oklab,
-      var(--on-panel, var(--text-default)) 18%,
+      var(--on-panel) 18%,
       transparent
     );
   }

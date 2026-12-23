@@ -37,7 +37,7 @@ body:has(.libraryStickyTop) {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--gradient-body-background, var(--body-background));
+  background: var(--gradient-body-background);
 }
 
 .libraryHeader {
@@ -155,16 +155,6 @@ body:has(.libraryStickyTop) {
   }
 }
 
-.gameCard > a {
-  display: block;
-  position: relative;
-  width: 100%;
-  aspect-ratio: 3/4;
-  background-color: var(--gradient-gamecard);
-  border-radius: var(--radius-sm);
-  transition: box-shadow 0.2s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
 .gameCard.gamepad > a {
   aspect-ratio: 3/4;
 }
@@ -186,7 +176,7 @@ body:has(.libraryStickyTop) {
 }
 
 .gameCard:has(:focus-visible) > a {
-  outline: 2px solid var(--navbar-accent, var(--accent));
+  outline: 2px solid var(--navbar-accent);
   outline-offset: 2px;
 }
 
@@ -254,6 +244,13 @@ body:has(.libraryStickyTop) {
 }
 
 .gameCard > a {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/4;
+  background-color: var(--gradient-gamecard);
+  border-radius: var(--radius-sm);
+  transition: box-shadow 0.2s cubic-bezier(0.22, 0.61, 0.36, 1);
   overflow: hidden;
 }
 
@@ -363,14 +360,6 @@ body:has(.libraryStickyTop) {
   align-self: flex-start;
 }
 
-.gameCard .runner {
-  display: inline-block;
-  font-family: var(--primary-font-family);
-  font-size: var(--text-xs);
-  font-weight: var(--regular);
-  color: var(--text-muted, var(--text-secondary));
-}
-
 .gameCard > .icons {
   position: absolute;
   top: 0;
@@ -425,7 +414,7 @@ body:has(.libraryStickyTop) {
   min-width: 0;
   width: 36px;
   padding: 0;
-  background: var(--background-darker, #0a0e13);
+  background: var(--background-darker);
   border: 1px solid var(--panel-border);
   color: var(--text-secondary);
 }
@@ -434,14 +423,14 @@ body:has(.libraryStickyTop) {
   color: var(--text-default);
   background: color-mix(
     in oklab,
-    var(--background-darker, var(--panel-base)) 90%,
+    var(--background-darker) 90%,
     var(--on-panel)
   );
   border-color: color-mix(in oklab, var(--on-panel) 28%, transparent);
 }
 
 .gameListItem > .icons > .downIcon.Button--ghost {
-  background: var(--background-darker, #0a0e13);
+  background: var(--background-darker);
   border: 1px solid var(--panel-border);
   color: var(--text-default);
 }
@@ -450,7 +439,7 @@ body:has(.libraryStickyTop) {
 .gameListItem > .icons > .downIcon.Button--ghost:focus-visible:not(:disabled) {
   background: color-mix(
     in oklab,
-    var(--background-darker, var(--panel-base)) 90%,
+    var(--background-darker) 90%,
     var(--on-panel)
   );
   border-color: color-mix(in oklab, var(--on-panel) 28%, transparent);
@@ -475,7 +464,7 @@ body:has(.libraryStickyTop) {
   align-items: center;
   justify-content: center;
   padding: 0;
-  color: var(--ink-on-overlay, var(--text-default));
+  color: var(--ink-on-overlay);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
   opacity: 0;
   pointer-events: none;
@@ -517,8 +506,8 @@ body:has(.libraryStickyTop) {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: var(--navbar-accent, var(--accent));
-  color: var(--ink-on-accent, var(--background-darker, #000));
+  background: var(--navbar-accent);
+  color: var(--ink-on-accent);
   border-radius: var(--radius-sm);
   padding: 0;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
@@ -528,12 +517,12 @@ body:has(.libraryStickyTop) {
 .gameCard > .icons > .downIcon {
   background: var(--card-button-surface);
   border-color: transparent;
-  color: var(--ink-on-overlay, var(--text-default));
+  color: var(--ink-on-overlay);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
 }
 
 .gameCard > .icons > .playIcon {
-  --button-surface: var(--navbar-accent, var(--accent));
+  --button-surface: var(--navbar-accent);
 
   background: var(--button-sheen);
   box-shadow:
@@ -590,7 +579,7 @@ body:has(.libraryStickyTop) {
   border-color: transparent;
   background: color-mix(
     in oklab,
-    var(--ink-on-overlay, #ffffff) 14%,
+    var(--ink-on-overlay) 14%,
     var(--card-button-surface)
   );
 }
@@ -599,7 +588,7 @@ body:has(.libraryStickyTop) {
 .gameCard > .icons > .playIcon:focus-visible:not(:disabled) {
   --button-surface: color-mix(
     in oklab,
-    var(--navbar-accent, var(--accent)) 85%,
+    var(--navbar-accent) 85%,
     var(--on-panel)
   );
 
@@ -609,7 +598,7 @@ body:has(.libraryStickyTop) {
 .gameCard > .icons > .downIcon:focus-visible,
 .gameCard > .icons > .settingsIcon:focus-visible,
 .gameCard > .icons > .playIcon:focus-visible {
-  outline: 2px solid var(--ink-on-overlay, #ffffff);
+  outline: 2px solid var(--ink-on-overlay);
   outline-offset: 2px;
 }
 
@@ -772,6 +761,10 @@ body:has(.libraryStickyTop) {
 }
 
 .gameCard .runner {
+  font-family: var(--primary-font-family);
+  font-size: var(--text-xs);
+  font-weight: var(--regular);
+  color: var(--text-muted);
   display: none;
 }
 
@@ -813,7 +806,7 @@ body:has(.libraryStickyTop) {
 }
 
 .gameListItem:focus-within {
-  outline: 3px solid var(--navbar-accent, var(--accent));
+  outline: 3px solid var(--navbar-accent);
   outline-offset: -1px;
 }
 
@@ -920,7 +913,7 @@ body:has(.libraryStickyTop) {
   width: 36px;
   height: 36px;
   border-radius: var(--radius-sm);
-  background: var(--background-darker, #0a0e13);
+  background: var(--background-darker);
   border: 1px solid var(--panel-border);
   color: var(--text-secondary);
   opacity: 1;
@@ -936,7 +929,7 @@ body:has(.libraryStickyTop) {
   color: var(--text-default);
   background: color-mix(
     in oklab,
-    var(--background-darker, var(--panel-base)) 90%,
+    var(--background-darker) 90%,
     var(--on-panel)
   );
   border-color: color-mix(in oklab, var(--on-panel) 28%, transparent);
@@ -976,21 +969,18 @@ body:has(.libraryStickyTop) {
   opacity: 0.45;
 }
 
-.gameCardStatus > svg {
-  position: relative;
-  bottom: 0;
-  top: 0;
-}
-
 .gameListItem span {
   transition: 300ms;
 }
 
 .gameListItem.notAvailable .gameTitle {
-  color: var(--status-warning, var(--text-secondary));
+  color: var(--status-warning);
 }
 
 .gameCardStatus > svg {
+  position: relative;
+  bottom: 0;
+  top: 0;
   cursor: pointer;
   z-index: 7;
 }
@@ -1041,7 +1031,6 @@ body:has(.libraryStickyTop) {
 .playIcon > span:not(.Button__label) {
   font-family: var(--secondary-font-family);
   border-radius: 5px;
-  color: #1d1d1d;
   cursor: pointer;
   padding: var(--space-xs-fixed);
   background: var(--success);
@@ -1082,28 +1071,28 @@ body:has(.libraryStickyTop) {
 }
 
 .cancelIcon svg circle {
-  fill: var(--cancel-button, var(--warning));
+  fill: var(--cancel-button);
 }
 
 .cancelIcon:hover svg circle {
-  fill: var(--cancel-button-overlay, var(--warning-hover));
+  fill: var(--cancel-button-overlay);
 }
 
 .queueIcon svg {
-  fill: var(--cancel-button, var(--warning));
+  fill: var(--cancel-button);
   font-size: 40px;
 }
 
 .queueIcon:hover svg {
-  fill: var(--cancel-button-overlay, var(--warning-hover));
+  fill: var(--cancel-button-overlay);
 }
 
 .notAvailableIcon circle {
-  fill: var(--status-warning, var(--warning));
+  fill: var(--status-warning);
 }
 
 .notAvailableIcon:hover circle {
-  fill: var(--status-warning-hover, var(--warning));
+  fill: var(--status-warning-hover);
 }
 
 .iconDisabled circle,
@@ -1276,7 +1265,7 @@ body:has(.libraryStickyTop) {
       width: 100%;
       margin: 0.5rem 0;
       border: none;
-      border-top: 1px solid var(--panel-border, var(--border-subtle));
+      border-top: 1px solid var(--panel-border);
       opacity: 0.5;
     }
 
@@ -1294,12 +1283,9 @@ body:has(.libraryStickyTop) {
 }
 
 :root {
-  --alphabet-filter-accent-color: var(--primary, var(--brand-primary));
-  --alphabet-filter-accent-hover: var(
-    --primary-hover,
-    var(--brand-primary-hover)
-  );
-  --alphabet-filter-text-hover: var(--text-hover);
+  --alphabet-filter-accent-color: var(--primary);
+  --alphabet-filter-accent-hover: var(--primary-hover);
+  --alphabet-filter-text-hover: var(--on-panel);
   --alphabet-filter-bg-hover: var(
     --alphabet-filter-bg-hover,
     rgba(255, 255, 255, 0.12)
@@ -1323,7 +1309,7 @@ body:has(.libraryStickyTop) {
 .alphabet-filter-button {
   background-color: var(--input-background);
   border: 1px solid transparent;
-  color: var(--text-default, var(--alphabet-filter-accent-color));
+  color: var(--text-default);
   font-family: var(--primary-font-family);
   font-size: var(--text-xs);
   font-weight: var(--semibold);
@@ -1362,7 +1348,7 @@ body:has(.libraryStickyTop) {
 .alphabet-filter-button--active {
   background-color: var(--alphabet-filter-accent-color);
   border-color: var(--alphabet-filter-accent-color);
-  color: var(--background-darker, #06121a);
+  color: var(--background-darker);
   font-weight: var(--bold);
   box-shadow: 0 4px 12px -2px var(--alphabet-filter-shadow-color);
 }
@@ -1375,7 +1361,7 @@ body:has(.libraryStickyTop) {
 .alphabet-filter-button--disabled {
   background-color: transparent;
   border-color: transparent;
-  color: var(--text-faint, var(--text-secondary));
+  color: var(--text-faint);
   font-weight: var(--medium);
   cursor: auto;
 }

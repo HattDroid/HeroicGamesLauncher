@@ -2,21 +2,31 @@ body {
   /* Shared by the themes, which override what differs */
   --background-darker: var(--body-background);
   --body-background: var(--background);
+  --gradient-body-background: linear-gradient(
+    90deg,
+    var(--background-darker) -32px,
+    var(--body-background) 64px,
+    var(--body-background) 100%
+  );
   --current-background: var(--body-background);
   --modal-background: var(--body-background);
   --modal-border: var(--body-background);
+  --osk-background: var(--body-background);
   --osk-button-background: var(--input-background);
+  --osk-button-border: var(--navbar-background);
+  --action-icon: var(--text-default);
+  --icon-disabled: var(--on-panel-faint);
+  --primary: var(--brand-primary);
+  --danger: var(--status-danger);
+  --danger-hover: var(--status-danger-hover);
   --action-icon-hover: var(--accent);
   --action-icon-active: var(--accent);
-  --success-button: var(--status-success);
   --navbar-accent: var(--accent);
   --success-hover: var(--status-success-hover);
 
   --text-default: var(--on-panel);
   --text-secondary: var(--on-panel-muted);
   --text-tertiary: var(--ink-on-accent);
-  --tertiary-button: var(--status-warning);
-  --tertiary-button-overlay: var(--status-warning-hover);
   --cancel-button: var(--status-danger);
   --cancel-button-overlay: var(--status-danger-hover);
   --background-darker-80: var(--eighty-percent-black);
@@ -25,26 +35,10 @@ body {
   --anticheat-supported: var(--status-success);
 
   --alphabet-filter-accent-color: var(--accent);
-  --alphabet-filter-accent-hover: var(--accent-overlay, var(--accent));
-}
-
-body.alphabet-filter-button--active {
-  --alphabet-filter-accent-color: var(
-    --accent,
-    var(--primary, var(--brand-primary))
-  );
-  --alphabet-filter-accent-hover: var(
-    --accent-overlay,
-    var(--primary-hover, var(--brand-primary-hover))
-  );
+  --alphabet-filter-accent-hover: var(--accent-overlay);
 }
 
 body.midnightMirage {
-  /* Text colours */
-  --text-quartenary: var(--on-panel-faint);
-
-  /* Background colors, inputs, OnScreenKeyboard and Modal */
-
   --background: var(--neutral-02);
   --background-darker: var(--neutral-01);
   --background-lighter: var(--neutral-03);
@@ -53,14 +47,12 @@ body.midnightMirage {
   --controller-hints-background: transparent;
   --modal-background: var(--background-darker);
   --modal-border: var(--background);
-  --osk-background: var(--body-background);
-  --osk-button-border: var(--navbar-background);
   --search-bar-background: var(--neutral-02);
   --search-bar-border: var(--neutral-03);
 
   /* Action Icons */
   --action-icon: var(--neutral-05);
-  --action-icon-hover: var(--text-hover);
+  --action-icon-hover: var(--on-panel);
   --action-icon-active: var(--neutral-06);
   --modal-backdrop: var(--eighty-percent-black);
   --icon-disabled: var(--disabled-button);
@@ -69,30 +61,19 @@ body.midnightMirage {
 
   /* Buttons */
   --primary-button: var(--brand-primary);
-  --button-stroke: var(--accent);
-  --secondary-button-overlay: var(--primary-hover);
   --disabled-button: var(--neutral-03);
-  --link-highlight: var(--accent);
   --secondary-button: var(--brand-primary);
-
-  /* Text */
-  --text-hover: var(--on-panel);
 
   /* Sidebar */
   --navbar-active: var(--on-nav);
-  --navbar-inactive: var(--on-nav-muted);
   --navbar-accent: var(--brand-primary);
   --navbar-background: var(--background);
-  --divider: var(--neutral-03);
 
   /* Status */
   --success: var(--status-success);
-  --danger: var(--status-danger);
-  --danger-hover: var(--status-danger-hover);
   --status-info: var(--color-blue-800);
 
   /* Others for compatibility, probably can be refactored */
-  --primary: var(--brand-primary);
   --secondary: var(--brand-secondary);
 }
 
@@ -125,21 +106,13 @@ body.heroicHexa {
     color-mix(in srgb, var(--color-hexa-warm-900) 40%, transparent) 1.8%,
     var(--gamecard-title-color) 45%
   );
-  --gradient-body-background: linear-gradient(
-    90deg,
-    var(--background-darker) -32px,
-    var(--body-background) 64px,
-    var(--body-background) 100%
-  );
   --controller-hints-background: transparent;
-  --divider: var(--color-hexa-warm-700);
 
   --navbar-background: var(--color-hexa-warm-900);
   --navbar-accent: var(--color-hexa-yellow-400);
   --sidebar-item-hover-bg: var(--color-hexa-warm-700);
 
   --brand-primary: var(--color-hexa-yellow-400);
-  --brand-primary-hover: var(--color-hexa-yellow-300);
   --brand-primary-tint-01: var(--color-hexa-yellow-100);
   --brand-primary-tint-02: var(--color-hexa-yellow-200);
   --brand-secondary: var(--color-hexa-yellow-300);
@@ -149,15 +122,9 @@ body.heroicHexa {
   --primary-hover: var(--color-hexa-yellow-300);
   --primary-active: var(--color-hexa-yellow-200);
   --secondary: var(--brand-secondary);
-  --link-highlight: var(--accent);
 
   --primary-button: var(--color-hexa-yellow-400);
   --secondary-button: var(--bg-brand-subtle);
-  --secondary-button-overlay: color-mix(
-    in oklab,
-    var(--role-brand) 26%,
-    transparent
-  );
   --disabled-button: var(--color-hexa-warm-700);
 
   --status-success: var(--color-hexa-success-300);
@@ -180,14 +147,11 @@ body.heroicHexa {
   );
   --status-info: var(--color-hexa-navy-300);
   --success: var(--status-success);
-  --danger: var(--status-danger);
-  --danger-hover: var(--status-danger-hover);
 
   --action-icon: var(--color-hexa-warm-300);
   --action-icon-active: var(--accent-overlay);
   --icon-disabled: var(--color-hexa-warm-500);
 
-  --osk-background: var(--body-background);
   --osk-button-border: var(--color-hexa-warm-600);
 
   .Sidebar .Sidebar__item.active {
@@ -241,7 +205,6 @@ body.heroicHexaLight {
   );
   --gradient-body-background: var(--body-background);
   --controller-hints-background: transparent;
-  --divider: var(--color-hexa-warm-200);
 
   --navbar-background: var(--color-hexa-warm-200);
   --navbar-accent: var(--color-hexa-yellow-400);
@@ -253,7 +216,6 @@ body.heroicHexaLight {
   );
 
   --brand-primary: var(--color-hexa-yellow-400);
-  --brand-primary-hover: var(--color-hexa-yellow-300);
   --brand-primary-tint-01: var(--color-hexa-yellow-100);
   --brand-primary-tint-02: var(--color-hexa-yellow-200);
   --brand-secondary: var(--color-hexa-yellow-700);
@@ -263,7 +225,6 @@ body.heroicHexaLight {
   --primary-hover: var(--color-hexa-yellow-300);
   --primary-active: var(--color-hexa-yellow-500);
   --secondary: var(--brand-secondary);
-  --link-highlight: var(--color-hexa-yellow-700);
 
   --text-brand: var(--color-hexa-yellow-700);
   --accent-icon: var(--color-hexa-yellow-700);
@@ -272,11 +233,6 @@ body.heroicHexaLight {
 
   --primary-button: var(--color-hexa-yellow-400);
   --secondary-button: var(--bg-brand-subtle);
-  --secondary-button-overlay: color-mix(
-    in oklab,
-    var(--role-brand) 26%,
-    transparent
-  );
   --disabled-button: var(--color-hexa-warm-200);
 
   --status-success: var(--color-hexa-success-500);
@@ -287,15 +243,12 @@ body.heroicHexaLight {
   --status-danger-hover: var(--color-hexa-error-700);
   --status-info: var(--color-hexa-navy-600);
   --success: var(--status-success);
-  --danger: var(--status-danger);
-  --danger-hover: var(--status-danger-hover);
 
   --action-icon: var(--color-hexa-warm-600);
   --action-icon-hover: var(--color-hexa-yellow-700);
   --action-icon-active: var(--color-hexa-yellow-800);
   --icon-disabled: var(--color-hexa-warm-400);
 
-  --osk-background: var(--body-background);
   --osk-button-border: var(--color-hexa-warm-300);
 
   .Sidebar .Sidebar__item.active {
@@ -351,7 +304,6 @@ body.cyberSpaceOasis {
   --background: #151f3d;
   --background-darker: #0d0f1c;
   --background-darker-80: #0d0f1ce0;
-  --background-secondary: #323035;
   --background-lighter: #152f6d;
 
   /* Colours */
@@ -360,22 +312,13 @@ body.cyberSpaceOasis {
   --body-background: #13172a;
   --modal-background: #13172a;
   --modal-border: #1f253f;
-  --text-hover: var(--on-panel);
   --primary: #07c5ef;
   --primary-hover: #4cdafa;
-  --link-highlight: #07c5ef;
   --accent: #e0ab40;
   --accent-overlay: #ffbb33;
-  --danger: var(
-    --status-danger
-  ); /* These success, danger and disabled colours need to be documented */
   --success: #12e195;
   --success-hover: #5cefb9;
-  --danger-hover: var(--status-danger-hover);
   --icon-disabled: #625e69;
-  --divider: gray;
-  --osk-background: var(--body-background);
-  --osk-button-border: var(--navbar-background);
   --controller-hints-background: transparent;
 
   --anticheat-denied: #8a2020;
@@ -388,26 +331,14 @@ body.cyberSpaceOasis {
     rgba(0, 0, 0, 0.418) 1.8%,
     var(--gamecard-title-color) 45%
   );
-  --gradient-body-background: linear-gradient(
-    90deg,
-    var(--background-darker) -32px,
-    var(--body-background) 64px,
-    var(--body-background) 100%
-  );
   /* Text colours */
-  --text-title: var(--on-panel);
-  --text-quartenary: var(--on-panel-faint);
-  --text-danger: var(--status-danger);
-  --text-log: var(--status-warning);
   --text-warning: var(--status-warning-hover);
 
   /*Action Icons*/
-  --action-icon: var(--text-default);
   --action-icon-hover: var(--brand-primary-tint-01);
   --action-icon-active: var(--brand-primary-tint-02);
 
   /*Buttons*/
-  --success-button: #12e195;
   --secondary-button: #ffbb33;
 }
 
@@ -419,12 +350,6 @@ body.gruvbox_dark {
   --background: #1d2021;
   --body-background: #282828;
   --navbar-background: #32302f;
-  --gradient-body-background: linear-gradient(
-    90deg,
-    var(--background-darker) -32px,
-    var(--body-background) 64px,
-    var(--body-background) 100%
-  );
   --input-background: #32302f;
   --success: #97b72d;
   --success-hover: #b2cf52;
@@ -436,12 +361,10 @@ body.gruvbox_dark {
   --status-warning-hover: #e0c76a;
   --anticheat-denied: #9e2c28;
   --anticheat-supported: #79740e;
-  --text-title: var(--on-panel);
   --action-icon: #f9f5d7;
   --action-icon-hover: #db7b51;
   --action-icon-active: #85b09a;
   --icon-disabled: #928374;
-  --success-button: #97b72d;
   --secondary-button: #db7b51;
 }
 
@@ -454,7 +377,6 @@ body.high-contrast {
   --background-darker: var(--background);
   --navbar-background: #121212ff;
   --gradient-body-background: var(--body-background);
-  --divider: rgba(255, 255, 255, 0.45);
   --input-background: #2a2a2a;
   --modal-background: var(--background);
   --modal-border: #ffffffff;
@@ -463,13 +385,8 @@ body.high-contrast {
   --primary: #ff0090;
   --primary-hover: #ff36a8;
   --danger: #ff0000;
-  --text-title: var(--on-panel);
-  --text-hover: var(--on-panel);
-  --osk-background: var(--body-background);
   --osk-button-border: #ffffffff;
   --secondary-button: #f364b5;
-
-  --success-button: #00ddff;
 
   --on-panel-muted: #e4e8eb;
   --on-panel-faint: #c7cbce;
@@ -483,7 +400,6 @@ body.high-contrast {
   --border-success: var(--success);
   --field-border: #ffffff;
   --field-border-hover: #ffffff;
-  --field-border-focus: var(--accent);
   --select-border: var(--field-border);
   --select-border-hover: var(--field-border-hover);
   --modal-border-color: var(--modal-border);
@@ -506,12 +422,6 @@ body.dracula {
   --body-background: #282a36;
   --navbar-background: #21222c;
   --navbar-active: var(--accent);
-  --gradient-body-background: linear-gradient(
-    90deg,
-    var(--background-darker) -32px,
-    var(--body-background) 64px,
-    var(--body-background) 100%
-  );
   --input-background: #343746;
   --modal-border: #44475a;
   --success: #50fa7b;
@@ -522,13 +432,8 @@ body.dracula {
   --danger-hover: #ff7878;
   --status-warning: #f1fa8c;
   --status-warning-hover: #f6fcaa;
-  --text-title: var(--on-panel);
-  --osk-background: var(--body-background);
-  --osk-button-border: var(--navbar-background);
-  --action-icon: var(--text-default);
   --primary-button: #bd93f9;
   --secondary-button: #8be9fd;
-  --success-button: #50fa7b;
   .heroicVersion {
     color: var(--text-default);
   }
@@ -552,14 +457,9 @@ body.nord-light {
   --primary-hover: #a17399;
   --danger: #b0505a;
   --text-tertiary: var(--on-panel-faint);
-  --osk-background: var(--body-background);
-  --osk-button-border: var(--navbar-background);
   --action-icon-active: var(--text-default);
-  --navbar-inactive: #ffffff;
   --navbar-active: #d0ddff;
-  --success-button: #2e7593;
   --secondary-button: #15a3e0;
-  --tertiary-button: #6f738f;
 
   --brand-primary-tint-01: #e0f9ff;
 
@@ -571,37 +471,15 @@ body.nord-light {
   --input-background: #d8dee9;
   --success: #3e532d;
   --success-hover: #617550;
-  --text-title: var(--on-panel);
-  --text-hover: var(--on-panel);
   --action-icon: #748aa0;
   --status-warning: #a85f00;
   --gamecard-title-color: #ccdaf8cc;
   --status-success-hover: #5e81ac;
-  --text-log: var(--status-warning);
   --tour-popup-background: var(--input-background);
-
-  .developer,
-  .releaseDate {
-    color: var(--text-default) !important;
-  }
 
   .Modal {
     background-color: var(--background-light);
     color: var(--text-default);
-  }
-
-  .genre {
-    background: #2e3440 !important;
-    color: #e5e9f0 !important;
-  }
-
-  button.is-primary {
-    color: var(--text-default);
-  }
-
-  .button.is-success {
-    color: var(--text-default);
-    background-color: #81a1c1;
   }
 
   .playIcon circle {
@@ -610,10 +488,6 @@ body.nord-light {
 
   .downIcon circle {
     fill: var(--primary-active);
-  }
-
-  .button.is-link {
-    color: var(--navbar-active);
   }
 
   .currentDownload {
@@ -655,10 +529,6 @@ body.nord-light {
       }
     }
   }
-
-  .alternative > svg {
-    fill: var(--accent) !important;
-  }
 }
 
 body.nord-dark {
@@ -667,12 +537,6 @@ body.nord-dark {
   --navbar-accent: #88c0d0;
   --background: #242933;
   --navbar-background: #2e3440;
-  --gradient-body-background: linear-gradient(
-    90deg,
-    var(--background-darker) -32px,
-    var(--body-background) 64px,
-    var(--body-background) 100%
-  );
   --input-background: #3b4252;
   --success: #a3be8c;
   --success-hover: #b7cda6;
@@ -682,13 +546,9 @@ body.nord-dark {
   --danger-hover: #d08088;
   --status-warning: #ebcb8b;
   --status-warning-hover: #f0d7a5;
-  --text-title: var(--on-panel);
-  --osk-background: var(--body-background);
-  --osk-button-border: var(--navbar-background);
   --action-icon: #8491a8;
   --action-icon-hover: var(--accent-overlay);
   --action-icon-active: var(--text-default);
-  --success-button: #a3be8c;
   --secondary-button: #81a1c1;
 }
 
@@ -699,25 +559,15 @@ body.marine {
   --body-background: #031b22;
   --background-darker: #031b22;
   --navbar-background: #0b3e4b;
-  --gradient-body-background: linear-gradient(
-    90deg,
-    var(--background-darker) -32px,
-    var(--body-background) 64px,
-    var(--body-background) 100%
-  );
   --input-background: #063442;
   --success: #80d8d0;
   --success-hover: #9ae3dc;
   --status-warning: #f4a261;
   --status-warning-hover: #f6b580;
-  --osk-background: var(--body-background);
-  --osk-button-border: var(--navbar-background);
-  --action-icon: var(--text-default);
   --primary: #336699;
   --primary-hover: #4a7eb0;
   --primary-button: #336699;
   --secondary-button: #004b87;
-  --success-button: #80d8d0;
 }
 
 body.zombie {
@@ -725,23 +575,14 @@ body.zombie {
   --accent-overlay: #84ff64;
   --background: #211b12;
   --navbar-background: #312a1b;
-  --gradient-body-background: linear-gradient(
-    90deg,
-    var(--background-darker) -32px,
-    var(--body-background) 64px,
-    var(--body-background) 100%
-  );
   --input-background: #312a1b;
   --primary: #5ef83b;
   --primary-hover: #84ff64;
   --success: #5ef83b;
   --success-hover: #84ff64;
-  --osk-background: var(--body-background);
   --osk-button-border: #413726;
-  --action-icon: var(--text-default);
   --primary-button: #5ef83b;
   --secondary-button: #a39382;
-  --success-button: #6cf04a;
 }
 
 body.zombie .alphabet-filter-button--active {
@@ -761,22 +602,13 @@ body.old-school {
   --body-background: #1d1f1f;
   --background-darker: #1d1f1f;
   --navbar-background: #323232;
-  --gradient-body-background: linear-gradient(
-    90deg,
-    var(--background-darker) -32px,
-    var(--body-background) 64px,
-    var(--body-background) 100%
-  );
   --input-background: #323232;
   --success: #0bd48c;
   --success-hover: #28f028;
   --status-warning: #ffcf3f;
   --status-warning-hover: #ffde73;
-  --osk-background: var(--body-background);
   --osk-button-border: #434343;
-  --action-icon: var(--text-default);
   --primary-button: var(--status-success);
-  --success-button: #0bd48c;
   --secondary-button: #ffcf3f;
 }
 body.old-school .sid-input {
@@ -797,26 +629,15 @@ body.sweet {
   --background-darker: #110111;
   --current-background: #110111;
   --navbar-background: #220422;
-  --gradient-body-background: linear-gradient(
-    90deg,
-    var(--background-darker) -32px,
-    var(--body-background) 64px,
-    var(--body-background) 100%
-  );
   --input-background: #360a36;
   --success: #8f93e0;
   --success-hover: #a7abeb;
   --primary: #d774c6;
   --primary-hover: #e49ad8;
   --danger: #d85fb0;
-  --text-log: #8c909b;
-  --text-title: var(--on-panel);
-  --osk-background: var(--body-background);
-  --osk-button-border: var(--navbar-background);
   --action-icon: #ab92a8;
   --action-icon-hover: var(--accent-overlay);
   --action-icon-active: var(--text-default);
-  --success-button: #8f93e0;
   --secondary-button: #e0888e;
 }
 
@@ -827,12 +648,6 @@ body.candy {
   --accent-icon: #22d6f5;
   --background: #2d1f26;
   --navbar-background: #3a2a33;
-  --gradient-body-background: linear-gradient(
-    90deg,
-    var(--background-darker) -32px,
-    var(--body-background) 64px,
-    var(--body-background) 100%
-  );
   --input-background: #3a2a33;
   --modal-border: #473640;
   --primary: #d0e4f6;
@@ -842,12 +657,9 @@ body.candy {
   --status-warning: #fbefca;
   --status-warning-hover: #fdf6e0;
   --danger: #f1a0b4;
-  --osk-background: var(--body-background);
   --osk-button-border: #473640;
-  --action-icon: var(--text-default);
   --primary-button: #d0e4f6;
   --secondary-button: #e1d1ee;
-  --success-button: #cbecda;
 }
 
 body.candy-light {
@@ -873,12 +685,10 @@ body.candy-light {
   --status-warning: #e0b44e;
   --status-warning-hover: #d1a63c;
   --danger: #e07a8f;
-  --osk-background: var(--body-background);
   --osk-button-border: #ead3dd;
   --action-icon: #a98b99;
   --primary-button: #7aa9d9;
   --secondary-button: #c89ad6;
-  --success-button: #6ec199;
 }
 
 body.vampyria {
@@ -888,12 +698,6 @@ body.vampyria {
   --navbar-accent: #fc425b;
   --background: #1a0608;
   --navbar-background: #2a080e;
-  --gradient-body-background: linear-gradient(
-    90deg,
-    var(--background-darker) -32px,
-    var(--body-background) 64px,
-    var(--body-background) 100%
-  );
   --input-background: #2a080e;
   --modal-border: #3a0c14;
   --primary: #fc425b;
@@ -902,12 +706,9 @@ body.vampyria {
   --success-hover: #7ddc9b;
   --danger: #ff4d4d;
   --danger-hover: #ff7a7a;
-  --osk-background: var(--body-background);
   --osk-button-border: #3a0c14;
-  --action-icon: var(--text-default);
   --primary-button: #c90335;
   --secondary-button: #880a39;
-  --success-button: #5fcf84;
 }
 
 body.forest {
@@ -916,24 +717,15 @@ body.forest {
   --navbar-accent: #4fc97e;
   --background: #0d1510;
   --navbar-background: #15201a;
-  --gradient-body-background: linear-gradient(
-    90deg,
-    var(--background-darker) -32px,
-    var(--body-background) 64px,
-    var(--body-background) 100%
-  );
   --input-background: #15201a;
   --modal-border: #1d2b22;
   --primary: #4fc97e;
   --primary-hover: #6fd996;
   --success: #4fc97e;
   --success-hover: #6fd996;
-  --osk-background: var(--body-background);
   --osk-button-border: #1d2b22;
-  --action-icon: var(--text-default);
   --primary-button: #2a7e3c;
   --secondary-button: #a8d5ba;
-  --success-button: #4fc97e;
 }
 
 body.cyberpunk {
@@ -947,7 +739,6 @@ body.cyberpunk {
     var(--navbar-accent) 12%,
     transparent
   );
-  --sidebar-hover-text-color: #f8f006;
   --accent-icon: #f8f006;
   --selected: #7c3aed;
   --background: #0d0a1f;
@@ -957,12 +748,6 @@ body.cyberpunk {
   --panel-background: color-mix(in srgb, #1a1440 92%, transparent);
   --navbar-background: #1a1440;
   --on-nav-muted: #e0e0ff;
-  --gradient-body-background: linear-gradient(
-    90deg,
-    var(--background-darker) -32px,
-    var(--body-background) 64px,
-    var(--body-background) 100%
-  );
   --input-background: #2a2060;
   --modal-border: #3a3080;
   --primary: #ff00ff;
@@ -973,13 +758,10 @@ body.cyberpunk {
   --danger-hover: #ff3366;
   --status-warning: #f8f006;
   --status-warning-hover: #faf633;
-  --osk-background: var(--body-background);
   --osk-button-border: #3a3080;
   --action-icon: #f8f006;
   --primary-button: #f8f006;
   --secondary-button: #00f0ff;
-  --secondary-button-overlay: #33f5ff;
-  --success-button: #00ff9f;
 
   .Chip--active {
     background: var(--accent);
@@ -1024,7 +806,6 @@ body.onePiece {
     var(--navbar-accent) 12%,
     transparent
   );
-  --sidebar-hover-text-color: #ffd84d;
   --accent-icon: #1f6fb2;
   --background: #f1e7ca;
   --background-darker: #ebe0bf;
@@ -1032,12 +813,6 @@ body.onePiece {
   --panel-background: color-mix(in srgb, #fbf4de 92%, transparent);
   --navbar-background: #1f6fb2;
   --on-nav-muted: #e6f1fc;
-  --gradient-body-background: linear-gradient(
-    90deg,
-    var(--background-darker) -32px,
-    var(--body-background) 64px,
-    var(--body-background) 100%
-  );
   --input-background: #e1d4a6;
   --modal-background: #fffdf5;
   --modal-border: #ece2c8;
@@ -1051,12 +826,10 @@ body.onePiece {
   --danger-hover: #e94444;
   --status-warning: #e0a800;
   --status-warning-hover: #f0bb20;
-  --osk-background: var(--body-background);
   --osk-button-border: #ece2c8;
   --action-icon: #7a7158;
   --primary-button: #d62828;
   --secondary-button: #e0a800;
-  --success-button: #2e9e6a;
 
   .Chip--active {
     background: var(--accent);
@@ -1129,9 +902,7 @@ body.christmas {
   --brand-secondary: var(--color-christmas-holly-500);
   --success: var(--color-christmas-holly-400);
   --success-hover: var(--color-christmas-holly-300);
-  --success-button: var(--color-christmas-holly-600);
   --secondary-button: var(--color-christmas-holly-600);
-  --secondary-button-overlay: var(--color-christmas-holly-500);
 
   /* Red sidebar, buttons */
   --navbar-background: var(--color-christmas-red-800);
@@ -1152,9 +923,7 @@ body.christmas {
   --danger: var(--color-christmas-red-300);
   --danger-hover: var(--color-christmas-red-200);
 
-  --osk-background: var(--body-background);
   --osk-button-border: var(--color-christmas-pine-500);
-  --action-icon: var(--text-default);
 
   /* White */
   .Chip--active {
