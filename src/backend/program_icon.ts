@@ -139,27 +139,35 @@ export function replaceIcons(program: Buffer, images: Buffer[]) {
   return result
 }
 
-/** The Zero.exe people see only starts the real one, so it can be changed */
+/**
+ * The Zero.exe people see only starts the real one, so it can be changed. It
+ * still runs when a game got started from Steam or a shortcut. Windows lets a
+ * running program be renamed but not overwritten, so it is swapped.
+ */
 function colorStarter(images: Buffer[]) {
   const starter = zeroExe()
   if (!portableData || starter === app.getPath('exe')) return
-  const temporary = join(portableData, 'Zero.exe.new')
+  const next = join(portableData, 'Zero.exe.new')
+  const last = join(portableData, 'Zero.exe.old')
   try {
+    rmSync(last, { force: true })
     const program = readFileSync(starter)
     const changed = replaceIcons(program, images)
     if (!changed || changed.equals(program)) return
-    writeFileSync(temporary, changed)
-    renameSync(temporary, starter)
+
+    writeFileSync(next, changed)
+    renameSync(starter, last)
+    try {
+      renameSync(next, starter)
+    } catch (error) {
+      renameSync(last, starter)
+      throw error
+    }
     logInfo('Zero.exe has the icon from the settings now', LogPrefix.Backend)
     // Makes the desktop and the folders draw it again
     execFile('ie4uinit.exe', ['-show'], () => undefined)
   } catch (error) {
-    // It is in use while a game started from Steam or a shortcut runs
-    logWarning(
-      ['Zero.exe gets its icon at a later start:', error],
-      LogPrefix.Backend
-    )
-    rmSync(temporary, { force: true })
+    logWarning(['Zero.exe keeps its icon:', error], LogPrefix.Backend)
   }
 }
 
@@ -185,10 +193,11 @@ export function initProgramIcon(mainWindow: BrowserWindow) {
       relaunchCommand: `"${zeroExe()}"`,
       relaunchDisplayName: 'Zero'
     })
-    colorStarter(images)
+    return images
   }
 
-  update()
+  // Zero.exe follows at the next start, the settings say so
+  colorStarter(update())
   backendEvents.on('settingChanged', ({ key }) => {
     if (!['logo', 'iconColor', 'lightIcon'].includes(key)) return
     update()

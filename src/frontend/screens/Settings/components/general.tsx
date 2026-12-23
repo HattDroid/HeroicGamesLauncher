@@ -14,6 +14,7 @@ import {
 import {
   useContext,
   useEffect,
+  useRef,
   useState,
   type ChangeEvent,
   type CSSProperties
@@ -154,7 +155,13 @@ export const ProgramIcon = () => {
   const { platform } = useContext(ContextProvider)
   const [savedColor, saveColor] = useSetting('iconColor', defaultIconColor)
   const [isLight] = useSetting('lightIcon', false)
+  const [logo] = useSetting('logo', 'worn')
   const [color, setColor] = useState(savedColor)
+  const icon = [savedColor, isLight, logo].join()
+  const { config } = useContext(SettingsContext)
+  const firstIcon = useRef<string>()
+  // The settings are empty until they are loaded
+  if (config.language) firstIcon.current ??= icon
 
   useEffect(() => setColor(savedColor), [savedColor])
 
@@ -196,6 +203,9 @@ export const ProgramIcon = () => {
         </Button>
       </SettingRow>
       <LightIcon />
+      {firstIcon.current && icon !== firstIcon.current && (
+        <Alert variant="warning">{t('setting.program-icon.restart')}</Alert>
+      )}
     </>
   )
 }

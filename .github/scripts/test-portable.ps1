@@ -186,7 +186,8 @@ $settings = "$data\heroic\config.json"
 $config = if (Test-Path $settings) { Get-Content -Raw $settings | ConvertFrom-Json -AsHashtable } else { @{ version = 'v0'; defaultSettings = @{} } }
 $config.defaultSettings.iconColor = '#2f7fe0'
 $config | ConvertTo-Json -Depth 20 | Set-Content $settings
-Start-Process $exe
+# With arguments Zero.exe keeps running, and has to change anyway
+Start-Process $exe '--remote-debugging-port=9333'
 if (-not (WaitFor 60 { (Get-FileHash $exe -ErrorAction Ignore).Hash -notin $before, $null })) { Fail 'Zero.exe did not get the icon from the settings' }
 Get-Process Zero | Stop-Process -Force
 Start-Sleep 2
