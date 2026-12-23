@@ -63,21 +63,23 @@ jobs:
         run: pnpm codecheck
       - name: Build
         run: pnpm dist:win
+      - name: Put the program files in their own folder
+        shell: pwsh
+        run: ./.github/scripts/layout.ps1 -App dist/win-unpacked -To dist/Zero
       - name: Test the packaged app
         shell: pwsh
-        run: ./.github/scripts/test-portable.ps1 -App dist/win-unpacked
+        run: ./.github/scripts/test-portable.ps1 -App dist/Zero
       - name: Measure with a large library
         shell: pwsh
         continue-on-error: true
-        run: ./.github/scripts/benchmark.ps1 -App dist/win-unpacked -Name new
+        run: ./.github/scripts/benchmark.ps1 -App dist/Zero -Name new
       - name: Package
         shell: pwsh
         run: |
-          Copy-Item import-from-heroic.bat dist/win-unpacked
-          Rename-Item dist/win-unpacked Zero
-          Set-Location dist
-          7z a -tzip -mx=9 Zero-Windows-Portable.zip Zero | Select-Object -Last 3
+          Set-Location dist/Zero
+          7z a -tzip -mx=9 ../Zero-Windows-Portable.zip Zero.exe zero_files | Select-Object -Last 3
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Set-Location ..
           $hash = (Get-FileHash Zero-Windows-Portable.zip).Hash.ToLower()
           "$hash  Zero-Windows-Portable.zip" | Set-Content Zero-Windows-Portable.zip.sha256
           '{0:N0} MB zip' -f ((Get-Item Zero-Windows-Portable.zip).Length / 1MB)

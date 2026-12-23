@@ -14,7 +14,7 @@ import {
   getPresetSearchRoots,
   getPresetWinePrefix
 } from 'backend/storeManagers/sideload/presets'
-import { replacePathPrefix } from '../constants/portable'
+import { replacePathPrefix, rootOf } from '../constants/portable'
 import {
   httpStatus,
   summarizeError,
@@ -28,6 +28,16 @@ const publicPresetsFolder = resolve(__dirname, '../../..', 'public', 'presets')
 function normalize(path: string) {
   return path.replaceAll('\\', '/')
 }
+
+describe('rootOf', () => {
+  it.each([
+    ['/Zero/zero_files', '/Zero'],
+    ['/Zero', '/Zero'],
+    ['/zero_files/Zero', '/zero_files/Zero']
+  ])('finds the folder of the data for %s', (program, root) => {
+    expect(rootOf(program)).toBe(root)
+  })
+})
 
 describe('sideload preset catalog', () => {
   it('has unique ids', () => {

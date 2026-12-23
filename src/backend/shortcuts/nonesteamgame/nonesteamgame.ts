@@ -22,7 +22,6 @@ import {
   removeImagesFromSteam,
   type GridAppIDs
 } from './steamhelper'
-import { app } from 'electron'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import i18next from 'i18next'
 import { notify, showDialogBoxModalAuto } from '../../dialog/dialog'
@@ -30,6 +29,7 @@ import { GlobalConfig } from '../../config'
 import { getWikiGameInfo } from 'backend/wiki_game_info/wiki_game_info'
 import { tsStore } from 'backend/constants/key_value_stores'
 import { userHome } from 'backend/constants/paths'
+import { zeroExe } from 'backend/constants/portable'
 import {
   isAppImage,
   isFlatpak,
@@ -265,7 +265,7 @@ function isShortcutForGame(
  * shortcut entry, quoted the same way Steam stores them.
  */
 function buildShortcutEntryConfig(gameInfo: GameInfo) {
-  const ourExePath = app.getPath('exe')
+  const ourExePath = zeroExe()
   let exe = `"${ourExePath}"`
   let startDir = `"${dirname(ourExePath)}"`
 

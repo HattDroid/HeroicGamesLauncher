@@ -14,7 +14,10 @@ $ErrorActionPreference = 'Stop'
 $backup = $null
 try {
   $src  = Join-Path $env:APPDATA 'heroic'
-  $data = Join-Path $env:HERE 'data'
+  # This file is in zero_files, the data is next to that folder
+  $root = $env:HERE.TrimEnd('\')
+  if ((Split-Path -Leaf $root) -eq 'zero_files') { $root = Split-Path $root }
+  $data = Join-Path $root 'data'
   $dst  = Join-Path $data 'heroic'
 
   Write-Host ''
@@ -27,7 +30,7 @@ try {
   Write-Host 'Heroic is only read. It keeps its data and keeps working.'
   Write-Host ''
 
-  if (-not (Test-Path -LiteralPath (Join-Path $env:HERE 'Zero.exe'))) { throw 'Zero.exe is not in this folder. Put this file next to Zero.exe and run it again.' }
+  if (-not (Test-Path -LiteralPath (Join-Path $root 'Zero.exe'))) { throw "Zero.exe is not in $root. Put this file back in the zero_files folder and run it again." }
   if (-not (Test-Path -LiteralPath $src)) { throw "No Heroic data found in $src. Heroic was never started by this Windows user." }
   $running = Get-Process Heroic, Zero -ErrorAction SilentlyContinue | Select-Object -First 1
   if ($running) { throw "$($running.Name) is still running. Quit it from the icon next to the clock, then run this file again." }

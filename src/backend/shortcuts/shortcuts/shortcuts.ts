@@ -16,6 +16,7 @@ import { getIcon } from '../utils'
 import { addNonSteamGame } from '../nonesteamgame/nonesteamgame'
 import { libraryManagerMap } from 'backend/storeManagers'
 import { isMac } from 'backend/constants/environment'
+import { zeroExe } from 'backend/constants/portable'
 import { userHome } from 'backend/constants/paths'
 import type { Game } from 'common/types/game_manager'
 
@@ -79,7 +80,7 @@ Categories=Game;
     case 'win32': {
       const shortcutOptions: Electron.ShortcutDetails = {
         // No protocol registration needed on this computer
-        target: app.getPath('exe'),
+        target: zeroExe(),
         args: `"${launchWithProtocol}"`
       }
       let executable = gameInfo.install.executable

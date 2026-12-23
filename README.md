@@ -16,8 +16,8 @@ Less memory in use while you play, TRULY portable with nothing to install and ex
 **[Download the latest release](https://github.com/HattDroid/ZeroGameLauncher/releases/latest)**
 
 > [!IMPORTANT]
-> **When you update, keep the `data` folder!** It holds your logins, settings and
-> library. Delete it and they are gone.
+> **When you update, only replace `Zero.exe` and `zero_files`.** The `data` folder
+> holds your logins, settings and library. Delete it and they are gone.
 
 ## Differences from Heroic
 
@@ -181,7 +181,7 @@ to keep it open next to the page.
 <dl><dd>
 
 1. Download `Zero-Windows-Portable.zip`.
-2. Unzip it anywhere writable, a USB drive included.
+2. Unzip it into a folder of its own, anywhere writable, a USB drive included.
 3. Run `Zero.exe`. It is not signed, so Windows may show a warning.
 
 </dd></dl>
@@ -193,14 +193,19 @@ to keep it open next to the page.
 
 <dl><dd>
 
-**To update, keep your `data` folder:**
+| In your folder | What it is | When you update |
+|---|---|---|
+| `Zero.exe` | Starts the launcher | Replace |
+| `zero_files` | The launcher itself | Replace |
+| `data` | Your logins, settings and library | **Keep** |
+| `Games` | Your installed games | **Keep** |
 
 1. Quit the launcher from the tray icon.
-2. Unzip the new version over the old folder and replace the files.
-3. Do not delete `data` (logins, settings, library) or `Games` (installed games).
-	The zip contains neither, so both stay as they are.
+2. Delete `Zero.exe` and `zero_files`.
+3. Unzip the new version into the same folder. The zip only has those two.
 
-If you prefer a new folder, move `data` and `Games` into it before the first start.
+Coming from a version without `zero_files`? Delete everything in the folder except
+`data`, `Games` and your own files first.
 
 </dd></dl>
 
@@ -220,8 +225,8 @@ If you prefer a new folder, move `data` and `Games` into it before the first sta
 **It is fully automated: run one script, once, and you are done.** Nothing to copy,
 edit or set up by hand.
 
-Quit Heroic from the tray icon, then double-click `import-from-heroic.bat`, next to
-`Zero.exe`. It shows what it copies, from where and to where.
+Quit Heroic from the tray icon, then double-click `import-from-heroic.bat` in
+the `zero_files` folder. It shows what it copies, from where and to where.
 
 The script copies your Heroic logins, settings, library and playtime from
 `%APPDATA%\heroic` into Zero's `data` folder, and corrects the saved paths.

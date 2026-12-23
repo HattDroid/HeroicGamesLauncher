@@ -16,6 +16,8 @@ $root = Join-Path $env:RUNNER_TEMP 'moved here (1)\Zero'
 New-Item -ItemType Directory -Force (Split-Path $root) | Out-Null
 Copy-Item -Recurse $App $root
 $exe = "$root\Zero.exe"
+$top = (Get-ChildItem $root).Name -join ', '
+if ($top -ne 'Zero.exe, zero_files' -and $top -ne 'zero_files, Zero.exe') { Note 'error' "The top folder has more than two items: $top"; exit 1 }
 $data = "$root\data"
 Note 'notice' ('{0:N0} MB unpacked' -f ((Get-ChildItem -Recurse $root | Measure-Object Length -Sum).Sum / 1MB))
 $largest = Get-ChildItem -Recurse -File $root | Sort-Object Length -Descending | Select-Object -First 22 |
@@ -25,15 +27,15 @@ Note 'notice' ("Largest files`n" + ($largest -join "`n"))
 # import-from-heroic.bat, with a made up AppData and an existing portable config
 $import = Join-Path $env:RUNNER_TEMP 'import (1)'
 $fake = Join-Path $env:RUNNER_TEMP 'fake appdata'
-New-Item -ItemType Directory -Force "$fake\heroic\store", "$fake\heroic\Cache", "$import\data\heroic" | Out-Null
+New-Item -ItemType Directory -Force "$fake\heroic\store", "$fake\heroic\Cache", "$import\data\heroic", "$import\zero_files" | Out-Null
 Set-Content "$import\Zero.exe" ''
 Set-Content "$import\data\heroic\old.txt" 'old'
 Set-Content "$fake\heroic\Cache\junk" 'junk'
 @{ inside = "$fake\heroic\icons\a.png"; outside = 'D:\Games\b' } | ConvertTo-Json | Set-Content "$fake\heroic\store\config.json"
-Copy-Item import-from-heroic.bat $import
+Copy-Item import-from-heroic.bat "$import\zero_files"
 $realAppData = $env:APPDATA
 $env:APPDATA = $fake
-$output = '' | & "$import\import-from-heroic.bat" | Out-String
+$output = '' | & "$import\zero_files\import-from-heroic.bat" | Out-String
 $code = $LASTEXITCODE
 $env:APPDATA = $realAppData
 if ($code) { Note 'error' "import-from-heroic.bat failed: $output"; exit 1 }
@@ -175,5 +177,6 @@ Start-Sleep 2
 $leaks = @("$env:APPDATA\heroic", "$env:APPDATA\Heroic Games Launcher", "$env:LOCALAPPDATA\Heroic", "$env:APPDATA\Zero*", "$env:LOCALAPPDATA\Zero*",
   "$env:USERPROFILE\Games\Heroic", 'HKCU:\Software\Classes\heroic') | Where-Object { Test-Path $_ }
 if ($leaks) { Get-ChildItem -Recurse $leaks -ErrorAction Ignore | Select-Object -First 20 | Out-String | Write-Host; Fail "written outside the app folder: $leaks" }
+if (Test-Path "$root\zero_files\data") { Fail 'data was written into zero_files' }
 Note 'notice' 'ok  nothing written outside the app folder'
 exit 0
