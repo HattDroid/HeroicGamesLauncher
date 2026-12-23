@@ -157,17 +157,19 @@ const manifest = {
   }
 }
 
-const newBackup = (overrides: Record<string, unknown> = {}) => {
+/** Imports a backup with these files */
+const importFiles = async (
+  files: Record<string, unknown>,
+  options: Pick<BackupApplyOptions, 'stages'> & Partial<BackupApplyOptions>
+) => {
   const zip = new AdmZip()
-  addJson(zip, BACKUP_PATHS.manifest, { ...manifest, ...overrides })
-  return zip
-}
+  addJson(zip, BACKUP_PATHS.manifest, { ...manifest, stages: options.stages })
+  for (const [path, data] of Object.entries(files)) addJson(zip, path, data)
+  const sourcePath = join(tmpRoot, 'backup.zip')
+  zip.writeZip(sourcePath)
 
-const apply = (
-  options: Pick<BackupApplyOptions, 'sourcePath' | 'stages'> &
-    Partial<BackupApplyOptions>
-) =>
-  applyBackup({
+  return applyBackup({
+    sourcePath,
     overwriteGlobalSettings: false,
     includedAppNames: [],
     includedCredentials: {},
@@ -175,184 +177,126 @@ const apply = (
     includedWineVersions: [],
     ...options
   })
+}
 
-describe('applyBackup patch semantics', () => {
+const readJson = (...path: string[]) =>
+  JSON.parse(readFileSync(join(...path), 'utf-8'))
+
+const gameFile = (name: string) =>
+  `${BACKUP_PATHS.perGameSettings.dir}${name}.json`
+
+describe('applyBackup', () => {
   beforeAll(() => {
-    mkdirSync(appFolder, { recursive: true })
+    mkdirSync(join(appFolder, 'GamesConfig'), { recursive: true })
     mkdirSync(userData, { recursive: true })
   })
   afterAll(() => {
     rmSync(tmpRoot, { recursive: true, force: true })
   })
 
-  it('preserves non-appName keys in per-game settings (never Object.entries().map())', async () => {
-    const src = join(tmpRoot, 'pergame.zip')
-    const zip = newBackup()
-
-    // Per-game file structured as { [appName]: settings, version, explicit }
-    addJson(zip, `${BACKUP_PATHS.perGameSettings.dir}game1.json`, {
-      game1: { winePrefix: '/original/prefix', autoInstallDxvk: true },
-      version: 'v0.1',
-      explicit: ['winePrefix']
-    })
-    zip.writeZip(src)
-
-    const result = await apply({
-      sourcePath: src,
-      stages: ['perGameSettings'],
-      includedAppNames: ['game1'],
-      perGameOverrides: [{ appName: 'game1', prefixPath: '/new/prefix' }]
-    })
-
-    expect(result.ok).toBe(true)
-
-    const written = JSON.parse(
-      readFileSync(join(appFolder, 'GamesConfig', 'game1.json'), 'utf-8')
-    ) as Record<string, unknown>
-
-    // version + explicit must remain intact (not turned into indexed objects)
-    expect(written.version).toBe('v0.1')
-    expect(written.explicit).toEqual(['winePrefix'])
-
-    // winePrefix was patched; autoInstallDxvk was preserved
-    const game1 = written.game1 as Record<string, unknown>
-    expect(game1.winePrefix).toBe('/new/prefix')
-    expect(game1.autoInstallDxvk).toBe(true)
-  })
-
-  it('useDefaultPrefix deletes winePrefix but keeps everything else', async () => {
-    const src = join(tmpRoot, 'default-prefix.zip')
-    const zip = newBackup()
-    addJson(zip, `${BACKUP_PATHS.perGameSettings.dir}game2.json`, {
-      game2: { winePrefix: '/custom', otherSetting: 42 },
-      version: 'v0.1'
-    })
-    zip.writeZip(src)
-
-    const result = await apply({
-      sourcePath: src,
-      stages: ['perGameSettings'],
-      includedAppNames: ['game2'],
-      perGameOverrides: [{ appName: 'game2', useDefaultPrefix: true }]
-    })
-
-    expect(result.ok).toBe(true)
-    const written = JSON.parse(
-      readFileSync(join(appFolder, 'GamesConfig', 'game2.json'), 'utf-8')
-    ) as Record<string, Record<string, unknown>>
-    expect(written.game2.winePrefix).toBeUndefined()
-    expect(written.game2.otherSetting).toBe(42)
-    expect(written.version).toBe('v0.1')
-  })
-
-  it('legendary installed: games to download again are queued, others stay', async () => {
-    const src = join(tmpRoot, 'installed.zip')
-    const zip = newBackup()
-    addJson(zip, BACKUP_PATHS.libraryCache.legendaryInstalled, {
-      keepMe: { app_name: 'keepMe', install_path: '/games/keep' },
-      queueMe: { app_name: 'queueMe', install_path: '/games/queue' }
-    })
-    zip.writeZip(src)
-
-    const result = await apply({
-      sourcePath: src,
-      stages: ['libraryCache'],
-      perGameOverrides: [{ appName: 'queueMe', installAfterImport: true }]
-    })
-
-    expect(result.ok).toBe(true)
-    expect(result.gamesQueuedForDownload).toContain('queueMe')
-    const installedJsonPath = join(
-      appFolder,
-      'legendaryConfig',
-      'legendary',
-      'installed.json'
-    )
-    const written = JSON.parse(
-      readFileSync(installedJsonPath, 'utf-8')
-    ) as Record<string, { install_path?: string }>
-    expect(written.keepMe?.install_path).toBe('/games/keep')
-    expect(written.queueMe).toBeUndefined()
-  })
-
-  it('records a rollback snapshot on successful apply', async () => {
-    const src = join(tmpRoot, 'snapshot.zip')
-    const zip = newBackup()
-    addJson(zip, `${BACKUP_PATHS.perGameSettings.dir}game3.json`, {
-      game3: {},
-      version: 'v0.1'
-    })
-    zip.writeZip(src)
-
-    mockRollbackStore.set.mockClear()
-    // Pre-create the gamesConfig file so the export snapshot has something to
-    // pick up (the snapshot uses exportBackup under the hood).
-    mkdirSync(join(appFolder, 'GamesConfig'), { recursive: true })
-    writeFileSync(
-      join(appFolder, 'GamesConfig', 'game3.json'),
-      JSON.stringify({ game3: {}, version: 'v0.1' }),
-      'utf-8'
-    )
-
-    const result = await apply({
-      sourcePath: src,
-      stages: ['perGameSettings'],
-      includedAppNames: ['game3']
-    })
-
-    expect(result.ok).toBe(true)
-    expect(mockRollbackStore.set).toHaveBeenCalled()
-    const [key, value] = mockRollbackStore.set.mock.calls[0] as [
-      string,
-      { archivePath: string }
+  it.each([
+    [
+      'changes only the prefix of the game settings',
+      { prefixPath: '/new/prefix' },
+      { winePrefix: '/new/prefix', autoInstallDxvk: true }
+    ],
+    [
+      'useDefaultPrefix removes only the prefix',
+      { useDefaultPrefix: true },
+      { autoInstallDxvk: true }
     ]
-    expect(key).toBe('lastSnapshot')
-    expect(typeof value.archivePath).toBe('string')
+  ])('%s', async (_name, override, settings) => {
+    const rest = { version: 'v0.1', explicit: ['winePrefix'] }
+    const result = await importFiles(
+      {
+        [gameFile('game1')]: {
+          game1: { winePrefix: '/original/prefix', autoInstallDxvk: true },
+          ...rest
+        }
+      },
+      {
+        stages: ['perGameSettings'],
+        includedAppNames: ['game1'],
+        perGameOverrides: [{ appName: 'game1', ...override }]
+      }
+    )
+
+    expect(result.ok).toBe(true)
+    expect(readJson(appFolder, 'GamesConfig', 'game1.json')).toEqual({
+      game1: settings,
+      ...rest
+    })
   })
 
-  it('adds games marked installAfterImport to the download manager queue', async () => {
-    const src = join(tmpRoot, 'queue.zip')
-    const zip = newBackup()
-    addJson(zip, BACKUP_PATHS.libraryCache.legendaryInstalled, {
-      queueMe: {
-        app_name: 'queueMe',
-        install_path: '/games/queue',
-        platform: 'Windows'
-      }
-    })
-    zip.writeZip(src)
-
+  it('queues the Epic games to download again and keeps the others', async () => {
     const gameInfo = { app_name: 'queueMe', title: 'Queue Me' }
     mockLegendaryLibrary.getGameInfo.mockReturnValue(gameInfo)
 
-    const result = await apply({
-      sourcePath: src,
-      stages: ['libraryCache'],
-      perGameOverrides: [{ appName: 'queueMe', installAfterImport: true }]
-    })
+    const keepMe = { app_name: 'keepMe', install_path: '/games/keep' }
+    const result = await importFiles(
+      {
+        [BACKUP_PATHS.libraryCache.legendaryInstalled]: {
+          keepMe,
+          queueMe: {
+            app_name: 'queueMe',
+            install_path: '/games/queue',
+            platform: 'Windows'
+          }
+        }
+      },
+      {
+        stages: ['libraryCache'],
+        perGameOverrides: [{ appName: 'queueMe', installAfterImport: true }]
+      }
+    )
 
     expect(result.ok).toBe(true)
     expect(result.gamesQueuedForDownload).toEqual(['queueMe'])
+    expect(
+      readJson(appFolder, 'legendaryConfig', 'legendary', 'installed.json')
+    ).toEqual({ keepMe })
+
     expect(mockAddToQueue).toHaveBeenCalledTimes(1)
     const element = mockAddToQueue.mock.calls[0][0]
     expect(element.type).toBe('install')
-    expect(element.params.appName).toBe('queueMe')
-    expect(element.params.runner).toBe('legendary')
-    expect(element.params.platformToInstall).toBe('Windows')
+    expect(element.params).toMatchObject({
+      appName: 'queueMe',
+      runner: 'legendary',
+      platformToInstall: 'Windows'
+    })
     expect(element.params.gameInfo).toBe(gameInfo)
   })
 
-  it('applies custom categories, dropping malformed entries', async () => {
-    const src = join(tmpRoot, 'categories.zip')
-    const zip = newBackup({ stages: ['categories'] })
-    addJson(zip, BACKUP_PATHS.categories.file, {
-      Favorites: ['game1', 42, 'game2'],
-      Broken: 'not-an-array'
-    })
-    zip.writeZip(src)
+  it('records a rollback snapshot', async () => {
+    const settings = { game3: {}, version: 'v0.1' }
+    writeFileSync(
+      join(appFolder, 'GamesConfig', 'game3.json'),
+      JSON.stringify(settings)
+    )
 
+    const result = await importFiles(
+      { [gameFile('game3')]: settings },
+      { stages: ['perGameSettings'], includedAppNames: ['game3'] }
+    )
+
+    expect(result.ok).toBe(true)
+    expect(mockRollbackStore.set).toHaveBeenCalledWith(
+      'lastSnapshot',
+      expect.objectContaining({ archivePath: expect.any(String) })
+    )
+  })
+
+  it('applies custom categories, dropping malformed entries', async () => {
     mockConfigStore.get.mockReturnValue({})
-    const result = await apply({ sourcePath: src, stages: ['categories'] })
+    const result = await importFiles(
+      {
+        [BACKUP_PATHS.categories.file]: {
+          Favorites: ['game1', 42, 'game2'],
+          Broken: 'not-an-array'
+        }
+      },
+      { stages: ['categories'] }
+    )
 
     expect(result.ok).toBe(true)
     expect(mockConfigStore.set).toHaveBeenCalledWith('games.customCategories', {
@@ -360,9 +304,12 @@ describe('applyBackup patch semantics', () => {
     })
   })
 
-  it('imports play history, preserves other games, and rolls back exactly', async () => {
-    const src = join(tmpRoot, 'playtime.zip')
-    const zip = newBackup({ stages: ['playtime'] })
+  describe('playtime', () => {
+    const importPlaytime = (data?: unknown) =>
+      importFiles(data ? { [BACKUP_PATHS.playtime.file]: data } : {}, {
+        stages: ['playtime']
+      })
+
     const imported = {
       game1: {
         firstPlayed: '2020-01-01',
@@ -372,157 +319,107 @@ describe('applyBackup patch semantics', () => {
       game2: { totalPlayed: 45 },
       namespace: { imported: { totalPlayed: 20 } }
     }
-    addJson(zip, BACKUP_PATHS.playtime.file, imported)
-    zip.writeZip(src)
-
     const previous = {
       game1: { firstPlayed: '2022-01-01', totalPlayed: 10 },
       localOnly: { lastPlayed: '2023-01-01', totalPlayed: 15 },
       namespace: { existing: { totalPlayed: 30 } }
     }
-    mockTsStore.raw_store = previous
-    mockRollbackStore.set.mockClear()
 
-    const result = await apply({ sourcePath: src, stages: ['playtime'] })
-    expect(result.ok).toBe(true)
-    expect(mockTsStore.raw_store).toEqual({
-      ...previous,
-      ...imported,
-      namespace: { ...previous.namespace, ...imported.namespace }
+    it.each([
+      [
+        'other games',
+        previous,
+        {
+          ...previous,
+          ...imported,
+          namespace: { ...previous.namespace, ...imported.namespace }
+        }
+      ],
+      ['an empty store', {}, imported]
+    ])('is merged into %s and rolled back', async (_name, before, after) => {
+      mockTsStore.raw_store = before
+
+      expect((await importPlaytime(imported)).ok).toBe(true)
+      expect(mockTsStore.raw_store).toEqual(after)
+
+      mockRollbackStore.get_nodefault.mockReturnValue(
+        mockRollbackStore.set.mock.calls[0][1]
+      )
+      expect((await rollbackLastImport()).ok).toBe(true)
+      expect(mockTsStore.raw_store).toEqual(before)
     })
 
-    const snapshot = mockRollbackStore.set.mock.calls[0][1]
-    mockRollbackStore.get_nodefault.mockReturnValue(snapshot)
-    expect((await rollbackLastImport()).ok).toBe(true)
-    expect(mockTsStore.raw_store).toEqual(previous)
-  })
-
-  it('leaves playtime untouched when the entry is missing or invalid', async () => {
-    const previous = { local: { totalPlayed: 10 } }
-    for (const [name, data] of [
-      ['missing', undefined],
-      ['invalid', { game: { totalPlayed: 'not a number' } }]
-    ] as const) {
-      const src = join(tmpRoot, `${name}-playtime.zip`)
-      const zip = newBackup({ stages: ['playtime'] })
-      if (data) addJson(zip, BACKUP_PATHS.playtime.file, data)
-      zip.writeZip(src)
+    it.each([
+      ['missing', undefined, true],
+      ['invalid', { game: { totalPlayed: 'not a number' } }, false]
+    ])('stays the same when it is %s', async (_name, data, ok) => {
       mockTsStore.raw_store = previous
-      const result = await apply({ sourcePath: src, stages: ['playtime'] })
-      expect(result.ok).toBe(name === 'missing')
+      expect((await importPlaytime(data)).ok).toBe(ok)
       expect(mockTsStore.raw_store).toEqual(previous)
-    }
-  })
-
-  it('rolls back an import when the original playtime store was empty', async () => {
-    const src = join(tmpRoot, 'playtime-empty-snapshot.zip')
-    const zip = newBackup({ stages: ['playtime'] })
-    addJson(zip, BACKUP_PATHS.playtime.file, { game: { totalPlayed: 50 } })
-    zip.writeZip(src)
-    mockTsStore.raw_store = {}
-    mockRollbackStore.set.mockClear()
-
-    const result = await apply({ sourcePath: src, stages: ['playtime'] })
-    expect(result.ok).toBe(true)
-    expect(mockTsStore.raw_store).toEqual({ game: { totalPlayed: 50 } })
-    mockRollbackStore.get_nodefault.mockReturnValue(
-      mockRollbackStore.set.mock.calls[0][1]
-    )
-    expect((await rollbackLastImport()).ok).toBe(true)
-    expect(mockTsStore.raw_store).toEqual({})
+    })
   })
 
   it('keeps installed itch.io games and queues missing installs', async () => {
-    const src = join(tmpRoot, 'itchio.zip')
-    const zip = new AdmZip()
-    addJson(zip, BACKUP_PATHS.manifest, {
-      ...manifest,
-      stages: ['libraryCache'],
-      counts: { ...manifest.counts, installedGames: { itchio: 2 } }
+    const installed = (id: number, path: string) => ({
+      app_name: `itchio-${id}`,
+      title: `Itch ${id}`,
+      is_installed: true,
+      folder_name: path,
+      caveId: `cave-${id}`,
+      install: {
+        install_path: path,
+        executable: `${path}/game.exe`,
+        platform: 'windows'
+      }
     })
-    addJson(zip, BACKUP_PATHS.libraryCache.itchioLibrary, {
-      library: [
-        {
-          app_name: 'itchio-1',
-          title: 'Itch 1',
-          is_installed: true,
-          folder_name: '/old',
-          caveId: 'cave-1',
-          install: {
-            install_path: '/old',
-            executable: '/old/game.exe',
-            platform: 'windows'
-          }
-        },
-        {
-          app_name: 'itchio-2',
-          title: 'Itch 2',
-          is_installed: true,
-          folder_name: '/gone',
-          caveId: 'cave-2',
-          install: {
-            install_path: '/gone',
-            executable: '/gone/game.exe',
-            platform: 'windows'
-          }
-        },
-        { app_name: 'itchio-3', title: 'Itch 3', is_installed: false }
-      ],
-      __timestamp: { library: '2026-01-01' }
-    })
-    zip.writeZip(src)
+    const __timestamp = { library: '2026-01-01' }
 
-    const result = await apply({
-      sourcePath: src,
-      stages: ['libraryCache'],
-      perGameOverrides: [{ appName: 'itchio-2', installAfterImport: true }]
-    })
+    const result = await importFiles(
+      {
+        [BACKUP_PATHS.libraryCache.itchioLibrary]: {
+          library: [
+            installed(1, '/old'),
+            installed(2, '/gone'),
+            { app_name: 'itchio-3', title: 'Itch 3', is_installed: false }
+          ],
+          __timestamp
+        }
+      },
+      {
+        stages: ['libraryCache'],
+        perGameOverrides: [{ appName: 'itchio-2', installAfterImport: true }]
+      }
+    )
 
     expect(result.ok).toBe(true)
     expect(result.gamesQueuedForDownload).toEqual(['itchio-2'])
 
-    const written = JSON.parse(
-      readFileSync(itchioLibraryStore.path, 'utf-8')
-    ) as {
-      library: Array<Record<string, unknown>>
-      __timestamp: Record<string, unknown>
-    }
+    const written = readJson(itchioLibraryStore.path)
     const [kept, queued, untouched] = written.library
     expect(kept.install).toMatchObject({ install_path: '/old' })
     expect(queued.is_installed).toBe(false)
     expect(queued.install).toBeUndefined()
     expect(queued.caveId).toBeUndefined()
     expect(untouched.is_installed).toBe(false)
-    expect(written.__timestamp).toEqual({ library: '2026-01-01' })
+    expect(written.__timestamp).toEqual(__timestamp)
   })
 
-  it('rejects zip entries that traverse outside the destination (zip-slip)', async () => {
-    const src = join(tmpRoot, 'zipslip.zip')
-    const zip = new AdmZip()
-    addJson(zip, BACKUP_PATHS.manifest, {
-      ...manifest,
-      stages: ['globalSettings', 'perGameSettings']
-    })
-    const evil = Buffer.from('{"owned": true}', 'utf-8')
-    zip.addFile(
-      `${BACKUP_PATHS.globalSettings.fixesDir}../../evil-fix.json`,
-      evil
+  it('writes nothing outside of its folders (zip-slip)', async () => {
+    const result = await importFiles(
+      {
+        [`${BACKUP_PATHS.globalSettings.fixesDir}../../evil-fix.json`]: {},
+        [`${BACKUP_PATHS.perGameSettings.dir}../evil-game.json`]: {}
+      },
+      {
+        stages: ['globalSettings', 'perGameSettings'],
+        overwriteGlobalSettings: true
+      }
     )
-    zip.addFile(`${BACKUP_PATHS.perGameSettings.dir}../evil-game.json`, evil)
-    zip.writeZip(src)
-
-    const result = await apply({
-      sourcePath: src,
-      stages: ['globalSettings', 'perGameSettings'],
-      overwriteGlobalSettings: true
-    })
 
     expect(result.ok).toBe(true)
-    expect(existsSync(join(appFolder, 'evil-fix.json'))).toBe(false)
-    expect(existsSync(join(tmpRoot, 'evil-fix.json'))).toBe(false)
-    expect(existsSync(join(appFolder, 'evil-game.json'))).toBe(false)
-    expect(
-      existsSync(join(appFolder, 'GamesConfig', '..', 'evil-game.json'))
-    ).toBe(false)
+    for (const folder of [appFolder, tmpRoot]) {
+      expect(existsSync(join(folder, 'evil-fix.json'))).toBe(false)
+      expect(existsSync(join(folder, 'evil-game.json'))).toBe(false)
+    }
   })
 })

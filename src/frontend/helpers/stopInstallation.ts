@@ -7,7 +7,7 @@ type StopInstallationCancelApi = {
   cancelQueuedDownload: (appName: string, removeDownloaded: boolean) => unknown
 }
 
-export function getStopInstallationCancel(
+function getStopInstallationCancel(
   appName: string,
   api: StopInstallationCancelApi,
   queued: boolean

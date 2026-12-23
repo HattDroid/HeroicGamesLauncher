@@ -12,6 +12,14 @@ import SideloadDialog from '../index'
 const mockReact = React
 const mockNavigate = jest.fn()
 
+function mockNothing() {
+  return { __esModule: true, default: () => null }
+}
+
+function mockChildren({ children }: { children?: React.ReactNode }) {
+  return mockReact.createElement('div', null, children)
+}
+
 const mockGameInfo = { app_name: 'added-app', runner: 'sideload' }
 
 jest.mock('react-router-dom', () => ({
@@ -25,23 +33,14 @@ jest.mock('frontend/helpers', () => ({
 }))
 
 jest.mock('frontend/components/UI', () => ({
-  Alert: ({
-    children,
-    title
-  }: {
-    children?: React.ReactNode
-    title?: string
-  }) => mockReact.createElement('div', null, title, children),
-  Stepper: ({ children }: { children?: React.ReactNode }) =>
-    mockReact.createElement('div', null, children),
+  Alert: mockChildren,
+  Stepper: mockChildren,
   ToggleSwitch: () => null
 }))
 
 jest.mock('frontend/components/UI/Modal', () => ({
-  ModalContent: ({ children }: { children?: React.ReactNode }) =>
-    mockReact.createElement('div', null, children),
-  ModalFooter: ({ children }: { children?: React.ReactNode }) =>
-    mockReact.createElement('div', null, children)
+  ModalContent: mockChildren,
+  ModalFooter: mockChildren
 }))
 
 jest.mock('frontend/components/UI/Button', () => ({
@@ -62,36 +61,12 @@ jest.mock('frontend/components/UI/Button', () => ({
     )
 }))
 
-jest.mock('frontend/components/UI/Winetricks', () => ({
-  __esModule: true,
-  default: () => null
-}))
-
-jest.mock('../../SideloadAdvanced', () => ({
-  __esModule: true,
-  default: () => null
-}))
-
-jest.mock('../steps/MetadataStep', () => ({
-  __esModule: true,
-  default: () => null
-}))
-
-jest.mock('../steps/ImagesStep', () => ({
-  __esModule: true,
-  default: () => null
-}))
-
-jest.mock('../steps/InstallationStep', () => ({
-  __esModule: true,
-  default: () => null
-}))
-
-jest.mock('../steps/PresetInstallStep', () => ({
-  __esModule: true,
-  default: () => null
-}))
-
+jest.mock('frontend/components/UI/Winetricks', () => mockNothing())
+jest.mock('../../SideloadAdvanced', () => mockNothing())
+jest.mock('../steps/MetadataStep', () => mockNothing())
+jest.mock('../steps/ImagesStep', () => mockNothing())
+jest.mock('../steps/InstallationStep', () => mockNothing())
+jest.mock('../steps/PresetInstallStep', () => mockNothing())
 jest.mock('../steps/FinishStep', () => ({
   __esModule: true,
   default: ({ setSelectedExe }: { setSelectedExe: (value: string) => void }) =>
@@ -108,10 +83,11 @@ jest.mock('../steps/FinishStep', () => ({
 type DialogProps = React.ComponentProps<typeof SideloadDialog>
 
 function renderDialog(
-  refreshLibrary: jest.Mock,
-  backdropClick: jest.Mock,
-  overrides: Partial<DialogProps> = {}
+  overrides: Partial<DialogProps> = {},
+  refreshLibrary = jest.fn(() => Promise.resolve())
 ) {
+  const backdropClick = jest.fn()
+
   function Wrapper() {
     const ctx = useContext(ContextProvider)
     return (
@@ -146,7 +122,15 @@ function renderDialog(
     )
   }
 
-  return render(<Wrapper />)
+  render(<Wrapper />)
+  return { backdropClick, refreshLibrary }
+}
+
+const click = (name: string) =>
+  fireEvent.click(screen.getByRole('button', { name }))
+
+function clickToFinish() {
+  for (const name of ['Next', 'Next', 'Select executable']) click(name)
 }
 
 describe('SideloadDialog Finish', () => {
@@ -195,15 +179,12 @@ describe('SideloadDialog Finish', () => {
   })
 
   it('closes and navigates to the added game without waiting for refresh or checking updates', async () => {
-    const backdropClick = jest.fn()
-    const refreshLibrary = jest.fn(() => new Promise<void>(() => undefined))
+    const never = jest.fn(() => new Promise<void>(() => undefined))
 
-    renderDialog(refreshLibrary, backdropClick)
+    const { backdropClick, refreshLibrary } = renderDialog({}, never)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Select executable' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Finish' }))
+    clickToFinish()
+    click('Finish')
 
     await waitFor(() => expect(backdropClick).toHaveBeenCalledTimes(1))
     await waitFor(() => expect(mockNavigate).toHaveBeenCalledTimes(1))
@@ -223,8 +204,7 @@ describe('SideloadDialog Finish', () => {
   })
 
   it('navigates a launcher preset with autoScanGames when the scan finds games', async () => {
-    const backdropClick = jest.fn()
-    const refreshLibrary = jest.fn(() => new Promise<void>(() => undefined))
+    const never = jest.fn(() => new Promise<void>(() => undefined))
     const preset: SideloadPreset = {
       id: 'test-launcher',
       kind: 'launcher',
@@ -242,22 +222,25 @@ describe('SideloadDialog Finish', () => {
 
     scanSideloadPresetGames.mockResolvedValue({ games: [{ id: 'game-1' }] })
 
-    renderDialog(refreshLibrary, backdropClick, {
+    const { backdropClick, refreshLibrary } = renderDialog(
+      {
       preset,
       title: 'Test Launcher',
       platformToInstall: 'Windows',
       availablePlatforms: [
         { name: 'Windows', available: true, value: 'Windows' }
       ]
-    })
+      },
+      never
+    )
 
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    click('Next')
 
     const finishButton = await screen.findByRole('button', {
       name: 'Finish'
     })
 
-    fireEvent.click(screen.getByRole('button', { name: 'Select executable' }))
+    click('Select executable')
     fireEvent.click(finishButton)
 
     await waitFor(() => expect(mockNavigate).toHaveBeenCalledTimes(1))
@@ -272,18 +255,13 @@ describe('SideloadDialog Finish', () => {
   })
 
   it('allows finishing in edit mode without a valid wine selection', async () => {
-    const backdropClick = jest.fn()
-    const refreshLibrary = jest.fn(() => Promise.resolve())
-
-    renderDialog(refreshLibrary, backdropClick, {
+    const { backdropClick } = renderDialog({
       appName: 'existing-app',
       wineSelectionValid: false,
       platformToInstall: 'Windows'
     })
 
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Select executable' }))
+    clickToFinish()
 
     const finishButton = screen.getByRole('button', { name: 'Finish' })
     expect(finishButton.hasAttribute('disabled')).toBe(false)
@@ -299,17 +277,12 @@ describe('SideloadDialog Finish', () => {
   })
 
   it('closes without navigating in edit mode', async () => {
-    const backdropClick = jest.fn()
-    const refreshLibrary = jest.fn(() => Promise.resolve())
-
-    renderDialog(refreshLibrary, backdropClick, {
+    const { backdropClick, refreshLibrary } = renderDialog({
       appName: 'existing-app'
     })
 
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Select executable' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Finish' }))
+    clickToFinish()
+    click('Finish')
 
     await waitFor(() => expect(backdropClick).toHaveBeenCalledTimes(1))
 

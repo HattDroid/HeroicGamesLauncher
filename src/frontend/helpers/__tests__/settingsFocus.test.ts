@@ -24,13 +24,24 @@ const mockRects = () => {
   jest.spyOn(HTMLElement.prototype, 'getClientRects').mockReturnValue(rects)
 }
 
+const focus = (id: string) => document.getElementById(id)?.focus()
+const focusedId = () => document.activeElement?.id
+
+/** Tabs named after their panels, the one with a star is selected */
+const tabList = (panels: string[], id = '') => `
+  <div role="tablist" data-gamepad-tabs="true" id="${id}">
+    ${panels
+      .map((panel) => {
+        const name = panel.replace('*', '')
+        return `<button role="tab" aria-selected="${panel !== name}" aria-controls="tabpanel-${name}">${name}</button>`
+      })
+      .join('')}
+  </div>`
+
 const buildSettings = () => {
   document.body.innerHTML = `
     <div class="settingsPane">
-      <div role="tablist" data-gamepad-tabs="true">
-        <button role="tab" aria-selected="false" aria-controls="tabpanel-wine">Wine</button>
-        <button role="tab" aria-selected="true" aria-controls="tabpanel-advanced">Advanced</button>
-      </div>
+      ${tabList(['wine', '*advanced'])}
       <div role="tabpanel" id="tabpanel-wine" hidden>
         <div class="SettingRow"><div class="SettingRow__control">
           <button id="hidden-button">Hidden</button>
@@ -88,7 +99,7 @@ describe('settingsFocus', () => {
 
   it('focuses the first toggle before other controls', () => {
     expect(focusFirstSettingsControl()).toBe(true)
-    expect(document.activeElement?.id).toBe('toggle')
+    expect(focusedId()).toBe('toggle')
     expect(document.querySelector('#row-toggle')?.classList).toContain(
       'gamepad-focus'
     )
@@ -96,34 +107,34 @@ describe('settingsFocus', () => {
 
   it('walks controls vertically and horizontally', () => {
     focusFirstControlIn(document.getElementById('tabpanel-advanced')!)
-    expect(document.activeElement?.id).toBe('toggle')
+    expect(focusedId()).toBe('toggle')
 
     moveSettingsFocus(1)
-    expect(document.activeElement?.id).toBe('first-button')
+    expect(focusedId()).toBe('first-button')
 
     moveSettingsFocus(1)
-    expect(document.activeElement?.id).toBe('second-button')
+    expect(focusedId()).toBe('second-button')
 
     moveSettingsFocus(-1)
-    expect(document.activeElement?.id).toBe('first-button')
+    expect(focusedId()).toBe('first-button')
 
     moveSettingsFocusHorizontal(1)
-    expect(document.activeElement?.id).toBe('second-button')
+    expect(focusedId()).toBe('second-button')
   })
 
   it('lets focus leave the panel at the first and last control', () => {
     focusFirstSettingsControl()
-    expect(document.activeElement?.id).toBe('toggle')
+    expect(focusedId()).toBe('toggle')
 
     expect(moveSettingsFocus(-1)).toBe(false)
-    expect(document.activeElement?.id).toBe('toggle')
+    expect(focusedId()).toBe('toggle')
 
-    document.getElementById('second-button')?.focus()
+    focus('second-button')
     expect(moveSettingsFocus(1)).toBe(false)
   })
 
   it('does not swallow horizontal moves on a single-control row', () => {
-    document.getElementById('toggle')?.focus()
+    focus('toggle')
 
     expect(moveSettingsFocusHorizontal(1)).toBe(false)
     expect(moveSettingsFocusHorizontal(-1)).toBe(false)
@@ -140,14 +151,14 @@ describe('settingsFocus', () => {
       </div>
     `
 
-    document.getElementById('thumb')?.focus()
+    focus('thumb')
 
     expect(moveSettingsFocus(1)).toBe(false)
     expect(moveFocusSequentially(1)).toBe(true)
-    expect(document.activeElement?.id).toBe('after')
+    expect(focusedId()).toBe('after')
 
     expect(moveFocusSequentially(-1)).toBe(true)
-    expect(document.activeElement?.id).toBe('thumb')
+    expect(focusedId()).toBe('thumb')
   })
 
   it('keeps the sequential walk inside the settings pane', () => {
@@ -156,18 +167,15 @@ describe('settingsFocus', () => {
       <div class="settingsPane"><button id="pane-control">Pane</button></div>
     `
 
-    document.getElementById('pane-control')?.focus()
+    focus('pane-control')
 
     expect(moveFocusSequentially(-1)).toBe(false)
-    expect(document.activeElement?.id).toBe('pane-control')
+    expect(focusedId()).toBe('pane-control')
   })
 
   it('does not switch the page tabs from inside a dialog', () => {
     document.body.innerHTML = `
-      <div role="tablist" data-gamepad-tabs="true">
-        <button role="tab" aria-selected="true" aria-controls="tabpanel-library">Library</button>
-        <button role="tab" aria-controls="tabpanel-store">Store</button>
-      </div>
+      ${tabList(['*library', 'store'])}
       <div role="tabpanel" id="tabpanel-library"><button id="card">Card</button></div>
       <div class="Modal__backdrop">
         <div class="container">
@@ -181,23 +189,17 @@ describe('settingsFocus', () => {
     rememberGamepadTabListForFocus(
       document.querySelector<HTMLElement>('[role="tab"]')
     )
-    document.getElementById('confirm')?.focus()
+    focus('confirm')
 
     expect(getPreferredTabList()).toBeNull()
   })
 
   it('keeps switching the tabs owned by the open dialog', () => {
     document.body.innerHTML = `
-      <div role="tablist" data-gamepad-tabs="true">
-        <button role="tab" aria-selected="true" aria-controls="tabpanel-page">Library</button>
-        <button role="tab" aria-controls="tabpanel-page-two">Store</button>
-      </div>
+      ${tabList(['*page', 'page-two'])}
       <div class="Modal__backdrop">
         <div role="dialog" class="Modal">
-          <div role="tablist" id="dialog-tabs" data-gamepad-tabs="true">
-            <button role="tab" aria-selected="true" aria-controls="tabpanel-game">Game</button>
-            <button role="tab" aria-controls="tabpanel-saves">Saves</button>
-          </div>
+          ${tabList(['*game', 'saves'], 'dialog-tabs')}
           <div role="tabpanel" id="tabpanel-game">
             <button id="dialog-control">Control</button>
           </div>
@@ -205,17 +207,14 @@ describe('settingsFocus', () => {
       </div>
     `
 
-    document.getElementById('dialog-control')?.focus()
+    focus('dialog-control')
 
     expect(getPreferredTabList()?.id).toBe('dialog-tabs')
   })
 
   it('forgets the page tablist when another dialog takes the focus', () => {
     document.body.innerHTML = `
-      <div role="tablist" data-gamepad-tabs="true">
-        <button role="tab" aria-selected="true" aria-controls="tabpanel-library">Library</button>
-        <button role="tab" aria-controls="tabpanel-store">Store</button>
-      </div>
+      ${tabList(['*library', 'store'])}
       <div class="Modal__backdrop">
         <div role="dialog" class="Modal">
           <button id="confirm">Uninstall</button>
@@ -233,7 +232,7 @@ describe('settingsFocus', () => {
   })
 
   it('focuses the controlling tablist for the active panel', () => {
-    document.getElementById('first-button')?.focus()
+    focus('first-button')
 
     expect(getPreferredTabList()).toBe(
       document.querySelector('[role="tablist"]')
@@ -244,23 +243,17 @@ describe('settingsFocus', () => {
   it('prefers the inner tablist when legacy ids collide with the sidebar', () => {
     document.body.innerHTML = `
       <div class="settingsSidebar">
-        <div role="tablist" id="sidebar-list" data-gamepad-tabs="true">
-          <button role="tab" aria-selected="false" aria-controls="tabpanel-advanced">Games</button>
-          <button role="tab" aria-selected="true" aria-controls="tabpanel-advanced">Advanced</button>
-        </div>
+        ${tabList(['advanced', '*advanced'], 'sidebar-list')}
       </div>
       <div class="settingsPane">
-        <div role="tablist" id="inner-list" data-gamepad-tabs="true">
-          <button role="tab" aria-selected="false" aria-controls="tabpanel-wine">Wine</button>
-          <button role="tab" aria-selected="true" aria-controls="tabpanel-advanced">Advanced</button>
-        </div>
+        ${tabList(['wine', '*advanced'], 'inner-list')}
         <div role="tabpanel" id="tabpanel-advanced">
           <button id="inner-focus">Focus</button>
         </div>
       </div>
     `
 
-    document.getElementById('inner-focus')?.focus()
+    focus('inner-focus')
 
     expect(getPreferredTabList()?.id).toBe('inner-list')
   })
@@ -303,7 +296,7 @@ describe('settingsFocus', () => {
       </div>
     `
 
-    document.getElementById('pane-toggle')?.focus()
+    focus('pane-toggle')
 
     expect(getPreferredTabList()?.id).toBe('section-tabs')
     expect(hasSwitchableTablist()).toBe(true)
@@ -351,28 +344,25 @@ describe('settingsFocus', () => {
       </div>
     `
 
-    document.getElementById('search')?.focus()
+    focus('search')
 
     expect(moveSettingsFocus(1)).toBe(true)
-    expect(document.activeElement?.id).toBe('panel-first')
+    expect(focusedId()).toBe('panel-first')
 
     expect(moveSettingsFocus(-1)).toBe(true)
-    expect(document.activeElement?.id).toBe('search')
+    expect(focusedId()).toBe('search')
     expect(moveSettingsFocus(-1)).toBe(false)
   })
 
   it('does not switch tabs while a field has focus', () => {
     document.body.innerHTML = `
-      <div role="tablist" data-gamepad-tabs="true">
-        <button role="tab" aria-selected="true" aria-controls="tabpanel-fields">Fields</button>
-        <button role="tab" aria-controls="tabpanel-other">Other</button>
-      </div>
+      ${tabList(['*fields', 'other'])}
       <div role="tabpanel" id="tabpanel-fields">
         <input id="field" type="text" />
       </div>
     `
 
-    document.getElementById('field')?.focus()
+    focus('field')
 
     expect(getPreferredTabList()).toBeNull()
     expect(hasSwitchableTablist()).toBe(false)
@@ -381,22 +371,17 @@ describe('settingsFocus', () => {
   it('does not fall back to the outer tabs for a single inner tab', () => {
     document.body.innerHTML = `
       <div class="settingsSidebar">
-        <div role="tablist" data-gamepad-tabs="true">
-          <button role="tab" aria-selected="true" aria-controls="tabpanel-advanced">General</button>
-          <button role="tab" aria-controls="tabpanel-gamepad">Gamepad</button>
-        </div>
+        ${tabList(['*advanced', 'gamepad'])}
       </div>
       <div class="settingsPane">
-        <div role="tablist" data-gamepad-tabs="true">
-          <button role="tab" aria-selected="true" aria-controls="tabpanel-advanced">Only</button>
-        </div>
+        ${tabList(['*advanced'])}
         <div role="tabpanel" id="tabpanel-advanced">
           <button id="single-control">Control</button>
         </div>
       </div>
     `
 
-    document.getElementById('single-control')?.focus()
+    focus('single-control')
 
     expect(getPreferredTabList()).toBeNull()
   })
@@ -455,7 +440,7 @@ describe('entering the settings with a controller', () => {
 
     addPane()
     jest.advanceTimersByTime(50)
-    expect(document.activeElement?.id).toBe('first')
+    expect(focusedId()).toBe('first')
   })
 
   it('leaves the focus alone without a controller or after a click', () => {
@@ -468,20 +453,20 @@ describe('entering the settings with a controller', () => {
   it('takes over again when the controller is in use', () => {
     addPane()
     document.body.classList.add('gamepad-active')
-    document.getElementById('nav')!.focus()
+    focus('nav')
     const tookOver = { current: true }
     enterSettingsWithGamepad(tookOver, true)
-    expect(document.activeElement?.id).toBe('first')
+    expect(focusedId()).toBe('first')
     expect(tookOver.current).toBe(false)
   })
 
   it('stops when the search or the mouse is used', () => {
     document.body.classList.add('gamepad-active')
     enterSettingsWithGamepad({ current: false }, true)
-    document.getElementById('search')!.focus()
+    focus('search')
     addPane()
     jest.advanceTimersByTime(500)
-    expect(document.activeElement?.id).toBe('search')
+    expect(focusedId()).toBe('search')
 
     document.getElementById('search')!.blur()
     document.querySelector('.settingsPane')!.remove()

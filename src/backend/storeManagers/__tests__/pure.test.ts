@@ -282,161 +282,136 @@ function candidate(
   return { path, flavor, size, depth }
 }
 
-const pick = (
-  candidates: ButlerdVerdictCandidate[],
-  key: 'linux' | 'osx' | 'windows' = 'linux'
-) => pickLaunchCandidate({ candidates }, key)
+const bigData = candidate('game-data.pck', undefined, 5000)
+const debugPlayer = {
+  ...candidate('UnityPlayer_s.debug', 'linux', 41306552),
+  linuxInfo: { symbols: true }
+}
 
-describe('pickLaunchCandidate on Linux', () => {
-  it('picks the native binary over larger data files', () => {
-    const picked = pick([
-      candidate('game-data.pck', undefined, 5000),
-      candidate('game', 'linux', 1200)
-    ])
+describe('pickLaunchCandidate', () => {
+  type Case = [
+    string,
+    'linux' | 'osx' | 'windows',
+    string | undefined,
+    ButlerdVerdictCandidate[]
+  ]
 
-    expect(picked?.path).toBe('game')
-  })
-
-  it('picks a script over larger data and ignores html', () => {
-    const picked = pick([
-      candidate('index.html', 'html', 9000),
-      candidate('game-data.pck', undefined, 5000),
-      candidate('start.sh', 'script', 200, 0),
-      candidate('tools/build.sh', 'script', 900, 2)
-    ])
-
-    expect(picked?.path).toBe('start.sh')
-  })
-
-  it('picks a script reported through scriptInfo', () => {
-    const picked = pick([
-      candidate('game-data.pck', undefined, 5000),
-      {
-        ...candidate('start', 'script', 200, 0),
-        scriptInfo: { interpreter: 'sh' }
-      }
-    ])
-
-    expect(picked?.path).toBe('start')
-  })
-
-  it('prefers a native binary over a script', () => {
-    const picked = pick([
-      candidate('start.sh', 'script', 2000),
-      candidate('game', 'linux', 1000)
-    ])
-
-    expect(picked?.path).toBe('game')
-  })
-
-  it('skips the Unity debug players in favor of the game binary', () => {
-    const picked = pick([
-      {
-        ...candidate('UnityPlayer_s.debug', 'linux', 41306552),
-        linuxInfo: { symbols: true }
-      },
-      {
-        ...candidate('LinuxPlayer_s.debug', 'linux', 16064),
-        linuxInfo: { symbols: true }
-      },
-      candidate('ALightLongGoneInstrumental.x86_64', 'linux', 14744)
-    ])
-
-    expect(picked?.path).toBe('ALightLongGoneInstrumental.x86_64')
-  })
-
-  it('skips debug files even without the symbols flag', () => {
-    const picked = pick([
-      candidate('UnityPlayer_s.debug', 'linux', 41306552),
-      candidate('game', 'linux', 14744)
-    ])
-
-    expect(picked?.path).toBe('game')
-  })
-
-  it('returns undefined when only debug players are reported', () => {
-    expect(
-      pick([
+  it.each<Case>([
+    [
+      'the native binary over larger data files',
+      'linux',
+      'game',
+      [bigData, candidate('game', 'linux', 1200)]
+    ],
+    [
+      'a script over larger data and html',
+      'linux',
+      'start.sh',
+      [
+        candidate('index.html', 'html', 9000),
+        bigData,
+        candidate('start.sh', 'script', 200, 0),
+        candidate('tools/build.sh', 'script', 900, 2)
+      ]
+    ],
+    [
+      'a script reported through scriptInfo',
+      'linux',
+      'start',
+      [
+        bigData,
         {
-          ...candidate('UnityPlayer_s.debug', 'linux', 41306552),
-          linuxInfo: { symbols: true }
+          ...candidate('start', 'script', 200),
+          scriptInfo: { interpreter: 'sh' }
         }
-      ])
-    ).toBeUndefined()
-  })
-
-  it('returns undefined when there is no launchable flavor', () => {
-    const picked = pick([
-      candidate('index.html', 'html', 9000),
-      candidate('game-data.pck', undefined, 5000),
-      candidate('setup.exe', 'windows', 1000),
-      candidate('Game.app', 'app-macos', 8000)
-    ])
-
-    expect(picked).toBeUndefined()
-  })
-
-  it('does not pick a script without .sh or scriptInfo', () => {
-    expect(
-      pick([
-        candidate('launcher', 'script', 1000),
-        candidate('game-data.pck', undefined, 5000)
-      ])
-    ).toBeUndefined()
-
-    expect(
-      pick([
-        candidate('launcher', 'script', 1000),
-        candidate('game.jar', 'jar', 500)
-      ])?.path
-    ).toBe('game.jar')
-  })
-
-  it('falls back to a jar or love bundle, not to larger game data', () => {
-    expect(
-      pick([
-        candidate('game.jar', 'jar', 4000),
-        candidate('game-data.pck', undefined, 5000)
-      ])?.path
-    ).toBe('game.jar')
-    expect(
-      pick([
-        candidate('game-data.pck', undefined, 5000),
-        candidate('game.love', 'love', 4000)
-      ])?.path
-    ).toBe('game.love')
-  })
-
-  it('returns undefined for a missing or empty verdict', () => {
-    expect(pickLaunchCandidate(undefined, 'linux')).toBeUndefined()
-    expect(pickLaunchCandidate({ candidates: [] }, 'linux')).toBeUndefined()
-  })
-})
-
-describe('pickLaunchCandidate on Windows and macOS', () => {
-  it('keeps the Windows native pick and skips auxiliary executables', () => {
-    const picked = pick(
+      ]
+    ],
+    [
+      'a native binary over a script',
+      'linux',
+      'game',
+      [
+        candidate('start.sh', 'script', 2000),
+        candidate('game', 'linux', 1000)
+      ]
+    ],
+    [
+      'the game over the Unity debug players',
+      'linux',
+      'Game.x86_64',
+      [debugPlayer, candidate('Game.x86_64', 'linux', 14744)]
+    ],
+    [
+      'the game over debug files without the symbols flag',
+      'linux',
+      'game',
+      [
+        candidate('UnityPlayer_s.debug', 'linux', 41306552),
+        candidate('game', 'linux', 14744)
+      ]
+    ],
+    [
+      'a jar over a script without .sh or scriptInfo',
+      'linux',
+      'game.jar',
+      [candidate('launcher', 'script', 1000), candidate('game.jar', 'jar', 500)]
+    ],
+    [
+      'a jar over larger data',
+      'linux',
+      'game.jar',
+      [candidate('game.jar', 'jar', 4000), bigData]
+    ],
+    [
+      'a love bundle over larger data',
+      'linux',
+      'game.love',
+      [bigData, candidate('game.love', 'love', 4000)]
+    ],
+    ['nothing from debug players', 'linux', undefined, [debugPlayer]],
+    [
+      'nothing from files of other systems',
+      'linux',
+      undefined,
+      [
+        candidate('index.html', 'html', 9000),
+        bigData,
+        candidate('setup.exe', 'windows', 1000),
+        candidate('Game.app', 'app-macos', 8000)
+      ]
+    ],
+    [
+      'nothing from a script without .sh or scriptInfo',
+      'linux',
+      undefined,
+      [candidate('launcher', 'script', 1000), bigData]
+    ],
+    ['nothing from an empty verdict', 'linux', undefined, []],
+    [
+      'the game over a crash handler on Windows',
+      'windows',
+      'Game.exe',
       [
         candidate('UnityCrashHandler64.exe', 'windows', 9000),
         candidate('Game.exe', 'windows', 1000),
         candidate('readme.txt', undefined, 5000)
-      ],
-      'windows'
-    )
-
-    expect(picked?.path).toBe('Game.exe')
-  })
-
-  it('keeps the macOS native pick', () => {
-    const picked = pick(
+      ]
+    ],
+    [
+      'the native binary on macOS',
+      'osx',
+      'Game',
       [
         candidate('Game.app', 'app-macos', 9000),
         candidate('Game', 'macos', 1000)
-      ],
-      'osx'
-    )
+      ]
+    ]
+  ])('picks %s', (_name, platform, path, candidates) => {
+    expect(pickLaunchCandidate({ candidates }, platform)?.path).toBe(path)
+  })
 
-    expect(picked?.path).toBe('Game')
+  it('picks nothing without a verdict', () => {
+    expect(pickLaunchCandidate(undefined, 'linux')).toBeUndefined()
   })
 })
 
@@ -670,117 +645,100 @@ describe('quoteToken', () => {
 })
 
 describe('buildAureliaLaunchOptions', () => {
-  it('is empty without settings', () => {
-    expect(buildAureliaLaunchOptions({ env: {}, wrappers: [] })).toEqual({
-      line: '',
+  type Case = [
+    string,
+    Record<string, string>,
+    string[],
+    string | undefined,
+    string
+  ]
+
+  it.each<Case>([
+    ['is empty without settings', {}, [], undefined, ''],
+    [
+      'passes plain game arguments without a marker',
+      {},
+      [],
+      '-novid -name "Big Bob"',
+      "-novid -name 'Big Bob'"
+    ],
+    [
+      'puts env and wrappers before the marker, arguments after',
+      { DXVK_HUD: 'fps', PATH_EXTRA: '/a b' },
+      ['gamescope', '-w', '1280', '--', '/usr/bin/gamemoderun'],
+      '-dev',
+      "DXVK_HUD=fps PATH_EXTRA='/a b' gamescope -w 1280 -- /usr/bin/gamemoderun %command% -dev"
+    ],
+    [
+      'keeps a Steam-style line from the arguments field',
+      { A: '1' },
+      ['mangohud'],
+      'strace -f %command% +map test',
+      'A=1 mangohud strace -f %command% +map test'
+    ],
+    [
+      'puts plain arguments after Zero wrappers',
+      {},
+      ['/usr/bin/gamemoderun'],
+      '-novid +fps_max 144',
+      '/usr/bin/gamemoderun %command% -novid +fps_max 144'
+    ],
+    [
+      'moves leading user env in front of gamescope',
+      { DXVK_HUD: 'fps' },
+      ['gamescope', '-f', '--'],
+      'PROTON_LOG=1 %command%',
+      'DXVK_HUD=fps PROTON_LOG=1 gamescope -f -- %command%'
+    ],
+    [
+      'keeps user wrappers and arguments in order',
+      { A: '1', PROTON_LOG: '0' },
+      ['gamescope', '--', '/usr/bin/gamemoderun'],
+      'PROTON_LOG=1 B=2 strace -f %command% -dev +map test',
+      'A=1 PROTON_LOG=1 B=2 gamescope -- /usr/bin/gamemoderun strace -f %command% -dev +map test'
+    ],
+    [
+      'keeps an assignment after a user wrapper as its argument',
+      {},
+      ['mangohud'],
+      'env X=1 %command%',
+      'mangohud env X=1 %command%'
+    ],
+    [
+      'requotes user values with spaces',
+      { HEROIC: 'a b' },
+      ['gamescope', '--'],
+      'MY_VAR="two words" "OTHER=it\'s" "/opt/my tools/wrap" %command% -name \'Big Bob\'',
+      "HEROIC='a b' MY_VAR='two words' OTHER='it'\\''s' gamescope -- '/opt/my tools/wrap' %command% -name 'Big Bob'"
+    ],
+    [
+      'joins Zero and user DLL overrides',
+      { WINEDLLOVERRIDES: 'winmm=n,b' },
+      [],
+      'WINEDLLOVERRIDES="dinput8=n,b" %command%',
+      "WINEDLLOVERRIDES='winmm=n,b;dinput8=n,b' %command%"
+    ],
+    [
+      'passes a lone user marker through',
+      {},
+      [],
+      'FOO=1 %command%',
+      'FOO=1 %command%'
+    ]
+  ])('%s', (_name, env, wrappers, launcherArgs, line) => {
+    expect(buildAureliaLaunchOptions({ env, wrappers, launcherArgs })).toEqual({
+      line,
       skippedEnv: []
     })
   })
 
-  it('passes plain game arguments without a marker', () => {
-    const { line } = buildAureliaLaunchOptions({
-      env: {},
-      wrappers: [],
-      launcherArgs: '-novid -name "Big Bob"'
-    })
-    expect(line).toBe("-novid -name 'Big Bob'")
-  })
-
-  it('puts env and wrappers before the marker, arguments after', () => {
-    const { line } = buildAureliaLaunchOptions({
-      env: { DXVK_HUD: 'fps', PATH_EXTRA: '/a b' },
-      wrappers: ['gamescope', '-w', '1280', '--', '/usr/bin/gamemoderun'],
-      launcherArgs: '-dev'
-    })
-    expect(line).toBe(
-      "DXVK_HUD=fps PATH_EXTRA='/a b' gamescope -w 1280 -- /usr/bin/gamemoderun %command% -dev"
-    )
-  })
-
-  it('keeps a Steam-style line from the arguments field', () => {
-    const { line } = buildAureliaLaunchOptions({
-      env: { A: '1' },
-      wrappers: ['mangohud'],
-      launcherArgs: 'strace -f %command% +map test'
-    })
-    expect(line).toBe('A=1 mangohud strace -f %command% +map test')
-  })
-
-  it('puts plain arguments after Zero wrappers', () => {
-    const { line } = buildAureliaLaunchOptions({
-      env: {},
-      wrappers: ['/usr/bin/gamemoderun'],
-      launcherArgs: '-novid +fps_max 144'
-    })
-    expect(line).toBe('/usr/bin/gamemoderun %command% -novid +fps_max 144')
-  })
-
-  it('moves leading user env in front of gamescope', () => {
-    const { line } = buildAureliaLaunchOptions({
-      env: { DXVK_HUD: 'fps' },
-      wrappers: ['gamescope', '-f', '--'],
-      launcherArgs: 'PROTON_LOG=1 %command%'
-    })
-    expect(line).toBe('DXVK_HUD=fps PROTON_LOG=1 gamescope -f -- %command%')
-  })
-
-  it('keeps user wrappers and arguments in order', () => {
-    const { line } = buildAureliaLaunchOptions({
-      env: { A: '1', PROTON_LOG: '0' },
-      wrappers: ['gamescope', '--', '/usr/bin/gamemoderun'],
-      launcherArgs: 'PROTON_LOG=1 B=2 strace -f %command% -dev +map test'
-    })
-    expect(line).toBe(
-      'A=1 PROTON_LOG=1 B=2 gamescope -- /usr/bin/gamemoderun strace -f %command% -dev +map test'
-    )
-  })
-
-  it('keeps an assignment after a user wrapper as its argument', () => {
-    const { line } = buildAureliaLaunchOptions({
-      env: {},
-      wrappers: ['mangohud'],
-      launcherArgs: 'env X=1 %command%'
-    })
-    expect(line).toBe('mangohud env X=1 %command%')
-  })
-
-  it('requotes user values with spaces', () => {
-    const { line } = buildAureliaLaunchOptions({
-      env: { HEROIC: 'a b' },
-      wrappers: ['gamescope', '--'],
-      launcherArgs:
-        'MY_VAR="two words" "OTHER=it\'s" "/opt/my tools/wrap" %command% -name \'Big Bob\''
-    })
-    expect(line).toBe(
-      "HEROIC='a b' MY_VAR='two words' OTHER='it'\\''s' gamescope -- '/opt/my tools/wrap' %command% -name 'Big Bob'"
-    )
-  })
-
-  it('joins Zero and user DLL overrides', () => {
-    const { line } = buildAureliaLaunchOptions({
-      env: { WINEDLLOVERRIDES: 'winmm=n,b' },
-      wrappers: [],
-      launcherArgs: 'WINEDLLOVERRIDES="dinput8=n,b" %command%'
-    })
-    expect(line).toBe("WINEDLLOVERRIDES='winmm=n,b;dinput8=n,b' %command%")
-  })
-
-  it('passes a lone user marker through', () => {
-    const { line } = buildAureliaLaunchOptions({
-      env: {},
-      wrappers: [],
-      launcherArgs: 'FOO=1 %command%'
-    })
-    expect(line).toBe('FOO=1 %command%')
-  })
-
   it('skips environment names Aurelia would not accept', () => {
-    const { line, skippedEnv } = buildAureliaLaunchOptions({
-      env: { 'BAD-NAME': 'x', GOOD: 'y' },
-      wrappers: []
-    })
-    expect(skippedEnv).toEqual(['BAD-NAME'])
-    expect(line).toBe('GOOD=y %command%')
+    expect(
+      buildAureliaLaunchOptions({
+        env: { 'BAD-NAME': 'x', GOOD: 'y' },
+        wrappers: []
+      })
+    ).toEqual({ line: 'GOOD=y %command%', skippedEnv: ['BAD-NAME'] })
   })
 })
 
@@ -812,34 +770,30 @@ describe('steamToolPrefix', () => {
   }
   const wine = { bin: '/usr/bin/wine', name: 'Wine', type: 'wine' as const }
   const install = '/lib/steamapps/common/Game'
+  const compatdata = '/lib/steamapps/compatdata/10'
 
-  it('uses the compatdata folder for Proton', () => {
-    expect(
-      steamToolPrefix({ wineVersion: proton }, install, '10', '/home/u')
-    ).toBe('/lib/steamapps/compatdata/10')
-  })
-
-  it('points plain Wine at pfx', () => {
-    expect(
-      steamToolPrefix({ wineVersion: wine }, install, '10', '/home/u')
-    ).toBe('/lib/steamapps/compatdata/10/pfx')
-  })
-
-  it('prefers the custom prefix', () => {
-    expect(
-      steamToolPrefix(
-        { wineVersion: proton, steamPrefix: '~/pfx/game' },
-        install,
-        '10',
-        '/home/u'
-      )
-    ).toBe('/home/u/pfx/game')
-  })
-
-  it('gives up without a Steam library path', () => {
-    expect(
-      steamToolPrefix({ wineVersion: proton }, '/games/Game', '10', '/home/u')
-    ).toBeUndefined()
+  it.each([
+    ['uses compatdata for Proton', { wineVersion: proton }, install, compatdata],
+    [
+      'points plain Wine at pfx',
+      { wineVersion: wine },
+      install,
+      `${compatdata}/pfx`
+    ],
+    [
+      'prefers the custom prefix',
+      { wineVersion: proton, steamPrefix: '~/pfx/game' },
+      install,
+      '/home/u/pfx/game'
+    ],
+    [
+      'gives up without a Steam library path',
+      { wineVersion: proton },
+      '/games/Game',
+      undefined
+    ]
+  ])('%s', (_name, settings, path, prefix) => {
+    expect(steamToolPrefix(settings, path, '10', '/home/u')).toBe(prefix)
   })
 })
 
@@ -1244,32 +1198,14 @@ describe('withInstallPath', () => {
 })
 
 describe('remapInstallPath', () => {
-  it('re-points a path inside the old install folder', () => {
-    expect(
-      remapInstallPath('/old/game/start.sh', '/old/game', '/new/game')
-    ).toBe('/new/game/start.sh')
-  })
-
-  it('leaves values outside the old folder untouched', () => {
-    expect(remapInstallPath('/other/start.sh', '/old/game', '/new/game')).toBe(
-      '/other/start.sh'
-    )
-  })
-
-  it('handles a missing value', () => {
-    expect(remapInstallPath(undefined, '/old', '/new')).toBeUndefined()
-  })
-
-  it('does not claim a sibling folder with a shared prefix', () => {
-    expect(
-      remapInstallPath('/games/Game2/start.sh', '/games/Game', '/new/Game')
-    ).toBe('/games/Game2/start.sh')
-  })
-
-  it('remaps the folder itself', () => {
-    expect(remapInstallPath('/games/Game', '/games/Game', '/new/Game')).toBe(
-      '/new/Game'
-    )
+  it.each([
+    ['moves a path inside the folder', '/old/start.sh', '/new/start.sh'],
+    ['moves the folder itself', '/old', '/new'],
+    ['leaves other paths alone', '/other/start.sh', '/other/start.sh'],
+    ['leaves a longer name alone', '/old2/start.sh', '/old2/start.sh'],
+    ['handles a missing value', undefined, undefined]
+  ])('%s', (_name, value, expected) => {
+    expect(remapInstallPath(value, '/old', '/new')).toBe(expected)
   })
 })
 
