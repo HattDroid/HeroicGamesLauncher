@@ -280,7 +280,7 @@ Coming from a version without `zero_files`? Delete everything in the folder exce
 
 </dd></dl>
 
-## Bring your data from Heroic
+## Bring your data from Heroic - Fully Automated!
 
 <dl><dd>
 
