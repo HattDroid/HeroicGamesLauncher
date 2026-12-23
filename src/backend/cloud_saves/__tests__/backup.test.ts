@@ -307,13 +307,9 @@ describe('backup retention', () => {
     rmSync(join(saveDir, 'small.sav'))
     rmSync(join(saveDir, 'c.sav'))
     restore(backups[0].id)
-    expect(read('big.sav')).toBe(
-      'B'.repeat(600)
-    )
+    expect(read('big.sav')).toBe('B'.repeat(600))
     expect(read('c.sav')).toBe('c'.repeat(10))
-    expect(read('small.sav')).toBe(
-      's'.repeat(10)
-    )
+    expect(read('small.sav')).toBe('s'.repeat(10))
   })
 })
 
@@ -325,11 +321,7 @@ describe('backup state hashes', () => {
     expect(list()[0].isCurrent).toBe(true)
 
     write('a.sav', 'changed outside of a backup')
-    expect(
-      list().every(
-        (backup) => backup.isCurrent !== true
-      )
-    ).toBe(true)
+    expect(list().every((backup) => backup.isCurrent !== true)).toBe(true)
   })
 
   test('does not restore or create a snapshot when the state matches', () => {
@@ -357,9 +349,7 @@ describe('backup state hashes', () => {
 
     restore(older.id)
 
-    const restored = list().find(
-      (backup) => backup.id === older.id
-    )
+    const restored = list().find((backup) => backup.id === older.id)
     expect(restored?.isCurrent).toBe(true)
     expect(read('a.sav')).toBe('first')
   })
@@ -448,10 +438,7 @@ describe('restore into the current location', () => {
     backup()
 
     const [saved] = list()
-    const restored = restore(saved.id, [
-      otherDir,
-      join(otherDir, 'second')
-    ])
+    const restored = restore(saved.id, [otherDir, join(otherDir, 'second')])
 
     expect(restored?.error).toBe('location-changed')
   })

@@ -70,11 +70,7 @@ describe('scanForExecutable on Linux', () => {
       Buffer.concat([ELF, Buffer.alloc(7000)]),
       0o755
     )
-    writeFile(
-      'UnityPlayer.so',
-      Buffer.concat([ELF, Buffer.alloc(8000)]),
-      0o755
-    )
+    writeFile('UnityPlayer.so', Buffer.concat([ELF, Buffer.alloc(8000)]), 0o755)
 
     expect(scanForExecutable(folder, 'linux')).toBe(
       join(folder, 'ALightLongGoneInstrumental.x86_64')

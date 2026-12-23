@@ -224,12 +224,12 @@ describe('SideloadDialog Finish', () => {
 
     const { backdropClick, refreshLibrary } = renderDialog(
       {
-      preset,
-      title: 'Test Launcher',
-      platformToInstall: 'Windows',
-      availablePlatforms: [
-        { name: 'Windows', available: true, value: 'Windows' }
-      ]
+        preset,
+        title: 'Test Launcher',
+        platformToInstall: 'Windows',
+        availablePlatforms: [
+          { name: 'Windows', available: true, value: 'Windows' }
+        ]
       },
       never
     )

@@ -37,13 +37,6 @@ jobs:
       - uses: ./.github/actions/install-deps
       - name: Check types and lint rules
         run: node .github/scripts/report-code.mjs
-      - name: Formatting patch
-        if: always()
-        run: |
-          pnpm exec prettier --log-level error --write . || true
-          git diff -U0 --no-color | xz -9e | base64 -w 3900 > patch.txt
-          echo "::notice::format $(git diff --numstat | wc -l) files $(wc -c < patch.txt) bytes $(sha1sum < patch.txt | cut -c1-8)"
-          n=0; while read -r line; do n=$((n+1)); [ $n -le 9 ] && echo "::notice::P$n $line"; done < patch.txt || true
 
   # Shows which functions take the time, with readable names
   profile:

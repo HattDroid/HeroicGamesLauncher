@@ -69,21 +69,26 @@ describePosix('findNativeGamePids', () => {
   it('finds the launcher script and its children', () => {
     expect(
       find(...running(), nativeProcess(200, 1, root, '/usr/bin/unrelated'))
-    ).toEqual([
-      100, 101
-    ])
+    ).toEqual([100, 101])
   })
 
   it('finds a child that was reparented after the script was aborted', () => {
     expect(
-      find(nativeProcess(101, 1, join(install, 'bin'), join(install, 'bin', 'game')))
+      find(
+        nativeProcess(
+          101,
+          1,
+          join(install, 'bin'),
+          join(install, 'bin', 'game')
+        )
+      )
     ).toEqual([101])
   })
 
   it('finds an interpreter with cwd inside the install and no game argv', () => {
-    expect(
-      find(nativeProcess(301, 1, install, '/usr/bin/python3'))
-    ).toEqual([301])
+    expect(find(nativeProcess(301, 1, install, '/usr/bin/python3'))).toEqual([
+      301
+    ])
   })
 
   it('finds a script that is not executable when an interpreter runs it', () => {
@@ -137,9 +142,9 @@ describePosix('findNativeGamePids', () => {
     mkdirSync(join(root, 'Bar'), { recursive: true })
     writeFileSync(outside, '')
 
-    expect(
-      find(nativeProcess(600, 1, root, '/usr/bin/love', outside))
-    ).toEqual([])
+    expect(find(nativeProcess(600, 1, root, '/usr/bin/love', outside))).toEqual(
+      []
+    )
   })
 
   it('terminates the matched processes', () => {

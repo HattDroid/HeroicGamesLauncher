@@ -330,10 +330,7 @@ describe('pickLaunchCandidate', () => {
       'a native binary over a script',
       'linux',
       'game',
-      [
-        candidate('start.sh', 'script', 2000),
-        candidate('game', 'linux', 1000)
-      ]
+      [candidate('start.sh', 'script', 2000), candidate('game', 'linux', 1000)]
     ],
     [
       'the game over the Unity debug players',
@@ -773,7 +770,12 @@ describe('steamToolPrefix', () => {
   const compatdata = '/lib/steamapps/compatdata/10'
 
   it.each([
-    ['uses compatdata for Proton', { wineVersion: proton }, install, compatdata],
+    [
+      'uses compatdata for Proton',
+      { wineVersion: proton },
+      install,
+      compatdata
+    ],
     [
       'points plain Wine at pfx',
       { wineVersion: wine },
