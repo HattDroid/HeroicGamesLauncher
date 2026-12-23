@@ -1,5 +1,6 @@
 import { join } from 'path'
-import graceful_fs, { readFileSync } from 'graceful-fs'
+import { tmpdir } from 'os'
+import { mkdtempSync, readFileSync, rmSync } from 'graceful-fs'
 import { axiosClient } from 'backend/utils'
 import { downloadFile } from 'backend/wine/runtimes/runtimes'
 import { describeSkipOnWindows } from 'backend/__tests__/skip'
@@ -20,25 +21,17 @@ describeSkipOnWindows('downloadFile', () => {
       status: 200,
       data: expectedData
     })
-    jest
-      .spyOn(graceful_fs, 'writeFile')
-      .mockImplementation(
-        (
-          path: any,
-          data: any,
-          callback: (err: NodeJS.ErrnoException | null) => void
-        ) => {
-          callback(null)
-        }
-      )
 
-    const tmpFileName = '/tmp/someFile'
-    await expect(downloadFile(testUrl, tmpFileName)).resolves.toBeUndefined()
-    expect(graceful_fs.writeFile).toBeCalledWith(
-      tmpFileName,
-      expectedData,
-      expect.anything()
+    const folder = mkdtempSync(join(tmpdir(), 'zero-'))
+    const file = join(folder, 'someFile')
+    await expect(downloadFile(testUrl, file)).resolves.toBeUndefined()
+    expect(readFileSync(file)).toEqual(expectedData)
+
+    // A folder can't be written to
+    await expect(downloadFile(testUrl, folder)).rejects.toThrow(
+      'Failed to save downloaded data to file'
     )
+    rmSync(folder, { recursive: true })
   })
 
   it('Axios error', async () => {
@@ -64,25 +57,6 @@ describeSkipOnWindows('downloadFile', () => {
     })
     await expect(downloadFile(testUrl, '')).rejects.toEqual(
       Error(`Failed to download ${testUrl}: HTTP error code 404`)
-    )
-  })
-
-  it('writeFile error', async () => {
-    const expectedData = readFileSync(
-      join(__dirname, 'test_data/TestArchive.tar.xz')
-    )
-
-    jest.spyOn(axiosClient, 'get').mockResolvedValue({
-      status: 200,
-      data: expectedData
-    })
-
-    jest.spyOn(graceful_fs, 'writeFile').mockImplementation((fn, data, cb) => {
-      cb({ stack: 'Mocked error stack' } as Error)
-    })
-
-    await expect(downloadFile(testUrl, '')).rejects.toEqual(
-      Error('Failed to save downloaded data to file: Mocked error stack')
     )
   })
 })

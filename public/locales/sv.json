@@ -2010,7 +2010,7 @@
       },
       "catalog": {
         "added": {
-          "message": "Spelet har lagts till i din samling ”heroic” på itch.io.",
+          "message": "Spelet har lagts till i din samling på itch.io.",
           "title": "Spelet har lagts till i din katalog"
         },
         "failed": {

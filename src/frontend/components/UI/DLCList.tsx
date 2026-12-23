@@ -7,7 +7,7 @@ import { install } from 'frontend/helpers/library'
 import { GameInfo, Runner } from 'common/types'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { hasProgress } from 'frontend/hooks/hasProgress'
+import { hasProgress } from 'frontend/state/InstallProgress'
 import DownIcon from 'frontend/assets/down-icon.svg?react'
 import StopIcon from 'frontend/assets/stop-icon.svg?react'
 import StopIconAlt from 'frontend/assets/stop-icon-alt.svg?react'
@@ -28,7 +28,7 @@ const DLC = ({ dlc, runner, mainAppInfo, onClose }: DLCProps) => {
   const [dlcInfo, setDlcInfo] = useState<GameInfo | null>(null)
   const [dlcSize, setDlcSize] = useState<number>(0)
   const [refreshing, setRefreshing] = useState(true)
-  const [progress] = hasProgress(dlc.app_name, runner)
+  const progress = hasProgress(dlc.app_name, runner)
 
   const isInstalled = dlcInfo?.is_installed
 
@@ -54,9 +54,6 @@ const DLC = ({ dlc, runner, mainAppInfo, onClose }: DLCProps) => {
         runner,
         mainAppInfo.install.platform
       )
-      if (!info) {
-        return
-      }
       setDlcSize(info?.manifest?.download_size || 0)
       setRefreshing(false)
     }
@@ -81,7 +78,6 @@ const DLC = ({ dlc, runner, mainAppInfo, onClose }: DLCProps) => {
       onClose()
       install({
         isInstalling,
-        previousProgress: null,
         progress,
         showDialogModal,
         t,

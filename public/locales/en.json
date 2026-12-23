@@ -2302,7 +2302,7 @@
     "itchio": {
       "catalog": {
         "added": {
-          "message": "The game was added to your \"heroic\" collection on itch.io.",
+          "message": "The game was added to your collection on itch.io.",
           "title": "Added to your catalog"
         },
         "failed": {

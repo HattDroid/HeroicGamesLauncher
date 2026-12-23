@@ -57,7 +57,6 @@ export default function ThirdPartyDialog({
     backdropClick()
     return install({
       gameInfo,
-      previousProgress: {} as InstallProgress,
       progress: {} as InstallProgress,
       installPath: 'thirdParty',
       isInstalling: false,

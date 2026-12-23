@@ -2,12 +2,12 @@ import { axiosClient, extractFiles } from 'backend/utils'
 import {
   existsSync,
   mkdirSync,
-  writeFile,
   readFileSync,
   unlinkSync,
   writeFileSync,
   rmSync
 } from 'graceful-fs'
+import { writeFile } from 'fs/promises'
 import { join } from 'path'
 import { logError, logInfo, LogPrefix } from 'backend/logger'
 import { Runtime, RuntimeName } from 'common/types'
@@ -24,41 +24,12 @@ async function downloadFile(url: string, filePath: string) {
       `Failed to download ${url}: HTTP error code ${response.status}`
     )
   }
-  return new Promise<void>((res, rej) => {
-    writeFile(filePath, response.data, (err) => {
-      if (err) {
-        rej(new Error(`Failed to save downloaded data to file: ${err.stack}`))
-      }
-      res()
-    })
+  await writeFile(filePath, response.data).catch((error) => {
+    throw new Error(`Failed to save downloaded data to file: ${error}`)
   })
 }
 
-async function extractTarFile(
-  filePath: string,
-  options?: { extractedPath?: string; strip?: number }
-) {
-  if (!existsSync(filePath)) {
-    throw new Error('Specified file does not exist: ' + filePath)
-  }
-
-  let extractedPath = options?.extractedPath ?? ''
-  if (!extractedPath) {
-    const splitPath = filePath.split('.tar')
-    splitPath.pop()
-    extractedPath = splitPath.join('.tar')
-  }
-  mkdirSync(extractedPath, { recursive: true })
-  const strip = options?.strip
-
-  return extractFiles({
-    path: filePath,
-    destination: extractedPath,
-    strip: strip || 0
-  })
-}
-
-export { downloadFile, extractTarFile }
+export { downloadFile }
 
 async function _get(): Promise<Runtime[]> {
   mkdirSync(runtimePath, { recursive: true })
@@ -89,14 +60,14 @@ async function download(name: RuntimeName): Promise<boolean> {
 
     const extractedFolderPath = join(runtimePath, name)
 
-    if (existsSync(extractedFolderPath)) {
-      rmSync(extractedFolderPath, { recursive: true })
-    }
-
-    await extractTarFile(tarFilePath, {
-      extractedPath: extractedFolderPath,
+    rmSync(extractedFolderPath, { recursive: true, force: true })
+    mkdirSync(extractedFolderPath, { recursive: true })
+    const { error } = await extractFiles({
+      path: tarFilePath,
+      destination: extractedFolderPath,
       strip: 1
     })
+    if (error !== undefined) throw new Error(error)
 
     writeFileSync(
       join(extractedFolderPath, 'current_version'),

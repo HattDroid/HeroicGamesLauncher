@@ -21,8 +21,7 @@ import {
   PinOff
 } from 'lucide-react'
 import { getGameInfo, handleQuit } from 'frontend/helpers'
-import { hasProgress } from 'frontend/hooks/hasProgress'
-import { useInstallProgress } from 'frontend/state/InstallProgress'
+import { hasProgress, useInstallProgress } from 'frontend/state/InstallProgress'
 import { DownloadManagerState, Runner, DMQueueElement } from 'common/types'
 import { Icon } from 'frontend/components/UI/basics'
 import { ProgressBar } from 'frontend/components/UI/UpdateComponent'
@@ -114,7 +113,7 @@ export const CurrentDownload = React.memo(function CurrentDownload({
   state,
   moving = false
 }: Props) {
-  const [progress] = hasProgress(appName, runner)
+  const progress = hasProgress(appName, runner)
   const liveProgress = useInstallProgress((s) => s[`${appName}_${runner}`])
   const isPaused = state ? ['idle', 'paused'].includes(state) : false
   const hasStarted =

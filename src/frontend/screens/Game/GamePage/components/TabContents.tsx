@@ -167,7 +167,7 @@ export const CompatibilityInfo = ({ gameInfo }: CompatibilityInfoProps) => {
   if (steamInfo.compatibilityLevel) {
     const protonDBurl = wikiInfo?.pcgamingwiki?.steamID
       ? `https://www.protondb.com/app/${wikiInfo.pcgamingwiki.steamID}`
-      : `https://www.protondb.com/search?q=${gameInfo.title}`
+      : `https://www.protondb.com/search?q=${encodeURIComponent(gameInfo.title)}`
 
     items.push({
       glyph: Wine,

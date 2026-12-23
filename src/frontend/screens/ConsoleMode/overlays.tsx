@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 import { sendKill, writeConfig } from 'frontend/helpers'
 import { install, launch } from 'frontend/helpers/library'
-import { hasProgress } from 'frontend/hooks/hasProgress'
+import { hasProgress } from 'frontend/state/InstallProgress'
 import { hasStatus } from 'frontend/hooks/game'
 import ContextProvider from 'frontend/state/ContextProvider'
 import type { GameInfo, InstallPlatform, WineInstallation } from 'common/types'
@@ -261,7 +261,7 @@ type FocusKey = 'platform' | 'wine' | 'cancel' | 'install'
 export function InstallOverlay({ game, onDismiss }: OverlayProps) {
   const { t } = useTranslation()
   const { platform, isLinuxArm } = useContext(ContextProvider)
-  const [progress] = hasProgress(game.app_name, game.runner)
+  const progress = hasProgress(game.app_name, game.runner)
   const { layout } = useGamepadInfo()
 
   const isWin = platform === 'win32'
@@ -340,7 +340,6 @@ export function InstallOverlay({ game, onDismiss }: OverlayProps) {
       }
       void install({
         gameInfo: game,
-        previousProgress: null,
         progress,
         installPath: installPath || 'default',
         isInstalling: false,

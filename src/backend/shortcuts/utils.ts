@@ -10,7 +10,7 @@ import { join, parse } from 'path'
 import { fileURLToPath } from 'url'
 import { libraryManagerMap } from '../storeManagers'
 import { downloadFile } from 'backend/utils'
-import { createAbortController } from 'backend/utils/aborthandler/aborthandler'
+import { logWarning, LogPrefix } from 'backend/logger'
 import { heroicIconFolder as iconsFolder } from 'backend/constants/paths'
 
 function createImage(
@@ -27,23 +27,17 @@ function createImage(
   return
 }
 
-function downloadImage(
+async function downloadImage(
   imageURL: string,
   outputFilePath: string
-): string | undefined {
+): Promise<string | undefined> {
   try {
     // Preset artwork and user-picked images live on disk, not on the network.
     if (imageURL.startsWith('file://')) {
       copyFileSync(fileURLToPath(imageURL), outputFilePath)
       return
     }
-    void downloadFile({
-      url: imageURL,
-      dest: outputFilePath,
-      abortSignal: createAbortController(imageURL).signal
-    }).catch((error) => {
-      console.log(`Downloading of ${imageURL} failed:`, error)
-    })
+    await downloadFile({ url: imageURL, dest: outputFilePath })
   } catch (error) {
     return `Downloading of ${imageURL} failed with:\n${error}`
   }
@@ -85,7 +79,8 @@ async function getIcon(appName: string, gameInfo: GameInfo) {
   }
 
   if (!checkImageExistsAlready(icon)) {
-    downloadImage(image, icon)
+    const error = await downloadImage(image, icon)
+    if (error) logWarning(error, LogPrefix.Shortcuts)
   }
   return icon
 }

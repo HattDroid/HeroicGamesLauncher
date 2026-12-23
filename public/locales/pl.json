@@ -2552,7 +2552,7 @@
       },
       "catalog": {
         "added": {
-          "message": "Gra została dodana do Twojej kolekcji \"heroic\" na itch.io.",
+          "message": "Gra została dodana do Twojej kolekcji na itch.io.",
           "title": "Dodano do Twojego katalogu"
         },
         "failed": {

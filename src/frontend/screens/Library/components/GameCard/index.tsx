@@ -31,7 +31,6 @@ import {
   X
 } from 'lucide-react'
 import {
-  getGameInfo,
   getProgress,
   getStoreName,
   sendKill
@@ -50,12 +49,12 @@ import {
   Tooltip
 } from 'frontend/components/UI'
 import ContextMenu, { Item } from '../ContextMenu'
-import { hasProgress } from 'frontend/hooks/hasProgress'
 
 import classNames from 'classnames'
 import { CloudSyncStatus } from 'frontend/components/UI/CloudSyncStatus'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
 import { getImageFormatting } from './constants'
+import { hasProgress } from 'frontend/state/InstallProgress'
 import { hasStatus } from 'frontend/hooks/game'
 import { useIsNearViewport } from 'frontend/hooks'
 import fallBackImage from 'frontend/assets/heroic_card.jpg'
@@ -125,10 +124,9 @@ const FullGameCard = ({
   grid,
   isRecent,
   justPlayed,
-  gameInfo: gameInfoFromProps,
+  gameInfo,
   dataTour
 }: Card) => {
-  const [gameInfo, setGameInfo] = useState<GameInfo>(gameInfoFromProps)
   const [showUninstallModal, setShowUninstallModal] = useState(false)
   const [isLaunching, setIsLaunching] = useState(false)
   // A cover fetched from the store API to replace a missing/unreachable Steam
@@ -162,12 +160,10 @@ const FullGameCard = ({
     runner,
     is_installed: isInstalled,
     install: gameInstallInfo
-  } = { ...gameInfoFromProps }
-  const title = gameInfoFromProps.overrides?.title || gameInfoFromProps.title
-  const art_cover =
-    gameInfoFromProps.overrides?.art_cover || gameInfoFromProps.art_cover
-  const cover =
-    gameInfoFromProps.overrides?.art_square || gameInfoFromProps.art_square
+  } = gameInfo
+  const title = gameInfo.overrides?.title || gameInfo.title
+  const art_cover = gameInfo.overrides?.art_cover || gameInfo.art_cover
+  const cover = gameInfo.overrides?.art_square || gameInfo.art_square
 
   // Steam's library_600x900 portrait is often missing
   // only after its real CDN URL fails fetch a wiki portrait.
@@ -205,7 +201,7 @@ const FullGameCard = ({
     (itchioStatus === 'free' || itchioStatus === 'unowned')
   const itchioLocked = itchioStatus === 'unowned' && !isInstalled
 
-  const [progress, previousProgress] = hasProgress(appName, runner)
+  const progress = hasProgress(appName, runner)
   const units = useDisplayUnits((state) => state.units)
   const installSizeBytes = gameInstallInfo?.install_size_bytes
   const size =
@@ -217,18 +213,7 @@ const FullGameCard = ({
 
   const isBrowserGame = gameInfo.install.platform === 'Browser'
 
-  useEffect(() => {
-    setIsLaunching(false)
-    // The status is not known yet right after mounting
-    if (!status) return
-    const updateGameInfo = async () => {
-      const newInfo = await getGameInfo(appName, runner)
-      if (newInfo) {
-        setGameInfo(newInfo)
-      }
-    }
-    updateGameInfo()
-  }, [status])
+  useEffect(() => setIsLaunching(false), [status])
 
   const handleUpdate = () => {
     if (gameInfo.runner !== 'sideload') void updateGame({ appName, runner, gameInfo })
@@ -258,7 +243,7 @@ const FullGameCard = ({
         title: t('itchio.catalog.added.title', 'Added to your catalog'),
         message: t(
           'itchio.catalog.added.message',
-          'The game was added to your "heroic" collection on itch.io.'
+          'The game was added to your collection on itch.io.'
         ),
         buttons: [{ text: t2('box.ok', 'OK') }]
       })
@@ -295,13 +280,13 @@ const FullGameCard = ({
     })
   }
 
-  const isInstalling = ['installing', 'updating', 'extracting'].includes(status!)
+  const isInstalling = ['installing', 'updating', 'extracting'].includes(status)
   const isUpdating = status === 'updating'
   const isPlaying = status === 'playing'
   const isQueued = status === 'queued'
   const isUninstalling = status === 'uninstalling'
   const notAvailable = status === 'notAvailable'
-  const haveStatus = STATUSES_ON_CARD.includes(status!)
+  const haveStatus = STATUSES_ON_CARD.includes(status)
 
   // A move fills the cover in like an install does.
   const installingGrayscale =
@@ -374,7 +359,7 @@ const FullGameCard = ({
         disabled:
           isLaunching ||
           ['syncing-saves', 'launching', 'winetricks', 'redist'].includes(
-            status!
+            status
           ),
         onClick: play
       }
@@ -573,7 +558,7 @@ const FullGameCard = ({
               variant="success"
               onOverlay
               className={classNames('gameCardStatus', {
-                'gameCardStatus--pending': PENDING_STATUSES.includes(status!)
+                'gameCardStatus--pending': PENDING_STATUSES.includes(status)
               })}
             >
               {label}
@@ -728,7 +713,6 @@ const FullGameCard = ({
         gameInfo,
         installPath: folder || 'default',
         isInstalling,
-        previousProgress,
         progress,
         t,
         showDialogModal
@@ -748,15 +732,18 @@ const FullGameCard = ({
       setIsLaunching(true)
       const isOffline = connectivity.status !== 'online'
       const notPlayableOffline = isOffline && !gameInfo.canRunOffline
-      await launch({
-        appName,
-        t,
-        runner,
-        hasUpdate,
-        showDialogModal,
-        notPlayableOffline
-      })
-      setIsLaunching(false)
+      try {
+        await launch({
+          appName,
+          t,
+          runner,
+          hasUpdate,
+          showDialogModal,
+          notPlayableOffline
+        })
+      } finally {
+        setIsLaunching(false)
+      }
     }
     return
   }

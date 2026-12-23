@@ -60,6 +60,9 @@ const storage = window.localStorage
 const nonAvailbleGames = storage.getItem('nonAvailableGames') || '[]'
 const nonAvailbleGamesArray = JSON.parse(nonAvailbleGames)
 
+export const isKnownAsNonAvailable = (appName: string): boolean =>
+  nonAvailbleGamesArray.includes(appName)
+
 export async function handleNonAvailableGames(appName: string, runner: Runner) {
   let gameAvailable: boolean
 

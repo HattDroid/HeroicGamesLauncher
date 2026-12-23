@@ -67,7 +67,7 @@ export default function GamesSubmenu({
   onShowModifyInstall,
   gameInfo
 }: Props) {
-  const { refresh, platform, libraryStatus, showDialogModal } =
+  const { refreshLibrary, platform, libraryStatus, showDialogModal } =
     useContext(ContextProvider)
   const { openGameCategoriesModal } = useGlobalState.keys(
     'openGameCategoriesModal'
@@ -84,7 +84,7 @@ export default function GamesSubmenu({
   const [showUninstallModal, setShowUninstallModal] = useState(false)
   const [showSteamMoveModal, setShowSteamMoveModal] = useState(false)
   const [protonDBurl, setProtonDBurl] = useState(
-    `https://www.protondb.com/search?q=${title}`
+    `https://www.protondb.com/search?q=${encodeURIComponent(title)}`
   )
   const { t } = useTranslation('gamepage')
   const isSideloaded = runner === 'sideload'
@@ -181,7 +181,7 @@ export default function GamesSubmenu({
       const path = await pickFolder(t('box.change.path'))
       if (!path) return
       await window.api.changeInstallPath({ appName, path, runner })
-      await refresh(runner)
+      await refreshLibrary({ library: runner })
     })
 
   const handleRepair = () =>
@@ -402,7 +402,7 @@ export default function GamesSubmenu({
           {!isSideloaded && storeUrl && (
             <NavLink
               className="MenuItem MenuItem--default"
-              to={`/store-page?store-url=${storeUrl}`}
+              to={`/store-page?store-url=${encodeURIComponent(storeUrl)}`}
             >
               <span className="MenuItem__icon">
                 <Icon glyph={ShoppingCart} size="md" />

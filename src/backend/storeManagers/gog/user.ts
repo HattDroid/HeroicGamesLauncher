@@ -80,7 +80,7 @@ export class GOGUser {
       .get(`https://users.gog.com/users/${user.user_id}`, {
         headers: {
           Authorization: `Bearer ${user.access_token}`,
-          'User-Agent': `HeroicGamesLauncher/${app.getVersion()}`
+          'User-Agent': `ZeroGameLauncher/${app.getVersion()}`
         }
       })
       .catch((error) => {

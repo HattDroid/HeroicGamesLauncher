@@ -270,15 +270,21 @@ interface SystemInformation {
   }
 }
 
-let cachedSystemInfo: SystemInformation | null = null
+let cachedSystemInfo: Promise<SystemInformation> | null = null
 
 /**
  * Gathers information about various system components
  * @param cache Whether cached information should be returned if possible
  */
 async function getSystemInfo(cache = true): Promise<SystemInformation> {
-  if (cache && cachedSystemInfo) return cachedSystemInfo
+  if (!cache || !cachedSystemInfo) {
+    cachedSystemInfo = readSystemInfo()
+    cachedSystemInfo.catch(() => (cachedSystemInfo = null))
+  }
+  return cachedSystemInfo
+}
 
+async function readSystemInfo(): Promise<SystemInformation> {
   const cpus = os.cpus()
   const [
     memory,
@@ -301,7 +307,7 @@ async function getSystemInfo(cache = true): Promise<SystemInformation> {
   ])
   const deckInfo = getSteamDeckInfo(cpus, gpus)
 
-  const sysinfo: SystemInformation = {
+  return {
     CPU: {
       model: cpus[0].model,
       // FIXME: Technically the user could be on a server with more than one
@@ -325,15 +331,13 @@ async function getSystemInfo(cache = true): Promise<SystemInformation> {
     isAppImage: !!process.env.APPIMAGE,
     softwareInUse: {
       heroicVersion: getHeroicVersion(),
-      legendaryVersion: legendaryVersion,
-      gogdlVersion: gogdlVersion,
-      cometVersion: cometVersion,
-      nileVersion: nileVersion,
-      aureliaVersion: aureliaVersion
+      legendaryVersion,
+      gogdlVersion,
+      cometVersion,
+      nileVersion,
+      aureliaVersion
     }
   }
-  cachedSystemInfo = sysinfo
-  return sysinfo
 }
 
 async function formatSystemInfo(info: SystemInformation): Promise<string> {

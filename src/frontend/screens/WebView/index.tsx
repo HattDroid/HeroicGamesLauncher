@@ -408,9 +408,11 @@ export default function WebView() {
     )
   }
 
+  // The page of a game uses the login of its store
   const partition =
     store ??
-    (runner === 'legendary' ? 'epic' : runner === 'nile' ? 'amazon' : runner)
+    (runner === 'legendary' ? 'epic' : runner === 'nile' ? 'amazon' : runner) ??
+    Object.keys(STORE_DOMAINS).find((name) => isStoreUrl(startUrl, name))
   const isItchioPage =
     store === 'itchio' ||
     (pathname.includes('store-page') && startUrl.includes('itch.io'))

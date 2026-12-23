@@ -30,7 +30,7 @@ import {
   LogPrefix
 } from 'backend/logger'
 import { sendFrontendMessage } from 'backend/ipc'
-import { downloadFile, spawnAsync } from 'backend/utils'
+import { downloadFile, startWindowsProcess } from 'backend/utils'
 import { isWindows } from 'backend/constants/environment'
 import {
   gamesConfigPath,
@@ -236,17 +236,14 @@ export async function runPresetInstaller(
   const { silentArgs, env = {} } = preset.launcher.installer
   const canInstallSilently = Boolean(silentArgs?.length)
   const args = getPresetInstallerArgs(preset, silent && canInstallSilently)
-  const installerEnv = { ...process.env, ...env }
   const logWriter = await createGameLogWriter(appName, 'sideload', 'install')
 
   try {
     if (isWindows) {
-      const result = await spawnAsync(
-        installerPath,
-        args,
-        { env: installerEnv },
-        (data) => logWriter.writeString(data)
-      )
+      // Shows Windows' question for administrator rights where needed
+      const result = await startWindowsProcess(installerPath, args, {
+        ignoreChildren: true
+      })
       // A null code means the installer was killed by a signal, which is a
       // failure too, so both branches treat anything but 0 the same way.
       if (result.code !== 0) {

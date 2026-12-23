@@ -557,7 +557,6 @@ async function addNonSteamGameViaSteamClient(props: {
       const { exe, startDir, launchOptions } =
         await buildShortcutEntryConfig(gameInfo)
 
-
       appId = await addShortcutViaSteamClient({
         name: gameInfo.title,
         exe,
@@ -667,7 +666,6 @@ async function addNonSteamGame(game: Game): Promise<boolean> {
     if (!alreadyAdded) {
       const { exe, startDir, launchOptions } =
         await buildShortcutEntryConfig(gameInfo)
-
 
       const addedViaUrlHandler = await addNonSteamGameViaUrlHandler({
         gameInfo,

@@ -36,7 +36,7 @@ async function getJson<T>(url: string, token?: string, timeout = 15000) {
   const { data } = await axios.get<T>(url, {
     timeout,
     headers: {
-      'User-Agent': `HeroicGamesLauncher/${app.getVersion()}`,
+      'User-Agent': `ZeroGameLauncher/${app.getVersion()}`,
       ...(token && { Authorization: `Bearer ${token}` })
     }
   })

@@ -739,17 +739,24 @@ export const quoteWindowsArg = (arg: string) =>
 /**
  * Runs a Windows program and waits for it, optionally asking for administrator
  * rights. Everything is quoted: game folders often have spaces in their path.
+ * @param options.ignoreChildren Don't wait for what the program started, such
+ *   as a store client which opens after its installation
  */
 export const startWindowsProcess = async (
   exe: string,
   args: string[],
-  { asAdmin = false, cwd }: { asAdmin?: boolean; cwd?: string } = {}
+  {
+    asAdmin = false,
+    ignoreChildren = false,
+    cwd
+  }: { asAdmin?: boolean; ignoreChildren?: boolean; cwd?: string } = {}
 ) => {
   const quotedArgs = args.map((arg) =>
     quotePowerShell(arg.includes(' ') ? quoteWindowsArg(arg) : arg)
   )
   const script = [
-    `$p = Start-Process -FilePath ${quotePowerShell(exe)} -Wait -PassThru`,
+    `$p = Start-Process -FilePath ${quotePowerShell(exe)} -PassThru`,
+    !ignoreChildren && '-Wait',
     asAdmin && '-Verb RunAs',
     args.length && `-ArgumentList ${quotedArgs.join(',')}`
   ]
@@ -757,7 +764,11 @@ export const startWindowsProcess = async (
     .join(' ')
   return spawnAsync(
     'powershell',
-    ['-NoProfile', '-Command', `${script}; if (!$p) { exit 1 }; exit $p.ExitCode`],
+    [
+      '-NoProfile',
+      '-Command',
+      `${script}; if (!$p) { exit 1 }; $null = $p.Handle; $p.WaitForExit(); exit $p.ExitCode`
+    ],
     { cwd }
   )
 }

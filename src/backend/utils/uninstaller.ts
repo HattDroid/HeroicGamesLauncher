@@ -1,18 +1,23 @@
 import { GlobalConfig } from 'backend/config'
 import {
   defaultWinePrefix,
-  gamesConfigPath,
   sharedWinePrefix
 } from 'backend/constants/paths'
 import { notify } from 'backend/dialog/dialog'
-import { logError, logInfo, LogPrefix } from 'backend/logger'
+import { GameConfig } from 'backend/game_config'
+import {
+  getLogFilePath,
+  logError,
+  logInfo,
+  LogPrefix
+} from 'backend/logger'
 import { libraryManagerMap } from 'backend/storeManagers'
 import { sendGameStatusUpdate } from 'backend/utils'
 import { Runner } from 'common/types'
 import { Event } from 'electron'
 import { existsSync, readdirSync, rmSync } from 'graceful-fs'
 import i18next from 'i18next'
-import { join } from 'path'
+import { dirname } from 'path'
 
 export const removePrefix = async (appName: string, runner: Runner) => {
   const { winePrefix } = await libraryManagerMap[runner]
@@ -53,11 +58,13 @@ export const removePrefix = async (appName: string, runner: Runner) => {
   rmSync(winePrefix, { recursive: true })
 }
 
-const removeSettingsAndLogs = (appName: string) => {
-  for (const ending of ['.json', '.log', '-lastPlay.log']) {
-    logInfo(`Removing ${appName}${ending}`, LogPrefix.Backend)
-    rmSync(join(gamesConfigPath, appName + ending), { force: true })
-  }
+const removeSettingsAndLogs = (appName: string, runner: Runner) => {
+  logInfo(`Removing settings and logs of ${appName}`, LogPrefix.Backend)
+  GameConfig.remove(appName)
+  rmSync(dirname(getLogFilePath({ appName, runner })), {
+    recursive: true,
+    force: true
+  })
 }
 
 export const uninstallGameCallback = async (
@@ -79,7 +86,7 @@ export const uninstallGameCallback = async (
   try {
     await game.uninstall({ shouldRemovePrefix })
     if (shouldRemovePrefix) await removePrefix(appName, runner)
-    if (shouldRemoveSetting) removeSettingsAndLogs(appName)
+    if (shouldRemoveSetting) removeSettingsAndLogs(appName, runner)
 
     notify({ title, body: i18next.t('notify.uninstalled') })
     logInfo('Finished uninstalling', LogPrefix.Backend)

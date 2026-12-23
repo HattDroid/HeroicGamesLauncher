@@ -106,7 +106,7 @@ const fetchFeed = async (
 ): Promise<CatalogProduct[]> => {
   const { data } = await axios.get<ImpactCatalogFeed>(url, {
     timeout: 30000,
-    headers: { 'User-Agent': `HeroicGamesLauncher/${app.getVersion()}` }
+    headers: { 'User-Agent': `ZeroGameLauncher/${app.getVersion()}` }
   })
   const products = new Map<string, CatalogProduct>()
   for (const item of data.Items ?? []) {

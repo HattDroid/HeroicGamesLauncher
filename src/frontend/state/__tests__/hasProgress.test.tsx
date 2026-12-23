@@ -46,42 +46,42 @@ async function clearProgress() {
 
 describe('hasProgress', () => {
   it('does not regress when a late update reports a lower percent', async () => {
-    const { hasProgress } = await import('../hasProgress')
+    const { hasProgress } = await import('../../state/InstallProgress')
     const { result } = renderHook(() => hasProgress('game-1', 'legendary'))
 
     sendProgress(50)
-    expect(result.current[0].percent).toBe(50)
+    expect(result.current.percent).toBe(50)
 
     sendProgress(7)
-    expect(result.current[0].percent).toBe(50)
+    expect(result.current.percent).toBe(50)
 
     sendProgress(60)
-    expect(result.current[0].percent).toBe(60)
+    expect(result.current.percent).toBe(60)
   })
 
   it('does not reset the clamp on a zero update within the same sequence', async () => {
-    const { hasProgress } = await import('../hasProgress')
+    const { hasProgress } = await import('../../state/InstallProgress')
     const { result } = renderHook(() => hasProgress('game-1', 'legendary'))
 
     sendProgress(80)
-    expect(result.current[0].percent).toBe(80)
+    expect(result.current.percent).toBe(80)
 
     sendProgress(0)
-    expect(result.current[0].percent).toBe(80)
+    expect(result.current.percent).toBe(80)
   })
 
   it('shows a low percent from a new install after the previous one was cleared', async () => {
-    const { hasProgress } = await import('../hasProgress')
+    const { hasProgress } = await import('../../state/InstallProgress')
     const { result } = renderHook(() => hasProgress('game-1', 'legendary'))
 
     sendProgress(80)
-    expect(result.current[0].percent).toBe(80)
+    expect(result.current.percent).toBe(80)
 
     await clearProgress()
 
     // No zero update and no stored previous progress: the new sequence
     // starts from its own counter once the store entry was cleared.
     sendProgress(5)
-    expect(result.current[0].percent).toBe(5)
+    expect(result.current.percent).toBe(5)
   })
 })

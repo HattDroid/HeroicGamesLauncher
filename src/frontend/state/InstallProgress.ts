@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { create } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
 
@@ -46,3 +47,13 @@ export function clearInstallProgress(appName: string, runner?: Runner) {
 export const useInstallProgress = <T>(
   selector: Parameters<typeof useShallow<StoreType, T>>[0]
 ) => useInstallProgressRaw(useShallow(selector))
+
+const NO_PROGRESS: InstallProgress = { eta: '00:00:00', percent: 0 }
+
+/** The last known progress of an install, which stays while it is paused */
+export function hasProgress(appName: string, runner: Runner): InstallProgress {
+  const live = useInstallProgress((state) => state[storeKey(appName, runner)])
+  const last = useRef(NO_PROGRESS)
+  if (live) last.current = live
+  return last.current
+}

@@ -31,10 +31,9 @@ import {
 import { getIntlLocale, getStoreName } from 'frontend/helpers'
 import { handleStopInstallation } from 'frontend/helpers/library'
 import { pressable } from 'frontend/helpers/pressable'
-import { hasProgress } from 'frontend/hooks/hasProgress'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
-import { useInstallProgress } from 'frontend/state/InstallProgress'
+import { hasProgress, useInstallProgress } from 'frontend/state/InstallProgress'
 import { getProgressSummary, rowAmountUnits } from './format'
 
 interface Props {
@@ -87,7 +86,7 @@ export default function DownloadItem({
 
   const { params, addToQueueTime, endTime, type, startTime, status } = element
   const { appName, runner, path, size, sizeBytes, platformToInstall } = params
-  const [progress] = hasProgress(appName, runner)
+  const progress = hasProgress(appName, runner)
   const hasStarted = useInstallProgress((state) => {
     const live = state[`${appName}_${runner}`]
     return !!live?.downSpeed || !!live?.percent
@@ -119,12 +118,12 @@ export default function DownloadItem({
   // lose focus from the button when using a game controller
   const onMainAction = () => {
     if (finished) return openGamePage()
-    if (canceled) handleClearItem?.(appName)
+    if (canceled && handleClearItem) return handleClearItem(appName)
 
     if (!isCurrent && !waitingPaused) {
       window.api.removeFromDMQueue(appName)
-    } else if (gameInfo.folder_name) {
-      void handleStopInstallation(
+    } else {
+      handleStopInstallation(
         appName,
         path,
         t,
@@ -141,12 +140,11 @@ export default function DownloadItem({
     else if (state === 'running') window.api.pauseCurrentDownload()
   }
 
-  const mainLabel =
-    finished || status === 'error'
-      ? t('Open')
-      : isCurrent || waitingPaused
-        ? t('button.cancel', 'Cancel')
-        : t('queue.label.remove', 'Remove from Downloads')
+  const mainLabel = finished
+    ? t('Open')
+    : isCurrent || waitingPaused
+      ? t('button.cancel', 'Cancel')
+      : t('queue.label.remove', 'Remove from Downloads')
   const pauseLabel = isPaused
     ? t('queue.label.resume', 'Resume download')
     : t('queue.label.pause', 'Pause download')
@@ -236,7 +234,7 @@ export default function DownloadItem({
         </Tooltip>
       )}
       {finished && isDlc ? (
-        <span className="DownloadItem__noAction">—</span>
+        <span className="DownloadItem__noAction">-</span>
       ) : (
         <Tooltip content={mainLabel}>
           <Button

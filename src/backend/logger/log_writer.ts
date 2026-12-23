@@ -1,5 +1,4 @@
-import { existsSync, renameSync } from 'fs'
-import fsPromises from 'fs/promises'
+import { appendFile, mkdir, rename } from 'fs/promises'
 import path from 'path'
 
 import { LogLevel, LogPrefix, formatLogMessage } from './formatter'
@@ -27,18 +26,12 @@ export default class LogWriter {
 
   readonly #isGeneralLog: boolean
 
-  /**
-   * Whether the log file was already written to by this writer. Used to rotate
-   * log files
-   */
-  #wasWrittenTo: boolean
+  /** Whether {@link logFilePath} was prepared for this writer */
+  #isPrepared = false
   /** Whether the log file was closed by calling {@link close} */
-  #isClosed: boolean
-  /**
-   * A {@link Promise} the writer waits for before writing new messages to the
-   * file. This is used in case a Promise is passed to {@link writeString}
-   */
-  #messageWaitPromise: Promise<unknown>
+  #isClosed = false
+  /** Messages are written one after the other, in the order they came in */
+  #queue: Promise<unknown> = Promise.resolve()
 
   public constructor(
     logFilePath: string,
@@ -49,27 +42,21 @@ export default class LogWriter {
     this.#outputToOsStreams = outputToOsStreams
     this.#logsDisabled = logsDisabled
     this.#isGeneralLog = logFilePath === getLogFilePath({})
-    this.#wasWrittenTo = false
-    this.#isClosed = false
-    this.#messageWaitPromise = Promise.resolve()
   }
 
   public get oldLogFilePath(): string {
     return this.logFilePath + '.old'
   }
 
-  /**
-   * Renames {@link logFilePath} to {@link oldLogFilePath} if it exists. If
-   * {@link oldLogFilePath} already exists, it is overwritten
-   */
-  #archiveOldLogFile() {
-    // NOTE: This function needs to be synchronous since, in practice, most
-    //       LogWriter users don't `await` the `logXXX` calls. If this function
-    //       would be async, Having two calls happen in quick succession will
-    //       make them both try to archive the log file, which doesn't go well
-    const haveToArchive = existsSync(this.logFilePath)
-    if (!haveToArchive) return
-    return renameSync(this.logFilePath, this.oldLogFilePath)
+  /** Keeps the previous log as {@link oldLogFilePath} */
+  async #prepareLogFile() {
+    if (this.#isPrepared) return
+    this.#isPrepared = true
+
+    await mkdir(path.dirname(this.logFilePath), { recursive: true })
+    await rename(this.logFilePath, this.oldLogFilePath).catch(() => undefined)
+    if (!this.#isGeneralLog)
+      logDebug(`Logging to file(s) ${this.logFilePath}`, LogPrefix.Backend)
   }
 
   /**
@@ -85,41 +72,23 @@ export default class LogWriter {
         `Attempted to write to log file "${this.logFilePath}" after it was closed`
       )
 
-    if (this.#logsDisabled && !forceLog) {
-      return
-    }
+    if (this.#logsDisabled && !forceLog) return
 
-    if (!this.#wasWrittenTo) {
-      this.#archiveOldLogFile()
+    // It may fail before its turn, which is handled below
+    if (message instanceof Promise) message.catch(() => undefined)
 
-      // print this message only once when a new log file is created and it's not the general log
-      if (!this.#isGeneralLog)
-        logDebug(`Logging to file(s) ${this.logFilePath}`, LogPrefix.Backend)
-      const dirname = path.dirname(this.logFilePath)
-      await fsPromises.mkdir(dirname, { recursive: true })
-    }
+    const write = this.#queue.then(async () => {
+      const text = await message
+      if (!text.trim().length) return
 
-    // Wait for any previously-submitted Promise<string>s to be written first
-    await this.#messageWaitPromise
-
-    // If our message is a Promise<string>, add it to the chain of `#messageWaitPromise`
-    // Any future calls to `writeString` will then wait on the new chain with
-    // this message added
-    if (message instanceof Promise) {
-      this.#messageWaitPromise = this.#messageWaitPromise.then(() => message)
-      message = await message
-    }
-
-    if (!message.trim().length) return
-
-    // Append a newline only if there isn't one already. This is used in favor
-    // of `.trim()`ing the message as it still allows for messages to insert
-    // additional whitespace if desired
-    const appendNewline = !message.endsWith('\n')
-    if (appendNewline) message += '\n'
-
-    await fsPromises.appendFile(this.logFilePath, message, 'utf-8')
-    this.#wasWrittenTo = true
+      await this.#prepareLogFile()
+      // Messages may bring their own line breaks
+      const line = text.endsWith('\n') ? text : `${text}\n`
+      await appendFile(this.logFilePath, line, 'utf-8')
+    })
+    // A message that fails must not block the next ones
+    this.#queue = write.catch(() => undefined)
+    return write
   }
 
   /**

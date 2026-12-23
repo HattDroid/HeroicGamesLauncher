@@ -17,6 +17,7 @@ import type {
   SteamCloudSyncStatus
 } from 'common/types/steam'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { toIntlLocale } from 'common/utils'
 import { formatSize } from 'common/format'
@@ -35,7 +36,7 @@ import type { GameInfo } from 'common/types'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 
 /** Icon shown for each sync outcome, in the library and in the modal. */
-export const CLOUD_SYNC_ICONS: Record<SteamCloudSyncState, LucideIcon> = {
+const CLOUD_SYNC_ICONS: Record<SteamCloudSyncState, LucideIcon> = {
   unknown: Cloud,
   ok: CloudCheck,
   // A plain circling arrow — a spinning cloud reads as odd. Arrows point
@@ -47,7 +48,7 @@ export const CLOUD_SYNC_ICONS: Record<SteamCloudSyncState, LucideIcon> = {
 }
 
 /** States that warrant the attention dot. */
-export function issueLevel(
+function issueLevel(
   state: SteamCloudSyncState
 ): 'none' | 'warning' | 'error' {
   if (state === 'conflicts' || state === 'failed') return 'error'
@@ -56,8 +57,7 @@ export function issueLevel(
 }
 
 /** One human-readable line per state, used as tooltip and modal heading. */
-export function useCloudSyncStateLabels(): Record<SteamCloudSyncState, string> {
-  const { t } = useTranslation()
+function getStateLabel(t: TFunction, state: SteamCloudSyncState) {
   return {
     unknown: t('cloudSync.state.unknown', 'Steam Cloud saves — not synced yet'),
     ok: t('cloudSync.state.ok', 'Steam Cloud saves are up to date'),
@@ -68,7 +68,7 @@ export function useCloudSyncStateLabels(): Record<SteamCloudSyncState, string> {
     ),
     incomplete: t('cloudSync.state.incomplete', 'Steam Cloud sync incomplete'),
     failed: t('cloudSync.state.failed', 'Steam Cloud sync failed')
-  }
+  }[state]
 }
 
 interface SteamCloudSyncPanelProps {
@@ -160,7 +160,6 @@ function CloudSyncAction({
 export function SteamCloudSyncPanel({ appName, status }: SteamCloudSyncPanelProps) {
   const { t, i18n } = useTranslation()
   const units = useDisplayUnits((state) => state.units)
-  const stateLabels = useCloudSyncStateLabels()
 
   const [current, setCurrent] = useState(status)
   const [busy, setBusy] = useState(false)
@@ -364,7 +363,7 @@ export function SteamCloudSyncPanel({ appName, status }: SteamCloudSyncPanelProp
           <Alert
             variant={stateAlert.variant}
             glyph={stateAlert.glyph}
-            title={stateLabels[current.state]}
+            title={getStateLabel(t, current.state)}
             className={`cloudSyncSummary state-${current.state}`}
           >
             <span title={lastSyncExact}>
@@ -502,16 +501,20 @@ interface CloudSyncStatusProps {
 /**
  * Steam Cloud sync indicator
  */
-export function CloudSyncStatus({ gameInfo, className }: CloudSyncStatusProps) {
-  const labels = useCloudSyncStateLabels()
+export function CloudSyncStatus(props: CloudSyncStatusProps) {
+  const { runner, is_installed } = props.gameInfo
+  // Every card of the library has one, so do nothing for the other stores
+  return runner === 'steam' && is_installed ? <SteamCloudBadge {...props} /> : null
+}
+
+function SteamCloudBadge({ gameInfo, className }: CloudSyncStatusProps) {
+  const { t } = useTranslation()
   const [status, setStatus] = useState<SteamCloudSyncStatus | null>(null)
   const { openGameSettingsModal } = useGlobalState.keys('openGameSettingsModal')
 
-  const { app_name: appName, runner } = gameInfo
-  const supported = runner === 'steam' && gameInfo.is_installed
+  const { app_name: appName } = gameInfo
 
   useEffect(() => {
-    if (!supported) return
     let cancelled = false
 
     void window.api.getSteamCloudSyncStatus(appName).then((result) => {
@@ -530,7 +533,7 @@ export function CloudSyncStatus({ gameInfo, className }: CloudSyncStatusProps) {
       cancelled = true
       removeListener()
     }
-  }, [supported, appName])
+  }, [appName])
 
   // Open settings on the saves tab
   const openSettings = useCallback(
@@ -542,19 +545,20 @@ export function CloudSyncStatus({ gameInfo, className }: CloudSyncStatusProps) {
     [openGameSettingsModal, gameInfo]
   )
 
-  if (!supported || !status) return null
+  if (!status) return null
 
   const Icon = CLOUD_SYNC_ICONS[status.state]
   const level = issueLevel(status.state)
+  const label = getStateLabel(t, status.state)
 
   return (
-    <Tooltip content={labels[status.state]} asChild>
+    <Tooltip content={label} asChild>
       <button
         type="button"
         className={`cloudSyncStatusButton state-${status.state}${
           className ? ` ${className}` : ''
         }`}
-        aria-label={labels[status.state]}
+        aria-label={label}
         onClick={openSettings}
       >
         <Icon />

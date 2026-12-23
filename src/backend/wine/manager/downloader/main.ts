@@ -142,15 +142,22 @@ async function installVersion({
       ).data
     : undefined
 
+  const backupDir = `${installSubDir}_backup`
+  const restoreOldVersion = () => {
+    if (!existsSync(backupDir)) return
+    rmSync(installSubDir, { recursive: true, force: true })
+    renameSync(backupDir, installSubDir)
+  }
+
   const abortHandler = () => {
     const error = new Error(
       `Installation of ${versionInfo.version} was aborted!`
     )
     error.name = 'AbortError'
     unlinkFile(tarFile)
-    if (existsSync(installSubDir)) {
-      rmSync(installSubDir, { recursive: true })
-    }
+    // An aborted update keeps the version which is already installed
+    if (overwrite) restoreOldVersion()
+    else rmSync(installSubDir, { recursive: true, force: true })
 
     throw error
   }
@@ -207,8 +214,8 @@ async function installVersion({
     dest: installDir,
     progressCallback: getProgress,
     abortSignal
-  }).catch((error: Error) => {
-    if (error instanceof Error && error.message.includes('Download stopped')) {
+  }).catch((error: unknown) => {
+    if (abortSignal?.aborted) {
       abortHandler()
     }
 
@@ -237,8 +244,9 @@ async function installVersion({
   }
 
   // backup old folder
-  if (overwrite) {
-    renameSync(installSubDir, `${installSubDir}_backup`)
+  if (overwrite && existsSync(installSubDir)) {
+    rmSync(backupDir, { recursive: true, force: true })
+    renameSync(installSubDir, backupDir)
   }
 
   try {
@@ -255,8 +263,8 @@ async function installVersion({
     overwrite: overwrite,
     onProgress: onProgress,
     abortSignal: abortSignal
-  }).catch((error: string) => {
-    if (error.includes('AbortError')) {
+  }).catch((error: unknown) => {
+    if (abortSignal?.aborted) {
       abortHandler()
     }
 
@@ -265,9 +273,7 @@ async function installVersion({
     unlinkFile(tarFile)
 
     // restore backup
-    if (overwrite) {
-      renameSync(`${installSubDir}_backup`, installSubDir)
-    }
+    restoreOldVersion()
 
     throw new Error(
       `Unzip of ${tarFile.split('/').slice(-1)[0]} failed with:\n ${error}`
@@ -275,9 +281,7 @@ async function installVersion({
   })
 
   // clean up
-  if (overwrite) {
-    rmSync(`${installSubDir}_backup`, { recursive: true })
-  }
+  rmSync(backupDir, { recursive: true, force: true })
   unlinkFile(tarFile)
 
   // resolve with disksize

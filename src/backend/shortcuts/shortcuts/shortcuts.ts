@@ -10,7 +10,7 @@ import {
   writeFileSync
 } from 'graceful-fs'
 import { IconIcns } from '@shockpkg/icon-encoder'
-import { join } from 'path'
+import { isAbsolute, join } from 'path'
 import { logError, logInfo, LogPrefix } from 'backend/logger'
 import { GlobalConfig } from '../../config'
 import { GameInfo } from 'common/types'
@@ -84,10 +84,9 @@ Categories=Game;
         executable = libraryManagerMap['gog'].getExecutable(gameInfo.app_name)
       }
       if (executable) {
-        shortcutOptions.icon = join(
-          gameInfo.install.install_path ?? '',
-          executable
-        )
+        shortcutOptions.icon = isAbsolute(executable)
+          ? executable
+          : join(gameInfo.install.install_path ?? '', executable)
         shortcutOptions.iconIndex = 0
       }
 

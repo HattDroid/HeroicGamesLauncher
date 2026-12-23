@@ -40,7 +40,6 @@ import {
   supportsCapability
 } from 'common/types'
 
-import { hasProgress } from 'frontend/hooks/hasProgress'
 import { ErrorComponent } from 'frontend/components/UI/layout'
 import Anticheat from 'frontend/components/UI/Anticheat'
 import AppErrorPanel, {
@@ -48,7 +47,8 @@ import AppErrorPanel, {
 } from 'frontend/components/UI/AppErrorPanel'
 import { ArrowLeft, Brush, RefreshCw, Trash2 } from 'lucide-react'
 
-import { hasStatus, hasAnticheatInfo, useKnownFixes } from 'frontend/hooks/game'
+import { hasProgress } from 'frontend/state/InstallProgress'
+import { hasAnticheatInfo, hasStatus, useKnownFixes } from 'frontend/hooks/game'
 import { getMissingInstallInfoAction, isGoodieInstallInfo } from './installInfo'
 import GameContext from '../GameContext'
 import { GameContextType } from 'frontend/types'
@@ -133,7 +133,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
 
   const { status, folder, statusContext } = hasStatus(gameInfo)
 
-  const [progress, previousProgress] = hasProgress(appName, runner)
+  const progress = hasProgress(appName, runner)
   const steamFailures = useSteamDataFailures(appName, runner)
 
   const [extraInfo, setExtraInfo] = useState<ExtraInfo | null>(
@@ -748,15 +748,18 @@ export default React.memo(function GamePage(): JSX.Element | null {
     }
 
     setPlayClicked(true)
-    await launch({
-      appName,
-      t,
-      runner: gameInfo.runner,
-      hasUpdate,
-      showDialogModal,
-      notPlayableOffline
-    })
-    setPlayClicked(false)
+    try {
+      await launch({
+        appName,
+        t,
+        runner: gameInfo.runner,
+        hasUpdate,
+        showDialogModal,
+        notPlayableOffline
+      })
+    } finally {
+      setPlayClicked(false)
+    }
   }
 
   async function handleInstall(is_installed: boolean) {
@@ -779,7 +782,6 @@ export default React.memo(function GamePage(): JSX.Element | null {
       gameInfo,
       installPath: folder,
       isInstalling,
-      previousProgress,
       progress,
       t,
       showDialogModal

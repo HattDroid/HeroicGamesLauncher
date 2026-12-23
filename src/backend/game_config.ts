@@ -1,4 +1,4 @@
-import { existsSync, writeFileSync } from 'graceful-fs'
+import { existsSync, rmSync, writeFileSync } from 'graceful-fs'
 import { join } from 'path'
 
 import { AppSettings, GameSettings } from 'common/types'
@@ -70,6 +70,12 @@ class GameConfig {
       GameConfig.instances.set(appName, instance)
     }
     return instance
+  }
+
+  /** Deletes the settings, a later installation starts with the default ones */
+  public static remove(appName: string) {
+    GameConfig.instances.delete(appName)
+    rmSync(join(gamesConfigPath, appName + '.json'), { force: true })
   }
 
   /** Always reads the file, regardless of `this.config`. */

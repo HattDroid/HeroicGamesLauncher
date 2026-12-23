@@ -185,7 +185,12 @@ async function unzipFile({
 
   onProgress({ status: 'unzipping' })
   try {
-    await extractFiles({ path: filePath, destination: unzipDir, strip: 1 })
+    const { error } = await extractFiles({
+      path: filePath,
+      destination: unzipDir,
+      strip: 1
+    })
+    if (error !== undefined) throw new Error(error)
   } catch (error) {
     throw new Error(`Unzip of ${filePath} failed with:\n ${error}!`)
   } finally {

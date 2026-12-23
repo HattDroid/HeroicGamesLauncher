@@ -26,7 +26,7 @@ import { ButtonGlyph, CachedImage, Icon } from 'frontend/components/UI'
 import { getProgress, sendKill } from 'frontend/helpers'
 import { timestampStore } from 'frontend/helpers/electronStores'
 import { updateGame } from 'frontend/helpers/library'
-import { hasProgress } from 'frontend/hooks/hasProgress'
+import { hasProgress } from 'frontend/state/InstallProgress'
 import { hasStatus } from 'frontend/hooks/game'
 import { useControllerBattery } from 'frontend/hooks'
 import { getImageFormatting } from 'frontend/screens/Library/components/GameCard/constants'
@@ -96,7 +96,7 @@ const ConsoleCard = memo(function ConsoleCard({
 }: CardProps) {
   const { t } = useTranslation()
   const { status, label } = hasStatus(game)
-  const [progress] = hasProgress(game.app_name, game.runner)
+  const progress = hasProgress(game.app_name, game.runner)
   const isAbove = useRef(false)
 
   const isProgressing = status === 'installing' || status === 'updating'

@@ -59,11 +59,11 @@ function get_supported_vulkan_versions(): [
 }
 
 function get_nvngx_path(): string {
-  const result = spawnSync(vulkanHelperBin, ['nvapi-path'], {
+  const { stdout } = spawnSync(vulkanHelperBin, ['nvapi-path'], {
     encoding: 'utf-8'
   })
-
-  return result.stdout.trim()
+  // null if the helper could not be started
+  return stdout?.trim() ?? ''
 }
 
 /**

@@ -100,10 +100,12 @@ function init() {
       LogPrefix.Backend
     )
 
-  heroicLogWriter.logInfo(
-    ['System Information:', getSystemInfo().then(formatSystemInfo)],
-    LogPrefix.Backend
-  )
+  // Reading it starts a few programs
+  if (!globalSettings.disableLogs)
+    heroicLogWriter.logInfo(
+      ['System Information:', getSystemInfo().then(formatSystemInfo)],
+      LogPrefix.Backend
+    )
 
   backendEvents.on('settingChanged', ({ key, oldValue, newValue }) =>
     heroicLogWriter.logInfo([

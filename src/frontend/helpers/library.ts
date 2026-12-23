@@ -20,7 +20,7 @@ type InstallArgs = {
   gameInfo: GameInfo
   installPath: string
   isInstalling: boolean
-  previousProgress: InstallProgress | null
+  previousProgress?: InstallProgress
   progress: InstallProgress
   installDlcs?: Array<string>
   skippedDlcs?: Array<string>
@@ -57,11 +57,8 @@ async function install({
     return
   }
 
-  const { folder_name, is_installed, app_name: appName, runner } = gameInfo
+  const { is_installed, app_name: appName, runner } = gameInfo
   if (isInstalling) {
-    // NOTE: This can't really happen, since `folder_name` can only be undefined if we got a
-    //       SideloadGame from getGameInfo, but we can't "install" sideloaded games
-    if (!folder_name) return
     return handleStopInstallation(
       appName,
       installPath,
@@ -152,20 +149,22 @@ type LaunchResult = {
 const launch = async (options: LaunchOptions): Promise<LaunchResult> => {
   const { appName, t, runner, hasUpdate, showDialogModal } = options
 
-  /** Resolves with the answer which belongs to the clicked button */
+  /** Answer of the clicked button, undefined if the dialog was closed */
   const ask = (
     title: string,
     message: string,
     answers: [text: string, answer: boolean][]
   ) =>
-    new Promise<boolean>((resolve) =>
+    new Promise<boolean | undefined>((resolve) =>
       showDialogModal({
         title,
         message,
         buttons: answers.map(([text, answer]) => ({
           text,
           onClick: () => resolve(answer)
-        }))
+        })),
+        // A click on a button closes the dialog first, so it has to win
+        onClose: () => queueMicrotask(() => resolve(undefined))
       })
     )
 
@@ -194,16 +193,17 @@ const launch = async (options: LaunchOptions): Promise<LaunchResult> => {
 
   if (hasUpdate) {
     const { ignoreGameUpdates } = await window.api.requestGameSettings(appName)
-    const update =
-      !ignoreGameUpdates &&
-      (await ask(
-        t('gamepage:box.update.title'),
-        t('gamepage:box.update.message'),
-        [
-          [t('gamepage:box.yes'), true],
-          [t('box.no'), false]
-        ]
-      ))
+    const update = ignoreGameUpdates
+      ? false
+      : await ask(
+          t('gamepage:box.update.title'),
+          t('gamepage:box.update.message'),
+          [
+            [t('gamepage:box.yes'), true],
+            [t('box.no'), false]
+          ]
+        )
+    if (update === undefined) return { status: 'abort' }
     if (update) {
       const gameInfo = await getGameInfo(appName, runner)
       if (!gameInfo || gameInfo.runner === 'sideload') {

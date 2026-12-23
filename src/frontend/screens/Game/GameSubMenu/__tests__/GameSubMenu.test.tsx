@@ -107,7 +107,7 @@ const renderMenu = (
   wineType: 'wine' | 'crossover' = 'wine'
 ) => {
   const context = {
-    refresh: jest.fn(),
+    refreshLibrary: jest.fn(),
     platform: 'linux',
     libraryStatus: [],
     showDialogModal: jest.fn()

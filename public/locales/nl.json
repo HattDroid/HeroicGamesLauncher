@@ -1528,7 +1528,7 @@
       },
       "catalog": {
         "added": {
-          "message": "De game was toegevoegd aan je \"heroic\" collectie op itch.io.",
+          "message": "De game was toegevoegd aan je collectie op itch.io.",
           "title": "Toegevoegd aan je catalogus"
         },
         "failed": {

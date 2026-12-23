@@ -201,9 +201,8 @@ function pageTitleFromLocation(location: unknown): string | null {
 
 async function searchPageId(title: string): Promise<string | null> {
   const { data } = await pcgwGet<SearchResponse>(
-    `${API_URL}?action=query&list=search&srsearch=${title.replaceAll(
-      ' ',
-      '%20'
+    `${API_URL}?action=query&list=search&srsearch=${encodeURIComponent(
+      title
     )}&format=json`
   )
 

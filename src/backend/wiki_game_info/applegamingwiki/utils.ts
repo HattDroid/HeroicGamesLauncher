@@ -87,9 +87,8 @@ function logAppleGamingWikiFailure(title: string, error: unknown) {
 
 async function getPageID(title: string): Promise<string> {
   const { data } = await agwGet<AppleGamingWikiSearchResponse>(
-    `${APPLE_GAMING_WIKI_API}?action=query&list=search&srsearch=${title.replaceAll(
-      ' ',
-      '%20'
+    `${APPLE_GAMING_WIKI_API}?action=query&list=search&srsearch=${encodeURIComponent(
+      title
     )}&format=json`
   )
 

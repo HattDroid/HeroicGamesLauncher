@@ -4,7 +4,7 @@ import { ArrowDownToLine, HardDrive } from 'lucide-react'
 import { DownloadManagerState, Runner } from 'common/types'
 import { formatSpeed } from 'common/format'
 import { StatCard } from 'frontend/components/UI'
-import { hasProgress } from 'frontend/hooks/hasProgress'
+import { hasProgress } from 'frontend/state/InstallProgress'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 
 interface Point {
@@ -82,7 +82,7 @@ export default function ProgressHeader({
 }) {
   const { t } = useTranslation()
   const units = useDisplayUnits((state) => state.units)
-  const [progress] = hasProgress(appName, runner)
+  const progress = hasProgress(appName, runner)
   const [speeds, setSpeeds] = useState(EMPTY)
 
   useEffect(() => {
@@ -118,7 +118,7 @@ export default function ProgressHeader({
     ...chart.flatMap((point) => shown.map((kind) => point[kind]))
   )
   const speedText = (kind: keyof Point) =>
-    speeds[kind] ? formatSpeed(speeds.points[SAMPLES - 1][kind], units) : '—'
+    speeds[kind] ? formatSpeed(speeds.points[SAMPLES - 1][kind], units) : '-'
 
   return (
     <div className="DownloadStats">

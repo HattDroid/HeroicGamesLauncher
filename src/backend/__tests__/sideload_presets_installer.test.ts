@@ -23,7 +23,7 @@ jest.mock('backend/logger', () => ({
 jest.mock('backend/ipc', () => ({ sendFrontendMessage: jest.fn() }))
 jest.mock('backend/utils', () => ({
   downloadFile: jest.fn(),
-  spawnAsync: jest.fn()
+  startWindowsProcess: jest.fn()
 }))
 jest.mock('backend/constants/environment', () => ({ isWindows: false }))
 jest.mock('backend/constants/paths', () => ({

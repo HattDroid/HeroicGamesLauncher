@@ -19,12 +19,10 @@ const generateImage = async (
 ): Promise<string> => {
   const window = getMainWindow()
 
-  if (!window) {
-    return Promise.resolve('')
-  }
+  if (!window) return ''
 
   return window.webContents.executeJavaScript(
-    `window.imageData("${src}", ${width}, ${height})`
+    `window.imageData(${JSON.stringify(src)}, ${width}, ${height})`
   )
 }
 
@@ -104,8 +102,8 @@ async function prepareImagesForSteam(props: {
 
   for (const [key, imgUrl] of images) {
     if (!checkImageExistsAlready(key) && imgUrl) {
-      if (imgUrl.startsWith('http')) {
-        const error = downloadImage(imgUrl, key)
+      if (!imgUrl.startsWith('data:')) {
+        const error = await downloadImage(imgUrl, key)
         if (error) {
           errors.push(error)
         }
