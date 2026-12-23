@@ -82,7 +82,9 @@ jobs:
           Set-Location ..
           $hash = (Get-FileHash Zero-Windows-Portable.zip).Hash.ToLower()
           "$hash  Zero-Windows-Portable.zip" | Set-Content Zero-Windows-Portable.zip.sha256
-          '{0:N0} MB zip' -f ((Get-Item Zero-Windows-Portable.zip).Length / 1MB)
+          $files = Get-ChildItem Zero -Recurse -File | Sort-Object Length -Descending | Select-Object -First 25
+          $lines = $files | ForEach-Object { '{0:N1} MB {1}' -f ($_.Length / 1MB), $_.Name }
+          "::notice::{0:N0} MB zip%0A{1}" -f ((Get-Item Zero-Windows-Portable.zip).Length / 1MB), ($lines -join '%0A')
       - uses: actions/upload-artifact@v6
         with:
           name: Zero-Windows-Portable

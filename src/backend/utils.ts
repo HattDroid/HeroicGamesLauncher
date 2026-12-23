@@ -28,6 +28,7 @@ import {
 } from 'child_process'
 import {
   existsSync,
+  readdirSync,
   mkdirSync,
   readFileSync,
   realpathSync,
