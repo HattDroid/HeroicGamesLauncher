@@ -1,12 +1,19 @@
 import { execFile } from 'child_process'
 import { app, BrowserWindow } from 'electron'
-import { readFileSync, renameSync, rmSync, writeFileSync } from 'graceful-fs'
+import {
+  readFileSync,
+  renameSync,
+  rmSync,
+  statSync,
+  writeFileSync
+} from 'graceful-fs'
 import { join } from 'path'
 import { defaultIconColor, logoParts, logoShapes } from 'common/logo'
 import type { AppSettings } from 'common/types'
 import { backendEvents } from './backend_events'
 import { GlobalConfig } from './config'
 import { appId, isWindows } from './constants/environment'
+import { configStore } from './constants/key_value_stores'
 import { appFolder, windowIcon } from './constants/paths'
 import { portableData, zeroExe } from './constants/portable'
 import { logInfo, LogPrefix, logWarning } from './logger'
@@ -151,11 +158,18 @@ function colorStarter(images: Buffer[]) {
       throw error
     }
     logInfo('Zero.exe has the icon from the settings now', LogPrefix.Backend)
-    // Makes the desktop and the folders draw it again
-    execFile('ie4uinit.exe', ['-show'], () => undefined)
   } catch (error) {
     logWarning(['Zero.exe keeps its icon:', error], LogPrefix.Backend)
   }
+}
+
+/** Windows keeps showing the old icon of a changed or updated Zero.exe */
+function redrawIcon() {
+  if (!portableData) return
+  const date = statSync(zeroExe(), { throwIfNoEntry: false })?.mtimeMs
+  if (!date || configStore.get_nodefault('starterDate') === date) return
+  configStore.set('starterDate', date)
+  execFile('ie4uinit.exe', ['-show'], () => undefined)
 }
 
 const iconFile = join(portableData ?? appFolder, 'icon.ico')
@@ -183,6 +197,7 @@ export function initProgramIcon(mainWindow: BrowserWindow) {
 
   // Zero.exe follows at the next start, the settings say so
   colorStarter(update())
+  redrawIcon()
   backendEvents.on('settingChanged', ({ key }) => {
     if (!['logo', 'iconColor', 'lightIcon'].includes(key)) return
     update()

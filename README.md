@@ -216,6 +216,23 @@ the games that are new since you last looked and not in your library yet.
 
 </details>
 
+<details>
+	<summary><b>Removed: installer, usage statistics, the Community section</b></summary>
+
+<dl><dd>
+
+- Installer and auto updater
+- `heroic://` links. New game shortcuts open `Zero.exe` directly.
+- The Community section of the sidebar: documentation, Discord and donations
+- Usage statistics, and the GOG affiliate link. The Free Games & Deals page still uses Heroic's
+	affiliate links to Humble and Green Man Gaming, and says so.
+- Linux, macOS and Windows ARM builds. They are not built right now, but will be
+	eventually.
+
+</dd></dl>
+
+</details>
+
 </dd></dl>
 
 ## Get started
@@ -294,16 +311,6 @@ The script copies your Heroic logins, settings, library and playtime from
 </details>
 
 </dd></dl>
-
-## Removed
-
-- Installer and auto updater
-- `heroic://` links. New game shortcuts open `Zero.exe` directly.
-- The Community section of the sidebar: documentation, Discord and donations
-- Usage statistics, and the GOG affiliate link. The Free Games & Deals page still uses Heroic's
-	affiliate links to Humble and Green Man Gaming, and says so.
-- Linux, macOS and Windows ARM builds. They are not built right now, but will be
-	eventually.
 
 ## License
 

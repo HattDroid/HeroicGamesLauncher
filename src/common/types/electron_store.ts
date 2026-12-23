@@ -56,6 +56,7 @@ export interface StoreStructure {
     consoleModeOpen: boolean
     settings: AppSettings
     skipVcRuntime: boolean
+    starterDate: number
   }
   wineDownloaderInfoStore: {
     'wine-releases': WineVersionInfo[]
