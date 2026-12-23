@@ -165,16 +165,14 @@ export const ModalFooter: React.FC<ModalFooterProps> = ({
 
 interface ModalHeaderProps {
   children: ReactNode
-  className?: string
   meta?: ReactNode
 }
 
 export const ModalHeader: React.FC<ModalHeaderProps> = ({
   children,
-  className,
   meta
 }) => (
-  <header className={classNames('Modal__header', className)}>
+  <header className="Modal__header">
     <h2 className="Modal__title">{children}</h2>
     {meta && <div className="Modal__meta">{meta}</div>}
   </header>

@@ -39,11 +39,11 @@ import { showDialogBoxModalAuto } from '../../dialog/dialog'
 import {
   createAbortController,
   deleteAbortController
-} from '../../utils/aborthandler/aborthandler'
+} from '../../utils/aborthandler'
 import { BrowserWindow, dialog, Menu, shell } from 'electron'
 import { sendGameStatusUpdate, sendProgressUpdate } from 'backend/utils'
 import { isUmuSupported } from 'backend/utils/compatibility_layers'
-import { getUmuId } from 'backend/wiki_game_info/umu/utils'
+import { getUmuId } from 'backend/wiki_game_info/umu'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { windowIcon } from 'backend/constants/paths'
 

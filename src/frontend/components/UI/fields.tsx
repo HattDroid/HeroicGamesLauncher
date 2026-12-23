@@ -394,7 +394,6 @@ interface TextInputFieldProps extends Omit<
   info?: ReactNode
   placeholder?: string
   extraClass?: string
-  warning?: ReactNode
   value: string
   onChange: (newValue: string) => void
 }
@@ -406,7 +405,6 @@ export const TextInputField = ({
   extraClass = '',
   inputIcon,
   afterInput,
-  warning,
   value,
   onChange,
   ...inputProps
@@ -417,18 +415,11 @@ export const TextInputField = ({
   // we have to use an event listener instead of the react
   // onChange callback so it works with the virtual keyboard
   useEffect(() => {
-    if (input.current) {
-      const element = input.current
-      element.value = value
-      const handler = () => {
-        onChange(element.value)
-      }
-      element.addEventListener('input', handler)
-      return () => {
-        element.removeEventListener('input', handler)
-      }
-    }
-    return
+    const element = input.current!
+    element.value = value
+    const handler = () => onChange(element.value)
+    element.addEventListener('input', handler)
+    return () => element.removeEventListener('input', handler)
   }, [onChange])
 
   return (
@@ -454,7 +445,6 @@ export const TextInputField = ({
         // we are handling the change with the eventListener above
         onChange={() => {}}
       />
-      {value && warning}
       {afterInput}
     </div>
   )
@@ -504,7 +494,6 @@ interface Props {
   value: unknown
   title: string
   disabled?: boolean
-  extraClass?: string
   description?: string
   info?: ReactNode
   fading?: boolean
@@ -518,7 +507,6 @@ export function ToggleSwitch({
   disabled,
   title,
   htmlId,
-  extraClass,
   description,
   info,
   fading,
@@ -542,7 +530,7 @@ export function ToggleSwitch({
       }
       description={infoAsDescription ? info : description}
       htmlFor={htmlId}
-      className={classNames('ToggleSwitch', extraClass, {
+      className={classNames('ToggleSwitch', {
         'ToggleSwitch--disabled': disabled,
         fading
       })}

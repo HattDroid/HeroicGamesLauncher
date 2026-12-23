@@ -12,7 +12,7 @@ jest.mock('../../utils', () => ({
 }))
 jest.mock('../../ipc', () => ({ sendFrontendMessage: jest.fn() }))
 jest.mock('../../dialog/dialog', () => ({ notify: jest.fn() }))
-jest.mock('backend/utils/aborthandler/aborthandler', () => ({
+jest.mock('backend/utils/aborthandler', () => ({
   callAbortController: jest.fn()
 }))
 jest.mock('backend/storeManagers/gog/redist', () => ({
@@ -322,7 +322,7 @@ describe('a download a backend runs itself', () => {
 
   it('keeps a cancelled one out of the history', async () => {
     const { callAbortController } =
-      await import('backend/utils/aborthandler/aborthandler')
+      await import('backend/utils/aborthandler')
     await dm.addToQueue(element('other'))
     await flush()
     const finish = dm.trackExternalDownload(element('factorio'))!

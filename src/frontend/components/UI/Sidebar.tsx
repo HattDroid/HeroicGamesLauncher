@@ -3,11 +3,9 @@ import React, {
   ReactNode,
   useContext,
   useEffect,
-  useState,
-  lazy,
-  Suspense
+  useState
 } from 'react'
-import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom'
+import { NavLink, Link, useLocation } from 'react-router-dom'
 import {
   Download,
   Power,
@@ -23,8 +21,15 @@ import {
 import { getGameInfo, handleQuit } from 'frontend/helpers'
 import { pressable } from 'frontend/helpers/pressable'
 import { hasProgress, useInstallProgress } from 'frontend/state/InstallProgress'
-import { DownloadManagerState, Runner, DMQueueElement } from 'common/types'
-import { Icon } from 'frontend/components/UI/basics'
+import type {
+  DownloadManagerState,
+  Runner,
+  DMQueueElement,
+  Release
+} from 'common/types'
+import { Icon, Link as ExternalLink } from 'frontend/components/UI/basics'
+import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
+import { RemoteHtml } from 'frontend/components/UI/RemoteHtml'
 import { ProgressBar } from 'frontend/components/UI/UpdateComponent'
 import {
   TourButton,
@@ -100,20 +105,12 @@ const CurrentDownload = React.memo(function CurrentDownload({
   const { t } = useTranslation()
 
   useEffect(() => {
-    const getGameTitle = async () => {
-      // Hack for EOS Overlay. Not sure if this can be done better
-      let title
-      if (
-        appName === '98bc04bc842e4906993fd6d6644ffb8d' &&
-        runner === 'legendary'
-      ) {
-        title = 'EOS Overlay'
-      } else {
-        title = (await getGameInfo(appName, runner))?.title ?? ''
-      }
-      setGameTitle(title)
-    }
-    getGameTitle()
+    // Not a game of the library
+    if (appName === '98bc04bc842e4906993fd6d6644ffb8d')
+      return setGameTitle('EOS Overlay')
+    void getGameInfo(appName, runner).then((info) =>
+      setGameTitle(info?.title ?? '')
+    )
   }, [appName])
 
   function getStatus() {
@@ -161,11 +158,41 @@ const CurrentDownload = React.memo(function CurrentDownload({
   )
 })
 
-const ChangelogModal = lazy(() =>
-  import('frontend/components/UI/ChangelogModal').then((module) => ({
-    default: module.ChangelogModal
-  }))
-)
+function ChangelogModal({ onClose }: { onClose: () => void }) {
+  const { t } = useTranslation()
+  const [release, setRelease] = useState<Release | null>(null)
+
+  useEffect(() => {
+    void window.api.getCurrentChangelog().then(setRelease)
+  }, [])
+
+  if (!release) {
+    return <></>
+  }
+
+  return (
+    <div className="changelogModal">
+      <Modal onClose={onClose} showCloseButton={true}>
+        <ModalHeader>{release.name}</ModalHeader>
+        <ModalContent>
+          <RemoteHtml
+            html={release.body_html ?? ''}
+            className="changelogModalContent"
+          />
+          {release.html_url && (
+            <ExternalLink
+              className="changelogModalFullLink"
+              href={release.html_url}
+              external
+            >
+              {t('changelog.view_full')}
+            </ExternalLink>
+          )}
+        </ModalContent>
+      </Modal>
+    </div>
+  )
+}
 
 const storage = window.localStorage
 const lastVersion = storage.getItem('last_version')?.replaceAll('"', '')
@@ -173,9 +200,8 @@ const lastVersion = storage.getItem('last_version')?.replaceAll('"', '')
 const AppVersion = React.memo(function AppVersion() {
   const { t } = useTranslation()
   const [appVersion, setAppVersion] = useState('')
-  const [showChangelogModal, setShowChangelogModal] = useState(true)
-  const [showChangelogModalOnClick, setShowChangelogModalOnClick] =
-    useState(false)
+  // Undefined until it was opened or closed by hand
+  const [isChangelogOpen, setIsChangelogOpen] = useState<boolean>()
 
   const { hideChangelogsOnStartup, lastChangelogShown, setLastChangelogShown } =
     useContext(ContextProvider)
@@ -191,30 +217,26 @@ const AppVersion = React.memo(function AppVersion() {
     })
   }, [])
 
+  const isNewVersion =
+    !!appVersion &&
+    !hideChangelogsOnStartup &&
+    appVersion !== lastChangelogShown
+
   return (
     <div className="appVersionContainer" data-tour="sidebar-version">
-      {((showChangelogModal &&
-        !!appVersion &&
-        !hideChangelogsOnStartup &&
-        appVersion !== lastChangelogShown) ||
-        showChangelogModalOnClick) && (
-        <Suspense fallback={null}>
-          <ChangelogModal
-            onClose={() => {
-              setShowChangelogModal(false)
-              setShowChangelogModalOnClick(false)
-              setLastChangelogShown(appVersion)
-            }}
-          />
-        </Suspense>
+      {(isChangelogOpen ?? isNewVersion) && (
+        <ChangelogModal
+          onClose={() => {
+            setIsChangelogOpen(false)
+            setLastChangelogShown(appVersion)
+          }}
+        />
       )}
       <div className="appVersionWrapper">
         <span
           className="appVersion"
           title={t('info.app.click-to-see-changelog')}
-          {...pressable(() =>
-            setShowChangelogModalOnClick((current) => !current)
-          )}
+          {...pressable(() => setIsChangelogOpen(true))}
         >
           <span className="appVersion__title">
             <span>{t('info.app.version')}: </span>
@@ -227,11 +249,7 @@ const AppVersion = React.memo(function AppVersion() {
   )
 })
 
-interface QuitButtonProps {
-  dataTour?: string
-}
-
-const QuitButton: React.FC<QuitButtonProps> = ({ dataTour }) => {
+function QuitButton() {
   const { t } = useTranslation()
   const { showDialogModal } = useContext(ContextProvider)
 
@@ -252,11 +270,7 @@ const QuitButton: React.FC<QuitButtonProps> = ({ dataTour }) => {
   }
 
   return (
-    <button
-      className="Sidebar__item"
-      onClick={handleQuitButton}
-      data-tour={dataTour}
-    >
+    <button className="Sidebar__item" onClick={handleQuitButton}>
       <div className="Sidebar__itemIcon">
         <Power size={20} strokeWidth={1.75} aria-hidden />
       </div>
@@ -289,7 +303,7 @@ function SidebarLinks() {
   const isSettings = location.pathname.includes('settings')
   const isWin = platform === 'win32'
 
-  async function handleRefresh() {
+  function handleRefresh() {
     localStorage.setItem('scrollPosition', '0')
 
     const shouldRefresh =
@@ -299,17 +313,11 @@ function SidebarLinks() {
       (zoom.username && !zoom.library.length) ||
       (itchio.username && !itchio.library.length) ||
       (humbleBundle.email && !humbleBundle.library.length)
-    if (shouldRefresh) {
-      return refreshLibrary({ runInBackground: true })
-    }
-    return
+    if (shouldRefresh) void refreshLibrary({ runInBackground: true })
   }
 
   return (
-    <div
-      className="SidebarLinks Sidebar__section scrollbar--none"
-      data-tour="sidebar-menu"
-    >
+    <div className="SidebarLinks Sidebar__section scrollbar--none">
       <div className="Sidebar__sectionLabel" data-tour="sidebar-general-label">
         {t('General')}
       </div>
@@ -318,7 +326,7 @@ function SidebarLinks() {
         url="/"
         icon={<Icon glyph={Gamepad2} />}
         label={t('Library')}
-        onClick={async () => handleRefresh()}
+        onClick={handleRefresh}
         dataTour="sidebar-library"
       />
 
@@ -337,7 +345,6 @@ function SidebarLinks() {
           url="/discounts"
           icon={<Icon glyph={Tag} />}
           label={t('discounts.sidebar')}
-          dataTour="sidebar-discounts"
         />
       )}
 
@@ -346,7 +353,6 @@ function SidebarLinks() {
         icon={<Icon glyph={Download} />}
         label={t('download-manager.link')}
         badge={activeDownloads > 0 ? activeDownloads : undefined}
-        dataTour="sidebar-downloads"
       />
 
       {!isWin && (
@@ -354,7 +360,6 @@ function SidebarLinks() {
           url="/wine-manager"
           icon={<Icon glyph={Wine} />}
           label={t('wine.manager.link')}
-          dataTour="sidebar-wine"
         />
       )}
 
@@ -362,7 +367,6 @@ function SidebarLinks() {
         url="/accessibility"
         icon={<Icon glyph={Accessibility} />}
         label={t('accessibility.title')}
-        dataTour="sidebar-accessibility"
       />
 
       <SidebarItem
@@ -370,10 +374,9 @@ function SidebarLinks() {
         icon={<Icon glyph={SettingsIcon} />}
         label={t('Settings')}
         url="/settings/general"
-        dataTour="sidebar-settings"
       />
 
-      <QuitButton dataTour="sidebar-quit" />
+      <QuitButton />
     </div>
   )
 }
@@ -400,7 +403,6 @@ export default React.memo(function Sidebar() {
   const [currentDMElement, setCurrentDMElement] = useState<DMQueueElement>()
   const [dmState, setDmState] = useState<DownloadManagerState>('idle')
 
-  const navigate = useNavigate()
   const { pathname } = useLocation()
 
   // Only the icons take up space. The labels open over the page while the
@@ -436,22 +438,9 @@ export default React.memo(function Sidebar() {
         console.error('Failed to get DM queue information:', error)
       })
 
-    const removeHandleDMQueueInformation = window.api.handleDMQueueInformation(
-      (e, elements, state) => {
-        setCurrentDMElement(elements[0])
-        setDmState(state)
-      }
-    )
-
-    return () => {
-      removeHandleDMQueueInformation()
-    }
-  }, [])
-
-  useEffect(() => {
-    window.api.handleGoToScreen((e, screen) => {
-      // handle navigate to screen
-      navigate(screen, { state: { fromGameCard: false } })
+    return window.api.handleDMQueueInformation((e, elements, state) => {
+      setCurrentDMElement(elements[0])
+      setDmState(state)
     })
   }, [])
 
@@ -518,7 +507,7 @@ export default React.memo(function Sidebar() {
           )}
         </div>
         <SidebarLinks />
-        <div className="currentDownloads" data-tour="sidebar-current-download">
+        <div className="currentDownloads">
           {currentDMElement && (
             <CurrentDownload
               key={currentDMElement.params.appName}

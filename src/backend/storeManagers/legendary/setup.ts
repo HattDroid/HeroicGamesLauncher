@@ -1,7 +1,7 @@
 import { join } from 'path'
 import { libraryManagerMap } from '..'
 import { sendGameStatusUpdate } from 'backend/utils'
-import { enable, getStatus, isEnabled } from './eos_overlay/eos_overlay'
+import { enable, getStatus, isEnabled } from './eos_overlay'
 import { split } from 'shlex'
 import { logError, LogPrefix } from 'backend/logger'
 import { runWineCommand } from 'backend/launcher'

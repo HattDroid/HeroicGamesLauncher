@@ -143,12 +143,11 @@ interface SpecCardProps {
   title: string
   media?: ReactNode
   children: ReactNode
-  className?: string
 }
 
-export function SpecCard({ title, media, children, className }: SpecCardProps) {
+export function SpecCard({ title, media, children }: SpecCardProps) {
   return (
-    <Panel padding="md" className={classNames('SpecCard', className)}>
+    <Panel padding="md" className="SpecCard">
       <span className="SpecCard__title">{title}</span>
       {media && <div className="SpecCard__media">{media}</div>}
       <div className="SpecCard__body">{children}</div>

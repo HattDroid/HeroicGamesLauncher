@@ -4,16 +4,16 @@ import { t } from 'i18next'
 import { join } from 'path'
 
 import { logError, LogPrefix, logWarning } from 'backend/logger'
-import { callAbortController } from 'backend/utils/aborthandler/aborthandler'
+import { callAbortController } from 'backend/utils/aborthandler'
 import { sendGameStatusUpdate } from 'backend/utils'
-import { libraryManagerMap } from '../..'
-import { LegendaryCommand, ValidWinePrefix } from '../commands'
+import { libraryManagerMap } from '..'
+import { LegendaryCommand, ValidWinePrefix } from './commands'
 import { Path } from 'backend/schemas'
 import { toolsPath } from 'backend/constants/paths'
-import { legendaryConfigPath } from '../constants'
+import { legendaryConfigPath } from './constants'
 import { isLinux } from 'backend/constants/environment'
 
-import type { CallRunnerOptions, GameStatus, Runner } from 'common/types'
+import type { CallRunnerOptions, GameStatus } from 'common/types'
 
 const currentVersionPath = () =>
   join(legendaryConfigPath, 'overlay_version.json')
@@ -237,12 +237,11 @@ export async function isEnabled(appName?: string): Promise<boolean> {
  * @returns ValidWinePrefix (a folder that is verified to contain a Wineprefix) otherwise
  */
 async function getWinePrefixFolder(
-  appName?: string,
-  runner: Runner = 'legendary'
+  appName?: string
 ): Promise<ValidWinePrefix | null | false> {
   if (!isLinux || !appName) return null
 
-  const { winePrefix, wineVersion } = await libraryManagerMap[runner]
+  const { winePrefix, wineVersion } = await libraryManagerMap['legendary']
     .getGame(appName)
     .getSettings()
   const prefixPath =

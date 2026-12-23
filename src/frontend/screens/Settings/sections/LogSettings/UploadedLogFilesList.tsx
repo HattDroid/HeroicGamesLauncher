@@ -1,13 +1,25 @@
 import { ExternalLink } from 'lucide-react'
 import { memo, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+import { create } from 'zustand'
 
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import { SvgButton } from 'frontend/components/UI/basics'
 
-import useUploadedLogFiles from 'frontend/state/UploadedLogFiles'
 import type { UploadedLogData } from 'common/types'
 import useGlobalState from 'frontend/state/GlobalStateV2'
+
+const useUploadedLogFiles = create<Record<string, UploadedLogData>>()(
+  () => ({})
+)
+
+window.api
+  .getUploadedLogFiles()
+  .then((logFiles) => useUploadedLogFiles.setState(logFiles))
+
+window.api.logFileUploadedSlot((e, url, data) =>
+  useUploadedLogFiles.setState({ [url]: data })
+)
 
 interface UploadedLogFileItemProps extends UploadedLogData {
   url: string

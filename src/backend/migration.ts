@@ -8,7 +8,7 @@ import { isLinux } from 'backend/constants/environment'
 import { portableRoot } from 'backend/constants/portable'
 import { legendaryConfigPath } from 'backend/storeManagers/legendary/constants'
 import type { PathLike } from 'fs'
-import { TypeCheckedStoreBackend } from '../electron_store'
+import { TypeCheckedStoreBackend } from './electron_store'
 import type { TypeCheckedStore } from 'common/types/electron_store'
 
 class UmuSteamRuntimeMigration implements Migration {

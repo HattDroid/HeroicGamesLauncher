@@ -5,7 +5,7 @@ import { ArrowLeft, RefreshCw, RotateCcw } from 'lucide-react'
 import AppErrorPanel, {
   type AppErrorMenuAction,
   type AppErrorPanelVariant
-} from '../AppErrorPanel'
+} from './AppErrorPanel'
 
 type ErrorVariant = Extract<AppErrorPanelVariant, 'page' | 'shell'>
 

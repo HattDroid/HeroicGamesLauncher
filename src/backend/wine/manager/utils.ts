@@ -19,7 +19,7 @@ import { TypeCheckedStoreBackend } from 'backend/electron_store'
 import {
   createAbortController,
   deleteAbortController
-} from 'backend/utils/aborthandler/aborthandler'
+} from 'backend/utils/aborthandler'
 import { toolsPath } from 'backend/constants/paths'
 import { isLinux, isWindows } from 'backend/constants/environment'
 import { GlobalConfig } from '../../config'

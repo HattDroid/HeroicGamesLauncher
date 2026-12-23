@@ -100,19 +100,9 @@ const NAVIGATION_ACTIONS: ValidGamepadAction[] = [
   'leftStickRight'
 ]
 
-function isSidebarStoreLink(el: Element | null | undefined): boolean {
-  const link = el?.closest<HTMLAnchorElement>('a.Sidebar__item')
-  return !!link && (link.getAttribute('href')?.includes('/store/') ?? false)
-}
-
 /**
- * Decides whether a gamepad press on a store screen should hand control to the
- * webview (arming gamepad forwarding). Two ways in:
- *  - The user got here with the mouse and nothing host-focusable is focused
- *    (focus is on `<body>` or the `<webview>` itself): any nav/select press
- *    enters. This covers the mouse→controller hand-off.
- *  - The user is on the sidebar "Stores" item/submenu and presses A: the
- *    explicit "re-enter" affordance after leaving with B.
+ * Whether a gamepad press on a store screen hands control to the webview: when
+ * the user got here with the mouse and nothing of the host is focused.
  */
 function shouldEnterWebview(action: ValidGamepadAction): boolean {
   if (!webviewTarget || webviewHasFocus) return false
@@ -121,9 +111,7 @@ function shouldEnterWebview(action: ValidGamepadAction): boolean {
     return false
   }
   const el = document.querySelector<HTMLElement>(':focus')
-  if (!el || el === document.body || el.tagName === 'WEBVIEW') return true
-  if (action === 'mainAction' && isSidebarStoreLink(el)) return true
-  return false
+  return !el || el === document.body || el.tagName === 'WEBVIEW'
 }
 
 function enterWebview() {
@@ -303,21 +291,15 @@ export const initGamepad = () => {
       }
 
       // Store screens: the mounted webview is the gamepad target. Hand control
-      // to it on a mouse→controller hand-off or the explicit A-to-enter from
-      // the sidebar; once it's driving, forward processed inputs to the guest
-      // preload (`src/webviewPreload/index.ts`) instead of host DOM navigation.
+      // to it on a mouse→controller hand-off; once it's driving, forward
+      // processed inputs to the guest preload (`src/webviewPreload/index.ts`)
+      // instead of host DOM navigation.
       // `guide` stays host-side (Console Mode).
       if (shouldEnterWebview(action)) {
-        if (action === 'mainAction' && isSidebarStoreLink(currentElement())) {
-          // Let the sidebar link switch store first, then enter once it settled.
-          setTimeout(enterWebview, 150)
-        } else {
-          enterWebview()
-          return
-        }
-      } else if (webviewHasFocus && handleWebviewAction(action)) {
+        enterWebview()
         return
       }
+      if (webviewHasFocus && handleWebviewAction(action)) return
 
       // L2/R2 switch tabs. Console Mode owns R2 for sort/quit, so never take
       // those presses there.

@@ -7,7 +7,8 @@ import {
   Navigate,
   Outlet,
   RouterProvider,
-  useLocation
+  useLocation,
+  useNavigate
 } from 'react-router-dom'
 import Sidebar from './components/UI/Sidebar'
 import ContextProvider from './state/ContextProvider'
@@ -71,6 +72,15 @@ function Root() {
   const showOverlayControls = isFrameless && !hasNativeOverlayControls
 
   const isConsoleMode = useLocation().pathname.startsWith('/console')
+
+  const navigate = useNavigate()
+  useEffect(
+    () =>
+      window.api.handleGoToScreen((_e, screen) =>
+        navigate(screen, { state: { fromGameCard: false } })
+      ),
+    []
+  )
 
   return (
     <div

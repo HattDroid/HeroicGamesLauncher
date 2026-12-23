@@ -29,7 +29,7 @@ jest.mock('backend/logger', () => ({
 }))
 jest.mock('backend/utils', () => ({ clearCache: jest.fn() }))
 jest.mock('backend/ipc', () => ({ sendFrontendMessage: jest.fn() }))
-jest.mock('backend/utils/aborthandler/aborthandler', () => ({
+jest.mock('backend/utils/aborthandler', () => ({
   callAbortController: jest.fn()
 }))
 jest.mock('backend/recent_games/recent_games', () => ({

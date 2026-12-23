@@ -74,7 +74,7 @@ import { withTimeout } from 'backend/utils/with_timeout'
 import {
   createAbortController,
   deleteAbortController
-} from 'backend/utils/aborthandler/aborthandler'
+} from 'backend/utils/aborthandler'
 
 const warn = (message: string, err: unknown) =>
   logWarning([message, (err as Error).message], LogPrefix.Itchio)

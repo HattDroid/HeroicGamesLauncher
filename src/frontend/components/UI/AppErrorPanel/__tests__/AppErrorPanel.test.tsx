@@ -21,7 +21,8 @@ jest.mock('react-router-dom', () => ({
 
 let mockLogTooLarge = false
 
-jest.mock('../../AppErrorBoundary/logReport', () => ({
+jest.mock('../report', () => ({
+  ...jest.requireActual<object>('../report'),
   isLogTooLarge: () => mockLogTooLarge
 }))
 
@@ -38,6 +39,7 @@ const api = {
   systemInfo: { get: jest.fn() },
   showLogFileInFolder: jest.fn(),
   openExternalUrl: jest.fn(),
+  clipboardWriteText: jest.fn(),
   logError: jest.fn()
 }
 
@@ -83,7 +85,7 @@ const renderPanel = (props: Partial<PanelProps> = {}) => {
 }
 
 describe('AppErrorPanel inline', () => {
-  let writeText: jest.Mock
+  const writeText = api.clipboardWriteText
 
   const contextLabels = () =>
     Array.from(
@@ -99,7 +101,7 @@ describe('AppErrorPanel inline', () => {
 
   beforeEach(() => {
     mockLogTooLarge = false
-    writeText = jest.fn(async () => undefined)
+    writeText.mockClear()
 
     global.ResizeObserver = class {
       observe() {}
@@ -114,10 +116,6 @@ describe('AppErrorPanel inline', () => {
     Object.defineProperty(window, 'api', {
       configurable: true,
       value: api
-    })
-    Object.defineProperty(navigator, 'clipboard', {
-      configurable: true,
-      value: { writeText }
     })
   })
 

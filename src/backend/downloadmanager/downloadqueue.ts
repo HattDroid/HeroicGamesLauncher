@@ -12,7 +12,7 @@ import {
 import type { LibraryManager } from 'common/types/game_manager'
 import { installQueueElement, updateQueueElement } from './utils'
 import { sendFrontendMessage } from '../ipc'
-import { callAbortController } from 'backend/utils/aborthandler/aborthandler'
+import { callAbortController } from 'backend/utils/aborthandler'
 import { notify } from '../dialog/dialog'
 import i18next from 'i18next'
 import { createRedistDMQueueElement } from 'backend/storeManagers/gog/redist'

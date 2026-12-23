@@ -9,7 +9,7 @@ import {
 import { dirname } from 'path'
 import { backendEvents } from 'backend/backend_events'
 import { addHandler, addListener, sendFrontendMessage } from 'backend/ipc'
-import { downloadAntiCheatData, gameAnticheatInfo } from './anticheat/utils'
+import { downloadAntiCheatData, gameAnticheatInfo } from './anticheat'
 import {
   isMac,
   isWindows,
@@ -17,7 +17,7 @@ import {
   isLinuxArm
 } from 'backend/constants/environment'
 import { logDebug, LogPrefix, logError, logInfo } from 'backend/logger'
-import { downloadFileIfNeeded, getKnownFixesFor } from './known_fixes/utils'
+import { downloadFileIfNeeded, getKnownFixesFor } from './known_fixes'
 import { removeRecentGame } from './recent_games/recent_games'
 import { getWikiGameInfo } from './wiki_game_info/wiki_game_info'
 import { getGame, sendGameStatusUpdate, showItemInFolder } from 'backend/utils'
@@ -48,7 +48,7 @@ import {
 } from './downloadmanager/downloadqueue'
 import type { DMQueueElement, WineManagerStatus } from 'common/types'
 import { clipboard } from 'electron'
-import { callAbortController } from './utils/aborthandler/aborthandler'
+import { callAbortController } from './utils/aborthandler'
 import {
   getGogdlVersion,
   getLegendaryVersion,
@@ -68,7 +68,7 @@ import {
   updateWineListsIfOutdated,
   updateWineVersionInfos
 } from './wine/manager/utils'
-import { download, isInstalled } from './wine/runtimes/runtimes'
+import { download, isInstalled } from './wine/runtimes'
 import {
   getStatus,
   getLatestVersion,
@@ -78,7 +78,7 @@ import {
   enable,
   disable,
   isEnabled
-} from './storeManagers/legendary/eos_overlay/eos_overlay'
+} from './storeManagers/legendary/eos_overlay'
 
 // we use the game's `namespace` value here, it's the value that can be easily fetch by AreWeAnticheatYet
 addHandler('getAnticheatInfo', async (e, appNamespace) =>

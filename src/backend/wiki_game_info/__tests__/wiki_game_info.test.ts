@@ -21,10 +21,10 @@ jest.mock('../gamesdb/utils', () => ({
 jest.mock('../applegamingwiki/utils', () => ({
   getInfoFromAppleGamingWiki: jest.fn().mockResolvedValue(null)
 }))
-jest.mock('../howlongtobeat/utils', () => ({
+jest.mock('../howlongtobeat', () => ({
   getHowLongToBeat: jest.fn().mockResolvedValue(null)
 }))
-jest.mock('../umu/utils', () => ({
+jest.mock('../umu', () => ({
   getUmuId: jest.fn().mockResolvedValue(null)
 }))
 jest.mock('../scores', () => ({

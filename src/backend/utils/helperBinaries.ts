@@ -8,8 +8,8 @@ import {
   getLegendaryBin,
   getNileBin
 } from 'backend/utils'
-import { genericSpawnWrapper } from '../os/processes'
-import { libraryManagerMap } from '../../storeManagers'
+import { genericSpawnWrapper } from './os/processes'
+import { libraryManagerMap } from '../storeManagers'
 
 // Most of these unpack themselves on every start, only to print their version.
 // It is asked again when the file changes.

@@ -29,7 +29,7 @@ import {
 } from './types/steam'
 import { TitleBarOverlay } from 'electron'
 import { ChildProcess } from 'child_process'
-import type { HowLongToBeatInfo } from 'backend/wiki_game_info/howlongtobeat/utils'
+import type { HowLongToBeatInfo } from 'backend/wiki_game_info/howlongtobeat'
 import type { Path } from 'backend/schemas'
 
 export type Runner =

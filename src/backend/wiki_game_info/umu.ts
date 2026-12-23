@@ -1,6 +1,6 @@
 import axios from 'axios'
 import { Runner } from 'common/types'
-import { umuStore } from '../electronStore'
+import { umuStore } from './electronStore'
 
 interface GameObject {
   title: string

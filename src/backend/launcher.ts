@@ -62,8 +62,8 @@ import { searchForExecutableOnPath } from './utils/os/path'
 import {
   createAbortController,
   deleteAbortController
-} from './utils/aborthandler/aborthandler'
-import { download, isInstalled } from './wine/runtimes/runtimes'
+} from './utils/aborthandler'
+import { download, isInstalled } from './wine/runtimes'
 import { getMainWindow } from './main_window'
 import { releaseForGame } from './window_suspend'
 import { getUmuPath, isUmuSupported } from './utils/compatibility_layers'
@@ -93,14 +93,14 @@ import {
   flatpakRuntimeVersion
 } from './constants/environment'
 import { formatSystemInfo, getSystemInfo } from './utils/systeminfo'
-import { gameAnticheatInfo } from './anticheat/utils'
+import { gameAnticheatInfo } from './anticheat'
 
 import type { PartialDeep } from 'type-fest'
 import type LogWriter from './logger/log_writer'
-import { isEnabled } from './storeManagers/legendary/eos_overlay/eos_overlay'
+import { isEnabled } from './storeManagers/legendary/eos_overlay'
 import { stopAureliaDaemonOnExit } from './storeManagers/steam/aurelia'
 import { Game } from 'common/types/game_manager'
-import { getKnownFixesFor } from './known_fixes/utils'
+import { getKnownFixesFor } from './known_fixes'
 
 export const launchEventCallback = async ({
   appName,

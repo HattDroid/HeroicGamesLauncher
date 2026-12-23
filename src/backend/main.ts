@@ -118,7 +118,7 @@ import {
   runOnceWhenOnline
 } from './online_monitor'
 import { notify, showDialogBoxModalAuto } from './dialog/dialog'
-import { callAbortController } from './utils/aborthandler/aborthandler'
+import { callAbortController } from './utils/aborthandler'
 import {
   cancelSavePathsDetection,
   detectAndPersistSavePaths,

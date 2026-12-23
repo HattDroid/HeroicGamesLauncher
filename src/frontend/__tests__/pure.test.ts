@@ -1,5 +1,7 @@
-import { isLogTooLarge } from '../components/UI/AppErrorBoundary/logReport'
-import { scrubSensitive } from '../components/UI/AppErrorPanel/scrub'
+import {
+  isLogTooLarge,
+  scrubSensitive
+} from '../components/UI/AppErrorPanel/report'
 import { resolveThumbnailSource } from '../components/UI/Carousel/thumbnail'
 import {
   ValidGamepadAction,

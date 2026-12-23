@@ -483,9 +483,6 @@ class GlobalState extends PureComponent<Props> {
   getCustomCategories = () =>
     Array.from(new Set(Object.keys(this.state.customCategories))).sort()
 
-  getCurrentCustomCategories = () =>
-    Array.from(new Set(this.state.currentCustomCategories)).sort()
-
   private storeCustomCategories = (categories: Record<string, string[]>) => {
     this.setState({ customCategories: categories })
     configStore.set('games.customCategories', categories)

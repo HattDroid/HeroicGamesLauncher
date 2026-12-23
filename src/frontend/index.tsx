@@ -1,4 +1,8 @@
-import { I18nextProvider, initReactI18next } from 'react-i18next'
+import {
+  I18nextProvider,
+  initReactI18next,
+  useTranslation
+} from 'react-i18next'
 import { lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import i18next from 'i18next'
@@ -9,7 +13,6 @@ import { initGamepad } from './helpers/gamepad'
 import './index.scss'
 import './themes.scss'
 import GlobalState from './state/GlobalState'
-import { initShortcuts, initOnlineMonitor } from './helpers/startup'
 import { configStore } from './helpers/electronStores'
 import {
   DEFAULT_THEME,
@@ -17,9 +20,15 @@ import {
   migrateTheme,
   toThemeClassName
 } from './helpers/themes'
-import Loading from './screens/Loading'
+import { UpdateComponent } from './components/UI/UpdateComponent'
 
-initOnlineMonitor()
+window.addEventListener('online', () => {
+  window.api.connectivityChanged('check-online')
+})
+
+window.addEventListener('offline', () => {
+  window.api.connectivityChanged('offline')
+})
 
 window.addEventListener('error', (ev: ErrorEvent) => {
   window.api.logError(ev.error)
@@ -38,7 +47,29 @@ const translations = translationsFrom(
 )
 
 initGamepad()
-initShortcuts()
+
+document.addEventListener('keydown', (e) => {
+  // Ctrl+F or Cmd+F, focus search bar
+  if ((e.ctrlKey || e.metaKey) && e.key.toLocaleLowerCase() === 'f') {
+    document.getElementById('search')?.focus()
+  }
+
+  if (e.ctrlKey || e.metaKey) {
+    // Ctrl+R or Cmd+R, reload
+    // Ctrl+L or Cmd+L, show library
+    // Ctrl+J or Cmd+J, download manager
+    // Ctrl+K or Cmd+K, settings
+    // Ctrl+Q or Cmd+Q, quit Zero
+    if (['r', 'j', 'k', 'l', 'q'].includes(e.key)) {
+      window.api.processShortcut(`ctrl+${e.key}`)
+    }
+
+    // Ctrl+Shift+I or Cmd+Shift+I, open devtools
+    if (e.key === 'I') {
+      window.api.processShortcut(`ctrl+shift+${e.key.toLocaleLowerCase()}`)
+    }
+  }
+})
 
 const storage: Storage = window.localStorage
 storage.removeItem('nonAvailableGames')
@@ -74,11 +105,14 @@ i18next
     supportedLngs: supportedLanguages
   })
 
-const container = document.getElementById('root')
-const root = createRoot(container!)
+function Loading() {
+  const { t } = useTranslation()
+  return <UpdateComponent message={t('label.loading')} />
+}
+
 const App = lazy(async () => import('./App'))
 
-root.render(
+createRoot(document.getElementById('root')!).render(
   <GlobalState>
     <I18nextProvider i18n={i18next}>
       <Suspense fallback={<Loading />}>

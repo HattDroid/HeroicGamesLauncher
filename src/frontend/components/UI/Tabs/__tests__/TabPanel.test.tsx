@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 import { render, screen } from '@testing-library/react'
-import TabPanel from '..'
+import { TabPanel } from '..'
 
 describe('TabPanel keepMounted', () => {
   it('keeps hidden children mounted when requested', () => {

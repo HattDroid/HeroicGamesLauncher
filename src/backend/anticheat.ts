@@ -1,7 +1,7 @@
 import { writeFile, readFile } from 'fs/promises'
 import { logDebug, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { AntiCheatInfo } from 'common/types'
-import { runOnceWhenOnline } from '../online_monitor'
+import { runOnceWhenOnline } from './online_monitor'
 import { axiosClient } from 'backend/utils'
 import { join } from 'node:path'
 import { appFolder } from 'backend/constants/paths'

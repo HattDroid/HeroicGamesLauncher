@@ -29,7 +29,7 @@ import {
 import {
   createAbortController,
   deleteAbortController
-} from 'backend/utils/aborthandler/aborthandler'
+} from 'backend/utils/aborthandler'
 import { removeShortcuts } from '../../shortcuts/shortcuts/shortcuts'
 import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
 import { removeRecentGame } from 'backend/recent_games/recent_games'

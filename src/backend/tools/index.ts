@@ -42,7 +42,7 @@ import {
   get_vulkan_instance_version
 } from '../utils/graphics/vulkan'
 import { lt as semverLt } from 'semver'
-import { createAbortController } from '../utils/aborthandler/aborthandler'
+import { createAbortController } from '../utils/aborthandler'
 import { libraryManagerMap } from '../storeManagers'
 import { sendFrontendMessage } from '../ipc'
 import { getUmuPath, isUmuSupported } from 'backend/utils/compatibility_layers'

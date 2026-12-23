@@ -16,8 +16,7 @@ import { Badge, Icon, MenuItem } from '../basics'
 import { Menu } from '../Menu'
 import Button from '../Button'
 import { Panel } from '../layout'
-import { isLogTooLarge } from '../AppErrorBoundary/logReport'
-import { scrubSensitive } from './scrub'
+import { isLogTooLarge, scrubSensitive } from './report'
 import { NEW_ISSUE_URL } from 'common/utils'
 
 const LOG_TAIL_LINES = 80
@@ -110,44 +109,14 @@ function normalizeError(
   }
 }
 
-async function writeToClipboard(text: string) {
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text)
-      return
-    }
-  } catch {
-    // Fall through to the Electron clipboard, which does not need a
-    // permission prompt and works even when the document is not focused.
-  }
+const readAppLog = async () =>
+  window.api.getLogContent({}).catch(() => '')
 
-  const electronClipboard = window.api?.clipboardWriteText as
-    | ((value: string) => void | Promise<void>)
-    | undefined
-
-  if (!electronClipboard) {
-    throw new Error('Clipboard is unavailable')
-  }
-
-  await Promise.resolve(electronClipboard(text))
-}
-
-async function readAppLog(): Promise<string> {
-  try {
-    return (await window.api?.getLogContent?.({})) ?? ''
-  } catch {
-    return ''
-  }
-}
-
-async function readSystemInfo(): Promise<string> {
-  try {
-    const info = await window.api?.systemInfo?.get?.(false)
-    return info ? JSON.stringify(info, null, 2) : ''
-  } catch {
-    return ''
-  }
-}
+const readSystemInfo = async () =>
+  window.api.systemInfo
+    .get(false)
+    .then((info) => JSON.stringify(info, null, 2))
+    .catch(() => '')
 
 const reportFileName = () =>
   `zero-error-report-${new Date().toISOString().slice(0, 19).replace(/\D/g, '')}.txt`
@@ -196,10 +165,8 @@ export default function AppErrorPanel({
 
   const titleRef = useRef<HTMLHeadingElement>(null)
   const messageRef = useRef<HTMLParagraphElement>(null)
-  const mountedRef = useRef(false)
 
-  const [appVersion, setAppVersion] = useState('')
-  const [versionSettled, setVersionSettled] = useState(false)
+  const [appVersion, setAppVersion] = useState<string>()
   const [busy, setBusy] = useState(false)
   const [primaryBusy, setPrimaryBusy] = useState(false)
   const [feedback, setFeedback] = useState<Feedback | null>(null)
@@ -242,70 +209,25 @@ export default function AppErrorPanel({
       : safeContext
   }, [isInline, safeContext, t])
 
-  const logRef = useRef<string | null>(null)
-  const logRequestRef = useRef<Promise<string> | null>(null)
-
-  const loadLog = useCallback(() => {
-    if (logRef.current !== null) return Promise.resolve(logRef.current)
-
-    if (!logRequestRef.current) {
-      logRequestRef.current = readAppLog().then((log) => {
-        logRef.current = log
-        return log
-      })
-    }
-
-    return logRequestRef.current
-  }, [])
+  const logRef = useRef<Promise<string>>(undefined)
+  const loadLog = useCallback(() => (logRef.current ??= readAppLog()), [])
 
   useEffect(() => {
-    let cancelled = false
-
     void loadLog().then((log) => {
-      if (!cancelled) {
-        setReportMode(isLogTooLarge(log) ? 'download' : 'copy')
-        setLogExcerpt(logTail(log))
-      }
+      setReportMode(isLogTooLarge(log) ? 'download' : 'copy')
+      setLogExcerpt(logTail(log))
     })
-
-    return () => {
-      cancelled = true
-    }
+    void window.api
+      .getAppVersion()
+      .catch(() => '')
+      .then(setAppVersion)
   }, [loadLog])
-
-  useEffect(() => {
-    mountedRef.current = true
-    return () => {
-      mountedRef.current = false
-    }
-  }, [])
 
   useEffect(() => {
     if (autoFocusTitle) {
       titleRef.current?.focus()
     }
   }, [autoFocusTitle])
-
-  useEffect(() => {
-    let cancelled = false
-
-    Promise.resolve(window.api?.getAppVersion?.())
-      .then((version) => {
-        if (!cancelled && typeof version === 'string') {
-          setAppVersion(version)
-        }
-      })
-      .catch(() => {
-        // The version is a nice-to-have, never block the screen on it
-      })
-      .finally(() => {
-        if (!cancelled) setVersionSettled(true)
-      })
-
-    return () => {
-      cancelled = true
-    }
-  }, [])
 
   useEffect(() => {
     const element = messageRef.current
@@ -323,32 +245,20 @@ export default function AppErrorPanel({
   }, [safeErrorInfo.message, messageExpanded])
 
   useEffect(() => {
-    if (!logCrash || !versionSettled) return
+    if (!logCrash || appVersion === undefined) return
 
-    try {
-      window.api?.logError?.(
-        [
-          'Unexpected application error',
-          `Route: ${route || 'unknown'}`,
-          `Zero version: ${appVersion || 'unknown'}`,
-          `${safeErrorInfo.name}: ${safeErrorInfo.message}`,
-          safeErrorInfo.stack
-        ]
-          .filter(Boolean)
-          .join('\n')
-      )
-    } catch {
-      // Reporting an error must never throw
-    }
-  }, [logCrash, route, appVersion, safeErrorInfo, versionSettled])
-
-  const platform = useMemo(
-    () =>
-      typeof navigator === 'undefined'
-        ? 'unknown'
-        : `${navigator.platform || 'unknown'}, ${navigator.userAgent}`,
-    []
-  )
+    window.api.logError(
+      [
+        'Unexpected application error',
+        `Route: ${route || 'unknown'}`,
+        `Zero version: ${appVersion || 'unknown'}`,
+        `${safeErrorInfo.name}: ${safeErrorInfo.message}`,
+        safeErrorInfo.stack
+      ]
+        .filter(Boolean)
+        .join('\n')
+    )
+  }, [logCrash, route, appVersion, safeErrorInfo])
 
   const technicalDetails = useMemo(() => {
     const contextDetails = safeContext
@@ -359,7 +269,7 @@ export default function AppErrorPanel({
       `Time: ${occurredAt}`,
       `Route: ${route || 'unknown'}`,
       `Zero version: ${appVersion || 'unknown'}`,
-      `Platform: ${platform}`,
+      `Platform: ${navigator.platform}, ${navigator.userAgent}`,
       contextDetails,
       '',
       `${safeErrorInfo.name}: ${safeErrorInfo.message}`,
@@ -374,7 +284,6 @@ export default function AppErrorPanel({
     occurredAt,
     route,
     appVersion,
-    platform,
     safeContext,
     safeErrorInfo,
     logExcerpt
@@ -418,7 +327,7 @@ export default function AppErrorPanel({
 
   const handleCopyReport = async () =>
     sendReport(
-      writeToClipboard,
+      (report) => window.api.clipboardWriteText(report),
       (hasLog) =>
         hasLog ? t('error.report-copied') : t('error.report-copied-no-log'),
       t('error.copy-failed')
@@ -431,22 +340,6 @@ export default function AppErrorPanel({
       t('error.report-download-failed')
     )
 
-  const handleOpenLogFolder = () => {
-    try {
-      window.api?.showLogFileInFolder?.({})
-    } catch {
-      // Nothing sensible to do if the folder cannot be opened
-    }
-  }
-
-  const handleOpenIssue = () => {
-    try {
-      window.api?.openExternalUrl?.(NEW_ISSUE_URL)
-    } catch {
-      // Ignore
-    }
-  }
-
   const handlePrimaryAction = async () => {
     if (!primaryAction?.onClick) return
 
@@ -458,7 +351,6 @@ export default function AppErrorPanel({
 
     // Either way the panel is still shown, so it did not help
     await result.catch(() => undefined)
-    if (!mountedRef.current) return
     setFeedback({
       tone: 'error',
       message: t('error.install-info.still-unavailable')
@@ -471,7 +363,7 @@ export default function AppErrorPanel({
       id: 'open-log-folder',
       label: t('error.open-log-folder'),
       icon: FolderOpen,
-      onSelect: handleOpenLogFolder
+      onSelect: () => window.api.showLogFileInFolder({})
     },
     ...(reportMode === 'copy'
       ? [
@@ -487,7 +379,7 @@ export default function AppErrorPanel({
       id: 'report-issue',
       label: t('error.report-issue'),
       icon: ExternalLink,
-      onSelect: handleOpenIssue
+      onSelect: () => window.api.openExternalUrl(NEW_ISSUE_URL)
     }
   ]
 

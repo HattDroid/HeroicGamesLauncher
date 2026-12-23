@@ -2,7 +2,7 @@ import type { ChildProcess } from 'child_process'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { clearCache } from 'backend/utils'
 import { sendFrontendMessage } from 'backend/ipc'
-import { callAbortController } from 'backend/utils/aborthandler/aborthandler'
+import { callAbortController } from 'backend/utils/aborthandler'
 import { SteamAccount, SteamLoginData } from 'common/types/steam'
 import {
   runAurelia,
