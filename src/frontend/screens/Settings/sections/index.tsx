@@ -63,6 +63,7 @@ import {
   DefaultInstallPath,
   DownloadUnits,
   LibraryTopSection,
+  Logo,
   MaxRecentGames,
   MaxWorkers,
   SteamPlatformSwitchInstall,
@@ -182,6 +183,7 @@ export function GeneralSettings() {
     <div className="settingsSections">
       <SettingsCard glyph={Monitor} title={t('settings.section.appearance')}>
         <ThemeSelector />
+        <Logo />
         <UseFramelessWindow />
         <LibraryTopSection />
         <MaxRecentGames />

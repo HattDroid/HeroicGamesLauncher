@@ -57,6 +57,7 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     'settings.section.appearance',
     undefined,
     ['setting.select_theme', 'theme_selector'],
+    ['setting.logo.title', 'logo_selector'],
     ['setting.custom_themes_path', 'custom_themes_path'],
     ['setting.frameless-window.description', 'framelessWindow'],
     ['setting.library_top_section', 'library_top_section_selector'],

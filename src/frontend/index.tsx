@@ -178,6 +178,10 @@ window.setTheme = async (themeClass: string) => {
 const themeClass = configStore.get('theme', DEFAULT_THEME)
 void window.setTheme(themeClass)
 
+void window.api
+  .requestAppSettings()
+  .then(({ logo = 'worn' }) => (document.documentElement.dataset.logo = logo))
+
 /**
  * Fits an image into another size, for the artwork of shortcuts. The sides are
  * filled with a blurred copy. Called by the backend, returns a data URL.

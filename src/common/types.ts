@@ -136,6 +136,7 @@ export interface AppSettings extends GameSettings {
   customThemesPath: string
   customWinePaths: string[]
   darkTrayIcon: boolean
+  logo?: 'clean' | 'worn' | 'cut'
   defaultInstallPath: string
   defaultSteamPath: string
   sharedWinePrefix: string

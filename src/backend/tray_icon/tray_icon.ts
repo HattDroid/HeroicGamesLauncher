@@ -16,10 +16,23 @@ import { join } from 'node:path'
 import { isMac } from 'backend/constants/environment'
 import { fixAsarPath, publicDir } from 'backend/constants/paths'
 
-const iconDark = fixAsarPath(join(publicDir, 'icon-dark.png'))
-const iconLight = fixAsarPath(join(publicDir, 'icon-light.png'))
+/** The path of an icon, in the logo picked in the settings */
+const iconPath = (kind = '') => {
+  const { logo } = GlobalConfig.get().getSettings()
+  const shape = logo === 'clean' || logo === 'cut' ? `-${logo}` : ''
+  const name = `icon${shape}${kind}.png`
+  return fixAsarPath(join(publicDir, name))
+}
+
+export const setWindowIcon = (mainWindow: BrowserWindow) =>
+  mainWindow.setIcon(iconPath())
 
 export const initTrayIcon = (mainWindow: BrowserWindow) => {
+  // Also without a tray icon, the window has the same logo
+  addListener('changeTrayColor', () => {
+    setTimeout(() => setWindowIcon(mainWindow), 500)
+  })
+
   const { noTrayIcon } = GlobalConfig.get().getSettings()
   if (noTrayIcon) return null
 
@@ -71,7 +84,7 @@ const getIcon = (platform = process.platform) => {
   const size = platform === 'darwin' ? 20 : 32
 
   return nativeImage
-    .createFromPath(darkTrayIcon ? iconDark : iconLight)
+    .createFromPath(iconPath(darkTrayIcon ? '-dark' : '-light'))
     .resize({ width: size, height: size })
 }
 

@@ -201,5 +201,15 @@ describe('TrayIcon', () => {
       icon = testingExportsTrayIcon.getIcon()
       expect(icon).toMatch(/.*icon-light.png/)
     })
+
+    it.each([
+      ['clean', 'icon-clean-light.png'],
+      ['worn', 'icon-light.png'],
+      ['cut', 'icon-cut-light.png']
+    ])('can show the %s logo', (logo, file) => {
+      GlobalConfig.setConfigValue('logo', logo)
+      expect(testingExportsTrayIcon.getIcon()).toContain(file)
+      GlobalConfig.setConfigValue('logo', undefined)
+    })
   })
 })

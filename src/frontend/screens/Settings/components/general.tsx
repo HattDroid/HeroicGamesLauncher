@@ -115,6 +115,32 @@ export const LibraryTopSection = () => {
   )
 }
 
+export const Logo = () => {
+  const { t } = useTranslation()
+  const [logo, setLogo] = useSetting('logo', 'worn')
+
+  const onLogoChange = (event: ChangeEvent<HTMLSelectElement>) => {
+    const newLogo = event.target.value as typeof logo
+    setLogo(newLogo)
+    document.documentElement.dataset.logo = newLogo
+    // Also for the icon of the window
+    window.api.changeTrayColor()
+  }
+
+  return (
+    <SelectField
+      label={t('setting.logo.title')}
+      htmlId="logo_selector"
+      onChange={onLogoChange}
+      value={logo}
+    >
+      <option value="clean">{t('setting.logo.clean')}</option>
+      <option value="worn">{t('setting.logo.worn')}</option>
+      <option value="cut">{t('setting.logo.cut')}</option>
+    </SelectField>
+  )
+}
+
 export const MaxRecentGames = () => {
   const { t } = useTranslation()
   const { isDefault } = useContext(SettingsContext)

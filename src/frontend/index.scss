@@ -619,6 +619,17 @@ body:has(.Modal__backdrop, .CarouselFullscreen) {
   fill: var(--logo-mark, var(--role-brand));
 }
 
+.zeroLogo__clean,
+.zeroLogo__cut,
+:is([data-logo='clean'], [data-logo='cut']) .zeroLogo__worn {
+  display: none;
+}
+
+[data-logo='clean'] .zeroLogo__clean,
+[data-logo='cut'] .zeroLogo__cut {
+  display: inline;
+}
+
 .zeroLogo__light {
   fill: var(
     --logo-light,

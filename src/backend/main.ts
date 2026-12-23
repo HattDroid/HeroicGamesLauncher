@@ -128,7 +128,7 @@ import {
   getSaveBackups,
   restoreSaveBackupById
 } from './cloud_saves/backup'
-import { initTrayIcon } from './tray_icon/tray_icon'
+import { initTrayIcon, setWindowIcon } from './tray_icon/tray_icon'
 import { createMainWindow, getMainWindow, isFrameless } from './main_window'
 import { initWindowSuspend, onInterfaceReady } from './window_suspend'
 
@@ -167,8 +167,7 @@ import {
   gamesConfigPath,
   publicDir,
   userHome,
-  webviewPreloadPath,
-  windowIcon
+  webviewPreloadPath
 } from './constants/paths'
 import { supportedLanguages } from 'common/languages'
 import { translationsFrom } from 'common/translations'
@@ -223,7 +222,7 @@ async function initializeWindow(): Promise<BrowserWindow> {
 
   const globalConf = GlobalConfig.get().getSettings()
 
-  mainWindow.setIcon(windowIcon)
+  setWindowIcon(mainWindow)
   app.commandLine.appendSwitch('enable-spatial-navigation')
 
   mainWindow.on('close', async (e) => {
