@@ -268,8 +268,6 @@
     },
     "infobox": {
       "help": "Kömək edin",
-      "requirements": "Sistem Tələbləri",
-      "warning": "Warning",
       "wine-path": "Şərab yolu",
       "wine-repfix": {
         "message": "Wine, Windows proqramlarını əhatə etmək üçün WINEPREFIX adlanandan istifadə edir. Bu prefiks Şərab konfiqurasiya fayllarını və C: fayl iyerarxiyasının reproduksiyasını ehtiva edir (Windows OS-də əsas disk). C: sürücüsünün bu reproduksiyasında oyun saxlama faylları və winetricks vasitəsilə quraşdırılmış asılılıqlar saxlanılır."

@@ -365,8 +365,6 @@
     },
     "infobox": {
       "help": "Aide",
-      "requirements": "Configuration requise",
-      "warning": "Avertissement",
       "wine-path": "Répertoire de Wine",
       "wine-repfix": {
         "message": "Wine utilise ce que l'on appelle un WINEPREFIX afin d'encapsuler les programmes destinés à Windows. Ce préfixe comporte les fichiers de configuration de Wine, ainsi qu'une reproduction du système de fichiers de la partition C : (la partition principale d'un système Windows). On y trouve aussi les dépendances et les fichiers de sauvegardes des jeux installés via Winetricks."

@@ -279,8 +279,6 @@
     },
     "infobox": {
       "help": "Laguntza",
-      "requirements": "Sistemaren betekizunak",
-      "warning": "Oharra",
       "wine-path": "Ardoaren Bidea",
       "wine-repfix": {
         "message": "Wine-k WINEPREFIX deritzona erabiltzen du Windows aplikazioak kapsulatzeko. Aurrizki honek Wine konfigurazio-fitxategiak eta C:-ren fitxategi-hierarkiaren erreprodukzioa ditu (Windows OS bateko disko nagusia). C: diskoaren erreprodukzio honetan, zure jokoa gordetzeko fitxategiak eta winetricks bidez instalatutako mendekotasunak gordetzen dira."

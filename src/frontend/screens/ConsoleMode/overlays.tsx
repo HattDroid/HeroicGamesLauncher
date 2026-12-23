@@ -232,7 +232,7 @@ export function LaunchOverlay({ game, onDismiss }: OverlayProps) {
               : t('console.launching')}
           </div>
           <div className="consoleLaunchGameTitle">
-            {game.overrides?.title || game.title}
+            {game.title}
           </div>
           <BackHint
             prefix={t('console.cancel.hintPrefix')}
@@ -281,9 +281,9 @@ export function InstallOverlay({ game, onDismiss }: OverlayProps) {
   const platformToInstall = platforms[platformIndex].value
   const hasWine = platformToInstall === 'Windows' && !isWin
 
-  const [wineList, setWineList] = useState<WineInstallation[]>([])
+  const [wineList, setWineList] = useState<WineInstallation[]>()
   const [wineIndex, setWineIndex] = useState(0)
-  const wineVersion = hasWine ? wineList[wineIndex] : undefined
+  const wineVersion = hasWine ? wineList?.[wineIndex] : undefined
 
   const [installPath, setInstallPath] = useState('')
   const [focused, setFocused] = useState<FocusKey>('install')
@@ -301,10 +301,13 @@ export function InstallOverlay({ game, onDismiss }: OverlayProps) {
 
   useEffect(() => {
     if (!hasWine) return
-    void window.api.getAlternativeWine().then((list) => {
-      setWineList(list)
-      setWineIndex(0)
-    })
+    void window.api
+      .getAlternativeWine()
+      .catch(() => [])
+      .then((list) => {
+        setWineList(list)
+        setWineIndex(0)
+      })
   }, [hasWine])
 
   const rows: FocusKey[] = ['cancel', 'install']
@@ -321,7 +324,7 @@ export function InstallOverlay({ game, onDismiss }: OverlayProps) {
   const stepPlatform = (delta: number) =>
     setPlatformIndex(step(platformIndex, delta, platforms.length))
   const stepWine = (delta: number) =>
-    setWineIndex(step(wineIndex, delta, wineList.length))
+    setWineIndex(step(wineIndex, delta, wineList?.length ?? 0))
 
   const installGame = async () => {
     try {
@@ -424,12 +427,12 @@ export function InstallOverlay({ game, onDismiss }: OverlayProps) {
               onFocus={() => setFocused('wine')}
               label={t('console.install.wine')}
               value={
-                wineList.length > 0
+                wineList
                   ? (wineVersion?.name ?? t('console.install.wineMissing'))
                   : t('console.install.wineLoading')
               }
               onStep={stepWine}
-              disabled={wineList.length <= 1}
+              disabled={!wineList || wineList.length <= 1}
             />
           )}
           <div className="consoleInstallRow">

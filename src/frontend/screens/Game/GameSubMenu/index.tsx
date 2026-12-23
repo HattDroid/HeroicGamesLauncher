@@ -72,7 +72,6 @@ export default function GamesSubmenu({
     'openGameCategoriesModal'
   )
   const { is, gameSettings } = useContext(GameContext)
-  const isWin = platform === 'win32'
   const isLinux = platform === 'linux'
 
   const [steamRefresh, setSteamRefresh] = useState<boolean>(false)
@@ -209,28 +208,34 @@ export default function GamesSubmenu({
 
   async function handleEosOverlay() {
     setEosOverlayRefresh(true)
-    if (eosOverlayEnabled) {
-      await window.api.disableEosOverlay(appName)
-      setEosOverlayEnabled(false)
-    } else {
+    try {
+      if (eosOverlayEnabled) {
+        await window.api.disableEosOverlay(appName)
+        setEosOverlayEnabled(false)
+        return
+      }
       let result = await window.api.enableEosOverlay(appName)
       if (result.installNow) {
         await window.api.installEosOverlay()
         result = await window.api.enableEosOverlay(appName)
       }
       setEosOverlayEnabled(result.wasEnabled)
+    } finally {
+      setEosOverlayRefresh(false)
     }
-    setEosOverlayRefresh(false)
   }
 
   async function handleAddToSteam() {
     setSteamRefresh(true)
-    setAddedToSteam(
-      addedToSteam
-        ? !(await window.api.removeFromSteam(appName, runner))
-        : await window.api.addToSteam(appName, runner)
-    )
-    setSteamRefresh(false)
+    try {
+      setAddedToSteam(
+        addedToSteam
+          ? !(await window.api.removeFromSteam(appName, runner))
+          : await window.api.addToSteam(appName, runner)
+      )
+    } finally {
+      setSteamRefresh(false)
+    }
   }
 
   useEffect(() => {
@@ -239,8 +244,7 @@ export default function GamesSubmenu({
 
     void window.api.shortcutsExists(appName, runner).then(setHasShortcuts)
 
-    // only unix specific
-    if (!isWin && runner === 'legendary') {
+    if (isLinux && runner === 'legendary') {
       setEosOverlayRefresh(
         libraryStatus.some(
           (game) => game.appName === EOS_OVERLAY && game.status === 'installing'
@@ -251,8 +255,9 @@ export default function GamesSubmenu({
   }, [isInstalled])
 
   useEffect(() => {
+    if (!isLinux) return
     // Get steam id and set direct proton db link
-    window.api.getWikiGameInfo(title, appName, runner).then((info) => {
+    void window.api.getWikiGameInfo(title, appName, runner).then((info) => {
       const steamID = info?.pcgamingwiki?.steamID ?? info?.gamesdb?.steamID
       if (steamID) {
         setProtonDBurl(`https://www.protondb.com/app/${steamID}`)
@@ -290,7 +295,6 @@ export default function GamesSubmenu({
     )
 
   return (
-    <>
       <div className="gameTools subMenuContainer">
         {showUninstallModal && (
           <UninstallModal
@@ -430,6 +434,5 @@ export default function GamesSubmenu({
           )}
         </div>
       </div>
-    </>
   )
 }

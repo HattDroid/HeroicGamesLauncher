@@ -157,6 +157,14 @@ function loadFromCache(): GameInfo[] {
   return cached
 }
 
+/** After signing out only the installed games stay, they still work */
+export function forgetOwnedGames() {
+  for (const [appName, game] of inMemoryLibrary) {
+    if (!game.is_installed) inMemoryLibrary.delete(appName)
+  }
+  libraryStore.set('library', [...inMemoryLibrary.values()])
+}
+
 async function initItchioLibraryManager(): Promise<void> {
   // butler can't create its database without the folder
   mkdirSync(itchioConfigPath, { recursive: true })

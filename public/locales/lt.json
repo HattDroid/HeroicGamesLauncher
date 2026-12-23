@@ -366,9 +366,7 @@
       }
     },
     "infobox": {
-      "requirements": "Sistemos reikalavimai",
       "help": "Pagalba",
-      "warning": "Įspėjimas",
       "wine-path": "„Wine“ kelias",
       "wine-path-invalid": "Negalimas „Wine“ kelias, prašome pasirinkti kitokį.",
       "wine-path-none-found": "Jokia „Wine“ versija nebuvo rasta, atsisiųskite ją iš „Wine“ tvarkytuves/-o",

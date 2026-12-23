@@ -204,10 +204,8 @@
       "settings": "הגדרות נשמרות באופן אוטומטי"
     },
     "infobox": {
-      "requirements": "דרישות מערכת",
       "help": "עזרה",
       "wine-path-invalid": "נתיב Wine אינו חוקי, נא לבחור אחד אחר.",
-      "warning": "אזהרה",
       "wine-path": "נתיב/מיקום Wine",
       "wine-path-none-found": "שום גרסת Wine לא נמצאה, מורידה אחת ממנהל גרסאות הWine",
       "wine-repfix": {

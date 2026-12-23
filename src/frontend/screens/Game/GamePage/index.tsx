@@ -15,7 +15,13 @@ import {
   sendKill
 } from 'frontend/helpers'
 import { launch, updateGame, install } from 'frontend/helpers/library'
-import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import {
+  Navigate,
+  useLocation,
+  useNavigate,
+  useParams,
+  type Location
+} from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import {
@@ -88,19 +94,45 @@ type GameTab =
   | 'extra'
   | 'requirements'
 
-export default React.memo(function GamePage(): JSX.Element | null {
+type PageLocation = Omit<Location, 'state'> & {
+  state: { fromDM?: boolean; gameInfo?: GameInfo } | null
+}
+
+export default React.memo(function GamePage() {
   const { appName, runner } = useParams() as { appName: string; runner: Runner }
-  const location = useLocation() as {
-    state: { fromDM: boolean; gameInfo: GameInfo }
-    pathname: string
-    search: string
-    hash: string
-  }
+  const { state } = useLocation() as PageLocation
+  const { allGames } = useContext(ContextProvider)
+
+  const gameInfo =
+    state?.gameInfo ??
+    allGames.find(
+      (game) => game.app_name === appName && game.runner === runner
+    )
+  if (!gameInfo) return <Navigate to="/library" replace />
+
+  return (
+    <GamePageContent
+      key={`${runner}_${appName}`}
+      appName={appName}
+      runner={runner}
+      initialInfo={gameInfo}
+    />
+  )
+})
+
+function GamePageContent({
+  appName,
+  runner,
+  initialInfo
+}: {
+  appName: string
+  runner: Runner
+  initialInfo: GameInfo
+}) {
+  const location = useLocation() as PageLocation
   const navigate = useNavigate()
   const { t, i18n } = useTranslation('gamepage')
   const { t: tGlobal } = useTranslation()
-
-  const { gameInfo: locationGameInfo } = location.state
 
   const [wikiInfo, setWikiInfo] = useState<WikiInfo | null>(null)
 
@@ -123,7 +155,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
     <p>{t('help.content.gamePage')}</p>
   )
 
-  const [gameInfo, setGameInfo] = useState(locationGameInfo)
+  const [gameInfo, setGameInfo] = useState(initialInfo)
   const [gameSettings, setGameSettings] = useState<GameSettings | null>(null)
 
   const { status, folder, statusContext } = hasStatus(gameInfo)
@@ -135,7 +167,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
     gameInfo.extra || null
   )
   const [achievements, setAchievements] = useState<GameAchievement[]>([])
-  const hasAchievements = achievements && achievements.length > 0
+  const hasAchievements = achievements.length > 0
   const achievementPercentage = hasAchievements
     ? Math.round(
         (achievements.filter((x) => x.date_unlocked).length /
@@ -432,13 +464,6 @@ export default React.memo(function GamePage(): JSX.Element | null {
     }
   ]
 
-  /*
-  Other Keys:
-  t('box.stopInstall.title')
-  t('box.stopInstall.message')
-  t('box.stopInstall.keepInstalling')
-  */
-
   if (error) return <ErrorComponent message={error} />
 
   const isMacNative = ['osx', 'Mac'].includes(installPlatform ?? '')
@@ -491,35 +516,23 @@ export default React.memo(function GamePage(): JSX.Element | null {
       list?.some((genre) => genre.trim() !== '')
     ) ?? []
 
-  const tabs: TabItem<GameTab>[] = [
+  const allTabs: (TabItem<GameTab> & { show?: unknown })[] = [
     { value: 'overview', label: t('game.info') },
+    { value: 'info', label: t('game.installation') },
+    { value: 'dlcs', label: t('game.dlcs'), show: dlcs.length },
     {
-      value: 'info',
-      label: t('game.installation')
+      value: 'achievements',
+      label: t('game.achievements'),
+      show: hasAchievements
+    },
+    { value: 'extra', label: t('game.extra_info'), show: hasExtraInfo },
+    {
+      value: 'requirements',
+      label: t('game.requirements'),
+      show: hasRequirements
     }
   ]
-
-  if (dlcs.length > 0) {
-    tabs.push({ value: 'dlcs', label: t('game.dlcs') })
-  }
-
-  if (hasAchievements) {
-    tabs.push({
-      value: 'achievements',
-      label: t('game.achievements')
-    })
-  }
-
-  if (hasExtraInfo) {
-    tabs.push({ value: 'extra', label: t('game.extra_info') })
-  }
-
-  if (hasRequirements) {
-    tabs.push({
-      value: 'requirements',
-      label: t('game.requirements')
-    })
-  }
+  const tabs = allTabs.filter(({ show = true }) => show)
 
   const activeTab = tabs.some((tab) => tab.value === currentTab)
     ? currentTab
@@ -743,4 +756,4 @@ export default React.memo(function GamePage(): JSX.Element | null {
       showDialogModal
     })
   }
-})
+}

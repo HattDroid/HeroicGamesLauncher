@@ -405,8 +405,6 @@
     },
     "infobox": {
       "help": "Hjälp",
-      "requirements": "Systemkrav",
-      "warning": "Varning",
       "wine-path": "Wine-sökväg",
       "wine-repfix": {
         "message": "Wine använder ett så kallat WINEPREFIX för att hålla Windows-program åtskilda. Prefixet innehåller Wines konfigurationsfiler och en mappstruktur som motsvarar C:-enheten i Windows. Där lagras spelets sparfiler och de beroenden du installerar med Winetricks."

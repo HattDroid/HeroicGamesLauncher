@@ -943,9 +943,7 @@
     },
     "infobox": {
       "help": "Help",
-      "requirements": "System requirements",
       "steam-wineprefix": "Proton keeps the prefix in a pfx folder inside this folder. Leave it empty to use the folder Steam uses for this game, inside the Steam library it is installed in.",
-      "warning": "Warning",
       "wine-path": "Wine path",
       "wine-path-invalid": "Wine path is invalid, please select another one.",
       "wine-path-none-found": "No Wine version was found, download one from the Wine manager",

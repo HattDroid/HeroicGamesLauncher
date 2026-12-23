@@ -296,10 +296,11 @@ export default function SideloadDialog({
     })
 
     if (!editMode) {
-      await window.api.writeConfig({
-        appName: app_name,
-        config: perGameSettings
-      })
+      await window.api
+        .writeConfig({ appName: app_name, config: perGameSettings })
+        .catch((error) =>
+          window.api.logError(`Could not save the settings: ${error}`)
+        )
     }
 
     setAddingApp(false)
@@ -363,9 +364,12 @@ export default function SideloadDialog({
     }
 
     setPresetPhase('detecting')
-    const executable = await window.api.detectSideloadPresetExecutable(
-      preset.id
-    )
+    const executable = await window.api
+      .detectSideloadPresetExecutable(preset.id)
+      .catch((error) => {
+        window.api.logError(`Could not look for the launcher: ${error}`)
+        return undefined
+      })
 
     if (executable) {
       setSelectedExe(executable)

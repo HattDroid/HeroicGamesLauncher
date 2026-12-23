@@ -302,8 +302,6 @@
     },
     "infobox": {
       "help": "幫助",
-      "requirements": "系統需求",
-      "warning": "警告",
       "wine-path": "Wine 路徑",
       "wine-repfix": {
         "message": "Wine uses what is called a WINEPREFIX to encapsulate Windows applications. This prefix contains the Wine configuration files and a reproduction of the file hierarchy of C: (the main disk on a Windows OS). In this reproduction of the C: drive, your game save files and dependencies installed via winetricks are stored."

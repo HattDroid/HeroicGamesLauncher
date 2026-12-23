@@ -141,10 +141,7 @@ export default class GOGGame implements Game {
       this.library.getProductApi(this.id, ['changelog']),
       this.library.getGamesData(this.id)
     ])
-    const reqs = this.library.createReqsArray(
-      gamesData,
-      targetPlatform
-    )
+    const reqs = this.library.createReqsArray(gamesData, targetPlatform)
 
     const releaseDate =
       gamesData?._embedded.product?.globalReleaseDate?.substring(0, 19)
@@ -203,13 +200,10 @@ export default class GOGGame implements Game {
   }
 
   async importGame(folderPath: string): Promise<ExecResult> {
-    const res = await this.library.runRunnerCommand(
-      ['import', folderPath],
-      {
-        abortId: this.id,
-        logMessagePrefix: `Importing ${this.id}`
-      }
-    )
+    const res = await this.library.runRunnerCommand(['import', folderPath], {
+      abortId: this.id,
+      logMessagePrefix: `Importing ${this.id}`
+    })
 
     if (res.abort) {
       return res
@@ -221,10 +215,7 @@ export default class GOGGame implements Game {
     }
 
     try {
-      await this.library.importGame(
-        JSON.parse(res.stdout),
-        folderPath
-      )
+      await this.library.importGame(JSON.parse(res.stdout), folderPath)
       this.addShortcuts()
 
       if (isLinux && this.isNative()) {
@@ -560,16 +551,13 @@ export default class GOGGame implements Game {
     sendGameStatusUpdate({ appName: this.id, runner: 'gog', status: 'playing' })
     const comet = this.startComet()
 
-    const { error, abort } = await this.library.runRunnerCommand(
-      commandParts,
-      {
-        abortId: this.id,
-        env,
-        logMessagePrefix: `Launching ${gameInfo.title}`,
-        logWriters: [logWriter],
-        waitForChildProcesses: true
-      }
-    )
+    const { error, abort } = await this.library.runRunnerCommand(commandParts, {
+      abortId: this.id,
+      env,
+      logMessagePrefix: `Launching ${gameInfo.title}`,
+      logWriters: [logWriter],
+      waitForChildProcesses: true
+    })
 
     if (comet) {
       logInfo(`Killing Comet!`, LogPrefix.Gog)
@@ -618,10 +606,7 @@ export default class GOGGame implements Game {
     const moveResult = await moveGame(newInstallPath, this.getGameInfo())
     if (moveResult.status === 'error') return moveResult
 
-    await this.library.changeGameInstallPath(
-      this.id,
-      moveResult.installPath
-    )
+    await this.library.changeGameInstallPath(this.id, moveResult.installPath)
     if (await this.canRunSetup()) await setup(this.id, undefined, false)
     return { status: 'done' }
   }
@@ -725,14 +710,11 @@ export default class GOGGame implements Game {
 
       logInfo([`Syncing saves for ${title}`], LogPrefix.Gog)
 
-      const res = await this.library.runRunnerCommand(
-        commandParts,
-        {
-          abortId: this.id,
-          logMessagePrefix: `Syncing saves for ${title}`,
-          onOutput: (chunk) => (output += chunk)
-        }
-      )
+      const res = await this.library.runRunnerCommand(commandParts, {
+        abortId: this.id,
+        logMessagePrefix: `Syncing saves for ${title}`,
+        onOutput: (chunk) => (output += chunk)
+      })
 
       if (res.error) {
         logError(
@@ -774,10 +756,7 @@ export default class GOGGame implements Game {
         )
         return this.syncSaves(forcedArg, path, gogSaves, false)
       }
-      logInfo(
-        ['Save conflict for', title, 'left unresolved'],
-        LogPrefix.Gog
-      )
+      logInfo(['Save conflict for', title, 'left unresolved'], LogPrefix.Gog)
     }
 
     if (state !== 'failed') backUp()

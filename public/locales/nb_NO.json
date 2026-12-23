@@ -371,8 +371,6 @@
     },
     "infobox": {
       "help": "Hjelp",
-      "requirements": "Systemkrav",
-      "warning": "Advarsel",
       "wine-path": "Wine-sti",
       "wine-repfix": {
         "message": "Wine bruker det som kalles WINEPREFIX for å kapsle inn Windows-applikasjoner. Dette prefikset inneholder Wine-konfigurasjonsfilene og en reproduksjon av filhierarkiet til C: (hoveddisken på et Windows-operativsystem). I denne reproduksjonen av C:-stasjonen, lagres spilllagringsfiler og avhengigheter installert via winetricks."

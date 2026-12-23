@@ -358,8 +358,6 @@
     },
     "infobox": {
       "help": "ヘルプ",
-      "requirements": "システム要件",
-      "warning": "警告",
       "wine-path": "Wineパス",
       "wine-repfix": {
         "message": "Wineは、Wine環境（WINEPREFIX）と呼ばれるものを使用してWindowsアプリケーションをカプセル化します。この環境には、Wine構成ファイルとC:（Windows OSのメインディスク）を再現したファイル階層が含まれています。このC:ドライブの再現には、ゲームのセーブデータファイルとWinetricks経由でインストールされた依存関係が保存されます。"

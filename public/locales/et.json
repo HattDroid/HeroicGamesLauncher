@@ -499,8 +499,6 @@
     },
     "infobox": {
       "help": "Abi",
-      "requirements": "Süsteeminõuded",
-      "warning": "Hoiatus",
       "wine-path": "Wine'i asukoht",
       "wine-repfix": {
         "message": "Wine kasutab Windowsi rakenduste kapseldamiseks nn WINEPREFIXi. See eesliide sisaldab Wine'i konfiguratsioonifaile ja C: (Windows OSi põhiketta) failihierarhia reproduktsiooni. Sellesse C: ketta reproduktsiooni salvestatakse teie mängu salvestusfailid ja winetricks'i kaudu paigaldatud sõltuvused."

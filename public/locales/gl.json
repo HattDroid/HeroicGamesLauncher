@@ -360,8 +360,6 @@
     },
     "infobox": {
       "help": "Axuda",
-      "requirements": "Requisitos do sistema",
-      "warning": "Advertencia",
       "wine-path": "Ruta de Wine",
       "wine-repfix": {
         "message": "Wine usa o que se coñece como un WINEPREFIX (Prefixo de Wine) para encapsular as aplicacións de Windows. Este prefixo contén os arquivos de configuración de Wine e unha reprodución da xerarquía de arquivos da unidade C: (o disco principal do sistema operativo Windows). Nesta reprodución do disco C: é onde se almacenan os arquivos de gardado dos xogos e as dependencias instaladas vía Winetricks."

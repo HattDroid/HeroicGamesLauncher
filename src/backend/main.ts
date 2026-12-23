@@ -52,7 +52,10 @@ import { LegendaryUser } from 'backend/storeManagers/legendary/user'
 import { GOGUser } from './storeManagers/gog/user'
 import gogPresence from './storeManagers/gog/presence'
 import { NileUser } from './storeManagers/nile/user'
-import { addGameToCatalog } from './storeManagers/itchio/library'
+import {
+  addGameToCatalog,
+  forgetOwnedGames
+} from './storeManagers/itchio/library'
 import { ItchioUser } from './storeManagers/itchio/user'
 import { ITCHIO_OAUTH_REDIRECT_URI } from 'common/types/itchio'
 import { serializeInstallInfoError } from 'common/utils'
@@ -814,7 +817,10 @@ addHandler('getItchioOAuthUrl', async () => ItchioUser.getOAuthUrl())
 addHandler('authItchioOAuth', async (_event, data) =>
   ItchioUser.loginWithOAuthCode(data)
 )
-addHandler('logoutItchio', async () => ItchioUser.logout())
+addHandler('logoutItchio', async () => {
+  await ItchioUser.logout()
+  forgetOwnedGames()
+})
 addHandler('itchioAddGameToCatalog', async (_event, appName) => {
   const result = await addGameToCatalog(appName)
   return result.error

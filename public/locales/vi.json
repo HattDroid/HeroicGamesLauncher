@@ -347,8 +347,6 @@
     },
     "infobox": {
       "help": "Trợ Giúp",
-      "requirements": "Yêu cầu hệ thống",
-      "warning": "Cảnh Báo",
       "wine-path": "Đường Dẫn Wine",
       "wine-repfix": {
         "message": "Wine sử dụng cái được gọi là WINEPREFIX để đóng gói các ứng dụng Windows. Tiền tố này chứa các tệp cấu hình Wine và bản sao phân cấp tệp của C: (đĩa chính trên HĐH Windows). Trong quá trình tái tạo ổ C: này, các tệp lưu trò chơi của bạn và các tệp phụ thuộc được cài đặt qua winetricks sẽ được lưu trữ."

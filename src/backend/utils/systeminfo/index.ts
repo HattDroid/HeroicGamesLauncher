@@ -152,7 +152,9 @@ async function osInfo_linux(): Promise<{ name: string; version?: string }> {
   // The spec isn't clear on whether some of these fields can or should include
   // quotes, so we just accept everything and strip them out if they're there
   const valueOf = (key: string) =>
-    content.match(new RegExp(`^${key}=(.*)`, 'm'))?.[1].replace(/^"(.*)"$/, '$1')
+    content
+      .match(new RegExp(`^${key}=(.*)`, 'm'))?.[1]
+      .replace(/^"(.*)"$/, '$1')
 
   const name = valueOf('NAME') || valueOf('PRETTY_NAME') || 'Linux'
   const id = valueOf('VERSION_ID')

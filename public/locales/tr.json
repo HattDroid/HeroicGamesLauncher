@@ -425,8 +425,6 @@
     },
     "infobox": {
       "help": "Yardım",
-      "requirements": "Sistem Gereksinimleri",
-      "warning": "Uyarı",
       "wine-path": "Wine Yolu",
       "wine-repfix": {
         "message": "Wine, Windows uygulamalarını kapsüllemek için WINEPREFIX adı verilen bir yapı kullanır. Bu prefix, Wine yapılandırma dosyalarını ve C:'nin (Windows işletim sistemindeki ana disk) dosya hiyerarşisinin bir kopyasını içerir. C: sürücüsünün bu kopyasında, oyun kayıt dosyalarınız ve winetricks aracılığıyla yüklenen bağımlılıklar depolanır."

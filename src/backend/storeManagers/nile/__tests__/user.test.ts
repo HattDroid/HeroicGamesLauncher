@@ -3,16 +3,6 @@ import { libraryManagerMap } from '../..'
 import { configStore } from '../electronStores'
 import { NileUser } from '../user'
 
-jest.mock('electron', () => ({
-  session: {
-    fromPartition: () => ({
-      clearStorageData: () => Promise.resolve(),
-      clearCache: () => Promise.resolve(),
-      clearAuthCache: () => Promise.resolve()
-    })
-  }
-}))
-
 jest.mock('backend/logger', () => ({
   LogPrefix: { Nile: 'Nile' },
   logDebug: jest.fn(),
@@ -22,7 +12,8 @@ jest.mock('backend/logger', () => ({
 }))
 
 jest.mock('backend/utils', () => ({
-  clearCache: jest.fn()
+  clearCache: jest.fn(),
+  clearStoreSession: jest.fn()
 }))
 
 jest.mock('../electronStores', () => ({

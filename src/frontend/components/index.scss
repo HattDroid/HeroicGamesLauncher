@@ -234,6 +234,10 @@
 }
 
 .helpLink {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
   margin-block-start: var(--space-3xs);
   transition: 500ms;
   color: var(--on-panel-link);

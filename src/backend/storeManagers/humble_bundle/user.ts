@@ -1,7 +1,7 @@
 import { HumbleBundleUserInfo } from 'common/types/humble_bundle'
 import { session } from 'electron'
 import { configStore } from './electronStores'
-import { clearCache } from 'backend/utils'
+import { clearCache, clearStoreSession } from 'backend/utils'
 import { LogPrefix, logWarning } from 'backend/logger'
 
 const AUTH_URL = 'https://auth.humblebundle.com'
@@ -46,10 +46,7 @@ export class HumbleBundleUser {
 
     configStore.delete('userData')
     configStore.set('isLoggedIn', false)
-    await ses.clearStorageData()
-    await ses.clearCache()
-    await ses.clearAuthCache()
-    await ses.clearHostResolverCache()
+    await clearStoreSession('humble-bundle')
     clearCache('humble-bundle')
   }
 

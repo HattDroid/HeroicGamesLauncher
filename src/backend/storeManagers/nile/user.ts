@@ -13,9 +13,8 @@ import {
 import { libraryManagerMap } from '..'
 import { existsSync, readFileSync, unlinkSync } from 'graceful-fs'
 import { configStore } from './electronStores'
-import { clearCache } from 'backend/utils'
+import { clearCache, clearStoreSession } from 'backend/utils'
 import { nileUserData } from './constants'
-import { session } from 'electron'
 
 function authLogSanitizer(line: string) {
   try {
@@ -116,10 +115,7 @@ export class NileUser {
 
     configStore.delete('userData')
     clearCache('nile')
-    const ses = session.fromPartition('persist:amazon')
-    ses.clearStorageData().catch(() => {})
-    ses.clearCache().catch(() => {})
-    ses.clearAuthCache().catch(() => {})
+    void clearStoreSession('amazon')
   }
 
   static async getUserData(): Promise<NileUserData | undefined> {

@@ -259,12 +259,22 @@ export default function ConsoleMode() {
     // Match normal library: respect games hidden from the library view.
     // See https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/issues/5783
     const hidden = new Set(hiddenGames.list.map((game) => game.appName))
-    return allGames.filter(
-      (g) =>
-        !g.install?.is_dlc &&
-        !hidden.has(g.app_name) &&
-        (!g.thirdPartyManagedApp || g.isEAManaged || g.isUbisoftManaged)
-    )
+    return allGames
+      .filter(
+        (g) =>
+          !g.install?.is_dlc &&
+          !hidden.has(g.app_name) &&
+          (!g.thirdPartyManagedApp || g.isEAManaged || g.isUbisoftManaged)
+      )
+      .map((g) =>
+        g.overrides
+          ? {
+              ...g,
+              title: g.overrides.title || g.title,
+              art_square: g.overrides.art_square || g.art_square
+            }
+          : g
+      )
   }, [allGames, hiddenGames])
 
   const visibleGames = useMemo(() => {

@@ -123,9 +123,11 @@ const toggle = (
     const save = async () => {
       if (work) {
         setBusy(true)
-        const worked = await work(!value, state)
-        setBusy(false)
-        if (!worked) return
+        try {
+          if (!(await work(!value, state))) return
+        } finally {
+          setBusy(false)
+        }
       }
       settings.setSetting(flag, !value)
       after?.(!value, state)

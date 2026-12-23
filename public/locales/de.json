@@ -421,8 +421,6 @@
     },
     "infobox": {
       "help": "Hilfe",
-      "requirements": "Systemanforderungen",
-      "warning": "Warnung",
       "wine-path": "Wine-Pfad",
       "wine-repfix": {
         "message": "Wine verwendet einen sogenannten WINEPREFIX, um Windows-Anwendungen abzukapseln. Dieses Präfix enthält die Wine-Konfigurationsdateien und eine Nachbildung der Dateihierarchie von C: (der Hauptfestplatte eines Windows-Betriebssystems). In dieser Reproduktion des Laufwerks C: werden deine Spielstände und die über Winetricks installierten Abhängigkeiten gespeichert."

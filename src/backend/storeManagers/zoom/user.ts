@@ -4,9 +4,8 @@ import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { configStore, tokenPath, apiUrl } from './electronStores'
 import { isOnline } from '../../online_monitor'
 import { ZoomCredentials } from 'common/types/zoom'
-import { clearCache } from 'backend/utils'
+import { clearCache, clearStoreSession } from 'backend/utils'
 import { httpStatus } from 'backend/utils/text'
-import { session } from 'electron'
 
 export class ZoomUser {
   static async login(url: string): Promise<{
@@ -84,10 +83,7 @@ export class ZoomUser {
     clearCache('zoom')
     configStore.clear()
     rmSync(tokenPath, { force: true })
-    const ses = session.fromPartition('persist:zoom')
-    ses.clearStorageData().catch(() => {})
-    ses.clearCache().catch(() => {})
-    ses.clearAuthCache().catch(() => {})
+    void clearStoreSession('zoom')
     logInfo('Logging user out from Zoom', LogPrefix.Zoom)
   }
 

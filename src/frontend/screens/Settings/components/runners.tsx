@@ -445,14 +445,16 @@ export function WindowsSteamRuntime() {
     setBusy(true)
     setError('')
     setMessage('')
-    const result = await action()
-    setBusy(false)
-    if (result.status === 'error') {
-      setError(result.error ?? '')
-    } else {
-      setMessage(done)
+    try {
+      const result = await action()
+      if (result.status === 'error') setError(result.error ?? '')
+      else setMessage(done)
+      await refresh()
+    } catch (error) {
+      setError(String(error))
+    } finally {
+      setBusy(false)
     }
-    await refresh()
   }
 
   const install = () =>

@@ -357,8 +357,6 @@
     },
     "infobox": {
       "help": "Bantuan",
-      "requirements": "Persyaratan Sistem",
-      "warning": "Peringatan",
       "wine-path": "Lokasi Wine",
       "wine-repfix": {
         "message": "Wine membutuhkan WINEPREFIX untuk menjalankan aplikasi Windows. Prefiks ini mengandung berkas konfigurasi Wine dan reproduksi dari struktur berkas yang ada dalam partisi C: (penyimpanan utama dalam OS Windows). Berkas yang disimpan dari hasil reproduksi ini adalah, penyimpanan save gim dan perangkat lunak lainnya yang terinstal melalui winetricks."

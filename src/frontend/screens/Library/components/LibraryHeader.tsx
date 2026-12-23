@@ -49,13 +49,7 @@ import ContextProvider from 'frontend/state/ContextProvider'
 import classNames from 'classnames'
 import { TourButton, LIBRARY_TOUR_ID } from 'frontend/components/Tour'
 
-interface ConsoleModeButtonProps {
-  'data-tour'?: string
-}
-
-function ConsoleModeButton({
-  'data-tour': dataTour
-}: ConsoleModeButtonProps = {}) {
+function ConsoleModeButton() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { showDialogModal } = useContext(ContextProvider)
@@ -83,7 +77,7 @@ function ConsoleModeButton({
       size="md"
       icon={<Tv size={16} strokeWidth={2} aria-hidden />}
       onClick={handleClick}
-      data-tour={dataTour || 'library-console-mode'}
+      data-tour="library-console-mode"
     >
       {t('sidebar.console')}
     </Button>
@@ -658,13 +652,7 @@ function LibrarySearchBar() {
   )
 }
 
-interface ActionIconsProps {
-  'data-tour'?: string
-}
-
-const ActionIcons = React.memo(function ActionIcons({
-  'data-tour': dataTour
-}: ActionIconsProps = {}) {
+const ActionIcons = React.memo(function ActionIcons() {
   const { t } = useTranslation()
   const { refreshLibrary, refreshing } = useContext(ContextProvider)
   const [spinning, setSpinning] = useState(false)
@@ -749,7 +737,7 @@ const ActionIcons = React.memo(function ActionIcons({
   ]
 
   return (
-    <div className="ActionIcons" data-tour={dataTour}>
+    <div className="ActionIcons" data-tour="library-actions">
       {buttons.map(({ tour, label, glyph, onClick, icon, active }) => (
         <Tooltip key={tour} content={label} asChild>
           <button
@@ -771,34 +759,26 @@ const ActionIcons = React.memo(function ActionIcons({
   )
 })
 
-function Header() {
-  return (
-    <>
-      <div className="Header">
-        <div className="Header__search">
-          <LibrarySearchBar />
-        </div>
-        <span className="Header__filters" data-tour="library-filter-controls">
-          <CategoryFilter />
-          <LibraryFilters />
-        </span>
-      </div>
-    </>
-  )
-}
-
 export default React.memo(function LibraryHeader() {
   return (
     <div className="libraryHeader" data-tour="library-header">
       <div className="libraryToolbar">
-        <Header />
-        <ActionIcons data-tour="library-actions" />
+        <div className="Header">
+          <div className="Header__search">
+            <LibrarySearchBar />
+          </div>
+          <span className="Header__filters" data-tour="library-filter-controls">
+            <CategoryFilter />
+            <LibraryFilters />
+          </span>
+        </div>
+        <ActionIcons />
         <div
           className="libraryToolbar__actions"
           data-tour="library-section-actions"
         >
-          <ConsoleModeButton data-tour="library-console-mode" />
-          <AddGameButton data-tour="library-add-game" />
+          <ConsoleModeButton />
+          <AddGameButton />
         </div>
       </div>
     </div>

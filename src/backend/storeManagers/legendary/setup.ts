@@ -38,32 +38,24 @@ export const legendarySetup = async (appName: string, logWriter: LogWriter) => {
     protonVerb: 'run'
   })
 
-  const winPlatforms = ['Windows', 'Win32', 'windows']
+  const { platform, install_path = '' } = gameInfo.install
   if (
-    gameInfo.install.platform &&
-    winPlatforms.includes(gameInfo.install.platform) &&
+    platform &&
+    ['Windows', 'Win32', 'windows'].includes(platform) &&
     !gameInfo.isEAManaged &&
     !gameInfo.isUbisoftManaged
   ) {
     try {
-      const info = await libraryManagerMap['legendary'].getInstallInfo(
+      const { manifest } = await libraryManagerMap['legendary'].getInstallInfo(
         appName,
-        gameInfo.install.platform
+        platform
       )
-      if (
-        info.manifest.prerequisites &&
-        info.manifest.prerequisites.path.length > 0
-      ) {
+      const { path, args } = manifest.prerequisites ?? {}
+      if (path) {
         await runWineCommand({
           gameSettings,
-          gameInstallPath: gameInfo.install.install_path,
-          commandParts: [
-            join(
-              gameInfo.install.install_path ?? '',
-              info.manifest.prerequisites.path
-            ),
-            ...split(info.manifest.prerequisites.args)
-          ],
+          gameInstallPath: install_path,
+          commandParts: [join(install_path, path), ...split(args ?? '')],
           wait: true,
           protonVerb: 'run'
         })
@@ -96,15 +88,11 @@ export const legendarySetup = async (appName: string, logWriter: LogWriter) => {
   // On windows, the overlay is installed globally
   // On mac, the overlay doesn't work
   if (isLinux) {
-    const isOverlayEnabled = await isEnabled(appName)
-
-    if (!isOverlayEnabled) {
-      if (getStatus().isInstalled) {
-        void logWriter.logInfo('EOS Overlay: Enabling')
-        await enable(appName)
-      } else {
-        void logWriter.logInfo('EOS Overlay: Not Installed')
-      }
+    if (!getStatus().isInstalled) {
+      void logWriter.logInfo('EOS Overlay: Not Installed')
+    } else if (!(await isEnabled(appName))) {
+      void logWriter.logInfo('EOS Overlay: Enabling')
+      await enable(appName)
     }
   }
 }

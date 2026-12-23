@@ -960,8 +960,6 @@
     },
     "infobox": {
       "help": "Cabhair",
-      "requirements": "Riachtanais an Chórais",
-      "warning": "Rabhadh",
       "wine-path": "Cosán Wine",
       "wine-path-invalid": "Tá an Cosán Wine neamhbhailí, roghnaigh ceann eile le do thoil.",
       "wine-path-none-found": "Níor aimsíodh aon leagan de Wine, íoslódáil ceann ón mBainisteoir Wine",

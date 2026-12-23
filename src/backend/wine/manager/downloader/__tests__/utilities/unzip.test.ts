@@ -5,7 +5,8 @@ import { unzipFile } from '../../utilities'
 
 jest.mock('backend/logger')
 
-const archive = (type: string) => join(__dirname, `../test_data/test.tar.${type}`)
+const archive = (type: string) =>
+  join(__dirname, `../test_data/test.tar.${type}`)
 const onProgress = jest.fn()
 
 describe('Utilities - Unzip', () => {

@@ -19,11 +19,19 @@ function readAll(): Record<string, SteamCloudSyncStatus> {
   return configStore.get('cloudSync', {})
 }
 
+/** Syncs of this session, a stored one may have been cut off by an exit */
+const syncing = new Set<string>()
+
 export function getCloudSyncStatus(appId: string): SteamCloudSyncStatus {
-  return readAll()[appId] ?? { appId, state: 'unknown' }
+  const status = readAll()[appId] ?? { appId, state: 'unknown' }
+  return status.state === 'syncing' && !syncing.has(appId)
+    ? { ...status, state: 'unknown' }
+    : status
 }
 
 function writeStatus(status: SteamCloudSyncStatus): SteamCloudSyncStatus {
+  if (status.state === 'syncing') syncing.add(status.appId)
+  else syncing.delete(status.appId)
   const all = readAll()
   all[status.appId] = status
   configStore.set('cloudSync', all)

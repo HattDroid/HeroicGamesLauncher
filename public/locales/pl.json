@@ -500,8 +500,6 @@
     },
     "infobox": {
       "help": "Pomoc",
-      "requirements": "Wymagania systemowe",
-      "warning": "Ostrzeżenie",
       "wine-path": "Ścieżka Wine",
       "wine-repfix": {
         "message": "Wine wykorzystuje tzw. prefiks w celu przechowywania aplikacji dla Windowsa. Prefiks ten zawiera pliki konfiguracyjne Wine oraz dokładne odwzorowanie hierarchii dysku C: (głównego dysku w systemie Windows). Tam przechowywane są zapisy gier oraz pliki potrzebne do uruchomienia gry, zainstalowane przez winetricks."

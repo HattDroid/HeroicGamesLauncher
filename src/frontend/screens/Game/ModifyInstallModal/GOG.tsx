@@ -270,7 +270,7 @@ export default function GOGModifyInstallModal({
             </label>
 
             <div className="modsHelpWrapper">
-              <InfoBox text="infobox.help">
+              <InfoBox text={tr('infobox.help')}>
                 <p>The list below contains all mods detected by REDmod.</p>
                 <p>
                   Mods can be reordered, which will alter the load order. E.g if

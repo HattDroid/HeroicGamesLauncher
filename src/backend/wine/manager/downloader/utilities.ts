@@ -179,9 +179,4 @@ async function unzipFile({
   return `Succesfully unzip ${filePath} to ${unzipDir}.`
 }
 
-export {
-  fetchReleases,
-  isCompatibleDownload,
-  getFolderSize,
-  unzipFile
-}
+export { fetchReleases, isCompatibleDownload, getFolderSize, unzipFile }

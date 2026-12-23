@@ -772,16 +772,13 @@ export default class LegendaryGame implements Game {
       status: 'playing'
     })
 
-    const { error } = await this.library.runRunnerCommand(
-      command,
-      {
-        abortId: this.appName,
-        env,
-        logMessagePrefix: `Launching ${gameInfo.title}`,
-        logWriters: gameSettings.verboseLogs ? [logWriter] : [],
-        waitForChildProcesses: true
-      }
-    )
+    const { error } = await this.library.runRunnerCommand(command, {
+      abortId: this.appName,
+      env,
+      logMessagePrefix: `Launching ${gameInfo.title}`,
+      logWriters: gameSettings.verboseLogs ? [logWriter] : [],
+      waitForChildProcesses: true
+    })
 
     launchCleanup(rpcClient)
 
@@ -789,9 +786,7 @@ export default class LegendaryGame implements Game {
   }
 
   isNative(): boolean {
-    return (
-      isWindows || (isMac && this.getGameInfo().install.platform === 'Mac')
-    )
+    return isWindows || (isMac && this.getGameInfo().install.platform === 'Mac')
   }
 
   async forceUninstall() {
@@ -844,9 +839,7 @@ export default class LegendaryGame implements Game {
         prefix: LogPrefix.Legendary
       })
       queuePlaytimeSession(session)
-      runOnceWhenOnline(() =>
-        this.library.syncQueuedEpicPlaytime()
-      )
+      runOnceWhenOnline(() => this.library.syncQueuedEpicPlaytime())
       return
     }
 

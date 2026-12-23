@@ -487,8 +487,6 @@
     },
     "infobox": {
       "help": "帮助",
-      "requirements": "系统要求",
-      "warning": "警告",
       "wine-path": "Wine 路径",
       "wine-repfix": {
         "message": "Wine 使用了名为 WINEPREFIX（Wine 前缀）的技术来封装 Windows 应用程序。该前缀包含了 Wine 配置文件以及 C 盘（Windows 系统盘）的文件层级结构的副本。您的游戏存档以及由 winetricks 安装的依赖项，都存储在这个 C 盘副本中。"

@@ -11,7 +11,14 @@ import {
 } from 'common/types'
 import axios from 'axios'
 import https from 'node:https'
-import { app, dialog, shell, Notification, BrowserWindow } from 'electron'
+import {
+  app,
+  dialog,
+  shell,
+  Notification,
+  BrowserWindow,
+  session
+} from 'electron'
 import {
   type ChildProcess,
   exec,
@@ -58,6 +65,10 @@ import {
   installStore as nileInstallStore,
   libraryStore as nileLibraryStore
 } from './storeManagers/nile/electronStores'
+import {
+  installInfoStore as zoomInstallInfoStore,
+  libraryStore as zoomLibraryStore
+} from './storeManagers/zoom/electronStores'
 import {
   installInfoStore as steamInstallInfoStore,
   libraryStore as steamLibraryStore,
@@ -209,11 +220,11 @@ async function handleExit(relaunch = false) {
 
     if (response === 0) return
 
-    // This is very hacky and can be removed if bineries handle SIGTERM and SIGKILL
+    // This is very hacky and can be removed if binaries handle SIGTERM and SIGKILL
     // FIXME: we should keep track of what we are doing and kill just that
     // this is really dangerous cause we can be killing other processes unrelated
     // to what we are doing x_x
-    ;['legendary', 'gogdl', 'nile'].forEach(killPattern)
+    for (const name of ['legendary', 'gogdl', 'nile']) killPattern(name)
   }
 
   mainWindow?.hide()
@@ -293,6 +304,7 @@ const cachesOf: Partial<Record<Runner, { clear: () => void }[]>> = {
   ],
   legendary: [installStore, libraryStore, gameInfoStore],
   nile: [nileInstallStore, nileLibraryStore],
+  zoom: [zoomInstallInfoStore, zoomLibraryStore],
   steam: [steamInstallInfoStore, steamLibraryStore, steamExtraInfoStore],
   'humble-bundle': [humbleBundleLibraryStore, humbleBundleItemsCache]
 }
@@ -317,6 +329,23 @@ function clearCache(runner?: Runner, fromVersionChange = false) {
     clearImagesCache()
   } catch (e) {
     logWarning(['Failed to clear images cache:', e], LogPrefix.Backend)
+  }
+}
+
+/** Signs the login window of a store out */
+async function clearStoreSession(name: string) {
+  const store = session.fromPartition(`persist:${name}`)
+  try {
+    await Promise.all([
+      store.clearStorageData(),
+      store.clearCache(),
+      store.clearAuthCache()
+    ])
+  } catch (error) {
+    logWarning(
+      [`Could not clear the login window of ${name}:`, error],
+      LogPrefix.Backend
+    )
   }
 }
 
@@ -1368,6 +1397,7 @@ export {
   showItemInFolder,
   removeSpecialcharacters,
   clearCache,
+  clearStoreSession,
   clearAchievementCache,
   resetApp,
   getLegendaryBin,

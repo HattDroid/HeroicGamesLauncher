@@ -361,8 +361,6 @@
     },
     "infobox": {
       "help": "Ajuda",
-      "requirements": "Requisits del sistema",
-      "warning": "Avís",
       "wine-path": "Ruta del Wine",
       "wine-repfix": {
         "message": "El Wine fa servir el que s'anomena WINEPREFIX per a encapsular les aplicacions de Windows. El prefix conté els fitxers de la configuració del Wine i una reproducció de la jerarquia de fitxers a la unitat C: (el disc principal del SO Windows). En aquesta reproducció del disc és on es desen les partides i s'instal·len les dependències a través del winetricks."

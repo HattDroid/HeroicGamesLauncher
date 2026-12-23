@@ -497,8 +497,6 @@
     },
     "infobox": {
       "help": "Súgó",
-      "requirements": "Rendszer-követelmények",
-      "warning": "Figyelmeztetés",
       "wine-path": "Wine-útvonal",
       "wine-repfix": {
         "message": "A Wine egy úgynevezett WINEPREFIX-et használ a Windows-alkalmazások elkülönítésére. Ez a prefix tartalmazza a Wine konfigurációs fájljait, valamint a C: meghajtó (a Windows operációs rendszer fő lemezének) fájlstruktúrájának másolatát. A C: meghajtó ezen másolatában tárolódnak a játékmentéseid és a winetricks segítségével telepített függőségek."

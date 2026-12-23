@@ -644,14 +644,20 @@ export default function DownloadDialog({
       const { sdl_config } = await window.api.getGameOverride()
       if (sdl_config?.[appName]) setSdls(await window.api.getGameSdl(appName))
     }
-    void loadSdls()
+    loadSdls().catch((error) =>
+      window.api.logError(`Could not load the game components: ${error}`)
+    )
   }, [appName, runner])
 
   useEffect(() => {
+    if (!installPath) return
     let isCurrent = true
-    void window.api.checkDiskSpace(installPath).then((result) => {
-      if (isCurrent) setSpace(result)
-    })
+    window.api
+      .checkDiskSpace(installPath)
+      .catch(() => undefined)
+      .then((result) => {
+        if (isCurrent) setSpace(result)
+      })
     return () => {
       isCurrent = false
     }

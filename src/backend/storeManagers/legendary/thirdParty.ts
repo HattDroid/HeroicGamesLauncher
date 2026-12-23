@@ -35,7 +35,10 @@ const getInstalledGames = () =>
   ])
 
 const addInstalledGame = async (appName: string, platform: string) =>
-  writeList([...readList(), [appName, platform]])
+  writeList([
+    ...readList().filter(([name]) => name !== appName),
+    [appName, platform]
+  ])
 
 const removeInstalledGame = async (appName: string) =>
   writeList(readList().filter(([name]) => name !== appName))

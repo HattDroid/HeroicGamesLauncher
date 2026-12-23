@@ -33,7 +33,6 @@ import ItchioLogo from 'frontend/assets/itchio-logo.svg?react'
 import SteamLogo from 'frontend/assets/steam-logo.svg?react'
 import HumbleBundleLogo from 'frontend/assets/humble-bundle-logo.svg?react'
 import { Runner } from 'common/types'
-import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 
 type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
@@ -619,21 +618,15 @@ export function InfoTooltip({ content, label }: InfoTooltipProps) {
   )
 }
 
-interface PopoverComponentProps {
-  item: React.ReactElement
-  children: React.ReactElement | React.ReactNode | React.ReactNode[]
+interface InfoBoxProps {
+  children: ReactNode
+  text: string
 }
 
-const PopoverComponent: React.FC<PopoverComponentProps> = ({
-  item,
-  children
-}) => {
+/** A text which shows or hides more information about something */
+export function InfoBox({ children, text }: InfoBoxProps) {
   const [open, setOpen] = useState(false)
   const wrapper = useRef<HTMLDivElement>(null)
-
-  const handleClick = () => {
-    setOpen(!open)
-  }
 
   // A click outside closes it
   useEffect(() => {
@@ -647,45 +640,21 @@ const PopoverComponent: React.FC<PopoverComponentProps> = ({
 
   return (
     <div className="popover-wrapper" ref={wrapper}>
-      {React.cloneElement(item, {
-        onClick: handleClick,
-        style: { cursor: 'pointer' }
-      })}
+      <button
+        type="button"
+        className="helpLink"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        <Icon glyph={Info} size="md" />
+        <span>{text}</span>
+      </button>
       {open && (
-        <div id={item.props.id} className="popover">
-          {children}
+        <div className="popover">
+          <div className="poppedElement">{children}</div>
         </div>
       )}
     </div>
-  )
-}
-
-interface InfoBoxProps {
-  children: React.ReactElement | React.ReactNode | React.ReactNode[]
-  text: string
-}
-
-export function InfoBox({ children, text }: InfoBoxProps) {
-  const { t } = useTranslation()
-
-  /*
-    keys to parse
-      t('infobox.help')
-      t('infobox.requirements')
-      t('infobox.warning')
-    */
-
-  return (
-    <PopoverComponent
-      item={
-        <span className="helpLink">
-          <Icon glyph={Info} size="md" />
-          <span>{t(text)}</span>
-        </span>
-      }
-    >
-      <div className="poppedElement">{children}</div>
-    </PopoverComponent>
   )
 }
 

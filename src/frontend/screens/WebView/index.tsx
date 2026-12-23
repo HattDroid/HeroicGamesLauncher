@@ -153,7 +153,7 @@ export default function WebView() {
 
   const finishLogin = async (login: Promise<unknown>) => {
     setLoading(t('status.logging'))
-    await login
+    await login.catch((error) => console.error('The login failed:', error))
     void navigate('/login')
   }
 
@@ -216,9 +216,7 @@ export default function WebView() {
         void navigate('/login')
         return
       }
-      void finishLogin(
-        itchio.loginWithOAuthCode({ code, state }).catch(() => undefined)
-      )
+      void finishLogin(itchio.loginWithOAuthCode({ code, state }))
     }
   }
 

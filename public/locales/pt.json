@@ -353,8 +353,6 @@
     },
     "infobox": {
       "help": "Ajuda",
-      "requirements": "Requisitos do Sistema",
-      "warning": "Aviso",
       "wine-path": "Caminho do Wine",
       "wine-repfix": {
         "message": "O Wine usa o que se chama 'Prefixo do Wine', que serve para encapsular as aplicações do Windows. Este prefixo contem os ficheiros de configuração do Wine e uma replica da hierarquia de ficheiros do C: (o disco principal no Sistema Operativo Windows). É nesta replica do disco C: onde se encontram armazenados os seus jogos gravados (saves) e as dependências instaladas a partir do winetricks."

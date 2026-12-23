@@ -356,8 +356,6 @@
     },
     "infobox": {
       "help": "Apua",
-      "requirements": "Järjestelmävaatimukset",
-      "warning": "Varoitus",
       "wine-path": "Wine-polku",
       "wine-repfix": {
         "message": "Wine käyttää WINEPREFIX:iksi kutsuttua etuastetta kapseloidakseen Windows-sovelluksia. Kyseinen etuaste sisältää Wine:n asetustiedostot ja aseman (kuten C: Windows-käyttöjärjestelmässä) uudelleentuotannon. Kun tämä vaikkapa C-aseman uudelleentuotanto tehdään, pelitallennukset ja riippuvaisuudet jotka on asennettu Winetricks:in kautta tallettuvat. In this reproduction of the C: drive, your game save files and dependencies installed via winetricks are stored."

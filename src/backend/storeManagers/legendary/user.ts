@@ -1,10 +1,9 @@
 import { existsSync, readFileSync } from 'graceful-fs'
 
 import { UserInfo } from 'common/types'
-import { clearCache } from '../../utils'
+import { clearCache, clearStoreSession } from '../../utils'
 import { logError, logWarning, LogPrefix } from 'backend/logger'
 import { userInfo as user } from 'os'
-import { session } from 'electron'
 import { libraryManagerMap } from '..'
 import { LegendaryCommand, NonEmptyString } from './commands'
 import { configStore } from 'backend/constants/key_value_stores'
@@ -55,12 +54,7 @@ export class LegendaryUser {
       return
     }
 
-    const ses = session.fromPartition('persist:epic')
-    await ses.clearStorageData()
-    await ses.clearCache()
-    await ses.clearAuthCache()
-    await ses.clearHostResolverCache()
-    await ses.clearData()
+    await clearStoreSession('epic')
     configStore.delete('userInfo')
     clearCache('legendary')
   }

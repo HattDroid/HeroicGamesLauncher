@@ -19,6 +19,7 @@ import type {
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
+import classNames from 'classnames'
 import { toIntlLocale } from 'common/utils'
 import { formatSize } from 'common/format'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
@@ -35,24 +36,23 @@ import { getIntlLocale } from 'frontend/helpers'
 import type { GameInfo } from 'common/types'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 
-/** Icon shown for each sync outcome, in the library and in the modal. */
-const CLOUD_SYNC_ICONS: Record<SteamCloudSyncState, LucideIcon> = {
-  unknown: Cloud,
-  ok: CloudCheck,
-  // A plain circling arrow, a spinning cloud reads as odd. Arrows point
-  // clockwise to match the spin direction.
-  syncing: RefreshCw,
-  conflicts: CloudAlert,
-  incomplete: CloudAlert,
-  failed: CloudOff
+/** Tone and icon of each sync outcome */
+const STATES: Record<
+  SteamCloudSyncState,
+  { variant: AlertVariant; glyph: LucideIcon }
+> = {
+  unknown: { variant: 'neutral', glyph: Cloud },
+  ok: { variant: 'success', glyph: CloudCheck },
+  // A plain circling arrow, a spinning cloud reads as odd
+  syncing: { variant: 'info', glyph: RefreshCw },
+  conflicts: { variant: 'error', glyph: CloudAlert },
+  incomplete: { variant: 'warning', glyph: CloudAlert },
+  failed: { variant: 'error', glyph: CloudOff }
 }
 
-/** States that warrant the attention dot. */
-function issueLevel(state: SteamCloudSyncState): 'none' | 'warning' | 'error' {
-  if (state === 'conflicts' || state === 'failed') return 'error'
-  if (state === 'incomplete') return 'warning'
-  return 'none'
-}
+/** Whether the state needs the attention dot */
+const hasIssue = (state: SteamCloudSyncState) =>
+  ['error', 'warning'].includes(STATES[state].variant)
 
 /** One human-readable line per state, used as tooltip and modal heading. */
 function getStateLabel(t: TFunction, state: SteamCloudSyncState) {
@@ -97,19 +97,6 @@ function formatRelative(when: number, language: string): string {
   return new Intl.RelativeTimeFormat(toIntlLocale(language), {
     numeric: 'auto'
   }).format(Math.round(difference / unitMs), unit)
-}
-
-/** Alert tone and glyph per state. */
-const STATE_ALERT: Record<
-  SteamCloudSyncState,
-  { variant: AlertVariant; glyph: LucideIcon }
-> = {
-  unknown: { variant: 'neutral', glyph: Cloud },
-  ok: { variant: 'success', glyph: CloudCheck },
-  syncing: { variant: 'info', glyph: RefreshCw },
-  conflicts: { variant: 'error', glyph: CloudAlert },
-  incomplete: { variant: 'warning', glyph: CloudAlert },
-  failed: { variant: 'error', glyph: CloudOff }
 }
 
 interface ActionProps {
@@ -172,6 +159,8 @@ export function SteamCloudSyncPanel({
     setLoadingFiles(true)
     try {
       setFiles(await window.api.listSteamCloudFiles(appName))
+    } catch (error) {
+      window.api.logError(`Could not list the Steam Cloud files: ${error}`)
     } finally {
       setLoadingFiles(false)
     }
@@ -182,31 +171,21 @@ export function SteamCloudSyncPanel({
     void loadFiles()
   }, [loadFiles])
 
-  const runSync = useCallback(
-    async (direction: SteamCloudSyncDirection) => {
-      setBusy(true)
-      try {
-        setCurrent(await window.api.runSteamCloudSync(appName, direction))
-      } finally {
-        setBusy(false)
-      }
-      await loadFiles()
-    },
-    [appName, loadFiles]
-  )
-
-  const resolve = useCallback(
-    async (side: 'cloud' | 'local') => {
-      setBusy(true)
-      try {
-        setCurrent(await window.api.resolveSteamCloudSync(appName, side))
-      } finally {
-        setBusy(false)
-      }
-      await loadFiles()
-    },
-    [appName, loadFiles]
-  )
+  const run = async (sync: Promise<SteamCloudSyncStatus>) => {
+    setBusy(true)
+    try {
+      setCurrent(await sync)
+    } catch (error) {
+      window.api.logError(`Steam Cloud sync failed: ${error}`)
+    } finally {
+      setBusy(false)
+    }
+    await loadFiles()
+  }
+  const runSync = (direction: SteamCloudSyncDirection) =>
+    run(window.api.runSteamCloudSync(appName, direction))
+  const resolve = (side: 'cloud' | 'local') =>
+    run(window.api.resolveSteamCloudSync(appName, side))
 
   // Newest first
   const sortedFiles = useMemo(
@@ -215,7 +194,7 @@ export function SteamCloudSyncPanel({
   )
 
   const cloudStats = useMemo(() => {
-    if (!files?.length) return null
+    if (!files?.length) return undefined
     return {
       count: files.length,
       size: files.reduce((total, file) => total + file.size, 0),
@@ -225,11 +204,6 @@ export function SteamCloudSyncPanel({
   }, [files])
 
   const language = getIntlLocale(i18n.language)
-  const hasIssue =
-    current.state === 'conflicts' ||
-    current.state === 'failed' ||
-    current.state === 'incomplete'
-
   const lastSyncExact = current.lastSync
     ? new Date(current.lastSync).toLocaleString()
     : undefined
@@ -242,37 +216,33 @@ export function SteamCloudSyncPanel({
     : undefined
   const stillChecking = loadingFiles && !files
 
-  const checkingHint = t('cloudSync.hint.checking')
+  // Hints about the copy in the cloud, once it is known
+  const cloudHint = (known: string | undefined, without: string) =>
+    known ?? (stillChecking ? t('cloudSync.hint.checking') : without)
   const cloudEmptyHint = t('cloudSync.hint.cloudEmpty')
 
-  const cloudCopyHint = cloudAge
-    ? t('cloudSync.hint.cloudCopy', { when: cloudAge })
-    : stillChecking
-      ? checkingHint
-      : cloudEmptyHint
-
-  const replaceCloudHint = cloudAge
-    ? t('cloudSync.hint.replaceCloud', { when: cloudAge })
-    : stillChecking
-      ? checkingHint
-      : t('cloudSync.hint.firstUpload')
-
-  const discardCloudHint = cloudAge
-    ? t('cloudSync.hint.discardCloud', { when: cloudAge })
-    : stillChecking
-      ? checkingHint
-      : cloudEmptyHint
-
-  const fileCountHint = cloudStats
-    ? t('cloudSync.hint.fileCount', {
+  const cloudCopyHint = cloudHint(
+    cloudAge && t('cloudSync.hint.cloudCopy', { when: cloudAge }),
+    cloudEmptyHint
+  )
+  const replaceCloudHint = cloudHint(
+    cloudAge && t('cloudSync.hint.replaceCloud', { when: cloudAge }),
+    t('cloudSync.hint.firstUpload')
+  )
+  const discardCloudHint = cloudHint(
+    cloudAge && t('cloudSync.hint.discardCloud', { when: cloudAge }),
+    cloudEmptyHint
+  )
+  const fileCountHint = cloudHint(
+    cloudStats &&
+      t('cloudSync.hint.fileCount', {
         count: cloudStats.count,
         size: formatSize(cloudStats.size, units)
-      })
-    : stillChecking
-      ? checkingHint
-      : cloudEmptyHint
+      }),
+    cloudEmptyHint
+  )
 
-  const stateAlert = STATE_ALERT[current.state]
+  const stateAlert = STATES[current.state]
 
   const fileColumns: TableColumn<SteamCloudFile>[] = [
     {
@@ -303,7 +273,6 @@ export function SteamCloudSyncPanel({
   return (
     <div className="cloudSyncPanel">
       {showFiles ? (
-        <>
           <SettingsCard
             glyph={FolderOpen}
             title={t('cloudSync.section.files')}
@@ -332,7 +301,6 @@ export function SteamCloudSyncPanel({
               }
             />
           </SettingsCard>
-        </>
       ) : (
         <>
           <Alert
@@ -344,7 +312,7 @@ export function SteamCloudSyncPanel({
             <span title={lastSyncExact}>
               {t('cloudSync.lastSync', { when: lastSyncLabel })}
             </span>
-            {hasIssue && (
+            {hasIssue(current.state) && (
               <span className="cloudSyncIssueText">
                 {current.message ?? t('cloudSync.genericIssue')}
               </span>
@@ -506,26 +474,26 @@ function SteamCloudBadge({ gameInfo, className }: CloudSyncStatusProps) {
 
   if (!status) return null
 
-  const Icon = CLOUD_SYNC_ICONS[status.state]
-  const level = issueLevel(status.state)
+  const { glyph: Glyph, variant } = STATES[status.state]
   const label = getStateLabel(t, status.state)
 
   return (
     <Tooltip content={label} asChild>
       <button
         type="button"
-        className={`cloudSyncStatusButton state-${status.state}${
-          className ? ` ${className}` : ''
-        }`}
+        className={classNames(
+          `cloudSyncStatusButton state-${status.state}`,
+          className
+        )}
         aria-label={label}
         onClick={openSettings}
       >
-        <Icon />
-        {level !== 'none' && (
+        <Glyph />
+        {hasIssue(status.state) && (
           <span
-            className={`cloudSyncStatusDot${
-              level === 'warning' ? ' warning' : ''
-            }`}
+            className={classNames('cloudSyncStatusDot', {
+              warning: variant === 'warning'
+            })}
           />
         )}
       </button>

@@ -512,7 +512,9 @@ export const restoreSaveBackup = ({
   const isIncomplete = snapshots
     .slice(0, targetIndex + 1)
     .some(({ dir, snapshot }) =>
-      storedFiles(snapshot).some((file) => !existsSync(join(dir, 'files', file)))
+      storedFiles(snapshot).some(
+        (file) => !existsSync(join(dir, 'files', file))
+      )
     )
   if (isIncomplete) {
     logWarning(

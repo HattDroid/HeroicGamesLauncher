@@ -348,8 +348,6 @@
     },
     "infobox": {
       "help": "Aiuto",
-      "requirements": "Requisiti Di Sistema",
-      "warning": "Attenzione",
       "wine-path": "Percorso per Wine",
       "wine-repfix": {
         "message": "Wine utilizza quello che viene chiamato WINEPREFIX per incapsulare le applicazioni di Windows. Questo prefisso contiene i file di configurazione di Wine e una riproduzione della gerarchia di C: (il disco principale di un sistema operativo Windows). I tuoi salvataggi e le dependencies installate attraverso Winetricks sono contenute in questa riproduzione del disco C:."

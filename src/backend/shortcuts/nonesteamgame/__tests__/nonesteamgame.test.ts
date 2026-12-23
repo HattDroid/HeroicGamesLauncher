@@ -202,7 +202,7 @@ describe('NonSteamGame', () => {
         'Shortcuts'
       )
 
-      expect(logInfo).toBeCalledTimes(2)
+      expect(logInfo).toBeCalledTimes(1)
       expect(logWarning).toBeCalledWith(
         `${game.getGameInfo().title} could not be added to all found Steam users.`,
         'Shortcuts'
