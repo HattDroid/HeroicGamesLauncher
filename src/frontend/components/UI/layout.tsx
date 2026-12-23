@@ -20,7 +20,7 @@ import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import Button from './Button'
 
-type PanelTone = 'translucent' | 'solid' | 'glass' | 'none'
+type PanelTone = 'translucent' | 'solid' | 'glass'
 type PanelPadding = 'none' | 'sm' | 'md' | 'lg'
 
 interface PanelProps extends HTMLAttributes<HTMLDivElement> {

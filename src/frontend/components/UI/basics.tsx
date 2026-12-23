@@ -578,19 +578,6 @@ export function PlatformIcon({ platform }: { platform: string }) {
   )
 }
 
-interface InfoIconProps {
-  text: string
-}
-
-export function InfoIcon({ text }: InfoIconProps) {
-  return (
-    <div className="InfoIcon">
-      <Info className="helpIcon" size="1em" aria-label={text} />
-      <span>{text}</span>
-    </div>
-  )
-}
-
 interface InfoTooltipProps {
   content: ReactNode
   label?: string

@@ -56,16 +56,9 @@ export const ALL_STAGES: BackupStageId[] = [
   'categories'
 ]
 
-export function timestampedBackupName(now = new Date()): string {
-  const pad = (n: number) => String(n).padStart(2, '0')
-  const y = now.getFullYear()
-  const m = pad(now.getMonth() + 1)
-  const d = pad(now.getDate())
-  const hh = pad(now.getHours())
-  const mm = pad(now.getMinutes())
-  const ss = pad(now.getSeconds())
-  return `zero-backup-${y}-${m}-${d}_${hh}-${mm}-${ss}.zip`
-}
+export const timestampedBackupName = () =>
+  // Swedish dates look like 2026-01-31 12:00:00
+  `zero-backup-${new Date().toLocaleString('sv').replace(' ', '_').replaceAll(':', '-')}.zip`
 
 /** What to import, as chosen in the steps */
 export interface ImportChoices {

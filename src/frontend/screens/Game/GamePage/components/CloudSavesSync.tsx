@@ -4,7 +4,7 @@ import GameContext from '../../GameContext'
 import { Cloud, CloudOff } from 'lucide-react'
 import { GameInfo, SyncType } from 'common/types'
 import { GOGCloudSavesLocation } from 'common/types/gog'
-import { InfoIcon, MenuItem } from 'frontend/components/UI/basics'
+import { InfoTooltip, MenuItem } from 'frontend/components/UI/basics'
 import { Menu } from 'frontend/components/UI/Menu'
 import type { DetailItem } from 'frontend/components/UI/layout'
 import { useSetting } from 'frontend/hooks'
@@ -166,7 +166,7 @@ export const useCloudSaveDetail = (gameInfo: GameInfo): CloudSaveDetail => {
     value: (
       <span className="cloudSaves__unsupported">
         {t('cloud_save_unsupported')}
-        <InfoIcon text={t('help.cloud_save_unsupported')} />
+        <InfoTooltip content={t('help.cloud_save_unsupported')} />
       </span>
     )
   }

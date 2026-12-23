@@ -73,7 +73,6 @@ document.addEventListener('keydown', (e) => {
 })
 
 const storage: Storage = window.localStorage
-storage.removeItem('nonAvailableGames')
 
 const languageCode: string =
   configStore.get_nodefault('language') ?? storage.getItem('language') ?? 'en'

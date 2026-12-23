@@ -168,10 +168,6 @@ body:has(> #root > .frameless:not(.fullscreen))::-webkit-scrollbar-track,
   scrollbar-width: none;
 }
 
-.scrollbar--none::-webkit-scrollbar {
-  display: none;
-}
-
 :root {
   /*
 with 1.2 scale ratio and 16px root font size
@@ -583,7 +579,6 @@ body {
   --scrollbar-thumb-active: var(--navbar-accent);
 
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   user-select: none;
   /* Frameless window defaults */
   --titlebar-color: var(--body-background);

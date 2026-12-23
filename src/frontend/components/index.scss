@@ -1294,26 +1294,6 @@ body.gamepad-active
   background: color-mix(in oklab, var(--button-surface) 28%, transparent);
 }
 
-@each $role in warning, success, info {
-  .Button--#{$role} {
-    --button-surface: var(--role-#{$role});
-
-    background: color-mix(in oklab, var(--button-surface) 16%, transparent);
-    border-color: color-mix(in oklab, var(--button-surface) 46%, transparent);
-    color: color-mix(in oklab, var(--button-surface) 50%, var(--on-panel));
-
-    &:hover:not(:disabled),
-    &:focus-visible:not(:disabled) {
-      background: color-mix(
-        in oklab,
-        var(--button-surface) 34%,
-        var(--panel-surface)
-      );
-      border-color: var(--button-surface);
-    }
-  }
-}
-
 .Button.Button--link {
   height: auto;
   min-height: 0;
@@ -1444,19 +1424,6 @@ body.gamepad-active
   scroll-behavior: smooth;
   scrollbar-width: thin;
   scrollbar-color: var(--border-subtle) transparent;
-}
-
-.Carousel__thumbnails::-webkit-scrollbar {
-  height: 6px;
-}
-
-.Carousel__thumbnails::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: var(--border-subtle);
-}
-
-.Carousel__thumbnails::-webkit-scrollbar-track {
-  background: transparent;
 }
 
 .Carousel__thumbnail {
@@ -1729,20 +1696,8 @@ body.gamepad-active
   }
 
   .searchButton {
-    padding: 0;
     color: var(--text-neutral-muted);
     flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: auto;
-    height: auto;
-
-    svg {
-      width: 22px !important;
-      height: 22px !important;
-      display: block;
-    }
   }
 
   .clearSearchButton {
@@ -1758,13 +1713,6 @@ body.gamepad-active
 
     &:hover {
       color: var(--text-neutral);
-    }
-
-    svg {
-      width: 18px !important;
-      height: 18px !important;
-      cursor: pointer;
-      display: block;
     }
   }
 
@@ -2625,7 +2573,6 @@ body.gamepad-active
 
   color: var(--ink-on-overlay);
   backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
@@ -2690,10 +2637,6 @@ body.gamepad-active
 
 .Panel--glass {
   background: var(--panel-glass);
-}
-
-.Panel--none {
-  background: none;
 }
 
 .Panel--padding-none {
@@ -5261,34 +5204,6 @@ body.isRTL .dropdownContainer .dropdown {
   }
 }
 
-.InfoIcon {
-  position: relative;
-
-  & > .helpIcon {
-    color: var(--accent);
-  }
-
-  & > span {
-    display: none;
-    right: 0px;
-  }
-}
-
-.isRTL .InfoIcon > span {
-  right: unset;
-  left: 0px;
-}
-
-body.controllerLayout label:focus + .InfoIcon > span {
-  display: block;
-  position: absolute;
-  width: min(400px, 70vw);
-  top: 100%;
-  z-index: 1;
-  padding: 0.3rem 0.5rem;
-  background: var(--background);
-}
-
 .WebviewControls {
   display: flex;
   align-items: center;
@@ -5791,10 +5706,6 @@ body.controllerLayout label:focus + .InfoIcon > span {
     cursor: pointer;
     padding: var(--space-2xs) 0;
     list-style: none;
-  }
-
-  > summary::-webkit-details-marker {
-    display: none;
   }
 }
 

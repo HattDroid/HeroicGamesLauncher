@@ -1018,7 +1018,6 @@ class GlobalState extends PureComponent<Props> {
     window.addEventListener(
       'controller-changed',
       ({ detail: { controllerId } }: CustomEvent<{ controllerId: string }>) => {
-        document.body.classList.toggle('controllerLayout', controllerId !== '')
         this.setState({ activeController: controllerId })
       }
     )

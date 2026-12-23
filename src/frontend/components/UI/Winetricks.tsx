@@ -73,38 +73,22 @@ export default function Winetricks({
   const [installed, setInstalled] = useState<string[]>([])
   async function listInstalled() {
     setLoadingInstalled(true)
-    try {
-      const components = await window.api.winetricksListInstalled(
-        runner,
-        appName
-      )
-      setInstalled(components)
-    } catch {
-      setInstalled([])
-    }
+    setInstalled(
+      await window.api.winetricksListInstalled(runner, appName).catch(() => [])
+    )
     setLoadingInstalled(false)
   }
-  useEffect(() => {
-    listInstalled()
-  }, [])
 
   const [allComponents, setAllComponents] = useState<string[]>([])
   useEffect(() => {
-    async function listComponents() {
-      setLoadingAvailable(true)
-      try {
-        const components = await window.api.winetricksListAvailable(
-          runner,
-          appName
-        )
+    void listInstalled()
+    void window.api
+      .winetricksListAvailable(runner, appName)
+      .catch(() => [])
+      .then((components) => {
         setAllComponents(components)
-      } catch {
-        setAllComponents([])
-      }
-      setLoadingAvailable(false)
-    }
-
-    listComponents()
+        setLoadingAvailable(false)
+      })
   }, [])
 
   // handles the installation of components

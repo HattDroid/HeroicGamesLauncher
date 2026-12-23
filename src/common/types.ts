@@ -51,9 +51,6 @@ export type ButtonVariant =
   | 'ghost'
   | 'danger'
   | 'dangerSubtle'
-  | 'warning'
-  | 'success'
-  | 'info'
   | 'link'
   | 'tertiary'
 

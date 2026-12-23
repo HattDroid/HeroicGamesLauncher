@@ -35,7 +35,7 @@ const legacyThemes: Record<string, string> = {
 export const migrateTheme = (theme: string) => legacyThemes[theme] ?? theme
 
 export const isBuiltinTheme = (theme: string) =>
-  theme === DEFAULT_THEME || Object.keys(defaultThemes).includes(theme)
+  Object.keys(defaultThemes).includes(theme)
 
 export const toThemeClassName = (theme: string) =>
   theme.replace('.css', '').replace(/[\s.]/, '_')

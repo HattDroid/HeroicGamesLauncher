@@ -2,7 +2,11 @@
  * @jest-environment jsdom
  */
 import i18next from 'i18next'
-import { getStatusLabel, handleNonAvailableGames } from '../constants'
+import {
+  getStatusLabel,
+  handleNonAvailableGames,
+  isKnownAsNonAvailable
+} from '../constants'
 
 const t = i18next.getFixedT('en', 'gamepage')
 
@@ -48,17 +52,13 @@ const setProbe = (implementation: () => Promise<boolean>) => {
 }
 
 describe('handleNonAvailableGames', () => {
-  beforeEach(() => {
-    window.localStorage.clear()
-  })
-
   it('treats a failed probe as available instead of throwing', async () => {
     setProbe(() => Promise.reject(new Error('reply was never sent')))
 
     await expect(handleNonAvailableGames('failed-probe', 'zoom')).resolves.toBe(
       true
     )
-    expect(window.localStorage.getItem('nonAvailableGames')).toBeNull()
+    expect(isKnownAsNonAvailable('failed-probe')).toBe(false)
   })
 
   it('stores games reported as unavailable', async () => {
@@ -67,9 +67,7 @@ describe('handleNonAvailableGames', () => {
     await expect(
       handleNonAvailableGames('missing-game', 'legendary')
     ).resolves.toBe(false)
-    expect(window.localStorage.getItem('nonAvailableGames')).toContain(
-      'missing-game'
-    )
+    expect(isKnownAsNonAvailable('missing-game')).toBe(true)
   })
 
   it('removes a game from the list once it is available again', async () => {
@@ -80,8 +78,6 @@ describe('handleNonAvailableGames', () => {
     await expect(
       handleNonAvailableGames('back-again', 'legendary')
     ).resolves.toBe(true)
-    expect(window.localStorage.getItem('nonAvailableGames')).not.toContain(
-      'back-again'
-    )
+    expect(isKnownAsNonAvailable('back-again')).toBe(false)
   })
 })

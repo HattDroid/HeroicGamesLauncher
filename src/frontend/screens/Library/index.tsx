@@ -29,6 +29,7 @@ import type {
   StoresFilters
 } from 'frontend/types'
 import { hasHelp } from 'frontend/hooks'
+import { isKnownAsNonAvailable } from 'frontend/hooks/constants'
 import EmptyLibraryMessage from './components/EmptyLibrary'
 import CategoriesManager from './components/CategoriesManager'
 import { LibraryTour } from 'frontend/components/Tour'
@@ -346,8 +347,7 @@ export default React.memo(function Library(): JSX.Element {
       }
       if (showInstalledOnly) conditions.push((game) => game.is_installed)
       if (!showNonAvailable) {
-        const notAvailable = readStored<string[]>('nonAvailableGames', [])
-        conditions.push((game) => !notAvailable.includes(game.app_name))
+        conditions.push((game) => !isKnownAsNonAvailable(game.app_name))
       }
     }
     if (!showHidden) conditions.push((game) => !isGameHidden(game, hiddenGames))
