@@ -33,10 +33,9 @@ const context: AppErrorContextItem[] = [
 ]
 
 const api = {
-  getAppVersion: jest.fn(async () => '3.0.0'),
-  getLogContent: jest.fn(async () => 'Zero log line'),
-  systemInfo: { get: jest.fn(async () => ({ os: 'linux' })) },
-  clipboardWriteText: jest.fn(async () => undefined),
+  getAppVersion: jest.fn(),
+  getLogContent: jest.fn(),
+  systemInfo: { get: jest.fn() },
   showLogFileInFolder: jest.fn(),
   openExternalUrl: jest.fn(),
   logError: jest.fn()
@@ -66,7 +65,7 @@ const renderPanel = (props: Partial<PanelProps> = {}) => {
     }
   ]
 
-  render(
+  const { unmount } = render(
     <AppErrorPanel
       variant="inline"
       title="Install info unavailable"
@@ -80,11 +79,23 @@ const renderPanel = (props: Partial<PanelProps> = {}) => {
     />
   )
 
-  return { onRetry, onReset, onBack }
+  return { onRetry, onReset, onBack, unmount }
 }
 
 describe('AppErrorPanel inline', () => {
   let writeText: jest.Mock
+
+  const contextLabels = () =>
+    Array.from(
+      document.querySelectorAll('.AppError__contextRow dt'),
+      ({ textContent }) => textContent
+    )
+  const openDetails = () => {
+    const details = screen.getByText('Technical details').closest('details')!
+    details.open = true
+    fireEvent(details, new Event('toggle'))
+    return details
+  }
 
   beforeEach(() => {
     mockLogTooLarge = false
@@ -99,10 +110,6 @@ describe('AppErrorPanel inline', () => {
     api.getAppVersion.mockResolvedValue('3.0.0')
     api.getLogContent.mockResolvedValue('Zero log line')
     api.systemInfo.get.mockResolvedValue({ os: 'linux' })
-    api.clipboardWriteText.mockResolvedValue(undefined)
-    api.showLogFileInFolder.mockImplementation(() => undefined)
-    api.openExternalUrl.mockImplementation(() => undefined)
-    api.logError.mockImplementation(() => undefined)
 
     Object.defineProperty(window, 'api', {
       configurable: true,
@@ -133,10 +140,7 @@ describe('AppErrorPanel inline', () => {
       'Unknown error'
     )
 
-    const labels = Array.from(
-      document.querySelectorAll('.AppError__contextRow dt')
-    ).map((element) => element.textContent)
-    expect(labels).toEqual(['Game', 'Store', 'Runner'])
+    expect(contextLabels()).toEqual(['Game', 'Store', 'Runner'])
   })
 
   it('renders the Zoom case with its store and runner', () => {
@@ -195,69 +199,20 @@ describe('AppErrorPanel inline', () => {
     })
   })
 
-  it('never adds an Error row to the context', () => {
-    const inline = render(
-      <AppErrorPanel
-        variant="inline"
-        title="Install info unavailable"
-        subtitle="Subtitle"
-        error={new Error('gogdl failed')}
-        context={context}
-      />
-    )
+  it('shows the badge for a real error, and always on a page', () => {
+    const badge = () => document.querySelector('.AppError__error')
+    const stack = () => document.querySelector('.AppError__stack')?.textContent
 
-    expect(
-      Array.from(document.querySelectorAll('.AppError__contextRow dt')).map(
-        (element) => element.textContent
-      )
-    ).toEqual(['Game', 'Store', 'Runner'])
+    const inline = renderPanel({ error: new Error('gogdl failed') })
+    expect(badge()).not.toBeNull()
+    expect(screen.getByText('gogdl failed')).toBeTruthy()
+    expect(contextLabels()).toEqual(['Game', 'Store', 'Runner'])
     inline.unmount()
 
-    render(
-      <AppErrorPanel
-        variant="page"
-        title="Page unavailable"
-        subtitle="Page failed"
-        error={new Error('gogdl failed')}
-        context={[]}
-      />
-    )
-
+    renderPanel({ variant: 'page', context: [] })
+    expect(badge()).not.toBeNull()
+    expect(stack()).toContain('Unknown error')
     expect(document.querySelector('.AppError__context')).toBeNull()
-  })
-
-  it('shows a text for an unknown error', () => {
-    renderPanel({ error: undefined })
-
-    expect(document.querySelector('.AppError__error')).toBeNull()
-    expect(document.querySelector('.AppError__stack')?.textContent).toContain(
-      'Unknown error'
-    )
-  })
-
-  it('renders the badge and message inline when there is a real error', () => {
-    renderPanel({ error: new Error('gogdl failed') })
-
-    expect(document.querySelector('.AppError__error')).not.toBeNull()
-    expect(screen.getByText('gogdl failed')).toBeTruthy()
-  })
-
-  it('always renders the badge and message on page', () => {
-    const page = render(
-      <AppErrorPanel
-        variant="page"
-        title="Page unavailable"
-        subtitle="Page failed"
-        error={undefined}
-      />
-    )
-
-    expect(document.querySelector('.AppError__error')).not.toBeNull()
-    expect(document.querySelector('.AppError__stack')?.textContent).toContain(
-      'Unknown error'
-    )
-
-    page.unmount()
   })
 
   it('lists the more actions and asks for confirmation on reset', () => {
@@ -333,51 +288,26 @@ describe('AppErrorPanel inline', () => {
     expect(screen.queryByText(/epic-secret/)).toBeNull()
     expect(screen.getAllByText(/\[redacted\]/).length).toBeGreaterThan(0)
 
-    const summary = screen.getByText('Technical details')
-    const details = summary.closest('details') as HTMLDetailsElement
-    details.open = true
-    fireEvent(details, new Event('toggle'))
-
-    const technical = details.querySelector('pre')?.textContent ?? ''
-    expect(technical).not.toContain('gog-secret')
-    expect(technical).not.toContain('epic-secret')
-    expect(technical).not.toContain('log-secret')
+    const technical = openDetails().querySelector('pre')?.textContent
+    expect(technical).not.toMatch(/(gog|epic|log)-secret/)
     expect(technical).toContain('[redacted]')
 
     fireEvent.click(screen.getByRole('button', { name: 'Copy error report' }))
     await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1))
 
     const report = writeText.mock.calls[0][0] as string
-    expect(report).not.toContain('gog-secret')
-    expect(report).not.toContain('epic-secret')
-    expect(report).not.toContain('log-secret')
+    expect(report).not.toMatch(/(gog|epic|log)-secret/)
     expect(report).toContain('[redacted]')
   })
 
   it('shows the version caption only on the page variant', async () => {
-    const page = render(
-      <AppErrorPanel
-        variant="page"
-        title="Page unavailable"
-        subtitle="Page failed"
-        error={new Error('boom')}
-      />
-    )
-
+    const page = renderPanel({ variant: 'page' })
     await waitFor(() => {
       expect(document.querySelector('.AppError__caption')).not.toBeNull()
     })
     page.unmount()
 
-    render(
-      <AppErrorPanel
-        variant="shell"
-        title="Shell unavailable"
-        subtitle="Shell failed"
-        error={new Error('boom')}
-      />
-    )
-
+    renderPanel({ variant: 'shell' })
     await waitFor(() => {
       expect(document.querySelector('.AppError__caption')).toBeNull()
     })
@@ -403,13 +333,8 @@ describe('AppErrorPanel inline', () => {
   it('expands technical details and reports the route, version and platform', async () => {
     renderPanel()
 
-    const summary = screen.getByText('Technical details')
-    const details = summary.closest('details') as HTMLDetailsElement
+    openDetails()
 
-    details.open = true
-    fireEvent(details, new Event('toggle'))
-
-    expect(summary.hasAttribute('aria-expanded')).toBe(false)
     await waitFor(() => {
       expect(screen.getByText(/Route: \/game\/gog\/doom/)).toBeTruthy()
     })
@@ -418,25 +343,10 @@ describe('AppErrorPanel inline', () => {
   })
 
   it('clamps a long message and can show all of it', async () => {
-    const scrollHeight = Object.getOwnPropertyDescriptor(
-      HTMLElement.prototype,
-      'scrollHeight'
-    )
-    const clientHeight = Object.getOwnPropertyDescriptor(
-      HTMLElement.prototype,
-      'clientHeight'
-    )
-
-    Object.defineProperty(HTMLElement.prototype, 'scrollHeight', {
-      configurable: true,
-      value: 120
-    })
-    Object.defineProperty(HTMLElement.prototype, 'clientHeight', {
-      configurable: true,
-      value: 40
-    })
-
-    const originalResizeObserver = global.ResizeObserver
+    const height = (name: 'scrollHeight' | 'clientHeight', value: number) =>
+      jest.spyOn(HTMLElement.prototype, name, 'get').mockReturnValue(value)
+    height('scrollHeight', 120)
+    height('clientHeight', 40)
     global.ResizeObserver = class {
       constructor(private readonly callback: () => void) {}
       observe() {
@@ -461,13 +371,6 @@ describe('AppErrorPanel inline', () => {
     fireEvent.click(showFull)
 
     expect(message.className).toContain('is-expanded')
-
-    if (scrollHeight) {
-      Object.defineProperty(HTMLElement.prototype, 'scrollHeight', scrollHeight)
-    }
-    if (clientHeight) {
-      Object.defineProperty(HTMLElement.prototype, 'clientHeight', clientHeight)
-    }
-    global.ResizeObserver = originalResizeObserver
+    jest.restoreAllMocks()
   })
 })

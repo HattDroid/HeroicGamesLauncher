@@ -22,57 +22,12 @@ const mockReact = React
 jest.mock('frontend/components/UI', () => ({
   Button: ({
     children,
-    icon,
-    variant,
-    size,
-    fullWidth,
-    ...props
-  }: React.ComponentProps<'button'> & {
-    icon?: React.ReactNode
-    variant?: string
-    size?: string
-    fullWidth?: boolean
-  }) => {
-    void icon
-    void variant
-    void size
-    void fullWidth
-
-    return mockReact.createElement(
-      'button',
-      { type: 'button', ...props },
-      children
-    )
-  },
+    onClick
+  }: Pick<React.ComponentProps<'button'>, 'children' | 'onClick'>) =>
+    mockReact.createElement('button', { type: 'button', onClick }, children),
   Icon: () => null,
   ProgressBar: () => null
 }))
-
-const baseIs: GameContextType['is'] = {
-  installing: false,
-  importing: false,
-  installingWinetricksPackages: false,
-  installingRedist: false,
-  launching: false,
-  linux: false,
-  linuxNative: false,
-  mac: false,
-  macNative: false,
-  moving: false,
-  native: false,
-  notAvailable: false,
-  notInstallable: true,
-  notSupportedGame: false,
-  playing: false,
-  queued: false,
-  reparing: false,
-  sideloaded: false,
-  syncing: false,
-  uninstalling: false,
-  updating: false,
-  win: false,
-  notPlayableOffline: false
-}
 
 const progress: InstallProgress = { eta: '', percent: 0 }
 
@@ -87,7 +42,7 @@ const value: GameContextType = {
   gameExtraInfo: null,
   gameSettings: null,
   gameInstallInfo: null,
-  is: baseIs,
+  is: { notInstallable: true } as GameContextType['is'],
   status: undefined,
   wikiInfo: null
 }

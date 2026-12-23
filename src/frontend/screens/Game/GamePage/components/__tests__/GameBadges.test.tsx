@@ -37,46 +37,31 @@ const renderBadges = (gameInfo: GameInfo) =>
   )
 
 describe('GameBadges platform badges', () => {
-  it('shows every offered platform for an uninstalled itch.io game', () => {
-    renderBadges(makeGame({ availablePlatforms: ['linux', 'Mac', 'Windows'] }))
-
-    expect(screen.getByText('Linux')).toBeTruthy()
-    expect(screen.getByText('macOS')).toBeTruthy()
-    expect(screen.getByText('Windows')).toBeTruthy()
-  })
-
-  it('shows only Linux for an itch.io Linux-only game', () => {
-    renderBadges(makeGame({ availablePlatforms: ['linux'] }))
-
-    expect(screen.getByText('Linux')).toBeTruthy()
-    expect(screen.queryByText('Windows')).toBeNull()
-  })
-
-  it('shows only Windows for an itch.io Windows-only game', () => {
-    renderBadges(makeGame({ availablePlatforms: ['Windows'] }))
-
-    expect(screen.getByText('Windows')).toBeTruthy()
-    expect(screen.queryByText('Linux')).toBeNull()
-  })
-
-  it('shows the installed platform instead of the offered list', () => {
-    renderBadges(
-      makeGame({
+  it.each<[string, Partial<GameInfo>, string[]]>([
+    [
+      'every offered platform',
+      { availablePlatforms: ['linux', 'Mac', 'Windows'] },
+      ['Linux', 'macOS', 'Windows']
+    ],
+    ['only Linux', { availablePlatforms: ['linux'] }, ['Linux']],
+    ['only Windows', { availablePlatforms: ['Windows'] }, ['Windows']],
+    [
+      'the installed platform instead of the offered ones',
+      {
         install: { platform: 'Mac' },
         is_installed: true,
         availablePlatforms: ['linux', 'Windows']
-      })
-    )
-
-    expect(screen.getByText('macOS')).toBeTruthy()
-    expect(screen.queryByText('Linux')).toBeNull()
-    expect(screen.queryByText('Windows')).toBeNull()
-  })
-
-  it('keeps the old single Windows badge when the store has no platform list', () => {
-    renderBadges(makeGame({ runner: 'gog' }))
-
-    expect(screen.getByText('Windows')).toBeTruthy()
-    expect(screen.queryByText('Linux')).toBeNull()
+      },
+      ['macOS']
+    ],
+    ['Windows without a platform list', { runner: 'gog' }, ['Windows']]
+  ])('shows %s', (_name, game, platforms) => {
+    renderBadges(makeGame(game))
+    expect(
+      screen
+        .queryAllByText(/^(Linux|macOS|Windows)$/)
+        .map(({ textContent }) => textContent)
+        .sort()
+    ).toEqual(platforms.sort())
   })
 })

@@ -27,62 +27,39 @@ afterEach(() => {
   jest.restoreAllMocks()
 })
 
-test.each(['arm64', 'x64'])(
-  'CachyOS selects a matching archive and checksum on %s',
-  async (arch) => {
-    useArch(arch)
-    const stem = 'proton-cachyos-11.0-20260703-slr'
+test.each([
+  [
+    'Proton-CachyOS',
+    'proton-cachyos-11.0-20260703-slr',
+    'arm64',
+    ['x86_64_v3'],
+    'tar.xz'
+  ],
+  ['GE-Proton', 'GE-Proton11-6', 'aarch64', [], 'tar.gz']
+] as const)(
+  '%s selects a matching archive and checksum',
+  async (type, stem, armSuffix, others, extension) => {
+    const suffixes = { arm64: armSuffix, x64: 'x86_64' }
     jest.spyOn(axiosClient, 'get').mockResolvedValue({
       data: [
-        release(stem, [
-          `${stem}-arm64.tar.xz`,
-          `${stem}-arm64.sha512sum`,
-          `${stem}-x86_64_v3.tar.xz`,
-          `${stem}-x86_64_v3.sha512sum`,
-          `${stem}-x86_64.tar.xz`,
-          `${stem}-x86_64.sha512sum`
-        ])
+        release(
+          stem,
+          [armSuffix, ...others, 'x86_64'].flatMap((suffix) => [
+            `${stem}-${suffix}.sha512sum`,
+            `${stem}-${suffix}.${extension}`
+          ])
+        )
       ]
     })
-    const suffix = arch === 'arm64' ? 'arm64' : 'x86_64'
-    const releases = await fetch('Proton-CachyOS')
-    expect(releases).toHaveLength(2)
-    for (const entry of releases) {
-      expect(entry.download).toBe(
-        `https://example.invalid/${stem}-${suffix}.tar.xz`
-      )
-      expect(entry.checksum).toBe(
-        `https://example.invalid/${stem}-${suffix}.sha512sum`
-      )
-    }
-  }
-)
 
-test.each(['arm64', 'x64'])(
-  'GE selects a matching archive and checksum on %s',
-  async (arch) => {
-    useArch(arch)
-    const stem = 'GE-Proton11-6'
-    jest.spyOn(axiosClient, 'get').mockResolvedValue({
-      data: [
-        release(stem, [
-          `${stem}-x86_64.tar.gz`,
-          `${stem}-aarch64.sha512sum`,
-          `${stem}-aarch64.tar.gz`,
-          `${stem}-x86_64.sha512sum`
-        ])
-      ]
-    })
-    const suffix = arch === 'arm64' ? 'aarch64' : 'x86_64'
-    const releases = await fetch('GE-Proton')
-    expect(releases).toHaveLength(2)
-    for (const entry of releases) {
-      expect(entry.download).toBe(
-        `https://example.invalid/${stem}-${suffix}.tar.gz`
-      )
-      expect(entry.checksum).toBe(
-        `https://example.invalid/${stem}-${suffix}.sha512sum`
-      )
+    for (const [arch, suffix] of Object.entries(suffixes)) {
+      useArch(arch)
+      const file = `https://example.invalid/${stem}-${suffix}`
+      const entry = {
+        download: `${file}.${extension}`,
+        checksum: `${file}.sha512sum`
+      }
+      await expect(fetch(type)).resolves.toMatchObject([entry, entry])
     }
   }
 )

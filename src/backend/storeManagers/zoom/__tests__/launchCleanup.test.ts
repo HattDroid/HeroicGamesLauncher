@@ -48,28 +48,19 @@ const callRunnerMock = jest.mocked(callRunner)
 const prepareWineLaunchMock = jest.mocked(prepareWineLaunch)
 const runWineCommandMock = jest.mocked(runWineCommand)
 
-function mockGame({
-  platform,
-  executable,
-  isNative
-}: {
-  platform: string
-  executable: string
-  isNative: boolean
-}) {
+function mockGame(isNative: boolean) {
   const game = new ZoomGame('zoom-1')
-  const gameInfo = {
+
+  jest.spyOn(game, 'getGameInfo').mockReturnValue({
     app_name: 'zoom-1',
     runner: 'zoom',
     title: 'Foo',
     install: {
-      platform,
-      executable,
+      platform: isNative ? 'linux' : 'windows',
+      executable: isNative ? 'start.sh' : 'game.exe',
       install_path: '.'
     }
-  } as unknown as GameInfo
-
-  jest.spyOn(game, 'getGameInfo').mockReturnValue(gameInfo)
+  } as unknown as GameInfo)
   jest.spyOn(game, 'getSettings').mockResolvedValue({
     launcherArgs: '',
     wineVersion: { type: 'wine' }
@@ -85,13 +76,12 @@ const logWriter = {
   logInfo: jest.fn()
 }
 
-function mockRpcClient() {
-  return { destroy: jest.fn() }
-}
+const rpcClient = { destroy: jest.fn() }
 
 describe('ZoomGame.launch Discord RPC cleanup', () => {
   beforeEach(() => {
-    prepareLaunchMock.mockResolvedValue({ success: true })
+    rpcClient.destroy.mockClear()
+    prepareLaunchMock.mockResolvedValue({ success: true, rpcClient })
     callRunnerMock.mockResolvedValue({
       error: undefined,
       abort: false,
@@ -107,22 +97,13 @@ describe('ZoomGame.launch Discord RPC cleanup', () => {
   })
 
   it('destroys the RPC client after a native game exits', async () => {
-    const rpcClient = mockRpcClient()
-    prepareLaunchMock.mockResolvedValue({ success: true, rpcClient })
-
-    const result = await mockGame({
-      platform: 'linux',
-      executable: 'start.sh',
-      isNative: true
-    }).launch(logWriter as never)
+    const result = await mockGame(true).launch(logWriter as never)
 
     expect(result).toBe(true)
     expect(rpcClient.destroy).toHaveBeenCalledTimes(1)
   })
 
   it('destroys the RPC client when a native launch is aborted (stop)', async () => {
-    const rpcClient = mockRpcClient()
-    prepareLaunchMock.mockResolvedValue({ success: true, rpcClient })
     callRunnerMock.mockResolvedValue({
       error: undefined,
       abort: true,
@@ -130,25 +111,14 @@ describe('ZoomGame.launch Discord RPC cleanup', () => {
       stderr: ''
     })
 
-    const result = await mockGame({
-      platform: 'linux',
-      executable: 'start.sh',
-      isNative: true
-    }).launch(logWriter as never)
+    const result = await mockGame(true).launch(logWriter as never)
 
     expect(result).toBe(true)
     expect(rpcClient.destroy).toHaveBeenCalledTimes(1)
   })
 
   it('destroys the RPC client after a Wine game exits', async () => {
-    const rpcClient = mockRpcClient()
-    prepareLaunchMock.mockResolvedValue({ success: true, rpcClient })
-
-    const result = await mockGame({
-      platform: 'windows',
-      executable: 'game.exe',
-      isNative: false
-    }).launch(logWriter as never)
+    const result = await mockGame(false).launch(logWriter as never)
 
     expect(result).toBe(true)
     expect(runWineCommandMock).toHaveBeenCalled()
@@ -156,37 +126,26 @@ describe('ZoomGame.launch Discord RPC cleanup', () => {
   })
 
   it('destroys the RPC client when launch preparation fails', async () => {
-    const rpcClient = mockRpcClient()
     prepareLaunchMock.mockResolvedValue({
       success: false,
       failureReason: 'nope',
       rpcClient
     })
 
-    const result = await mockGame({
-      platform: 'linux',
-      executable: 'start.sh',
-      isNative: true
-    }).launch(logWriter as never)
+    const result = await mockGame(true).launch(logWriter as never)
 
     expect(result).toBe(false)
     expect(rpcClient.destroy).toHaveBeenCalledTimes(1)
   })
 
   it('destroys the RPC client when Wine preparation fails', async () => {
-    const rpcClient = mockRpcClient()
-    prepareLaunchMock.mockResolvedValue({ success: true, rpcClient })
     prepareWineLaunchMock.mockResolvedValue({
       success: false,
       failureReason: 'wine nope',
       envVars: {}
     })
 
-    const result = await mockGame({
-      platform: 'windows',
-      executable: 'game.exe',
-      isNative: false
-    }).launch(logWriter as never)
+    const result = await mockGame(false).launch(logWriter as never)
 
     expect(result).toBe(false)
     expect(rpcClient.destroy).toHaveBeenCalledTimes(1)

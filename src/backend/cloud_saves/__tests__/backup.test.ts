@@ -52,6 +52,30 @@ const snapshots = (backupRoot: string, folderName: string) => {
   }
 }
 
+const pause = () => new Promise((resolve) => setTimeout(resolve, 5))
+
+const backup = (saveDir: string, backupRoot: string, maxBytes?: number) =>
+  backupSaveLocations({
+    appName: 'Game',
+    title: 'Title',
+    locations: [saveDir],
+    backupRoot,
+    maxBytes
+  })
+
+const restore = (
+  backupId: string,
+  backupRoot: string,
+  currentLocations?: string[]
+) =>
+  restoreSaveBackup({
+    appName: 'Game',
+    title: 'Title',
+    backupId,
+    backupRoot,
+    currentLocations
+  })
+
 afterAll(() => {
   for (const dir of directories) {
     rmSync(dir, { recursive: true, force: true })
@@ -135,11 +159,11 @@ describe('backupSaveLocations', () => {
     rmSync(join(saveDir, 'b.sav'))
     backupSaveLocations({ appName: 'Game', locations: [saveDir], backupRoot })
 
-    const backup = snapshots(backupRoot, 'Game')
-    expect(backup.dirs).toHaveLength(2)
-    const latest = backup.dirs[1]
+    const stored = snapshots(backupRoot, 'Game')
+    expect(stored.dirs).toHaveLength(2)
+    const latest = stored.dirs[1]
     const snapshot = JSON.parse(
-      readFileSync(join(backup.locationDir, latest, 'snapshot.json'), 'utf-8')
+      readFileSync(join(stored.locationDir, latest, 'snapshot.json'), 'utf-8')
     )
     expect(snapshot.deleted).toEqual(['b.sav'])
     expect(snapshot.changed).toEqual([])
@@ -204,38 +228,21 @@ describe('backupSaveLocations with game titles', () => {
 })
 
 describe('listSaveBackups and restoreSaveBackup', () => {
-  const pause = () => new Promise((resolve) => setTimeout(resolve, 5))
-
   test('lists backups newest first and restores an older snapshot', async () => {
     const saveDir = makeDir()
     const backupRoot = makeDir()
     writeFileSync(join(saveDir, 'a.sav'), 'first')
-    backupSaveLocations({
-      appName: 'Game',
-      title: 'Title',
-      locations: [saveDir],
-      backupRoot
-    })
+    backup(saveDir, backupRoot)
 
     await pause()
     writeFileSync(join(saveDir, 'a.sav'), 'second')
-    backupSaveLocations({
-      appName: 'Game',
-      title: 'Title',
-      locations: [saveDir],
-      backupRoot
-    })
+    backup(saveDir, backupRoot)
 
     const backups = listSaveBackups('Game', backupRoot)
     expect(backups).toHaveLength(2)
     expect(backups[0].createdAt > backups[1].createdAt).toBe(true)
 
-    const restored = restoreSaveBackup({
-      appName: 'Game',
-      title: 'Title',
-      backupId: backups[1].id,
-      backupRoot
-    })
+    const restored = restore(backups[1].id, backupRoot)
     expect(restored).toBeTruthy()
     expect(readFileSync(join(saveDir, 'a.sav'), 'utf-8')).toBe('first')
   })
@@ -245,33 +252,18 @@ describe('listSaveBackups and restoreSaveBackup', () => {
     const backupRoot = makeDir()
     writeFileSync(join(saveDir, 'a.sav'), 'a')
     writeFileSync(join(saveDir, 'b.sav'), 'b')
-    backupSaveLocations({
-      appName: 'Game',
-      title: 'Title',
-      locations: [saveDir],
-      backupRoot
-    })
+    backup(saveDir, backupRoot)
 
     await pause()
     rmSync(join(saveDir, 'b.sav'))
-    backupSaveLocations({
-      appName: 'Game',
-      title: 'Title',
-      locations: [saveDir],
-      backupRoot
-    })
+    backup(saveDir, backupRoot)
 
     const backups = listSaveBackups('Game', backupRoot)
     const withDeletion = backups.find((backup) => backup.deleted > 0)
     expect(withDeletion).toBeTruthy()
     expect(backups[0].deleted).toBe(1)
 
-    restoreSaveBackup({
-      appName: 'Game',
-      title: 'Title',
-      backupId: backups[1].id,
-      backupRoot
-    })
+    restore(backups[1].id, backupRoot)
     expect(readFileSync(join(saveDir, 'b.sav'), 'utf-8')).toBe('b')
   })
 })
@@ -281,32 +273,15 @@ describe('backup retention', () => {
     const saveDir = makeDir()
     const backupRoot = makeDir()
     writeFileSync(join(saveDir, 'a.sav'), 'a'.repeat(400))
-    backupSaveLocations({
-      appName: 'Game',
-      title: 'Title',
-      locations: [saveDir],
-      backupRoot,
-      maxBytes: 600
-    })
+    backup(saveDir, backupRoot, 600)
 
     writeFileSync(join(saveDir, 'a.sav'), 'b'.repeat(400))
-    backupSaveLocations({
-      appName: 'Game',
-      title: 'Title',
-      locations: [saveDir],
-      backupRoot,
-      maxBytes: 600
-    })
+    backup(saveDir, backupRoot, 600)
 
     const backups = listSaveBackups('Game', backupRoot)
     expect(backups).toHaveLength(1)
 
-    restoreSaveBackup({
-      appName: 'Game',
-      title: 'Title',
-      backupId: backups[0].id,
-      backupRoot
-    })
+    restore(backups[0].id, backupRoot)
     expect(readFileSync(join(saveDir, 'a.sav'), 'utf-8')).toBe('b'.repeat(400))
   })
 
@@ -314,13 +289,7 @@ describe('backup retention', () => {
     const saveDir = makeDir()
     const backupRoot = makeDir()
     writeFileSync(join(saveDir, 'a.sav'), 'a'.repeat(400))
-    backupSaveLocations({
-      appName: 'Game',
-      title: 'Title',
-      locations: [saveDir],
-      backupRoot,
-      maxBytes: 100
-    })
+    backup(saveDir, backupRoot, 100)
 
     expect(listSaveBackups('Game', backupRoot)).toHaveLength(1)
   })
@@ -330,22 +299,11 @@ describe('backup retention', () => {
     const backupRoot = makeDir()
     writeFileSync(join(saveDir, 'big.sav'), 'b'.repeat(600))
     writeFileSync(join(saveDir, 'small.sav'), 's'.repeat(10))
-    backupSaveLocations({
-      appName: 'Game',
-      title: 'Title',
-      locations: [saveDir],
-      backupRoot
-    })
+    backup(saveDir, backupRoot)
 
     writeFileSync(join(saveDir, 'big.sav'), 'B'.repeat(600))
     writeFileSync(join(saveDir, 'c.sav'), 'c'.repeat(10))
-    backupSaveLocations({
-      appName: 'Game',
-      title: 'Title',
-      locations: [saveDir],
-      backupRoot,
-      maxBytes: 700
-    })
+    backup(saveDir, backupRoot, 700)
 
     const backups = listSaveBackups('Game', backupRoot)
     expect(backups).toHaveLength(1)
@@ -353,12 +311,7 @@ describe('backup retention', () => {
     rmSync(join(saveDir, 'big.sav'))
     rmSync(join(saveDir, 'small.sav'))
     rmSync(join(saveDir, 'c.sav'))
-    restoreSaveBackup({
-      appName: 'Game',
-      title: 'Title',
-      backupId: backups[0].id,
-      backupRoot
-    })
+    restore(backups[0].id, backupRoot)
     expect(readFileSync(join(saveDir, 'big.sav'), 'utf-8')).toBe(
       'B'.repeat(600)
     )
@@ -370,18 +323,11 @@ describe('backup retention', () => {
 })
 
 describe('backup state hashes', () => {
-  const pause = () => new Promise((resolve) => setTimeout(resolve, 5))
-
   test('marks only the backup that matches the current saves', () => {
     const saveDir = makeDir()
     const backupRoot = makeDir()
     writeFileSync(join(saveDir, 'a.sav'), 'a')
-    backupSaveLocations({
-      appName: 'Game',
-      title: 'Title',
-      locations: [saveDir],
-      backupRoot
-    })
+    backup(saveDir, backupRoot)
 
     expect(listSaveBackups('Game', backupRoot)[0].isCurrent).toBe(true)
 
@@ -397,20 +343,10 @@ describe('backup state hashes', () => {
     const saveDir = makeDir()
     const backupRoot = makeDir()
     writeFileSync(join(saveDir, 'a.sav'), 'a')
-    backupSaveLocations({
-      appName: 'Game',
-      title: 'Title',
-      locations: [saveDir],
-      backupRoot
-    })
+    backup(saveDir, backupRoot)
 
     const backups = listSaveBackups('Game', backupRoot)
-    const restored = restoreSaveBackup({
-      appName: 'Game',
-      title: 'Title',
-      backupId: backups[0].id,
-      backupRoot
-    })
+    const restored = restore(backups[0].id, backupRoot)
 
     expect(restored?.alreadyCurrent).toBe(true)
     expect(listSaveBackups('Game', backupRoot)).toHaveLength(backups.length)
@@ -420,32 +356,17 @@ describe('backup state hashes', () => {
     const saveDir = makeDir()
     const backupRoot = makeDir()
     writeFileSync(join(saveDir, 'a.sav'), 'first')
-    backupSaveLocations({
-      appName: 'Game',
-      title: 'Title',
-      locations: [saveDir],
-      backupRoot
-    })
+    backup(saveDir, backupRoot)
 
     await pause()
     writeFileSync(join(saveDir, 'a.sav'), 'second')
-    backupSaveLocations({
-      appName: 'Game',
-      title: 'Title',
-      locations: [saveDir],
-      backupRoot
-    })
+    backup(saveDir, backupRoot)
 
     const backups = listSaveBackups('Game', backupRoot)
     expect(backups).toHaveLength(2)
     const older = backups[1]
 
-    restoreSaveBackup({
-      appName: 'Game',
-      title: 'Title',
-      backupId: older.id,
-      backupRoot
-    })
+    restore(older.id, backupRoot)
 
     const restored = listSaveBackups('Game', backupRoot).find(
       (backup) => backup.id === older.id
@@ -477,7 +398,6 @@ describe('backup safety', () => {
 })
 
 describe('restore safety', () => {
-  const pause = () => new Promise((resolve) => setTimeout(resolve, 5))
   const snapshotPath = (backupRoot: string, id: string) =>
     join(backupRoot, ...id.split('/'))
 
@@ -485,29 +405,14 @@ describe('restore safety', () => {
     const saveDir = makeDir()
     const backupRoot = makeDir()
     writeFileSync(join(saveDir, 'a.sav'), 'a')
-    backupSaveLocations({
-      appName: 'Game',
-      title: 'Title',
-      locations: [saveDir],
-      backupRoot
-    })
+    backup(saveDir, backupRoot)
 
     await pause()
     writeFileSync(join(saveDir, 'new.sav'), 'new')
-    backupSaveLocations({
-      appName: 'Game',
-      title: 'Title',
-      locations: [saveDir],
-      backupRoot
-    })
+    backup(saveDir, backupRoot)
 
     const backups = listSaveBackups('Game', backupRoot)
-    restoreSaveBackup({
-      appName: 'Game',
-      title: 'Title',
-      backupId: backups[1].id,
-      backupRoot
-    })
+    restore(backups[1].id, backupRoot)
 
     expect(existsSync(join(saveDir, 'new.sav'))).toBe(false)
     expect(readFileSync(join(saveDir, 'a.sav'), 'utf-8')).toBe('a')
@@ -517,22 +422,12 @@ describe('restore safety', () => {
     const saveDir = makeDir()
     const backupRoot = makeDir()
     writeFileSync(join(saveDir, 'a.sav'), 'a')
-    backupSaveLocations({
-      appName: 'Game',
-      title: 'Title',
-      locations: [saveDir],
-      backupRoot
-    })
+    backup(saveDir, backupRoot)
 
-    const [backup] = listSaveBackups('Game', backupRoot)
-    rmSync(join(snapshotPath(backupRoot, backup.id), 'files', 'a.sav'))
+    const [saved] = listSaveBackups('Game', backupRoot)
+    rmSync(join(snapshotPath(backupRoot, saved.id), 'files', 'a.sav'))
 
-    const restored = restoreSaveBackup({
-      appName: 'Game',
-      title: 'Title',
-      backupId: backup.id,
-      backupRoot
-    })
+    const restored = restore(saved.id, backupRoot)
     expect(restored?.error).toBe('backup-incomplete')
   })
 
@@ -540,29 +435,19 @@ describe('restore safety', () => {
     const saveDir = makeDir()
     const backupRoot = makeDir()
     writeFileSync(join(saveDir, 'a.sav'), 'a')
-    backupSaveLocations({
-      appName: 'Game',
-      title: 'Title',
-      locations: [saveDir],
-      backupRoot
-    })
+    backup(saveDir, backupRoot)
 
-    const [backup] = listSaveBackups('Game', backupRoot)
+    const [saved] = listSaveBackups('Game', backupRoot)
     expect(
       restoreSaveBackup({
         appName: 'Other',
         title: 'Title',
-        backupId: backup.id,
+        backupId: saved.id,
         backupRoot
       })
     ).toBeUndefined()
     expect(
-      restoreSaveBackup({
-        appName: 'Game',
-        title: 'Title',
-        backupId: '../../etc/passwd',
-        backupRoot
-      })
+      restore('../../etc/passwd', backupRoot)
     ).toBeUndefined()
   })
 })
@@ -573,21 +458,10 @@ describe('restore into the current location', () => {
     const newSaveDir = makeDir()
     const backupRoot = makeDir()
     writeFileSync(join(saveDir, 'a.sav'), 'a')
-    backupSaveLocations({
-      appName: 'Game',
-      title: 'Title',
-      locations: [saveDir],
-      backupRoot
-    })
+    backup(saveDir, backupRoot)
 
-    const [backup] = listSaveBackups('Game', backupRoot)
-    const restored = restoreSaveBackup({
-      appName: 'Game',
-      title: 'Title',
-      backupId: backup.id,
-      backupRoot,
-      currentLocations: [newSaveDir]
-    })
+    const [saved] = listSaveBackups('Game', backupRoot)
+    const restored = restore(saved.id, backupRoot, [newSaveDir])
 
     expect(restored?.error).toBeUndefined()
     expect(readFileSync(join(newSaveDir, 'a.sav'), 'utf-8')).toBe('a')
@@ -598,21 +472,10 @@ describe('restore into the current location', () => {
     const otherDir = makeDir()
     const backupRoot = makeDir()
     writeFileSync(join(saveDir, 'a.sav'), 'a')
-    backupSaveLocations({
-      appName: 'Game',
-      title: 'Title',
-      locations: [saveDir],
-      backupRoot
-    })
+    backup(saveDir, backupRoot)
 
-    const [backup] = listSaveBackups('Game', backupRoot)
-    const restored = restoreSaveBackup({
-      appName: 'Game',
-      title: 'Title',
-      backupId: backup.id,
-      backupRoot,
-      currentLocations: [otherDir, join(otherDir, 'second')]
-    })
+    const [saved] = listSaveBackups('Game', backupRoot)
+    const restored = restore(saved.id, backupRoot, [otherDir, join(otherDir, 'second')])
 
     expect(restored?.error).toBe('location-changed')
   })

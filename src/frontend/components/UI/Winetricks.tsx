@@ -166,10 +166,7 @@ export default function Winetricks({
                 installed={installed}
                 onInstallClicked={install}
               />
-              <Button
-                onClick={launchWinetricks}
-                variant="secondary"
-              >
+              <Button onClick={launchWinetricks} variant="secondary">
                 {t('winetricks.openGUI')}
               </Button>
             </div>

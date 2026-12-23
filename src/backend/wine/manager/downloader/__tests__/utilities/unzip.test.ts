@@ -1,7 +1,8 @@
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'graceful-fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
-import { unzipFile } from '../../utilities'
+import { testSkipOnWindows } from 'backend/__tests__/skip'
+import { getFolderSize, unzipFile } from '../../utilities'
 
 jest.mock('backend/logger')
 
@@ -38,4 +39,9 @@ describe('Utilities - Unzip', () => {
     expect(onProgress).toBeCalledWith({ status: 'unzipping' })
     expect(onProgress).toBeCalledWith({ status: 'idle' })
   })
+})
+
+testSkipOnWindows('getFolderSize is NaN for a missing folder', () => {
+  expect(getFolderSize(__dirname)).toBeGreaterThan(0)
+  expect(getFolderSize('./not_existing')).toBeNaN()
 })

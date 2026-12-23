@@ -7,11 +7,13 @@ import {
   readSync,
   rmSync,
   statSync,
-  symlinkSync,
-  unlinkSync
+  symlinkSync
 } from 'graceful-fs'
 import { dirname, isAbsolute, resolve, sep } from 'path'
-import { Entry, open as openZip } from 'yauzl'
+import type { Readable } from 'stream'
+import { text } from 'stream/consumers'
+import { pipeline } from 'stream/promises'
+import { Entry, open as openZip, ZipFile } from 'yauzl'
 import { LogPrefix, logInfo } from 'backend/logger'
 
 const ZIP_LOCAL_FILE_SIGNATURE = 0x04034b50
@@ -43,14 +45,6 @@ type ArchiveKind =
 interface EmbeddedZip {
   offset: number
   centralDirectoryTail: Buffer
-}
-
-interface ExtractZipOptions {
-  /**
-   * Only extract entries below this prefix and strip it from their paths.
-   * Used for MojoSetup bundles, whose game files live under `data/`.
-   */
-  stripPrefix?: string
 }
 
 function readFileSlice(
@@ -244,26 +238,6 @@ function isMojoSetupBundle(embedded: EmbeddedZip): boolean {
   )
 }
 
-function copyFileFrom(
-  source: string,
-  destination: string,
-  start: number
-): Promise<void> {
-  return new Promise((resolvePromise, reject) => {
-    const reader = createReadStream(source, { start })
-    const writer = createWriteStream(destination)
-    const fail = (error: Error) => {
-      reader.destroy()
-      writer.destroy()
-      reject(error)
-    }
-    reader.on('error', fail)
-    writer.on('error', fail)
-    writer.on('close', resolvePromise)
-    reader.pipe(writer)
-  })
-}
-
 /**
  * Extract the game payload from a MojoSetup self-extracting installer.
  * Returns false when the file is not one of those bundles.
@@ -285,27 +259,74 @@ export async function extractMojoSetupBundle(
   )
 
   try {
-    await copyFileFrom(archivePath, payloadPath, embedded.offset)
-    await extractZip(payloadPath, destination, {
-      stripPrefix: MOJOSETUP_PAYLOAD_PREFIX
-    })
+    await pipeline(
+      createReadStream(archivePath, { start: embedded.offset }),
+      createWriteStream(payloadPath)
+    )
+    await extractZip(payloadPath, destination, MOJOSETUP_PAYLOAD_PREFIX)
   } finally {
-    try {
-      unlinkSync(payloadPath)
-    } catch {
-      // already gone
-    }
+    rmSync(payloadPath, { force: true })
   }
 
   return true
 }
 
+const openEntry = (zipFile: ZipFile, entry: Entry) =>
+  new Promise<Readable>((resolvePromise, reject) =>
+    zipFile.openReadStream(entry, (error, stream) =>
+      stream
+        ? resolvePromise(stream)
+        : reject(error ?? new Error(`Could not read ${entry.fileName}`))
+    )
+  )
+
+async function extractEntry(
+  zipFile: ZipFile,
+  entry: Entry,
+  name: string,
+  destination: string
+) {
+  const root = resolve(destination) + sep
+  const target = resolve(destination, name)
+  if (!target.startsWith(root)) {
+    throw new Error(`Zip entry escapes the destination: ${entry.fileName}`)
+  }
+  if (name.endsWith('/')) {
+    mkdirSync(target, { recursive: true })
+    return
+  }
+  mkdirSync(dirname(target), { recursive: true })
+
+  const mode = (entry.externalFileAttributes >>> 16) & 0xffff
+  const stream = await openEntry(zipFile, entry)
+  if ((mode & 0o170000) !== 0o120000) {
+    await pipeline(
+      stream,
+      createWriteStream(target, { mode: mode & 0o777 || 0o644 })
+    )
+    return
+  }
+
+  const linkTarget = await text(stream)
+  if (
+    isAbsolute(linkTarget) ||
+    !resolve(dirname(target), linkTarget).startsWith(root)
+  ) {
+    throw new Error(`Zip symlink escapes the destination: ${entry.fileName}`)
+  }
+  rmSync(target, { force: true })
+  symlinkSync(linkTarget, target)
+}
+
+/**
+ * With a prefix, only the entries below it are extracted and it is left out of
+ * their paths: the game files of a MojoSetup bundle live under `data/`.
+ */
 export function extractZip(
   archivePath: string,
   destination: string,
-  options: ExtractZipOptions = {}
+  prefix = ''
 ): Promise<void> {
-  const stripPrefix = options.stripPrefix?.replace(/\\/g, '/')
   return new Promise((resolvePromise, reject) => {
     openZip(archivePath, { lazyEntries: true }, (openError, zipFile) => {
       if (openError || !zipFile) {
@@ -313,98 +334,25 @@ export function extractZip(
         return
       }
 
-      const destinationRoot = resolve(destination) + sep
-
       const fail = (error: Error) => {
-        try {
-          zipFile.close()
-        } catch {
-          // already closed
-        }
+        zipFile.close()
         reject(error)
       }
 
       zipFile.on('error', fail)
       zipFile.on('end', () => resolvePromise())
       zipFile.on('entry', (entry: Entry) => {
-        let entryName = entry.fileName.replace(/\\/g, '/')
-
-        if (stripPrefix) {
-          if (!entryName.startsWith(stripPrefix)) {
-            zipFile.readEntry()
-            return
-          }
-          entryName = entryName.slice(stripPrefix.length)
-          if (!entryName) {
-            zipFile.readEntry()
-            return
-          }
-        }
-
-        const target = resolve(destination, entryName)
-
-        if (!target.startsWith(destinationRoot)) {
-          fail(
-            new Error(`Zip entry escapes the destination: ${entry.fileName}`)
-          )
-          return
-        }
-
-        const mode = (entry.externalFileAttributes >>> 16) & 0xffff
-        const isSymlink = (mode & 0o170000) === 0o120000
-
-        if (entryName.endsWith('/')) {
-          mkdirSync(target, { recursive: true })
+        const name = entry.fileName.replace(/\\/g, '/')
+        if (!name.startsWith(prefix) || name === prefix) {
           zipFile.readEntry()
           return
         }
-
-        mkdirSync(dirname(target), { recursive: true })
-
-        zipFile.openReadStream(entry, (streamError, stream) => {
-          if (streamError || !stream) {
-            fail(streamError ?? new Error(`Could not read ${entry.fileName}`))
-            return
-          }
-
-          if (isSymlink) {
-            const chunks: Buffer[] = []
-            stream.on('data', (chunk: Buffer) => chunks.push(chunk))
-            stream.on('error', fail)
-            stream.on('end', () => {
-              const linkTarget = Buffer.concat(chunks).toString('utf8')
-              const resolvedLink = resolve(dirname(target), linkTarget)
-              if (
-                isAbsolute(linkTarget) ||
-                !resolvedLink.startsWith(destinationRoot)
-              ) {
-                fail(
-                  new Error(
-                    `Zip symlink escapes the destination: ${entry.fileName}`
-                  )
-                )
-                return
-              }
-              try {
-                rmSync(target, { force: true })
-                symlinkSync(linkTarget, target)
-              } catch (error) {
-                fail(error instanceof Error ? error : new Error(String(error)))
-                return
-              }
-              zipFile.readEntry()
-            })
-            return
-          }
-
-          const writer = createWriteStream(target, {
-            mode: mode & 0o777 || 0o644
-          })
-          stream.on('error', fail)
-          writer.on('error', fail)
-          writer.on('close', () => zipFile.readEntry())
-          stream.pipe(writer)
-        })
+        extractEntry(
+          zipFile,
+          entry,
+          name.slice(prefix.length),
+          destination
+        ).then(() => zipFile.readEntry(), fail)
       })
 
       zipFile.readEntry()

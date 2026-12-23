@@ -1,8 +1,6 @@
 /**
  * @jest-environment jsdom
  */
-import type { SyntheticEvent } from 'react'
-
 import { fireEvent, render } from '@testing-library/react'
 
 import CachedImage from '..'
@@ -26,27 +24,26 @@ beforeEach(() => {
 })
 
 afterAll(() => {
-  delete (HTMLImageElement.prototype as unknown as Record<string, unknown>)
-    .complete
-  delete (HTMLImageElement.prototype as unknown as Record<string, unknown>)
-    .naturalWidth
+  for (const name of ['complete', 'naturalWidth']) {
+    Reflect.deleteProperty(HTMLImageElement.prototype, name)
+  }
 })
+
+const cover = (name: string, onLoad: () => void) => (
+  <CachedImage
+    src={`https://example.com/${name}.jpg`}
+    alt="cover"
+    onLoad={onLoad}
+  />
+)
 
 describe('CachedImage', () => {
   it('marks an already-complete cached image as loaded on mount', () => {
     mockComplete = true
     mockNaturalWidth = 315
-    const onLoad = jest.fn((_e: SyntheticEvent<HTMLImageElement, Event>) => {
-      void _e
-    })
+    const onLoad = jest.fn()
 
-    const { getByAltText } = render(
-      <CachedImage
-        src="https://example.com/cover.jpg"
-        alt="cover"
-        onLoad={onLoad}
-      />
-    )
+    const { getByAltText } = render(cover('cover', onLoad))
 
     const img = getByAltText('cover')
     expect(img.className).toContain('loaded')
@@ -60,13 +57,7 @@ describe('CachedImage', () => {
     mockNaturalWidth = 315
     const onLoad = jest.fn()
 
-    const { getByAltText } = render(
-      <CachedImage
-        src="https://example.com/cover.jpg"
-        alt="cover"
-        onLoad={onLoad}
-      />
-    )
+    const { getByAltText } = render(cover('cover', onLoad))
 
     fireEvent.load(getByAltText('cover'))
 
@@ -76,13 +67,7 @@ describe('CachedImage', () => {
   it('stays loading until the load event fires for a pending image', () => {
     const onLoad = jest.fn()
 
-    const { getByAltText } = render(
-      <CachedImage
-        src="https://example.com/cover.jpg"
-        alt="cover"
-        onLoad={onLoad}
-      />
-    )
+    const { getByAltText } = render(cover('cover', onLoad))
 
     const img = getByAltText('cover')
     expect(img.className).toContain('loading')
@@ -99,13 +84,7 @@ describe('CachedImage', () => {
     mockNaturalWidth = 0
     const onLoad = jest.fn()
 
-    const { getByAltText } = render(
-      <CachedImage
-        src="https://example.com/cover.jpg"
-        alt="cover"
-        onLoad={onLoad}
-      />
-    )
+    const { getByAltText } = render(cover('cover', onLoad))
 
     expect(getByAltText('cover').className).toContain('loading')
     expect(onLoad).not.toHaveBeenCalled()
@@ -114,24 +93,12 @@ describe('CachedImage', () => {
   it('marks the new image as loaded when src changes to an already-cached one', () => {
     const onLoad = jest.fn()
 
-    const { getByAltText, rerender } = render(
-      <CachedImage
-        src="https://example.com/first.jpg"
-        alt="cover"
-        onLoad={onLoad}
-      />
-    )
+    const { getByAltText, rerender } = render(cover('first', onLoad))
     expect(getByAltText('cover').className).toContain('loading')
 
     mockComplete = true
     mockNaturalWidth = 315
-    rerender(
-      <CachedImage
-        src="https://example.com/second.jpg"
-        alt="cover"
-        onLoad={onLoad}
-      />
-    )
+    rerender(cover('second', onLoad))
 
     expect(getByAltText('cover').className).toContain('loaded')
     expect(onLoad).toHaveBeenCalledTimes(1)

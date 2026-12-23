@@ -58,8 +58,6 @@ import {
 } from './install'
 import { ZoomFileGroups, zoomFilesBytes } from 'common/zoomFiles'
 import {
-  stoppedGameStatus,
-  stopNeedsWineShutdown,
   stopNativeGame
 } from './stop'
 import { t } from 'i18next'
@@ -755,7 +753,8 @@ export default class ZoomGame implements Game {
 
   async stop(): Promise<void> {
     logInfo(`Stopping ${this.id}`, LogPrefix.Zoom)
-    if (stopNeedsWineShutdown(this.isNative())) {
+    // Wine games run in a shared prefix, which has to be shut down
+    if (!this.isNative()) {
       try {
         await shutdownWine(await this.getSettings())
       } catch (error) {
@@ -775,7 +774,11 @@ export default class ZoomGame implements Game {
       }
     }
 
-    sendGameStatusUpdate(stoppedGameStatus(this.id))
+    sendGameStatusUpdate({
+      appName: this.id,
+      runner: 'zoom',
+      status: 'done'
+    })
   }
 
   async isGameAvailable(): Promise<boolean> {

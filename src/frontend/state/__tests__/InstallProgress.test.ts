@@ -4,75 +4,67 @@
 import { act, renderHook } from '@testing-library/react'
 import type { GameStatus } from 'common/types'
 
-let progressListener: ((e: unknown, payload: GameStatus) => void) | undefined
+let progressListener: (e: unknown, payload: GameStatus) => void
 
-const onProgressUpdate = jest.fn(
-  (listener: (e: unknown, payload: GameStatus) => void) => {
-    progressListener = listener
-  }
-)
-
-beforeAll(() => {
-  Object.assign(window, { api: { onProgressUpdate } })
-})
-
-beforeEach(() => {
-  onProgressUpdate.mockImplementation((listener) => {
-    progressListener = listener
+const load = async () => {
+  Object.assign(window, {
+    api: {
+      onProgressUpdate: (listener: typeof progressListener) => {
+        progressListener = listener
+      }
+    }
   })
-})
+  return import('../InstallProgress')
+}
+
+const sendProgress = (percent: number) =>
+  act(() =>
+    progressListener(
+      {},
+      {
+        appName: 'game-1',
+        runner: 'legendary',
+        status: 'installing',
+        progress: { percent, eta: '00:01:00', bytes: 1 }
+      }
+    )
+  )
 
 describe('mergeProgress', () => {
-  it('keeps the highest percent when a resumed download reports lower', async () => {
-    const { mergeProgress } = await import('../InstallProgress')
-
+  it.each([
+    ['keeps the percent when a resumed download reports less', 60, 10, 60],
+    ['accepts a higher percent', 60, 80, 80],
+    ['uses the new percent when nothing is stored', undefined, 10, 10]
+  ])('%s', async (_name, stored, percent, merged) => {
+    const { mergeProgress } = await load()
     expect(
       mergeProgress(
-        { percent: 60, eta: '00:10:00' },
-        { percent: 10, eta: '00:01:00' }
+        stored === undefined
+          ? undefined
+          : { percent: stored, eta: '00:10:00' },
+        { percent, eta: '00:01:00' }
       )
-    ).toEqual({ percent: 60, eta: '00:01:00' })
-  })
-
-  it('accepts a higher percent', async () => {
-    const { mergeProgress } = await import('../InstallProgress')
-
-    expect(
-      mergeProgress({ percent: 60, eta: '' }, { percent: 80, eta: '' }).percent
-    ).toBe(80)
-  })
-
-  it('uses the new progress when there is nothing stored', async () => {
-    const { mergeProgress } = await import('../InstallProgress')
-
-    expect(mergeProgress(undefined, { percent: 10, eta: '' }).percent).toBe(10)
+    ).toEqual({ percent: merged, eta: '00:01:00' })
   })
 })
 
-describe('clearInstallProgress', () => {
-  it('drops the stored progress so the next install starts from zero', async () => {
-    const { useInstallProgress, clearInstallProgress } =
-      await import('../InstallProgress')
+describe('hasProgress', () => {
+  it('only goes back once the progress was cleared', async () => {
+    const { hasProgress, clearInstallProgress } = await load()
+    const { result } = renderHook(() => hasProgress('game-1', 'legendary'))
 
-    act(() =>
-      progressListener!(
-        {},
-        {
-          appName: 'clearable',
-          runner: 'steam',
-          status: 'installing',
-          progress: { percent: 70, eta: '00:01:00' }
-        }
-      )
-    )
+    for (const [sent, shown] of [
+      [50, 50],
+      [7, 50],
+      [0, 50],
+      [60, 60]
+    ]) {
+      sendProgress(sent)
+      expect(result.current.percent).toBe(shown)
+    }
 
-    const { result } = renderHook(() =>
-      useInstallProgress((state) => state['clearable_steam'])
-    )
-    expect(result.current?.percent).toBe(70)
-
-    act(() => clearInstallProgress('clearable', 'steam'))
-
-    expect(result.current).toBeUndefined()
+    act(() => clearInstallProgress('game-1', 'legendary'))
+    sendProgress(5)
+    expect(result.current.percent).toBe(5)
   })
 })

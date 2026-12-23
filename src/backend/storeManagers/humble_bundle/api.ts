@@ -93,22 +93,13 @@ async function getFilterActionId(): Promise<string> {
   return actionId
 }
 
-async function getSignedActionId(
-  detailHtml?: string,
-  itemId?: string
-): Promise<string> {
+async function getSignedActionId(itemId: string): Promise<string> {
   const cached = getActionIds()
   if (cached?.signedActionId && isFresh(cached.signedFetchedAt)) {
     return cached.signedActionId
   }
 
-  if (!detailHtml && !itemId) {
-    throw new Error(
-      'Cannot discover the Humble signed-url action without an item'
-    )
-  }
-  const html =
-    detailHtml ?? (await fetchText(`${HUMBLE_LIBRARY_URL}/content/${itemId}`))
+  const html = await fetchText(`${HUMBLE_LIBRARY_URL}/content/${itemId}`)
   const actionId = await discoverActionId(html, HUMBLE_SIGNED_ACTION)
   rememberActions({
     signedActionId: actionId,
@@ -214,22 +205,15 @@ export async function fetchItemDownloads(
       }
     | undefined
 
-  const entitlements = item?.entitlements?.downloads ?? []
-  const variants = entitlements.flatMap(
-    (entitlement) => entitlement.downloads ?? []
+  return (item?.entitlements?.downloads ?? []).flatMap(
+    ({ downloads }) => downloads ?? []
   )
-
-  if (variants.length) {
-    await getSignedActionId(html)
-  }
-
-  return variants
 }
 
 export async function fetchSignedUrls(
   itemId: string
 ): Promise<Record<string, Record<string, Record<string, string>>>> {
-  const actionId = await getSignedActionId(undefined, itemId)
+  const actionId = await getSignedActionId(itemId)
 
   let text: string
   try {

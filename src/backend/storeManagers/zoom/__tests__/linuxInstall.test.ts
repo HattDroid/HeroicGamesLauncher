@@ -15,11 +15,20 @@ const file = (id: string, filename: string): ZoomDownloadFile => ({
 const ok = { stdout: '', stderr: '' }
 
 describe('applyLinuxGameFiles', () => {
-  it('keeps the executable found before a patch adds a second folder', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'zoom-linux-'))
-    const installPath = join(root, 'game')
-    mkdirSync(installPath)
+  let root: string
+  let installPath: string
 
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'zoom-linux-'))
+    installPath = join(root, 'game')
+    mkdirSync(installPath)
+  })
+
+  afterEach(() => {
+    rmSync(root, { recursive: true, force: true })
+  })
+
+  it('keeps the executable found before a patch adds a second folder', async () => {
     const run = async (gameFile: ZoomDownloadFile) => {
       if (gameFile.id === 'base') {
         mkdirSync(join(installPath, 'base'))
@@ -39,15 +48,9 @@ describe('applyLinuxGameFiles', () => {
 
     expect(result.executable).toBe(join(installPath, 'base', 'start.sh'))
     expect(result.error).toBeUndefined()
-
-    rmSync(root, { recursive: true, force: true })
   })
 
   it('resolves start.sh for a non-tar installer instead of the download', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'zoom-linux-'))
-    const installPath = join(root, 'game')
-    mkdirSync(installPath)
-
     const result = await applyLinuxGameFiles(
       [file('run', 'installer.run')],
       installPath,
@@ -59,14 +62,9 @@ describe('applyLinuxGameFiles', () => {
     )
 
     expect(result.executable).toBe(join(installPath, 'start.sh'))
-
-    rmSync(root, { recursive: true, force: true })
   })
 
   it('reports no executable when no file provides a start script', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'zoom-linux-'))
-    const installPath = join(root, 'game')
-    mkdirSync(installPath)
     mkdirSync(join(installPath, 'base'))
 
     const result = await applyLinuxGameFiles(
@@ -78,15 +76,9 @@ describe('applyLinuxGameFiles', () => {
 
     expect(result.executable).toBeUndefined()
     expect(result.error).toBeUndefined()
-
-    rmSync(root, { recursive: true, force: true })
   })
 
   it('stops when a game file fails', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'zoom-linux-'))
-    const installPath = join(root, 'game')
-    mkdirSync(installPath)
-
     const second = jest.fn(async () => ok)
     const result = await applyLinuxGameFiles(
       [file('base', 'base.tar.xz'), file('patch', 'patch.tar.xz')],
@@ -100,7 +92,5 @@ describe('applyLinuxGameFiles', () => {
 
     expect(result.error).toBe('boom')
     expect(second).not.toHaveBeenCalled()
-
-    rmSync(root, { recursive: true, force: true })
   })
 })

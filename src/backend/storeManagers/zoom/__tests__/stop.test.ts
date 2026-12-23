@@ -18,8 +18,6 @@ jest.mock('node:fs', (): typeof import('node:fs') => ({
 import {
   findNativeGamePids,
   readNativeProcesses,
-  stoppedGameStatus,
-  stopNeedsWineShutdown,
   stopNativeGame,
   type NativeProcess
 } from '../stop'
@@ -32,21 +30,6 @@ function nativeProcess(
 ): NativeProcess {
   return { pid, ppid, cmdline, ...options }
 }
-
-describe('zoom stop', () => {
-  it('only shuts Wine down for non-native launches', () => {
-    expect(stopNeedsWineShutdown(false)).toBe(true)
-    expect(stopNeedsWineShutdown(true)).toBe(false)
-  })
-
-  it('clears the playing state for the right game', () => {
-    expect(stoppedGameStatus('zoom-1')).toEqual({
-      appName: 'zoom-1',
-      runner: 'zoom',
-      status: 'done'
-    })
-  })
-})
 
 // POSIX permissions and symlinks decide the match, so these cases do not
 // apply on Windows.

@@ -60,6 +60,17 @@ describe('InstallationStep', () => {
   const handleRunExe = jest.fn()
   const onSkip = jest.fn()
 
+  const renderStep = (runningSetup: boolean) =>
+    render(
+      <InstallationStep
+        appName="test-app"
+        title="Test Game"
+        handleRunExe={handleRunExe}
+        onSkip={onSkip}
+        runningSetup={runningSetup}
+      />
+    )
+
   beforeEach(() => {
     jest.clearAllMocks()
     Object.defineProperty(window, 'api', {
@@ -71,15 +82,7 @@ describe('InstallationStep', () => {
   })
 
   it('offers no way to finish while the installer is still running', () => {
-    render(
-      <InstallationStep
-        appName="test-app"
-        title="Test Game"
-        handleRunExe={handleRunExe}
-        onSkip={onSkip}
-        runningSetup={true}
-      />
-    )
+    renderStep(true)
 
     expect(screen.queryByRole('button', { name: 'Finish' })).toBeNull()
 
@@ -88,15 +91,7 @@ describe('InstallationStep', () => {
   })
 
   it('runs the installer from the idle state', () => {
-    render(
-      <InstallationStep
-        appName="test-app"
-        title="Test Game"
-        handleRunExe={handleRunExe}
-        onSkip={onSkip}
-        runningSetup={false}
-      />
-    )
+    renderStep(false)
 
     fireEvent.click(screen.getByRole('button', { name: 'Run installer' }))
     expect(handleRunExe).toHaveBeenCalledTimes(1)

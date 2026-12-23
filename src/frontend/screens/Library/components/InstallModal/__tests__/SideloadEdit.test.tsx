@@ -97,34 +97,25 @@ beforeEach(() => {
   })
 })
 
-const goToFinish = () => {
-  fireEvent.click(screen.getByRole('button', { name: 'Next' }))
-  fireEvent.click(screen.getByRole('button', { name: 'Next' }))
-}
-
-const finishButton = () => screen.getByRole('button', { name: 'Finish' })
-
 describe('editing a sideloaded game', () => {
-  it('shows the Linux platform the game was added with and enables Finish', async () => {
-    renderEdit('linux')
+  it.each([
+    ['linux', 'Linux'],
+    ['Windows', 'Windows']
+  ] as const)(
+    'keeps the %s platform and enables Finish without a Wine pick',
+    async (platform, label) => {
+      renderEdit(platform)
 
-    expect(await screen.findByText('Linux')).toBeTruthy()
-    // The entry info has loaded once the stored title is in the form.
-    await screen.findByDisplayValue('Sideloaded game')
+      expect(await screen.findByText(label)).toBeTruthy()
+      // The entry info has loaded once the stored title is in the form.
+      await screen.findByDisplayValue('Sideloaded game')
 
-    goToFinish()
-
-    expect(finishButton()).toHaveProperty('disabled', false)
-  })
-
-  it('keeps a Windows entry on Windows and enables Finish without a Wine pick', async () => {
-    renderEdit('Windows')
-
-    expect(await screen.findByText('Windows')).toBeTruthy()
-    await screen.findByDisplayValue('Sideloaded game')
-
-    goToFinish()
-
-    expect(finishButton()).toHaveProperty('disabled', false)
-  })
+      fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+      expect(screen.getByRole('button', { name: 'Finish' })).toHaveProperty(
+        'disabled',
+        false
+      )
+    }
+  )
 })

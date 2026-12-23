@@ -1,6 +1,5 @@
 import { getInfoFromGamesDB } from 'backend/wiki_game_info/gamesdb/utils'
-import { getInfoFromProtonDB } from 'backend/wiki_game_info/protondb/utils'
-import { getSteamDeckComp } from 'backend/wiki_game_info/steamdeck/utils'
+import { getInfoFromProtonDB, getSteamDeckComp } from './steamRatings'
 import { wikiGameInfoStore } from './electronStore'
 import { removeSpecialcharacters } from '../utils'
 import { PCGamingWikiInfo, SteamInfo, WikiInfo } from 'common/types'

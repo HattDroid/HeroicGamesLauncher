@@ -52,28 +52,11 @@ describe('runPresetInstaller', () => {
     } as unknown as ReturnType<typeof GameConfig.get>)
   })
 
-  it('reports a clean install when the installer exits with 0', async () => {
-    runWineCommandMock.mockResolvedValue({
-      stdout: '',
-      stderr: '',
-      code: 0
-    })
-
-    await expect(runPresetInstaller('battlenet')).resolves.toEqual({
-      status: 'done'
-    })
-  })
-
-  it('reports the installer exit code when it fails', async () => {
-    runWineCommandMock.mockResolvedValue({
-      stdout: '',
-      stderr: '',
-      code: 1
-    })
-
-    await expect(runPresetInstaller('battlenet')).resolves.toEqual({
-      status: 'error',
-      error: 'installer-exit-1'
-    })
+  it.each([
+    [0, { status: 'done' }],
+    [1, { status: 'error', error: 'installer-exit-1' }]
+  ])('reports how an installer exiting with %d went', async (code, result) => {
+    runWineCommandMock.mockResolvedValue({ stdout: '', stderr: '', code })
+    await expect(runPresetInstaller('battlenet')).resolves.toEqual(result)
   })
 })

@@ -280,9 +280,7 @@ export function SteamLibrarySelector({
     return (
       <div className="InstallModal__steamLibraryNotice">
         <span>{t('install.steam-single-library')}</span>
-        <span className="smallInputInfo">
-          {describe(libraries[0])}
-        </span>
+        <span className="smallInputInfo">{describe(libraries[0])}</span>
       </div>
     )
   }

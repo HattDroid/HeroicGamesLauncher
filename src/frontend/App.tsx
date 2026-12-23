@@ -145,7 +145,10 @@ const router = createHashRouter([
           { path: 'store/:store', lazy: webView },
           { path: 'store-page', lazy: webView },
           { path: 'loginweb/:runner', lazy: webView },
-          { path: 'discounts', lazy: page(() => import('./screens/Discounts')) },
+          {
+            path: 'discounts',
+            lazy: page(() => import('./screens/Discounts'))
+          },
           {
             path: 'settings/:type',
             lazy: page(() => import('./screens/Settings'))
@@ -162,7 +165,10 @@ const router = createHashRouter([
             path: 'accessibility',
             lazy: page(() => import('./screens/Accessibility'))
           },
-          { path: 'console', lazy: page(() => import('./screens/ConsoleMode')) },
+          {
+            path: 'console',
+            lazy: page(() => import('./screens/ConsoleMode'))
+          },
           { path: '*', element: <Navigate replace to="/" /> }
         ]
       }

@@ -1,128 +1,58 @@
 import axios from 'axios'
-import { getArtwork, searchGame } from '../utils'
 import { app } from 'electron'
+import { getArtwork, searchGame } from '../utils'
 
 jest.mock('axios')
 const mockedAxios = axios as jest.Mocked<typeof axios>
 
-const userAgent = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) ZeroGameLauncher/${app.getVersion()}`
+const apiKey = 'test-api-key'
+const headers = {
+  Authorization: `Bearer ${apiKey}`,
+  'User-Agent': `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) ZeroGameLauncher/${app.getVersion()}`
+}
+const answer = (data: object) =>
+  mockedAxios.get.mockResolvedValueOnce({ data: { success: true, ...data } })
 
-describe('SteamGridDB Utils', () => {
-  const apiKey = 'test-api-key'
+describe('SteamGridDB', () => {
+  it('finds games', async () => {
+    const data = [{ id: 1, name: 'Game 1' }]
+    answer({ data })
 
-  afterEach(() => {
-    jest.clearAllMocks()
+    await expect(searchGame(apiKey, 'query')).resolves.toEqual(data)
+    expect(mockedAxios.get).toHaveBeenCalledWith(
+      'https://www.steamgriddb.com/api/v2/search/autocomplete/query',
+      { headers }
+    )
   })
 
-  describe('searchGame', () => {
-    it('should return a list of games on success', async () => {
-      const mockData = {
-        success: true,
-        data: [
-          { id: 1, name: 'Game 1' },
-          { id: 2, name: 'Game 2' }
-        ]
-      }
-      mockedAxios.get.mockResolvedValueOnce({ data: mockData })
+  it('lists the artwork of a game', async () => {
+    const data = [{ id: 10, url: 'url1', thumb: 'thumb1' }]
+    answer({ data })
 
-      const results = await searchGame(apiKey, 'query')
-
-      expect(results).toEqual(mockData.data)
-      expect(mockedAxios.get).toHaveBeenCalledWith(
-        'https://www.steamgriddb.com/api/v2/search/autocomplete/query',
-        {
-          headers: {
-            Authorization: `Bearer ${apiKey}`,
-            'User-Agent': userAgent
-          }
-        }
-      )
-    })
-
-    it('should throw an error if the API returns success: false', async () => {
-      const mockData = {
-        success: false,
-        errors: ['Invalid API Key']
-      }
-      mockedAxios.get.mockResolvedValueOnce({ data: mockData })
-
-      await expect(searchGame(apiKey, 'query')).rejects.toThrow(
-        'Invalid API Key'
-      )
-    })
-
-    it('should throw a default error if success: false and no errors provided', async () => {
-      const mockData = {
-        success: false
-      }
-      mockedAxios.get.mockResolvedValueOnce({ data: mockData })
-
-      await expect(searchGame(apiKey, 'query')).rejects.toThrow(
-        'Failed to get search/autocomplete/query'
-      )
-    })
-  })
-
-  describe('getArtwork', () => {
-    it('should return a list of grids on success', async () => {
-      const mockData = {
-        success: true,
-        data: [
-          { id: 10, url: 'url1', thumb: 'thumb1' },
-          { id: 11, url: 'url2', thumb: 'thumb2' }
-        ]
-      }
-      mockedAxios.get.mockResolvedValueOnce({ data: mockData })
-
-      const results = await getArtwork('grids', apiKey, { gameId: 123 })
-
-      expect(results).toEqual(mockData.data)
-      expect(mockedAxios.get).toHaveBeenCalledWith(
-        'https://www.steamgriddb.com/api/v2/grids/game/123',
-        {
-          params: {},
-          headers: {
-            Authorization: `Bearer ${apiKey}`,
-            'User-Agent': userAgent
-          }
-        }
-      )
-    })
-
-    it('should pass dimensions and styles as comma-separated strings', async () => {
-      const mockData = {
-        success: true,
-        data: []
-      }
-      mockedAxios.get.mockResolvedValueOnce({ data: mockData })
-
-      await getArtwork('grids', apiKey, {
+    await expect(
+      getArtwork('grids', apiKey, {
         gameId: 123,
         dimensions: ['460x215', '920x430'],
         styles: ['alternate', 'blurred']
       })
-
-      expect(mockedAxios.get).toHaveBeenCalledWith(
-        expect.any(String),
-        expect.objectContaining({
-          params: {
-            dimensions: '460x215,920x430',
-            styles: 'alternate,blurred'
-          }
-        })
-      )
-    })
-
-    it('should throw an error if the API returns success: false', async () => {
-      const mockData = {
-        success: false,
-        errors: ['Game not found']
+    ).resolves.toEqual(data)
+    expect(mockedAxios.get).toHaveBeenCalledWith(
+      'https://www.steamgriddb.com/api/v2/grids/game/123',
+      {
+        params: {
+          dimensions: '460x215,920x430',
+          styles: 'alternate,blurred'
+        },
+        headers
       }
-      mockedAxios.get.mockResolvedValueOnce({ data: mockData })
+    )
+  })
 
-      await expect(
-        getArtwork('grids', apiKey, { gameId: 123 })
-      ).rejects.toThrow('Game not found')
-    })
+  it.each([
+    [['Invalid API Key'], 'Invalid API Key'],
+    [undefined, 'Failed to get search/autocomplete/query']
+  ])('reports a refusal with the errors %p', async (errors, message) => {
+    answer({ success: false, errors })
+    await expect(searchGame(apiKey, 'query')).rejects.toThrow(message)
   })
 })

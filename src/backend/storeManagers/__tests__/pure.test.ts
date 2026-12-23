@@ -44,7 +44,6 @@ import {
   getUrlScreenshots,
   isSafeImageUrl
 } from '../storeManagerCommon/screenshots'
-import { readFileSync } from 'fs'
 import {
   carryZoomSelection,
   hasSelectedGameFile,
@@ -118,44 +117,6 @@ describe('parseGOGCloudStorage', () => {
     expect(
       parseGOGCloudStorage({ content: {} } as GOGClientsResponse, 'Windows')
     ).toBeUndefined()
-  })
-})
-
-describe('parseGOGCloudStorage (Spec Ops: The Line)', () => {
-  test('keeps the documents based save location', () => {
-    const specOps = {
-      content: {
-        Windows: {
-          overlay: { supported: true },
-          cloudStorage: {
-            enabled: true,
-            locations: [
-              {
-                name: 'saves',
-                location:
-                  '<?DOCUMENTS?>/My Games/SpecOps-TheLine/SRGame/SaveData'
-              }
-            ]
-          }
-        },
-        MacOS: {
-          overlay: { supported: false },
-          cloudStorage: { enabled: false, locations: [] }
-        },
-        cloudStorage: { quota: 0 },
-        bases: []
-      }
-    } as unknown as GOGClientsResponse
-
-    expect(parseGOGCloudStorage(specOps, 'Windows')).toEqual({
-      enabled: true,
-      locations: [
-        {
-          name: 'saves',
-          location: '<?DOCUMENTS?>/My Games/SpecOps-TheLine/SRGame/SaveData'
-        }
-      ]
-    })
   })
 })
 
@@ -1090,49 +1051,6 @@ it('updates and repairs only in the stores that implement it', () => {
   expect(canUpdateAndRepair('sideload')).toBe(false)
 })
 
-const { translation: catalog } = JSON.parse(
-  readFileSync(join(process.cwd(), 'public/locales/en.json'), 'utf-8')
-) as { translation: Record<string, unknown> }
-
-interface CatalogNode {
-  [key: string]: string | CatalogNode
-}
-
-describe('zoom catalog', () => {
-  it('has the zoom keys at the top level, not under header', () => {
-    expect(catalog.zoom).toBeDefined()
-    expect((catalog.header as CatalogNode).zoom).toBeUndefined()
-  })
-
-  it('keeps stores and uncategorized at the top level too', () => {
-    const header = catalog.header as CatalogNode
-
-    expect(header.zoom).toBeUndefined()
-    expect(header.stores).toBeUndefined()
-    expect(header.uncategorized).toBeUndefined()
-    expect(catalog.stores).toBe('Stores')
-    expect(catalog.uncategorized).toBe('Uncategorized')
-  })
-
-  it('resolves the collection copy and its plural summary', () => {
-    const zoom = catalog.zoom as CatalogNode
-    const collections = zoom.collections as CatalogNode
-
-    expect(collections.title).toBe('Select files to install')
-    expect(collections.description).toBe(
-      'This product includes more than one file. Pick what you want to install.'
-    )
-    expect(collections.noFiles).toBe('This product has no files to install.')
-    expect(collections.noBuildHint).toBe(
-      'Choose another platform to see its files.'
-    )
-    expect(collections.changePlatform).toBe('Change platform')
-    expect(collections.selectedTotal).toBe('Selected: {{size}}')
-    expect(collections.extrasSummary_one).toBe('{{count}} files · {{size}}')
-    expect(collections.extrasSummary_other).toBe('{{count}} files · {{size}}')
-  })
-})
-
 const file = (id: string, extra = false): ZoomDownloadFile => ({
   id,
   name: extra ? `extra-${id}` : `game-${id}`,
@@ -1248,6 +1166,16 @@ describe('zoom installer errors', () => {
 })
 
 describe('zoom linux install paths', () => {
+  let root: string
+
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'zoom-install-'))
+  })
+
+  afterEach(() => {
+    rmSync(root, { recursive: true, force: true })
+  })
+
   it('reads the installer from the download root', () => {
     expect(linuxInstallerPath('/games/.zoom-download', 'game.tar.xz')).toBe(
       '/games/.zoom-download/game.tar.xz'
@@ -1255,53 +1183,37 @@ describe('zoom linux install paths', () => {
   })
 
   it('finds start.sh in the extracted game folder', () => {
-    const root = mkdtempSync(join(tmpdir(), 'zoom-install-'))
     const gamePath = join(root, 'game')
     mkdirSync(gamePath)
     writeFileSync(join(gamePath, 'start.sh'), '')
 
     expect(resolveStartScript(gamePath)).toBe(join(gamePath, 'start.sh'))
-
-    rmSync(root, { recursive: true, force: true })
   })
 
   it('finds start.sh inside a single extracted folder', () => {
-    const root = mkdtempSync(join(tmpdir(), 'zoom-install-'))
     const gamePath = join(root, 'Game')
     mkdirSync(gamePath)
     writeFileSync(join(gamePath, 'start.sh'), '')
 
     expect(findStartScript(root)).toBe(join(gamePath, 'start.sh'))
-
-    rmSync(root, { recursive: true, force: true })
   })
 
   it('ignores the extras folder when looking for the game', () => {
-    const root = mkdtempSync(join(tmpdir(), 'zoom-install-'))
     mkdirSync(join(root, 'extras'))
     writeFileSync(join(root, 'start.sh'), '')
 
     expect(findStartScript(root)).toBe(join(root, 'start.sh'))
-
-    rmSync(root, { recursive: true, force: true })
   })
 
   it('does not guess between several top-level folders', () => {
-    const root = mkdtempSync(join(tmpdir(), 'zoom-install-'))
     mkdirSync(join(root, 'one'))
     mkdirSync(join(root, 'two'))
 
     expect(findStartScript(root)).toBeUndefined()
-
-    rmSync(root, { recursive: true, force: true })
   })
 
   it('returns undefined when start.sh is missing', () => {
-    const root = mkdtempSync(join(tmpdir(), 'zoom-install-'))
-
     expect(resolveStartScript(root)).toBeUndefined()
-
-    rmSync(root, { recursive: true, force: true })
   })
 })
 

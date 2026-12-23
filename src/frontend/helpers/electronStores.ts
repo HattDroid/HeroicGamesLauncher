@@ -109,7 +109,9 @@ const zoomInstalledGamesStore = new TypeCheckedStoreFrontend(
 const zoomConfigStore = new TypeCheckedStoreFrontend('zoomConfigStore', {
   cwd: 'zoom_store'
 })
-const humbleBundleLibraryStore = new LibraryStore<'games'>('humble_bundle_library')
+const humbleBundleLibraryStore = new LibraryStore<'games'>(
+  'humble_bundle_library'
+)
 const humbleBundleConfigStore = new TypeCheckedStoreFrontend(
   'humbleConfigStore',
   {

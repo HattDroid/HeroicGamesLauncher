@@ -131,6 +131,7 @@ jest.mock('backend/constants/key_value_stores', () => ({
 
 import type { DMQueueElement } from 'common/types'
 
+import type { BackupApplyOptions } from 'common/types/importExport'
 import { applyBackup, rollbackLastImport } from '../apply'
 import { BACKUP_FORMAT_VERSION, BACKUP_PATHS } from '../constants'
 import { libraryStore as itchioLibraryStore } from 'backend/storeManagers/itchio/electronStores'
@@ -156,6 +157,24 @@ const manifest = {
   }
 }
 
+const newBackup = (overrides: Record<string, unknown> = {}) => {
+  const zip = new AdmZip()
+  addJson(zip, BACKUP_PATHS.manifest, { ...manifest, ...overrides })
+  return zip
+}
+
+const apply = (
+  options: Pick<BackupApplyOptions, 'sourcePath' | 'stages'> & Partial<BackupApplyOptions>
+) =>
+  applyBackup({
+    overwriteGlobalSettings: false,
+    includedAppNames: [],
+    includedCredentials: {},
+    perGameOverrides: [],
+    includedWineVersions: [],
+    ...options
+  })
+
 describe('applyBackup patch semantics', () => {
   beforeAll(() => {
     mkdirSync(appFolder, { recursive: true })
@@ -167,8 +186,7 @@ describe('applyBackup patch semantics', () => {
 
   it('preserves non-appName keys in per-game settings (never Object.entries().map())', async () => {
     const src = join(tmpRoot, 'pergame.zip')
-    const zip = new AdmZip()
-    addJson(zip, BACKUP_PATHS.manifest, manifest)
+    const zip = newBackup()
 
     // Per-game file structured as { [appName]: settings, version, explicit }
     addJson(zip, `${BACKUP_PATHS.perGameSettings.dir}game1.json`, {
@@ -178,14 +196,11 @@ describe('applyBackup patch semantics', () => {
     })
     zip.writeZip(src)
 
-    const result = await applyBackup({
+    const result = await apply({
       sourcePath: src,
       stages: ['perGameSettings'],
-      overwriteGlobalSettings: false,
       includedAppNames: ['game1'],
-      includedCredentials: {},
-      perGameOverrides: [{ appName: 'game1', prefixPath: '/new/prefix' }],
-      includedWineVersions: []
+      perGameOverrides: [{ appName: 'game1', prefixPath: '/new/prefix' }]
     })
 
     expect(result.ok).toBe(true)
@@ -206,22 +221,18 @@ describe('applyBackup patch semantics', () => {
 
   it('useDefaultPrefix deletes winePrefix but keeps everything else', async () => {
     const src = join(tmpRoot, 'default-prefix.zip')
-    const zip = new AdmZip()
-    addJson(zip, BACKUP_PATHS.manifest, manifest)
+    const zip = newBackup()
     addJson(zip, `${BACKUP_PATHS.perGameSettings.dir}game2.json`, {
       game2: { winePrefix: '/custom', otherSetting: 42 },
       version: 'v0.1'
     })
     zip.writeZip(src)
 
-    const result = await applyBackup({
+    const result = await apply({
       sourcePath: src,
       stages: ['perGameSettings'],
-      overwriteGlobalSettings: false,
       includedAppNames: ['game2'],
-      includedCredentials: {},
-      perGameOverrides: [{ appName: 'game2', useDefaultPrefix: true }],
-      includedWineVersions: []
+      perGameOverrides: [{ appName: 'game2', useDefaultPrefix: true }]
     })
 
     expect(result.ok).toBe(true)
@@ -235,22 +246,17 @@ describe('applyBackup patch semantics', () => {
 
   it('legendary installed: games to download again are queued, others stay', async () => {
     const src = join(tmpRoot, 'installed.zip')
-    const zip = new AdmZip()
-    addJson(zip, BACKUP_PATHS.manifest, manifest)
+    const zip = newBackup()
     addJson(zip, BACKUP_PATHS.libraryCache.legendaryInstalled, {
       keepMe: { app_name: 'keepMe', install_path: '/games/keep' },
       queueMe: { app_name: 'queueMe', install_path: '/games/queue' }
     })
     zip.writeZip(src)
 
-    const result = await applyBackup({
+    const result = await apply({
       sourcePath: src,
       stages: ['libraryCache'],
-      overwriteGlobalSettings: false,
-      includedAppNames: [],
-      includedCredentials: {},
-      perGameOverrides: [{ appName: 'queueMe', installAfterImport: true }],
-      includedWineVersions: []
+      perGameOverrides: [{ appName: 'queueMe', installAfterImport: true }]
     })
 
     expect(result.ok).toBe(true)
@@ -270,8 +276,7 @@ describe('applyBackup patch semantics', () => {
 
   it('records a rollback snapshot on successful apply', async () => {
     const src = join(tmpRoot, 'snapshot.zip')
-    const zip = new AdmZip()
-    addJson(zip, BACKUP_PATHS.manifest, manifest)
+    const zip = newBackup()
     addJson(zip, `${BACKUP_PATHS.perGameSettings.dir}game3.json`, {
       game3: {},
       version: 'v0.1'
@@ -288,14 +293,10 @@ describe('applyBackup patch semantics', () => {
       'utf-8'
     )
 
-    const result = await applyBackup({
+    const result = await apply({
       sourcePath: src,
       stages: ['perGameSettings'],
-      overwriteGlobalSettings: false,
-      includedAppNames: ['game3'],
-      includedCredentials: {},
-      perGameOverrides: [],
-      includedWineVersions: []
+      includedAppNames: ['game3']
     })
 
     expect(result.ok).toBe(true)
@@ -310,8 +311,7 @@ describe('applyBackup patch semantics', () => {
 
   it('adds games marked installAfterImport to the download manager queue', async () => {
     const src = join(tmpRoot, 'queue.zip')
-    const zip = new AdmZip()
-    addJson(zip, BACKUP_PATHS.manifest, manifest)
+    const zip = newBackup()
     addJson(zip, BACKUP_PATHS.libraryCache.legendaryInstalled, {
       queueMe: {
         app_name: 'queueMe',
@@ -324,14 +324,10 @@ describe('applyBackup patch semantics', () => {
     const gameInfo = { app_name: 'queueMe', title: 'Queue Me' }
     mockLegendaryLibrary.getGameInfo.mockReturnValue(gameInfo)
 
-    const result = await applyBackup({
+    const result = await apply({
       sourcePath: src,
       stages: ['libraryCache'],
-      overwriteGlobalSettings: false,
-      includedAppNames: [],
-      includedCredentials: {},
-      perGameOverrides: [{ appName: 'queueMe', installAfterImport: true }],
-      includedWineVersions: []
+      perGameOverrides: [{ appName: 'queueMe', installAfterImport: true }]
     })
 
     expect(result.ok).toBe(true)
@@ -347,8 +343,7 @@ describe('applyBackup patch semantics', () => {
 
   it('applies custom categories, dropping malformed entries', async () => {
     const src = join(tmpRoot, 'categories.zip')
-    const zip = new AdmZip()
-    addJson(zip, BACKUP_PATHS.manifest, { ...manifest, stages: ['categories'] })
+    const zip = newBackup({ stages: ['categories'] })
     addJson(zip, BACKUP_PATHS.categories.file, {
       Favorites: ['game1', 42, 'game2'],
       Broken: 'not-an-array'
@@ -356,15 +351,7 @@ describe('applyBackup patch semantics', () => {
     zip.writeZip(src)
 
     mockConfigStore.get.mockReturnValue({})
-    const result = await applyBackup({
-      sourcePath: src,
-      stages: ['categories'],
-      overwriteGlobalSettings: false,
-      includedAppNames: [],
-      includedCredentials: {},
-      perGameOverrides: [],
-      includedWineVersions: []
-    })
+    const result = await apply({ sourcePath: src, stages: ['categories'] })
 
     expect(result.ok).toBe(true)
     expect(mockConfigStore.set).toHaveBeenCalledWith('games.customCategories', {
@@ -374,8 +361,7 @@ describe('applyBackup patch semantics', () => {
 
   it('imports play history, preserves other games, and rolls back exactly', async () => {
     const src = join(tmpRoot, 'playtime.zip')
-    const zip = new AdmZip()
-    addJson(zip, BACKUP_PATHS.manifest, { ...manifest, stages: ['playtime'] })
+    const zip = newBackup({ stages: ['playtime'] })
     const imported = {
       game1: {
         firstPlayed: '2020-01-01',
@@ -396,15 +382,7 @@ describe('applyBackup patch semantics', () => {
     mockTsStore.raw_store = previous
     mockRollbackStore.set.mockClear()
 
-    const result = await applyBackup({
-      sourcePath: src,
-      stages: ['playtime'],
-      overwriteGlobalSettings: false,
-      includedAppNames: [],
-      includedCredentials: {},
-      perGameOverrides: [],
-      includedWineVersions: []
-    })
+    const result = await apply({ sourcePath: src, stages: ['playtime'] })
     expect(result.ok).toBe(true)
     expect(mockTsStore.raw_store).toEqual({
       ...previous,
@@ -420,29 +398,16 @@ describe('applyBackup patch semantics', () => {
 
   it('leaves playtime untouched when the entry is missing or invalid', async () => {
     const previous = { local: { totalPlayed: 10 } }
-    const options = {
-      stages: ['playtime'] as const,
-      overwriteGlobalSettings: false,
-      includedAppNames: [],
-      includedCredentials: {},
-      perGameOverrides: [],
-      includedWineVersions: []
-    }
     for (const [name, data] of [
       ['missing', undefined],
       ['invalid', { game: { totalPlayed: 'not a number' } }]
     ] as const) {
       const src = join(tmpRoot, `${name}-playtime.zip`)
-      const zip = new AdmZip()
-      addJson(zip, BACKUP_PATHS.manifest, { ...manifest, stages: ['playtime'] })
+      const zip = newBackup({ stages: ['playtime'] })
       if (data) addJson(zip, BACKUP_PATHS.playtime.file, data)
       zip.writeZip(src)
       mockTsStore.raw_store = previous
-      const result = await applyBackup({
-        ...options,
-        stages: [...options.stages],
-        sourcePath: src
-      })
+      const result = await apply({ sourcePath: src, stages: ['playtime'] })
       expect(result.ok).toBe(name === 'missing')
       expect(mockTsStore.raw_store).toEqual(previous)
     }
@@ -450,22 +415,13 @@ describe('applyBackup patch semantics', () => {
 
   it('rolls back an import when the original playtime store was empty', async () => {
     const src = join(tmpRoot, 'playtime-empty-snapshot.zip')
-    const zip = new AdmZip()
-    addJson(zip, BACKUP_PATHS.manifest, { ...manifest, stages: ['playtime'] })
+    const zip = newBackup({ stages: ['playtime'] })
     addJson(zip, BACKUP_PATHS.playtime.file, { game: { totalPlayed: 50 } })
     zip.writeZip(src)
     mockTsStore.raw_store = {}
     mockRollbackStore.set.mockClear()
 
-    const result = await applyBackup({
-      sourcePath: src,
-      stages: ['playtime'],
-      overwriteGlobalSettings: false,
-      includedAppNames: [],
-      includedCredentials: {},
-      perGameOverrides: [],
-      includedWineVersions: []
-    })
+    const result = await apply({ sourcePath: src, stages: ['playtime'] })
     expect(result.ok).toBe(true)
     expect(mockTsStore.raw_store).toEqual({ game: { totalPlayed: 50 } })
     mockRollbackStore.get_nodefault.mockReturnValue(
@@ -515,14 +471,10 @@ describe('applyBackup patch semantics', () => {
     })
     zip.writeZip(src)
 
-    const result = await applyBackup({
+    const result = await apply({
       sourcePath: src,
       stages: ['libraryCache'],
-      overwriteGlobalSettings: false,
-      includedAppNames: [],
-      includedCredentials: {},
-      perGameOverrides: [{ appName: 'itchio-2', installAfterImport: true }],
-      includedWineVersions: []
+      perGameOverrides: [{ appName: 'itchio-2', installAfterImport: true }]
     })
 
     expect(result.ok).toBe(true)
@@ -558,14 +510,10 @@ describe('applyBackup patch semantics', () => {
     zip.addFile(`${BACKUP_PATHS.perGameSettings.dir}../evil-game.json`, evil)
     zip.writeZip(src)
 
-    const result = await applyBackup({
+    const result = await apply({
       sourcePath: src,
       stages: ['globalSettings', 'perGameSettings'],
-      overwriteGlobalSettings: true,
-      includedAppNames: [],
-      includedCredentials: {},
-      perGameOverrides: [],
-      includedWineVersions: []
+      overwriteGlobalSettings: true
     })
 
     expect(result.ok).toBe(true)

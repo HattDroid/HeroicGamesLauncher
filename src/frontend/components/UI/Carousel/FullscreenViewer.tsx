@@ -30,7 +30,9 @@ const FullscreenViewer = ({
   const total = images.length
   const image = images[index]
   const hasMany = total > 1
-  const [results, setResults] = useState<Record<string, 'loaded' | 'failed'>>({})
+  const [results, setResults] = useState<Record<string, 'loaded' | 'failed'>>(
+    {}
+  )
   const setResult = (result: 'loaded' | 'failed') =>
     setResults((others) => ({ ...others, [image.src]: result }))
   const imageFailed =

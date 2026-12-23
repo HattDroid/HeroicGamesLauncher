@@ -336,7 +336,6 @@ describe('SteamLibraryManager.getInstallInfo', () => {
     app_id: 312200,
     download_size: 10,
     disk_size: 20,
-    depot_count: 2,
     platform: 'windows'
   }
 

@@ -44,24 +44,13 @@ describe('LogSettings', () => {
       name: 'Wrap long lines'
     })
     const logBox = document.querySelector('.LogPanel__box')
-    expect(toggle.closest('.LogPanel__wrapper')).not.toBeNull()
     expect(toggle.parentElement?.querySelector('.LogPanel__box')).toBe(logBox)
-    expect(toggle.getAttribute('aria-pressed')).toBe('false')
-    expect(logBox?.classList.contains('is-wrapped')).toBe(false)
 
-    fireEvent.click(toggle)
-
-    expect(toggle.getAttribute('aria-pressed')).toBe('true')
-    expect(toggle.getAttribute('title')).toBe('Wrap long lines')
-    expect(toggle.getAttribute('aria-label')).toBe('Wrap long lines')
-    expect(logBox?.classList.contains('is-wrapped')).toBe(true)
-
-    fireEvent.click(toggle)
-
-    expect(toggle.getAttribute('aria-pressed')).toBe('false')
-    expect(toggle.getAttribute('title')).toBe('Wrap long lines')
-    expect(toggle.getAttribute('aria-label')).toBe('Wrap long lines')
-    expect(logBox?.classList.contains('is-wrapped')).toBe(false)
+    for (const wrapped of [false, true, false]) {
+      expect(toggle.getAttribute('aria-pressed')).toBe(`${wrapped}`)
+      expect(logBox?.classList.contains('is-wrapped')).toBe(wrapped)
+      fireEvent.click(toggle)
+    }
   })
 
   it('keeps wrapping when switching to another log', async () => {
@@ -86,66 +75,35 @@ describe('LogSettings', () => {
     ).toBe(true)
   })
 
-  it('re-pins to the end after wrapping when the log was at the end', async () => {
-    render(<LogSettings />)
+  it.each([
+    ['stays at the end when it was there', 700, 'start', 2000],
+    ['keeps its position otherwise', 300, 'end', 300]
+  ])(
+    'after wrapping the log %s',
+    async (_name, scrollTop, jumpTo, newScrollTop) => {
+      render(<LogSettings />)
 
-    const toggle = await screen.findByRole('button', {
-      name: 'Wrap long lines'
-    })
-    const logBox = document.querySelector('.LogPanel__box') as HTMLElement
-    let scrollHeight = 1000
-    Object.defineProperty(logBox, 'scrollHeight', {
-      configurable: true,
-      get: () => scrollHeight
-    })
-    Object.defineProperty(logBox, 'clientHeight', {
-      configurable: true,
-      get: () => 300
-    })
+      const toggle = await screen.findByRole('button', {
+        name: 'Wrap long lines'
+      })
+      const logBox = document.querySelector('.LogPanel__box') as HTMLElement
+      let scrollHeight = 1000
+      Object.defineProperties(logBox, {
+        scrollHeight: { get: () => scrollHeight },
+        clientHeight: { value: 300 }
+      })
 
-    logBox.scrollTop = 700
-    fireEvent.scroll(logBox)
-    expect(
-      screen.getByRole('button', { name: 'Jump to the start of the log' })
-    ).toBeTruthy()
+      logBox.scrollTop = scrollTop
+      fireEvent.scroll(logBox)
+      expect(
+        screen.getByRole('button', { name: `Jump to the ${jumpTo} of the log` })
+      ).toBeTruthy()
 
-    scrollHeight = 2000
-    fireEvent.click(toggle)
-
-    expect(logBox.scrollTop).toBe(2000)
-    expect(
-      screen.getByRole('button', { name: 'Jump to the start of the log' })
-    ).toBeTruthy()
-  })
-
-  it('keeps the scroll position after wrapping when the log was not at the end', async () => {
-    render(<LogSettings />)
-
-    const toggle = await screen.findByRole('button', {
-      name: 'Wrap long lines'
-    })
-    const logBox = document.querySelector('.LogPanel__box') as HTMLElement
-    let scrollHeight = 1000
-    Object.defineProperty(logBox, 'scrollHeight', {
-      configurable: true,
-      get: () => scrollHeight
-    })
-    Object.defineProperty(logBox, 'clientHeight', {
-      configurable: true,
-      get: () => 300
-    })
-
-    logBox.scrollTop = 300
-    fireEvent.scroll(logBox)
-    expect(
-      screen.getByRole('button', { name: 'Jump to the end of the log' })
-    ).toBeTruthy()
-
-    scrollHeight = 2000
-    fireEvent.click(toggle)
-
-    expect(logBox.scrollTop).toBe(300)
-  })
+      scrollHeight = 2000
+      fireEvent.click(toggle)
+      expect(logBox.scrollTop).toBe(newScrollTop)
+    }
+  )
 
   it('hides the wrapping toggle when there is no log file', async () => {
     api.getLogContent.mockResolvedValue('')

@@ -1,6 +1,5 @@
 import i18next from 'i18next'
 import {
-  getStopInstallationCancel,
   getStopInstallationDialog,
   openStopInstallationDialog,
   shouldCloseStopInstallationDialog
@@ -19,139 +18,75 @@ const actions = () => ({
 const baseProgress: Progress = { eta: '', percent: 45, bytes: 512 }
 
 describe('getStopInstallationDialog', () => {
-  it('orders the normal dialog safe-first', () => {
-    const dialog = getStopInstallationDialog(t, baseProgress, actions())
+  const keep = ['Keep installing', 'secondary']
+  const stopAndKeep = ['Stop and keep files', 'primary']
+  const stopAndDelete = ['Stop and delete files', 'danger']
 
-    expect(dialog.title).toBe('Stop installing?')
-    expect(dialog.buttons?.map((button) => button.text)).toEqual([
-      'Keep installing',
-      'Stop and keep files',
-      'Stop and delete files'
-    ])
-    expect(dialog.buttons?.map((button) => button.variant)).toEqual([
-      'secondary',
-      'primary',
-      'danger'
-    ])
-    expect(dialog.buttons?.[0].onClick).toBeUndefined()
-    expect(dialog.message).toContain('Keep the files downloaded')
-  })
-
-  it('never offers to delete the files of an update', () => {
-    const dialog = getStopInstallationDialog(
-      t,
+  it.each<[string, Progress, boolean, boolean, string[][]]>([
+    [
+      'a running install',
       baseProgress,
-      actions(),
       false,
-      true
-    )
-
-    expect(dialog.buttons?.map((button) => button.text)).toEqual([
-      'Keep installing',
-      'Stop and keep files'
-    ])
-  })
-
-  it('keeps files then cancels without deleting for stop-and-keep', () => {
-    const handlers = actions()
-    const stopKeep = getStopInstallationDialog(t, baseProgress, handlers)
-      .buttons?.[1]
-
-    stopKeep?.onClick?.()
-
-    expect(handlers.keepProgress).toHaveBeenCalledTimes(1)
-    expect(handlers.cancel).toHaveBeenCalledWith(false)
-    expect(handlers.removeProgress).not.toHaveBeenCalled()
-  })
-
-  it('deletes progress then cancels with removeDownloaded for stop-and-delete', () => {
-    const handlers = actions()
-    const stopDelete = getStopInstallationDialog(t, baseProgress, handlers)
-      .buttons?.[2]
-
-    stopDelete?.onClick?.()
-
-    expect(handlers.removeProgress).toHaveBeenCalledTimes(1)
-    expect(handlers.cancel).toHaveBeenCalledWith(true)
-    expect(handlers.keepProgress).not.toHaveBeenCalled()
-  })
-
-  it('keeps the three-button shape for a queued download with progress', () => {
-    const dialog = getStopInstallationDialog(t, baseProgress, actions(), true)
-
-    expect(dialog.buttons).toHaveLength(3)
-    expect(dialog.buttons?.map((button) => button.text)).toEqual([
-      'Keep installing',
-      'Stop and keep files',
-      'Stop and delete files'
-    ])
-    expect(dialog.message).toContain('Keep the files downloaded')
-  })
-
-  it('treats reported bytes as progress for a queued download', () => {
-    const dialog = getStopInstallationDialog(
-      t,
+      false,
+      [keep, stopAndKeep, stopAndDelete]
+    ],
+    ['an update', baseProgress, false, true, [keep, stopAndKeep]],
+    [
+      'a queued download with progress',
+      baseProgress,
+      true,
+      false,
+      [keep, stopAndKeep, stopAndDelete]
+    ],
+    [
+      'a queued download which reported bytes',
       { eta: '', percent: 0, bytes: 0 },
-      actions(),
-      true
-    )
-
-    expect(dialog.buttons).toHaveLength(3)
-  })
-
-  it('offers only keep-or-remove for a queued download with no progress', () => {
-    const handlers = actions()
+      true,
+      false,
+      [keep, stopAndKeep, stopAndDelete]
+    ],
+    [
+      'a queued download without progress',
+      { eta: '', percent: 0, bytes: undefined },
+      true,
+      false,
+      [keep, ['Remove from queue', 'danger']]
+    ]
+  ])('has the buttons for %s', (_name, progress, queued, update, buttons) => {
     const dialog = getStopInstallationDialog(
       t,
-      { eta: '', percent: 0, bytes: undefined },
-      handlers,
-      true
+      progress,
+      actions(),
+      queued,
+      update
     )
-
-    expect(dialog.title).toBe('Remove from queue')
-    expect(dialog.message).toContain('Nothing has been downloaded yet')
-    expect(dialog.buttons?.map((button) => button.text)).toEqual([
-      'Keep installing',
-      'Remove from queue'
-    ])
-    expect(dialog.buttons?.map((button) => button.variant)).toEqual([
-      'secondary',
-      'danger'
-    ])
-    expect(dialog.buttons?.map((button) => button.text)).not.toContain(
-      'Stop and keep files'
+    expect(
+      dialog.buttons?.map(({ text, variant }) => [text, variant])
+    ).toEqual(buttons)
+    expect(dialog.buttons?.[0].onClick).toBeUndefined()
+    const isEmpty = buttons[1][0] === 'Remove from queue'
+    expect(dialog.title).toBe(
+      isEmpty ? 'Remove from queue' : 'Stop installing?'
     )
-
-    dialog.buttons?.[1].onClick?.()
-
-    expect(handlers.cancel).toHaveBeenCalledWith(false)
-    expect(handlers.keepProgress).not.toHaveBeenCalled()
-    expect(handlers.removeProgress).not.toHaveBeenCalled()
-  })
-})
-
-describe('getStopInstallationCancel', () => {
-  const api = () => ({
-    cancelDownload: jest.fn(),
-    cancelQueuedDownload: jest.fn()
+    expect(dialog.message).toContain(
+      isEmpty ? 'Nothing has been downloaded yet' : 'Keep the files downloaded'
+    )
   })
 
-  it('cancels the running download by flag', () => {
-    const calls = api()
+  it('removes the files only when asked to', () => {
+    for (const [index, removes] of [
+      [1, false],
+      [2, true]
+    ] as const) {
+      const handlers = actions()
+      getStopInstallationDialog(t, baseProgress, handlers).buttons?.[
+        index
+      ].onClick?.()
 
-    getStopInstallationCancel('game', calls, false)(true)
-
-    expect(calls.cancelDownload).toHaveBeenCalledWith(true)
-    expect(calls.cancelQueuedDownload).not.toHaveBeenCalled()
-  })
-
-  it('cancels a queued download by app name and flag', () => {
-    const calls = api()
-
-    getStopInstallationCancel('game', calls, true)(false)
-
-    expect(calls.cancelQueuedDownload).toHaveBeenCalledWith('game', false)
-    expect(calls.cancelDownload).not.toHaveBeenCalled()
+      expect(handlers.cancel).toHaveBeenCalledWith(removes)
+      expect(handlers.keepProgress).toHaveBeenCalledTimes(removes ? 0 : 1)
+      expect(handlers.removeProgress).toHaveBeenCalledTimes(removes ? 1 : 0)
+    }
   })
 })
 
@@ -239,51 +174,24 @@ describe('openStopInstallationDialog', () => {
 })
 
 describe('shouldCloseStopInstallationDialog', () => {
-  it('closes when the matching app finishes or errors while the dialog is open', () => {
-    expect(
-      shouldCloseStopInstallationDialog(
-        { showDialog: true, stopInstallAppName: 'game' },
-        'game',
-        'done'
-      )
-    ).toBe(true)
+  const open = { showDialog: true, stopInstallAppName: 'game' }
 
-    expect(
-      shouldCloseStopInstallationDialog(
-        { showDialog: true, stopInstallAppName: 'game' },
-        'game',
-        'error'
-      )
-    ).toBe(true)
-  })
-
-  it('does not close for another app, other statuses, or unrelated dialogs', () => {
-    expect(
-      shouldCloseStopInstallationDialog(
-        { showDialog: true, stopInstallAppName: 'game' },
-        'other-game',
-        'done'
-      )
-    ).toBe(false)
-
-    expect(
-      shouldCloseStopInstallationDialog(
-        { showDialog: true, stopInstallAppName: 'game' },
-        'game',
-        'installing'
-      )
-    ).toBe(false)
-
-    expect(
-      shouldCloseStopInstallationDialog({ showDialog: true }, 'game', 'done')
-    ).toBe(false)
-
-    expect(
-      shouldCloseStopInstallationDialog(
-        { showDialog: false, stopInstallAppName: 'game' },
-        'game',
-        'done'
-      )
-    ).toBe(false)
-  })
+  it.each([
+    ['closes when the install finished', open, 'game', 'done', true],
+    ['closes when the install failed', open, 'game', 'error', true],
+    ['stays for another game', open, 'other-game', 'done', false],
+    ['stays while installing', open, 'game', 'installing', false],
+    ['ignores other dialogs', { showDialog: true }, 'game', 'done', false],
+    [
+      'ignores a closed dialog',
+      { ...open, showDialog: false },
+      'game',
+      'done',
+      false
+    ]
+  ] as const)('%s', (_name, dialog, appName, status, closes) =>
+    expect(shouldCloseStopInstallationDialog(dialog, appName, status)).toBe(
+      closes
+    )
+  )
 })

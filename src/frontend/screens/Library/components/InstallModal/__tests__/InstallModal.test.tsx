@@ -74,8 +74,8 @@ const gameInfo = {
 
 const renderModal = (
   overrides: Partial<GameInfo>,
-  runner: GameInfo['runner'] = 'itchio',
-  contextOverrides: Partial<ContextType> = {}
+  runner: GameInfo['runner'],
+  contextOverrides: Partial<ContextType>
 ) => {
   const context = {
     platform: 'linux',
@@ -107,52 +107,21 @@ beforeEach(() => {
   })
 })
 
-const selectedPlatform = async () =>
-  (await screen.findByTestId('download-dialog')).getAttribute('data-platform')
-
 describe('InstallModal default platform', () => {
-  it('defaults an itch.io game with a Linux upload to Linux but still lists Windows', async () => {
-    renderModal({ is_linux_native: true })
+  it.each<[string, GameInfo['runner'], boolean, boolean, string, string]>([
+    ['Linux itch.io', 'itchio', true, false, 'linux', 'linux,Windows'],
+    ['Linux GOG', 'gog', true, false, 'linux', 'linux,Windows'],
+    ['Windows itch.io', 'itchio', false, false, 'Windows', 'Windows'],
+    ['Windows Steam', 'steam', false, false, 'Windows', 'Windows'],
+    ['Linux itch.io (on ARM)', 'itchio', true, true, 'Windows', 'linux,Windows']
+  ])(
+    'for a %s game',
+    async (_name, runner, is_linux_native, isLinuxArm, platform, platforms) => {
+      renderModal({ is_linux_native }, runner, { isLinuxArm })
 
-    expect(await selectedPlatform()).toBe('linux')
-    expect(
-      screen.getByTestId('download-dialog').getAttribute('data-platforms')
-    ).toBe('linux,Windows')
-  })
-
-  it('defaults a Linux-native GOG game to Linux with both platforms', async () => {
-    renderModal({ is_linux_native: true }, 'gog')
-
-    expect(await selectedPlatform()).toBe('linux')
-    expect(
-      screen.getByTestId('download-dialog').getAttribute('data-platforms')
-    ).toBe('linux,Windows')
-  })
-
-  it('defaults an itch.io game without a Linux upload to Windows', async () => {
-    renderModal({ is_linux_native: false })
-
-    expect(await selectedPlatform()).toBe('Windows')
-    expect(
-      screen.getByTestId('download-dialog').getAttribute('data-platforms')
-    ).toBe('Windows')
-  })
-
-  it('keeps a Steam game on Windows when it has no Linux depot', async () => {
-    renderModal({ is_linux_native: false }, 'steam')
-
-    expect(await selectedPlatform()).toBe('Windows')
-    expect(
-      screen.getByTestId('download-dialog').getAttribute('data-platforms')
-    ).toBe('Windows')
-  })
-
-  it('defaults a Linux-native itch.io game to Windows on Linux ARM', async () => {
-    renderModal({ is_linux_native: true }, 'itchio', { isLinuxArm: true })
-
-    expect(await selectedPlatform()).toBe('Windows')
-    expect(
-      screen.getByTestId('download-dialog').getAttribute('data-platforms')
-    ).toBe('linux,Windows')
-  })
+      const { dataset } = await screen.findByTestId('download-dialog')
+      expect(dataset.platform).toBe(platform)
+      expect(dataset.platforms).toBe(platforms)
+    }
+  )
 })

@@ -6,11 +6,6 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import Carousel from '..'
 import type { CarouselImage } from '..'
 
-const images: CarouselImage[] = [
-  { src: 'https://example.com/screenshot-1.jpg', alt: 'Screenshot 1' },
-  { src: 'https://example.com/screenshot-2.jpg', alt: 'Screenshot 2' }
-]
-
 const twelveImages: CarouselImage[] = Array.from(
   { length: 12 },
   (_, index) => ({
@@ -18,6 +13,7 @@ const twelveImages: CarouselImage[] = Array.from(
     alt: `Screenshot ${index + 1}`
   })
 )
+const images = twelveImages.slice(0, 2)
 
 const renderCarousel = (props: Partial<ComponentProps<typeof Carousel>> = {}) =>
   render(
@@ -29,8 +25,11 @@ const renderCarousel = (props: Partial<ComponentProps<typeof Carousel>> = {}) =>
     />
   )
 
-const openViewer = (carouselImages: CarouselImage[] = images) => {
-  renderCarousel({ images: carouselImages })
+const openViewer = (carouselImages = images) => {
+  renderCarousel({
+    images: carouselImages,
+    placeholder: <span>Placeholder</span>
+  })
   const zoom = screen.getByRole('button', { name: 'View image full screen' })
   zoom.focus()
   fireEvent.click(zoom)
@@ -137,19 +136,7 @@ describe('Carousel fullscreen viewer', () => {
   })
 
   it('keeps the viewer open when the shown image fails', () => {
-    const brokenImages: CarouselImage[] = [
-      { src: 'screenshot-1.png', alt: 'Screenshot 1' },
-      { src: 'screenshot-2.png', alt: 'Screenshot 2' }
-    ]
-    renderCarousel({
-      images: brokenImages,
-      placeholder: <span>Placeholder</span>
-    })
-
-    fireEvent.click(
-      screen.getByRole('button', { name: 'View image full screen' })
-    )
-    const dialog = screen.getByRole('dialog', { name: 'Screenshots' })
+    const { dialog } = openViewer()
 
     fireEvent.keyDown(document, { key: 'ArrowRight' })
 
@@ -197,19 +184,16 @@ describe('Carousel fullscreen viewer', () => {
     }
   })
 
-  it('scrolls the thumbnail strip sideways with the wheel', () => {
+  it('scrolls the thumbnail strip sideways with the wheel up to its edges', () => {
     renderCarousel({ images: twelveImages })
 
     const strip = document.querySelector('.Carousel__thumbnails') as HTMLElement
-    Object.defineProperties(strip, {
-      scrollWidth: { configurable: true, value: 1000 },
-      clientWidth: { configurable: true, value: 300 },
-      scrollLeft: { configurable: true, value: 0, writable: true }
-    })
     const scrollBy = jest.fn()
-    Object.defineProperty(strip, 'scrollBy', {
-      configurable: true,
-      value: scrollBy
+    Object.defineProperties(strip, {
+      scrollWidth: { value: 1000 },
+      clientWidth: { value: 300 },
+      scrollLeft: { value: 0, writable: true },
+      scrollBy: { value: scrollBy }
     })
 
     expect(fireEvent.wheel(strip, { deltaY: 120 })).toBe(false)
@@ -220,31 +204,11 @@ describe('Carousel fullscreen viewer', () => {
 
     // Horizontal wheels already scroll the strip natively.
     expect(fireEvent.wheel(strip, { deltaX: 120 })).toBe(true)
-    expect(scrollBy).toHaveBeenCalledTimes(1)
-  })
-
-  it('lets the wheel chain when the strip is at an edge', () => {
-    renderCarousel({ images: twelveImages })
-
-    const strip = document.querySelector('.Carousel__thumbnails') as HTMLElement
-    Object.defineProperties(strip, {
-      scrollWidth: { configurable: true, value: 1000 },
-      clientWidth: { configurable: true, value: 300 },
-      scrollLeft: { configurable: true, value: 700, writable: true }
-    })
-    const scrollBy = jest.fn()
-    Object.defineProperty(strip, 'scrollBy', {
-      configurable: true,
-      value: scrollBy
-    })
-
-    expect(fireEvent.wheel(strip, { deltaY: 120 })).toBe(true)
-    expect(scrollBy).not.toHaveBeenCalled()
-
-    strip.scrollLeft = 0
-
+    // At an edge the page scrolls instead.
     expect(fireEvent.wheel(strip, { deltaY: -120 })).toBe(true)
-    expect(scrollBy).not.toHaveBeenCalled()
+    strip.scrollLeft = 700
+    expect(fireEvent.wheel(strip, { deltaY: 120 })).toBe(true)
+    expect(scrollBy).toHaveBeenCalledTimes(1)
   })
 
   it('does not hijack the wheel when the strip does not overflow', () => {
@@ -281,17 +245,7 @@ describe('Carousel fullscreen viewer', () => {
   })
 
   it('shows a loading indicator until each image has loaded', () => {
-    renderCarousel({
-      images: [
-        { src: 'screenshot-1.png', alt: 'Screenshot 1' },
-        { src: 'screenshot-2.png', alt: 'Screenshot 2' }
-      ]
-    })
-
-    fireEvent.click(
-      screen.getByRole('button', { name: 'View image full screen' })
-    )
-    const dialog = screen.getByRole('dialog', { name: 'Screenshots' })
+    const { dialog } = openViewer()
 
     expect(within(dialog).getByRole('status').textContent).toBe('Loading image')
 
@@ -309,15 +263,7 @@ describe('Carousel fullscreen viewer', () => {
   })
 
   it('shows the placeholder when the viewer image fails', () => {
-    renderCarousel({
-      images: [{ src: 'screenshot-1.png', alt: 'Screenshot 1' }],
-      placeholder: <span>Placeholder</span>
-    })
-
-    fireEvent.click(
-      screen.getByRole('button', { name: 'View image full screen' })
-    )
-    const dialog = screen.getByRole('dialog', { name: 'Screenshots' })
+    const { dialog } = openViewer([images[0]])
 
     fireEvent.error(within(dialog).getByRole('img', { name: 'Screenshot 1' }))
 

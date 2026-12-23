@@ -146,7 +146,7 @@ function removeImagesFromSteam(steamUserConfigDir: string, appID: GridAppIDs) {
 function generatePreliminaryId(exe: string, appname: string) {
   const key = exe + appname
   const top = BigInt(crc32(key)) | BigInt(0x80000000)
-  return (BigInt(top) << BigInt(32)) | BigInt(0x02000000)
+  return (top << BigInt(32)) | BigInt(0x02000000)
 }
 
 function gridAppIDs(exe: string, appname: string): GridAppIDs {

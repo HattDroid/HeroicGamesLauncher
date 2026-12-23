@@ -78,42 +78,25 @@ describe('Trans renders the catalog for the active namespace', () => {
     )
   })
 
-  describe('HTML entities from the catalogs', () => {
-    it('renders real quotes instead of the quot entity in Spanish', async () => {
-      const { container } = await renderWithI18n(
-        'es',
+  it.each([
+    ['es', '"Importar Juego"', /leer esto:\sAbrir página/],
+    ['en', '"Import Game"', /read this:\sOpen page/]
+  ] as const)(
+    'renders characters instead of HTML entities in %s',
+    async (language, quoted, link) => {
+      const metadata = await renderWithI18n(
+        language,
         <MetadataStep title="" setTitle={jest.fn()} platformSelection={null} />
       )
+      expect(metadata.container.textContent).toContain(quoted)
+      expect(metadata.container.textContent).not.toMatch(LITERAL_ENTITIES)
 
-      expect(container.textContent).toContain('"Importar Juego"')
-      expect(container.textContent).not.toMatch(LITERAL_ENTITIES)
-    })
-
-    it('renders real quotes instead of the quot entity in English', async () => {
-      const { container } = await renderWithI18n(
-        'en',
-        <MetadataStep title="" setTitle={jest.fn()} platformSelection={null} />
-      )
-
-      expect(container.textContent).toContain('"Import Game"')
-      expect(container.textContent).not.toMatch(LITERAL_ENTITIES)
-    })
-
-    it('renders the decoded space before the wiki link in both languages', async () => {
-      const es = await renderWithI18n(
-        'es',
+      const wiki = await renderWithI18n(
+        language,
         <WikiLink wikiLink="https://example.com/known-fixes" />
       )
-      expect(es.container.textContent).toMatch(/leer esto:\sAbrir página/)
-      expect(es.container.textContent).not.toMatch(LITERAL_ENTITIES)
-      es.unmount()
-
-      const en = await renderWithI18n(
-        'en',
-        <WikiLink wikiLink="https://example.com/known-fixes" />
-      )
-      expect(en.container.textContent).toMatch(/read this:\sOpen page/)
-      expect(en.container.textContent).not.toMatch(LITERAL_ENTITIES)
-    })
-  })
+      expect(wiki.container.textContent).toMatch(link)
+      expect(wiki.container.textContent).not.toMatch(LITERAL_ENTITIES)
+    }
+  )
 })

@@ -66,39 +66,10 @@ const gameInfo = {
   is_linux_native: false
 } as GameInfo
 
-const makeIs = (
-  overrides: Partial<GameContextType['is']> = {}
-): GameContextType['is'] => ({
-  installing: false,
-  importing: false,
-  installingWinetricksPackages: false,
-  installingRedist: false,
-  launching: false,
-  linux: true,
-  linuxNative: false,
-  mac: false,
-  macNative: false,
-  moving: false,
-  native: false,
-  notAvailable: false,
-  notInstallable: false,
-  notSupportedGame: false,
-  playing: false,
-  queued: false,
-  reparing: false,
-  sideloaded: false,
-  syncing: false,
-  uninstalling: false,
-  updating: false,
-  win: false,
-  notPlayableOffline: false,
-  ...overrides
-})
-
 const renderMenu = (
   isInstalled: boolean,
   isNative: boolean,
-  wineType: 'wine' | 'crossover' = 'wine'
+  wineType: 'wine' | 'crossover'
 ) => {
   const context = {
     refreshLibrary: jest.fn(),
@@ -108,7 +79,7 @@ const renderMenu = (
   } as unknown as ContextType
 
   const gameContext = {
-    is: makeIs({ native: isNative }),
+    is: { linux: true, native: isNative },
     gameSettings: {
       winePrefix: '/tmp/wine-prefix',
       wineVersion: {
@@ -149,27 +120,15 @@ beforeEach(() => {
 })
 
 describe('GamesSubmenu Wine prefix entry', () => {
-  it('is hidden for a game that is not installed', () => {
-    renderMenu(false, false)
-
-    expect(screen.queryByText('Browse Wine prefix')).toBeNull()
-  })
-
-  it('is shown for an installed non-native game', () => {
-    renderMenu(true, false)
-
-    expect(screen.getByText('Browse Wine prefix')).toBeTruthy()
-  })
-
-  it('is hidden for an installed native game', () => {
-    renderMenu(true, true)
-
-    expect(screen.queryByText('Browse Wine prefix')).toBeNull()
-  })
-
-  it('is hidden for an installed CrossOver game', () => {
-    renderMenu(true, false, 'crossover')
-
-    expect(screen.queryByText('Browse Wine prefix')).toBeNull()
+  it.each([
+    ['hidden', 'a game that is not installed', false, false, 'wine'],
+    ['shown', 'an installed non-native game', true, false, 'wine'],
+    ['hidden', 'an installed native game', true, true, 'wine'],
+    ['hidden', 'an installed CrossOver game', true, false, 'crossover']
+  ] as const)('is %s for %s', (state, _game, installed, native, wineType) => {
+    renderMenu(installed, native, wineType)
+    expect(screen.queryAllByText('Browse Wine prefix')).toHaveLength(
+      state === 'shown' ? 1 : 0
+    )
   })
 })

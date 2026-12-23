@@ -30,9 +30,7 @@ export const useLaunchOptions = (
       .then((options) => {
         if (!cancelled) setLaunchOptions(options)
       })
-      .catch((error) =>
-        console.error('Error fetching launch options:', error)
-      )
+      .catch((error) => console.error('Error fetching launch options:', error))
     return () => {
       cancelled = true
     }

@@ -237,7 +237,8 @@ const SteamLaunchTarget = ({ state }: Props) => {
         <div className="steamLaunchTarget__hints">
           {shownFallback && (
             <span className="smallInputInfo steamLaunchTarget__label">
-              {t('setting.steamLaunchTarget.fallback')} {modeLabel(shownFallback)}
+              {t('setting.steamLaunchTarget.fallback')}{' '}
+              {modeLabel(shownFallback)}
             </span>
           )}
           {waitsForSignIn && (

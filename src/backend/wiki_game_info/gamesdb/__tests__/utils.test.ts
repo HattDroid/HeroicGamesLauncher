@@ -1,47 +1,40 @@
-import { GamesDBInfo } from 'common/types'
 import { axiosClient } from 'backend/utils'
-import testData from './test-data.json'
-import { getInfoFromGamesDB } from '../utils'
 import { logError } from 'backend/logger'
+import { getInfoFromGamesDB } from '../utils'
 
 jest.mock('backend/logger')
 jest.mock('electron-store')
 
+const releases = [
+  { platform_id: 'gog', external_id: '1458127099' },
+  { platform_id: 'steam', external_id: '323580' }
+]
+
 describe('getInfoFromGamesDB', () => {
-  test('fetches successfully', async () => {
-    jest.spyOn(axiosClient, 'get').mockResolvedValue({
-      data: testData
-    })
+  test.each([
+    ['legendary', '323580'],
+    ['sideload', '']
+  ] as const)('for a %s game the Steam id is "%s"', async (runner, steamID) => {
+    jest
+      .spyOn(axiosClient, 'get')
+      .mockResolvedValue({ data: { game: { releases } } })
 
-    const result = await getInfoFromGamesDB('Jotun', 'Grouse', 'legendary')
-    expect(result).toStrictEqual(testGamesDBInfo)
+    await expect(
+      getInfoFromGamesDB('Jotun', 'Grouse', runner)
+    ).resolves.toStrictEqual({ steamID })
   })
 
-  test('skip not supported runner', async () => {
-    jest.spyOn(axiosClient, 'get').mockResolvedValue({
-      data: testData
-    })
+  test('has no Steam id when the request fails', async () => {
+    jest
+      .spyOn(axiosClient, 'get')
+      .mockRejectedValueOnce({ response: { data: 'Failed' } })
 
-    const result = await getInfoFromGamesDB('Jotun', 'Grouse', 'sideload')
-    expect(result).toStrictEqual({ steamID: '' })
-  })
-
-  test('catches axios throws', async () => {
-    jest.spyOn(axiosClient, 'get').mockRejectedValueOnce({
-      response: {
-        data: 'Failed'
-      }
-    })
-
-    const result = await getInfoFromGamesDB('Jotun', 'Grouse', 'legendary')
-    expect(result).toStrictEqual({ steamID: '' })
+    await expect(
+      getInfoFromGamesDB('Jotun', 'Grouse', 'legendary')
+    ).resolves.toStrictEqual({ steamID: '' })
     expect(logError).toBeCalledWith(
       ['Was not able to get GamesDB data for Grouse', 'Failed'],
       'ExtraGameInfo'
     )
   })
 })
-
-const testGamesDBInfo = {
-  steamID: '323580'
-} as GamesDBInfo

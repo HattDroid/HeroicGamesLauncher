@@ -28,8 +28,8 @@ describe('SteamLibrarySelector empty states', () => {
     expect(
       screen.getByText(
         'No Steam library folders found. Add a drive in Steam first.'
-      ).textContent
-    ).toBe('No Steam library folders found. Add a drive in Steam first.')
+      )
+    ).toBeTruthy()
     expect(screen.queryByRole('combobox')).toBeNull()
   })
 
@@ -38,11 +38,8 @@ describe('SteamLibrarySelector empty states', () => {
 
     expect(
       screen.getByText('This game will be installed on your Steam library')
-        .textContent
-    ).toBe('This game will be installed on your Steam library')
-    expect(screen.getByText('/steam/library').textContent).toBe(
-      '/steam/library'
-    )
+    ).toBeTruthy()
+    expect(screen.getByText('/steam/library')).toBeTruthy()
   })
 
   it('marks a library that belongs to Windows Steam', () => {

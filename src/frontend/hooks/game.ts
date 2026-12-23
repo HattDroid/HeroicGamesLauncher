@@ -113,9 +113,7 @@ export const hasAnticheatInfo = (gameInfo: GameInfo) => {
       gameInfo.title &&
       gameInfo.namespace !== undefined
     ) {
-      window.api
-        .getAnticheatInfo(gameInfo.namespace)
-        .then(setAnticheatInfo)
+      window.api.getAnticheatInfo(gameInfo.namespace).then(setAnticheatInfo)
     }
   }, [gameInfo])
 

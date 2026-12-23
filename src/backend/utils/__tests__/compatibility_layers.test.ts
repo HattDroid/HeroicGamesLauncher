@@ -3,8 +3,8 @@ import {
   getWineExecs,
   getWineLibs
 } from '../compatibility_layers'
-import { mkdirSync } from 'graceful-fs'
-import { dirname, join } from 'path'
+import { mkdirSync, mkdtempSync, rmSync } from 'graceful-fs'
+import { join } from 'path'
 import { tmpdir } from 'os'
 import child_process from 'child_process'
 
@@ -42,60 +42,24 @@ describe('getDefaultWine', () => {
   })
 })
 
-describe('getWineLibs', () => {
-  it('should return empty strings if lib and lib32 do not exist', () => {
-    const wineBin = '/path/to/wine'
-    const { lib, lib32 } = getWineLibs(wineBin)
-    expect(lib).toBe('')
-    expect(lib32).toBe('')
+describe('files next to a Wine build', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'zero-wine-'))
+  const wineBin = join(folder, 'bin/wine')
+  afterAll(() => rmSync(folder, { recursive: true }))
+
+  it('are empty when they do not exist', () => {
+    expect(getWineLibs(wineBin)).toEqual({ lib: '', lib32: '' })
+    expect(getWineExecs(wineBin).wineserver).toBe('')
   })
 
-  it('should return the path to lib32 if it exists', () => {
-    const wineBin = join(tmpdir(), 'wine_test')
-    const wineDir = join(wineBin, '..')
-    const lib32Path = join(wineDir, '../lib')
-    mkdirSync(lib32Path, { recursive: true })
-    const { lib32 } = getWineLibs(wineBin)
-    expect(lib32).toBe(lib32Path)
-  })
-
-  it('should return the path to lib if it exists', () => {
-    const wineBin = join(tmpdir(), 'wine_test')
-    const wineDir = join(wineBin, '..')
-    const libPath = join(wineDir, '../lib64')
-    mkdirSync(libPath, { recursive: true })
-    const { lib } = getWineLibs(wineBin)
-    expect(lib).toBe(libPath)
-  })
-
-  it('should return the paths to lib and lib32 if they both exist', () => {
-    const wineBin = join(tmpdir(), 'wine_test')
-    const wineDir = join(wineBin, '..')
-    const libPath = join(wineDir, '../lib64')
-    const lib32Path = join(wineDir, '../lib')
-    mkdirSync(libPath, { recursive: true })
-    mkdirSync(lib32Path, { recursive: true })
-    const { lib, lib32 } = getWineLibs(wineBin)
-    expect(lib).toBe(libPath)
-    expect(lib32).toBe(lib32Path)
-  })
-})
-
-describe('getWineExes', () => {
-  describe('getWineExecs', () => {
-    it('should return the path to wineserver if it exists', () => {
-      const wineBin = join(tmpdir(), 'wine_test')
-      const wineDir = dirname(wineBin)
-      const wineServerPath = join(wineDir, 'wineserver')
-      mkdirSync(wineServerPath, { recursive: true })
-      const execs = getWineExecs(wineBin)
-      expect(execs.wineserver).toBe(wineServerPath)
-    })
-
-    it('should return an empty string if wineserver does not exist', () => {
-      const wineBin = '/path/to/wine'
-      const execs = getWineExecs(wineBin)
-      expect(execs.wineserver).toBe('')
-    })
+  it('are found when they exist', () => {
+    const lib = join(folder, 'lib64')
+    const lib32 = join(folder, 'lib')
+    const wineserver = join(folder, 'bin/wineserver')
+    for (const path of [lib, lib32, wineserver]) {
+      mkdirSync(path, { recursive: true })
+    }
+    expect(getWineLibs(wineBin)).toEqual({ lib, lib32 })
+    expect(getWineExecs(wineBin).wineserver).toBe(wineserver)
   })
 })

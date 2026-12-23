@@ -12,6 +12,9 @@ jest.mock('../../config')
 const wait = async (ms: number) =>
   new Promise((resolve) => setTimeout(resolve, ms))
 
+const separator = { type: 'separator' }
+const game = (label: string) => ({ click: expect.any(Function), label })
+
 describe('TrayIcon', () => {
   const mainWindow = new BrowserWindow()
 
@@ -46,10 +49,7 @@ describe('TrayIcon', () => {
           { title: 'game 1', appName: '123456' }
         ]) as unknown as Electron.MenuItemConstructorOptions[]
 
-        expect(menu[0]).toEqual({
-          click: expect.any(Function),
-          label: 'game 1'
-        })
+        expect(menu[0]).toEqual(game('game 1'))
       })
 
       it('sets accelerators per platform', () => {
@@ -78,14 +78,7 @@ describe('TrayIcon', () => {
             mainWindow
           )) as Electron.CrossProcessExports.Tray
 
-          expect(appIcon.menu[0]).toEqual({
-            click: expect.any(Function),
-            label: 'game 1'
-          })
-
-          expect(appIcon.menu[1]).toEqual({
-            type: 'separator'
-          })
+          expect(appIcon.menu.slice(0, 2)).toEqual([game('game 1'), separator])
 
           backendEvents.emit('recentGamesChanged', [
             { title: 'game 2', appName: '67890' },
@@ -95,19 +88,7 @@ describe('TrayIcon', () => {
           // wait for a moment since the event handler is async
           await wait(5)
 
-          expect(appIcon.menu[0]).toEqual({
-            click: expect.any(Function),
-            label: 'game 2'
-          })
-
-          expect(appIcon.menu[1]).toEqual({
-            click: expect.any(Function),
-            label: 'game 1'
-          })
-
-          expect(appIcon.menu[2]).toEqual({
-            type: 'separator'
-          })
+          expect(appIcon.menu.slice(0, 3)).toEqual([game('game 2'), game('game 1'), separator])
         })
 
         it('limits the number games displayed based on config', async () => {
@@ -120,9 +101,7 @@ describe('TrayIcon', () => {
             mainWindow
           )) as Electron.CrossProcessExports.Tray
 
-          expect(appIcon.menu[0]).toEqual({
-            type: 'separator'
-          })
+          expect(appIcon.menu[0]).toEqual(separator)
 
           backendEvents.emit('recentGamesChanged', [
             { title: 'game 1', appName: '1' },
@@ -137,24 +116,7 @@ describe('TrayIcon', () => {
 
           const items = appIcon.menu
 
-          expect(items[0]).toEqual({
-            click: expect.any(Function),
-            label: 'game 1'
-          })
-
-          expect(items[1]).toEqual({
-            click: expect.any(Function),
-            label: 'game 2'
-          })
-
-          expect(items[2]).toEqual({
-            click: expect.any(Function),
-            label: 'game 3'
-          })
-
-          expect(items[3]).toEqual({
-            type: 'separator'
-          })
+          expect(items.slice(0, 4)).toEqual([game('game 1'), game('game 2'), game('game 3'), separator])
         })
       })
 
@@ -217,34 +179,7 @@ describe('TrayIcon', () => {
 
       const items = appIcon.menu
 
-      expect(items[0]).toEqual({
-        click: expect.any(Function),
-        label: 'game 1'
-      })
-
-      expect(items[1]).toEqual({
-        click: expect.any(Function),
-        label: 'game 2'
-      })
-
-      expect(items[2]).toEqual({
-        click: expect.any(Function),
-        label: 'game 3'
-      })
-
-      expect(items[3]).toEqual({
-        click: expect.any(Function),
-        label: 'game 4'
-      })
-
-      expect(items[4]).toEqual({
-        click: expect.any(Function),
-        label: 'game 5'
-      })
-
-      expect(items[5]).toEqual({
-        type: 'separator'
-      })
+      expect(items.slice(0, 6)).toEqual([game('game 1'), game('game 2'), game('game 3'), game('game 4'), game('game 5'), separator])
     })
   })
 
