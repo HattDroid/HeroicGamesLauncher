@@ -17,23 +17,11 @@ import { wineDownloaderInfoStore } from 'backend/wine/manager/utils'
 import {
   BACKUP_FORMAT_VERSION,
   BACKUP_PATHS,
+  readZipJson,
   toBackupPlatform
 } from './constants'
 
 const PER_GAME_DIR = BACKUP_PATHS.perGameSettings.dir
-
-function safeJsonParse<T>(data: Buffer | undefined | null): T | null {
-  if (!data) return null
-  try {
-    return JSON.parse(data.toString('utf-8')) as T
-  } catch {
-    return null
-  }
-}
-
-function getManifest(zip: AdmZip): BackupManifest | null {
-  return safeJsonParse(zip.getEntry(BACKUP_PATHS.manifest)?.getData())
-}
 
 const BackupManifestSchema = z.object({
   formatVersion: z.number(),
@@ -70,9 +58,7 @@ function readLibraryEntry(
   entryPath: string,
   key: 'library' | 'games'
 ): ZipGameInfo[] {
-  const data = safeJsonParse<Record<string, unknown>>(
-    zip.getEntry(entryPath)?.getData()
-  )
+  const data = readZipJson<Record<string, unknown>>(zip, entryPath)
   const list = data?.[key]
   return Array.isArray(list) ? (list as ZipGameInfo[]) : []
 }
@@ -107,8 +93,7 @@ interface InstallInfo {
 function buildInstallMap(zip: AdmZip): Record<string, InstallInfo> {
   const { libraryCache, sideloadLibrary } = BACKUP_PATHS
   const out: Record<string, InstallInfo> = {}
-  const read = <T>(path: string) =>
-    safeJsonParse<T>(zip.getEntry(path)?.getData())
+  const read = <T>(path: string) => readZipJson<T>(zip, path)
   const add = (runner: Runner, appName?: string, installPath?: string) => {
     if (appName && installPath) out[appName] = { runner, installPath }
   }
@@ -153,8 +138,9 @@ function buildInstallMap(zip: AdmZip): Record<string, InstallInfo> {
 }
 
 function readPerGamePrefix(zip: AdmZip, appName: string): string | undefined {
-  const settings = safeJsonParse<Record<string, Json>>(
-    zip.getEntry(`${PER_GAME_DIR}${appName}.json`)?.getData()
+  const settings = readZipJson<Record<string, Json>>(
+    zip,
+    `${PER_GAME_DIR}${appName}.json`
   )
   const prefix = settings?.[appName]?.['winePrefix']
   return typeof prefix === 'string' ? prefix : undefined
@@ -210,12 +196,11 @@ function buildCredentialsReport(
   ) as (keyof typeof credentialFiles)[]
   return runners.map((runner) => {
     const { path, name } = credentialFiles[runner]
-    const entry = zip.getEntry(path)
-    const data = safeJsonParse<NonNullable<Json>>(entry?.getData())
+    const data = readZipJson<NonNullable<Json>>(zip, path)
     const displayName = data ? name(data) : undefined
     return {
       runner,
-      present: !!entry || !!manifest.counts.credentials?.[runner],
+      present: !!zip.getEntry(path) || !!manifest.counts.credentials?.[runner],
       displayName: typeof displayName === 'string' ? displayName : undefined
     }
   })
@@ -282,8 +267,9 @@ function buildPathIssues(
 }
 
 function buildWineVersionIssues(zip: AdmZip): WineVersionIssue[] {
-  const data = safeJsonParse<{ 'wine-releases'?: WineVersionInfo[] }>(
-    zip.getEntry(BACKUP_PATHS.wineMetadata.store)?.getData()
+  const data = readZipJson<{ 'wine-releases'?: WineVersionInfo[] }>(
+    zip,
+    BACKUP_PATHS.wineMetadata.store
   )
   const backupVersions = data?.['wine-releases']
   if (!Array.isArray(backupVersions)) return []
@@ -321,12 +307,11 @@ export function validateBackup(sourcePath: string): BackupValidationReport {
     return emptyReport(['Could not open archive', String(error)])
   }
 
-  const rawManifest = getManifest(zip)
-  if (!isBackupManifest(rawManifest)) {
+  const manifest = readZipJson(zip, BACKUP_PATHS.manifest)
+  if (!isBackupManifest(manifest)) {
     return emptyReport(['Archive is missing a valid manifest.json'])
   }
 
-  const manifest = rawManifest
   if (manifest.formatVersion > BACKUP_FORMAT_VERSION) {
     errors.push(
       `Backup format version ${manifest.formatVersion} is newer than this Zero build supports (${BACKUP_FORMAT_VERSION}).`

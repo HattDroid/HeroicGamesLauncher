@@ -9,7 +9,6 @@ const userData = () => app.getPath('userData')
 const storeDir = () => join(userData(), 'store')
 
 export const sourcePaths = {
-  appFolder: () => appFolder,
   globalConfig: () => configPath,
   gamesConfigDir: () => gamesConfigPath,
   // Keep the legacy directory available for older backups.

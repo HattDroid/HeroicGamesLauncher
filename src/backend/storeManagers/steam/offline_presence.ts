@@ -7,11 +7,8 @@ import { configStore } from './electronStores'
 // Offline-mode games currently running
 let offlineGames = 0
 
-/** Re-announce the configured presence. */
-async function announcePresence(): Promise<void> {
-  // `account` announces the configured presence
-  await runAurelia(['account'])
-}
+/** `account` announces the configured presence */
+const announcePresence = () => runAurelia(['account'])
 
 /** Restore online presence once. */
 async function restoreOnlinePresence(): Promise<void> {

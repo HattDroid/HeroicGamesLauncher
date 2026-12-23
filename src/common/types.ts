@@ -132,7 +132,6 @@ export interface AppSettings extends GameSettings {
   autoUpdateGames: boolean
   backupSaves: boolean
   maxSaveBackupSize: number
-  checkUpdatesInterval: number
   customCSS: string
   customThemesPath: string
   customWinePaths: string[]
@@ -154,7 +153,6 @@ export interface AppSettings extends GameSettings {
   downloadNoHttps: boolean
   downloadProtonToSteam: boolean
   egsLinkedPath: string
-  enableUpdates: boolean
   exitToTray: boolean
   gamepadRepeatDelay: number
   gamepadInitialRepeatDelay: number

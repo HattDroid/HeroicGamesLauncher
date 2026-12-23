@@ -23,14 +23,14 @@ function getBaseLogPath(): string {
 }
 
 // Which game log to return. By default, the launch log is returned.
-type GameLogType =
+export type GameLogType =
   | 'launch'
   | 'install'
   | 'import'
   | 'repair'
   | 'update'
   | 'setup'
-type GetLogFileArgs =
+export type GetLogFileArgs =
   // Our own log
   | { appName?: undefined; runner?: undefined }
   // Runner log
@@ -56,9 +56,7 @@ export function getLogFilePath(args: GetLogFileArgs): string {
   return join(getBaseLogPath(), relativeFilePath + '.log')
 }
 
-export type { GameLogType, GetLogFileArgs }
-
-async function formatLogMessage(
+export async function formatLogMessage(
   message: unknown,
   logLevel: LogLevel,
   logPrefix: LogPrefix
@@ -104,19 +102,15 @@ async function convertUnknownToString(message: unknown): Promise<string> {
   return JSON.stringify(message, null, 2)
 }
 
-export { formatLogMessage }
-
-type RunnerOrComet = Runner | 'comet'
+export type RunnerOrComet = Runner | 'comet'
 
 interface FullLogOptions {
   prefix?: LogPrefix
   forceLog?: boolean
 }
-type LogOptions = FullLogOptions | LogPrefix
+export type LogOptions = FullLogOptions | LogPrefix
 
-export type { RunnerOrComet, LogOptions }
-
-const LogPrefix = {
+export const LogPrefix = {
   General: '',
   Legendary: 'Legendary',
   Gog: 'Gog',
@@ -142,13 +136,13 @@ const LogPrefix = {
   ImportExport: 'ImportExport',
   HumbleBundle: 'HumbleBundle'
 }
-type LogPrefix = (typeof LogPrefix)[keyof typeof LogPrefix]
+export type LogPrefix = (typeof LogPrefix)[keyof typeof LogPrefix]
 
 const MaxLogPrefixLength = Math.max(
   ...Object.values(LogPrefix).map((prefix) => prefix.length)
 )
 
-const RunnerToLogPrefixMap: Record<Runner, LogPrefix> = {
+export const RunnerToLogPrefixMap: Record<Runner, LogPrefix> = {
   legendary: LogPrefix.Legendary,
   gog: LogPrefix.Gog,
   nile: LogPrefix.Nile,
@@ -159,15 +153,7 @@ const RunnerToLogPrefixMap: Record<Runner, LogPrefix> = {
   'humble-bundle': LogPrefix.HumbleBundle
 }
 
-const LogLevel = ['DEBUG', 'INFO', 'WARNING', 'ERROR'] as const
-type LogLevel = (typeof LogLevel)[number]
+export const LogLevel = ['DEBUG', 'INFO', 'WARNING', 'ERROR'] as const
+export type LogLevel = (typeof LogLevel)[number]
 
 const MaxLogLevelLength = Math.max(...LogLevel.map((level) => level.length))
-
-export {
-  LogPrefix,
-  MaxLogPrefixLength,
-  RunnerToLogPrefixMap,
-  LogLevel,
-  MaxLogLevelLength
-}

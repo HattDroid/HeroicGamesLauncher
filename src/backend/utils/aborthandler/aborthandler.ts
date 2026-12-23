@@ -10,11 +10,9 @@ export function createAbortController(id: string): AbortController {
 }
 
 export function callAbortController(id: string) {
-  if (abortControllers.has(id)) {
-    const abortController = abortControllers.get(id)!
-    if (abortController && !abortController.signal.aborted) {
-      return abortController.abort()
-    }
+  const abortController = abortControllers.get(id)
+  if (abortController && !abortController.signal.aborted) {
+    return abortController.abort()
   }
 
   logError(

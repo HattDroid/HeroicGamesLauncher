@@ -1,11 +1,10 @@
+import type AdmZip from 'adm-zip'
 import { readFileSync } from 'graceful-fs'
 
 export const BACKUP_FORMAT_VERSION = 1
 
-const BACKUP_MANIFEST_FILE = 'manifest.json'
-
 export const BACKUP_PATHS = {
-  manifest: BACKUP_MANIFEST_FILE,
+  manifest: 'manifest.json',
   globalSettings: {
     config: 'globalSettings/config.json',
     fixesDir: 'globalSettings/fixes/',
@@ -50,6 +49,16 @@ export const BACKUP_PATHS = {
     store: 'wineMetadata/wine-downloader-info.json'
   }
 } as const
+
+/** Null if the backup does not have the file, or it is damaged */
+export function readZipJson<T>(zip: AdmZip, path: string): T | null {
+  try {
+    const text = zip.getEntry(path)?.getData().toString('utf-8')
+    return text ? (JSON.parse(text) as T) : null
+  } catch {
+    return null
+  }
+}
 
 /** Number of entries in the list which `getList` finds in a JSON file */
 export function countInFile(

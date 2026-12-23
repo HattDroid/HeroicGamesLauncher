@@ -189,8 +189,6 @@ export class GlobalConfig {
     const defaultWine: WineInstallation = isWindows ? {} : getDefaultWine()
 
     const settings: Partial<AppSettings> = {
-      checkUpdatesInterval: 10,
-      enableUpdates: false,
       addDesktopShortcuts: false,
       addStartMenuShortcuts: false,
       autoInstallDxvk: isLinux || isMac,

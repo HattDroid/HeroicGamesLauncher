@@ -85,10 +85,6 @@ export function remapInstallPath(
     return value
   }
 
-  if (value === previousPath) {
-    return newInstallPath
-  }
-
   return `${newInstallPath}${value.slice(previousPath.length)}`
 }
 

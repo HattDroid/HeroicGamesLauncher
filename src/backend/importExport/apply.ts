@@ -63,7 +63,7 @@ import { GlobalConfig } from 'backend/config'
 
 import { exportBackup } from './export'
 import { isBackupManifest } from './validate'
-import { BACKUP_FORMAT_VERSION, BACKUP_PATHS } from './constants'
+import { BACKUP_FORMAT_VERSION, BACKUP_PATHS, readZipJson } from './constants'
 import {
   sourcePaths,
   countPlaytimeGames,
@@ -160,16 +160,6 @@ function syncElectronStoreFromDisk(
     warnings.push(
       `Could not refresh ${label} credentials in memory: ${String(err)}`
     )
-  }
-}
-
-function safeJsonFromEntry<T>(zip: AdmZip, entryPath: string): T | null {
-  const entry = zip.getEntry(entryPath)
-  if (!entry) return null
-  try {
-    return JSON.parse(entry.getData().toString('utf-8')) as T
-  } catch {
-    return null
   }
 }
 
@@ -313,7 +303,7 @@ function applyPerGameSettings(
     ) {
       continue
     }
-    const raw = safeJsonFromEntry<Record<string, unknown>>(zip, entry.entryName)
+    const raw = readZipJson<Record<string, unknown>>(zip, entry.entryName)
     if (!raw) continue
     const override = overrides.get(appName)
     const patched = patchPerGameSettings(raw, appName, override)
@@ -443,7 +433,7 @@ function applyLibraryCache(
     destination: string,
     patch: (raw: T) => unknown
   ) => {
-    const raw = safeJsonFromEntry<T>(zip, entryPath)
+    const raw = readZipJson<T>(zip, entryPath)
     if (raw) {
       ensureDir(dirname(destination))
       writeFileSync(destination, JSON.stringify(patch(raw), null, 2))
@@ -544,7 +534,7 @@ function applySideloadLibrary(
   restore = false
 ): BackupApplyStageResult {
   const path = BACKUP_PATHS.sideloadLibrary.library
-  const raw = safeJsonFromEntry<{ games?: Entry[] }>(zip, path)
+  const raw = readZipJson<{ games?: Entry[] }>(zip, path)
   if (raw) writeEntry(zip, path, sideloadLibraryPath)
   else if (restore) rmSync(sideloadLibraryPath, { force: true })
   return {
@@ -555,7 +545,7 @@ function applySideloadLibrary(
 }
 
 function applyCategories(zip: AdmZip): BackupApplyStageResult {
-  const raw = safeJsonFromEntry<Record<string, unknown>>(
+  const raw = readZipJson<Record<string, unknown>>(
     zip,
     BACKUP_PATHS.categories.file
   )
@@ -579,7 +569,7 @@ function applyPlaytime(zip: AdmZip, restore = false): BackupApplyStageResult {
   const entry = zip.getEntry(BACKUP_PATHS.playtime.file)
   if (!entry) return { stage: 'playtime', ok: true, message: 'Not in backup' }
 
-  const data = safeJsonFromEntry<unknown>(zip, BACKUP_PATHS.playtime.file)
+  const data = readZipJson<unknown>(zip, BACKUP_PATHS.playtime.file)
   if (!isPlaytimeData(data)) throw new Error('Invalid playtime data in backup.')
 
   // Keep unrelated local games during import, but restore the exact snapshot
@@ -629,7 +619,7 @@ async function applyWineMetadata(
     warnings.push(`Could not refresh wine versions: ${String(err)}`)
   }
 
-  const backup = safeJsonFromEntry<{ 'wine-releases'?: WineVersionInfo[] }>(
+  const backup = readZipJson<{ 'wine-releases'?: WineVersionInfo[] }>(
     zip,
     BACKUP_PATHS.wineMetadata.store
   )
@@ -748,7 +738,7 @@ async function doApplyBackup(
     return failed(`Could not open archive: ${String(err)}`)
   }
 
-  const manifest = safeJsonFromEntry<BackupManifest>(zip, BACKUP_PATHS.manifest)
+  const manifest = readZipJson<BackupManifest>(zip, BACKUP_PATHS.manifest)
   if (
     !manifest ||
     !isBackupManifest(manifest) ||

@@ -94,7 +94,7 @@ import type {
 } from './steam'
 import { HumbleBundleUserInfo } from './humble_bundle'
 
-interface SyncIPCFunctions {
+export interface SyncIPCFunctions {
   cancelSavePathsDetection: (appName: string, runner: Runner) => void
   setZoomFactor: (zoomFactor: string) => void
   changeLanguage: (language: string) => void
@@ -170,7 +170,7 @@ interface SyncIPCFunctions {
   }) => void
 }
 
-interface AsyncIPCFunctions {
+export interface AsyncIPCFunctions {
   kill: (appName: string, runner: Runner) => Promise<void>
   clearImagesCache: () => Promise<void>
   removeImageFromCache: (url: string) => Promise<void>
@@ -527,7 +527,7 @@ interface AsyncIPCFunctions {
   ) => Promise<{ added: string[]; error?: string }>
 }
 
-interface FrontendMessages {
+export interface FrontendMessages {
   gameStatusUpdate: (status: GameStatus) => void
   wineVersionsUpdated: () => void
   showDialog: (
@@ -586,5 +586,3 @@ interface FrontendMessages {
   // Used inside tests, so we can be a bit lenient with the type checking here
   message: (...params: unknown[]) => void
 }
-
-export type { SyncIPCFunctions, AsyncIPCFunctions, FrontendMessages }

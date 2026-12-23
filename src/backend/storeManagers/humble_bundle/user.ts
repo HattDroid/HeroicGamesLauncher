@@ -1,5 +1,4 @@
 import { HumbleBundleUserInfo } from 'common/types/humble_bundle'
-import { session } from 'electron'
 import { humbleSession } from './api'
 import { configStore } from './electronStores'
 import { clearCache, clearStoreSession } from 'backend/utils'

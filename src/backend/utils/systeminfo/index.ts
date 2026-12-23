@@ -26,11 +26,14 @@ export function getAppVersion(): string {
   return `${VERSION_NUMBER} ${VERSION_NAME}`
 }
 
-type SteamDeckInfo =
+export type SteamDeckInfo =
   | { isDeck: true; model: string; mode: 'game' | 'desktop' }
   | { isDeck: false; model?: undefined }
 
-function getSteamDeckInfo(cpus: CpuInfo[], gpus: GPUInfo[]): SteamDeckInfo {
+export function getSteamDeckInfo(
+  cpus: CpuInfo[],
+  gpus: GPUInfo[]
+): SteamDeckInfo {
   if (
     cpus[0]?.model !== 'AMD Custom APU 0405' &&
     cpus[0]?.model !== 'AMD Custom APU 0932'
@@ -51,10 +54,7 @@ function getSteamDeckInfo(cpus: CpuInfo[], gpus: GPUInfo[]): SteamDeckInfo {
   }
 }
 
-export { getSteamDeckInfo }
-export type { SteamDeckInfo }
-
-async function getMemoryInfo_linux(): Promise<PartialMemoryInfo> {
+export async function getMemoryInfo_linux(): Promise<PartialMemoryInfo> {
   const meminfo = await readFile('/proc/meminfo', 'utf-8')
 
   const valueOf = (key: string) =>
@@ -68,8 +68,6 @@ async function getMemoryInfo_linux(): Promise<PartialMemoryInfo> {
     used: total > 0 ? total - available : 0
   }
 }
-
-export { getMemoryInfo_linux }
 
 const DEFAULT_PAGE_SIZE = 4096
 async function getPageSize(): Promise<number> {
@@ -96,7 +94,7 @@ async function getActiveAndWiredPages(): Promise<{
   }
 }
 
-async function getMemoryInfo_macos(): Promise<PartialMemoryInfo> {
+export async function getMemoryInfo_macos(): Promise<PartialMemoryInfo> {
   const total = os.totalmem()
 
   const pageSize = await getPageSize()
@@ -106,9 +104,7 @@ async function getMemoryInfo_macos(): Promise<PartialMemoryInfo> {
   return { total, used }
 }
 
-export { getMemoryInfo_macos }
-
-function getMemoryInfo_windows(): PartialMemoryInfo {
+export function getMemoryInfo_windows(): PartialMemoryInfo {
   const { total, free } = process.getSystemMemoryInfo()
   return {
     total: total * 1024,
@@ -116,14 +112,12 @@ function getMemoryInfo_windows(): PartialMemoryInfo {
   }
 }
 
-export { getMemoryInfo_windows }
-
-type PartialMemoryInfo = Omit<
+export type PartialMemoryInfo = Omit<
   SystemInformation['memory'],
   'totalFormatted' | 'usedFormatted'
 >
 
-async function getMemoryInfo(): Promise<PartialMemoryInfo> {
+export async function getMemoryInfo(): Promise<PartialMemoryInfo> {
   switch (process.platform) {
     case 'linux':
       return getMemoryInfo_linux()
@@ -136,10 +130,10 @@ async function getMemoryInfo(): Promise<PartialMemoryInfo> {
   }
 }
 
-export { getMemoryInfo }
-export type { PartialMemoryInfo }
-
-async function osInfo_linux(): Promise<{ name: string; version?: string }> {
+export async function osInfo_linux(): Promise<{
+  name: string
+  version?: string
+}> {
   let content = ''
   for (const path of ['/run/host/os-release', '/etc/os-release']) {
     content ||= await readFile(path, 'utf-8').catch(() => '')
@@ -162,9 +156,7 @@ async function osInfo_linux(): Promise<{ name: string; version?: string }> {
   return { name, ...(version && { version }) }
 }
 
-export { osInfo_linux }
-
-async function getOsInfo(): Promise<{ name: string; version?: string }> {
+export async function getOsInfo(): Promise<{ name: string; version?: string }> {
   switch (process.platform) {
     case 'win32': {
       return { name: `Microsoft ${version()}`, version: release() }
@@ -182,13 +174,11 @@ async function getOsInfo(): Promise<{ name: string; version?: string }> {
   }
 }
 
-export { getOsInfo }
-
 /**
  * @file Figures out system information (CPU, GPU, memory) and software versions (Zero, Legendary, gogdl, etc.)
  */
 
-type GPUInfo = {
+export type GPUInfo = {
   // The PCI device ID of the graphics card (hexadecimal)
   deviceId: string
   // The PCI vendor ID of the graphics card (hexadecimal)
@@ -206,7 +196,7 @@ type GPUInfo = {
   driverVersion?: string
 }
 
-interface SystemInformation {
+export interface SystemInformation {
   CPU: {
     model: string
     cores: number
@@ -242,7 +232,7 @@ let cachedSystemInfo: Promise<SystemInformation> | null = null
  * Gathers information about various system components
  * @param cache Whether cached information should be returned if possible
  */
-async function getSystemInfo(cache = true): Promise<SystemInformation> {
+export async function getSystemInfo(cache = true): Promise<SystemInformation> {
   if (!cache || !cachedSystemInfo) {
     cachedSystemInfo = readSystemInfo()
     cachedSystemInfo.catch(() => (cachedSystemInfo = null))
@@ -306,7 +296,9 @@ async function readSystemInfo(): Promise<SystemInformation> {
   }
 }
 
-async function formatSystemInfo(info: SystemInformation): Promise<string> {
+export async function formatSystemInfo(
+  info: SystemInformation
+): Promise<string> {
   const isLinux: boolean = process.platform === 'linux'
   return `CPU: ${info.CPU.cores}x ${info.CPU.model}
 Memory: ${filesize(info.memory.total)} (used: ${filesize(info.memory.used)})
@@ -339,6 +331,3 @@ Software Versions:
   Nile: ${info.softwareInUse.nileVersion}
   Aurelia: ${info.softwareInUse.aureliaVersion}`
 }
-
-export { getSystemInfo, formatSystemInfo }
-export type { SystemInformation, GPUInfo }

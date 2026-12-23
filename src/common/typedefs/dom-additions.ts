@@ -36,3 +36,5 @@ declare global {
     readonly windowControlsOverlay: WindowControlsOverlay
   }
 }
+
+export {}

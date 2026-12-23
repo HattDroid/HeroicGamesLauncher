@@ -130,7 +130,7 @@ const GPUInfoSchema = z.object({
  * vendor IDs of all GPUs in the system. If possible, use `lspci` to then get
  * the subvendor and subdevice IDs and the current kernel driver in use
  */
-async function getGpuInfo_linux(): Promise<PartialGpuInfo[]> {
+export async function getGpuInfo_linux(): Promise<PartialGpuInfo[]> {
   const gpus: PartialGpuInfo[] = []
 
   const gpuInfo = await app.getGPUInfo('basic')
@@ -199,8 +199,6 @@ Module: amdgpu
   }
 }
 
-export { getGpuInfo_linux }
-
 const Win32_VideoController = z.object({
   AdapterCompatibility: z.string(),
   DriverVersion: z.string(),
@@ -208,7 +206,7 @@ const Win32_VideoController = z.object({
 })
 type VideoController = z.infer<typeof Win32_VideoController>
 
-async function getGpuInfo_windows(): Promise<PartialGpuInfo[]> {
+export async function getGpuInfo_windows(): Promise<PartialGpuInfo[]> {
   // Unlike on Linux, Electron's `app.getGPUInfo` seems entirely useless on
   // Windows (returns wrong device & vendor IDs). We instead use WMI to find
   // those values
@@ -278,14 +276,12 @@ function getFormattedDriverVersion(version: string, manufacturer: string) {
   return `${digits.slice(-5, -2)}.${digits.slice(-2)}`
 }
 
-export { getGpuInfo_windows }
-
-type PartialGpuInfo = Omit<GPUInfo, 'deviceString' | 'vendorString'>
+export type PartialGpuInfo = Omit<GPUInfo, 'deviceString' | 'vendorString'>
 
 /**
  * Gathers information about the GPUs in the system. See {@link GPUInfo}
  */
-async function getGpuInfo(): Promise<GPUInfo[]> {
+export async function getGpuInfo(): Promise<GPUInfo[]> {
   // FIXME: Nothing is read on macOS yet
   const gpus =
     process.platform === 'win32'
@@ -295,6 +291,3 @@ async function getGpuInfo(): Promise<GPUInfo[]> {
         : []
   return populateDeviceAndVendorName(gpus)
 }
-
-export { getGpuInfo }
-export type { PartialGpuInfo }

@@ -12,28 +12,21 @@ import {
   rollbackLastImport
 } from './apply'
 
-addHandler('getHomeDir', () => Promise.resolve(userHome))
+addHandler('getHomeDir', () => userHome)
 
-addHandler('listBackups', () => Promise.resolve(discoverBackups()))
+addHandler('listBackups', () => discoverBackups())
 
-addHandler('getWineImportProgress', () =>
-  Promise.resolve(getWineImportProgressSnapshot())
-)
+addHandler('getWineImportProgress', () => getWineImportProgressSnapshot())
 
 addHandler('exportBackup', (_e, options) => exportBackup(options))
 
-addHandler('validateBackup', (_e, sourcePath) =>
-  Promise.resolve(validateBackup(sourcePath))
-)
+addHandler('validateBackup', (_e, sourcePath) => validateBackup(sourcePath))
 
 addHandler('applyBackup', (_e, options) => applyBackup(options))
 
 addHandler('getRollbackSnapshot', () => {
   const snapshot = importExportRollbackStore.get_nodefault('lastSnapshot')
-  if (!snapshot || !existsSync(snapshot.archivePath)) {
-    return Promise.resolve(null)
-  }
-  return Promise.resolve(snapshot)
+  return snapshot && existsSync(snapshot.archivePath) ? snapshot : null
 })
 
 addHandler('rollbackBackup', () => rollbackLastImport())

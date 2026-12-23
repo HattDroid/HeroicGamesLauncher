@@ -1,27 +1,13 @@
-/**
- * Get shell for different os
- * @returns Windows: powershell
- * @returns unix: $SHELL or /usr/bin/bash
- */
-function getShell() {
-  // Dont change this logic since Zero will break when using SH or FISH
-  switch (process.platform) {
-    case 'win32':
-      return 'powershell.exe'
-    case 'linux':
-      return '/bin/bash'
-    case 'darwin':
-      return '/bin/zsh'
-    default:
-      return '/bin/bash'
-  }
+// Zero does not work with other shells, like fish
+const shells: Partial<Record<NodeJS.Platform, string>> = {
+  win32: 'powershell.exe',
+  darwin: '/bin/zsh'
 }
 
-const MAX_BUFFER = 25 * 1024 * 1024 // 25MB should be safe enough for big installations even on really slow internet
-
 export const execOptions = {
-  maxBuffer: MAX_BUFFER,
-  shell: getShell()
+  // Enough for big installations, even on really slow internet
+  maxBuffer: 25 * 1024 * 1024,
+  shell: shells[process.platform] ?? '/bin/bash'
 }
 
 export const GITHUB_API =

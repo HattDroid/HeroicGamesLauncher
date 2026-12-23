@@ -323,10 +323,7 @@ export default class SteamLibraryManager implements LibraryManager {
 
   async getInstallInfo(
     appName: string,
-    platform: InstallPlatform,
-    // Aurelia's dry-run has no branch/build selection, so the options are unused.
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    options?: { branch?: string; build?: string; lang?: string }
+    platform: InstallPlatform
   ): Promise<InstallInfo | undefined> {
     if (!isSteamSupported()) {
       return undefined
