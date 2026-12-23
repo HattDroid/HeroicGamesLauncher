@@ -162,6 +162,10 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     ['setting.show_valve_proton.label', 'showValveProton', 'linux'],
     ['setting.aurelia-idle-timeout', 'setting-aurelia-idle-timeout']
   ),
+  ...section('runners', 'settings.section.itchio', undefined, [
+    'setting.itchio-collections.label',
+    'itchioCollections'
+  ]),
   ...section('advanced', 'settings.section.integrations', undefined, [
     'settings.steamgriddb.apikey.title',
     'steamgriddb-api-key'

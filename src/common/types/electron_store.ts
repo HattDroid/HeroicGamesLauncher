@@ -121,6 +121,10 @@ export interface StoreStructure {
   itchioConfigStore: {
     userData?: ItchioUserData
     profileId?: number
+    /** The user's collections, as of the last refresh */
+    collections?: { id: number; title: string }[]
+    /** Ids of the ones the library shows, the usual ones if there are none */
+    chosenCollections?: number[]
   }
   sideloadedStore: {
     games: GameInfo[]

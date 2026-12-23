@@ -170,6 +170,9 @@ interface MultiSelectFieldProps {
   values: string[]
   options: MultiSelectOption[]
   onChange: (values: string[]) => void
+  label?: string
+  description?: string
+  disabled?: boolean
   placeholder?: string
   extraClass?: string
 }
@@ -180,6 +183,9 @@ export function MultiSelectField({
   values,
   options,
   onChange,
+  label,
+  description,
+  disabled,
   placeholder = '',
   extraClass = ''
 }: MultiSelectFieldProps) {
@@ -200,10 +206,15 @@ export function MultiSelectField({
         isRTL
       })}
     >
+      {label && <label htmlFor={htmlId}>{label}</label>}
+      {description && (
+        <span className="selectFieldWrapper__description">{description}</span>
+      )}
       <button
         type="button"
         id={htmlId}
         className="selectButton"
+        disabled={disabled}
         aria-haspopup="menu"
         aria-expanded={!!position}
         onClick={({ currentTarget }) => {

@@ -40,6 +40,7 @@ import {
   Download,
   FolderCog,
   Globe,
+  Library,
   Monitor,
   ShieldCheck
 } from 'lucide-react'
@@ -51,6 +52,7 @@ import {
   AureliaDaemonIdleTimeout,
   DefaultSteamPath,
   EgsSettings,
+  ItchioCollections,
   LegendaryApiTimeout,
   SteamLinuxRuntimeSettings,
   WindowsSteamRuntime
@@ -164,6 +166,10 @@ export function RunnersSettings() {
         <ShowValveProton />
         {isLinux && <SteamLinuxRuntimeSettings />}
         <AureliaDaemonIdleTimeout />
+      </SettingsCard>
+
+      <SettingsCard glyph={Library} title={t('settings.section.itchio')}>
+        <ItchioCollections />
       </SettingsCard>
     </div>
   )

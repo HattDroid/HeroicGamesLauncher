@@ -14,7 +14,8 @@ import {
   Button
 } from 'frontend/components/UI'
 import { useSetting, hasHelp } from 'frontend/hooks'
-import { SliderField } from 'frontend/components/UI/fields'
+import { MultiSelectField, SliderField } from 'frontend/components/UI/fields'
+import { itchioConfigStore } from 'frontend/helpers/electronStores'
 import ContextProvider from 'frontend/state/ContextProvider'
 import SettingsContext from '../SettingsContext'
 import {
@@ -598,5 +599,48 @@ export function WindowsSteamRuntime() {
       {message && <p>{message}</p>}
       {error && <p className="danger">{error}</p>}
     </div>
+  )
+}
+
+/** The itch.io collections whose games are in the library */
+export const ItchioCollections = () => {
+  const { t } = useTranslation()
+  const { refreshLibrary } = useContext(ContextProvider)
+  const [chosen, setChosen] = useState(() =>
+    itchioConfigStore.get('chosenCollections', [])
+  )
+  // Every refresh of the library updates them, and renders this again
+  const options = itchioConfigStore
+    .get('collections', [])
+    .map(({ id, title }) => ({ value: `${id}`, label: title }))
+
+  const choose = (values: string[]) => {
+    // In the order shown, new games go into the first one
+    const ids = options
+      .filter(({ value }) => values.includes(value))
+      .map(({ value }) => Number(value))
+    itchioConfigStore.set('chosenCollections', ids)
+    setChosen(ids)
+    void refreshLibrary({ library: 'itchio', runInBackground: true })
+  }
+
+  return (
+    <MultiSelectField
+      htmlId="itchioCollections"
+      label={t('setting.itchio-collections.label')}
+      description={t('setting.itchio-collections.description')}
+      placeholder={t(
+        options.length
+          ? 'setting.itchio-collections.default'
+          : 'setting.itchio-collections.empty'
+      )}
+      disabled={!options.length}
+      options={options}
+      // Without the ones which were deleted on itch.io
+      values={options
+        .map(({ value }) => value)
+        .filter((value) => chosen.includes(Number(value)))}
+      onChange={choose}
+    />
   )
 }

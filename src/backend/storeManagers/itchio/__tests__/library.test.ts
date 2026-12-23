@@ -6,14 +6,17 @@ import ItchioLibraryManager, { addGameToCatalog } from '../library'
 
 const mockCall = jest.fn<Promise<unknown>, [string, Record<string, unknown>]>()
 const mockLibrarySet = jest.fn<void, [string, unknown]>()
-const mockGetNodefault = jest.fn<number | undefined, [string]>()
+let mockConfig: Record<string, unknown> = {}
 
 jest.mock('../butlerd', () => ({
   getClient: () => Promise.resolve({ call: mockCall })
 }))
 jest.mock('../electronStores', () => ({
   configStore: {
-    get_nodefault: (key: string) => mockGetNodefault(key)
+    get_nodefault: (key: string) => mockConfig[key],
+    set: (key: string, value: unknown) => {
+      mockConfig[key] = value
+    }
   },
   installStore: { get: jest.fn(), set: jest.fn() },
   libraryStore: {
@@ -89,7 +92,7 @@ const winUpload = {
 }
 
 beforeEach(() => {
-  mockGetNodefault.mockReturnValue(42)
+  mockConfig = { profileId: 42 }
 })
 
 describe('itch.io library refresh', () => {
@@ -253,6 +256,95 @@ describe('itch.io library refresh', () => {
         .map((game) => game.title)
         .sort()
     ).toEqual(['Collected', 'Owned'])
+  })
+})
+
+describe('itch.io chosen collections', () => {
+  const collections = [
+    { id: 7, title: 'jams' },
+    { id: 8, title: 'heroic' },
+    { id: 9 }
+  ]
+  const collectionGames: ButlerdHandler = ({ collectionId }) => ({
+    items: [
+      {
+        collectionId,
+        game: makeGame(100 + Number(collectionId), `Of ${String(collectionId)}`)
+      }
+    ]
+  })
+  const withCollections = {
+    ...nothingOwned,
+    'Fetch.ProfileCollections': () => ({ items: collections }),
+    'Fetch.Collection.Games': collectionGames
+  }
+
+  async function shownAfter(handlers: Record<string, ButlerdHandler>) {
+    mockLibrarySet.mockClear()
+    mockButlerd(handlers)
+    await new ItchioLibraryManager().refresh()
+    return refreshedLibrary()
+      .map(({ title }) => title)
+      .sort()
+  }
+
+  it.each([
+    ['the chosen ones', [7, 9], ['Of 7', 'Of 9']],
+    ['the usual ones without a choice', [], ['Of 8']],
+    ['the usual ones if the chosen ones were deleted', [55], ['Of 8']],
+    ['the chosen ones which still exist', [55, 7], ['Of 7']]
+  ])('shows %s', async (_name, chosenCollections, titles) => {
+    mockConfig.chosenCollections = chosenCollections
+    expect(await shownAfter(withCollections)).toEqual(titles)
+  })
+
+  it('keeps the collections for the settings, with a name for each', async () => {
+    await shownAfter(withCollections)
+    expect(mockConfig.collections).toEqual([
+      { id: 7, title: 'jams' },
+      { id: 8, title: 'heroic' },
+      { id: 9, title: '#9' }
+    ])
+  })
+
+  it('keeps the games and the collections when itch.io fails', async () => {
+    mockConfig.chosenCollections = [7]
+    await shownAfter(withCollections)
+    const failing = {
+      ...withCollections,
+      'Fetch.ProfileCollections': () => {
+        throw new Error('offline')
+      }
+    }
+    expect(await shownAfter(failing)).toEqual(['Of 7'])
+    expect(mockConfig.collections).toHaveLength(3)
+  })
+
+  it.each([
+    ['the choice changed', { chosenCollections: [9] }],
+    ['the user logged out', { profileId: undefined }]
+  ])('drops a refresh during which %s', async (_name, change) => {
+    mockLibrarySet.mockClear()
+    mockButlerd({
+      ...withCollections,
+      'Fetch.Collection.Games': (params) => {
+        Object.assign(mockConfig, change)
+        return collectionGames(params)
+      }
+    })
+    await new ItchioLibraryManager().refresh()
+    expect(mockLibrarySet).not.toHaveBeenCalled()
+  })
+
+  it('adds new games to the first chosen one', async () => {
+    mockConfig.chosenCollections = [9, 7]
+    mockButlerd({ ...withCollections, 'Collections.AddGame': () => ({}) })
+    await addGameToCatalog('itchio-12')
+    expect(mockCall).toHaveBeenLastCalledWith('Collections.AddGame', {
+      profileId: 42,
+      collectionId: 9,
+      gameId: 12
+    })
   })
 })
 

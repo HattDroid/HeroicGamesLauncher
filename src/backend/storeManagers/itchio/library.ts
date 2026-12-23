@@ -88,8 +88,9 @@ interface InstallGetUploadsResult {
   incompatibleUploads?: ItchioUpload[]
 }
 
-// Collections with these names add games the owned-keys list misses. A new one
-// gets the first name, the others come from Heroic and Lutris.
+// Collections add games the owned-keys list misses. The ones with these names
+// are used if the user chose none. A new one gets the first name, the others
+// come from Heroic and Lutris.
 const CATALOG_NAMES = ['zero', 'heroic', 'lutris']
 
 const MAX_PAGES = 50
@@ -279,7 +280,7 @@ async function fetchBundleGames(
   return games
 }
 
-/** The user's collections the library reads, the preferred one first */
+/** The user's collections the library reads, the one for new games first */
 async function fetchCatalogs(
   client: ButlerdClient,
   profileId: number
@@ -290,6 +291,22 @@ async function fetchCatalogs(
     { profileId },
     true
   )
+  // For the settings
+  if (configStore.get_nodefault('profileId') === profileId) {
+    configStore.set(
+      'collections',
+      collections.map(({ id, title }) => ({
+        id,
+        title: title?.trim() || `#${id}`
+      }))
+    )
+  }
+
+  // Deleted collections stay chosen until the choice is changed
+  const chosen = (configStore.get_nodefault('chosenCollections') ?? []).flatMap(
+    (id) => collections.filter((collection) => collection.id === id)
+  )
+  if (chosen.length) return chosen
   return CATALOG_NAMES.flatMap((name) =>
     collections.filter(({ title }) => title?.trim().toLowerCase() === name)
   )
@@ -365,16 +382,20 @@ async function refresh(): Promise<ExecResult | null> {
     return null
   }
 
+  const choice = () => String(configStore.get_nodefault('chosenCollections'))
+  const choiceBefore = choice()
   const client = await getClient()
   const ownedGames = await fetchOwnedKeyGames(client, profileId)
 
-  // Best effort: a failing source must not empty the library.
+  // Best effort: a failing source keeps the games it had before.
+  const failed: ItchioGameSource[] = []
   const [bundleGames, collectionGames] = await Promise.all([
     fetchBundleGames(client, profileId).catch((err: Error) => {
       logWarning(
         ['itch.io bundle games fetch failed:', err.message],
         LogPrefix.Itchio
       )
+      failed.push('bundle')
       return []
     }),
     fetchCollectionGames(client, profileId).catch((err: Error) => {
@@ -382,9 +403,18 @@ async function refresh(): Promise<ExecResult | null> {
         ['itch.io collection games fetch failed:', err.message],
         LogPrefix.Itchio
       )
+      failed.push('collection')
       return []
     })
   ])
+  // Logged out in the meantime, or another refresh follows the new choice
+  if (
+    configStore.get_nodefault('profileId') !== profileId ||
+    choice() !== choiceBefore
+  ) {
+    return null
+  }
+
   const games: Array<{ game: ItchioGame; source: ItchioGameSource }> = [
     ...ownedGames.map((game) => ({ game, source: 'owned' as const })),
     ...bundleGames.map((game) => ({ game, source: 'bundle' as const })),
@@ -414,9 +444,10 @@ async function refresh(): Promise<ExecResult | null> {
   // delisted game, truncated pagination), never drop them, or the
   // install would vanish from the library and orphan its files.
   for (const existing of inMemoryLibrary.values()) {
-    if (existing.is_installed && !merged.has(existing.app_name)) {
-      merged.set(existing.app_name, existing)
-    }
+    const { app_name, is_installed, itchio_source } = existing
+    const keep =
+      is_installed || (itchio_source && failed.includes(itchio_source))
+    if (keep && !merged.has(app_name)) merged.set(app_name, existing)
   }
   inMemoryLibrary.clear()
   for (const [appName, info] of merged) inMemoryLibrary.set(appName, info)

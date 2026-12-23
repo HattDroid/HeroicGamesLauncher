@@ -172,6 +172,7 @@ export class ItchioUser {
     }
     configStore.delete('userData')
     configStore.delete('profileId')
+    configStore.delete('collections')
     logInfo('itch.io session cleared', LogPrefix.Itchio)
   }
 

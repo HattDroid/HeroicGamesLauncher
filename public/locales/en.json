@@ -1382,6 +1382,12 @@
       "hideChangelogsOnStartup-description": "Skip the release notes shown after Zero updates",
       "ignoreGameUpdates": "Ignore game updates",
       "ignoreGameUpdates-description": "Never update this game, even when a new version is available",
+      "itchio-collections": {
+        "default": "Automatic: \"zero\", \"heroic\" and \"lutris\"",
+        "description": "Their games are shown next to the games you own. Free games added in Zero go into the first one.",
+        "empty": "Log in to itch.io and refresh the library to see your collections",
+        "label": "itch.io collections to show"
+      },
       "language": "Choose app language",
       "legendary-api-timeout": "Epic API timeout (seconds)",
       "legendary-api-timeout-description": "How long Legendary waits for Epic's servers before giving up. Increase it if loading your Epic library fails with a timeout error, which can happen with large libraries.",
@@ -1773,6 +1779,7 @@
         "gog": "GOG",
         "graphics": "Graphics & translation",
         "integrations": "Integrations",
+        "itchio": "itch.io",
         "language": "Language & region",
         "launch": "Launch options",
         "legacyGraphics": "Graphics",
