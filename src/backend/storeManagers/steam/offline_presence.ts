@@ -10,21 +10,6 @@ let offlineGames = 0
 /** `account` announces the configured presence */
 const announcePresence = () => runAurelia(['account'])
 
-/** Restore online presence once. */
-async function restoreOnlinePresence(): Promise<void> {
-  try {
-    await setAureliaPresence('online')
-    configStore.delete('presenceRestore')
-    logInfo('Steam presence restored to online', LogPrefix.Steam)
-    await announcePresence()
-  } catch (error) {
-    logWarning(
-      ['Could not restore Steam presence', describeError(error)],
-      LogPrefix.Steam
-    )
-  }
-}
-
 /** Appear offline while a game runs. */
 export async function enterOfflinePresence(
   logWriter: LogWriter
@@ -51,14 +36,21 @@ export async function enterOfflinePresence(
 /** Undo `enterOfflinePresence` after exit. */
 export async function leaveOfflinePresence(): Promise<void> {
   offlineGames = Math.max(0, offlineGames - 1)
-  if (offlineGames > 0) return
-  if (!configStore.get('presenceRestore', false)) return
-  await restoreOnlinePresence()
+  await recoverOfflinePresence()
 }
 
-/** Fix presence left by a crash. */
+/** Back online once no game needs it, also after a crash. */
 export async function recoverOfflinePresence(): Promise<void> {
-  if (offlineGames > 0) return
-  if (!configStore.get('presenceRestore', false)) return
-  await restoreOnlinePresence()
+  if (offlineGames > 0 || !configStore.get('presenceRestore', false)) return
+  try {
+    await setAureliaPresence('online')
+    configStore.delete('presenceRestore')
+    logInfo('Steam presence restored to online', LogPrefix.Steam)
+    await announcePresence()
+  } catch (error) {
+    logWarning(
+      ['Could not restore Steam presence', describeError(error)],
+      LogPrefix.Steam
+    )
+  }
 }

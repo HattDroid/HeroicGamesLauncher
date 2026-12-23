@@ -1,7 +1,7 @@
 import type { Game } from 'common/types/game_manager'
 import { PCGamingWikiInfo } from 'common/types'
 import { getWikiGameInfo } from '../wiki_game_info'
-import { fetchPCGamingWikiInfo } from '../pcgamingwiki/utils'
+import { fetchPCGamingWikiInfo } from '../pcgamingwiki'
 
 const mockSet = jest.fn()
 
@@ -12,13 +12,13 @@ jest.mock('../electronStore', () => ({
     set: (...args: unknown[]) => mockSet(...args)
   }
 }))
-jest.mock('../pcgamingwiki/utils', () => ({
+jest.mock('../pcgamingwiki', () => ({
   fetchPCGamingWikiInfo: jest.fn()
 }))
-jest.mock('../gamesdb/utils', () => ({
+jest.mock('../gamesdb', () => ({
   getInfoFromGamesDB: jest.fn().mockResolvedValue(null)
 }))
-jest.mock('../applegamingwiki/utils', () => ({
+jest.mock('../applegamingwiki', () => ({
   getInfoFromAppleGamingWiki: jest.fn().mockResolvedValue(null)
 }))
 jest.mock('../howlongtobeat', () => ({

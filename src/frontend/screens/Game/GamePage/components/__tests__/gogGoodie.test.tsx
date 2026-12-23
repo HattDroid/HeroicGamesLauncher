@@ -43,7 +43,6 @@ const value: GameContextType = {
   gameSettings: null,
   gameInstallInfo: null,
   is: { notInstallable: true } as GameContextType['is'],
-  status: undefined,
   wikiInfo: null
 }
 

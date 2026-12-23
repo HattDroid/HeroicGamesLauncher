@@ -3,7 +3,7 @@ import { AppleGamingWikiInfo } from 'common/types'
 import {
   agwGet,
   wikiFailureLogger
-} from 'backend/wiki_game_info/pcgamingwiki/client'
+} from 'backend/wiki_game_info/wiki_client'
 
 const crossoverLinkIDRegEx = /codeweavers {2}= (\S+)/m
 const crossoverRatingRegEx = /\|crossover {12}= (\S+)/m

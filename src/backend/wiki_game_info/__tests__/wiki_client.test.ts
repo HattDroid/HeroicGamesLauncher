@@ -4,7 +4,7 @@ import {
   RequestLimiter,
   parseRetryAfter,
   pcgamingWikiUserAgent
-} from '../client'
+} from '../wiki_client'
 
 function fakeClock(start = 0) {
   let time = start
@@ -129,14 +129,15 @@ describe('pcgwGet', () => {
   function loadClient() {
     let loaded:
       | {
-          pcgwGet: (typeof import('../client'))['pcgwGet']
+          pcgwGet: (typeof import('../wiki_client'))['pcgwGet']
           http: (typeof import('backend/utils'))['axiosClient']
         }
       | undefined
     jest.isolateModules(() => {
       loaded = {
         pcgwGet:
-          jest.requireActual<typeof import('../client')>('../client').pcgwGet,
+          jest.requireActual<typeof import('../wiki_client')>('../wiki_client')
+            .pcgwGet,
         http: jest.requireActual<typeof import('backend/utils')>(
           'backend/utils'
         ).axiosClient

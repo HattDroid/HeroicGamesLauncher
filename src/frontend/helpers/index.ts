@@ -1,4 +1,3 @@
-import { getIntlLocale } from './games'
 import type {
   InstallProgress,
   Runner,
@@ -16,7 +15,7 @@ export const size = (arg: unknown) =>
     ? formatSize(arg)
     : ''
 
-const syncSaves = async (
+export const syncSaves = async (
   savesPath: string,
   appName: string,
   runner: Runner,
@@ -39,7 +38,7 @@ const toStorePlatform = (
   return platform === 'Windows' ? 'windows' : platform
 }
 
-const getInstallInfoResult = async (
+export const getInstallInfoResult = async (
   appName: string,
   runner: Runner,
   platform: InstallPlatform,
@@ -54,16 +53,16 @@ const getInstallInfoResult = async (
     branch
   )
 
-const getInstallInfo = async (
+export const getInstallInfo = async (
   ...args: Parameters<typeof getInstallInfoResult>
 ) => (await getInstallInfoResult(...args)).info
 
-function getProgress(progress?: InstallProgress | null): number {
+export function getProgress(progress?: InstallProgress | null): number {
   const percent = progress?.percent
   return Number(String(percent || 0).replace('%', ''))
 }
 
-const removeSpecialcharacters = (text: string) =>
+export const removeSpecialcharacters = (text: string) =>
   text.replace(/[:|/*?<>\\&{}%$@`!™+'"®]/g, '')
 
 const storeNames: Record<Runner, string> = {
@@ -78,7 +77,7 @@ const storeNames: Record<Runner, string> = {
 }
 
 /** Where there is little space */
-const shortStoreNames: Record<Runner, string> = {
+export const shortStoreNames: Record<Runner, string> = {
   ...storeNames,
   legendary: 'Epic',
   nile: 'Amazon',
@@ -86,10 +85,10 @@ const shortStoreNames: Record<Runner, string> = {
   'humble-bundle': 'Humble'
 }
 
-const getStoreName = (runner: Runner) => storeNames[runner]
+export const getStoreName = (runner: Runner) => storeNames[runner]
 
 /** The first available language, going by the order of the preferred ones */
-function getPreferredInstallLanguage(
+export function getPreferredInstallLanguage(
   available: string[],
   preferred: readonly string[]
 ) {
@@ -100,6 +99,8 @@ function getPreferredInstallLanguage(
   return available[0]
 }
 
+export { getIntlLocale } from './games'
+
 export const {
   createNewWindow,
   getGameInfo,
@@ -109,15 +110,3 @@ export const {
   quit: handleQuit,
   writeConfig
 } = window.api
-
-export {
-  getInstallInfo,
-  getInstallInfoResult,
-  getProgress,
-  syncSaves,
-  removeSpecialcharacters,
-  getStoreName,
-  shortStoreNames,
-  getPreferredInstallLanguage,
-  getIntlLocale
-}

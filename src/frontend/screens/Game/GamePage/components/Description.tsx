@@ -2,9 +2,6 @@ import { useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import GameContext from 'frontend/screens/Game/GameContext'
 
-// The name cannot be `description.ts`: `Description.tsx` lives next to it and
-// Windows resolves imports case-insensitively, so rollup would pick this file
-// when the components barrel imports `./Description`.
 export const DESCRIPTION_PREVIEW_LENGTH = 600
 
 /**

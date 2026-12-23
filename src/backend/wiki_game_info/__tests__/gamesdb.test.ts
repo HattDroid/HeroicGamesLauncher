@@ -1,6 +1,6 @@
 import { axiosClient } from 'backend/utils'
 import { logError } from 'backend/logger'
-import { getInfoFromGamesDB } from '../utils'
+import { getInfoFromGamesDB } from '../gamesdb'
 
 jest.mock('backend/logger')
 jest.mock('electron-store')

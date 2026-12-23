@@ -1,4 +1,4 @@
-import { KeyboardEvent, useEffect, useRef } from 'react'
+import { type HTMLProps, KeyboardEvent, useEffect, useRef } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import classNames from 'classnames'
 import { Icon } from '../basics'

@@ -88,7 +88,7 @@ import {
   makeAureliaPlatformInstallHandler,
   AureliaError
 } from './aurelia'
-import { applySteamLinuxRuntime } from './linux_runtime'
+import { setSteamLinuxRuntime } from './linux_runtime'
 import {
   aureliaPlatform,
   describeError,
@@ -1189,8 +1189,6 @@ export default class SteamGame implements Game {
     return join(installPath, ...cleaned.split(/[/\\]+/).filter(Boolean))
   }
 
-
-
   /**
    * Runs a Steam Cloud sync and records its outcome.
    *
@@ -1200,7 +1198,11 @@ export default class SteamGame implements Game {
    * conflict instead. When that happens we ask the user which side to keep and
    * re-run the sync with `--resolve`, so no progress is silently lost.
    */
-  private async cloudSync(args: string[], logWriter?: LogWriter) {
+  private async cloudSync(
+    args: string[],
+    logWriter?: LogWriter,
+    askOnConflict = true
+  ) {
     const sync = async (...extra: string[]) =>
       runAurelia<AureliaCloudSyncResponse>(
         ['cloud', 'sync', this.id, ...args, ...extra],
@@ -1212,7 +1214,11 @@ export default class SteamGame implements Game {
     markCloudSyncing(this.id)
     try {
       let result = await sync()
-      if (result?.status === 'conflicts' && result.conflicts?.length) {
+      if (
+        askOnConflict &&
+        result?.status === 'conflicts' &&
+        result.conflicts?.length
+      ) {
         const keep = await this.askWhichSaveToKeep(result.conflicts, logWriter)
         if (keep) result = await sync('--resolve', keep)
       }
@@ -1270,8 +1276,8 @@ export default class SteamGame implements Game {
     if (!isLinux || !nativeBuild) return
     const choice = gameSettings.aureliaLinuxRuntime ?? 'auto'
     try {
-      const applied = await applySteamLinuxRuntime(this.id, choice)
-      if (applied && choice !== 'auto') {
+      const { supported } = await setSteamLinuxRuntime(this.id, choice)
+      if (supported && choice !== 'auto') {
         await logWriter.logInfo(`Steam Linux Runtime: ${choice}`)
       }
     } catch (error) {
@@ -1418,26 +1424,18 @@ export default class SteamGame implements Game {
   }
 
   /**
-   * Runs `cloud sync` and records the outcome, so a failure is reported to the
-   * UI as a sync status rather than thrown.
+   * A sync started from the UI, which shows conflicts itself and gets a failure
+   * as a sync status rather than thrown.
    */
   private async recordedCloudSync(
     args: string[],
     failure: string
   ): Promise<SteamCloudSyncStatus> {
-    markCloudSyncing(this.id)
     try {
-      const result = await runAurelia<AureliaCloudSyncResponse>([
-        'cloud',
-        'sync',
-        this.id,
-        ...args
-      ])
-      return recordCloudSyncResult(this.id, result)
+      return await this.cloudSync(args, undefined, false)
     } catch (error) {
-      const message = describeError(error)
-      logError([failure, message], LogPrefix.Steam)
-      return recordCloudSyncError(this.id, message)
+      logError([failure, describeError(error)], LogPrefix.Steam)
+      return this.getCloudSyncStatus()
     }
   }
 

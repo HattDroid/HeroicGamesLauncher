@@ -1,6 +1,6 @@
 import { logDebug, logError, logWarning } from 'backend/logger'
 import { axiosClient } from 'backend/utils'
-import { fetchPCGamingWikiInfo } from '../utils'
+import { fetchPCGamingWikiInfo } from '../pcgamingwiki'
 
 jest.mock('backend/logger')
 

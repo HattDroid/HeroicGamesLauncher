@@ -1,6 +1,6 @@
 import { logInfo, LogPrefix } from 'backend/logger'
 import { GameScoreInfo, PCGamingWikiInfo } from 'common/types'
-import { pcgwGet, wikiFailureLogger } from './client'
+import { pcgwGet, wikiFailureLogger } from './wiki_client'
 
 const metacriticRegEx = /game\/row\/reception\|Metacritic\|(\S+)\|([0-9]+)/m
 const opencriticRegEx = /game\/row\/reception\|OpenCritic\|(\S+)\|([0-9]+)/m

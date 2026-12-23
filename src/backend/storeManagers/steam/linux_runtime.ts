@@ -195,13 +195,3 @@ export async function setSteamLinuxRuntime(
     effective: result.linux_runtime_effective
   }
 }
-
-/** Push a game's runtime choice to Aurelia. */
-export async function applySteamLinuxRuntime(
-  appId: string,
-  choice: SteamLinuxRuntimeChoice
-): Promise<boolean> {
-  if (!(await aureliaHasFeature('play.linux_runtime'))) return false
-  await runAurelia(['config', 'game', appId, '--linux-runtime', choice])
-  return true
-}

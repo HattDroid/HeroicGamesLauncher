@@ -109,8 +109,7 @@ function normalizeError(
   }
 }
 
-const readAppLog = async () =>
-  window.api.getLogContent({}).catch(() => '')
+const readAppLog = async () => window.api.getLogContent({}).catch(() => '')
 
 const readSystemInfo = async () =>
   window.api.systemInfo
@@ -280,14 +279,7 @@ export default function AppErrorPanel({
     ]
       .filter(Boolean)
       .join('\n')
-  }, [
-    occurredAt,
-    route,
-    appVersion,
-    safeContext,
-    safeErrorInfo,
-    logExcerpt
-  ])
+  }, [occurredAt, route, appVersion, safeContext, safeErrorInfo, logExcerpt])
 
   const buildReport = useCallback(
     (log: string, systemInfo: string) =>

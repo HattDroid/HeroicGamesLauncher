@@ -333,10 +333,8 @@ describe('AppErrorPanel inline', () => {
 
     openDetails()
 
-    await waitFor(() => {
-      expect(screen.getByText(/Route: \/game\/gog\/doom/)).toBeTruthy()
-    })
-    expect(screen.getByText(/Zero version: 3.0.0/)).toBeTruthy()
+    expect(await screen.findByText(/Zero version: 3.0.0/)).toBeTruthy()
+    expect(screen.getByText(/Route: \/game\/gog\/doom/)).toBeTruthy()
     expect(screen.getByText(/Platform:/)).toBeTruthy()
   })
 

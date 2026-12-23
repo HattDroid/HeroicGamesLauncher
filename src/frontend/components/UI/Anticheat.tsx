@@ -177,7 +177,7 @@ export default function Anticheat({
           {t('anticheat.multiplayer_may_not_work')}
         </p>
       )}
-      <DetailList layout="inline" items={items} />
+      <DetailList items={items} />
     </>
   )
 

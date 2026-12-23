@@ -1,6 +1,6 @@
 import { logError, logWarning } from 'backend/logger'
 import { axiosClient } from 'backend/utils'
-import { getInfoFromAppleGamingWiki } from '../utils'
+import { getInfoFromAppleGamingWiki } from '../applegamingwiki'
 
 jest.mock('backend/logger')
 jest.mock('electron-store')

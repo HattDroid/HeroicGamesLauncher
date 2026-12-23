@@ -1,7 +1,6 @@
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'graceful-fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
-import { testSkipOnWindows } from 'backend/__tests__/skip'
 import { getFolderSize, unzipFile } from '../../utilities'
 
 jest.mock('backend/logger')
@@ -9,6 +8,7 @@ jest.mock('backend/logger')
 const archive = (type: string) =>
   join(__dirname, `../test_data/test.tar.${type}`)
 const onProgress = jest.fn()
+const unixTest = process.platform === 'win32' ? test.skip : test
 
 describe('Utilities - Unzip', () => {
   let folder = ''
@@ -41,7 +41,7 @@ describe('Utilities - Unzip', () => {
   })
 })
 
-testSkipOnWindows('getFolderSize is NaN for a missing folder', () => {
+unixTest('getFolderSize is NaN for a missing folder', () => {
   expect(getFolderSize(__dirname)).toBeGreaterThan(0)
   expect(getFolderSize('./not_existing')).toBeNaN()
 })
