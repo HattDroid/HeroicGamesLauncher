@@ -120,11 +120,13 @@ to keep it open next to the page.
 
 </dd></dl>
 
+</details>
 
 <details>
 	<summary>How to update</summary>
 
 <dl><dd>
+
 **To update, keep your `data` folder:**
 
 1. Quit the launcher from the tray icon.
@@ -133,12 +135,12 @@ to keep it open next to the page.
 	The zip contains neither, so both stay as they are.
 
 If you prefer a new folder, move `data` and `Games` into it before the first start.
-<dl><dd>
 
 </dd></dl>
 
 </details>
 
+</dd></dl>
 
 ## Bring your data from Heroic
 
