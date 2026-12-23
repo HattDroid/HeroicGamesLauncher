@@ -271,7 +271,6 @@
         "status": "Állapot"
       },
       "title": "Letöltések",
-      "ETA": "Becsült idő",
       "empty": {
         "current": "A telepített vagy frissített játékok előrehaladása itt jelenik meg.",
         "queue": {
@@ -796,7 +795,6 @@
             "content": "Biztosan feltöltöd ezt: „{{name}}”?",
             "title": "Feltöltöd a naplófájlt?"
           },
-          "delete": "Naplófájl törlésének kérése",
           "done": {
             "content": "Feltöltve ide: {{url}} (A webcím a vágólapra másolva)",
             "title": "A feltöltés elkészült"
@@ -979,9 +977,6 @@
       "nvidiaPrime": {
         "description": "A játék futtatása a dedikált NVIDIA GPU-n az integrált helyett"
       },
-      "playtimeSync": {
-        "description": "A rögzített játékidő szinkronban tartása az áruházzal"
-      },
       "winecfg": {
         "description": "A Wine konfigurációs paneljének megnyitása ehhez a prefixhez"
       },
@@ -1002,7 +997,6 @@
       "showfps-description": "Képkockasebesség-számláló megjelenítése a játék felett",
       "hideChangelogsOnStartup-description": "A Zero frissítései után megjelenő kiadási megjegyzések kihagyása",
       "autovkd3d-description": "DirectX 12-hívások Vulkanra fordítása",
-      "addgamestosteam-description": "Steam-parancsikon létrehozása minden játék telepítésekor",
       "mangohud-description": "Átfedés megjelenítése képkockasebességgel, hőmérsékletekkel és rendszerterheléssel",
       "advertiseAvxForRosetta-description": "AVX-támogatás jelzése a játékoknak (egyes játékok igénylik Rosetta alatt)",
       "ignoreGameUpdates-description": "A játék frissítésének teljes mellőzése, még új verzió megjelenésekor is",

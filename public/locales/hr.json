@@ -192,8 +192,7 @@
         "type": "Type",
         "status": "Status"
       },
-      "title": "Downloads",
-      "ETA": "Procijenjeno vrijeme"
+      "title": "Downloads"
     },
     "epic": {
       "offline-notification-body": "Internetske usluge možda neće raditi u potpunosti jer EpicGames serveri nisu spojeni na internet!",

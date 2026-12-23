@@ -216,8 +216,7 @@
         "type": "Tipus",
         "status": "Estat"
       },
-      "title": "Baixades",
-      "ETA": "Temps estimat"
+      "title": "Baixades"
     },
     "epic": {
       "offline-notification-body": "Els serveis en línia podrien no funcionar, ja que els servidors d'Epic Games estan desconnectats.",
@@ -620,7 +619,6 @@
             "title": "Vols pujar el fitxer de registre?",
             "content": "Estàs segur que vols pujar «{{name}}»?"
           },
-          "delete": "Sol·licita suprimir el fitxer de registre",
           "done": {
             "title": "La pujada s'ha completat",
             "content": "S'ha pujat a {{url}} (la URL s'ha copiat al porta-retalls)"

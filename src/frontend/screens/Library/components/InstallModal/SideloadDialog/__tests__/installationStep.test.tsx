@@ -8,12 +8,6 @@ import InstallationStep from '../steps/InstallationStep'
 
 const mockReact = React
 
-jest.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (key: string, fallback?: string) => fallback ?? key
-  })
-}))
-
 jest.mock('frontend/components/UI', () => ({
   Icon: () => null,
   LogPanel: ({ content }: { content: string }) =>

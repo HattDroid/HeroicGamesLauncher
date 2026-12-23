@@ -119,13 +119,8 @@ export default React.memo(function GamePage(): JSX.Element | null {
 
   hasHelp(
     'gamePage',
-    t('help.title.gamePage', 'Game Page'),
-    <p>
-      {t(
-        'help.content.gamePage',
-        'Show all game details and actions. Use the 3 dots menu for more options.'
-      )}
-    </p>
+    t('help.title.gamePage'),
+    <p>{t('help.content.gamePage')}</p>
   )
 
   const [gameInfo, setGameInfo] = useState(locationGameInfo)
@@ -372,14 +367,8 @@ export default React.memo(function GamePage(): JSX.Element | null {
 
   const handleResetHeroic = () => {
     showDialogModal({
-      title: tGlobal(
-        'translation:settings.advanced.title.resetHeroic',
-        'Reset Zero'
-      ),
-      message: tGlobal(
-        'translation:error.reset-heroic.message',
-        "Reset Zero removes Zero's settings and per-game configurations, then restarts the app. Installed games, game prefixes, downloaded files and store logins are kept."
-      ),
+      title: tGlobal('translation:settings.advanced.title.resetHeroic'),
+      message: tGlobal('translation:error.reset-heroic.message'),
       buttons: [
         {
           text: tGlobal('translation:box.yes'),
@@ -409,10 +398,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
     is_installed &&
     gameUpdates?.includes(appName)
 
-  const unknownStore = tGlobal(
-    'translation:error.unknown-store',
-    'Unknown store'
-  )
+  const unknownStore = tGlobal('translation:error.unknown-store')
   const installInfoStore = getStoreName(runner, unknownStore)
   const gameRoute = `${location.pathname}${location.search}${location.hash}`
   const showInstallInfoError = installInfoUnavailable && !is_installed
@@ -420,19 +406,13 @@ export default React.memo(function GamePage(): JSX.Element | null {
   const installInfoMenuBefore: AppErrorMenuAction[] = [
     {
       id: 'refresh-library',
-      label: tGlobal(
-        'translation:generic.library.refresh',
-        'Refresh library'
-      ),
+      label: tGlobal('translation:generic.library.refresh'),
       icon: RefreshCw,
       onSelect: handleRefreshLibrary
     },
     {
       id: 'clear-cache',
-      label: tGlobal(
-        'translation:settings.clear-cache',
-        'Clear Zero cache'
-      ),
+      label: tGlobal('translation:settings.clear-cache'),
       icon: Brush,
       onSelect: handleClearCache
     }
@@ -441,14 +421,14 @@ export default React.memo(function GamePage(): JSX.Element | null {
   const installInfoMenuAfter: AppErrorMenuAction[] = [
     {
       id: 'back-to-library',
-      label: tGlobal('translation:error.back-to-library', 'Back to library'),
+      label: tGlobal('translation:error.back-to-library'),
       icon: ArrowLeft,
       mirror: true,
       onSelect: () => navigate(backRoute)
     },
     {
       id: 'reset-heroic',
-      label: tGlobal('translation:settings.reset-heroic', 'Reset Zero'),
+      label: tGlobal('translation:settings.reset-heroic'),
       icon: Trash2,
       onSelect: handleResetHeroic,
       danger: true
@@ -515,32 +495,32 @@ export default React.memo(function GamePage(): JSX.Element | null {
     ) ?? []
 
   const tabs: TabItem<GameTab>[] = [
-    { value: 'overview', label: t('game.info', 'Info') },
+    { value: 'overview', label: t('game.info') },
     {
       value: 'info',
-      label: t('game.installation', 'Installation')
+      label: t('game.installation')
     }
   ]
 
   if (dlcs.length > 0) {
-    tabs.push({ value: 'dlcs', label: t('game.dlcs', 'DLCs') })
+    tabs.push({ value: 'dlcs', label: t('game.dlcs') })
   }
 
   if (hasAchievements) {
     tabs.push({
       value: 'achievements',
-      label: t('game.achievements', 'Achievements')
+      label: t('game.achievements')
     })
   }
 
   if (hasExtraInfo) {
-    tabs.push({ value: 'extra', label: t('game.extra_info', 'Extra') })
+    tabs.push({ value: 'extra', label: t('game.extra_info') })
   }
 
   if (hasRequirements) {
     tabs.push({
       value: 'requirements',
-      label: t('game.requirements', 'System requirements')
+      label: t('game.requirements')
     })
   }
 
@@ -568,7 +548,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
             <BackButton
               className="gamePage__back"
               to={backRoute}
-              label={t('button.backToLibrary', 'Back to library')}
+              label={t('button.backToLibrary')}
               iconOnly
             />
 
@@ -594,48 +574,29 @@ export default React.memo(function GamePage(): JSX.Element | null {
                     <div className="gamePage__installError">
                       <AppErrorPanel
                         variant="inline"
-                        title={tGlobal(
-                          'translation:error.install-info.title',
-                          'Install info unavailable'
-                        )}
-                        subtitle={tGlobal(
-                          'translation:error.install-info.description',
-                          "Zero couldn't load the install information for {{game}} from {{store}}.",
-                          {
-                            game: title,
-                            store: installInfoStore
-                          }
-                        )}
+                        title={tGlobal('translation:error.install-info.title')}
+                        subtitle={tGlobal('translation:error.install-info.description', {
+                          game: title,
+                          store: installInfoStore
+                        })}
                         error={installInfoError || undefined}
                         route={gameRoute}
                         context={[
                           {
-                            label: tGlobal(
-                              'translation:error.context.game',
-                              'Game'
-                            ),
+                            label: tGlobal('translation:error.context.game'),
                             value: title
                           },
                           {
-                            label: tGlobal(
-                              'translation:error.context.store',
-                              'Store'
-                            ),
+                            label: tGlobal('translation:error.context.store'),
                             value: installInfoStore
                           },
                           {
-                            label: tGlobal(
-                              'translation:error.context.runner',
-                              'Runner'
-                            ),
+                            label: tGlobal('translation:error.context.runner'),
                             value: runner
                           }
                         ]}
                         primaryAction={{
-                          label: tGlobal(
-                            'translation:error.install-info.try-again',
-                            'Try again'
-                          ),
+                          label: tGlobal('translation:error.install-info.try-again'),
                           icon: RefreshCw,
                           onClick: loadInstallInfo
                         }}
@@ -671,7 +632,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
                   items={tabs}
                   value={activeTab}
                   onChange={setCurrentTab}
-                  aria-label={t('game.tabs', 'Game information')}
+                  aria-label={t('game.tabs')}
                   gamepadNavigation
                 />
 

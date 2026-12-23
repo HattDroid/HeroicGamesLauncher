@@ -678,9 +678,9 @@ export function InfoBox({ children, text }: InfoBoxProps) {
 
   /*
     keys to parse
-      t('infobox.help', 'Help')
+      t('infobox.help')
       t('infobox.requirements')
-      t('infobox.warning', 'Warning')
+      t('infobox.warning')
     */
 
   return (

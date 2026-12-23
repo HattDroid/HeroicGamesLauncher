@@ -30,21 +30,13 @@ export default function SideloadAdvanced({
   return (
     <details className="sideloadAdvanced">
       <summary className="sideloadAdvanced__summary">
-        {t('sideload.advanced.title', 'Advanced')}
+        {t('sideload.advanced.title')}
       </summary>
-      <p className="sideloadAdvanced__hint">
-        {t(
-          'sideload.advanced.hint',
-          'Optional. Configure Wine dependencies, the UMU GAMEID and environment variables before installing.'
-        )}
-      </p>
+      <p className="sideloadAdvanced__hint">{t('sideload.advanced.hint')}</p>
 
       <div className="sideloadAdvanced__winetricks">
         <span className="sideloadAdvanced__winetricksText">
-          {t(
-            'sideload.advanced.winetricks-description',
-            'Install Wine dependencies in the selected prefix. They are used by the installer and by the app after it is added.'
-          )}
+          {t('sideload.advanced.winetricks-description')}
         </span>
         <Button
           variant="secondary"
@@ -52,24 +44,18 @@ export default function SideloadAdvanced({
           onClick={onOpenWinetricks}
           disabled={!canRunWinetricks}
         >
-          {t('sideload.advanced.winetricks', 'Run winetricks')}
+          {t('sideload.advanced.winetricks')}
         </Button>
       </div>
 
       {showUmuOptions && (
         <TextInputField
           htmlId="sideload-umu-game-id"
-          label={t('sideload.advanced.umu-id', 'UMU GAMEID')}
-          placeholder={t(
-            'sideload.advanced.umu-placeholder',
-            'Leave blank to use the default'
-          )}
+          label={t('sideload.advanced.umu-id')}
+          placeholder={t('sideload.advanced.umu-placeholder')}
           value={umuGameId}
           onChange={onUmuGameIdChange}
-          info={t(
-            'sideload.advanced.umu-info',
-            'UMU uses GAMEID to apply Proton fixes and store metadata. Set it when the game or launcher is missing from the UMU database.'
-          )}
+          info={t('sideload.advanced.umu-info')}
         />
       )}
 

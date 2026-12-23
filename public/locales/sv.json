@@ -244,7 +244,6 @@
         "status": "Status"
       },
       "title": "Hämtningar",
-      "ETA": "Beräknad tid",
       "empty": {
         "queue": {
           "description": "Hämtningar som du startar medan en annan hämtning pågår hamnar här.",
@@ -696,7 +695,6 @@
             "manual_upload": "Klicka på ”VISA LOGGFILEN I DESS MAPP” och ladda upp filen ”launch.log” till Discord eller en fildelningstjänst."
           },
           "header": "Uppladdade loggfiler",
-          "delete": "Begär borttagning av loggfil",
           "hours-ago": "Uppladdad {{hoursAgo, relativetime(hours)}}",
           "minutes-ago": "Uppladdad {{minutesAgo, relativetime(minutes)}}",
           "no-files": "Inga loggfiler har laddats upp",
@@ -870,7 +868,6 @@
       "disableController": {
         "description": "Låt Zero ignorera inmatning från handkontrollen"
       },
-      "addgamestosteam-description": "Skapa en Steam-genväg varje gång ett spel installeras",
       "mangohud-description": "Visa ett överlägg med bildfrekvens, temperaturer och systembelastning",
       "advertiseAvxForRosetta-description": "Meddela spelen att AVX är tillgängligt. Vissa spel kräver detta när de körs med Rosetta.",
       "ignoreGameUpdates-description": "Uppdatera aldrig det här spelet, även när en ny version är tillgänglig",
@@ -880,9 +877,6 @@
       "autodxvknvapi-description": "Gör NVIDIA-funktioner som DLSS tillgängliga för spel som körs med DXVK",
       "disableDiscounts": "Inaktivera erbjudandesidan",
       "exit-to-tray-description": "Låt Zero fortsätta att köras i systemfältet när du stänger fönstret",
-      "playtimeSync": {
-        "description": "Synkronisera den registrerade speltiden med spelbutiken"
-      },
       "dxfpslimit-description": "Begränsa bildfrekvensen för DirectX-spel för att minska värmeutveckling och strömförbrukning",
       "gamepad-initial-repeat-delay": "Fördröjning före första upprepningen av ett knapptryck på handkontrollen",
       "darktrayicon": {

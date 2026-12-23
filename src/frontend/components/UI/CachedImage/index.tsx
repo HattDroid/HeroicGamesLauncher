@@ -34,7 +34,7 @@ const CachedImage = (props: Props) => {
     setUseCache(isCacheableSource(props.src))
 
     // An image served from cache can already be complete by the time
-    // effects run on mount/remount — possibly without its load event
+    // effects run on mount/remount, possibly without its load event
     // ever reaching React. Detect that here instead of waiting
     // forever for an `onLoad` that will never fire (which left cards
     // stuck invisible after navigating back to the library).

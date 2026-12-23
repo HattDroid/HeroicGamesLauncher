@@ -207,8 +207,7 @@
         "type": "Tipo",
         "status": "Estado"
       },
-      "title": "Transferências",
-      "ETA": "Tempo estimado"
+      "title": "Transferências"
     },
     "epic": {
       "offline-notification-body": "Os serviços online podem não estar a funcionar corretamente, enquanto os servidores da Epic Games estiverem offline!",
@@ -607,7 +606,6 @@
           "actions": "Ações",
           "minutes-ago": "Enviado há {{minutesAgo, relativetime(minutes)}}",
           "button": "Enviar o ficheiro de registo de eventos",
-          "delete": "Solicitar a eliminação do ficheiro de registo de eventos",
           "done": {
             "content": "Enviado para {{url}} (o URL foi copiado para a área de transferência)",
             "title": "O envio foi efetuado"

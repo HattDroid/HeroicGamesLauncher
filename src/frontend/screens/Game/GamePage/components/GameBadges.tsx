@@ -46,48 +46,36 @@ const GameBadges = ({ gameInfo, genres, runner, extraInfo }: Props) => {
       return {
         variant: 'error',
         label: /denuvo/i.test(notice)
-          ? t('game.drm.denuvo', 'Denuvo')
-          : t('game.drm.thirdParty', 'Third-party DRM'),
+          ? t('game.drm.denuvo')
+          : t('game.drm.thirdParty'),
         hint: notice
       }
     }
     if (drm.steamDrm) {
       return {
         variant: 'warning',
-        label: t('game.drm.steam', 'Steam DRM'),
-        hint: t(
-          'game.drm.steamHint',
-          'Steam DRM wrapper detected. This game needs the Steam client.'
-        )
+        label: t('game.drm.steam'),
+        hint: t('game.drm.steamHint')
       }
     }
     if (drm.steamworks) {
       return {
         variant: 'warning',
-        label: t('game.drm.steamworks', 'Needs Steam'),
-        hint: t(
-          'game.drm.steamworksHint',
-          'Steamworks API detected. This game may need the Steam client.'
-        )
+        label: t('game.drm.steamworks'),
+        hint: t('game.drm.steamworksHint')
       }
     }
     if (!drm.scanned) return null
     return drm.storeChecked
       ? {
           variant: 'neutral',
-          label: t('game.drm.none', 'No DRM found'),
-          hint: t(
-            'game.drm.noneHint',
-            'No Steam DRM or third-party DRM notice found. This does not guarantee the game runs without Steam.'
-          )
+          label: t('game.drm.none'),
+          hint: t('game.drm.noneHint')
         }
       : {
           variant: 'neutral',
-          label: t('game.drm.noSteam', 'No Steam DRM'),
-          hint: t(
-            'game.drm.noSteamHint',
-            'No Steam DRM wrapper found. Third-party DRM was not checked.'
-          )
+          label: t('game.drm.noSteam'),
+          hint: t('game.drm.noSteamHint')
         }
   }
   const drm = getDrm()

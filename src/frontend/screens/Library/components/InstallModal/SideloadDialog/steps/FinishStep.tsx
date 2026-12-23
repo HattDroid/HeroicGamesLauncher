@@ -82,11 +82,7 @@ export default function FinishStep({
         <>
           {launcherMode && (
             <Alert variant="warning" className="sideloadLauncherExeNotice">
-              {t(
-                'sideload.info.launcher-exe',
-                'Zero identified the executables in this prefix, but this entry must launch the launcher itself ({{title}}). Do not select a game executable here; installed games can be added later with Scan games on the launcher page.',
-                { title: presetTitle ?? '' }
-              )}
+              {t('sideload.info.launcher-exe', { title: presetTitle ?? '' })}
             </Alert>
           )}
 
@@ -106,27 +102,21 @@ export default function FinishStep({
             path={selectedExe}
             placeholder={
               launcherMode
-                ? t(
-                    'sideload.info.launcher-exe-placeholder',
-                    'Launcher executable'
-                  )
-                : t('sideload.info.exe', 'Select Executable')
+                ? t('sideload.info.launcher-exe-placeholder')
+                : t('sideload.info.exe')
             }
             pathDialogTitle={
               launcherMode
-                ? t(
-                    'box.sideload.launcher-exe',
-                    'Select the launcher executable'
-                  )
-                : t('box.sideload.exe', 'Select Executable')
+                ? t('box.sideload.launcher-exe')
+                : t('box.sideload.exe')
             }
             pathDialogDefaultPath={winePrefix}
             pathDialogFilters={fileFilters(appPlatform)}
             htmlId="sideload-exe"
             label={
               launcherMode
-                ? t('sideload.info.launcher-exe-label', 'Launcher executable')
-                : t('sideload.info.exe', 'Select Executable')
+                ? t('sideload.info.launcher-exe-label')
+                : t('sideload.info.exe')
             }
             noDeleteButton
           />
@@ -135,21 +125,15 @@ export default function FinishStep({
       {!showSideloadExe && (
         <>
           <TextInputField
-            label={t('sideload.info.broser', 'BrowserURL')}
-            placeholder={t(
-              'sideload.placeholder.url',
-              'Paste the Game URL here'
-            )}
+            label={t('sideload.info.broser')}
+            placeholder={t('sideload.placeholder.url')}
             onChange={handleGameUrl}
             htmlId="sideload-game-url"
             value={gameUrl}
           />
           <TextInputField
-            label={t('sideload.info.useragent', 'Custom User Agent')}
-            placeholder={t(
-              'sideload.placeholder.useragent',
-              'Write a custom user agent here to be used on this browser app/game'
-            )}
+            label={t('sideload.info.useragent')}
+            placeholder={t('sideload.placeholder.useragent')}
             onChange={setCustomUserAgent}
             htmlId="sideload-user-agent"
             value={customUserAgent}
@@ -158,10 +142,7 @@ export default function FinishStep({
             htmlId="launch-fullscreen"
             value={launchFullScreen}
             handleChange={() => setLaunchFullScreen(!launchFullScreen)}
-            title={t(
-              'sideload.info.fullscreen',
-              'Launch Fullscreen (F11 to exit)'
-            )}
+            title={t('sideload.info.fullscreen')}
           />
         </>
       )}
@@ -197,34 +178,23 @@ function ProtonShorcutsSection({
       {!!protonShortcuts.length && (
         <h5 className="protonShortcutsTitle">
           {launcherMode
-            ? t(
-                'sideload.info.launcher-shortcuts-title',
-                'Detected software — choose the launcher'
-              )
-            : t('sideload.info.proton-shortcuts', 'Detected software')}
+            ? t('sideload.info.launcher-shortcuts-title')
+            : t('sideload.info.proton-shortcuts')}
         </h5>
       )}
       {launcherMode && (
         <p className="protonShortcutsHint">
-          {t(
-            'sideload.info.launcher-shortcuts-hint',
-            'Zero found the executables below. Keep the launcher ({{title}}) selected; game executables are added later with Scan games.',
-            { title: launcherTitle ?? '' }
-          )}
+          {t('sideload.info.launcher-shortcuts-hint', {
+            title: launcherTitle ?? ''
+          })}
         </p>
       )}
       <div className="proton-shortcuts">
         {!protonShortcuts.length && !selectedExe && (
           <EmptyState
             glyph={MonitorX}
-            title={t(
-              'sideload.info.no-proton-shortcuts.title',
-              'No shortcuts found'
-            )}
-            description={t(
-              'sideload.info.no-proton-shortcuts.subtitle',
-              "Zero didn't detect any installed software. Please select the executable manually instead."
-            )}
+            title={t('sideload.info.no-proton-shortcuts.title')}
+            description={t('sideload.info.no-proton-shortcuts.subtitle')}
           />
         )}
         {protonShortcuts.map((shortcut) => {
@@ -252,7 +222,7 @@ function ProtonShorcutsSection({
               <span className="shortcutName">{shortcut.name}</span>
               {isGameExecutable && (
                 <span className="shortcutTag">
-                  {t('sideload.info.game-executable', 'Game executable')}
+                  {t('sideload.info.game-executable')}
                 </span>
               )}
               {isSelected && (

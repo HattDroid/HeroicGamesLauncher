@@ -3,8 +3,8 @@
  *
  * Field-naming convention:
  *   - butlerd JSON-RPC payloads use camelCase (apiKey, displayName,
- *     installFolder, caveId, ...). Types describing wire shapes — anything
- *     a butlerd call directly produces or consumes — therefore use
+ *     installFolder, caveId, ...). Types describing wire shapes, anything
+ *     a butlerd call directly produces or consumes, therefore use
  *     camelCase.
  *   - Zero's own `GameInfo` / `InstalledInfo` shapes use snake_case
  *     (app_name, install_path, install_size). `ItchioInstallInfo.manifest`

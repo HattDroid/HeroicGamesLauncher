@@ -91,20 +91,13 @@ const promptGogSaveConflict = async (
 ): Promise<'--force-download' | '--force-upload' | undefined> => {
   const { response } = await dialog.showMessageBox({
     type: 'warning',
-    title: t('box.saveConflict.title', 'Save conflict'),
-    message: t(
-      'box.saveConflict.message',
-      'The cloud and local saves for {{game}} have diverged. Choose which copy to keep.',
-      { game: title }
-    ),
-    detail: t(
-      'box.saveConflict.detail',
-      "Using this PC's saves will permanently replace the cloud copy. Cloud saves are not included in local backups."
-    ),
+    title: t('box.saveConflict.title'),
+    message: t('box.saveConflict.message', { game: title }),
+    detail: t('box.saveConflict.detail'),
     buttons: [
-      t('box.saveConflict.keepCloud', 'Use cloud saves'),
-      t('box.saveConflict.keepLocal', "Use this PC's saves"),
-      t('box.saveConflict.cancel', 'Cancel')
+      t('box.saveConflict.keepCloud'),
+      t('box.saveConflict.keepLocal'),
+      t('box.saveConflict.cancel')
     ],
     cancelId: 2,
     defaultId: 2

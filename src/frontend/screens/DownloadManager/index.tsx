@@ -33,20 +33,16 @@ function ListHeader({ finished = false }: { finished?: boolean }) {
   const { t } = useTranslation()
   return (
     <div className="DownloadList__head">
-      <span>{t('game.title', 'Game title')}</span>
-      {finished && <span>{t('download-manager.queue.status', 'Status')}</span>}
-      <span>{t('download-manager.queue.type', 'Type')}</span>
-      <span className="DownloadList__headStore">
-        {t('game.store', 'Store')}
-      </span>
+      <span>{t('game.title')}</span>
+      {finished && <span>{t('download-manager.queue.status')}</span>}
+      <span>{t('download-manager.queue.type')}</span>
+      <span className="DownloadList__headStore">{t('game.store')}</span>
       <span>
         {finished
-          ? t('download-manager.queue.end-time', 'Finished at')
-          : t('download-manager.queue.queue-time', 'Added at')}
+          ? t('download-manager.queue.end-time')
+          : t('download-manager.queue.queue-time')}
       </span>
-      <span className="DownloadList__headActions">
-        {t('wine.actions', 'Action')}
-      </span>
+      <span className="DownloadList__headActions">{t('wine.actions')}</span>
     </div>
   )
 }
@@ -62,10 +58,8 @@ export default function DownloadManager() {
 
   hasHelp(
     'downloadManager',
-    t('help.title.downloadManager', 'Download manager'),
-    <p>
-      {t('help.content.downloadManager', 'Shows current and past downloads.')}
-    </p>
+    t('help.title.downloadManager'),
+    <p>{t('help.content.downloadManager')}</p>
   )
 
   const [current, ...planned] = queue?.elements ?? []
@@ -157,11 +151,8 @@ export default function DownloadManager() {
     <div className="DownloadManager">
       <div className="DownloadManager__wrapper">
         <PageHeader
-          title={t('download-manager.title', 'Downloads')}
-          description={t(
-            'download-manager.pageSubtitle',
-            'What is installing now, what comes next and what is already done'
-          )}
+          title={t('download-manager.title')}
+          description={t('download-manager.pageSubtitle')}
         />
         <Panel
           tone="glass"
@@ -189,11 +180,8 @@ export default function DownloadManager() {
           ) : (
             <EmptyState
               glyph={Download}
-              title={t('queue.label.empty', 'Nothing to download')}
-              description={t(
-                'download-manager.empty.current',
-                'Games you install or update show their progress here.'
-              )}
+              title={t('queue.label.empty')}
+              description={t('download-manager.empty.current')}
             />
           )}
         </Panel>
@@ -202,7 +190,7 @@ export default function DownloadManager() {
             the queue is empty, so the section would only repeat it */}
         {current && (
           <SettingsCard
-            title={t('queue.label.queued', 'Queued')}
+            title={t('queue.label.queued')}
             glyph={ListOrdered}
             meta={<Badge>{planned.length}</Badge>}
             className="DownloadManager__section"
@@ -233,14 +221,8 @@ export default function DownloadManager() {
             ) : (
               <EmptyState
                 glyph={Inbox}
-                title={t(
-                  'download-manager.empty.queue.title',
-                  'Queue is empty'
-                )}
-                description={t(
-                  'download-manager.empty.queue.description',
-                  'Downloads you start while another one is running wait here.'
-                )}
+                title={t('download-manager.empty.queue.title')}
+                description={t('download-manager.empty.queue.description')}
               />
             )}
           </SettingsCard>
@@ -248,7 +230,7 @@ export default function DownloadManager() {
 
         {finished.length > 0 && (
           <SettingsCard
-            title={t('queue.label.finished', 'Completed')}
+            title={t('queue.label.finished')}
             glyph={CircleCheck}
             meta={<Badge>{finished.length}</Badge>}
             actions={
@@ -258,7 +240,7 @@ export default function DownloadManager() {
                 icon={<Icon glyph={Trash2} size="md" />}
                 onClick={() => saveFinished([])}
               >
-                {t('queue.label.clear', 'Clear list')}
+                {t('queue.label.clear')}
               </Button>
             }
             className="DownloadManager__section"

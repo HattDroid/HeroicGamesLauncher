@@ -157,10 +157,7 @@ const Gamescope = () => {
   if (fetching) {
     return (
       <UpdateComponent
-        message={t(
-          'settings.gamescope.searchMsg',
-          'Searching for gamescope executable.'
-        )}
+        message={t('settings.gamescope.searchMsg')}
       />
     )
   }
@@ -169,15 +166,10 @@ const Gamescope = () => {
     return (
       <Alert variant="error">
         {window.isFlatpak
-          ? t(
-              'setting.gamescope.warningFlatpak',
-              "We could not find a compatible version of gamescope. Install gamescope's flatpak package with runtime {{runtimeVersion}} and restart Zero.",
-              { runtimeVersion: window.flatpakRuntimeVersion }
-            )
-          : t(
-              'setting.gamescope.missingMsg',
-              'We could not find gamescope on the PATH. Install it or add it to the PATH.'
-            )}
+          ? t('setting.gamescope.warningFlatpak', {
+            runtimeVersion: window.flatpakRuntimeVersion
+          })
+          : t('setting.gamescope.missingMsg')}
       </Alert>
     )
   }
@@ -185,27 +177,27 @@ const Gamescope = () => {
   const upscaleMethods = [
     { name: 'AMD FidelityFX™ Super Resolution 1.0 (FSR)', value: 'fsr' },
     {
-      name: t('options.gamescope.nis', 'NVIDIA image scale (NIS)'),
+      name: t('options.gamescope.nis'),
       value: 'nis'
     },
     {
-      name: t('options.gamescope.interger', 'Interger Upscale'),
+      name: t('options.gamescope.interger'),
       value: 'integer'
     },
-    { name: t('options.gamescope.stretch', 'Stretch image'), value: 'stretch' }
+    { name: t('options.gamescope.stretch'), value: 'stretch' }
   ]
 
   const windowTypes = [
     {
-      name: t('options.gamescope.fullscreen', 'Fullscreen'),
+      name: t('options.gamescope.fullscreen'),
       value: 'fullscreen'
     },
     {
-      name: t('options.gamescope.borderless', 'Borderless'),
+      name: t('options.gamescope.borderless'),
       value: 'borderless'
     },
     {
-      name: t('options.gamescope.windowed', 'Windowed'),
+      name: t('options.gamescope.windowed'),
       value: 'windowed'
     }
   ]
@@ -214,27 +206,21 @@ const Gamescope = () => {
     <div className="gamescopeSettings">
       <SettingsCard
         glyph={MonitorCog}
-        title={t('settings.section.gamescopeUpscaling', 'Upscaling')}
+        title={t('settings.section.gamescopeUpscaling')}
       >
         <ToggleSwitch
           htmlId="gamescopeUpscaleToggle"
           {...flag('enableUpscaling')}
           handleChange={toggleUpscaling}
-          title={t('setting.gamescope.enableUpscaling', 'Enables upscaling')}
-          description={t(
-            'setting.gamescope.enableUpscaling-description',
-            'Scale the game below native resolution and upscale it'
-          )}
+          title={t('setting.gamescope.enableUpscaling')}
+          description={t('setting.gamescope.enableUpscaling-description')}
         />
         {gamescope.enableUpscaling && (
           <>
             <SelectField
-              label={t('options.gamescope.upscaleMethod', 'Upscale method')}
+              label={t('options.gamescope.upscaleMethod')}
               htmlId="upscaleMethod"
-              info={t(
-                'help.gamescope.upscaleMethod',
-                'The upscaling method gamescope should use.'
-              )}
+              info={t('help.gamescope.upscaleMethod')}
               onChange={(event) => update({ upscaleMethod: event.target.value })}
               value={gamescope.upscaleMethod}
             >
@@ -248,19 +234,13 @@ const Gamescope = () => {
               <div className="row">
                 <TextInputField
                   {...number('gameWidth')}
-                  label={t('options.gamescope.gameWidth', 'Game width')}
-                  info={t(
-                    'help.gamescope.gameWidth',
-                    'The width resolution used by the game. A 16:9 aspect ratio is assumed by gamescope.'
-                  )}
+                  label={t('options.gamescope.gameWidth')}
+                  info={t('help.gamescope.gameWidth')}
                 />
                 <TextInputField
                   {...number('gameHeight')}
-                  label={t('options.gamescope.gameHeight', 'Game height')}
-                  info={t(
-                    'help.gamescope.gameHeight',
-                    'The height resolution used by the game. A 16:9 aspect ratio is assumed by gamescope.'
-                  )}
+                  label={t('options.gamescope.gameHeight')}
+                  info={t('help.gamescope.gameHeight')}
                 />
               </div>
               <div className="presetChips">
@@ -271,19 +251,13 @@ const Gamescope = () => {
               <div className="row">
                 <TextInputField
                   {...number('upscaleWidth')}
-                  label={t('options.gamescope.upscaleWidth', 'Upscale width')}
-                  info={t(
-                    'help.gamescope.upscaleWidth',
-                    'The width resolution used by gamescope. A 16:9 aspect ratio is assumed.'
-                  )}
+                  label={t('options.gamescope.upscaleWidth')}
+                  info={t('help.gamescope.upscaleWidth')}
                 />
                 <TextInputField
                   {...number('upscaleHeight')}
-                  label={t('options.gamescope.upscaleHeight', 'Upscale height')}
-                  info={t(
-                    'help.gamescope.upscaleHeight',
-                    'The height resolution used by gamescope. A 16:9 aspect ratio is assumed.'
-                  )}
+                  label={t('options.gamescope.upscaleHeight')}
+                  info={t('help.gamescope.upscaleHeight')}
                 />
               </div>
               <div className="presetChips">
@@ -296,7 +270,7 @@ const Gamescope = () => {
                   title={monitor && `${monitor.width}x${monitor.height}`}
                   onClick={() => void detectResolution()}
                 >
-                  {t('options.gamescope.monitorResolution', 'Monitor')}
+                  {t('options.gamescope.monitorResolution')}
                 </Chip>
                 {resolutionChips(
                   UPSCALE_RESOLUTIONS,
@@ -306,12 +280,9 @@ const Gamescope = () => {
               </div>
             </div>
             <SelectField
-              label={t('options.gamescope.windowType', 'Window type')}
+              label={t('options.gamescope.windowType')}
               htmlId="windowType"
-              info={t(
-                'help.gamescope.windowType',
-                'How gamescope displays the game window.'
-              )}
+              info={t('help.gamescope.windowType')}
               onChange={(event) => update({ windowType: event.target.value })}
               value={gamescope.windowType}
             >
@@ -327,37 +298,25 @@ const Gamescope = () => {
 
       <SettingsCard
         glyph={Gauge}
-        title={t('settings.section.gamescopeLimiter', 'Frame limiter')}
+        title={t('settings.section.gamescopeLimiter')}
       >
         <ToggleSwitch
           htmlId="gamescopeLimiterToggle"
           {...flag('enableLimiter')}
-          title={t('setting.gamescope.enableLimiter', 'Enable FPS limiter')}
-          description={t(
-            'setting.gamescope.enableLimiter-description',
-            'Cap the frame rate through gamescope'
-          )}
+          title={t('setting.gamescope.enableLimiter')}
+          description={t('setting.gamescope.enableLimiter-description')}
         />
         {gamescope.enableLimiter && (
           <div className="row">
             <TextInputField
               {...number('fpsLimiter', 3)}
-              label={t('options.gamescope.fpsLimiter', 'FPS limiter')}
-              info={t(
-                'help.gamescope.fpsLimiter',
-                'The frame rate limit gamescope should limit per second.'
-              )}
+              label={t('options.gamescope.fpsLimiter')}
+              info={t('help.gamescope.fpsLimiter')}
             />
             <TextInputField
               {...number('fpsLimiterNoFocus', 3)}
-              label={t(
-                'options.gamescope.fpsLimiterNoFocus',
-                'FPS limiter (no focus)'
-              )}
-              info={t(
-                'help.gamescope.fpsLimiterNoFocus',
-                'The frame rate limit gamescope should limit per second if the game is not focused.'
-              )}
+              label={t('options.gamescope.fpsLimiterNoFocus')}
+              info={t('help.gamescope.fpsLimiterNoFocus')}
             />
           </div>
         )}
@@ -365,69 +324,45 @@ const Gamescope = () => {
 
       <SettingsCard
         glyph={SlidersHorizontal}
-        title={t('settings.section.gamescopeDisplay', 'Display')}
+        title={t('settings.section.gamescopeDisplay')}
       >
         <ToggleSwitch
           htmlId="gamescopeForceGrabCursorToggle"
           {...flag('enableForceGrabCursor')}
-          title={t(
-            'setting.gamescope.enableForceGrabCursor',
-            'Enable force grab cursor'
-          )}
-          info={t(
-            'help.gamescope.forceGrabCursor',
-            'Always use relative mouse mode instead of flipping dependent on cursor visibility. (useful for when applications keep losing focus)'
-          )}
+          title={t('setting.gamescope.enableForceGrabCursor')}
+          info={t('help.gamescope.forceGrabCursor')}
         />
         <ToggleSwitch
           htmlId="gamescopeHDRToggle"
           {...flag('enableHDR')}
-          title={t('setting.gamescope.enableHDR', 'Enable HDR')}
-          info={t(
-            'help.gamescope.hdr',
-            'Ask gamescope to enable HDR output. The display, compositor and game must support HDR.'
-          )}
+          title={t('setting.gamescope.enableHDR')}
+          info={t('help.gamescope.hdr')}
         />
         <ToggleSwitch
           htmlId="gamescopeAdaptiveSyncToggle"
           {...flag('enableAdaptiveSync')}
-          title={t(
-            'setting.gamescope.enableAdaptiveSync',
-            'Enable adaptive sync (VRR)'
-          )}
-          info={t(
-            'help.gamescope.adaptiveSync',
-            'Enable variable refresh rate for the game window when supported by the display.'
-          )}
+          title={t('setting.gamescope.enableAdaptiveSync')}
+          info={t('help.gamescope.adaptiveSync')}
         />
       </SettingsCard>
 
       <SettingsCard
         glyph={TerminalSquare}
-        title={t(
-          'settings.section.gamescopeAdditionalOptions',
-          'Additional options'
-        )}
+        title={t('settings.section.gamescopeAdditionalOptions')}
       >
         <TextInputField
-          label={t('options.gamescope.additionalOptions', 'Additional options')}
+          label={t('options.gamescope.additionalOptions')}
           htmlId="additionalOptions"
           placeholder=""
           value={additionalOptions}
-          info={t(
-            'help.gamescope.additionalOptions',
-            'Additional commandline flags to pass into gamescope.'
-          )}
+          info={t('help.gamescope.additionalOptions')}
           onChange={setAdditionalOptions}
           onBlur={(event) =>
             update({ additionalOptions: event.currentTarget.value })
           }
         />
         <Alert variant="warning">
-          {t(
-            'setting.gamescope.additionalOptionsWarning',
-            'Options are passed to gamescope as-is. Invalid or unsupported flags can prevent the game from launching.'
-          )}{' '}
+          {t('setting.gamescope.additionalOptionsWarning')}{' '}
           <a
             className="underlined"
             href=""
@@ -436,10 +371,7 @@ const Gamescope = () => {
               void window.api.openExternalUrl(GAMESCOPE_DOCS_URL)
             }}
           >
-            {t(
-              'setting.gamescope.additionalOptionsDocs',
-              'Check the gamescope documentation'
-            )}
+            {t('setting.gamescope.additionalOptionsDocs')}
           </a>
         </Alert>
       </SettingsCard>

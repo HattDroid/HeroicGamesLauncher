@@ -73,7 +73,7 @@ export const useLaunchOptions = ({
         option.name === 'Default' &&
         option.parameters === ''
       ) {
-        return t('launch.default', 'Default')
+        return t('launch.default')
       }
       switch (option.type) {
         case undefined:

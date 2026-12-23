@@ -71,16 +71,12 @@ function showErrorInFrontend(props: {
 }) {
   const error = props.adding
     ? i18next.t('box.error.add.steam.body', {
-        defaultValue:
-          'Adding {{game}} to Steam failed with:{{newLine}} {{error}}',
         game: props.gameTitle,
         newLine: '\n',
         error: props.error,
         interpolation: { escapeValue: false }
       })
     : i18next.t('box.error.remove.steam.body', {
-        defaultValue:
-          'Removing {{game}} from Steam failed with:{{newLine}} {{error}}',
         game: props.gameTitle,
         newLine: '\n',
         error: props.error,
@@ -88,11 +84,8 @@ function showErrorInFrontend(props: {
       })
 
   const title = props.adding
-    ? i18next.t('box.error.add.steam.title', 'Error Adding Game to Steam')
-    : i18next.t(
-        'box.error.remove.steam.title',
-        'Error removing game from Steam'
-      )
+    ? i18next.t('box.error.add.steam.title')
+    : i18next.t('box.error.remove.steam.title')
 
   showDialogBoxModalAuto({ title, message: error, type: 'ERROR' })
 }
@@ -109,48 +102,23 @@ type SteamMessage =
 function notifyFrontend(kind: SteamMessage, game: string) {
   const messages: Record<SteamMessage, () => string> = {
     already: () =>
-      i18next.t('notify.finished.add.steam.already', {
-        defaultValue: '{{game}} is already added to Steam.',
-        game
-      }),
+      i18next.t('notify.finished.add.steam.already', { game }),
     added: () =>
-      i18next.t('notify.finished.add.steam.success-no-restart', {
-        defaultValue: '{{game}} was successfully added to Steam.',
-        game
-      }),
+      i18next.t('notify.finished.add.steam.success-no-restart', { game }),
     'added-restart': () =>
-      i18next.t('notify.finished.add.steam.success', {
-        defaultValue:
-          '{{game}} was successfully added to Steam. A restart of Steam is required for changes to take effect.',
-        game
-      }),
+      i18next.t('notify.finished.add.steam.success', { game }),
     'added-partly': () =>
-      i18next.t('notify.finished.add.steam.corrupt', {
-        defaultValue:
-          '{{game}} could not be added to all found Steam users. See logs for more info. A restart of Steam is required for changes to take effect.',
-        game
-      }),
+      i18next.t('notify.finished.add.steam.corrupt', { game }),
     removed: () =>
-      i18next.t('notify.finished.remove.steam.success-no-restart', {
-        defaultValue: '{{game}} was successfully removed from Steam.',
-        game
-      }),
+      i18next.t('notify.finished.remove.steam.success-no-restart', { game }),
     'removed-restart': () =>
-      i18next.t('notify.finished.remove.steam.success', {
-        defaultValue:
-          '{{game}} was successfully removed from Steam. A restart of Steam is required for changes to take effect.',
-        game
-      }),
+      i18next.t('notify.finished.remove.steam.success', { game }),
     'removed-partly': () =>
-      i18next.t('notify.finished.remove.steam.corrupt', {
-        defaultValue:
-          '{{game}} could not be removed from all found Steam users. See logs for more info. A restart of Steam is required for changes to take effect.',
-        game
-      })
+      i18next.t('notify.finished.remove.steam.corrupt', { game })
   }
   const title = kind.startsWith('removed')
-    ? i18next.t('notify.finished.remove.steam.title', 'Removed from Steam')
-    : i18next.t('notify.finished.add.steam.title', 'Added to Steam')
+    ? i18next.t('notify.finished.remove.steam.title')
+    : i18next.t('notify.finished.add.steam.title')
 
   notify({ body: messages[kind](), title })
 }
@@ -385,14 +353,8 @@ function showSteamRunningError(props: {
   enableSteamClientApiOnNextStart(props.steamPath)
 
   const error = isSteamDeckGameMode
-    ? i18next.t('box.error.steam.running-gamemode', {
-        defaultValue:
-          'A one-time Steam restart is required before Zero can manage Steam shortcuts on this device. Restart Steam and try again.'
-      })
-    : i18next.t('box.error.steam.running', {
-        defaultValue:
-          'Steam is running. Close Steam and try again, or restart Steam once to let Zero manage shortcuts while Steam is running.'
-      })
+    ? i18next.t('box.error.steam.running-gamemode')
+    : i18next.t('box.error.steam.running')
 
   logError(
     `Can't ${props.adding ? 'add' : 'remove'} "${props.gameTitle}" ${

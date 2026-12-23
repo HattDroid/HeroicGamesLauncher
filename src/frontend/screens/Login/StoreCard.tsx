@@ -68,20 +68,16 @@ export default function StoreCard({
 
   function handleLogout() {
     showDialogModal({
-      title: t('login.logout_confirm.title', 'Log out?'),
-      message: t(
-        'login.logout_confirm.message',
-        'Are you sure you want to log out of {{store}}?',
-        { store: title }
-      ),
+      title: t('login.logout_confirm.title'),
+      message: t('login.logout_confirm.message', { store: title }),
       buttons: [
         {
-          text: t('userselector.logout', 'Logout'),
+          text: t('userselector.logout'),
           onClick: () => {
             void performLogout()
           }
         },
-        { text: t('button.cancel', 'Cancel') }
+        { text: t('button.cancel') }
       ],
       type: 'MESSAGE'
     })
@@ -100,14 +96,12 @@ export default function StoreCard({
       title={user}
     >
       {displayName
-        ? t('login.status.connected_as', 'Connected as {{user}}', {
-            user: displayName
-          })
-        : t('login.status.connected', 'Connected')}
+        ? t('login.status.connected_as', { user: displayName })
+        : t('login.status.connected')}
     </Badge>
   ) : (
     <Badge variant="neutral" glyph={Circle} className="storeCard__status">
-      {t('login.status.not_connected', 'Not connected')}
+      {t('login.status.not_connected')}
     </Badge>
   )
 
@@ -120,7 +114,7 @@ export default function StoreCard({
       onClick={openStore}
       className="storeCard__browse"
     >
-      {t('login.browse_store', 'Browse store')}
+      {t('login.browse_store')}
     </Button>
   )
 
@@ -153,8 +147,8 @@ export default function StoreCard({
                   className="storeCard__logout"
                 >
                   {isLoggingOut
-                    ? `${t('userselector.logging_out', 'Logging out')}...`
-                    : t('userselector.logout', 'Logout')}
+                    ? `${t('userselector.logging_out')}...`
+                    : t('userselector.logout')}
                 </Button>
               </div>
             ) : (
@@ -172,7 +166,7 @@ export default function StoreCard({
                   onClick={login}
                   className="storeCard__login"
                 >
-                  {t('login.button', 'Log in')}
+                  {t('login.button')}
                 </Button>
                 {browseStoreButton}
                 {alternativeLoginAction && (
@@ -183,7 +177,7 @@ export default function StoreCard({
                     onClick={alternativeLoginAction}
                     className="storeCard__alternativeLogin"
                   >
-                    {t('login.alternative_method', 'Alternative login')}
+                    {t('login.alternative_method')}
                   </Button>
                 )}
               </div>

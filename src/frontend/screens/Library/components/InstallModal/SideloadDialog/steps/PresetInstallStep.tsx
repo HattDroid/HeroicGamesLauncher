@@ -56,7 +56,7 @@ export default function PresetInstallStep({
   const logContent = useInstallerLog(appName, phase === 'running')
   const cancelButton = (
     <Button variant="ghost" onClick={onCancel}>
-      {t('sideload.presets.cancel', 'Cancel')}
+      {t('sideload.presets.cancel')}
     </Button>
   )
 
@@ -72,17 +72,10 @@ export default function PresetInstallStep({
       <div className="sideloadPresetInstall">
         {status(
           CircleCheck,
-          t(
-            'sideload.presets.done',
-            'Executable found, you can finish the setup.'
-          )
+          t('sideload.presets.done')
         )}
         <p className="sideloadPresetInstall__hint">
-          {t(
-            'sideload.presets.next-steps',
-            'Open {{title}}, sign in, install a game there, then return to this page and use "Scan games" to add it to Zero.',
-            { title: presetTitle }
-          )}
+          {t('sideload.presets.next-steps', { title: presetTitle })}
         </p>
       </div>
     )
@@ -96,24 +89,15 @@ export default function PresetInstallStep({
           variant="error"
           title={
             notFound
-              ? t(
-                  'sideload.presets.not-found.title',
-                  "We couldn't find the installed app"
-                )
-              : t('sideload.presets.error.title', 'Something went wrong')
+              ? t('sideload.presets.not-found.title')
+              : t('sideload.presets.error.title')
           }
         >
           {notFound
-            ? t(
-                'sideload.presets.not-found.description',
-                "The installer finished, but Zero couldn't locate {{title}} in the Wine prefix. You can try again, or select the executable manually.",
-                { title: presetTitle }
-              )
-            : t(
-                'sideload.presets.error.description',
-                'Zero could not finish setting up {{title}}. You can try again or select the executable manually.',
-                { title: presetTitle }
-              )}
+            ? t('sideload.presets.not-found.description', {
+              title: presetTitle
+            })
+            : t('sideload.presets.error.description', { title: presetTitle })}
           {!notFound && error ? (
             <span className="sideloadPresetInstall__errorDetail">{error}</span>
           ) : null}
@@ -121,28 +105,22 @@ export default function PresetInstallStep({
         <div className="sideloadPresetInstall__actions">
           {notFound ? (
             <Button variant="primary" onClick={onCheckAgain}>
-              {t('sideload.presets.check-again', 'Check again')}
+              {t('sideload.presets.check-again')}
             </Button>
           ) : (
             <Button variant="secondary" onClick={onRetry}>
-              {t('sideload.presets.retry', 'Try again')}
+              {t('sideload.presets.retry')}
             </Button>
           )}
           <Button
             variant={notFound ? 'secondary' : 'primary'}
             onClick={onSelectManually}
           >
-            {t(
-              'sideload.presets.select-manually',
-              'Select executable manually'
-            )}
+            {t('sideload.presets.select-manually')}
           </Button>
           {canRetryInteractive && (
             <Button variant="ghost" onClick={onRetryInteractive}>
-              {t(
-                'sideload.presets.retry-interactive',
-                'Run installer interactively'
-              )}
+              {t('sideload.presets.retry-interactive')}
             </Button>
           )}
           {cancelButton}
@@ -152,10 +130,7 @@ export default function PresetInstallStep({
   }
 
   if (phase === 'downloading') {
-    const label = t(
-      'sideload.presets.downloading',
-      'Downloading the installer…'
-    )
+    const label = t('sideload.presets.downloading')
     return (
       <div className="sideloadPresetInstall">
         {status(MonitorDown, label)}
@@ -166,11 +141,7 @@ export default function PresetInstallStep({
           label={label}
         />
         <p className="sideloadPresetInstall__hint">
-          {t(
-            'sideload.presets.downloading-hint',
-            'Zero downloads {{title}} directly from the official vendor endpoint. Nothing is bundled with the app.',
-            { title: presetTitle }
-          )}
+          {t('sideload.presets.downloading-hint', { title: presetTitle })}
         </p>
         <div className="sideloadPresetInstall__actions">{cancelButton}</div>
       </div>
@@ -182,32 +153,22 @@ export default function PresetInstallStep({
       <div className="sideloadPresetInstall sideloadPresetInstall--running">
         {status(
           LoaderCircle,
-          t(
-            'sideload.presets.running.title',
-            'Complete the {{title}} installation',
-            { title: presetTitle }
-          ),
+          t('sideload.presets.running.title', { title: presetTitle }),
           'spinner'
         )}
         <p className="sideloadPresetInstall__hint">
-          {t(
-            'sideload.presets.running.description',
-            'Finish the installer in the window that just opened. If the installer launches {{title}} at the end, close it so Zero can continue. You can also continue now and pick the executable manually.',
-            { title: presetTitle }
-          )}
+          {t('sideload.presets.running.description', { title: presetTitle })}
         </p>
         {showInstallerNotice && (
           <Alert variant="warning" className="sideloadPresetNote">
-            {t(
-              'sideload.presets.macos-installer-notice',
-              "macOS: the installer starts {{title}} at the end. That window can stay blank because the installer doesn't use Zero's graphics settings. Close it, finish the setup, and start {{title}} from Zero.",
-              { title: presetTitle }
-            )}
+            {t('sideload.presets.macos-installer-notice', {
+              title: presetTitle
+            })}
           </Alert>
         )}
         <div className="sideloadPresetInstall__actions">
           <Button variant="secondary" onClick={onContinue}>
-            {t('sideload.presets.continue', 'Continue anyway')}
+            {t('sideload.presets.continue')}
           </Button>
           {cancelButton}
         </div>
@@ -216,10 +177,7 @@ export default function PresetInstallStep({
             <LogPanel content={logContent} />
           ) : (
             <span className="sideloadPresetInstall__logPlaceholder">
-              {t(
-                'sideload.presets.running.waiting-log',
-                'Waiting for installer output…'
-              )}
+              {t('sideload.presets.running.waiting-log')}
             </span>
           )}
         </div>
@@ -232,14 +190,11 @@ export default function PresetInstallStep({
       {phase === 'detecting'
         ? status(
             Search,
-            t(
-              'sideload.presets.detecting',
-              'Looking for the installed application…'
-            )
+            t('sideload.presets.detecting')
           )
         : status(
             TriangleAlert,
-            t('sideload.presets.preparing', 'Preparing the installer…')
+            t('sideload.presets.preparing')
           )}
       <div className="sideloadPresetInstall__actions">{cancelButton}</div>
     </div>

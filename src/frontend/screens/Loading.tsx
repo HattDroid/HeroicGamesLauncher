@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 const Loading = function () {
   const { t } = useTranslation()
-  return <UpdateComponent message={t('label.loading', 'Loading')} />
+  return <UpdateComponent message={t('label.loading')} />
 }
 
 export default Loading

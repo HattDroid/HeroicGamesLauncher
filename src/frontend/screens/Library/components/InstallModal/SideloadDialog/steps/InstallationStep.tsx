@@ -30,10 +30,8 @@ export default function InstallationStep({
           <Icon glyph={LoaderCircle} size="lg" className="spinner" />
           <span>
             {title
-              ? t('sideload.install.installing', 'Installing {{title}}…', {
-                  title
-                })
-              : t('button.running-setup', 'Running installer...')}
+              ? t('sideload.install.installing', { title })
+              : t('button.running-setup')}
           </span>
         </div>
 
@@ -42,10 +40,7 @@ export default function InstallationStep({
             <LogPanel content={logContent} />
           ) : (
             <span className="sideloadInstallation__logPlaceholder">
-              {t(
-                'sideload.install.waiting-log',
-                'Waiting for installer output…'
-              )}
+              {t('sideload.install.waiting-log')}
             </span>
           )}
         </div>
@@ -56,7 +51,7 @@ export default function InstallationStep({
             icon={<Icon glyph={SkipForward} size="md" />}
             onClick={onSkip}
           >
-            {t('button.skip-waiting', 'Skip waiting')}
+            {t('button.skip-waiting')}
           </Button>
         </div>
       </div>
@@ -69,20 +64,14 @@ export default function InstallationStep({
         options={[
           {
             icon: <Icon glyph={MonitorDown} size="xl" />,
-            title: t('button.run-installer.title', 'Run installer'),
-            subtitle: t(
-              'button.run-installer.subtitle',
-              'The game comes with an installer I need to run before I can play it'
-            ),
+            title: t('button.run-installer.title'),
+            subtitle: t('button.run-installer.subtitle'),
             onClick: handleRunExe
           },
           {
             icon: <Icon glyph={SkipForward} size="xl" />,
-            title: t('button.skip-installer.title', 'Skip'),
-            subtitle: t(
-              'button.skip-installer.subtitle',
-              'I already have a game executable I can run to play the game'
-            ),
+            title: t('button.skip-installer.title'),
+            subtitle: t('button.skip-installer.subtitle'),
             onClick: onSkip
           }
         ]}

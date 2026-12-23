@@ -106,9 +106,7 @@ const DLC = ({ dlc, runner, mainAppInfo, onClose }: DLCProps) => {
             className="action"
             onClick={() => mainAction()}
             title={`${
-              isInstalled
-                ? t('button.uninstall', 'Uninstall')
-                : t('button.install', 'Install')
+              isInstalled ? t('button.uninstall') : t('button.install')
             } (${title})`}
           >
             {isInstalled ? <StopIcon /> : <DownIcon />}
@@ -118,7 +116,7 @@ const DLC = ({ dlc, runner, mainAppInfo, onClose }: DLCProps) => {
           <SvgButton
             className="action"
             onClick={() => mainAction()}
-            title={`${t('button.cancel', 'Cancel')} (${title})`}
+            title={`${t('button.cancel')} (${title})`}
           >
             <StopIconAlt />
           </SvgButton>
@@ -147,9 +145,9 @@ const DlcList = ({ dlcs, runner, mainAppInfo, onClose }: Props) => {
     <div className="dlcList">
       {dlcs.length > 0 && (
         <div className="dlcHeader">
-          <span className="title">{t('dlc.title', 'Title')}</span>
-          <span className="size">{t('dlc.size', 'Size')}</span>
-          <span className="actions">{t('dlc.actions', 'Actions')}</span>
+          <span className="title">{t('dlc.title')}</span>
+          <span className="size">{t('dlc.size')}</span>
+          <span className="actions">{t('dlc.actions')}</span>
         </div>
       )}
       {dlcs.length > 0 &&
@@ -165,7 +163,7 @@ const DlcList = ({ dlcs, runner, mainAppInfo, onClose }: Props) => {
           )
         })}
       {dlcs.length === 0 && (
-        <div className="noDlcFound">{t('dlc.noDlcFound', 'No DLCs found')}</div>
+        <div className="noDlcFound">{t('dlc.noDlcFound')}</div>
       )}
     </div>
   )

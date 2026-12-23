@@ -249,7 +249,6 @@
         "status": "Status"
       },
       "title": "Downloads",
-      "ETA": "Geschätzte Zeit",
       "empty": {
         "queue": {
           "description": "Downloads die Du startest, während ein anderer läuft, warten hier.",
@@ -685,7 +684,6 @@
             "title": "Log-Datei hochladen?",
             "content": "Möchtest du „{{name}}“ wirklich hochladen?"
           },
-          "delete": "Löschung von Log-Dateien anfordern",
           "button": "Log-Datei hochladen",
           "done": {
             "content": "Hochgeladen zu {{url}} (URL wurde in dir Zwischenablage kopiert)",

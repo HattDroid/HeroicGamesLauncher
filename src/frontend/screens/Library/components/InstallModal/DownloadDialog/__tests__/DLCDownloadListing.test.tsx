@@ -2,10 +2,7 @@
  * @jest-environment jsdom
  */
 import { fireEvent, render, screen } from '@testing-library/react'
-import { createInstance } from 'i18next'
-import { I18nextProvider } from 'react-i18next'
 import { DLCInfo } from 'common/types/legendary'
-import { translation } from '../../../../../../../../public/locales/en.json'
 import { DLCDownloadListing } from '../DLCDownloadListing'
 
 const dlcs = [
@@ -13,28 +10,13 @@ const dlcs = [
   { app_name: 'dlc-2', title: 'DLC Two' }
 ] as DLCInfo[]
 
-const i18n = createInstance()
-
-beforeAll(async () => {
-  await i18n.init({
-    lng: 'en',
-    ns: ['translation'],
-    defaultNS: 'translation',
-    resources: { en: { translation } },
-    interpolation: { escapeValue: false },
-    react: { useSuspense: false }
-  })
-})
-
 const renderPanel = (dlcsToInstall: string[], setDlcsToInstall = jest.fn()) =>
   render(
-    <I18nextProvider i18n={i18n}>
-      <DLCDownloadListing
-        DLCList={dlcs}
-        dlcsToInstall={dlcsToInstall}
-        setDlcsToInstall={setDlcsToInstall}
-      />
-    </I18nextProvider>
+    <DLCDownloadListing
+      DLCList={dlcs}
+      dlcsToInstall={dlcsToInstall}
+      setDlcsToInstall={setDlcsToInstall}
+    />
   )
 
 const masterCheckbox = () => {

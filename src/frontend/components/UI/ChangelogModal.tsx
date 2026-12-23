@@ -36,7 +36,7 @@ export function ChangelogModal({ onClose }: Props) {
               href={release.html_url}
               external
             >
-              {t('changelog.view_full', 'View full changelog on GitHub')}
+              {t('changelog.view_full')}
             </Link>
           )}
         </ModalContent>

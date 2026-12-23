@@ -47,26 +47,21 @@ const CategorySettings = () => {
           tone="destructive"
           onClose={() => setCategoryToDelete('')}
         >
-          <ModalHeader>{t('category-settings.warning', 'Warning')}</ModalHeader>
-          <ModalContent>
-            {t(
-              'category-settings.delete-question',
-              'Proceeding will permanently remove this category and unassign it from all games. Continue?'
-            )}
-          </ModalContent>
+          <ModalHeader>{t('category-settings.warning')}</ModalHeader>
+          <ModalContent>{t('category-settings.delete-question')}</ModalContent>
           <ModalFooter>
             <Button variant="dangerSubtle" onClick={handleRemoveCategory}>
-              {t('category-settings.remove-category', 'Remove category')}
+              {t('category-settings.remove-category')}
             </Button>
             <Button variant="secondary" onClick={() => setCategoryToDelete('')}>
-              {t('category-settings.cancel', 'Cancel')}
+              {t('category-settings.cancel')}
             </Button>
           </ModalFooter>
         </Modal>
       )}
       <div className="CategorySettings__row">
         <TextInputField
-          label={t('category-settings.new-category', 'New category')}
+          label={t('category-settings.new-category')}
           htmlId="new-category-input"
           onChange={setNewCategory}
           value={newCategory}
@@ -79,7 +74,7 @@ const CategorySettings = () => {
           disabled={!name || categories.includes(name)}
           className="CategorySettings__addButton"
         >
-          {t('category-settings.add-new-category', 'Add new category')}
+          {t('category-settings.add-new-category')}
         </Button>
       </div>
       <Divider className="CategorySettings__divider" />
@@ -99,7 +94,7 @@ const CategorySettings = () => {
             <Button
               size="sm"
               variant="dangerSubtle"
-              title={t('category-settings.remove-category', 'Remove category')}
+              title={t('category-settings.remove-category')}
               onClick={() => setCategoryToDelete(category)}
               icon={<Icon glyph={Trash2} size="md" />}
             />

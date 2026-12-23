@@ -40,9 +40,9 @@ describe('formatMeasured', () => {
   })
 
   it('renders an em dash when the value is unknown', () => {
-    expect(formatMeasured(undefined, MEBIBYTES)).toBe('—')
-    expect(formatMeasured(null, MEBIBYTES)).toBe('—')
-    expect(formatMeasured(Number.NaN, MEBIBYTES)).toBe('—')
+    expect(formatMeasured(undefined, MEBIBYTES)).toBe('-')
+    expect(formatMeasured(null, MEBIBYTES)).toBe('-')
+    expect(formatMeasured(Number.NaN, MEBIBYTES)).toBe('-')
   })
 })
 
@@ -57,7 +57,7 @@ describe('formatSpeed wrapper', () => {
   })
 
   it('keeps the em dash in MB mode', () => {
-    expect(formatSpeed(undefined, 'mb')).toBe('—')
+    expect(formatSpeed(undefined, 'mb')).toBe('-')
     expect(formatSpeed(undefined, 'mb')).not.toContain('NaN')
   })
 
@@ -136,8 +136,8 @@ describe('formatSize', () => {
 
   it('renders zero and unknown values', () => {
     expect(formatSize(0, 'mb')).toBe('0\u00A0B')
-    expect(formatSize(undefined, 'mib')).toBe('—')
-    expect(formatSize(null, 'mib')).toBe('—')
+    expect(formatSize(undefined, 'mib')).toBe('-')
+    expect(formatSize(null, 'mib')).toBe('-')
   })
 })
 

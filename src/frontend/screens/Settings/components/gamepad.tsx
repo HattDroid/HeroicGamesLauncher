@@ -26,7 +26,7 @@ export const GamepadDeadzone = () => {
         setDeadzone(value)
         updateGamepadActions()
       }}
-      label={t('setting.gamepad-deadzone', 'Stick deadzone')}
+      label={t('setting.gamepad-deadzone')}
       marks={[
         { value: 0, label: '0' },
         { value: 0.35, label: '0.35' }
@@ -58,10 +58,7 @@ export const GamePadDelayRepeat = () => {
           setActivationDelay(value)
           updateGamepadActions()
         }}
-        label={t(
-          'setting.gamepad-initial-repeat-delay',
-          'Gamepad input initial repeat delay'
-        )}
+        label={t('setting.gamepad-initial-repeat-delay')}
         marks={[
           { value: 50, label: '50 ms' },
           { value: 500, label: '500 ms' }
@@ -78,10 +75,7 @@ export const GamePadDelayRepeat = () => {
           setRepeatDelay(value)
           updateGamepadActions()
         }}
-        label={t(
-          'setting.gamepad-repeat-frequency',
-          'Gamepad input repeat frequency'
-        )}
+        label={t('setting.gamepad-repeat-frequency')}
         marks={[
           { value: 5, label: '5 ms' },
           { value: 150, label: '150 ms' }
@@ -125,16 +119,16 @@ export const GamepadButtonMapping = () => {
   const [mapping, setMapping] = useSetting('gamepadButtonMapping', {})
 
   const labels: Record<RemappableGamepadAction, string> = {
-    mainAction: t('settings.gamepad.button.main', 'Confirm / select'),
-    back: t('settings.gamepad.button.back', 'Back'),
-    altAction: t('settings.gamepad.button.alt', 'Play / install game'),
-    rightClick: t('settings.gamepad.button.context', 'Options menu'),
-    prevPage: t('settings.gamepad.button.prevPage', 'Page up'),
-    nextPage: t('settings.gamepad.button.nextPage', 'Page down'),
-    prevTab: t('settings.gamepad.button.prevTab', 'Previous tab'),
-    nextTab: t('settings.gamepad.button.nextTab', 'Next tab'),
-    enter: t('settings.gamepad.button.enter', 'Submit / open keyboard'),
-    guide: t('settings.gamepad.button.guide', 'Console mode')
+    mainAction: t('settings.gamepad.button.main'),
+    back: t('settings.gamepad.button.back'),
+    altAction: t('settings.gamepad.button.alt'),
+    rightClick: t('settings.gamepad.button.context'),
+    prevPage: t('settings.gamepad.button.prevPage'),
+    nextPage: t('settings.gamepad.button.nextPage'),
+    prevTab: t('settings.gamepad.button.prevTab'),
+    nextTab: t('settings.gamepad.button.nextTab'),
+    enter: t('settings.gamepad.button.enter'),
+    guide: t('settings.gamepad.button.guide')
   }
 
   const resolve = (action: RemappableGamepadAction) =>
@@ -183,13 +177,11 @@ export const GamepadButtonMapping = () => {
               {button.label}
             </option>
           ))}
-          <option value="none">
-            {t('settings.gamepad.button.unbound', 'Not bound')}
-          </option>
+          <option value="none">{t('settings.gamepad.button.unbound')}</option>
         </SelectField>
       ))}
       <Button variant="ghost" size="sm" onClick={reset}>
-        {t('settings.gamepad.button.reset', 'Reset to defaults')}
+        {t('settings.gamepad.button.reset')}
       </Button>
     </div>
   )
@@ -234,11 +226,11 @@ const batteryStatusLabel = (
 ) => {
   switch (status) {
     case 'Charging':
-      return t('settings.gamepad.detected.charging', 'Charging')
+      return t('settings.gamepad.detected.charging')
     case 'Discharging':
-      return t('settings.gamepad.detected.discharging', 'On battery')
+      return t('settings.gamepad.detected.discharging')
     case 'Full':
-      return t('settings.gamepad.detected.full', 'Full')
+      return t('settings.gamepad.detected.full')
     default:
       return status
   }
@@ -270,10 +262,7 @@ export const DetectedControllers = () => {
   if (!controllers.length && !batteries.length) {
     return (
       <p className="detectedControllers__empty">
-        {t(
-          'settings.gamepad.detected.empty',
-          'No controller detected. Press a button on it so the system reports it.'
-        )}
+        {t('settings.gamepad.detected.empty')}
       </p>
     )
   }
@@ -308,39 +297,39 @@ export const DetectedControllers = () => {
     return [
       <SettingRow
         key={`${key}-device`}
-        label={t('settings.gamepad.detected.device', 'Device')}
+        label={t('settings.gamepad.detected.device')}
       >
         <span>{pad.id.split(' (')[0] || pad.id}</span>
       </SettingRow>,
       <SettingRow
         key={`${key}-vendor`}
-        label={t('settings.gamepad.detected.vendor', 'Vendor / product')}
+        label={t('settings.gamepad.detected.vendor')}
       >
         <span>{vendor ? `${vendor} / ${product}` : '-'}</span>
       </SettingRow>,
       <SettingRow
         key={`${key}-mapping`}
-        label={t('settings.gamepad.detected.mapping', 'Browser mapping')}
+        label={t('settings.gamepad.detected.mapping')}
       >
         <span>
-          {pad.mapping || t('settings.gamepad.detected.custom', 'Custom')}
+          {pad.mapping || t('settings.gamepad.detected.custom')}
         </span>
       </SettingRow>,
       <SettingRow
         key={`${key}-layout`}
-        label={t('settings.gamepad.detected.layout', 'Zero layout')}
+        label={t('settings.gamepad.detected.layout')}
       >
         <span>{LAYOUT_LABELS[detectGamepadLayout(pad.id)]}</span>
       </SettingRow>,
       <SettingRow
         key={`${key}-slot`}
-        label={t('settings.gamepad.detected.index', 'Slot')}
+        label={t('settings.gamepad.detected.index')}
       >
         <span>{pad.index}</span>
       </SettingRow>,
       <SettingRow
         key={`${key}-id`}
-        label={t('settings.gamepad.detected.id', 'System id')}
+        label={t('settings.gamepad.detected.id')}
         layout="stacked"
       >
         <code className="detectedControllers__id">{pad.id}</code>
@@ -352,17 +341,14 @@ export const DetectedControllers = () => {
     <>
       {!controllers.length && (
         <p className="detectedControllers__empty">
-          {t(
-            'settings.gamepad.detected.notReported',
-            'The system reports a battery, but the controller is not visible to Zero yet. Press a button on it.'
-          )}
+          {t('settings.gamepad.detected.notReported')}
         </p>
       )}
       {controllerRows}
       {batteries.map((battery) => (
         <SettingRow
           key={`battery-${battery.name}`}
-          label={t('settings.gamepad.detected.battery', 'Battery')}
+          label={t('settings.gamepad.detected.battery')}
           layout="stacked"
         >
           <span>
@@ -374,7 +360,7 @@ export const DetectedControllers = () => {
       ))}
       <div className="detectedControllers__actions">
         <Button variant="ghost" size="sm" onClick={copyDetails}>
-          {t('settings.gamepad.detected.copy', 'Copy details')}
+          {t('settings.gamepad.detected.copy')}
         </Button>
       </div>
     </>

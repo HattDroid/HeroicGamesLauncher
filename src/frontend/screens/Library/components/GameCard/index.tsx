@@ -223,9 +223,9 @@ const FullGameCard = ({
 
   const itchioStatusLabel =
     itchioStatus === 'free'
-      ? t('itchio.status.free', 'Free')
+      ? t('itchio.status.free')
       : itchioStatus === 'unowned'
-        ? t('itchio.status.unowned', 'Not owned')
+        ? t('itchio.status.unowned')
         : ''
 
   function openGameDetails() {
@@ -240,42 +240,36 @@ const FullGameCard = ({
     const result = await window.api.itchioAddGameToCatalog(appName)
     if (result.status === 'done') {
       showDialogModal({
-        title: t('itchio.catalog.added.title', 'Added to your catalog'),
-        message: t(
-          'itchio.catalog.added.message',
-          'The game was added to your collection on itch.io.'
-        ),
-        buttons: [{ text: t2('box.ok', 'OK') }]
+        title: t('itchio.catalog.added.title'),
+        message: t('itchio.catalog.added.message'),
+        buttons: [{ text: t2('box.ok') }]
       })
       return
     }
     showDialogModal({
-      title: t('itchio.catalog.failed.title', 'Could not add to your catalog'),
+      title: t('itchio.catalog.failed.title'),
       message: result.error ?? '',
-      buttons: [{ text: t2('box.ok', 'OK') }]
+      buttons: [{ text: t2('box.ok') }]
     })
   }
 
   function openItchioLockedModal() {
     showDialogModal({
-      title: t('itchio.locked.title', 'Not available in Zero'),
-      message: t(
-        'itchio.locked.message',
-        "Zero can't install this game because you don't own it and it isn't free on itch.io. You can add it to your itch.io catalog to keep it in this library."
-      ),
+      title: t('itchio.locked.title'),
+      message: t('itchio.locked.message'),
       buttons: [
         {
-          text: t('itchio.locked.add', 'Add to catalog'),
+          text: t('itchio.locked.add'),
           onClick: () => void addItchioGameToCatalog()
         },
         {
-          text: t('itchio.locked.open', 'Open on itch.io'),
+          text: t('itchio.locked.open'),
           onClick: () => {
             if (gameInfo.store_url)
               window.api.openExternalUrl(gameInfo.store_url)
           }
         },
-        { text: t2('box.cancel', 'Cancel') }
+        { text: t2('box.cancel') }
       ]
     })
   }
@@ -306,19 +300,13 @@ const FullGameCard = ({
     if (!isInstallable) {
       return {
         action: 'unavailable',
-        label: t(
-          'label.game.not-installable-game',
-          'Game is NOT Installable'
-        )
+        label: t('label.game.not-installable-game')
       }
     }
     if (status === 'notSupportedGame') {
       return {
         action: 'unavailable',
-        label: t(
-          'label.game.third-party-game',
-          'Third-Party Game NOT Supported'
-        )
+        label: t('label.game.third-party-game')
       }
     }
     if (isUninstalling) {
@@ -327,7 +315,7 @@ const FullGameCard = ({
     if (isQueued) {
       return {
         action: 'queue',
-        label: t('button.queue.remove', 'Remove from Queue'),
+        label: t('button.queue.remove'),
         onClick: handleRemoveFromQueue
       }
     }
@@ -350,11 +338,9 @@ const FullGameCard = ({
     if (isInstalled) {
       return {
         action: notAvailable ? 'unavailable' : 'play',
-        label: notAvailable
-          ? t('status.unavailable', 'Not available')
-          : t('button.play', 'Play'),
+        label: notAvailable ? t('status.unavailable') : t('button.play'),
         title: notAvailable
-          ? t('status.unavailable', 'Not available')
+          ? t('status.unavailable')
           : `${t('label.playing.start')} (${title})`,
         disabled:
           isLaunching ||
@@ -389,7 +375,7 @@ const FullGameCard = ({
 
     showDialogModal({
       showDialog: true,
-      title: t('edit-game.title', 'Edit Game'),
+      title: t('edit-game.title'),
       message: (
         <EditGameDialog
           gameInfo={gameInfo}
@@ -423,7 +409,7 @@ const FullGameCard = ({
     },
     {
       // update
-      label: t('button.update', 'Update'),
+      label: t('button.update'),
       onclick: handleUpdate,
       show: hasUpdate && !isUpdating && !isQueued,
       icon: <Icon glyph={ArrowUpCircle} size="md" />
@@ -444,42 +430,40 @@ const FullGameCard = ({
     },
     {
       // open the game page
-      label: t('button.details', 'Details'),
+      label: t('button.details'),
       onclick: openGameDetails,
       show: true,
       icon: <Icon glyph={ExternalLink} size="md" />
     },
     {
       // settings
-      label: t('submenu.settings', 'Settings'),
+      label: t('submenu.settings'),
       onclick: () => openGameSettingsModal(gameInfo),
       show: isInstalled && !isUninstalling && !isBrowserGame,
       icon: <Icon glyph={Settings} size="md" />
     },
     {
-      label: t('submenu.logs', 'Logs'),
+      label: t('submenu.logs'),
       onclick: () => openGameLogsModal(gameInfo),
       show: isInstalled && !isUninstalling && !isBrowserGame,
       icon: <Icon glyph={FileText} size="md" />
     },
     {
-      label: isSideloaded
-        ? t('button.sideload.edit', 'Edit App/Game')
-        : t('edit-game.title', 'Edit Game'),
+      label: isSideloaded ? t('button.sideload.edit') : t('edit-game.title'),
       onclick: handleEdit,
       show: true,
       icon: <Icon glyph={Pencil} size="md" />
     },
     {
       // hide
-      label: t('button.hide_game', 'Hide Game'),
+      label: t('button.hide_game'),
       onclick: () => hiddenGames.add(appName, title),
       show: !isHiddenGame,
       icon: <Icon glyph={EyeOff} size="md" />
     },
     {
       // unhide
-      label: t('button.unhide_game', 'Unhide Game'),
+      label: t('button.unhide_game'),
       onclick: () =>
         hiddenGames.remove(
           appName,
@@ -489,25 +473,25 @@ const FullGameCard = ({
       icon: <Icon glyph={Eye} size="md" />
     },
     {
-      label: t('button.add_to_favourites', 'Add To Favourites'),
+      label: t('button.add_to_favourites'),
       onclick: () => favouriteGames.add(appName, title),
       show: !isFavouriteGame,
       icon: <Icon glyph={Heart} size="md" />
     },
     {
-      label: t('submenu.categories', 'Categories'),
+      label: t('submenu.categories'),
       onclick: () => openGameCategoriesModal(gameInfo),
       show: true,
       icon: <Icon glyph={List} size="md" />
     },
     {
-      label: t('button.remove_from_favourites', 'Remove From Favourites'),
+      label: t('button.remove_from_favourites'),
       onclick: () => favouriteGames.remove(appName),
       show: isFavouriteGame,
       icon: <Icon glyph={HeartOff} size="md" />
     },
     {
-      label: t('button.remove_from_recent', 'Remove From Recent'),
+      label: t('button.remove_from_recent'),
       onclick: async () => window.api.removeRecentGame(appName),
       show: isRecent,
       icon: <Icon glyph={ListX} size="md" />
@@ -571,8 +555,8 @@ const FullGameCard = ({
                 className="gameCardStatus gameCardStatus--store"
               >
                 {gameInfo.storeStatus === 'removed'
-                  ? t('status.removed', 'Removed')
-                  : t('status.delisted', 'Delisted')}
+                  ? t('status.removed')
+                  : t('status.delisted')}
               </Badge>
             )
           )}
@@ -591,7 +575,7 @@ const FullGameCard = ({
             {!(grid && showStatus) && <StoreBadge runner={runner} />}
             {gameInfo.isFamilyShare && (
               <Tooltip
-                content={t('label.steam-family-share', 'Steam Family Sharing')}
+                content={t('label.steam-family-share')}
                 asChild
               >
                 <span className="family-share-icon">
@@ -650,7 +634,7 @@ const FullGameCard = ({
               <div className="itchioTags">
                 {itchioBundle && (
                   <Badge variant="neutral" className="itchioStatus">
-                    {t('itchio.status.bundle', 'Bundle')}
+                    {t('itchio.status.bundle')}
                   </Badge>
                 )}
                 {showItchioStatus && itchioStatusLabel && (

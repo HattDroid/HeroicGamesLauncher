@@ -178,14 +178,11 @@ const launch = async (options: LaunchOptions): Promise<LaunchResult> => {
 
   if (options.notPlayableOffline) {
     const playAnyway = await ask(
-      t('gamepage:box.offline_warning.title', 'Offline Warning'),
-      t(
-        'gamepage:box.offline_warning.message',
-        'This game might not work properly offline. Do you want to play anyway?'
-      ),
+      t('gamepage:box.offline_warning.title'),
+      t('gamepage:box.offline_warning.message'),
       [
-        [t('box.ok', 'OK'), false],
-        [t('gamepage:box.offline_warning.playAnyway', 'Play Anyway'), true]
+        [t('box.ok'), false],
+        [t('gamepage:box.offline_warning.playAnyway'), true]
       ]
     )
     if (!playAnyway) return { status: 'abort' }
@@ -251,15 +248,8 @@ async function selectLaunchOption(
     let seconds = 10
     const show = () =>
       showDialogModal({
-        message: t(
-          'gamepage:box.selectLaunchOption.body',
-          'Please select a launch option for this game (it can be changed later on the game settings):'
-        ),
-        title: t(
-          'gamepage:box.selectLaunchOption.title',
-          'Select Launch Option ({{seconds}}s)',
-          { seconds }
-        ),
+        message: t('gamepage:box.selectLaunchOption.body'),
+        title: t('gamepage:box.selectLaunchOption.title', { seconds }),
         buttons: available.map((option) => ({
           text: launchOptionLabel(option),
           variant: 'secondary',

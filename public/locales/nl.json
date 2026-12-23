@@ -203,8 +203,7 @@
         "type": "Type",
         "status": "Status"
       },
-      "title": "Downloads",
-      "ETA": "Geschatte tijd"
+      "title": "Downloads"
     },
     "epic": {
       "offline-notification-body": "Online services werken mogelijk niet, sinds Epic Games servers offline zijn!",
@@ -597,7 +596,6 @@
             "content": "Wil je \"{{name}}\" echt uploaden?",
             "title": "Een logboek-bestand uploaden?"
           },
-          "delete": "Vraag verwijdering logboek-bestand aan",
           "done": {
             "content": "Geüploadt naar {{url}} (URL gekopieerd naar jouw klembord)",
             "title": "Upload voldaan"

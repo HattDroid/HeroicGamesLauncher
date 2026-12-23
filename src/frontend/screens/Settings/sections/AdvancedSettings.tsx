@@ -106,21 +106,12 @@ function EosOverlay() {
   const getText = () => {
     if (installed) {
       return isBusy
-        ? t(
-            'setting.eosOverlay.updating',
-            'The EOS Overlay is being updated...'
-          )
-        : t('setting.eosOverlay.installed', 'The EOS overlay is installed')
+        ? t('setting.eosOverlay.updating')
+        : t('setting.eosOverlay.installed')
     }
     return isBusy
-      ? t(
-          'setting.eosOverlay.installing',
-          'The EOS overlay is being installed...'
-        )
-      : t(
-          'setting.eosOverlay.notInstalled',
-          'The EOS overlay is not installed'
-        )
+      ? t('setting.eosOverlay.installing')
+      : t('setting.eosOverlay.notInstalled')
   }
 
   const canUpdate = version !== latestVersion && !isChecking
@@ -128,25 +119,18 @@ function EosOverlay() {
   return (
     <SettingsCard
       glyph={Layers}
-      title={t('settings.section.eosOverlay', 'EOS Overlay')}
-      description={t(
-        'setting.eosOverlay.description',
-        'Epic\u2019s in-game overlay, required by some Epic titles for friends and achievements'
-      )}
+      title={t('settings.section.eosOverlay')}
+      description={t('setting.eosOverlay.description')}
     >
       <SettingRow
         label={getText()}
         description={
           installed && !isBusy
-            ? `${t(
-                'setting.eosOverlay.currentVersion',
-                'Current version: {{version}}',
-                { version }
-              )} · ${t(
-                'setting.eosOverlay.latestVersion',
-                'Latest version: {{version}}',
-                { version: latestVersion }
-              )}`
+            ? `${t('setting.eosOverlay.currentVersion', {
+              version
+            })} · ${t('setting.eosOverlay.latestVersion', {
+                version: latestVersion
+              })}`
             : undefined
         }
       >
@@ -157,8 +141,8 @@ function EosOverlay() {
             onClick={install}
           >
             {isBusy
-              ? t('setting.eosOverlay.updating', 'Updating...')
-              : t('setting.eosOverlay.updateNow', 'Update')}
+              ? t('setting.eosOverlay.updating')
+              : t('setting.eosOverlay.updateNow')}
           </Button>
         )}
         {installed && !canUpdate && (
@@ -168,11 +152,8 @@ function EosOverlay() {
             onClick={checkForUpdates}
           >
             {isChecking
-              ? t(
-                  'setting.eosOverlay.checkingForUpdates',
-                  'Checking for updates...'
-                )
-              : t('setting.eosOverlay.checkForUpdates', 'Check for updates')}
+              ? t('setting.eosOverlay.checkingForUpdates')
+              : t('setting.eosOverlay.checkForUpdates')}
           </Button>
         )}
         {installed && isWindows && (
@@ -184,8 +165,8 @@ function EosOverlay() {
             onClick={toggle}
           >
             {isEnabled
-              ? t('setting.eosOverlay.disable', 'Disable')
-              : t('setting.eosOverlay.enable', 'Enable')}
+              ? t('setting.eosOverlay.disable')
+              : t('setting.eosOverlay.enable')}
           </Button>
         )}
         {installed && !isBusy && (
@@ -194,7 +175,7 @@ function EosOverlay() {
             icon={<Icon glyph={Trash2} size="md" />}
             onClick={remove}
           >
-            {t('setting.eosOverlay.remove', 'Uninstall')}
+            {t('setting.eosOverlay.remove')}
           </Button>
         )}
         {!installed && !isBusy && (
@@ -203,7 +184,7 @@ function EosOverlay() {
             icon={<Icon glyph={DownloadIcon} size="md" />}
             onClick={install}
           >
-            {t('setting.eosOverlay.install', 'Install')}
+            {t('setting.eosOverlay.install')}
           </Button>
         )}
         {isBusy && (
@@ -212,7 +193,7 @@ function EosOverlay() {
             icon={<Icon glyph={X} size="md" />}
             onClick={cancel}
           >
-            {t('setting.eosOverlay.cancelInstall', 'Cancel')}
+            {t('setting.eosOverlay.cancelInstall')}
           </Button>
         )}
       </SettingRow>
@@ -235,14 +216,14 @@ export default function AdvancedSetting({
     <div className="settingsSections">
       <SettingsCard
         glyph={Code2}
-        title={t('settings.section.integrations', 'Integrations')}
+        title={t('settings.section.integrations')}
       >
         <SteamGridDbApiKey />
       </SettingsCard>
 
       <SettingsCard
         glyph={ShieldAlert}
-        title={t('settings.section.behaviour', 'Behaviour')}
+        title={t('settings.section.behaviour')}
       >
         <DownloadNoHTTPS />
         <DisableLogs />
@@ -255,25 +236,19 @@ export default function AdvancedSetting({
 
       <SettingsCard
         glyph={Bug}
-        title={t('settings.section.experimental', 'Experimental features')}
+        title={t('settings.section.experimental')}
       >
         <ExperimentalFeatures />
       </SettingsCard>
 
       <SettingsCard
         glyph={Terminal}
-        title={t('settings.section.maintenance', 'Customisation & maintenance')}
+        title={t('settings.section.maintenance')}
       >
         <CustomCSS />
         <SettingRow
-          label={t(
-            'settings.copyToClipboard',
-            'Copy all settings to clipboard'
-          )}
-          description={t(
-            'settings.copySettings.description',
-            'Save the current Zero configuration as JSON to the clipboard.'
-          )}
+          label={t('settings.copyToClipboard')}
+          description={t('settings.copySettings.description')}
         >
           <Button
             variant={copiedToClipboard ? 'primary' : 'ghost'}
@@ -282,8 +257,8 @@ export default function AdvancedSetting({
             onClick={onCopySettings}
           >
             {copiedToClipboard
-              ? t('settings.copiedToClipboard', 'Copied to clipboard!')
-              : t('settings.copySettings.button', 'Copy')}
+              ? t('settings.copiedToClipboard')
+              : t('settings.copySettings.button')}
           </Button>
         </SettingRow>
         <ClearCache />

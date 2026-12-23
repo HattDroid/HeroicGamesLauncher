@@ -54,9 +54,7 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
   const [userPickedWineVersion, setUserPickedWineVersion] = useState(false)
   const [useSharedPrefix, setUseSharedPrefix] = useState(false)
   const [crossoverBottle, setCrossoverBottle] = useState('')
-  const [sideloadTitle, setSideloadTitle] = useState(
-    t('sideload.field.title', 'Title')
-  )
+  const [sideloadTitle, setSideloadTitle] = useState(t('sideload.field.title'))
   const [preset, setPreset] = useState<SideloadPreset>()
   const [customFlow, setCustomFlow] = useState(false)
   const [presetBusy, setPresetBusy] = useState(false)
@@ -182,7 +180,7 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
     return (
       <>
         <SelectField
-          label={`${t('game.platform', 'Select Platform Version to Install')}:`}
+          label={`${t('game.platform')}:`}
           htmlId="platformPick"
           value={platformToInstall}
           startIcon={<PlatformGlyph platform={platformToInstall} />}
@@ -201,10 +199,7 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
         </SelectField>
         {showArmWarning && (
           <Alert variant="warning">
-            {t(
-              'install.linux-arm-native-warning',
-              'Native Linux games are built for x86_64 and need an emulator like FEX to run on ARM. Installing the Windows version is recommended.'
-            )}
+            {t('install.linux-arm-native-warning')}
           </Alert>
         )}
       </>
@@ -237,7 +232,7 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
     setPresetBusy(false)
     setPreset(undefined)
     setCustomFlow(false)
-    setSideloadTitle(t('sideload.field.title', 'Title'))
+    setSideloadTitle(t('sideload.field.title'))
     setPlatformToInstall(getDefaultplatform())
     setWineVersion(undefined)
     setWinePrefix('...')

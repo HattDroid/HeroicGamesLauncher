@@ -177,13 +177,8 @@ function Settings() {
 
   hasHelp(
     'settings',
-    t('help.title.settings', 'Settings'),
-    <p>
-      {t(
-        'help.content.settingsDefault',
-        'Shows all settings of Zero and defaults for games.'
-      )}
-    </p>
+    t('help.title.settings'),
+    <p>{t('help.content.settingsDefault')}</p>
   )
 
   // A new page starts over, whatever was used on the one before
@@ -223,79 +218,55 @@ function Settings() {
   // render `loading` while we fetch the settings
   if (!contextValues) return <UpdateComponent />
 
-  const title = t('globalSettings', 'Global settings')
+  const title = t('globalSettings')
 
   const sections: (TabItem<string> & { description: string })[] = [
     {
       value: 'general',
-      label: t('settings.navbar.general', 'General'),
-      description: t(
-        'settings.pageSubtitle.general',
-        'Configure your launcher preferences'
-      ),
+      label: t('settings.navbar.general'),
+      description: t('settings.pageSubtitle.general'),
       glyph: SlidersHorizontal
     },
     {
       value: 'games_settings',
-      label: t('settings.navbar.games_settings_defaults', 'Game defaults'),
-      description: t(
-        'settings.pageSubtitle.games_settings_defaults',
-        'Defaults applied to newly installed games'
-      ),
+      label: t('settings.navbar.games_settings_defaults'),
+      description: t('settings.pageSubtitle.games_settings_defaults'),
       glyph: Gamepad2
     },
     {
       value: 'runners',
-      label: t('settings.navbar.runners', 'Runners'),
-      description: t(
-        'settings.pageSubtitle.runners',
-        'Store integrations and runner-specific options'
-      ),
+      label: t('settings.navbar.runners'),
+      description: t('settings.pageSubtitle.runners'),
       glyph: Boxes
     },
     {
       value: 'gamepad',
-      label: t('settings.navbar.gamepad', 'Gamepad'),
-      description: t(
-        'settings.pageSubtitle.gamepad',
-        'Controller navigation, deadzone and button mapping'
-      ),
+      label: t('settings.navbar.gamepad'),
+      description: t('settings.pageSubtitle.gamepad'),
       glyph: Joystick
     },
     {
       value: 'advanced',
-      label: t('settings.navbar.advanced', 'Advanced'),
-      description: t(
-        'settings.pageSubtitle.advanced',
-        'Behaviour, experimental features and maintenance'
-      ),
+      label: t('settings.navbar.advanced'),
+      description: t('settings.pageSubtitle.advanced'),
       glyph: Wrench
     },
     {
       value: 'systeminfo',
-      label: t('settings.navbar.systemInformation', 'System information'),
-      description: t(
-        'settings.pageSubtitle.systeminfo',
-        'Your hardware and the versions Zero runs'
-      ),
+      label: t('settings.navbar.systemInformation'),
+      description: t('settings.pageSubtitle.systeminfo'),
       glyph: MonitorCog
     },
     {
       value: 'log',
-      label: t('settings.navbar.log', 'Log'),
-      description: t(
-        'settings.pageSubtitle.log',
-        'Read and share Zero logs'
-      ),
+      label: t('settings.navbar.log'),
+      description: t('settings.pageSubtitle.log'),
       glyph: FileText
     },
     {
       value: 'importexport',
-      label: t('settings.navbar.importExport', 'Import / Export'),
-      description: t(
-        'settings.pageSubtitle.importExport',
-        'Back up or restore your Zero setup'
-      ),
+      label: t('settings.navbar.importExport'),
+      description: t('settings.pageSubtitle.importExport'),
       glyph: ArchiveRestore
     }
   ].filter(({ value }) => !isWin || value !== 'games_settings')
@@ -327,8 +298,8 @@ function Settings() {
       onClick={copySettingsToClipboard}
     >
       {isCopiedToClipboard
-        ? t('settings.copiedToClipboard', 'Copied to clipboard!')
-        : t('settings.systemInformation.copyToClipboard', 'Copy to clipboard')}
+        ? t('settings.copiedToClipboard')
+        : t('settings.systemInformation.copyToClipboard')}
     </Button>
   )
 
@@ -342,16 +313,13 @@ function Settings() {
     <ContextMenu
       items={[
         {
-          label: t(
-            'settings.copyToClipboard',
-            'Copy all settings to clipboard'
-          ),
+          label: t('settings.copyToClipboard'),
           onclick: copySettingsToClipboard,
           show: !isLogSettings,
           icon: <Copy />
         },
         {
-          label: t('settings.open-config-file', 'Open config file'),
+          label: t('settings.open-config-file'),
           onclick: () => window.api.showConfigFileInFolder(appName),
           show: !isLogSettings,
           icon: <FileInput />
@@ -363,7 +331,7 @@ function Settings() {
           <div role="list" className="settingsWrapper" ref={settingsWrapperRef}>
             <PageHeader
               backTo="/"
-              backLabel={t('button.backToLibrary', 'Back to library')}
+              backLabel={t('button.backToLibrary')}
               title={page?.label}
               description={page?.description}
               className="headerTitle"
@@ -378,7 +346,7 @@ function Settings() {
                       items={sections}
                       value={type}
                       onChange={(value) => navigate(`/settings/${value}`)}
-                      aria-label={t('Settings', 'Settings')}
+                      aria-label={t('Settings')}
                       className="settingsNav settingsNav--tabs"
                       idPrefix="settings-nav"
                       activation="manual"
@@ -394,7 +362,7 @@ function Settings() {
                       glyph
                     }))}
                     className="settingsNav"
-                    aria-label={t('Settings', 'Settings')}
+                    aria-label={t('Settings')}
                   />
                 )}
               </div>

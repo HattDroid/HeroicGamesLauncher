@@ -24,31 +24,23 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
     const { eta, bytes, percent } = progress
 
     if (runner === 'gog' && is.notInstallable) {
-      return t(
-        'status.gog-goodie',
-        "This game doesn't appear to be installable. Check downloadable content on https://gog.com/account"
-      )
+      return t('status.gog-goodie')
     }
 
     if (is.notSupportedGame) {
-      return t(
-        'status.this-game-uses-third-party',
-        'This game uses third party launcher and it is not supported yet'
-      )
+      return t('status.this-game-uses-third-party')
     }
 
     if (notAvailable) {
-      return t('status.gameNotAvailable', 'Game not available')
+      return t('status.gameNotAvailable')
     }
 
     if (is.installingRedist) {
-      return t('status.redist', 'Installing Redistributables ({{redist}})', {
-        redist: statusContext || ''
-      })
+      return t('status.redist', { redist: statusContext || '' })
     }
 
     if (is.uninstalling) {
-      return t('status.uninstalling', 'Uninstalling')
+      return t('status.uninstalling')
     }
 
     if (is.reparing) {
@@ -58,7 +50,7 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
     if (is.moving) {
       // Same shape as an install: amount done and time left, next to the bar.
       if (percent !== undefined && bytes) {
-        return `${t('status.moving-short', 'Moving')} ${bytes}${
+        return `${t('status.moving-short')} ${bytes}${
           eta ? ` \u00b7 ETA ${eta}` : ''
         }`
       }
@@ -66,8 +58,8 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
       // Steam: sizing the install and closing Steam come before the copy.
       // Other stores report no progress, so they keep the long-running text.
       return runner === 'steam'
-        ? `${t('status.moving-preparing', 'Preparing')} ...`
-        : `${t('status.moving', 'Moving Installation, please wait')} ...`
+        ? `${t('status.moving-preparing')} ...`
+        : `${t('status.moving')} ...`
     }
 
     const currentProgress =
@@ -80,12 +72,12 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
           }`
 
     if (statusContext === 'paused') {
-      return t('status.paused', 'Paused')
+      return t('status.paused')
     }
 
     if (is.updating && is_installed) {
       if (!currentProgress) {
-        return `${t('status.processing', 'Processing files, please wait')}...`
+        return `${t('status.processing')}...`
       }
       if (eta && eta.includes('verifying')) {
         return `${t('status.reparing')}: ${percent} [${bytes}]`
@@ -95,16 +87,16 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
 
     if (!is.updating && (is.installing || is.importing)) {
       if (!currentProgress) {
-        return `${t('status.processing', 'Processing files, please wait')}...`
+        return `${t('status.processing')}...`
       }
       const statusString = is.importing
-        ? t('status.importing', 'Importing')
-        : t('status.installing', 'Installing')
+        ? t('status.importing')
+        : t('status.installing')
       return `${statusString} ${currentProgress}`
     }
 
     if (is.queued) {
-      return `${t('status.queued', 'Queued')}`
+      return `${t('status.queued')}`
     }
 
     if (is_installed) {
@@ -142,10 +134,10 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
           value={preparingMove ? undefined : getProgress(progress)}
           label={
             statusContext === 'paused'
-              ? t('status.paused', 'Paused')
+              ? t('status.paused')
               : is.moving
-                ? t('status.moving-short', 'Moving')
-                : t('status.installing', 'Installing')
+                ? t('status.moving-short')
+                : t('status.installing')
           }
         />
       )}

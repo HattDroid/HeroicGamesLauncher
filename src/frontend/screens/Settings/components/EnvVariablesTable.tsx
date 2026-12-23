@@ -34,22 +34,13 @@ const validateEnvKey = (
 ): string => {
   const trimmedKey = key.trim()
   if (!trimmedKey) {
-    return t(
-      'options.env_variables.error.empty_key',
-      "Variable names can't be empty"
-    )
+    return t('options.env_variables.error.empty_key')
   }
   if (trimmedKey.match(/=/)) {
-    return t(
-      'options.env_variables.error.equal_sign_in_key',
-      `Variable names can't contain the "=" sign`
-    )
+    return t('options.env_variables.error.equal_sign_in_key')
   }
   if (trimmedKey.match(/ /)) {
-    return t(
-      'options.env_variables.error.space_in_key',
-      `Variable names can't contain spaces`
-    )
+    return t('options.env_variables.error.space_in_key')
   }
   return ''
 }
@@ -75,16 +66,16 @@ const EnvFields = ({ id, envKey, value, onChange }: EnvFieldsProps) => {
           if (split < 0) onChange(text, value)
           else onChange(text.slice(0, split), text.slice(split + 1))
         }}
-        placeholder={t('options.advanced.placeHolderKey', 'NAME')}
-        aria-label={t('options.advanced.key', 'Variable name')}
+        placeholder={t('options.advanced.placeHolderKey')}
+        aria-label={t('options.advanced.key')}
       />
       <span className="env-var-connector">=</span>
       <TextInputField
         htmlId={`${id}-value`}
         value={value}
         onChange={(text) => onChange(envKey, text)}
-        placeholder={t('options.advanced.placeHolderV', 'VALUE')}
-        aria-label={t('options.advanced.value', 'Value')}
+        placeholder={t('options.advanced.placeHolderV')}
+        aria-label={t('options.advanced.value')}
       />
     </>
   )
@@ -171,30 +162,30 @@ const EnvVariableRow = ({
           <>
             <SvgButton
               onClick={saveEdit}
-              title={t('common.save', 'Save')}
+              title={t('common.save')}
               disabled={!editKey.trim()}
             >
               <Check color="var(--success)" size={32} />
             </SvgButton>
             <SvgButton
               onClick={endEdit}
-              title={t('common.cancel', 'Cancel')}
+              title={t('common.cancel')}
             >
               <X color="var(--danger)" size={32} />
             </SvgButton>
           </>
         ) : (
           <>
-            <SvgButton onClick={startEdit} title={t('common.edit', 'Edit')}>
+            <SvgButton onClick={startEdit} title={t('common.edit')}>
               <Pencil size={28} />
             </SvgButton>
             <SvgButton
               onClick={onDuplicate}
-              title={t('common.duplicate', 'Duplicate')}
+              title={t('common.duplicate')}
             >
               <Copy size={28} />
             </SvgButton>
-            <SvgButton onClick={onRemove} title={t('common.remove', 'Remove')}>
+            <SvgButton onClick={onRemove} title={t('common.remove')}>
               <Trash2 color="var(--danger)" size={28} />
             </SvgButton>
           </>
@@ -228,12 +219,7 @@ const BulkEditModal = ({
 
       const split = line.indexOf('=')
       if (split < 0) {
-        return setError(
-          t(
-            'options.env_variables.bulk_edit_error',
-            'Some variables are incorrect. Please check that all lines follow the KEY=VALUE format.'
-          )
-        )
+        return setError(t('options.env_variables.bulk_edit_error'))
       }
 
       const key = line.slice(0, split).trim()
@@ -259,9 +245,9 @@ const BulkEditModal = ({
         {error && <div className="env-var-error">{error}</div>}
       </ModalContent>
       <ModalFooter>
-        <Button onClick={handleSave}>{t('common.save', 'Save')}</Button>
+        <Button onClick={handleSave}>{t('common.save')}</Button>
         <Button variant="secondary" onClick={onCancel}>
-          {t('common.cancel', 'Cancel')}
+          {t('common.cancel')}
         </Button>
       </ModalFooter>
     </>
@@ -306,12 +292,7 @@ const EnvVariablesTable = ({
     const trimmedValue = newValue.trim()
 
     if (environmentOptions.some((env) => env.key === trimmedKey)) {
-      setFormError(
-        t(
-          'options.env_variables.error.duplicate_key',
-          'A variable with this name already exists'
-        )
-      )
+      setFormError(t('options.env_variables.error.duplicate_key'))
       return
     }
 
@@ -342,10 +323,7 @@ const EnvVariablesTable = ({
     newValue: string
   ): string | null => {
     if (environmentOptions.some((env, i) => i !== index && env.key === newKey)) {
-      return t(
-        'options.env_variables.error.duplicate_key',
-        'A variable with this name already exists'
-      )
+      return t('options.env_variables.error.duplicate_key')
     }
     const updated = [...environmentOptions]
     updated[index] = { key: newKey, value: newValue }
@@ -355,33 +333,24 @@ const EnvVariablesTable = ({
 
   const handleClearAll = () => {
     showDialogModal({
-      title: t('common.warning', 'Warning'),
-      message: t(
-        'options.env_variables.clear_all_confirm',
-        'Are you sure you want to clear all environment variables?'
-      ),
+      title: t('common.warning'),
+      message: t('options.env_variables.clear_all_confirm'),
       buttons: [
         {
-          text: t('common.confirm', 'Confirm'),
+          text: t('common.confirm'),
           variant: 'dangerSubtle',
           onClick: () => setEnvironmentOptions([])
         },
-        { text: t('common.cancel', 'Cancel') }
+        { text: t('common.cancel') }
       ]
     })
   }
 
   const envVariablesInfo = (
     <>
-      {t(
-        'options.env_variables.info',
-        'Set environment variables to append to the command.'
-      )}
+      {t('options.env_variables.info')}
       <br />
-      {t(
-        'options.env_variables.example',
-        'Do NOT include the "=" sign, e.g: for a setting like "MY_FLAG=123", set MY_FLAG in NAME and 123 in VALUE.'
-      )}
+      {t('options.env_variables.example')}
     </>
   )
 
@@ -389,9 +358,7 @@ const EnvVariablesTable = ({
     <div className="env-vars-container">
       {showBulkEdit && (
         <Modal showCloseButton onClose={() => setShowBulkEdit(false)}>
-          <ModalHeader>
-            {t('options.env_variables.bulk_edit', 'Bulk edit')}
-          </ModalHeader>
+          <ModalHeader>{t('options.env_variables.bulk_edit')}</ModalHeader>
           <BulkEditModal
             initialEnvs={environmentOptions}
             onCancel={() => setShowBulkEdit(false)}
@@ -404,10 +371,10 @@ const EnvVariablesTable = ({
       )}
       <div className="env-vars-header">
         <span className="env-vars-title">
-          {t('options.advanced.title', 'Environment variables')}
+          {t('options.advanced.title')}
           <InfoTooltip
             content={envVariablesInfo}
-            label={t('options.advanced.title', 'Environment variables')}
+            label={t('options.advanced.title')}
           />
         </span>
         <div className="env-vars-actions">
@@ -415,7 +382,7 @@ const EnvVariablesTable = ({
             variant="ghost"
             size="sm"
             onClick={() => setShowBulkEdit(true)}
-            title={t('options.env_variables.bulk_edit', 'Bulk edit')}
+            title={t('options.env_variables.bulk_edit')}
             icon={<Icon glyph={ListChecks} size="md" />}
           />
           <Button
@@ -423,7 +390,7 @@ const EnvVariablesTable = ({
             size="sm"
             className="env-vars-clear"
             onClick={handleClearAll}
-            title={t('common.clear_all', 'Clear all')}
+            title={t('common.clear_all')}
             disabled={environmentOptions.length === 0}
             icon={<Icon glyph={Eraser} size="md" />}
           />
@@ -446,7 +413,7 @@ const EnvVariablesTable = ({
 
       <div className="env-var-add-section">
         <span className="env-var-add-title">
-          {t('options.env_variables.add_new', 'Add new variable')}
+          {t('options.env_variables.add_new')}
         </span>
         <div className="env-var-add-inputs">
           <EnvFields
@@ -463,7 +430,7 @@ const EnvVariablesTable = ({
             variant="ghost"
             onClick={handleAdd}
             disabled={!newKey.trim()}
-            title={t('common.add', 'Add')}
+            title={t('common.add')}
             icon={<Icon glyph={Plus} size="lg" strokeWidth={2.25} />}
           />
         </div>

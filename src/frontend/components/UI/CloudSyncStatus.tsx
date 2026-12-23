@@ -39,7 +39,7 @@ import useGlobalState from 'frontend/state/GlobalStateV2'
 const CLOUD_SYNC_ICONS: Record<SteamCloudSyncState, LucideIcon> = {
   unknown: Cloud,
   ok: CloudCheck,
-  // A plain circling arrow — a spinning cloud reads as odd. Arrows point
+  // A plain circling arrow, a spinning cloud reads as odd. Arrows point
   // clockwise to match the spin direction.
   syncing: RefreshCw,
   conflicts: CloudAlert,
@@ -59,15 +59,12 @@ function issueLevel(
 /** One human-readable line per state, used as tooltip and modal heading. */
 function getStateLabel(t: TFunction, state: SteamCloudSyncState) {
   return {
-    unknown: t('cloudSync.state.unknown', 'Steam Cloud saves — not synced yet'),
-    ok: t('cloudSync.state.ok', 'Steam Cloud saves are up to date'),
-    syncing: t('cloudSync.state.syncing', 'Syncing Steam Cloud saves…'),
-    conflicts: t(
-      'cloudSync.state.conflicts',
-      'Steam Cloud saves conflict with this PC'
-    ),
-    incomplete: t('cloudSync.state.incomplete', 'Steam Cloud sync incomplete'),
-    failed: t('cloudSync.state.failed', 'Steam Cloud sync failed')
+    unknown: t('cloudSync.state.unknown'),
+    ok: t('cloudSync.state.ok'),
+    syncing: t('cloudSync.state.syncing'),
+    conflicts: t('cloudSync.state.conflicts'),
+    incomplete: t('cloudSync.state.incomplete'),
+    failed: t('cloudSync.state.failed')
   }[state]
 }
 
@@ -237,56 +234,39 @@ export function SteamCloudSyncPanel({ appName, status }: SteamCloudSyncPanelProp
     : undefined
   const lastSyncLabel = current.lastSync
     ? formatRelative(current.lastSync, language)
-    : t('cloudSync.never', 'Never')
+    : t('cloudSync.never')
 
   const cloudAge = cloudStats
     ? formatRelative(cloudStats.newest, language)
     : undefined
   const stillChecking = loadingFiles && !files
 
-  const checkingHint = t('cloudSync.hint.checking', 'Checking Steam Cloud…')
-  const cloudEmptyHint = t(
-    'cloudSync.hint.cloudEmpty',
-    'Nothing in Steam Cloud yet'
-  )
+  const checkingHint = t('cloudSync.hint.checking')
+  const cloudEmptyHint = t('cloudSync.hint.cloudEmpty')
 
   const cloudCopyHint = cloudAge
-    ? t('cloudSync.hint.cloudCopy', 'Cloud copy from {{when}}', {
-        when: cloudAge
-      })
+    ? t('cloudSync.hint.cloudCopy', { when: cloudAge })
     : stillChecking
       ? checkingHint
       : cloudEmptyHint
 
   const replaceCloudHint = cloudAge
-    ? t(
-        'cloudSync.hint.replaceCloud',
-        'Replaces the Cloud copy from {{when}}',
-        {
-          when: cloudAge
-        }
-      )
+    ? t('cloudSync.hint.replaceCloud', { when: cloudAge })
     : stillChecking
       ? checkingHint
-      : t('cloudSync.hint.firstUpload', 'Creates the first Cloud copy')
+      : t('cloudSync.hint.firstUpload')
 
   const discardCloudHint = cloudAge
-    ? t(
-        'cloudSync.hint.discardCloud',
-        'Discards the Cloud copy from {{when}}',
-        {
-          when: cloudAge
-        }
-      )
+    ? t('cloudSync.hint.discardCloud', { when: cloudAge })
     : stillChecking
       ? checkingHint
       : cloudEmptyHint
 
   const fileCountHint = cloudStats
-    ? t('cloudSync.hint.fileCount', '{{count}} files · {{size}}', {
-        count: cloudStats.count,
-        size: formatSize(cloudStats.size, units)
-      })
+    ? t('cloudSync.hint.fileCount', {
+      count: cloudStats.count,
+      size: formatSize(cloudStats.size, units)
+    })
     : stillChecking
       ? checkingHint
       : cloudEmptyHint
@@ -296,20 +276,20 @@ export function SteamCloudSyncPanel({ appName, status }: SteamCloudSyncPanelProp
   const fileColumns: TableColumn<SteamCloudFile>[] = [
     {
       key: 'name',
-      header: t('cloudSync.column.file', 'File'),
+      header: t('cloudSync.column.file'),
       render: (file) => (
         <span className="cloudSyncFileName">{file.filename}</span>
       )
     },
     {
       key: 'size',
-      header: t('cloudSync.column.size', 'Size'),
+      header: t('cloudSync.column.size'),
       align: 'end',
       render: (file) => formatSize(file.size, units)
     },
     {
       key: 'modified',
-      header: t('cloudSync.column.modified', 'Modified'),
+      header: t('cloudSync.column.modified'),
       align: 'end',
       render: (file) => (
         <span title={new Date(file.timestamp * 1000).toLocaleString()}>
@@ -325,7 +305,7 @@ export function SteamCloudSyncPanel({ appName, status }: SteamCloudSyncPanelProp
         <>
           <SettingsCard
             glyph={FolderOpen}
-            title={t('cloudSync.section.files', 'Cloud files')}
+            title={t('cloudSync.section.files')}
             meta={fileCountHint}
             actions={
               <Button
@@ -334,7 +314,7 @@ export function SteamCloudSyncPanel({ appName, status }: SteamCloudSyncPanelProp
                 icon={<Icon glyph={ArrowLeft} size="sm" />}
                 onClick={() => setShowFiles(false)}
               >
-                {t('cloudSync.back', 'Back')}
+                {t('cloudSync.back')}
               </Button>
             }
           >
@@ -349,10 +329,7 @@ export function SteamCloudSyncPanel({ appName, status }: SteamCloudSyncPanelProp
               empty={
                 <EmptyState
                   glyph={Cloud}
-                  title={t(
-                    'cloudSync.noFiles',
-                    'No files in Steam Cloud for this game.'
-                  )}
+                  title={t('cloudSync.noFiles')}
                 />
               }
             />
@@ -367,37 +344,31 @@ export function SteamCloudSyncPanel({ appName, status }: SteamCloudSyncPanelProp
             className={`cloudSyncSummary state-${current.state}`}
           >
             <span title={lastSyncExact}>
-              {t('cloudSync.lastSync', 'Last sync: {{when}}', {
-                when: lastSyncLabel
-              })}
+              {t('cloudSync.lastSync', { when: lastSyncLabel })}
             </span>
             {hasIssue && (
               <span className="cloudSyncIssueText">
                 {current.message ??
-                  t('cloudSync.genericIssue', 'The last sync had a problem.')}
+                  t('cloudSync.genericIssue')}
               </span>
             )}
             {!!(current.conflicts || current.failed || current.skipped) && (
               <span className="cloudSyncCounts">
                 {!!current.conflicts && (
                   <Badge variant="error">
-                    {t('cloudSync.count.conflicts', '{{count}} conflicting', {
+                    {t('cloudSync.count.conflicts', {
                       count: current.conflicts
                     })}
                   </Badge>
                 )}
                 {!!current.failed && (
                   <Badge variant="error">
-                    {t('cloudSync.count.failed', '{{count}} failed', {
-                      count: current.failed
-                    })}
+                    {t('cloudSync.count.failed', { count: current.failed })}
                   </Badge>
                 )}
                 {!!current.skipped && (
                   <Badge variant="warning">
-                    {t('cloudSync.count.skipped', '{{count}} skipped', {
-                      count: current.skipped
-                    })}
+                    {t('cloudSync.count.skipped', { count: current.skipped })}
                   </Badge>
                 )}
               </span>
@@ -407,31 +378,25 @@ export function SteamCloudSyncPanel({ appName, status }: SteamCloudSyncPanelProp
           <SettingsCard
             className="cloudSyncActions"
             glyph={Cloud}
-            title={t('cloudSync.section.actions', 'Sync actions')}
+            title={t('cloudSync.section.actions')}
           >
             {current.state === 'conflicts' && (
               <>
                 <CloudSyncAction
                   primary
                   glyph={CloudDownload}
-                  label={t(
-                    'cloudSync.keepCloud',
-                    'Resolve: keep Steam Cloud saves'
-                  )}
+                  label={t('cloudSync.keepCloud')}
                   hint={cloudCopyHint}
-                  button={t('cloudSync.button.keep', 'Keep')}
+                  button={t('cloudSync.button.keep')}
                   disabled={busy}
                   onClick={() => resolve('cloud')}
                 />
                 <CloudSyncAction
                   primary
                   glyph={CloudUpload}
-                  label={t(
-                    'cloudSync.keepLocal',
-                    "Resolve: keep this PC's saves"
-                  )}
+                  label={t('cloudSync.keepLocal')}
                   hint={discardCloudHint}
-                  button={t('cloudSync.button.keep', 'Keep')}
+                  button={t('cloudSync.button.keep')}
                   disabled={busy}
                   onClick={() => resolve('local')}
                 />
@@ -440,42 +405,37 @@ export function SteamCloudSyncPanel({ appName, status }: SteamCloudSyncPanelProp
 
             <CloudSyncAction
               glyph={CloudDownload}
-              label={t('cloudSync.pull', 'Download saves from Cloud')}
+              label={t('cloudSync.pull')}
               hint={cloudCopyHint}
-              button={t('cloudSync.button.download', 'Download')}
+              button={t('cloudSync.button.download')}
               disabled={busy}
               onClick={() => runSync('down')}
             />
             <CloudSyncAction
               glyph={CloudUpload}
-              label={t('cloudSync.push', 'Upload local saves to Cloud')}
+              label={t('cloudSync.push')}
               hint={replaceCloudHint}
-              button={t('cloudSync.button.upload', 'Upload')}
+              button={t('cloudSync.button.upload')}
               disabled={busy}
               onClick={() => runSync('up')}
             />
             <CloudSyncAction
               glyph={RefreshCw}
-              label={t('cloudSync.sync', 'Sync now (both ways)')}
+              label={t('cloudSync.sync')}
               hint={
                 current.lastSync
-                  ? t('cloudSync.hint.lastSync', 'Last synced {{when}}', {
-                      when: lastSyncLabel
-                    })
-                  : t(
-                      'cloudSync.hint.neverSynced',
-                      'Not synced from Zero yet'
-                    )
+                  ? t('cloudSync.hint.lastSync', { when: lastSyncLabel })
+                  : t('cloudSync.hint.neverSynced')
               }
-              button={t('cloudSync.button.sync', 'Sync')}
+              button={t('cloudSync.button.sync')}
               disabled={busy}
               onClick={() => runSync('both')}
             />
             <CloudSyncAction
               glyph={FolderOpen}
-              label={t('cloudSync.viewFiles', 'View Cloud save files')}
+              label={t('cloudSync.viewFiles')}
               hint={fileCountHint}
-              button={t('cloudSync.button.view', 'View')}
+              button={t('cloudSync.button.view')}
               disabled={busy}
               onClick={() => setShowFiles(true)}
             />
@@ -484,7 +444,7 @@ export function SteamCloudSyncPanel({ appName, status }: SteamCloudSyncPanelProp
           {busy && (
             <p className="cloudSyncBusy">
               <Icon glyph={RefreshCw} size="sm" className="lucide-spin" />
-              {t('cloudSync.syncing', 'Syncing… please wait.')}
+              {t('cloudSync.syncing')}
             </p>
           )}
         </>

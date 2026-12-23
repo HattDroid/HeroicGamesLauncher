@@ -9,12 +9,6 @@ import ContextProvider from 'frontend/state/ContextProvider'
 import GameContext from '../../GameContext'
 import GamesSubmenu from '../index'
 
-jest.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (key: string, fallback?: string) => fallback ?? key
-  })
-}))
-
 jest.mock('frontend/state/GlobalStateV2', () => ({
   __esModule: true,
   default: {

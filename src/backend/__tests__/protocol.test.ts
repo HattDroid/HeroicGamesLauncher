@@ -93,7 +93,7 @@ jest.mock('../logger', () => ({
 
 // Mock i18next
 jest.mock('i18next', () => ({
-  t: jest.fn((key: string, fallback?: string) => fallback || key)
+  t: jest.fn((key: string) => key)
 }))
 
 // Mock launcher

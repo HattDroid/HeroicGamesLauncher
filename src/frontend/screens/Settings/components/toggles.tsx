@@ -165,11 +165,8 @@ export const AutoUpdateGames = toggle(
   'autoUpdateGames',
   'autoUpdateGames',
   (t) => ({
-    title: t('setting.autoUpdateGames', 'Automatically update games'),
-    description: t(
-      'setting.autoUpdateGames-description',
-      'Download game updates as soon as they are released'
-    )
+    title: t('setting.autoUpdateGames'),
+    description: t('setting.autoUpdateGames-description')
   }),
   { initial: true }
 )
@@ -178,26 +175,14 @@ export const UseFramelessWindow = toggle(
   'framelessWindow',
   'framelessWindow',
   (t) => ({
-    title: t(
-      'setting.frameless-window.description',
-      'Use frameless window (requires restart)'
-    ),
-    description: t(
-      'setting.framelessWindow.description',
-      'Hide the native title bar and use Zero\'s own window controls'
-    )
+    title: t('setting.frameless-window.description'),
+    description: t('setting.framelessWindow.description')
   }),
   {
     when: () => !window.isSteamDeckGameMode,
     confirm: (t) => ({
-      title: t(
-        'setting.frameless-window.confirmation.title',
-        'Experimental feature ahead'
-      ),
-      message: t(
-        'setting.frameless-window.confirmation.message',
-        'This feature is still experimental. Please report any issues you encounter with it on GitHub.'
-      ),
+      title: t('setting.frameless-window.confirmation.title'),
+      message: t('setting.frameless-window.confirmation.message'),
       yes: t('box.ok'),
       no: t('button.cancel')
     })
@@ -208,11 +193,8 @@ export const MinimizeOnGameLaunch = toggle(
   'minimizeOnLaunch',
   'minimizeOnLaunch',
   (t) => ({
-    title: t('setting.minimize-on-launch', 'Minimize Zero after game launch'),
-    description: t(
-      'setting.minimizeOnLaunch.description',
-      'Send Zero to the background once a game starts'
-    )
+    title: t('setting.minimize-on-launch'),
+    description: t('setting.minimizeOnLaunch.description')
   }),
   { off: withoutTray }
 )
@@ -221,11 +203,8 @@ export const PlaytimeSync = toggle(
   'disablePlaytimeSync',
   'disablePlaytimeSync',
   (t) => ({
-    title: t('setting.disablePlaytimeSync', 'Disable playtime synchronization'),
-    description: t(
-      'help.disablePlaytimeSync',
-      "Disables playtime synchronization with given store's servers"
-    )
+    title: t('setting.disablePlaytimeSync'),
+    description: t('help.disablePlaytimeSync')
   })
 )
 
@@ -236,7 +215,7 @@ const SaveBackupSize = () => {
 
   return (
     <SelectField
-      label={t('setting.maxSaveBackupSize', 'Backup size limit')}
+      label={t('setting.maxSaveBackupSize')}
       htmlId="setMaxSaveBackupSize"
       extraClass="smaller"
       onChange={(event) => setMaxSize(Number(event.target.value))}
@@ -255,15 +234,9 @@ export const BackupSaves = toggle(
   'backupSaves',
   'backupSaves',
   (t) => ({
-    title: t('setting.backupSaves', 'Back up saves on every sync'),
-    description: t(
-      'setting.backupSaves-description',
-      'Store a backup of changed save files on every sync'
-    ),
-    info: t(
-      'help.backupSaves',
-      'Backups are incremental and stored in the Saves_Backup folder inside your default install path'
-    )
+    title: t('setting.backupSaves'),
+    description: t('setting.backupSaves-description'),
+    info: t('help.backupSaves')
   }),
   { initial: true, More: SaveBackupSize }
 )
@@ -272,14 +245,8 @@ export const DesktopShortcuts = toggle(
   'addDesktopShortcuts',
   'shortcutsToDesktop',
   (t) => ({
-    title: t(
-      'setting.adddesktopshortcuts',
-      'Add desktop shortcuts automatically'
-    ),
-    description: t(
-      'setting.adddesktopshortcuts-description',
-      'Create a desktop shortcut whenever a game is installed.'
-    )
+    title: t('setting.adddesktopshortcuts'),
+    description: t('setting.adddesktopshortcuts-description')
   }),
   { when: ({ isWin, isLinux }) => isWin || isLinux }
 )
@@ -290,18 +257,9 @@ export const MenuShortcuts = toggle(
   (t, { isWin, isLinux }) => ({
     title:
       isWin || isLinux
-        ? t(
-            'setting.addgamestostartmenu',
-            'Add games to start menu automatically'
-          )
-        : t(
-            'setting.addgamestoapplications',
-            'Add games to applications automatically'
-          ),
-    description: t(
-      'setting.addgamestoapplications-description',
-      'Create an app shortcut whenever a game is installed.'
-    )
+        ? t('setting.addgamestostartmenu')
+        : t('setting.addgamestoapplications'),
+    description: t('setting.addgamestoapplications-description')
   })
 )
 
@@ -309,27 +267,21 @@ export const SteamShortcuts = toggle(
   'addSteamShortcuts',
   'shortcutsToSteam',
   (t) => ({
-    title: t('setting.addgamestosteam', 'Add games to Steam automatically'),
-    description: t(
-      'setting.addgamestosteam-real-description',
-      'Add each installed game to your Steam library as a shortcut.'
-    )
+    title: t('setting.addgamestosteam'),
+    description: t('setting.addgamestosteam-real-description')
   })
 )
 
 export const NoTrayIcon = toggle('noTrayIcon', 'noTrayIcon', (t) => ({
-  title: t('setting.no-tray-icon', 'Hide system tray icon (requires restart)')
+  title: t('setting.no-tray-icon')
 }))
 
 export const ExitToTray = toggle(
   'exitToTray',
   'exitToTray',
   (t) => ({
-    title: t('setting.exit-to-tray', 'Exit to system tray'),
-    description: t(
-      'setting.exit-to-tray-description',
-      'Keep Zero running in the system tray instead of quitting'
-    )
+    title: t('setting.exit-to-tray'),
+    description: t('setting.exit-to-tray-description')
   }),
   { off: withoutTray }
 )
@@ -337,7 +289,7 @@ export const ExitToTray = toggle(
 export const StartInTray = toggle(
   'startInTray',
   'startInTray',
-  (t) => ({ title: t('setting.start-in-tray', 'Start minimized') }),
+  (t) => ({ title: t('setting.start-in-tray') }),
   { off: withoutTray, disabled: ({ isOn }) => !isOn('exitToTray') }
 )
 
@@ -345,11 +297,8 @@ export const UseDarkTrayIcon = toggle(
   'darkTrayIcon',
   'changeTrayColor',
   (t) => ({
-    title: t('setting.darktray', 'Use Dark Tray Icon (needs restart)'),
-    description: t(
-      'setting.darktrayicon.description',
-      'Use the dark variant of the tray icon, better on light panels'
-    )
+    title: t('setting.darktray'),
+    description: t('setting.darktrayicon.description')
   }),
   { after: () => window.api.changeTrayColor() }
 )
@@ -358,11 +307,8 @@ export const StartInConsoleMode = toggle(
   'startInConsoleMode',
   'startInConsoleMode',
   (t) => ({
-    title: t('setting.start-in-console-mode', 'Start in console mode'),
-    description: t(
-      'setting.start-in-console-mode-description',
-      'Open Zero in the big-picture interface built for controllers'
-    )
+    title: t('setting.start-in-console-mode'),
+    description: t('setting.start-in-console-mode-description')
   })
 )
 
@@ -370,11 +316,8 @@ export const RememberConsoleMode = toggle(
   'rememberConsoleMode',
   'rememberConsoleMode',
   (t) => ({
-    title: t('setting.remember-console-mode', 'Remember console mode'),
-    description: t(
-      'setting.remember-console-mode-description',
-      'Start in console mode if it was open when you quit Zero'
-    )
+    title: t('setting.remember-console-mode'),
+    description: t('setting.remember-console-mode-description')
   }),
   { off: ({ isOn }) => isOn('startInConsoleMode') }
 )
@@ -383,24 +326,15 @@ export const HideChangelogOnStartup = toggle(
   'hideChangelogsOnStartup',
   'hideChangelogsOnStartup',
   (t) => ({
-    title: t(
-      'setting.hideChangelogsOnStartup',
-      "Don't show changelogs on startup"
-    ),
-    description: t(
-      'setting.hideChangelogsOnStartup-description',
-      'Skip the release notes shown after Zero updates'
-    )
+    title: t('setting.hideChangelogsOnStartup'),
+    description: t('setting.hideChangelogsOnStartup-description')
   }),
   { after: (value, { context }) => context.setHideChangelogsOnStartup(value) }
 )
 
 export const DiscordRPC = toggle('discordRPC', 'discordRPC', (t) => ({
-  title: t('setting.discordRPC', 'Enable Discord rich presence'),
-  description: t(
-    'setting.discordRPC-description',
-    'Show the game you are playing on your Discord profile'
-  )
+  title: t('setting.discordRPC'),
+  description: t('setting.discordRPC-description')
 }))
 
 /* Gamepad */
@@ -409,14 +343,8 @@ export const DisableController = toggle(
   'disableController',
   'disableController',
   (t) => ({
-    title: t(
-      'setting.disable_controller',
-      'Disable Zero navigation using controller'
-    ),
-    description: t(
-      'setting.disableController.description',
-      'Stop Zero from responding to gamepad input'
-    )
+    title: t('setting.disable_controller'),
+    description: t('setting.disableController.description')
   }),
   { after: (value) => toggleControllerIsDisabled(value) }
 )
@@ -425,10 +353,7 @@ export const EnableControllerInConsoleMode = toggle(
   'enableControllerInConsoleMode',
   'enableControllerInConsoleMode',
   (t) => ({
-    title: t(
-      'setting.enable-controller-in-console-mode',
-      'Always enable controller in Console Mode'
-    )
+    title: t('setting.enable-controller-in-console-mode')
   }),
   { initial: true, after: (value) => setControllerEnabledInConsole(value) }
 )
@@ -437,11 +362,8 @@ export const DisableGuideButton = toggle(
   'disableGuideButton',
   'disableGuideButton',
   (t) => ({
-    title: t('setting.disable_guide_button', 'Disable console mode shortcut'),
-    description: t(
-      'setting.disableGuideButton.description',
-      'Stop the Guide/PS button from opening console mode. You can still enter it from the library.'
-    )
+    title: t('setting.disable_guide_button'),
+    description: t('setting.disableGuideButton.description')
   }),
   { after: () => void updateGamepadActions() }
 )
@@ -452,11 +374,8 @@ export const DisableGOGPresence = toggle(
   'disableGOGPresence',
   'disableGOGPresence',
   (t) => ({
-    title: t('setting.disable_gog_presence', 'Disable GOG presence updates'),
-    description: t(
-      'setting.disable-gog-presence.description',
-      'Stop sharing which GOG game you are playing with your friends'
-    )
+    title: t('setting.disable_gog_presence'),
+    description: t('setting.disable-gog-presence.description')
   })
 )
 
@@ -464,30 +383,15 @@ export const ShowValveProton = toggle(
   'showValveProton',
   'showValveProton',
   (t) => ({
-    title: t(
-      'setting.show_valve_proton.label',
-      'Allow using Valve Proton builds to run games'
-    )
+    title: t('setting.show_valve_proton.label')
   }),
   {
     when: ({ isLinux }) => isLinux,
     confirm: (t) => ({
-      title: t(
-        'setting.show_valve_proton.confirmation.title',
-        'Are you sure?'
-      ),
-      message: t(
-        'setting.show_valve_proton.confirmation.message',
-        "We recommend custom Proton forks (GE-Proton, Proton-CachyOS, etc.) to be used with Zero because Valve's Proton builds lack winetricks and protofixes. You can still use them if you want."
-      ),
-      yes: t(
-        'setting.show_valve_proton.confirmation.show',
-        'I understand, show them'
-      ),
-      no: t(
-        'setting.show_valve_proton.confirmation.dont_show',
-        "Don't show them"
-      )
+      title: t('setting.show_valve_proton.confirmation.title'),
+      message: t('setting.show_valve_proton.confirmation.message'),
+      yes: t('setting.show_valve_proton.confirmation.show'),
+      no: t('setting.show_valve_proton.confirmation.dont_show')
     })
   }
 )
@@ -496,14 +400,8 @@ export const DownloadProtonToSteam = toggle(
   'downloadProtonToSteam',
   'download-proton-to-steam',
   (t) => ({
-    title: t(
-      'setting.download-proton-steam',
-      'Download GE-Proton to Steam directory'
-    ),
-    info: t(
-      'help.download_proton_steam',
-      "When enabled, GE-Proton will be downloaded directly to the Steam compatibility tools directory instead of the default Zero path. It will use the Steam path set in the 'default Steam path' setting above."
-    )
+    title: t('setting.download-proton-steam'),
+    info: t('help.download_proton_steam')
   }),
   { when: ({ isLinux }) => isLinux }
 )
@@ -514,29 +412,20 @@ export const DownloadNoHTTPS = toggle(
   'downloadNoHttps',
   'downloadNoHttps',
   (t) => ({
-    title: t(
-      'setting.download-no-https',
-      'Download games without HTTPS (useful for CDNs e.g. LanCache)'
-    ),
-    description: t(
-      'setting.download-no-https-description',
-      'Skip HTTPS when fetching game files, useful with a local CDN cache'
-    )
+    title: t('setting.download-no-https'),
+    description: t('setting.download-no-https-description')
   })
 )
 
 export const DisableLogs = toggle('disableLogs', 'disableLogs', (t) => ({
-  title: t('setting.disable_logs', 'Disable logs'),
-  info: t(
-    'help.disable_logs',
-    'Toggle this checkbox ON to disable most of the writes to log files (critical information is always logged). Make sure to turn OFF this setting before reporting any issue.'
-  )
+  title: t('setting.disable_logs'),
+  info: t('help.disable_logs')
 }))
 
 export const DisableDiscounts = toggle(
   'disableDiscounts',
   'disableDiscounts',
-  (t) => ({ title: t('setting.disableDiscounts', 'Disable deals page') }),
+  (t) => ({ title: t('setting.disableDiscounts') }),
   { after: (value, { context }) => context.setDisableDiscounts(value) }
 )
 
@@ -544,29 +433,14 @@ export const AllowInstallationBrokenAnticheat = toggle(
   'allowInstallationBrokenAnticheat',
   'disableAnticheatCheck',
   (t) => ({
-    title: t(
-      'setting.allow_installation_broken_anticheat.label',
-      'Allow installation of games with broken or denied anticheat'
-    ),
-    description: t(
-      'setting.allow-broken-anticheat.description',
-      'Install titles even when their anticheat is known not to work on this system'
-    )
+    title: t('setting.allow_installation_broken_anticheat.label'),
+    description: t('setting.allow-broken-anticheat.description')
   }),
   {
     confirm: (t) => ({
-      title: t(
-        'setting.allow_installation_broken_anticheat.confirmation.title',
-        'Are you sure?'
-      ),
-      message: t(
-        'setting.allow_installation_broken_anticheat.confirmation.message',
-        "Games with broken or denied anticheat may run, but multiplayer features won't work. Do not ask for support if you install them knowing this."
-      ),
-      yes: t(
-        'setting.allow_installation_broken_anticheat.confirmation.understand',
-        'I understand'
-      ),
+      title: t('setting.allow_installation_broken_anticheat.confirmation.title'),
+      message: t('setting.allow_installation_broken_anticheat.confirmation.message'),
+      yes: t('setting.allow_installation_broken_anticheat.confirmation.understand'),
       no: t('box.no')
     })
   }
@@ -576,14 +450,8 @@ export const HideWindowOnProtocolLaunch = toggle(
   'hideWindowOnProtocolLaunch',
   'hideWindowOnProtocolLaunch',
   (t) => ({
-    title: t(
-      'setting.hide-window-on-protocol-launch',
-      'Hide Zero window when launching games from heroic:// links'
-    ),
-    info: t(
-      'help.hide-window-on-protocol-launch',
-      "Keeps the Zero window hidden when a game is launched from an external shortcut, like the 'add to Steam' feature."
-    )
+    title: t('setting.hide-window-on-protocol-launch'),
+    info: t('help.hide-window-on-protocol-launch')
   })
 )
 
@@ -593,11 +461,8 @@ export const VerboseLogs = toggle(
   'verboseLogs',
   'verboseLogs',
   (t) => ({
-    title: t('setting.verboseLogs.description', 'Enable verbose logs'),
-    description: t(
-      'setting.verboseLogs.hint',
-      'Record a detailed log on every launch, useful for reporting problems'
-    )
+    title: t('setting.verboseLogs.description'),
+    description: t('setting.verboseLogs.hint')
   }),
   { initial: true }
 )
@@ -606,11 +471,8 @@ export const IgnoreGameUpdates = toggle(
   'ignoreGameUpdates',
   'ignoreGameUpdates',
   (t) => ({
-    title: t('setting.ignoreGameUpdates', 'Ignore game updates'),
-    description: t(
-      'setting.ignoreGameUpdates-description',
-      'Never update this game, even when a new version is available'
-    )
+    title: t('setting.ignoreGameUpdates'),
+    description: t('setting.ignoreGameUpdates-description')
   }),
   { when: ({ isDefault }) => !isDefault }
 )
@@ -631,10 +493,7 @@ const OfflineWarning = () => {
   return (
     <div className="infoBox saves-warning">
       <TriangleAlert size={18} color="yellow" />
-      {t(
-        'settings.offline.warning',
-        'This game does not explicitly allow offline mode, turn this on at your own risk. The game may not work.'
-      )}
+      {t('settings.offline.warning')}
     </div>
   )
 }
@@ -644,10 +503,7 @@ export const OfflineMode = toggle(
   'offlinemode',
   (t) => ({
     title: t('setting.offlinemode'),
-    description: t(
-      'setting.offlinemode-description',
-      'Launch this game without connecting to the store'
-    )
+    description: t('setting.offlinemode-description')
   }),
   {
     when: ({ isDefault, runner }) => !isDefault && runner === 'legendary',
@@ -661,16 +517,10 @@ export const AutoDXVK = toggle(
   'autoInstallDxvk',
   'autodxvk',
   (t) => ({
-    title: t('setting.autodxvk', 'Auto install/update DXVK on prefix'),
-    busy: t('please-wait', 'Please wait...'),
-    description: t(
-      'setting.autodxvk-description',
-      'Translate DirectX 9, 10 and 11 calls to Vulkan for better performance'
-    ),
-    info: t(
-      'help.dxvk',
-      'DXVK is a Vulkan-based translational layer for DirectX 9, 10 and 11 games. Enabling may improve compatibility. Might cause issues especially for older DirectX games.'
-    )
+    title: t('setting.autodxvk'),
+    busy: t('please-wait'),
+    description: t('setting.autodxvk-description'),
+    info: t('help.dxvk')
   }),
   {
     when: (state) => state.wine.type === 'wine' && !usesDxmt(state),
@@ -685,19 +535,10 @@ export const AutoDXVKNVAPI = toggle(
   'autoInstallDxvkNvapi',
   'autodxvknvapi',
   (t) => ({
-    title: t(
-      'setting.autodxvknvapi',
-      'Auto install/update DXVK-NVAPI on prefix'
-    ),
-    busy: t('please-wait', 'Please wait...'),
-    description: t(
-      'setting.autodxvknvapi-description',
-      'Expose NVIDIA features such as DLSS to games running through DXVK'
-    ),
-    info: t(
-      'help.dxvknvapi',
-      'DXVK-NVAPI is an implementation of NVAPI built on top of DXVK and the linux native NVAPI, it allows for the usage of DLSS on Nvidia GPUs.'
-    )
+    title: t('setting.autodxvknvapi'),
+    busy: t('please-wait'),
+    description: t('setting.autodxvknvapi-description'),
+    info: t('help.dxvknvapi')
   }),
   {
     when: ({ wine }) => wine.type === 'wine',
@@ -714,16 +555,10 @@ export const AutoVKD3D = toggle(
   'autoInstallVkd3d',
   'autovkd3d',
   (t) => ({
-    title: t('setting.autovkd3d', 'Auto install/update VKD3D on prefix'),
-    busy: t('please-wait', 'Please wait...'),
-    description: t(
-      'setting.autovkd3d-description',
-      'Translate DirectX 12 calls to Vulkan'
-    ),
-    info: t(
-      'help.vkd3d',
-      'VKD3D is a Vulkan-based translational layer for DirectX 12 games. Enabling may improve compatibility significantly. Has no effect on older DirectX games, it requires DXVK.'
-    )
+    title: t('setting.autovkd3d'),
+    busy: t('please-wait'),
+    description: t('setting.autovkd3d-description'),
+    info: t('help.vkd3d')
   }),
   {
     when: ({ wine }) => wine.type !== 'proton',
@@ -737,15 +572,9 @@ export const Fsr4Upgrade = toggle(
   'fsr4Upgrade',
   'fsr4Upgrade',
   (t) => ({
-    title: t('setting.fsr4Upgrade', 'Upgrade FSR 3.1 to FSR 4'),
-    description: t(
-      'setting.fsr4Upgrade-description',
-      'Replace the game FSR 3.1 DLL with FSR 4 when supported'
-    ),
-    info: t(
-      'help.fsr4Upgrade',
-      'Requires GE-Proton, Proton-CachyOS or umu-protonfixes. Valve Proton may already ship the updated DLL.'
-    )
+    title: t('setting.fsr4Upgrade'),
+    description: t('setting.fsr4Upgrade-description'),
+    info: t('help.fsr4Upgrade')
   }),
   { when: onProtonFork }
 )
@@ -754,15 +583,9 @@ export const DlssUpgrade = toggle(
   'dlssUpgrade',
   'dlssUpgrade',
   (t) => ({
-    title: t('setting.dlssUpgrade', 'Upgrade DLSS / Streamline'),
-    description: t(
-      'setting.dlssUpgrade-description',
-      'Use newer DLSS and Streamline DLLs, including multi-frame generation'
-    ),
-    info: t(
-      'help.dlssUpgrade',
-      'Requires GE-Proton or Proton-CachyOS and an NVIDIA RTX GPU. Valve Proton ignores these variables.'
-    )
+    title: t('setting.dlssUpgrade'),
+    description: t('setting.dlssUpgrade-description'),
+    info: t('help.dlssUpgrade')
   }),
   { when: onProtonFork }
 )
@@ -771,15 +594,9 @@ export const UseOptiScaler = toggle(
   'useOptiScaler',
   'useOptiScaler',
   (t) => ({
-    title: t('setting.useOptiScaler', 'Enable OptiScaler'),
-    description: t(
-      'setting.useOptiScaler-description',
-      'Inject OptiScaler to remap DLSS, FSR and XeSS upscalers'
-    ),
-    info: t(
-      'help.useOptiScaler',
-      'Requires GE-Proton, Proton-CachyOS or umu-protonfixes. Useful on AMD GPUs to run FSR 4 in games that only expose DLSS.'
-    )
+    title: t('setting.useOptiScaler'),
+    description: t('setting.useOptiScaler-description'),
+    info: t('help.useOptiScaler')
   }),
   { when: onProtonFork }
 )
@@ -793,7 +610,7 @@ const FsrSharpness = () => {
       htmlId="setFsrSharpness"
       onChange={(event) => setFsrSharpness(Number(event.target.value))}
       value={maxSharpness.toString()}
-      label={t('setting.FsrSharpnessStrenght', 'FSR sharpness strength')}
+      label={t('setting.FsrSharpnessStrenght')}
       extraClass="smaller"
     >
       {[1, 2, 3, 4, 5].map((n) => (
@@ -809,15 +626,9 @@ export const EnableFSR = toggle(
   'enableFSR',
   'enableFSR',
   (t) => ({
-    title: t('setting.enableFSRHack', 'Wine FSR 1 (fshack, X11 only)'),
-    description: t(
-      'setting.enableFSRHack-description',
-      'Legacy fullscreen upscaling for DirectX games (X11 only)'
-    ),
-    info: t(
-      'help.amdfsr',
-      "AMD's FSR 1.0 fullscreen hack only works with GE-Proton/TKG under X11. It is not available in Valve Proton or upstream Wine and is incompatible with Wine-Wayland."
-    )
+    title: t('setting.enableFSRHack'),
+    description: t('setting.enableFSRHack-description'),
+    info: t('help.amdfsr')
   }),
   { when: onLinuxWine, More: FsrSharpness }
 )
@@ -829,10 +640,7 @@ const FpsCap = () => {
   return (
     <TextInputField
       htmlId="DXVKFpsLimitValue"
-      placeholder={t(
-        'placeholder.dxvkfpsvalue',
-        'Positive integer value (e.g. 30, 60, ...)'
-      )}
+      placeholder={t('placeholder.dxvkfpsvalue')}
       value={fpsCap}
       onChange={setFpsCap}
     />
@@ -843,15 +651,9 @@ export const EnableDXVKFpsLimit = toggle(
   'enableDXVKFpsLimit',
   'enableDXVKFpsLimit',
   (t) => ({
-    title: t('setting.dxfpslimit', 'Limit DirectX games FPS'),
-    description: t(
-      'setting.dxfpslimit-description',
-      'Cap the frame rate of DirectX games to reduce heat and power draw'
-    ),
-    info: t(
-      'help.dxfpslimit',
-      'Sets a frame rate cap for DirectX games (9-12)'
-    )
+    title: t('setting.dxfpslimit'),
+    description: t('setting.dxfpslimit-description'),
+    info: t('help.dxfpslimit')
   }),
   {
     when: (state) =>
@@ -866,30 +668,18 @@ export const EnableDXVKFpsLimit = toggle(
 /* Games, Wine performance */
 
 export const EnableEsync = toggle('enableEsync', 'esyncToggle', (t) => ({
-  title: t('setting.esync', 'Enable Esync (legacy)'),
-  description: t(
-    'setting.esync-description',
-    'Legacy eventfd synchronisation, only used by older Proton/Wine builds'
-  ),
-  info: t(
-    'help.esync',
-    'Esync is only relevant for Proton 10 and older patched Wine builds. It was removed from Proton 11 and is ignored by upstream Wine.'
-  )
+  title: t('setting.esync'),
+  description: t('setting.esync-description'),
+  info: t('help.esync')
 }))
 
 export const EnableFsync = toggle(
   'enableFsync',
   'fsyncToggle',
   (t) => ({
-    title: t('setting.fsync', 'Fsync fallback'),
-    description: t(
-      'setting.fsync-description',
-      'Use fsync only when NTSync is unavailable'
-    ),
-    info: t(
-      'help.fsync',
-      'Fsync is only used as a fallback when NTSync is unavailable, for example on kernels older than 6.14 or when /dev/ntsync is not available.'
-    )
+    title: t('setting.fsync'),
+    description: t('setting.fsync-description'),
+    info: t('help.fsync')
   }),
   { when: onLinuxWine }
 )
@@ -898,15 +688,9 @@ export const DisableNTSync = toggle(
   'disableNTSync',
   'disableNTSync',
   (t) => ({
-    title: t('setting.disableNTSync', 'Disable NTSync (troubleshooting)'),
-    description: t(
-      'setting.disableNTSync-description',
-      'Fall back to fsync/wineserver when a game hangs or stutters with NTSync'
-    ),
-    info: t(
-      'help.disableNTSync',
-      'NTSync is enabled automatically on kernels 6.14 and newer. Disabling it is only useful for troubleshooting regressions in specific games.'
-    )
+    title: t('setting.disableNTSync'),
+    description: t('setting.disableNTSync-description'),
+    info: t('help.disableNTSync')
   }),
   { when: onProtonFork }
 )
@@ -915,15 +699,9 @@ export const EnableWineWayland = toggle(
   'enableWineWayland',
   'wineWaylandToggle',
   (t) => ({
-    title: t('setting.wineWayland', 'Force Wine-Wayland (experimental)'),
-    description: t(
-      'setting.wineWayland-description',
-      'Run the game through the experimental Wine-Wayland driver'
-    ),
-    info: t(
-      'help.wine-wayland',
-      'The Wine-Wayland driver allows games to run natively under the Wayland display protocol. It is still experimental and may break some games. On GE-Proton and Proton-CachyOS this uses PROTON_ENABLE_WAYLAND; Valve Proton may ignore it.'
-    )
+    title: t('setting.wineWayland'),
+    description: t('setting.wineWayland-description'),
+    info: t('help.wine-wayland')
   }),
   { when: onLinuxWine }
 )
@@ -932,15 +710,9 @@ export const EnableWoW64 = toggle(
   'enableWoW64',
   'WoW64Toggle',
   (t) => ({
-    title: t('setting.WoW64', 'Force new WoW64 mode'),
-    description: t(
-      'setting.wow64.description',
-      'Run 32-bit games inside a 64-bit prefix, no separate prefix needed'
-    ),
-    info: t(
-      'help.WoW64',
-      'The new WoW64 mode runs 32-bit Windows games on a 64-bit Wine prefix without 32-bit host libraries. It is fully supported in Wine 11, but still opt-in in Proton.'
-    )
+    title: t('setting.WoW64'),
+    description: t('setting.wow64.description'),
+    info: t('help.WoW64')
   }),
   { when: onLinuxWine }
 )
@@ -949,15 +721,9 @@ export const EnableMsync = toggle(
   'enableMsync',
   'msyncToggle',
   (t) => ({
-    title: t('setting.msync', 'Enable Msync'),
-    description: t(
-      'setting.msync-description',
-      'Speed up multi-threaded games using macOS synchronisation primitives'
-    ),
-    info: t(
-      'help.msync',
-      'Msync aims to reduce wineserver overhead in CPU-intensive games. Enabling may improve performance.'
-    )
+    title: t('setting.msync'),
+    description: t('setting.msync-description'),
+    info: t('help.msync')
   }),
   {
     when: ({ isMac, isMacNative, wine }) =>
@@ -969,15 +735,9 @@ export const AdvertiseAvxForRosetta = toggle(
   'advertiseAvxForRosetta',
   'advertiseAvxForRosettaToggle',
   (t) => ({
-    title: t('setting.advertiseAvxForRosetta', 'Advertise AVX for Rosetta'),
-    description: t(
-      'setting.advertiseAvxForRosetta-description',
-      'Tell games that AVX is available, required by some titles under Rosetta'
-    ),
-    info: t(
-      'help.advertiseAvxForRosetta',
-      'Enables AVX instruction set support when running windows games through Rosetta on Apple Silicon macs. This may be required for some games like Death Stranding that need AVX support.'
-    )
+    title: t('setting.advertiseAvxForRosetta'),
+    description: t('setting.advertiseAvxForRosetta-description'),
+    info: t('help.advertiseAvxForRosetta')
   }),
   {
     when: ({ isMac, isMacNative, wine }) =>
@@ -991,13 +751,8 @@ export const ShowFPS = toggle(
   'showFps',
   'showFPS',
   (t, { isLinux }) => ({
-    title: isLinux
-      ? t('setting.showfps', 'Show FPS (DX9, 10 and 11)')
-      : t('setting.showMetalOverlay', 'Show stats overlay'),
-    description: t(
-      'setting.showfps-description',
-      'Draw a frame rate counter on top of the game'
-    )
+    title: isLinux ? t('setting.showfps') : t('setting.showMetalOverlay'),
+    description: t('setting.showfps-description')
   }),
   { when: ({ isWin }) => !isWin }
 )
@@ -1007,14 +762,8 @@ export const Mangohud = toggle(
   'mongohud',
   (t) => ({
     title: t('setting.mangohud'),
-    description: t(
-      'setting.mangohud-description',
-      'Show an overlay with frame rate, temperatures and system load'
-    ),
-    info: t(
-      'help.mangohud',
-      'MangoHUD is an overlay that displays and monitors FPS, temperatures, CPU/GPU load and other system resources.'
-    )
+    description: t('setting.mangohud-description'),
+    info: t('help.mangohud')
   }),
   { when: ({ isLinux }) => isLinux }
 )
@@ -1024,28 +773,16 @@ export const GameMode = toggle(
   'gamemode',
   (t) => ({
     title: t('setting.gamemode'),
-    description: t(
-      'setting.gamemode-description',
-      'Ask the system to prioritise the game while it runs'
-    ),
-    info: t(
-      'help.gamemode',
-      'Feral GameMode applies automatic and temporary tweaks to the system when running games. Enabling may improve performance.'
-    )
+    description: t('setting.gamemode-description'),
+    info: t('help.gamemode')
   }),
   {
     when: ({ isLinux }) => isLinux,
     after: (value, { t, isOn, set, context }) => {
       if (value || !isOn('eacRuntime') || !window.isFlatpak) return
       context.showDialogModal({
-        title: t(
-          'settings.gameMode.eacRuntimeEnabled.title',
-          'EAC runtime enabled'
-        ),
-        message: t(
-          'settings.gameMode.eacRuntimeEnabled.message',
-          "The EAC runtime is enabled, which won't function correctly without GameMode. Do you want to disable the EAC runtime and GameMode?"
-        ),
+        title: t('settings.gameMode.eacRuntimeEnabled.title'),
+        message: t('settings.gameMode.eacRuntimeEnabled.message'),
         buttons: [
           { text: t('box.yes'), onClick: () => set('eacRuntime', false) },
           { text: t('box.no') }
@@ -1065,12 +802,9 @@ export const EacRuntime = toggle(
   'eacRuntime',
   'eacRuntime',
   (t) => ({
-    title: t('settings.eacRuntime.name', 'EasyAntiCheat runtime (legacy)'),
-    busy: t('settings.eacRuntime.installing', 'Installing EAC runtime...'),
-    description: t(
-      'settings.eacRuntime.hint',
-      'Legacy runtime for games protected with EasyAntiCheat'
-    )
+    title: t('settings.eacRuntime.name'),
+    busy: t('settings.eacRuntime.installing'),
+    description: t('settings.eacRuntime.hint')
   }),
   {
     when: ({ isLinux }) => isLinux,
@@ -1078,14 +812,8 @@ export const EacRuntime = toggle(
       if (!value) return true
       if (window.isFlatpak && !isOn('useGameMode')) {
         context.showDialogModal({
-          title: t(
-            'settings.eacRuntime.gameModeRequired.title',
-            'GameMode required'
-          ),
-          message: t(
-            'settings.eacRuntime.gameModeRequired.message',
-            'GameMode is required for the EAC runtime to work on Flatpak. Do you want to enable it now?'
-          ),
+          title: t('settings.eacRuntime.gameModeRequired.title'),
+          message: t('settings.eacRuntime.gameModeRequired.message'),
           buttons: [
             { text: t('box.yes'), onClick: () => set('useGameMode', true) },
             { text: t('box.no') }
@@ -1101,18 +829,9 @@ export const BattlEyeRuntime = toggle(
   'battlEyeRuntime',
   'battlEyeRuntime',
   (t) => ({
-    title: t(
-      'settings.battlEyeRuntime.name',
-      'BattlEye AntiCheat runtime (legacy)'
-    ),
-    busy: t(
-      'settings.battlEyeRuntime.installing',
-      'Installing BattlEye runtime...'
-    ),
-    description: t(
-      'settings.battlEyeRuntime.hint',
-      'Legacy runtime for games protected with BattlEye'
-    )
+    title: t('settings.battlEyeRuntime.name'),
+    busy: t('settings.battlEyeRuntime.installing'),
+    description: t('settings.battlEyeRuntime.hint')
   }),
   {
     when: ({ isLinux }) => isLinux,
@@ -1124,15 +843,9 @@ export const PreferSystemLibs = toggle(
   'preferSystemLibs',
   'systemLibsToggle',
   (t) => ({
-    title: t('setting.preferSystemLibs', 'Prefer system libraries'),
-    description: t(
-      'setting.preferSystemLibs-description',
-      'Use the libraries installed on your system instead of the bundled ones'
-    ),
-    info: t(
-      'help.preferSystemLibs',
-      'Custom Wine versions (Wine-GE, Wine-Lutris) are shipped with their library dependencies. By enabling this option, these shipped libraries will be ignored and Wine will load system libraries instead. Warning! Issues may occur if dependencies are not met.'
-    )
+    title: t('setting.preferSystemLibs'),
+    description: t('setting.preferSystemLibs-description'),
+    info: t('help.preferSystemLibs')
   }),
   {
     when: ({ isLinux, wine }) =>
@@ -1147,11 +860,8 @@ export const DisableUMU = toggle(
   'disableUMU',
   'disableUMU',
   (t) => ({
-    title: t('setting.disableUMU', 'Disable umu'),
-    description: t(
-      'setting.disableUMU-description',
-      'Launch Proton directly instead of going through the umu launcher'
-    )
+    title: t('setting.disableUMU'),
+    description: t('setting.disableUMU-description')
   }),
   { when: (state) => !state.isDefault && onProton(state) }
 )
@@ -1160,15 +870,9 @@ export const DisableProtonFixes = toggle(
   'disableProtonFixes',
   'disableProtonFixes',
   (t) => ({
-    title: t('setting.disableProtonFixes', 'Disable UMU game fixes'),
-    description: t(
-      'setting.disableProtonFixes-description',
-      'Skip umu-protonfixes for this game'
-    ),
-    info: t(
-      'help.disableProtonFixes',
-      'Use this when a Proton fix breaks the game. It only affects fixes applied by umu, not Proton itself.'
-    )
+    title: t('setting.disableProtonFixes'),
+    description: t('setting.disableProtonFixes-description'),
+    info: t('help.disableProtonFixes')
   }),
   { when: onProton }
 )
@@ -1177,20 +881,11 @@ const PRIME_WIKI =
   'https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/Hybrid-GPUs:-NVIDIA-Optimus-and-AMD-Dynamic-Switchable-Graphics'
 
 const PrimeToggle = toggle('nvidiaPrime', 'nvidiaPrime', (t) => ({
-  title: t(
-    'setting.nvidiaprime.description',
-    'PRIME render offload (NVIDIA Optimus / AMD switchable graphics)'
-  ),
-  description: t(
-    'setting.nvidiaPrime.description',
-    'Run the game on the dedicated NVIDIA GPU instead of the integrated one'
-  ),
+  title: t('setting.nvidiaprime.description'),
+  description: t('setting.nvidiaPrime.description'),
   info: (
     <>
-      {t(
-        'help.nvidiaprime.details',
-        'Use dedicated graphics card to render game on multi-GPU systems. Only needed on gaming laptops or desktops that use a headless GPU for rendering (NVIDIA Optimus, AMD Dynamic Switchable Graphics)'
-      )}
+      {t('help.nvidiaprime.details')}
       <br />
       <br />
       <a
@@ -1201,7 +896,7 @@ const PrimeToggle = toggle('nvidiaPrime', 'nvidiaPrime', (t) => ({
           window.api.openExternalUrl(PRIME_WIKI)
         }}
       >
-        {t('help.nvidiaprime.link', 'Check more details in our wiki')}
+        {t('help.nvidiaprime.link')}
       </a>
     </>
   )

@@ -56,13 +56,13 @@ function Wizard({ onClose }: Pick<Props, 'onClose'>) {
   const { platform } = useContext(ContextProvider)
 
   const stepTitles = [
-    t('import-export.steps.pick-file', 'Pick a backup file'),
-    t('import-export.steps.summary', 'Summary'),
-    t('import-export.steps.global-settings', 'Global settings'),
-    t('import-export.steps.per-game', 'Per-game settings'),
-    t('import-export.steps.credentials', 'Store logins'),
-    t('import-export.steps.library-system', 'Library & system'),
-    t('import-export.steps.done', 'Done')
+    t('import-export.steps.pick-file'),
+    t('import-export.steps.summary'),
+    t('import-export.steps.global-settings'),
+    t('import-export.steps.per-game'),
+    t('import-export.steps.credentials'),
+    t('import-export.steps.library-system'),
+    t('import-export.steps.done')
   ]
 
   const [step, setStep] = useState<WizardStep>(0)
@@ -151,11 +151,7 @@ function Wizard({ onClose }: Pick<Props, 'onClose'>) {
       } else {
         setValidation(null)
         setValidateError(
-          report.errors.join('; ') ||
-            t(
-              'import-export.invalid-backup',
-              'This file is not a valid Zero backup.'
-            )
+          report.errors.join('; ') || t('import-export.invalid-backup')
         )
       }
     } catch (err) {
@@ -256,9 +252,7 @@ function Wizard({ onClose }: Pick<Props, 'onClose'>) {
       showCloseButton={!wineBusy && !applying}
       disableBackdropClose
     >
-      <ModalHeader>
-        {t('import-export.wizard-title', 'Import Zero backup')}
-      </ModalHeader>
+      <ModalHeader>{t('import-export.wizard-title')}</ModalHeader>
 
       <div className="ImportExportWizard__stepper" role="tablist">
         {stepTitles.map((title, idx) => (
@@ -357,7 +351,7 @@ function Wizard({ onClose }: Pick<Props, 'onClose'>) {
               (step === 6 && applyResult?.ok !== false)
             }
           >
-            {t('import-export.back', 'Back')}
+            {t('import-export.back')}
           </Button>
           {step < 5 && (
             <Button
@@ -365,14 +359,14 @@ function Wizard({ onClose }: Pick<Props, 'onClose'>) {
               disabled={!validation || validating}
               onClick={nextStep}
             >
-              {t('import-export.next', 'Next')}
+              {t('import-export.next')}
             </Button>
           )}
           {step === 5 && (
             <Button variant="primary" onClick={applyBackup} disabled={applying}>
               {applying
-                ? t('import-export.applying', 'Applying...')
-                : t('import-export.apply', 'Apply backup')}
+                ? t('import-export.applying')
+                : t('import-export.apply')}
             </Button>
           )}
           {step === 6 && (
@@ -382,14 +376,11 @@ function Wizard({ onClose }: Pick<Props, 'onClose'>) {
               disabled={wineBusy}
               title={
                 wineBusy
-                  ? t(
-                      'import-export.step7.wine-busy-hint',
-                      'Wait until Wine / Proton finishes installing'
-                    )
+                  ? t('import-export.step7.wine-busy-hint')
                   : undefined
               }
             >
-              {t('import-export.close', 'Close')}
+              {t('import-export.close')}
             </Button>
           )}
         </div>

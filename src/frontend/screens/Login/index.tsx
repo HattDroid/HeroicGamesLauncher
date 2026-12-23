@@ -23,8 +23,8 @@ export default function Login() {
 
   hasHelp(
     'login',
-    t('help.title.login', 'Login'),
-    <p>{t('help.content.login', 'Log in into the different stores.')}</p>
+    t('help.title.login'),
+    <p>{t('help.content.login')}</p>
   )
 
   const [dialog, setDialog] = useState<'epic' | 'itchio' | 'steam' | null>(null)
@@ -38,11 +38,8 @@ export default function Login() {
   const stores: (StoreCardProps | false)[] = [
     {
       runner: 'gog',
-      title: t('login.title_gog', 'GOG'),
-      description: t(
-        'login.description_gog',
-        'Buy and play DRM free games from GOG.com.'
-      ),
+      title: t('login.title_gog'),
+      description: t('login.description_gog'),
       isLoggedIn: !!gog.username,
       user: gog.username,
       logout: gog.logout
@@ -50,11 +47,8 @@ export default function Login() {
     {
       runner: 'legendary',
       store: 'epic',
-      title: t('login.title_epic', 'Epic Games'),
-      description: t(
-        'login.description_epic',
-        'Buy and play games from the Epic Games Store.'
-      ),
+      title: t('login.title_epic'),
+      description: t('login.description_epic'),
       isLoggedIn: !!epic.username,
       user: epic.username,
       logout: epic.logout,
@@ -62,11 +56,8 @@ export default function Login() {
     },
     steam.enabled && {
       runner: 'steam',
-      title: t('login.title_steam', 'Steam'),
-      description: t(
-        'login.description_steam',
-        'Buy and play games from Steam.'
-      ),
+      title: t('login.title_steam'),
+      description: t('login.description_steam'),
       isLoggedIn: !!steamUser,
       user: steamUser?.username || 'Unknown',
       logout: () => steam.logoutUser(steamUser.steamId),
@@ -74,11 +65,8 @@ export default function Login() {
     },
     {
       runner: 'itchio',
-      title: t('login.title_itchio', 'itch.io'),
-      description: t(
-        'login.description_itchio',
-        'Discover and play indie games from itch.io.'
-      ),
+      title: t('login.title_itchio'),
+      description: t('login.description_itchio'),
       isLoggedIn: !!itchio.username,
       user: itchio.username || 'Unknown',
       logout: itchio.logout,
@@ -87,33 +75,24 @@ export default function Login() {
     {
       runner: 'nile',
       store: 'amazon',
-      title: t('login.title_amazon', 'Amazon Games'),
-      description: t(
-        'login.description_amazon',
-        'Claim and play games with Amazon Prime Gaming.'
-      ),
+      title: t('login.title_amazon'),
+      description: t('login.description_amazon'),
       isLoggedIn: !!amazon.user_id,
       user: amazon.username || 'Unknown',
       logout: amazon.logout
     },
     zoom.enabled && {
       runner: 'zoom',
-      title: t('login.title_zoom', 'Zoom Platform'),
-      description: t(
-        'login.description_zoom',
-        'Buy and play DRM free games from Zoom Platform.'
-      ),
+      title: t('login.title_zoom'),
+      description: t('login.description_zoom'),
       isLoggedIn: !!zoom.username,
       user: zoom.username,
       logout: zoom.logout
     },
     {
       runner: 'humble-bundle',
-      title: t('login.title_humble_bundle', 'Humble Bundle'),
-      description: t(
-        'login.description_humble_bundle',
-        'Play games from your Humble Bundle library.'
-      ),
+      title: t('login.title_humble_bundle'),
+      description: t('login.description_humble_bundle'),
       isLoggedIn: !!humbleBundle.email,
       user: humbleBundle.email,
       logout: humbleBundle.logout
@@ -127,22 +106,13 @@ export default function Login() {
       {dialog === 'steam' && <SteamLogin onClose={closeDialog} />}
 
       <header className="storesPage__hero">
-        <h1 className="storesPage__title">{t('stores', 'Stores')}</h1>
-        <p className="storesPage__subtitle">
-          {t(
-            'login.message',
-            'Log in to any store where you have an active account to see all your games in your Library. You can be logged in to all of them at the same time.'
-          )}
-        </p>
+        <h1 className="storesPage__title">{t('stores')}</h1>
+        <p className="storesPage__subtitle">{t('login.message')}</p>
       </header>
 
       {oldMac && (
         <p className="disabledMessage">
-          {t(
-            'login.old-mac',
-            'Your macOS version is {{version}}. macOS 12 or newer is required to log in.',
-            { version: oldMac }
-          )}
+          {t('login.old-mac', { version: oldMac })}
         </p>
       )}
 

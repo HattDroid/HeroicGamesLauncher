@@ -32,26 +32,14 @@ export function stageLabels(
   t: TFunction<'translation'>
 ): Record<HeroicBackupStageId, string> {
   return {
-    globalSettings: t('import-export.stage.globalSettings', 'Global settings'),
-    perGameSettings: t(
-      'import-export.stage.perGameSettings',
-      'Per-game settings'
-    ),
-    playtime: t('import-export.stage.playtime', 'Playtime and play history'),
-    credentials: t('import-export.stage.credentials', 'Store logins'),
-    libraryCache: t(
-      'import-export.stage.libraryCache',
-      'Installed games and library'
-    ),
-    sideloadLibrary: t(
-      'import-export.stage.sideloadLibrary',
-      'Sideloaded games'
-    ),
-    wineMetadata: t(
-      'import-export.stage.wineMetadata',
-      'Wine / Proton versions'
-    ),
-    categories: t('import-export.stage.categories', 'Custom categories')
+    globalSettings: t('import-export.stage.globalSettings'),
+    perGameSettings: t('import-export.stage.perGameSettings'),
+    playtime: t('import-export.stage.playtime'),
+    credentials: t('import-export.stage.credentials'),
+    libraryCache: t('import-export.stage.libraryCache'),
+    sideloadLibrary: t('import-export.stage.sideloadLibrary'),
+    wineMetadata: t('import-export.stage.wineMetadata'),
+    categories: t('import-export.stage.categories')
   }
 }
 
@@ -104,7 +92,7 @@ export function runnerLabel(
     case 'steam':
       return 'Steam'
     default:
-      return t('import-export.sideloaded', 'Sideloaded')
+      return t('import-export.sideloaded')
   }
 }
 
@@ -140,14 +128,11 @@ export function PathActionRow({
   const { t } = useTranslation()
 
   const labels: Record<PathAction, string> = {
-    browse: t('import-export.action.browse', 'Browse'),
-    ignore: t('import-export.action.ignore', 'Keep'),
-    skip: t('import-export.action.skip', 'Skip game'),
-    download: t('import-export.action.download', 'Download missing'),
-    'default-prefix': t(
-      'import-export.action.defaultPrefix',
-      'Use default prefix'
-    )
+    browse: t('import-export.action.browse'),
+    ignore: t('import-export.action.ignore'),
+    skip: t('import-export.action.skip'),
+    download: t('import-export.action.download'),
+    'default-prefix': t('import-export.action.defaultPrefix')
   }
 
   async function pickPath() {
@@ -223,22 +208,17 @@ export function StepPickFile({
   return (
     <section>
       <h3 className="ImportExportWizard__heading">
-        {t('import-export.step1.title', 'Select a backup file to import')}
+        {t('import-export.step1.title')}
       </h3>
       <p className="ImportExportWizard__hint">
-        {t(
-          'import-export.step1.hint',
-          'Pick a Zero backup archive (.zip) previously exported from Zero. Backups in your default folder are listed below.'
-        )}
+        {t('import-export.step1.hint')}
       </p>
 
       {!scanning && discovery && (
         <div className="ImportExportWizard__discovered">
           <div className="ImportExportWizard__discoveredHeader">
             <span>
-              {t('import-export.step1.found', 'Backups found in {{folder}}', {
-                folder: discovery.directory
-              })}
+              {t('import-export.step1.found', { folder: discovery.directory })}
             </span>
           </div>
           {discovery.backups.length > 0 ? (
@@ -270,10 +250,7 @@ export function StepPickFile({
             </ul>
           ) : (
             <p className="ImportExportWizard__hint">
-              {t(
-                'import-export.step1.none',
-                'No Zero backups found in this folder. You can still browse for one.'
-              )}
+              {t('import-export.step1.none')}
             </p>
           )}
         </div>
@@ -284,21 +261,15 @@ export function StepPickFile({
         type="file"
         onPathChange={onPick}
         path={filePath}
-        placeholder={t(
-          'import-export.step1.placeholder',
-          'No backup file selected'
-        )}
-        pathDialogTitle={t(
-          'import-export.pick-backup',
-          'Choose a Zero backup archive'
-        )}
+        placeholder={t('import-export.step1.placeholder')}
+        pathDialogTitle={t('import-export.pick-backup')}
         pathDialogFilters={[{ name: 'Zero backup', extensions: ['zip'] }]}
         noDeleteButton
         disabled={validating}
       />
       {validating && (
         <p className="ImportExportWizard__hint">
-          {t('import-export.validating', 'Validating...')}
+          {t('import-export.validating')}
         </p>
       )}
       {error && <Alert variant="error">{error}</Alert>}
@@ -326,28 +297,26 @@ export function StepSummary({ validation, currentPlatform }: StepSummaryProps) {
   const rows: { key: string; label: string; value: ReactNode }[] = [
     {
       key: 'created',
-      label: t('import-export.created', 'Created'),
+      label: t('import-export.created'),
       value: created
     },
     {
       key: 'version',
-      label: t('import-export.version', 'Zero version'),
+      label: t('import-export.version'),
       value: manifest.heroicVersion
     },
     {
       key: 'platform',
-      label: t('import-export.platform', 'Platform'),
+      label: t('import-export.platform'),
       value: (
         <>
           {platformName(manifest.platform)}
           {!platformMatches && (
             <span className="ImportExportWizard__summaryWarning">
               <TriangleAlert size="1em" />
-              {t(
-                'import-export.different-platform',
-                'different from current ({{current}})',
-                { current: platformName(currentPlatform) }
-              )}
+              {t('import-export.different-platform', {
+                current: platformName(currentPlatform)
+              })}
             </span>
           )}
         </>
@@ -355,12 +324,12 @@ export function StepSummary({ validation, currentPlatform }: StepSummaryProps) {
     },
     {
       key: 'perGame',
-      label: t('import-export.per-game', 'Per-game settings'),
+      label: t('import-export.per-game'),
       value: manifest.counts.perGameSettings
     },
     {
       key: 'installedGames',
-      label: t('import-export.installed-games', 'Installed games'),
+      label: t('import-export.installed-games'),
       value:
         Object.entries(manifest.counts.installedGames)
           .map(
@@ -370,7 +339,7 @@ export function StepSummary({ validation, currentPlatform }: StepSummaryProps) {
     },
     {
       key: 'wineVersions',
-      label: t('import-export.wine-versions', 'Wine versions'),
+      label: t('import-export.wine-versions'),
       value: manifest.counts.wineVersions
     }
   ]
@@ -378,7 +347,7 @@ export function StepSummary({ validation, currentPlatform }: StepSummaryProps) {
   if (manifest.stages.includes('categories')) {
     rows.push({
       key: 'categories',
-      label: t('import-export.categories', 'Custom categories'),
+      label: t('import-export.categories'),
       value: manifest.counts.categories ?? 0
     })
   }
@@ -386,7 +355,7 @@ export function StepSummary({ validation, currentPlatform }: StepSummaryProps) {
   if (manifest.stages.includes('playtime')) {
     rows.push({
       key: 'playtime',
-      label: t('import-export.stage.playtime', 'Playtime and play history'),
+      label: t('import-export.stage.playtime'),
       value: manifest.counts.playtimeGames ?? 0
     })
   }
@@ -394,19 +363,19 @@ export function StepSummary({ validation, currentPlatform }: StepSummaryProps) {
   return (
     <section>
       <h3 className="ImportExportWizard__heading">
-        {t('import-export.step2.title', 'Backup summary')}
+        {t('import-export.step2.title')}
       </h3>
       <Table
         columns={[
           {
             key: 'label',
-            header: t('import-export.summaryProperty', 'Property'),
+            header: t('import-export.summaryProperty'),
             render: (row) => row.label,
             width: '40%'
           },
           {
             key: 'value',
-            header: t('import-export.summaryValue', 'Value'),
+            header: t('import-export.summaryValue'),
             render: (row) => row.value,
             align: 'end'
           }
@@ -420,37 +389,12 @@ export function StepSummary({ validation, currentPlatform }: StepSummaryProps) {
         <div className="ImportExportWizard__warningCard">
           <TriangleAlert />
           <div>
-            <strong>
-              {t(
-                'import-export.platform-limitations.title',
-                'Importing across platforms has limitations'
-              )}
-            </strong>
+            <strong>{t('import-export.platform-limitations.title')}</strong>
             <ul className="ImportExportWizard__limitationsList">
-              <li>
-                {t(
-                  'import-export.platform-limitations.works',
-                  'Store logins, game library, sideloaded entries and custom categories work on any platform.'
-                )}
-              </li>
-              <li>
-                {t(
-                  'import-export.platform-limitations.wine',
-                  'Wine/Proton versions, prefixes and related settings only apply on Linux and macOS — they are skipped on Windows.'
-                )}
-              </li>
-              <li>
-                {t(
-                  'import-export.platform-limitations.paths',
-                  'Install paths from another operating system are usually invalid, so imported games may need to be reinstalled or have their paths fixed in the next steps.'
-                )}
-              </li>
-              <li>
-                {t(
-                  'import-export.platform-limitations.settings',
-                  'Global settings may reference tools and folders that do not exist here — review them before overwriting your current settings.'
-                )}
-              </li>
+              <li>{t('import-export.platform-limitations.works')}</li>
+              <li>{t('import-export.platform-limitations.wine')}</li>
+              <li>{t('import-export.platform-limitations.paths')}</li>
+              <li>{t('import-export.platform-limitations.settings')}</li>
             </ul>
           </div>
         </div>
@@ -466,12 +410,7 @@ export function StepSummary({ validation, currentPlatform }: StepSummaryProps) {
         </Alert>
       ))}
       {!formatSupported && (
-        <Alert variant="error">
-          {t(
-            'import-export.unsupported-format',
-            'This backup uses a newer format than this build of Zero supports.'
-          )}
-        </Alert>
+        <Alert variant="error">{t('import-export.unsupported-format')}</Alert>
       )}
     </section>
   )
@@ -507,34 +446,25 @@ export function StepGlobalSettings({
   return (
     <section>
       <h3 className="ImportExportWizard__heading">
-        {t('import-export.step3.title', 'Global settings')}
+        {t('import-export.step3.title')}
       </h3>
       {!hasGlobal ? (
         <p className="ImportExportWizard__hint">
-          {t(
-            'import-export.step3.none',
-            'This backup does not contain global settings.'
-          )}
+          {t('import-export.step3.none')}
         </p>
       ) : (
         <>
           <ToggleSwitch
             htmlId="ie-include-global"
-            title={t('import-export.step3.toggle', 'Import global settings')}
+            title={t('import-export.step3.toggle')}
             value={includeGlobal}
             handleChange={() => setIncludeGlobal(!includeGlobal)}
           />
           {includeGlobal && (
             <ToggleSwitch
               htmlId="ie-overwrite-global"
-              title={t(
-              'import-export.step3.overwrite',
-              'Overwrite current global settings'
-            )}
-            description={t(
-              'import-export.step3.overwriteBody',
-              'Off by default. Turn this on to replace your current Zero settings with the ones in the backup.'
-            )}
+              title={t('import-export.step3.overwrite')}
+            description={t('import-export.step3.overwriteBody')}
             value={overwriteGlobal}
             handleChange={() => setOverwriteGlobal(!overwriteGlobal)}
           />
@@ -545,19 +475,14 @@ export function StepGlobalSettings({
       <div className="ImportExportWizard__categoriesToggle">
         <ToggleSwitch
           htmlId="ie-include-categories"
-          title={t(
-            'import-export.step3.categories',
-            'Import custom categories ({{count}})',
-            { count: manifest.counts.categories ?? 0 }
-          )}
+          title={t('import-export.step3.categories', {
+            count: manifest.counts.categories ?? 0
+          })}
             value={includeCategories}
             handleChange={() => setIncludeCategories(!includeCategories)}
           />
           <p className="ImportExportWizard__hint">
-            {t(
-              'import-export.step3.categoriesHint',
-              'Replaces your current custom categories with the ones from the backup.'
-            )}
+            {t('import-export.step3.categoriesHint')}
           </p>
         </div>
       )}
@@ -565,21 +490,14 @@ export function StepGlobalSettings({
         <div className="ImportExportWizard__categoriesToggle">
           <ToggleSwitch
             htmlId="ie-include-playtime"
-            title={t(
-            'import-export.step3.playtime',
-            'Import playtime and play history ({{count}} games)',
-            {
+            title={t('import-export.step3.playtime', {
               count: manifest.counts.playtimeGames ?? 0
-            }
-          )}
+            })}
             value={includePlaytime}
             handleChange={() => setIncludePlaytime(!includePlaytime)}
           />
           <p className="ImportExportWizard__hint">
-            {t(
-              'import-export.step3.playtimeHint',
-              'Updates local play history with the data in the backup; other games are unchanged.'
-            )}
+            {t('import-export.step3.playtimeHint')}
           </p>
         </div>
       )}
@@ -602,13 +520,10 @@ export function StepCredentials({
   return (
     <section>
       <h3 className="ImportExportWizard__heading">
-        {t('import-export.step5.title', 'Store logins')}
+        {t('import-export.step5.title')}
       </h3>
       <p className="ImportExportWizard__hint">
-        {t(
-          'import-export.step5.hint',
-          'Credentials are imported as-is. If a token has expired, you will be asked to log in again next time you open the store.'
-        )}
+        {t('import-export.step5.hint')}
       </p>
       <ul className="ImportExportWizard__credList">
         {validation.credentials.map((cred) => (
@@ -627,12 +542,12 @@ export function StepCredentials({
             </div>
             <StatusPill status={cred.present ? 'info' : 'missing'}>
               {cred.present
-                ? t('import-export.step5.found', 'Found in backup')
-                : t('import-export.step5.missing', 'Not in backup')}
+                ? t('import-export.step5.found')
+                : t('import-export.step5.missing')}
             </StatusPill>
             <ToggleSwitch
               htmlId={`ie-cred-${cred.runner}`}
-              title={t('import-export.step5.include', 'Include')}
+              title={t('import-export.step5.include')}
               value={cred.present && !!included[cred.runner]}
               disabled={!cred.present}
               handleChange={() => {
@@ -684,12 +599,12 @@ export function StepPerGame({
   return (
     <section>
       <h3 className="ImportExportWizard__heading">
-        {t('import-export.step4.title', 'Per-game settings to import')}
+        {t('import-export.step4.title')}
       </h3>
       <div className="ImportExportWizard__toolbar">
         <TextInputField
           htmlId="ie-app-filter"
-          placeholder={t('import-export.step4.filter', 'Filter games')}
+          placeholder={t('import-export.step4.filter')}
           value={appFilter}
           onChange={setAppFilter}
         />
@@ -700,17 +615,13 @@ export function StepPerGame({
             checked={allSelected}
             onChange={() => setAllApps(!allSelected)}
           />
-          {t('import-export.step4.selectAllGames', 'Select all games')}
+          {t('import-export.step4.selectAllGames')}
         </label>
         <span className="ImportExportWizard__meta">
-          {t(
-            'import-export.step4.selected',
-            '{{selected}} of {{total}} selected',
-            {
-              selected: includedApps.size,
-              total: validation.perGameAppNames.length
-            }
-          )}
+          {t('import-export.step4.selected', {
+            selected: includedApps.size,
+            total: validation.perGameAppNames.length
+          })}
         </span>
       </div>
       <ul className="ImportExportWizard__appList">
@@ -732,7 +643,7 @@ export function StepPerGame({
         })}
         {visible.length === 0 && (
           <li className="ImportExportWizard__meta">
-            {t('import-export.step4.none', 'No games match the filter.')}
+            {t('import-export.step4.none')}
           </li>
         )}
       </ul>
@@ -783,8 +694,8 @@ function SelectButtons({
           disabled={disabled}
         >
           {all
-            ? t('import-export.step4.selectAll', 'Select all')
-            : t('import-export.step4.deselectAll', 'Deselect all')}
+            ? t('import-export.step4.selectAll')
+            : t('import-export.step4.deselectAll')}
         </Button>
       ))}
     </div>
@@ -888,20 +799,15 @@ export function StepLibrarySystem({
   return (
     <section>
       <h3 className="ImportExportWizard__heading">
-        {t('import-export.step6.title', 'Library and system')}
+        {t('import-export.step6.title')}
       </h3>
 
       {missingWineVersions.length > 0 && (
         <Section
-          title={t(
-            'import-export.step6.wineSummary',
-            'Missing Wine / Proton versions ({{count}})',
-            { count: missingWineVersions.length }
-          )}
-          hint={t(
-            'import-export.step6.wineHint',
-            'These versions were installed on the source system but are missing locally. Pick which ones to download — versions that are no longer available are disabled.'
-          )}
+          title={t('import-export.step6.wineSummary', {
+            count: missingWineVersions.length
+          })}
+          hint={t('import-export.step6.wineHint')}
         >
           <SelectButtons onSelect={selectAllWine} />
           <ul className="ImportExportWizard__appList">
@@ -920,14 +826,8 @@ export function StepLibrarySystem({
                       {v.displayName}
                       <StatusPill status={v.downloadable ? 'info' : 'warning'}>
                         {v.downloadable
-                          ? t(
-                              'import-export.step6.wine-downloadable',
-                              'Downloadable'
-                            )
-                          : t(
-                              'import-export.step6.wine-unavailable',
-                              'Not available'
-                            )}
+                          ? t('import-export.step6.wine-downloadable')
+                          : t('import-export.step6.wine-unavailable')}
                       </StatusPill>
                     </span>
                   </label>
@@ -940,22 +840,14 @@ export function StepLibrarySystem({
 
       {installIssues.length > 0 && (
         <Section
-          title={t(
-            'import-export.step6.installPathsSummary',
-            'Games with missing install paths ({{count}})',
-            { count: installIssues.length }
-          )}
-          hint={t(
-            'import-export.step6.installPathsHint',
-            'The install folders these games used are not on this system. Re-download the ones you want back; unchecked games stay listed with their original (broken) path.'
-          )}
+          title={t('import-export.step6.installPathsSummary', {
+            count: installIssues.length
+          })}
+          hint={t('import-export.step6.installPathsHint')}
         >
           <ToggleSwitch
             htmlId="ie-download-missing"
-            title={t(
-            'import-export.step6.downloadMissing',
-            'Re-download selected missing games after import'
-          )}
+            title={t('import-export.step6.downloadMissing')}
             value={downloadMissingGames}
             handleChange={() => setDownloadMissingGames(!downloadMissingGames)}
           />
@@ -994,15 +886,10 @@ export function StepLibrarySystem({
 
       {prefixIssues.length > 0 && (
         <Section
-          title={t(
-            'import-export.step6.prefixPathsSummary',
-            'Games with missing Wine prefixes ({{count}})',
-            { count: prefixIssues.length }
-          )}
-          hint={t(
-            'import-export.step6.prefixPathsHint',
-            'Choose what to do with each prefix individually — switching to the default prefix is usually the simplest fix.'
-          )}
+          title={t('import-export.step6.prefixPathsSummary', {
+            count: prefixIssues.length
+          })}
+          hint={t('import-export.step6.prefixPathsHint')}
         >
           <ul className="ImportExportWizard__issueList">
             {prefixIssues.map((issue) => (
@@ -1017,7 +904,7 @@ export function StepLibrarySystem({
                   <TriangleAlert className="ImportExportWizard__issueWarn" />
                 </div>
                 <PathActionRow
-                  label={t('import-export.step6.prefixPath', 'Wine prefix')}
+                  label={t('import-export.step6.prefixPath')}
                   currentPath={issue.prefixPath ?? ''}
                   action={pathChoices[issue.appName]?.prefixAction ?? 'ignore'}
                   override={pathChoices[issue.appName]?.prefixOverride}
@@ -1037,15 +924,10 @@ export function StepLibrarySystem({
 
       {validation.installedOK.length > 0 && (
         <Section
-          title={t(
-            'import-export.step6.installedOKSummary',
-            'Games found and ready ({{count}})',
-            { count: validation.installedOK.length }
-          )}
-          hint={t(
-            'import-export.step6.installedOKHint',
-            'These games were installed on the source system and their folders still exist on this machine — they will be re-registered as-is.'
-          )}
+          title={t('import-export.step6.installedOKSummary', {
+            count: validation.installedOK.length
+          })}
+          hint={t('import-export.step6.installedOKHint')}
           open={false}
         >
           <ul className="ImportExportWizard__appList">
@@ -1066,12 +948,7 @@ export function StepLibrarySystem({
       )}
 
       {missingWineVersions.length === 0 && pathIssues.length === 0 && (
-        <Alert variant="success">
-          {t(
-            'import-export.step6.allGood',
-            'All install paths and wine versions are present on this system.'
-          )}
-        </Alert>
+        <Alert variant="success">{t('import-export.step6.allGood')}</Alert>
       )}
     </section>
   )
@@ -1137,7 +1014,7 @@ export function StepDone({
     return (
       <section className="ImportExportWizard__done">
         <h3 className="ImportExportWizard__heading">
-          {t('import-export.step7.applying', 'Applying backup...')}
+          {t('import-export.step7.applying')}
         </h3>
       </section>
     )
@@ -1158,8 +1035,8 @@ export function StepDone({
         )}
         <h3>
           {applyResult.ok
-            ? t('import-export.step7.success', 'Backup applied')
-            : t('import-export.step7.failure', 'Some steps could not finish')}
+            ? t('import-export.step7.success')
+            : t('import-export.step7.failure')}
         </h3>
       </div>
 
@@ -1168,21 +1045,12 @@ export function StepDone({
           <Download className="ImportExportWizard__wineProgressIcon" size="1em" />
           <div>
             <strong>
-              {t(
-                'import-export.step7.wine-progress-title',
-                'Installing Wine / Proton version ({{current}}/{{total}})',
-                {
-                  current: wineProgress.completed + 1,
-                  total: wineProgress.total
-                }
-              )}
+              {t('import-export.step7.wine-progress-title', {
+                current: wineProgress.completed + 1,
+                total: wineProgress.total
+              })}
             </strong>
-            <p>
-              {t(
-                'import-export.step7.wine-progress-body',
-                'Please wait — Restart and Close are disabled until all selected versions finish installing.'
-              )}
-            </p>
+            <p>{t('import-export.step7.wine-progress-body')}</p>
           </div>
         </div>
       )}
@@ -1214,20 +1082,15 @@ export function StepDone({
 
       {applyResult.gamesQueuedForDownload.length > 0 && (
         <Alert variant="success">
-          {t(
-            'import-export.step7.queued',
-            '{{count}} game(s) were added to the download queue.',
-            { count: applyResult.gamesQueuedForDownload.length }
-          )}
+          {t('import-export.step7.queued', {
+            count: applyResult.gamesQueuedForDownload.length
+          })}
         </Alert>
       )}
 
       {rollbackHintPath && (
         <p className="ImportExportWizard__hint">
-          {t(
-            'import-export.step7.rollback-hint',
-            'A rollback snapshot was saved. You can undo this import later from Settings > Import/Export.'
-          )}
+          {t('import-export.step7.rollback-hint')}
         </p>
       )}
 
@@ -1235,20 +1098,10 @@ export function StepDone({
         <div className="ImportExportWizard__restartBanner">
           <RotateCcw />
           <div>
-            <strong>
-              {t(
-                'import-export.step7.restart-title',
-                'Restart Zero to apply all changes'
-              )}
-            </strong>
-            <p>
-              {t(
-                'import-export.step7.restart-body',
-                'Some settings are cached in memory and only take effect after a restart.'
-              )}
-            </p>
+            <strong>{t('import-export.step7.restart-title')}</strong>
+            <p>{t('import-export.step7.restart-body')}</p>
             <Button variant="primary" onClick={restart} disabled={wineBusy}>
-              {t('import-export.step7.restart-btn', 'Restart now')}
+              {t('import-export.step7.restart-btn')}
             </Button>
           </div>
         </div>

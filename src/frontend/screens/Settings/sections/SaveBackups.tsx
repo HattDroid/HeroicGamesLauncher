@@ -59,25 +59,13 @@ const Backups = ({ runner }: Props) => {
   const restoreErrorMessage = (code?: string) => {
     switch (code) {
       case 'backup-incomplete':
-        return t(
-          'setting.backups-error-incomplete',
-          'This backup is incomplete and cannot be restored'
-        )
+        return t('setting.backups-error-incomplete')
       case 'backup-removed':
-        return t(
-          'setting.backups-error-removed',
-          'This backup was removed by the size limit'
-        )
+        return t('setting.backups-error-removed')
       case 'backup-failed':
-        return t(
-          'setting.backups-error-failed',
-          'Could not create a safety backup before restoring'
-        )
+        return t('setting.backups-error-failed')
       case 'location-changed':
-        return t(
-          'setting.backups-error-location',
-          'The save location changed since this backup was taken'
-        )
+        return t('setting.backups-error-location')
       default:
         return code ?? ''
     }
@@ -85,12 +73,10 @@ const Backups = ({ runner }: Props) => {
 
   const restore = (backup: SaveBackupEntry) => {
     showDialogModal({
-      title: t('setting.backups-restore', 'Restore save backup'),
-      message: t(
-        'setting.backups-restore-confirm',
-        'Restore the save files from {{date}}?',
-        { date: formatBackupDate(backup.createdAt, i18n.language) }
-      ),
+      title: t('setting.backups-restore'),
+      message: t('setting.backups-restore-confirm', {
+        date: formatBackupDate(backup.createdAt, i18n.language)
+      }),
       buttons: [
         {
           text: t('box.yes'),
@@ -100,30 +86,18 @@ const Backups = ({ runner }: Props) => {
               .then((result) => {
                 if (result.status !== 'done') {
                   window.api.notify({
-                    title: t(
-                      'setting.backups-restore-failed',
-                      'Could not restore the backup'
-                    ),
+                    title: t('setting.backups-restore-failed'),
                     body: restoreErrorMessage(result.error)
                   })
                 } else if (result.alreadyCurrent) {
                   window.api.notify({
-                    title: t(
-                      'setting.backups-already-current-title',
-                      'Saves already up to date'
-                    ),
-                    body: t(
-                      'setting.backups-already-current-body',
-                      'This backup matches your current saves'
-                    )
+                    title: t('setting.backups-already-current-title'),
+                    body: t('setting.backups-already-current-body')
                   })
                 } else {
                   window.api.notify({
-                    title: t('setting.backups-restored-title', 'Saves restored'),
-                    body: t(
-                      'setting.backups-restored-body',
-                      'The save files were restored from the selected backup'
-                    )
+                    title: t('setting.backups-restored-title'),
+                    body: t('setting.backups-restored-body')
                   })
                 }
                 refresh()
@@ -145,24 +119,18 @@ const Backups = ({ runner }: Props) => {
     isCurrent
   }: SaveBackupEntry) =>
     [
-      t(
-        'setting.backups-summary',
-        '{{changed}} changed, {{deleted}} deleted',
-        { changed, deleted }
-      ),
+      t('setting.backups-summary', { changed, deleted }),
       location.split(/[\\/]/).filter(Boolean).pop(),
-      isCurrent && t('setting.backups-current', 'Matches your current saves')
+      isCurrent && t('setting.backups-current')
     ]
       .filter(Boolean)
       .join(' · ')
 
   return (
     <div>
-      <h4>{t('setting.backups', 'Save backups')}</h4>
+      <h4>{t('setting.backups')}</h4>
       {backups.length === 0 ? (
-        <Alert variant="info">
-          {t('setting.backups-empty', 'No save backups yet')}
-        </Alert>
+        <Alert variant="info">{t('setting.backups-empty')}</Alert>
       ) : (
         <div className="savesBackups__list">
           {backups.map((backup) => (
@@ -177,7 +145,7 @@ const Backups = ({ runner }: Props) => {
                 disabled={backup.isCurrent}
                 onClick={() => restore(backup)}
               >
-                {t('setting.backups-restore-button', 'Restore')}
+                {t('setting.backups-restore-button')}
               </Button>
             </SettingRow>
           ))}
@@ -185,7 +153,7 @@ const Backups = ({ runner }: Props) => {
       )}
       <div className="savesBackups__actions">
         <Button variant="ghost" size="sm" onClick={openFolder}>
-          {t('setting.backups-open-folder', 'Open backups folder')}
+          {t('setting.backups-open-folder')}
         </Button>
       </div>
     </div>

@@ -32,9 +32,9 @@ function SettingsModal({ gameInfo, type, tab }: Props) {
   })
 
   const titles = {
-    settings: t('game.settings', 'Game settings'),
-    log: t('settings.navbar.log', 'Log'),
-    category: t('settings.navbar.categories', 'Categories')
+    settings: t('game.settings'),
+    log: t('settings.navbar.log'),
+    category: t('settings.navbar.categories')
   }
 
   if (!contextValues) {

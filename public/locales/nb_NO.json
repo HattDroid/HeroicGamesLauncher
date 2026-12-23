@@ -219,7 +219,6 @@
         "type": "Type"
       },
       "title": "Nedlastninger",
-      "ETA": "Beregnet tid",
       "empty": {
         "current": "Spill som installeres eller oppdateres vises her.",
         "queue": {
@@ -644,7 +643,6 @@
             "title": "Opplasting ferdig",
             "content": "Lastet opp til {{url}} (Lenken er kopiert til utklippstavlen din)"
           },
-          "delete": "Forespør loggfil-sletting",
           "minutes-ago": "Lastet opp {{minutesAgo, relativetime(minutes)}}",
           "no-files": "Ingen loggfiler ble lastet opp",
           "title": "Loggtittel",

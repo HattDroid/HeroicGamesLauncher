@@ -21,16 +21,10 @@ const UploadedLogFileItem = memo(function UploadedLogFileItem(
   const minutesAgo = Math.round((Date.now() - uploadedAt) / 1000 / 60)
   const uploadedAgoText =
     minutesAgo > 60
-      ? t(
-          'setting.log.upload.hours-ago',
-          'Uploaded {{hoursAgo, relativetime(hours)}}',
-          { hoursAgo: -Math.round(minutesAgo / 60) }
-        )
-      : t(
-          'setting.log.upload.minutes-ago',
-          'Uploaded {{minutesAgo, relativetime(minutes)}}',
-          { minutesAgo: -minutesAgo }
-        )
+      ? t('setting.log.upload.hours-ago', {
+        hoursAgo: -Math.round(minutesAgo / 60)
+      })
+      : t('setting.log.upload.minutes-ago', { minutesAgo: -minutesAgo })
 
   return (
     <tr>
@@ -39,7 +33,7 @@ const UploadedLogFileItem = memo(function UploadedLogFileItem(
       <td>
         <SvgButton
           onClick={() => window.api.openExternalUrl(url)}
-          title={t('setting.log.upload.open', 'Open log file upload')}
+          title={t('setting.log.upload.open')}
         >
           <ExternalLink color="var(--accent)" />
         </SvgButton>
@@ -73,17 +67,15 @@ export default function UploadedLogFilesList() {
       }
       showCloseButton={true}
     >
-      <ModalHeader>
-        {t('setting.log.upload.header', 'Uploaded log files')}
-      </ModalHeader>
+      <ModalHeader>{t('setting.log.upload.header')}</ModalHeader>
       <ModalContent>
         {logsSortedByMostRecentlyUploaded.length ? (
           <table className="uploadedLogFilesTable">
             <thead>
               <tr>
-                <th>{t('setting.log.upload.title', 'Log title')}</th>
-                <th>{t('setting.log.upload.upload-date', 'Upload date')}</th>
-                <th>{t('setting.log.upload.actions', 'Actions')}</th>
+                <th>{t('setting.log.upload.title')}</th>
+                <th>{t('setting.log.upload.upload-date')}</th>
+                <th>{t('setting.log.upload.actions')}</th>
               </tr>
             </thead>
             <tbody>
@@ -93,7 +85,7 @@ export default function UploadedLogFilesList() {
             </tbody>
           </table>
         ) : (
-          t('setting.log.upload.no-files', 'No log files were uploaded')
+          t('setting.log.upload.no-files')
         )}
       </ModalContent>
     </Modal>

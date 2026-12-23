@@ -211,8 +211,7 @@
         "type": "Laji",
         "status": "Tila"
       },
-      "title": "Lataukset",
-      "ETA": "Arvioitu aika"
+      "title": "Lataukset"
     },
     "epic": {
       "offline-notification-body": "Verkkopalvelut eivät välttämättä toimi täysin Epic Games:in palvelinten ollessa vailla verkkoyhteyttä!",
@@ -608,7 +607,6 @@
         "show-in-folder": "Näytä lokitiedosto kansiossa",
         "upload": {
           "actions": "Toiminnot",
-          "delete": "Pyydä lokitiedoston poistoa",
           "hours-ago": "Lähetetty {{hoursAgo, relativetime(hours)}}",
           "title": "Lokitiedon otsikko",
           "upload-date": "Lähetyspäivämäärä",

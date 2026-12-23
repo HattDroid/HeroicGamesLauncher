@@ -58,70 +58,67 @@ export default function ControllerHints() {
 
   const getHintsFor = (target: HTMLElement): Hints => {
     const classes = target.classList
-    const select = t('controller.hints.select', 'Select')
+    const select = t('controller.hints.select')
     const card = target.closest('.gameCard, .gameListItem')
 
     if (card) {
       // focusing a card/list item or an icon inside a card/list item
-      const context = t('controller.hints.options', 'Options')
+      const context = t('controller.hints.options')
       if (classes.contains('updateIcon')) {
         return {
-          main: t('controller.hints.update_game', 'Update game'),
+          main: t('controller.hints.update_game'),
           context
         }
       }
       if (classes.contains('settingsIcon')) {
         return {
-          main: t('controller.hints.game_settings', 'Game settings'),
+          main: t('controller.hints.game_settings'),
           context
         }
       }
-      const play = t('controller.hints.play_game', 'Play game')
-      const install = t('controller.hints.install_game', 'Install game')
+      const play = t('controller.hints.play_game')
+      const install = t('controller.hints.install_game')
       if (classes.contains('playIcon')) return { main: play, context }
       if (classes.contains('downIcon')) return { main: install, context }
       return {
-        main: t('controller.hints.game_details', 'Game details'),
+        main: t('controller.hints.game_details'),
         context,
         alt: card.classList.contains('installed') ? play : install
       }
     }
     if (target.closest('.ToggleSwitch')) {
-      return { main: t('controller.hints.toggle', 'Toggle') }
+      return { main: t('controller.hints.toggle') }
     }
     if (target.id === 'search') {
       return {
-        main: t(
-          'controller.hints.open_virtual_keyboard',
-          'Open virtual keyboard'
-        )
+        main: t('controller.hints.open_virtual_keyboard')
       }
     }
     if (target.closest('.Menu')) {
       return {
         main: select,
-        back: t('controller.hints.back', 'Back'),
-        context: t('controller.hints.close_options', 'Close options')
+        back: t('controller.hints.back'),
+        context: t('controller.hints.close_options')
       }
     }
     if (classes.contains('hg-button')) {
       return {
         main: select,
-        back: t('controller.hints.close_keyboard', 'Close keyboard'),
-        context: t('controller.hints.backspace', 'Backspace'),
-        alt: t('controller.hints.space', 'Space')
+        back: t('controller.hints.close_keyboard'),
+        context: t('controller.hints.backspace'),
+        alt: t('controller.hints.space')
       }
     }
     if (target.closest('.InstallModal__dialog')) {
       return {
         main: select,
-        back: t('controller.hints.close_dialog', 'Close dialog')
+        back: t('controller.hints.close_dialog')
       }
     }
     if (target.tagName === 'OPTION') {
       return {
         main: select,
-        back: t('controller.hints.close_options', 'Close options')
+        back: t('controller.hints.close_options')
       }
     }
     return { main: select }
@@ -145,10 +142,10 @@ export default function ControllerHints() {
       // The actions are forwarded to the page by the gamepad helper, focus
       // changes outside of the page (URL bar, sidebar, ...) do not matter
       setHints({
-        main: t('controller.hints.select', 'Select'),
-        back: t('controller.hints.exit', 'Exit'),
-        context: t('controller.hints.url_bar', 'URL bar'),
-        alt: t('controller.hints.search', 'Search')
+        main: t('controller.hints.select'),
+        back: t('controller.hints.exit'),
+        context: t('controller.hints.url_bar'),
+        alt: t('controller.hints.search')
       })
       return
     }
@@ -176,7 +173,7 @@ export default function ControllerHints() {
     [boundButtons.main, hints.main],
     [
       boundButtons.back,
-      hints.back || (canGoBack ? t('controller.hints.back', 'Back') : '')
+      hints.back || (canGoBack ? t('controller.hints.back') : '')
     ],
     [boundButtons.context, hints.context],
     [boundButtons.alt, hints.alt]
@@ -185,9 +182,9 @@ export default function ControllerHints() {
     buttonHints.push(
       [
         boundButtons.prev,
-        t('controller.hints.previous_page', 'Previous page')
+        t('controller.hints.previous_page')
       ],
-      [boundButtons.next, t('controller.hints.next_page', 'Next page')]
+      [boundButtons.next, t('controller.hints.next_page')]
     )
   }
 
@@ -210,20 +207,20 @@ export default function ControllerHints() {
         <div className="hint">
           <Bound button={boundButtons.prevTab} />
           <Bound button={boundButtons.nextTab} />
-          {t('controller.hints.switch_tab', 'Switch tab')}
+          {t('controller.hints.switch_tab')}
         </div>
       ) : (
         <div className="hint">
           <ButtonGlyph button={12} />
           <ButtonGlyph button={13} />
           {inWebview
-            ? t('controller.hints.move_focus', 'Move focus')
-            : t('controller.hints.move_cursor', 'Move cursor')}
+            ? t('controller.hints.move_focus')
+            : t('controller.hints.move_cursor')}
         </div>
       )}
       <div className="hint">
         <ButtonGlyph button={14} />
-        {t('controller.hints.scroll', 'Scroll')}
+        {t('controller.hints.scroll')}
       </div>
     </div>
   )

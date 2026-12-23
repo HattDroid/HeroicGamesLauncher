@@ -143,11 +143,9 @@ export default function DownloadItem({
   const mainLabel = finished
     ? t('Open')
     : isCurrent || waitingPaused
-      ? t('button.cancel', 'Cancel')
-      : t('queue.label.remove', 'Remove from Downloads')
-  const pauseLabel = isPaused
-    ? t('queue.label.resume', 'Resume download')
-    : t('queue.label.pause', 'Pause download')
+      ? t('button.cancel')
+      : t('queue.label.remove')
+  const pauseLabel = isPaused ? t('queue.label.resume') : t('queue.label.pause')
 
   const getBadge = (): [
     'warning' | 'success' | 'error',
@@ -155,10 +153,10 @@ export default function DownloadItem({
     string
   ] | null => {
     if (isPreparing) {
-      return ['warning', Loader, t2('queue.label.preparing', 'Preparing')]
+      return ['warning', Loader, t2('queue.label.preparing')]
     }
     if (isCurrent ? isPaused : waitingPaused) {
-      return ['warning', Pause, t2('queue.label.paused', 'Paused')]
+      return ['warning', Pause, t2('queue.label.paused')]
     }
     if (isCurrent) return null
     if (finished) {
@@ -166,15 +164,15 @@ export default function DownloadItem({
         'success',
         CircleCheck,
         type === 'update'
-          ? t2('queue.label.updated', 'Updated')
-          : t2('queue.label.downloaded', 'Downloaded')
+          ? t2('queue.label.updated')
+          : t2('queue.label.downloaded')
       ]
     }
     if (status === 'error') {
-      return ['error', CircleX, t2('queue.label.failed', 'Failed')]
+      return ['error', CircleX, t2('queue.label.failed')]
     }
     return canceled
-      ? ['error', CircleX, t('queue.label.canceled', 'Canceled')]
+      ? ['error', CircleX, t('queue.label.canceled')]
       : null
   }
   const badge = getBadge()
@@ -206,7 +204,7 @@ export default function DownloadItem({
             onClick={reorder.moveUp}
             aria-disabled={!reorder.moveUp}
             className="DownloadItem__reorderButton"
-            aria-label={t2('download-manager.queue.move-up', 'Move up')}
+            aria-label={t2('download-manager.queue.move-up')}
             icon={<Icon glyph={ArrowUp} size="md" />}
           />
           <Button
@@ -215,7 +213,7 @@ export default function DownloadItem({
             onClick={reorder.moveDown}
             aria-disabled={!reorder.moveDown}
             className="DownloadItem__reorderButton"
-            aria-label={t2('download-manager.queue.move-down', 'Move down')}
+            aria-label={t2('download-manager.queue.move-down')}
             icon={<Icon glyph={ArrowDown} size="md" />}
           />
         </span>
@@ -255,7 +253,7 @@ export default function DownloadItem({
             {isCurrent
               ? finished
                 ? mainLabel
-                : t2('common.cancel', 'Cancel')
+                : t2('common.cancel')
               : undefined}
           </Button>
         </Tooltip>
@@ -321,7 +319,7 @@ export default function DownloadItem({
             <div className="DownloadItem__progress">
               <span className="DownloadItem__progressSummary">
                 {isPreparing
-                  ? `${t2('queue.label.preparing', 'Preparing')}…`
+                  ? `${t2('queue.label.preparing')}…`
                   : `${sizeText} ${getProgressSummary(
                       progress,
                       rowAmountUnits(hasNumericSize, units)
@@ -331,7 +329,7 @@ export default function DownloadItem({
                 size="md"
                 tone={isPreparing || isPaused ? 'warning' : 'success'}
                 value={isPreparing ? undefined : progress.percent}
-                label={t2('queue.label.downloading', 'Downloading')}
+                label={t2('queue.label.downloading')}
               />
             </div>
             {actionButtons}
@@ -363,8 +361,8 @@ export default function DownloadItem({
       <span className="DownloadItem__type">
         <Badge variant="neutral">
           {type === 'update'
-            ? t2('download-manager.install-type.update', 'Update')
-            : t2('download-manager.install-type.install', 'Install')}
+            ? t2('download-manager.install-type.update')
+            : t2('download-manager.install-type.install')}
         </Badge>
       </span>
       <span className="DownloadItem__store">

@@ -30,16 +30,10 @@ async function runQueueElement(
 
   if (runner === 'legendary' && (await isEpicServiceOffline())) {
     showDialogBoxModalAuto({
-      title: i18next.t('box.warning.title', 'Warning'),
+      title: i18next.t('box.warning.title'),
       message: isInstall
-        ? i18next.t(
-            'box.warning.epic.install',
-            'Epic servers are having major outage right now, the game cannot be installed!'
-          )
-        : i18next.t(
-            'box.warning.epic.update',
-            'Epic servers are having major outage right now, the game cannot be updated!'
-          ),
+        ? i18next.t('box.warning.epic.install')
+        : i18next.t('box.warning.epic.update'),
       type: 'ERROR'
     })
     return { status: 'error' }
@@ -61,8 +55,8 @@ async function runQueueElement(
   notify({
     title,
     body: isInstall
-      ? i18next.t('notify.install.startInstall', 'Installation started')
-      : i18next.t('notify.update.started', 'Update started')
+      ? i18next.t('notify.install.startInstall')
+      : i18next.t('notify.update.started')
   })
 
   const logFailure = (error: string) =>

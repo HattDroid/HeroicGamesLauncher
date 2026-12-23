@@ -47,20 +47,20 @@ export default function DiscountFilters({
   const yearRange = filters.releaseYearRange ?? years
 
   const sortOptions: [DiscountSort, label: string][] = [
-    ['trending', t('discounts.sort.trending', 'Trending')],
-    ['discount', t('discounts.sort.discount', 'Biggest discount')],
-    ['price-asc', t('discounts.sort.priceAsc', 'Price: low to high')],
-    ['price-desc', t('discounts.sort.priceDesc', 'Price: high to low')],
+    ['trending', t('discounts.sort.trending')],
+    ['discount', t('discounts.sort.discount')],
+    ['price-asc', t('discounts.sort.priceAsc')],
+    ['price-desc', t('discounts.sort.priceDesc')],
     [
       'release-desc',
-      t('discounts.sort.releaseDesc', 'Release date: new to old')
+      t('discounts.sort.releaseDesc')
     ],
     [
       'release-asc',
-      t('discounts.sort.releaseAsc', 'Release date: old to new')
+      t('discounts.sort.releaseAsc')
     ],
-    ['rating-desc', t('discounts.sort.ratingDesc', 'Rating: high to low')],
-    ['rating-asc', t('discounts.sort.ratingAsc', 'Rating: low to high')]
+    ['rating-desc', t('discounts.sort.ratingDesc')],
+    ['rating-asc', t('discounts.sort.ratingAsc')]
   ]
 
   const select = (
@@ -123,27 +123,25 @@ export default function DiscountFilters({
   return (
     <aside
       className="discountFilters"
-      aria-label={t('header.filters', 'Filters')}
+      aria-label={t('header.filters')}
     >
       <div className="discountFilters__sticky">
         <div className="discountFilters__head">
-          <h3 className="discountFilters__title">
-            {t('header.filters', 'Filters')}
-          </h3>
+          <h3 className="discountFilters__title">{t('header.filters')}</h3>
           <Button
             variant="ghost"
             size="sm"
             onClick={onReset}
             disabled={!onReset}
           >
-            {t('header.reset', 'Reset')}
+            {t('header.reset')}
           </Button>
         </div>
 
         <SearchBar
           value={filters.searchQuery}
           onInputChanged={(searchQuery) => onChange({ searchQuery })}
-          placeholder={t('search', 'Search for games')}
+          placeholder={t('search')}
         />
       </div>
 
@@ -155,7 +153,7 @@ export default function DiscountFilters({
         )}
 
         {select(
-          t('discounts.filters.sort', 'Sort by'),
+          t('discounts.filters.sort'),
           'sort',
           filters.sortBy,
           (value) => onChange({ sortBy: value as DiscountSort }),
@@ -163,55 +161,51 @@ export default function DiscountFilters({
         )}
         {isGogOnly &&
           multiSelect(
-            t('discounts.filters.genres', 'Genres'),
+            t('discounts.filters.genres'),
             'genres',
             'selectedGenres',
             tab.genres,
-            t('discounts.filters.genresPlaceholder', 'Any genre')
+            t('discounts.filters.genresPlaceholder')
           )}
         {multiSelect(
-          t('discounts.filters.features', 'Features'),
+          t('discounts.filters.features'),
           'features',
           'selectedFeatures',
           tab.features,
-          t('discounts.filters.featuresPlaceholder', 'Any feature')
+          t('discounts.filters.featuresPlaceholder')
         )}
         {multiSelect(
-          t('discounts.filters.platform', 'Platform'),
+          t('discounts.filters.platform'),
           'platform',
           'selectedOS',
           tab.systems,
-          t('discounts.filters.platformAny', 'Any platform')
+          t('discounts.filters.platformAny')
         )}
         {isGogOnly &&
           select(
-            t('discounts.filters.ageRating', 'Suitable for age'),
+            t('discounts.filters.ageRating'),
             'age',
             String(maxPegiAge ?? 'all'),
             (value) =>
               onChange({ maxPegiAge: value === 'all' ? null : Number(value) }),
             [
-              ['all', t('discounts.filters.ageRatingAll', 'All')],
+              ['all', t('discounts.filters.ageRatingAll')],
               ...PEGI_AGE_OPTIONS.map((age): [string, string] => [
                 String(age),
-                t(
-                  'discounts.filters.ageRatingOption',
-                  'PEGI {{age}} or lower',
-                  { age }
-                )
+                t('discounts.filters.ageRatingOption', { age })
               ])
             ]
           )}
 
         {tab.hasOneCurrency && (
-          <FilterSection label={t('discounts.filters.price', 'Price')}>
+          <FilterSection label={t('discounts.filters.price')}>
             <RangeSlider
               value={priceRange}
               onChange={(range) => onChange({ priceRange: range })}
               min={0}
               max={maxPrice}
-              ariaLabel={t('discounts.filters.price', 'Price')}
-              valueLabel={`${currencyCode} ${priceRange[0]} – ${priceRange[1]}`}
+              ariaLabel={t('discounts.filters.price')}
+              valueLabel={`${currencyCode} ${priceRange[0]} - ${priceRange[1]}`}
               minLabel={`${currencyCode} 0`}
               maxLabel={`${currencyCode} ${maxPrice}`}
             />
@@ -220,21 +214,21 @@ export default function DiscountFilters({
 
         {isGogOnly && (
           <>
-            <FilterSection label={t('discounts.filters.rating', 'Rating')}>
+            <FilterSection label={t('discounts.filters.rating')}>
               <RangeSlider
                 value={ratingRange}
                 onChange={(range) => onChange({ ratingRange: range })}
                 min={0}
                 max={RATING_SCALE_MAX}
                 step={0.5}
-                ariaLabel={t('discounts.filters.rating', 'Rating')}
-                valueLabel={ratingRange.map((n) => n.toFixed(1)).join(' – ')}
+                ariaLabel={t('discounts.filters.rating')}
+                valueLabel={ratingRange.map((n) => n.toFixed(1)).join(' - ')}
                 minLabel="0.0"
                 maxLabel={RATING_SCALE_MAX.toFixed(1)}
               />
             </FilterSection>
             <FilterSection
-              label={t('discounts.filters.releaseYear', 'Release year')}
+              label={t('discounts.filters.releaseYear')}
             >
               <RangeSlider
                 value={yearRange}
@@ -242,8 +236,8 @@ export default function DiscountFilters({
                 min={years[0]}
                 max={years[1]}
                 disabled={years[0] === years[1]}
-                ariaLabel={t('discounts.filters.releaseYear', 'Release year')}
-                valueLabel={yearRange.join(' – ')}
+                ariaLabel={t('discounts.filters.releaseYear')}
+                valueLabel={yearRange.join(' - ')}
                 minLabel={years[0]}
                 maxLabel={years[1]}
               />
@@ -252,7 +246,7 @@ export default function DiscountFilters({
         )}
 
         {select(
-          t('discounts.filters.pageSize', 'Per page'),
+          t('discounts.filters.pageSize'),
           'pageSize',
           String(filters.pageSize),
           (value) => onChange({ pageSize: Number(value) }),
@@ -260,18 +254,18 @@ export default function DiscountFilters({
         )}
 
         {(storeTab === 'all' || storeTab === 'gog') && (
-          <FilterSection label={t('header.display', 'Display')}>
+          <FilterSection label={t('header.display')}>
             {isGogOnly && isGogLoggedIn && (
               <>
                 {chip(
                   'wishlistOnly',
                   Heart,
-                  t('discounts.filters.wishlistOnly', 'Wishlist only')
+                  t('discounts.filters.wishlistOnly')
                 )}
                 {chip(
                   'hideOwned',
                   EyeOff,
-                  t('discounts.filters.hideOwned', 'Hide owned')
+                  t('discounts.filters.hideOwned')
                 )}
               </>
             )}
@@ -279,12 +273,12 @@ export default function DiscountFilters({
               chip(
                 'hideDlcs',
                 Layers,
-                t('discounts.filters.hideDlcs', 'Hide DLCs')
+                t('discounts.filters.hideDlcs')
               )}
             {chip(
               'showMature',
               Eye,
-              t('discounts.filters.showMature', 'Show NSFW')
+              t('discounts.filters.showMature')
             )}
           </FilterSection>
         )}

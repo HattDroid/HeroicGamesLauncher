@@ -120,7 +120,7 @@ export default function WineSelector({
     <>
       <ToggleSwitch
         htmlId="use-shared-wine-config"
-        title={t('setting.use-shared-wine-config', 'Use shared Wine prefix')}
+        title={t('setting.use-shared-wine-config')}
         value={useSharedPrefix}
         handleChange={() => setUseSharedPrefix(!useSharedPrefix)}
         description={sharedToggleDescription}
@@ -146,8 +146,8 @@ export default function WineSelector({
           type="directory"
           onPathChange={setWinePrefix}
           path={winePrefix}
-          pathDialogTitle={t('box.wineprefix', 'Select WinePrefix folder')}
-          label={t('install.wineprefix', 'WinePrefix')}
+          pathDialogTitle={t('box.wineprefix')}
+          label={t('install.wineprefix')}
           htmlId="setinstallpath"
           noDeleteButton
           disabled={useSharedPrefix}
@@ -155,7 +155,7 @@ export default function WineSelector({
       )}
       {usesBottle && (
         <TextInputField
-          label={t('setting.winecrossoverbottle', 'CrossOver bottle')}
+          label={t('setting.winecrossoverbottle')}
           htmlId="crossoverBottle"
           value={crossoverBottle}
           onChange={setCrossoverBottle}
@@ -188,9 +188,7 @@ export default function WineSelector({
 
   return (
     <details open={initiallyOpen}>
-        <summary>
-          {t('setting.show-wine-settings', 'Show Wine settings')}
-        </summary>
+        <summary>{t('setting.show-wine-settings')}</summary>
         {mainContent}
       </details>
   )

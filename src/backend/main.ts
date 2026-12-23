@@ -555,13 +555,8 @@ process.on('uncaughtException', async (err) => {
   logError(err, LogPrefix.Backend)
 
   showDialogBoxModalAuto({
-    title: i18next.t(
-      'box.error.uncaught-exception.title',
-      'Uncaught exception occured!'
-    ),
+    title: i18next.t('box.error.uncaught-exception.title'),
     message: i18next.t('box.error.uncaught-exception.message', {
-      defaultValue:
-        'A uncaught exception occured:{{newLine}}{{error}}{{newLine}}{{newLine}} Report the exception on our Github repository.',
       newLine: '\n',
       error: err
     }),
@@ -756,13 +751,10 @@ addListener('clearCache', (event, showDialog, fromVersionChange = false) => {
   if (showDialog) {
     showDialogBoxModalAuto({
       event,
-      title: i18next.t('box.cache-cleared.title', 'Cache Cleared'),
-      message: i18next.t(
-        'box.cache-cleared.message',
-        'Zero Cache Was Cleared!'
-      ),
+      title: i18next.t('box.cache-cleared.title'),
+      message: i18next.t('box.cache-cleared.message'),
       type: 'MESSAGE',
-      buttons: [{ text: i18next.t('box.ok', 'Ok') }]
+      buttons: [{ text: i18next.t('box.ok') }]
     })
   }
 })
@@ -1031,7 +1023,7 @@ addHandler('repair', async (event, appName, runner) => {
   } catch (error) {
     notify({
       title,
-      body: i18next.t('notify.error.reparing', 'Error repairing')
+      body: i18next.t('notify.error.reparing')
     })
     logError(error, LogPrefix.Backend)
   }
@@ -1063,14 +1055,14 @@ addHandler(
     const { title, install } = libraryManagerMap[runner]
       .getGame(appName)
       .getGameInfo()
-    notify({ title, body: i18next.t('notify.moving', 'Moving game') })
+    notify({ title, body: i18next.t('notify.moving') })
 
     const outcome: MoveGameOutcome = {}
 
     const onMoveError = (error: string) => {
       notify({
         title,
-        body: i18next.t('notify.error.move', 'Error Moving Game')
+        body: i18next.t('notify.error.move')
       })
 
       logError(
@@ -1080,10 +1072,8 @@ addHandler(
 
       showDialogBoxModalAuto({
         event,
-        title: i18next.t('box.error.title', 'Error'),
-        message: i18next.t('box.error.moving', 'Error moving game {{error}}', {
-          error
-        }),
+        title: i18next.t('box.error.title'),
+        message: i18next.t('box.error.moving', { error }),
         type: 'ERROR'
       })
     }
@@ -1147,11 +1137,8 @@ addHandler(
       if (epicOffline) {
         showDialogBoxModalAuto({
           event,
-          title: i18next.t('box.warning.title', 'Warning'),
-          message: i18next.t(
-            'box.warning.epic.import',
-            'Epic servers are having major outage right now, the game cannot be imported!'
-          ),
+          title: i18next.t('box.warning.title'),
+          message: i18next.t('box.warning.epic.import'),
           type: 'ERROR'
         })
         return { status: 'error' }
@@ -1168,7 +1155,7 @@ addHandler(
     const abortMessage = () => {
       notify({
         title,
-        body: i18next.t('notify.import.failed', 'Importing failed')
+        body: i18next.t('notify.import.failed')
       })
       sendGameStatusUpdate({
         appName,
@@ -1203,7 +1190,7 @@ addHandler(
 
     notify({
       title,
-      body: i18next.t('notify.install.imported', 'Game imported')
+      body: i18next.t('notify.install.imported')
     })
     sendGameStatusUpdate({
       appName,
@@ -1258,9 +1245,7 @@ addHandler('getLaunchOptions', async (event, appName, runner) => {
     )
   ) {
     availableLaunchOptions.unshift({
-      name: i18next.t('launch.default', 'Default', {
-        ns: 'gamepage'
-      }),
+      name: i18next.t('launch.default', { ns: 'gamepage' }),
       parameters: '',
       type: 'basic'
     })

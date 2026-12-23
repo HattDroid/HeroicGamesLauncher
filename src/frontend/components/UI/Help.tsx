@@ -24,9 +24,7 @@ export default function Help({ items }: Props) {
         popovertarget="help_content"
         onClick={() => toggleOpen()}
         title={
-          open
-            ? t('help.button.close', 'Close help')
-            : t('help.button.open', 'Open help')
+          open ? t('help.button.close') : t('help.button.open')
         }
       >
         ?

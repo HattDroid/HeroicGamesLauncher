@@ -124,18 +124,11 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
         <ModalHeader>{t('gamepage:box.uninstall.title')}</ModalHeader>
         <ModalContent>
           {isBlocked
-            ? t(
-                'gamepage:box.uninstall.cannotUninstallEpic',
-                'Epic games cannot be uninstalled while another Epic game is being installed.'
-              )
-            : t('gamepage:box.uninstall.gameIsRunning', {
-                defaultValue:
-                  '{{title}} is running. Close the game to uninstall it.',
-                title: gameTitle
-              })}
+            ? t('gamepage:box.uninstall.cannotUninstallEpic')
+            : t('gamepage:box.uninstall.gameIsRunning', { title: gameTitle })}
         </ModalContent>
         <ModalFooter>
-          <Button onClick={onClose}>{t('box.close', 'Close')}</Button>
+          <Button onClick={onClose}>{t('box.close')}</Button>
         </ModalFooter>
       </Modal>
     )
@@ -153,21 +146,12 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
       <ModalContent>
         <div className="uninstallModalMessage">
           {isDlc
-            ? t('gamepage:box.uninstall.dlc', {
-                defaultValue: 'Do you want to uninstall "{{title}}" (DLC)?',
-                title: gameTitle
-              })
-            : t('gamepage:box.uninstall.message', {
-                defaultValue: 'Do you want to uninstall "{{title}}"?',
-                title: gameTitle
-              })}
+            ? t('gamepage:box.uninstall.dlc', { title: gameTitle })
+            : t('gamepage:box.uninstall.message', { title: gameTitle })}
         </div>
         {runner === 'steam' && (
           <p className="default-wine-warning">
-            {t(
-              'gamepage:box.uninstall.steam_restart',
-              'Steam closes while the game is removed and starts again if it was running.'
-            )}
+            {t('gamepage:box.uninstall.steam_restart')}
           </p>
         )}
         {showWineCheckbox && (
@@ -175,8 +159,6 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
             htmlId="uninstallCheckbox"
             value={deletePrefixChecked}
             title={t('gamepage:box.uninstall.checkbox', {
-              defaultValue:
-                "Remove prefix: {{prefix}}{{newLine}}Note: This can't be undone and will also remove not backed up save files.",
               prefix: winePrefix,
               newLine: '\n'
             })}
@@ -189,14 +171,8 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
         {disableDeleteWine && (
           <p className="default-wine-warning">
             {isScannedGame
-              ? t(
-                  'gamepage:box.uninstall.shared_prefix_warning',
-                  'This game uses the launcher prefix, which may be shared by other scanned games. Remove the launcher itself to delete that prefix.'
-                )
-              : t(
-                  'gamepage:box.uninstall.prefix_warning',
-                  'The Wine prefix for this game is the default prefix. If you really want to delete it, you have to do it manually.'
-                )}
+              ? t('gamepage:box.uninstall.shared_prefix_warning')
+              : t('gamepage:box.uninstall.prefix_warning')}
           </p>
         )}
         {!isDlc && (
@@ -204,8 +180,6 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
             htmlId="uninstallsettingCheckbox"
             value={deleteSettingsChecked}
             title={t('gamepage:box.uninstall.settingcheckbox', {
-              defaultValue:
-                "Erase settings and remove log{{newLine}}Note: This can't be undone. Any modified settings will be forgotten and log will be deleted.",
               newLine: '\n'
             })}
             handleChange={() => {
@@ -218,9 +192,7 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
         <Button variant="dangerSubtle" onClick={uninstallGame}>
           {t('box.yes')}
         </Button>
-        <Button variant="secondary" onClick={onClose}>
-          {t('box.no')}
-        </Button>
+        <Button variant="secondary" onClick={onClose}>{t('box.no')}</Button>
       </ModalFooter>
     </Modal>
   )

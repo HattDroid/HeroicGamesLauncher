@@ -55,28 +55,28 @@ export function VersionActions({ wineVersion }: { wineVersion: WineVersionInfo }
   return (
     <div className="WineVersionActions">
       {isBusy ? (
-        button(t('generic.abort', 'Abort'), CircleStop, 'dangerSubtle', () =>
+        button(t('generic.abort'), CircleStop, 'dangerSubtle', () =>
           window.api.abort(version)
         )
       ) : !isInstalled ? (
-        button(t('generic.install', 'Install'), Download, 'secondary', install)
+        button(t('generic.install'), Download, 'secondary', install)
       ) : (
         <>
           {button(
-            t('wine.manager.open_folder', 'Open folder'),
+            t('wine.manager.open_folder'),
             FolderOpen,
             'ghost',
             () => installDir && window.api.showItemInFolder(installDir)
           )}
           {hasUpdate &&
             button(
-              t('wine.manager.update', 'Update'),
+              t('wine.manager.update'),
               RefreshCw,
               'secondary',
               install
             )}
           {button(
-            t('generic.uninstall', 'Uninstall'),
+            t('generic.uninstall'),
             Trash2,
             'dangerSubtle',
             () => window.api.removeWineVersion(wineVersion)
@@ -109,7 +109,7 @@ export function VersionSize({
     <div className="WineVersionSize">
       <span className="WineVersionSize__label">
         {percentage === undefined
-          ? t('wine.manager.unzipping', 'Unzipping')
+          ? t('wine.manager.unzipping')
           : `${percentage.toFixed(1)}%`}
       </span>
       <ProgressBar value={percentage} label={version} />

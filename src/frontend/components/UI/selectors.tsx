@@ -29,7 +29,7 @@ export function LanguageSelector() {
       htmlId="languageSelector"
       onChange={(event) => handleChangeLanguage(event.target.value)}
       value={currentLanguage}
-      label={t('setting.language', 'Choose app language')}
+      label={t('setting.language')}
       extraClass="languageSelector"
     >
       {Object.entries(languageLabels).map(([lang, label]) => (
@@ -59,8 +59,8 @@ export const ThemeSelector = () => {
 
   hasHelp(
     'customThemesPath',
-    t('setting.custom_themes_path', 'Custom themes path'),
-    <p>{t('help.content.customThemesPath', 'Check our wiki.')}</p>
+    t('setting.custom_themes_path'),
+    <p>{t('help.content.customThemesPath')}</p>
   )
 
   // load themes from the custom themes path
@@ -97,7 +97,7 @@ export const ThemeSelector = () => {
     <>
       <SelectField
         htmlId="theme_selector"
-        label={t('setting.select_theme', 'Select theme')}
+        label={t('setting.select_theme')}
         onChange={(event) => setTheme(event.target.value)}
         value={selectedTheme}
       >
@@ -109,30 +109,21 @@ export const ThemeSelector = () => {
       </SelectField>
 
       <PathSelectionBox
-        label={t('setting.custom_themes_path', 'Custom themes path')}
+        label={t('setting.custom_themes_path')}
         htmlId="custom_themes_path"
-        placeholder={t(
-          'placeholder.custom_themes_path',
-          'Select the path to look for custom CSS files'
-        )}
+        placeholder={t('placeholder.custom_themes_path')}
         path={themesPath}
         onPathChange={updatePath}
         pathDialogTitle={t('box.default-install-path')}
         type="directory"
         info={
           <>
-            {t(
-              'help.custom_themes_path',
-              'Do not use CSS files from untrusted sources.'
-            )}{' '}
+            {t('help.custom_themes_path')}{' '}
             <a
               className="link"
               onClick={() => window.api.openCustomThemesWiki()}
             >
-              {t(
-                'help.custom_themes_wiki',
-                'Check the Wiki for more details on adding custom themes. Click here.'
-              )}
+              {t('help.custom_themes_wiki')}
             </a>
           </>
         }

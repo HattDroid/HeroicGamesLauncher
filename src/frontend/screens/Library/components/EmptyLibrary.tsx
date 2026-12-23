@@ -15,11 +15,8 @@ function EmptyLibraryMessage() {
       <EmptyState
         className="noResultsMessage"
         glyph={SearchX}
-        title={t('emptyLibrary.noResultsTitle', 'No games found')}
-        description={t(
-          'emptyLibrary.noResults',
-          'The current filters produced no results.'
-        )}
+        title={t('emptyLibrary.noResultsTitle')}
+        description={t('emptyLibrary.noResults')}
       />
     )
   }
@@ -28,7 +25,7 @@ function EmptyLibraryMessage() {
     <EmptyState
       className="noResultsMessage"
       glyph={LibraryBig}
-      title={t('emptyLibrary.title', 'Your library is empty.')}
+      title={t('emptyLibrary.title')}
       description={
         <>
           <Trans i18n={i18n} i18nKey="emptyLibrary.description">

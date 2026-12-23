@@ -71,7 +71,7 @@ function Choice({
         extraClass="discountsScreen__regionSelect"
       >
         <option value="">
-          {t('discounts.region.auto', 'Auto ({{code}})', { code: automatic })}
+          {t('discounts.region.auto', { code: automatic })}
         </option>
         {options.map(({ code, label, currency }) => (
           <option key={code} value={code}>
@@ -213,7 +213,7 @@ export default function Discounts() {
       return (
         <Choice
           id="discountsScreen__currencySelect"
-          label={t('discounts.currency.label', 'Currency')}
+          label={t('discounts.currency.label')}
           value={currency}
           onChange={setCurrency}
           automatic={gmgCurrency}
@@ -228,7 +228,7 @@ export default function Discounts() {
     return (
       <Choice
         id="discountsScreen__regionSelect"
-        label={t('discounts.region.label', 'Store region')}
+        label={t('discounts.region.label')}
         value={region}
         onChange={(value) => {
           setRegion(value)
@@ -246,7 +246,7 @@ export default function Discounts() {
 
   const loadingMessage = (
     <UpdateComponent
-      message={t('discounts.loading', 'Loading discounted games...')}
+      message={t('discounts.loading')}
     />
   )
   const message = (text: string) => (
@@ -255,19 +255,12 @@ export default function Discounts() {
 
   const getContent = () => {
     if (failed) {
-      return message(
-        t(
-          'discounts.error',
-          'Could not load discounts. Please try again later.'
-        )
-      )
+      return message(t('discounts.error'))
     }
     if (!products.length && !isActive) {
       return loading
         ? loadingMessage
-        : message(
-            t('discounts.empty', 'No discounted games available right now.')
-          )
+        : message(t('discounts.empty'))
     }
     return (
       <div className="discountsScreen__body">
@@ -291,9 +284,7 @@ export default function Discounts() {
           {loading ? (
             loadingMessage
           ) : !shown.length ? (
-            message(
-              t('discounts.noMatches', 'No games match the current filters.')
-            )
+            message(t('discounts.noMatches'))
           ) : (
             <>
               <div className="discountsScreen__grid">
@@ -321,14 +312,12 @@ export default function Discounts() {
   return (
     <div className="discountsScreen">
       <div className="discountsScreen__topbar">
-        <h2 className="discountsScreen__header">
-          {t('discounts.titleMulti', 'Deals')}
-        </h2>
+        <h2 className="discountsScreen__header">{t('discounts.titleMulti')}</h2>
 
         {tab.stores.length > 1 && (
           <SegmentedControl
             className="discountsScreen__storeTabs"
-            aria-label={t('discounts.tabs.label', 'Store')}
+            aria-label={t('discounts.tabs.label')}
             value={storeTab}
             // each tab has its own scale of prices and years
             onChange={(value) =>
@@ -342,7 +331,7 @@ export default function Discounts() {
               value,
               label:
                 value === 'all'
-                  ? t('discounts.tabs.all', 'All stores')
+                  ? t('discounts.tabs.all')
                   : STORE_LABELS[value]
             }))}
           />

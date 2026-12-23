@@ -216,8 +216,7 @@
         "type": "Type",
         "status": "Estado"
       },
-      "title": "Downloads",
-      "ETA": "Tempo estimado"
+      "title": "Downloads"
     },
     "epic": {
       "offline-notification-body": "Os servizos en liña podería non funcionar correctamente xa que os servidores de Epic Games están sen conexión!",
@@ -625,7 +624,6 @@
             "content": "Estás seguro de que queres subir \"{{name}}\"?",
             "title": "Subir arquivo de rexistros?"
           },
-          "delete": "Pedir borrado do arquivo de rexistros",
           "done": {
             "content": "Subido a {{url}} (URL copiada ao portapapeis)",
             "title": "Subida completada"

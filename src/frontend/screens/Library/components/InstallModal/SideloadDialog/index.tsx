@@ -332,9 +332,9 @@ export default function SideloadDialog({
 
   const handleRunExe = async () => {
     const path = await window.api.openDialog({
-      buttonLabel: t('box.select.button', 'Select'),
+      buttonLabel: t('box.select.button'),
       properties: ['openFile'],
-      title: t('box.runexe.title', 'Select EXE to Run'),
+      title: t('box.runexe.title'),
       filters: fileFilters(appPlatform)
     })
     if (!path) return
@@ -441,24 +441,24 @@ export default function SideloadDialog({
 
   const stepInfo: Record<SupportedSteps, StepperStep> = {
     meta: {
-      title: t('sideload.step.meta', 'Metadata'),
-      description: t('sideload.step.meta-desc', 'Name and platform')
+      title: t('sideload.step.meta'),
+      description: t('sideload.step.meta-desc')
     },
     images: {
-      title: t('sideload.step.images', 'Images'),
-      description: t('sideload.step.images-desc', 'Cover and hero art')
+      title: t('sideload.step.images'),
+      description: t('sideload.step.images-desc')
     },
     compat: {
-      title: t('sideload.step.compat', 'Compatibility'),
-      description: t('sideload.step.compat-desc', 'Wine / Proton setup')
+      title: t('sideload.step.compat'),
+      description: t('sideload.step.compat-desc')
     },
     install: {
-      title: t('sideload.step.install', 'Installation'),
-      description: t('sideload.step.install-desc', 'Run the installer')
+      title: t('sideload.step.install'),
+      description: t('sideload.step.install-desc')
     },
     finish: {
-      title: t('sideload.step.finish', 'Finish'),
-      description: t('sideload.step.finish-desc', 'Executable and options')
+      title: t('sideload.step.finish'),
+      description: t('sideload.step.finish-desc')
     }
   }
 
@@ -467,29 +467,20 @@ export default function SideloadDialog({
     compat: {
       title:
         platform === 'win32'
-          ? t('sideload.presets.step.install-options', 'Installation options')
-          : t('sideload.presets.step.setup', 'Setup'),
+          ? t('sideload.presets.step.install-options')
+          : t('sideload.presets.step.setup'),
       description:
         platform === 'win32'
-          ? t(
-              'sideload.presets.step.install-options-desc',
-              'Silent installation'
-            )
-          : t('sideload.presets.step.setup-desc', 'Wine prefix and version')
+          ? t('sideload.presets.step.install-options-desc')
+          : t('sideload.presets.step.setup-desc')
     },
     install: {
-      title: t('sideload.presets.step.install', 'Installation'),
-      description: t(
-        'sideload.presets.step.install-desc',
-        'Download and run the installer'
-      )
+      title: t('sideload.presets.step.install'),
+      description: t('sideload.presets.step.install-desc')
     },
     finish: {
-      title: t('sideload.presets.step.options', 'Options'),
-      description: t(
-        'sideload.presets.step.options-desc',
-        'Executable and launch options'
-      )
+      title: t('sideload.presets.step.options'),
+      description: t('sideload.presets.step.options-desc')
     }
   }
 
@@ -562,23 +553,14 @@ export default function SideloadDialog({
               platform as SideloadPresetPlatform
             ) && (
               <Alert variant="warning" className="sideloadPresetNote">
-                {t(
-                  'sideload.presets.macos-requires-crossover',
-                  'macOS: this launcher needs the commercial CrossOver version. Free Wine builds can install it, but its window does not open.'
-                )}
+                {t('sideload.presets.macos-requires-crossover')}
               </Alert>
             )}
             {preset?.launcher?.installer.silentArgs && (
               <ToggleSwitch
                 htmlId="sideload-silent-install"
-                title={t(
-                  'sideload.presets.silent-install.title',
-                  'Silent installation'
-                )}
-                description={t(
-                  'sideload.presets.silent-install.description',
-                  'Run the installer without showing its window. Turn this off if the silent install fails.'
-                )}
+                title={t('sideload.presets.silent-install.title')}
+                description={t('sideload.presets.silent-install.description')}
                 value={installSilently}
                 handleChange={() => setInstallSilently(!installSilently)}
               />
@@ -648,19 +630,12 @@ export default function SideloadDialog({
             )}
             {preset?.kind === 'launcher' && (
               <Alert variant="info" className="sideloadPresetNote">
-                {t(
-                  'sideload.presets.next-steps',
-                  'Open {{title}}, sign in, install a game there, then return to this page and use "Scan games" to add it to Zero.',
-                  { title: preset.title }
-                )}
+                {t('sideload.presets.next-steps', { title: preset.title })}
               </Alert>
             )}
             {preset?.kind === 'launcher' && platform === 'win32' && (
               <Alert variant="warning" className="sideloadPresetNote">
-                {t(
-                  'sideload.presets.scan-platform-note',
-                  'Scanning installed games is currently available on Linux and macOS only. On Windows, add games with the custom flow for now.'
-                )}
+                {t('sideload.presets.scan-platform-note')}
               </Alert>
             )}
             <FinishStep
@@ -776,7 +751,7 @@ export default function SideloadDialog({
               (activeStep === 0 && !canReturnToPresets)
             }
           >
-            {t('button.back', 'Back')}
+            {t('button.back')}
           </Button>
           {showNextButton && (
             <Button
@@ -789,9 +764,7 @@ export default function SideloadDialog({
                 presetBusy
               }
             >
-              {lastStep
-                ? t('button.finish', 'Finish')
-                : t('button.next', 'Next')}
+              {lastStep ? t('button.finish') : t('button.next')}
             </Button>
           )}
         </div>

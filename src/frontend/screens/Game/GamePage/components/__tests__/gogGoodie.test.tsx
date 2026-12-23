@@ -9,12 +9,6 @@ import GameContext from '../../../GameContext'
 import MainButton from '../MainButton'
 import GameStatus from '../GameStatus'
 
-jest.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (key: string, fallback?: string) => fallback ?? key
-  })
-}))
-
 jest.mock('frontend/helpers', () => ({
   getProgress: () => 0
 }))

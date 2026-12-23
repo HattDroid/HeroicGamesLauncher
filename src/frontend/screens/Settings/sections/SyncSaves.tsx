@@ -71,7 +71,7 @@ function SteamSync() {
     return (
       <EmptyState
         glyph={Cloud}
-        title={t('cloudSync.hint.checking', 'Checking Steam Cloud…')}
+        title={t('cloudSync.hint.checking')}
       />
     )
   }
@@ -197,14 +197,8 @@ function StoreSync({ runner }: { runner: 'legendary' | 'gog' }) {
     return (
       <Alert variant={isLinuxNative ? 'error' : 'info'}>
         {isLinuxNative
-          ? t(
-              'settings.saves.gog_linux_native_warning',
-              "linux native games do not support GOG's cloud saves feature. Use the windows version instead."
-            )
-          : t(
-              'settings.saves.not_supported',
-              'This game does not support cloud saves.'
-            )}
+          ? t('settings.saves.gog_linux_native_warning')
+          : t('settings.saves.not_supported')}
       </Alert>
     )
   }
@@ -212,10 +206,7 @@ function StoreSync({ runner }: { runner: 'legendary' | 'gog' }) {
   if (isLoading) {
     return (
       <TextWithProgress
-        text={t(
-          'info.save-sync.searching',
-          'Trying to detect the correct save folder (click to cancel)'
-        )}
+        text={t('info.save-sync.searching')}
         onClick={cancelDetection}
       />
     )
@@ -232,12 +223,7 @@ function StoreSync({ runner }: { runner: 'legendary' | 'gog' }) {
         />
       )}
       {detectError && (
-        <Alert variant="error">
-          {t(
-            'setting.savefolder.detect-failed',
-            'Could not detect the save folder automatically. Select it manually below or check the Zero log for details.'
-          )}
-        </Alert>
+        <Alert variant="error">{t('setting.savefolder.detect-failed')}</Alert>
       )}
       {locations.map(({ name, location }, index) => (
         <div
@@ -259,7 +245,7 @@ function StoreSync({ runner }: { runner: 'legendary' | 'gog' }) {
               setIsCustom(true)
             }}
             pathDialogTitle={t('box.sync.title')}
-            label={name || t('setting.savefolder.title', 'Save folder')}
+            label={name || t('setting.savefolder.title')}
             info={
               <ul>
                 <li>{t('help.sync.part1')}</li>
@@ -276,19 +262,13 @@ function StoreSync({ runner }: { runner: 'legendary' | 'gog' }) {
                 size="sm"
                 onClick={() => setRetry(retry + 1)}
               >
-                {t('setting.savefolder.retry', 'Detect again')}
+                {t('setting.savefolder.retry')}
               </Button>
             }
           >
             {location
-              ? t(
-                  'setting.savefolder.warning',
-                  'Please check twice if the path is correct (click to retry)'
-                )
-              : t(
-                  'setting.savefolder.not-found',
-                  'Save folder not found, please select it manually (click to retry)'
-                )}
+              ? t('setting.savefolder.warning')
+              : t('setting.savefolder.not-found')}
           </Alert>
         </div>
       ))}

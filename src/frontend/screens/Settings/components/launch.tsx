@@ -27,10 +27,10 @@ export const AlternativeExe = () => {
       type="file"
       onPathChange={setTargetExe}
       path={targetExe}
-      pathDialogTitle={t('box.select.exe', 'Select EXE')}
+      pathDialogTitle={t('box.select.exe')}
       pathDialogDefaultPath={gameInfo?.install.install_path}
-      placeholder={targetExe || t('box.select.exe', 'Select EXE...')}
-      label={t('setting.change-target-exe', 'Select an alternative EXE to run')}
+      placeholder={targetExe || t('box.select.exe')}
+      label={t('setting.change-target-exe')}
       htmlId="setinstallpath"
     />
   )
@@ -48,7 +48,7 @@ const Script = ({
   const { t } = useTranslation()
   const { gameInfo } = useContext(SettingsContext)
   const [path, setPath] = useSetting(setting, '')
-  const select = t('box.select.script', 'Select script ...')
+  const select = t('box.select.script')
 
   return (
     <PathSelectionBox
@@ -72,18 +72,12 @@ export function Scripts() {
       <Script
         setting="beforeLaunchScriptPath"
         htmlId="before-launch-script-path"
-        label={t(
-          'setting.before-launch-script-path',
-          'Select a script to run before the game is launched'
-        )}
+        label={t('setting.before-launch-script-path')}
       />
       <Script
         setting="afterLaunchScriptPath"
         htmlId="after-launch-script-path"
-        label={t(
-          'setting.after-launch-script-path',
-          'Select a script to run after the game exits'
-        )}
+        label={t('setting.after-launch-script-path')}
       />
     </>
   )
@@ -122,7 +116,7 @@ export const LaunchOptionSelector = ({
   return (
     <div className="Field">
       {showTitle && (
-        <label>{t('settings.launchOptions', 'Launch options')}</label>
+        <label>{t('settings.launchOptions')}</label>
       )}
       <div className="SettingsField">
         <SelectField
@@ -133,9 +127,7 @@ export const LaunchOptionSelector = ({
           value={selectedIndex.toString()}
         >
           {selectedIndex === -1 && (
-            <option value={-1}>
-              {t('launch.options', 'Launch options...')}
-            </option>
+            <option value={-1}>{t('launch.options')}</option>
           )}
           {launchOptions.map((option, index) => (
             <option key={index} value={index.toString()}>
@@ -157,19 +149,14 @@ export const LauncherArgs = () => {
 
   const getError = () => {
     // Aurelia accepts Steam launch lines
-    if (runner === 'steam') return
+    if (runner === 'steam') return undefined
     if (launcherArgs.includes('%command')) {
-      return t(
-        'options.gameargs.error.command',
-        'The %command% syntax from Steam is not valid as game arguments.'
-      )
+      return t('options.gameargs.error.command')
     }
     if (/[A-Z_]+=\S/.test(launcherArgs)) {
-      return t(
-        'options.gameargs.error.env',
-        'Environment variables must be configured in the table below.'
-      )
+      return t('options.gameargs.error.env')
     }
+    return undefined
   }
   const error = getError()
 
@@ -184,10 +171,7 @@ export const LauncherArgs = () => {
           {t('help.other.part7')}
         </span>
       }
-      label={t(
-        'options.gameargs.title',
-        'Game arguments (appended to game launch command)'
-      )}
+      label={t('options.gameargs.title')}
       htmlId="launcherArgs"
       placeholder={t('options.gameargs.placeholder')}
       value={launcherArgs}
@@ -203,34 +187,19 @@ export const PreferedLanguage = () => {
 
   const languageInfo = (
     <>
-      {t(
-        'help.game_language.fallback',
-        "Leave blank to use Zero's language."
-      )}
+      {t('help.game_language.fallback')}
       <br />
-      {t(
-        'help.game_language.in_game_config',
-        'Not all games support this configuration, some have in-game language setting.'
-      )}
+      {t('help.game_language.in_game_config')}
       <br />
-      {t(
-        'help.game_language.valid_codes',
-        'Valid language codes are game-dependant.'
-      )}
+      {t('help.game_language.valid_codes')}
     </>
   )
 
   return (
     <TextInputField
-      label={t(
-        'setting.prefered_language',
-        'Prefered language (language code)'
-      )}
+      label={t('setting.prefered_language')}
       htmlId="prefered-language"
-      placeholder={t(
-        'placeholder.prefered_language',
-        '2-char or 4-char code (i.e.: "fr" or "pt-BR")'
-      )}
+      placeholder={t('placeholder.prefered_language')}
       value={languageCode}
       onChange={setLanguageCode}
       info={languageInfo}
@@ -247,11 +216,11 @@ export const WrappersTable = () => {
 
   return (
     <TableInput
-      label={t('options.wrapper.title', 'Wrapper command:')}
+      label={t('options.wrapper.title')}
       htmlId={'wrapperOptions'}
       header={{
-        key: t('options.wrapper.exe', 'Wrapper'),
-        value: t('options.wrapper.args', 'Arguments')
+        key: t('options.wrapper.exe'),
+        value: t('options.wrapper.args')
       }}
       rows={wrapperOptions.map(({ exe, args }) => ({ key: exe, value: args }))}
       fullFills={{ key: true, value: false }}
@@ -264,21 +233,13 @@ export const WrappersTable = () => {
         )
       }
       inputPlaceHolder={{
-        key: t('options.wrapper.placeHolderKey', 'New wrapper'),
-        value: t('options.wrapper.placeHolderValue', 'Wrapper arguments')
+        key: t('options.wrapper.placeHolderKey'),
+        value: t('options.wrapper.placeHolderValue')
       }}
       warning={
-        <span className="warning">
-          {t(
-            'options.quote-args-with-spaces',
-            'Warning: Make sure to quote args with spaces! E.g.: "path/with spaces/"'
-          )}
-        </span>
+        <span className="warning">{t('options.quote-args-with-spaces')}</span>
       }
-      info={t(
-        'options.wrapper.arguments_example',
-        'Arguments example: --arg; --extra-file="file-path/ with/spaces"'
-      )}
+      info={t('options.wrapper.arguments_example')}
     />
   )
 }

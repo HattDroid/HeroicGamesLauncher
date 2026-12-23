@@ -2,15 +2,15 @@
  * @jest-environment jsdom
  */
 import { render, screen } from '@testing-library/react'
-import { createInstance } from 'i18next'
-import { I18nextProvider } from 'react-i18next'
+import i18next from 'i18next'
 
 import Anticheat, {
   getFortniteLinuxConfirmOptions
 } from 'frontend/components/UI/Anticheat'
 import { anticheatConfirmationFor } from 'frontend/helpers/games'
 import { AntiCheatInfo } from 'common/types'
-import { translation } from '../../../public/locales/en.json'
+import ContextProvider from 'frontend/state/ContextProvider'
+import type { ContextType } from 'frontend/types'
 
 jest.mock('frontend/helpers', () => ({ createNewWindow: jest.fn() }))
 
@@ -24,33 +24,19 @@ const denied: AntiCheatInfo = {
   updates: []
 }
 
-const i18n = createInstance()
-
-beforeAll(async () => {
-  await i18n.init({
-    lng: 'en',
-    ns: ['translation'],
-    defaultNS: 'translation',
-    resources: { en: { translation } },
-    interpolation: { escapeValue: false },
-    react: { useSuspense: false }
-  })
-})
-
 const renderAnticheat = (
   anticheatInfo: AntiCheatInfo | null,
   appName = 'Some Game',
   platform: NodeJS.Platform = 'linux'
 ) =>
   render(
-    <I18nextProvider i18n={i18n}>
+    <ContextProvider.Provider value={{ platform } as ContextType}>
       <Anticheat
         anticheatInfo={anticheatInfo}
         appName={appName}
         runner="legendary"
-        platform={platform}
       />
-    </I18nextProvider>
+    </ContextProvider.Provider>
   )
 
 describe('Fortnite on Linux notice', () => {
@@ -85,12 +71,12 @@ describe('Fortnite on Linux confirmation', () => {
   it('shows the canonical copy and continues the install', () => {
     const handleInstall = jest.fn()
     const options = getFortniteLinuxConfirmOptions(
-      i18n.getFixedT(null, 'translation'),
+      i18next.getFixedT('en', 'translation'),
       handleInstall,
       '/games/fortnite'
     )
 
-    render(<I18nextProvider i18n={i18n}>{options.message}</I18nextProvider>)
+    render(options.message)
 
     expect(options.title).toBe('Fortnite on Linux (beta)')
     expect(

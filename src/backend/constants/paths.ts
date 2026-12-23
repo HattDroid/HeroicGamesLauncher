@@ -38,7 +38,7 @@ export const publicDir = resolve(
 
 // Built preload scripts live next to the main process bundle
 // (`build/preload/`). The webview preload is built from
-// `src/webviewPreload/index.ts` — see `electron.vite.config.ts`.
+// `src/webviewPreload/index.ts`, see `electron.vite.config.ts`.
 const preloadDir = resolve(__dirname, '..', 'preload')
 
 export const mainPreloadPath = join(preloadDir, 'index.js')

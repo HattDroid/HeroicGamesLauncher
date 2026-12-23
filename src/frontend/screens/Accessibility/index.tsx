@@ -44,8 +44,8 @@ function Accessibility() {
 
   hasHelp(
     'accessibility',
-    t('help.title.accessibility', 'Accessibility'),
-    <p>{t('help.content.accessibility', 'Shows accessibility settings.')}</p>
+    t('help.title.accessibility'),
+    <p>{t('help.content.accessibility')}</p>
   )
 
   const [fonts, setFonts] = useState<string[]>([])
@@ -99,23 +99,20 @@ function Accessibility() {
       <div className="settingsWrapper">
         <PageHeader
           backTo="/library"
-          backLabel={t('button.backToLibrary', 'Back to library')}
-          title={t('accessibility.title', 'Accessibility')}
-          description={t(
-            'accessibility.subtitle',
-            'Adjust how Zero looks and behaves'
-          )}
+          backLabel={t('button.backToLibrary')}
+          title={t('accessibility.title')}
+          description={t('accessibility.subtitle')}
           className="headerTitle"
         />
 
         <div className="settingsSections">
           <SettingsCard
             glyph={Palette}
-            title={t('accessibility.section.appearance', 'Appearance')}
+            title={t('accessibility.section.appearance')}
           >
             <SliderField
               htmlId="zoomLevel"
-              label={t('accessibility.zoom', 'Zoom')}
+              label={t('accessibility.zoom')}
               value={zoomPercent}
               onChange={setZoomPercent}
               min={60}
@@ -129,16 +126,14 @@ function Accessibility() {
             <ThemeSelector />
           </SettingsCard>
 
-          <SettingsCard glyph={Type} title={t('accessibility.fonts', 'Fonts')}>
+          <SettingsCard glyph={Type} title={t('accessibility.fonts')}>
             <SelectField
               htmlId="content-font-family"
               value={contentFont}
               onChange={handleContentFontFamily}
-              label={t(
-                'accessibility.content_font_family_default',
-                'Content font family (default: {{fontFamily}})',
-                { fontFamily: defaultSecondaryFont.split(',')[0] }
-              )}
+              label={t('accessibility.content_font_family_default', {
+                fontFamily: defaultSecondaryFont.split(',')[0]
+              })}
             >
               {options}
             </SelectField>
@@ -147,11 +142,9 @@ function Accessibility() {
               htmlId="actions-font-family"
               value={actionFont}
               onChange={handleActionsFontFamily}
-              label={t(
-                'accessibility.actions_font_family_default',
-                'Actions font family (default: {{fontFamily}})',
-                { fontFamily: defaultPrimaryFont.split(',')[0] }
-              )}
+              label={t('accessibility.actions_font_family_default', {
+                fontFamily: defaultPrimaryFont.split(',')[0]
+              })}
             >
               {options}
             </SelectField>
@@ -159,40 +152,31 @@ function Accessibility() {
 
           <SettingsCard
             glyph={LayoutGrid}
-            title={t('accessibility.section.library', 'Library')}
+            title={t('accessibility.section.library')}
           >
             <ToggleSwitch
               htmlId="setAllTitlesInColor"
               value={allTilesInColor}
               handleChange={() => setAllTilesInColor(!allTilesInColor)}
-              title={t(
-                'accessibility.all_tiles_in_color',
-                'Show all game tiles in color'
-              )}
+              title={t('accessibility.all_tiles_in_color')}
             />
             <ToggleSwitch
               htmlId="setTitlesAlwaysVisible"
               value={titlesAlwaysVisible}
               handleChange={() => setTitlesAlwaysVisible(!titlesAlwaysVisible)}
-              title={t(
-                'accessibility.titles_always_visible',
-                'Always show titles in library'
-              )}
+              title={t('accessibility.titles_always_visible')}
             />
           </SettingsCard>
 
           <SettingsCard
             glyph={MousePointerClick}
-            title={t('accessibility.section.motion', 'Motion & interaction')}
+            title={t('accessibility.section.motion')}
           >
             <ToggleSwitch
               htmlId="disableAnimations"
               value={disableAnimations}
               handleChange={() => setDisableAnimations(!disableAnimations)}
-              title={t(
-                'accessibility.disable_animations',
-                'Disable UI animations'
-              )}
+              title={t('accessibility.disable_animations')}
             />
             <ToggleSwitch
               htmlId="disableSmoothScrolling"
@@ -200,10 +184,7 @@ function Accessibility() {
               handleChange={() =>
                 setSmoothScrollingDisabled(!smoothScrollingDisabled)
               }
-              title={t(
-                'accessibility.disable_smooth_scrolling',
-                'Disable smooth scrolling (requires restart)'
-              )}
+              title={t('accessibility.disable_smooth_scrolling')}
             />
             <ToggleSwitch
               htmlId="disableDialogBackdropClose"
@@ -211,10 +192,7 @@ function Accessibility() {
               handleChange={() =>
                 setDisableDialogBackdropClose(!disableDialogBackdropClose)
               }
-              title={t(
-                'accessibility.disable_dialog_backdrop_close',
-                'Disable closing dialogs by clicking outside'
-              )}
+              title={t('accessibility.disable_dialog_backdrop_close')}
             />
           </SettingsCard>
         </div>

@@ -38,7 +38,7 @@ export function LoginModal({
         <button
           className="sid-modal__close"
           onClick={onClose}
-          aria-label={t('button.close', 'Close')}
+          aria-label={t('button.close')}
           type="button"
         >
           <Icon glyph={X} size="sm" />
@@ -99,7 +99,7 @@ function KeyLogin({
   return (
     <LoginModal onClose={onClose}>
       <div className="loginInstructions">
-        <strong>{t('welcome', 'Welcome!')}</strong>
+        <strong>{t('welcome')}</strong>
         {children(
           <div className="login-link">
             <span className="login-link__url">{url}</span>
@@ -163,10 +163,10 @@ function KeyLogin({
         disabled={!!status || isTooShort(input)}
       >
         {status === 'loading'
-          ? t('button.loading', 'Loading')
+          ? t('button.loading')
           : status
             ? errorLabel
-            : t('button.login', 'Login')}
+            : t('button.login')}
       </Button>
     </LoginModal>
   )
@@ -182,9 +182,9 @@ export function EpicKeyLogin({ onClose }: { onClose: () => void }) {
       url="https://legendary.gl/epiclogin"
       openUrl={() => loginPage()}
       minLength={30}
-      placeholder={t('sid.placeholder', 'Paste SID code here')}
-      pasteLabel={t('sid.paste_and_login', 'Paste from clipboard and log in')}
-      errorLabel={t('button.error', 'Error, try a different Code')}
+      placeholder={t('sid.placeholder')}
+      pasteLabel={t('sid.paste_and_login')}
+      errorLabel={t('button.error')}
       login={async (sid) => {
         const result = await epic.login(sid)
         if (result === 'done') await window.api.getUserInfo()
@@ -193,12 +193,7 @@ export function EpicKeyLogin({ onClose }: { onClose: () => void }) {
     >
       {(link) => (
         <>
-          <p>
-            {t(
-              'message.part1',
-              'In order for you to be able to log in and install your games, we first need you to follow the steps below:'
-            )}
-          </p>
+          <p>{t('message.part1')}</p>
           <ol>
             <li>
               {`${t('message.part2')} `}
@@ -243,22 +238,14 @@ export function ItchioKeyLogin({ onClose }: { onClose: () => void }) {
       url={url}
       openUrl={() => window.api.openExternalUrl(url)}
       minLength={20}
-      placeholder={t('itchio.api_key_placeholder', 'Paste your API key')}
-      pasteLabel={t(
-        'itchio.paste_and_login',
-        'Paste from clipboard and log in'
-      )}
-      errorLabel={t('button.itchio_error', 'Error, try a different API key')}
+      placeholder={t('itchio.api_key_placeholder')}
+      pasteLabel={t('itchio.paste_and_login')}
+      errorLabel={t('button.itchio_error')}
       login={(apiKey) => itchio.login({ apiKey })}
     >
       {(link) => (
         <>
-          <p>
-            {t(
-              'itchio.instructions',
-              "If the regular itch.io login doesn't work, you can connect with a personal API key instead. Visit your itch.io API keys page, generate a key, and paste it below."
-            )}
-          </p>
+          <p>{t('itchio.instructions')}</p>
           {link}
         </>
       )}

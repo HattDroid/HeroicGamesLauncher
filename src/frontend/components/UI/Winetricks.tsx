@@ -39,13 +39,13 @@ function WinetricksSearch({
         <li key={component}>
           <span>{component}</span>
           <Button variant="primary" onClick={() => install(component)}>
-            {t('winetricks.install', 'Install')}
+            {t('winetricks.install')}
           </Button>
         </li>
       ))}
       onInputChanged={setSearch}
       value={search}
-      placeholder={t('winetricks.search', 'Search fonts or components')}
+      placeholder={t('winetricks.search')}
     />
   )
 }
@@ -181,45 +181,29 @@ export default function Winetricks({
                 onClick={async () => launchWinetricks()}
                 variant="secondary"
               >
-                {t('winetricks.openGUI', 'Open winetricks GUI')}
+                {t('winetricks.openGUI')}
               </Button>
             </div>
           )}
           {loadingAvailable && (
-            <span>
-              {t(
-                'winetricks.loading-available',
-                'Loading available components ...'
-              )}
-            </span>
+            <span>{t('winetricks.loading-available')}</span>
           )}
           {!loadingAvailable && allComponents.length === 0 && (
-            <span>
-              {t('winetricks.no-components', 'No available components')}
-            </span>
+            <span>{t('winetricks.no-components')}</span>
           )}
           {installing && (
             <p>
-              {t(
-                'winetricks.installing',
-                'Installation in progress: {{component}}',
-                { component: installingComponent }
-              )}
+              {t('winetricks.installing', { component: installingComponent })}
             </p>
           )}
         </div>
       )}
 
       <div className="installedWrapper">
-        <b>{t('winetricks.installed', 'Installed components:')}</b>
-        {loadingInstalled && <span>{t('winetricks.loading', 'Loading')}</span>}
+        <b>{t('winetricks.installed')}</b>
+        {loadingInstalled && <span>{t('winetricks.loading')}</span>}
         {!loadingInstalled && installed.length === 0 && (
-          <span>
-            {t(
-              'winetricks.nothingYet',
-              'Nothing was installed by winetricks yet'
-            )}
-          </span>
+          <span>{t('winetricks.nothingYet')}</span>
         )}
         {!loadingInstalled && <span>{installed.join(', ')}</span>}
       </div>

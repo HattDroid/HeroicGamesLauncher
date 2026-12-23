@@ -33,14 +33,12 @@ function CPUCard({ cpu }: { cpu: SystemInformation['CPU'] }) {
 
   return (
     <SpecCard
-      title={t('settings.systemInformation.cpu', 'CPU')}
+      title={t('settings.systemInformation.cpu')}
       media={<VendorLogo model={model} />}
     >
       <span className="SpecCard__value">{model}</span>
       <span className="SpecCard__meta">
-        {t('settings.systemInformation.cpuCores', '{{numOfCores}} cores', {
-          numOfCores: cores
-        })}
+        {t('settings.systemInformation.cpuCores', { numOfCores: cores })}
       </span>
     </SpecCard>
   )
@@ -65,20 +63,14 @@ function GPUCard({ gpu, gpuNumber, showNumber }: GPUCardProps) {
   const { t } = useTranslation()
 
   const headingText = showNumber
-    ? t('settings.systemInformation.gpuWithNumber', 'GPU {{number}}', {
-        number: gpuNumber + 1
-      })
-    : t('settings.systemInformation.gpu', 'GPU')
+    ? t('settings.systemInformation.gpuWithNumber', { number: gpuNumber + 1 })
+    : t('settings.systemInformation.gpu')
 
   return (
     <SpecCard title={headingText} media={<VendorLogo model={vendorString} />}>
       <span className="SpecCard__value">{deviceString}</span>
       <span className="SpecCard__meta">
-        {t(
-          'settings.systemInformation.gpuDriver',
-          'Driver: {{driverVersion}}',
-          { driverVersion }
-        )}
+        {t('settings.systemInformation.gpuDriver', { driverVersion })}
       </span>
       <span className="SpecCard__meta">
         DID={deviceId} VID={vendorId}, DSID={subdeviceId} VSID={subvendorId}
@@ -94,23 +86,18 @@ function MemoryProgress({ memory }: { memory: SystemInformation['memory'] }) {
   const memoryUsedInPercent = (used / total) * 100
 
   return (
-    <SpecCard title={t('settings.systemInformation.memory', 'Memory')}>
+    <SpecCard title={t('settings.systemInformation.memory')}>
       <span className="SpecCard__value">
-        {t(
-          'settings.systemInformation.memoryUsage',
-          '{{usedGib}} of {{totalGib}}',
-          { usedGib: usedFormatted, totalGib: totalFormatted }
-        )}
+        {t('settings.systemInformation.memoryUsage', {
+          usedGib: usedFormatted,
+          totalGib: totalFormatted
+        })}
       </span>
       <ProgressBar value={memoryUsedInPercent} tone="success" />
       <span className="SpecCard__meta">
-        {t(
-          'settings.systemInformation.memoryPercent',
-          '{{percentUsed}}% used',
-          {
-            percentUsed: Math.round(memoryUsedInPercent)
-          }
-        )}
+        {t('settings.systemInformation.memoryPercent', {
+          percentUsed: Math.round(memoryUsedInPercent)
+        })}
       </span>
     </SpecCard>
   )
@@ -126,24 +113,18 @@ function OSInfo({ os, isFlatpak }: OSInfoProps) {
 
   return (
     <SpecCard
-      title={t('settings.systemInformation.os', 'Operating system')}
+      title={t('settings.systemInformation.os')}
       media={<PlatformGlyph platform={os.platform} className="logo" />}
     >
       <span className="SpecCard__value">
         {isFlatpak
-          ? t(
-              'settings.systemInformation.osNameFlatpak',
-              '{{osName}} (inside Flatpak)',
-              { osName: os.name }
-            )
+          ? t('settings.systemInformation.osNameFlatpak', { osName: os.name })
           : os.name}
       </span>
       <span className="SpecCard__meta">
-        {t(
-          'settings.systemInformation.osVersion',
-          'Version {{versionNumber}}',
-          { versionNumber: os.version }
-        )}
+        {t('settings.systemInformation.osVersion', {
+          versionNumber: os.version
+        })}
       </span>
     </SpecCard>
   )
@@ -167,7 +148,7 @@ function SoftwareInfo({
 
   return (
     <SpecCard
-      title={t('settings.systemInformation.software', 'Software')}
+      title={t('settings.systemInformation.software')}
       media={<HeroicIcon className="heroic-icon" />}
     >
       <ul className="SpecCard__list">
@@ -207,15 +188,13 @@ export default function SystemInfo() {
             <SoftwareInfo software={info.softwareInUse} />
             {info.steamDeckInfo.isDeck && (
               <SpecCard
-                title={t('settings.systemInformation.systemModel', 'System model')}
+                title={t('settings.systemInformation.systemModel')}
                 media={<SteamDeckLogo className="logo fillWithThemeColor" />}
               >
                 <span className="SpecCard__value">
-                  {t(
-                    'settings.systemInformation.steamDeck',
-                    'Steam Deck {{model}}',
-                    { model: info.steamDeckInfo.model }
-                  )}
+                  {t('settings.systemInformation.steamDeck', {
+                    model: info.steamDeckInfo.model
+                  })}
                 </span>
               </SpecCard>
             )}

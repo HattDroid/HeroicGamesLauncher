@@ -136,7 +136,7 @@ const warn = (message: string, error: unknown) =>
 
 const showLaunchAborted = (message: string) =>
   showDialogBoxModalAuto({
-    title: t('box.error.launchAborted', 'Launch aborted'),
+    title: t('box.error.launchAborted'),
     message,
     type: 'ERROR'
   })
@@ -444,10 +444,7 @@ export default class SteamGame implements Game {
     const { failure, aborted } = await this.setPinnedPlatform(pinned)
     if (failure && !aborted) {
       showDialogBoxModalAuto({
-        title: t(
-          'box.error.steam-platform-switch.title',
-          'Could not switch the game version'
-        ),
+        title: t('box.error.steam-platform-switch.title'),
         message: failure,
         type: 'ERROR'
       })
@@ -680,12 +677,7 @@ export default class SteamGame implements Game {
 
     const entry = await this.fetchWindowsLaunchEntry(launchArguments, logWriter)
     if (!entry?.executable) {
-      showLaunchAborted(
-        t(
-          'box.error.steam.no-windows-build',
-          'This Steam game has no Windows launch entry to start.'
-        )
-      )
+      showLaunchAborted(t('box.error.steam.no-windows-build'))
       return false
     }
 
@@ -703,11 +695,7 @@ export default class SteamGame implements Game {
     if (!existsSync(executable)) {
       await logWriter.logError(`Executable not found: ${executable}`)
       showLaunchAborted(
-        t(
-          'box.error.steam.exe-not-found',
-          'The game executable was not found at {{path}}',
-          { path: executable }
-        )
+        t('box.error.steam.exe-not-found', { path: executable })
       )
       return false
     }
@@ -1038,12 +1026,11 @@ export default class SteamGame implements Game {
       LogPrefix.Steam
     )
     showDialogBoxModalAuto({
-      title: t('box.warning.title', 'Warning'),
-      message: t(
-        'box.warning.steam.dlcChangeFailed',
-        'Steam could not apply the DLC change for {{ids}} after {{attempts}} attempts. Toggle the DLC again to retry.',
-        { ids, attempts: MAX_DLC_ATTEMPTS }
-      ),
+      title: t('box.warning.title'),
+      message: t('box.warning.steam.dlcChangeFailed', {
+        ids,
+        attempts: MAX_DLC_ATTEMPTS
+      }),
       type: 'MESSAGE'
     })
   }
@@ -1517,16 +1504,12 @@ export default class SteamGame implements Game {
 
     await dialog.showMessageBox({
       type: 'warning',
-      title: t(
-        'box.steam.cloudIncomplete.title',
-        'Steam Cloud saves incomplete'
-      ),
-      message: t(
-        'box.steam.cloudIncomplete.message',
-        'Not all Cloud saves for {{game}} could be downloaded, so the saves on this PC are incomplete. Playing now may overwrite the missing progress in the Cloud.\n\n{{details}}',
-        { game: title, details: summary }
-      ),
-      buttons: [t('box.ok', 'Ok')]
+      title: t('box.steam.cloudIncomplete.title'),
+      message: t('box.steam.cloudIncomplete.message', {
+        game: title,
+        details: summary
+      }),
+      buttons: [t('box.ok')]
     })
   }
 
@@ -1546,16 +1529,15 @@ export default class SteamGame implements Game {
     const fileList = conflicts.map((c) => `• ${c.filename}`).join('\n')
     const { response } = await dialog.showMessageBox({
       type: 'warning',
-      title: t('box.steam.cloudConflict.title', 'Steam Cloud save conflict'),
-      message: t(
-        'box.steam.cloudConflict.message',
-        'The Cloud and local saves for {{game}} have diverged — both were changed since they last matched. Choose which copy to keep:\n\n{{files}}',
-        { game: title, files: fileList }
-      ),
+      title: t('box.steam.cloudConflict.title'),
+      message: t('box.steam.cloudConflict.message', {
+        game: title,
+        files: fileList
+      }),
       buttons: [
-        t('box.steam.cloudConflict.keepCloud', 'Use Steam Cloud save'),
-        t('box.steam.cloudConflict.keepLocal', 'Use this PC’s save'),
-        t('box.cancel', 'Cancel')
+        t('box.steam.cloudConflict.keepCloud'),
+        t('box.steam.cloudConflict.keepLocal'),
+        t('box.cancel')
       ],
       cancelId: 2,
       defaultId: 0
@@ -1663,11 +1645,7 @@ export default class SteamGame implements Game {
       const winePrep = await prepareWineLaunch(this, logWriter)
       if (!winePrep.success) {
         return abortLaunch(
-          winePrep.failureReason ??
-            t(
-              'box.error.steam.wine-not-ready',
-              'Wine is not configured correctly for this game.'
-            )
+          winePrep.failureReason ?? t('box.error.steam.wine-not-ready')
         )
       }
     } else {
@@ -1867,10 +1845,7 @@ export default class SteamGame implements Game {
     if (!newInstallPath) {
       return {
         status: 'error',
-        error: t(
-          'box.error.steam-move-no-library',
-          'Choose a Steam library folder to move the game to.'
-        )
+        error: t('box.error.steam-move-no-library')
       }
     }
 
@@ -1994,7 +1969,7 @@ export default class SteamGame implements Game {
         return {
           ...result,
           state: 'incomplete',
-          output: 'Steam Cloud sync incomplete — some saves are missing'
+          output: 'Steam Cloud sync incomplete, some saves are missing'
         }
       }
       return { ...result, state: 'ok', output: 'Steam Cloud sync finished' }
@@ -2043,7 +2018,7 @@ export default class SteamGame implements Game {
         : describeError(error)
       logError([`Failed to uninstall ${this.id}`, message], LogPrefix.Steam)
       showDialogBoxModalAuto({
-        title: t('box.error.title', 'Error'),
+        title: t('box.error.title'),
         message,
         type: 'ERROR'
       })
@@ -2105,17 +2080,9 @@ export default class SteamGame implements Game {
     if (result.status === 'error') {
       const error = isSteamRunningError(result.error)
         ? steamRunningMessage()
-        : result.error ||
-          t(
-            'box.error.steam.language-change-unknown',
-            'Aurelia gave no reason. The Steam log has details.'
-          )
+        : result.error || t('box.error.steam.language-change-unknown')
       showDialogBoxModalAuto({
-        title: t(
-          'box.error.steam.language-change',
-          'Could not change the language of {{game}}',
-          { game: gameInfo.title }
-        ),
+        title: t('box.error.steam.language-change', { game: gameInfo.title }),
         message: error,
         type: 'ERROR'
       })

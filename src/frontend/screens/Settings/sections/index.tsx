@@ -88,10 +88,7 @@ export function FooterInfo() {
           <button
             type="button"
             className="appNameButton"
-            title={t(
-              'settings.open-game-settings-file-hint',
-              'Click to open game settings file'
-            )}
+            title={t('settings.open-game-settings-file-hint')}
             onClick={openConfigFile}
           >
             {appName}
@@ -109,11 +106,8 @@ export function GamepadSettings() {
     <div className="settingsSections">
       <SettingsCard
         glyph={Joystick}
-        title={t('settings.section.controller', 'Controller')}
-        description={t(
-          'settings.gamepad.description',
-          'Navigation, repeat speed and how forgiving the sticks are'
-        )}
+        title={t('settings.section.controller')}
+        description={t('settings.gamepad.description')}
       >
         <DisableController />
         <EnableControllerInConsoleMode />
@@ -124,22 +118,16 @@ export function GamepadSettings() {
 
       <SettingsCard
         glyph={SlidersHorizontal}
-        title={t('settings.gamepad.buttonMapping.title', 'Button mapping')}
-        description={t(
-          'settings.gamepad.buttonMapping.description',
-          'Choose which physical button triggers each action'
-        )}
+        title={t('settings.gamepad.buttonMapping.title')}
+        description={t('settings.gamepad.buttonMapping.description')}
       >
         <GamepadButtonMapping />
       </SettingsCard>
 
       <SettingsCard
         glyph={Usb}
-        title={t('settings.gamepad.detected.title', 'Detected controller')}
-        description={t(
-          'settings.gamepad.detected.description',
-          'What the system reports for each connected controller. Handy for third-party pads that map incorrectly.'
-        )}
+        title={t('settings.gamepad.detected.title')}
+        description={t('settings.gamepad.detected.description')}
       >
         <DetectedControllers />
       </SettingsCard>
@@ -156,26 +144,26 @@ export function RunnersSettings() {
     <div className="settingsSections">
       <SettingsCard
         glyph={Gamepad2}
-        title={t('settings.section.epic', 'Epic Games')}
+        title={t('settings.section.epic')}
       >
         <AltLegendaryBin />
         <LegendaryApiTimeout />
         <EgsSettings />
       </SettingsCard>
 
-      <SettingsCard glyph={Store} title={t('settings.section.gog', 'GOG')}>
+      <SettingsCard glyph={Store} title={t('settings.section.gog')}>
         <AltGOGdlBin />
         <DisableGOGPresence />
       </SettingsCard>
 
       <SettingsCard
         glyph={Package}
-        title={t('settings.section.amazon', 'Amazon Games')}
+        title={t('settings.section.amazon')}
       >
         <AltNileBin />
       </SettingsCard>
 
-      <SettingsCard glyph={Boxes} title={t('settings.section.steam', 'Steam')}>
+      <SettingsCard glyph={Boxes} title={t('settings.section.steam')}>
         <AltAureliaBin />
         <DefaultSteamPath />
         <WindowsSteamRuntime />
@@ -194,7 +182,7 @@ export function GeneralSettings() {
     <div className="settingsSections">
       <SettingsCard
         glyph={Monitor}
-        title={t('settings.section.appearance', 'Appearance')}
+        title={t('settings.section.appearance')}
       >
         <ThemeSelector />
         <UseFramelessWindow />
@@ -204,14 +192,14 @@ export function GeneralSettings() {
 
       <SettingsCard
         glyph={Globe}
-        title={t('settings.section.language', 'Language & region')}
+        title={t('settings.section.language')}
       >
         <LanguageSelector />
       </SettingsCard>
 
       <SettingsCard
         glyph={FolderCog}
-        title={t('settings.section.locations', 'Locations')}
+        title={t('settings.section.locations')}
       >
         <DefaultInstallPath />
         <WinePrefixesBasePath />
@@ -219,7 +207,7 @@ export function GeneralSettings() {
 
       <SettingsCard
         glyph={Download}
-        title={t('settings.section.downloads', 'Downloads')}
+        title={t('settings.section.downloads')}
       >
         <AutoUpdateGames />
         <MaxWorkers />
@@ -229,7 +217,7 @@ export function GeneralSettings() {
 
       <SettingsCard
         glyph={Gamepad2}
-        title={t('settings.section.gameplay', 'Gameplay')}
+        title={t('settings.section.gameplay')}
       >
         <MinimizeOnGameLaunch />
         <PlaytimeSync />
@@ -239,7 +227,7 @@ export function GeneralSettings() {
         <SteamShortcuts />
       </SettingsCard>
 
-      <SettingsCard glyph={Bell} title={t('settings.section.system', 'System')}>
+      <SettingsCard glyph={Bell} title={t('settings.section.system')}>
         <NoTrayIcon />
         <ExitToTray />
         <StartInTray />
@@ -251,7 +239,7 @@ export function GeneralSettings() {
 
       <SettingsCard
         glyph={ShieldCheck}
-        title={t('settings.section.privacy', 'Privacy')}
+        title={t('settings.section.privacy')}
       >
         <DiscordRPC />
       </SettingsCard>

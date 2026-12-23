@@ -41,10 +41,10 @@ export const WinePrefix = () => {
   const [steamPrefix, setSteamPrefix] = useSetting('steamPrefix', '')
 
   const prefixLabel = isMacWindowsSteam
-    ? t('setting.windowsSteamPrefix', 'Windows Steam prefix')
-    : t('setting.wineprefix', 'WinePrefix folder')
+    ? t('setting.windowsSteamPrefix')
+    : t('setting.wineprefix')
   const prefixDialogTitle = isMacWindowsSteam
-    ? t('box.windowsSteamPrefix', 'Select Windows Steam prefix folder')
+    ? t('box.windowsSteamPrefix')
     : t('box.wineprefix')
 
   if (isWin || wineVersion.type === 'crossover') {
@@ -67,10 +67,7 @@ export const WinePrefix = () => {
         type="directory"
         pathDialogTitle={t('box.wineprefix')}
         pathDialogDefaultPath={steamPrefix || compatdata}
-        info={t(
-          'infobox.steam-wineprefix',
-          'Proton keeps the prefix in a pfx folder inside this folder. Leave it empty to use the folder Steam uses for this game, inside the Steam library it is installed in.'
-        )}
+        info={t('infobox.steam-wineprefix')}
       />
     )
   }
@@ -88,10 +85,7 @@ export const WinePrefix = () => {
         noDeleteButton
         info={
           <>
-            {t(
-              'infobox.wine-repfix.message',
-              'Wine uses what is called a WINEPREFIX to encapsulate windows applications. This prefix contains the Wine configuration files and a reproduction of the file hierarchy of C: (the main disk on a windows OS). In this reproduction of the C: drive, your game save files and dependencies installed via winetricks are stored.'
-            )}{' '}
+            {t('infobox.wine-repfix.message')}{' '}
             <span
               className="link"
               onClick={() => window.api.openWinePrefixFAQ()}
@@ -102,12 +96,7 @@ export const WinePrefix = () => {
         }
       />
       {gameInfo?.cloud_save_enabled ? (
-        <Alert variant="warning">
-          {t(
-            'setting.wineprefix-save-warning',
-            'Changing the Wine prefix or the Wine/Proton version can make Zero lose track of where this game saves its data. Check the Cloud Saves tab before launching the game.'
-          )}
-        </Alert>
+        <Alert variant="warning">{t('setting.wineprefix-save-warning')}</Alert>
       ) : null}
     </>
   )
@@ -127,7 +116,7 @@ export function CrossoverBottle() {
 
   return (
     <TextInputField
-      label={t('setting.winecrossoverbottle', 'CrossOver bottle')}
+      label={t('setting.winecrossoverbottle')}
       htmlId="crossoverBottle"
       value={wineCrossoverBottle}
       onChange={(newValue) => setWineCrossoverBottle(newValue)}
@@ -157,7 +146,7 @@ export function CustomWineProton() {
       .openDialog({
         buttonLabel: t('box.choose'),
         properties: ['openFile'],
-        title: t('box.customWine', 'Select the Wine or Proton Binary')
+        title: t('box.customWine')
       })
       .then((path) => {
         if (path && !customWinePaths.includes(path)) {
@@ -178,7 +167,7 @@ export function CustomWineProton() {
 
   return (
     <SelectField
-      label={t('setting.customWineProton', 'Custom Wine/Proton paths')}
+      label={t('setting.customWineProton')}
       htmlId="selectWinePath"
       disabled={!customWinePaths.length}
       extraClass="rightButtons"
@@ -187,7 +176,7 @@ export function CustomWineProton() {
       afterSelect={
         <div className="iconsWrapper rightButtons addRemoveSvgButtons">
           <SvgButton onClick={() => removeCustomPath()}>
-            <Tooltip content={t('tooltip.removepath', 'Remove path')} asChild>
+            <Tooltip content={t('tooltip.removepath')} asChild>
               <CircleMinus
                 data-testid="removeWinePath"
                 style={{
@@ -204,7 +193,7 @@ export function CustomWineProton() {
             onClick={() => selectCustomPath()}
             className={`is-primary`}
           >
-            <Tooltip content={t('tooltip.addpath', 'Add new path')} asChild>
+            <Tooltip content={t('tooltip.addpath')} asChild>
               <SquarePlus
                 data-testid="addWinePath"
                 style={{ color: 'var(--success)', cursor: 'pointer' }}
@@ -237,19 +226,14 @@ export const HdrMode = () => {
   return (
     <SelectField
       htmlId="hdrMode"
-      label={t('setting.hdrMode.label', 'HDR')}
+      label={t('setting.hdrMode.label')}
       value={hdrMode}
       onChange={(event) => setHdrMode(event.target.value as HDRMode)}
-      info={t(
-        'help.hdrMode',
-        'Auto lets the game and compositor negotiate HDR. Force is useful on compositors that do not report HDR headroom (for example KDE Plasma or Hyprland). Off disables HDR for games with washed-out or broken output.'
-      )}
+      info={t('help.hdrMode')}
     >
-      <option value="auto">
-        {t('setting.hdrMode.auto', 'Auto (recommended)')}
-      </option>
-      <option value="force">{t('setting.hdrMode.force', 'Force')}</option>
-      <option value="off">{t('setting.hdrMode.off', 'Off')}</option>
+      <option value="auto">{t('setting.hdrMode.auto')}</option>
+      <option value="force">{t('setting.hdrMode.force')}</option>
+      <option value="off">{t('setting.hdrMode.off')}</option>
     </SelectField>
   )
 }
@@ -267,19 +251,14 @@ export const ProtonNvapi = () => {
   return (
     <SelectField
       htmlId="nvapiMode"
-      label={t('setting.nvapiMode.label', 'NVAPI / DLSS')}
+      label={t('setting.nvapiMode.label')}
       value={nvapiMode}
       onChange={(event) => setNvapiMode(event.target.value as NVAPIMode)}
-      info={t(
-        'help.nvapiMode',
-        'Proton enables NVAPI by default. Turn it off if a game crashes or freezes on a non-NVIDIA GPU, or force it for games that do not enable DLSS automatically.'
-      )}
+      info={t('help.nvapiMode')}
     >
-      <option value="auto">
-        {t('setting.nvapiMode.auto', 'Auto (recommended)')}
-      </option>
-      <option value="off">{t('setting.nvapiMode.off', 'Off')}</option>
-      <option value="force">{t('setting.nvapiMode.force', 'Force')}</option>
+      <option value="auto">{t('setting.nvapiMode.auto')}</option>
+      <option value="off">{t('setting.nvapiMode.off')}</option>
+      <option value="force">{t('setting.nvapiMode.force')}</option>
     </SelectField>
   )
 }
@@ -321,19 +300,10 @@ export function SteamRuntime() {
     <SelectField
       label={
         isDefault
-          ? t(
-              'setting.steamRuntime.defaultLabel',
-              'Default Steam runtime (native Linux games)'
-            )
-          : t(
-              'setting.steamRuntime.label',
-              'Steam runtime (native Linux games)'
-            )
+          ? t('setting.steamRuntime.defaultLabel')
+          : t('setting.steamRuntime.label')
       }
-      info={t(
-        'help.steamruntime',
-        'Run native Linux games inside a Steam Linux Runtime container. The global default applies to games without an explicit per-game choice; Proton games are launched through umu automatically.'
-      )}
+      info={t('help.steamruntime')}
       htmlId="steamruntime"
       onChange={({ target }) =>
         setSteamRuntime(
@@ -343,7 +313,7 @@ export function SteamRuntime() {
       value={steamRuntime || 'none'}
     >
       <option value={'none'}>
-        {t('setting.steamRuntime.noRuntimeOption', 'None (run on host)')}
+        {t('setting.steamRuntime.noRuntimeOption')}
       </option>
       {Object.entries(RUNTIME_NAMES).map(([id, name]) => (
         <option key={id} value={id}>
@@ -409,23 +379,18 @@ export function AureliaLinuxRuntime() {
   const autoPick = stored?.choice === 'auto' ? stored.effective : undefined
   const autoName =
     autoPick === 'none'
-      ? t('setting.aureliaLinuxRuntime.host', 'no container')
+      ? t('setting.aureliaLinuxRuntime.host')
       : autoPick && (AURELIA_RUNTIMES[autoPick] ?? autoPick)
   const autoLabel =
     choice === 'auto' && autoName
-      ? t('setting.aureliaLinuxRuntime.autoNative', 'Auto ({{name}})', {
-          name: autoName
-        })
-      : t('setting.aureliaLinuxRuntime.auto', 'Auto')
+      ? t('setting.aureliaLinuxRuntime.autoNative', { name: autoName })
+      : t('setting.aureliaLinuxRuntime.auto')
 
   return (
     <SelectField
       htmlId="aureliaLinuxRuntime"
-      label={t('setting.aureliaLinuxRuntime.label', 'Steam Linux Runtime')}
-      info={t(
-        'help.aureliaLinuxRuntime',
-        'Aurelia runs Steam games in the container Steam would use. Pick another runtime, or none to run the game on the host. Applies on the next launch.'
-      )}
+      label={t('setting.aureliaLinuxRuntime.label')}
+      info={t('help.aureliaLinuxRuntime')}
       onChange={(event) =>
         void change(event.target.value as SteamLinuxRuntimeChoice)
       }
@@ -436,7 +401,7 @@ export function AureliaLinuxRuntime() {
           {id === 'auto'
             ? autoLabel
             : id === 'none'
-              ? t('setting.aureliaLinuxRuntime.none', 'None (run on host)')
+              ? t('setting.aureliaLinuxRuntime.none')
               : AURELIA_RUNTIMES[id]}
         </option>
       ))}
@@ -457,17 +422,11 @@ export const UmuGameId = () => {
   return (
     <TextInputField
       htmlId="umuGameId"
-      label={t('setting.umuGameId', 'UMU GAMEID override')}
-      placeholder={t(
-        'placeholder.umuGameId',
-        'Leave blank to use the value from the UMU database'
-      )}
+      label={t('setting.umuGameId')}
+      placeholder={t('placeholder.umuGameId')}
       value={umuGameId}
       onChange={setUmuGameId}
-      info={t(
-        'help.umuGameId',
-        'UMU uses GAMEID to apply Proton fixes and store metadata. Set this only when the game is missing from the UMU database or the wrong fixes are applied.'
-      )}
+      info={t('help.umuGameId')}
     />
   )
 }

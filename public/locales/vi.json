@@ -207,8 +207,7 @@
         "type": "Kiểu",
         "status": "Status"
       },
-      "title": "Tải Xuống",
-      "ETA": "Thời gian dự kiến"
+      "title": "Tải Xuống"
     },
     "epic": {
       "offline-notification-body": "Các dịch vụ trực tuyến có thể không hoạt động đầy đủ vì máy chủ của Epic Games đang ngoại tuyến!",
@@ -604,7 +603,6 @@
             "content": "Bạn có thực sự muốn tải lên \"{{name}}\" không?",
             "title": "Tải lên tệp nhật ký?"
           },
-          "delete": "Yêu cầu xóa tệp nhật ký",
           "done": {
             "content": "Đã tải lên {{url}} (URL được sao chép vào bộ nhớ tạm của bạn)",
             "title": "Tải lên hoàn tất"

@@ -195,8 +195,7 @@
         "type": "Type",
         "status": "Status"
       },
-      "title": "Downloads",
-      "ETA": "Predpokladaný čas"
+      "title": "Downloads"
     },
     "epic": {
       "offline-notification-body": "Zero will maybe not work probably!",
@@ -579,7 +578,6 @@
             "content": "Naozaj chcete nahrať \"{{name}}\"?",
             "title": "Nahrať súbor denníka?"
           },
-          "delete": "Požiadať o vymazanie súboru denníka",
           "done": {
             "content": "Nahrané na {{url}} (URL skopírovaný do schránky)",
             "title": "Nahrať kompletnú"

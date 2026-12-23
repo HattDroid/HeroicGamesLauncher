@@ -76,7 +76,7 @@ function Tour({ steps }: { steps: TourStep[] }) {
         <div className="Tour__title">
           {title}
           <Button variant="ghost" size="sm" onClick={close}>
-            {t('tour.skip', 'Skip')}
+            {t('tour.skip')}
           </Button>
         </div>
         <p>{intro}</p>
@@ -87,13 +87,13 @@ function Tour({ steps }: { steps: TourStep[] }) {
             onClick={back}
             disabled={index === 0}
           >
-            {t('tour.back', 'Back')}
+            {t('tour.back')}
           </Button>
           <span>
             {index + 1} / {steps.length}
           </span>
           <Button size="sm" onClick={next} autoFocus>
-            {isLast ? t('tour.done', 'Done') : t('tour.next', 'Next')}
+            {isLast ? t('tour.done') : t('tour.next')}
           </Button>
         </div>
       </div>
@@ -112,7 +112,7 @@ export const TourButton: React.FC<TourButtonProps> = ({
   className = ''
 }) => {
   const { t } = useTranslation()
-  const label = t('tour.startTour', 'Start tour')
+  const label = t('tour.startTour')
 
   return (
     <Tooltip content={label} asChild>
@@ -146,11 +146,8 @@ export function buildLibraryTourSteps({
     ...(includeWelcome
       ? [
           {
-            intro: t(
-              'tour.library.welcome.intro',
-              'Your library brings every connected store together. Here are the controls you will use the most.'
-            ),
-            title: t('tour.library.welcomeTitle', 'Your library')
+            intro: t('tour.library.welcome.intro'),
+            title: t('tour.library.welcomeTitle')
           } satisfies TourStep
         ]
       : []),
@@ -158,73 +155,49 @@ export function buildLibraryTourSteps({
       ? ([
           {
             element: '[data-tour="library-search"]',
-            intro: t(
-              'tour.library.search',
-              'Search filters the library as you type and suggests games by name. Press / anywhere in the library to focus the field and Esc to leave it.'
-            ),
-            title: t('tour.library.searchTitle', 'Search'),
+            intro: t('tour.library.search'),
+            title: t('tour.library.searchTitle'),
             position: 'bottom'
           },
           {
             element: '[data-tour="library-filter-controls"]',
-            intro: t(
-              'tour.library.filterControls',
-              'Categories and Filters live here. Categories use checkboxes and show how many are selected; Filters cover stores, platforms and display options and show how many are active.'
-            ),
-            title: t(
-              'tour.library.filterControlsTitle',
-              'Categories and filters'
-            ),
+            intro: t('tour.library.filterControls'),
+            title: t('tour.library.filterControlsTitle'),
             position: 'bottom'
           },
           {
             element: '[data-tour="library-actions"]',
-            intro: t(
-              'tour.library.actions',
-              'This pill switches between grid and list, sorts A to Z, groups installed games first, toggles the alphabet bar, refreshes your library and replays this tour.'
-            ),
-            title: t('tour.library.actionsTitle', 'Library actions'),
+            intro: t('tour.library.actions'),
+            title: t('tour.library.actionsTitle'),
             position: 'bottom'
           }
         ] satisfies TourStep[])
       : [
           {
-            intro: t(
-              'tour.library.empty',
-              'Your library is empty right now. Use Stores in the sidebar to sign in, use Add game to sideload anything you want, or restore a Zero backup from Settings.'
-            ),
-            title: t('tour.library.emptyTitle', 'Let us fill this up')
+            intro: t('tour.library.empty'),
+            title: t('tour.library.emptyTitle')
           } satisfies TourStep
         ]),
     {
       element: '[data-tour="library-section-actions"]',
-      intro: t(
-        'tour.library.sectionActions',
-        'Console mode opens the fullscreen controller interface, and Add game opens the wizard to sideload an app, executable, script or web URL.'
-      ),
-      title: t('tour.library.sectionActionsTitle', 'Console mode and Add game'),
+      intro: t('tour.library.sectionActions'),
+      title: t('tour.library.sectionActionsTitle'),
       position: 'bottom'
     },
     ...(hasGames
       ? [
           {
             element: '[data-tour="library-game-card"]',
-            intro: t(
-              'tour.library.gameCard',
-              'Click a card to open the game page, where you can install, play and adjust settings. Right-click it for a quick menu with install, edit, favorite, hide and more.'
-            ),
-            title: t('tour.library.gameCardTitle', 'Your game card')
+            intro: t('tour.library.gameCard'),
+            title: t('tour.library.gameCardTitle')
           } satisfies TourStep
         ]
       : []),
     ...(includeEnd
       ? [
           {
-            intro: t(
-              'tour.library.end.intro',
-              "That's it! Your library is ready — enjoy your games!"
-            ),
-            title: t('tour.library.endTitle', 'Have fun!')
+            intro: t('tour.library.end.intro'),
+            title: t('tour.library.endTitle')
           } satisfies TourStep
         ]
       : [])
@@ -270,32 +243,23 @@ function SidebarSteps({ isCollapsed }: SidebarTourProps) {
   const steps: TourStep[] = [
     {
       element: '[data-tour="sidebar-brand"]',
-      intro: t(
-        'tour.sidebar.welcome.intro',
-        'Welcome to Zero! This sidebar is your main navigation on every screen.'
-      ),
-      title: t('tour.sidebar.welcomeTitle', 'Welcome to Zero'),
+      intro: t('tour.sidebar.welcome.intro'),
+      title: t('tour.sidebar.welcomeTitle'),
       position
     },
     {
       element: isCollapsed
         ? '[data-tour="sidebar-library"]'
         : '[data-tour="sidebar-general-label"]',
-      intro: t(
-        'tour.sidebar.general',
-        'General is where you access your Library, game Stores (including login), Deals, Downloads, Accessibility and Zero Settings, with Quit at the bottom.'
-      ),
-      title: t('tour.sidebar.generalTitle', 'General'),
+      intro: t('tour.sidebar.general'),
+      title: t('tour.sidebar.generalTitle'),
       position
     },
     ...(isLibrary ? buildLibraryTourSteps({ t, hasGames }) : []),
     {
       element: '[data-tour="sidebar-version"]',
-      intro: t(
-        'tour.sidebar.version',
-        'Click the version to read the changelog; the question-mark button beside it replays this tour.'
-      ),
-      title: t('tour.sidebar.versionTitle', 'Version and help'),
+      intro: t('tour.sidebar.version'),
+      title: t('tour.sidebar.versionTitle'),
       position
     }
   ]

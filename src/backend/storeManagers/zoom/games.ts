@@ -207,10 +207,7 @@ export default class ZoomGame implements Game {
     const selectionResult = resolveZoomInstallSelection(
       files,
       zoomFileIds,
-      t(
-        'zoom.collections.selectOne',
-        'Select at least one game file to continue.'
-      )
+      t('zoom.collections.selectOne')
     )
     if ('error' in selectionResult) {
       logError(`${selectionResult.error} (${this.id})`, LogPrefix.Zoom)
@@ -571,11 +568,8 @@ export default class ZoomGame implements Game {
     if (!finalExecutable) {
       logError(['Could not find executable for', this.id], LogPrefix.Zoom)
       showDialogBoxModalAuto({
-        title: t('box.error.executableNotFound', 'Executable not found'),
-        message: t(
-          'box.error.executableNotFoundMessage',
-          'Zero could not find the executable for this game. Please set it manually in the game settings.'
-        ),
+        title: t('box.error.executableNotFound'),
+        message: t('box.error.executableNotFoundMessage'),
         type: 'ERROR'
       })
     }

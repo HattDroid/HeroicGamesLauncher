@@ -38,21 +38,11 @@ export function DiscountCard({ product }: { product: CatalogProduct }) {
   const storeBadgeTitle = (): string => {
     if (store === 'gmg') {
       return drm
-        ? t(
-            'discounts.storeBadge.gmgDrmHint',
-            'Green Man Gaming — {{drm}} key, redeemed outside Zero',
-            { drm }
-          )
-        : t(
-            'discounts.storeBadge.gmgHint',
-            'Green Man Gaming — key for an external store, not installable through Zero'
-          )
+        ? t('discounts.storeBadge.gmgDrmHint', { drm })
+        : t('discounts.storeBadge.gmgHint')
     }
     if (store === 'humble') {
-      return t(
-        'discounts.storeBadge.humbleHint',
-        'Humble Bundle — key for an external store, not installable through Zero'
-      )
+      return t('discounts.storeBadge.humbleHint')
     }
     return 'GOG'
   }
@@ -70,13 +60,7 @@ export function DiscountCard({ product }: { product: CatalogProduct }) {
       {rating > 0 && (
         <span
           className="discountCard__score"
-          aria-label={t(
-            'discounts.aria.rating',
-            'Rating {{rating}} out of 10',
-            {
-              rating: rating.toFixed(1)
-            }
-          )}
+          aria-label={t('discounts.aria.rating', { rating: rating.toFixed(1) })}
         >
           <span className="discountCard__scoreStar" aria-hidden="true">
             ★
@@ -144,7 +128,7 @@ export function DiscountPagination({
   return (
     <nav
       className="discountPagination"
-      aria-label={t('discounts.aria.pagination', 'Pagination')}
+      aria-label={t('discounts.aria.pagination')}
     >
       <button
         type="button"
@@ -152,7 +136,7 @@ export function DiscountPagination({
         disabled={page <= 1}
         onClick={() => onChange(page - 1)}
       >
-        {t('discounts.pagination.prev', 'Previous')}
+        {t('discounts.pagination.prev')}
       </button>
       <ul className="discountPagination__list">
         {pages.map((p, i) =>
@@ -186,7 +170,7 @@ export function DiscountPagination({
         disabled={page >= totalPages}
         onClick={() => onChange(page + 1)}
       >
-        {t('next', 'Next')}
+        {t('next')}
       </button>
     </nav>
   )

@@ -9,15 +9,6 @@ import ContextProvider from 'frontend/state/ContextProvider'
 import { getGameInfo } from 'frontend/helpers'
 import { InstallGameWrapper } from '../index'
 
-jest.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (key: string, fallback?: string) => fallback ?? key,
-    i18n: { language: 'en' }
-  }),
-  Trans: ({ children }: { children?: React.ReactNode }) =>
-    React.createElement('span', null, children)
-}))
-
 jest.mock('react-router-dom', () => ({
   useNavigate: () => jest.fn(),
   NavLink: ({ children }: { children?: React.ReactNode }) =>

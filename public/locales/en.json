@@ -37,6 +37,7 @@
       "title": "This game includes anticheat software"
     },
     "box": {
+      "apply": "Apply",
       "cache-cleared": {
         "message": "Zero cache cleared.",
         "title": "Cache cleared"
@@ -57,7 +58,7 @@
         "add": {
           "steam": {
             "body": "Adding {{game}} to Steam failed with:{{newLine}} {{error}}",
-            "title": "Adding error"
+            "title": "Could not add the game to Steam"
           }
         },
         "credentials": {
@@ -86,7 +87,7 @@
         },
         "launchAborted": "Launch aborted",
         "legendary": {
-          "generic": "An error has occurred! Try to logout and login on your Epic account. {{newline}}  {{error}}"
+          "generic": "An error has occurred! Try to logout and login on your Epic account. {{newline}} {{error}}"
         },
         "moving": "Error moving game {{error}}",
         "remove": {
@@ -119,7 +120,10 @@
           "title": "Winetricks error"
         }
       },
-      "no": "NO",
+      "move": {
+        "steam-destination": "Destination (Steam library)"
+      },
+      "no": "No",
       "ok": "OK",
       "protocol": {
         "install": {
@@ -217,7 +221,7 @@
       },
       "windowsSteamPrefix": "Select Windows Steam prefix folder",
       "wineprefix": "Select WinePrefix folder",
-      "yes": "YES"
+      "yes": "Yes"
     },
     "button": {
       "backToLibrary": "Back to library",
@@ -313,7 +317,7 @@
         "incomplete": "Steam Cloud sync incomplete",
         "ok": "Steam Cloud saves are up to date",
         "syncing": "Syncing Steam Cloud saves…",
-        "unknown": "Steam Cloud saves  not synced yet"
+        "unknown": "Steam Cloud saves: not synced yet"
       },
       "sync": "Sync now (both ways)",
       "syncing": "Syncing… please wait.",
@@ -508,9 +512,9 @@
         "trending": "Trending"
       },
       "storeBadge": {
-        "gmgDrmHint": "Green Man Gaming — {{drm}} key, redeemed outside Zero",
-        "gmgHint": "Green Man Gaming — key for an external store, not installable through Zero",
-        "humbleHint": "Humble Bundle — key for an external store, not installable through Zero"
+        "gmgDrmHint": "Green Man Gaming: {{drm}} key, redeemed outside Zero",
+        "gmgHint": "Green Man Gaming: key for an external store, not installable through Zero",
+        "humbleHint": "Humble Bundle: key for an external store, not installable through Zero"
       },
       "tabs": {
         "all": "All stores",
@@ -534,7 +538,6 @@
           "title": "Queue is empty"
         }
       },
-      "ETA": "Estimated time",
       "install-type": {
         "install": "Install",
         "update": "Update"
@@ -729,10 +732,10 @@
       "hdrMode": "Auto lets the game and compositor negotiate HDR. Force is useful on compositors that do not report HDR headroom (for example KDE Plasma or Hyprland). Off disables HDR for games with washed-out or broken output.",
       "hide-window-on-protocol-launch": "Keeps the Zero window hidden when a game is launched from an external shortcut, like the 'add to Steam' feature.",
       "mangohud": "MangoHUD is an overlay that displays and monitors FPS, temperatures, CPU/GPU load and other system resources.",
-      "msync": "Msync aims to reduce wineserver overhead in CPU-intensive games. Enabling may improve performance on supported linux kernels.",
+      "msync": "Msync aims to reduce wineserver overhead in CPU-intensive games. Enabling may improve performance.",
       "nvapiMode": "Proton enables NVAPI by default. Turn it off if a game crashes or freezes on a non-NVIDIA GPU, or force it for games that do not enable DLSS automatically.",
       "nvidiaprime": {
-        "details": "Use dedicated graphics card to render game on multi-GPU systems. Only needed on gaming laptops or desktops that use a headless GPU for rendering (NVIDIA Optimus, AMD CrossFire)",
+        "details": "Use dedicated graphics card to render game on multi-GPU systems. Only needed on gaming laptops or desktops that use a headless GPU for rendering (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
         "link": "Check more details in our wiki"
       },
       "other": {
@@ -817,9 +820,9 @@
       "platform": "Platform",
       "platform-limitations": {
         "paths": "Install paths from another operating system are usually invalid, so imported games may need to be reinstalled or have their paths fixed in the next steps.",
-        "settings": "Global settings may reference tools and folders that do not exist here — review them before overwriting your current settings.",
+        "settings": "Global settings may reference tools and folders that do not exist here. Review them before overwriting your current settings.",
         "title": "Importing across platforms has limitations",
-        "wine": "Wine/Proton versions, prefixes and related settings only apply on Linux and macOS — they are skipped on Windows.",
+        "wine": "Wine/Proton versions, prefixes and related settings only apply on Linux and macOS. They are skipped on Windows.",
         "works": "Store logins, game library, sideloaded entries and custom categories work on any platform."
       },
       "rollback": {
@@ -885,20 +888,20 @@
       "step6": {
         "allGood": "All install paths and wine versions are present on this system.",
         "downloadMissing": "Re-download selected missing games after import",
-        "installedOKHint": "These games were installed on the source system and their folders still exist on this machine — they will be re-registered as-is.",
+        "installedOKHint": "These games were installed on the source system and their folders still exist on this machine. They will be registered again as they are.",
         "installedOKSummary_one": "Games found and ready ({{count}})",
         "installedOKSummary_other": "Games found and ready ({{count}})",
         "installPathsHint": "The install folders these games used are not on this system. Re-download the ones you want back; unchecked games stay listed with their original (broken) path.",
         "installPathsSummary_one": "Games with missing install paths ({{count}})",
         "installPathsSummary_other": "Games with missing install paths ({{count}})",
         "prefixPath": "Wine prefix",
-        "prefixPathsHint": "Choose what to do with each prefix individually — switching to the default prefix is usually the simplest fix.",
+        "prefixPathsHint": "Choose what to do with each prefix. Switching to the default prefix is usually the simplest fix.",
         "prefixPathsSummary_one": "Games with missing Wine prefixes ({{count}})",
         "prefixPathsSummary_other": "Games with missing Wine prefixes ({{count}})",
         "title": "Library and system",
         "wine-downloadable": "Downloadable",
         "wine-unavailable": "Not available",
-        "wineHint": "These versions were installed on the source system but are missing locally. Downloadable ones will be queued automatically.",
+        "wineHint": "These versions were installed on the source system but are missing locally. Pick which ones to download. Versions that are no longer available are disabled.",
         "wineSummary_one": "Missing Wine / Proton versions ({{count}})",
         "wineSummary_other": "Missing Wine / Proton versions ({{count}})"
       },
@@ -913,7 +916,7 @@
         "rollback-hint": "A rollback snapshot was saved. You can undo this import later from Settings > Import/Export.",
         "success": "Backup applied",
         "wine-busy-hint": "Wait until Wine / Proton finishes installing",
-        "wine-progress-body": "Please wait — Restart and Close are disabled until all selected versions finish installing.",
+        "wine-progress-body": "Please wait. Restart and Close are disabled until all selected versions finish installing.",
         "wine-progress-title": "Installing Wine / Proton version ({{current}}/{{total}})"
       },
       "steps": {
@@ -1030,7 +1033,8 @@
     "notify": {
       "error": {
         "move": "Error moving the game",
-        "reparing": "Error repairing"
+        "reparing": "Error repairing",
+        "uninstall": "Error uninstalling"
       },
       "finished": {
         "add": {
@@ -1173,26 +1177,33 @@
     "queue": {
       "label": {
         "clear": "Clear list",
+        "downloaded": "Downloaded",
         "downloading": "Downloading",
         "empty": "Nothing to download",
+        "failed": "Failed",
         "finished": "Completed",
         "paused": "Paused",
-        "queued": "Queued"
+        "preparing": "Preparing",
+        "queued": "Queued",
+        "updated": "Updated"
       }
     },
     "Recent": "Played recently",
     "search": "Search for games",
     "setting": {
       "adddesktopshortcuts": "Add desktop shortcuts automatically",
+      "adddesktopshortcuts-description": "Create a desktop shortcut whenever a game is installed.",
       "addgamestoapplications": "Add games to applications automatically",
       "addgamestoapplications-description": "Create an app shortcut whenever a game is installed.",
       "addgamestostartmenu": "Add games to start menu automatically",
       "addgamestosteam": "Add games to Steam automatically",
-      "addgamestosteam-description": "Create a Steam shortcut whenever a game is installed",
       "addgamestosteam-real-description": "Add each installed game to your Steam library as a shortcut.",
       "advertiseAvxForRosetta": "Advertise AVX for Rosetta",
       "advertiseAvxForRosetta-description": "Tell games that AVX is available, required by some titles under Rosetta",
       "after-launch-script-path": "Select a script to run after the game exits",
+      "allow-broken-anticheat": {
+        "description": "Install titles even when their anticheat is known not to work on this system"
+      },
       "allow_installation_broken_anticheat": {
         "confirmation": {
           "message": "Games with broken or denied anticheat may run, but multiplayer features won't work. Do not ask for support if you install them knowing this.",
@@ -1200,9 +1211,6 @@
           "understand": "I understand"
         },
         "label": "Allow installation of games with broken or denied anticheat"
-      },
-      "allow-broken-anticheat": {
-        "description": "Install titles even when their anticheat is known not to work on this system"
       },
       "alt-aurelia-bin": "Choose an Alternative Aurelia Binary",
       "alt-gogdl-bin": "Choose an alternative GOGDL binary to use",
@@ -1253,7 +1261,7 @@
       "change-target-exe": "Select an alternative EXE to run",
       "crossover-version": "Crossover/Wine version",
       "custom_css": {
-        "warning": "Warning: this applies to the whole frontend. That means the wrong style can render Zero unusable. If needed, the setting can be changed manually in `~/.config/heroic/config.json`. Do NOT copy styles from sources you don't trust."
+        "warning": "Warning: this applies to the whole frontend. That means the wrong style can render Zero unusable. If needed, the setting can be changed by hand in `config.json`. Do NOT copy styles from sources you don't trust."
       },
       "custom_themes_path": "Custom themes path",
       "customWineProton": "Custom Wine/Proton paths",
@@ -1264,13 +1272,13 @@
       "default-install-path": "Default installation path",
       "default-steam-path": "Default Steam path",
       "defaultWinePrefix": "Set folder for new Wine prefixes",
+      "disable-gog-presence": {
+        "description": "Stop sharing which GOG game you are playing with your friends"
+      },
       "disable_controller": "Disable Zero navigation using controller",
       "disable_gog_presence": "Disable GOG presence updates",
       "disable_guide_button": "Disable console mode shortcut",
       "disable_logs": "Disable logs",
-      "disable-gog-presence": {
-        "description": "Stop sharing which GOG game you are playing with your friends"
-      },
       "disableController": {
         "description": "Stop Zero from responding to gamepad input"
       },
@@ -1303,7 +1311,7 @@
         "checkForUpdates": "Check for updates",
         "checkingForUpdates": "Checking for updates...",
         "currentVersion": "Current version: {{version}}",
-        "description": "Epic’s in-game overlay, required by some Epic titles for friends and achievements",
+        "description": "Epic's in-game overlay, required by some Epic titles for friends and achievements",
         "disable": "Disable",
         "enable": "Enable",
         "install": "Install",
@@ -1342,7 +1350,7 @@
         "description": "Use frameless window (requires restart)"
       },
       "framelessWindow": {
-        "description": "Hide the native title bar and use Zero’s own window controls"
+        "description": "Hide the native title bar and use Zero's own window controls"
       },
       "fsr4Upgrade": "Upgrade FSR 3.1 to FSR 4",
       "fsr4Upgrade-description": "Replace the game FSR 3.1 DLL with FSR 4 when supported",
@@ -1415,7 +1423,6 @@
             "content": "Do you really want to upload \"{{name}}\"?",
             "title": "Upload log file?"
           },
-          "delete": "Request log file deletion",
           "done": {
             "content": "Uploaded to {{url}} (URL copied to your clipboard)",
             "title": "Upload complete"
@@ -1450,7 +1457,7 @@
         "title": "Manual sync saves",
         "upload": "Upload"
       },
-      "maxRecentGames": "Played recently to show",
+      "maxRecentGames": "Recent games to show",
       "maxSaveBackupSize": "Backup size limit",
       "maxworkers": "Maximum number of workers when downloading",
       "maxworkers-description": "More workers download faster but use more CPU and bandwidth. Max uses every core.",
@@ -1475,12 +1482,11 @@
       },
       "offlinemode": "Run game offline",
       "offlinemode-description": "Launch this game without connecting to the store",
-      "playtimeSync": {
-        "description": "Keep your recorded playtime in sync with the store"
-      },
       "prefered_language": "Prefered language (language code)",
       "preferSystemLibs": "Prefer system libraries",
       "preferSystemLibs-description": "Use the libraries installed on your system instead of the bundled ones",
+      "remember-console-mode": "Remember console mode",
+      "remember-console-mode-description": "Start in console mode if it was open when you quit Zero",
       "runexe": {
         "description": "Run any executable inside this prefix, such as an installer",
         "title": "Run EXE on prefix"
@@ -1572,7 +1578,7 @@
         "checking": "Checking…",
         "install": "Install Windows Steam",
         "installDone": "Windows Steam installed. Sign in to it before launching.",
-        "loginOpened": "Sign in in the Windows Steam window, then refresh this page.",
+        "loginOpened": "Sign in in the Windows Steam window. This page will update automatically.",
         "notInstalled": "Windows Steam is not installed. Install it to play Steam-DRM Windows games on macOS.",
         "notSignedIn": "Windows Steam is installed but not signed in.",
         "openFailed": "Could not open Windows Steam.",
@@ -1607,9 +1613,7 @@
       "wow64": {
         "description": "Run 32-bit games inside a 64-bit prefix, no separate prefix needed"
       },
-      "WoW64": "Force new WoW64 mode",
-      "remember-console-mode": "Remember console mode",
-      "remember-console-mode-description": "Start in console mode if it was open when you quit Zero"
+      "WoW64": "Force new WoW64 mode"
     },
     "settings": {
       "advanced": {
@@ -1797,7 +1801,7 @@
       "steamgriddb": {
         "apikey": {
           "placeholder": "Enter your SteamGridDB API key here",
-          "placeholder_saved": "Key saved — type to replace, clear to remove",
+          "placeholder_saved": "Key saved. Type to replace, clear to remove",
           "title": "SteamGridDB API key"
         },
         "help": {
@@ -1828,7 +1832,7 @@
       "installing": "Installing",
       "logging": "Logging in...",
       "preparing": "Preparing…",
-      "preparing_login": "Preparing login... ",
+      "preparing_login": "Preparing login...",
       "processing": "Processing files, please wait"
     },
     "steamgriddb": {
@@ -1866,7 +1870,7 @@
         "empty": "Your library is empty right now. Use Stores in the sidebar to sign in, use Add game to sideload anything you want, or restore a Zero backup from Settings.",
         "emptyTitle": "Let us fill this up",
         "end": {
-          "intro": "That's it! Your library is ready — enjoy your games!"
+          "intro": "That's it! Your library is ready. Enjoy your games!"
         },
         "endTitle": "Have fun!",
         "filterControls": "Categories and Filters live here. Categories use checkboxes and show how many are selected; Filters cover stores, platforms and display options and show how many are active.",
@@ -1990,6 +1994,7 @@
       }
     },
     "sidebar": {
+      "console": "Console Mode",
       "pin": "Pin the sidebar open",
       "unpin": "Unpin the sidebar"
     }
@@ -2090,7 +2095,7 @@
       "backToLibrary": "Back to Library",
       "browse_files": "Browse files",
       "browse_wine_prefix": "Browse Wine prefix",
-      "cancel": "Pause/Cancel",
+      "cancel": "Cancel",
       "changelog": "Show changelog",
       "continue": "Continue Downloading",
       "details": "Details",
@@ -2222,8 +2227,8 @@
       "clickToOpen": "Click to open",
       "developer": "Developer",
       "dlc": {
-        "disabled": "Disabled — click to enable",
-        "enabled": "Enabled — click to disable",
+        "disabled": "Disabled. Click to enable",
+        "enabled": "Enabled. Click to disable",
         "notBought": "Not owned"
       },
       "game-scores": "Game Scores",
@@ -2285,7 +2290,7 @@
         "windows-steam-open": "Windows Steam is open. Sign in in that window.",
         "windows-unsupported": "This Aurelia version cannot run Windows Steam."
       },
-      "steam-no-libraries": "No Steam library folders found — add a drive in Steam first.",
+      "steam-no-libraries": "No Steam library folders found. Add a drive in Steam first.",
       "steam-path": "Install Path (Steam library)",
       "steam-single-library": "This game will be installed on your Steam library",
       "steam-windows-library": "Windows Steam",
@@ -2352,7 +2357,8 @@
       "nodlcs": "No DLC available",
       "redMod": {
         "collapsible": "REDmod Integration",
-        "enable": "Enable mods"
+        "enable": "Enable mods",
+        "move": "Move {{mod}}"
       },
       "steam": {
         "noInfo": "Aurelia could not list the languages of this game. Check that you are logged in to Steam.",
@@ -2462,7 +2468,7 @@
         "launcher-exe-label": "Launcher executable",
         "launcher-exe-placeholder": "Launcher executable",
         "launcher-shortcuts-hint": "Zero found the executables below. Keep the launcher ({{title}}) selected; game executables are added later with Scan games.",
-        "launcher-shortcuts-title": "Detected software — choose the launcher",
+        "launcher-shortcuts-title": "Detected software: choose the launcher",
         "no-proton-shortcuts": {
           "subtitle": "Zero didn't detect any installed software. Please select the executable manually instead.",
           "title": "No shortcuts found"
@@ -2723,7 +2729,7 @@
         "error": "QR sign-in failed. Please try again.",
         "expired": "The QR code expired before it was approved. Please try again.",
         "offline": "Couldn't reach Steam. Check your internet connection.",
-        "scanned": "Scanned — approve the sign-in in your Steam Mobile app.",
+        "scanned": "Scanned. Approve the sign-in in your Steam Mobile app.",
         "title": "Or sign in with QR"
       },
       "signingIn": "Signing in…",

@@ -271,7 +271,6 @@
         "status": "Status"
       },
       "title": "Stahování",
-      "ETA": "Předpokládaný čas",
       "empty": {
         "current": "Zde se zobrazuje průběh instalace nebo aktualizace her.",
         "queue": {
@@ -795,7 +794,6 @@
             "content": "Opravdu chcete nahrát soubor „{{name}}“?",
             "title": "Nahrát soubor protokolu?"
           },
-          "delete": "Požádat o smazání souboru protokolu",
           "error": {
             "title": "Nahrání selhalo",
             "content": "Nepodařilo se nahrát soubor protokolu. Více podrobností viz obecný protokol Zero",
@@ -980,9 +978,6 @@
       "nvidiaPrime": {
         "description": "Spusťte hru na vyhrazené grafické kartě NVIDIA namísto integrované"
       },
-      "playtimeSync": {
-        "description": "Udržujte synchronizaci zaznamenané doby hraní s obchodem"
-      },
       "winecfg": {
         "description": "Otevřete konfigurační panel Wine pro tento prefix"
       },
@@ -1000,7 +995,6 @@
       "showfps-description": "Vykreslit počítadlo snímkové frekvence nad hru",
       "hideChangelogsOnStartup-description": "Vynechat poznámky k verzi, které se zobrazují po aktualizacích Zero",
       "autovkd3d-description": "Převést volání DirectX 12 na Vulkan",
-      "addgamestosteam-description": "Při instalaci každé hry vytvořit zástupce ve službě Steam",
       "mangohud-description": "Zobrazit překryvné okno s počtem snímků za sekundu, teplotami a zatížením systému",
       "advertiseAvxForRosetta-description": "Oznámit hrám, že je k dispozici AVX, což některé tituly v prostředí Rosetta vyžadují",
       "ignoreGameUpdates-description": "Tuto hru nikdy neaktualizovat, ani když je k dispozici nová verze",

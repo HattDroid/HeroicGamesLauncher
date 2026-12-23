@@ -83,19 +83,14 @@ export default function ImportDialog({
           onPathChange={setImportPath}
           path={importPath}
           placeholder={getDefaultInstallPath()}
-          pathDialogTitle={t('box.importpath', 'Select Folder to Import')}
+          pathDialogTitle={t('box.importpath')}
           pathDialogDefaultPath={getDefaultInstallPath()}
           htmlId="setimportpath"
-          label={t('install.path', 'Select Install Path')}
+          label={t('install.path')}
           noDeleteButton
         />
         {runner === 'itchio' && (
-          <span className="warning">
-            {t(
-              'itchio.import.warning',
-              'Folders installed by the itch.io app are fully imported, including updates. For any other folder, Zero cannot check for updates and uninstalling will not delete the game files.'
-            )}
-          </span>
+          <span className="warning">{t('itchio.import.warning')}</span>
         )}
         {children}
       </ModalContent>
@@ -109,7 +104,7 @@ export default function ImportDialog({
             ) : null
           }
         >
-          {t('button.import', 'Import')}
+          {t('button.import')}
         </Button>
       </ModalFooter>
     </>

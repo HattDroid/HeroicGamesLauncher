@@ -26,7 +26,7 @@ function CategoryItem({ name }: { name: string }) {
           htmlId={`edit-${name.replace(' ', '-')}`}
           value={newName}
           onChange={setNewName}
-          label={t('categories-manager.rename', 'Rename "{{name}}"', { name })}
+          label={t('categories-manager.rename', { name })}
         />
       ) : (
         <span>{name}</span>
@@ -38,11 +38,10 @@ function CategoryItem({ name }: { name: string }) {
             customCategories.renameCategory(name, newName.trim())
             setMode(undefined)
           }}
-          title={t(
-            'categories-manager.confirm-rename',
-            'Confirm rename of "{{oldName}}" as "{{newName}}"',
-            { oldName: name, newName }
-          )}
+          title={t('categories-manager.confirm-rename', {
+            oldName: name,
+            newName
+          })}
           disabled={!newName.trim() || newName.trim() === name}
           icon={<Icon glyph={Check} size="md" />}
         />
@@ -55,12 +54,8 @@ function CategoryItem({ name }: { name: string }) {
           }
           title={
             mode
-              ? t(
-                  'categories-manager.confirm-remove',
-                  'Confirm removal of "{{name}}"',
-                  { name }
-                )
-              : t('categories-manager.remove', 'Remove "{{name}}"', { name })
+              ? t('categories-manager.confirm-remove', { name })
+              : t('categories-manager.remove', { name })
           }
           icon={<Icon glyph={mode ? Check : Trash2} size="md" />}
         />
@@ -71,18 +66,10 @@ function CategoryItem({ name }: { name: string }) {
         onClick={() => (mode ? cancel() : setMode('rename'))}
         title={
           renaming
-            ? t(
-                'categories-manager.cancel-rename',
-                'Cancel rename of "{{name}}"',
-                { name }
-              )
+            ? t('categories-manager.cancel-rename', { name })
             : mode
-              ? t(
-                  'categories-manager.cancel-remove',
-                  'Cancel removal of "{{name}}"',
-                  { name }
-                )
-              : t('categories-manager.rename', 'Rename "{{name}}"', { name })
+              ? t('categories-manager.cancel-remove', { name })
+              : t('categories-manager.rename', { name })
         }
         icon={<Icon glyph={mode ? X : Pencil} size="md" />}
       />
@@ -112,29 +99,24 @@ function CategoriesManager() {
       onClose={() => setShowCategories(false)}
       className="CategoriesManager__modal"
     >
-      <ModalHeader>
-        {t('categories-manager.title', 'Manage categories')}
-      </ModalHeader>
+      <ModalHeader>{t('categories-manager.title')}</ModalHeader>
       <ModalContent>
         {categories.map((cat) => (
           <CategoryItem key={cat} name={cat} />
         ))}
         {categories.length === 0 &&
-          t('categories-manager.no-categories', 'No categories yet.')}
+          t('categories-manager.no-categories')}
         <hr />
         <TextInputField
           htmlId="new-category-name"
           value={newCategoryName}
           onChange={setNewCategoryName}
-          placeholder={t(
-            'categories-manager.add-placeholder',
-            'Add new category'
-          )}
+          placeholder={t('categories-manager.add-placeholder')}
           afterInput={
             <Button
               size="sm"
               onClick={addCategory}
-              title={t('categories-manager.add', 'Add')}
+              title={t('categories-manager.add')}
               disabled={!newCategoryName.trim()}
               icon={<Icon glyph={Plus} size="md" />}
             />

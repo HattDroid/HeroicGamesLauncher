@@ -16,33 +16,16 @@ export default function LoginWarning({
   const navigate = useNavigate()
 
   const texts: Record<WarnRunner, string> = {
-    legendary: t(
-      'not_logged_in.epic',
-      "You are not logged in with an Epic account in Zero. Don't use the store page to login, click the following button instead:"
-    ),
-    gog: t(
-      'not_logged_in.gog',
-      "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:"
-    ),
-    nile: t(
-      'not_logged_in.amazon',
-      "You are not logged in with an Amazon account in Zero. Don't use the store page to login, click the following button instead:"
-    ),
-    zoom: t(
-      'not_logged_in.zoom',
-      "You are not logged in with a Zoom account in Zero. Don't use the store page to login, click the following button instead:"
-    ),
-    'humble-bundle': t(
-      'not_logged_in.humble-bundle',
-      "You are not logged in with an Humble bundle account in Zero. Don't use the store page to login, click the following button instead:"
-    )
+    legendary: t('not_logged_in.epic'),
+    gog: t('not_logged_in.gog'),
+    nile: t('not_logged_in.amazon'),
+    zoom: t('not_logged_in.zoom'),
+    'humble-bundle': t('not_logged_in.humble-bundle')
   }
 
   return (
     <Modal onClose={onClose} size="sm" className="notLoggedIn" showCloseButton>
-      <ModalHeader>
-        {t('not_logged_in.title', 'You are NOT logged in')}
-      </ModalHeader>
+      <ModalHeader>{t('not_logged_in.title')}</ModalHeader>
       <ModalContent>
         <p>{texts[runner]}</p>
         <Button
@@ -52,7 +35,7 @@ export default function LoginWarning({
             void navigate(`/loginweb/${runner}`)
           }}
         >
-          {t('not_logged_in.login', 'Log in')}
+          {t('not_logged_in.login')}
         </Button>
       </ModalContent>
     </Modal>

@@ -175,11 +175,8 @@ async function isEpicServiceOffline(
     if (component?.status !== 'major') return false
 
     new Notification({
-      title: `${type} ${t('epic.offline-notification-title', 'offline')}`,
-      body: t(
-        'epic.offline-notification-body',
-        'Zero will maybe not work probably!'
-      )
+      title: `${type} ${t('epic.offline-notification-title')}`,
+      body: t('epic.offline-notification-body')
     }).show()
     return true
   } catch (error) {
@@ -209,11 +206,8 @@ async function handleExit(relaunch = false) {
   if ((isLocked || isRunning()) && mainWindow) {
     const { response } = await dialog.showMessageBox(mainWindow, {
       buttons: [i18next.t('box.no'), i18next.t('box.yes')],
-      message: i18next.t(
-        'box.quit.message',
-        'There are pending operations, are you sure?'
-      ),
-      title: i18next.t('box.quit.title', 'Exit')
+      message: i18next.t('box.quit.message'),
+      title: i18next.t('box.quit.title')
     })
 
     if (response === 0) {
@@ -247,10 +241,7 @@ export async function askForceUninstall(game: Game) {
   const { response } = await dialog.showMessageBox({
     type: 'question',
     title,
-    message: i18next.t(
-      'box.error.folder-not-found.title',
-      'Game folder appears to be deleted, do you want to remove the game from the installed list?'
-    ),
+    message: i18next.t('box.error.folder-not-found.title'),
     buttons: [i18next.t('box.no'), i18next.t('box.yes')]
   })
 
@@ -296,11 +287,10 @@ async function errorHandler(
 
     return showDialogBoxModalAuto({
       title: plat,
-      message: i18next.t(
-        'box.error.legendary.generic',
-        'An error has occurred! Try to logout and login on your Epic account. {{newline}}  {{error}}',
-        { error: errStr, newline: '\n' }
-      ),
+      message: i18next.t('box.error.legendary.generic', {
+        error: errStr,
+        newline: '\n'
+      }),
       type: 'ERROR'
     })
   }
@@ -308,10 +298,7 @@ async function errorHandler(
   if (errStr.includes(expiredCredentials)) {
     return showDialogBoxModalAuto({
       title: plat,
-      message: i18next.t(
-        'box.error.credentials.message',
-        'Your Crendentials have expired, Logout and Login Again!'
-      ),
+      message: i18next.t('box.error.credentials.message'),
       type: 'ERROR'
     })
   }
@@ -614,15 +601,12 @@ async function detectVCRedist(mainWindow: BrowserWindow) {
     // VCR installers install both the "Minimal" and "Additional" runtime, and we have 2 installers (x86 and x64) -> 4 installations in total
     if (detectedVCRInstallations.length < 4) {
       const { response } = await dialog.showMessageBox(mainWindow, {
-        title: t('box.vcruntime.notfound.title', 'VCRuntime not installed'),
-        message: t(
-          'box.vcruntime.notfound.message',
-          'The Microsoft Visual C++ Runtimes are not installed, which are required by some games'
-        ),
+        title: t('box.vcruntime.notfound.title'),
+        message: t('box.vcruntime.notfound.message'),
         buttons: [
-          t('box.downloadNow', 'Download now'),
-          t('box.ok', 'Ok'),
-          t('box.dontShowAgain', "Don't show again")
+          t('box.downloadNow'),
+          t('box.ok'),
+          t('box.dontShowAgain')
         ]
       })
 
@@ -634,10 +618,7 @@ async function detectVCRedist(mainWindow: BrowserWindow) {
         openUrlOrFile('https://aka.ms/vs/17/release/vc_redist.x86.exe')
         openUrlOrFile('https://aka.ms/vs/17/release/vc_redist.x64.exe')
         dialog.showMessageBox(mainWindow, {
-          message: t(
-            'box.vcruntime.install.message',
-            'The download links for the Visual C++ Runtimes have been opened. Please install both the x86 and x64 versions.'
-          )
+          message: t('box.vcruntime.install.message')
         })
       }
     } else {
@@ -778,10 +759,8 @@ async function askToUseOtherWine(
   foundWine: string
 ): Promise<boolean> {
   const { response } = await dialog.showMessageBox({
-    title: i18next.t('box.warning.wine-change.title', 'Wine not found!'),
+    title: i18next.t('box.warning.wine-change.title'),
     message: i18next.t('box.warning.wine-change.message', {
-      defaultValue:
-        'We could not find the selected wine version to launch this title ({{selectedWine}}). {{newline}} We found another one, do you want to continue launching using {{foundWine}} ?',
       newline: '\n',
       selectedWine,
       foundWine
@@ -1186,11 +1165,8 @@ export async function checkRosettaInstall() {
   if (!result) {
     // show a dialog saying that Zero wont run without rosetta and add information on how to install it
     await dialog.showMessageBox({
-      title: i18next.t('box.warning.rosetta.title', 'Rosetta not found'),
-      message: i18next.t(
-        'box.warning.rosetta.message',
-        'Zero requires Rosetta to run correctly on macOS with Apple Silicon chips. Please install it from the macOS terminal using the following command: "softwareupdate --install-rosetta" and restart Zero. '
-      ),
+      title: i18next.t('box.warning.rosetta.title'),
+      message: i18next.t('box.warning.rosetta.message'),
       buttons: ['OK'],
       icon: windowIcon
     })
@@ -1237,7 +1213,7 @@ let activeFocusProcess: ChildProcess | null = null
  * On Windows it waits up to 10 seconds for that window. Programs which were
  * running before are left alone.
  *
- * Only one polling loop runs at a time — starting a new one cancels any
+ * Only one polling loop runs at a time, starting a new one cancels any
  * in-progress focus attempt to prevent overlapping loops from activating the
  * wrong window.
  */
@@ -1297,7 +1273,7 @@ function focusGameWindow() {
 
     activeFocusProcess = child
     child.on('error', () => {
-      // best-effort — process failed to start or was killed
+      // best-effort, process failed to start or was killed
     })
     child.on('close', () => {
       if (activeFocusProcess === child) {

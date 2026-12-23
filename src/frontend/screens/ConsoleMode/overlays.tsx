@@ -192,16 +192,10 @@ export function LaunchOverlay({ game, onDismiss }: OverlayProps) {
     const showError = (error?: string) => {
       setLaunchError(
         !error
-          ? t(
-              'console.launchError',
-              'Failed to launch game. Check the logs for details.'
-            )
+          ? t('console.launchError')
           : /not logged in|aurelia login/.test(error)
-            ? t(
-                'console.launchErrorNotLoggedIn',
-                'Failed to launch game. You must log in to Steam first.'
-              )
-            : `${t('console.launchErrorPrefix', 'Failed to launch game:')} ${error}`
+            ? t('console.launchErrorNotLoggedIn')
+            : `${t('console.launchErrorPrefix')} ${error}`
       )
       setTimeout(onDismiss, error ? 5000 : 3000)
     }
@@ -235,17 +229,17 @@ export function LaunchOverlay({ game, onDismiss }: OverlayProps) {
           <div className="consoleLaunchText">
             {status && LAUNCH_STATUSES.includes(status)
               ? label
-              : t('console.launching', 'Launching')}
+              : t('console.launching')}
           </div>
           <div className="consoleLaunchGameTitle">
             {game.overrides?.title || game.title}
           </div>
           <BackHint
-            prefix={t('console.cancel.hintPrefix', 'Hold')}
+            prefix={t('console.cancel.hintPrefix')}
             suffix={
               isPlaying
-                ? t('console.close.hintSuffix', 'for 3s to close the game')
-                : t('console.cancel.hintSuffix', 'for 3s to cancel')
+                ? t('console.close.hintSuffix')
+                : t('console.cancel.hintSuffix')
             }
             combo={isPlaying}
             active={isHolding}
@@ -411,9 +405,7 @@ export function InstallOverlay({ game, onDismiss }: OverlayProps) {
   return (
     <div className="consoleInstallOverlay" role="dialog" aria-live="polite">
       <div className="consoleModal">
-        <div className="consoleModalTitle">
-          {t('console.install.title', 'Install game')}
-        </div>
+        <div className="consoleModalTitle">{t('console.install.title')}</div>
         <div className="consoleModalGameTitle">{game.title}</div>
 
         <div className="consoleInstallFields">
@@ -421,7 +413,7 @@ export function InstallOverlay({ game, onDismiss }: OverlayProps) {
             <SelectorRow
               focused={focused === 'platform'}
               onFocus={() => setFocused('platform')}
-              label={t('console.install.platform', 'Platform')}
+              label={t('console.install.platform')}
               value={platforms[platformIndex].label}
               onStep={stepPlatform}
             />
@@ -430,12 +422,11 @@ export function InstallOverlay({ game, onDismiss }: OverlayProps) {
             <SelectorRow
               focused={focused === 'wine'}
               onFocus={() => setFocused('wine')}
-              label={t('console.install.wine', 'Wine')}
+              label={t('console.install.wine')}
               value={
                 wineList.length > 0
-                  ? (wineVersion?.name ??
-                    t('console.install.wineMissing', 'Not selected'))
-                  : t('console.install.wineLoading', 'Loading…')
+                  ? (wineVersion?.name ?? t('console.install.wineMissing'))
+                  : t('console.install.wineLoading')
               }
               onStep={stepWine}
               disabled={wineList.length <= 1}
@@ -443,7 +434,7 @@ export function InstallOverlay({ game, onDismiss }: OverlayProps) {
           )}
           <div className="consoleInstallRow">
             <span className="consoleInstallLabel">
-              {t('console.install.path', 'Install to')}
+              {t('console.install.path')}
             </span>
             <span className="consoleInstallPath" title={installPath}>
               {installPath || '…'}
@@ -452,10 +443,10 @@ export function InstallOverlay({ game, onDismiss }: OverlayProps) {
         </div>
 
         <div className="consoleInstallButtons">
-          {button('cancel', t('button.cancel', 'Cancel'), onDismiss)}
+          {button('cancel', t('button.cancel'), onDismiss)}
           {button(
             'install',
-            t('generic.install', 'Install'),
+            t('generic.install'),
             () => void installGame(),
             hasWine && !wineVersion
           )}

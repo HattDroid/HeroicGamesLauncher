@@ -215,8 +215,7 @@
         "type": "Tipe",
         "status": "Status"
       },
-      "title": "Unduhan",
-      "ETA": "Perkiraan waktu"
+      "title": "Unduhan"
     },
     "epic": {
       "offline-notification-body": "Layanan daring mungkin tidak akan bekerja sepenuhnya karena server Epic Games sedang luring!",
@@ -622,7 +621,6 @@
             "content": "Apakah Anda benar-benar ingin mengunggah \"{{name}}\"?",
             "title": "Unggah file log?"
           },
-          "delete": "Minta penghapusan file log",
           "done": {
             "content": "Telah diunggah ke {{url}} (URL disalin ke clipboard Anda)",
             "title": "Unggahan selesai"

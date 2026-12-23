@@ -205,8 +205,7 @@
         "type": "Type",
         "status": "Stare"
       },
-      "title": "Downloads",
-      "ETA": "Timpul estimat"
+      "title": "Downloads"
     },
     "epic": {
       "offline-notification-body": "Este posibil ca serviciile online să nu funcționeze complet, deoarece serverele Epic Games sunt offline!",

@@ -35,28 +35,22 @@ export function getStopInstallationDialog(
   actions: StopInstallationActions,
   queued = false
 ): DialogModalOptions {
-  const title = t('gamepage:box.stopInstall.title', 'Stop installing?')
+  const title = t('gamepage:box.stopInstall.title')
   const keepInstalling: ButtonOptions = {
-    text: t('gamepage:box.stopInstall.keepInstalling', 'Keep installing'),
+    text: t('gamepage:box.stopInstall.keepInstalling'),
     variant: 'secondary'
   }
   const hasProgress = Boolean(progress.percent) || progress.bytes !== undefined
 
   if (queued && !hasProgress) {
     return {
-      title: t('gamepage:box.stopInstall.titleQueued', 'Remove from queue'),
-      message: t(
-        'gamepage:box.stopInstall.messageQueued',
-        "Nothing has been downloaded yet, so removing it from the queue won't delete anything."
-      ),
+      title: t('gamepage:box.stopInstall.titleQueued'),
+      message: t('gamepage:box.stopInstall.messageQueued'),
       buttonLayout: 'inline',
       buttons: [
         keepInstalling,
         {
-          text: t(
-            'gamepage:box.stopInstall.removeFromQueue',
-            'Remove from queue'
-          ),
+          text: t('gamepage:box.stopInstall.removeFromQueue'),
           variant: 'danger',
           onClick: () => actions.cancel(false)
         }
@@ -66,18 +60,12 @@ export function getStopInstallationDialog(
 
   return {
     title,
-    message: t(
-      'gamepage:box.stopInstall.message',
-      'Keep the files downloaded so far to resume later, or delete them to free up disk space.'
-    ),
+    message: t('gamepage:box.stopInstall.message'),
     buttonLayout: 'inline',
     buttons: [
       keepInstalling,
       {
-        text: t(
-          'gamepage:box.stopInstall.stopKeepFiles',
-          'Stop and keep files'
-        ),
+        text: t('gamepage:box.stopInstall.stopKeepFiles'),
         variant: 'primary',
         onClick: () => {
           actions.keepProgress()
@@ -85,10 +73,7 @@ export function getStopInstallationDialog(
         }
       },
       {
-        text: t(
-          'gamepage:box.stopInstall.stopDeleteFiles',
-          'Stop and delete files'
-        ),
+        text: t('gamepage:box.stopInstall.stopDeleteFiles'),
         variant: 'danger',
         onClick: () => {
           actions.removeProgress()

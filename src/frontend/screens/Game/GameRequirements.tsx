@@ -32,7 +32,7 @@ function glyphFor(title: string) {
   return GLYPHS.find(({ match }) => match.test(title))?.glyph ?? MonitorPlay
 }
 
-const MISSING_VALUE = '—'
+const MISSING_VALUE = '-'
 
 function toItems(reqs: Reqs[], key: 'minimum' | 'recommended'): DetailItem[] {
   return reqs.map((req) => ({
@@ -62,11 +62,11 @@ function GameRequirements({ reqs }: Props) {
   const sections = [
     {
       row: reqs.find((e) => e?.title === REQS_OTHER_TITLE),
-      label: t('specs.other', 'Other')
+      label: t('specs.other')
     },
     {
       row: reqs.find((e) => e?.title === REQS_NOTES_TITLE),
-      label: t('specs.notes', 'Notes')
+      label: t('specs.notes')
     }
   ]
 

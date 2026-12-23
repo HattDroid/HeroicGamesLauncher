@@ -203,7 +203,7 @@ export async function prepareStoreLaunch(
     launchCleanup(rpcClient)
     if (reason) {
       showDialogBoxModalAuto({
-        title: i18next.t('box.error.launchAborted', 'Launch aborted'),
+        title: i18next.t('box.error.launchAborted'),
         message: reason,
         type: 'ERROR'
       })
@@ -347,14 +347,8 @@ const openNewBrowserGameWindow = async ({
       const choice = dialog.showMessageBoxSync(browserGame, {
         type: 'question',
         buttons: ['Yes', 'No'],
-        title: i18next.t(
-          'box.warning.sideload.confirmExit.title',
-          'Are you sure you want to quit?'
-        ),
-        message: i18next.t(
-          'box.warning.sideload.confirmExit.message',
-          'Any unsaved progress might be lost'
-        ),
+        title: i18next.t('box.warning.sideload.confirmExit.title'),
+        message: i18next.t('box.warning.sideload.confirmExit.message'),
         defaultId: 0,
         cancelId: 1
       })
@@ -469,7 +463,7 @@ export async function launchGame(
       logWriter.logError(['Launch aborted:', launchPrepFailReason])
       launchCleanup(rpcClient)
       showDialogBoxModalAuto({
-        title: i18next.t('box.error.launchAborted', 'Launch aborted'),
+        title: i18next.t('box.error.launchAborted'),
         message: launchPrepFailReason!,
         type: 'ERROR'
       })

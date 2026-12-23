@@ -130,7 +130,7 @@ const ConsoleCard = memo(function ConsoleCard({
       />
       {needsUpdate && !showStatus && (
         <span className="consoleCardBadge">
-          {t('console.card.needsUpdate', 'Needs update')}
+          {t('console.card.needsUpdate')}
         </span>
       )}
       {showStatus && (
@@ -155,12 +155,12 @@ const ConsoleCard = memo(function ConsoleCard({
 function ControllerHints({ layout }: { layout: ControllerLayout }) {
   const { t } = useTranslation()
   const hints: [label: string, ...buttons: number[]][] = [
-    [t('console.hints.launch', 'Launch'), 0],
-    [t('console.hints.hold_quit', 'Hold to quit'), 8, 7],
-    [t('console.hints.change_store', 'Change store'), 4, 5],
-    [t('console.hints.toggle_installed', 'Toggle Installed'), 6],
-    [t('console.hints.sort', 'Sort'), 7],
-    [t('console.hints.navigate', 'Navigate'), 12, 13]
+    [t('console.hints.launch'), 0],
+    [t('console.hints.hold_quit'), 8, 7],
+    [t('console.hints.change_store'), 4, 5],
+    [t('console.hints.toggle_installed'), 6],
+    [t('console.hints.sort'), 7],
+    [t('console.hints.navigate'), 12, 13]
   ]
 
   return (
@@ -290,12 +290,12 @@ export default function ConsoleMode() {
 
   const stores = useMemo(() => {
     const labels: [Runner | 'all', string][] = [
-      ['all', t('console.filter.all', 'All')],
+      ['all', t('console.filter.all')],
       ['legendary', 'Epic'],
       ['gog', 'GOG'],
       ['nile', 'Amazon'],
       ['steam', 'Steam'],
-      ['sideload', t('console.filter.sideload', 'Other')],
+      ['sideload', t('console.filter.sideload')],
       ['zoom', 'ZOOM'],
       ['humble-bundle', 'Humble'],
       ['itchio', 'itch.io']
@@ -462,7 +462,7 @@ export default function ConsoleMode() {
             })}
             onClick={toggleInstalled}
           >
-            {t('status.installed', 'Installed')}
+            {t('status.installed')}
           </button>
           <div className="consoleDividerVertical" />
           {stores.map(([key, label]) => (
@@ -482,21 +482,21 @@ export default function ConsoleMode() {
           <button
             className="consoleChip"
             onClick={cycleSort}
-            aria-label={t('console.sort.label', 'Sort')}
+            aria-label={t('console.sort.label')}
             disabled={isLaunching}
           >
             {sortMode === 'last_played'
-              ? t('console.sort.last_played', 'Last Played')
+              ? t('console.sort.last_played')
               : sortMode === 'alpha_asc'
-                ? t('console.sort.alpha_asc', 'A → Z')
-                : t('console.sort.alpha_desc', 'Z → A')}
+                ? t('console.sort.alpha_asc')
+                : t('console.sort.alpha_desc')}
           </button>
           <button
             className="consoleQuitButton"
             onClick={quit}
             disabled={isLaunching}
           >
-            {t('console.quit', 'Quit console')}
+            {t('console.quit')}
             {connected && (
               <span
                 className={`consoleButtonGlyphs consoleQuitCombo ${layout}`}
@@ -511,7 +511,7 @@ export default function ConsoleMode() {
             onClick={() => window.api.quit()}
             disabled={isLaunching}
           >
-            {t('console.quitApp', 'Quit app')}
+            {t('console.quitApp')}
           </button>
         </div>
       </div>
@@ -527,18 +527,13 @@ export default function ConsoleMode() {
       <div className="consoleStage">
         {visibleGames.length === 0 ? (
           <div className="consoleEmpty">
-            {refreshing
-              ? t('console.loading', 'Loading your library…')
-              : t(
-                  'console.empty',
-                  'No installed games to show. Install something first.'
-                )}
+            {refreshing ? t('console.loading') : t('console.empty')}
           </div>
         ) : (
           <div
             className="consoleGridScroller"
             role="listbox"
-            aria-label={t('console.games', 'Installed games')}
+            aria-label={t('console.games')}
             onKeyDown={onGridKeyDown}
           >
             <div className="consoleGrid">
@@ -566,13 +561,11 @@ export default function ConsoleMode() {
       {isQuitting && (
         <div className="consoleLaunchOverlay" role="status" aria-live="polite">
           <div className="consoleLaunchSpinner" />
-          <div className="consoleLaunchText">
-            {t('console.quitting', 'Quitting console')}
-          </div>
+          <div className="consoleLaunchText">{t('console.quitting')}</div>
           {connected && (
             <BackHint
-              prefix={t('console.cancel.hintPrefix', 'Hold')}
-              suffix={t('console.quitHold.hintSuffix', 'for 3s to quit')}
+              prefix={t('console.cancel.hintPrefix')}
+              suffix={t('console.quitHold.hintSuffix')}
               combo
               active
             />
@@ -632,7 +625,7 @@ function GameDialog({
             return undefined
           }),
           { label: no, onClick: onLaunch },
-          { label: t('button.cancel', 'Cancel'), onClick: onDismiss }
+          { label: t('button.cancel'), onClick: onDismiss }
         ]}
       />
     )
@@ -642,10 +635,7 @@ function GameDialog({
     return (
       <ConfirmDialog
         title={t('gamepage:button.queue.remove')}
-        message={t(
-          'console.removeFromQueue.message',
-          'This game is queued for download. Remove it from the queue?'
-        )}
+        message={t('console.removeFromQueue.message')}
         gameTitle={game.title}
         choices={[
           confirm(() => {
@@ -663,19 +653,13 @@ function GameDialog({
     <ConfirmDialog
       title={
         isUpdate
-          ? t('console.cancelUpdate.title', 'Cancel update?')
-          : t('console.cancelInstall.title', 'Cancel installation?')
+          ? t('console.cancelUpdate.title')
+          : t('console.cancelInstall.title')
       }
       message={
         isUpdate
-          ? t(
-              'console.cancelUpdate.message',
-              'This game is currently downloading. Cancel the ongoing update?'
-            )
-          : t(
-              'console.cancelInstall.message',
-              'This game is currently installing. Cancel the installation?'
-            )
+          ? t('console.cancelUpdate.message')
+          : t('console.cancelInstall.message')
       }
       gameTitle={game.title}
       choices={[

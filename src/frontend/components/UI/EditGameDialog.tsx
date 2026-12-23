@@ -48,7 +48,7 @@ export default function EditGameDialog({ gameInfo, backdropClick }: Props) {
   }, [])
 
   const handleSave = () => {
-    // Drop fields that match the original game info — the backend deletes
+    // Drop fields that match the original game info, the backend deletes
     // the override entry when all three are empty, which is what we want
     // after the user resets.
     window.api.setGameMetadataOverride({
@@ -78,8 +78,8 @@ export default function EditGameDialog({ gameInfo, backdropClick }: Props) {
   const artworks = [
     {
       target: 'cover' as const,
-      label: t('edit-game.info.cover', 'Cover Image'),
-      preview: t('edit-game.cover', 'Cover Art'),
+      label: t('edit-game.info.cover'),
+      preview: t('edit-game.cover'),
       className: 'appImage',
       value: artCover,
       set: setArtCover,
@@ -87,8 +87,8 @@ export default function EditGameDialog({ gameInfo, backdropClick }: Props) {
     },
     {
       target: 'square' as const,
-      label: t('edit-game.info.square', 'Square Image'),
-      preview: t('edit-game.square', 'Square Art'),
+      label: t('edit-game.info.square'),
+      preview: t('edit-game.square'),
       className: 'appImage square',
       value: artSquare,
       set: setArtSquare,
@@ -101,26 +101,20 @@ export default function EditGameDialog({ gameInfo, backdropClick }: Props) {
       <div className="editGameGrid">
         <div className="editGameForm">
           <TextInputField
-            label={t('sideload.info.title', 'Game/App Title')}
-            placeholder={t(
-              'sideload.placeholder.title',
-              'Add a title to your Game/App'
-            )}
+            label={t('sideload.info.title')}
+            placeholder={t('sideload.placeholder.title')}
             onChange={setTitle}
             htmlId="edit-game-title"
             value={title}
             maxLength={40}
           />
           <details className="advancedFields">
-            <summary>{t('edit-game.advanced', 'Advanced')}</summary>
+            <summary>{t('edit-game.advanced')}</summary>
             {artworks.map(({ target, label, value, set }) => (
               <TextInputWithIconField
                 key={target}
                 label={label}
-                placeholder={t(
-                  'edit-game.placeholder.image',
-                  'Paste an image URL'
-                )}
+                placeholder={t('edit-game.placeholder.image')}
                 onChange={set}
                 htmlId={`edit-game-${target}`}
                 value={value}
@@ -133,17 +127,14 @@ export default function EditGameDialog({ gameInfo, backdropClick }: Props) {
           </details>
           {!hasSgdbKey && (
             <Alert variant="warning">
-              {t(
-                'edit-game.sgdb.no-key-prefix',
-                'To search SteamGridDB for cover art, add an API key in'
-              )}{' '}
+              {t('edit-game.sgdb.no-key-prefix')}{' '}
               <a
                 role="button"
                 tabIndex={0}
                 onClick={goToAdvancedSettings}
                 className="sgdbWarningLink"
               >
-                {t('edit-game.sgdb.no-key-link', 'Settings → Advanced')}
+                {t('edit-game.sgdb.no-key-link')}
               </a>
               .
             </Alert>
@@ -186,10 +177,10 @@ export default function EditGameDialog({ gameInfo, backdropClick }: Props) {
         </div>
       </div>
       <ModalFooter>
-        <Button onClick={handleSave}>{t('button.finish', 'Finish')}</Button>
+        <Button onClick={handleSave}>{t('button.finish')}</Button>
         {hasOverride && (
           <Button variant="secondary" onClick={handleReset}>
-            {t('edit-game.reset', 'Reset to default')}
+            {t('edit-game.reset')}
           </Button>
         )}
       </ModalFooter>

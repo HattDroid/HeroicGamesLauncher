@@ -32,7 +32,7 @@ const SettingsButton = ({ gameInfo }: SettingsButtonProps) => {
     return null
   }
 
-  const label = t('game.settings', 'Game settings')
+  const label = t('game.settings')
 
   return (
     <Tooltip content={label}>
@@ -91,11 +91,11 @@ const DotsMenu = ({ gameInfo, handleUpdate }: DotsMenuProps) => {
   return (
     <>
       <div ref={menuRef} className={`game-actions ${showMenu ? 'open' : ''}`}>
-        <Tooltip content={t('submenu.options', 'Options')}>
+        <Tooltip content={t('submenu.options')}>
           <Button
             variant="ghost"
             className="toggle"
-            aria-label={t('submenu.options', 'Options')}
+            aria-label={t('submenu.options')}
             aria-haspopup="menu"
             aria-expanded={showMenu}
             onClick={() => setShowMenu((open) => !open)}
@@ -130,7 +130,7 @@ const DotsMenu = ({ gameInfo, handleUpdate }: DotsMenuProps) => {
 
       {showRequirements && (
         <Modal showCloseButton onClose={() => setShowRequirements(false)}>
-          <ModalHeader>{t('game.requirements', 'Requirements')}</ModalHeader>
+          <ModalHeader>{t('game.requirements')}</ModalHeader>
           <ModalContent>
             <GameRequirements reqs={gameExtraInfo?.reqs} />
           </ModalContent>
@@ -221,9 +221,7 @@ const GameActions = ({
 
       <Tooltip
         content={
-          isFavourite
-            ? t('button.unfavourite', 'Remove from Favourites')
-            : t('button.favourite', 'Add to Favourites')
+          isFavourite ? t('button.unfavourite') : t('button.favourite')
         }
         asChild
       >
@@ -231,9 +229,7 @@ const GameActions = ({
           variant="ghost"
           className="gameActions__favourite"
           aria-label={
-            isFavourite
-              ? t('button.unfavourite', 'Remove from Favourites')
-              : t('button.favourite', 'Add to Favourites')
+            isFavourite ? t('button.unfavourite') : t('button.favourite')
           }
           aria-pressed={isFavourite}
           onClick={() =>
@@ -253,13 +249,13 @@ const GameActions = ({
 
       {hasUpdate && (
         <Tooltip
-          content={t('status.hasUpdates', 'New Version Available!')}
+          content={t('status.hasUpdates')}
           asChild
         >
           <Button
             variant="ghost"
             className="gameActions__update"
-            aria-label={t('status.hasUpdates', 'New Version Available!')}
+            aria-label={t('status.hasUpdates')}
             onClick={handleUpdate}
             icon={<Icon glyph={RefreshCw} size="lg" />}
           />

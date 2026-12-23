@@ -116,14 +116,8 @@ export default function WebviewControls({
             })}
             title={
               gameInputMode
-                ? t(
-                    'webview.controls.disableGameInput',
-                    'Disable game input and return to Zero navigation'
-                  )
-                : t(
-                    'webview.controls.enableGameInput',
-                    'Enable keyboard and controller input for the page'
-                  )
+                ? t('webview.controls.disableGameInput')
+                : t('webview.controls.enableGameInput')
             }
             onClick={onToggleInput}
           >

@@ -215,8 +215,7 @@
         "type": "Tipo",
         "status": "Status"
       },
-      "title": "Downloads",
-      "ETA": "Tempo estimado"
+      "title": "Downloads"
     },
     "epic": {
       "offline-notification-body": "Serviços online podem não funcionar totalmente, os servidores da Epic Games estão offline!",
@@ -613,7 +612,6 @@
         "upload": {
           "actions": "Ações",
           "button": "Enviar arquivo de registro",
-          "delete": "Solicitar a exclusão do arquivo de registro",
           "confirm": {
             "title": "Carregar arquivo de registro?",
             "content": "Realmente deseja enviar \"{{name}}\"?"

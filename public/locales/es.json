@@ -206,8 +206,7 @@
         "type": "Type",
         "status": "Estado"
       },
-      "title": "Descargas",
-      "ETA": "Tiempo estimado"
+      "title": "Descargas"
     },
     "epic": {
       "offline-notification-body": "¡Puede que algunos servicios no funcionen correctamente si no estás conectado a los servidores de Epic Games!",
@@ -608,7 +607,6 @@
             "content": "¿Está seguro que quiere cargar \"{{name}}\"?",
             "title": "¿Cargar archivo de registro?"
           },
-          "delete": "Pedir borrado de registro",
           "done": {
             "content": "Subido a {{url}} (URL copiada al portapapeles)",
             "title": "Subida completada"

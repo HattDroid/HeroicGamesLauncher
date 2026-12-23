@@ -211,7 +211,7 @@ export default function AppErrorPanel({
   const [occurredAt] = useState(() => new Date().toISOString())
   const [reportMode, setReportMode] = useState<'copy' | 'download'>('copy')
 
-  const unknownMessage = t('error.unknown-error', 'Unknown error')
+  const unknownMessage = t('error.unknown-error')
   const errorInfo = useMemo(
     () => normalizeError(error, unknownMessage),
     [error, unknownMessage]
@@ -235,7 +235,7 @@ export default function AppErrorPanel({
   const showErrorBlock = !isInline || safeErrorInfo.message !== unknownMessage
 
   const displayContext = useMemo(() => {
-    const errorLabel = t('error.context.error', 'Error')
+    const errorLabel = t('error.context.error')
 
     return isInline
       ? safeContext.filter((item) => item.label !== errorLabel)
@@ -420,33 +420,15 @@ export default function AppErrorPanel({
     sendReport(
       writeToClipboard,
       (hasLog) =>
-        hasLog
-          ? t(
-              'error.report-copied',
-              'Error report copied. Paste it into your issue on GitHub.'
-            )
-          : t(
-              'error.report-copied-no-log',
-              'Error report copied, without the Zero log (none was found).'
-            ),
-      t(
-        'error.copy-failed',
-        'Could not copy. Try again, or open the log folder.'
-      )
+        hasLog ? t('error.report-copied') : t('error.report-copied-no-log'),
+      t('error.copy-failed')
     )
 
   const handleDownloadReport = async () =>
     sendReport(
       (report) => downloadTextFile(report, reportFileName()),
-      () =>
-        t(
-          'error.report-downloaded',
-          'Error report downloaded. Attach it to your issue on GitHub.'
-        ),
-      t(
-        'error.report-download-failed',
-        'Could not download the report. Try again.'
-      )
+      () => t('error.report-downloaded'),
+      t('error.report-download-failed')
     )
 
   const handleOpenLogFolder = () => {
@@ -479,10 +461,7 @@ export default function AppErrorPanel({
     if (!mountedRef.current) return
     setFeedback({
       tone: 'error',
-      message: t(
-        'error.install-info.still-unavailable',
-        'Still unavailable. Try Refresh library or Clear cache from More.'
-      )
+      message: t('error.install-info.still-unavailable')
     })
     setPrimaryBusy(false)
   }
@@ -490,7 +469,7 @@ export default function AppErrorPanel({
   const internalMenuActions: AppErrorMenuAction[] = [
     {
       id: 'open-log-folder',
-      label: t('error.open-log-folder', 'Open log folder'),
+      label: t('error.open-log-folder'),
       icon: FolderOpen,
       onSelect: handleOpenLogFolder
     },
@@ -498,7 +477,7 @@ export default function AppErrorPanel({
       ? [
           {
             id: 'download-report',
-            label: t('error.download-report', 'Download error report'),
+            label: t('error.download-report'),
             icon: Download,
             onSelect: handleDownloadReport
           }
@@ -506,7 +485,7 @@ export default function AppErrorPanel({
       : []),
     {
       id: 'report-issue',
-      label: t('error.report-issue', 'Report on GitHub'),
+      label: t('error.report-issue'),
       icon: ExternalLink,
       onSelect: handleOpenIssue
     }
@@ -577,7 +556,7 @@ export default function AppErrorPanel({
                 className="AppError__show-full"
                 onClick={() => setMessageExpanded(true)}
               >
-                {t('error.show-full-message', 'Show full message')}
+                {t('error.show-full-message')}
               </button>
             )}
           </div>
@@ -585,14 +564,12 @@ export default function AppErrorPanel({
 
         {variant === 'page' && heroicVersion && (
           <p className="AppError__caption">
-            {t('error.version-caption', 'Zero {{version}}', {
-              version: heroicVersion
-            })}
+            {t('error.version-caption', { version: heroicVersion })}
           </p>
         )}
 
         <details className="AppError__details">
-          <summary>{t('error.technical-details', 'Technical details')}</summary>
+          <summary>{t('error.technical-details')}</summary>
           <pre className="AppError__stack">{technicalDetails}</pre>
         </details>
 
@@ -616,7 +593,7 @@ export default function AppErrorPanel({
               }}
             >
               {primaryBusy
-                ? t('error.install-info.trying-again', 'Trying again…')
+                ? t('error.install-info.trying-again')
                 : primaryAction.label}
             </Button>
           )}
@@ -639,16 +616,16 @@ export default function AppErrorPanel({
             aria-disabled={busy}
           >
             {busy
-              ? t('error.preparing-report', 'Preparing…')
+              ? t('error.preparing-report')
               : reportMode === 'download'
-                ? t('error.download-report', 'Download error report')
-                : t('error.copy-report', 'Copy error report')}
+                ? t('error.download-report')
+                : t('error.copy-report')}
           </Button>
 
           <button
             type="button"
             className="AppError__menuTrigger"
-            aria-label={t('error.more-actions', 'More actions')}
+            aria-label={t('error.more-actions')}
             aria-haspopup="menu"
             aria-expanded={!!menu}
             onClick={({ currentTarget }) => {

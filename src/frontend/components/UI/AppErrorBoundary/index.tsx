@@ -39,7 +39,7 @@ function AppErrorScreen({
       ? [
           {
             id: 'retry',
-            label: t('error.retry-page', 'Try this page again'),
+            label: t('error.retry-page'),
             icon: RotateCcw,
             onSelect: onRetry
           }
@@ -50,32 +50,22 @@ function AppErrorScreen({
     <AppErrorPanel
       variant={variant}
       title={
-        isPage
-          ? t('error.page.title', "This page couldn't load")
-          : t('error.boundary.title', 'Something went wrong')
+        isPage ? t('error.page.title') : t('error.boundary.title')
       }
       subtitle={
-        isPage
-          ? t(
-              'error.page.subtitle',
-              'The rest of Zero is still working. Go back to your library, or try this page again.'
-            )
-          : t(
-              'error.boundary.subtitle',
-              "Zero couldn't finish loading this screen. Reloading usually fixes it."
-            )
+        isPage ? t('error.page.subtitle') : t('error.boundary.subtitle')
       }
       error={error}
       route={route}
       primaryAction={
         isPage
           ? {
-              label: t('error.back-to-library', 'Back to library'),
+              label: t('error.back-to-library'),
               icon: ArrowLeft,
               onClick: onBackToLibrary
             }
           : {
-              label: t('error.reload', 'Reload Zero'),
+              label: t('error.reload'),
               icon: RefreshCw,
               onClick: onReload
             }

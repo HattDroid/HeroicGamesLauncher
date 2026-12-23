@@ -114,7 +114,7 @@ export default function SettingsSearch({ onSelect }: Props) {
   if (query && results.length === 0) {
     suggestionItems.push(
       <li key="empty" className="SettingsSearch__empty" role="presentation">
-        {t('settings.search.noResults', 'No settings found')}
+        {t('settings.search.noResults')}
       </li>
     )
   }
@@ -124,17 +124,17 @@ export default function SettingsSearch({ onSelect }: Props) {
       <SearchBar
         value={query}
         onInputChanged={handleInputChanged}
-        placeholder={t('settings.search.placeholder', 'Search settings')}
+        placeholder={t('settings.search.placeholder')}
         suggestionsListItems={query ? suggestionItems : []}
         suggestionsListProps={{
           id: 'settings-search-results',
           role: 'listbox',
-          'aria-label': t('settings.search.results', 'Settings results'),
+          'aria-label': t('settings.search.results'),
           onMouseDown: (event) => event.preventDefault()
         }}
         inputProps={{
           role: 'combobox',
-          'aria-label': t('settings.search.placeholder', 'Search settings'),
+          'aria-label': t('settings.search.placeholder'),
           'aria-autocomplete': 'list',
           'aria-expanded': Boolean(query),
           'aria-controls': 'settings-search-results',

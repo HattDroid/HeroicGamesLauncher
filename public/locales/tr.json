@@ -249,7 +249,6 @@
         "status": "Durum"
       },
       "title": "İndirilenler",
-      "ETA": "Tahmini süre",
       "empty": {
         "queue": {
           "description": "Başka bir indirme sürerken başlattığınız indirmeler burada bekler.",
@@ -706,7 +705,6 @@
             "content": "Gerçekten “{{name}}” yüklemek istiyor musunuz?",
             "title": "Kayıt dosyası yüklensin mi?"
           },
-          "delete": "Kayıt dosyası silme talebi oluştur",
           "done": {
             "content": "{{url}} adresine yüklendi (URL panoya kopyalandı)",
             "title": "Yükleme tamamlandı"
@@ -894,16 +892,12 @@
       "disableController": {
         "description": "Zero'in oyun kumandası girdilerine yanıt vermesini engelle"
       },
-      "addgamestosteam-description": "Bir oyun kurulduğunda Steam kısayolu oluştur",
       "mangohud-description": "Kare hızı, sıcaklıklar ve sistem yükünü gösteren bir katman göster",
       "advertiseAvxForRosetta-description": "Oyunlara AVX'in kullanılabilir olduğunu bildir; Rosetta altında bazı oyunlar için gereklidir",
       "ignoreGameUpdates-description": "Yeni bir sürüm çıksa bile bu oyunu asla güncelleme",
       "autodxvknvapi-description": "DXVK üzerinden çalışan oyunlara DLSS gibi NVIDIA özelliklerini sun",
       "disableDiscounts": "Fırsatlar sayfasını devre dışı bırak",
       "exit-to-tray-description": "Zero'i kapatmak yerine sistem tepsisinde çalışmaya devam ettir",
-      "playtimeSync": {
-        "description": "Kaydedilen oynama sürenizi mağazayla eşitlenmiş tut"
-      },
       "dxfpslimit-description": "Isıyı ve güç tüketimini azaltmak için DirectX oyunlarının kare hızını sınırla",
       "darktrayicon": {
         "description": "Tepsi simgesinin koyu sürümünü kullan; açık renkli panellerde daha iyi görünür"

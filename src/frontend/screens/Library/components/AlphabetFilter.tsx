@@ -81,7 +81,7 @@ const AlphabetFilter: React.FC = () => {
       className="alphabet-filter-container"
       data-tour="library-alphabet-filter"
       role="toolbar"
-      aria-label={t('library.alphabetFilter', 'Filter by first letter')}
+      aria-label={t('library.alphabetFilter')}
       onKeyDown={handleKeyDown}
     >
       {CHARS.map((char) => {

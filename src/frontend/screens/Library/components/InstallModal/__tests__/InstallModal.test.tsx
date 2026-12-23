@@ -8,13 +8,6 @@ import { ContextType } from 'frontend/types'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { InstallGameWrapper } from '../index'
 
-jest.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (key: string, fallback?: string) => fallback ?? key,
-    i18n: { language: 'en' }
-  })
-}))
-
 let mockModalState: Record<string, unknown> = {}
 
 jest.mock('frontend/state/InstallGameModal', () => ({

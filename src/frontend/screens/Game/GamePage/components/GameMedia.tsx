@@ -22,32 +22,29 @@ const GameMedia = ({ gameInfo }: Props) => {
     gameInfo.overrides?.art_cover || gameInfo.art_cover || gameExtraInfo?.cover
   const logo = gameInfo.art_logo
   const storeUrl = gameExtraInfo?.storeUrl || gameInfo.store_url
-  const openStorePage = t('game.openStorePage', 'Open game page')
+  const openStorePage = t('game.openStorePage')
 
   const images = useMemo<CarouselImage[]>(() => {
     if (screenshots?.length) {
       return screenshots.map(({ full, thumbnail }, index) => ({
         src: full,
         thumbnail,
-        alt: t('game.screenshotAlt', '{{title}} screenshot {{index}}', {
-          title,
-          index: index + 1
-        })
+        alt: t('game.screenshotAlt', { title, index: index + 1 })
       }))
     }
 
     const artwork: (Omit<CarouselImage, 'src'> & { src?: string })[] = [
       {
-        alt: t('game.backgroundAlt', '{{title}} artwork', { title }),
+        alt: t('game.backgroundAlt', { title }),
         src: background
       },
       {
-        alt: t('game.coverAlt', '{{title}} cover art', { title }),
+        alt: t('game.coverAlt', { title }),
         fit: 'contain',
         src: cover
       },
       {
-        alt: t('game.logoAlt', '{{title}} logo', { title }),
+        alt: t('game.logoAlt', { title }),
         fit: 'contain',
         src: logo
       }
@@ -77,11 +74,11 @@ const GameMedia = ({ gameInfo }: Props) => {
     <Carousel
       className="gamePage__media"
       images={images}
-      label={t('game.screenshots', 'Screenshots')}
+      label={t('game.screenshots')}
       placeholder={
         <HeroicIcon
           role="img"
-          aria-label={t('game.heroicLogoAlt', 'Zero Game Launcher logo')}
+          aria-label={t('game.heroicLogoAlt')}
         />
       }
       badge={storeBadge}

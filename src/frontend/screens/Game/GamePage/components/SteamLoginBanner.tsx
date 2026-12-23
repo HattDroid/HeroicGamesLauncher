@@ -45,32 +45,26 @@ const SteamLoginBanner = ({ appName, failures }: Props) => {
   if (!loggedOut) return null
 
   const labels: Record<SteamDataKind, string> = {
-    storeInfo: t('steam.data.storeInfo', 'store information'),
-    achievements: t('steam.data.achievements', 'achievements'),
-    dlc: t('steam.data.dlc', 'DLC'),
-    installInfo: t('steam.data.installInfo', 'download size'),
-    launchOptions: t('steam.data.launchOptions', 'launch options')
+    storeInfo: t('steam.data.storeInfo'),
+    achievements: t('steam.data.achievements'),
+    dlc: t('steam.data.dlc'),
+    installInfo: t('steam.data.installInfo'),
+    launchOptions: t('steam.data.launchOptions')
   }
   // pt_BR breaks Intl
   const failed = new Intl.ListFormat(getIntlLocale(i18n.language), {
     type: 'conjunction'
   }).format(failures.map((failure) => labels[failure.data]))
 
-  const online = t('steam.loggedOut.message', 'Online features might not work.')
+  const online = t('steam.loggedOut.message')
   const message = failed
-    ? `${online} ${t('steam.loggedOut.failed', {
-        defaultValue: 'Retrieving {{data}} failed.',
-        data: failed
-      })}`
+    ? `${online} ${t('steam.loggedOut.failed', { data: failed })}`
     : online
 
   return (
     <DismissibleBanner
       storageKey={`steam-logged-out-banner-${appName}`}
-      title={t(
-        'steam.loggedOut.title',
-        'Steam account not logged in to Zero'
-      )}
+      title={t('steam.loggedOut.title')}
       variant="warning"
     >
       {message}

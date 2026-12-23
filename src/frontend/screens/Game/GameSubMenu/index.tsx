@@ -124,13 +124,13 @@ export default function GamesSubmenu({
     if (outcome?.warnings?.length) {
       showDialogModal({
         showDialog: true,
-        title: t('box.warning.title', 'Warning'),
+        title: t('box.warning.title'),
         message: (
           <div className="steamMoveMessage">
             {outcome.warnings.join('\n\n')}
           </div>
         ),
-        buttons: [{ text: t('box.ok', 'OK') }]
+        buttons: [{ text: t('box.ok') }]
       })
       return
     }
@@ -138,29 +138,25 @@ export default function GamesSubmenu({
     // Installed in both libraries: offer to keep the destination's copy.
     showDialogModal({
       showDialog: true,
-      title: t('box.move.steam-duplicate.title', 'Game already installed'),
+      title: t('box.move.steam-duplicate.title'),
       message: (
         <div className="steamMoveMessage">
-          {t(
-            'box.move.steam-duplicate.message',
-            '{{game}} is already installed in the destination library:\n{{destination}}\n\nWhich copy do you want to keep? The other one is deleted.',
-            { game: title, destination: path }
-          )}
+          {t('box.move.steam-duplicate.message', {
+            game: title,
+            destination: path
+          })}
         </div>
       ),
       buttons: [
         {
-          text: t(
-            'box.move.steam-duplicate.keep-destination',
-            'Keep destination copy'
-          ),
+          text: t('box.move.steam-duplicate.keep-destination'),
           onClick: () => void moveSteamGame(path, 'destination')
         },
         {
-          text: t('box.move.steam-duplicate.keep-source', 'Keep current copy'),
+          text: t('box.move.steam-duplicate.keep-source'),
           onClick: () => void moveSteamGame(path, 'source')
         },
-        { text: t('box.cancel', { ns: 'translation', defaultValue: 'Cancel' }) }
+        { text: t('box.cancel', { ns: 'translation' }) }
       ]
     })
   }
@@ -203,7 +199,7 @@ export default function GamesSubmenu({
 
     showDialogModal({
       showDialog: true,
-      title: t('edit-game.title', 'Edit Game'),
+      title: t('edit-game.title'),
       message: (
         <EditGameDialog
           gameInfo={gameInfo}
@@ -316,20 +312,20 @@ export default function GamesSubmenu({
             <>
               <MenuItem glyph={Pencil} onClick={handleEdit}>
                 {isSideloaded
-                  ? t('button.sideload.edit', 'Edit app/game')
-                  : t('button.edit-game', 'Edit game')}
+                  ? t('button.sideload.edit')
+                  : t('button.edit-game')}
               </MenuItem>
               <MenuItem glyph={ExternalLink} onClick={handleShortcuts}>
                 {hasShortcuts
-                  ? t('submenu.removeShortcut', 'Remove shortcuts')
-                  : t('submenu.addShortcut', 'Add shortcut')}
+                  ? t('submenu.removeShortcut')
+                  : t('submenu.addShortcut')}
               </MenuItem>
               <MenuItem
                 glyph={Trash2}
                 onClick={() => setShowUninstallModal(true)}
                 disabled={is.playing}
               >
-                {t('button.uninstall', 'Uninstall')}
+                {t('button.uninstall')}
               </MenuItem>
               {canUpdate && notManaged && (
                 <MenuItem
@@ -337,7 +333,7 @@ export default function GamesSubmenu({
                   onClick={handleUpdate}
                   disabled={disableUpdate}
                 >
-                  {t('button.force_update', 'Force update if available')}
+                  {t('button.force_update')}
                 </MenuItem>
               )}
               {notManaged && (
@@ -345,7 +341,7 @@ export default function GamesSubmenu({
                   glyph={HardDriveDownload}
                   onClick={handleMoveInstall}
                 >
-                  {t('submenu.move', 'Move game')}
+                  {t('submenu.move')}
                 </MenuItem>
               )}
               {notManaged && (
@@ -353,7 +349,7 @@ export default function GamesSubmenu({
                   glyph={FileSearch}
                   onClick={handleChangeInstall}
                 >
-                  {t('submenu.change', 'Change install path')}
+                  {t('submenu.change')}
                 </MenuItem>
               )}
               {canRepair && notManaged && (
@@ -361,7 +357,7 @@ export default function GamesSubmenu({
                   glyph={CircleCheck}
                   onClick={handleRepair}
                 >
-                  {t('submenu.verify', 'Verify and repair')}
+                  {t('submenu.verify')}
                 </MenuItem>
               )}
               {isLinux &&
@@ -371,8 +367,8 @@ export default function GamesSubmenu({
                 ) : (
                   <MenuItem glyph={PictureInPicture} onClick={handleEosOverlay}>
                     {eosOverlayEnabled
-                      ? t('submenu.disableEosOverlay', 'Disable EOS overlay')
-                      : t('submenu.enableEosOverlay', 'Enable EOS overlay')}
+                      ? t('submenu.disableEosOverlay')
+                      : t('submenu.enableEosOverlay')}
                   </MenuItem>
                 ))}
             </>
@@ -389,15 +385,15 @@ export default function GamesSubmenu({
                 onClick={handleAddToSteam}
               >
                 {addedToSteam
-                  ? t('submenu.removeFromSteam', 'Remove from Steam')
-                  : t('submenu.addToSteam', 'Add to Steam')}
+                  ? t('submenu.removeFromSteam')
+                  : t('submenu.addToSteam')}
               </MenuItem>
             ))}
           <MenuItem
             glyph={List}
             onClick={() => openGameCategoriesModal(gameInfo)}
           >
-            {t('submenu.categories', 'Categories')}
+            {t('submenu.categories')}
           </MenuItem>
           {!isSideloaded && storeUrl && (
             <NavLink
@@ -412,7 +408,7 @@ export default function GamesSubmenu({
           )}
           {!isSideloaded && !!changelog?.length && (
             <MenuItem glyph={Info} onClick={handleChangeLog}>
-              {t('button.changelog', 'Show changelog')}
+              {t('button.changelog')}
             </MenuItem>
           )}
           {!isSideloaded && isLinux && (
@@ -422,7 +418,7 @@ export default function GamesSubmenu({
               }
               onClick={() => createNewWindow(protonDBurl)}
             >
-              {t('submenu.protondb', 'Check compatibility')}
+              {t('submenu.protondb')}
             </MenuItem>
           )}
           {onShowRequirements && (
@@ -430,7 +426,7 @@ export default function GamesSubmenu({
               glyph={MonitorX}
               onClick={onShowRequirements}
             >
-              {t('game.requirements', 'System requirements')}
+              {t('game.requirements')}
             </MenuItem>
           )}
           {showModifyItem && (
@@ -438,17 +434,17 @@ export default function GamesSubmenu({
               glyph={HardDriveDownload}
               onClick={onShowModifyInstall}
             >
-              {t('game.modify', 'Modify installation')}
+              {t('game.modify')}
             </MenuItem>
           )}
           {isInstalled && (
             <MenuItem glyph={FolderOpen} onClick={onBrowseFiles}>
-              {t('button.browse_files', 'Browse files')}
+              {t('button.browse_files')}
             </MenuItem>
           )}
           {hasWine && (
             <MenuItem glyph={Wine} onClick={onBrowsePrefix}>
-              {t('button.browse_wine_prefix', 'Browse Wine prefix')}
+              {t('button.browse_wine_prefix')}
             </MenuItem>
           )}
         </div>

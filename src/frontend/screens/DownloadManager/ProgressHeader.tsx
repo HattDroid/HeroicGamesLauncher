@@ -146,14 +146,14 @@ export default function ProgressHeader({
       >
         <StatCard
           glyph={ArrowDownToLine}
-          label={t('download-manager.label.speed', 'Download')}
+          label={t('download-manager.label.speed')}
           value={speedText('download')}
           className="DownloadStats__card DownloadStats__card--download"
         />
         {showDiskSpeed && (
           <StatCard
             glyph={HardDrive}
-            label={t('download-manager.label.disk-write', 'Disk write')}
+            label={t('download-manager.label.disk-write')}
             value={speedText('disk')}
             className="DownloadStats__card DownloadStats__card--disk"
           />

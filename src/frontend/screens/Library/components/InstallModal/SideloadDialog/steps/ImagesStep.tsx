@@ -83,9 +83,9 @@ export default function ImagesStep({
 
   async function handleSelectLocalImage(target: 'cover' | 'square') {
     const path = await window.api.openDialog({
-      buttonLabel: t('box.select.button', 'Select'),
+      buttonLabel: t('box.select.button'),
       properties: ['openFile'],
-      title: t('box.select.image', 'Select Image'),
+      title: t('box.select.image'),
       filters: [
         {
           name: 'Images',
@@ -125,39 +125,27 @@ export default function ImagesStep({
       <div className="sideloadImagesMain">
         <SectionHeader
           className="sideloadImagesHeader"
-          title={t('sideload.images.heading', 'Choose game cover art')}
-          subtitle={t(
-            'sideload.images.subheading',
-            'Pick a square cover and a hero banner, or search SteamGridDB'
-          )}
+          title={t('sideload.images.heading')}
+          subtitle={t('sideload.images.subheading')}
         />
         {!hasSgdbKey && (
           <Alert variant="warning">
-            {t(
-              'edit-game.sgdb.no-key-prefix',
-              'To search SteamGridDB for cover art, add an API key in'
-            )}{' '}
+            {t('edit-game.sgdb.no-key-prefix')}{' '}
             <a
               role="button"
               tabIndex={0}
               onClick={goToAdvancedSettings}
               className="sgdbWarningLink"
             >
-              {t('edit-game.sgdb.no-key-link', 'Settings → Advanced')}
+              {t('edit-game.sgdb.no-key-link')}
             </a>
             .
           </Alert>
         )}
         <div className="sideloadImagesForm">
           <TextInputWithIconField
-            label={t(
-              'sideload.info.image-hint',
-              'Square Art (click on the image to search on SteamGridDB)'
-            )}
-            placeholder={t(
-              'sideload.placeholder.image',
-              'Paste an URL of an Image or select one from your computer'
-            )}
+            label={t('sideload.info.image-hint')}
+            placeholder={t('sideload.placeholder.image')}
             onChange={setImageUrl}
             htmlId="sideload-image"
             value={imageUrl}
@@ -165,14 +153,8 @@ export default function ImagesStep({
             onIconClick={() => handleSelectLocalImage('square')}
           />
           <TextInputWithIconField
-            label={t(
-              'sideload.info.cover-hint',
-              'Cover/Hero Art (click on the image to search on SteamGridDB)'
-            )}
-            placeholder={t(
-              'sideload.placeholder.image',
-              'Paste an URL of an Image or select one from your computer'
-            )}
+            label={t('sideload.info.cover-hint')}
+            placeholder={t('sideload.placeholder.image')}
             onChange={setHeroUrl}
             htmlId="sideload-cover"
             value={heroUrl}
@@ -183,7 +165,7 @@ export default function ImagesStep({
       </div>
       <div className="sideloadImagesPreview">
         <span className="sideloadImagesPreview__caption">
-          {t('sideload.images.preview', 'Preview')}
+          {t('sideload.images.preview')}
         </span>
         <div className="sideloadImages">
           <div

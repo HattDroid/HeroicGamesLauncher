@@ -564,11 +564,8 @@ class GlobalState extends PureComponent<Props> {
 
   showResetDialog = (() => {
     this.handleShowDialogModal({
-      title: t('box.reset-heroic.question.title', 'Reset Zero'),
-      message: t(
-        'box.reset-heroic.question.message',
-        "Are you sure you want to reset Zero? This will remove all settings and caching but won't remove your installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of Zero needs to be restarted manually afterwards."
-      ),
+      title: t('box.reset-heroic.question.title'),
+      message: t('box.reset-heroic.question.message'),
       buttons: [
         {
           text: t('box.yes'),

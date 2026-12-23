@@ -38,22 +38,16 @@ export const askToLeaveInstaller = (
   leave: () => void
 ) =>
   showDialogModal({
-    title: t(
-      'sideload.presets.closing.title',
-      'Installation is still running'
-    ),
-    message: t(
-      'sideload.presets.closing.message',
-      'The installer is still running. Close the window anyway? The installer may keep running in the background.'
-    ),
+    title: t('sideload.presets.closing.title'),
+    message: t('sideload.presets.closing.message'),
     type: 'MESSAGE',
     buttons: [
       {
-        text: t('sideload.presets.closing.continue', 'Close anyway'),
+        text: t('sideload.presets.closing.continue'),
         variant: 'primary',
         onClick: leave
       },
-      { text: t('sideload.presets.closing.cancel', 'Keep installing') }
+      { text: t('sideload.presets.closing.cancel') }
     ]
   })
 
@@ -107,12 +101,12 @@ function PresetCard({
               className="presetCard__typeBadge"
             >
               {isLauncher
-                ? t('sideload.presets.badge-launcher', 'Launcher')
-                : t('sideload.presets.badge-web', 'Web app')}
+                ? t('sideload.presets.badge-launcher')
+                : t('sideload.presets.badge-web')}
             </Badge>
             {installed && (
               <Badge variant="success" glyph={CircleCheck}>
-                {t('sideload.presets.installed', 'Installed')}
+                {t('sideload.presets.installed')}
               </Badge>
             )}
           </>
@@ -129,8 +123,8 @@ function PresetCard({
               }}
             >
               {installed
-                ? t('sideload.presets.add-again', 'Add again')
-                : t('sideload.presets.add', 'Add')}
+                ? t('sideload.presets.add-again')
+                : t('sideload.presets.add')}
             </Button>
           </div>
         }
@@ -153,22 +147,13 @@ function CustomEntry({ onSelect }: { onSelect: () => void }) {
       </span>
       <span className="presetCustomEntry__text">
         <span className="presetCustomEntry__title">
-          {t(
-            'sideload.presets.custom.title',
-            'Add a custom app, game or script'
-          )}
+          {t('sideload.presets.custom.title')}
         </span>
         <span className="presetCustomEntry__description">
-          {t(
-            'sideload.presets.custom.description',
-            'Use any executable, script or web URL.'
-          )}
+          {t('sideload.presets.custom.description')}
         </span>
         <span className="presetCustomEntry__hint">
-          {t(
-            'sideload.presets.custom.store-hint',
-            'Epic, GOG and Amazon games should be imported from your library after logging in, not added here.'
-          )}
+          {t('sideload.presets.custom.store-hint')}
         </span>
       </span>
       <Button
@@ -178,7 +163,7 @@ function CustomEntry({ onSelect }: { onSelect: () => void }) {
           onSelect()
         }}
       >
-        {t('sideload.presets.custom.action', 'Custom')}
+        {t('sideload.presets.custom.action')}
       </Button>
     </div>
   )
@@ -251,38 +236,22 @@ export default function PresetPicker({
       const prefix = status.prefix ?? ''
       showDialogModal({
         title: status.installed
-          ? t(
-              'sideload.presets.installed-warning.title',
-              '{{title}} is already installed',
-              { title: preset.title }
-            )
-          : t(
-              'sideload.presets.prefix-warning.title',
-              'A Wine prefix already exists'
-            ),
+          ? t('sideload.presets.installed-warning.title', {
+            title: preset.title
+          })
+          : t('sideload.presets.prefix-warning.title'),
         message: status.installed
           ? prefix
-            ? t(
-                'sideload.presets.installed-warning.message',
-                'Continuing will run the preset again and may reinstall or overwrite files in {{prefix}}. You can change the prefix in the next step.',
-                { prefix }
-              )
-            : t(
-                'sideload.presets.installed-warning.no-prefix-message',
-                'Continuing will run the preset again. You can adjust the setup in the next step.'
-              )
-          : t(
-              'sideload.presets.prefix-warning.message',
-              'Zero found an existing prefix at {{prefix}}. Continuing will reuse it. You can change it in the next step.',
-              { prefix }
-            ),
+            ? t('sideload.presets.installed-warning.message', { prefix })
+            : t('sideload.presets.installed-warning.no-prefix-message')
+          : t('sideload.presets.prefix-warning.message', { prefix }),
         buttons: [
           {
-            text: t('sideload.presets.warning.continue', 'Continue anyway'),
+            text: t('sideload.presets.warning.continue'),
             variant: 'primary',
             onClick: () => onSelectPreset(preset)
           },
-          { text: t('sideload.presets.warning.cancel', 'Cancel') }
+          { text: t('sideload.presets.warning.cancel') }
         ],
         type: 'MESSAGE'
       })
@@ -295,25 +264,17 @@ export default function PresetPicker({
   return (
     <ModalContent className="presetPicker">
       <SectionHeader
-        title={t('sideload.presets.title', 'Add a game or app')}
-        subtitle={t(
-          'sideload.presets.subtitle',
-          'Start from a preset, or add your own executable or web URL.'
-        )}
+        title={t('sideload.presets.title')}
+        subtitle={t('sideload.presets.subtitle')}
       />
 
       <CustomEntry onSelect={onCustom} />
 
       <div className="presetPicker__sectionHeader">
-        <span>
-          {t('sideload.presets.or-use-presets', 'Or use one of our presets')}
-        </span>
+        <span>{t('sideload.presets.or-use-presets')}</span>
         <InfoTooltip
-          content={t(
-            'sideload.presets.disclaimer-short',
-            'Presets download the official installer directly from the vendor. No third-party software is bundled.'
-          )}
-          label={t('sideload.presets.title', 'Add a game or app')}
+          content={t('sideload.presets.disclaimer-short')}
+          label={t('sideload.presets.title')}
         />
       </div>
 

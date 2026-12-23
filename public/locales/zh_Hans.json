@@ -268,7 +268,6 @@
         "move-up": "上移"
       },
       "title": "下载",
-      "ETA": "预计时间",
       "empty": {
         "queue": {
           "description": "如有其他文件正在下载，新添加的下载任务将在此排队等待。",
@@ -799,7 +798,6 @@
           },
           "header": "已上传的日志文件",
           "minutes-ago": "上传于 {{minutesAgo, relativetime(minutes)}} 分钟前",
-          "delete": "请求删除日志文件",
           "hours-ago": "上传于 {{hoursAgo, relativetime(hours)}} 小时前",
           "actions": "操作"
         },
@@ -969,9 +967,6 @@
         "description": "禁用 Zero 游戏手柄输入支持"
       },
       "disableDiscounts": "停用“优惠”页",
-      "playtimeSync": {
-        "description": "游戏时长与商店保持同步"
-      },
       "dxfpslimit-description": "限制 DirectX 游戏帧率，以减少发热量和功耗",
       "gamepad-initial-repeat-delay": "手柄输入初始重复延迟",
       "darktrayicon": {

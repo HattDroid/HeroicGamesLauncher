@@ -456,7 +456,6 @@
             "content": "An bhfuil tú cinnte gur mhaith leat \"{{name}}\" a uaslódáil?",
             "title": "Uaslódáil comhad loga?"
           },
-          "delete": "Iarr scriosadh comhaid loga",
           "done": {
             "content": "Uaslódáilte chuig {{url}} (URL cóipeáilte chuig do ghearrthaisce)",
             "title": "Uaslódáil críochnaithe"
@@ -579,9 +578,6 @@
       "nvidiaPrime": {
         "description": "Rith an cluiche ar an GPU tiomnaithe NVIDIA seachas an ceann comhtháite"
       },
-      "playtimeSync": {
-        "description": "Coinnigh an t-am súgartha atá taifeadta agat sioncronaithe leis an siopa"
-      },
       "winecfg": {
         "description": "Oscail painéal cumraíochta Wine don réimír seo"
       },
@@ -600,7 +596,6 @@
       "showfps-description": "Tarraing comhaireamh ráta frámaí os cionn an chluiche",
       "hideChangelogsOnStartup-description": "Ná taispeáin na nótaí eisiúna a thaispeántar tar éis nuashonruithe Zero",
       "autovkd3d-description": "Aistrigh glaonna DirectX 12 go Vulkan",
-      "addgamestosteam-description": "Cruthaigh aicearra Steam gach uair a shuiteáiltear cluiche",
       "mangohud-description": "Taispeáin forleagan a léiríonn ráta frámaí, teochtaí agus ualach an chórais",
       "advertiseAvxForRosetta-description": "Inis do chluichí go bhfuil AVX ar fáil, rud atá riachtanach i gcás roinnt teidil faoi Rosetta",
       "ignoreGameUpdates-description": "Ná déan an cluiche seo a nuashonrú go deo, fiú nuair a bhíonn leagan nua ar fáil",
@@ -803,7 +798,6 @@
     },
     "docs": "Doiciméadú",
     "download-manager": {
-      "ETA": "Am measta",
       "install-type": {
         "install": "Suiteáil",
         "update": "Nuashonrú"

@@ -20,10 +20,7 @@ export default function MetadataStep({
     <div className="sideloadMetadataForm">
       <Alert
         variant="warning"
-        title={t(
-          'sideload.import-hint.title',
-          'Important! Are you adding a game from Epic/GOG/Amazon?'
-        )}
+        title={t('sideload.import-hint.title')}
       >
         <span className="sideloadImportHint">
           <Trans
@@ -41,11 +38,8 @@ export default function MetadataStep({
         </span>
       </Alert>
       <TextInputField
-        label={t('sideload.info.title', 'Game/App Title')}
-        placeholder={t(
-          'sideload.placeholder.title',
-          'Add a title to your Game/App'
-        )}
+        label={t('sideload.info.title')}
+        placeholder={t('sideload.placeholder.title')}
         onChange={(value) => setTitle(removeSpecialcharacters(value))}
         htmlId="sideload-title"
         value={title}

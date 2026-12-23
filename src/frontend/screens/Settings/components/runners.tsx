@@ -77,19 +77,10 @@ export const AltLegendaryBin = altBinary(
   'setting-alt-legendary',
   () => window.api.getLegendaryVersion(),
   (t) => ({
-    label: t(
-      'setting.alt-legendary-bin',
-      'Choose an Alternative Legendary Binary  (needs restart)to use'
-    ),
-    placeholder: t(
-      'placeholder.alt-legendary-bin',
-      'Using built-in Legendary binary...'
-    ),
-    pathDialogTitle: t(
-      'box.choose-legendary-binary',
-      'Select Legendary Binary (needs restart)'
-    ),
-    version: t('other.legendary-version', 'Legendary version: ')
+    label: t('setting.alt-legendary-bin'),
+    placeholder: t('placeholder.alt-legendary-bin'),
+    pathDialogTitle: t('box.choose-legendary-binary'),
+    version: t('other.legendary-version')
   })
 )
 
@@ -98,19 +89,10 @@ export const AltGOGdlBin = altBinary(
   'setting-alt-gogdl',
   () => window.api.getGogdlVersion(),
   (t) => ({
-    label: t(
-      'setting.alt-gogdl-bin',
-      'Choose an Alternative GOGDL Binary to use (needs restart)'
-    ),
-    placeholder: t(
-      'placeholder.alt-gogdl-bin',
-      'Using built-in GOGDL binary...'
-    ),
-    pathDialogTitle: t(
-      'box.choose-gogdl-binary',
-      'Select GOGDL binary (needs restart)'
-    ),
-    version: t('other.gogdl-version', 'GOGDL version: ')
+    label: t('setting.alt-gogdl-bin'),
+    placeholder: t('placeholder.alt-gogdl-bin'),
+    pathDialogTitle: t('box.choose-gogdl-binary'),
+    version: t('other.gogdl-version')
   })
 )
 
@@ -119,16 +101,10 @@ export const AltNileBin = altBinary(
   'setting-alt-nile',
   () => window.api.getNileVersion(),
   (t) => ({
-    label: t(
-      'setting.alt-nile-bin',
-      'Choose an Alternative Nile Binary  (needs restart)to use'
-    ),
-    placeholder: t('placeholder.alt-nile-bin', 'Using built-in Nile binary...'),
-    pathDialogTitle: t(
-      'box.choose-nile-binary',
-      'Select Nile Binary (needs restart)'
-    ),
-    version: t('other.nile-version', 'Nile version: ')
+    label: t('setting.alt-nile-bin'),
+    placeholder: t('placeholder.alt-nile-bin'),
+    pathDialogTitle: t('box.choose-nile-binary'),
+    version: t('other.nile-version')
   })
 )
 
@@ -137,16 +113,10 @@ export const AltAureliaBin = altBinary(
   'setting-alt-aurelia',
   () => window.api.getAureliaVersion(),
   (t) => ({
-    label: t(
-      'setting.alt-aurelia-bin',
-      'Choose an Alternative Aurelia Binary'
-    ),
-    placeholder: t(
-      'placeholder.alt-aurelia-bin',
-      'Using built-in Aurelia binary...'
-    ),
-    pathDialogTitle: t('box.choose-aurelia-binary', 'Select Aurelia binary'),
-    version: t('other.aurelia-version', 'Aurelia Version: ')
+    label: t('setting.alt-aurelia-bin'),
+    placeholder: t('placeholder.alt-aurelia-bin'),
+    pathDialogTitle: t('box.choose-aurelia-binary'),
+    version: t('other.aurelia-version')
   })
 )
 
@@ -163,11 +133,8 @@ export const LegendaryApiTimeout = () => {
       min={10}
       max={120}
       onChange={setApiTimeout}
-      label={t('setting.legendary-api-timeout', 'Epic API timeout (seconds)')}
-      description={t(
-        'setting.legendary-api-timeout-description',
-        "How long Legendary waits for Epic's servers before giving up. Increase it if loading your Epic library fails with a timeout error, which can happen with large libraries."
-      )}
+      label={t('setting.legendary-api-timeout')}
+      description={t('setting.legendary-api-timeout-description')}
       marks={[
         { value: 10, label: '10 s' },
         { value: 120, label: '120 s' }
@@ -196,7 +163,7 @@ export const EgsSettings = () => {
       showDialogModal({
         type: 'ERROR',
         message: t('box.sync.error'),
-        title: t('box.error.title', 'Error')
+        title: t('box.error.title')
       })
       return setEgsPath('')
     }
@@ -248,14 +215,11 @@ export const DefaultSteamPath = () => {
 
   if (!isDefault) return <></>
 
-  const helpContent = t(
-    'help.steam_path.info',
-    'This path lets Zero determine what version of Proton Steam uses, for adding non-Steam games to Steam.'
-  )
+  const helpContent = t('help.steam_path.info')
 
   hasHelp(
     'defaultSteamPath',
-    t('setting.default-steam-path', 'Default Steam path'),
+    t('setting.default-steam-path'),
     <p>{helpContent}</p>
   )
 
@@ -264,9 +228,9 @@ export const DefaultSteamPath = () => {
       type="directory"
       onPathChange={setDefaultSteamPath}
       path={defaultSteamPath}
-      pathDialogTitle={t('box.default-steam-path', 'Steam path.')}
+      pathDialogTitle={t('box.default-steam-path')}
       pathDialogDefaultPath={defaultSteamPath}
-      label={t('setting.default-steam-path', 'Default Steam path')}
+      label={t('setting.default-steam-path')}
       htmlId="default_steam_path"
       noDeleteButton
       info={helpContent}
@@ -336,30 +300,22 @@ export const AureliaDaemonIdleTimeout = () => {
   return (
     <SelectField
       htmlId="setting-aurelia-idle-timeout"
-      label={t(
-        'setting.aurelia-idle-timeout',
-        'Stop the Steam background service after'
-      )}
-      info={t(
-        'setting.aurelia-idle-timeout-description',
-        'Aurelia\'s background service keeps your Steam session ready and exits once idle this long. It never stops in the middle of a download or a move. A running service follows a change within a minute. With "Zero closes" it stops when Zero exits.'
-      )}
+      label={t('setting.aurelia-idle-timeout')}
+      info={t('setting.aurelia-idle-timeout-description')}
       value={withHeroic ? WITH_HEROIC : String(minutes)}
       disabled={saving}
       onChange={(event) => void handleChange(event)}
     >
       {withHeroic !== undefined && (
         <option value={WITH_HEROIC}>
-          {t('setting.aurelia-idle-timeout-heroic', 'Zero closes')}
+          {t('setting.aurelia-idle-timeout-heroic')}
         </option>
       )}
       {options.map((value) => (
         <option key={value} value={String(value)}>
           {value === 0
-            ? t('setting.aurelia-idle-timeout-never', 'Never')
-            : t('setting.aurelia-idle-timeout-minutes', '{{count}} minutes', {
-                count: value
-              })}
+            ? t('setting.aurelia-idle-timeout-never')
+            : t('setting.aurelia-idle-timeout-minutes', { count: value })}
         </option>
       ))}
     </SelectField>
@@ -403,28 +359,16 @@ export const SteamLinuxRuntimeSettings = () => {
         value={settings.enabled}
         disabled={saving}
         handleChange={() => void toggle('enabled')}
-        title={t(
-          'setting.steam_linux_runtime.enabled',
-          'Run Steam games in the Steam Linux Runtime'
-        )}
-        description={t(
-          'setting.steam_linux_runtime.enabled-description',
-          'Like Steam: native games use the runtime Steam picks for them, Proton runs in the runtime it requires. Games can override this in their settings.'
-        )}
+        title={t('setting.steam_linux_runtime.enabled')}
+        description={t('setting.steam_linux_runtime.enabled-description')}
       />
       <ToggleSwitch
         htmlId="steamLinuxRuntimeAutoInstall"
         value={settings.autoInstall}
         disabled={saving}
         handleChange={() => void toggle('autoInstall')}
-        title={t(
-          'setting.steam_linux_runtime.auto-install',
-          'Download missing Steam Linux Runtimes before launching'
-        )}
-        description={t(
-          'setting.steam_linux_runtime.auto-install-description',
-          'When off, a game whose runtime is missing runs without it.'
-        )}
+        title={t('setting.steam_linux_runtime.auto-install')}
+        description={t('setting.steam_linux_runtime.auto-install-description')}
       />
     </>
   )
@@ -514,43 +458,29 @@ export function WindowsSteamRuntime() {
   const install = () =>
     run(
       () => window.api.installSteamWineRuntime(),
-      t(
-        'setting.windowsSteamRuntime.installDone',
-        'Windows Steam installed. Sign in to it before launching.'
-      )
+      t('setting.windowsSteamRuntime.installDone')
     )
 
   const login = async () => {
     setSigningIn(true)
     setBusy(true)
     setError('')
-    setMessage(
-      t('setting.windowsSteamRuntime.opening', 'Opening Windows Steam…')
-    )
+    setMessage(t('setting.windowsSteamRuntime.opening'))
     try {
       const { error, running } = await openWindowsSteam()
       if (error !== undefined) return setError(error)
 
       setMessage(
         running
-          ? t(
-              'setting.windowsSteamRuntime.loginOpened',
-              'Sign in in the Windows Steam window. This page will update automatically.'
-            )
-          : t(
-              'setting.windowsSteamRuntime.openingFailed',
-              'Windows Steam did not open. Check the log and try again.'
-            )
+          ? t('setting.windowsSteamRuntime.loginOpened')
+          : t('setting.windowsSteamRuntime.openingFailed')
       )
       await refresh()
     } catch (error) {
       setError(
         error instanceof Error
           ? error.message
-          : t(
-              'setting.windowsSteamRuntime.openFailed',
-              'Could not open Windows Steam.'
-            )
+          : t('setting.windowsSteamRuntime.openFailed')
       )
     } finally {
       setSigningIn(false)
@@ -576,51 +506,36 @@ export function WindowsSteamRuntime() {
   const setRunner = (bin: string) =>
     run(
       () => window.api.setSteamWineRunner(bin),
-      t('setting.windowsSteamRuntime.runnerSaved', 'Wine version saved.')
+      t('setting.windowsSteamRuntime.runnerSaved')
     )
 
   const stop = () =>
     run(
       () => window.api.stopSteamWineRuntime(),
-      t('setting.windowsSteamRuntime.stopped', 'Windows Steam stopped.')
+      t('setting.windowsSteamRuntime.stopped')
     )
 
   const isSignedIn = status?.loggedIn || status?.savedLogin
 
   const getStatusText = () => {
     if (!status) {
-      return t('setting.windowsSteamRuntime.checking', 'Checking…')
+      return t('setting.windowsSteamRuntime.checking')
     }
     if (!status.supported) {
-      return t(
-        'setting.windowsSteamRuntime.unsupported',
-        'This Aurelia version does not support Windows Steam.'
-      )
+      return t('setting.windowsSteamRuntime.unsupported')
     }
     if (!status.installed) {
-      return t(
-        'setting.windowsSteamRuntime.notInstalled',
-        'Windows Steam is not installed. Install it to play Steam-DRM Windows games on macOS.'
-      )
+      return t('setting.windowsSteamRuntime.notInstalled')
     }
     if (!status.runnerConfigured) {
-      return t(
-        'setting.windowsSteamRuntime.runnerMissing',
-        'Choose a Wine version for Windows Steam.'
-      )
+      return t('setting.windowsSteamRuntime.runnerMissing')
     }
     if (isSignedIn) {
-      return t('setting.windowsSteamRuntime.ready', 'Windows Steam is ready.')
+      return t('setting.windowsSteamRuntime.ready')
     }
     return status.running
-      ? t(
-          'setting.windowsSteamRuntime.running',
-          'Windows Steam is open. Sign in in that window.'
-        )
-      : t(
-          'setting.windowsSteamRuntime.notSignedIn',
-          'Windows Steam is installed but not signed in.'
-        )
+      ? t('setting.windowsSteamRuntime.running')
+      : t('setting.windowsSteamRuntime.notSignedIn')
   }
 
   return (
@@ -630,30 +545,18 @@ export function WindowsSteamRuntime() {
         <>
           <SelectField
             htmlId="steamWineRunner"
-            label={t(
-              'setting.windowsSteamRuntime.wineVersion',
-              'Wine version for Windows Steam'
-            )}
+            label={t('setting.windowsSteamRuntime.wineVersion')}
             description={
               status.installed
-                ? t(
-                    'setting.windowsSteamRuntime.wineVersionInstalled',
-                    'Changing this after installing Windows Steam may require reinstalling it.'
-                  )
-                : t(
-                    'setting.windowsSteamRuntime.wineVersionDescription',
-                    'Wine build used to install and run the Windows Steam client.'
-                  )
+                ? t('setting.windowsSteamRuntime.wineVersionInstalled')
+                : t('setting.windowsSteamRuntime.wineVersionDescription')
             }
             value={status.runnerPath ?? ''}
             onChange={(event) => void setRunner(event.target.value)}
             disabled={busy}
           >
             <option value="">
-              {t(
-                'setting.windowsSteamRuntime.wineVersionAutomatic',
-                'Automatic (recommended)'
-              )}
+              {t('setting.windowsSteamRuntime.wineVersionAutomatic')}
             </option>
             {runnerOptions.map((wine) => (
               <option key={wine.bin} value={wine.bin}>
@@ -663,7 +566,7 @@ export function WindowsSteamRuntime() {
           </SelectField>
           {status.winePrefix && (
             <p>
-              {t('setting.windowsSteamRuntime.prefix', 'Prefix: {{path}}', {
+              {t('setting.windowsSteamRuntime.prefix', {
                 path: status.winePrefix
               })}
             </p>
@@ -672,33 +575,22 @@ export function WindowsSteamRuntime() {
       )}
       {status?.supported && !status.installed && (
         <Button variant="secondary" disabled={busy} onClick={install}>
-          {t('setting.windowsSteamRuntime.install', 'Install Windows Steam')}
+          {t('setting.windowsSteamRuntime.install')}
         </Button>
       )}
       {status?.installed && !isSignedIn && !status.running && (
         <Button variant="secondary" disabled={busy} onClick={login}>
           {busy
-            ? t(
-                'setting.windowsSteamRuntime.opening',
-                'Opening Windows Steam…'
-              )
-            : t(
-                'setting.windowsSteamRuntime.signIn',
-                'Sign in to Windows Steam'
-              )}
+            ? t('setting.windowsSteamRuntime.opening')
+            : t('setting.windowsSteamRuntime.signIn')}
         </Button>
       )}
       {status?.running && !isSignedIn && (
-        <p>
-          {t(
-            'setting.windowsSteamRuntime.blackWindow',
-            'If the Steam window stays black, stop Windows Steam and try again.'
-          )}
-        </p>
+        <p>{t('setting.windowsSteamRuntime.blackWindow')}</p>
       )}
       {status?.running && (
         <Button variant="secondary" disabled={busy} onClick={stop}>
-          {t('setting.windowsSteamRuntime.stop', 'Stop Windows Steam')}
+          {t('setting.windowsSteamRuntime.stop')}
         </Button>
       )}
       {message && <p>{message}</p>}

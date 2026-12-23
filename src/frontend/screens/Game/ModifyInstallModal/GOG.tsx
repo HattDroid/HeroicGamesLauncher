@@ -198,17 +198,14 @@ export default function GOGModifyInstallModal({
           items={[
             {
               value: 'updates',
-              label: t('modifyInstall.versionCollapsable', 'Game Version')
+              label: t('modifyInstall.versionCollapsable')
             },
-            { value: 'dlc', label: t('modifyInstall.dlcsCollapsible', 'DLC') },
+            { value: 'dlc', label: t('modifyInstall.dlcsCollapsible') },
             ...(redModInstalled
               ? [
                   {
                     value: 'redmod',
-                    label: t(
-                      'modifyInstall.redMod.collapsible',
-                      'REDmod Integration'
-                    )
+                    label: t('modifyInstall.redMod.collapsible')
                   }
                 ]
               : [])
@@ -258,7 +255,7 @@ export default function GOGModifyInstallModal({
             ) : (
               <div className="emptyState">
                 <CircleX />
-                <p>{t('modifyInstall.nodlcs', 'No DLC available')}</p>
+                <p>{t('modifyInstall.nodlcs')}</p>
               </div>
             )}
           </div>
@@ -272,7 +269,7 @@ export default function GOGModifyInstallModal({
                 htmlId="REDenableMods"
                 value={modsEnabled}
                 handleChange={() => setModsEnabled(!modsEnabled)}
-                title={t('modifyInstall.redMod.enable', 'Enable mods')}
+                title={t('modifyInstall.redMod.enable')}
               />
             </label>
 
@@ -330,9 +327,7 @@ export default function GOGModifyInstallModal({
                   <button
                     type="button"
                     className="svg-button"
-                    aria-label={t('modifyInstall.redMod.move', 'Move {{mod}}', {
-                      mod
-                    })}
+                    aria-label={t('modifyInstall.redMod.move', { mod })}
                     onKeyDown={({ key }) => {
                       if (key === 'ArrowUp') moveMod(mod, index - 1)
                       if (key === 'ArrowDown') moveMod(mod, index + 1)
@@ -347,7 +342,7 @@ export default function GOGModifyInstallModal({
         </TabPanel>
       </ModalContent>
       <ModalFooter>
-        <Button onClick={handleConfirm}>{tr('box.apply', 'Apply')}</Button>
+        <Button onClick={handleConfirm}>{tr('box.apply')}</Button>
       </ModalFooter>
     </>
   ) : (

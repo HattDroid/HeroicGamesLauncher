@@ -5,12 +5,6 @@ import { fireEvent, render, screen } from '@testing-library/react'
 
 import LogSettings from '..'
 
-jest.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (key: string, fallback?: string) => fallback ?? key
-  })
-}))
-
 jest.mock('frontend/state/GlobalStateV2', () => ({
   __esModule: true,
   default: {
@@ -158,7 +152,7 @@ describe('LogSettings', () => {
 
     render(<LogSettings />)
 
-    await screen.findByText('No log file found.')
+    await screen.findByText('No log file found')
     expect(screen.queryByRole('button', { name: 'Wrap long lines' })).toBeNull()
   })
 })

@@ -21,9 +21,7 @@ export default function WineManagerSettingsModal({ onClose }: Props) {
   return (
     <SettingsContext.Provider value={contextValues}>
       <Modal onClose={onClose} showCloseButton={true}>
-        <ModalHeader>
-          {t('wine.manager.settings', 'Wine Manager Settings')}
-        </ModalHeader>
+        <ModalHeader>{t('wine.manager.settings')}</ModalHeader>
         <ModalContent className="wineManagerSettingsContent">
           <div className="wineSettingsModalWrapper">
             <CustomWineProton />

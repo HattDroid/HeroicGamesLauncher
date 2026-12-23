@@ -33,8 +33,7 @@ const Description = () => {
   const description =
     gameExtraInfo?.about?.shortDescription ||
     gameExtraInfo?.about?.description ||
-    gameInfo?.description ||
-    t('generic.noDescription', 'No description available')
+    gameInfo?.description || t('generic.noDescription')
 
   const isLong = description.length > DESCRIPTION_PREVIEW_LENGTH
   const [expanded, setExpanded] = useState(false)
@@ -53,7 +52,7 @@ const Description = () => {
     .filter(Boolean)
 
   return (
-    <section className="aboutGame" aria-label={t('game.about', 'About')}>
+    <section className="aboutGame" aria-label={t('game.about')}>
       <div className="summary">
         {paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
@@ -66,9 +65,7 @@ const Description = () => {
           aria-expanded={expanded}
           onClick={() => setExpanded((value) => !value)}
         >
-          {expanded
-            ? t('game.showLess', 'Show less')
-            : t('game.showMore', 'Show more')}
+          {expanded ? t('game.showLess') : t('game.showMore')}
         </button>
       )}
     </section>

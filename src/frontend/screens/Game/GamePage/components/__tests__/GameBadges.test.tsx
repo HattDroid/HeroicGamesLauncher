@@ -6,12 +6,6 @@ import { render, screen } from '@testing-library/react'
 import { GameInfo } from 'common/types'
 import GameBadges from '../GameBadges'
 
-jest.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (key: string, fallback?: string) => fallback ?? key
-  })
-}))
-
 const mockReact = React
 
 jest.mock('frontend/components/UI', () => ({

@@ -54,17 +54,14 @@ export function isDuplicateInstallError(
 }
 
 export function steamRunningMessage(): string {
-  return t(
-    'box.error.steam-running',
-    'Steam is running. Close Steam, then try again.'
-  )
+  return t('box.error.steam-running')
 }
 
 /** Dialog when Steam blocks the change. */
 export function reportSteamRunning(error: unknown): void {
   if (!isSteamRunningError(error)) return
   showDialogBoxModalAuto({
-    title: t('box.error.title', 'Error'),
+    title: t('box.error.title'),
     message: steamRunningMessage(),
     type: 'ERROR'
   })

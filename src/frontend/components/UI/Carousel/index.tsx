@@ -151,15 +151,13 @@ const Carousel = ({
     zoomButtonRef.current?.focus()
   }
 
-  const playLabel = isPlaying
-    ? t('carousel.pause', 'Pause slideshow')
-    : t('carousel.play', 'Play slideshow')
-  const expandLabel = t('carousel.expand', 'View image full screen')
+  const playLabel = isPlaying ? t('carousel.pause') : t('carousel.play')
+  const expandLabel = t('carousel.expand')
 
   return (
     <section
       className={classNames('Carousel', className)}
-      aria-roledescription={t('carousel.roleDescription', 'carousel')}
+      aria-roledescription={t('carousel.roleDescription')}
       aria-label={label}
       onFocus={handleFocus}
       onBlur={handleBlur}
@@ -202,8 +200,8 @@ const Carousel = ({
           <div
             key={image.src}
             role="group"
-            aria-roledescription={t('carousel.slide', 'slide')}
-            aria-label={t('carousel.position', '{{index}} of {{total}}', {
+            aria-roledescription={t('carousel.slide')}
+            aria-label={t('carousel.position', {
               index: activeIndex + 1,
               total
             })}
@@ -238,9 +236,7 @@ const Carousel = ({
                 className={classNames('Carousel__thumbnail', {
                   'Carousel__thumbnail--active': index === activeIndex
                 })}
-                aria-label={t('carousel.show', 'Show image {{index}}', {
-                  index: index + 1
-                })}
+                aria-label={t('carousel.show', { index: index + 1 })}
                 aria-current={index === activeIndex ? 'true' : undefined}
                 onClick={() => setCurrent(index)}
               >

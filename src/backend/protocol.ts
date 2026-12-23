@@ -158,10 +158,7 @@ async function handleLaunch(url: URL) {
   const { response } = await dialog.showMessageBox(mainWindow, {
     buttons: [i18next.t('box.yes'), i18next.t('box.no')],
     cancelId: 1,
-    message: `${title} ${i18next.t(
-      'box.protocol.install.not_installed',
-      'Is Not Installed, do you wish to Install it?'
-    )}`,
+    message: `${title} ${i18next.t('box.protocol.install.not_installed')}`,
     title: title,
     icon: windowIcon
   })

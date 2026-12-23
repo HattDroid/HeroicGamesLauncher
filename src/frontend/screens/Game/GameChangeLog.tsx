@@ -17,11 +17,7 @@ export default function GameChangeLog({
 
   return (
     <Modal showCloseButton onClose={backdropClick}>
-      <ModalHeader>
-        {t('game.changelogFor', 'Changelog for {{gameTitle}}', {
-          gameTitle: title
-        })}
-      </ModalHeader>
+      <ModalHeader>{t('game.changelogFor', { gameTitle: title })}</ModalHeader>
       <ModalContent className="changelogModalContent">
         <RemoteHtml html={changelog} />
       </ModalContent>

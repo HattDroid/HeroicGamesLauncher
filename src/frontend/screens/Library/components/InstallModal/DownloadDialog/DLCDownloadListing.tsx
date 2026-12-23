@@ -43,18 +43,15 @@ export const DLCDownloadListing: React.FC<Props> = ({
   }
 
   return (
-    <SettingsCard title={t('install.dlc.title', 'Select to install')}>
+    <SettingsCard title={t('install.dlc.title')}>
       <div className="InstallModal__dlcMaster">
         <ToggleSwitch
           htmlId="allDlcsSwitch"
           value={masterState === 'all'}
           indeterminate={masterState === 'partial'}
           handleChange={handleAllDlcs}
-          title={t('dlc.installDlcs', 'Install all DLCs')}
-          description={t(
-            'install.dlc.selectAllDescription',
-            'Install every DLC available for this game.'
-          )}
+          title={t('dlc.installDlcs')}
+          description={t('install.dlc.selectAllDescription')}
         />
       </div>
       <div className="InstallModal__dlcsList">

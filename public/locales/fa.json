@@ -191,8 +191,7 @@
         "type": "Type",
         "status": "Status"
       },
-      "title": "Downloads",
-      "ETA": "زمان تخمینی"
+      "title": "Downloads"
     },
     "epic": {
       "offline-notification-body": "به علت آفلاین بودن سرورهای اپیک گیمز سرویسهای آنلاین ممکن است کار نکنند!",

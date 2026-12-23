@@ -19,16 +19,8 @@ export default function StoreStatusWarning() {
 
   const text =
     gameInfo.storeStatus === 'removed'
-      ? t(
-          'store_status_warning.removed',
-          '{{title}} has been removed from Steam.\n\nOnline features may not work, and the game itself may not run.',
-          { title: gameInfo.title }
-        )
-      : t(
-          'store_status_warning.delisted',
-          '{{title}} has been delisted from Steam.\n\nIt should still run, but it may not get updates anymore.',
-          { title: gameInfo.title }
-        )
+      ? t('store_status_warning.removed', { title: gameInfo.title })
+      : t('store_status_warning.delisted', { title: gameInfo.title })
 
   return (
     <Modal
@@ -36,7 +28,7 @@ export default function StoreStatusWarning() {
       size="sm"
       onClose={() => closeStoreStatusWarning(false)}
     >
-      <ModalHeader>{t('store_status_warning.title', 'Attention')}</ModalHeader>
+      <ModalHeader>{t('store_status_warning.title')}</ModalHeader>
       <ModalContent>
         <p className="storeStatusWarning__text">{text}</p>
       </ModalContent>
@@ -45,10 +37,10 @@ export default function StoreStatusWarning() {
           variant="secondary"
           onClick={() => closeStoreStatusWarning(false)}
         >
-          {t('store_status_warning.cancel', 'Cancel')}
+          {t('store_status_warning.cancel')}
         </Button>
         <Button variant="primary" onClick={() => closeStoreStatusWarning(true)}>
-          {t('store_status_warning.agree', 'I Agree')}
+          {t('store_status_warning.agree')}
         </Button>
       </ModalFooter>
     </Modal>

@@ -130,8 +130,8 @@ export default React.memo(function Library(): JSX.Element {
 
   hasHelp(
     'library',
-    t('help.title.library', 'Library'),
-    <p>{t('help.content.library', 'Shows all owned games.')}</p>
+    t('help.title.library'),
+    <p>{t('help.content.library')}</p>
   )
 
   const [layout, setLayout] = useState(storage.getItem('layout') || 'grid')
@@ -461,7 +461,7 @@ export default React.memo(function Library(): JSX.Element {
           <>
             <SectionHeader
               className="librarySectionHeader"
-              title={t('favourites', 'Favourites')}
+              title={t('favourites')}
               subtitle={gamesCount(favourites)}
             />
             <GamesList
@@ -479,9 +479,7 @@ export default React.memo(function Library(): JSX.Element {
             <SectionHeader
               className="librarySectionHeader"
               title={
-                showFavouritesLibrary
-                  ? t('favourites', 'Favourites')
-                  : t('title.allGames', 'All games')
+                showFavouritesLibrary ? t('favourites') : t('title.allGames')
               }
               subtitle={gamesCount(libraryToShow)}
             />
@@ -494,11 +492,11 @@ export default React.memo(function Library(): JSX.Element {
         )}
       </div>
 
-      <Tooltip content={t('library.backToTop', 'Back to top')} asChild>
+      <Tooltip content={t('library.backToTop')} asChild>
         <button
           id="backToTopBtn"
           type="button"
-          aria-label={t('library.backToTop', 'Back to top')}
+          aria-label={t('library.backToTop')}
           onClick={backToTop}
         >
           <ChevronUp size={28} />

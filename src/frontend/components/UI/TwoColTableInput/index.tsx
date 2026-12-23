@@ -97,7 +97,7 @@ export function TableInput({
                 <SvgButton
                   className="tableFieldWrapper__editButton"
                   onClick={() => editRow(row)}
-                  title={t('two_col_table.edit', 'Edit')}
+                  title={t('two_col_table.edit')}
                 >
                   <Icon glyph={Pencil} size="md" />
                 </SvgButton>
@@ -106,7 +106,7 @@ export function TableInput({
                   onClick={() =>
                     saveRows(rowData.filter((other) => other !== row))
                   }
-                  title={t('two_col_table.remove', 'Remove')}
+                  title={t('two_col_table.remove')}
                 >
                   <Icon glyph={Trash2} size="md" />
                 </SvgButton>
@@ -135,8 +135,8 @@ export function TableInput({
         />
         <Button
           variant="ghost"
-          aria-label={t('two_col_table.add', 'Add')}
-          title={t('two_col_table.add', 'Add')}
+          aria-label={t('two_col_table.add')}
+          title={t('two_col_table.add')}
           onClick={addRow}
           icon={<Icon glyph={Plus} size="lg" strokeWidth={2.25} />}
         />
@@ -144,10 +144,7 @@ export function TableInput({
 
       {isDirty && input.key && (
         <p className="tableFieldWrapper__hint">
-          {t(
-            'two_col_table.save_hint',
-            'Changes in this table are not saved automatically. Click the + button'
-          )}
+          {t('two_col_table.save_hint')}
           <Icon glyph={ArrowUp} size="sm" />
         </p>
       )}

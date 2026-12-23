@@ -23,22 +23,13 @@ function FortniteLinuxCopy() {
   return (
     <>
       <span className="fortniteLinuxCopy__body">
-        {t(
-          'anticheat.fortnite_linux.body',
-          "Epic has enabled Easy Anti-Cheat for Linux in Fortnite. Fortnite runs in Zero through Proton on systems that meet Epic's requirements: Secure Boot (using your distro's keys), TPM 2.0, and IOMMU enabled."
-        )}
+        {t('anticheat.fortnite_linux.body')}
       </span>
       <span className="fortniteLinuxCopy__caveat">
-        {t(
-          'anticheat.fortnite_linux.caveat',
-          'Steam Deck and SteamOS are not supported for Fortnite yet.'
-        )}
+        {t('anticheat.fortnite_linux.caveat')}
       </span>
       <span className="fortniteLinuxCopy__trackerNote">
-        {t(
-          'anticheat.fortnite_linux.tracker_note',
-          'AreWeAntiCheatYet may still list Fortnite as unsupported.'
-        )}
+        {t('anticheat.fortnite_linux.tracker_note')}
       </span>
       <Link
         external
@@ -46,7 +37,7 @@ function FortniteLinuxCopy() {
         className="fortniteLinuxCopy__guide"
         onClick={onGuideClick}
       >
-        {t('anticheat.fortnite_linux.guide', "Read Epic's Linux setup guide")}
+        {t('anticheat.fortnite_linux.guide')}
       </Link>
     </>
   )
@@ -75,16 +66,13 @@ export const getFortniteLinuxConfirmOptions = (
   message: <FortniteLinuxCopy />,
   buttons: [
     {
-      text: t(
-        'anticheat.fortnite_linux.continue_installation',
-        'Continue installation'
-      ),
+      text: t('anticheat.fortnite_linux.continue_installation'),
       onClick: () => {
         void handleInstall(path, true)
       }
     },
     {
-      text: t('button.cancel', 'Cancel'),
+      text: t('button.cancel'),
       onClick: () => null
     }
   ]
@@ -149,13 +137,13 @@ export default function Anticheat({
 
   const items = [
     {
-      label: t('anticheat.anticheats', 'Anticheats'),
+      label: t('anticheat.anticheats'),
       value: anticheatInfo.anticheats.length
         ? anticheatInfo.anticheats.join(', ')
-        : t('anticheat.removed', 'Anticheat removed')
+        : t('anticheat.removed')
     },
     {
-      label: t('anticheat.status', 'Status'),
+      label: t('anticheat.status'),
       value: (
         <>
           {anticheatInfo.status}
@@ -163,7 +151,7 @@ export default function Anticheat({
             <>
               {' '}
               <a className="link" href="#" onClick={onLastReferenceClick}>
-                ({t('anticheat.reference', 'Reference')})
+                ({t('anticheat.reference')})
               </a>
             </>
           )}
@@ -174,7 +162,7 @@ export default function Anticheat({
 
   if (platform === 'linux') {
     items.push({
-      label: t('anticheat.source', 'Source'),
+      label: t('anticheat.source'),
       value: (
         <a className="link" href="#" onClick={onAWACYClick}>
           AreWeAntiCheatYet
@@ -187,10 +175,7 @@ export default function Anticheat({
     <>
       {mayNotWork && (
         <p className="anticheatInfo__note">
-          {t(
-            'anticheat.multiplayer_may_not_work',
-            'Multiplayer features may not work due to denied or broken anticheat support.'
-          )}
+          {t('anticheat.multiplayer_may_not_work')}
         </p>
       )}
       <DetailList layout="inline" items={items} />
@@ -201,15 +186,12 @@ export default function Anticheat({
     return (
       <Alert
         className="anticheatInfo anticheatInfo--compact"
-        title={t('anticheat.title', 'This game includes anticheat software')}
+        title={t('anticheat.title')}
         variant={variant}
       >
         {mayNotWork && !expanded && (
           <span className="anticheatInfo__summary">
-            {t(
-              'anticheat.multiplayer_may_not_work',
-              'Multiplayer features may not work due to denied or broken anticheat support.'
-            )}
+            {t('anticheat.multiplayer_may_not_work')}
           </span>
         )}
         <Button
@@ -220,8 +202,8 @@ export default function Anticheat({
           onClick={() => setExpanded((value) => !value)}
         >
           {expanded
-            ? t('install.anticheat.hideDetails', 'Hide details')
-            : t('install.anticheat.details', 'Details')}
+            ? t('install.anticheat.hideDetails')
+            : t('install.anticheat.details')}
         </Button>
         <div
           id={detailsId}
@@ -237,7 +219,7 @@ export default function Anticheat({
   return (
     <Alert
       className="anticheatInfo"
-      title={t('anticheat.title', 'This game includes anticheat software')}
+      title={t('anticheat.title')}
       variant={variant}
     >
       {body}

@@ -185,8 +185,7 @@
         "type": "Тип",
         "status": "Статус"
       },
-      "title": "Преузимања",
-      "ETA": "Процењено време"
+      "title": "Преузимања"
     },
     "epic": {
       "offline-notification-title": "ван мреже",

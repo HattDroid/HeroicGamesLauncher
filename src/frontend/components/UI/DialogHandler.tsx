@@ -65,7 +65,7 @@ const MessageBoxModal: React.FC<MessageBoxModalProps> = function (props) {
         return (
           <>
             <div className="errorDialog contentHeader">
-              {t('box.error.title', 'Error')}:
+              {t('box.error.title')}:
             </div>
             <div className="errorDialog error-box">{message}</div>
           </>

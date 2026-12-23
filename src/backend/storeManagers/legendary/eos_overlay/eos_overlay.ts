@@ -152,14 +152,8 @@ async function install() {
  */
 async function remove(): Promise<boolean> {
   const { response } = await dialog.showMessageBox({
-    title: t(
-      'setting.eosOverlay.removeConfirmTitle',
-      'Confirm overlay removal'
-    ),
-    message: t(
-      'setting.eosOverlay.removeConfirm',
-      'Are you sure you want to uninstall the EOS overlay?'
-    ),
+    title: t('setting.eosOverlay.removeConfirmTitle'),
+    message: t('setting.eosOverlay.removeConfirm'),
     buttons: [t('box.yes'), t('box.no')]
   })
   if (response === 1) {
@@ -179,11 +173,8 @@ async function enable(
 ): Promise<{ wasEnabled: boolean; installNow?: boolean }> {
   if (!isInstalled()) {
     const { response } = await dialog.showMessageBox({
-      title: t('setting.eosOverlay.notInstalledTitle', 'Overlay not installed'),
-      message: t(
-        'setting.eosOverlay.notInstalledMsg',
-        'The EOS overlay is not installed. Do you want to install it now?'
-      ),
+      title: t('setting.eosOverlay.notInstalledTitle'),
+      message: t('setting.eosOverlay.notInstalledMsg'),
       buttons: [t('box.yes'), t('box.no')]
     })
     // Installing the overlay requires some frontend work, so we can't just do it in the backend alone

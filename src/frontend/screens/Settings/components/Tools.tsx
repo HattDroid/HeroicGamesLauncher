@@ -30,9 +30,9 @@ export default function Tools() {
     if (!gameInfo) return
 
     const exe = await window.api.openDialog({
-      buttonLabel: t('box.select.button', 'Select'),
+      buttonLabel: t('box.select.button'),
       properties: ['openFile'],
-      title: t('box.runexe.title', 'Select EXE to run'),
+      title: t('box.runexe.title'),
       defaultPath:
         gameInfo.runner === 'sideload'
           ? undefined
@@ -49,10 +49,7 @@ export default function Tools() {
 
       <SettingRow
         label="Winecfg"
-        description={t(
-          'setting.winecfg.description',
-          'Open the Wine configuration panel for this prefix'
-        )}
+        description={t('setting.winecfg.description')}
       >
         <Button
           data-testid="wineCFG"
@@ -61,33 +58,27 @@ export default function Tools() {
           onClick={() => callTool('winecfg')}
         >
           {running.winecfg
-            ? t('setting.tools.running', 'Running...')
-            : t('setting.tools.open', 'Open')}
+            ? t('setting.tools.running')
+            : t('setting.tools.open')}
         </Button>
       </SettingRow>
 
       <SettingRow
         label="Winetricks"
-        description={t(
-          'setting.winetricks.description',
-          'Install windows libraries and components into this prefix'
-        )}
+        description={t('setting.winetricks.description')}
       >
         <Button
           data-testid="wineTricks"
           variant="secondary"
           onClick={() => setShowWinetricks(true)}
         >
-          {t('setting.tools.open', 'Open')}
+          {t('setting.tools.open')}
         </Button>
       </SettingRow>
 
       <SettingRow
         label={t('setting.runexe.title')}
-        description={t(
-          'setting.runexe.description',
-          'Run any executable inside this prefix, such as an installer'
-        )}
+        description={t('setting.runexe.description')}
       >
         <Button
           variant="secondary"
@@ -95,8 +86,8 @@ export default function Tools() {
           onClick={handleRunExe}
         >
           {running.runExe
-            ? t('setting.tools.running', 'Running...')
-            : t('setting.tools.selectExe', 'Select EXE')}
+            ? t('setting.tools.running')
+            : t('setting.tools.selectExe')}
         </Button>
       </SettingRow>
     </>

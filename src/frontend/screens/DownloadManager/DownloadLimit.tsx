@@ -43,24 +43,18 @@ export default function DownloadLimit() {
     presets.sort((a, b) => a - b)
   }
 
-  const label = t('download-manager.limit.label', 'Download limit')
+  const label = t('download-manager.limit.label')
   // Keep the Latin rate inside its own bidi run when the prefix is translated.
   const isolate = (value: string) => `\u2066${value}\u2069`
-  const unlimitedLabel = t('download-manager.limit.unlimited', 'Unlimited')
+  const unlimitedLabel = t('download-manager.limit.unlimited')
   const limitText = (kbit: number) =>
-    t('download-manager.limit.short', 'Limit {{value}}', {
-      value: isolate(rateText(kbit))
-    })
+    t('download-manager.limit.short', { value: isolate(rateText(kbit)) })
 
   const tooltip = limit
-    ? t(
-        'download-manager.limit.tooltip',
-        'Download limit: {{limit}} (≈ {{speed}})',
-        {
-          limit: isolate(rateText(limit)),
-          speed: isolate(equivalentText(limit, units))
-        }
-      )
+    ? t('download-manager.limit.tooltip', {
+      limit: isolate(rateText(limit)),
+      speed: isolate(equivalentText(limit, units))
+    })
     : label
 
   return (

@@ -100,12 +100,12 @@ const contextMenu = (
     },
     {
       click: () => showAboutWindow(),
-      label: i18next.t('tray.about', 'About')
+      label: i18next.t('tray.about')
     },
     {
       accelerator: platform === 'darwin' ? 'Cmd+R' : 'Ctrl+R',
       click: () => mainWindow.reload(),
-      label: i18next.t('tray.reload', 'Reload')
+      label: i18next.t('tray.reload')
     },
     {
       label: 'Debug',
@@ -114,7 +114,7 @@ const contextMenu = (
     },
     {
       click: () => void handleExit(),
-      label: i18next.t('tray.quit', 'Quit'),
+      label: i18next.t('tray.quit'),
       accelerator: platform === 'darwin' ? 'Cmd+Q' : 'Ctrl+Q'
     }
   ])

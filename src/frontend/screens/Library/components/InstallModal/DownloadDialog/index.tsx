@@ -254,30 +254,21 @@ export default function DownloadDialog({
       await window.api.requestAppSettings()
 
     showDialogModal({
-      title: t(
-        'install.anticheat-warning.title',
-        'Anticheat Broken/Denied'
-      ),
+      title: t('install.anticheat-warning.title'),
       message: allowInstallationBrokenAnticheat ? (
-        t(
-          'install.anticheat-warning.multiplayer_message',
-          'The anticheat support is broken or denied. The game may open but the multiplayer features will not work. Do you want to install it anyway?'
-        )
+        t('install.anticheat-warning.multiplayer_message')
       ) : (
         <AnticheatDisabledMessage />
       ),
       buttons: allowInstallationBrokenAnticheat
         ? [
             {
-              text: t(
-                'install.anticheat-warning.install_anyway',
-                'Yes (I understand the multiplayer features will not work)'
-              ),
+              text: t('install.anticheat-warning.install_anyway'),
               onClick: async () => handleInstall(path, true)
             },
-            { text: t('install.anticheat-warning.cancel', 'No') }
+            { text: t('install.anticheat-warning.cancel') }
           ]
-        : [{ text: t('install.anticheat-warning.ok', 'Ok') }]
+        : [{ text: t('install.anticheat-warning.ok') }]
     })
   }
 
@@ -286,44 +277,28 @@ export default function DownloadDialog({
     ignoreAnticheat: boolean
   ) {
     showDialogModal({
-      title: t(
-        'install.humble-windows-warning.title',
-        'About to install a Humble Bundle game'
-      ),
+      title: t('install.humble-windows-warning.title'),
       message: (
         <div>
-          <p>
-            {t(
-              'install.humble-windows-warning.intro',
-              'Humble Bundle installers may show their own setup wizard or ignore the install path chosen in Zero.'
-            )}
-          </p>
-          <p>
-            {t(
-              'install.humble-windows-warning.pick_folder',
-              'If the installer asks for a folder, choose this exact path so Zero can find the game afterwards:'
-            )}
-          </p>
+          <p>{t('install.humble-windows-warning.intro')}</p>
+          <p>{t('install.humble-windows-warning.pick_folder')}</p>
           <code>{path || installFolder}</code>
         </div>
       ),
       type: 'MESSAGE',
       buttons: [
         {
-          text: t('install.humble-windows-warning.continue', 'Continue'),
+          text: t('install.humble-windows-warning.continue'),
           onClick: () => handleInstall(path, ignoreAnticheat, true)
         },
         {
-          text: t(
-            'install.humble-windows-warning.continue-no-again',
-            "Continue and don't show again"
-          ),
+          text: t('install.humble-windows-warning.continue-no-again'),
           onClick: () => {
             storage.setItem(HUMBLE_WIN_WARNING_KEY, 'true')
             handleInstall(path, ignoreAnticheat, true)
           }
         },
-        { text: t('button.cancel', 'Cancel') }
+        { text: t('button.cancel') }
       ]
     })
   }
@@ -466,14 +441,8 @@ export default function DownloadDialog({
             return
           }
           showDialogModal({
-            title: t(
-              'label.game.not-installable-game',
-              'Game is NOT Installable'
-            ),
-            message: t(
-              'status.gog-goodie',
-              "This game doesn't appear to be installable. Check downloadable content on https://gog.com/account"
-            ),
+            title: t('label.game.not-installable-game'),
+            message: t('status.gog-goodie'),
             buttons: [{ text: tr('box.ok') }],
             type: 'MESSAGE'
           })
@@ -487,16 +456,14 @@ export default function DownloadDialog({
         if (!isZoom) {
           showDialogModal({
             type: 'ERROR',
-            title: tr('box.error.generic.title', 'Error!'),
-            message: `${tr('box.error.generic.message', 'Something Went Wrong!')} ${error}`
+            title: tr('box.error.generic.title'),
+            message: `${tr('box.error.generic.message')} ${error}`
           })
           backdropClick()
           return
         }
         console.error(error)
-        setZoomFilesError(
-          tr('zoom.collections.loadError', 'Could not load the files.')
-        )
+        setZoomFilesError(tr('zoom.collections.loadError'))
       }
       setZoomFilesLoaded(true)
       setIsLoading(false)
@@ -569,12 +536,7 @@ export default function DownloadDialog({
           setSteamRuntime(status)
           if (status.loggedIn || status.savedLogin) {
             setSteamSigningIn(false)
-            setSteamRuntimeMessage(
-              t(
-                'install.steam.windows-signed-in',
-                'Windows Steam is signed in.'
-              )
-            )
+            setSteamRuntimeMessage(t('install.steam.windows-signed-in'))
             void loadSteamLibraries()
           }
         })
@@ -611,20 +573,14 @@ export default function DownloadDialog({
   const installWindowsSteam = () =>
     runSteamRuntimeAction(
       () => window.api.installSteamWineRuntime(),
-      t(
-        'install.steam.windows-installed',
-        'Windows Steam installed. Sign in to it before installing.'
-      )
+      t('install.steam.windows-installed')
     )
 
   const signInWindowsSteam = async () => {
     setSteamSigningIn(true)
     const started = await runSteamRuntimeAction(
       () => window.api.loginSteamWineRuntime(),
-      t(
-        'install.steam.windows-sign-in-opened',
-        'Sign in in the Windows Steam window.'
-      )
+      t('install.steam.windows-sign-in-opened')
     )
     if (!started) setSteamSigningIn(false)
   }
@@ -649,62 +605,45 @@ export default function DownloadDialog({
     steamRuntimeError ||
     steamRuntimeMessage ||
     (needsWindowsSteam && !steamRuntime
-      ? t('install.steam.checking-windows-steam', 'Checking Windows Steam…')
+      ? t('install.steam.checking-windows-steam')
       : needsWindowsSteam && !steamRuntime?.supported
-        ? t(
-            'install.steam.windows-unsupported',
-            'This Aurelia version cannot run Windows Steam.'
-          )
+        ? t('install.steam.windows-unsupported')
         : needsWindowsSteam && !steamRuntime?.installed
-          ? t(
-              'install.steam.windows-not-installed',
-              'Windows Steam is not installed. Install it to play Steam games on macOS.'
-            )
+          ? t('install.steam.windows-not-installed')
           : needsWindowsSteam && !steamSignedIn
-            ? t(
-                'install.steam.windows-not-signed-in',
-                'Sign in to Windows Steam to find its library folders.'
-              )
-            : t(
-                'install.steam-no-libraries',
-                'No Steam library folders found — add a drive in Steam first.'
-              ))
+            ? t('install.steam.windows-not-signed-in')
+            : t('install.steam-no-libraries'))
 
   const steamEmptyActions = (
     <>
       {steamRuntime?.supported &&
         !steamRuntime.installed &&
         steamButton(
-          t('install.steam.install-windows-steam', 'Install Windows Steam'),
+          t('install.steam.install-windows-steam'),
           installWindowsSteam
         )}
       {steamRuntime?.installed &&
         !steamSignedIn &&
         !steamRuntime.running &&
         steamButton(
-          t('install.steam.sign-in-windows-steam', 'Sign in to Windows Steam'),
+          t('install.steam.sign-in-windows-steam'),
           signInWindowsSteam
         )}
       {steamRuntime?.running && !steamSignedIn && (
-        <span>
-          {t(
-            'install.steam.windows-steam-open',
-            'Windows Steam is open. Sign in in that window.'
-          )}
-        </span>
+        <span>{t('install.steam.windows-steam-open')}</span>
       )}
       {steamRuntime?.installed &&
         steamSignedIn &&
         steamButton(
-          t('install.steam.open-windows-steam', 'Open Windows Steam'),
+          t('install.steam.open-windows-steam'),
           signInWindowsSteam
         )}
       {steamButton(
-        t('install.steam.open-settings', 'Open Steam settings'),
+        t('install.steam.open-settings'),
         openSteamSettings
       )}
       {!needsWindowsSteam &&
-        steamButton(t('install.steam.install-steam', 'Install Steam'), () =>
+        steamButton(t('install.steam.install-steam'), () =>
           window.api.openExternalUrl('https://store.steampowered.com/about/')
         )}
     </>
@@ -804,17 +743,15 @@ export default function DownloadDialog({
   const downloadSize = !isSizeKnown
     ? ''
     : zoomFilesError
-      ? '—'
+      ? '-'
       : size(isResuming ? spaceNeeded : sizes.download_size)
 
   function getInstallLabel() {
-    if (!installPath) return t('button.no-path-selected', 'No path selected')
+    if (!installPath) return t('button.no-path-selected')
     if (notEnoughDiskSpace) {
-      return t('button.force-innstall', 'Force Install')
+      return t('button.force-innstall')
     }
-    return isResuming
-      ? t('button.continue', 'Continue Download')
-      : t('button.install')
+    return isResuming ? t('button.continue') : t('button.install')
   }
 
   const zoomSelectionReady = canInstallZoomSelection(
@@ -834,10 +771,7 @@ export default function DownloadDialog({
     isZoom &&
     zoomCollectionsStatus === 'ready' &&
     !hasSelectedGameFile(zoomFiles, selectedZoomFiles)
-      ? tr(
-          'zoom.collections.selectOne',
-          'Select at least one game file to continue.'
-        )
+      ? tr('zoom.collections.selectOne')
       : ''
 
   const showInstallSpinner =
@@ -892,10 +826,10 @@ export default function DownloadDialog({
   }
 
   const tabLabels: Record<InstallTab, string> = {
-    installation: t('install.tabs.installation', 'Installation'),
-    components: t('install.tabs.components', 'Components'),
-    dlcs: t('install.tabs.dlcs', 'DLCs'),
-    wine: t('install.tabs.wine', 'Wine')
+    installation: t('install.tabs.installation'),
+    components: t('install.tabs.components'),
+    dlcs: t('install.tabs.dlcs'),
+    wine: t('install.tabs.wine')
   }
 
   const tabItems: Array<TabItem<InstallTab>> = installTabs.map((value) => ({
@@ -922,26 +856,22 @@ export default function DownloadDialog({
       {downloadSize
         ? sizeChip(
             Download,
-            t('game.downloadSize', 'Download Size'),
+            t('game.downloadSize'),
             downloadSize
           )
-        : loadingChip(
-            t('game.getting-download-size', 'Geting download size')
-          )}
+        : loadingChip(t('game.getting-download-size'))}
       {!isZoom &&
         (downloadSize
           ? sizeChip(
               HardDrive,
-              t('game.installSize', 'Install Size'),
+              t('game.installSize'),
               size(diskSize)
             )
-          : loadingChip(
-              t('game.getting-install-size', 'Geting install size')
-            ))}
+          : loadingChip(t('game.getting-install-size')))}
       {isResuming &&
         sizeChip(
           LoaderCircle,
-          t('status.totalDownloaded', 'Total Downloaded'),
+          t('status.totalDownloaded'),
           `${getProgress(previousProgress)}%`
         )}
     </>
@@ -979,19 +909,19 @@ export default function DownloadDialog({
           pathDialogTitle={t('install.path')}
           pathDialogDefaultPath={getDefaultInstallPath()}
           htmlId="setinstallpath"
-          label={t('install.path', 'Select Install Path')}
+          label={t('install.path')}
           noDeleteButton
           afterInput={
             downloadSize && space ? (
               <span className="smallInputInfo">
                 {validPath && validFlatpakPath && (
                   <>
-                    {t('install.disk-space-left', 'Space Available')}:{' '}
+                    {t('install.disk-space-left')}:{' '}
                     <strong>{space.message}</strong>
                     {!notEnoughDiskSpace && (
                       <>
                         {' - '}
-                        {t('install.space-after-install', 'After Install')}
+                        {t('install.space-after-install')}
                         {': '}
                         <strong>{size(space.free - spaceNeeded)}</strong>
                       </>
@@ -1000,27 +930,18 @@ export default function DownloadDialog({
                 )}
                 {!validPath && (
                   <span className="warning">
-                    {t(
-                      'install.path-not-writtable',
-                      'Warning: path might not be writable.'
-                    )}
+                    {t('install.path-not-writtable')}
                   </span>
                 )}
                 {validPath && !validFlatpakPath && (
                   <span className="error">
-                    {t(
-                      'install.flatpak-path-not-writtable',
-                      'Error: Sandbox access not granted to this path, data loss will occur.'
-                    )}
+                    {t('install.flatpak-path-not-writtable')}
                   </span>
                 )}
                 {validPath && notEnoughDiskSpace && (
                   <span className="warning">
                     {' ('}
-                    {t(
-                      'install.not-enough-disk-space',
-                      'Not enough disk space'
-                    )}
+                    {t('install.not-enough-disk-space')}
                     )
                   </span>
                 )}
@@ -1072,14 +993,14 @@ export default function DownloadDialog({
   )
 
   const componentsContent = (
-    <SettingsCard title={t('sdl.title', 'Select components to Install')}>
+    <SettingsCard title={t('sdl.title')}>
       {sdls.map((sdl: SelectiveDownload, idx: number) => (
         <ToggleSwitch
           key={sdl.name}
           htmlId={`sdls-${idx}`}
           title={
             sdl.required
-              ? `${sdl.name} (${t('install.components.required', 'Required')})`
+              ? `${sdl.name} (${t('install.components.required')})`
               : sdl.name
           }
           description={sdl.description}
@@ -1117,7 +1038,7 @@ export default function DownloadDialog({
             items={tabItems}
             value={activeTab}
             onChange={changeTab}
-            aria-label={t('install.tabs.ariaLabel', 'Install sections')}
+            aria-label={t('install.tabs.ariaLabel')}
             idPrefix="install-tab"
             className="InstallModal__tabs"
             gamepadNavigation
@@ -1190,7 +1111,7 @@ export default function DownloadDialog({
         </Button>
         {!isSteam && (
           <Button variant="secondary" onClick={handleSwitchToImport}>
-            {t('button.import', 'Import Game')}
+            {t('button.import')}
           </Button>
         )}
       </ModalFooter>

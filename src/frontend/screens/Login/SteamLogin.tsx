@@ -33,18 +33,11 @@ export default function SteamLogin(props: Props) {
         aria-labelledby="steam-notice-title"
       >
         <div className="loginInstructions">
-          <strong id="steam-notice-title">
-            {t('steam.notice.title', 'Attention')}
-          </strong>
-          <p>
-            {t(
-              'steam.notice.text',
-              "The Steam client must be installed to use this feature.\n\nSteam support is new, so some games may not start, including games made by Valve, like Half-Life 2.\n\nOnline games may need the Steam client running, and games with anti-cheat probably won't work.\n\nPlease report problems on GitHub."
-            )}
-          </p>
+          <strong id="steam-notice-title">{t('steam.notice.title')}</strong>
+          <p>{t('steam.notice.text')}</p>
         </div>
         <Button variant="primary" autoFocus onClick={() => setAgreed(true)}>
-          {t('steam.notice.agree', 'I Agree')}
+          {t('steam.notice.agree')}
         </Button>
       </div>
     </div>
@@ -90,22 +83,13 @@ function SteamLoginForm({ onClose }: Props) {
   const qrErrorMessage = (code: string) => {
     switch (code) {
       case 'denied':
-        return t(
-          'steam.qr.denied',
-          'The sign-in was declined in the Steam Mobile app.'
-        )
+        return t('steam.qr.denied')
       case 'expired':
-        return t(
-          'steam.qr.expired',
-          'The QR code expired before it was approved. Please try again.'
-        )
+        return t('steam.qr.expired')
       case 'offline':
-        return t(
-          'steam.qr.offline',
-          "Couldn't reach Steam. Check your internet connection."
-        )
+        return t('steam.qr.offline')
       default:
-        return t('steam.qr.error', 'QR sign-in failed. Please try again.')
+        return t('steam.qr.error')
     }
   }
 
@@ -188,12 +172,7 @@ function SteamLoginForm({ onClose }: Props) {
     } else {
       setPhase('idle')
       if (result.error !== 'cancelled') {
-        setError(
-          t(
-            'steam.error',
-            'Login failed. Check your credentials and Steam Guard code.'
-          )
-        )
+        setError(t('steam.error'))
       }
       startQr()
     }
@@ -211,12 +190,12 @@ function SteamLoginForm({ onClose }: Props) {
 
   const primaryLabel = () => {
     if (phase === 'guard') {
-      return t('steam.submitCode', 'Submit code')
+      return t('steam.submitCode')
     }
     if (busy) {
-      return t('button.loading', 'Loading')
+      return t('button.loading')
     }
-    return t('button.login', 'Login')
+    return t('button.login')
   }
 
   const primaryDisabled =
@@ -224,25 +203,21 @@ function SteamLoginForm({ onClose }: Props) {
   const onPrimary = phase === 'guard' ? handleSubmitCode : handleLogin
 
   const guardLabel =
-    guardKind === 'email'
-      ? t('steam.guard.email', 'Enter the code sent to your email')
-      : t('steam.guard.device', 'Enter your Steam Guard code')
+    guardKind === 'email' ? t('steam.guard.email') : t('steam.guard.device')
 
   const spinner = <Icon glyph={RefreshCw} size="sm" className="lucide-spin" />
 
   return (
     <LoginModal onClose={onClose} className="steam-login-modal">
         <div className="loginInstructions">
-          <strong>{t('steam.welcome', 'Sign in to Steam')}</strong>
+          <strong>{t('steam.welcome')}</strong>
         </div>
 
         <div className="steam-login-body">
           {authenticated && (
             <div className="steam-login-success" role="status">
               <Icon glyph={RefreshCw} size="lg" className="lucide-spin" />
-              <p className="steam-status">
-                {t('steam.loadingLibrary', 'Signed in, loading your library…')}
-              </p>
+              <p className="steam-status">{t('steam.loadingLibrary')}</p>
             </div>
           )}
           <div
@@ -251,29 +226,29 @@ function SteamLoginForm({ onClose }: Props) {
           >
             <div className="steam-login-column steam-credentials">
               <span className="steam-section-title">
-                {t('steam.accountName', 'Sign in with account name')}
+                {t('steam.accountName')}
               </span>
               <label className="steam-field-label" htmlFor="steam-username">
-                {t('steam.username', 'Username')}
+                {t('steam.username')}
               </label>
               <input
                 id="steam-username"
                 type="text"
                 className="sid-input"
-                placeholder={t('steam.username', 'Username')}
+                placeholder={t('steam.username')}
                 value={username}
                 autoFocus
                 disabled={busy}
                 onChange={(e) => setUsername(e.target.value)}
               />
               <label className="steam-field-label" htmlFor="steam-password">
-                {t('steam.password', 'Password')}
+                {t('steam.password')}
               </label>
               <input
                 id="steam-password"
                 type="password"
                 className="sid-input"
-                placeholder={t('steam.password', 'Password')}
+                placeholder={t('steam.password')}
                 value={password}
                 disabled={busy}
                 onChange={(e) => setPassword(e.target.value)}
@@ -297,10 +272,7 @@ function SteamLoginForm({ onClose }: Props) {
                     id="steam-guard"
                     type="text"
                     className="sid-input"
-                    placeholder={t(
-                      'steam.guard.placeholder',
-                      'Steam Guard code'
-                    )}
+                    placeholder={t('steam.guard.placeholder')}
                     value={code}
                     autoFocus
                     onChange={(e) => setCode(e.target.value)}
@@ -313,17 +285,14 @@ function SteamLoginForm({ onClose }: Props) {
 
               {phase === 'device' && (
                 <Alert variant="info">
-                  {t(
-                    'steam.guard.deviceConfirmation',
-                    'Approve this sign-in in your Steam Mobile app.'
-                  )}
+                  {t('steam.guard.deviceConfirmation')}
                 </Alert>
               )}
 
               {phase === 'submitting' && (
                 <p className="steam-status">
                   {spinner}
-                  {statusMessage ?? t('steam.signingIn', 'Signing in…')}
+                  {statusMessage ?? t('steam.signingIn')}
                 </p>
               )}
 
@@ -343,9 +312,7 @@ function SteamLoginForm({ onClose }: Props) {
             <div className="steam-login-divider" role="separator"></div>
 
             <div className="steam-login-column steam-qr-column">
-              <span className="steam-section-title">
-                {t('steam.qr.title', 'Or sign in with QR')}
-              </span>
+              <span className="steam-section-title">{t('steam.qr.title')}</span>
               {qrUrl && !qrScanned ? (
                 <div className="steam-qr-code">
                   <QRCodeSVG value={qrUrl} size={200} marginSize={2} />
@@ -354,15 +321,7 @@ function SteamLoginForm({ onClose }: Props) {
                 <div className="steam-qr-placeholder">{spinner}</div>
               )}
               <p className="steam-qr-caption">
-                {qrScanned
-                  ? t(
-                      'steam.qr.scanned',
-                      'Scanned, approve the sign-in in your Steam Mobile app.'
-                    )
-                  : t(
-                      'steam.qr.caption',
-                      'Use the Steam Mobile App to sign in via QR'
-                    )}
+                {qrScanned ? t('steam.qr.scanned') : t('steam.qr.caption')}
               </p>
               {qrError && <Alert variant="error">{qrError}</Alert>}
             </div>

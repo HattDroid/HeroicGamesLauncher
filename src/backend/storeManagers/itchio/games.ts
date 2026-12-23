@@ -140,8 +140,8 @@ interface FetchCavesResult {
 // butlerd retains caves across Zero restarts, so a previous uninstall
 // from Zero's UI may leave a cave behind that makes a fresh
 // Install.Queue fail with "That upload is already installed!". But a cave
-// can also point at a LIVE install Zero doesn't track — e.g. a sibling
-// game adopted by an import scan that the itch.io app owns — and hard-
+// can also point at a LIVE install Zero doesn't track, e.g. a sibling
+// game adopted by an import scan that the itch.io app owns, and hard-
 // uninstalling that would silently delete its files. So: adopt any cave
 // whose install folder still exists on disk, and only clear caves whose
 // folder is actually gone.
@@ -198,7 +198,7 @@ async function adoptOrClearExistingCaves(
 // the chosen executable IS the installer (e.g. the itch.io upload ships
 // an installer rather than a ready-to-run game), so we can warn the user
 // and pass silent-install args. We deliberately do NOT require a word
-// boundary before the keyword — itch.io devs commonly concatenate the
+// boundary before the keyword, itch.io devs commonly concatenate the
 // game title with "Installer" (e.g. OctodadInstallerV1.5.3.exe).
 const WINDOWS_INSTALLER_EXE_RE = /(setup|install)/i
 const WINDOWS_UNINSTALLER_RE = /uninst/i
@@ -346,7 +346,7 @@ interface InstallLocationsScanResult {
 // A folder installed by the itch.io app carries a butlerd receipt at
 // `.itch/receipt.json.gz`. For those we register the folder's parent as a
 // butlerd install location and run Install.Locations.Scan, which re-creates
-// the cave from the receipt — so the imported game gets working updates and
+// the cave from the receipt, so the imported game gets working updates and
 // uninstall, exactly as if Zero had installed it. Returns false when no
 // cave could be adopted (caller falls back to the cave-less import).
 async function adoptCaveFromScan(
@@ -498,7 +498,7 @@ async function importGame(
 // Per-call closure-bound progress emitter. butlerd fires Progress
 // several times per second; throttle the log output (once per percent
 // step or every 2s) so install.log stays readable. Frontend messages
-// are not throttled — the progress bar can absorb the rate.
+// are not throttled, the progress bar can absorb the rate.
 function createProgressEmitter(
   appName: string,
   action: 'installing' | 'updating',
@@ -548,7 +548,7 @@ async function closeWriter(writer: LogWriter): Promise<void> {
 // After butlerd finishes an install/update, resolve the real install folder
 // and executable from the cave, then persist them to BOTH the in-memory
 // library and the on-disk cache. The persist (setLibraryInstallState) must
-// run AFTER the install fields are set — otherwise the cache is left with
+// run AFTER the install fields are set, otherwise the cache is left with
 // `is_installed: true` but empty install info / no caveId, which breaks
 // launch and uninstall after a restart.
 async function persistInstalledCave(
@@ -787,7 +787,7 @@ async function maybePrepareInstallerLaunch(
   args: string[]
 ): Promise<string[] | null> {
   const settings = await getAppSettings(cached.app_name)
-  // User-overridden target wins — don't second-guess it.
+  // User-overridden target wins, don't second-guess it.
   if (settings.targetExe) return args
 
   const executable = cached.install?.executable
@@ -808,14 +808,8 @@ async function maybePrepareInstallerLaunch(
   if (mainWindow) {
     const { response } = await dialog.showMessageBox(mainWindow, {
       type: 'warning',
-      title: i18next.t(
-        'box.warning.itchio.installer.title',
-        'Installer detected'
-      ),
-      message: i18next.t(
-        'box.warning.itchio.installer.message',
-        'Zero detected that the executable for "{{title}}" is an installer ({{exe}}).\n\nZero will try to run it silently and install the game into:\n{{path}}\n\nIf the game does not launch afterwards, open the game settings > Advanced > Alternative exe and pick the actual game executable.\n\nContinue launching?',
-        {
+      title: i18next.t('box.warning.itchio.installer.title'),
+      message: i18next.t('box.warning.itchio.installer.message', {
           title: cached.title,
           exe: basename(executable),
           path: installPath,
@@ -824,7 +818,7 @@ async function maybePrepareInstallerLaunch(
           interpolation: { escapeValue: false }
         }
       ),
-      buttons: [i18next.t('box.yes', 'Yes'), i18next.t('box.no', 'No')],
+      buttons: [i18next.t('box.yes'), i18next.t('box.no')],
       defaultId: 0,
       cancelId: 1
     })
@@ -902,7 +896,7 @@ async function moveInstall(
   return { status: 'done' }
 }
 
-// Queue a butlerd operation against the EXISTING cave only — passing a
+// Queue a butlerd operation against the EXISTING cave only, passing a
 // game/upload here would let butlerd switch the install to whatever upload
 // the lenient install-info picked (possibly a different variant or even
 // platform); with just the caveId butlerd sticks to the upload the cave
@@ -968,7 +962,7 @@ async function performCaveOperation(
   }
 }
 
-async function repair(appName: string): Promise<ExecResult> {
+async func)ion repair(appName: string): Promise<ExecResult> {
   const cached = getItchioLibraryGameInfo(appName)
   if (!cached?.is_installed) {
     return { stdout: '', stderr: `${appName} is not installed` }

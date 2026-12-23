@@ -60,10 +60,7 @@ export function BuildSelector({
     <>
       <label htmlFor="buildsSelectorToggle">
         <ToggleSwitch
-          title={`${t(
-            'game.builds.toggle',
-            'Keep the game at specific version'
-          )}`}
+          title={`${t('game.builds.toggle')}`}
           htmlId="buildsSelectorToggle"
           value={!!selectedBuild}
           handleChange={() => {
@@ -78,7 +75,7 @@ export function BuildSelector({
 
       {!!selectedBuild && !!gameBuilds.length && (
         <SelectField
-          label={`${t('game.builds.buildsSelector', 'Select game version')}`}
+          label={`${t('game.builds.buildsSelector')}`}
           htmlId="buildsSelectorField"
           value={selectedBuild}
           disabled={gameBuilds.length <= 1}
@@ -87,7 +84,7 @@ export function BuildSelector({
           {gameBuilds.map((build) => (
             <option key={`build-${build.build_id}`} value={build.build_id}>
               <>
-                {t('game.builds.version', 'Version')} {build.version_name} -{' '}
+                {t('game.builds.version')} {build.version_name} -{' '}
                 {getFormattedDate(build.date_published)}
               </>
             </option>
@@ -137,10 +134,7 @@ export function BranchSelector({
               value={branchPassword}
               type={'password'}
               onChange={(newValue) => setBranchPassword(newValue)}
-              placeholder={t(
-                'game.branch.password',
-                'Set private channel password'
-              )}
+              placeholder={t('game.branch.password')}
             />
           </ModalContent>
           <ModalFooter>
@@ -154,7 +148,7 @@ export function BranchSelector({
                   })
               }}
             >
-              {tr('box.ok', 'OK')}
+              {tr('box.ok')}
             </Button>
             <Button
               variant="secondary"
@@ -163,14 +157,14 @@ export function BranchSelector({
                 setBranchPassword(savedBranchPassword)
               }}
             >
-              {tr('button.cancel', 'Cancel')}
+              {tr('button.cancel')}
             </Button>
           </ModalFooter>
         </Modal>
       )}
 
       <SelectField
-        label={t('game.branch.select', 'Select beta channel')}
+        label={t('game.branch.select')}
         htmlId="modify-branches"
         value={String(branch)}
         onChange={(e) => {
@@ -186,14 +180,11 @@ export function BranchSelector({
       >
         {branches.map((branch) => (
           <option value={String(branch)} key={String(branch)}>
-            {branch || t('game.branch.disabled', 'Disabled')}
+            {branch || t('game.branch.disabled')}
           </option>
         ))}
         <option value={'heroic-update-passwordOption'}>
-          {t(
-            'game.branch.setPrivateBranchPassword',
-            'Set private channel password'
-          )}
+          {t('game.branch.setPrivateBranchPassword')}
         </option>
       </SelectField>
     </div>
@@ -240,7 +231,7 @@ export function GameLanguageSelector({
 
   return (
     <SelectField
-      label={`${t('game.language', 'Language')}:`}
+      label={`${t('game.language')}:`}
       htmlId="languagePick"
       value={installLanguage}
       disabled={installLanguages?.length === 1}
@@ -284,11 +275,11 @@ export function SteamLibrarySelector({
 }: SteamLibrarySelectorProps) {
   const { t } = useTranslation('gamepage')
   const label =
-    customLabel ?? t('install.steam-path', 'Install Path (Steam library)')
+    customLabel ?? t('install.steam-path')
 
   const sourceLabel = (library: SteamInstallLibrary) =>
     library.source === 'windows'
-      ? ` (${t('install.steam-windows-library', 'Windows Steam')})`
+      ? ` (${t('install.steam-windows-library')})`
       : ''
 
   if (!libraries.length) {
@@ -296,10 +287,7 @@ export function SteamLibrarySelector({
       <div className="InstallModal__steamLibraryNotice">
         <span>
           {emptyMessage ??
-            t(
-              'install.steam-no-libraries',
-              'No Steam library folders found — add a drive in Steam first.'
-            )}
+            t('install.steam-no-libraries')}
         </span>
         {emptyActions && (
           <div className="InstallModal__steamLibraryActions">
@@ -314,18 +302,10 @@ export function SteamLibrarySelector({
     const library = libraries[0]
     return (
       <div className="InstallModal__steamLibraryNotice">
-        <span>
-          {t(
-            'install.steam-single-library',
-            'This game will be installed on your Steam library'
-          )}
-        </span>
+        <span>{t('install.steam-single-library')}</span>
         <span className="smallInputInfo">
           {library.free_bytes !== null
-            ? `${library.path} (${size(library.free_bytes)} ${t(
-                'install.free',
-                'free'
-              )})${sourceLabel(library)}`
+            ? `${library.path} (${size(library.free_bytes)} ${t('install.free')})${sourceLabel(library)}`
             : `${library.path}${sourceLabel(library)}`}
         </span>
       </div>
@@ -333,7 +313,7 @@ export function SteamLibrarySelector({
   }
 
   // Guard against a value that isn't (yet) one of the options, which MUI warns
-  // about — fall back to the first library.
+  // about, fall back to the first library.
   const value = libraries.some((lib) => lib.path === selectedPath)
     ? selectedPath
     : libraries[0].path
@@ -348,10 +328,7 @@ export function SteamLibrarySelector({
       {libraries.map((lib) => (
         <option key={lib.path} value={lib.path}>
           {lib.free_bytes !== null
-            ? `${lib.path}  (${size(lib.free_bytes)} ${t(
-                'install.free',
-                'free'
-              )})${sourceLabel(lib)}`
+            ? `${lib.path}  (${size(lib.free_bytes)} ${t('install.free')})${sourceLabel(lib)}`
             : `${lib.path}${sourceLabel(lib)}`}
         </option>
       ))}

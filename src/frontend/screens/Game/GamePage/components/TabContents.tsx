@@ -53,25 +53,25 @@ export function HowLongToBeat({ info }: Props) {
   const openWebLink = gameWebLink
     ? () => createNewWindow(gameWebLink)
     : undefined
-  const hours = (value: number) => `${value} ${t('hours', 'Hours')}`
+  const hours = (value: number) => `${value} ${t('hours')}`
 
   return (
     <div className="howLongToBeat">
       <StatCard
         glyph={Flag}
-        label={t('how-long-to-beat.main-story', 'Main Story')}
+        label={t('how-long-to-beat.main-story')}
         value={hours(mainStory)}
         onClick={openWebLink}
       />
       <StatCard
         glyph={ListChecks}
-        label={t('how-long-to-beat.main-plus-extras', 'Main + Extras')}
+        label={t('how-long-to-beat.main-plus-extras')}
         value={hours(mainExtra)}
         onClick={openWebLink}
       />
       <StatCard
         glyph={Trophy}
-        label={t('how-long-to-beat.completionist', 'Completionist')}
+        label={t('how-long-to-beat.completionist')}
         value={hours(completionist)}
         onClick={openWebLink}
       />
@@ -171,11 +171,11 @@ export const CompatibilityInfo = ({ gameInfo }: CompatibilityInfoProps) => {
 
     items.push({
       glyph: Wine,
-      label: t('info.protondb-compatibility-info', 'Proton Compatibility Tier'),
+      label: t('info.protondb-compatibility-info'),
       value:
         steamInfo.compatibilityLevel.charAt(0).toUpperCase() +
         steamInfo.compatibilityLevel.slice(1),
-      title: t('info.clickToOpen', 'Click to open'),
+      title: t('info.clickToOpen'),
       onClick: () => createNewWindow(protonDBurl)
     })
   }
@@ -185,15 +185,15 @@ export const CompatibilityInfo = ({ gameInfo }: CompatibilityInfoProps) => {
       STEAM_DECK_LEVELS[steamInfo.steamDeckCatagory ?? 3] ??
       STEAM_DECK_LEVELS[0]
     const labels = [
-      t('info.steamdeck.unknown', 'Unknown'),
-      t('info.steamdeck.unsupported', 'Unsupported'),
-      t('info.steamdeck.playable', 'Playable'),
-      t('info.steamdeck.verified', 'Verified')
+      t('info.steamdeck.unknown'),
+      t('info.steamdeck.unsupported'),
+      t('info.steamdeck.playable'),
+      t('info.steamdeck.verified')
     ]
 
     items.push({
       glyph: level.glyph,
-      label: t('info.steamdeck-compatibility-info', 'SteamDeck Compatibility'),
+      label: t('info.steamdeck-compatibility-info'),
       value: (
         <span className="steamDeckCompat" style={{ color: level.color }}>
           {labels[steamInfo.steamDeckCatagory ?? 3] ?? labels[0]}
@@ -255,20 +255,20 @@ export const DlcList = ({ dlcs, onChange }: DlcListProps) => {
       return {
         className: 'notBought',
         icon: <ShoppingCart />,
-        label: t('info.dlc.notBought', 'Not owned')
+        label: t('info.dlc.notBought')
       }
     }
     if (dlc.disabled) {
       return {
         className: 'notInstalled',
         icon: <Ban />,
-        label: t('info.dlc.disabled', 'Disabled — click to enable')
+        label: t('info.dlc.disabled')
       }
     }
     return {
       className: 'installed',
       icon: <CircleCheck />,
-      label: t('info.dlc.enabled', 'Enabled — click to disable')
+      label: t('info.dlc.enabled')
     }
   }
 
@@ -298,8 +298,8 @@ export const DlcList = ({ dlcs, onChange }: DlcListProps) => {
               <NavLink
                 className="steamDlcStoreBtn"
                 to={dlcStorePage(dlc.storeUrl)}
-                title={t('button.steamStore', 'Open Steam Page')}
-                aria-label={t('button.steamStore', 'Open Steam Page')}
+                title={t('button.steamStore')}
+                aria-label={t('button.steamStore')}
               >
                 <ExternalLink />
               </NavLink>
@@ -336,7 +336,7 @@ export const DownloadSizeInfo = ({ gameInfo }: DownloadSizeInfoProps) => {
           items={[
             {
               glyph: Package,
-              label: t('info.third-party-app', 'Third-Party Manager'),
+              label: t('info.third-party-app'),
               value: gameInfo.isEAManaged
                 ? 'EA app'
                 : gameInfo.thirdPartyManagedApp
@@ -353,17 +353,17 @@ export const DownloadSizeInfo = ({ gameInfo }: DownloadSizeInfoProps) => {
   const items: DetailItem[] = [
     {
       glyph: CloudDownload,
-      label: t('game.downloadSize', 'Download Size'),
+      label: t('game.downloadSize'),
       value: downloadSize
         ? size(Number(downloadSize))
-        : `${t('game.getting-download-size', 'Geting download size')}...`
+        : `${t('game.getting-download-size')}...`
     },
     {
       glyph: HardDrive,
-      label: t('game.installSize', 'Install Size'),
+      label: t('game.installSize'),
       value: installSize
         ? size(Number(installSize))
-        : `${t('game.getting-install-size', 'Geting install size')}...`
+        : `${t('game.getting-install-size')}...`
     }
   ]
 
@@ -388,7 +388,7 @@ export const HLTB = () => {
     <Panel tone="glass" className="hltbWrapper">
       <h3 className="extraTab__title">
         <Icon glyph={Gauge} size="sm" />
-        {t('howLongToBeat', 'How Long To Beat')}
+        {t('howLongToBeat')}
       </h3>
       <HowLongToBeat info={howlongtobeat} />
     </Panel>
@@ -414,7 +414,7 @@ export const ReportIssue = ({ gameInfo }: ReportIssueProps) => {
       onClick={() => openGameLogsModal(gameInfo)}
       icon={<Icon glyph={TriangleAlert} size="md" />}
     >
-      {t('report_problem', 'Report a problem running this game')}
+      {t('report_problem')}
     </Button>
   )
 }
@@ -442,7 +442,7 @@ export const Scores = ({ gameInfo }: ScoresProps) => {
   const metacriticScore = metacritic?.score || gameExtraInfo?.score
 
   const title = gameInfo.overrides?.title || gameInfo.title
-  const clickToOpen = t('info.clickToOpen', 'Click to open')
+  const clickToOpen = t('info.clickToOpen')
 
   const query = encodeURIComponent(title)
   // The page of the game, or a search for it
@@ -495,7 +495,7 @@ export const Scores = ({ gameInfo }: ScoresProps) => {
     )
   ]
 
-  const notAvailable = t('info.scoreNotAvailable', 'Not available')
+  const notAvailable = t('info.scoreNotAvailable')
   const emptyItems: DetailItem[] = [
     { label: 'Open Critic', value: notAvailable },
     { label: 'MetaCritic', value: notAvailable }
@@ -506,9 +506,7 @@ export const Scores = ({ gameInfo }: ScoresProps) => {
 
   return (
     <section className="gameScores gamePage__infoColumn">
-      <h3 className="gamePage__infoTitle">
-        {t('info.game-scores', 'Game Scores')}
-      </h3>
+      <h3 className="gamePage__infoTitle">{t('info.game-scores')}</h3>
       <DetailList layout="inline" items={items.length ? items : emptyItems} />
     </section>
   )

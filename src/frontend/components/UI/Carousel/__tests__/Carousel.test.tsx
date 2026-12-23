@@ -6,21 +6,6 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import Carousel from '..'
 import type { CarouselImage } from '..'
 
-jest.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (
-      _key: string,
-      fallback: string,
-      options?: Record<string, string | number>
-    ) =>
-      options
-        ? fallback.replace(/\{\{(\w+)\}\}/g, (_match, name: string) =>
-            String(options[name] ?? '')
-          )
-        : fallback
-  })
-}))
-
 const images: CarouselImage[] = [
   { src: 'https://example.com/screenshot-1.jpg', alt: 'Screenshot 1' },
   { src: 'https://example.com/screenshot-2.jpg', alt: 'Screenshot 2' }

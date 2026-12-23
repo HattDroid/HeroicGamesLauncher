@@ -174,8 +174,7 @@
         "queue-time": "Added at",
         "type": "Type"
       },
-      "title": "Downloads",
-      "ETA": "Təxmini vaxt"
+      "title": "Downloads"
     },
     "epic": {
       "offline-notification-body": "Epic Games serverləri oflayn olduğu üçün onlayn xidmətlər tam işləməyə bilər!",

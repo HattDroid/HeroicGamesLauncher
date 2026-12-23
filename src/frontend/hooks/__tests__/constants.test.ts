@@ -1,11 +1,10 @@
 /**
  * @jest-environment jsdom
  */
-import type { TFunction } from 'i18next'
+import i18next from 'i18next'
 import { getStatusLabel } from '../constants'
 
-const t = ((key: string, fallback?: string) =>
-  fallback ?? key) as unknown as TFunction<'gamepage'>
+const t = i18next.getFixedT('en', 'gamepage')
 
 describe('getStatusLabel', () => {
   it('shows the download percent while installing', () => {

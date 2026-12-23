@@ -9,12 +9,6 @@ import GameContext from '../../../GameContext'
 import SettingsContext from 'frontend/screens/Settings/SettingsContext'
 import MainButton from '../MainButton'
 
-jest.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (key: string, fallback?: string) => fallback ?? key
-  })
-}))
-
 const mockReact = React
 
 jest.mock('frontend/components/UI', () => ({
@@ -141,7 +135,7 @@ describe('MainButton verbose logs', () => {
 
     expect(screen.queryByRole('button', { name: 'Play with logs' })).toBeNull()
 
-    fireEvent.click(screen.getByRole('button', { name: 'label.playing.start' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Play' }))
 
     expect(handlePlay).toHaveBeenCalledWith(gameInfo)
     expect(setSetting).not.toHaveBeenCalled()

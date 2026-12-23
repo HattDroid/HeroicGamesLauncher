@@ -19,15 +19,6 @@ jest.mock('react-router-dom', () => ({
     )
 }))
 
-let mockUnknownError = 'Unknown error'
-
-jest.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (key: string, fallback?: string) =>
-      key === 'error.unknown-error' ? mockUnknownError : (fallback ?? key)
-  })
-}))
-
 let mockLogTooLarge = false
 
 jest.mock('../../AppErrorBoundary/logReport', () => ({
@@ -97,7 +88,6 @@ describe('AppErrorPanel inline', () => {
 
   beforeEach(() => {
     mockLogTooLarge = false
-    mockUnknownError = 'Unknown error'
     writeText = jest.fn(async () => undefined)
 
     global.ResizeObserver = class {
@@ -236,14 +226,12 @@ describe('AppErrorPanel inline', () => {
     expect(document.querySelector('.AppError__context')).toBeNull()
   })
 
-  it('uses the translated unknown error copy', () => {
-    mockUnknownError = 'Erro desconhecido'
-
+  it('shows a text for an unknown error', () => {
     renderPanel({ error: undefined })
 
     expect(document.querySelector('.AppError__error')).toBeNull()
     expect(document.querySelector('.AppError__stack')?.textContent).toContain(
-      'Erro desconhecido'
+      'Unknown error'
     )
   })
 

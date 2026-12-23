@@ -49,12 +49,10 @@ export default function SteamGridDBPicker({
             }))
         setGrids(results)
         if (results.length === 0) {
-          setError(
-            t('steamgriddb.error.no-grids', 'No covers found for this game.')
-          )
+          setError(t('steamgriddb.error.no-grids'))
         }
       } catch (err) {
-        setError(t('steamgriddb.error.grids', 'Failed to fetch grids'))
+        setError(t('steamgriddb.error.grids'))
         console.error(err)
       } finally {
         setLoading(false)
@@ -77,15 +75,10 @@ export default function SteamGridDBPicker({
         if (results.length === 1) {
           void handleSelectGame(results[0].id)
         } else if (results.length === 0) {
-          setError(t('steamgriddb.error.no-games', 'No games found.'))
+          setError(t('steamgriddb.error.no-games'))
         }
       } catch (err) {
-        setError(
-          t(
-            'steamgriddb.error.search',
-            'Failed to search for games, please check your SteamGridDB API key and try again'
-          )
-        )
+        setError(t('steamgriddb.error.search'))
         console.error(err)
       } finally {
         setLoading(false)
@@ -115,7 +108,7 @@ export default function SteamGridDBPicker({
               <Icon glyph={ArrowLeft} size="md" />
             </Button>
           )}
-          <h3>{t('steamgriddb.picker.title', 'SteamGridDB covers')}</h3>
+          <h3>{t('steamgriddb.picker.title')}</h3>
         </div>
         <Button variant="primary" className="is-ghost" onClick={onClose}>
           <Icon glyph={X} size="md" />
@@ -125,7 +118,7 @@ export default function SteamGridDBPicker({
       {!selectedGameId && (
         <TextInputWithIconField
           htmlId="steamgriddb-search"
-          label={t('steamgriddb.picker.search', 'Search game')}
+          label={t('steamgriddb.picker.search')}
           value={query}
           onChange={setQuery}
           icon={<Icon glyph={Search} size="sm" />}
@@ -148,7 +141,7 @@ export default function SteamGridDBPicker({
 
       {!loading && games.length > 1 && !selectedGameId && (
         <div className="SteamGridDBPicker__games">
-          <h4>{t('steamgriddb.picker.select-game', 'Select a game:')}</h4>
+          <h4>{t('steamgriddb.picker.select-game')}</h4>
           <ul>
             {games.map((game) => (
               <li

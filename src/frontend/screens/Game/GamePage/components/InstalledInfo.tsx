@@ -47,7 +47,7 @@ const InstalledInfo = ({ gameInfo }: Props) => {
   if (installPlatform === 'Browser') {
     items.push({
       glyph: MonitorPlay,
-      label: t('info.installedPlatform', 'Installed platform'),
+      label: t('info.installedPlatform'),
       value: installPlatform
     })
 
@@ -77,7 +77,7 @@ const InstalledInfo = ({ gameInfo }: Props) => {
 
   items.push({
     glyph: MonitorPlay,
-    label: t('info.installedPlatform', 'Installed platform'),
+    label: t('info.installedPlatform'),
     value: installPlatform === 'osx' ? 'macOS' : installPlatform
   })
 
@@ -91,14 +91,14 @@ const InstalledInfo = ({ gameInfo }: Props) => {
 
   items.push({
     glyph: Wifi,
-    label: t('info.canRunOffline', 'Online Required'),
+    label: t('info.canRunOffline'),
     value: t(canRunOffline ? 'box.no' : 'box.yes')
   })
 
   if (isThirdParty) {
     items.push({
       glyph: Package,
-      label: t('info.third-party-app', 'Third-Party Manager'),
+      label: t('info.third-party-app'),
       value: gameInfo.isEAManaged ? 'EA app' : gameInfo.thirdPartyManagedApp
     })
   } else if (appLocation) {
@@ -106,7 +106,7 @@ const InstalledInfo = ({ gameInfo }: Props) => {
       glyph: FolderOpen,
       label: t('info.path'),
       value: <span className="truncatedPath">{appLocation}</span>,
-      title: t('info.clickToOpen', 'Click to open'),
+      title: t('info.clickToOpen'),
       onClick: () => window.api.openFolder(appLocation)
     })
   }
@@ -131,15 +131,15 @@ const InstalledInfo = ({ gameInfo }: Props) => {
     if (wineVersion.type === 'crossover') {
       items.push({
         glyph: Wine,
-        label: t2('setting.winecrossoverbottle', 'Bottle'),
+        label: t2('setting.winecrossoverbottle'),
         value: wineCrossoverBottle
       })
     } else if (winePrefix) {
       items.push({
         glyph: FolderOpen,
-        label: t2('setting.wineprefix', 'WinePrefix'),
+        label: t2('setting.wineprefix'),
         value: <span className="truncatedPath">{winePrefix}</span>,
-        title: t('info.clickToOpen', 'Click to open'),
+        title: t('info.clickToOpen'),
         onClick: () => window.api.openFolder(winePrefix)
       })
     }

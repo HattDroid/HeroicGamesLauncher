@@ -206,8 +206,7 @@
         "type": "Tipo",
         "status": "Stato"
       },
-      "title": "Download",
-      "ETA": "Tempo stimato"
+      "title": "Download"
     },
     "epic": {
       "offline-notification-body": "I servizi online potrebbero non funzionare completamente poiché i server di Epic Games sono offline!",
@@ -604,7 +603,6 @@
             "content": "Vuoi davvero caricare \"{{name}}\"?",
             "title": "Caricare file di log?"
           },
-          "delete": "Richiedi cancellazione log file",
           "done": {
             "content": "Caricato su {{url}} (URL copiato negli appunti)",
             "title": "Caricamento completato"

@@ -736,15 +736,10 @@ async function prepareWineLaunch(
     )
     if (!bottleExists) {
       showDialogBoxModalAuto({
-        title: i18next.t(
-          'box.error.cx-bottle-not-found.title',
-          'CrossOver bottle not found'
-        ),
-        message: i18next.t(
-          'box.error.cx-bottle-not-found.message',
-          `The CrossOver bottle "{{bottle_name}}" does not exist, can't launch!`,
-          { bottle_name: gameSettings.wineCrossoverBottle }
-        ),
+        title: i18next.t('box.error.cx-bottle-not-found.title'),
+        message: i18next.t('box.error.cx-bottle-not-found.message', {
+          bottle_name: gameSettings.wineCrossoverBottle
+        }),
         type: 'ERROR'
       })
       return {

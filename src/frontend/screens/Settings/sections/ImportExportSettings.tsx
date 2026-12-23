@@ -109,11 +109,8 @@ export default function ImportExportSettings() {
 
   function confirmRollback() {
     showDialogModal({
-      title: t('import-export.rollback.confirm-title', 'Rollback last import?'),
-      message: t(
-        'import-export.rollback.confirm-message',
-        'This will revert settings, logins and library changes made by the last import. This cannot be undone.'
-      ),
+      title: t('import-export.rollback.confirm-title'),
+      message: t('import-export.rollback.confirm-message'),
       buttons: [
         { text: t('box.yes'), onClick: () => void runRollback() },
         { text: t('box.no') }
@@ -146,19 +143,12 @@ export default function ImportExportSettings() {
     <div className="settingsSections">
       <SettingsCard
         glyph={Download}
-        title={t('import-export.export.title', 'Export Zero')}
-        description={t(
-          'import-export.export.hint',
-          'Bundle Zero settings, logins and library into a single zip file you can restore later or move to another machine.'
-        )}
-        meta={t(
-          'import-export.export.summary',
-          '{{count}} of {{total}} included',
-          {
-            count: selectedStages.size,
-            total: ALL_STAGES.length
-          }
-        )}
+        title={t('import-export.export.title')}
+        description={t('import-export.export.hint')}
+        meta={t('import-export.export.summary', {
+          count: selectedStages.size,
+          total: ALL_STAGES.length
+        })}
       >
         {ALL_STAGES.map((stage) => (
           <SettingRow
@@ -177,23 +167,17 @@ export default function ImportExportSettings() {
         <PathSelectionBox
           htmlId="ie-export-dir"
           type="directory"
-          label={t('import-export.export.output', 'Output folder')}
+          label={t('import-export.export.output')}
           path={outputDir}
           onPathChange={setOutputDir}
-          pathDialogTitle={t(
-            'import-export.export.pickDir',
-            'Choose where to save the backup'
-          )}
+          pathDialogTitle={t('import-export.export.pickDir')}
           pathDialogDefaultPath={outputDir}
-          placeholder={t(
-            'import-export.export.output-placeholder',
-            'Pick a folder...'
-          )}
+          placeholder={t('import-export.export.output-placeholder')}
           noDeleteButton
         />
 
         <SettingRow
-          label={t('import-export.export.filename', 'Filename')}
+          label={t('import-export.export.filename')}
           description={outputName}
         >
           <Button
@@ -202,20 +186,20 @@ export default function ImportExportSettings() {
             onClick={runExport}
           >
             {exportInFlight
-              ? t('import-export.export.running', 'Exporting...')
-              : t('import-export.export.run', 'Export')}
+              ? t('import-export.export.running')
+              : t('import-export.export.run')}
           </Button>
         </SettingRow>
 
         {exportResult?.success && (
           <Alert variant="success">
-            {t('import-export.export.done', 'Saved to')}&nbsp;
+            {t('import-export.export.done')}&nbsp;
             <code>{exportResult.path}</code>
           </Alert>
         )}
         {exportResult && !exportResult.success && (
           <Alert variant="error">
-            {t('import-export.export.failed', 'Export failed')}:{' '}
+            {t('import-export.export.failed')}:{' '}
             {exportResult.error}
           </Alert>
         )}
@@ -223,32 +207,26 @@ export default function ImportExportSettings() {
 
       <SettingsCard
         glyph={Upload}
-        title={t('import-export.import.title', 'Import a Zero backup')}
+        title={t('import-export.import.title')}
       >
         <SettingRow
-          label={t('import-export.import.row', 'Restore from a backup file')}
-          description={t(
-            'import-export.import.hint',
-            'Start a step-by-step wizard to preview and apply a previously exported Zero backup.'
-          )}
+          label={t('import-export.import.row')}
+          description={t('import-export.import.hint')}
         >
           <Button variant="primary" onClick={() => setWizardOpen(true)}>
-            {t('import-export.import.open', 'Open import wizard')}
+            {t('import-export.import.open')}
           </Button>
         </SettingRow>
 
         {rollbackSnapshot && (
           <SettingRow
-            label={t('import-export.rollback.run', 'Rollback last import')}
+            label={t('import-export.rollback.run')}
             description={
               <>
-                {t(
-                  'import-export.rollback.hint',
-                  'A rollback snapshot was saved during the last import. Use this button to revert to that state.'
-                )}
+                {t('import-export.rollback.hint')}
                 <span className="fieldCaption">
                   <span className="fieldCaption__label">
-                    {t('import-export.rollback.saved', 'Saved')}
+                    {t('import-export.rollback.saved')}
                   </span>
                   <span className="fieldCaption__value">
                     {new Date(rollbackSnapshot.createdAt).toLocaleString()}
@@ -264,23 +242,18 @@ export default function ImportExportSettings() {
               disabled={rollbackInFlight}
             >
               {rollbackInFlight
-                ? t('import-export.rollback.running', 'Rolling back...')
-                : t('import-export.rollback.run', 'Rollback last import')}
+                ? t('import-export.rollback.running')
+                : t('import-export.rollback.run')}
             </Button>
           </SettingRow>
         )}
 
         {rollbackResult?.ok && (
-          <Alert variant="success">
-            {t(
-              'import-export.rollback.done',
-              'Rollback applied. Restart Zero to apply all changes.'
-            )}
-          </Alert>
+          <Alert variant="success">{t('import-export.rollback.done')}</Alert>
         )}
         {rollbackResult && !rollbackResult.ok && (
           <Alert variant="error">
-            {t('import-export.rollback.failed', 'Rollback failed')}:{' '}
+            {t('import-export.rollback.failed')}:{' '}
             {rollbackResult.errors.join(', ')}
           </Alert>
         )}

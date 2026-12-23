@@ -193,8 +193,7 @@
         "type": "類型",
         "status": "狀態"
       },
-      "title": "下載",
-      "ETA": "預計時間"
+      "title": "下載"
     },
     "epic": {
       "offline-notification-body": "因為 Epic Games 伺服器離線，可能無法提供完整線上服務！",

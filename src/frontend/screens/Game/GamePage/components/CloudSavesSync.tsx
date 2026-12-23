@@ -73,17 +73,11 @@ export const useCloudSaveDetail = (gameInfo: GameInfo): CloudSaveDetail => {
     }
     handleClose()
     showDialogModal({
-      title: t('box.warning.title', 'Warning'),
+      title: t('box.warning.title'),
       message:
         syncType === '--force-upload'
-          ? t(
-              'box.sync.force_upload_warning',
-              'Cloud saves will be overwritten. Do you want to proceed?'
-            )
-          : t(
-              'box.sync.force_download_warning',
-              'Local saves will be erased. Do you want to proceed?'
-            ),
+          ? t('box.sync.force_upload_warning')
+          : t('box.sync.force_download_warning'),
       buttons: [
         { text: t('box.yes'), onClick: () => executeSync(syncType) },
         { text: t('box.no') }
@@ -171,12 +165,9 @@ export const useCloudSaveDetail = (gameInfo: GameInfo): CloudSaveDetail => {
     label: t('info.syncsaves'),
     value: (
       <span className="cloudSaves__unsupported">
-        {t('cloud_save_unsupported', 'Unsupported')}
+        {t('cloud_save_unsupported')}
         <InfoIcon
-          text={t(
-            'help.cloud_save_unsupported',
-            'This game does not support cloud saves. This information is provided by the game developers. Some games do implement their own cloud save system'
-          )}
+          text={t('help.cloud_save_unsupported')}
         />
       </span>
     )
@@ -201,7 +192,7 @@ export const useCloudSaveDetail = (gameInfo: GameInfo): CloudSaveDetail => {
         ))}
         <Divider />
         <MenuItem onClick={handleOpenFolder} disabled={disableItem}>
-          {t('open-saves-folder', 'Open Saves Folder')}
+          {t('open-saves-folder')}
         </MenuItem>
         <ToggleSwitch
           title={tCommon('setting.autosync')}

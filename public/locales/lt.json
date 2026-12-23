@@ -245,7 +245,6 @@
         "queue-time": "Pridėta –",
         "status": "Būsena/Būklė"
       },
-      "ETA": "Numatytas laikas",
       "title": "Atsisiuntimai"
     },
     "game": {
@@ -481,7 +480,6 @@
             "content": "Įkeliamas žurnalo failas...",
             "title": "Įkeliama"
           },
-          "delete": "Prašyti žurnalo failo ištrynimo",
           "open": "Atidaryti įkelta žurnalo failą",
           "no-files": "Jokie žurnalo failai nebuvo įkelti",
           "title": "Žurnalo antraštė"

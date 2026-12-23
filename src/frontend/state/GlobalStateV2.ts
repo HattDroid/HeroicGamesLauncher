@@ -97,10 +97,7 @@ const useGlobalStateRaw = create<GlobalStateV2>()((set) => ({
 
         notify({
           title: 'Wine-Manager',
-          body: t(
-            'notify.refresh.error',
-            "Couldn't fetch releases from upstream, maybe because of Github API restrictions! Try again later."
-          )
+          body: t('notify.refresh.error')
         })
       })
       .finally(() => set({ refreshingWineVersions: false }))

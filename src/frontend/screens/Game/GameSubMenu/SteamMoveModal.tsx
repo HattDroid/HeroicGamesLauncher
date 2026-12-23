@@ -82,29 +82,23 @@ export default function SteamMoveModal({
       size="md"
       className="SteamMoveModal"
     >
-      <ModalHeader>{t('box.move.title', 'Move Game Installation')}</ModalHeader>
+      <ModalHeader>{t('box.move.title')}</ModalHeader>
       <ModalContent>
         {libraries === null ? (
           <UpdateComponent inline />
         ) : libraries.length === 0 ? (
           <p className="SteamMoveModal__text">
-            {t(
-              'box.move.steam-no-destination',
-              'There is no other Steam library folder to move this game to. Add a drive in Steam first.'
-            )}
+            {t('box.move.steam-no-destination')}
           </p>
         ) : (
           <>
             <Alert variant="warning" className="SteamMoveModal__warning">
-              {t(
-                'box.move.steam-warning',
-                'Be aware that this can take a long time. Steam must be closed during the move.'
-              )}
+              {t('box.move.steam-warning')}
             </Alert>
             {source && (
               <div className="SteamMoveModal__source">
                 <span className="SteamMoveModal__sourceLabel">
-                  {t('box.move.steam-source', 'Current location')}
+                  {t('box.move.steam-source')}
                 </span>
                 <span className="SteamMoveModal__sourcePath" title={source}>
                   {source}
@@ -115,32 +109,24 @@ export default function SteamMoveModal({
               libraries={libraries}
               selectedPath={destination}
               onChange={setDestination}
-              label={t(
-                'box.move.steam-destination',
-                'Destination (Steam library)'
-              )}
+              label={t('box.move.steam-destination')}
             />
             <label className="SteamMoveModal__closeSteam">
               <Checkbox
                 checked={closeSteam}
                 onChange={(event) => setCloseSteam(event.target.checked)}
               />
-              <span>
-                {t(
-                  'box.move.steam-close',
-                  'Close Steam if it is running. It only starts again if it was running.'
-                )}
-              </span>
+              <span>{t('box.move.steam-close')}</span>
             </label>
           </>
         )}
       </ModalContent>
       <ModalFooter>
         <Button variant="secondary" onClick={onClose}>
-          {t('box.cancel', { ns: 'translation', defaultValue: 'Cancel' })}
+          {t('box.cancel', { ns: 'translation' })}
         </Button>
         <Button onClick={confirm} disabled={!destination || !closeSteam}>
-          {t('box.move.steam-confirm', 'Move')}
+          {t('box.move.steam-confirm')}
         </Button>
       </ModalFooter>
     </Modal>

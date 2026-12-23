@@ -46,15 +46,15 @@ function ScanGamesButton({ presetId, launcherTitle }: Props) {
 
   return (
     <>
-      <Tooltip content={t('scan-games.button', 'Scan installed games')} asChild>
+      <Tooltip content={t('scan-games.button')} asChild>
         <Button
           variant="secondary"
           className="gameActions__scan"
-          aria-label={t('scan-games.button', 'Scan installed games')}
+          aria-label={t('scan-games.button')}
           onClick={() => setOpen(true)}
           icon={<Icon glyph={ScanSearch} size="md" />}
         >
-          {t('scan-games.button-short', 'Scan games')}
+          {t('scan-games.button-short')}
         </Button>
       </Tooltip>
       {open && (
@@ -137,11 +137,11 @@ function ScanGamesDialog({
     showDialogModal({
       title:
         type === 'ERROR'
-          ? t('scan-games.error.title', 'Could not add games')
-          : t('scan-games.success.title', 'Added to your library'),
+          ? t('scan-games.error.title')
+          : t('scan-games.success.title'),
       message,
       type,
-      buttons: [{ text: t('box.ok', 'OK') }]
+      buttons: [{ text: t('box.ok') }]
     })
 
   const addSelected = async () => {
@@ -154,11 +154,7 @@ function ScanGamesDialog({
       if (error) {
         tell(
           'ERROR',
-          t(
-            'scan-games.error.add',
-            'Could not add the selected games: {{error}}',
-            { error }
-          )
+          t('scan-games.error.add', { error })
         )
         return
       }
@@ -178,10 +174,7 @@ function ScanGamesDialog({
             </ul>
           </div>
         ) : (
-          t(
-            'scan-games.success.none',
-            'No new games were added; they are already in your library.'
-          )
+          t('scan-games.success.none')
         )
       )
     } catch (error) {
@@ -201,13 +194,7 @@ function ScanGamesDialog({
       setConfirmingRemoval(false)
       await scan()
     } catch (error) {
-      setRemoveError(
-        t(
-          'scan-games.missing.failed',
-          'Could not remove the games from Zero: {{error}}',
-          { error: String(error) }
-        )
-      )
+      setRemoveError(t('scan-games.missing.failed', { error: String(error) }))
     } finally {
       setRemoving(false)
     }
@@ -221,46 +208,30 @@ function ScanGamesDialog({
   const errorMessage = () => {
     switch (error) {
       case 'prefix-not-found':
-        return t(
-          'scan-games.error.prefix-not-found',
-          'The Wine prefix used by {{launcher}} was not found.',
-          { launcher: launcherTitle }
-        )
+        return t('scan-games.error.prefix-not-found', {
+          launcher: launcherTitle
+        })
       case 'registry-not-found':
-        return t(
-          'scan-games.error.registry-not-found',
-          'Could not read the Wine registry for this prefix.'
-        )
+        return t('scan-games.error.registry-not-found')
       case 'unsupported-platform':
-        return t(
-          'scan-games.error.unsupported-platform',
-          'Scanning installed games is only available for Wine/Proton prefixes.'
-        )
+        return t('scan-games.error.unsupported-platform')
       default:
-        return t(
-          'scan-games.error.generic',
-          'Could not scan the launcher prefix: {{error}}',
-          { error }
-        )
+        return t('scan-games.error.generic', { error })
     }
   }
 
   return (
     <Modal showCloseButton onClose={onClose} className="scanGamesDialog">
-      <ModalHeader>{t('scan-games.title', 'Scan installed games')}</ModalHeader>
+      <ModalHeader>{t('scan-games.title')}</ModalHeader>
       <ModalContent>
         <p className="scanGamesDialog__subtitle">
-          {t(
-            'scan-games.subtitle',
-            'Games installed by {{launcher}} in this prefix:',
-            { launcher: launcherTitle }
-          )}
+          {t('scan-games.subtitle', { launcher: launcherTitle })}
         </p>
 
         {loading && (
           <div className="scanGamesDialog__status">
             <Icon glyph={LoaderCircle} size="lg" className="spinner" />
-            {t('scan-games.loading', 'Scanning the prefix…')}
+            {t('scan-games.loading')}
           </div>
         )}
 
@@ -269,15 +240,9 @@ function ScanGamesDialog({
         {!loading && !error && missing.length > 0 && !confirmingRemoval && (
           <div className="scanGamesDialog__missing">
             <div>
-              <strong>
-                {t('scan-games.missing.title', 'Games no longer installed')}
-              </strong>
+              <strong>{t('scan-games.missing.title')}</strong>
               <p>
-                {t(
-                  'scan-games.missing.banner',
-                  'Still in your Zero library, but no longer installed by {{launcher}}:',
-                  { launcher: launcherTitle }
-                )}
+                {t('scan-games.missing.banner', { launcher: launcherTitle })}
               </p>
               <ul>
                 {missing.map((game) => (
@@ -290,22 +255,18 @@ function ScanGamesDialog({
               onClick={askRemoveMissing}
               disabled={loading}
             >
-              {t('scan-games.missing.remove', 'Remove from Zero')}
+              {t('scan-games.missing.remove')}
             </Button>
           </div>
         )}
 
         {!loading && !error && confirmingRemoval && (
           <div className="scanGamesDialog__confirm">
-            <strong>
-              {t('scan-games.missing.confirm-title', 'Remove from Zero?')}
-            </strong>
+            <strong>{t('scan-games.missing.confirm-title')}</strong>
             <p>
-              {t(
-                'scan-games.missing.confirm-message',
-                'These games were removed from {{launcher}} but are still in your Zero library:',
-                { launcher: launcherTitle }
-              )}
+              {t('scan-games.missing.confirm-message', {
+                launcher: launcherTitle
+              })}
             </p>
             <ul>
               {missing.map((game) => (
@@ -320,15 +281,15 @@ function ScanGamesDialog({
                 disabled={removing}
               >
                 {removing
-                  ? t('scan-games.missing.removing', 'Removing…')
-                  : t('scan-games.missing.remove', 'Remove from Zero')}
+                  ? t('scan-games.missing.removing')
+                  : t('scan-games.missing.remove')}
               </Button>
               <Button
                 variant="secondary"
                 onClick={() => setConfirmingRemoval(false)}
                 disabled={removing}
               >
-                {t('box.cancel', 'Cancel')}
+                {t('box.cancel')}
               </Button>
             </div>
           </div>
@@ -340,11 +301,7 @@ function ScanGamesDialog({
           missing.length === 0 &&
           !confirmingRemoval && (
             <Alert variant="neutral">
-              {t(
-                'scan-games.empty',
-                'No installed games were found. Install a game through {{launcher}}, then use Rescan.',
-                { launcher: launcherTitle }
-              )}
+              {t('scan-games.empty', { launcher: launcherTitle })}
             </Alert>
           )}
 
@@ -360,9 +317,7 @@ function ScanGamesDialog({
                   checked={selected.has(game.id)}
                   disabled={game.added}
                   onChange={() => toggle(game)}
-                  aria-label={t('scan-games.select', 'Select {{title}}', {
-                    title: game.title
-                  })}
+                  aria-label={t('scan-games.select', { title: game.title })}
                 />
                 <span className="scanGamesDialog__game">
                   <span className="scanGamesDialog__gameTitle">
@@ -383,19 +338,13 @@ function ScanGamesDialog({
                     </Badge>
                     <Badge variant={game.launchUrl ? 'info' : 'neutral'}>
                       {game.launchUrl
-                        ? t(
-                            'scan-games.launch-via',
-                            'Launches via {{launcher}}',
-                            {
-                              launcher: launcherTitle
-                            }
-                          )
-                        : t('scan-games.launch-direct', 'Direct executable')}
+                        ? t('scan-games.launch-via', {
+                          launcher: launcherTitle
+                        })
+                        : t('scan-games.launch-direct')}
                     </Badge>
                     {game.added && (
-                      <Badge variant="success">
-                        {t('scan-games.added', 'Added')}
-                      </Badge>
+                      <Badge variant="success">{t('scan-games.added')}</Badge>
                     )}
                   </span>
                 </span>
@@ -411,20 +360,18 @@ function ScanGamesDialog({
           disabled={loading || adding}
           icon={<Icon glyph={ScanSearch} size="md" />}
         >
-          {t('scan-games.rescan', 'Rescan')}
+          {t('scan-games.rescan')}
         </Button>
         <div className="scanGamesDialog__footerRight">
           <Button variant="ghost" onClick={onClose} disabled={adding}>
-            {t('scan-games.cancel', 'Cancel')}
+            {t('scan-games.cancel')}
           </Button>
           <Button
             variant="primary"
             onClick={() => void addSelected()}
             disabled={!selected.size || adding}
           >
-            {adding
-              ? t('scan-games.adding', 'Adding…')
-              : t('scan-games.add-selected', 'Add selected')}
+            {adding ? t('scan-games.adding') : t('scan-games.add-selected')}
           </Button>
         </div>
       </ModalFooter>

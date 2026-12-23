@@ -126,17 +126,11 @@ export async function installOrUpdateTool(tool: Tool) {
     let message = ''
 
     if (tool.name === 'dxmt') {
-      title = i18next.t('box.error.dxmt.title', 'DXMT download error')
-      message = i18next.t(
-        'box.error.dxmt.message',
-        'Error downloading DXMT! Check your connection!'
-      )
+      title = i18next.t('box.error.dxmt.title')
+      message = i18next.t('box.error.dxmt.message')
     } else {
-      title = i18next.t('box.error.dxvk.title', 'DXVK/VKD3D error')
-      message = i18next.t(
-        'box.error.dxvk.message',
-        'Error installing DXVK/VKD3D! Check your connection!'
-      )
+      title = i18next.t('box.error.dxvk.title')
+      message = i18next.t('box.error.dxvk.message')
     }
     showDialogBoxModalAuto({
       title,
@@ -645,10 +639,8 @@ export const Winetricks = {
       child.on('error', (error) => {
         logError(['Winetricks threw Error:', error], LogPrefix.WineTricks)
         showDialogBoxModalAuto({
-          title: i18next.t('box.error.winetricks.title', 'Winetricks error'),
+          title: i18next.t('box.error.winetricks.title'),
           message: i18next.t('box.error.winetricks.message', {
-            defaultValue:
-              'Winetricks returned the following error during execution:{{newLine}}{{error}}',
             newLine: '\n',
             error: `${error}`
           }),

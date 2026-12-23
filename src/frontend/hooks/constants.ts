@@ -18,18 +18,16 @@ export function getStatusLabel({
   size,
   percent
 }: StatusArgs): string {
-  const paused = () => t('gamepage:status.paused', 'Paused')
+  const paused = () => t('gamepage:status.paused')
   const percentage = `${Math.ceil(percent || 0)}%`
 
   // Functions, so that only the needed label gets translated
   const labels: Partial<Record<Status, () => string>> = {
-    notSupportedGame: () =>
-      t('gamepage:status.notSupportedGame', 'Not Supported'),
-    notAvailable: () =>
-      t('gamepage:status.gameNotAvailable', 'Game not available'),
-    playing: () => t('gamepage:status.playing', 'Playing'),
-    queued: () => t('gamepage:status.queued', 'Queued'),
-    uninstalling: () => t('gamepage:status.uninstalling', 'Uninstalling'),
+    notSupportedGame: () => t('gamepage:status.notSupportedGame'),
+    notAvailable: () => t('gamepage:status.gameNotAvailable'),
+    playing: () => t('gamepage:status.playing'),
+    queued: () => t('gamepage:status.queued'),
+    uninstalling: () => t('gamepage:status.uninstalling'),
     updating: () =>
       statusContext === 'paused'
         ? paused()
@@ -37,20 +35,16 @@ export function getStatusLabel({
     installing: () =>
       statusContext === 'paused'
         ? paused()
-        : `${t('gamepage:status.downloading', 'Downloading')} ${percentage}`,
-    extracting: () => t('gamepage:status.extracting', 'Extracting'),
-    'syncing-saves': () => t('gamepage:status.syncingSaves', 'Syncing Saves'),
-    moving: () => t('gamepage:gamecard.moving', 'Moving'),
-    repairing: () => t('gamepage:gamecard.repairing', 'Repairing'),
+        : `${t('gamepage:status.downloading')} ${percentage}`,
+    extracting: () => t('gamepage:status.extracting'),
+    'syncing-saves': () => t('gamepage:status.syncingSaves'),
+    moving: () => t('gamepage:gamecard.moving'),
+    repairing: () => t('gamepage:gamecard.repairing'),
     installed: () =>
       `${t('gamepage:status.installed')} ${runner === 'sideload' ? '' : size}`,
-    launching: () => t('gamepage:status.launching', 'Launching'),
-    winetricks: () =>
-      t('gamepage:status.winetricks', 'Applying Winetricks fixes'),
-    redist: () =>
-      t('gamepage:status.redist', 'Installing Redistributables ({{redist}})', {
-        redist: statusContext || ''
-      })
+    launching: () => t('gamepage:status.launching'),
+    winetricks: () => t('gamepage:status.winetricks'),
+    redist: () => t('gamepage:status.redist', { redist: statusContext || '' })
   }
 
   return labels[status]?.() || t('gamepage:status.notinstalled')

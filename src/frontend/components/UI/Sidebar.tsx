@@ -118,17 +118,17 @@ export const CurrentDownload = React.memo(function CurrentDownload({
 
   function getStatus() {
     if (isPaused) {
-      return t('queue.label.paused', 'Paused')
+      return t('queue.label.paused')
     }
     if (isPreparing) {
-      return t('status.preparing', 'Preparing…')
+      return t('status.preparing')
     }
     if (moving) {
-      return t('gamepage:status.moving-short', 'Moving')
+      return t('gamepage:status.moving-short')
     }
     return progress.percent && progress.percent > 98
-      ? t('status.processing', 'Processing files, please wait')
-      : t('status.installing', 'Installing')
+      ? t('status.processing')
+      : t('status.installing')
   }
 
   if (!libraryStatus.length) {
@@ -211,16 +211,13 @@ export const HeroicVersion = React.memo(function HeroicVersion() {
       <div className="heroicVersionWrapper">
         <span
           className="heroicVersion"
-          title={t(
-            'info.heroic.click-to-see-changelog',
-            'Click to see changelog'
-          )}
+          title={t('info.heroic.click-to-see-changelog')}
           {...pressable(() =>
             setShowChangelogModalOnClick((current) => !current)
           )}
         >
           <span className="heroicVersion__title">
-            <span>{t('info.heroic.version', 'Zero version')}: </span>
+            <span>{t('info.heroic.version')}: </span>
           </span>
           <strong>{heroicVersion}</strong>
         </span>
@@ -240,15 +237,15 @@ export const QuitButton: React.FC<QuitButtonProps> = ({ dataTour }) => {
 
   const handleQuitButton = () => {
     showDialogModal({
-      title: t('userselector.quit', 'Quit'),
-      message: t('userselector.quitMessage', 'Are you sure you want to quit?'),
+      title: t('userselector.quit'),
+      message: t('userselector.quitMessage'),
       buttons: [
         {
-          text: t('userselector.quit', 'Quit'),
+          text: t('userselector.quit'),
           onClick: handleQuit
         },
         {
-          text: t('userselector.cancel', 'Cancel')
+          text: t('userselector.cancel')
         }
       ]
     })
@@ -263,7 +260,7 @@ export const QuitButton: React.FC<QuitButtonProps> = ({ dataTour }) => {
       <div className="Sidebar__itemIcon">
         <Power size={20} strokeWidth={1.75} aria-hidden />
       </div>
-      <span>{t('userselector.quit', 'Quit')}</span>
+      <span>{t('userselector.quit')}</span>
     </button>
   )
 }
@@ -314,7 +311,7 @@ export function SidebarLinks() {
       data-tour="sidebar-menu"
     >
       <div className="Sidebar__sectionLabel" data-tour="sidebar-general-label">
-        {t('General', 'General')}
+        {t('General')}
       </div>
       <SidebarItem
         isActiveFallback={location.pathname.includes('gamepage')}
@@ -332,14 +329,14 @@ export function SidebarLinks() {
         }
         url="/login"
         icon={<Icon glyph={Store} />}
-        label={t('stores', 'Stores')}
+        label={t('stores')}
         dataTour="sidebar-stores"
       />
       {!disableDiscounts && (
         <SidebarItem
           url="/discounts"
           icon={<Icon glyph={Tag} />}
-          label={t('discounts.sidebar', 'Deals')}
+          label={t('discounts.sidebar')}
           dataTour="sidebar-discounts"
         />
       )}
@@ -347,7 +344,7 @@ export function SidebarLinks() {
       <SidebarItem
         url="/download-manager"
         icon={<Icon glyph={Download} />}
-        label={t('download-manager.link', 'Downloads')}
+        label={t('download-manager.link')}
         badge={activeDownloads > 0 ? activeDownloads : undefined}
         dataTour="sidebar-downloads"
       />
@@ -356,7 +353,7 @@ export function SidebarLinks() {
         <SidebarItem
           url="/wine-manager"
           icon={<Icon glyph={Wine} />}
-          label={t('wine.manager.link', 'Wine manager')}
+          label={t('wine.manager.link')}
           dataTour="sidebar-wine"
         />
       )}
@@ -364,14 +361,14 @@ export function SidebarLinks() {
       <SidebarItem
         url="/accessibility"
         icon={<Icon glyph={Accessibility} />}
-        label={t('accessibility.title', 'Accessibility')}
+        label={t('accessibility.title')}
         dataTour="sidebar-accessibility"
       />
 
       <SidebarItem
         isActiveFallback={isSettings}
         icon={<Icon glyph={SettingsIcon} />}
-        label={t('Settings', 'Settings')}
+        label={t('Settings')}
         url="/settings/general"
         dataTour="sidebar-settings"
       />
@@ -416,9 +413,7 @@ export default React.memo(function Sidebar() {
     localStorage.setItem('sidebar-pinned', String(!isPinned))
     setIsPinned(!isPinned)
   }
-  const pinLabel = isPinned
-    ? t('sidebar.unpin', 'Unpin the sidebar')
-    : t('sidebar.pin', 'Pin the sidebar open')
+  const pinLabel = isPinned ? t('sidebar.unpin') : t('sidebar.pin')
 
   // The focus stays on the link that was used, the page should be visible then
   useEffect(() => setIsFocused(false), [pathname])

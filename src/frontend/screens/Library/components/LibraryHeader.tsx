@@ -61,18 +61,15 @@ export function ConsoleModeButton({
 
   const handleClick = () => {
     showDialogModal({
-      title: t('console.confirm.title', 'Enter Console Mode?'),
-      message: t(
-        'console.confirm.message',
-        'Console Mode is a fullscreen, controller friendly interface. The sidebar and window controls will be hidden.'
-      ),
+      title: t('console.confirm.title'),
+      message: t('console.confirm.message'),
       buttons: [
         {
-          text: t('console.confirm.enter', 'Enter Console Mode'),
+          text: t('console.confirm.enter'),
           onClick: () => navigate('/console')
         },
         {
-          text: t('button.cancel', 'Cancel')
+          text: t('button.cancel')
         }
       ],
       type: 'MESSAGE'
@@ -87,7 +84,7 @@ export function ConsoleModeButton({
       onClick={handleClick}
       data-tour={dataTour || 'library-console-mode'}
     >
-      {t('sidebar.console', 'Console Mode')}
+      {t('sidebar.console')}
     </Button>
   )
 }
@@ -104,7 +101,7 @@ export function AddGameButton() {
       onClick={handleAddGameButtonClick}
       data-tour="library-add-game"
     >
-      {t('add_game', 'Add game')}
+      {t('add_game')}
     </Button>
   )
 }
@@ -318,7 +315,7 @@ export function CategoryFilter() {
         checked={currentCustomCategories.includes(category)}
         onChange={() => toggleCategory(category)}
         onOnly={() => setCurrentCustomCategories([category])}
-        onlyLabel={t('header.only', 'only')}
+        onlyLabel={t('header.only')}
       />
     )
   }
@@ -332,7 +329,7 @@ export function CategoryFilter() {
         <>
           <Icon glyph={LayoutGrid} size="md" />
           <span className="dropdownButton__label">
-            {t('header.categories', 'Categories')}
+            {t('header.categories')}
           </span>
           <CountBadge
             count={currentCustomCategories.length}
@@ -348,17 +345,12 @@ export function CategoryFilter() {
     >
       <FilterSection>
         {categoriesList.length === 0 && (
-          <p className="FilterSection__empty">
-            {t(
-              'header.no_categories',
-              'No custom categories. Add categories using each game menu.'
-            )}
-          </p>
+          <p className="FilterSection__empty">{t('header.no_categories')}</p>
         )}
         <FilterOptionList>
           {categoriesList.map((category) => categoryRow(category))}
           {categoryRow(
-            t('uncategorized', 'Uncategorized'),
+            t('uncategorized'),
             'preset_uncategorized'
           )}
         </FilterOptionList>
@@ -366,14 +358,14 @@ export function CategoryFilter() {
 
       <div className="FilterActions">
         <Button variant="ghost" size="sm" onClick={() => selectAll()}>
-          {t('header.select_all', 'Select all')}
+          {t('header.select_all')}
         </Button>
         <Button
           variant="secondary"
           size="sm"
           onClick={() => setShowCategories(true)}
         >
-          {t('categories-manager.title', 'Manage categories')}
+          {t('categories-manager.title')}
         </Button>
       </div>
     </Dropdown>
@@ -430,7 +422,7 @@ export function LibraryFilters() {
   const capitalize = (text: string) =>
     text.charAt(0).toLocaleUpperCase() + text.slice(1)
 
-  const onlyLabel = t('header.only', 'only')
+  const onlyLabel = t('header.only')
 
   type StoreDef = {
     key: StoreKey
@@ -471,7 +463,7 @@ export function LibraryFilters() {
     },
     {
       key: 'sideload',
-      label: t('Other', 'Other')
+      label: t('Other')
     }
   ]
 
@@ -481,45 +473,45 @@ export function LibraryFilters() {
     show?: boolean
   }
   const platforms: PlatformDef[] = [
-    { key: 'win', label: t('platforms.win', 'windows') },
+    { key: 'win', label: t('platforms.win') },
     {
       key: 'linux',
-      label: t('platforms.linux', 'linux'),
+      label: t('platforms.linux'),
       show: platform === 'linux'
     },
     {
       key: 'mac',
-      label: t('platforms.mac', 'mac'),
+      label: t('platforms.mac'),
       show: platform === 'darwin'
     },
     {
       key: 'browser',
-      label: t('platforms.browser', 'browser')
+      label: t('platforms.browser')
     }
   ]
 
   const displayOptions = [
     {
       key: 'favourites',
-      label: t('header.show_favourites_only', 'Favorites only'),
+      label: t('header.show_favourites_only'),
       checked: showFavourites,
       set: setShowFavourites
     },
     {
       key: 'installed',
-      label: t('header.show_installed_only', 'Installed only'),
+      label: t('header.show_installed_only'),
       checked: showInstalledOnly,
       set: setShowInstalledOnly
     },
     {
       key: 'updates',
-      label: t('header.show_updates_only', 'With updates'),
+      label: t('header.show_updates_only'),
       checked: showUpdatesOnly,
       set: setShowUpdatesOnly
     },
     {
       key: 'bundles',
-      label: t('header.show_bundles_only', 'From bundles'),
+      label: t('header.show_bundles_only'),
       checked: showBundlesOnly,
       set: setShowBundlesOnly,
       show:
@@ -529,7 +521,7 @@ export function LibraryFilters() {
     },
     {
       key: 'free',
-      label: t('header.show_free_only', 'Free'),
+      label: t('header.show_free_only'),
       checked: showFreeOnly,
       set: setShowFreeOnly,
       show:
@@ -539,7 +531,7 @@ export function LibraryFilters() {
     },
     {
       key: 'itchioSoftware',
-      label: t('header.show_itchio_software_only', 'Itch.io Software & Assets'),
+      label: t('header.show_itchio_software_only'),
       checked: showItchioSoftwareOnly,
       set: setShowItchioSoftwareOnly,
       show:
@@ -549,32 +541,32 @@ export function LibraryFilters() {
     },
     {
       key: 'steamOwned',
-      label: t('header.show_steam_owned_only', 'Steam owned only'),
+      label: t('header.show_steam_owned_only'),
       checked: showSteamOwnedOnly,
       set: setShowSteamOwnedOnly,
       show: steam.enabled
     },
     {
       key: 'offline',
-      label: t('header.show_support_offline_only', 'Offline-supported'),
+      label: t('header.show_support_offline_only'),
       checked: showSupportOfflineOnly,
       set: setShowSupportOfflineOnly
     },
     {
       key: 'thirdParty',
-      label: t('header.show_third_party_managed_only', 'Third-party only'),
+      label: t('header.show_third_party_managed_only'),
       checked: showThirdPartyManagedOnly,
       set: setShowThirdPartyManagedOnly
     },
     {
       key: 'hidden',
-      label: t('header.hidden', 'Hidden'),
+      label: t('header.hidden'),
       checked: showHidden,
       set: setShowHidden
     },
     {
       key: 'nonAvailable',
-      label: t('header.non_available', 'Non-available'),
+      label: t('header.non_available'),
       checked: showNonAvailable,
       set: setShowNonAvailable,
       defaultChecked: true
@@ -600,9 +592,7 @@ export function LibraryFilters() {
       title={
         <>
           <Icon glyph={SlidersHorizontal} size="md" />
-          <span className="dropdownButton__label">
-            {t('header.filters', 'Filters')}
-          </span>
+          <span className="dropdownButton__label">{t('header.filters')}</span>
           <CountBadge
             count={activeFilterCount}
             label={t('header.filters_applied', {
@@ -617,7 +607,7 @@ export function LibraryFilters() {
       className="libraryFilters"
       dataTour="library-filters"
     >
-      <FilterSection label={t('stores', 'Stores')}>
+      <FilterSection label={t('stores')}>
         <FilterOptionList>
           {stores
             .filter(isShown)
@@ -634,7 +624,7 @@ export function LibraryFilters() {
         </FilterOptionList>
       </FilterSection>
 
-      <FilterSection label={t('header.platforms', 'Platforms')}>
+      <FilterSection label={t('header.platforms')}>
         <FilterOptionList>
           {platforms
             .filter(isShown)
@@ -651,7 +641,7 @@ export function LibraryFilters() {
         </FilterOptionList>
       </FilterSection>
 
-      <FilterSection label={t('header.display', 'Display')}>
+      <FilterSection label={t('header.display')}>
         <FilterOptionList>
           {displayOptions
             .filter(isShown)
@@ -668,7 +658,7 @@ export function LibraryFilters() {
 
       <div className="FilterActions">
         <Button variant="ghost" size="sm" onClick={() => resetFilters()}>
-          {t('header.reset', 'Reset all')}
+          {t('header.reset')}
         </Button>
       </div>
     </Dropdown>
@@ -731,7 +721,7 @@ export function LibrarySearchBar() {
         suggestionsListItems={suggestions}
         onInputChanged={handleSearch}
         value={filterText}
-        placeholder={t('search', 'Search for games')}
+        placeholder={t('search')}
       />
     </div>
   )
@@ -783,27 +773,27 @@ export const ActionIcons = React.memo(function ActionIcons({
     layout === 'grid'
       ? {
           tour: 'library-view-toggle',
-          label: t('library.toggleLayout.list', 'Toggle to a list layout'),
+          label: t('library.toggleLayout.list'),
           glyph: List,
           onClick: () => handleLayout('list')
         }
       : {
           tour: 'library-view-toggle',
-          label: t('library.toggleLayout.grid', 'Toggle to a grid layout'),
+          label: t('library.toggleLayout.grid'),
           glyph: LayoutGrid,
           onClick: () => handleLayout('grid')
         },
     {
       tour: 'library-sort-az',
       label: sortDescending
-        ? t('library.sortDescending', 'Sort descending')
-        : t('library.sortAscending', 'Sort ascending'),
+        ? t('library.sortDescending')
+        : t('library.sortAscending'),
       glyph: sortDescending ? ArrowDownZA : ArrowDownAZ,
       onClick: () => setSortDescending(!sortDescending)
     },
     {
       tour: 'library-sort-installed',
-      label: t('library.sortByStatus', 'Sort by status'),
+      label: t('library.sortByStatus'),
       glyph: HardDrive,
       onClick: () => setSortInstalled(!sortInstalled),
       icon: sortInstalled
@@ -813,14 +803,14 @@ export const ActionIcons = React.memo(function ActionIcons({
     {
       tour: 'library-alphabet-toggle',
       label: showAlphabetFilter
-        ? t('library.hideAlphabetFilter', 'Hide alphabet filter')
-        : t('library.showAlphabetFilter', 'Show alphabet filter'),
+        ? t('library.hideAlphabetFilter')
+        : t('library.showAlphabetFilter'),
       glyph: showAlphabetFilter ? FilterX : ListFilter,
       onClick: onToggleAlphabetFilter
     },
     {
       tour: 'library-refresh',
-      label: t('generic.library.refresh', 'Refresh library'),
+      label: t('generic.library.refresh'),
       glyph: RefreshCw,
       onClick: handleRefresh,
       active: isBusy

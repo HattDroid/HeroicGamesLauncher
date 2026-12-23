@@ -72,17 +72,14 @@ export default function ZoomCollections({
 }: Props) {
   const { t } = useTranslation()
   const units = useDisplayUnits((state) => state.units)
-  const title = t('zoom.collections.title', 'Select files to install')
-  const description = t(
-    'zoom.collections.description',
-    'This product includes more than one file. Pick what you want to install.'
-  )
+  const title = t('zoom.collections.title')
+  const description = t('zoom.collections.description')
 
   if (status === 'loading') {
     return (
       <SettingsCard className="ZoomCollections" title={title}>
         <p className="ZoomCollections__loading" role="status">
-          {t('zoom.collections.loading', 'Loading files…')}
+          {t('zoom.collections.loading')}
         </p>
       </SettingsCard>
     )
@@ -93,14 +90,12 @@ export default function ZoomCollections({
       <SettingsCard className="ZoomCollections" title={title}>
         <Alert variant="error">
           {error ||
-            t('zoom.collections.loadError', 'Could not load the files.')}
+            t('zoom.collections.loadError')}
         </Alert>
         <div className="ZoomCollections__stateActions">
-          <Button onClick={onRetry}>
-            {t('zoom.collections.retry', 'Try again')}
-          </Button>
+          <Button onClick={onRetry}>{t('zoom.collections.retry')}</Button>
           <Button variant="secondary" onClick={onClose}>
-            {t('zoom.collections.close', 'Close')}
+            {t('zoom.collections.close')}
           </Button>
         </div>
       </SettingsCard>
@@ -111,13 +106,10 @@ export default function ZoomCollections({
     return (
       <SettingsCard className="ZoomCollections" title={title}>
         <p className="ZoomCollections__empty">
-          {t(
-            'zoom.collections.noFiles',
-            'This product has no files to install.'
-          )}
+          {t('zoom.collections.noFiles')}
         </p>
         <Button variant="secondary" onClick={onClose}>
-          {t('zoom.collections.close', 'Close')}
+          {t('zoom.collections.close')}
         </Button>
       </SettingsCard>
     )
@@ -134,31 +126,25 @@ export default function ZoomCollections({
       description={description}
     >
       <fieldset className="ZoomCollections__group">
-        <legend>{t('zoom.collections.gameGroup', 'Game files')}</legend>
+        <legend>{t('zoom.collections.gameGroup')}</legend>
 
         {files.game.length === 0 ? (
           <div className="ZoomCollections__noBuild">
             <p className="ZoomCollections__empty">
-              {t(
-                'zoom.collections.noBuild',
-                'No game files are available for this platform.'
-              )}
+              {t('zoom.collections.noBuild')}
             </p>
             {canChangePlatform ? (
               <>
                 <p className="ZoomCollections__hint">
-                  {t(
-                    'zoom.collections.noBuildHint',
-                    'Choose another platform to see its files.'
-                  )}
+                  {t('zoom.collections.noBuildHint')}
                 </p>
                 <Button variant="secondary" onClick={onChangePlatform}>
-                  {t('zoom.collections.changePlatform', 'Change platform')}
+                  {t('zoom.collections.changePlatform')}
                 </Button>
               </>
             ) : (
               <Button variant="secondary" onClick={onClose}>
-                {t('zoom.collections.close', 'Close')}
+                {t('zoom.collections.close')}
               </Button>
             )}
           </div>
@@ -183,17 +169,13 @@ export default function ZoomCollections({
               className="ZoomCollections__chevron"
             />
             <span className="ZoomCollections__summaryLabel">
-              {t('zoom.collections.extrasGroup', 'Extras')}
+              {t('zoom.collections.extrasGroup')}
             </span>
             <span className="ZoomCollections__summary">
-              {t(
-                'zoom.collections.extrasSummary',
-                '{{count}} files · {{size}}',
-                {
-                  count: files.extras.length,
-                  size: formatSize(extrasBytes, units)
-                }
-              )}
+              {t('zoom.collections.extrasSummary', {
+                count: files.extras.length,
+                size: formatSize(extrasBytes, units)
+              })}
             </span>
           </summary>
 
@@ -211,7 +193,7 @@ export default function ZoomCollections({
       )}
 
       <p className="ZoomCollections__selectedTotal">
-        {t('zoom.collections.selectedTotal', 'Selected: {{size}}', {
+        {t('zoom.collections.selectedTotal', {
           size: formatSize(selectedBytes, units)
         })}
       </p>

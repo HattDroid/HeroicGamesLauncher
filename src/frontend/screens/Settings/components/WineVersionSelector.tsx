@@ -126,9 +126,7 @@ export default function WineVersionSelector() {
   return (
     <SelectField
       label={
-        isLinux
-          ? t('setting.wineversion')
-          : t('setting.crossover-version', 'Crossover/Wine version')
+        isLinux ? t('setting.wineversion') : t('setting.crossover-version')
       }
       htmlId="setWineVersion"
       onChange={(event) =>
@@ -141,51 +139,36 @@ export default function WineVersionSelector() {
         <>
           {!refreshing && !altWine.length && (
             <Link to={'/wine-manager'} className="smallInputInfo danger">
-              {t(
-                'infobox.wine-path-none-found',
-                'No Wine version was found, download one from the Wine manager'
-              )}
+              {t('infobox.wine-path-none-found')}
             </Link>
           )}
           {!!altWine.length && !validWine && (
             <span className="smallInputInfo danger">
-              {t(
-                'infobox.wine-path-invalid',
-                'Wine path is invalid, please select another one.'
-              )}
+              {t('infobox.wine-path-invalid')}
             </span>
           )}
           {isLinux && showHiddenProtonsMessage && (
             <span className="smallInputInfo">
               <InfoTooltip
-                content={t(
-                  'setting.show_valve_proton.wine_selector_warning',
-                  'Valve versions of Proton are ignored by default, enable them in the advanced global settings'
-                )}
-                label={t(
-                  'setting.show_valve_proton.info_label',
-                  'Valve Proton versions ignored'
-                )}
+                content={t('setting.show_valve_proton.wine_selector_warning')}
+                label={t('setting.show_valve_proton.info_label')}
               />{' '}
-              {t(
-                'setting.show_valve_proton.info_label',
-                'Valve Proton versions ignored'
-              )}
+              {t('setting.show_valve_proton.info_label')}
             </span>
           )}
           {isLinux && (
             <span className="smallInputInfo">
               <InfoTooltip
                 content={wineVersion.bin}
-                label={t('infobox.wine-path', 'Wine path')}
+                label={t('infobox.wine-path')}
               />{' '}
-              {t('infobox.wine-path', 'Wine path')}
+              {t('infobox.wine-path')}
             </span>
           )}
           {isLinux && (
             <span className="smallInputInfo">
               <InfoTooltip
-                label={t('infobox.help', 'Help')}
+                label={t('infobox.help')}
                 content={
                   <>
                     <span>{t('help.wine.part1')}</span>
@@ -200,7 +183,7 @@ export default function WineVersionSelector() {
                   </>
                 }
               />{' '}
-              {t('infobox.help', 'Help')}
+              {t('infobox.help')}
             </span>
           )}
         </>

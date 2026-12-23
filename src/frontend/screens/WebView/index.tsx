@@ -88,7 +88,7 @@ export default function WebView() {
 
   // What is shown above the page while it loads
   const [loading, setLoading] = useState<string | null>(() =>
-    t('loading.website', 'Loading website')
+    t('loading.website')
   )
   // Keep the webview element in state (via a callback ref) instead of a plain
   // ref so that mounting/remounting it, e.g. when switching stores, triggers
@@ -142,7 +142,7 @@ export default function WebView() {
     }
 
     setRequestedLoginUrl('')
-    setLoading(t('status.preparing_login', 'Preparing Login...'))
+    setLoading(t('status.preparing_login'))
     getUrl()
       .catch((error) => {
         console.error(`Could not get the ${runner} login page:`, error)
@@ -159,7 +159,7 @@ export default function WebView() {
   }, [runner])
 
   const finishLogin = async (login: Promise<unknown>) => {
-    setLoading(t('status.logging', 'Logging in...'))
+    setLoading(t('status.logging'))
     await login
     void navigate('/login')
   }

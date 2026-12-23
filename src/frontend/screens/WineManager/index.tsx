@@ -32,13 +32,8 @@ export default function WineManager() {
 
   hasHelp(
     'wineManager',
-    t('help.title.wineManager', 'Wine manager'),
-    <p>
-      {t(
-        'help.content.wineManager',
-        'Install different versions of Wine, Proton, Crossover, etc.'
-      )}
-    </p>
+    t('help.title.wineManager'),
+    <p>{t('help.content.wineManager')}</p>
   )
 
   const { platform, isIntelMac } = useContext(ContextProvider)
@@ -52,40 +47,25 @@ export default function WineManager() {
     ? [
         [
           'Proton-CachyOS',
-          t(
-            'wineExplanation.proton-cachyos',
-            'Proton-CachyOS is a Proton variant maintaned by the CachyOS team. It includes extra tools like DXVK-Sarek and D7VK.'
-          )
+          t('wineExplanation.proton-cachyos')
         ],
         [
           'GE-Proton',
-          t(
-            'wineExplanation.proton-ge',
-            'GE-Proton is a Proton variant created by Glorious Eggroll. It is meant to be used along with the umu launcher (default in Zero).'
-          )
+          t('wineExplanation.proton-ge')
         ]
       ]
     : [
         [
           'Game-Porting-Toolkit',
-          t(
-            'wineExplanation.gpt',
-            'Game Porting Toolkit is developed by Apple and it is recommended for Apple Silicon macs with the M1+ chips and works best for newer games that use DX12.'
-          )
+          t('wineExplanation.gpt')
         ],
         [
           'Wine-Crossover',
-          t(
-            'wineExplanation.wine-crossover',
-            'Wine-Crossover is based on the Crossover OpenSource Wine project and is recommended for Intel macs and for DX11 or older games.'
-          )
+          t('wineExplanation.wine-crossover')
         ],
         [
           'Wine-Staging-macOS',
-          t(
-            'wineExplanation.wine-staging-macos',
-            'Wine-Staging-macOS is based on the mainline Wine project and is recommended for Intel macs and for DX11 or older games, especially when paired with the DXMT tool.'
-          )
+          t('wineExplanation.wine-staging-macos')
         ]
       ]
 
@@ -112,10 +92,10 @@ export default function WineManager() {
     () => [
       {
         key: 'version',
-        header: t('info.version', 'Wine version'),
+        header: t('info.version'),
         width: '40%',
         render: (wineVersion) => (
-          <Tooltip content={t('wine.notes', 'Notes')} asChild>
+          <Tooltip content={t('wine.notes')} asChild>
             <button
               type="button"
               className="WineManager__version"
@@ -130,7 +110,7 @@ export default function WineManager() {
       },
       {
         key: 'date',
-        header: t('wine.release', 'Release date'),
+        header: t('wine.release'),
         width: '22%',
         collapseOnNarrow: true,
         className: 'WineManager__date',
@@ -139,13 +119,13 @@ export default function WineManager() {
       },
       {
         key: 'size',
-        header: t('wine.size', 'Size'),
+        header: t('wine.size'),
         width: '20%',
         render: (wineVersion) => <VersionSize {...wineVersion} />
       },
       {
         key: 'actions',
-        header: t('wine.actions', 'Action'),
+        header: t('wine.actions'),
         width: '18%',
         align: 'end',
         render: (wineVersion) => (
@@ -159,22 +139,19 @@ export default function WineManager() {
   return (
     <div className="WineManager">
       <PageHeader
-        title={t('wine.manager.title', 'Wine manager')}
-        description={t(
-          'wine.manager.subtitle',
-          'Download and manage the Wine, Proton and CrossOver builds Zero can use'
-        )}
+        title={t('wine.manager.title')}
+        description={t('wine.manager.subtitle')}
         actions={
           <>
             <SearchBar
-              placeholder={t('wine.manager.search', 'Search versions...')}
+              placeholder={t('wine.manager.search')}
               value={search}
               onInputChanged={setSearch}
             />
-            <Tooltip content={t('generic.library.refresh', 'Refresh library')}>
+            <Tooltip content={t('generic.library.refresh')}>
               <Button
                 variant="ghost"
-                aria-label={t('generic.library.refresh', 'Refresh library')}
+                aria-label={t('generic.library.refresh')}
                 onClick={() => refreshWineVersions(true)}
                 icon={
                   <Icon
@@ -187,10 +164,10 @@ export default function WineManager() {
               />
             </Tooltip>
             {isLinux && (
-              <Tooltip content={t('wine.manager.settings', 'Settings')}>
+              <Tooltip content={t('wine.manager.settings')}>
                 <Button
                   variant="ghost"
-                  aria-label={t('wine.manager.settings', 'Settings')}
+                  aria-label={t('wine.manager.settings')}
                   onClick={() => setShowSettingsModal(true)}
                   icon={<Icon glyph={Settings} />}
                 />
@@ -207,7 +184,7 @@ export default function WineManager() {
           setRepository(type)
           setSearch('')
         }}
-        aria-label={t('wine.manager.title', 'Wine manager')}
+        aria-label={t('wine.manager.title')}
         gamepadNavigation
       />
 
@@ -220,18 +197,10 @@ export default function WineManager() {
           columns={columns}
           rows={shownReleases}
           rowKey={(wineVersion) => wineVersion.version}
-          caption={t('wine.manager.title', 'Wine manager')}
+          caption={t('wine.manager.title')}
           loading={refreshingWineVersions}
           empty={
-            search
-              ? t(
-                  'wine.manager.no-results',
-                  'No Wine versions match your search.'
-                )
-              : t(
-                  'wine.manager.not-found',
-                  'No Wine versions found. Please click the refresh icon to try again.'
-                )
+            search ? t('wine.manager.no-results') : t('wine.manager.not-found')
           }
         />
       </Panel>

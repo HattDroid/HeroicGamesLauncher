@@ -44,55 +44,37 @@ export default function LogUploadDialog() {
 
   const [title, content, footer] = {
     confirm: () => [
-      t('setting.log.upload.confirm.title', 'Upload log file?'),
-      t(
-        'setting.log.upload.confirm.content',
-        'Do you really want to upload "{{name}}"?',
-        { name }
-      ),
+      t('setting.log.upload.confirm.title'),
+      t('setting.log.upload.confirm.content', { name }),
       <>
         <Button onClick={doUpload}>{t('box.yes')}</Button>
-        <Button variant="secondary" onClick={onClose}>
-          {t('box.no')}
-        </Button>
+        <Button variant="secondary" onClick={onClose}>{t('box.no')}</Button>
       </>
     ],
     uploading: () => [
-      t('setting.log.upload.uploading.title', 'Uploading'),
+      t('setting.log.upload.uploading.title'),
       <>
         <Icon glyph={LoaderCircle} size="xl" className="lucide-spin" />
         <br />
-        {t('setting.log.upload.uploading.content', 'Uploading log file...')}
+        {t('setting.log.upload.uploading.content')}
       </>,
       <></>
     ],
     failed: () => [
-      t('setting.log.upload.error.title', 'Upload failed'),
+      t('setting.log.upload.error.title'),
       <>
-        {t(
-          'setting.log.upload.error.content',
-          "Failed to upload log file. Check Zero's general log for details"
-        )}
+        {t('setting.log.upload.error.content')}
         <br />
         <br />
-        {t(
-          'setting.log.upload.error.manual_upload',
-          'Click the "SHOW LOG FILE IN FOLDER" button and upload the "launch.log" file manually to Discord or any online file sharing service.'
-        )}
+        {t('setting.log.upload.error.manual_upload')}
       </>,
       <>
-        <Button variant="secondary" onClick={onClose}>
-          {t('box.ok')}
-        </Button>
+        <Button variant="secondary" onClick={onClose}>{t('box.ok')}</Button>
       </>
     ],
     done: () => [
-      t('setting.log.upload.done.title', 'Upload complete'),
-      t(
-        'setting.log.upload.done.content',
-        'Uploaded to {{url}} (URL copied to your clipboard)',
-        { url: uploadUrl }
-      ),
+      t('setting.log.upload.done.title'),
+      t('setting.log.upload.done.content', { url: uploadUrl }),
       <>
         <Button onClick={onClose}>{t('box.ok')}</Button>
       </>

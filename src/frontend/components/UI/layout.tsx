@@ -754,7 +754,7 @@ export function DismissibleBanner({
         )}
       </div>
       <button
-        aria-label={t('button.close', 'Close')}
+        aria-label={t('button.close')}
         className="DismissibleBanner__close"
         onClick={close}
         type="button"
@@ -774,24 +774,19 @@ export const OfflineMessage = () => {
     return <></>
   }
 
-  let content = t('offline-message.offline', 'Offline')
+  let content = t('offline-message.offline')
 
   if (connectivity.status === 'check-online') {
     if (connectivity.retryIn) {
       content = t('offline-message.offline-retry-in', {
-        defaultValue: 'Offline. Retrying in {{seconds}} seconds.',
         seconds: connectivity.retryIn
       })
     } else {
-      content = t('offline-message.retrying', 'Retrying...')
+      content = t('offline-message.retrying')
     }
   }
 
-  const hintHtml = t('offline-message.hint', {
-    defaultValue:
-      'We are checking the connectivity against:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com and{{newline}}cloudflare-dns.com',
-    newline: '<br />'
-  })
+  const hintHtml = t('offline-message.hint', { newline: '<br />' })
 
   const onIgnore = () => {
     window.api.setConnectivityOnline()
@@ -802,15 +797,12 @@ export const OfflineMessage = () => {
       <span>
         {content}
         <button className="ignore" onClick={onIgnore}>
-          ({t('offline-message.ignore', 'Ignore')})
+          ({t('offline-message.ignore')})
         </button>
       </span>
       <button
         className="hint-hover"
-        aria-label={t(
-          'offline-message.hint-label',
-          'Connectivity check details'
-        )}
+        aria-label={t('offline-message.hint-label')}
       >
         <Icon glyph={CircleHelp} size="sm" />
       </button>
@@ -842,7 +834,7 @@ export function ErrorComponent({ message }: { message: string }) {
                   })
                 }
               >
-                {t('generic.library.refresh', 'Refresh library')}
+                {t('generic.library.refresh')}
               </Button>
               <Button
                 fullWidth
@@ -850,7 +842,7 @@ export function ErrorComponent({ message }: { message: string }) {
                 onClick={() => window.api.clearCache(true)}
                 variant="ghost"
               >
-                {t('settings.clear-cache', 'Clear Zero cache')}
+                {t('settings.clear-cache')}
               </Button>
               <Button
                 fullWidth
@@ -858,14 +850,11 @@ export function ErrorComponent({ message }: { message: string }) {
                 onClick={showResetDialog}
                 variant="danger"
               >
-                {t('settings.reset-heroic', 'Reset Zero')}
+                {t('settings.reset-heroic')}
               </Button>
             </div>
           }
-          description={t(
-            'error.recovery',
-            'Refreshing the library usually fixes it. Clearing the cache or resetting Zero are the next steps if it does not.'
-          )}
+          description={t('error.recovery')}
           glyph={HeartCrack}
           title={message}
         />

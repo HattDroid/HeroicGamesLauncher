@@ -179,28 +179,28 @@ export default function GamesSettings({ initialTab }: Props = {}) {
   const tabs: (TabItem<string> & { show?: boolean })[] = [
     {
       value: 'wine',
-      label: t('settings.section.wineVersion', 'Wine'),
+      label: t('settings.section.wineVersion'),
       show: showWineTab
     },
     {
       value: 'other',
-      label: t('settings.navbar.other', 'Other'),
+      label: t('settings.navbar.other'),
       show: showOtherTab
     },
-    { value: 'advanced', label: t('settings.navbar.advanced', 'Advanced') },
+    { value: 'advanced', label: t('settings.navbar.advanced') },
     {
       value: 'saves',
-      label: t('settings.navbar.sync', 'Cloud saves sync'),
+      label: t('settings.navbar.sync'),
       show: showCloudSavesTab
     },
     {
       value: 'gamescope',
-      label: t('settings.navbar.gamescope', 'Gamescope'),
+      label: t('settings.navbar.gamescope'),
       show: isLinux
     },
     {
       value: 'legacy',
-      label: t('settings.navbar.legacy', 'Legacy'),
+      label: t('settings.navbar.legacy'),
       show: isLinux && !isNative
     }
   ]
@@ -215,7 +215,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         items={settingsTabs}
         value={activeTab}
         onChange={handleChange}
-        aria-label={t('settings.navbar.tabs', 'Settings sections')}
+        aria-label={t('settings.navbar.tabs')}
         className="settingsTabs"
         idPrefix="settings-games"
         activation="manual"
@@ -223,18 +223,13 @@ export default function GamesSettings({ initialTab }: Props = {}) {
       />
 
       {isDefault && (
-        <Alert variant="warning">
-          {t(
-            'settings.default_hint',
-            'Changes in this section only apply as default values when installing games. If you want to change the settings of an already installed game, use the settings button in the game page.'
-          )}
-        </Alert>
+        <Alert variant="warning">{t('settings.default_hint')}</Alert>
       )}
 
       <TabPanel value={activeTab} idPrefix="settings-games" index="wine">
         <SettingsCard
           glyph={WineIcon}
-          title={t('settings.section.wineVersion', 'Wine')}
+          title={t('settings.section.wineVersion')}
         >
           <WineVersionSelector />
           <WinePrefix />
@@ -244,7 +239,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
           <>
             <SettingsCard
               glyph={MonitorCog}
-              title={t('settings.section.graphics', 'Graphics & translation')}
+              title={t('settings.section.graphics')}
             >
               {!isAureliaProton && <AutoDXVK />}
               {isLinux && (
@@ -262,7 +257,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
             </SettingsCard>
             <SettingsCard
               glyph={SlidersHorizontal}
-              title={t('settings.section.winePerformance', 'Performance')}
+              title={t('settings.section.winePerformance')}
             >
               <EnableFsync />
               <DisableNTSync />
@@ -273,7 +268,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
             </SettingsCard>
             <SettingsCard
               glyph={FlaskConical}
-              title={t('settings.section.wineTools', 'Tools')}
+              title={t('settings.section.wineTools')}
             >
               <Tools />
             </SettingsCard>
@@ -284,7 +279,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
       <TabPanel value={activeTab} idPrefix="settings-games" index="other">
         <SettingsCard
           glyph={Gauge}
-          title={t('settings.section.performance', 'Performance & overlays')}
+          title={t('settings.section.performance')}
         >
           {!isNative && <ShowFPS />}
           <Mangohud />
@@ -293,7 +288,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         </SettingsCard>
         <SettingsCard
           glyph={MonitorCog}
-          title={t('settings.section.runtimes', 'Runtimes')}
+          title={t('settings.section.runtimes')}
         >
           <PreferSystemLibs />
           <SteamRuntime />
@@ -302,7 +297,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         {showSteamCard && (
           <SettingsCard
             glyph={Gamepad2}
-            title={t('settings.section.steam', 'Steam')}
+            title={t('settings.section.steam')}
           >
             <SteamLaunchTarget state={steamTargets} />
           </SettingsCard>
@@ -312,7 +307,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
       <TabPanel value={activeTab} idPrefix="settings-games" index="advanced">
         <SettingsCard
           glyph={SlidersHorizontal}
-          title={t('settings.section.launch', 'Launch options')}
+          title={t('settings.section.launch')}
         >
           {!isSideloaded && (
             <>
@@ -327,13 +322,13 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         </SettingsCard>
         <SettingsCard
           glyph={ScrollText}
-          title={t('setting.scripts', 'Scripts')}
+          title={t('setting.scripts')}
         >
           <Scripts />
         </SettingsCard>
         <SettingsCard
           glyph={TerminalSquare}
-          title={t('settings.section.environment', 'Wrapper & environment')}
+          title={t('settings.section.environment')}
         >
           <WrappersTable />
           <EnvVariablesTable />
@@ -345,7 +340,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
           gameInfo?.runner !== 'steam' && (
             <SettingsCard
               glyph={FlaskConical}
-              title={t('settings.section.umu', 'UMU (Proton)')}
+              title={t('settings.section.umu')}
             >
               <UmuGameId />
               <DisableProtonFixes />
@@ -354,7 +349,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         {showPreferredLanguage && (
           <SettingsCard
             glyph={Globe}
-            title={t('settings.section.language', 'Language & region')}
+            title={t('settings.section.language')}
           >
             <PreferedLanguage />
           </SettingsCard>
@@ -364,7 +359,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
       <TabPanel value={activeTab} idPrefix="settings-games" index="saves">
         <SettingsCard
           glyph={Save}
-          title={t('settings.navbar.sync', 'Cloud saves sync')}
+          title={t('settings.navbar.sync')}
         >
           <SyncSaves />
         </SettingsCard>
@@ -376,21 +371,16 @@ export default function GamesSettings({ initialTab }: Props = {}) {
 
       {isLinux && (
         <TabPanel value={activeTab} idPrefix="settings-games" index="legacy">
-          <Alert variant="warning">
-            {t(
-              'settings.legacy_warning',
-              'Warning: these settings are deprecated or only apply to older Proton/Wine builds. They are kept for troubleshooting.'
-            )}
-          </Alert>
+          <Alert variant="warning">{t('settings.legacy_warning')}</Alert>
           <SettingsCard
             glyph={Gauge}
-            title={t('settings.section.legacySync', 'Synchronization')}
+            title={t('settings.section.legacySync')}
           >
             <EnableEsync />
           </SettingsCard>
           <SettingsCard
             glyph={MonitorCog}
-            title={t('settings.section.legacyGraphics', 'Graphics')}
+            title={t('settings.section.legacyGraphics')}
           >
             <EnableFSR />
             <EnableDXVKFpsLimit />
@@ -399,14 +389,14 @@ export default function GamesSettings({ initialTab }: Props = {}) {
             <>
               <SettingsCard
                 glyph={ShieldAlert}
-                title={t('settings.section.anticheat', 'Anti-cheat runtimes')}
+                title={t('settings.section.anticheat')}
               >
                 <EacRuntime />
                 <BattlEyeRuntime />
               </SettingsCard>
               <SettingsCard
                 glyph={FlaskConical}
-                title={t('settings.section.umu', 'UMU (Proton)')}
+                title={t('settings.section.umu')}
               >
                 <DisableUMU />
               </SettingsCard>

@@ -273,7 +273,6 @@
         "move-up": "Liiguta üles"
       },
       "title": "Allalaadimised",
-      "ETA": "Eeldatav kellaaeg",
       "empty": {
         "current": "Mängud, mida paigaldate või uuendate, näitavad oma kulgu siin.",
         "queue": {
@@ -794,7 +793,6 @@
         "show-in-folder": "Kuva logifail kaustas",
         "upload": {
           "actions": "Toimingud",
-          "delete": "Taotle logifaili kustutamist",
           "done": {
             "content": "Üles laetud asukohta {{url}} (URL kopeeritud lõikelauale)",
             "title": "Üleslaadimine lõpetatud"
@@ -984,9 +982,6 @@
       "nvidiaPrime": {
         "description": "Käivita mäng pühendunud NVIDIA GPU-l, mitte integreeritud graafikaprotsessoril"
       },
-      "playtimeSync": {
-        "description": "Hoia mõõdetud mänguaeg sünkroonis poega"
-      },
       "winecfg": {
         "description": "Ava Wine-i konfiguratsioonipaneel selle prefiksi jaoks"
       },
@@ -1004,7 +999,6 @@
       "showfps-description": "Joonista kaadrisageduse loendur mängu kohale",
       "hideChangelogsOnStartup-description": "Jäta väljalaske märkused vahele pärast Zerou uuendamist",
       "autovkd3d-description": "Tõlgi DirectX 12 kood Vulkanisse ümber",
-      "addgamestosteam-description": "Looge Steami otsetee iga kord, kui mäng paigaldatakse",
       "mangohud-description": "Näita ülekatet kaadrisageduse, temperatuuri ja süsteemi koormusega",
       "advertiseAvxForRosetta-description": "Ütle mängudele, et AVX on saadaval, mida nõuavad mõned mängud Rosetta all",
       "ignoreGameUpdates-description": "Ära kunagi uuenda seda mängu, isegi siis kui uuendus on saadaval",

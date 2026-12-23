@@ -273,7 +273,6 @@
         "move-up": "Przesuń w górę"
       },
       "title": "Pobrane",
-      "ETA": "Szacowany czas",
       "empty": {
         "current": "Tu znajduje się postęp instalowania bądź aktualizowania Twoich gier.",
         "queue": {
@@ -800,7 +799,6 @@
             "content": "Czy na pewno chcesz przesłać \"{{name}}\"?",
             "title": "Przesłać plik logu?"
           },
-          "delete": "Żądanie usunięcia pliku logu",
           "done": {
             "content": "Przesłano do {{url}} (adres URL skopiowany do schowka)",
             "title": "Przesyłanie zakończone"
@@ -985,9 +983,6 @@
       "nvidiaPrime": {
         "description": "Uruchom grę na dedykowanej karcie NVIDIA zamiast na zintegrowanym układzie"
       },
-      "playtimeSync": {
-        "description": "Synchronizuj zarejestrowany czas gry z czasem w sklepie"
-      },
       "winecfg": {
         "description": "Otwórz panel konfiguracji Wine dla tego prefiksu"
       },
@@ -1005,7 +1000,6 @@
       "showfps-description": "Wyświetlaj licznik klatek na górze gry",
       "hideChangelogsOnStartup-description": "Pomijaj informacje o wydaniu pokazywane po aktualizacji Zero",
       "autovkd3d-description": "Tłumacz wywołania DirectX 12 na Vulkana",
-      "addgamestosteam-description": "Twórz skrót na Steamie po zainstalowaniu gry",
       "mangohud-description": "Pokaż nakładkę z klatkażem, temperaturami i obciążeniem systemu",
       "advertiseAvxForRosetta-description": "Informuj gry o dostępności instrukcji AVX (wymagają ich niektóre tytuły używające Rosetty)",
       "ignoreGameUpdates-description": "Nie aktualizuj tej gry, nawet jeśli jest dostępna jej nowa wersja",

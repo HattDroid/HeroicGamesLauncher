@@ -45,7 +45,7 @@ export default function WindowControls() {
     <div className="windowControls">
       <SvgButton
         className="minimize"
-        title={t('window.minimize', 'Minimize window')}
+        title={t('window.minimize')}
         onClick={handleMinimize}
       >
         <Icon glyph={Minus} size="lg" />
@@ -53,9 +53,7 @@ export default function WindowControls() {
       <SvgButton
         className="maximize"
         title={
-          maximized
-            ? t('window.restore', 'Restore window')
-            : t('window.maximize', 'Maximize window')
+          maximized ? t('window.restore') : t('window.maximize')
         }
         onClick={handleMaximize}
       >
@@ -63,7 +61,7 @@ export default function WindowControls() {
       </SvgButton>
       <SvgButton
         className="close"
-        title={t('window.close', 'Close')}
+        title={t('window.close')}
         onClick={handleClose}
       >
         <Icon glyph={X} size="lg" />

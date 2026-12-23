@@ -385,7 +385,7 @@ async function refresh(): Promise<ExecResult | null> {
   ]
 
   // A game owned through several download keys (e.g. bought directly AND
-  // via a bundle) comes back once per key — dedupe by app_name so the
+  // via a bundle) comes back once per key, dedupe by app_name so the
   // library doesn't render duplicate entries.
   const merged = new Map<string, ItchioGameInfo>()
   for (const { game, source } of games) {
@@ -404,7 +404,7 @@ async function refresh(): Promise<ExecResult | null> {
     merged.set(info.app_name, info)
   }
   // Installed games can be missing from the response (revoked key,
-  // delisted game, truncated pagination) — never drop them, or the
+  // delisted game, truncated pagination), never drop them, or the
   // install would vanish from the library and orphan its files.
   for (const existing of inMemoryLibrary.values()) {
     if (existing.is_installed && !merged.has(existing.app_name)) {
@@ -554,8 +554,8 @@ async function fetchInstallInfo(
   try {
     const client = await getClient()
     const profileId = configStore.get_nodefault('profileId')
-    // `compatible: true` would drop windows uploads on macOS/linux —
-    // exactly what Zero offers via Wine — so always fetch the full list.
+    // `compatible: true` would drop windows uploads on macOS/linux,
+    // exactly what Zero offers via Wine, so always fetch the full list.
     const result = await client.call<FetchGameUploadsResult>(
       'Fetch.GameUploads',
       { gameId, profileId, fresh: true }
@@ -602,7 +602,7 @@ async function fetchInstallInfo(
 
 // Lenient: falls back to the largest upload so the GamePage preflight
 // call can render size/metadata even when no upload matches the host
-// platform. Must satisfy the LibraryManager contract — third arg is
+// platform. Must satisfy the LibraryManager contract, third arg is
 // fixed by Zero, not customisable here.
 async function getInstallInfo(
   appName: string,

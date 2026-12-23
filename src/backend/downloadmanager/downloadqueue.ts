@@ -564,14 +564,6 @@ function processNotification(element: DMQueueElement, status: DMStatus) {
   const action = element.type === 'install' ? 'Installation' : 'Update'
   const { title } = libraryManagerMap[runner].getGame(appName).getGameInfo()
 
-  // i18next.t('notify.update.paused', 'Update paused')
-  // i18next.t('notify.install.paused', 'Installation paused')
-  // i18next.t('notify.update.canceled', 'Update canceled')
-  // i18next.t('notify.install.canceled', 'Installation canceled')
-  // i18next.t('notify.update.failed', 'Update failed')
-  // i18next.t('notify.install.failed', 'Installation failed')
-  // i18next.t('notify.update.finished', 'Update finished')
-  // i18next.t('notify.install.finished', 'Installation finished')
   const outcomes: Partial<Record<DMStatus, string>> = {
     abort: isPaused() ? 'paused' : 'canceled',
     error: 'failed',

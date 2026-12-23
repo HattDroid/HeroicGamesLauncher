@@ -1,5 +1,5 @@
 const NON_BREAKING_SPACE = '\u00A0'
-const UNKNOWN = '—'
+const UNKNOWN = '-'
 
 export type DisplayUnits = 'mib' | 'mb'
 

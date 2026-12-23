@@ -81,13 +81,13 @@ const SteamLaunchTarget = ({ state }: Props) => {
   const modeLabel = (target: Target) => {
     switch (target.steamMode) {
       case 'wine':
-        return t('setting.steamLaunchTarget.runtime', 'Windows Steam')
+        return t('setting.steamLaunchTarget.runtime')
       case 'host':
-        return t('setting.steamLaunchTarget.host', 'Host Steam')
+        return t('setting.steamLaunchTarget.host')
       case 'none':
-        return t('setting.steamLaunchTarget.none', 'No Steam')
+        return t('setting.steamLaunchTarget.none')
       default:
-        return t('setting.steamLaunchTarget.native', 'Native')
+        return t('setting.steamLaunchTarget.native')
     }
   }
 
@@ -133,19 +133,12 @@ const SteamLaunchTarget = ({ state }: Props) => {
       if (result.status === 'error') {
         setError(result.error ?? '')
       }
-      setMessage(
-        t(
-          'setting.steamLaunchTarget.installDone',
-          'Windows Steam installed. Sign in to it before launching.'
-        )
-      )
+      setMessage(t('setting.steamLaunchTarget.installDone'))
       await refresh()
     }
     if (current.missing === 'steam-sign-in') {
       setBusy(true)
-      setMessage(
-        t('setting.steamLaunchTarget.opening', 'Opening Windows Steam…')
-      )
+      setMessage(t('setting.steamLaunchTarget.opening'))
       const { error, running } = await openWindowsSteam()
       if (error !== undefined) {
         setBusy(false)
@@ -156,14 +149,8 @@ const SteamLaunchTarget = ({ state }: Props) => {
       setSteamRunning(running)
       setMessage(
         running
-          ? t(
-              'setting.steamLaunchTarget.signInOpened',
-              'Sign in in the Windows Steam window. This page will update automatically.'
-            )
-          : t(
-              'setting.steamLaunchTarget.openingFailed',
-              'Windows Steam did not open. Check the log and try again.'
-            )
+          ? t('setting.steamLaunchTarget.signInOpened')
+          : t('setting.steamLaunchTarget.openingFailed')
       )
       await refresh()
     }
@@ -183,28 +170,13 @@ const SteamLaunchTarget = ({ state }: Props) => {
 
   const info = () => (
     <ul>
-      <li>
-        {t(
-          'setting.steamLaunchTarget.info.host',
-          'Host Steam: starts your installed Steam client silently in the background. Needed for online play, multiplayer and DRM.'
-        )}
-      </li>
-      <li>
-        {t(
-          'setting.steamLaunchTarget.info.runtime',
-          'Windows Steam: runs a separate Steam client inside Wine, for when Steam is not installed on your system.'
-        )}
-      </li>
-      <li>
-        {t(
-          'setting.steamLaunchTarget.info.none',
-          'No Steam: starts the game without Steam. Online features and DRM-protected games may not work.'
-        )}
-      </li>
+      <li>{t('setting.steamLaunchTarget.info.host')}</li>
+      <li>{t('setting.steamLaunchTarget.info.runtime')}</li>
+      <li>{t('setting.steamLaunchTarget.info.none')}</li>
     </ul>
   )
 
-  const label = t('setting.steamLaunchTarget.title', 'Game version to launch')
+  const label = t('setting.steamLaunchTarget.title')
 
   return (
     <div className="steamLaunchTarget">
@@ -222,7 +194,7 @@ const SteamLaunchTarget = ({ state }: Props) => {
         >
           <option value={AUTOMATIC}>
             <span className="steamLaunchTarget__label">
-              {t('setting.steamLaunchTarget.automatic', 'Automatic')}
+              {t('setting.steamLaunchTarget.automatic')}
               {fallback && <>({labelFor(fallback)})</>}
             </span>
           </option>
@@ -243,21 +215,12 @@ const SteamLaunchTarget = ({ state }: Props) => {
               onClick={download}
             >
               {busy && current?.missing === 'steam-sign-in'
-                ? t(
-                    'setting.steamLaunchTarget.opening',
-                    'Opening Windows Steam…'
-                  )
+                ? t('setting.steamLaunchTarget.opening')
                 : current?.missing === 'build'
-                  ? t('setting.steamLaunchTarget.downloadBuild', 'Download')
+                  ? t('setting.steamLaunchTarget.downloadBuild')
                   : current?.missing === 'steam-sign-in'
-                    ? t(
-                        'setting.steamLaunchTarget.signIn',
-                        'Sign in to Windows Steam'
-                      )
-                    : t(
-                        'setting.steamLaunchTarget.installRuntime',
-                        'Install Windows Steam'
-                      )}
+                    ? t('setting.steamLaunchTarget.signIn')
+                    : t('setting.steamLaunchTarget.installRuntime')}
             </Button>
           )}
       </SettingRow>
@@ -269,16 +232,13 @@ const SteamLaunchTarget = ({ state }: Props) => {
         <div className="steamLaunchTarget__hints">
           {current && !current.available && !downloadsItself && fallback && (
             <span className="smallInputInfo steamLaunchTarget__label">
-              {t('setting.steamLaunchTarget.fallback', 'Until then, Play uses')}{' '}
+              {t('setting.steamLaunchTarget.fallback')}{' '}
               {modeLabel(fallback)}
             </span>
           )}
           {current?.missing === 'steam-sign-in' && steamRunning && (
             <span className="smallInputInfo">
-              {t(
-                'setting.steamLaunchTarget.steamRunning',
-                'Windows Steam is open. Sign in in that window.'
-              )}
+              {t('setting.steamLaunchTarget.steamRunning')}
             </span>
           )}
           {message && <span className="smallInputInfo">{message}</span>}
@@ -286,14 +246,8 @@ const SteamLaunchTarget = ({ state }: Props) => {
           {switchesPlatform && (
             <span className="smallInputInfo">
               {downloadsOnSwitch
-                ? t(
-                    'setting.steamLaunchTarget.platformSwitchNoteNow',
-                    'Switching platform downloads it when you close the settings.'
-                  )
-                : t(
-                    'setting.steamLaunchTarget.platformSwitchNote',
-                    'Switching platform downloads it on next launch.'
-                  )}
+                ? t('setting.steamLaunchTarget.platformSwitchNoteNow')
+                : t('setting.steamLaunchTarget.platformSwitchNote')}
             </span>
           )}
         </div>

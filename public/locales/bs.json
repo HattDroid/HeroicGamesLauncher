@@ -183,8 +183,7 @@
         "type": "Type",
         "status": "Status"
       },
-      "title": "Downloads",
-      "ETA": "Predviđeno vrijeme"
+      "title": "Downloads"
     },
     "epic": {
       "offline-notification-body": "Online usluge možda neće raditi u potpunosti jer su Epic Games serveri van mreže!",

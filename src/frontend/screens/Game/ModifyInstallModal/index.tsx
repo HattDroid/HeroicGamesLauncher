@@ -91,26 +91,17 @@ export function SteamModifyInstallModal({
           ) : (
             <p className="ModifyInstall__hint">
               {languages.length === 1
-                ? t(
-                    'modifyInstall.steam.oneLanguage',
-                    'This game is only available in one language.'
-                  )
+                ? t('modifyInstall.steam.oneLanguage')
                 : installInfo
-                  ? t(
-                      'modifyInstall.steam.noLanguages',
-                      'Changing the language of a Steam game needs a newer Aurelia.'
-                    )
-                  : t(
-                      'modifyInstall.steam.noInfo',
-                      'Aurelia could not list the languages of this game. Check that you are logged in to Steam.'
-                    )}
+                  ? t('modifyInstall.steam.noLanguages')
+                  : t('modifyInstall.steam.noInfo')}
             </p>
           )}
         </div>
       </ModalContent>
       <ModalFooter>
         <Button onClick={handleConfirm} disabled={unchanged}>
-          {tr('box.apply', 'Apply')}
+          {tr('box.apply')}
         </Button>
       </ModalFooter>
     </>
@@ -137,7 +128,7 @@ export default function ModifyInstallModal({
       onClose={onClose}
       className={'ModifyInstall__dialog'}
     >
-      <ModalHeader>{t('game.modify', 'Modify installation')}</ModalHeader>
+      <ModalHeader>{t('game.modify')}</ModalHeader>
       {gameInfo.runner === 'steam' ? (
         // Fetches its own install info
         <SteamModifyInstallModal gameInfo={gameInfo} onClose={onClose} />

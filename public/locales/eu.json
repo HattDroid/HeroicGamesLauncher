@@ -182,8 +182,7 @@
         "type": "Type",
         "status": "Egoera"
       },
-      "title": "Downloads",
-      "ETA": "Aurreikusitako denbora"
+      "title": "Downloads"
     },
     "epic": {
       "offline-notification-body": "Baliteke lineako zerbitzuak guztiz ez funtzionatzea Epic Games zerbitzariak lineaz kanpo daudelako!",

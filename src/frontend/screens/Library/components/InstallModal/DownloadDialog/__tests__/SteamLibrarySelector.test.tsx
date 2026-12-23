@@ -3,40 +3,22 @@
  */
 import { render, screen } from '@testing-library/react'
 import type { ComponentProps } from 'react'
-import { createInstance } from 'i18next'
-import { I18nextProvider } from 'react-i18next'
 import type { SteamInstallLibrary } from 'common/types/steam'
-import { gamepage } from '../../../../../../../../public/locales/en.json'
 import { SteamLibrarySelector } from '../options'
 
 jest.mock('frontend/helpers', () => ({ size: () => '1 GB' }))
-
-const i18n = createInstance()
-
-beforeAll(async () => {
-  await i18n.init({
-    lng: 'en',
-    ns: ['gamepage'],
-    defaultNS: 'gamepage',
-    resources: { en: { gamepage } },
-    interpolation: { escapeValue: false },
-    react: { useSuspense: false }
-  })
-})
 
 const renderSelector = (
   libraries: SteamInstallLibrary[],
   props: Partial<ComponentProps<typeof SteamLibrarySelector>> = {}
 ) =>
   render(
-    <I18nextProvider i18n={i18n}>
-      <SteamLibrarySelector
-        libraries={libraries}
-        selectedPath=""
-        onChange={jest.fn()}
-        {...props}
-      />
-    </I18nextProvider>
+    <SteamLibrarySelector
+      libraries={libraries}
+      selectedPath=""
+      onChange={jest.fn()}
+      {...props}
+    />
   )
 
 describe('SteamLibrarySelector empty states', () => {
@@ -45,9 +27,9 @@ describe('SteamLibrarySelector empty states', () => {
 
     expect(
       screen.getByText(
-        'No Steam library folders found — add a drive in Steam first.'
+        'No Steam library folders found. Add a drive in Steam first.'
       ).textContent
-    ).toBe('No Steam library folders found — add a drive in Steam first.')
+    ).toBe('No Steam library folders found. Add a drive in Steam first.')
     expect(screen.queryByRole('combobox')).toBeNull()
   })
 

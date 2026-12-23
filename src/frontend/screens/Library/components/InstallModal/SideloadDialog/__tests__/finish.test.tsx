@@ -14,12 +14,6 @@ const mockNavigate = jest.fn()
 
 const mockGameInfo = { app_name: 'added-app', runner: 'sideload' }
 
-jest.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (key: string, fallback?: string) => fallback ?? key
-  })
-}))
-
 jest.mock('react-router-dom', () => ({
   useNavigate: () => mockNavigate
 }))

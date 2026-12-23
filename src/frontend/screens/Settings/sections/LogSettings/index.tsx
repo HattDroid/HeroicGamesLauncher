@@ -56,13 +56,11 @@ export default function LogSettings() {
       const content = await window.api.getLogContent(showLogOf)
       setLogFileExist(!!content)
       setLogFileContent(
-        content || t('setting.log.no-file', 'No log file found.')
+        content || t('setting.log.no-file')
       )
     } catch {
       setLogFileExist(false)
-      setLogFileContent(
-        t('setting.log.error', 'Internal error reading log file')
-      )
+      setLogFileContent(t('setting.log.error'))
     }
     isFetching.current = false
     setRefreshing(false)
@@ -84,32 +82,25 @@ export default function LogSettings() {
       const gameTitle = installedGames.find(
         ({ app_name }) => app_name === appName
       )?.title
-      return t(
-        'setting.log.descriptiveNames.game-log',
-        'Game log of {{gameTitle}}',
-        { gameTitle }
-      )
+      return t('setting.log.descriptiveNames.game-log', { gameTitle })
     }
     switch (runner) {
       case 'legendary':
-        return t(
-          'setting.log.descriptiveNames.legendary',
-          'Epic Games / Legendary log'
-        )
+        return t('setting.log.descriptiveNames.legendary')
       case 'gog':
-        return t('setting.log.descriptiveNames.gog', 'GOG log')
+        return t('setting.log.descriptiveNames.gog')
       case 'nile':
-        return t('setting.log.descriptiveNames.nile', 'Amazon / Nile log')
+        return t('setting.log.descriptiveNames.nile')
       case 'zoom':
-        return t('setting.log.descriptiveNames.zoom', 'Zoom log')
+        return t('setting.log.descriptiveNames.zoom')
       case 'itchio':
-        return t('setting.log.descriptiveNames.itchio', 'itch.io log')
+        return t('setting.log.descriptiveNames.itchio')
       case 'steam':
-        return t('setting.log.descriptiveNames.steam', 'Steam / Aurelia log')
+        return t('setting.log.descriptiveNames.steam')
       case 'humble-bundle':
-        return t('setting.log.descriptiveNames.humble', 'Humble Bundle log')
+        return t('setting.log.descriptiveNames.humble')
       default:
-        return t('setting.log.descriptiveNames.heroic', 'General Zero log')
+        return t('setting.log.descriptiveNames.heroic')
     }
   }
 
@@ -140,11 +131,8 @@ export default function LogSettings() {
   return (
     <SettingsCard
       glyph={LifeBuoy}
-      title={t('setting.log.instructions_title', 'How to report a problem?')}
-      description={t(
-        'setting.log.instructions',
-        'Open an issue on GitHub, describe what happened and what you expected, and attach the log of the game or of the launcher.'
-      )}
+      title={t('setting.log.instructions_title')}
+      description={t('setting.log.instructions')}
       className="logSettingsCard"
     >
       <div
@@ -195,9 +183,9 @@ export default function LogSettings() {
               variant="ghost"
               icon={<Icon glyph={FolderOpen} size="md" />}
               onClick={showLogFileInFolder}
-              title={t('setting.log.show-in-folder', 'Show log file in folder')}
+              title={t('setting.log.show-in-folder')}
             >
-              {t('setting.log.show-in-folder', 'Show log file in folder')}
+              {t('setting.log.show-in-folder')}
             </Button>
             <Button
               variant="ghost"
@@ -208,17 +196,17 @@ export default function LogSettings() {
                   name: getLogName()
                 })
               }}
-              title={t('setting.log.upload.button', 'Upload log file')}
+              title={t('setting.log.upload.button')}
             >
-              {t('setting.log.upload.button', 'Upload log file')}
+              {t('setting.log.upload.button')}
             </Button>
             <Button
               variant="ghost"
               icon={<MessageCircle />}
               onClick={() => window.api.openExternalUrl(NEW_ISSUE_URL)}
-              title={t('error.report-issue', 'Report on GitHub')}
+              title={t('error.report-issue')}
             >
-              {t('error.report-issue', 'Report on GitHub')}
+              {t('error.report-issue')}
             </Button>
           </>
         )}
@@ -229,9 +217,9 @@ export default function LogSettings() {
             onClick={() =>
               useGlobalState.setState({ showUploadedLogFileList: true })
             }
-            title={t('setting.log.show-uploads', 'Show uploaded log files')}
+            title={t('setting.log.show-uploads')}
           >
-            {t('setting.log.show-uploads', 'Show uploaded log files')}
+            {t('setting.log.show-uploads')}
           </Button>
         )}
       </span>

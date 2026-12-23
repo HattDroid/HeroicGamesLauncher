@@ -63,18 +63,15 @@ export function LogPanel({
   }
 
   const jumpLabel = atEnd
-    ? t('setting.log.jump-to-start', 'Jump to the start of the log')
-    : t('setting.log.jump-to-end', 'Jump to the end of the log')
-  const wrapLabel = t('setting.log.wrap-lines', 'Wrap long lines')
+    ? t('setting.log.jump-to-start')
+    : t('setting.log.jump-to-end')
+  const wrapLabel = t('setting.log.wrap-lines')
 
   return (
     <div className="LogPanel">
       {truncated && (
         <span className="LogPanel__hint">
-          {t(
-            'settings.log.long-log-hint',
-            'Log truncated, last 1000 lines are shown!'
-          )}
+          {t('settings.log.long-log-hint')}
         </span>
       )}
       <div className="LogPanel__wrapper">
@@ -146,7 +143,7 @@ export function ProgressDialog({
       {children}
       <ModalContent>
         <div className="progressDialog__header">
-          {t('progress', 'Progress')}:
+          {t('progress')}:
         </div>
         <LogPanel content={progress.join('\n')} startAtEnd />
         {!hideProgress && <ProgressBar className="progressDialog__bar" />}

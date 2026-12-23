@@ -271,7 +271,6 @@
         "status": "Стан"
       },
       "title": "Завантаження",
-      "ETA": "Розрахунковий час",
       "empty": {
         "current": "Ігри, які ви встановлюєте або оновлюєте, показують свій поступ тут.",
         "queue": {
@@ -812,7 +811,6 @@
             "content": "Ви справді хочете завантажити «{{name}}»?",
             "title": "Завантажити файл журналу?"
           },
-          "delete": "Запросити видалення файлу журналу",
           "header": "Завантажені файли журналів",
           "hours-ago": "Завантажено {{hoursAgo, relativetime(hours)}}",
           "minutes-ago": "Завантажено {{minutesAgo, relativetime(minutes)}}",
@@ -999,15 +997,11 @@
       "showfps-description": "Вивести лічильник частоти кадрів поверх гри",
       "hideChangelogsOnStartup-description": "Пропускати примітки до випуску, що з’являються після оновлень Zero",
       "autovkd3d-description": "Перекладати виклики DirectX 12 у Vulkan",
-      "addgamestosteam-description": "Створювати ярлик у Steam щоразу, коли встановлюється гра",
       "mangohud-description": "Показувати накладання з частотою кадрів, температурами та завантаженням системи",
       "advertiseAvxForRosetta-description": "Повідомляти іграм, що AVX доступний і потрібен для деяких ігор під Rosetta",
       "ignoreGameUpdates-description": "Ніколи не оновлювати цю гру, навіть якщо доступна нова версія",
       "autodxvknvapi-description": "Надати іграм, що запускаються через DXVK, доступ до таких функцій NVIDIA, як DLSS",
       "exit-to-tray-description": "Залишати Zero запущеним у системному лотку замість виходу",
-      "playtimeSync": {
-        "description": "Синхронізувати записаний час гри з даними в крамниці"
-      },
       "dxfpslimit-description": "Обмежити частоту кадрів у іграх DirectX, щоб зменшити нагрівання та споживання енергії",
       "download-no-https-description": "Не використовувати HTTPS під час завантаження файлів гри — корисно для локального кешу CDN",
       "discordRPC-description": "Показувати гру, у яку ви граєте, у своєму профілі Discord",

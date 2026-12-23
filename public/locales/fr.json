@@ -216,8 +216,7 @@
         "type": "Type",
         "status": "État"
       },
-      "title": "Téléchargements",
-      "ETA": "Temps estimé"
+      "title": "Téléchargements"
     },
     "epic": {
       "offline-notification-body": "Les services en ligne peuvent ne pas entièrement fonctionner car les serveurs d'Epic Games sont hors ligne !",
@@ -629,7 +628,6 @@
             "content": "Voulez-vous vraiment envoyer « {{name}} » ?",
             "title": "Envoyer le rapport ?"
           },
-          "delete": "Demander la suppression du rapport",
           "done": {
             "content": "Envoyé vers {{url}} (adresse copiée dans votre presse-papier)",
             "title": "Envoi effectué"

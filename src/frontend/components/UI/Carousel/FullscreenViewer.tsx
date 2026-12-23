@@ -126,8 +126,8 @@ const FullscreenViewer = ({
         variant="ghost"
         size="md"
         className="CarouselFullscreen__control CarouselFullscreen__close"
-        aria-label={t('carousel.close', 'Close full screen view')}
-        title={t('carousel.close', 'Close full screen view')}
+        aria-label={t('carousel.close')}
+        title={t('carousel.close')}
         onClick={onClose}
         icon={<Icon glyph={X} size="lg" />}
       />
@@ -138,8 +138,8 @@ const FullscreenViewer = ({
           variant="ghost"
           size="md"
           className="CarouselFullscreen__control CarouselFullscreen__previous"
-          aria-label={t('carousel.previous', 'Previous image')}
-          title={t('carousel.previous', 'Previous image')}
+          aria-label={t('carousel.previous')}
+          title={t('carousel.previous')}
           onClick={() => goTo(-1)}
           icon={<Icon glyph={ChevronLeft} size="lg" />}
         />
@@ -163,7 +163,7 @@ const FullscreenViewer = ({
         <div className="CarouselFullscreen__loading" role="status">
           <span className="CarouselFullscreen__spinner" aria-hidden="true" />
           <span className="CarouselFullscreen__announce">
-            {t('carousel.loading', 'Loading image')}
+            {t('carousel.loading')}
           </span>
         </div>
       )}
@@ -174,8 +174,8 @@ const FullscreenViewer = ({
           variant="ghost"
           size="md"
           className="CarouselFullscreen__control CarouselFullscreen__next"
-          aria-label={t('carousel.next', 'Next image')}
-          title={t('carousel.next', 'Next image')}
+          aria-label={t('carousel.next')}
+          title={t('carousel.next')}
           onClick={() => goTo(1)}
           icon={<Icon glyph={ChevronRight} size="lg" />}
         />
@@ -186,10 +186,7 @@ const FullscreenViewer = ({
         aria-live="polite"
         aria-atomic="true"
       >
-        {t('carousel.position', '{{index}} of {{total}}', {
-          index: index + 1,
-          total
-        })}
+        {t('carousel.position', { index: index + 1, total })}
         <span className="CarouselFullscreen__announce">, {image.alt}</span>
       </p>
     </div>,

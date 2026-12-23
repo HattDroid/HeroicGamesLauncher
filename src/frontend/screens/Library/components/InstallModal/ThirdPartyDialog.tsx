@@ -78,29 +78,15 @@ export default function ThirdPartyDialog({
             <AllowedIcon />
           </div>
           <div className="noticeInfo">
-            <h4>
-              {t(
-                'third-party-managed.header',
-                'This game is managed by a third-party application'
-              )}
-            </h4>
+            <h4>{t('third-party-managed.header')}</h4>
             <p>
-              {t(
-                'third-party-managed.notice1',
-                'This game is managed by a third-party application: "{{application_name}}"',
-                {
-                  application_name: gameInfo.isEAManaged
-                    ? 'EA app'
-                    : gameInfo.thirdPartyManagedApp
-                }
-              )}
+              {t('third-party-managed.notice1', {
+                application_name: gameInfo.isEAManaged
+                  ? 'EA app'
+                  : gameInfo.thirdPartyManagedApp
+              })}
             </p>
-            <p>
-              {t(
-                'third-party-managed.notice2',
-                'After clicking Install, Zero will run the application in order to complete the installation process'
-              )}
-            </p>
+            <p>{t('third-party-managed.notice2')}</p>
           </div>
         </div>
         <Anticheat anticheatInfo={anticheatInfo} />

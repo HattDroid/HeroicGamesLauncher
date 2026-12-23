@@ -102,7 +102,7 @@ function saveInstall(
 function showLaunchAborted(log: string, message: string) {
   logError(log, LogPrefix.HumbleBundle)
   showDialogBoxModalAuto({
-    title: t('box.error.launchAborted', 'Launch aborted'),
+    title: t('box.error.launchAborted'),
     message,
     type: 'ERROR'
   })
@@ -348,10 +348,7 @@ export default class HumbleBundleGame implements Game {
     if (!executable) {
       return showLaunchAborted(
         `No executable for ${this.appName}; auto-detection failed and the user has not set a target executable`,
-        t(
-          'humble.no_executable',
-          'Zero could not find a launcher for this Humble game. Set the target executable in the game settings.'
-        )
+        t('humble.no_executable')
       )
     }
 
@@ -362,10 +359,7 @@ export default class HumbleBundleGame implements Game {
     ) {
       return showLaunchAborted(
         `${this.appName} is a 32-bit Intel build and cannot run on this macOS`,
-        t(
-          'humble.thirty_two_bit',
-          'This game is a 32-bit Intel build and cannot run on this version of macOS. You can try the Windows version with Wine from the install dialog.'
-        )
+        t('humble.thirty_two_bit')
       )
     }
 

@@ -191,8 +191,7 @@
         "type": "Type",
         "status": "Status"
       },
-      "title": "Downloads",
-      "ETA": "കണക്കാക്കിയ സമയം"
+      "title": "Downloads"
     },
     "epic": {
       "offline-notification-body": "Zero will not work probably!",

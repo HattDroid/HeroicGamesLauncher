@@ -45,7 +45,7 @@ function usePlayStats(
   const firstPlayedDate = firstPlayed ? new Date(firstPlayed) : null
   const firstPlayedTitle =
     firstPlayedDate && !Number.isNaN(firstPlayedDate.getTime())
-      ? `${t('game.firstPlayed', 'First played')}: ${new Intl.DateTimeFormat(
+      ? `${t('game.firstPlayed')}: ${new Intl.DateTimeFormat(
           locale,
           { dateStyle: 'medium' }
         ).format(firstPlayedDate)}`
@@ -53,16 +53,16 @@ function usePlayStats(
 
   const items: DetailItem[] = [
     {
-      label: t('game.totalPlayed', 'Time played'),
-      value: t('game.hoursPlayedShort', '{{hours}} hours', { hours }),
+      label: t('game.totalPlayed'),
+      value: t('game.hoursPlayedShort', { hours }),
       title: firstPlayedTitle
     },
     {
-      label: t('game.lastPlayed', 'Last played'),
+      label: t('game.lastPlayed'),
       value:
         lastPlayedDate && !Number.isNaN(lastPlayedDate.getTime())
           ? formatRelative(lastPlayedDate, locale)
-          : t('game.neverPlayed', 'Never'),
+          : t('game.neverPlayed'),
       title:
         lastPlayedDate && !Number.isNaN(lastPlayedDate.getTime())
           ? new Intl.DateTimeFormat(locale, {
@@ -75,7 +75,7 @@ function usePlayStats(
 
   if (achievementPercentage !== undefined) {
     items.push({
-      label: t('game.achievements', 'Achievements'),
+      label: t('game.achievements'),
       value: new Intl.NumberFormat(locale, { style: 'percent' }).format(
         achievementPercentage / 100
       )
@@ -112,21 +112,21 @@ const GameDetails = ({
 
   if (gameInfo.developer) {
     items.push({
-      label: t('info.developer', 'Developer'),
+      label: t('info.developer'),
       value: gameInfo.developer
     })
   }
 
   if (releaseDate) {
     items.push({
-      label: t('label.releaseDate', 'Release date'),
+      label: t('label.releaseDate'),
       value: releaseDate
     })
   }
 
   if (gameInfo.is_installed && installPlatform) {
     items.push({
-      label: t('info.installedPlatform', 'Installed platform'),
+      label: t('info.installedPlatform'),
       value: installPlatform === 'osx' ? 'macOS' : installPlatform
     })
   }
@@ -137,9 +137,7 @@ const GameDetails = ({
 
   return (
     <section className="gameDetails gamePage__infoColumn">
-      <h3 className="gamePage__infoTitle">
-        {t('game.detailsSection', 'Details')}
-      </h3>
+      <h3 className="gamePage__infoTitle">{t('game.detailsSection')}</h3>
       <DetailList layout="inline" items={items} />
     </section>
   )

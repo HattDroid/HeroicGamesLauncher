@@ -1,4 +1,4 @@
-import type { TFunction } from 'i18next'
+import i18next from 'i18next'
 import {
   getStopInstallationCancel,
   getStopInstallationDialog,
@@ -8,8 +8,7 @@ import {
 
 type Progress = Parameters<typeof getStopInstallationDialog>[1]
 
-const t = ((_key: string, defaultValue?: string) =>
-  defaultValue ?? '') as unknown as TFunction<'gamepage'>
+const t = i18next.getFixedT('en', 'gamepage')
 
 const actions = () => ({
   cancel: jest.fn(),

@@ -67,12 +67,12 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
   function getPlayContent(): ButtonContent {
     if (is.syncing) return busy(t('label.saves.syncing'), CloudCog)
     if (is.installingRedist) {
-      return busy(t('label.redist', 'Installing Redistributables'))
+      return busy(t('label.redist'))
     }
     if (is.installingWinetricksPackages) {
-      return busy(t('label.winetricks', 'Installing Winetricks Packages'))
+      return busy(t('label.winetricks'))
     }
-    if (is.launching) return busy(t('label.launching', 'Launching'))
+    if (is.launching) return busy(t('label.launching'))
     if (is.playing) {
       return {
         glyph: Square,
@@ -84,7 +84,7 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
     if (is.notAvailable) {
       return {
         glyph: Ban,
-        label: t('status.gameNotAvailable', 'Game not available'),
+        label: t('status.gameNotAvailable'),
         variant: 'ghost',
         legacyClass: 'notAvailableIcon'
       }
@@ -101,7 +101,7 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
     if (is.notInstallable) {
       return {
         glyph: CircleAlert,
-        label: t('status.goodie', 'Not installable'),
+        label: t('status.goodie'),
         variant: 'ghost',
         legacyClass: 'notAvailableIcon'
       }
@@ -109,7 +109,7 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
     if (is.notSupportedGame) {
       return {
         glyph: TriangleAlert,
-        label: t('status.notSupported', 'Not supported'),
+        label: t('status.notSupported'),
         variant: 'ghost',
         legacyClass: 'notAvailableIcon'
       }
@@ -117,7 +117,7 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
     if (is.queued) {
       return {
         glyph: X,
-        label: t('button.queue.remove', 'Remove from Queue'),
+        label: t('button.queue.remove'),
         variant: 'dangerSubtle',
         legacyClass: 'queueIcon'
       }
@@ -181,14 +181,11 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
           <Button
             variant="ghost"
             className="mainBtn playWithLogs"
-            title={t(
-              'label.playing.start_with_logs_hint',
-              'Launches the game while recording a detailed log, useful when you need to report a problem'
-            )}
+            title={t('label.playing.start_with_logs_hint')}
             onClick={async () => launchWithLogs()}
             icon={<Icon glyph={ScrollText} size="lg" strokeWidth={2} />}
           >
-            {t('label.playing.start_with_logs', 'Play with logs')}
+            {t('label.playing.start_with_logs')}
           </Button>
         )}
       </div>
@@ -218,7 +215,7 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
           disabled={disabledInstallButtons || is.installing || is.importing}
           onClick={() => void openInstall('import')}
         >
-          {t('button.import', 'Import Game')}
+          {t('button.import')}
         </Button>
       )}
     </div>
