@@ -226,7 +226,9 @@ export default React.memo(function Library(): JSX.Element {
   useLayoutEffect(() => {
     const scrollPosition = parseInt(storage?.getItem('scrollPosition') || '0')
 
-    // Not while scrolling: reading the position and writing it to disk are slow
+    // Not on every scroll event: reading the position and writing it to disk
+    // slow down scrolling. Not on `pagehide` either: the process of the
+    // interface is ended without it when the window is hidden.
     let scrolled = false
     const markScrolled = () => (scrolled = true)
     const storePosition = () => {
@@ -235,12 +237,12 @@ export default React.memo(function Library(): JSX.Element {
     }
 
     document.body.addEventListener('scroll', markScrolled, { passive: true })
-    window.addEventListener('pagehide', storePosition)
+    document.body.addEventListener('scrollend', storePosition)
     document.body.scrollTo(0, scrollPosition || 0)
 
     return () => {
       document.body.removeEventListener('scroll', markScrolled)
-      window.removeEventListener('pagehide', storePosition)
+      document.body.removeEventListener('scrollend', storePosition)
       storePosition()
     }
   }, [])

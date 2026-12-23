@@ -202,7 +202,8 @@ function Battery({ connected }: { connected: boolean }) {
         }
         size="sm"
       />
-      {!battery.approximate && `${battery.capacity}%`}
+      {battery.approximate && '~'}
+      {battery.capacity}%
     </span>
   )
 }
