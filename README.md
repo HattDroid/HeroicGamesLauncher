@@ -1,5 +1,7 @@
 # Zero Game Launcher
 
+From hero to Zero: the launcher that aims to take nothing from your game.
+
 A portable game launcher, currently for Windows, that gets out of the way when you
 play.
 
