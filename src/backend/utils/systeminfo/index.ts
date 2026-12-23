@@ -15,7 +15,7 @@ import {
   getAureliaVersion
 } from '../helperBinaries'
 
-function getHeroicVersion(): string {
+function getAppVersion(): string {
   const VERSION_NUMBER = app.getVersion()
   const BETA_VERSION_NAME = pkg_json.versionNames.beta
   const STABLE_VERSION_NAME = pkg_json.versionNames.stable
@@ -26,7 +26,7 @@ function getHeroicVersion(): string {
   return `${VERSION_NUMBER} ${VERSION_NAME}`
 }
 
-export { getHeroicVersion }
+export { getAppVersion }
 
 type SteamDeckInfo =
   | { isDeck: true; model: string; mode: 'game' | 'desktop' }
@@ -261,7 +261,7 @@ interface SystemInformation {
   isFlatpak: boolean
   isAppImage: boolean
   softwareInUse: {
-    heroicVersion: string
+    appVersion: string
     legendaryVersion: string
     gogdlVersion: string
     cometVersion: string
@@ -330,7 +330,7 @@ async function readSystemInfo(): Promise<SystemInformation> {
     isFlatpak: !!process.env.FLATPAK_ID,
     isAppImage: !!process.env.APPIMAGE,
     softwareInUse: {
-      heroicVersion: getHeroicVersion(),
+      appVersion: getAppVersion(),
       legendaryVersion,
       gogdlVersion,
       cometVersion,
@@ -366,7 +366,7 @@ We are${info.isAppImage ? '' : ' not'} running from an AppImage
     : ''
 }
 Software Versions:
-  Zero: ${info.softwareInUse.heroicVersion}
+  Zero: ${info.softwareInUse.appVersion}
   Legendary: ${info.softwareInUse.legendaryVersion}
   gogdl: ${info.softwareInUse.gogdlVersion}
   comet: ${info.softwareInUse.cometVersion}

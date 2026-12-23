@@ -34,7 +34,7 @@ import {
 } from 'frontend/components/Tour'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
-import HeroicIcon from 'frontend/assets/heroic-icon.svg?react'
+import ZeroIcon from 'frontend/assets/zero-icon.svg?react'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { WebviewTag } from 'electron'
 
@@ -83,7 +83,7 @@ type Props = {
   moving?: boolean
 }
 
-export const CurrentDownload = React.memo(function CurrentDownload({
+const CurrentDownload = React.memo(function CurrentDownload({
   appName,
   runner,
   state,
@@ -170,9 +170,9 @@ const ChangelogModal = lazy(() =>
 const storage = window.localStorage
 const lastVersion = storage.getItem('last_version')?.replaceAll('"', '')
 
-export const HeroicVersion = React.memo(function HeroicVersion() {
+const AppVersion = React.memo(function AppVersion() {
   const { t } = useTranslation()
-  const [heroicVersion, setHeroicVersion] = useState('')
+  const [appVersion, setAppVersion] = useState('')
   const [showChangelogModal, setShowChangelogModal] = useState(true)
   const [showChangelogModalOnClick, setShowChangelogModalOnClick] =
     useState(false)
@@ -181,45 +181,45 @@ export const HeroicVersion = React.memo(function HeroicVersion() {
     useContext(ContextProvider)
 
   useEffect(() => {
-    void window.api.getHeroicVersion().then((version) => {
+    void window.api.getAppVersion().then((version) => {
       if (version !== lastVersion) {
         window.api.logInfo('Updated to a new version, cleaning up the cache.')
         window.api.clearCache(false, true)
       }
       storage.setItem('last_version', JSON.stringify(version))
-      setHeroicVersion(version)
+      setAppVersion(version)
     })
   }, [])
 
   return (
-    <div className="heroicVersionContainer" data-tour="sidebar-version">
+    <div className="appVersionContainer" data-tour="sidebar-version">
       {((showChangelogModal &&
-        !!heroicVersion &&
+        !!appVersion &&
         !hideChangelogsOnStartup &&
-        heroicVersion !== lastChangelogShown) ||
+        appVersion !== lastChangelogShown) ||
         showChangelogModalOnClick) && (
         <Suspense fallback={null}>
           <ChangelogModal
             onClose={() => {
               setShowChangelogModal(false)
               setShowChangelogModalOnClick(false)
-              setLastChangelogShown(heroicVersion)
+              setLastChangelogShown(appVersion)
             }}
           />
         </Suspense>
       )}
-      <div className="heroicVersionWrapper">
+      <div className="appVersionWrapper">
         <span
-          className="heroicVersion"
-          title={t('info.heroic.click-to-see-changelog')}
+          className="appVersion"
+          title={t('info.app.click-to-see-changelog')}
           {...pressable(() =>
             setShowChangelogModalOnClick((current) => !current)
           )}
         >
-          <span className="heroicVersion__title">
-            <span>{t('info.heroic.version')}: </span>
+          <span className="appVersion__title">
+            <span>{t('info.app.version')}: </span>
           </span>
-          <strong>{heroicVersion}</strong>
+          <strong>{appVersion}</strong>
         </span>
         <TourButton tourId={SIDEBAR_TOUR_ID} className="sidebar-tour-button" />
       </div>
@@ -231,7 +231,7 @@ interface QuitButtonProps {
   dataTour?: string
 }
 
-export const QuitButton: React.FC<QuitButtonProps> = ({ dataTour }) => {
+const QuitButton: React.FC<QuitButtonProps> = ({ dataTour }) => {
   const { t } = useTranslation()
   const { showDialogModal } = useContext(ContextProvider)
 
@@ -265,7 +265,7 @@ export const QuitButton: React.FC<QuitButtonProps> = ({ dataTour }) => {
   )
 }
 
-export function SidebarLinks() {
+function SidebarLinks() {
   const { t } = useTranslation()
   const location = useLocation() as { pathname: string }
 
@@ -503,7 +503,7 @@ export default React.memo(function Sidebar() {
         }}
       >
         <div className="Sidebar__brand" data-tour="sidebar-brand">
-          <HeroicIcon className="heroicIcon" />
+          <ZeroIcon className="zeroIcon" />
           {isOpen && (
             <button
               type="button"
@@ -536,7 +536,7 @@ export default React.memo(function Sidebar() {
             />
           )}
         </div>
-        <HeroicVersion />
+        <AppVersion />
         <div className="resizer" onMouseDown={handleDragStart} />
         <SidebarTour isCollapsed={!isOpen} />
       </aside>

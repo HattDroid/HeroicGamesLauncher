@@ -215,7 +215,7 @@ describe('exit with Zero', () => {
 
   it('reports unsupported as undefined', async () => {
     features()
-    await expect(load().getAureliaExitWithHeroic()).resolves.toBeUndefined()
+    await expect(load().getAureliaExitWithApp()).resolves.toBeUndefined()
   })
 })
 

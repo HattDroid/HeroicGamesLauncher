@@ -33,11 +33,9 @@ import { userHome } from 'backend/constants/paths'
 import {
   isAppImage,
   isFlatpak,
-  isLinux,
   isSteamDeckGameMode,
   isWindows
 } from 'backend/constants/environment'
-import { searchForExecutableOnPath } from 'backend/utils/os/path'
 import { isSteamRunning } from './steamProcess'
 import {
   addNonSteamGameViaUrlHandler,
@@ -228,7 +226,7 @@ function getProperty(entry: ShortcutEntry, name: string) {
  * title created by other tools are never touched. Renaming the
  * shortcut in Steam does not break the detection.
  */
-function matchesHeroicGame(
+function matchesGame(
   shortcut: {
     launchOptions: string
     exe?: string
@@ -262,11 +260,11 @@ function matchesHeroicGame(
   return false
 }
 
-function isHeroicShortcutForGame(
+function isShortcutForGame(
   entry: ShortcutEntry,
   gameInfo: { app_name: string; runner?: string }
 ): boolean {
-  return matchesHeroicGame(
+  return matchesGame(
     {
       launchOptions: getProperty(entry, 'launchoptions') ?? '',
       exe: getProperty(entry, 'exe') ?? '',
@@ -280,30 +278,10 @@ function isHeroicShortcutForGame(
  * Builds the Exe, StartDir and LaunchOptions used for a Zero
  * shortcut entry, quoted the same way Steam stores them.
  */
-async function buildShortcutEntryConfig(gameInfo: GameInfo): Promise<{
-  exe: string
-  startDir: string
-  launchOptions: string
-}> {
+function buildShortcutEntryConfig(gameInfo: GameInfo) {
   const ourExePath = app.getPath('exe')
   let exe = `"${ourExePath}"`
   let startDir = `"${dirname(ourExePath)}"`
-  if (isLinux && !ourExePath.toLowerCase().endsWith('heroic')) {
-    // If we are on Linux and our executable path does not end with "heroic",
-    // we are running on a distribution packaging Electron and Zero
-    // separately (e.g. Arch Linux). Launching our executable alone will only
-    // launch Electron, it will not know what to do (running Zero).
-    // A proper workaround for this is not easy (we would have to pull out
-    // launch-relevant parameters from our argv while also leaving temporary
-    // parameters out). The best we can do here is search for an
-    // `heroic` wrapper executable (which these types of packages make
-    // available) and launch it
-    const heroicWrapper = await searchForExecutableOnPath('heroic')
-    if (heroicWrapper) {
-      exe = `"${heroicWrapper}"`
-      startDir = `"${dirname(heroicWrapper)}"`
-    }
-  }
 
   if (isFlatpak) {
     exe = `"flatpak"`
@@ -317,7 +295,7 @@ async function buildShortcutEntryConfig(gameInfo: GameInfo): Promise<{
   }
 
   const launchOptions = [
-    ...(isFlatpak ? ['run', 'com.heroicgameslauncher.hgl'] : []),
+    ...(isFlatpak ? ['run', process.env.FLATPAK_ID] : []),
     '--no-gui',
     ...(isWindows ? [] : ['--no-sandbox']),
     `"heroic://launch?appName=${gameInfo.app_name}&runner=${gameInfo.runner}"`
@@ -400,7 +378,7 @@ function readValidShortcuts(
 const findShortcut = (
   shortcuts: ShortcutEntry[],
   gameInfo: { app_name: string; runner?: string }
-) => shortcuts.findIndex((entry) => isHeroicShortcutForGame(entry, gameInfo))
+) => shortcuts.findIndex((entry) => isShortcutForGame(entry, gameInfo))
 
 /**
  * Derives the grid image ids used by Steam from the short app id
@@ -510,14 +488,14 @@ async function addNonSteamGameViaSteamClient(props: {
   try {
     const shortcuts = await getSteamClientShortcuts()
     const existing = shortcuts.find((shortcut) =>
-      matchesHeroicGame(shortcut, gameInfo)
+      matchesGame(shortcut, gameInfo)
     )
     let appId = existing?.appid
     const alreadyAdded = appId !== undefined
 
     if (appId === undefined) {
       const { exe, startDir, launchOptions } =
-        await buildShortcutEntryConfig(gameInfo)
+        buildShortcutEntryConfig(gameInfo)
 
       appId = await addShortcutViaSteamClient({
         name: gameInfo.title,
@@ -627,7 +605,7 @@ async function addNonSteamGame(game: Game): Promise<boolean> {
     const alreadyAdded = await isAddedToSteam(game)
     if (!alreadyAdded) {
       const { exe, startDir, launchOptions } =
-        await buildShortcutEntryConfig(gameInfo)
+        buildShortcutEntryConfig(gameInfo)
 
       const addedViaUrlHandler = await addNonSteamGameViaUrlHandler({
         gameInfo,
@@ -717,7 +695,7 @@ async function addNonSteamGame(game: Game): Promise<boolean> {
 
     // add new Entry
     const { exe, startDir, launchOptions } =
-      await buildShortcutEntryConfig(gameInfo)
+      buildShortcutEntryConfig(gameInfo)
     const appName = gameInfo.title
     await prepareImagesForSteam({
       steamUserConfigDir: configDir,
@@ -802,7 +780,7 @@ async function removeNonSteamGameViaSteamClient(props: {
   try {
     const shortcuts = await getSteamClientShortcuts()
     const existing = shortcuts.find((shortcut) =>
-      matchesHeroicGame(shortcut, gameInfo)
+      matchesGame(shortcut, gameInfo)
     )
     if (!existing) {
       return true
@@ -980,7 +958,7 @@ async function isAddedToSteam(game: Game): Promise<boolean> {
   if (isSteamRunning(steamPath) && (await isSteamClientApiAvailable())) {
     try {
       const shortcuts = await getSteamClientShortcuts()
-      return shortcuts.some((shortcut) => matchesHeroicGame(shortcut, gameInfo))
+      return shortcuts.some((shortcut) => matchesGame(shortcut, gameInfo))
     } catch (error) {
       logWarning(
         ['Failed to list Steam shortcuts with:', error],

@@ -92,7 +92,7 @@
         "message": "There are pending operations, are you sure?",
         "title": "Exit"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Are you sure you want to reset Zero? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards.",
           "title": "Reset Zero"
@@ -316,7 +316,7 @@
       }
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Click to see changelog",
         "version": "Zero Version"
       },
@@ -599,9 +599,9 @@
           "upload-date": "dátum nahrania"
         },
         "descriptiveNames": {
+          "app": "Všeobecný hrdina denník",
           "game-log": "Archív hry {{gameTitle}}",
           "gog": "GOG protokol",
-          "heroic": "Všeobecný hrdina denník",
           "legendary": "Epic hry / Legendárny denník",
           "nile": "Amazon / Nile log"
         },
@@ -729,13 +729,13 @@
         "categories": "Kategórie"
       },
       "open-config-file": "Open Config File",
-      "reset-heroic": "Reset Zero",
+      "reset-app": "Reset Zero",
       "advanced": {
         "title": {
-          "resetHeroic": "Reset Zero",
+          "resetApp": "Reset Zero",
           "clearCache": "Vymazať Cache"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Are you sure you want to reset Zero? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards."
         },
         "clearCache": {
@@ -1131,7 +1131,7 @@
       "extra_info": "Extra Informácie",
       "about": "About",
       "detailsSection": "Podrobnosti",
-      "heroicLogoAlt": "Zero Game Launcher",
+      "appLogoAlt": "Zero Game Launcher",
       "info": "Info",
       "installation": "Zastaviť inštaláciu"
     },

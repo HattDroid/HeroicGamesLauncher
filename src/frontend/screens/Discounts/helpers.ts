@@ -172,7 +172,7 @@ export type DiscountSort =
   | 'discount'
   | `${'price' | 'release' | 'rating'}-${'asc' | 'desc'}`
 
-export type Range = [number, number]
+type Range = [number, number]
 
 export interface Filters {
   sortBy: DiscountSort

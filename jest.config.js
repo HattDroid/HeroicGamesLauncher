@@ -1,22 +1,29 @@
+const project = (displayName, roots, options) => ({
+  displayName,
+  rootDir: __dirname,
+  roots: roots.map((root) => `<rootDir>/src/${root}`),
+  testMatch: ['**/__tests__/**/*.test.{ts,tsx}'],
+  // The `backend/...`, `common/...` and `frontend/...` imports
+  modulePaths: ['<rootDir>/src'],
+  transform: { '^.+\\.tsx?$': 'ts-jest' },
+  resetMocks: true,
+  ...options
+})
+
 /** @type {import('ts-jest/dist/types').InitialOptionsTsJest} */
 module.exports = {
-  preset: 'ts-jest',
-  testEnvironment: 'node',
-  globals: {
-    'ts-jest': {}
-  },
-
-  collectCoverageFrom: ['**/*.{js,jsx,ts,tsx}', '!**/*.config.js'],
-  coverageDirectory: '<rootDir>/coverage',
-  coveragePathIgnorePatterns: [
-    '<rootDir>/node_modules',
-    '<rootDir>/public',
-    '<rootDir>/dist',
-    '<rootDir>/build',
-    '<rootDir>/coverage'
-  ],
+  collectCoverageFrom: ['src/**/*.{ts,tsx}'],
   coverageReporters: ['text', 'html'],
-  projects: ['<rootDir>/src/backend', '<rootDir>/src/frontend'],
-
-  rootDir: '.'
+  projects: [
+    project('Backend', ['backend']),
+    project('Frontend', ['frontend', 'common'], {
+      setupFiles: ['<rootDir>/src/frontend/jest.setup.ts'],
+      moduleNameMapper: {
+        '\\.(png|jpg|jpeg|gif|svg|webp|ico)\\?react$':
+          '<rootDir>/src/frontend/jest.reactComponentMock.js',
+        '\\.(css|scss|png|jpg|jpeg|gif|svg|webp|ico)$':
+          '<rootDir>/src/frontend/jest.assetMock.js'
+      }
+    })
+  ]
 }

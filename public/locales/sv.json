@@ -109,7 +109,7 @@
         "message": "Det finns åtgärder som ännu inte är klara. Vill du avsluta ändå?",
         "title": "Avsluta"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Är du säker på att du vill återställa Zero? Alla inställningar och cachedata tas bort, men installerade spel och dina Epic-inloggningsuppgifter behålls. Portabla versioner (AppImage, WinPortable, ...) av Zero måste startas om manuellt efteråt.",
           "title": "Återställ Zero"
@@ -393,7 +393,7 @@
       "hide-window-on-protocol-launch": "Håller Zero-fönstret dolt när ett spel startas från en extern genväg, till exempel med funktionen ”Lägg till i Steam”."
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Klicka för att se ändringsloggen",
         "version": "Zero-version"
       },
@@ -709,7 +709,7 @@
         "descriptiveNames": {
           "game-log": "Spellogg för {{gameTitle}}",
           "gog": "GOG-logg",
-          "heroic": "Allmän Zero-logg",
+          "app": "Allmän Zero-logg",
           "legendary": "Epic Games-/Legendary-logg",
           "nile": "Amazon-/Nile-logg",
           "zoom": "Zoom-logg",
@@ -957,7 +957,7 @@
         "tabs": "Inställningsavsnitt"
       },
       "open-config-file": "Öppna konfigurationsfilen",
-      "reset-heroic": "Återställ Zero",
+      "reset-app": "Återställ Zero",
       "saves": {
         "gog_linux_native_warning": "Linux-versioner av spel stöder inte GOG:s molnsparfunktion. Använd Windows-versionen i stället.",
         "not_supported": "Det här spelet stöder inte molnsparning."
@@ -1000,11 +1000,11 @@
           "description": "Tar bort cachelagrade spel- och butiksdata så att Zero hämtar dem igen. Dina spel, inloggningar och inställningar behålls."
         },
         "title": {
-          "resetHeroic": "Återställ Zero",
+          "resetApp": "Återställ Zero",
           "clearCache": "Rensa cache",
           "clearImagesCache": "Rensa bildcache"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Alla inställningar och cachedata tas bort, men installerade spel och dina Epic-inloggningsuppgifter behålls. Portabla versioner (AppImage, WinPortable, ...) av Zero måste startas om manuellt efteråt.",
           "description": "Återställer Zero till standardinställningarna. Installerade spel och butiksinloggningar behålls."
         },
@@ -1682,7 +1682,7 @@
       "hoursPlayedShort": "{{hours}} h",
       "about": "Om",
       "detailsSection": "Detaljer",
-      "heroicLogoAlt": "Zero Game Launchers logotyp",
+      "appLogoAlt": "Zero Game Launchers logotyp",
       "info": "Info",
       "installation": "Installation",
       "backgroundAlt": "Bakgrundsbild för {{title}}",

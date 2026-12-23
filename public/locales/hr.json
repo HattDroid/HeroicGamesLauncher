@@ -90,7 +90,7 @@
         "message": "There are pending operations, are you sure?",
         "title": "Exit"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Are you sure you want to reset Zero? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards.",
           "title": "Reset Zero"
@@ -284,7 +284,7 @@
       }
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Click to see changelog",
         "version": "Zero verzija"
       },
@@ -617,16 +617,16 @@
         "categories": "Kategorije"
       },
       "open-config-file": "Open Config File",
-      "reset-heroic": "Reset Zero",
+      "reset-app": "Reset Zero",
       "advanced": {
         "clearCache": {
           "help8": "Installed Games",
           "help9": "Game settings"
         },
         "title": {
-          "resetHeroic": "Reset Zero"
+          "resetApp": "Reset Zero"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Are you sure you want to reset Zero? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards."
         }
       },
@@ -946,7 +946,7 @@
       "modify": "Promjeni instalaciju",
       "about": "About",
       "detailsSection": "Pojedinosti",
-      "heroicLogoAlt": "Zero Game Launcher",
+      "appLogoAlt": "Zero Game Launcher",
       "info": "Info",
       "installation": "Zaustavi instalaciju"
     },

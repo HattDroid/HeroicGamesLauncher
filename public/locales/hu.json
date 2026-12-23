@@ -126,7 +126,7 @@
         "message": "Függőben lévő műveletek vannak, biztos vagy benne?",
         "title": "Kilépés"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Biztos, hogy visszaállítod a Zeroot? Ez törölni fogja a gyorsítótárat és az összes beállítást, de a telepített játékokat vagy az Epic-fiókodat nem. A Zero hordozható verzióit (AppImage, WinPortable, …) ezután kézileg újra kell indítani.",
           "title": "Zero visszaállítása"
@@ -331,7 +331,7 @@
         "title": "A telepítési adatok nem érhetők el",
         "try-again": "Próbáld újra"
       },
-      "reset-heroic": {
+      "reset-app": {
         "message": "A Zero alaphelyzetbe állítása eltávolítja a Zero beállításait és az egyedi játékbeállításokat, majd újraindítja az alkalmazást. A telepített játékok, a játék-környezetmappák, a letöltött fájlok és az áruházbejelentkezések megmaradnak."
       },
       "unknown-store": "Ismeretlen áruház"
@@ -486,7 +486,7 @@
       "aureliaLinuxRuntime": "Az Aurelia a Steam által használt tárolóban futtatja a steames játékokat. Válassz egy másik futtatókörnyezetet, vagy válaszd a „Nincs” lehetőséget, ha a játékot közvetlenül a gazdarendszeren szeretnéd futtatni. A módosítás a következő indításkor lép életbe."
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Kattints a változásnapló megnyitásához",
         "version": "Zero verziója"
       },
@@ -821,7 +821,7 @@
           "legendary": "Epic Games / Legendary napló",
           "game-log": "A(z) {{gameTitle}} játéknaplója",
           "gog": "GOG napló",
-          "heroic": "Általános Zero napló",
+          "app": "Általános Zero napló",
           "nile": "Amazon- / Nile-napló",
           "zoom": "Zoom-napló",
           "itchio": "itch.io-napló",
@@ -1175,7 +1175,7 @@
         "importExport": "Importálás / Exportálás"
       },
       "open-config-file": "Beállítófájl megnyitása",
-      "reset-heroic": "A Zero visszaállítása",
+      "reset-app": "A Zero visszaállítása",
       "saves": {
         "gog_linux_native_warning": "A natív linuxos játékok nem támogatják a GOG felhőmentési funkcióját. Használd inkább a windowsos verziót.",
         "not_supported": "Ez a játék nem támogatja a felhőmentéseket."
@@ -1215,11 +1215,11 @@
           "description": "A játékokkal és áruházakkal kapcsolatos gyorsítótárazott adatok törlése, hogy a Zero újra letöltse őket. A játékaid, bejelentkezési adataid és beállításaid megmaradnak."
         },
         "title": {
-          "resetHeroic": "A Zero visszaállítása",
+          "resetApp": "A Zero visszaállítása",
           "clearCache": "Gyorsítótár törlése",
           "clearImagesCache": "Képek gyorsítótárának törlése"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Ez eltávolítja az összes beállítást és gyorsítótárazást, de nem távolítja el a telepített játékokat vagy az Epichez használt hitelesítési adatokat. A Zero hordozható verzióit (AppImage, WinPortable, …) kézileg kell újraindítani.",
           "description": "A Zero visszaállítása az alapértelmezett beállításokra. A telepített játékok és az áruházi bejelentkezések megmaradnak."
         },
@@ -2107,7 +2107,7 @@
       "tabs": "Játékinformációk",
       "about": "Névjegy",
       "detailsSection": "Részletek",
-      "heroicLogoAlt": "Zero játékindító",
+      "appLogoAlt": "Zero játékindító",
       "info": "Info",
       "installation": "Telepítés",
       "backgroundAlt": "{{title}} illusztrációja",

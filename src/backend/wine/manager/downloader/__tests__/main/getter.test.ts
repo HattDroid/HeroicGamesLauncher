@@ -59,9 +59,7 @@ describe('Main - GetAvailableVersions', () => {
     axiosClient.get = jest.fn().mockRejectedValue('Could not fetch tag 404')
 
     for (const key of repositories) {
-      await expect(
-        getAvailableVersions([key], 100)
-      ).resolves.toStrictEqual([])
+      await expect(getAvailableVersions([key], 100)).resolves.toStrictEqual([])
 
       expect(axiosClient.get).toBeCalledWith(
         expect.stringContaining('https://api.github.com/repos/')

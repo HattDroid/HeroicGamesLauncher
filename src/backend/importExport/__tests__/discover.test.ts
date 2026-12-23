@@ -15,14 +15,14 @@ jest.mock('backend/logger', () => ({
   LogPrefix: { ImportExport: 'ImportExport' }
 }))
 
-import { discoverHeroicBackups } from '../discover'
+import { discoverBackups } from '../discover'
 
 function touch(path: string, contents: string, timestamp: number): void {
   writeFileSync(path, contents)
   utimesSync(path, timestamp / 1000, timestamp / 1000)
 }
 
-describe('discoverHeroicBackups', () => {
+describe('discoverBackups', () => {
   afterAll(() => {
     rmSync(tmpRoot, { recursive: true, force: true })
   })
@@ -39,7 +39,7 @@ describe('discoverHeroicBackups', () => {
     writeFileSync(join(dir, 'heroic-backup-2026-03-01.txt'), 'not a zip')
     mkdirSync(join(dir, 'heroic-backup-folder.zip'))
 
-    const result = discoverHeroicBackups(dir)
+    const result = discoverBackups(dir)
 
     expect(result.directory).toBe(dir)
     expect(result.backups.map((b) => b.fileName)).toEqual([
@@ -58,7 +58,7 @@ describe('discoverHeroicBackups', () => {
 
   it('returns an empty list when the folder does not exist', () => {
     const dir = join(tmpRoot, 'missing')
-    expect(discoverHeroicBackups(dir)).toEqual({
+    expect(discoverBackups(dir)).toEqual({
       directory: dir,
       backups: []
     })

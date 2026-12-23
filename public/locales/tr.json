@@ -111,7 +111,7 @@
         "message": "Bekleyen işlemler var, emin misiniz?",
         "title": "Çıkış"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Zero'i sıfırlamak istediğinizden emin misiniz? Bu işlem tüm ayarları ve önbelleği kaldıracak ancak kurulu oyunlarınızı veya Epic kimlik bilgilerinizi kaldırmayacaktır. Zero'in taşınabilir sürümlerinin (AppImage, WinPortable, ...) daha sonra el ile yeniden başlatılması gerekir.",
           "title": "Zero'i Sıfırla"
@@ -413,7 +413,7 @@
       "hdrMode": "Otomatik seçeneği oyunun ve kompozitörün HDR ayarlarını kendileri belirlemesine izin verir. Zorla seçeneği HDR başlık aralığını bildirmeyen kompozitörlerde (örneğin KDE Plasma veya Hyprland) kullanışlıdır. Kapalı seçeneği soluk veya bozuk görüntü veren oyunlarda HDR'ı devre dışı bırakır."
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Değişiklik günlüğünü görmek için tıklayın",
         "version": "Zero Sürümü"
       },
@@ -728,7 +728,7 @@
         },
         "descriptiveNames": {
           "gog": "GOG kaydı",
-          "heroic": "Genel Zero kaydı",
+          "app": "Genel Zero kaydı",
           "game-log": "{{gameTitle}} oyun kaydı",
           "legendary": "Epic Games / Legendary kaydı",
           "nile": "Amazon / Nile kaydı",
@@ -984,7 +984,7 @@
         "tabs": "Ayar bölümleri"
       },
       "open-config-file": "Yapılandırma Dosyasını Aç",
-      "reset-heroic": "Zero'i Sıfırla",
+      "reset-app": "Zero'i Sıfırla",
       "saves": {
         "not_supported": "Bu oyun Bulut Kayıtlarını desteklememektedir.",
         "gog_linux_native_warning": "Linux tabanlı oyunlar GOG'un Buluta Kaydetme özelliğini desteklemez. Bunun yerine Windows sürümünü kullanın."
@@ -1027,11 +1027,11 @@
           "description": "Önbelleğe alınmış oyun ve mağaza verilerini siler, böylece Zero bunları yeniden alır. Oyunlarınız, oturumlarınız ve ayarlarınız korunur."
         },
         "title": {
-          "resetHeroic": "Zero'i Sıfırla",
+          "resetApp": "Zero'i Sıfırla",
           "clearCache": "Ön Belleği Temizle",
           "clearImagesCache": "Görsel önbelleğini temizle"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Bu, tüm Ayarları ve Önbelleği kaldıracak ancak Kurulu oyunlarınızı veya Epic kimlik bilgilerinizi kaldırmayacaktır. Zero taşınabilir sürümlerinin (AppImage, WinPortable, ...) daha sonra el ile yeniden başlatılması gerekir.",
           "description": "Zero'i varsayılan ayarlarına döndürür. Kurulu oyunlar ve mağaza oturumları korunur."
         },
@@ -1718,7 +1718,7 @@
       "hoursPlayedShort": "{{hours}} saat",
       "tabs": "Oyun bilgisi",
       "detailsSection": "Ayrıntılar",
-      "heroicLogoAlt": "Zero Games Başlatıcısı",
+      "appLogoAlt": "Zero Games Başlatıcısı",
       "info": "Info",
       "installation": "Kurulumu Durdur"
     },

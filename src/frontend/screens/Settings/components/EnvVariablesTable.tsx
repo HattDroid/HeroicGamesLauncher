@@ -28,10 +28,7 @@ import {
   X
 } from 'lucide-react'
 
-const validateEnvKey = (
-  key: string,
-  t: (k: string) => string
-): string => {
+const validateEnvKey = (key: string, t: (k: string) => string): string => {
   const trimmedKey = key.trim()
   if (!trimmedKey) {
     return t('options.env_variables.error.empty_key')

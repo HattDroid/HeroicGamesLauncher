@@ -91,7 +91,7 @@
         "message": "보류 중인 작업 있는데, 계속 하겠습니까?",
         "title": "나가기"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Zero을 재설정하겠습니까? 이렇게 하면 모든 설정과 캐시가 제거되지만 설치된 게임이나 에픽 자격 인증은 제거되지 않습니다. Zero의 휴대용 버전(AppImage, WinPortable, ...)은 그 후 수동으로 다시 시작해야 합니다.",
           "title": "Zero 재설정"
@@ -319,7 +319,7 @@
       }
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "변경 로그를 보려면 클릭",
         "version": "Zero 버전"
       },
@@ -602,9 +602,9 @@
           "minutes-ago": "{{minutesAgo, relativetime(minutes)}} 업로드됨"
         },
         "descriptiveNames": {
+          "app": "일반 Zero 기록",
           "game-log": "{{gameTitle}}의 게임 로그",
           "gog": "GOG 로그",
-          "heroic": "일반 Zero 기록",
           "legendary": "에픽 게임즈 / 레전더리 로그",
           "nile": "아마존 / 나일 로그"
         },
@@ -733,7 +733,7 @@
         "categories": "범주"
       },
       "open-config-file": "구성 파일 열기",
-      "reset-heroic": "Zero 재설정",
+      "reset-app": "Zero 재설정",
       "advanced": {
         "clearCache": {
           "help8": "설치된 게임",
@@ -748,10 +748,10 @@
           "help7": "스토어 로그인"
         },
         "title": {
-          "resetHeroic": "Zero 재설정",
+          "resetApp": "Zero 재설정",
           "clearCache": "캐시 지우기"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "이렇게 하면 모든 설정과 캐시가 제거되지만 설치된 게임이나 에픽 자격 인증은 제거되지 않습니다. Zero의 휴대용 버전 (AppImage, WinPortable, ...)은 그 후 수동으로 다시 시작해야 합니다."
         }
       },
@@ -1133,7 +1133,7 @@
       "extra_info": "추가 정보",
       "about": "정보",
       "detailsSection": "세부 사항",
-      "heroicLogoAlt": "Zero 게임 실행기",
+      "appLogoAlt": "Zero 게임 실행기",
       "info": "Info",
       "installation": "설치 중지"
     },

@@ -43,7 +43,7 @@ function FortniteLinuxCopy() {
   )
 }
 
-export function FortniteLinuxNotice() {
+function FortniteLinuxNotice() {
   const { t } = useTranslation()
 
   return (

@@ -9,7 +9,7 @@ import {
 } from 'frontend/components/UI'
 import type { SystemInformation } from 'backend/utils/systeminfo'
 import { useTranslation } from 'react-i18next'
-import HeroicIcon from 'frontend/assets/heroic-icon.svg?react'
+import ZeroIcon from 'frontend/assets/zero-icon.svg?react'
 import { useAwaited } from 'frontend/hooks'
 import SteamDeckLogo from 'frontend/assets/steam-deck-logo.svg?react'
 
@@ -138,7 +138,7 @@ function SoftwareInfo({
   const { t } = useTranslation()
 
   const rows = {
-    Zero: software.heroicVersion,
+    Zero: software.appVersion,
     Legendary: software.legendaryVersion,
     Gogdl: software.gogdlVersion,
     Comet: software.cometVersion,
@@ -149,7 +149,7 @@ function SoftwareInfo({
   return (
     <SpecCard
       title={t('settings.systemInformation.software')}
-      media={<HeroicIcon className="heroic-icon" />}
+      media={<ZeroIcon className="zero-icon" />}
     >
       <ul className="SpecCard__list">
         {Object.entries(rows).map(([key, value]) => (

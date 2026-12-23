@@ -13,7 +13,7 @@ type GamesSettingsPanel =
   | 'gamescope'
   | 'legacy'
 
-export interface SettingsSearchEntry {
+interface SettingsSearchEntry {
   /** The control's htmlId, used to scroll to and focus it. */
   id?: string
   tab: SettingsSearchTab
@@ -204,7 +204,7 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     ['settings.custom_css.title', 'customCSSArea'],
     ['settings.advanced.title.clearCache'],
     ['settings.advanced.title.clearImagesCache'],
-    ['settings.advanced.title.resetHeroic']
+    ['settings.advanced.title.resetApp']
   ),
   ...section(
     'games_settings',

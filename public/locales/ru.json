@@ -104,7 +104,7 @@
         "message": "Есть незавершенные операции. Вы уверены?",
         "title": "Выход"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Вы уверены, что хотите сбросить Zero? Это удалит все настройки и кэширование, но не удалит установленные игры или учетные данные Epic. Портативные версии (AppImage, WinPortable, ...) Zero после этого необходимо перезапустить вручную.",
           "title": "Сброс Zero"
@@ -357,7 +357,7 @@
       "hide-window-on-protocol-launch": "Скрыть окно Zero при запуске игры с внешнего ярлыка, например, используя функцию «Добавить в Steam»."
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Нажмите, чтобы посмотреть список изменений",
         "version": "Версия Zero"
       },
@@ -655,9 +655,9 @@
           }
         },
         "descriptiveNames": {
+          "app": "Общий журнал Zero",
           "game-log": "Журнал игры {{gameTitle}}",
           "gog": "Журнал GOG",
-          "heroic": "Общий журнал Zero",
           "legendary": "Журнал Epic Games и Legendary",
           "nile": "Журнал Amazon и Nile",
           "zoom": "Логи Zoom"
@@ -820,7 +820,7 @@
         "categories": "Категории"
       },
       "open-config-file": "Открыть файл конфигурации",
-      "reset-heroic": "Сброс Zero",
+      "reset-app": "Сброс Zero",
       "saves": {
         "gog_linux_native_warning": "Игры для Linux не поддерживают функцию облачных сохранений GOG. Используйте версию для Windows.",
         "not_supported": "Эта игра не поддерживает облачные сохранения."
@@ -859,10 +859,10 @@
           "help5": "Информация о библиотеке Amazon (список игр, информация о диалоге установки)"
         },
         "title": {
-          "resetHeroic": "Сброс Zero",
+          "resetApp": "Сброс Zero",
           "clearCache": "Очистить кэш"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Это удалит все настройки и кэширование, но не удалит установленные игры или учетные данные Epic. Портативные версии (AppImage, WinPortable, ...) Zero после этого необходимо перезапустить вручную."
         }
       },
@@ -1450,7 +1450,7 @@
       "hoursPlayedShort": "{{hours}} часов",
       "about": "О программе",
       "detailsSection": "Подробности",
-      "heroicLogoAlt": "Zero Game Launcher",
+      "appLogoAlt": "Zero Game Launcher",
       "info": "Информация",
       "installation": "Прекращение установки",
       "showMore": "Показать больше",

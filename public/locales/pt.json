@@ -99,7 +99,7 @@
         "message": "Existem operações pendentes, tem a certeza?",
         "title": "Sair"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Tem a certeza de que pretende restaurar o Zero? Isto irá remover todas as definições e o cache, mas não irá remover os jogos instalados nem as suas credenciais da Epic. As versões portáteis do Zero (AppImage, WinPortable, ...) terão que ser reiniciadas posteriormente de forma manual.",
           "title": "Restaurar Zero"
@@ -341,7 +341,7 @@
       "hide-window-on-protocol-launch": "Mantém a janela da Zero oculta quando um jogo é iniciado por um atalho externo, como a funcionalidade ‘Adicionar a Steam’."
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Clique para ver o registo de alterações",
         "version": "Versão do Zero"
       },
@@ -633,7 +633,7 @@
         "descriptiveNames": {
           "nile": "Registo de eventos da Amazon / Nile",
           "gog": "Registo de eventos da GOG",
-          "heroic": "Registo de eventos gerais do Zero",
+          "app": "Registo de eventos gerais do Zero",
           "game-log": "Registo de eventos do jogo {{gameTitle}}",
           "legendary": "Registo de eventos da Epic Games / Legendary",
           "zoom": "Registos do Zoom"
@@ -793,7 +793,7 @@
         "categories": "Categorias"
       },
       "open-config-file": "Abrir Ficheiro de Configuração",
-      "reset-heroic": "Restaurar o Zero",
+      "reset-app": "Restaurar o Zero",
       "saves": {
         "gog_linux_native_warning": "Os jogos nativos do Linux não suportam a funcionalidade do GOG de jogos guardados (saves) na nuvem. Utilize a versão do Windows.",
         "not_supported": "Este jogo não suporta Jogos Guardados (Saves) na Nuvem."
@@ -829,10 +829,10 @@
           "help4": "Informação da biblioteca GOG (lista de jogos, informação da janela de diálogo de instalação, informação da api, exemplo: requisitos)"
         },
         "title": {
-          "resetHeroic": "Restaurar o Zero",
+          "resetApp": "Restaurar o Zero",
           "clearCache": "Limpar Cache"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Isto vai remover todas as definições e o cache, mas não vai remover os jogos que tem instalados ou as suas credenciais da Epic. As versões portáteis (AppImage, WinPortable, etc) do Zero precisam ser reiniciadas depois de forma manual."
         }
       },
@@ -1399,7 +1399,7 @@
       "hoursPlayedShort": "{{hours}} hora(s)",
       "about": "Sobre",
       "detailsSection": "Detalhes",
-      "heroicLogoAlt": "Lançador de Jogos Zero",
+      "appLogoAlt": "Lançador de Jogos Zero",
       "info": "Informações",
       "installation": "Cancelar a Instalação"
     },

@@ -291,8 +291,8 @@ body.heroicHexaLight {
     opacity: 0.7;
   }
 
-  .Sidebar .heroicIcon {
-    background: url('./assets/heroic-logo-hexa.svg') no-repeat center / contain;
+  .Sidebar .zeroIcon {
+    background: url('./assets/zero-logo-hexa.svg') no-repeat center / contain;
 
     > * {
       visibility: hidden;
@@ -409,7 +409,7 @@ body.high-contrast {
     border-color: var(--border-subtle);
   }
 
-  .heroicVersion {
+  .appVersion {
     color: var(--text-default);
   }
 }
@@ -434,7 +434,7 @@ body.dracula {
   --status-warning-hover: #f6fcaa;
   --primary-button: #bd93f9;
   --secondary-button: #8be9fd;
-  .heroicVersion {
+  .appVersion {
     color: var(--text-default);
   }
 }
@@ -502,7 +502,7 @@ body.nord-light {
     }
   }
 
-  .heroicVersion:hover {
+  .appVersion:hover {
     color: var(--navbar-active);
   }
   .Menu {
@@ -845,7 +845,7 @@ body.onePiece {
   }
 
   .Sidebar {
-    .heroicVersion:hover,
+    .appVersion:hover,
     .sidebar-tour-button,
     .sidebar-tour-button:hover {
       color: var(--on-nav-accent);

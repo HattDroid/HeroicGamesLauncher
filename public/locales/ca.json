@@ -104,7 +104,7 @@
         "message": "Hi ha operacions pendents, estàs segur?",
         "title": "Surt"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Segur que vols restablir el Zero? Se suprimirà tota la configuració i la memòria cau, però no suprimirà els jocs instal·lats ni les credencials de l'Epic. Les versions portables (AppImage, WinPortable, ...) del Zero s'hauran de reiniciar manualment després.",
           "title": "Restableix l'Zero"
@@ -349,7 +349,7 @@
       "hide-window-on-protocol-launch": "Manté la finestra de l'Zero amagada quan s'executa un joc des d'una drecera externa, com ara la funció «Afegeix al Steam»."
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Fes-hi clic per a veure el registre de canvis",
         "version": "Versió del Zero"
       },
@@ -641,9 +641,9 @@
           "title": "Títol del registre"
         },
         "descriptiveNames": {
+          "app": "Registre general de l'Zero",
           "game-log": "Registre de joc de {{gameTitle}}",
           "gog": "Registre del GOG",
-          "heroic": "Registre general de l'Zero",
           "legendary": "Registre de l'Epic Games/Legendary",
           "nile": "Registre d'Amazon/Nile",
           "zoom": "Registre del Zoom"
@@ -806,7 +806,7 @@
         "categories": "Categories"
       },
       "open-config-file": "Obre el fitxer de configuració",
-      "reset-heroic": "Restableix l'Zero",
+      "reset-app": "Restableix l'Zero",
       "saves": {
         "gog_linux_native_warning": "Els jocs natius de Linux no són compatibles amb la funció de partides desades al núvol del GOG. Fes servir la versió del Windows.",
         "not_supported": "Aquest joc no és compatible amb les partides desades al núvol."
@@ -833,7 +833,7 @@
       },
       "advanced": {
         "title": {
-          "resetHeroic": "Restableix l'Zero",
+          "resetApp": "Restableix l'Zero",
           "clearCache": "Buida la memòria cau"
         },
         "clearCache": {
@@ -848,7 +848,7 @@
           "help9": "Configuració dels jocs",
           "help2": "Informació del joc de tercers (puntuació, compatibilitat amb el Steam, howlongtobeat, pcgamingwiki, applegamingwiki)"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Se suprimirà tota la configuració i els continguts de la memòria cau, però no se suprimiran els jocs instal·lats de l'Epic o les seves credencials. Cal reiniciar manualment les versions portables (AppImage, WinPortable...) de l'Zero."
         }
       },
@@ -1416,7 +1416,7 @@
       "extra_info": "Informació addicional",
       "achievements": "Assoliments",
       "about": "Quant a",
-      "heroicLogoAlt": "Llançador de jocs Zero",
+      "appLogoAlt": "Llançador de jocs Zero",
       "info": "Info",
       "installation": "Atura la instal·lació"
     },

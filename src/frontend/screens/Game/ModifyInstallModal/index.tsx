@@ -23,7 +23,7 @@ interface SteamModifyInstallModalProps {
   onClose: () => void
 }
 
-export function SteamModifyInstallModal({
+function SteamModifyInstallModal({
   gameInfo,
   onClose
 }: SteamModifyInstallModalProps) {

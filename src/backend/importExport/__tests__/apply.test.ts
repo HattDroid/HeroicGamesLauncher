@@ -131,7 +131,7 @@ jest.mock('backend/constants/key_value_stores', () => ({
 
 import type { DMQueueElement } from 'common/types'
 
-import { applyHeroicBackup, rollbackLastImport } from '../apply'
+import { applyBackup, rollbackLastImport } from '../apply'
 import { BACKUP_FORMAT_VERSION, BACKUP_PATHS } from '../constants'
 import { libraryStore as itchioLibraryStore } from 'backend/storeManagers/itchio/electronStores'
 
@@ -156,7 +156,7 @@ const manifest = {
   }
 }
 
-describe('applyHeroicBackup patch semantics', () => {
+describe('applyBackup patch semantics', () => {
   beforeAll(() => {
     mkdirSync(appFolder, { recursive: true })
     mkdirSync(userData, { recursive: true })
@@ -178,7 +178,7 @@ describe('applyHeroicBackup patch semantics', () => {
     })
     zip.writeZip(src)
 
-    const result = await applyHeroicBackup({
+    const result = await applyBackup({
       sourcePath: src,
       stages: ['perGameSettings'],
       overwriteGlobalSettings: false,
@@ -214,7 +214,7 @@ describe('applyHeroicBackup patch semantics', () => {
     })
     zip.writeZip(src)
 
-    const result = await applyHeroicBackup({
+    const result = await applyBackup({
       sourcePath: src,
       stages: ['perGameSettings'],
       overwriteGlobalSettings: false,
@@ -245,7 +245,7 @@ describe('applyHeroicBackup patch semantics', () => {
     })
     zip.writeZip(src)
 
-    const result = await applyHeroicBackup({
+    const result = await applyBackup({
       sourcePath: src,
       stages: ['libraryCache'],
       overwriteGlobalSettings: false,
@@ -288,7 +288,7 @@ describe('applyHeroicBackup patch semantics', () => {
 
     mockRollbackStore.set.mockClear()
     // Pre-create the gamesConfig file so the export snapshot has something to
-    // pick up (the snapshot uses exportHeroicBackup under the hood).
+    // pick up (the snapshot uses exportBackup under the hood).
     mkdirSync(join(appFolder, 'GamesConfig'), { recursive: true })
     writeFileSync(
       join(appFolder, 'GamesConfig', 'game3.json'),
@@ -296,7 +296,7 @@ describe('applyHeroicBackup patch semantics', () => {
       'utf-8'
     )
 
-    const result = await applyHeroicBackup({
+    const result = await applyBackup({
       sourcePath: src,
       stages: ['perGameSettings'],
       overwriteGlobalSettings: false,
@@ -332,7 +332,7 @@ describe('applyHeroicBackup patch semantics', () => {
     const gameInfo = { app_name: 'queueMe', title: 'Queue Me' }
     mockLegendaryLibrary.getGameInfo.mockReturnValue(gameInfo)
 
-    const result = await applyHeroicBackup({
+    const result = await applyBackup({
       sourcePath: src,
       stages: ['libraryCache'],
       overwriteGlobalSettings: false,
@@ -364,7 +364,7 @@ describe('applyHeroicBackup patch semantics', () => {
     zip.writeZip(src)
 
     mockConfigStore.get.mockReturnValue({})
-    const result = await applyHeroicBackup({
+    const result = await applyBackup({
       sourcePath: src,
       stages: ['categories'],
       overwriteGlobalSettings: false,
@@ -404,7 +404,7 @@ describe('applyHeroicBackup patch semantics', () => {
     mockTsStore.raw_store = previous
     mockRollbackStore.set.mockClear()
 
-    const result = await applyHeroicBackup({
+    const result = await applyBackup({
       sourcePath: src,
       stages: ['playtime'],
       overwriteGlobalSettings: false,
@@ -446,7 +446,7 @@ describe('applyHeroicBackup patch semantics', () => {
       if (data) addJson(zip, BACKUP_PATHS.playtime.file, data)
       zip.writeZip(src)
       mockTsStore.raw_store = previous
-      const result = await applyHeroicBackup({
+      const result = await applyBackup({
         ...options,
         stages: [...options.stages],
         sourcePath: src
@@ -465,7 +465,7 @@ describe('applyHeroicBackup patch semantics', () => {
     mockTsStore.raw_store = {}
     mockRollbackStore.set.mockClear()
 
-    const result = await applyHeroicBackup({
+    const result = await applyBackup({
       sourcePath: src,
       stages: ['playtime'],
       overwriteGlobalSettings: false,
@@ -523,7 +523,7 @@ describe('applyHeroicBackup patch semantics', () => {
     })
     zip.writeZip(src)
 
-    const result = await applyHeroicBackup({
+    const result = await applyBackup({
       sourcePath: src,
       stages: ['libraryCache'],
       overwriteGlobalSettings: false,
@@ -573,7 +573,7 @@ describe('applyHeroicBackup patch semantics', () => {
     zip.addFile(`${BACKUP_PATHS.perGameSettings.dir}../evil-game.json`, evil)
     zip.writeZip(src)
 
-    const result = await applyHeroicBackup({
+    const result = await applyBackup({
       sourcePath: src,
       stages: ['globalSettings', 'perGameSettings'],
       overwriteGlobalSettings: true,

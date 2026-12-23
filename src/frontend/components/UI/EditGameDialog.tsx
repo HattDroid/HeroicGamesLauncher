@@ -14,7 +14,7 @@ import Button from 'frontend/components/UI/Button'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import fallbackImage from 'frontend/assets/heroic_card.jpg'
+import fallbackImage from 'frontend/assets/fallback_card.jpg'
 import classNames from 'classnames'
 
 type Props = {

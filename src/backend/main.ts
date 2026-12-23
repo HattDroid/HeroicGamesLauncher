@@ -64,7 +64,7 @@ import {
   isEpicServiceOffline,
   handleExit,
   openUrlOrFile,
-  resetHeroic,
+  resetApp,
   showItemInFolder,
   getFileSize,
   detectVCRedist,
@@ -719,7 +719,7 @@ addHandler('getPrimaryDisplay', () => {
   }
 })
 
-addHandler('getHeroicVersion', () => app.getVersion())
+addHandler('getAppVersion', () => app.getVersion())
 addHandler('getControllerBatteries', () => getControllerBatteries())
 addHandler('isFullscreen', () => isSteamDeckGameMode || isCLIFullscreen)
 addHandler('getGameOverride', async () =>
@@ -763,7 +763,7 @@ addHandler('removeImageFromCache', (event, url: string) => {
   removeImageFromCache(url)
 })
 
-addListener('resetHeroic', () => resetHeroic())
+addListener('resetApp', () => resetApp())
 
 addListener('createNewWindow', (e, url) => {
   new BrowserWindow({ height: 700, width: 1200 }).loadURL(url)

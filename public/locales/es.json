@@ -99,7 +99,7 @@
         "message": "Hay operaciones pendientes, ¿estás seguro?",
         "title": "Salir"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "¿Estás seguro de que quieres restablecer Zero? Esto eliminará todas las configuraciones y caché, pero no eliminará tus juegos instalados ni las credenciales de Epic. Las versiones portables (AppImage, WinPortable, ...) de Zero tienen que ser reiniciadas manualmente luego de ejecutar esta acción.",
           "title": "Restablecer Zero"
@@ -339,7 +339,7 @@
       "hide-window-on-protocol-launch": "Mantener la ventana de Zero oculta cuando un juego es lanzado desde un acceso directo externo, como la función \"Agregar a Steam\"."
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Haz clic para ver el registro de cambios",
         "version": "Versión de Zero"
       },
@@ -632,7 +632,7 @@
           "nile": "Registro de Amazon / Nile",
           "game-log": "Registro de juego de {{gameTitle}}",
           "gog": "Registro de GOG",
-          "heroic": "Registro general de Zero",
+          "app": "Registro general de Zero",
           "legendary": "Registro de Epic Games / Legendary",
           "zoom": "Registro de Zoom"
         },
@@ -791,7 +791,7 @@
         "categories": "Categorías"
       },
       "open-config-file": "Abrir archivo de configuración",
-      "reset-heroic": "Restablecer Zero",
+      "reset-app": "Restablecer Zero",
       "saves": {
         "not_supported": "Este juego no soporta Cloud Saves.",
         "gog_linux_native_warning": "Juegos nativos de linux no soportan la funcionalidad de Cloud Saves de GOG. Usar la versión de Windows en su lugar."
@@ -830,10 +830,10 @@
           "help6": "Esto NO borrará:"
         },
         "title": {
-          "resetHeroic": "Restablecer Zero",
+          "resetApp": "Restablecer Zero",
           "clearCache": "Borrar caché"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Esto eliminará todas las configuraciones y caché, pero no eliminará los juegos instalados ni tus credenciales de Epic. Versiones portables (AppImage, WinPortable, ...) de Zero tienen que ser reiniciadas manualmente luego de ejecutar esta acción."
         }
       },
@@ -1370,7 +1370,7 @@
       "achievements": "Logros",
       "about": "Acerca",
       "detailsSection": "Detalles",
-      "heroicLogoAlt": "Zero Game Launcher",
+      "appLogoAlt": "Zero Game Launcher",
       "info": "Info",
       "installation": "Detener la instalación"
     },

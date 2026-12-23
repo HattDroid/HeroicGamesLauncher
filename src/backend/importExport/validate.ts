@@ -6,8 +6,8 @@ import { logWarning, LogPrefix } from 'backend/logger'
 import type { Runner, WineVersionInfo } from 'common/types'
 import type {
   CredentialValidation,
-  HeroicBackupManifest,
-  HeroicBackupValidationReport,
+  BackupManifest,
+  BackupValidationReport,
   InstalledGameSummary,
   PerGamePathIssue,
   WineVersionIssue
@@ -31,10 +31,10 @@ function safeJsonParse<T>(data: Buffer | undefined | null): T | null {
   }
 }
 
-function getManifest(zip: AdmZip): HeroicBackupManifest | null {
+function getManifest(zip: AdmZip): BackupManifest | null {
   const entry = zip.getEntry(BACKUP_PATHS.manifest)
   if (!entry) return null
-  return safeJsonParse<HeroicBackupManifest>(entry.getData())
+  return safeJsonParse<BackupManifest>(entry.getData())
 }
 
 const BackupManifestSchema = z.object({
@@ -56,7 +56,7 @@ const BackupManifestSchema = z.object({
   })
 })
 
-export function isHeroicBackupManifest(v: unknown): v is HeroicBackupManifest {
+export function isBackupManifest(v: unknown): v is BackupManifest {
   return BackupManifestSchema.safeParse(v).success
 }
 
@@ -211,7 +211,7 @@ const credentialFiles: Record<
 }
 
 function buildCredentialsReport(
-  manifest: HeroicBackupManifest,
+  manifest: BackupManifest,
   zip: AdmZip
 ): CredentialValidation[] {
   const runners = Object.keys(
@@ -316,9 +316,7 @@ function buildWineVersionIssues(zip: AdmZip): WineVersionIssue[] {
   return issues
 }
 
-export function validateHeroicBackup(
-  sourcePath: string
-): HeroicBackupValidationReport {
+export function validateBackup(sourcePath: string): BackupValidationReport {
   const errors: string[] = []
   const warnings: string[] = []
 
@@ -334,7 +332,7 @@ export function validateHeroicBackup(
   }
 
   const rawManifest = getManifest(zip)
-  if (!isHeroicBackupManifest(rawManifest)) {
+  if (!isBackupManifest(rawManifest)) {
     return emptyReport(['Archive is missing a valid manifest.json'])
   }
 
@@ -377,7 +375,7 @@ export function validateHeroicBackup(
   }
 }
 
-function emptyReport(errors: string[]): HeroicBackupValidationReport {
+function emptyReport(errors: string[]): BackupValidationReport {
   return {
     ok: false,
     manifest: {

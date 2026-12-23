@@ -337,7 +337,7 @@ export const ClearCache = () => {
   const { refreshLibrary } = useContext(ContextProvider)
   const { t } = useTranslation()
 
-  async function clearHeroicCache() {
+  async function clearAppCache() {
     window.localStorage.removeItem('updates')
     window.api.clearCache(true)
     return refreshLibrary({ runInBackground: true })
@@ -382,7 +382,7 @@ export const ClearCache = () => {
         <Button
           variant="dangerSubtle"
           icon={<Icon glyph={Brush} size="md" />}
-          onClick={clearHeroicCache}
+          onClick={clearAppCache}
         >
           {t('settings.clear-cache')}
         </Button>
@@ -403,27 +403,27 @@ export const ClearCache = () => {
   )
 }
 
-export const ResetHeroic = () => {
+export const ResetApp = () => {
   const { showResetDialog } = useContext(ContextProvider)
   const { t } = useTranslation()
 
   return (
     <SettingRow
-      label={t('settings.advanced.title.resetHeroic')}
+      label={t('settings.advanced.title.resetApp')}
       labelAfter={
         <InfoTooltip
-          content={t('settings.advanced.resetHeroic.help')}
-          label={t('settings.advanced.title.resetHeroic')}
+          content={t('settings.advanced.resetApp.help')}
+          label={t('settings.advanced.title.resetApp')}
         />
       }
-      description={t('settings.advanced.resetHeroic.description')}
+      description={t('settings.advanced.resetApp.description')}
     >
       <Button
         variant="dangerSubtle"
         icon={<Icon glyph={Trash2} size="md" />}
         onClick={showResetDialog}
       >
-        {t('settings.reset-heroic')}
+        {t('settings.reset-app')}
       </Button>
     </SettingRow>
   )

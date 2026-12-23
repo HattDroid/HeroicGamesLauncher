@@ -8,7 +8,7 @@ import {
   SectionHeader
 } from 'frontend/components/UI'
 import { Folder, LoaderCircle, Search } from 'lucide-react'
-import fallbackImage from 'frontend/assets/heroic_card.jpg'
+import fallbackImage from 'frontend/assets/fallback_card.jpg'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { TextInputWithIconField } from 'frontend/components/UI/fields'

@@ -560,13 +560,13 @@ class GlobalState extends PureComponent<Props> {
 
   showResetDialog = (() => {
     this.handleShowDialogModal({
-      title: t('box.reset-heroic.question.title'),
-      message: t('box.reset-heroic.question.message'),
+      title: t('box.reset-app.question.title'),
+      message: t('box.reset-app.question.message'),
       buttons: [
         {
           text: t('box.yes'),
           variant: 'dangerSubtle',
-          onClick: window.api.resetHeroic
+          onClick: window.api.resetApp
         },
         { text: t('box.no') }
       ]

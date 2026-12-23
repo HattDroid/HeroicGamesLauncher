@@ -2,7 +2,7 @@ import {
   ClearCache,
   CustomCSS,
   ExperimentalFeatures,
-  ResetHeroic,
+  ResetApp,
   SteamGridDbApiKey
 } from '../components/general'
 import {
@@ -250,7 +250,7 @@ export default function AdvancedSetting({
           </Button>
         </SettingRow>
         <ClearCache />
-        <ResetHeroic />
+        <ResetApp />
       </SettingsCard>
     </div>
   )

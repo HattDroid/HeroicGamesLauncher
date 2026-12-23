@@ -9,9 +9,9 @@ import { AppleGamingWikiInfo } from 'common/types'
 import { httpStatus, summarizeError } from 'backend/utils/text'
 import { agwGet } from 'backend/wiki_game_info/pcgamingwiki/client'
 
-export const crossoverLinkIDRegEx = /codeweavers {2}= (\S+)/m
-export const crossoverRatingRegEx = /\|crossover {12}= (\S+)/m
-export const wineRatingRegEx = /\|wine {17}= (\S+)/m
+const crossoverLinkIDRegEx = /codeweavers {2}= (\S+)/m
+const crossoverRatingRegEx = /\|crossover {12}= (\S+)/m
+const wineRatingRegEx = /\|wine {17}= (\S+)/m
 
 type AppleGamingWikiSearchResponse = {
   query: { search: Array<{ pageid: string }> }

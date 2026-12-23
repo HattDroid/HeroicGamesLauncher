@@ -111,7 +111,7 @@
         "message": "Es gibt noch ausstehende Vorgänge, möchtest du wirklich fortfahren?",
         "title": "Beenden"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Möchtest du Zero wirklich zurücksetzen? Dadurch werden alle Einstellungen und der Cache gelöscht, deine installierten Spiele und Epic-Anmeldedaten bleiben jedoch erhalten. Portable Versionen (AppImage, WinPortable, …) von Zero müssen anschließend manuell neu gestartet werden.",
           "title": "Zero zurücksetzen"
@@ -409,7 +409,7 @@
       "disableNTSync": "NTSync wird automatisch ab Kernels 6.14 und neuer aktiviert. Deaktivieren ist nur sinnvoll, um Regressionen in bestimmten Spielen zu beheben."
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Klicken, um das Änderungsprotokoll anzusehen",
         "version": "Zero-Version"
       },
@@ -707,7 +707,7 @@
           }
         },
         "descriptiveNames": {
-          "heroic": "Allgemeine Zero-Logdatei",
+          "app": "Allgemeine Zero-Logdatei",
           "game-log": "Logdatei von {{gameTitle}}",
           "gog": "GOG-Log",
           "legendary": "Epic Games / Legendary Log",
@@ -873,7 +873,7 @@
         "categories": "Kategorien"
       },
       "open-config-file": "Konfigurationsdatei öffnen",
-      "reset-heroic": "Zero zurücksetzen",
+      "reset-app": "Zero zurücksetzen",
       "saves": {
         "not_supported": "Dieses Spiel unterstützt keine Cloud-Speicher.",
         "gog_linux_native_warning": "Native Linux Spiele unterstützen GOGs Cloud-Speicherungen nicht. Nutze stattdessen die Windows-version."
@@ -912,10 +912,10 @@
           "help2": "Informationen über externe Spiele (Scores, Steam-Kompatibilität, howlongtobeat, pcgamingwiki, applegamingwiki)"
         },
         "title": {
-          "resetHeroic": "Zero zurücksetzen",
+          "resetApp": "Zero zurücksetzen",
           "clearCache": "Cache löschen"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Dadurch werden alle Einstellungen und der Cache gelöscht, aber deine installierten Spiele und Epic-Anmeldedaten bleiben erhalten. Portable Versionen (AppImage, WinPortable, …) von Zero müssen anschließend manuell neu gestartet werden."
         }
       },
@@ -1618,7 +1618,7 @@
       "hoursPlayedShort": "{{hours}} Stunden",
       "about": "Über Zero",
       "detailsSection": "Details",
-      "heroicLogoAlt": "Zero Game Launcher",
+      "appLogoAlt": "Zero Game Launcher",
       "info": "Info",
       "installation": "Installation abbrechen",
       "logoAlt": "{{title}} Logo",

@@ -1,7 +1,7 @@
 {
   "translation": {
     "box": {
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Да ли сте сигурни да желите да ресетујете Zero? Ово ће избрисати сва подешавања и кеширања али неће избрисати ваше инсталиране игре или ваше Epic податке за пријаву. Преносиве верзије Zero-а (AppImage, WinPortable, итд.) се морају после ручно рестартовати.",
           "title": "Ресетуј Zero"
@@ -538,16 +538,16 @@
         "long-log-hint": "Дневник је скраћен, приказано је последњих 1000 редова!"
       },
       "open-config-file": "Отворите конфигурациони фајл",
-      "reset-heroic": "Ресетуј Zero",
+      "reset-app": "Ресетуј Zero",
       "advanced": {
         "title": {
-          "resetHeroic": "Ресетуј Zero"
+          "resetApp": "Ресетуј Zero"
         },
         "clearCache": {
           "help9": "Подешавања игре",
           "help8": "Инсталирај игру"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Да ли сте сигурни да желите да ресетујете Zero? Ово ће избрисати сва подешавања и кеширања али неће избрисати ваше инсталиране игре или ваше Epic податке за пријаву. Преносиве верзије Zero-а (AppImage, WinPortable, итд.) се морају после ручно рестартовати."
         }
       },
@@ -586,7 +586,7 @@
       "size": "Величина"
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Кликните да видите дневник промена",
         "version": "Хероиц Версион"
       },
@@ -883,7 +883,7 @@
         "disabled": "Онемогући"
       },
       "modify": "Измена инсталације",
-      "heroicLogoAlt": "Zero Game Launcher"
+      "appLogoAlt": "Zero Game Launcher"
     },
     "gamecard": {
       "moving": "Кретање",

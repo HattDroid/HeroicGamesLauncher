@@ -132,7 +132,7 @@ async function writeToClipboard(text: string) {
   await Promise.resolve(electronClipboard(text))
 }
 
-async function readHeroicLog(): Promise<string> {
+async function readAppLog(): Promise<string> {
   try {
     return (await window.api?.getLogContent?.({})) ?? ''
   } catch {
@@ -198,7 +198,7 @@ export default function AppErrorPanel({
   const messageRef = useRef<HTMLParagraphElement>(null)
   const mountedRef = useRef(false)
 
-  const [heroicVersion, setHeroicVersion] = useState('')
+  const [appVersion, setAppVersion] = useState('')
   const [versionSettled, setVersionSettled] = useState(false)
   const [busy, setBusy] = useState(false)
   const [primaryBusy, setPrimaryBusy] = useState(false)
@@ -249,7 +249,7 @@ export default function AppErrorPanel({
     if (logRef.current !== null) return Promise.resolve(logRef.current)
 
     if (!logRequestRef.current) {
-      logRequestRef.current = readHeroicLog().then((log) => {
+      logRequestRef.current = readAppLog().then((log) => {
         logRef.current = log
         return log
       })
@@ -289,10 +289,10 @@ export default function AppErrorPanel({
   useEffect(() => {
     let cancelled = false
 
-    Promise.resolve(window.api?.getHeroicVersion?.())
+    Promise.resolve(window.api?.getAppVersion?.())
       .then((version) => {
         if (!cancelled && typeof version === 'string') {
-          setHeroicVersion(version)
+          setAppVersion(version)
         }
       })
       .catch(() => {
@@ -330,7 +330,7 @@ export default function AppErrorPanel({
         [
           'Unexpected application error',
           `Route: ${route || 'unknown'}`,
-          `Zero version: ${heroicVersion || 'unknown'}`,
+          `Zero version: ${appVersion || 'unknown'}`,
           `${safeErrorInfo.name}: ${safeErrorInfo.message}`,
           safeErrorInfo.stack
         ]
@@ -340,7 +340,7 @@ export default function AppErrorPanel({
     } catch {
       // Reporting an error must never throw
     }
-  }, [logCrash, route, heroicVersion, safeErrorInfo, versionSettled])
+  }, [logCrash, route, appVersion, safeErrorInfo, versionSettled])
 
   const platform = useMemo(
     () =>
@@ -358,7 +358,7 @@ export default function AppErrorPanel({
     return [
       `Time: ${occurredAt}`,
       `Route: ${route || 'unknown'}`,
-      `Zero version: ${heroicVersion || 'unknown'}`,
+      `Zero version: ${appVersion || 'unknown'}`,
       `Platform: ${platform}`,
       contextDetails,
       '',
@@ -373,7 +373,7 @@ export default function AppErrorPanel({
   }, [
     occurredAt,
     route,
-    heroicVersion,
+    appVersion,
     platform,
     safeContext,
     safeErrorInfo,
@@ -562,9 +562,9 @@ export default function AppErrorPanel({
           </div>
         )}
 
-        {variant === 'page' && heroicVersion && (
+        {variant === 'page' && appVersion && (
           <p className="AppError__caption">
-            {t('error.version-caption', { version: heroicVersion })}
+            {t('error.version-caption', { version: appVersion })}
           </p>
         )}
 

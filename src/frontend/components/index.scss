@@ -3997,7 +3997,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
     /* The text would wrap while it opens */
     .Sidebar__item,
     .Sidebar__sectionLabel,
-    .heroicVersion {
+    .appVersion {
       white-space: nowrap;
     }
   }
@@ -4036,7 +4036,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
     }
   }
 
-  .heroicIcon {
+  .zeroIcon {
     width: 48px;
     height: 48px;
     flex-shrink: 0;
@@ -4048,7 +4048,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
       padding: var(--space-sm) 0;
     }
 
-    .heroicIcon {
+    .zeroIcon {
       width: 32px;
       height: 32px;
     }
@@ -4063,7 +4063,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
     overflow-x: hidden;
   }
 
-  .heroicVersion {
+  .appVersion {
     grid-area: version;
     margin: 0;
     -webkit-app-region: no-drag;
@@ -4100,7 +4100,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
       margin-inline: auto;
     }
 
-    .heroicVersion {
+    .appVersion {
       display: none;
     }
   }
@@ -4177,7 +4177,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
   }
 }
 
-.heroicVersionWrapper .sidebar-tour-button {
+.appVersionWrapper .sidebar-tour-button {
   padding: 0;
 }
 
@@ -4243,7 +4243,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
 }
 
 .Sidebar {
-  .heroicVersionWrapper {
+  .appVersionWrapper {
     display: flex;
     gap: 5px;
     align-items: center;
@@ -4256,7 +4256,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
     }
   }
 
-  .heroicVersion {
+  .appVersion {
     display: flex;
     gap: 5px;
     min-width: 0;
@@ -4271,7 +4271,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
   }
 
   &.collapsed {
-    .heroicVersionWrapper {
+    .appVersionWrapper {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -4283,7 +4283,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
       }
     }
 
-    .heroicVersion {
+    .appVersion {
       max-width: 100%;
       font-size: var(--text-xs);
       text-align: center;
@@ -4297,7 +4297,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
       }
     }
 
-    .heroicVersion__title {
+    .appVersion__title {
       display: none;
     }
   }

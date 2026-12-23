@@ -19,7 +19,7 @@ import { UserData } from 'common/types/gog'
 import { NileUserData } from './nile'
 import { ItchioUserData } from './itchio'
 import { ZoomCredentials } from './zoom'
-import { HeroicRollbackSnapshot } from './importExport'
+import { BackupRollbackSnapshot } from './importExport'
 import {
   SteamAccount,
   SteamCloudSyncStatus,
@@ -147,7 +147,7 @@ export interface StoreStructure {
     appliedMigrations: string[]
   }
   importExportRollbackStore: {
-    lastSnapshot?: HeroicRollbackSnapshot
+    lastSnapshot?: BackupRollbackSnapshot
   }
   gameOverridesStore: {
     overrides: Record<

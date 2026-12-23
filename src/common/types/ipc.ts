@@ -69,13 +69,13 @@ import type {
 import type { GameOverride, SelectiveDownload } from './legendary'
 import type { GetLogFileArgs } from 'backend/logger/formatter'
 import type {
-  HeroicApplyOptions,
-  HeroicApplyResult,
-  HeroicBackupDiscoveryResult,
-  HeroicBackupValidationReport,
-  HeroicExportOptions,
-  HeroicExportResult,
-  HeroicRollbackSnapshot
+  BackupApplyOptions,
+  BackupApplyResult,
+  BackupDiscoveryResult,
+  BackupValidationReport,
+  BackupExportOptions,
+  BackupExportResult,
+  BackupRollbackSnapshot
 } from './importExport'
 import type {
   SteamAccount,
@@ -109,7 +109,7 @@ interface SyncIPCFunctions {
   showConfigFileInFolder: (appName: string) => void
   clearCache: (showDialog?: boolean, fromVersionChange?: boolean) => void
   clearAchievementCache: (appName: string) => void
-  resetHeroic: () => void
+  resetApp: () => void
   createNewWindow: (url: string) => void
   logoutGOG: () => void
   logError: (message: unknown) => void
@@ -183,7 +183,7 @@ interface AsyncIPCFunctions {
   winetricksAvailable: (runner: Runner, appName: string) => Promise<string[]>
   checkGameUpdates: () => Promise<string[]>
   getMaxCpus: () => number
-  getHeroicVersion: () => string
+  getAppVersion: () => string
   getControllerBatteries: () => Promise<ControllerBattery[]>
   getLegendaryVersion: () => Promise<string>
   getGogdlVersion: () => Promise<string>
@@ -241,8 +241,8 @@ interface AsyncIPCFunctions {
   getSteamDownloadLimit: () => Promise<number>
   getAureliaIdleTimeout: () => Promise<number | undefined>
   setAureliaIdleTimeout: (minutes: number) => Promise<number>
-  getAureliaExitWithHeroic: () => Promise<boolean | undefined>
-  setAureliaExitWithHeroic: (enabled: boolean) => Promise<boolean>
+  getAureliaExitWithApp: () => Promise<boolean | undefined>
+  setAureliaExitWithApp: (enabled: boolean) => Promise<boolean>
   setSteamDownloadLimit: (kbit: number) => Promise<number>
   getSteamPlatformSwitchInstall: () => Promise<'play' | 'switch' | undefined>
   setSteamPlatformSwitchInstall: (
@@ -485,22 +485,18 @@ interface AsyncIPCFunctions {
   }) => Promise<Array<{ id: number; url: string; thumb: string }>>
   getProtonShortcuts: (prefix: string) => Promise<Array<ParsedProtonShorctut>>
   getHomeDir: () => Promise<string>
-  listHeroicBackups: () => Promise<HeroicBackupDiscoveryResult>
+  listBackups: () => Promise<BackupDiscoveryResult>
   getWineImportProgress: () => Promise<{
     completed: number
     total: number
     pending: string[]
   }>
-  exportHeroicBackup: (
-    options: HeroicExportOptions
-  ) => Promise<HeroicExportResult>
-  validateHeroicBackup: (
-    sourcePath: string
-  ) => Promise<HeroicBackupValidationReport>
-  applyHeroicBackup: (options: HeroicApplyOptions) => Promise<HeroicApplyResult>
-  getRollbackSnapshot: () => Promise<HeroicRollbackSnapshot | null>
-  rollbackHeroicBackup: () => Promise<HeroicApplyResult>
-  restartHeroic: () => Promise<void>
+  exportBackup: (options: BackupExportOptions) => Promise<BackupExportResult>
+  validateBackup: (sourcePath: string) => Promise<BackupValidationReport>
+  applyBackup: (options: BackupApplyOptions) => Promise<BackupApplyResult>
+  getRollbackSnapshot: () => Promise<BackupRollbackSnapshot | null>
+  rollbackBackup: () => Promise<BackupApplyResult>
+  restartApp: () => Promise<void>
   getSideloadPresetArtwork: (presetId: string) => Promise<{
     square: string
     hero: string

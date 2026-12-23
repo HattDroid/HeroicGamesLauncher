@@ -26,7 +26,7 @@ import { createPortal } from 'react-dom'
 import { NavLink } from 'react-router-dom'
 import EpicLogo from 'frontend/assets/epic-logo.svg?react'
 import GOGLogo from 'frontend/assets/gog-logo.svg?react'
-import SideLoad from 'frontend/assets/heroic-icon.svg?react'
+import SideLoad from 'frontend/assets/zero-icon.svg?react'
 import AmazonLogo from 'frontend/assets/amazon-logo.svg?react'
 import ZoomLogo from 'frontend/assets/zoom-logo.svg?react'
 import ItchioLogo from 'frontend/assets/itchio-logo.svg?react'
@@ -457,7 +457,7 @@ const logos: Partial<Record<Runner, typeof EpicLogo>> = {
 
 type StoreLogosProps = { runner: Runner; className?: string }
 
-export function StoreLogos({
+function StoreLogos({
   runner,
   className = 'store-icon'
 }: StoreLogosProps) {
@@ -627,7 +627,7 @@ interface PopoverComponentProps {
   children: React.ReactElement | React.ReactNode | React.ReactNode[]
 }
 
-export const PopoverComponent: React.FC<PopoverComponentProps> = ({
+const PopoverComponent: React.FC<PopoverComponentProps> = ({
   item,
   children
 }) => {

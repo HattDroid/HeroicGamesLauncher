@@ -133,7 +133,7 @@
       "choose-legendary-binary": "Pasirinkti „Legendary“ dvejetainę",
       "choose-nile-binary": "Pasirinkti „Nile“ dvejetainę",
       "customWine": "Pasirinkti „Wine“ ar „Proton“ dvejetainę",
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "title": "Atstatyti „Zero“",
           "message": "Ar Jūs tikrai norite atstatyti „Zero“? Šis pašalins visus/-as nustatymus ir talpyklas/podėlius, bet nepašalins Jūsų įdiegtų žaidimų ar Jūsų „Epic“ kredencialų. Perkeliamos „Zero“ versijos („AppImage“, „WinPortable“ ir t.t.) turi būti paleidžiamos iš naujo rankiniu būdu po vėliau."
@@ -356,7 +356,7 @@
     },
     "info": {
       "version": "„Wine“ versija",
-      "heroic": {
+      "app": {
         "version": "„Zero“ versija",
         "click-to-see-changelog": "Spauskite, norint peržiūrėti keitinių žurnalą"
       },
@@ -485,9 +485,9 @@
           "title": "Žurnalo antraštė"
         },
         "descriptiveNames": {
+          "app": "Bendras „Zero“ žurnalas",
           "game-log": "„{{gameTitle}}“ žaidimo žurnalas",
           "gog": "„GOG“ žurnalas",
-          "heroic": "Bendras „Zero“ žurnalas",
           "legendary": "„Epic Games“ / „Legendary“ žurnalas",
           "nile": "„Amazon“ / „Nile“ žurnalas",
           "zoom": "„Zoom“ žurnalas"
@@ -621,9 +621,9 @@
         },
         "title": {
           "clearCache": "Išvalyti talpyklą/podėlį",
-          "resetHeroic": "Atstatyti „Zero“"
+          "resetApp": "Atstatyti „Zero“"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Šis pašalins visus nustatymus ir talpyklas/podėlius, bet nepašalins Jūsų įdiegtų žaidimų ar „Epic“ kredencialų. Perkeliamos „Zero“ versijos („AppImage“, „WinPortable“ ir t.t.) reikalauja, kad būtų perleisto rankiniu būdo po šio."
         }
       },
@@ -679,7 +679,7 @@
       "offline": {
         "warning": "Šis žaidimas nurodomai nepalaiko neprisijungusią veikseną, įjunkite šį savo nuožiūrą. Žaidimas gali neveikti."
       },
-      "reset-heroic": "Atstatyti „Zero“",
+      "reset-app": "Atstatyti „Zero“",
       "saves": {
         "not_supported": "Šis žaidimas nepalaiko debesijos išsaugojimų.",
         "gog_linux_native_warning": "„Linux“ sistemai sukurti žaidimai nepalaiko „GOG“ debesijos išsaugojimų funkcijos. Naudokite „Windows“ versiją tam."
@@ -1396,7 +1396,7 @@
       "achievements": "Pasiekimai",
       "about": "Apie",
       "detailsSection": "Išsamumas",
-      "heroicLogoAlt": "„Zero“ žaidimų paleidiklis/-ė",
+      "appLogoAlt": "„Zero“ žaidimų paleidiklis/-ė",
       "installation": "Stabdyti įdiegimą"
     },
     "gamecard": {

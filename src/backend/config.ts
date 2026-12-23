@@ -20,7 +20,7 @@ import {
   configPath,
   sharedWinePrefix,
   gamesConfigPath,
-  heroicInstallPath,
+  defaultInstallFolder,
   userHome,
   defaultWinePrefixDir
 } from './constants/paths'
@@ -193,7 +193,7 @@ class GlobalConfig {
       backupSaves: true,
       maxSaveBackupSize: 1,
       customWinePaths: [],
-      defaultInstallPath: heroicInstallPath,
+      defaultInstallPath: defaultInstallFolder,
       libraryTopSection: 'disabled',
       defaultSteamPath: getSteamCompatFolder(),
       defaultWinePrefix: defaultWinePrefixDir,

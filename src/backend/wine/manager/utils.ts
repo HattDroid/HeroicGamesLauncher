@@ -42,10 +42,7 @@ type ToolRelease = Exclude<
 /** The projects offered here and their names in the releases info */
 const offeredProjects = (): [Type, ToolRelease][] =>
   isLinux
-    ? [
-        ['GE-Proton', 'ge-proton'],
-        ['Proton-CachyOS', 'proton-cachyos']
-      ]
+    ? [['GE-Proton', 'ge-proton'], ['Proton-CachyOS', 'proton-cachyos']]
     : [
         ['Wine-Crossover', 'wine-crossover'],
         ['Wine-Staging-macOS', 'wine-staging'],

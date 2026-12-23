@@ -121,7 +121,7 @@
         "message": "有待处理的操作，确认退出？",
         "title": "退出"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "确认要重置 Zero 吗？这会删除所有设置和缓存，但不会影响已安装的游戏或你的 Epic 登录凭据。便携版 Zero (AppImage，WinPortable 等) 需要稍后手动重启。",
           "title": "重置 Zero"
@@ -308,7 +308,7 @@
       "report-downloaded": "错误报告已下载。请将其附加到您在 GitHub 上反馈的问题中。",
       "retry-page": "重试此页面",
       "report-copied": "错误报告已复制。请将其粘贴到您在 GitHub 上反馈的问题中。",
-      "reset-heroic": {
+      "reset-app": {
         "message": "“重置 Zero” 会移除 Zero 的所有设置和游戏配置，然后重启应用。不过已安装的游戏、游戏前缀、下载的文件和商店登录信息都将被保留。"
       },
       "boundary": {
@@ -476,7 +476,7 @@
       "aureliaLinuxRuntime": "Aurelia 会在 Steam 所用的容器中运行 Steam 游戏。您可以选择其他运行时环境，或者选择“无”以在主机运行游戏。该设置将在下次启动时生效。"
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "单击查看变更日志",
         "version": "Zero 版本"
       },
@@ -804,7 +804,7 @@
         "descriptiveNames": {
           "game-log": "{{gameTitle}} 的游戏日志",
           "gog": "GOG 日志",
-          "heroic": "常规 Zero 日志",
+          "app": "常规 Zero 日志",
           "legendary": "Epic Games / Legendary 日志",
           "nile": "Amazon / Nile 日志",
           "zoom": "Zoom 日志",
@@ -1118,7 +1118,7 @@
         "importExport": "导入 / 导出"
       },
       "open-config-file": "打开配置文件",
-      "reset-heroic": "重置 Zero",
+      "reset-app": "重置 Zero",
       "saves": {
         "gog_linux_native_warning": "Linux 原生游戏不支持 GOG 的云存档功能。请改用 Windows 版本。",
         "not_supported": "这款游戏不支持云存档功能。"
@@ -1157,13 +1157,13 @@
           "help8": "已安装游戏",
           "description": "清理游戏缓存和商店缓存数据，后续 Zero 会重新获取。您的游戏信息、登录信息和设置将被保留。"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "这将清除所有设置和缓存，但不会删除您已安装的游戏或您的 Epic 账号信息。便携版 Zero（AppImage、WinPortable 等）在此之后需要手动重启。",
           "description": "恢复 Zero 默认设置。已安装的游戏和商店登录信息将被保留。"
         },
         "title": {
           "clearCache": "清理缓存",
-          "resetHeroic": "重置 Zero",
+          "resetApp": "重置 Zero",
           "clearImagesCache": "清理图片缓存"
         },
         "clearImagesCache": {
@@ -1963,7 +1963,7 @@
       "achievements": "成就",
       "about": "关于",
       "detailsSection": "详情",
-      "heroicLogoAlt": "Zero 游戏启动器",
+      "appLogoAlt": "Zero 游戏启动器",
       "info": "信息",
       "installation": "停止安装"
     },

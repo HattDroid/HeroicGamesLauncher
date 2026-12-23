@@ -2,7 +2,7 @@ import axios from 'axios'
 import { logError, logInfo, LogPrefix } from 'backend/logger'
 import type { Game } from 'common/types/game_manager'
 
-export interface HeroicHowLongToBeatEntry {
+export interface HowLongToBeatInfo {
   completionist: number
   mainStory: number
   mainExtra: number
@@ -36,7 +36,7 @@ async function fetchPage(url: string): Promise<string | null> {
 
 async function getGameDataById(
   gameId: string
-): Promise<HeroicHowLongToBeatEntry | null> {
+): Promise<HowLongToBeatInfo | null> {
   const html = await fetchPage(`${HLTB_BASE_URL}/game/${gameId}`)
   // Extract game data from Next.js props
   const nextData = html?.match(
@@ -64,7 +64,7 @@ async function getGameDataById(
 /** GOG shows the times on its store pages */
 async function getGogHLTBGameData(
   game: Game
-): Promise<HeroicHowLongToBeatEntry | null> {
+): Promise<HowLongToBeatInfo | null> {
   const { storeUrl } = await game.getExtraInfo()
   const html = storeUrl && (await fetchPage(storeUrl))
   if (!html) return null
@@ -94,7 +94,7 @@ async function getGogHLTBGameData(
 export async function getHowLongToBeat(
   game: Game,
   hltbId?: string
-): Promise<HeroicHowLongToBeatEntry | null> {
+): Promise<HowLongToBeatInfo | null> {
   const { title, runner } = game.getGameInfo()
   if (runner !== 'gog' && !hltbId) return null
 

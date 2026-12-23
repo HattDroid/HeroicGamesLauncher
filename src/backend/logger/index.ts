@@ -14,20 +14,20 @@ import LogWriter from './log_writer'
 
 import type { Runner } from 'common/types'
 
-let heroicLogWriter: LogWriter
+let appLogWriter: LogWriter
 const runnerLogWriters = new Map<RunnerOrComet, LogWriter>()
 
 const logDebug = (...params: Parameters<LogWriter['logDebug']>) => {
-  heroicLogWriter.logDebug(...params)
+  appLogWriter.logDebug(...params)
 }
 const logInfo = (...params: Parameters<LogWriter['logInfo']>) => {
-  heroicLogWriter.logInfo(...params)
+  appLogWriter.logInfo(...params)
 }
 const logWarning = (...params: Parameters<LogWriter['logWarning']>) => {
-  heroicLogWriter.logWarning(...params)
+  appLogWriter.logWarning(...params)
 }
 const logError = (...params: Parameters<LogWriter['logError']>) => {
-  heroicLogWriter.logError(...params)
+  appLogWriter.logError(...params)
 }
 
 function getRunnerLogWriter(runner: RunnerOrComet) {
@@ -69,7 +69,7 @@ function init() {
   // "just" failing to write to the streams)
   for (const channel of ['stdout', 'stderr'] as const) {
     process[channel].once('error', (error: Error) => {
-      heroicLogWriter.writeString(`Error writing to ${channel}: ${error.stack}`)
+      appLogWriter.writeString(`Error writing to ${channel}: ${error.stack}`)
 
       process[channel].on('error', () => {
         // Silence further write errors
@@ -79,20 +79,20 @@ function init() {
 
   const globalConfig = GlobalConfig.get()
   const globalSettings = globalConfig.getSettings()
-  heroicLogWriter = new LogWriter(
+  appLogWriter = new LogWriter(
     getLogFilePath({}),
     true,
     globalSettings.disableLogs
   )
 
   if (globalSettings.disableLogs)
-    heroicLogWriter.logWarning(
+    appLogWriter.logWarning(
       'IMPORTANT: Logs are disabled. Enable logs before reporting any issue',
       { forceLog: true }
     )
 
   if (globalConfig.loadError)
-    heroicLogWriter.logError(
+    appLogWriter.logError(
       [
         'config.json was damaged, using the default settings:',
         globalConfig.loadError
@@ -102,13 +102,13 @@ function init() {
 
   // Reading it starts a few programs
   if (!globalSettings.disableLogs)
-    heroicLogWriter.logInfo(
+    appLogWriter.logInfo(
       ['System Information:', getSystemInfo().then(formatSystemInfo)],
       LogPrefix.Backend
     )
 
   backendEvents.on('settingChanged', ({ key, oldValue, newValue }) =>
-    heroicLogWriter.logInfo([
+    appLogWriter.logInfo([
       'Settings key',
       key,
       'changed from',

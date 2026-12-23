@@ -80,7 +80,7 @@
         "message": "Gözləyən əməliyyatlar var, əminsinizmi?",
         "title": "Çıx"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Zero'i sıfırlamaq istədiyinizə əminsiniz? Bu, bütün Parametrləri və Keşləməni siləcək, lakin Quraşdırılmış oyunları və ya Epic etimadnaməsini silməyəcək",
           "title": "Qəhrəmanı sıfırlayın"
@@ -256,7 +256,7 @@
       }
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Click to see changelog",
         "version": "Qəhrəmanlıq versiyası"
       },
@@ -567,7 +567,7 @@
         "categories": "Kateqoriyalar"
       },
       "open-config-file": "Konfiqurasiya faylını açın",
-      "reset-heroic": "Qəhrəmanı sıfırlayın",
+      "reset-app": "Qəhrəmanı sıfırlayın",
       "advanced": {
         "clearCache": {
           "help9": "Game Settings"

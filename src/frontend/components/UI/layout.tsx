@@ -418,7 +418,7 @@ export function PageHeader({
   )
 }
 
-export interface NavListItem {
+interface NavListItem {
   to: string
   label: string
   glyph?: LucideIcon
@@ -463,7 +463,7 @@ export function NavList({
   )
 }
 
-export interface SegmentedControlItem<T extends string> {
+interface SegmentedControlItem<T extends string> {
   value: T
   label: string
   glyph?: LucideIcon
@@ -845,7 +845,7 @@ export function ErrorComponent({ message }: { message: string }) {
                 onClick={showResetDialog}
                 variant="danger"
               >
-                {t('settings.reset-heroic')}
+                {t('settings.reset-app')}
               </Button>
             </div>
           }

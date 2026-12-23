@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { GameInfo } from 'common/types'
 import { Carousel, StoreBadge } from 'frontend/components/UI'
 import type { CarouselImage } from 'frontend/components/UI/Carousel'
-import HeroicIcon from 'frontend/assets/heroic-icon.svg?react'
+import ZeroIcon from 'frontend/assets/zero-icon.svg?react'
 import { createNewWindow, getStoreName } from 'frontend/helpers'
 import GameContext from '../../GameContext'
 
@@ -76,7 +76,7 @@ const GameMedia = ({ gameInfo }: Props) => {
       images={images}
       label={t('game.screenshots')}
       placeholder={
-        <HeroicIcon role="img" aria-label={t('game.heroicLogoAlt')} />
+        <ZeroIcon role="img" aria-label={t('game.appLogoAlt')} />
       }
       badge={storeBadge}
     />

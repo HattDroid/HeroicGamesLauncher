@@ -171,7 +171,7 @@ export function BranchSelector({
           const value = e.target.value
           if (value === 'null') {
             setBranch()
-          } else if (value === 'heroic-update-passwordOption') {
+          } else if (value === 'update-password') {
             setShowBranchPasswordInput(true)
           } else {
             setBranch(e.target.value)
@@ -183,7 +183,7 @@ export function BranchSelector({
             {branch || t('game.branch.disabled')}
           </option>
         ))}
-        <option value={'heroic-update-passwordOption'}>
+        <option value={'update-password'}>
           {t('game.branch.setPrivateBranchPassword')}
         </option>
       </SelectField>

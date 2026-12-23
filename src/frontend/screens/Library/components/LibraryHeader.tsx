@@ -52,7 +52,7 @@ interface ConsoleModeButtonProps {
   'data-tour'?: string
 }
 
-export function ConsoleModeButton({
+function ConsoleModeButton({
   'data-tour': dataTour
 }: ConsoleModeButtonProps = {}) {
   const { t } = useTranslation()
@@ -167,7 +167,7 @@ function findNext(
     .sort((a, b) => a.dx - b.dx)[0]?.item
 }
 
-export function Dropdown({
+function Dropdown({
   title,
   children,
   className,
@@ -280,7 +280,7 @@ export function Dropdown({
   )
 }
 
-export function CategoryFilter() {
+function CategoryFilter() {
   const {
     customCategories,
     currentCustomCategories,
@@ -373,7 +373,7 @@ type StoreKey = keyof StoresFilters
 
 const isShown = ({ show = true }: { show?: boolean }) => show
 
-export function LibraryFilters() {
+function LibraryFilters() {
   const { t } = useTranslation()
   const { platform, epic, gog, amazon, zoom, itchio, steam, humbleBundle } =
     useContext(ContextProvider)
@@ -672,7 +672,7 @@ const RUNNER_TO_STORE: Partial<Record<Runner, string>> = {
   'humble-bundle': 'Humble Bundle'
 }
 
-export function LibrarySearchBar() {
+function LibrarySearchBar() {
   const { allGames } = useContext(ContextProvider)
   const { handleSearch, filterText } = useContext(LibraryContext)
   const navigate = useNavigate()
@@ -728,7 +728,7 @@ interface ActionIconsProps {
   'data-tour'?: string
 }
 
-export const ActionIcons = React.memo(function ActionIcons({
+const ActionIcons = React.memo(function ActionIcons({
   'data-tour': dataTour
 }: ActionIconsProps = {}) {
   const { t } = useTranslation()
@@ -837,7 +837,7 @@ export const ActionIcons = React.memo(function ActionIcons({
   )
 })
 
-export function Header() {
+function Header() {
   return (
     <>
       <div className="Header">

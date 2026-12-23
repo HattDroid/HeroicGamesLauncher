@@ -243,7 +243,7 @@ export default function WebView() {
         // controller is picked up by the gamepad helper's first-press detection.
         if (!gameInputMode && isUsingGamepad()) {
           toggleWebviewFocus(true)
-          webview.send('heroic-webview', { type: 'enter' })
+          webview.send('zero-webview', { type: 'enter' })
         } else if (gameInputMode || runner) {
           // Login pages need keyboard input as soon as they load
           webview.focus()
@@ -339,7 +339,7 @@ export default function WebView() {
     if (gameInputMode) {
       toggleWebviewFocus(false)
       setWebviewInputTarget(null)
-      webview.send('heroic-webview', { type: 'exit' })
+      webview.send('zero-webview', { type: 'exit' })
       webview.focus()
 
       return () => {
@@ -359,13 +359,13 @@ export default function WebView() {
     }
 
     setWebviewInputTarget({
-      send: (cmd) => webview.send('heroic-webview', cmd),
+      send: (cmd) => webview.send('zero-webview', cmd),
       exit: () => {
         // B leaves the webview: disarm, clear the guest cursor, and drop the
         // user back on the sidebar "Stores" item so they can keep navigating
         // with the controller.
         toggleWebviewFocus(false)
-        webview.send('heroic-webview', { type: 'exit' })
+        webview.send('zero-webview', { type: 'exit' })
         const storesItem = document.querySelector<HTMLElement>(
           '[data-tour="sidebar-stores"]'
         )

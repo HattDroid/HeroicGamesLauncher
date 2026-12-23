@@ -99,7 +99,7 @@
         "message": "Odottavia toimintoja on jonossa, oletko varma?",
         "title": "Poistu"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Oletko varma Zero:in asetusten nollaamisesta? Tämä poistaa kaikki asetukset sekä välimuistin, mutta ei kuitenkaan asentamiasi pelejä eikä Epic -kirjautumisiasi. Portattavat julkaisut (AppImage, WinPortable, ...) Zero:ista vaativat manuaalisen uudelleenkäynnistyksen jälkeenpäin.",
           "title": "Nollaa Zero"
@@ -344,7 +344,7 @@
       "hide-window-on-protocol-launch": "Pitää Zero:in ikkunan piilossa, kun peli käynnistetään ulkoisesta pikakuvakkeesta, kuten \"lisää Steamiin\" -toiminnon kautta."
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Napsauta katsoaksesi muutoskirjaukset",
         "version": "Zero-versio"
       },
@@ -639,7 +639,7 @@
           "gog": "GOG lokitiedot",
           "zoom": "Zoom lokitiedot",
           "game-log": "Pelin {{gameTitle}} lokitiedot",
-          "heroic": "Yleiset Zero lokitiedot"
+          "app": "Yleiset Zero lokitiedot"
         },
         "show-uploads": "Näytä lähetetyt lokitiedot"
       },
@@ -798,7 +798,7 @@
         "categories": "Kategoriat"
       },
       "open-config-file": "Avaa asetustiedosto",
-      "reset-heroic": "Nollaa Zero",
+      "reset-app": "Nollaa Zero",
       "saves": {
         "not_supported": "Tämä peli ei tue pilvitallennuksia.",
         "gog_linux_native_warning": "Linux-natiivit pelit eivät tue GOG:n pilvitallennusta. Käytä Windows-versiota."
@@ -831,10 +831,10 @@
           "help4": "GOG:n kirjastotiedot (pelilista, asennuskehotteen tiedot, rajapintatiedot, eli: vaatimukset)"
         },
         "title": {
-          "resetHeroic": "Nollaa Zero",
+          "resetApp": "Nollaa Zero",
           "clearCache": "Tyhjennä välimuisti"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Haluatko varmasti nollata Zero:in? Tämä poistaa kaikki asetukset sekä välimuistin, mutta ei asentamiasi pelejä eikä Epic-tietojasi. Portattavat julkaisut (AppImage, WinPortable, ...) Zero:istä pitää uudelleenkäynnistää manuaalisesti jälkeenpäin."
         }
       },
@@ -1398,7 +1398,7 @@
       "achievements": "Saavutukset",
       "about": "Tietoja",
       "detailsSection": "Yksityiskohdat",
-      "heroicLogoAlt": "Zero Game Launcher",
+      "appLogoAlt": "Zero Game Launcher",
       "info": "Info",
       "installation": "Pysäytä asennus"
     },

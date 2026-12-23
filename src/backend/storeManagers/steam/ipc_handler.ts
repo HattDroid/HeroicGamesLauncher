@@ -5,8 +5,8 @@ import {
   getSteamDownloadLimit,
   getAureliaIdleTimeout,
   setAureliaIdleTimeout,
-  getAureliaExitWithHeroic,
-  setAureliaExitWithHeroic,
+  getAureliaExitWithApp,
+  setAureliaExitWithApp,
   getSteamPlatformSwitchInstall,
   getSteamRuntimeStatus,
   runAurelia,
@@ -45,9 +45,9 @@ addHandler('getAureliaIdleTimeout', async () => getAureliaIdleTimeout())
 addHandler('setAureliaIdleTimeout', async (_e, minutes) =>
   setAureliaIdleTimeout(minutes)
 )
-addHandler('getAureliaExitWithHeroic', async () => getAureliaExitWithHeroic())
-addHandler('setAureliaExitWithHeroic', async (_e, enabled) =>
-  Promise.resolve(setAureliaExitWithHeroic(enabled))
+addHandler('getAureliaExitWithApp', async () => getAureliaExitWithApp())
+addHandler('setAureliaExitWithApp', async (_e, enabled) =>
+  Promise.resolve(setAureliaExitWithApp(enabled))
 )
 
 addHandler('setSteamDownloadLimit', async (_e, kbit) =>

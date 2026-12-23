@@ -104,7 +104,7 @@
         "message": "D'autres opérations sont en cours, êtes-vous sûr(e) ?",
         "title": "Quitter"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Êtes-vous certain(e) de vouloir réinitialiser Zero ? Cette action supprimera tous les paramètres et le cache, mais ne supprimera pas vos jeux installés ou vos identifiants Epic. Les versions portables (AppImage, WinPortable...) d'Zero devront ensuite être redémarrées manuellement.",
           "title": "Réinitialiser Zero"
@@ -353,7 +353,7 @@
       "hide-window-on-protocol-launch": "Garder la fenêtre Zero cachée lorsqu'un jeu est lancé à partir d'un raccourci externe, comme la fonction 'Ajouter à Steam'."
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Cliquer ici pour consulter les changements",
         "version": "Version d'Zero"
       },
@@ -651,7 +651,7 @@
         },
         "descriptiveNames": {
           "game-log": "Rapport de jeu pour {{gameTitle}}",
-          "heroic": "Rapport général sur Zero",
+          "app": "Rapport général sur Zero",
           "gog": "Rapport sur GOG",
           "legendary": "Rapport sur Epic Games / Legendary",
           "nile": "Rapport sur Amazon / Nile",
@@ -817,7 +817,7 @@
         "categories": "Catégories"
       },
       "open-config-file": "Ouvrir le fichier de configuration",
-      "reset-heroic": "Réinitialiser Zero",
+      "reset-app": "Réinitialiser Zero",
       "saves": {
         "gog_linux_native_warning": "Sur Linux, les jeux natifs ne sont pas compatibles avec la synchronisation des sauvegardes sur les serveurs de GOG. Utilisez plutôt la version compilée pour Windows.",
         "not_supported": "Ce jeu n'est pas compatible avec la synchronisation des sauvegardes."
@@ -856,10 +856,10 @@
           "help7": "Connexion à la boutique"
         },
         "title": {
-          "resetHeroic": "Redémarrer Zero",
+          "resetApp": "Redémarrer Zero",
           "clearCache": "Effacer le cache"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Cette action supprimera tous les paramètres et les données en cache, mais ne supprimera ni vos jeux installés, ni vos identifiants Epic. La version portable (AppImage, WinPortable, ...) d'Zero devra ensuite être redémarrée manuellement."
         }
       },
@@ -1486,7 +1486,7 @@
       "hoursPlayedShort": "{{hours}} heures",
       "about": "À propos",
       "detailsSection": "Détails",
-      "heroicLogoAlt": "Zero Game Launcher",
+      "appLogoAlt": "Zero Game Launcher",
       "info": "Info",
       "installation": "Installation",
       "showMore": "Afficher plus",

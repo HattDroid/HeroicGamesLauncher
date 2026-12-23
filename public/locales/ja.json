@@ -104,7 +104,7 @@
         "message": "保留中の操作があります。よろしいですか?",
         "title": "終了"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Zeroをリセットしてもよろしいですか? この操作により、すべての設定とキャッシュが削除されますが、インストールされているゲームやEpic認証情報は削除されません。Zeroのポータブル版（AppImage、WinPortableなど）は、後で手動で再起動する必要があります。",
           "title": "Zeroをリセット"
@@ -346,7 +346,7 @@
       "hide-window-on-protocol-launch": "「Steamに追加」機能などの外部ショートカットからゲームが起動された際、Zeroのウィンドウを非表示にしたままにします。"
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "クリックして変更履歴を表示",
         "version": "Zeroバージョン"
       },
@@ -645,7 +645,7 @@
         },
         "descriptiveNames": {
           "game-log": "{{gameTitle}}のゲームログ",
-          "heroic": "一般のZeroログ",
+          "app": "一般のZeroログ",
           "gog": "GOGログ",
           "legendary": "Epic Games / Legendaryログ",
           "nile": "Amazon / Nileログ",
@@ -809,7 +809,7 @@
         "categories": "カテゴリー"
       },
       "open-config-file": "構成ファイルを開く",
-      "reset-heroic": "Zeroをリセット",
+      "reset-app": "Zeroをリセット",
       "saves": {
         "not_supported": "このゲームはクラウドセーブをサポートしていません。",
         "gog_linux_native_warning": "LinuxネイティブゲームはGOGのクラウドセーブ機能をサポートしていません。代わりにWindows版を使用してください。"
@@ -836,7 +836,7 @@
       },
       "advanced": {
         "title": {
-          "resetHeroic": "Reset Zero",
+          "resetApp": "Reset Zero",
           "clearCache": "キャッシュクリア"
         },
         "clearCache": {
@@ -851,7 +851,7 @@
           "help6": "以下は削除されません:",
           "help7": "ログイン情報の保存"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "これにより、すべての設定とキャッシュが削除されますが、インストール済みのゲームやEpicの認証情報は削除されません。また、Zeroのポータブル版（AppImage、WinPortable、...）を手動で再起動する必要があります。"
         }
       },
@@ -1418,7 +1418,7 @@
       "achievements": "実績",
       "about": "Zeroについて",
       "detailsSection": "詳細",
-      "heroicLogoAlt": "Zeroゲームランチャー",
+      "appLogoAlt": "Zeroゲームランチャー",
       "info": "Info",
       "installation": "インストールを中止"
     },

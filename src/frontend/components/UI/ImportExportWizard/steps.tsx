@@ -1,8 +1,8 @@
 import type {
-  HeroicBackupStageId,
-  HeroicBackupDiscoveryResult,
-  HeroicBackupValidationReport,
-  HeroicApplyResult
+  BackupStageId,
+  BackupDiscoveryResult,
+  BackupValidationReport,
+  BackupApplyResult
 } from 'common/types/importExport'
 import type { TFunction } from 'i18next'
 import {
@@ -30,7 +30,7 @@ import classNames from 'classnames'
 
 export function stageLabels(
   t: TFunction<'translation'>
-): Record<HeroicBackupStageId, string> {
+): Record<BackupStageId, string> {
   return {
     globalSettings: t('import-export.stage.globalSettings'),
     perGameSettings: t('import-export.stage.perGameSettings'),
@@ -43,7 +43,7 @@ export function stageLabels(
   }
 }
 
-export const ALL_STAGES: HeroicBackupStageId[] = [
+export const ALL_STAGES: BackupStageId[] = [
   'globalSettings',
   'perGameSettings',
   'playtime',
@@ -74,7 +74,7 @@ export interface PathChoice {
   prefixOverride?: string
 }
 
-export function runnerLabel(
+function runnerLabel(
   runner: Runner,
   t: TFunction<'translation'>
 ): string {
@@ -96,7 +96,7 @@ export function runnerLabel(
   }
 }
 
-export function StatusPill({
+function StatusPill({
   status,
   children
 }: {
@@ -110,7 +110,7 @@ export function StatusPill({
   )
 }
 
-export function PathActionRow({
+function PathActionRow({
   label,
   currentPath,
   action,
@@ -183,14 +183,14 @@ export function StepPickFile({
   const { t } = useTranslation()
   const units = useDisplayUnits((state) => state.units)
   const [discovery, setDiscovery] =
-    useState<HeroicBackupDiscoveryResult | null>(null)
+    useState<BackupDiscoveryResult | null>(null)
   const [scanning, setScanning] = useState(true)
 
   useEffect(() => {
     let cancelled = false
     setScanning(true)
     window.api
-      .listHeroicBackups()
+      .listBackups()
       .then((result) => {
         if (!cancelled) setDiscovery(result)
       })
@@ -257,7 +257,7 @@ export function StepPickFile({
       )}
 
       <PathSelectionBox
-        htmlId="heroic-import-file"
+        htmlId="import-file"
         type="file"
         onPathChange={onPick}
         path={filePath}
@@ -278,7 +278,7 @@ export function StepPickFile({
 }
 
 interface StepSummaryProps {
-  validation: HeroicBackupValidationReport
+  validation: BackupValidationReport
   currentPlatform: string
 }
 
@@ -417,7 +417,7 @@ export function StepSummary({ validation, currentPlatform }: StepSummaryProps) {
 }
 
 interface StepGlobalSettingsProps {
-  validation: HeroicBackupValidationReport
+  validation: BackupValidationReport
   includeGlobal: boolean
   setIncludeGlobal: (v: boolean) => void
   overwriteGlobal: boolean
@@ -506,7 +506,7 @@ export function StepGlobalSettings({
 }
 
 interface StepCredentialsProps {
-  validation: HeroicBackupValidationReport
+  validation: BackupValidationReport
   included: Partial<Record<Runner, boolean>>
   setIncluded: (v: Partial<Record<Runner, boolean>>) => void
 }
@@ -566,7 +566,7 @@ export function StepCredentials({
 }
 
 interface StepPerGameProps {
-  validation: HeroicBackupValidationReport
+  validation: BackupValidationReport
   includedApps: Set<string>
   toggleApp: (appName: string) => void
   setAllApps: (include: boolean) => void
@@ -731,7 +731,7 @@ const KEEP_PATHS: PathChoice = {
 }
 
 interface StepLibrarySystemProps {
-  validation: HeroicBackupValidationReport
+  validation: BackupValidationReport
   pathChoices: Record<string, PathChoice>
   setPathChoices: (v: Record<string, PathChoice>) => void
   includedWineVersions: Set<string>
@@ -955,7 +955,7 @@ export function StepLibrarySystem({
 }
 
 interface StepDoneProps {
-  applyResult: HeroicApplyResult | null
+  applyResult: BackupApplyResult | null
   applying: boolean
   rollbackHintPath?: string
   onWineBusyChange?: (busy: boolean) => void
@@ -1007,7 +1007,7 @@ export function StepDone({
   }, [wineBusy, onWineBusyChange])
 
   function restart() {
-    void window.api.restartHeroic().catch(() => null)
+    void window.api.restartApp().catch(() => null)
   }
 
   if (applying || !applyResult) {

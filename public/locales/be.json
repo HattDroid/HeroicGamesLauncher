@@ -93,7 +93,7 @@
         "message": "Ёсць незавершаныя аперацыі, вы ўпэўнены?",
         "title": "Выхад"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Вы ўпэўнены, што хочаце скінуць Zero? Гэта выдаліць усе налады і кэшаванне, але не выдаліць усталяваныя гульні або ўліковыя даныя Epic. Пасля гэтага партатыўныя версіі (AppImage, WinPortable, ...) Zero трэба перазапусціць уручную.",
           "title": "Скінуць Zero"
@@ -327,7 +327,7 @@
       }
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Націсніце, каб убачыць журнал змяненняў",
         "version": "Zero Version"
       },
@@ -617,7 +617,7 @@
         },
         "show-uploads": "Паказаць адпраўленыя файлы журналаў",
         "descriptiveNames": {
-          "heroic": "Агульны журнал Zero",
+          "app": "Агульны журнал Zero",
           "nile": "Журнал Amazon / Nile",
           "game-log": "Журнал гульні {{gameTitle}}",
           "gog": "Журнал GOG",
@@ -769,7 +769,7 @@
         "categories": "Катэгорыі"
       },
       "open-config-file": "Адкрыйце файл канфігурацыі",
-      "reset-heroic": "Скінуць Zero",
+      "reset-app": "Скінуць Zero",
       "saves": {
         "not_supported": "Гэтая гульня не падтрымлівае захаванні ў воблаку.",
         "gog_linux_native_warning": "Гульні для Linux не падтрымліваюць функцыю захавання ў воблаку GOG. Замест гэтага выкарыстоўвайце версію для Windows."
@@ -796,7 +796,7 @@
       },
       "advanced": {
         "title": {
-          "resetHeroic": "Скінуць Zero",
+          "resetApp": "Скінуць Zero",
           "clearCache": "Ачысціць кэш"
         },
         "clearCache": {
@@ -811,7 +811,7 @@
           "help2": "Інфармацыя пра староннія гульні (ацэнкі, сумяшчальнасць Steam, howlongtobeat, pcgamingwiki, applegamingwiki)",
           "help5": "Інфармацыя пра бібліятэку Amazon (спіс гульняў, інфармацыя пра дыялог усталёўкі)"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Гэта выдаліць усе налады і кэшаванне, але не выдаліць усталяваныя гульні або ўліковыя даныя Epic. Пасля гэтага партатыўныя версіі (AppImage, WinPortable, ...) Zero трэба перазапусціць уручную."
         }
       },
@@ -1205,7 +1205,7 @@
       "extra_info": "Дадатковая інфармацыя",
       "about": "Аб праграме",
       "detailsSection": "Падрабязнасці",
-      "heroicLogoAlt": "Zero Game Launcher",
+      "appLogoAlt": "Zero Game Launcher",
       "info": "Інфармацыя",
       "installation": "Спыніць усталёўку"
     },

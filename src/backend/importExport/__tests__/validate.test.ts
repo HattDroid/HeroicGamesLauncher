@@ -19,7 +19,7 @@ jest.mock('backend/wine/manager/utils', () => ({
   wineDownloaderInfoStore: mockWineStore
 }))
 
-import { validateHeroicBackup } from '../validate'
+import { validateBackup } from '../validate'
 import { BACKUP_FORMAT_VERSION, BACKUP_PATHS } from '../constants'
 
 const addJson = (zip: AdmZip, path: string, data: unknown) => {
@@ -94,7 +94,7 @@ const writeBackupZip = (
   zip.writeZip(outputPath)
 }
 
-describe('validateHeroicBackup', () => {
+describe('validateBackup', () => {
   beforeAll(() => {
     mkdirSync(tmpRoot, { recursive: true })
   })
@@ -114,7 +114,7 @@ describe('validateHeroicBackup', () => {
     writeBackupZip(path)
     expect(existsSync(path)).toBe(true)
 
-    const report = validateHeroicBackup(path)
+    const report = validateBackup(path)
 
     expect(report.ok).toBe(true)
     expect(report.formatSupported).toBe(true)
@@ -152,7 +152,7 @@ describe('validateHeroicBackup', () => {
     zip.addFile('nothing.json', Buffer.from('{}', 'utf-8'))
     zip.writeZip(path)
 
-    const report = validateHeroicBackup(path)
+    const report = validateBackup(path)
     expect(report.ok).toBe(false)
     expect(report.errors.length).toBeGreaterThan(0)
   })
@@ -161,7 +161,7 @@ describe('validateHeroicBackup', () => {
     const path = join(tmpRoot, 'future.zip')
     writeBackupZip(path, { formatVersion: BACKUP_FORMAT_VERSION + 99 })
 
-    const report = validateHeroicBackup(path)
+    const report = validateBackup(path)
     expect(report.ok).toBe(false)
     expect(report.formatSupported).toBe(false)
   })
@@ -207,7 +207,7 @@ describe('validateHeroicBackup', () => {
     })
     zip.writeZip(path)
 
-    const report = validateHeroicBackup(path)
+    const report = validateBackup(path)
     expect(report.installedOK.map((g) => g.appName)).toEqual(['alive'])
     expect(report.pathIssues.map((i) => i.appName)).toEqual(['dead'])
   })

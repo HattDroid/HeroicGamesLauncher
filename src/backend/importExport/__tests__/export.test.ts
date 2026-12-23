@@ -255,14 +255,14 @@ jest.mock('backend/storeManagers', () => {
 })
 
 // Import after mocks so paths.ts picks them up
-import { exportHeroicBackup } from '../export'
+import { exportBackup } from '../export'
 import { BACKUP_PATHS } from '../constants'
 
 const writeJson = (path: string, data: unknown) => {
   writeFileSync(path, JSON.stringify(data, null, 2), 'utf-8')
 }
 
-describe('exportHeroicBackup', () => {
+describe('exportBackup', () => {
   beforeAll(() => {
     // Zero global config
     mkdirSync(appFolder, { recursive: true })
@@ -361,7 +361,7 @@ describe('exportHeroicBackup', () => {
 
   it('writes a zip with verbatim file copies and a manifest', async () => {
     const outputPath = join(tmpRoot, 'backup.zip')
-    const result = await exportHeroicBackup({
+    const result = await exportBackup({
       outputPath,
       stages: [
         'globalSettings',
@@ -466,7 +466,7 @@ describe('exportHeroicBackup', () => {
 
   it('skips stages that are not selected', async () => {
     const outputPath = join(tmpRoot, 'partial.zip')
-    const result = await exportHeroicBackup({
+    const result = await exportBackup({
       outputPath,
       stages: ['globalSettings']
     })
@@ -487,7 +487,7 @@ describe('exportHeroicBackup', () => {
     })
 
     const outputPath = join(tmpRoot, 'categories.zip')
-    const result = await exportHeroicBackup({
+    const result = await exportBackup({
       outputPath,
       stages: ['categories']
     })

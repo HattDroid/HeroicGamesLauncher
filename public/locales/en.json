@@ -134,7 +134,7 @@
         "message": "There are pending operations, are you sure?",
         "title": "Exit"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Are you sure you want to reset Zero? This will remove all settings and caching but won't remove your installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of Zero needs to be restarted manually afterwards.",
           "title": "Reset Zero"
@@ -611,7 +611,7 @@
       "report-download-failed": "Could not download the report. Try again.",
       "report-downloaded": "Error report downloaded. Attach it to your issue on GitHub.",
       "report-issue": "Report on GitHub",
-      "reset-heroic": {
+      "reset-app": {
         "message": "Reset Zero removes Zero's settings and per-game configurations, then restarts the app. Installed games, game prefixes, downloaded files and store logins are kept."
       },
       "retry-page": "Try this page again",
@@ -937,7 +937,7 @@
       "wizard-title": "Import Zero backup"
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Click to see changelog",
         "version": "Zero version"
       },
@@ -1218,7 +1218,7 @@
       "alt-nile-bin": "Choose an alternative Nile binary",
       "aurelia-idle-timeout": "Stop the Steam background service after",
       "aurelia-idle-timeout-description": "Aurelia's background service keeps your Steam session ready and exits once idle this long. It never stops in the middle of a download or a move. A running service follows a change within a minute. With \"Zero closes\" it stops when Zero exits.",
-      "aurelia-idle-timeout-heroic": "Zero closes",
+      "aurelia-idle-timeout-app": "Zero closes",
       "aurelia-idle-timeout-minutes_one": "{{count}} minute",
       "aurelia-idle-timeout-minutes_other": "{{count}} minutes",
       "aurelia-idle-timeout-never": "Never",
@@ -1398,9 +1398,9 @@
       "library_top_section": "Library top section",
       "log": {
         "descriptiveNames": {
+          "app": "General Zero log",
           "game-log": "Game log of {{gameTitle}}",
           "gog": "GOG log",
-          "heroic": "General Zero log",
           "humble": "Humble Bundle log",
           "itchio": "itch.io log",
           "legendary": "Epic Games / Legendary log",
@@ -1633,14 +1633,14 @@
         "clearImagesCache": {
           "description": "Drops only the downloaded cover artwork so it is re-downloaded, with rate limiting."
         },
-        "resetHeroic": {
+        "resetApp": {
           "description": "Restores Zero to its defaults. Installed games and store logins are kept.",
           "help": "This will remove all settings and caching but won't remove your installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of Zero needs to be restarted manually afterwards."
         },
         "title": {
           "clearCache": "Clear cache",
           "clearImagesCache": "Clear images cache",
-          "resetHeroic": "Reset Zero"
+          "resetApp": "Reset Zero"
         }
       },
       "battlEyeRuntime": {
@@ -1753,7 +1753,7 @@
         "runners": "Store integrations and runner-specific options",
         "systeminfo": "Your hardware and the versions Zero runs"
       },
-      "reset-heroic": "Reset Zero",
+      "reset-app": "Reset Zero",
       "saves": {
         "gog_linux_native_warning": "linux native games do not support GOG's cloud saves feature. Use the windows version instead.",
         "not_supported": "This game does not support cloud saves."
@@ -2179,7 +2179,7 @@
       "firstPlayed": "First played",
       "getting-download-size": "Getting download size",
       "getting-install-size": "Getting install size",
-      "heroicLogoAlt": "Zero Game Launcher logo",
+      "appLogoAlt": "Zero Game Launcher logo",
       "hoursPlayedShort": "{{hours}} hours",
       "info": "Info",
       "installation": "Installation",

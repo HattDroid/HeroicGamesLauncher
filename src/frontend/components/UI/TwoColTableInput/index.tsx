@@ -7,7 +7,7 @@ import classnames from 'classnames'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { useTranslation } from 'react-i18next'
 
-export interface ColumnProps {
+interface ColumnProps {
   key: string
   value: string
 }

@@ -1,6 +1,6 @@
 import type { Runner } from 'common/types'
 
-export type HeroicBackupStageId =
+export type BackupStageId =
   | 'globalSettings'
   | 'perGameSettings'
   | 'playtime'
@@ -10,14 +10,14 @@ export type HeroicBackupStageId =
   | 'sideloadLibrary'
   | 'categories'
 
-export type HeroicBackupPlatform = 'linux' | 'darwin' | 'win32'
+type BackupPlatform = 'linux' | 'darwin' | 'win32'
 
-export interface HeroicBackupManifest {
+export interface BackupManifest {
   formatVersion: number
   createdAt: string
   heroicVersion: string
-  platform: HeroicBackupPlatform
-  stages: HeroicBackupStageId[]
+  platform: BackupPlatform
+  stages: BackupStageId[]
   counts: {
     perGameSettings: number
     installedGames: Partial<Record<Runner, number>>
@@ -31,30 +31,30 @@ export interface HeroicBackupManifest {
   }
 }
 
-export type CredentialPresence = Partial<Record<Runner, boolean>>
+type CredentialPresence = Partial<Record<Runner, boolean>>
 
-export interface HeroicExportOptions {
+export interface BackupExportOptions {
   outputPath: string
-  stages: HeroicBackupStageId[]
+  stages: BackupStageId[]
 }
 
-export interface HeroicExportResult {
+export interface BackupExportResult {
   success: boolean
   path?: string
   error?: string
-  manifest?: HeroicBackupManifest
+  manifest?: BackupManifest
 }
 
-export interface HeroicDiscoveredBackup {
+export interface DiscoveredBackup {
   path: string
   fileName: string
   modifiedAt: number
   size: number
 }
 
-export interface HeroicBackupDiscoveryResult {
+export interface BackupDiscoveryResult {
   directory: string
-  backups: HeroicDiscoveredBackup[]
+  backups: DiscoveredBackup[]
 }
 
 type CredentialStatus = 'valid' | 'expired' | 'missing'
@@ -91,9 +91,9 @@ export interface InstalledGameSummary {
   installPath: string
 }
 
-export interface HeroicBackupValidationReport {
+export interface BackupValidationReport {
   ok: boolean
-  manifest: HeroicBackupManifest
+  manifest: BackupManifest
   perGameAppNames: string[]
   gameTitles: Record<string, { title: string; runner: Runner }>
   platformMatches: boolean
@@ -115,9 +115,9 @@ export interface PerGamePathOverride {
   useDefaultPrefix?: boolean
 }
 
-export interface HeroicApplyOptions {
+export interface BackupApplyOptions {
   sourcePath: string
-  stages: HeroicBackupStageId[]
+  stages: BackupStageId[]
   overwriteGlobalSettings: boolean
   includedAppNames: string[]
   includedCredentials: Partial<Record<Runner, boolean>>
@@ -125,15 +125,15 @@ export interface HeroicApplyOptions {
   includedWineVersions: string[]
 }
 
-export interface HeroicApplyStageResult {
-  stage: HeroicBackupStageId
+export interface BackupApplyStageResult {
+  stage: BackupStageId
   ok: boolean
   message?: string
 }
 
-export interface HeroicApplyResult {
+export interface BackupApplyResult {
   ok: boolean
-  stages: HeroicApplyStageResult[]
+  stages: BackupApplyStageResult[]
   rollbackPath?: string
   gamesQueuedForDownload: string[]
   wineVersionsQueuedForDownload: string[]
@@ -141,10 +141,10 @@ export interface HeroicApplyResult {
   errors: string[]
 }
 
-export interface HeroicRollbackSnapshot {
+export interface BackupRollbackSnapshot {
   createdAt: string
   archivePath: string
-  stages: HeroicBackupStageId[]
-  sourceManifest: HeroicBackupManifest
+  stages: BackupStageId[]
+  sourceManifest: BackupManifest
   wineVersionsInstalled?: string[]
 }

@@ -94,7 +94,7 @@
         "message": "Sunt operațiuni în așteptare, ești sigur?",
         "title": "Ieșire"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Sigur doriți să resetați Zero? Acest lucru va elimina toate setările și stocarea în cache, dar nu va elimina jocurile dvs. instalate sau acreditările Epic. Versiunile portabile (AppImage, WinPortable, ...) ale Zero trebuiesc restartate manual după aceea.",
           "title": "Resetează eroic"
@@ -313,7 +313,7 @@
       }
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Click to see changelog",
         "version": "Versiune eroică"
       },
@@ -637,13 +637,13 @@
         "categories": "Categorii"
       },
       "open-config-file": "Deschideți fișierul de configurare",
-      "reset-heroic": "Resetează eroic",
+      "reset-app": "Resetează eroic",
       "advanced": {
         "clearCache": {
           "help8": "Jocuri instalate",
           "help9": "Game Settings"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Sigur doriți să resetați Zero? Acest lucru va elimina toate setările și stocarea în cache, dar nu va elimina jocurile dvs. instalate sau acreditările Epic. Versiunile portabile (AppImage, WinPortable, ...) ale Zero trebuiesc restartate manual după aceea."
         }
       },

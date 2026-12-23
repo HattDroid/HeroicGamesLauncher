@@ -33,7 +33,7 @@ const context: AppErrorContextItem[] = [
 ]
 
 const api = {
-  getHeroicVersion: jest.fn(async () => '3.0.0'),
+  getAppVersion: jest.fn(async () => '3.0.0'),
   getLogContent: jest.fn(async () => 'Zero log line'),
   systemInfo: { get: jest.fn(async () => ({ os: 'linux' })) },
   clipboardWriteText: jest.fn(async () => undefined),
@@ -58,7 +58,7 @@ const renderPanel = (props: Partial<PanelProps> = {}) => {
       onSelect: onBack
     },
     {
-      id: 'reset-heroic',
+      id: 'reset-app',
       label: 'Reset Zero',
       icon: FolderOpen,
       onSelect: onReset,
@@ -96,7 +96,7 @@ describe('AppErrorPanel inline', () => {
       disconnect() {}
     } as unknown as typeof ResizeObserver
 
-    api.getHeroicVersion.mockResolvedValue('3.0.0')
+    api.getAppVersion.mockResolvedValue('3.0.0')
     api.getLogContent.mockResolvedValue('Zero log line')
     api.systemInfo.get.mockResolvedValue({ os: 'linux' })
     api.clipboardWriteText.mockResolvedValue(undefined)

@@ -46,9 +46,9 @@ class LegendaryGlobalConfigFolderMigration implements Migration {
     // Never pick up accounts of the computer the portable folder is used on
     if (portableRoot) return true
 
-    const hasHeroicSpecificConfig = await exists(legendaryConfigPath)
+    const hasOwnConfig = await exists(legendaryConfigPath)
     // Don't overwrite existing configuration
-    if (hasHeroicSpecificConfig) return true
+    if (hasOwnConfig) return true
 
     const globalLegendaryConfig = isLinux
       ? join(app.getPath('appData'), 'legendary')

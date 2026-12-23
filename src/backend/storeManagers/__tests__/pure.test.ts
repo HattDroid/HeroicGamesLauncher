@@ -34,11 +34,7 @@ import {
   isGptkRunner,
   selectSteamRuntimeRunner
 } from '../steam/launch_options'
-import {
-  type WineInstallation,
-  Runner,
-  canUpdateAndRepair
-} from 'common/types'
+import { type WineInstallation, Runner, canUpdateAndRepair } from 'common/types'
 import {
   MAX_SCREENSHOTS,
   buildScreenshots,

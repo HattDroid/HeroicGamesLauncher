@@ -126,7 +126,7 @@
         "message": "Istnieją oczekujące operacje, czy na pewno?",
         "title": "Wyjście"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Czy na pewno chcesz zresetować Zero? Usunie to wszystkie twoje ustawienia i wyczyści pamięć podręczną, lecz nie usunie zainstalowanych gier i danych logowania Epic. Wersje przenośne (AppImage, WinPortable, ...) muszą później zostać uruchomione ponownie ręcznie.",
           "title": "Zresetuj Zero"
@@ -333,7 +333,7 @@
         "try-again": "Spróbuj ponownie",
         "trying-again": "Ponawianie…"
       },
-      "reset-heroic": {
+      "reset-app": {
         "message": "Opcja \"Zresetuj Zero\" usuwa ustawienia Zero i konfiguracje gier, a następnie ponownie uruchamia aplikację. Zainstalowane gry, ich prefiksy, pobrane pliki i dane logowania pozostaną zachowane."
       },
       "unknown-store": "Nieznany sklep"
@@ -489,7 +489,7 @@
       "aureliaLinuxRuntime": "Aurelia uruchamia gry Steam w kontenerze, którego używałby Steam. Wybierz inne środowisko uruchomieniowe lub nie wybieraj nic - wtedy gra uruchomi się na hoście. Zmiany stosowane przy następnym uruchomieniu."
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Kliknij, aby zobaczyć listę zmian",
         "version": "Wersja Zero"
       },
@@ -823,7 +823,7 @@
         "descriptiveNames": {
           "game-log": "Plik logu gry {{gameTitle}}",
           "gog": "Log GOG",
-          "heroic": "Ogólny log Zero",
+          "app": "Ogólny log Zero",
           "legendary": "Log Epic Games / Legendary",
           "nile": "Log Amazon / Nile",
           "zoom": "Log Zoom",
@@ -1179,7 +1179,7 @@
         "gamepad": "Kontroler"
       },
       "open-config-file": "Otwórz plik konfiguracyjny",
-      "reset-heroic": "Zresetuj Zero",
+      "reset-app": "Zresetuj Zero",
       "saves": {
         "not_supported": "Ta gra nie obsługuje zapisów w chmurze.",
         "gog_linux_native_warning": "Gry natywne dla systemu Linux nie obsługują funkcji Zapisywania w Chmurze GOG. Skorzystaj z wersji dla systemu Windows."
@@ -1222,11 +1222,11 @@
           "description": "Usuwa dane o grach i sklepach z pamięci podręcznej, co wymusi ich ponowne pobranie przez Zero. Nie stracisz swoich gier, danych logowania ani ustawień."
         },
         "title": {
-          "resetHeroic": "Zresetuj Zero",
+          "resetApp": "Zresetuj Zero",
           "clearCache": "Wyczyść pamięć podręczną",
           "clearImagesCache": "Wyczyść pamięć podręczną obrazów"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Ta akcja usunie wszystkie ustawienia i wyczyści pamięć podręczną, ale nie usunie twoich zainstalowanych gier czy informacji logowania do Epic. Wersje przenośne (AppImage, WinPortable, ...) Zero będą musiały zostać uruchomione ponownie ręcznie.",
           "description": "Przywraca Zero do ustawień domyślnych. Nie stracisz zainstalowanych gier ani danych logowania do sklepów."
         },
@@ -2128,7 +2128,7 @@
       "hoursPlayedShort": "{{hours}} godz.",
       "tabs": "Informacje dot. gry",
       "detailsSection": "Szczegóły",
-      "heroicLogoAlt": "Logo Zero Game Launcher",
+      "appLogoAlt": "Logo Zero Game Launcher",
       "info": "Informacje",
       "installation": "Instalacja",
       "backgroundAlt": "Grafika {{title}}",

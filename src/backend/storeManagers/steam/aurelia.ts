@@ -221,7 +221,7 @@ async function startAureliaDaemon(): Promise<void> {
   const { dir, bin } = getAureliaBin()
   daemonSpawnedAt = Date.now()
   try {
-    const ownerArgs = (await exitsWithHeroic())
+    const ownerArgs = (await exitsWithApp())
       ? ['--owner-pid', String(process.pid)]
       : []
     const child = spawn(dir ? join(dir, bin) : bin, ['daemon', ...ownerArgs], {
@@ -350,24 +350,24 @@ async function seedAureliaIdleTimeout(): Promise<void> {
 const OWNER_PID_FEATURE = 'daemon.owner_pid'
 
 /** Stored choice; on by default. */
-function exitWithHeroicSetting(): boolean {
+function exitWithAppSetting(): boolean {
   return configStore.get('aureliaExitWithHeroic', true)
 }
 
 /** Setting on and Aurelia supports it. */
-async function exitsWithHeroic(): Promise<boolean> {
-  if (!exitWithHeroicSetting()) return false
+async function exitsWithApp(): Promise<boolean> {
+  if (!exitWithAppSetting()) return false
   return aureliaHasFeature(OWNER_PID_FEATURE)
 }
 
-/** Exit-with-Heroic; undefined when unsupported. */
-export async function getAureliaExitWithHeroic(): Promise<boolean | undefined> {
+/** Whether the daemon exits with Zero; undefined when unsupported. */
+export async function getAureliaExitWithApp(): Promise<boolean | undefined> {
   if (!(await aureliaHasFeature(OWNER_PID_FEATURE))) return undefined
-  return exitWithHeroicSetting()
+  return exitWithAppSetting()
 }
 
 /** Applies from the next daemon start. */
-export function setAureliaExitWithHeroic(enabled: boolean): boolean {
+export function setAureliaExitWithApp(enabled: boolean): boolean {
   configStore.set('aureliaExitWithHeroic', enabled)
   logInfo(['Aurelia daemon exits with Zero:', String(enabled)], LogPrefix.Steam)
   return enabled
@@ -394,7 +394,7 @@ export async function stopAureliaDaemonOnExit(): Promise<void> {
   const startedHere = info.pid === spawnedDaemonPid
   const keep =
     hasAureliaSession() &&
-    !(await exitsWithHeroic()) &&
+    !(await exitsWithApp()) &&
     // Steam waits on --no-gui's children
     !(isCLINoGui && startedHere)
   if (keep) return

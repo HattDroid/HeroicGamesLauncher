@@ -119,13 +119,9 @@ export function buildAureliaLaunchOptions({
   }
 
   for (const [name, value] of user?.env ?? []) {
-    const heroic = merged.get(name)
-    if (name === DLL_OVERRIDES && heroic) {
-      // Later entries win per DLL.
-      merged.set(name, [heroic, value].filter(Boolean).join(';'))
-    } else {
-      merged.set(name, value)
-    }
+    const ours = name === DLL_OVERRIDES && merged.get(name)
+    // Later entries win per DLL
+    merged.set(name, ours ? [ours, value].filter(Boolean).join(';') : value)
   }
 
   const prefix = [

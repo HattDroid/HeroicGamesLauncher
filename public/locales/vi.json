@@ -99,7 +99,7 @@
         "message": "Có những hoạt động đang chờ xử lý, bạn có chắc chắn không?",
         "title": "Thoát"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Bạn có chắc chắn muốn thiết lập lại Zero không? Thao tác này sẽ xóa tất cả Cài Đặt và Bộ Nhớ Đệm nhưng sẽ không xóa Trò chơi đã cài đặt hoặc thông tin xác thực Epic của bạn. Các phiên bản di động (AppImage, WinPortable, ...) của Zero cần được khởi động lại theo cách thủ công sau đó.",
           "title": "Đặt Lại Zero"
@@ -335,7 +335,7 @@
       }
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Bấm vào để xem nhật ký thay đổi",
         "version": "Phiên Bản Zero"
       },
@@ -624,9 +624,9 @@
           }
         },
         "descriptiveNames": {
+          "app": "Tổng Quan Nhật Ký Zero",
           "game-log": "Nhật ký trò chơi của {{gameTitle}}",
           "gog": "Nhật ký GOG",
-          "heroic": "Tổng Quan Nhật Ký Zero",
           "legendary": "Nhật ký",
           "nile": "Nhật ký",
           "zoom": "Nhật ký Zoom"
@@ -779,7 +779,7 @@
         "categories": "Phân Loại"
       },
       "open-config-file": "Mở Tệp Cấu Hình",
-      "reset-heroic": "Đặt Lại Zero",
+      "reset-app": "Đặt Lại Zero",
       "saves": {
         "gog_linux_native_warning": "Các trò chơi gốc của Linux không hỗ trợ tính năng Cloud Saves của GOG. Thay vào đó hãy sử dụng phiên bản Windows.",
         "not_supported": "Trò chơi này không hỗ trợ Cloud Save."
@@ -798,10 +798,10 @@
           "help7": "Đăng nhập cửa hàng"
         },
         "title": {
-          "resetHeroic": "Đặt Lại Zero",
+          "resetApp": "Đặt Lại Zero",
           "clearCache": "Xóa Bộ Nhớ Đệm"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Thao tác này sẽ xóa tất cả Cài Đặt và Bộ Nhớ Đệm nhưng sẽ không xóa Trò chơi đã cài đặt hoặc thông tin xác thực Epic của bạn. Các phiên bản di động (AppImage, WinPortable, ...) của Zero cần được khởi động lại theo cách thủ công sau đó."
         }
       },
@@ -1229,7 +1229,7 @@
       "modify": "Sửa Đổi Cài Đặt",
       "about": "Giới thiệu",
       "detailsSection": "Chi Tiết",
-      "heroicLogoAlt": "Zero Game Launcher",
+      "appLogoAlt": "Zero Game Launcher",
       "info": "Info",
       "installation": "Dừng quá trình cài đặt"
     },

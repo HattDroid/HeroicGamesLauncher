@@ -8,9 +8,9 @@ import { configStore, tsStore } from 'backend/constants/key_value_stores'
 import { libraryManagerMap } from 'backend/storeManagers'
 import type { Runner } from 'common/types'
 import type {
-  HeroicBackupManifest,
-  HeroicExportOptions,
-  HeroicExportResult
+  BackupManifest,
+  BackupExportOptions,
+  BackupExportResult
 } from 'common/types/importExport'
 
 import {
@@ -56,13 +56,13 @@ function countInstalledWineVersions(): number {
   }
 }
 
-export async function exportHeroicBackup(
-  options: HeroicExportOptions
-): Promise<HeroicExportResult> {
+export async function exportBackup(
+  options: BackupExportOptions
+): Promise<BackupExportResult> {
   const { outputPath, stages } = options
   const zip = new AdmZip()
 
-  const manifest: HeroicBackupManifest = {
+  const manifest: BackupManifest = {
     formatVersion: BACKUP_FORMAT_VERSION,
     createdAt: new Date().toISOString(),
     heroicVersion: app.getVersion(),

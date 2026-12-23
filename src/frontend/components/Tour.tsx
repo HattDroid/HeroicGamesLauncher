@@ -20,7 +20,7 @@ const useActiveTour = create<{ id?: string }>(() => ({}))
 export const useIsTourActive = (tourId: string) =>
   useActiveTour(({ id }) => id === tourId)
 
-export interface TourStep {
+interface TourStep {
   intro: string
   /** Selector of the element to point at, the middle of the window without */
   element?: string
@@ -136,7 +136,7 @@ interface LibraryTourStepsOptions {
   includeEnd?: boolean
 }
 
-export function buildLibraryTourSteps({
+function buildLibraryTourSteps({
   t,
   hasGames,
   includeWelcome = false,

@@ -106,7 +106,7 @@
         "message": "Det er ventende operasjoner, er du sikker?",
         "title": "Avslutt"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Er du sikker på at du vil tilbakestille Zero? Dette vil fjerne alle innstillinger og hurtigbufring, men vil ikke fjerne de installerte spillene dine eller Epic-legitimasjonen din. De portable versjonene av Zero (AppImage, WinPortable, osv.) må startes på nytt manuelt i etterkant av dette.",
           "title": "Tilbakestill Zero"
@@ -359,7 +359,7 @@
       "hide-window-on-protocol-launch": "Holder Zero-vinduet skjult når et spill startes fra en ekstern snarvei, som «Legg til i Steam»-funksjonen."
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Klikk for å se endringsloggen",
         "version": "Zero-versjon"
       },
@@ -657,7 +657,7 @@
         },
         "descriptiveNames": {
           "game-log": "Spillogg for {{gameTitle}}",
-          "heroic": "Generell Zero-logg",
+          "app": "Generell Zero-logg",
           "legendary": "Epic Games- / Legendary-logg",
           "nile": "Amazon- / Nile-logg",
           "gog": "GOG-logg",
@@ -844,7 +844,7 @@
         "categories": "Kategorier"
       },
       "open-config-file": "Åpne konfigurasjonsfil",
-      "reset-heroic": "Tilbakestill Zero",
+      "reset-app": "Tilbakestill Zero",
       "saves": {
         "not_supported": "Dette spillet støtter ikke skylagringer.",
         "gog_linux_native_warning": "Linux-versjonen av spill støtter ikke GOG sin skylagrings-funksjon. Bruk Windows-versjonen i stedet."
@@ -864,9 +864,9 @@
         },
         "title": {
           "clearCache": "Tøm hurtigbufferen",
-          "resetHeroic": "Tilbakestill Zero"
+          "resetApp": "Tilbakestill Zero"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Dette vil fjerne alle innstillinger og hurtigbufring, men vil ikke fjerne de installerte spillene dine eller Epic-legitimasjonen din. Bærbare versjoner (AppImage, WinPortable, ...) av Zero må startes på nytt manuelt etterpå."
         }
       },

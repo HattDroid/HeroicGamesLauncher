@@ -6,22 +6,22 @@ interface CatalogPrice {
   baseMoney?: { amount: string; currency: string }
 }
 
-export interface CatalogGenre {
+interface CatalogGenre {
   name: string
   slug: string
 }
 
-export interface CatalogFeature {
+interface CatalogFeature {
   name: string
   slug: string
 }
 
-export interface CatalogTag {
+interface CatalogTag {
   name: string
   slug: string
 }
 
-export interface CatalogRating {
+interface CatalogRating {
   name: string
   ageRating: string
 }

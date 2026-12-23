@@ -652,11 +652,11 @@ body:has(.CarouselFullscreen) {
   outline-offset: 2px;
 }
 
-.heroicLogo__mark {
+.zeroLogo__mark {
   fill: var(--logo-mark, var(--role-brand));
 }
 
-.heroicLogo__ink {
+.zeroLogo__ink {
   fill: var(--logo-ink, var(--text-on-brand));
 }
 

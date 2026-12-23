@@ -126,7 +126,7 @@
         "message": "On pooleliolevad toimingud, kas olete kindel?",
         "title": "Välju"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Kas olete kindel, et soovite Zerou lähtestada? See eemaldab kõik seaded ja vahemällu salvestamise, kuid ei eemalda teie paigaldatud mänge ega Epicu sisselogimise seisundit. Zerou kompaktsed versioonid (AppImage, WinPortable jne.) peab pärast käsitsi taaskäivitama.",
           "title": "Lähtesta Zero"
@@ -318,7 +318,7 @@
       "retry-page": "Proovi seda lehte uuesti",
       "report-copied": "Veateade kopeeritud. Kleepige see oma probleemiteatesse GitHubis.",
       "copy-failed": "Ei suutnud kopeerida. Proovige uuesti või avage logide kaust.",
-      "reset-heroic": {
+      "reset-app": {
         "message": "Lähtesta Zero eemaldab Zerou seaded ja mängudele spetsiifilised konfiguratsioonid ning käivitab äpi uuesti. Paigaldatud mängud, mängude prefiksid, allalaetud failid ja poodide sisselogimised jäävad alles."
       },
       "copy-report": "Kopeeri veateade",
@@ -488,7 +488,7 @@
       "aureliaLinuxRuntime": "Aurelia jooksutab Steami mänge konteineris, mida Steam kasutaks. Valige mõni teine runtime või mitte ükski, et jooksutada mäng juhtmasinal. Rakendub järgmisel käivitamisel."
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Klikkige, et näha muudatuste nimekirja",
         "version": "Zerou versioon"
       },
@@ -820,7 +820,7 @@
           }
         },
         "descriptiveNames": {
-          "heroic": "Üldine Zerou logi",
+          "app": "Üldine Zerou logi",
           "legendary": "Epic Games / Legendary logi",
           "game-log": "{{gameTitle}} mängu logi",
           "gog": "GOG logi",
@@ -1132,7 +1132,7 @@
       "steamPlatformSwitchInstall": "Lae vahetamisel Steami mängu versioone alla",
       "aurelia-idle-timeout-description": "Aurelia taustateenus hoiab teie Steami sessiooni valmis ning väljub pärast nii pikka ooteaega. See ei peatu kunagi keset allalaadimist või kolimist. Jooksev teenus järgneb muutusele järgneva minuti jooksul. \"Zerou sulgumisel\" peatub see siis, kui Zero väljub.",
       "aurelia-idle-timeout-minutes_other": "{{count}} minutit",
-      "aurelia-idle-timeout-heroic": "Zerou sulgumisel",
+      "aurelia-idle-timeout-app": "Zerou sulgumisel",
       "aurelia-idle-timeout-minutes_one": "{{count}} minut",
       "aurelia-idle-timeout": "Pärast peata Steami taustateenus",
       "aurelia-idle-timeout-never": "Mitte kunagi"
@@ -1182,7 +1182,7 @@
         "importExport": "Impordi / ekspordi"
       },
       "open-config-file": "Ava konfiguratsioonifail",
-      "reset-heroic": "Lähtesta Zero",
+      "reset-app": "Lähtesta Zero",
       "saves": {
         "gog_linux_native_warning": "Linuxil natiivselt mängivad mängud ei toeta GOG pilvesalvestusi. Kasutage selle asemel Windowsi versiooni.",
         "not_supported": "See mäng ei toeta pilvesalvestusi."
@@ -1202,11 +1202,11 @@
           "description": "Kukutab vahemälus olevad mängu- ja poeandmed, et Zero saaks need uuesti tõmmata. Teie mängud, sisselogimised ja seaded jäävad alles."
         },
         "title": {
-          "resetHeroic": "Lähtesta Zero",
+          "resetApp": "Lähtesta Zero",
           "clearCache": "Tühjenda vahemälu",
           "clearImagesCache": "Tühjenda piltide vahemälu"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "See eemaldab kõik seaded ja vahemälud, aga ei eemalda teie installeeritud mänge ega Epicu sisselogimise seisundit. Zerou kompaktseid versioone (AppImage, WinPortable jne.) peab pärast käsitsi taaskäivitama.",
           "description": "Lähtestab Zerou vaikeseadetele. Paigaldatud mängud ja poodide sisselogimised jäävad alles."
         },
@@ -2131,7 +2131,7 @@
       "hoursPlayedShort": "{{hours}} tundi",
       "tabs": "Teave mängu kohta",
       "detailsSection": "Üksikasjad",
-      "heroicLogoAlt": "Zero Game Launcher logo",
+      "appLogoAlt": "Zero Game Launcher logo",
       "info": "Teave",
       "installation": "Paigaldamine",
       "logoAlt": "{{title}} logo",

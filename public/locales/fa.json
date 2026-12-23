@@ -89,7 +89,7 @@
         "message": "کارهای ناتمامی موجود است، آیا مطمئن هستید؟",
         "title": "خروج"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "آیا از بازنشانی Zero مطمئن هستید؟ این کار تمام تنظیمات و کش ها را پاک می کند اما بازی های نصب شده شما یا اعتبارهای Epic شما را پاک نمی کند. نسخه های پورتابل (AppImage, WinPortable, ...) نیازمند راه اندازی مجدد دستی پس از آن هستند.",
           "title": "Reset Zero"
@@ -282,7 +282,7 @@
       }
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "برای نمایش تغییرات کلیک کنید",
         "version": "Zero Version"
       },
@@ -609,16 +609,16 @@
         "sync": "همگام سازی ذخیره های ابری"
       },
       "open-config-file": "باز کردن فایل پیکربندی",
-      "reset-heroic": "Reset Zero",
+      "reset-app": "Reset Zero",
       "advanced": {
         "clearCache": {
           "help8": "بازی‌های نصب شده",
           "help9": "تنظیمات بازی"
         },
         "title": {
-          "resetHeroic": "Reset Zero"
+          "resetApp": "Reset Zero"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "آیا از بازنشانی Zero مطمئن هستید؟ این کار تمام تنظیمات و کش ها را پاک می کند اما بازی های نصب شده شما یا اعتبارهای Epic شما را پاک نمی کند. نسخه های پورتابل (AppImage, WinPortable, ...) نیازمند راه اندازی مجدد دستی پس از آن هستند."
         }
       },
@@ -932,7 +932,7 @@
         "version": "نسخه"
       },
       "about": "درباره",
-      "heroicLogoAlt": "Zero Game Launcher",
+      "appLogoAlt": "Zero Game Launcher",
       "info": "Info",
       "installation": "توقف نصب"
     },

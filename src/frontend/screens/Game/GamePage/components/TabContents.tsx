@@ -17,7 +17,7 @@ import {
   Gauge
 } from 'lucide-react'
 import type {
-  HeroicHowLongToBeatEntry
+  HowLongToBeatInfo
 } from 'backend/wiki_game_info/howlongtobeat/utils'
 import { StatCard, type DetailItem } from 'frontend/components/UI/layout'
 import { GameAchievement, GameInfo } from 'common/types'
@@ -39,7 +39,7 @@ import useGlobalState from 'frontend/state/GlobalStateV2'
 import { ScoreValue } from 'frontend/components/UI/basics'
 
 type Props = {
-  info: HeroicHowLongToBeatEntry
+  info: HowLongToBeatInfo
 }
 
 export function HowLongToBeat({ info }: Props) {

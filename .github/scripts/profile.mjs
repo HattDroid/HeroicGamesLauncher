@@ -9,7 +9,7 @@ const root = join(process.env.RUNNER_TEMP, 'profile', 'Zero')
 cpSync(resolve(process.argv[2]), root, { recursive: true })
 const data = join(root, 'data', 'heroic')
 for (const dir of ['sideload_apps', 'store']) mkdirSync(join(data, dir), { recursive: true })
-copyFileSync('src/frontend/assets/heroic_card.jpg', join(root, 'cover.jpg'))
+copyFileSync('src/frontend/assets/fallback_card.jpg', join(root, 'cover.jpg'))
 const cover = pathToFileURL(join(root, 'cover.jpg')).href
 const games = Array.from({ length: 1500 }, (_, n) => ({
   runner: 'sideload', app_name: `game-${n}`, title: `Game number ${n}`,

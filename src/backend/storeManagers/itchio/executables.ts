@@ -31,7 +31,7 @@ export function ensureExecutablePermission(
   }
 }
 
-export type ButlerdPlatformKey = 'windows' | 'linux' | 'osx'
+type ButlerdPlatformKey = 'windows' | 'linux' | 'osx'
 
 export interface ButlerdVerdictCandidate {
   path: string
@@ -57,7 +57,7 @@ export interface ButlerdVerdict {
 // Chromium (crashpad_handler.exe), generic *crash_report* variants, and
 // installers/uninstallers. Without this, size-sorted picks can land on
 // the crash handler instead of the game.
-export const WINDOWS_AUX_EXE_RE = /uninst|crash(.?report|handler|pad)|setup/i
+const WINDOWS_AUX_EXE_RE = /uninst|crash(.?report|handler|pad)|setup/i
 
 // Unity Linux builds ship `UnityPlayer_s.debug` / `LinuxPlayer_s.debug` next
 // to the real entry point. Those are ELF debug shared objects, larger than

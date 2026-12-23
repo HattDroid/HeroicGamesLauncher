@@ -365,15 +365,15 @@ export default React.memo(function GamePage(): JSX.Element | null {
     void loadInstallInfo()
   }
 
-  const handleResetHeroic = () => {
+  const handleReset = () => {
     showDialogModal({
-      title: tGlobal('translation:settings.advanced.title.resetHeroic'),
-      message: tGlobal('translation:error.reset-heroic.message'),
+      title: tGlobal('translation:settings.advanced.title.resetApp'),
+      message: tGlobal('translation:error.reset-app.message'),
       buttons: [
         {
           text: tGlobal('translation:box.yes'),
           variant: 'dangerSubtle',
-          onClick: window.api.resetHeroic
+          onClick: window.api.resetApp
         },
         { text: tGlobal('translation:box.no') }
       ]
@@ -427,10 +427,10 @@ export default React.memo(function GamePage(): JSX.Element | null {
       onSelect: () => navigate(backRoute)
     },
     {
-      id: 'reset-heroic',
-      label: tGlobal('translation:settings.reset-heroic'),
+      id: 'reset-app',
+      label: tGlobal('translation:settings.reset-app'),
       icon: Trash2,
-      onSelect: handleResetHeroic,
+      onSelect: handleReset,
       danger: true
     }
   ]

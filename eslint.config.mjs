@@ -80,12 +80,6 @@ export default tseslint.config(
     }
   },
   {
-    ignores: [
-      'build/',
-      '**/*.js',
-      'eslint.config.mjs',
-      '.github/scripts/',
-      '.agents/'
-    ]
+    ignores: ['build/', '.github/scripts/', '**/*.js', 'eslint.config.mjs']
   }
 )

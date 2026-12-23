@@ -1,6 +1,6 @@
 // Preload script injected into store webviews (Epic, GOG, Amazon, Zoom).
 // Runs in the guest WebContents. The host parses gamepad input and forwards
-// high-level commands here via `webview.send('heroic-webview', cmd)` (see
+// high-level commands here via `webview.send('zero-webview', cmd)` (see
 // `src/frontend/helpers/gamepad.ts` → `handleWebviewAction`). This file only
 // knows how to act on those commands against the guest DOM, it never polls
 // gamepads or duplicates parsing logic from the frontend.
@@ -39,13 +39,13 @@ document.addEventListener('mouseup', (ev) => {
 // A custom highlight decoupled from native focus (see file header). Stores hide
 // :focus outlines anyway, so a forced attribute-based ring is more reliable.
 
-const CURSOR_ATTR = 'data-heroic-cursor'
+const CURSOR_ATTR = 'data-zero-cursor'
 
 let cursorEl: HTMLElement | null = null
 
 function injectCursorStyle() {
   const style = document.createElement('style')
-  style.setAttribute('data-heroic-cursor-style', '')
+  style.setAttribute('data-zero-cursor-style', '')
   style.textContent = `[${CURSOR_ATTR}] { outline: 3px solid #ffae00 !important; outline-offset: 2px !important; }`
   document.documentElement.appendChild(style)
 }
@@ -219,7 +219,7 @@ function handleCommand(cmd: WebviewCommand) {
   }
 }
 
-ipcRenderer.on('heroic-webview', (_e, cmd: WebviewCommand) => {
+ipcRenderer.on('zero-webview', (_e, cmd: WebviewCommand) => {
   if (cmd && typeof cmd === 'object' && typeof cmd.type === 'string') {
     handleCommand(cmd)
   }

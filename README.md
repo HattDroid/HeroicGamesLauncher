@@ -115,6 +115,32 @@ to keep it open next to the page.
 - A damaged settings file no longer keeps the app from starting.
 - GOG and Epic playtime from offline sessions is no longer dropped after 6 hours.
 - Search finds titles in any alphabet, with or without accents.
+- Zoom, Humble and itch.io downloads and installs can be cancelled, and leave nothing
+	half installed behind.
+- Uninstalling with "remove settings" really removes the settings and logs of the game.
+- The screen stays awake until the last running game ends, not the first one.
+- Two controllers no longer repeat each other's buttons, and controllers are not read
+	at all while a game has the focus.
+- Store pages open logged in.
+- Several settings described something else than what they do. All of their texts can be
+	translated now.
+
+</dd></dl>
+
+</details>
+
+<details>
+	<summary><b>Leaner: the same features with much less code</b></summary>
+
+<dl><dd>
+
+- Every file was gone through: less code, fewer files and fewer dependencies.
+- Texts live in one file per language instead of three, and nowhere else.
+- One log viewer for games, installs and the app. It follows new lines, wraps and
+	copies.
+- Store commands, disk checks and launchers run directly on Windows, without starting
+	PowerShell each time.
+- Lists are drawn and refreshed only where something changed.
 
 </dd></dl>
 

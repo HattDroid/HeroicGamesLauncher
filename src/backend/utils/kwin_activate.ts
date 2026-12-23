@@ -8,7 +8,7 @@ import { logInfo, LogPrefix } from 'backend/logger'
 
 const run = promisify(execFile)
 
-const SCRIPT_NAME = 'heroicActivateWindow'
+const SCRIPT_NAME = 'zeroActivateWindow'
 
 async function qdbus(args: string[]): Promise<string> {
   // Plasma 6 ships qdbus6, Plasma 5 qdbus
@@ -59,7 +59,7 @@ export async function kwinActivateWindow(caption: string): Promise<void> {
   `
   const file = join(
     app.getPath('temp'),
-    `heroic-kwin-activate-${Date.now()}.js`
+    `zero-kwin-activate-${Date.now()}.js`
   )
   await writeFile(file, script)
   try {

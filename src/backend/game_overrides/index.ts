@@ -9,7 +9,7 @@ import { join } from 'node:path'
  * Store for custom game metadata overrides (title, images)
  * These overrides are applied on top of the game info from the store
  */
-export interface GameMetadataOverride {
+interface GameMetadataOverride {
   title?: string
   art_cover?: string
   art_square?: string
@@ -49,7 +49,7 @@ const removeImagesForApp = (appName: string) =>
 /**
  * Get stored overrides for a specific game
  */
-export function getGameOverrides(appName: string): GameMetadataOverride | null {
+function getGameOverrides(appName: string): GameMetadataOverride | null {
   try {
     const overrides = gameOverridesStore.get('overrides', {}) as Record<
       string,

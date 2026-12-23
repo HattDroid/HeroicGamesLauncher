@@ -91,7 +91,7 @@
         "message": "有待處理的操作，您確定嗎？",
         "title": "退出"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Are you sure you want to reset Zero? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards.",
           "title": "重置 Zero"
@@ -290,7 +290,7 @@
       }
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "點擊查看更新日誌",
         "version": "Zero 版本"
       },
@@ -657,7 +657,7 @@
         "categories": "分類"
       },
       "open-config-file": "開啟配置檔案",
-      "reset-heroic": "重置 Zero",
+      "reset-app": "重置 Zero",
       "advanced": {
         "clearCache": {
           "help8": "已安裝的遊戲",
@@ -665,10 +665,10 @@
           "help7": "儲存登入訊息"
         },
         "title": {
-          "resetHeroic": "重置 Zero",
+          "resetApp": "重置 Zero",
           "clearCache": "清理快取"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "這會移除所有設定和快取但不會移除您已安裝的遊戲或 Epic 憑證。免安裝版的 heroic（AppImage, WinPortable, ...）需要手動重新啟動。"
         }
       },
@@ -1057,7 +1057,7 @@
       "modify": "修改安裝",
       "changelogFor": "{{gameTitle}} 更新日誌",
       "detailsSection": "內容",
-      "heroicLogoAlt": "Zero Game Launcher",
+      "appLogoAlt": "Zero Game Launcher",
       "info": "資訊",
       "installation": "正在安裝"
     },

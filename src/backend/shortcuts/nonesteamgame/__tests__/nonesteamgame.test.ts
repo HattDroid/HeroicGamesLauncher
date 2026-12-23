@@ -6,7 +6,6 @@ import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
 import { GlobalConfig } from 'backend/config'
 import { logInfo, logError, logWarning } from 'backend/logger'
 import { app } from 'electron'
-import * as pathUtils from 'backend/utils/os/path'
 import type { Game } from 'common/types/game_manager'
 
 jest.mock('electron')
@@ -264,19 +263,5 @@ describe('NonSteamGame', () => {
       expect(logError).not.toBeCalled()
       expect(showDialogBoxModalAuto).not.toBeCalled()
     }
-  })
-
-  test('Searches for Zero wrapper if executable is not `heroic`', async () => {
-    const game = makeGameMock()
-
-    const getPathSpy = jest
-      .spyOn(app, 'getPath')
-      .mockImplementation(() => '/usr/bin/electron43')
-    const searchExeSpy = jest.spyOn(pathUtils, 'searchForExecutableOnPath')
-
-    await addNonSteamGame(game)
-
-    expect(getPathSpy).toHaveBeenCalled()
-    expect(searchExeSpy).toHaveBeenCalledWith('heroic')
   })
 })

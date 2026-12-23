@@ -4,8 +4,8 @@ import { join } from 'path'
 import { userHome } from 'backend/constants/paths'
 import { logWarning, LogPrefix } from 'backend/logger'
 import type {
-  HeroicBackupDiscoveryResult,
-  HeroicDiscoveredBackup
+  BackupDiscoveryResult,
+  DiscoveredBackup
 } from 'common/types/importExport'
 
 // Zero saves exports as `heroic-backup-<timestamp>.zip` in the folder the
@@ -14,19 +14,19 @@ import type {
 const BACKUP_FILE_PREFIX = 'heroic-backup-'
 const MAX_RESULTS = 50
 
-function isHeroicBackupFile(fileName: string): boolean {
+function isBackupFile(fileName: string): boolean {
   const lower = fileName.toLowerCase()
   return lower.startsWith(BACKUP_FILE_PREFIX) && lower.endsWith('.zip')
 }
 
-export function discoverHeroicBackups(
+export function discoverBackups(
   directory: string = userHome
-): HeroicBackupDiscoveryResult {
+): BackupDiscoveryResult {
   try {
-    const backups: HeroicDiscoveredBackup[] = readdirSync(directory, {
+    const backups: DiscoveredBackup[] = readdirSync(directory, {
       withFileTypes: true
     })
-      .filter((entry) => entry.isFile() && isHeroicBackupFile(entry.name))
+      .filter((entry) => entry.isFile() && isBackupFile(entry.name))
       .flatMap((entry) => {
         const path = join(directory, entry.name)
         try {

@@ -86,7 +86,7 @@
         "message": "Oraindik eragiketa batzuk egiteko daude, ziur zaude?",
         "title": "Irten"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Ziur zaude Zero berrabiarazi nahi duzula? Horrek ezarpen guztiak eta cacheko biltegiratzea ezabatuko ditu, baina ez ditu zure instalatutako jokoak edo Epic-eko kredentzialak ezabatuko. Zero-en bertsio eramangarriak (AppImage, WinPortable, ...) berrabiarazi egin behar dira.",
           "title": "Berrezarri Zero"
@@ -267,7 +267,7 @@
       }
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Egin klik aldaketen erregistroa ikusteko",
         "version": "Zero bertsioa"
       },
@@ -582,12 +582,12 @@
         "sync": "Hodeiko gordetzeen sinkronizazioa"
       },
       "open-config-file": "Ireki Konfigurazio fitxategia",
-      "reset-heroic": "Berrezarri Zero",
+      "reset-app": "Berrezarri Zero",
       "advanced": {
         "title": {
-          "resetHeroic": "Berrezarri Zero"
+          "resetApp": "Berrezarri Zero"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Ziur zaude Zero berrabiarazi nahi duzula? Horrek ezarpen guztiak eta cacheko biltegiratzea ezabatuko ditu, baina ez ditu zure instalatutako jokoak edo Epic-eko kredentzialak ezabatuko. Zero-en bertsio eramangarriak (AppImage, WinPortable, ...) berrabiarazi egin behar dira."
         },
         "clearCache": {
@@ -866,7 +866,7 @@
       "modify": "Aldatu Instalazioa",
       "changelogFor": "{{gameTitle}}-(r)en aldaketak",
       "detailsSection": "Xehetasunak",
-      "heroicLogoAlt": "Zero Game Launcher"
+      "appLogoAlt": "Zero Game Launcher"
     },
     "gamecard": {
       "moving": "Mugitzen",

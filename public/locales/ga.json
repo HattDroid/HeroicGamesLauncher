@@ -128,7 +128,7 @@
         "message": "Tá oibríochtaí ar feitheamh ann, an bhfuil tú cinnte?",
         "title": "Scoir"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "An bhfuil tú cinnte gur mian leat Zero a athshocrú? Bainfidh sé seo na Socruithe agus an Taisceadh go léir ach ní bhainfidh sé do chluichí Suiteáilte ná do dhintiúir Epic. Ní mór leaganacha iniompartha (AppImage, WinPortable, ...) de Zero a atosú de láimh ina dhiaidh sin.",
           "title": "Athshocraigh Zero"
@@ -438,7 +438,7 @@
         "descriptiveNames": {
           "game-log": "Log cluiche {{gameTitle}}",
           "gog": "Log GOG",
-          "heroic": "Log Zero Ginearálta",
+          "app": "Log Zero Ginearálta",
           "legendary": "Cluichí Epic / Logáil Finscéalta",
           "nile": "Log Amazon / Níle",
           "zoom": "Log súmáil",
@@ -730,7 +730,7 @@
       "steamPlatformSwitchInstall": "Íoslódáil leaganacha de chluichí Steam agus tú ag athrú",
       "aurelia-idle-timeout-description": "Coinníonn seirbhís chúlra Aurelia do sheisiún Steam réidh, agus dúnann sí nuair a bhíonn sé díomhaoin ar feadh na tréimhse seo. Ní stopann sí go deo i lár íoslódála nó aistrithe. Má bhíonn an tseirbhís ag rith, freagraíonn sí d'athrú laistigh de nóiméad amháin. Leis an rogha \"Dúnann Zeros\", stopann sí nuair a dhúntar Zero.",
       "aurelia-idle-timeout-minutes_other": "{{count}} nóiméad",
-      "aurelia-idle-timeout-heroic": "Dúnann Zero",
+      "aurelia-idle-timeout-app": "Dúnann Zero",
       "aurelia-idle-timeout-minutes_one": "{{count}} nóiméad",
       "aurelia-idle-timeout": "Stop an tseirbhís chúlra Steam ina dhiaidh sin",
       "aurelia-idle-timeout-never": "Choíche"
@@ -868,7 +868,7 @@
       "retry-page": "Bain triail as an leathanach seo arís",
       "report-copied": "Cóipeáladh an tuairisc earráide. Greamaigh í i d’eisiúint ar GitHub.",
       "copy-failed": "Níorbh fhéidir cóipeáil. Bain triail as arís, nó oscail an fillteán logaí.",
-      "reset-heroic": {
+      "reset-app": {
         "message": "Baineann 'Athshocraigh Zero' socruithe Zero agus cumraíochtaí ar leith do gach cluiche amach, agus ansin atosaíonn sé an aip. Coinnítear cluichí atá suiteáilte, réimíreanna cluichí, comhaid a íoslódáladh, agus sonraí logála isteach do shiopaí."
       },
       "copy-report": "Cóipeáil tuairisc earráide",
@@ -949,7 +949,7 @@
       "preparing": "Ag ullmhú…"
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Cliceáil chun loga athruithe a fheiceáil",
         "version": "Leagan Zero"
       },
@@ -1185,13 +1185,13 @@
           "help9": "Socruithe cluichí",
           "description": "Scriosann sé na sonraí cluiche agus siopa atá i dtaisce, ionas go bhfaighidh Zero arís iad. Fanann do chluichí, do shonraí logála isteach agus do shocruithe slán."
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Bainfidh sé seo na Socruithe agus an Taisceadh go léir ach ní bhainfidh sé do chluichí Suiteáilte ná do dhintiúir Epic. Ní mór leaganacha iniompartha (AppImage, WinPortable, ...) de Zero a atosú de láimh ina dhiaidh sin.",
           "description": "Athchóiríonn sé Zero go dtí na socruithe réamhshocraithe. Fanann cluichí atá suiteáilte agus sonraí logála isteach sa siopa slán."
         },
         "title": {
           "clearCache": "Glan an Taisce",
-          "resetHeroic": "Athshocraigh Zero",
+          "resetApp": "Athshocraigh Zero",
           "clearImagesCache": "Glan an taisce íomhánna"
         },
         "clearImagesCache": {
@@ -1251,7 +1251,7 @@
         "warning": "Ní cheadaíonn an cluiche seo mód as líne go sainráite, mar sin is ar do phriacal féin atá sé seo a chur air. Seans nach n-oibreoidh an cluiche."
       },
       "open-config-file": "Oscail Comhad Cumraíochta",
-      "reset-heroic": "Athshocraigh Zero",
+      "reset-app": "Athshocraigh Zero",
       "saves": {
         "gog_linux_native_warning": "Ní thacaíonn cluichí dúchasacha Linux le gné Cloud Saves GOG. Bain úsáid as an leagan Windows ina ionad.",
         "not_supported": "Ní thacaíonn an cluiche seo le Sábhálacha Néal."
@@ -1997,7 +1997,7 @@
       "tabs": "Eolas faoin gcluiche",
       "dlcs": "Ábhar In-íoslódáilte",
       "detailsSection": "Sonraí",
-      "heroicLogoAlt": "Tosaitheoir Cluichí Zero",
+      "appLogoAlt": "Tosaitheoir Cluichí Zero",
       "installation": "Suiteáil",
       "logoAlt": "Lógó {{title}}",
       "info": "Eolas",

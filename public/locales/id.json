@@ -103,7 +103,7 @@
         "message": "Ada operasi yang tertunda, apakah Anda yakin?",
         "title": "Keluar"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Anda yakin ingin menyetel ulang Zero? Ini akan menghapus semua Pengaturan dan Tembolok tetapi tidak akan menghapus permainan yang Terpasang atau kredensial Epic Anda. Versi portable (AppImage, WinPortable, ...) dari Zero perlu dijalankan ulang secara manual setelah melakukan proses ini.",
           "title": "Reset Zero"
@@ -345,7 +345,7 @@
       "hide-window-on-protocol-launch": "Menjaga jendela Zero tetap tersembunyi saat game diluncurkan dari pintasan eksternal, seperti fitur 'Tambahkan ke Steam'."
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Klik untuk melihat catatan perubahan",
         "version": "Versi Zero"
       },
@@ -643,9 +643,9 @@
           }
         },
         "descriptiveNames": {
+          "app": "Log umum Zero",
           "game-log": "Log game dari {{gameTitle}}",
           "gog": "Log GOG",
-          "heroic": "Log umum Zero",
           "legendary": "Log Epic Games / Legendary",
           "nile": "Log Amazon / Nile",
           "zoom": "Log Zoom"
@@ -808,7 +808,7 @@
         "categories": "Kategori"
       },
       "open-config-file": "Buka Berkas Pengaturan",
-      "reset-heroic": "Reset Zero",
+      "reset-app": "Reset Zero",
       "saves": {
         "gog_linux_native_warning": "Game native Linux tidak mendukung fitur Cloud Saves milik GOG. Gunakan versi Windows sebagai gantinya.",
         "not_supported": "Game ini tidak mendukung Cloud Saves."
@@ -827,10 +827,10 @@
           "help7": "Login toko"
         },
         "title": {
-          "resetHeroic": "Reset Zero",
+          "resetApp": "Reset Zero",
           "clearCache": "Hapus Cache"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Ini akan menghapus semua Pengaturan dan Cache, tetapi tidak akan menghapus game yang terinstal atau kredensial Epic Anda. Versi portabel (AppImage, WinPortable, ...) dari Zero perlu dimulai ulang secara manual setelahnya."
         }
       },
@@ -1417,7 +1417,7 @@
       "achievements": "Pencapaian",
       "about": "Tentang",
       "detailsSection": "Detail",
-      "heroicLogoAlt": "Zero Game Launcher",
+      "appLogoAlt": "Zero Game Launcher",
       "info": "Info",
       "installation": "Hentikan Pemasangan"
     },

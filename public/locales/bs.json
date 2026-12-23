@@ -83,7 +83,7 @@
         "message": "Postoje operacije na čekanju, jeste li sigurni?",
         "title": "Izlaz"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Jeste li sigurni da želite resetirati Zero? Ovo će ukloniti sve postavke i memoriju, ali neće ukloniti vaše instalirane igre ili Epic akreditacije",
           "title": "Resetujte Zero"
@@ -270,7 +270,7 @@
       }
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Click to see changelog",
         "version": "Zero verzija"
       },
@@ -595,10 +595,10 @@
         "sync": "Sinhronizacija Čuvanja u Oblaku"
       },
       "open-config-file": "Otvorite konfig. fajl",
-      "reset-heroic": "Resetujte Zero",
+      "reset-app": "Resetujte Zero",
       "advanced": {
         "title": {
-          "resetHeroic": "Resetujte Zero"
+          "resetApp": "Resetujte Zero"
         },
         "clearCache": {
           "help9": "Game Settings"
@@ -875,7 +875,7 @@
         "version": "Verzija"
       },
       "about": "U vezi sa",
-      "heroicLogoAlt": "Zero pokretač igara",
+      "appLogoAlt": "Zero pokretač igara",
       "info": "Info",
       "installation": "Zaustavi instalaciju"
     },

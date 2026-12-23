@@ -11,7 +11,7 @@ import { fileURLToPath } from 'url'
 import { libraryManagerMap } from '../storeManagers'
 import { downloadFile } from 'backend/utils'
 import { logWarning, LogPrefix } from 'backend/logger'
-import { heroicIconFolder as iconsFolder } from 'backend/constants/paths'
+import { shortcutIconsFolder as iconsFolder } from 'backend/constants/paths'
 
 function createImage(
   buffer: Buffer,

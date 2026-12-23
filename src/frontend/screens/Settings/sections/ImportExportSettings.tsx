@@ -21,10 +21,10 @@ import {
 } from 'frontend/components/UI/ImportExportWizard/steps'
 
 import type {
-  HeroicApplyResult,
-  HeroicBackupStageId,
-  HeroicExportResult,
-  HeroicRollbackSnapshot
+  BackupApplyResult,
+  BackupStageId,
+  BackupExportResult,
+  BackupRollbackSnapshot
 } from 'common/types/importExport'
 
 interface ImportExportNavState {
@@ -41,22 +41,22 @@ export default function ImportExportSettings() {
   )
 
   const [selectedStages, setSelectedStages] = useState<
-    Set<HeroicBackupStageId>
+    Set<BackupStageId>
   >(new Set(ALL_STAGES))
   const [outputDir, setOutputDir] = useState('')
   const [outputName, setOutputName] = useState(timestampedBackupName())
   const [exportInFlight, setExportInFlight] = useState(false)
-  const [exportResult, setExportResult] = useState<HeroicExportResult | null>(
+  const [exportResult, setExportResult] = useState<BackupExportResult | null>(
     null
   )
 
   const [wizardOpen, setWizardOpen] = useState(openImportFromNav)
 
   const [rollbackSnapshot, setRollbackSnapshot] =
-    useState<HeroicRollbackSnapshot | null>(null)
+    useState<BackupRollbackSnapshot | null>(null)
   const [rollbackInFlight, setRollbackInFlight] = useState(false)
   const [rollbackResult, setRollbackResult] =
-    useState<HeroicApplyResult | null>(null)
+    useState<BackupApplyResult | null>(null)
 
   useEffect(() => {
     refreshRollback().catch(() => null)
@@ -76,7 +76,7 @@ export default function ImportExportSettings() {
     setRollbackSnapshot(await window.api.getRollbackSnapshot())
   }
 
-  function toggleStage(stage: HeroicBackupStageId) {
+  function toggleStage(stage: BackupStageId) {
     setSelectedStages((prev) => {
       const next = new Set(prev)
       if (next.has(stage)) next.delete(stage)
@@ -93,7 +93,7 @@ export default function ImportExportSettings() {
       const sep = outputDir.includes('\\') ? '\\' : '/'
       const dir = outputDir.endsWith(sep) ? outputDir.slice(0, -1) : outputDir
       const finalPath = `${dir}${sep}${outputName}`
-      const result = await window.api.exportHeroicBackup({
+      const result = await window.api.exportBackup({
         outputPath: finalPath,
         stages: Array.from(selectedStages)
       })
@@ -122,7 +122,7 @@ export default function ImportExportSettings() {
     setRollbackInFlight(true)
     setRollbackResult(null)
     try {
-      const result = await window.api.rollbackHeroicBackup()
+      const result = await window.api.rollbackBackup()
       setRollbackResult(result)
       if (result.ok) setRollbackSnapshot(null)
     } catch (err) {

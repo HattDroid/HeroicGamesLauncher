@@ -78,7 +78,7 @@ import {
   wineDownloaderInfoStore
 } from './wine/manager/utils'
 import { readdir, lstat, rm } from 'fs/promises'
-import { getHeroicVersion, getSystemInfo } from './utils/systeminfo'
+import { getAppVersion, getSystemInfo } from './utils/systeminfo'
 import { backendEvents } from './backend_events'
 import { wikiGameInfoStore } from './wiki_game_info/electronStore'
 import { clearImagesCache } from './images_cache'
@@ -94,7 +94,7 @@ import {
   configPath,
   fixAsarPath,
   gamesConfigPath,
-  heroicIconFolder,
+  shortcutIconsFolder,
   publicDir,
   toolsPath,
   windowIcon
@@ -188,7 +188,7 @@ async function isEpicServiceOffline(
 const showAboutWindow = () => {
   app.setAboutPanelOptions({
     applicationName: 'Zero Game Launcher',
-    applicationVersion: getHeroicVersion(),
+    applicationVersion: getAppVersion(),
     copyright: 'GPL V3',
     iconPath: windowIcon,
     website: REPO_URL
@@ -366,7 +366,7 @@ function clearAchievementCache(appName: string) {
   GOGAchievementStore.delete(appName)
 }
 
-function resetHeroic() {
+function resetApp() {
   const appFolders = [gamesConfigPath, configPath]
   appFolders.forEach((folder) => {
     rmSync(folder, { recursive: true, force: true })
@@ -450,7 +450,7 @@ function getAureliaBin(): HelperBinary {
 }
 
 export function createNecessaryFolders() {
-  const folders = [gamesConfigPath, heroicIconFolder]
+  const folders = [gamesConfigPath, shortcutIconsFolder]
   if (!isWindows) folders.push(toolsPath)
   folders.forEach((folder) => mkdirSync(folder, { recursive: true }))
 }
@@ -1542,7 +1542,7 @@ export {
   removeSpecialcharacters,
   clearCache,
   clearAchievementCache,
-  resetHeroic,
+  resetApp,
   getLegendaryBin,
   getGOGdlBin,
   getCometBin,

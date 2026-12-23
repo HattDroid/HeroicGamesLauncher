@@ -126,7 +126,7 @@
         "message": "Existují nevyřízené operace, jste si jisti?",
         "title": "Ukončit"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Jste si jistí, že chcete resetovat Zero? Tím se odstraní všechna nastavení a mezipaměť, ale neodstraní se nainstalované hry ani přihlašovací údaje Epic. Přenosné verze (AppImage, WinPortable, ...) je poté nutné restartovat ručně.",
           "title": "Resetovat Zero"
@@ -316,7 +316,7 @@
       "retry-page": "Zkuste tuto stránku znovu",
       "report-copied": "Zpráva o chybě byla zkopírována. Vložte ji do svého hlášení na GitHubu.",
       "copy-failed": "Kopírování se nezdařilo. Zkuste to znovu nebo otevřete složku s protokoly.",
-      "reset-heroic": {
+      "reset-app": {
         "message": "Funkce „Resetovat Zero“ odstraní nastavení aplikace Zero a konfigurace jednotlivých her a následně aplikaci restartuje. Nainstalované hry, předpony her, stažené soubory a přihlašovací údaje do obchodů zůstanou zachovány."
       },
       "copy-report": "Zkopírovat hlášení o chybě",
@@ -485,7 +485,7 @@
       "aureliaLinuxRuntime": "Aurelia spouští hry ze Steamu v kontejneru, který by použil samotný Steam. Vyberte jiné běhové prostředí nebo žádné, chcete-li hru spustit přímo na hostitelském počítači. Nastavení se projeví při příštím spuštění."
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Kliknutím zobrazíte seznam změn",
         "version": "Verze Zero"
       },
@@ -818,7 +818,7 @@
         },
         "descriptiveNames": {
           "gog": "Protokol GOG",
-          "heroic": "Obecný protokol Zero",
+          "app": "Obecný protokol Zero",
           "game-log": "Protokol hry {{gameTitle}}",
           "legendary": "Protokol Epic Games / Legendary",
           "nile": "Protokol Amazon / Nile",
@@ -1174,7 +1174,7 @@
         "gamepad": "Gamepad"
       },
       "open-config-file": "Otevřít soubor konfigurace",
-      "reset-heroic": "Resetovat Zero",
+      "reset-app": "Resetovat Zero",
       "saves": {
         "gog_linux_native_warning": "Nativní hry pro Linux nepodporují funkci Cloud Saves na GOGu. Použijte raději verzi pro Windows.",
         "not_supported": "Tato hra nepodporuje ukládání v cloudu."
@@ -1204,7 +1204,7 @@
       },
       "advanced": {
         "title": {
-          "resetHeroic": "Resetovat Zero",
+          "resetApp": "Resetovat Zero",
           "clearCache": "Vymazat mezipaměť",
           "clearImagesCache": "Vymazat mezipaměť obrázků"
         },
@@ -1221,7 +1221,7 @@
           "help7": "Přihlášení do obchodu",
           "description": "Vymaže data hry a úložiště uložená v mezipaměti, aby je Zero znovu načítal. Vaše hry, přihlašovací údaje a nastavení zůstanou zachovány."
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Tato akce odstraní všechna nastavení a mezipaměť, ale neodstraní vaše nainstalované hry nebo přihlašovací údaje do služby Epic. Přenosné verze (AppImage, WinPortable, ...) je poté nutné restartovat ručně.",
           "description": "Obnoví výchozí nastavení Zero. Nainstalované hry a přihlašovací údaje do obchodu zůstanou zachovány."
         },
@@ -2120,7 +2120,7 @@
       "hoursPlayedShort": "{{hours}} hodin",
       "tabs": "Informace o hře",
       "detailsSection": "Podrobnosti",
-      "heroicLogoAlt": "Zero Game Launcher",
+      "appLogoAlt": "Zero Game Launcher",
       "info": "Info",
       "installation": "Zastavit instalaci",
       "logoAlt": "Logo {{title}}",

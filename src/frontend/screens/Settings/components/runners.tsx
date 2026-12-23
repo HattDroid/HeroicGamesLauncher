@@ -240,25 +240,25 @@ export const DefaultSteamPath = () => {
 
 const PRESETS = [0, 5, 10, 15, 30, 60, 120]
 /** Select value: exit with Zero. */
-const WITH_HEROIC = 'heroic'
+const WITH_APP = 'app'
 
 export const AureliaDaemonIdleTimeout = () => {
   const { t } = useTranslation()
   // Undefined: Aurelia lacks the option
   const [minutes, setMinutes] = useState<number>()
   // Undefined: Aurelia lacks --owner-pid
-  const [withHeroic, setWithHeroic] = useState<boolean>()
+  const [withApp, setWithApp] = useState<boolean>()
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
     let active = true
     void Promise.all([
       window.api.getAureliaIdleTimeout(),
-      window.api.getAureliaExitWithHeroic()
+      window.api.getAureliaExitWithApp()
     ]).then(([idle, linked]) => {
       if (!active) return
       setMinutes(idle)
-      setWithHeroic(linked)
+      setWithApp(linked)
     })
     return () => {
       active = false
@@ -268,12 +268,12 @@ export const AureliaDaemonIdleTimeout = () => {
   if (minutes === undefined) return <></>
 
   const handleChange = async (event: ChangeEvent<HTMLSelectElement>) => {
-    const previous = { minutes, withHeroic }
-    const linked = event.target.value === WITH_HEROIC
+    const previous = { minutes, withApp }
+    const linked = event.target.value === WITH_APP
     setSaving(true)
     try {
-      if (withHeroic !== undefined) {
-        setWithHeroic(await window.api.setAureliaExitWithHeroic(linked))
+      if (withApp !== undefined) {
+        setWithApp(await window.api.setAureliaExitWithApp(linked))
       }
       // Owner link overrides the timeout
       if (!linked) {
@@ -286,7 +286,7 @@ export const AureliaDaemonIdleTimeout = () => {
         `Could not set the Aurelia idle timeout: ${String(error)}`
       )
       setMinutes(previous.minutes)
-      setWithHeroic(previous.withHeroic)
+      setWithApp(previous.withApp)
     } finally {
       setSaving(false)
     }
@@ -302,13 +302,13 @@ export const AureliaDaemonIdleTimeout = () => {
       htmlId="setting-aurelia-idle-timeout"
       label={t('setting.aurelia-idle-timeout')}
       info={t('setting.aurelia-idle-timeout-description')}
-      value={withHeroic ? WITH_HEROIC : String(minutes)}
+      value={withApp ? WITH_APP : String(minutes)}
       disabled={saving}
       onChange={(event) => void handleChange(event)}
     >
-      {withHeroic !== undefined && (
-        <option value={WITH_HEROIC}>
-          {t('setting.aurelia-idle-timeout-heroic')}
+      {withApp !== undefined && (
+        <option value={WITH_APP}>
+          {t('setting.aurelia-idle-timeout-app')}
         </option>
       )}
       {options.map((value) => (

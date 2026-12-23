@@ -13,12 +13,12 @@ import { dirname, isAbsolute, join, normalize, relative } from 'path'
 import { logError, logInfo, LogPrefix } from 'backend/logger'
 import { sendFrontendMessage } from 'backend/ipc'
 import type {
-  HeroicApplyOptions,
-  HeroicApplyResult,
-  HeroicApplyStageResult,
-  HeroicBackupManifest,
-  HeroicBackupStageId,
-  HeroicRollbackSnapshot,
+  BackupApplyOptions,
+  BackupApplyResult,
+  BackupApplyStageResult,
+  BackupManifest,
+  BackupStageId,
+  BackupRollbackSnapshot,
   PerGamePathOverride
 } from 'common/types/importExport'
 import type {
@@ -61,8 +61,8 @@ import {
 } from 'backend/constants/key_value_stores'
 import { GlobalConfig } from 'backend/config'
 
-import { exportHeroicBackup } from './export'
-import { isHeroicBackupManifest } from './validate'
+import { exportBackup } from './export'
+import { isBackupManifest } from './validate'
 import { BACKUP_FORMAT_VERSION, BACKUP_PATHS } from './constants'
 import {
   sourcePaths,
@@ -174,10 +174,10 @@ function safeJsonFromEntry<T>(zip: AdmZip, entryPath: string): T | null {
 }
 
 async function writePreApplySnapshot(
-  stages: HeroicBackupStageId[]
-): Promise<HeroicRollbackSnapshot | null> {
+  stages: BackupStageId[]
+): Promise<BackupRollbackSnapshot | null> {
   const dest = rollbackArchivePath()
-  const exportResult = await exportHeroicBackup({
+  const exportResult = await exportBackup({
     outputPath: dest,
     stages
   })
@@ -188,7 +188,7 @@ async function writePreApplySnapshot(
     )
     return null
   }
-  const snapshot: HeroicRollbackSnapshot = {
+  const snapshot: BackupRollbackSnapshot = {
     createdAt: new Date().toISOString(),
     archivePath: dest,
     stages,
@@ -200,9 +200,9 @@ async function writePreApplySnapshot(
 
 function applyGlobalSettings(
   zip: AdmZip,
-  options: HeroicApplyOptions,
+  options: BackupApplyOptions,
   warnings: string[]
-): HeroicApplyStageResult {
+): BackupApplyStageResult {
   if (!options.overwriteGlobalSettings) {
     return {
       stage: 'globalSettings',
@@ -283,9 +283,9 @@ function patchPerGameSettings(
 
 function applyPerGameSettings(
   zip: AdmZip,
-  options: HeroicApplyOptions,
+  options: BackupApplyOptions,
   restore = false
-): HeroicApplyStageResult {
+): BackupApplyStageResult {
   const overrides = overridesOf(options)
 
   ensureDir(sourcePaths.gamesConfigDir())
@@ -335,10 +335,10 @@ function applyPerGameSettings(
 
 async function applyCredentials(
   zip: AdmZip,
-  options: HeroicApplyOptions,
+  options: BackupApplyOptions,
   warnings: string[],
   restore = false
-): Promise<HeroicApplyStageResult> {
+): Promise<BackupApplyStageResult> {
   const includeRunner = (r: Runner): boolean =>
     options.includedCredentials[r] !== false
 
@@ -415,7 +415,7 @@ interface QueuedGameDownload {
 type Entry = Record<string, unknown>
 type Overrides = Map<string, PerGamePathOverride>
 
-const overridesOf = ({ perGameOverrides }: HeroicApplyOptions): Overrides =>
+const overridesOf = ({ perGameOverrides }: BackupApplyOptions): Overrides =>
   new Map(perGameOverrides.map((override) => [override.appName, override]))
 
 const asString = (value: unknown) => (typeof value === 'string' ? value : '')
@@ -472,10 +472,10 @@ function removeItchioInstall(entry: Entry): Entry {
 
 function applyLibraryCache(
   zip: AdmZip,
-  options: HeroicApplyOptions,
+  options: BackupApplyOptions,
   queuedDownloads: QueuedGameDownload[],
   restore = false
-): HeroicApplyStageResult {
+): BackupApplyStageResult {
   const overrides = overridesOf(options)
   const restoreOpts: WriteEntryOptions = { removeIfMissing: restore }
 
@@ -587,10 +587,10 @@ function applyLibraryCache(
 
 function applySideloadLibrary(
   zip: AdmZip,
-  options: HeroicApplyOptions,
+  options: BackupApplyOptions,
   queuedDownloads: QueuedGameDownload[],
   restore = false
-): HeroicApplyStageResult {
+): BackupApplyStageResult {
   const raw = safeJsonFromEntry<{ games?: Entry[] }>(
     zip,
     BACKUP_PATHS.sideloadLibrary.library
@@ -628,7 +628,7 @@ function applySideloadLibrary(
   }
 }
 
-function applyCategories(zip: AdmZip): HeroicApplyStageResult {
+function applyCategories(zip: AdmZip): BackupApplyStageResult {
   const raw = safeJsonFromEntry<Record<string, unknown>>(
     zip,
     BACKUP_PATHS.categories.file
@@ -649,7 +649,7 @@ function applyCategories(zip: AdmZip): HeroicApplyStageResult {
   }
 }
 
-function applyPlaytime(zip: AdmZip, restore = false): HeroicApplyStageResult {
+function applyPlaytime(zip: AdmZip, restore = false): BackupApplyStageResult {
   const entry = zip.getEntry(BACKUP_PATHS.playtime.file)
   if (!entry) return { stage: 'playtime', ok: true, message: 'Not in backup' }
 
@@ -691,10 +691,10 @@ function emitWineImportProgress() {
 
 async function applyWineMetadata(
   zip: AdmZip,
-  options: HeroicApplyOptions,
+  options: BackupApplyOptions,
   warnings: string[],
   wineVersionsQueuedForDownload: string[]
-): Promise<HeroicApplyStageResult> {
+): Promise<BackupApplyStageResult> {
   // Refresh local wine info so we can match versions against what's currently
   // available for download (spec requirement).
   try {
@@ -784,7 +784,7 @@ interface ApplyInternalOptions {
   rollbackMode?: boolean
 }
 
-const failed = (error: string, warnings: string[] = []): HeroicApplyResult => ({
+const failed = (error: string, warnings: string[] = []): BackupApplyResult => ({
   ok: false,
   stages: [],
   gamesQueuedForDownload: [],
@@ -795,25 +795,25 @@ const failed = (error: string, warnings: string[] = []): HeroicApplyResult => ({
 
 let applyInProgress = false
 
-export async function applyHeroicBackup(
-  options: HeroicApplyOptions,
+export async function applyBackup(
+  options: BackupApplyOptions,
   internalOptions: ApplyInternalOptions = {}
-): Promise<HeroicApplyResult> {
+): Promise<BackupApplyResult> {
   if (applyInProgress) {
     return failed('Another backup import is already in progress.')
   }
   applyInProgress = true
   try {
-    return await doApplyHeroicBackup(options, internalOptions)
+    return await doApplyBackup(options, internalOptions)
   } finally {
     applyInProgress = false
   }
 }
 
-async function doApplyHeroicBackup(
-  options: HeroicApplyOptions,
+async function doApplyBackup(
+  options: BackupApplyOptions,
   { rollbackMode = false }: ApplyInternalOptions = {}
-): Promise<HeroicApplyResult> {
+): Promise<BackupApplyResult> {
   const queuedDownloads: QueuedGameDownload[] = []
   const wineVersionsQueuedForDownload: string[] = []
   const warnings: string[] = []
@@ -826,13 +826,10 @@ async function doApplyHeroicBackup(
     return failed(`Could not open archive: ${String(err)}`)
   }
 
-  const manifest = safeJsonFromEntry<HeroicBackupManifest>(
-    zip,
-    BACKUP_PATHS.manifest
-  )
+  const manifest = safeJsonFromEntry<BackupManifest>(zip, BACKUP_PATHS.manifest)
   if (
     !manifest ||
-    !isHeroicBackupManifest(manifest) ||
+    !isBackupManifest(manifest) ||
     manifest.formatVersion > BACKUP_FORMAT_VERSION
   ) {
     return failed(
@@ -840,7 +837,7 @@ async function doApplyHeroicBackup(
     )
   }
 
-  let snapshot: HeroicRollbackSnapshot | null = null
+  let snapshot: BackupRollbackSnapshot | null = null
   if (!rollbackMode) {
     snapshot = await writePreApplySnapshot(options.stages)
     if (!snapshot) {
@@ -851,7 +848,7 @@ async function doApplyHeroicBackup(
     }
   }
 
-  const stages: HeroicApplyStageResult[] = []
+  const stages: BackupApplyStageResult[] = []
 
   try {
     if (options.stages.includes('globalSettings')) {
@@ -908,7 +905,7 @@ async function doApplyHeroicBackup(
   }
 
   if (snapshot && wineVersionsQueuedForDownload.length > 0) {
-    const updated: HeroicRollbackSnapshot = {
+    const updated: BackupRollbackSnapshot = {
       ...snapshot,
       wineVersionsInstalled: [...wineVersionsQueuedForDownload]
     }
@@ -983,14 +980,14 @@ async function queueGameDownloads(
   }
 }
 
-export async function rollbackLastImport(): Promise<HeroicApplyResult> {
+export async function rollbackLastImport(): Promise<BackupApplyResult> {
   const snapshot =
     importExportRollbackStore.get_nodefault('lastSnapshot') ?? undefined
   if (!snapshot || !existsSync(snapshot.archivePath)) {
     return failed('No rollback snapshot available.')
   }
 
-  const result = await applyHeroicBackup(
+  const result = await applyBackup(
     {
       sourcePath: snapshot.archivePath,
       stages: snapshot.stages,

@@ -98,7 +98,7 @@ export default function LogSettings() {
       case 'humble-bundle':
         return t('setting.log.descriptiveNames.humble')
       default:
-        return t('setting.log.descriptiveNames.heroic')
+        return t('setting.log.descriptiveNames.app')
     }
   }
 

@@ -220,10 +220,7 @@ const LAYOUT_LABELS: Record<GamepadLayout, string> = {
   genius: 'Genius'
 }
 
-const batteryStatusLabel = (
-  status: string,
-  t: (key: string) => string
-) => {
+const batteryStatusLabel = (status: string, t: (key: string) => string) => {
   switch (status) {
     case 'Charging':
       return t('settings.gamepad.detected.charging')

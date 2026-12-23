@@ -97,7 +97,7 @@
           "message": "קישורים להורדה ל- Visual C++ Runtimes נפתחו. נא להתקין את הגרסאות x86 ו- x64."
         }
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "האם אתה בטוח שברצונך לאפס את Zero? פעולה זו תסיר את כל ההגדרות והמטמון, אך לא תסיר את המשחקים המותקנים שלך או את האישורים של Epic. גרסאות ניידות (AppImage, WinPortable,...) של Zero צריכות להיות מופעלות מחדש באופן ידני לאחר מכן.",
           "title": "איפוס Zero"
@@ -194,7 +194,7 @@
     },
     "info": {
       "version": "גרסת Wine",
-      "heroic": {
+      "app": {
         "version": "גרסת Zero",
         "click-to-see-changelog": "לחצו כדי לראות רשימת שינויים"
       },
@@ -584,7 +584,7 @@
         "systemInformation": "מידע מערכת"
       },
       "open-config-file": "פתח את קובץ התצורה",
-      "reset-heroic": "אפס את Zero",
+      "reset-app": "אפס את Zero",
       "battlEyeRuntime": {
         "installing": "מתקין BattlEye Runtime...",
         "name": "BattlEye AntiCheat Runtime"
@@ -606,13 +606,13 @@
       },
       "advanced": {
         "title": {
-          "resetHeroic": "אפס את Zero"
+          "resetApp": "אפס את Zero"
         },
         "clearCache": {
           "help9": "הגדרות משחק",
           "help8": "התקן משחק"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "האם אתה בטוח שברצונך לאפס את Zero? פעולה זו תסיר את כל ההגדרות והמטמון, אך לא תסיר את המשחקים המותקנים שלך או את האישורים של Epic. גרסאות ניידות (AppImage, WinPortable,...) של Zero צריכות להיות מופעלות מחדש באופן ידני לאחר מכן."
         }
       },
@@ -1069,7 +1069,7 @@
       },
       "about": "אודות",
       "detailsSection": "פרטים",
-      "heroicLogoAlt": "לאוונצ'ר המשחקים הרואיק",
+      "appLogoAlt": "לאוונצ'ר המשחקים הרואיק",
       "installation": "הפסק התקנה"
     },
     "how-long-to-beat": {

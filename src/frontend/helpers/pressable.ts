@@ -1,7 +1,7 @@
 import type { KeyboardEvent } from 'react'
 
 /** Runs an action on Enter and Space, like a real button does */
-export const onPressKey = (action: () => void) => (event: KeyboardEvent) => {
+const onPressKey = (action: () => void) => (event: KeyboardEvent) => {
   if (event.key !== 'Enter' && event.key !== ' ') return
   event.preventDefault()
   action()

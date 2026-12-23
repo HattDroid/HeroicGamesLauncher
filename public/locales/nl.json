@@ -95,7 +95,7 @@
         "message": "Er zijn processen in afwachting, weet u het zeker?",
         "title": "Sluiten"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Are you sure you want to reset Zero? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards.",
           "title": "Reset Zero"
@@ -332,7 +332,7 @@
       }
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Click to see changelog",
         "version": "Zero Version"
       },
@@ -617,9 +617,9 @@
           }
         },
         "descriptiveNames": {
+          "app": "Algemene Zero logboek",
           "game-log": "Game logboek van {{gameTitle}}",
           "gog": "GOG logboek",
-          "heroic": "Algemene Zero logboek",
           "legendary": "Epic Games / Legendarisch logboek",
           "nile": "Amazon / Nile logboek",
           "zoom": "Zoom logboek"
@@ -773,7 +773,7 @@
         "categories": "Categorieën"
       },
       "open-config-file": "Open Config Bestand",
-      "reset-heroic": "Reset Zero",
+      "reset-app": "Reset Zero",
       "saves": {
         "gog_linux_native_warning": "Linux-inheemse spellen ondersteunen GOG's Cloudopslag functie niet. Gebruik de Windows versie in plaats daarvan.",
         "not_supported": "Dit spel ondersteunt Cloudopslag niet."
@@ -792,10 +792,10 @@
           "help1": "Deze actie zal de volgende caches legen:"
         },
         "title": {
-          "resetHeroic": "Zero Resetten",
+          "resetApp": "Zero Resetten",
           "clearCache": "Cache Leegmaken"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Dit zal alle Instellingen en Cache verwijderen, maar niet je Geïnstalleerde spellen of Epic-gegevens. Verplaatsbare versies (AppImage, WinPortable, ...) van Zero moeten achteraf handmatig herstart worden."
         }
       },
@@ -1254,7 +1254,7 @@
       "hoursPlayedShort": "{{hours}} uren",
       "about": "Over",
       "detailsSection": "Details",
-      "heroicLogoAlt": "Zero Game Launcher",
+      "appLogoAlt": "Zero Game Launcher",
       "info": "Info",
       "installation": "Installatie stoppen",
       "backgroundAlt": "{{title}} kunstwerk",

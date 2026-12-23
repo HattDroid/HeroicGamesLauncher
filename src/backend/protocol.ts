@@ -23,7 +23,7 @@ const RUNNERS = z.enum([
   'humble-bundle'
 ])
 
-function parseHeroicUrl(args: string[]): URL | undefined {
+function parseLaunchUrl(args: string[]): URL | undefined {
   const urlStr = args.find((arg) => arg.startsWith('heroic://'))
   if (!urlStr) return
   try {
@@ -40,7 +40,7 @@ const urlRequestsNoGui = (url: URL) =>
 // the main window: either the URL carries `gui=false` (or `0`/`no`), or the
 // user enabled the `hideWindowOnProtocolLaunch` setting.
 export function shouldHideWindowForProtocolArgs(args: string[]): boolean {
-  const url = parseHeroicUrl(args)
+  const url = parseLaunchUrl(args)
   if (!url || url.hostname !== 'launch') return false
   if (urlRequestsNoGui(url)) return true
   try {
@@ -56,12 +56,12 @@ export function shouldHideWindowForProtocolArgs(args: string[]): boolean {
 // was already in (open, minimized, or hidden) is left untouched, unless the
 // user explicitly opted into hiding it (see `shouldHideWindowForProtocolArgs`).
 export function isGameLaunchArgs(args: string[]): boolean {
-  const url = parseHeroicUrl(args)
+  const url = parseLaunchUrl(args)
   return url?.hostname === 'launch'
 }
 
 export function handleProtocol(args: string[]) {
-  const url = parseHeroicUrl(args)
+  const url = parseLaunchUrl(args)
   if (!url) return
 
   logInfo(['Received', url.href], LogPrefix.ProtocolHandler)

@@ -20,8 +20,8 @@ import {
 } from 'lucide-react'
 
 import type { GameInfo, Runner, Status } from 'common/types'
-import fallBackImage from 'frontend/assets/heroic_card.jpg'
-import HeroicIcon from 'frontend/assets/heroic-icon.svg?react'
+import fallBackImage from 'frontend/assets/fallback_card.jpg'
+import ZeroIcon from 'frontend/assets/zero-icon.svg?react'
 import { ButtonGlyph, CachedImage, Icon } from 'frontend/components/UI'
 import { getProgress, sendKill } from 'frontend/helpers'
 import { timestampStore } from 'frontend/helpers/electronStores'
@@ -452,7 +452,7 @@ export default function ConsoleMode() {
         onKeyDown={onTopBarKeyDown}
       >
         <div className="consoleTopLeft">
-          <HeroicIcon className="consoleLogo" />
+          <ZeroIcon className="consoleLogo" />
           <Battery connected={connected} />
         </div>
         <div className="consoleFilters">

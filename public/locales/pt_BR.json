@@ -102,7 +102,7 @@
         "message": "Existem operações pendentes, tem certeza disso?",
         "title": "Sair"
       },
-      "reset-heroic": {
+      "reset-app": {
         "question": {
           "message": "Tem certeza que deseja reconfigurar o Zero? Isso removerá todas as configurações e cache, mas não irá remover seus jogos instalados nem suas credenciais da Epic. Versões portáteis (AppImage, WinPortable, ...) do Zero precisam ser reabertas manualmente após isso.",
           "title": "Redefinir Zero"
@@ -349,7 +349,7 @@
       "hide-window-on-protocol-launch": "Mantém a janela do Zero oculta quando um jogo é iniciado por um atalho externo, como o recurso ‘Adicionar ao Steam’."
     },
     "info": {
-      "heroic": {
+      "app": {
         "click-to-see-changelog": "Clique para ver a lista de mudanças",
         "version": "Versão do Zero"
       },
@@ -639,7 +639,7 @@
         },
         "descriptiveNames": {
           "gog": "registro GOG",
-          "heroic": "Registro geral Zero",
+          "app": "Registro geral Zero",
           "legendary": "Registro Epic Games / Legendary",
           "nile": "Registro Amazon / Nile",
           "game-log": "Registro do jogo {{gameTitle}}",
@@ -802,7 +802,7 @@
         "categories": "Categorias"
       },
       "open-config-file": "Abrir arquivo de configuração",
-      "reset-heroic": "Redefinir Zero",
+      "reset-app": "Redefinir Zero",
       "saves": {
         "gog_linux_native_warning": "Jogos nativos do Linux não suportam o recurso de salvamento na nuvem da GOG. Use a versão do Windows em vez disso.",
         "not_supported": "Este jogo não suporta salvamentos na nuvem."
@@ -841,10 +841,10 @@
           "help5": "Informações da Biblioteca da Amazon (lista de jogos, diálogo de informações de instalação)"
         },
         "title": {
-          "resetHeroic": "Redefinir o Zero",
+          "resetApp": "Redefinir o Zero",
           "clearCache": "Limpar cache"
         },
-        "resetHeroic": {
+        "resetApp": {
           "help": "Isso irá remover todas as Configurações e Cache, mas não removerá seus jogos Instalados ou suas credenciais Epic. Versões portáteis (AppImage, WinPortable, ...) do Zero precisam ser reiniciadas manualmente logo depois."
         }
       },
@@ -1406,7 +1406,7 @@
       "hoursPlayedShort": "{{hours}} Horas",
       "about": "Sobre o Zero",
       "detailsSection": "Detalhes",
-      "heroicLogoAlt": "Zero Game Launcher",
+      "appLogoAlt": "Zero Game Launcher",
       "info": "Informações",
       "installation": "Parar a Instalação"
     },

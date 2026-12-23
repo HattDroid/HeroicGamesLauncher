@@ -1,10 +1,4 @@
-import {
-  ChangeEvent,
-  useContext,
-  useEffect,
-  useMemo,
-  useState
-} from 'react'
+import { ChangeEvent, useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { LayoutGrid, MousePointerClick, Palette, Type } from 'lucide-react'

@@ -13,9 +13,9 @@ import { Button } from 'frontend/components/UI'
 import ContextProvider from 'frontend/state/ContextProvider'
 
 import type {
-  HeroicApplyResult,
-  HeroicBackupStageId,
-  HeroicBackupValidationReport,
+  BackupApplyResult,
+  BackupStageId,
+  BackupValidationReport,
   PerGamePathOverride
 } from 'common/types/importExport'
 import type { Runner } from 'common/types'
@@ -68,7 +68,7 @@ function Wizard({ onClose }: Pick<Props, 'onClose'>) {
   const [step, setStep] = useState<WizardStep>(0)
   const [filePath, setFilePath] = useState('')
   const [validation, setValidation] =
-    useState<HeroicBackupValidationReport | null>(null)
+    useState<BackupValidationReport | null>(null)
   const [validating, setValidating] = useState(false)
   const [validateError, setValidateError] = useState<string | null>(null)
 
@@ -87,7 +87,7 @@ function Wizard({ onClose }: Pick<Props, 'onClose'>) {
   const [downloadMissingGames, setDownloadMissingGames] = useState(true)
 
   const [applying, setApplying] = useState(false)
-  const [applyResult, setApplyResult] = useState<HeroicApplyResult | null>(null)
+  const [applyResult, setApplyResult] = useState<BackupApplyResult | null>(null)
   const [wineBusy, setWineBusy] = useState(false)
 
   useEffect(() => {
@@ -118,7 +118,7 @@ function Wizard({ onClose }: Pick<Props, 'onClose'>) {
     )
   }, [validation])
 
-  const includedStages: HeroicBackupStageId[] = useMemo(() => {
+  const includedStages: BackupStageId[] = useMemo(() => {
     if (!validation) return []
     return validation.manifest.stages.filter((s) => {
       if (s === 'globalSettings') return includeGlobal
@@ -144,7 +144,7 @@ function Wizard({ onClose }: Pick<Props, 'onClose'>) {
     setValidating(true)
     setValidateError(null)
     try {
-      const report = await window.api.validateHeroicBackup(path)
+      const report = await window.api.validateBackup(path)
       if (report.ok) {
         setValidation(report)
         setStep(1)
@@ -214,7 +214,7 @@ function Wizard({ onClose }: Pick<Props, 'onClose'>) {
         if (Object.keys(o).length > 1) overrides.push(o)
       }
 
-      const result = await window.api.applyHeroicBackup({
+      const result = await window.api.applyBackup({
         sourcePath: filePath,
         stages: includedStages,
         overwriteGlobalSettings: overwriteGlobal,

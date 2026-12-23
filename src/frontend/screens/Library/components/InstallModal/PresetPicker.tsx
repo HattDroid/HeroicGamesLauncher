@@ -23,7 +23,7 @@ import { FeatureCard } from 'frontend/components/UI/layout'
 import Button from 'frontend/components/UI/Button'
 import { ModalContent } from 'frontend/components/UI/Modal'
 import ContextProvider from 'frontend/state/ContextProvider'
-import fallbackImage from 'frontend/assets/heroic_card.jpg'
+import fallbackImage from 'frontend/assets/fallback_card.jpg'
 
 type Props = {
   platform: SideloadPresetPlatform

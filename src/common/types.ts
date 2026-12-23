@@ -30,7 +30,7 @@ import {
 import { TitleBarOverlay } from 'electron'
 import { ChildProcess } from 'child_process'
 import type {
-  HeroicHowLongToBeatEntry
+  HowLongToBeatInfo
 } from 'backend/wiki_game_info/howlongtobeat/utils'
 import type { Path } from 'backend/schemas'
 
@@ -923,7 +923,7 @@ export interface SteamInfo {
 export interface WikiInfo {
   pcgamingwiki: PCGamingWikiInfo | null
   applegamingwiki: AppleGamingWikiInfo | null
-  howlongtobeat: HeroicHowLongToBeatEntry | null
+  howlongtobeat: HowLongToBeatInfo | null
   gamesdb: GamesDBInfo | null
   steamInfo: SteamInfo | null
   umuId: string | null

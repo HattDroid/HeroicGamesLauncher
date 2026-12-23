@@ -31,7 +31,7 @@ type GameLogType =
   | 'update'
   | 'setup'
 type GetLogFileArgs =
-  // Heroic log
+  // Our own log
   | { appName?: undefined; runner?: undefined }
   // Runner log
   | { appName?: undefined; runner: RunnerOrComet }
@@ -39,7 +39,7 @@ type GetLogFileArgs =
   | { appName: string; runner: Runner; type?: GameLogType }
 
 /**
- * Returns the path to the log file of a game / runner / Heroic
+ * Returns the path to the log file of a game / runner / Zero
  * @param args Parameters to find the log file. See {@link GetLogFileArgs}
  */
 function getLogFilePath(args: GetLogFileArgs): string {
