@@ -2,6 +2,7 @@ import { useContext, useEffect, useState } from 'react'
 
 import { canUpdateAndRepair, GameInfo, MoveUnify, Runner } from 'common/types'
 
+import { EOS_OVERLAY } from 'common/utils'
 import { createNewWindow } from 'frontend/helpers'
 import { repair } from 'frontend/helpers/library'
 import { useTranslation } from 'react-i18next'
@@ -48,8 +49,6 @@ interface Props {
   onShowModifyInstall?: () => void
   gameInfo: GameInfo
 }
-
-const EOS_OVERLAY = '98bc04bc842e4906993fd6d6644ffb8d'
 
 export default function GamesSubmenu({
   appName,

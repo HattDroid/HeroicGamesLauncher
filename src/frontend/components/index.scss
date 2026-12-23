@@ -127,7 +127,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: currentColor;
       flex-shrink: 0;
 
       svg {
@@ -161,12 +160,6 @@
     &.active {
       color: var(--sidebar-item-active-text-color);
       font-weight: var(--semibold);
-
-      .Sidebar__itemIcon {
-        color: currentColor;
-      }
-    }
-    &.active {
       background-color: color-mix(in oklab, var(--primary) 18%, transparent);
     }
 
@@ -565,8 +558,6 @@
 .selectFieldWrapper:has(.selectFieldWrapper__description) {
   grid-template-areas: 'label' 'description' 'select';
 }
-
-/* MUI's disabled text is unreadable */
 
 .selectFieldWrapper.smaller {
   grid-template-areas: 'select label';
@@ -1516,12 +1507,6 @@ body.gamepad-active
   }
 }
 
-@keyframes Carousel-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 .Carousel__placeholder {
   position: absolute;
   inset: 0;
@@ -1577,7 +1562,7 @@ body.gamepad-active
   border: 3px solid rgba(255, 255, 255, 0.25);
   border-top-color: #fff;
   border-radius: 50%;
-  animation: Carousel-spin 800ms linear infinite;
+  animation: lucide-spin 800ms linear infinite;
 }
 
 .CarouselFullscreen__control {
@@ -2300,18 +2285,10 @@ body.gamepad-active
   text-align: start;
 }
 
-.DismissibleBanner--titleOnly {
-  align-items: center;
-}
-
 .DismissibleBanner__icon {
   flex-shrink: 0;
   margin-block-start: 2px;
   color: color-mix(in oklab, var(--banner-color) 70%, var(--on-panel));
-}
-
-.DismissibleBanner--titleOnly .DismissibleBanner__icon {
-  margin-block-start: 0;
 }
 
 .DismissibleBanner__body {
@@ -2350,22 +2327,6 @@ body.gamepad-active
 .DismissibleBanner__close:hover,
 .DismissibleBanner__close:focus-visible {
   background: color-mix(in oklab, var(--on-panel) 16%, transparent);
-}
-
-.DismissibleBanner--info {
-  --banner-color: var(--role-info);
-}
-
-.DismissibleBanner--accent {
-  --banner-color: var(--role-accent);
-}
-
-.DismissibleBanner--success {
-  --banner-color: var(--role-success);
-}
-
-.DismissibleBanner--error {
-  --banner-color: var(--role-destructive);
 }
 
 .Chip {
@@ -2669,25 +2630,6 @@ body.gamepad-active
 
 .Badge--error {
   --badge-color: var(--role-destructive);
-}
-
-.Badge--brand {
-  --badge-color: var(--text-on-brand);
-  --badge-surface: var(--bg-brand);
-
-  color: var(--text-on-brand);
-  font-weight: var(--bold);
-}
-
-.Badge--gradient {
-  background: linear-gradient(120deg, #4fe6f0 0%, #5f8ef6 52%, #7c5cf6 100%);
-  border-color: transparent;
-  color: #0a0e13;
-  font-weight: var(--bold);
-}
-
-.Badge--gradient svg {
-  color: #0a0e13;
 }
 
 .Badge--onOverlay {
@@ -3676,14 +3618,6 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
   min-width: 0;
 }
 
-.Table__cell--center {
-  text-align: center;
-
-  .Table__cellInner {
-    justify-content: center;
-  }
-}
-
 .Table__cell--end {
   text-align: end;
 
@@ -3829,7 +3763,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: min-content 2fr min-content min-content;
-  grid-template-areas: 'icon' 'links' 'utils' 'updates' 'version';
+  grid-template-areas: 'icon' 'links' 'utils' 'version';
   padding: 0;
   font-family: var(--secondary-font-family);
   text-align: start;

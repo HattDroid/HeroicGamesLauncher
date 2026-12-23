@@ -27,6 +27,7 @@ import type {
   DMQueueElement,
   Release
 } from 'common/types'
+import { EOS_OVERLAY } from 'common/utils'
 import { Icon, Link as ExternalLink } from 'frontend/components/UI/basics'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import { RemoteHtml } from 'frontend/components/UI/RemoteHtml'
@@ -106,8 +107,7 @@ const CurrentDownload = React.memo(function CurrentDownload({
 
   useEffect(() => {
     // Not a game of the library
-    if (appName === '98bc04bc842e4906993fd6d6644ffb8d')
-      return setGameTitle('EOS Overlay')
+    if (appName === EOS_OVERLAY) return setGameTitle('EOS Overlay')
     void getGameInfo(appName, runner).then((info) =>
       setGameTitle(info?.title ?? '')
     )

@@ -376,13 +376,11 @@ const normalize = (value: string) =>
     .trim()
 
 export const resolveSettingsSearchEntries = (
-  platform: NodeJS.Platform | 'unknown',
+  platform: NodeJS.Platform,
   t: Translate
 ): ResolvedSettingsSearchEntry[] =>
   SETTINGS_SEARCH_ENTRIES.filter(
-    (entry) =>
-      !entry.platforms ||
-      (platform !== 'unknown' && entry.platforms.includes(platform))
+    (entry) => !entry.platforms || entry.platforms.includes(platform)
   ).map((entry) => ({
     ...entry,
     title: t(entry.titleKey),

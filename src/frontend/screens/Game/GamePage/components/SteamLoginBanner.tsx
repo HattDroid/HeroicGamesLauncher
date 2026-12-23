@@ -65,7 +65,6 @@ const SteamLoginBanner = ({ appName, failures }: Props) => {
     <DismissibleBanner
       storageKey={`steam-logged-out-banner-${appName}`}
       title={t('steam.loggedOut.title')}
-      variant="warning"
     >
       {message}
     </DismissibleBanner>

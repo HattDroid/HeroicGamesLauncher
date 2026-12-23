@@ -13,6 +13,7 @@ import { toolsPath } from 'backend/constants/paths'
 import { legendaryConfigPath } from './constants'
 import { isLinux } from 'backend/constants/environment'
 
+import { EOS_OVERLAY } from 'common/utils'
 import type { CallRunnerOptions, GameStatus } from 'common/types'
 
 const currentVersionPath = () =>
@@ -20,7 +21,6 @@ const currentVersionPath = () =>
 const installedVersionPath = () =>
   join(legendaryConfigPath, 'overlay_install.json')
 const defaultInstallPath = () => join(toolsPath, 'eos_overlay')
-const eosOverlayAppName = '98bc04bc842e4906993fd6d6644ffb8d'
 
 type OverlayCommand = Extract<LegendaryCommand, { subcommand: 'eos-overlay' }>
 
@@ -30,14 +30,14 @@ const runLegendary = async (
 ) =>
   libraryManagerMap['legendary'].runRunnerCommand(command, {
     ...options,
-    abortId: eosOverlayAppName
+    abortId: EOS_OVERLAY
   })
 
 const isInstalled = () => existsSync(installedVersionPath())
 
 const sendStatus = (status: GameStatus['status']) =>
   sendGameStatusUpdate({
-    appName: eosOverlayAppName,
+    appName: EOS_OVERLAY,
     runner: 'legendary',
     status
   })
@@ -120,12 +120,12 @@ export async function install() {
       const size = output.match(/Download size: ([\d.]+) MiB/)?.[1]
       if (size) {
         downloadSize = parseFloat(size) * 1024 ** 2
-        callAbortController(eosOverlayAppName)
+        callAbortController(EOS_OVERLAY)
       }
     }
   })
 
-  const game = libraryManagerMap['legendary'].getGame(eosOverlayAppName)
+  const game = libraryManagerMap['legendary'].getGame(EOS_OVERLAY)
   // The EOS Overlay doesn't support Ctrl-C-pausing, so it's fine to just do this
   game.setCurrentDownloadSize(downloadSize)
 
@@ -223,7 +223,7 @@ export async function isEnabled(appName?: string): Promise<boolean> {
     onOutput: (data: string) => {
       if (data.includes('Overlay enabled')) {
         enabled = data.includes('Yes')
-        callAbortController(eosOverlayAppName)
+        callAbortController(EOS_OVERLAY)
       }
     }
   })

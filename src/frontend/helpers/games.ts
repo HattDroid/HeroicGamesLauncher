@@ -135,7 +135,7 @@ type Target = {
 }
 
 export function isFortniteOnLinux(
-  platform: NodeJS.Platform | 'unknown' | undefined,
+  platform: NodeJS.Platform | undefined,
   { appName, runner }: Target
 ) {
   return (
@@ -147,7 +147,7 @@ export function isFortniteOnLinux(
 
 export function anticheatConfirmationFor(
   anticheatInfo: AntiCheatInfo | null,
-  platform: NodeJS.Platform | 'unknown' | undefined,
+  platform: NodeJS.Platform | undefined,
   target: Target
 ): 'fortnite' | 'generic' | null {
   if (isFortniteOnLinux(platform, target)) {

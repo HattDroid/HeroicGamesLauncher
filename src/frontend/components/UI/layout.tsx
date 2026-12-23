@@ -4,9 +4,6 @@ import {
   ArrowLeft,
   ChevronRight,
   Check,
-  CircleAlert,
-  CircleCheck,
-  Info,
   TriangleAlert,
   X,
   CircleHelp,
@@ -584,13 +581,11 @@ export function Stepper({
   )
 }
 
-type TableAlign = 'start' | 'center' | 'end'
-
 export interface TableColumn<T> {
   key: string
   header: ReactNode
   render: (row: T) => ReactNode
-  align?: TableAlign
+  align?: 'start' | 'end'
   width?: string
   collapseOnNarrow?: boolean
   className?: string
@@ -698,29 +693,13 @@ export function Table<T>({
   )
 }
 
-type BannerVariant = 'info' | 'accent' | 'success' | 'warning' | 'error'
-
-const GLYPHS: Record<BannerVariant, LucideIcon> = {
-  info: Info,
-  accent: Info,
-  success: CircleCheck,
-  warning: TriangleAlert,
-  error: CircleAlert
-}
-
 interface Props {
   storageKey: string
   children: ReactNode
-  title?: string
-  variant?: BannerVariant
+  title: string
 }
 
-export function DismissibleBanner({
-  storageKey,
-  children,
-  title,
-  variant = 'warning'
-}: Props) {
+export function DismissibleBanner({ storageKey, children, title }: Props) {
   const { t } = useTranslation()
   const [dismissed, setDismissed] = useState(
     () => localStorage.getItem(storageKey) === 'true'
@@ -734,24 +713,15 @@ export function DismissibleBanner({
   }
 
   return (
-    <div
-      className={classNames(
-        'DismissibleBanner',
-        `DismissibleBanner--${variant}`,
-        { 'DismissibleBanner--titleOnly': !title }
-      )}
-      role={variant === 'error' ? 'alert' : 'status'}
-    >
+    <div className="DismissibleBanner" role="status">
       <Icon
         className="DismissibleBanner__icon"
-        glyph={GLYPHS[variant]}
+        glyph={TriangleAlert}
         size="sm"
       />
       <div className="DismissibleBanner__body">
-        <span className="DismissibleBanner__title">{title ?? children}</span>
-        {title && (
-          <span className="DismissibleBanner__message">{children}</span>
-        )}
+        <span className="DismissibleBanner__title">{title}</span>
+        <span className="DismissibleBanner__message">{children}</span>
       </div>
       <button
         aria-label={t('button.close')}

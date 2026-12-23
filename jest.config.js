@@ -12,8 +12,6 @@ const project = (displayName, roots, options) => ({
 
 /** @type {import('ts-jest/dist/types').InitialOptionsTsJest} */
 module.exports = {
-  collectCoverageFrom: ['src/**/*.{ts,tsx}'],
-  coverageReporters: ['text', 'html'],
   projects: [
     project('Backend', ['backend']),
     project('Frontend', ['frontend', 'common'], {

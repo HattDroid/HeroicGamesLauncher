@@ -1,24 +1,27 @@
 import React, { PureComponent } from 'react'
 
 import {
-  ConnectivityStatus,
   GameInfo,
   GameStatus,
   HiddenGame,
   InstalledInfo,
   RefreshOptions,
   Runner,
-  WineVersionInfo,
   LibraryTopSectionOptions,
   ExperimentalFeatures,
   Status
 } from 'common/types'
-import { DialogModalOptions, HelpItem, StoresFilters } from 'frontend/types'
-import { withTranslation } from 'react-i18next'
+import {
+  ContextType,
+  DialogModalOptions,
+  HelpItem,
+  StoresFilters
+} from 'frontend/types'
+import { withTranslation, WithTranslation } from 'react-i18next'
 import { shallow } from 'zustand/shallow'
 import { getGameInfo } from '../helpers'
 import { shouldCloseStopInstallationDialog } from '../helpers/stopInstallation'
-import { i18n, t, TFunction } from 'i18next'
+import { t } from 'i18next'
 
 import ContextProvider from './ContextProvider'
 import { openInstallGameModal } from './InstallGameModal'
@@ -36,7 +39,6 @@ import {
   nileLibraryStore,
   itchioConfigStore,
   itchioLibraryStore,
-  wineDownloaderInfoStore,
   sideloadLibrary,
   zoomConfigStore,
   zoomInstalledGamesStore,
@@ -49,7 +51,7 @@ import { DEFAULT_THEME, isBuiltinTheme, migrateTheme } from '../helpers/themes'
 import { withStoreEnabled, attachGameOverrides } from '../helpers/games'
 import { NileRegisterData } from 'common/types/nile'
 import { ItchioOAuthCodeData, ItchioRegisterData } from 'common/types/itchio'
-import { SteamAccount, SteamLoginData } from 'common/types/steam'
+import { SteamLoginData } from 'common/types/steam'
 import useGlobalState from './GlobalStateV2'
 
 const storage: Storage = window.localStorage
@@ -64,83 +66,54 @@ function isSteamEnabled(features?: ExperimentalFeatures) {
   )
 }
 
-type T = TFunction<'gamepage'> & TFunction<'translations'>
-
-interface Props {
+interface Props extends WithTranslation {
   children: React.ReactNode
-  i18n: i18n
-  t: T
 }
 
-interface StateProps {
-  epic: {
-    library: GameInfo[]
-    username?: string
-  }
-  gog: {
-    library: GameInfo[]
-    username?: string
-  }
-  amazon: {
-    library: GameInfo[]
-    user_id?: string
-    username?: string
-  }
-  zoom: {
-    library: GameInfo[]
-    username?: string
-    enabled: boolean
-  }
-  itchio: {
-    library: GameInfo[]
-    username?: string
-  }
-  steam: {
-    library: GameInfo[]
-    username?: string
-    enabled: boolean
-    users: SteamAccount[]
-  }
-  humbleBundle: {
-    library: GameInfo[]
-    user_id?: string
-    email?: string
-  }
-  wineVersions: WineVersionInfo[]
-  gameUpdates: string[]
-  language: string
-  libraryStatus: GameStatus[]
-  libraryTopSection: string
-  platform: NodeJS.Platform
-  isIntelMac: boolean
-  isLinuxArm: boolean
-  refreshing: boolean
-  refreshingInTheBackground: boolean
-  hiddenGames: HiddenGame[]
-  shownGames: HiddenGame[]
-  favouriteGames: HiddenGame[]
-  customCategories: Record<string, string[]>
-  currentCustomCategories: string[]
-  theme: string
-  isFullscreen: boolean
-  isFrameless: boolean
-  zoomPercent: number
-  primaryFontFamily: string
-  secondaryFontFamily: string
-  allTilesInColor: boolean
-  titlesAlwaysVisible: boolean
-  activeController: string
-  connectivity: { status: ConnectivityStatus; retryIn: number }
-  dialogModalOptions: DialogModalOptions
-  sideloadedLibrary: GameInfo[]
-  hideChangelogsOnStartup: boolean
-  disableDiscounts: boolean
-  lastChangelogShown: string | null
-  helpItems: { [key: string]: HelpItem }
-  experimentalFeatures: ExperimentalFeatures
-  disableDialogBackdropClose: boolean
-  disableAnimations: boolean
+// The fields of a store, without its actions
+type Fields<T> = {
+  [K in keyof T as T[K] extends (...args: never[]) => unknown
+    ? never
+    : K]: T[K]
 }
+
+type StateProps = { [K in StoreKey]: Fields<ContextType[K]> } & Pick<
+  ContextType,
+  | 'gameUpdates'
+  | 'language'
+  | 'libraryStatus'
+  | 'libraryTopSection'
+  | 'platform'
+  | 'isIntelMac'
+  | 'isLinuxArm'
+  | 'refreshing'
+  | 'refreshingInTheBackground'
+  | 'currentCustomCategories'
+  | 'theme'
+  | 'isFullscreen'
+  | 'isFrameless'
+  | 'zoomPercent'
+  | 'allTilesInColor'
+  | 'titlesAlwaysVisible'
+  | 'activeController'
+  | 'connectivity'
+  | 'dialogModalOptions'
+  | 'hideChangelogsOnStartup'
+  | 'disableDiscounts'
+  | 'lastChangelogShown'
+  | 'experimentalFeatures'
+  | 'disableDialogBackdropClose'
+  | 'disableAnimations'
+> & {
+    hiddenGames: HiddenGame[]
+    shownGames: HiddenGame[]
+    favouriteGames: HiddenGame[]
+    customCategories: Record<string, string[]>
+    primaryFontFamily: string
+    secondaryFontFamily: string
+    sideloadedLibrary: GameInfo[]
+    helpItems: ContextType['help']['items']
+  }
 
 // function to load the new key or fallback to the old one
 const loadCurrentCategories = () => {
@@ -282,7 +255,6 @@ class GlobalState extends PureComponent<Props> {
       library: loadLibrary('humbleBundle'),
       email: humbleBundleConfigStore.get_nodefault('userData.email')
     },
-    wineVersions: wineDownloaderInfoStore.get('wine-releases', []),
     gameUpdates: JSON.parse(storage.getItem('updates') || '[]'),
     language: this.props.i18n.language,
     libraryStatus: [],
@@ -557,7 +529,7 @@ class GlobalState extends PureComponent<Props> {
     })
   }
 
-  showResetDialog = (() => {
+  showResetDialog = () => {
     this.handleShowDialogModal({
       title: t('box.reset-app.question.title'),
       message: t('box.reset-app.question.message'),
@@ -570,7 +542,7 @@ class GlobalState extends PureComponent<Props> {
         { text: t('box.no') }
       ]
     })
-  }).bind(this)
+  }
 
   handleLibraryTopSection = (value: LibraryTopSectionOptions) => {
     this.setState({ libraryTopSection: value })
@@ -611,7 +583,6 @@ class GlobalState extends PureComponent<Props> {
   }
 
   enableStoreFilter = (runner: Runner) => {
-    storage.setItem('category', 'all')
     let storedFilters: Partial<StoresFilters> | null = null
     try {
       const stored = storage.getItem('storesFilters')
@@ -1198,8 +1169,6 @@ class GlobalState extends PureComponent<Props> {
       customCategories,
       hiddenGames,
       shownGames,
-      hideChangelogsOnStartup,
-      lastChangelogShown,
       libraryStatus
     } = this.state
     const isRTL = RTL_LANGUAGES.includes(language)
@@ -1302,10 +1271,8 @@ class GlobalState extends PureComponent<Props> {
           setSecondaryFontFamily: this.setSecondaryFontFamily,
           showDialogModal: this.handleShowDialogModal,
           showResetDialog: this.showResetDialog,
-          hideChangelogsOnStartup: hideChangelogsOnStartup,
           setHideChangelogsOnStartup: this.setHideChangelogsOnStartup,
           setDisableDiscounts: this.setDisableDiscounts,
-          lastChangelogShown: lastChangelogShown,
           setLastChangelogShown: this.setLastChangelogShown,
           setCurrentCustomCategories: this.setCurrentCustomCategories,
           help: this.keep('help', {
@@ -1314,7 +1281,6 @@ class GlobalState extends PureComponent<Props> {
             removeHelpItem: this.removeHelpItem
           }),
           setDisableDialogBackdropClose: this.setDisableDialogBackdropClose,
-          disableAnimations: this.state.disableAnimations,
           setDisableAnimations: this.setDisableAnimations
         }}
       >

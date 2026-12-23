@@ -285,8 +285,6 @@ type BadgeVariant =
   | 'success'
   | 'warning'
   | 'error'
-  | 'brand'
-  | 'gradient'
 
 interface BadgeProps {
   children: ReactNode

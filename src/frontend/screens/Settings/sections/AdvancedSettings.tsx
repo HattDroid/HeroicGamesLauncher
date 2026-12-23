@@ -14,6 +14,7 @@ import {
 } from '../components/toggles'
 import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { EOS_OVERLAY } from 'common/utils'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { Button, Icon, SettingRow, SettingsCard } from 'frontend/components/UI'
 import {
@@ -32,8 +33,6 @@ import {
   X,
   Download as DownloadIcon
 } from 'lucide-react'
-
-const EOS_OVERLAY = '98bc04bc842e4906993fd6d6644ffb8d'
 
 function EosOverlay() {
   const { t } = useTranslation()

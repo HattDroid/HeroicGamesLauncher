@@ -80,42 +80,20 @@ const useGlobalStateRaw = create<GlobalStateV2>()((set) => ({
   }
 }))
 
-/**
- * Wrapper around {@link useGlobalStateRaw} to only re-render if
- * the return value of `selector` changes
- * @param selector A function picking state out of {@link GlobalStateV2}. If the
- *                 return value of this function changes, the component is
- *                 re-rendered
- */
-const useGlobalState = <T>(
-  selector: Parameters<typeof useShallow<GlobalStateV2, T>>[0]
-) => useGlobalStateRaw(useShallow(selector))
-
-/**
- * Shorthand to select properties from {@link GlobalStateV2}
- * @example
- * ```ts
- * const { foo, bar } = useGlobalStateKeys('foo', 'bar')
- * ```
- * is equivalent to
- * ```ts
- * const { foo, bar } = useGlobalState(({ foo, bar }) => ({ foo, bar }))
- * ```
- * @param keys The keys to return. Properties of {@link GlobalStateV2}
- */
-const useGlobalStateKeys = <Keys extends (keyof GlobalStateV2)[]>(
-  ...keys: Keys
-): Pick<GlobalStateV2, Keys[number]> =>
-  useGlobalState(
-    (state) =>
-      Object.fromEntries(keys.map((key) => [key, state[key]])) as {
-        [key in Keys[number]]: GlobalStateV2[key]
-      }
+/** Picks fields. Only a change of one of them renders the component again. */
+const useKeys = <Keys extends (keyof GlobalStateV2)[]>(...keys: Keys) =>
+  useGlobalStateRaw(
+    useShallow(
+      (state: GlobalStateV2) =>
+        Object.fromEntries(keys.map((key) => [key, state[key]])) as Pick<
+          GlobalStateV2,
+          Keys[number]
+        >
+    )
   )
 
 export default {
-  ...useGlobalState,
-  keys: useGlobalStateKeys,
+  keys: useKeys,
   setState: useGlobalStateRaw.setState,
   getState: useGlobalStateRaw.getState
 }

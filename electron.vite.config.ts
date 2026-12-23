@@ -8,12 +8,6 @@ const srcAliases = ['backend', 'frontend', 'common'].map((aliasName) => ({
   replacement: path.join(__dirname, 'src', aliasName)
 }))
 
-const dependenciesToNotExternalize = [
-  '@xhmikosr/decompress',
-  '@xhmikosr/decompress-targz',
-  '@xhmikosr/decompress-unzip'
-]
-
 export default defineConfig(({ mode }) => ({
   main: {
     // Keeps names readable in logged errors
@@ -33,7 +27,7 @@ export default defineConfig(({ mode }) => ({
       sourcemap: mode === 'development' ? 'inline' : false
     },
     resolve: { alias: srcAliases },
-    plugins: [externalizeDepsPlugin({ exclude: dependenciesToNotExternalize })]
+    plugins: [externalizeDepsPlugin()]
   },
   preload: {
     build: {
@@ -52,7 +46,7 @@ export default defineConfig(({ mode }) => ({
       sourcemap: mode === 'development' ? 'inline' : false
     },
     resolve: { alias: srcAliases },
-    plugins: [externalizeDepsPlugin({ exclude: dependenciesToNotExternalize })]
+    plugins: [externalizeDepsPlugin()]
   },
   renderer: {
     esbuild: { minifyIdentifiers: !process.env.READABLE_NAMES },
