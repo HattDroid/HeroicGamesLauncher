@@ -20,16 +20,15 @@ import {
 } from 'lucide-react'
 
 import type { GameInfo, Runner, Status } from 'common/types'
-import fallBackImage from 'frontend/assets/fallback_card.jpg'
 import ZeroIcon from 'frontend/assets/zero-icon.svg?react'
 import { ButtonGlyph, CachedImage, Icon } from 'frontend/components/UI'
 import { getProgress, sendKill, shortStoreNames } from 'frontend/helpers'
 import { timestampStore } from 'frontend/helpers/electronStores'
+import { getImageFormatting, isGameHidden } from 'frontend/helpers/games'
 import { updateGame } from 'frontend/helpers/library'
 import { hasProgress } from 'frontend/state/InstallProgress'
 import { hasStatus } from 'frontend/hooks/game'
 import { useControllerBattery } from 'frontend/hooks'
-import { getImageFormatting } from 'frontend/screens/Library/components/GameCard/constants'
 import ContextProvider from 'frontend/state/ContextProvider'
 
 import {
@@ -123,7 +122,7 @@ const ConsoleCard = memo(function ConsoleCard({
       onFocus={() => onFocus(index)}
     >
       <CachedImage
-        src={getImageFormatting(game.art_square, game.runner) || fallBackImage}
+        src={getImageFormatting(game.art_square, game.runner)}
         alt={game.title}
         className="consoleCardArt"
         loading="lazy"
@@ -257,14 +256,11 @@ export default function ConsoleMode() {
   }, [])
 
   const shownGames = useMemo(() => {
-    // Match normal library: respect games hidden from the library view.
-    // See https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/issues/5783
-    const hidden = new Set(hiddenGames.list.map((game) => game.appName))
     return allGames
       .filter(
         (g) =>
           !g.install?.is_dlc &&
-          !hidden.has(g.app_name) &&
+          !isGameHidden(g, hiddenGames) &&
           (!g.thirdPartyManagedApp || g.isEAManaged || g.isUbisoftManaged)
       )
       .map((g) =>
@@ -323,7 +319,8 @@ export default function ConsoleMode() {
     // always make sane focused index, but we could be temporarily setting
     // the focused index to be negative if the user is in the top bar
     if (focusedIndex >= visibleGames.length) {
-      setFocusedIndex(visibleGames.length - 1)
+      // 0 for an empty list, so that the next one starts at its first game
+      setFocusedIndex(Math.max(0, visibleGames.length - 1))
     }
   }, [visibleGames.length, focusedIndex])
 

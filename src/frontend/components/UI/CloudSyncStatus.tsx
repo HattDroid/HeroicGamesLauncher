@@ -20,8 +20,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
-import { toIntlLocale } from 'common/utils'
-import { formatSize } from 'common/format'
+import { formatRelative, formatSize } from 'common/format'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import { Alert, type AlertVariant, Badge, Icon, Tooltip } from './basics'
 import Button from './Button'
@@ -69,34 +68,6 @@ function getStateLabel(t: TFunction, state: SteamCloudSyncState) {
 interface SteamCloudSyncPanelProps {
   appName: string
   status: SteamCloudSyncStatus
-}
-
-/** Ascending, so the last match is the largest unit that still fits. */
-const RELATIVE_UNITS: Array<[Intl.RelativeTimeFormatUnit, number]> = [
-  ['second', 1000],
-  ['minute', 60 * 1000],
-  ['hour', 60 * 60 * 1000],
-  ['day', 24 * 60 * 60 * 1000],
-  ['week', 7 * 24 * 60 * 60 * 1000],
-  ['month', 30 * 24 * 60 * 60 * 1000],
-  ['year', 365 * 24 * 60 * 60 * 1000]
-]
-
-function formatRelative(when: number, language: string): string {
-  const difference = when - Date.now()
-  const magnitude = Math.abs(difference)
-
-  let unit: Intl.RelativeTimeFormatUnit = 'second'
-  let unitMs = 1000
-  for (const [candidate, candidateMs] of RELATIVE_UNITS) {
-    if (magnitude < candidateMs) break
-    unit = candidate
-    unitMs = candidateMs
-  }
-
-  return new Intl.RelativeTimeFormat(toIntlLocale(language), {
-    numeric: 'auto'
-  }).format(Math.round(difference / unitMs), unit)
 }
 
 interface ActionProps {

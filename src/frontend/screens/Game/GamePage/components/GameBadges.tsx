@@ -2,23 +2,13 @@ import { ShieldAlert, ShieldCheck } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { ExtraInfo, GameInfo, Runner } from 'common/types'
 import { Badge } from 'frontend/components/UI'
+import { getPlatformLabel } from 'frontend/components/UI/basics'
 
 interface Props {
   gameInfo: GameInfo
   genres: string[]
   runner: Runner
   extraInfo?: ExtraInfo | null
-}
-
-const PLATFORM_LABELS: Record<string, string> = {
-  Windows: 'Windows',
-  windows: 'Windows',
-  Win32: 'Windows',
-  Mac: 'macOS',
-  osx: 'macOS',
-  Linux: 'Linux',
-  linux: 'Linux',
-  Browser: 'Browser'
 }
 
 const GameBadges = ({ gameInfo, genres, runner, extraInfo }: Props) => {
@@ -28,9 +18,7 @@ const GameBadges = ({ gameInfo, genres, runner, extraInfo }: Props) => {
     : gameInfo.availablePlatforms?.length
       ? gameInfo.availablePlatforms
       : ['Windows']
-  const platformLabels = Array.from(
-    new Set(platforms.map((platform) => PLATFORM_LABELS[platform] ?? platform))
-  )
+  const platformLabels = Array.from(new Set(platforms.map(getPlatformLabel)))
   const visibleGenres = genres.filter((genre) => genre.trim() !== '')
 
   const getDrm = (): {

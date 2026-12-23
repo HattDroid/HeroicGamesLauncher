@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import Tabs from '..'
+import Tabs, { TabPanel } from '..'
 import { GAMEPAD_TAB_EVENT } from 'frontend/helpers/settingsFocus'
 
 const items = [
@@ -206,5 +206,28 @@ describe('Tabs gamepad navigation', () => {
     act(() => dispatchTab(1))
 
     expect(onChange).not.toHaveBeenCalled()
+  })
+})
+
+describe('TabPanel keepMounted', () => {
+  it('keeps hidden children mounted when requested', () => {
+    const { container } = render(
+      <TabPanel value="one" index="two" keepMounted>
+        <button>Hidden control</button>
+      </TabPanel>
+    )
+
+    expect(screen.getByText('Hidden control')).toBeTruthy()
+    expect(container.firstElementChild?.hasAttribute('hidden')).toBe(true)
+  })
+
+  it('does not mount hidden children by default', () => {
+    render(
+      <TabPanel value="one" index="two">
+        <button>Hidden control</button>
+      </TabPanel>
+    )
+
+    expect(screen.queryByText('Hidden control')).toBeNull()
   })
 })

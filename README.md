@@ -129,7 +129,7 @@ to keep it open next to the page.
 	reported as solved.
 - Removing a sideloaded game also removes its shortcuts.
 - Uninstalling a game no longer complains about Steam running when the game was
-  never added to it, and a failed uninstall is no longer reported as done.
+	never added to it, and a failed uninstall is no longer reported as done.
 - Environment variables work for GOG, Amazon and Zoom games on Windows.
 - Importing a backup keeps sideloaded games in the library, and restoring a save backup
 	works.

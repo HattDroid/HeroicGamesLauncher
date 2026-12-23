@@ -1,11 +1,5 @@
 import { LoaderCircle } from 'lucide-react'
 
-import {
-  GameInfo,
-  InstallPlatform,
-  Runner,
-  WineInstallation
-} from 'common/types'
 import { PathSelectionBox } from 'frontend/components/UI'
 import {
   ModalHeader,
@@ -16,21 +10,11 @@ import Button from 'frontend/components/UI/Button'
 import ContextProvider from 'frontend/state/ContextProvider'
 import React, { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
-import { AvailablePlatforms } from '.'
-import { getDefaultInstallPath, PlatformIcons } from './shared'
-
-interface Props {
-  backdropClick: () => void
-  appName: string
-  runner: Runner
-  platformToInstall: InstallPlatform
-  availablePlatforms: AvailablePlatforms
-  winePrefix: string
-  crossoverBottle: string
-  wineVersion: WineInstallation | undefined
-  children: React.ReactNode
-  gameInfo: GameInfo
-}
+import {
+  type GameDialogProps,
+  getDefaultInstallPath,
+  PlatformIcons
+} from './shared'
 
 export default function ImportDialog({
   backdropClick,
@@ -43,7 +27,7 @@ export default function ImportDialog({
   crossoverBottle,
   children,
   gameInfo
-}: Props) {
+}: GameDialogProps) {
   const { libraryStatus } = useContext(ContextProvider)
   const { t } = useTranslation('gamepage')
 

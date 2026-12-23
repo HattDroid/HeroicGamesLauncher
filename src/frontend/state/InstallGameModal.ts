@@ -2,12 +2,15 @@ import { GameInfo, Runner } from 'common/types'
 import { create } from 'zustand'
 import { confirmStoreStatus } from './StoreStatusWarning'
 
-interface InstallGameModalState {
-  isOpen: boolean
-  appName?: string
-  runner?: Runner
+interface OpenInstallGameModalParams {
+  appName: string
+  runner: Runner
   gameInfo: GameInfo | null
   action?: 'install' | 'import'
+}
+
+interface InstallGameModalState extends Partial<OpenInstallGameModalParams> {
+  isOpen: boolean
 }
 
 export const useInstallGameModal = create<InstallGameModalState>()(() => ({
@@ -16,12 +19,6 @@ export const useInstallGameModal = create<InstallGameModalState>()(() => ({
   action: 'install'
 }))
 
-interface OpenInstallGameModalParams {
-  appName: string
-  runner: Runner
-  gameInfo: GameInfo | null
-  action?: 'install' | 'import'
-}
 export const openInstallGameModal = async ({
   appName,
   runner,

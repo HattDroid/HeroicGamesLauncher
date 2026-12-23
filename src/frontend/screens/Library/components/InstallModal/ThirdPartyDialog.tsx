@@ -1,10 +1,4 @@
-import {
-  GameInfo,
-  InstallPlatform,
-  Runner,
-  WineInstallation
-} from 'common/types'
-import { PlatformIcons, saveWineSettings } from './shared'
+import { type GameDialogProps, PlatformIcons, saveWineSettings } from './shared'
 import Anticheat from 'frontend/components/UI/Anticheat'
 import {
   ModalFooter,
@@ -14,23 +8,8 @@ import {
 import Button from 'frontend/components/UI/Button'
 import { install } from 'frontend/helpers/library'
 import { hasAnticheatInfo } from 'frontend/hooks/game'
-import React from 'react'
 import { useTranslation } from 'react-i18next'
 import AllowedIcon from 'frontend/assets/rounded_checkmark_icon.svg?react'
-import { AvailablePlatforms } from '.'
-
-interface Props {
-  backdropClick: () => void
-  appName: string
-  runner: Runner
-  platformToInstall: InstallPlatform
-  availablePlatforms: AvailablePlatforms
-  winePrefix: string
-  crossoverBottle: string
-  wineVersion: WineInstallation | undefined
-  children: React.ReactNode
-  gameInfo: GameInfo
-}
 
 export default function ThirdPartyDialog({
   appName,
@@ -43,7 +22,7 @@ export default function ThirdPartyDialog({
   crossoverBottle,
   winePrefix,
   platformToInstall
-}: Props) {
+}: GameDialogProps) {
   const { t } = useTranslation('gamepage')
   const anticheatInfo = hasAnticheatInfo(gameInfo)
 

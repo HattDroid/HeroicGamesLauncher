@@ -1,3 +1,4 @@
+import fallbackImage from 'frontend/assets/fallback_card.jpg'
 import type { GameInfo, HiddenGame, Runner, AntiCheatInfo } from 'common/types'
 import type { ContextType, StoresFilters } from 'frontend/types'
 
@@ -188,4 +189,9 @@ export function formatReleaseDate(date: string, locale: string) {
     month: 'short',
     day: 'numeric'
   })
+}
+
+export function getImageFormatting(cover: string, runner: Runner) {
+  if (!cover || cover === 'fallback') return fallbackImage
+  return runner === 'legendary' ? `${cover}?h=400&resize=1&w=300` : cover
 }

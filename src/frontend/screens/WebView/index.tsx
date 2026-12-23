@@ -14,6 +14,8 @@ import { useNavigate, useLocation, useParams } from 'react-router-dom'
 import { ITCHIO_OAUTH_REDIRECT_URI } from 'common/types/itchio'
 import type { NileLoginData } from 'common/types/nile'
 import { UpdateComponent } from 'frontend/components/UI'
+import Button from 'frontend/components/UI/Button'
+import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import WebviewControls from 'frontend/components/UI/WebviewControls'
 import {
   isUsingGamepad,
@@ -22,7 +24,6 @@ import {
   toggleWebviewFocus
 } from 'frontend/helpers/gamepad'
 import ContextProvider from 'frontend/state/ContextProvider'
-import LoginWarning, { type WarnRunner } from './LoginWarning'
 
 const STORE_DOMAINS: Record<string, string> = {
   epic: 'epicgames.com',
@@ -65,6 +66,45 @@ function listen(
     entries.forEach(([name, listener]) =>
       target.removeEventListener(name, listener)
     )
+}
+
+type WarnRunner = 'legendary' | 'gog' | 'nile' | 'zoom' | 'humble-bundle'
+
+function LoginWarning({
+  runner,
+  onClose
+}: {
+  runner: WarnRunner
+  onClose: () => void
+}) {
+  const { t } = useTranslation('gamepage')
+  const navigate = useNavigate()
+
+  const texts: Record<WarnRunner, string> = {
+    legendary: t('not_logged_in.epic'),
+    gog: t('not_logged_in.gog'),
+    nile: t('not_logged_in.amazon'),
+    zoom: t('not_logged_in.zoom'),
+    'humble-bundle': t('not_logged_in.humble-bundle')
+  }
+
+  return (
+    <Modal onClose={onClose} size="sm" className="notLoggedIn" showCloseButton>
+      <ModalHeader>{t('not_logged_in.title')}</ModalHeader>
+      <ModalContent>
+        <p>{texts[runner]}</p>
+        <Button
+          className="notLoggedIn__loginButton"
+          onClick={() => {
+            onClose()
+            void navigate(`/loginweb/${runner}`)
+          }}
+        >
+          {t('not_logged_in.login')}
+        </Button>
+      </ModalContent>
+    </Modal>
+  )
 }
 
 export default function WebView() {

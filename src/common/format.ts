@@ -75,3 +75,26 @@ export function formatSpeed(
     units === 'mb' ? MEGABYTES_PER_SECOND : MEBIBYTES_PER_SECOND
   )
 }
+
+/** Unit and its length in seconds */
+const RELATIVE_UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
+  ['second', 1],
+  ['minute', 60],
+  ['hour', 3600],
+  ['day', 86400],
+  ['week', 604800],
+  ['month', 2629746],
+  ['year', 31556952]
+]
+
+/** How long ago a time in milliseconds is, in the largest unit that fits */
+export function formatRelative(when: number, locale: string) {
+  const seconds = (when - Date.now()) / 1000
+  const [unit, length] =
+    RELATIVE_UNITS.findLast(([, length]) => Math.abs(seconds) >= length) ??
+    RELATIVE_UNITS[0]
+  return new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(
+    Math.round(seconds / length),
+    unit
+  )
+}

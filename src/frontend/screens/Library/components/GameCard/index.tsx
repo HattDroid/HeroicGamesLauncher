@@ -31,7 +31,11 @@ import {
 } from 'lucide-react'
 import { getProgress, getStoreName, sendKill } from 'frontend/helpers'
 import { install, launch, updateGame } from 'frontend/helpers/library'
-import { isGameHidden, isHiddenByDefault } from 'frontend/helpers/games'
+import {
+  getImageFormatting,
+  isGameHidden,
+  isHiddenByDefault
+} from 'frontend/helpers/games'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import {
@@ -48,7 +52,6 @@ import ContextMenu, { Item } from '../ContextMenu'
 import classNames from 'classnames'
 import { CloudSyncStatus } from 'frontend/components/UI/CloudSyncStatus'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
-import { getImageFormatting } from './constants'
 import { hasProgress } from 'frontend/state/InstallProgress'
 import { hasStatus } from 'frontend/hooks/game'
 import { useIsNearViewport } from 'frontend/hooks'

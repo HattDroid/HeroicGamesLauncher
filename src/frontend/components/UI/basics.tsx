@@ -550,6 +550,10 @@ const PLATFORM_LABELS: Record<PlatformKey, string> = {
   browser: 'Browser'
 }
 
+/** Name of an operating system, by any of the names stores use for it */
+export const getPlatformLabel = (platform: string) =>
+  PLATFORM_LABELS[ALIASES[platform.toLowerCase()]] ?? platform
+
 /** Logo of an operating system, by any of the names stores use for it */
 export function PlatformGlyph({ platform, className }: PlatformIconProps) {
   const key = ALIASES[platform.toLowerCase()]
