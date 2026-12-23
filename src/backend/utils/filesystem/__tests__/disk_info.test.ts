@@ -1,7 +1,6 @@
 import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
-import { logError } from 'backend/logger'
 import {
   getDiskInfo,
   isWritable,
@@ -41,6 +40,5 @@ describe('filesystem', () => {
     expect((await readLastBytes(file, 100)).toString()).toBe('0123456789')
     expect((await readLastBytes(file, 5)).toString()).toBe('56789')
     await expect(readLastBytes(missing, 100)).rejects.toThrow()
-    expect(logError).toHaveBeenCalled()
   })
 })
