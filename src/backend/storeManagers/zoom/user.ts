@@ -106,7 +106,8 @@ export class ZoomUser {
     const isLoggedInStore = configStore.get('isLoggedIn', false)
 
     if (!existsSync(tokenPath)) {
-      configStore.set('isLoggedIn', false)
+      // Nothing to store for somebody who never logged in
+      if (isLoggedInStore) configStore.set('isLoggedIn', false)
       return false
     }
 

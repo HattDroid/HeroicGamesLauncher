@@ -1104,14 +1104,14 @@ class GlobalState extends PureComponent<Props> {
     if (nileConfigStore.has('userData')) {
       checks.push(window.api.getAmazonUserInfo)
     }
-    if (this.state.zoom.enabled && zoomConfigStore.has('isLoggedIn')) {
+    if (this.state.zoom.enabled && zoomConfigStore.get('isLoggedIn', false)) {
       checks.push(window.api.getZoomUserInfo)
     }
     if (itchioConfigStore.has('userData')) {
       // Re-establish butlerd session and refresh cached profile data
       checks.push(window.api.getItchioUserInfo)
     }
-    if (steamSupported && steamConfigStore.has('isLoggedIn')) {
+    if (steamSupported && steamConfigStore.get('isLoggedIn', false)) {
       checks.push(async () => {
         const user = await window.api.getSteamUserInfo()
         this.updateSteam({ username: user?.username })
@@ -1122,9 +1122,10 @@ class GlobalState extends PureComponent<Props> {
     if (checks.length) {
       this.refreshLibrary({
         checkForUpdates: true,
-        runInBackground: storeKeys.some(
-          (store) => this.state[store].library.length
-        )
+        // The library stays covered otherwise
+        runInBackground:
+          this.state.sideloadedLibrary.length > 0 ||
+          storeKeys.some((store) => this.state[store].library.length)
       })
     }
 
