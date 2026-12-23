@@ -119,11 +119,7 @@ to keep it open next to the page.
 3. Run `Zero.exe`. It is not signed, so Windows may show a warning.
 
 </dd></dl>
-</details>
 
-
-
-<dl><dd>
 
 <details>
 	<summary>How to update</summary>
