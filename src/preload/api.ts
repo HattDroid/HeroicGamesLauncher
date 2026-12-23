@@ -1,6 +1,6 @@
 import type Store from 'electron-store'
 import CachedStore from 'common/cached_store'
-import { makeListenerCaller, makeHandlerInvoker, frontendListenerSlot } from './ipc'
+import { makeListenerCaller, makeHandlerInvoker, frontendListenerSlot, getFilePath } from './ipc'
 
 const stores: Record<string, CachedStore> = {}
 
@@ -143,6 +143,9 @@ export default {
   setTitleBarOverlay: makeListenerCaller('setTitleBarOverlay'),
   isGameAvailable: makeHandlerInvoker('isGameAvailable'),
   getStoreApps: makeHandlerInvoker('getStoreApps'),
+  readGameFiles: makeHandlerInvoker('readGameFiles'),
+  findCover: makeHandlerInvoker('findCover'),
+  getFilePath,
   getSideloadPresetArtwork: makeHandlerInvoker('getSideloadPresetArtwork'),
   downloadSideloadPresetInstaller: makeHandlerInvoker('downloadSideloadPresetInstaller'),
   runSideloadPresetInstaller: makeHandlerInvoker('runSideloadPresetInstaller'),
@@ -154,6 +157,7 @@ export default {
 
   // library
   openDialog: makeHandlerInvoker('openDialog'),
+  openFilesDialog: makeHandlerInvoker('openFilesDialog'),
   uninstall: makeHandlerInvoker('uninstall'),
   repair: makeHandlerInvoker('repair'),
   launch: makeHandlerInvoker('launch'),

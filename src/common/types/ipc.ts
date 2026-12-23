@@ -48,6 +48,7 @@ import {
   type WineInstallation,
   type WineManagerStatus,
   type WineVersionInfo,
+  type GameTarget,
   StoreApp
 } from 'common/types'
 import type {
@@ -314,6 +315,7 @@ export interface AsyncIPCFunctions {
   refreshLibrary: (library?: Runner | 'all') => Promise<void>
   launch: (args: LaunchParams) => StatusPromise
   openDialog: (args: OpenDialogOptions) => Promise<string | false>
+  openFilesDialog: (args: OpenDialogOptions) => Promise<string[]>
   install: (args: InstallParams) => Promise<void>
   uninstall: (
     appName: string,
@@ -486,6 +488,8 @@ export interface AsyncIPCFunctions {
   rollbackBackup: () => Promise<BackupApplyResult>
   restartApp: () => Promise<void>
   getStoreApps: () => Promise<StoreApp[]>
+  readGameFiles: (paths: string[]) => Promise<GameTarget[]>
+  findCover: (title: string) => Promise<string | undefined>
   getSideloadPresetArtwork: (presetId: string) => Promise<{
     square: string
     hero: string

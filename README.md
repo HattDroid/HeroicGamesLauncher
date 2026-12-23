@@ -112,6 +112,8 @@ to keep it open next to the page.
 - Add a game by its program, script, shortcut or link, such as
 	`uplay://launch/16232/1`, or pick an installed Microsoft Store app from a list. It all
 	fits on one page.
+- Drop shortcuts, programs or scripts anywhere on Zero to add many games at once. Zero
+	looks for their covers.
 - When a link, script or launcher starts the game, Zero finds the running game, stays
 	out of the way until it ends, counts the playtime, and Stop ends it.
 - If Zero waits for the wrong program, enter the right one in the settings of the game,
@@ -128,7 +130,8 @@ to keep it open next to the page.
 
 The Free Games & Deals page lists the games you can keep for free right now. Zero can
 also tell you when there is a new one: choose the stores in the general settings. The
-list comes from [GamerPower](https://www.gamerpower.com).
+list comes from [GamerPower](https://www.gamerpower.com). The number in the sidebar counts
+the games that are new since you last looked and not in your library yet.
 
 </dd></dl>
 

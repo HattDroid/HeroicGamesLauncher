@@ -20,6 +20,7 @@ import {
 } from 'lucide-react'
 import { getGameInfo, handleQuit } from 'frontend/helpers'
 import { pressable } from 'frontend/helpers/pressable'
+import { useNewFreeGames } from 'frontend/state/FreeGames'
 import { hasProgress, useInstallProgress } from 'frontend/state/InstallProgress'
 import type {
   DownloadManagerState,
@@ -296,6 +297,7 @@ function SidebarLinks() {
     libraryStatus
   } = useContext(ContextProvider)
 
+  const newFreeGames = useNewFreeGames(!disableDiscounts)
   const activeDownloads = libraryStatus.filter(
     (st) => st.status === 'installing' || st.status === 'queued'
   ).length
@@ -345,6 +347,7 @@ function SidebarLinks() {
           url="/discounts"
           icon={<Icon glyph={Tag} />}
           label={t('discounts.sidebar')}
+          badge={newFreeGames || undefined}
         />
       )}
 

@@ -152,6 +152,8 @@ import {
   runPresetInstaller
 } from './storeManagers/sideload/presets'
 import { getStoreApps } from './storeManagers/sideload/store_apps'
+import { readGameFiles } from './storeManagers/sideload/game_files'
+import { findCover } from './steamgrid/utils'
 import { addScannedGames, scanPresetGames } from './storeManagers/sideload/scan'
 import {
   setGameOverrides,
@@ -919,6 +921,11 @@ addHandler('openDialog', async (e, args) => {
   return filePaths[0] ?? false
 })
 
+addHandler('openFilesDialog', async (e, args) => {
+  const { filePaths } = await dialog.showOpenDialog(getMainWindow()!, args)
+  return filePaths
+})
+
 addListener('showItemInFolder', async (e, item) => showItemInFolder(item))
 
 addHandler('uninstall', uninstallGameCallback)
@@ -1261,6 +1268,10 @@ addListener('addNewApp', (e, args) =>
 )
 
 addHandler('getStoreApps', async () => getStoreApps())
+
+addHandler('readGameFiles', async (e, paths) => readGameFiles(paths))
+
+addHandler('findCover', async (e, title) => findCover(title))
 
 addHandler('getSideloadPresetArtwork', async (e, presetId) =>
   getPresetArtwork(presetId)

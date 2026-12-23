@@ -18,6 +18,7 @@ import WindowControls from './components/UI/WindowControls'
 import classNames from 'classnames'
 import LogFileUploadDialog from './components/UI/LogFileUploadDialog'
 import UploadedLogFilesList from './screens/Settings/sections/LogSettings/UploadedLogFilesList'
+import { useAddGames, useGameDrop } from './state/AddGames'
 import { useInstallGameModal } from './state/InstallGameModal'
 import useGlobalState from './state/GlobalStateV2'
 import StoreStatusWarning from './components/UI/StoreStatusWarning'
@@ -31,6 +32,9 @@ const InstallModal = lazy(() =>
     default: module.InstallGameWrapper
   }))
 )
+const AddGamesDialog = lazy(
+  () => import('./screens/Library/components/InstallModal/AddGamesDialog')
+)
 const SettingsModal = lazy(() =>
   import('./screens/Settings/components/SettingsModal').then((module) => ({
     default: module.SettingsModalWrapper
@@ -40,11 +44,14 @@ const SettingsModal = lazy(() =>
 // Their code is only loaded once one of them is opened
 function LazyModals() {
   const isInstallOpen = useInstallGameModal((state) => state.isOpen)
+  const isAddingGames = useAddGames((state) => !!state.games)
+  useGameDrop()
   const { settingsModalProps } = useGlobalState.keys('settingsModalProps')
 
   return (
     <Suspense fallback={null}>
       {isInstallOpen && <InstallModal />}
+      {isAddingGames && <AddGamesDialog />}
       {settingsModalProps.isOpen && <SettingsModal />}
     </Suspense>
   )

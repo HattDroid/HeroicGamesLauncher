@@ -2024,6 +2024,14 @@
     }
   },
   "gamepage": {
+    "add-games": {
+      "add_one": "Add {{count}} game",
+      "add_other": "Add {{count}} games",
+      "added": "Already in your library:",
+      "files": "Choose files",
+      "hint": "Drop shortcuts, programs or scripts anywhere on Zero, or choose them here. Zero looks for the covers.",
+      "title": "Add several games"
+    },
     "box": {
       "cancel": "Cancel",
       "change": {

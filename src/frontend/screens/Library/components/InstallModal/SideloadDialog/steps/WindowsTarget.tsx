@@ -6,13 +6,50 @@ import { TextInputWithIconField } from 'frontend/components/UI/fields'
 
 import type { StoreApp } from 'common/types'
 
-const FILTERS = [
+export const GAME_FILTERS = [
   {
     name: 'Programs, scripts and shortcuts',
     extensions: ['exe', 'bat', 'cmd', 'lnk', 'url', 'msi']
   },
   { name: 'All', extensions: ['*'] }
 ]
+
+interface StoreAppFieldProps {
+  value: string
+  onPick: (app?: StoreApp) => void
+}
+
+export function StoreAppField({ value, onPick }: StoreAppFieldProps) {
+  const { t } = useTranslation('gamepage')
+  const [apps, setApps] = useState<StoreApp[]>([])
+
+  useEffect(() => {
+    window.api
+      .getStoreApps()
+      .then(setApps)
+      .catch((error) => window.api.logError(`${error}`))
+  }, [])
+
+  if (!apps.length) return null
+
+  return (
+    <SelectField
+      htmlId="sideload-store-app"
+      label={t('sideload.info.store-app')}
+      value={apps.some(({ id }) => id === value) ? value : ''}
+      onChange={(event) =>
+        onPick(apps.find(({ id }) => id === event.target.value))
+      }
+    >
+      <option value="">{t('sideload.placeholder.store-app')}</option>
+      {apps.map(({ id, name }) => (
+        <option key={id} value={id}>
+          {name}
+        </option>
+      ))}
+    </SelectField>
+  )
+}
 
 interface Props {
   target: string
@@ -28,21 +65,13 @@ export default function WindowsTarget({
   suggestTitle
 }: Props) {
   const { t } = useTranslation('gamepage')
-  const [apps, setApps] = useState<StoreApp[]>([])
-
-  useEffect(() => {
-    window.api
-      .getStoreApps()
-      .then(setApps)
-      .catch((error) => window.api.logError(`${error}`))
-  }, [])
 
   const pickFile = async () => {
     const path = await window.api.openDialog({
       buttonLabel: t('box.select.button'),
       properties: ['openFile'],
       title: t('box.sideload.exe'),
-      filters: FILTERS
+      filters: GAME_FILTERS
     })
     if (!path) return
     setTarget(path)
@@ -60,25 +89,13 @@ export default function WindowsTarget({
         icon={<Icon glyph={Folder} size="md" />}
         onIconClick={() => void pickFile()}
       />
-      {!!apps.length && (
-        <SelectField
-          htmlId="sideload-store-app"
-          label={t('sideload.info.store-app')}
-          value={apps.some(({ id }) => id === target) ? target : ''}
-          onChange={(event) => {
-            const app = apps.find(({ id }) => id === event.target.value)
-            setTarget(app?.id ?? '')
-            if (app) suggestTitle(app.name)
-          }}
-        >
-          <option value="">{t('sideload.placeholder.store-app')}</option>
-          {apps.map(({ id, name }) => (
-            <option key={id} value={id}>
-              {name}
-            </option>
-          ))}
-        </SelectField>
-      )}
+      <StoreAppField
+        value={target}
+        onPick={(app) => {
+          setTarget(app?.id ?? '')
+          if (app) suggestTitle(app.name)
+        }}
+      />
     </>
   )
 }

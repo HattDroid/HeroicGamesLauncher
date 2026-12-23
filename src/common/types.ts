@@ -296,6 +296,12 @@ export interface StoreApp {
   id: string
 }
 
+/** What starts a game that is not from a store */
+export interface GameTarget {
+  target: string
+  title: string
+}
+
 /** Title and images the user picked instead of the ones of the store */
 export interface GameMetadataOverride {
   title?: string

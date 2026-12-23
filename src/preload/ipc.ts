@@ -1,11 +1,14 @@
 // eslint-disable-next-line no-restricted-imports
-import { ipcRenderer, type IpcRendererEvent } from 'electron'
+import { ipcRenderer, webUtils, type IpcRendererEvent } from 'electron'
 
 import type {
   AsyncIPCFunctions,
   SyncIPCFunctions,
   FrontendMessages
 } from 'common/types/ipc'
+
+/** The path of a file which was dropped on the window */
+export const getFilePath = (file: File) => webUtils.getPathForFile(file)
 
 // Creates a Promise<T> only if T isn't already a promise
 type PromiseOnce<T> = T extends Promise<unknown> ? T : Promise<T>

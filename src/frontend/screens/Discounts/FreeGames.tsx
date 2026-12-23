@@ -9,6 +9,7 @@ import GOGLogo from 'frontend/assets/gog-logo.svg?react'
 import HumbleLogo from 'frontend/assets/humble-logo.svg?react'
 import SteamLogo from 'frontend/assets/steam-logo.svg?react'
 import { CachedImage, UpdateComponent } from 'frontend/components/UI'
+import { markFreeGamesSeen } from 'frontend/state/FreeGames'
 
 const SOURCE = 'https://www.gamerpower.com'
 // Zero keeps the logins of these stores. Keys can come from any other site.
@@ -78,7 +79,10 @@ export default function FreeGames() {
   useEffect(() => {
     window.api
       .getFreeGames()
-      .then(setGames)
+      .then((found) => {
+        setGames(found)
+        markFreeGamesSeen(found)
+      })
       .catch((error) => {
         window.api.logError(`${error}`)
         setFailed(true)

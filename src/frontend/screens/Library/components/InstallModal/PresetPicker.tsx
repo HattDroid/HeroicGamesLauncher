@@ -20,7 +20,9 @@ import {
 import { FeatureCard } from 'frontend/components/UI/layout'
 import Button from 'frontend/components/UI/Button'
 import { ModalContent } from 'frontend/components/UI/Modal'
+import { addTargets } from 'frontend/state/AddGames'
 import ContextProvider from 'frontend/state/ContextProvider'
+import { closeInstallGameModal } from 'frontend/state/InstallGameModal'
 import fallbackImage from 'frontend/assets/fallback_card.png'
 
 type Props = {
@@ -241,6 +243,17 @@ export default function PresetPicker({ onSelectPreset, onCustom }: Props) {
       />
 
       <CustomEntry onSelect={onCustom} />
+      {window.platform === 'win32' && (
+        <Button
+          variant="secondary"
+          onClick={() => {
+            closeInstallGameModal()
+            addTargets([])
+          }}
+        >
+          {t('add-games.title')}
+        </Button>
+      )}
 
       <div className="presetPicker__sectionHeader">
         <span>{t('sideload.presets.or-use-presets')}</span>
