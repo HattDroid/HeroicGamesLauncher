@@ -842,7 +842,7 @@ body.onePiece .Sidebar__brand::after {
 
 body.onePiece .Sidebar.collapsed .Sidebar__brand::after {
   width: 34px;
-  top: calc(var(--space-sm) - 6px);
+  top: calc(var(--space-sm) + 9px);
 }
 
 body.christmas {
@@ -929,7 +929,7 @@ body.christmas {
 
   .Sidebar.collapsed .Sidebar__brand::after {
     width: 31px;
-    top: calc(var(--space-sm) - 15.6px);
+    top: calc(var(--space-sm) - 0.6px);
     transform: translateX(-50%) translateX(2.5px) rotate(10deg);
   }
 

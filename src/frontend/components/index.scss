@@ -93,8 +93,10 @@
     user-select: none;
   }
 
+  /* Keeps its place, so that the icons stay where they are when it opens */
   &.collapsed .Sidebar__sectionLabel {
-    display: none;
+    visibility: hidden;
+    white-space: nowrap;
   }
 
   .Sidebar__item {
@@ -106,8 +108,14 @@
     align-items: center;
     gap: 12px;
     width: calc(100% - var(--space-sm) * 2);
+    min-height: 40px;
     margin: 2px var(--space-sm);
-    padding: 9px var(--space-sm);
+    /* The icons are in the middle of the collapsed sidebar */
+    padding: 0;
+    padding-inline: calc(
+        var(--sidebar-rail-width) / 2 - 10px - var(--space-sm)
+      )
+      var(--space-sm);
     border: none;
     background: none;
     cursor: pointer;
@@ -170,19 +178,11 @@
       );
       color: var(--sidebar-hover-text-color, var(--text-default));
     }
-
-    @media screen and (max-width: 730px) {
-      &,
-      &:hover {
-        padding: var(--space-3xs) var(--sidebar-horizontal-padding)
-          var(--space-3xs) var(--space-lg);
-      }
-    }
   }
 
   &.collapsed {
     .Sidebar__item {
-      padding: 10px 0;
+      padding-inline: 0;
       justify-content: center;
 
       & > span:not(.Sidebar__itemIcon):not(.Sidebar__itemBadge) {
@@ -200,17 +200,6 @@
       }
 
       position: relative;
-
-      .Sidebar__itemIcon {
-        margin: 0 auto;
-        width: 22px;
-        height: 22px;
-
-        svg {
-          width: 22px;
-          height: 22px;
-        }
-      }
     }
   }
 }
@@ -3838,6 +3827,7 @@ body.gamepad-active .Tabs__tab[data-gamepad-tab-focused] {
     .zeroIcon {
       width: 30px;
       height: 30px;
+      margin-block: 15px;
     }
   }
 
