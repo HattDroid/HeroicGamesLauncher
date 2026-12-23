@@ -356,6 +356,7 @@
       "confirm": {
         "enter": "Enter Console Mode",
         "message": "Console Mode is a fullscreen, controller friendly interface. The sidebar and window controls will be hidden.",
+        "remember": "Remember my choice",
         "title": "Enter Console Mode?"
       },
       "empty": "No installed games to show. Install something first.",

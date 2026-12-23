@@ -31,6 +31,7 @@ import {
   CountBadge,
   FilterSection,
   Icon,
+  ToggleSwitch,
   Tooltip
 } from 'frontend/components/UI'
 import {
@@ -49,19 +50,50 @@ import ContextProvider from 'frontend/state/ContextProvider'
 import classNames from 'classnames'
 import { TourButton, LIBRARY_TOUR_ID } from 'frontend/components/Tour'
 
+const SKIP_CONSOLE_QUESTION = 'skip-console-question'
+
+function ConsoleQuestion({ onSkip }: { onSkip: (skip: boolean) => void }) {
+  const { t } = useTranslation()
+  const [skip, setSkip] = useState(false)
+
+  return (
+    <>
+      <p>{t('console.confirm.message')}</p>
+      <ToggleSwitch
+        htmlId="skipConsoleQuestion"
+        title={t('console.confirm.remember')}
+        value={skip}
+        handleChange={() => {
+          setSkip(!skip)
+          onSkip(!skip)
+        }}
+      />
+    </>
+  )
+}
+
 function ConsoleModeButton() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { showDialogModal } = useContext(ContextProvider)
 
   const handleClick = () => {
+    if (localStorage.getItem(SKIP_CONSOLE_QUESTION) === 'true') {
+      navigate('/console')
+      return
+    }
+
+    let skip = false
     showDialogModal({
       title: t('console.confirm.title'),
-      message: t('console.confirm.message'),
+      message: <ConsoleQuestion onSkip={(value) => (skip = value)} />,
       buttons: [
         {
           text: t('console.confirm.enter'),
-          onClick: () => navigate('/console')
+          onClick: () => {
+            if (skip) localStorage.setItem(SKIP_CONSOLE_QUESTION, 'true')
+            navigate('/console')
+          }
         },
         {
           text: t('button.cancel')

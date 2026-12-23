@@ -1,4 +1,4 @@
-export const DEFAULT_THEME = 'midnightMirage'
+export const DEFAULT_THEME = 'zeroRed'
 
 export const defaultThemes: Record<string, string> = {
   heroicHexa: 'Zero Hexa Dark',

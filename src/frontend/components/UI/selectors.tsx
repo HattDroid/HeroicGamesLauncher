@@ -44,12 +44,8 @@ export const ThemeSelector = () => {
   const [themes, setThemes] = useState(Object.keys(defaultThemes))
   const selectedTheme = themes.includes(theme) ? theme : DEFAULT_THEME
   const themeLabel = (key: string) => defaultThemes[key] || key
-  const isHexa = (key: string) => key.startsWith('heroicHexa')
-  // Hexa themes first, rest alphabetical
-  const sortedThemes = [...themes].sort(
-    (a, b) =>
-      Number(isHexa(b)) - Number(isHexa(a)) ||
-      themeLabel(a).localeCompare(themeLabel(b))
+  const sortedThemes = [...themes].sort((a, b) =>
+    themeLabel(a).localeCompare(themeLabel(b))
   )
 
   hasHelp(
