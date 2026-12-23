@@ -13,11 +13,15 @@ Same interface, same stores, same cloud save, cover art and Galaxy code.
 
 Less memory in use while you play, TRULY portable with nothing to install and extra fixes.
 
+<img src="https://github.com/user-attachments/assets/474e4592-af99-4ccc-b466-b2d6ebee2deb" alt="The library of Zero Game Launcher">
+
 **[Download the latest release](https://github.com/HattDroid/ZeroGameLauncher/releases/latest)**
 
 Please test it and report any issue you find. Updates come at least every two weeks.
 
 ## Towards Zero!
+
+<dl><dd>
 
 | | Heroic, where we started | Zero, now | |
 |---|---|---|---|
@@ -28,6 +32,8 @@ Please test it and report any issue you find. Updates come at least every two we
 
 Lines of code include styles and tests. Dependencies include the ones only used to
 build it.
+
+</dd></dl>
 
 ## Differences from Heroic
 
@@ -314,5 +320,9 @@ The script copies your Heroic logins, settings, library and playtime from
 
 ## License
 
+<dl><dd>
+
 GPL-3.0, see [COPYING](COPYING). This is an unofficial project based on Heroic,
 not affiliated with the Heroic team. Credit for Heroic goes to its contributors.
+
+</dd></dl>
