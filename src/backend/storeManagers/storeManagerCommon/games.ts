@@ -3,6 +3,7 @@ import {
   ExecResult,
   GameInfo,
   GameSettings,
+  InstalledInfo,
   InstallProgress,
   LaunchOption,
   Runner
@@ -51,6 +52,7 @@ import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { windowIcon } from 'backend/constants/paths'
 
 import type LogWriter from 'backend/logger/log_writer'
+import type CacheStore from 'backend/cache'
 import { Game } from '../../../common/types/game_manager'
 
 export async function getAppSettings(appName: string): Promise<GameSettings> {
@@ -84,6 +86,23 @@ export function missingGameInfo(
     title: '',
     canRunOffline: false
   }
+}
+
+/** The loaded game, or the stored one while the library is not loaded */
+export function findGameInfo(
+  appName: string,
+  library: Map<string, GameInfo>,
+  installedGames: Map<string, InstalledInfo>,
+  libraryStore: CacheStore<GameInfo[], 'games'>
+): GameInfo | undefined {
+  const loaded = library.get(appName)
+  if (loaded) return loaded
+
+  const game = libraryStore
+    .get('games', [])
+    .find(({ app_name }) => app_name === appName)
+  const install = installedGames.get(appName)
+  return game && install ? { ...game, install, is_installed: true } : game
 }
 
 export const isInstalledOnDisk = ({ is_installed, install }: GameInfo) =>

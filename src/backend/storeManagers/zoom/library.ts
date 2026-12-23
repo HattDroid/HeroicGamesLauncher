@@ -1,5 +1,5 @@
 import { availablePlatforms } from 'common/utils'
-import { logGamesList } from '../storeManagerCommon/games'
+import { findGameInfo, logGamesList } from '../storeManagerCommon/games'
 import { sendFrontendMessage } from '../../ipc'
 import { ZoomUser } from './user'
 import { GameInfo, InstalledInfo, ExecResult } from 'common/types'
@@ -138,14 +138,7 @@ export default class ZoomLibraryManager implements LibraryManager {
   }
 
   getGameInfo(slug: string): GameInfo | undefined {
-    const loaded = library.get(slug)
-    if (loaded) return loaded
-
-    const game = libraryStore
-      .get('games', [])
-      .find(({ app_name }) => app_name === slug)
-    const install = installedGames.get(slug)
-    return game && install ? { ...game, install, is_installed: true } : game
+    return findGameInfo(slug, library, installedGames, libraryStore)
   }
 
   async getInstallInfo(

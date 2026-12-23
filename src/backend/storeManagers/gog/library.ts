@@ -1,5 +1,5 @@
 import { availablePlatforms } from 'common/utils'
-import { logGamesList } from '../storeManagerCommon/games'
+import { findGameInfo, logGamesList } from '../storeManagerCommon/games'
 import { mapLimit } from 'backend/utils/with_timeout'
 import { sendFrontendMessage } from '../../ipc'
 import type { AxiosError, AxiosResponse } from 'axios'
@@ -537,14 +537,7 @@ export default class GOGLibraryManager implements LibraryManager {
   }
 
   getGameInfo(slug: string): GameInfo | undefined {
-    const loaded = library.get(slug)
-    if (loaded) return loaded
-
-    const game = libraryStore
-      .get('games', [])
-      .find(({ app_name }) => app_name === slug)
-    const install = installedGames.get(slug)
-    return game && install ? { ...game, install, is_installed: true } : game
+    return findGameInfo(slug, library, installedGames, libraryStore)
   }
 
   /**

@@ -1387,6 +1387,23 @@ export async function validWine(
   return necessary.every((binary) => existsSync(binary as string))
 }
 
+/** Makes sure Wine and the prefix of a game are ready for its setup */
+export async function prepareWineSetup(
+  gameInfo: GameInfo,
+  settings: GameSettings
+): Promise<boolean> {
+  const logWriter = getRunnerLogWriter(gameInfo.runner)
+  if (!(await checkWineBeforeLaunch(gameInfo, settings, logWriter))) {
+    logError(
+      `Was not possible to run setup using ${settings.wineVersion.name}`,
+      LogPrefix.Backend
+    )
+    return false
+  }
+  await verifyWinePrefix(settings)
+  return true
+}
+
 /**
  * Verifies that a Wineprefix exists by running 'wineboot --init'
  * @param gameSettings The settings of the game to verify the Wineprefix of

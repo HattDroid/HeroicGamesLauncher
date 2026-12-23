@@ -1,20 +1,10 @@
 import { existsSync } from 'graceful-fs'
 import path from 'node:path'
 import { InstalledInfo, WineCommandArgs } from 'common/types'
-import {
-  checkWineBeforeLaunch,
-  sendGameStatusUpdate,
-  startWindowsProcess
-} from '../../utils'
+import { sendGameStatusUpdate, startWindowsProcess } from '../../utils'
 import { GameConfig } from '../../game_config'
-import {
-  getRunnerLogWriter,
-  logError,
-  logInfo,
-  LogPrefix,
-  logWarning
-} from 'backend/logger'
-import { getWinePath, runWineCommand, verifyWinePrefix } from '../../launcher'
+import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
+import { getWinePath, runWineCommand, prepareWineSetup } from '../../launcher'
 import { libraryManagerMap } from '..'
 import { readFile } from 'node:fs/promises'
 import shlex from 'shlex'
@@ -72,24 +62,7 @@ async function setup(
   }
 
   const gameSettings = GameConfig.get(appName).config
-  if (!isWindows) {
-    const logWriter = getRunnerLogWriter('gog')
-    const isWineOkToLaunch = await checkWineBeforeLaunch(
-      gameInfo,
-      gameSettings,
-      logWriter
-    )
-
-    if (!isWineOkToLaunch) {
-      logError(
-        `Was not possible to run setup using ${gameSettings.wineVersion.name}`,
-        LogPrefix.Backend
-      )
-      return
-    }
-    // Make sure prefix is initalized correctly
-    await verifyWinePrefix(gameSettings)
-  }
+  if (!isWindows && !(await prepareWineSetup(gameInfo, gameSettings))) return
 
   // Read game manifest
   const manifestPath = path.join(gogdlConfigPath, 'manifests', appName)

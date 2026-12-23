@@ -1,18 +1,8 @@
-import {
-  LogPrefix,
-  logDebug,
-  logError,
-  logInfo,
-  getRunnerLogWriter
-} from 'backend/logger'
+import { LogPrefix, logDebug, logError, logInfo } from 'backend/logger'
 import { libraryManagerMap } from '..'
 import { GameConfig } from 'backend/game_config'
-import {
-  checkWineBeforeLaunch,
-  sendGameStatusUpdate,
-  startWindowsProcess
-} from 'backend/utils'
-import { runWineCommand, verifyWinePrefix } from 'backend/launcher'
+import { sendGameStatusUpdate, startWindowsProcess } from 'backend/utils'
+import { runWineCommand, prepareWineSetup } from 'backend/launcher'
 import { isWindows } from 'backend/constants/environment'
 
 /**
@@ -52,24 +42,7 @@ export default async function setup(
   logInfo('Running setup instructions', LogPrefix.Nile)
 
   const gameSettings = GameConfig.get(appName).config
-  if (!isWindows) {
-    const logWriter = getRunnerLogWriter('nile')
-    const isWineOkToLaunch = await checkWineBeforeLaunch(
-      gameInfo,
-      gameSettings,
-      logWriter
-    )
-
-    if (!isWineOkToLaunch) {
-      logError(
-        ['Was not possible to run setup using', gameSettings.wineVersion.name],
-        LogPrefix.Nile
-      )
-      return
-    }
-    // Make sure prefix is initialized correctly
-    await verifyWinePrefix(gameSettings)
-  }
+  if (!isWindows && !(await prepareWineSetup(gameInfo, gameSettings))) return
 
   logDebug(['PostInstall:', fuel.PostInstall], LogPrefix.Nile)
 

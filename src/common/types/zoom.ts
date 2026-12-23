@@ -1,4 +1,4 @@
-import { LaunchOption } from 'common/types'
+import type { GogInstallInfo } from './gog'
 
 export type ZoomInstallPlatform = 'windows' | 'linux'
 
@@ -15,35 +15,6 @@ export interface ZoomGameInfo {
   store_url: string
   operating_systems: string[]
   developers: string[]
-}
-
-export interface ZoomInstalledInfo {
-  manifest?: {
-    disk_size: number
-    download_size: number
-    app_name: string
-    languages: string[]
-    versionEtag: string
-    dependencies: string[]
-    perLangSize: {
-      [key: string]: {
-        download_size: number
-        disk_size: number
-      }
-    }
-  }
-  appName: string
-  install_path: string
-  executable: string
-  install_size: string
-  is_dlc: boolean
-  version: string
-  platform: ZoomInstallPlatform
-  buildId?: string
-  language?: string
-  installedDLCs?: string[]
-  installedWithDLCs?: boolean
-  pinnedVersion?: boolean
 }
 
 export interface ZoomDownloadFile {
@@ -68,38 +39,7 @@ export interface ZoomFilesResponse {
   linux?: ZoomDownloadFile[]
 }
 
-interface DLCInfo {
-  app_name: string
-  title: string
-}
-
-interface GameInstallInfo {
-  app_name: string
-  launch_options: Array<LaunchOption>
-  owned_dlc: Array<DLCInfo>
-  title: string
-  version: string
-  branches: Array<string | null>
-  buildId: string
-}
-
-interface GameManifest {
-  app_name: string
-  disk_size: number
-  download_size: number
-  languages: string[]
-  versionEtag: string
-  dependencies: string[]
-  perLangSize: {
-    [key: string]: {
-      download_size: number
-      disk_size: number
-    }
-  }
-}
-export interface ZoomInstallInfo {
-  game: GameInstallInfo
-  manifest: GameManifest
+export interface ZoomInstallInfo extends GogInstallInfo {
   files?: {
     game: ZoomDownloadFile[]
     extras: ZoomDownloadFile[]
