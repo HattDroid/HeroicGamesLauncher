@@ -231,10 +231,14 @@ export default React.memo(function Library(): JSX.Element {
     // slow down scrolling. Not on `pagehide` either: the process of the
     // interface is ended without it when the window is hidden.
     let scrolled = false
+    let timer: number | undefined
     const markScrolled = () => (scrolled = true)
     const storePosition = () => {
       if (!scrolled) return
       storage?.setItem('scrollPosition', document.body.scrollTop.toString())
+      // The covers scrolled past stay in memory otherwise
+      window.clearTimeout(timer)
+      timer = window.setTimeout(window.api.releaseImages, 3000)
     }
 
     document.body.addEventListener('scroll', markScrolled, { passive: true })

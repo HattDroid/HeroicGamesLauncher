@@ -1,3 +1,4 @@
+import { webFrame } from 'electron'
 import type Store from 'electron-store'
 import CachedStore from 'common/cached_store'
 import { makeListenerCaller, makeHandlerInvoker, frontendListenerSlot, getFilePath } from './ipc'
@@ -10,6 +11,7 @@ export default {
   clearAchievementCache: makeListenerCaller('clearAchievementCache'),
   clearImagesCache: makeHandlerInvoker('clearImagesCache'),
   removeImageFromCache: makeHandlerInvoker('removeImageFromCache'),
+  releaseImages: () => webFrame.clearCache(),
   resetApp: makeListenerCaller('resetApp'),
   changeLanguage: makeListenerCaller('changeLanguage'),
   openExternalUrl: makeListenerCaller('openExternalUrl'),
