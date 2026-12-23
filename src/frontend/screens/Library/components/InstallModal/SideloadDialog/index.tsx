@@ -21,6 +21,7 @@ import {
 } from 'frontend/components/UI'
 import { PlatformGlyph } from 'frontend/components/UI/basics'
 import { getGameInfo, getGameSettings, writeConfig } from 'frontend/helpers'
+import { isLink, removeSpecialcharacters } from 'common/utils'
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
@@ -185,16 +186,15 @@ export default function SideloadDialog({
         const {
           art_cover,
           art_square,
-          install: { executable, platform },
+          install: { executable },
+          launchUrl,
           title,
           browserUrl,
           customUserAgent,
           launchFullScreen
         } = info
 
-        if (executable && platform) {
-          setSelectedExe(executable)
-        }
+        setSelectedExe(executable || launchUrl || '')
 
         if (browserUrl) {
           setGameUrl(browserUrl)
@@ -267,20 +267,30 @@ export default function SideloadDialog({
     []
   )
 
+  const suggestedTitle = useRef(t('sideload.field.title'))
+  const suggestTitle = (name: string) => {
+    if (title && title !== suggestedTitle.current) return
+    suggestedTitle.current = removeSpecialcharacters(name).slice(0, 40)
+    setTitle(suggestedTitle.current)
+  }
+
   async function handleInstall(): Promise<void> {
     if (addingApp || installSubmitted.current) return
     if (!wineReady) return
 
     installSubmitted.current = true
     setAddingApp(true)
+    // Paths copied in Windows have quotes around them
+    const target = selectedExe.trim().replace(/^"(.*)"$/, '$1')
     window.api.addNewApp({
       runner: 'sideload',
       app_name,
       title,
       install: {
-        executable: selectedExe,
+        executable: isLink(target) ? undefined : target,
         platform: gameInfo.install?.platform ?? platformToInstall
       },
+      launchUrl: isLink(target) ? target : undefined,
       art_cover: heroUrl || imageUrl || fallbackImage,
       is_installed: true,
       art_square: imageUrl || heroUrl || fallbackImage,
@@ -484,7 +494,11 @@ export default function SideloadDialog({
     }
   }
 
+  // Without a Wine setup or an installer to run, everything fits on one page
+  const isOnePage = platform === 'win32' && !preset
+
   const flowSteps = useMemo<SupportedSteps[]>(() => {
+    if (isOnePage) return ['finish']
     if (preset) {
       if (preset.kind !== 'launcher') return ['finish']
       return platform !== 'win32' || preset.launcher?.installer.silentArgs
@@ -494,7 +508,7 @@ export default function SideloadDialog({
     return !editMode && shouldShowRunExe
       ? ['meta', 'images', 'compat', 'install', 'finish']
       : ['meta', 'images', 'finish']
-  }, [preset, platform, editMode, shouldShowRunExe])
+  }, [isOnePage, preset, platform, editMode, shouldShowRunExe])
 
   useEffect(() => {
     if (flowSteps[activeStep] === 'install' && !presetStarted.current) {
@@ -524,28 +538,31 @@ export default function SideloadDialog({
     setActiveStep(Math.min(activeStep + 1, lastStepIndex))
   }
 
+  const metadata = (
+    <MetadataStep
+      title={title}
+      setTitle={setTitle}
+      platformSelection={platformSelection}
+    />
+  )
+  const images = (
+    <ImagesStep
+      title={title}
+      backdropClick={backdropClick}
+      imageUrl={imageUrl}
+      setImageUrl={setImageUrl}
+      heroUrl={heroUrl}
+      setHeroUrl={setHeroUrl}
+      hasSgdbKey={hasSgdbKey}
+    />
+  )
+
   function renderDialogContent(step: SupportedSteps) {
     switch (step) {
       case 'meta':
-        return (
-          <MetadataStep
-            title={title}
-            setTitle={setTitle}
-            platformSelection={platformSelection}
-          />
-        )
+        return metadata
       case 'images':
-        return (
-          <ImagesStep
-            title={title}
-            backdropClick={backdropClick}
-            imageUrl={imageUrl}
-            setImageUrl={setImageUrl}
-            heroUrl={heroUrl}
-            setHeroUrl={setHeroUrl}
-            hasSgdbKey={hasSgdbKey}
-          />
-        )
+        return images
       case 'compat':
         return (
           <div className="sideloadCompatForm">
@@ -623,6 +640,7 @@ export default function SideloadDialog({
       case 'finish':
         return (
           <>
+            {isOnePage && metadata}
             {presetText?.note && (
               <Alert variant="info" className="sideloadPresetNote">
                 {presetText.note}
@@ -651,9 +669,11 @@ export default function SideloadDialog({
               selectedExe={selectedExe}
               setSelectedExe={setSelectedExe}
               fileFilters={fileFilters}
+              suggestTitle={suggestTitle}
               launcherMode={preset?.kind === 'launcher'}
               presetTitle={preset?.title}
             />
+            {isOnePage && images}
           </>
         )
     }

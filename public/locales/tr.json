@@ -1818,10 +1818,6 @@
         "url": "Oyun URL'sini buraya yapıştırın",
         "useragent": "Bu tarayıcı uygulamasında veya oyununda kullanılacak özel bir kullanıcı aracısını buraya yazın"
       },
-      "import-hint": {
-        "title": "Önemli! Epic/GOG/Amazon'dan bir oyun mu ekliyorsunuz? Buraya tıklayın!",
-        "content": "Bu özelliği bu amaç için KULLANMAYIN.<br />Bunun yerine, mağazaya <3>giriş yapın</3>, kütüphanenizde oyunu bulun, yükleme penceresini açın ve &quot;Oyunu İçe Aktar&quot; butonuna tıklayın"
-      },
       "images": {
         "preview": "Ön izleme",
         "heading": "Oyun kapak resmi seç",

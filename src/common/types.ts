@@ -17,6 +17,7 @@ import {
   ItchioInstallInfo
 } from './types/itchio'
 import type { DisplayUnits } from './format'
+import type { FreeGameStore } from './types/discounts'
 import {
   ZoomInstallPlatform,
   ZoomInstalledInfo,
@@ -164,6 +165,8 @@ export interface AppSettings extends GameSettings {
   noTrayIcon: boolean
   experimentalFeatures?: ExperimentalFeatures
   framelessWindow: boolean
+  /** Stores whose new free games are shown as a notification */
+  freeGameNotifications?: FreeGameStore[]
   hideChangelogsOnStartup: boolean
   hideWindowOnProtocolLaunch: boolean
   libraryTopSection: LibraryTopSectionOptions
@@ -284,9 +287,14 @@ export interface GameInfo {
   sourcePresetId?: string
   /** Store-specific id (e.g. Ubisoft game id) for scanned games. */
   storeGameId?: string
-  /** Protocol URL used to launch a game through its store client. */
+  /** Link or Microsoft Store app which starts the game, instead of a file. */
   launchUrl?: string
   overrides?: GameMetadataOverride
+}
+
+export interface StoreApp {
+  name: string
+  id: string
 }
 
 /** Title and images the user picked instead of the ones of the store */
@@ -330,6 +338,8 @@ export interface GameSettings {
   language: string
   /** Seconds. A game without one, or with -1, follows the general setting */
   launchDelay?: number
+  /** Program to wait for if Zero does not find the game by itself */
+  gameProgram?: string
   launcherArgs: string
   lastUsedLaunchOption?: LaunchOption
   maxSharpness?: number

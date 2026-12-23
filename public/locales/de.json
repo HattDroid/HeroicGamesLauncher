@@ -1685,10 +1685,6 @@
         "url": "Hier die URL des Spiels einfügen",
         "useragent": "Schreibe hier einen eigenen User-Agent, der für diese Browser-Anwendung/dieses Spiel verwendet werden soll"
       },
-      "import-hint": {
-        "title": "Wichtig! Fügst du ein Spiel von Epic/GOG/Amazon hinzu?",
-        "content": "Verwende diese Funktion NICHT dafür.<br /><3>Logge dich</3> stattdessen im Store ein, suche das Spiel in deiner Bibliothek, öffne den Installationsdialog und klicke auf die Schaltfläche &quot;Spiel importieren&quot;"
-      },
       "images": {
         "heading": "Wähle ein Deckbild für das Spiel aus",
         "preview": "Vorschau",

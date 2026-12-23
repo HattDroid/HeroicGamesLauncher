@@ -47,7 +47,8 @@ import {
   type WineCommandArgs,
   type WineInstallation,
   type WineManagerStatus,
-  type WineVersionInfo
+  type WineVersionInfo,
+  StoreApp
 } from 'common/types'
 import type {
   MissingSideloadGame,
@@ -56,6 +57,7 @@ import type {
 import type {
   CatalogLocaleSettings,
   CatalogProduct,
+  FreeGame,
   GogDealsRegion
 } from './discounts'
 import type { GOGCloudSavesLocation, UserData } from './gog'
@@ -451,6 +453,7 @@ export interface AsyncIPCFunctions {
     hideOwned?: boolean
   ) => Promise<CatalogProduct[]>
   getGogWishlist: () => Promise<string[]>
+  getFreeGames: () => Promise<FreeGame[]>
   getGmgDiscounts: (currencyCode?: string) => Promise<CatalogProduct[]>
   getHumbleDiscounts: (currencyCode?: string) => Promise<CatalogProduct[]>
   'steamgriddb.hasApiKey': () => Promise<boolean>
@@ -482,6 +485,7 @@ export interface AsyncIPCFunctions {
   getRollbackSnapshot: () => Promise<BackupRollbackSnapshot | null>
   rollbackBackup: () => Promise<BackupApplyResult>
   restartApp: () => Promise<void>
+  getStoreApps: () => Promise<StoreApp[]>
   getSideloadPresetArtwork: (presetId: string) => Promise<{
     square: string
     hero: string

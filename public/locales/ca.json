@@ -1490,10 +1490,6 @@
         "url": "Enganxa l'URL del joc aquí",
         "useragent": "Escriviu aquí un agent d'usuari personalitzat per a fer-lo servir en aquesta aplicació/joc de navegador."
       },
-      "import-hint": {
-        "title": "Important! Si vols afegir un joc d'Epic/GOG/Amazon, fes clic aquí.",
-        "content": "No facis servir aquesta funció per a això.<br />En el seu lloc, <3>inicia la sessió</3> a la botiga, cerca el joc a la teva biblioteca, obre el diàleg d'instal·lació i fes clic al botó &quot;Importa un joc&quot;."
-      },
       "step": {
         "finish": "Finalitza",
         "images": "Imatges",

@@ -777,10 +777,6 @@
         "url": "Sem prilepte webovú adresu hry",
         "useragent": "Sem napíšte vlastného useragenta, ktorý sa bude používať v tejto aplikácii/hre prehliadača"
       },
-      "import-hint": {
-        "title": "Dôležité! Pridáte hru z Epic/GOG/Amazon? Kliknite tu!",
-        "content": "Nepoužívajte túto funkciu.<br />Namiesto, <3>log do</3> obchod, hľadať hru vo vašej knižnici, otvorte inštalačný dialóg a kliknite na \"Import Game \" tlačidlo"
-      },
       "step": {
         "compat": "Skontrolujte kompatibilitu",
         "finish": "Dokončiť",

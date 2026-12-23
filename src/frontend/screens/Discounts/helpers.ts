@@ -144,7 +144,7 @@ export const STORE_LABELS: Record<DiscountStore, string> = {
   gmg: 'GMG',
   humble: 'Humble'
 }
-export type StoreTab = 'all' | DiscountStore
+type StoreTab = 'all' | DiscountStore
 
 // PEGI is the most granular of the rating systems GOG returns and covers most
 // of its catalog. We key the age-rating filter off PEGI for simplicity.

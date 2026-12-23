@@ -66,6 +66,7 @@ import {
 import { download, isInstalled } from './wine/runtimes'
 import { getMainWindow } from './main_window'
 import { releaseForGame } from './window_suspend'
+import { followGame } from './follow_game'
 import { getUmuPath, isUmuSupported } from './utils/compatibility_layers'
 import { extractWinePath } from './cloud_saves/paths'
 import { app, powerSaveBlocker } from 'electron'
@@ -101,6 +102,12 @@ import { isEnabled } from './storeManagers/legendary/eos_overlay'
 import { stopAureliaDaemonOnExit } from './storeManagers/steam/aurelia'
 import { Game } from 'common/types/game_manager'
 import { unquotePath } from 'common/utils'
+
+const launches = new Map<string, AbortController>()
+
+/** Ends a game which was started by something else than Zero */
+export const stopFollowedGame = (appName: string) =>
+  launches.get(appName)?.abort()
 
 export const launchEventCallback = async ({
   appName,
@@ -249,10 +256,14 @@ export const launchEventCallback = async ({
   }
 
   let launchErrorMsg: string | undefined = undefined
-  const launchedAt = Date.now()
+  let launchedAt = new Date()
+  let finishedPlayingDate = launchedAt
+  const stop = new AbortController()
+  launches.set(appName, stop)
 
   const launch = async () => {
     await runLaunchScript(gameInfo, gameSettings, 'before', logWriter)
+    launchedAt = new Date()
 
     sendStatus('launching')
 
@@ -283,14 +294,38 @@ export const launchEventCallback = async ({
       return false
     })
     .then(async (started) => {
-      // Scripts and other launchers can end while their game still runs, and
-      // the window would cover it
-      const isOver = Date.now() - launchedAt > 60_000
-      if (isOver || !started) restoreWindow?.()
+      finishedPlayingDate = new Date()
+      const isShort = +finishedPlayingDate - +launchedAt < 60_000
+      const { gameProgram, targetExe } = gameSettings
+      // Links and scripts always start something else
+      const isProgram =
+        runner !== 'sideload' ||
+        /\.exe$/i.test(targetExe || gameInfo.install.executable || '')
+
+      let isOver = true
+      if (
+        isWindows &&
+        started &&
+        !gameInfo.browserUrl &&
+        !stop.signal.aborted &&
+        (isShort || gameProgram)
+      ) {
+        const ended = await followGame({
+          since: launchedAt,
+          seconds: !isShort ? 10 : isProgram ? 45 : 120,
+          program: gameProgram,
+          signal: stop.signal
+        })
+        if (ended) finishedPlayingDate = ended
+        // The window would cover a game which was not found
+        isOver = !!ended || !isShort || isProgram || stop.signal.aborted
+      }
+      if (isOver) restoreWindow?.()
       await runLaunchScript(gameInfo, gameSettings, 'after', logWriter).catch(
         (error) => logError(error, LogPrefix.Backend)
       )
       await logWriter.close()
+      if (launches.get(appName) === stop) launches.delete(appName)
       return started
     })
 
@@ -302,7 +337,6 @@ export const launchEventCallback = async ({
   powerSaveBlocker.stop(displayBlocker)
 
   // Update playtime and last played date
-  const finishedPlayingDate = new Date()
   tsStore.set(`${appName}.lastPlayed`, finishedPlayingDate.toISOString())
   // Playtime of this session in minutes
   const sessionPlaytime =

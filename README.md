@@ -105,6 +105,36 @@ to keep it open next to the page.
 </details>
 
 <details>
+	<summary><b>Starts anything Windows can start, and knows when the game ends</b></summary>
+
+<dl><dd>
+
+- Add a game by its program, script, shortcut or link, such as
+	`uplay://launch/16232/1`, or pick an installed Microsoft Store app from a list. It all
+	fits on one page.
+- When a link, script or launcher starts the game, Zero finds the running game, stays
+	out of the way until it ends, counts the playtime, and Stop ends it.
+- If Zero waits for the wrong program, enter the right one in the settings of the game,
+	under **Advanced**.
+
+</dd></dl>
+
+</details>
+
+<details>
+	<summary><b>Free games: Epic, GOG, Humble and Steam</b></summary>
+
+<dl><dd>
+
+The deals page lists the games you can keep for free right now. Zero can also tell you
+when there is a new one: choose the stores in the general settings. The list comes from
+[LootScraper](https://eikowagenknecht.com/lootscraper/).
+
+</dd></dl>
+
+</details>
+
+<details>
 	<summary><b>Fixes: .bat games, the Stop button, moving games and more</b></summary>
 
 <dl><dd>

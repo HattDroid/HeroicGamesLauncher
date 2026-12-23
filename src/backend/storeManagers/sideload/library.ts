@@ -47,7 +47,7 @@ export default class SideloadLibraryManager implements LibraryManager {
       },
       folder_name:
         providedFolderName ??
-        (executable !== undefined ? dirname(executable) : undefined),
+        (executable ? dirname(executable) : undefined),
       art_cover,
       is_installed,
       art_square,
@@ -59,7 +59,8 @@ export default class SideloadLibraryManager implements LibraryManager {
       ...(presetId ? { presetId } : {}),
       ...(sourcePresetId ? { sourcePresetId } : {}),
       ...(storeGameId ? { storeGameId } : {}),
-      ...(launchUrl ? { launchUrl } : {})
+      // Also when there is none, an edit can replace a link with a program
+      launchUrl
     }
 
     if (isMac && executable?.endsWith('.app')) {

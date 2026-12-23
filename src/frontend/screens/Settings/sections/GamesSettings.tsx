@@ -9,6 +9,7 @@ import {
 } from '../components/wine'
 import {
   AlternativeExe,
+  GameProgram,
   LaunchOptionSelector,
   LauncherArgs,
   PreferedLanguage,
@@ -310,6 +311,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
           {!isDefault && !isBrowserGame && <LaunchDelay />}
           <VerboseLogs />
           <AlternativeExe />
+          <GameProgram />
           <LaunchOptionSelector />
           <LauncherArgs />
         </SettingsCard>

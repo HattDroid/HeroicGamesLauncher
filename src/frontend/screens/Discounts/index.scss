@@ -99,6 +99,17 @@
   overflow: hidden;
 }
 
+.discountsScreen__body--free {
+  grid-template-columns: 1fr;
+}
+
+.discountsScreen__source {
+  align-self: center;
+  color: var(--text-secondary);
+  background: none;
+  text-decoration: underline;
+}
+
 .discountsScreen__main {
   min-width: 0;
   min-height: 0;
@@ -335,6 +346,10 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.discountCard__until {
+  font-size: var(--text-xs);
 }
 
 .discountCard__priceRow {

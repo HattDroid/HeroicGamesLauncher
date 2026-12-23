@@ -1066,10 +1066,6 @@
         "url": "Plak hier de game-URL",
         "useragent": "Schrijf een aangepaste user agent hier om te gebruiken in deze browser applicatie/game"
       },
-      "import-hint": {
-        "content": "Gebruik deze functie daar NIET voor.<br />In plaats daarvan, <3>Log in</3>zoek het spel in jouw bibliotheek in de winkel, open het installatiedialoogvenster en klik op de &quot;Import Game&quot; knop",
-        "title": "Belangrijk! Voeg je een spel toe vanaf Epic/GOG/Amazon? Klik hier!"
-      },
       "step": {
         "compat": "Compatibiliteit controleren",
         "finish": "Gereed",

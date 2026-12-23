@@ -34,6 +34,8 @@ import {
   setupWrapperEnvVars,
   setupWrappers
 } from '../../launcher'
+import { isLink, isStoreApp } from 'common/utils'
+import { spawn } from 'child_process'
 import { access, chmod } from 'fs/promises'
 import shlex from 'shlex'
 import { showDialogBoxModalAuto } from '../../dialog/dialog'
@@ -395,6 +397,23 @@ const openNewBrowserGameWindow = async ({
   })
 }
 
+/** Starts anything Windows can open: links, Store apps, shortcuts, any file */
+async function openWithWindows(target: string) {
+  if (isStoreApp(target) || /^shell:/i.test(target)) {
+    const path = isStoreApp(target) ? `shell:AppsFolder\\${target}` : target
+    const explorer = spawn('explorer.exe', [path], { stdio: 'ignore' })
+    await new Promise((resolve, reject) => {
+      explorer.on('spawn', resolve)
+      explorer.on('error', reject)
+    })
+  } else if (isLink(target)) {
+    await shell.openExternal(target)
+  } else {
+    const error = await shell.openPath(target)
+    if (error) throw new Error(error)
+  }
+}
+
 export async function launchGame(
   game: Game,
   logWriter: LogWriter,
@@ -419,24 +438,23 @@ export async function launchGame(
     }
   }
 
-  // Scanned store games can be launched through the store client via its URL
-  // protocol, but an executable (including one chosen while editing the game)
-  // takes precedence so edits are respected.
+  // An executable takes precedence, so that one chosen in an edit is used
+  const target = executable || launchUrl
+  // Zero can wait for programs and scripts, those are started further below
+  if (isWindows && target && !/\.(exe|com|bat|cmd|lnk)$/i.test(target)) {
+    logInfo(`Opening ${target} for ${appName}`, LogPrefix.Backend)
+    sendGameStatusUpdate({ appName, runner, status: 'playing' })
+    await openWithWindows(target)
+    return true
+  }
   if (launchUrl && !executable) {
-    logInfo(
-      `launching ${appName} through protocol: ${launchUrl}`,
-      LogPrefix.Backend
-    )
-    if (isWindows) {
-      await shell.openExternal(launchUrl)
-    } else {
-      await runWineCommand({
-        gameSettings: settings,
-        commandParts: ['start', launchUrl],
-        wait: false,
-        protonVerb: 'run'
-      })
-    }
+    logInfo(`Opening ${launchUrl} for ${appName}`, LogPrefix.Backend)
+    await runWineCommand({
+      gameSettings: settings,
+      commandParts: ['start', launchUrl],
+      wait: false,
+      protonVerb: 'run'
+    })
     return true
   }
   if (!executable) return false

@@ -1266,10 +1266,6 @@
         "url": "Dán URL trò chơi vào đây",
         "useragent": "Viết tác nhân người dùng tùy chỉnh tại đây để sử dụng trên ứng dụng/trò chơi trình duyệt này"
       },
-      "import-hint": {
-        "content": "KHÔNG sử dụng tính năng này cho mục đích đó.<br />Thay vào đó, hãy <3>đăng nhập vào</3> cửa hàng, tìm trò chơi trong thư viện của bạn, mở hộp thoại cài đặt và nhấp vào nút \"Nhập trò chơi\"",
-        "title": "Quan trọng! Bạn có đang thêm trò chơi từ Epic/GOG/Amazon không? Bấm vào đây!"
-      },
       "step": {
         "compat": "Kiểm tra độ tương thích",
         "finish": "Hoàn thành",

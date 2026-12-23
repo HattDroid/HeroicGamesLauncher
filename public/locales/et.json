@@ -2229,10 +2229,6 @@
         "url": "Asetage mängu URL siia",
         "useragent": "Kirjuta käsitsi User Agent siia, et kasutada seda selle brauseri äpi/mänguga"
       },
-      "import-hint": {
-        "title": "Tähtis! Kas lisate Epic/GOG/Amazoni mängu?",
-        "content": "Ärge kasutage selleks seda funktsiooni.<br />Selle asemel <3>logige sisse</3> poodi, otsige mäng oma varamust üles, avage paigaldusaken ja klikkige nupul &quot;Impordi mäng&quot;"
-      },
       "images": {
         "preview": "Eelvaade",
         "heading": "Valige mängu kaanekunst",

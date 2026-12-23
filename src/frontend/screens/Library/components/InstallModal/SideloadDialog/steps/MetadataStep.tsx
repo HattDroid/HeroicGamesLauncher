@@ -1,6 +1,5 @@
-import { Alert, TextInputField } from 'frontend/components/UI'
-import { Trans, useTranslation } from 'react-i18next'
-import { NavLink } from 'react-router-dom'
+import { TextInputField } from 'frontend/components/UI'
+import { useTranslation } from 'react-i18next'
 import { removeSpecialcharacters } from 'common/utils'
 
 type Props = {
@@ -14,26 +13,10 @@ export default function MetadataStep({
   setTitle,
   platformSelection
 }: Props) {
-  const { t, i18n } = useTranslation('gamepage')
+  const { t } = useTranslation('gamepage')
 
   return (
     <div className="sideloadMetadataForm">
-      <Alert variant="warning" title={t('sideload.import-hint.title')}>
-        <span className="sideloadImportHint">
-          <Trans
-            i18n={i18n}
-            i18nKey="sideload.import-hint.content"
-            ns="gamepage"
-            shouldUnescape
-          >
-            Do NOT use this feature for that.
-            <br />
-            Instead, <NavLink to={'/login'}>log into</NavLink> the store, look
-            for the game in your library, open the installation dialog, and
-            click the &quot;Import Game&quot; button
-          </Trans>
-        </span>
-      </Alert>
       <TextInputField
         label={t('sideload.info.title')}
         placeholder={t('sideload.placeholder.title')}

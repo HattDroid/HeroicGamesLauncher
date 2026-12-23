@@ -1449,10 +1449,6 @@
         "url": "Cole a URL do jogo aqui",
         "useragent": "Escreva aqui um \"user agent\" personalizado para ser usado neste app/jogo de navegador"
       },
-      "import-hint": {
-        "title": "Importante! Você está adicionando um jogo da Epic/GOG/Amazon? Clique aqui!",
-        "content": "NÃO utilize essa função para isso.<br />Em vez disso, <3>faça o login</3> na loja, procure pelo jogo na sua biblioteca, abra o diálogo de instalação, e clique no botão &quot;Importar Jogo&quot;"
-      },
       "step": {
         "compat": "Verificar compatibilidade",
         "finish": "Terminar",

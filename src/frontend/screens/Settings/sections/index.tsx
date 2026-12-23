@@ -61,6 +61,7 @@ import ContextProvider from 'frontend/state/ContextProvider'
 import {
   DefaultInstallPath,
   DownloadUnits,
+  FreeGameNotifications,
   LaunchDelay,
   LibraryTopSection,
   Logo,
@@ -224,6 +225,7 @@ export function GeneralSettings() {
         <StartInConsoleMode />
         <RememberConsoleMode />
         <HideChangelogOnStartup />
+        <FreeGameNotifications />
       </SettingsCard>
 
       <SettingsCard glyph={ShieldCheck} title={t('settings.section.privacy')}>

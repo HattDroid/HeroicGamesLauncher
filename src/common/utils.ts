@@ -28,6 +28,14 @@ export const availablePlatforms = (
 /** Older settings have paths in single quotes. The others belong to the path */
 export const unquotePath = (path: string) => path.replace(/^'(.*)'$/, '$1')
 
+/** Id of an installed Microsoft Store app, such as `Name_8wekyb3d8bbwe!App` */
+export const isStoreApp = (target: string) =>
+  /^[\w.-]+_[a-z\d]{13}!\S+$/i.test(target)
+
+/** Whether something is started by its address instead of being a file */
+export const isLink = (target: string) =>
+  /^[a-z][\w+.-]+:/i.test(target) || isStoreApp(target)
+
 // The folders of games are named with it. Nile does the same in its own source,
 // so both have to be changed together
 export const removeSpecialcharacters = (text: string) =>

@@ -1435,10 +1435,6 @@
         "url": "Pega el enlace web del juego aquí",
         "useragent": "Escriba aquí un agente de usuario personalizado que se utilizará en esta aplicación/juego del navegador"
       },
-      "import-hint": {
-        "content": "NO utilizar esta función para eso.<br />En vez, <3>inicia sesión</3> en la tienda, busca el juego en tu librería, abre el diálogo de instalación, y presiona en el botón de &quot;Importar Juego&quot;",
-        "title": "¡Importante! ¿Estás añadiendo un juego de Epic/GOG/Amazon? ¡Presiona aquí!"
-      },
       "step": {
         "compat": "Verificar compatibilidad",
         "finish": "Finalizar",

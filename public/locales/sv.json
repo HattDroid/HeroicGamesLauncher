@@ -1782,10 +1782,6 @@
         "url": "Klistra in spelets webbadress",
         "useragent": "Ange vilken användaragent som ska användas för det här webbaserade programmet eller spelet"
       },
-      "import-hint": {
-        "title": "Viktigt! Lägger du till ett spel från Epic, GOG eller Amazon?",
-        "content": "Använd inte den här funktionen för det.<br /><3>Logga in</3> i butiken, leta upp spelet i ditt bibliotek, öppna installationsdialogen och klicka på ”Importera spel”."
-      },
       "images": {
         "preview": "Förhandsvisning",
         "heading": "Välj spelomslag",

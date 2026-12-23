@@ -40,6 +40,32 @@ export const AlternativeExe = () => {
   )
 }
 
+export const GameProgram = () => {
+  const { t } = useTranslation()
+  const { platform } = useContext(ContextProvider)
+  const { isDefault, gameInfo } = useContext(SettingsContext)
+  const [program, setProgram] = useSetting('gameProgram', '')
+
+  if (
+    isDefault ||
+    platform !== 'win32' ||
+    gameInfo?.install.platform === 'Browser'
+  ) {
+    return <></>
+  }
+
+  return (
+    <TextInputField
+      htmlId="gameProgram"
+      label={t('setting.game-program.label')}
+      info={t('setting.game-program.info')}
+      placeholder="game.exe"
+      value={program ?? ''}
+      onChange={setProgram}
+    />
+  )
+}
+
 const Script = ({
   setting,
   htmlId,

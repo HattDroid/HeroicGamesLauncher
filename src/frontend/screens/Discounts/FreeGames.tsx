@@ -1,0 +1,103 @@
+import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+
+import type { FreeGame } from 'common/types/discounts'
+import fallbackImage from 'frontend/assets/fallback_card.png'
+import EpicLogo from 'frontend/assets/epic-logo.svg?react'
+import GOGLogo from 'frontend/assets/gog-logo.svg?react'
+import HumbleLogo from 'frontend/assets/humble-logo.svg?react'
+import SteamLogo from 'frontend/assets/steam-logo.svg?react'
+import { CachedImage, UpdateComponent } from 'frontend/components/UI'
+
+const SOURCE = 'https://eikowagenknecht.com/lootscraper/'
+const LOGOS = {
+  epic: EpicLogo,
+  gog: GOGLogo,
+  humble: HumbleLogo,
+  steam: SteamLogo
+}
+
+function FreeGameCard({ game }: { game: FreeGame }) {
+  const { t, i18n } = useTranslation()
+  const { title, image, store, until, url } = game
+  const Logo = LOGOS[store]
+
+  return (
+    <button
+      type="button"
+      className="discountCard discountCard--landscape"
+      onClick={() => window.api.openExternalUrl(url)}
+      title={title}
+    >
+      <div className="discountCard__cover">
+        <CachedImage
+          className="discountCard__image"
+          src={image || fallbackImage}
+          fallback={fallbackImage}
+          alt={title}
+        />
+        <span className="discountCard__storeIcon">
+          <Logo />
+        </span>
+      </div>
+      <div className="discountCard__info">
+        <span className="discountCard__title">{title}</span>
+        {until && (
+          <span className="discountCard__until">
+            {t('discounts.free.until', {
+              date: new Date(until).toLocaleString(
+                i18n.language.replace('_', '-'),
+                { dateStyle: 'medium', timeStyle: 'short' }
+              )
+            })}
+          </span>
+        )}
+      </div>
+    </button>
+  )
+}
+
+export default function FreeGames() {
+  const { t } = useTranslation()
+  const [games, setGames] = useState<FreeGame[]>()
+  const [failed, setFailed] = useState(false)
+
+  useEffect(() => {
+    window.api
+      .getFreeGames()
+      .then(setGames)
+      .catch((error) => {
+        window.api.logError(`${error}`)
+        setFailed(true)
+      })
+  }, [])
+
+  if (!games && !failed) {
+    return <UpdateComponent message={t('discounts.free.loading')} />
+  }
+
+  return (
+    <div className="discountsScreen__body discountsScreen__body--free">
+      <div className="discountsScreen__main">
+        {games?.length ? (
+          <div className="discountsScreen__grid">
+            {games.map((game) => (
+              <FreeGameCard key={game.id} game={game} />
+            ))}
+          </div>
+        ) : (
+          <p className="discountsScreen__message">
+            {failed ? t('discounts.free.error') : t('discounts.free.empty')}
+          </p>
+        )}
+        <button
+          type="button"
+          className="discountsScreen__source"
+          onClick={() => window.api.openExternalUrl(SOURCE)}
+        >
+          {t('discounts.free.source')}
+        </button>
+      </div>
+    </div>
+  )
+}

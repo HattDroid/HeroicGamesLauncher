@@ -2187,10 +2187,6 @@
         "url": "Ide illeszd be a játék webcímét",
         "useragent": "Írj ide egy egyéni felhasználói ügynököt, amelyet ehhez a böngészős alkalmazáshoz/játékhoz használsz"
       },
-      "import-hint": {
-        "title": "Fontos! Épp egy játékot adsz hozzá az Epicről/GOG-ról/Amazonról?",
-        "content": "NE használd erre ezt a funkciót.<br />Helyette <3>jelentkezz be</3> az áruházba, keresd meg a játékot a könyvtáradban, nyisd meg a telepítési párbeszédablakot, és kattints a „Játék importálása” gombra."
-      },
       "images": {
         "preview": "Előnézet",
         "heading": "Játékborító kiválasztása",

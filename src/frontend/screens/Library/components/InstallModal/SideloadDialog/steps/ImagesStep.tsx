@@ -1,5 +1,5 @@
 import { SgdbKeyHint } from 'frontend/components/UI/EditGameDialog'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import classNames from 'classnames'
 import {
   CachedImage,
@@ -47,15 +47,19 @@ export default function ImagesStep({
   const [imageLoading, setImageLoading] = useState(false)
   const [sgdbTarget, setSgdbTarget] = useState<'cover' | 'square' | null>(null)
 
+  const currentImage = useRef(imageUrl)
+  currentImage.current = imageUrl
+  const foundImage = useRef('')
+
+  // Follows the title, until the user picks an image
   useEffect(() => {
-    searchImage()
-  }, [])
+    if (!title || title === t('sideload.field.title')) return
+    const timer = setTimeout(() => void searchImage(), 600)
+    return () => clearTimeout(timer)
+  }, [title])
 
   async function searchImage() {
-    if (hasSgdbKey) {
-      if (!imageUrl) setSgdbTarget('square')
-      return
-    }
+    if (currentImage.current !== foundImage.current) return
     setSearching(true)
 
     try {
@@ -64,7 +68,12 @@ export default function ImagesStep({
         { signal: AbortSignal.timeout(3500) }
       )
       const image: unknown = await response.json()
-      if (typeof image === 'string' && image.startsWith('http')) {
+      if (
+        typeof image === 'string' &&
+        image.startsWith('http') &&
+        currentImage.current === foundImage.current
+      ) {
+        foundImage.current = image
         setImageUrl(image)
       }
     } catch (error) {

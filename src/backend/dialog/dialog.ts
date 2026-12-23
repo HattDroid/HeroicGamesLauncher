@@ -46,15 +46,17 @@ type NotifyType = {
   body: string
 }
 
-export function notify({ body, title }: NotifyType) {
+export function notify(
+  { body, title }: NotifyType,
+  onClick = () => getMainWindow()?.show()
+) {
   if (Notification.isSupported() && !isSteamDeckGameMode) {
-    const mainWindow = getMainWindow()
     const notify = new Notification({
       body,
       title
     })
 
-    notify.on('click', () => mainWindow?.show())
+    notify.on('click', onClick)
     notify.show()
   }
 }

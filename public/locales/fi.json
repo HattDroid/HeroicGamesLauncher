@@ -1455,10 +1455,6 @@
         "url": "Liitä pelin URL-osoite tähän",
         "useragent": "Tähän laitetaan vaihtoehtoinen selaimen tunnistetieto tälle sovellukselle/pelille"
       },
-      "import-hint": {
-        "content": "Älä käytä tätä ominaisuutta siihen.<br/>Sen sijaan, <3>kirjaudu</3> kauppaan, etsi peli kirjastostasi, avaa asennusdialogi, ja klikkaa &quot;Tuo peli&quot; painiketta",
-        "title": "Tärkeää! Oletko lisäämässä peliä Epic/GOG/Amazon palvelusta? Klikkaa tästä!"
-      },
       "step": {
         "compat": "Tarkista yhteensopivuus",
         "finish": "Viimeistele",

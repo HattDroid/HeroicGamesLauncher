@@ -17,6 +17,7 @@ import {
 import Button from 'frontend/components/UI/Button'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import WindowsTarget from './WindowsTarget'
 
 type Props = {
   setGameUrl: (val: string) => void
@@ -31,6 +32,7 @@ type Props = {
   setSelectedExe: (val: string) => void
   selectedExe: string
   fileFilters: (installPlatform: InstallPlatform) => Electron.FileFilter[]
+  suggestTitle: (title: string) => void
   launcherMode?: boolean
   presetTitle?: string
 }
@@ -48,6 +50,7 @@ export default function FinishStep({
   setCustomUserAgent,
   setLaunchFullScreen,
   fileFilters,
+  suggestTitle,
   launcherMode = false,
   presetTitle
 }: Props) {
@@ -74,7 +77,14 @@ export default function FinishStep({
 
   return (
     <div className="sideloadFinish">
-      {showSideloadExe && (
+      {showSideloadExe && window.platform === 'win32' && !launcherMode && (
+        <WindowsTarget
+          target={selectedExe}
+          setTarget={setSelectedExe}
+          suggestTitle={suggestTitle}
+        />
+      )}
+      {showSideloadExe && (window.platform !== 'win32' || launcherMode) && (
         <>
           {launcherMode && (
             <Alert variant="warning">

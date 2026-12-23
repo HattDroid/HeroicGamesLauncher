@@ -13,6 +13,7 @@ import { SegmentedControl } from 'frontend/components/UI/layout'
 import { SelectField } from 'frontend/components/UI/fields'
 import ContextProvider from 'frontend/state/ContextProvider'
 import DiscountFilters from './Filters'
+import FreeGames from './FreeGames'
 import {
   DEFAULT_FILTERS,
   filterProducts,
@@ -25,7 +26,6 @@ import {
   saveFilters,
   STORE_LABELS,
   type Filters,
-  type StoreTab,
   type View
 } from './helpers'
 import { DiscountCard, DiscountPagination } from './results'
@@ -116,6 +116,7 @@ export default function Discounts() {
   const [wishlist, setWishlist] = useState(new Set<string>())
   const [filters, setFilters] = useState(loadFilters)
   const [page, setPage] = useState(1)
+  const [showFree, setShowFree] = useState(false)
 
   const updateFilters = (changed: Partial<Filters & View>) => {
     setFilters((previous) => ({ ...previous, ...changed }))
@@ -315,38 +316,42 @@ export default function Discounts() {
 
   return (
     <div className="discountsScreen">
-      <DismissibleBanner
-        storageKey="deals-affiliate-notice-dismissed"
-        title={t('discounts.affiliate.title')}
-      >
-        {t('discounts.affiliate.message')}
-      </DismissibleBanner>
+      {!showFree && (
+        <DismissibleBanner
+          storageKey="deals-affiliate-notice-dismissed"
+          title={t('discounts.affiliate.title')}
+        >
+          {t('discounts.affiliate.message')}
+        </DismissibleBanner>
+      )}
       <div className="discountsScreen__topbar">
         <h2 className="discountsScreen__header">{t('discounts.titleMulti')}</h2>
 
-        {tab.stores.length > 1 && (
-          <SegmentedControl
-            className="discountsScreen__storeTabs"
-            aria-label={t('discounts.tabs.label')}
-            value={storeTab}
+        <SegmentedControl
+          className="discountsScreen__storeTabs"
+          aria-label={t('discounts.tabs.label')}
+          value={showFree ? 'free' : storeTab}
+          onChange={(value) => {
+            setShowFree(value === 'free')
+            if (value === 'free') return
             // each tab has its own scale of prices and years
-            onChange={(value) =>
-              updateFilters({
-                storeTab: value,
-                priceRange: null,
-                releaseYearRange: null
-              })
-            }
-            items={(['all', ...tab.stores] as StoreTab[]).map((value) => ({
-              value,
-              label:
-                value === 'all' ? t('discounts.tabs.all') : STORE_LABELS[value]
-            }))}
-          />
-        )}
+            updateFilters({
+              storeTab: value,
+              priceRange: null,
+              releaseYearRange: null
+            })
+          }}
+          items={(['all', ...tab.stores, 'free'] as const).map((value) => ({
+            value,
+            label:
+              value === 'all' || value === 'free'
+                ? t(`discounts.tabs.${value}`)
+                : STORE_LABELS[value]
+          }))}
+        />
       </div>
 
-      {getContent()}
+      {showFree ? <FreeGames /> : getContent()}
     </div>
   )
 }

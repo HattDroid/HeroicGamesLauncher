@@ -11,6 +11,8 @@ import {
   SettingRow,
   TextInputField
 } from 'frontend/components/UI'
+import { FilterOption, FilterOptionList } from 'frontend/components/UI/fields'
+import { FREE_GAME_STORES } from 'common/types/discounts'
 import {
   useContext,
   useEffect,
@@ -260,6 +262,40 @@ export const LaunchDelay = () => {
         </option>
       ))}
     </SelectField>
+  )
+}
+
+const FREE_GAME_STORE_NAMES = {
+  epic: 'Epic Games',
+  gog: 'GOG',
+  humble: 'Humble Bundle',
+  steam: 'Steam'
+}
+
+export const FreeGameNotifications = () => {
+  const { t } = useTranslation()
+  const [stores, setStores] = useSetting('freeGameNotifications', [])
+
+  return (
+    <div className="Field" id="freeGameNotifications">
+      <span>{t('setting.free-games.title')}</span>
+      <FilterOptionList>
+        {FREE_GAME_STORES.map((store) => (
+          <FilterOption
+            key={store}
+            label={FREE_GAME_STORE_NAMES[store]}
+            checked={stores.includes(store)}
+            onChange={() =>
+              setStores(
+                stores.includes(store)
+                  ? stores.filter((name) => name !== store)
+                  : [...stores, store]
+              )
+            }
+          />
+        ))}
+      </FilterOptionList>
+    </div>
   )
 }
 

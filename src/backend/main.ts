@@ -38,6 +38,7 @@ import {
   sendFrontendMessage
 } from 'backend/ipc'
 import 'backend/discounts'
+import { initFreeGames } from 'backend/discounts/free_games'
 import 'backend/importExport/ipc_handler'
 import { cpus } from 'os'
 import { existsSync, readdirSync, readFileSync } from 'graceful-fs'
@@ -108,7 +109,12 @@ import {
 import {
   gameInfoStore
 } from 'backend/storeManagers/legendary/electronStores'
-import { launchEventCallback, runWineCommand, validWine } from './launcher'
+import {
+  launchEventCallback,
+  runWineCommand,
+  stopFollowedGame,
+  validWine
+} from './launcher'
 import { initQueue } from './downloadmanager/downloadqueue'
 import {
   initOnlineMonitor,
@@ -145,6 +151,7 @@ import {
   getPresetStatuses,
   runPresetInstaller
 } from './storeManagers/sideload/presets'
+import { getStoreApps } from './storeManagers/sideload/store_apps'
 import { addScannedGames, scanPresetGames } from './storeManagers/sideload/scan'
 import {
   setGameOverrides,
@@ -520,6 +527,7 @@ addOneTimeListener('frontendReady', () => {
   // skip the download queue if we are running in CLI mode
   if (isCLINoGui) return
 
+  initFreeGames()
   setTimeout(() => {
     logInfo('Starting the Download Queue', LogPrefix.Backend)
     initQueue()
@@ -1059,6 +1067,7 @@ addHandler(
 )
 
 addHandler('kill', async (event, appName, runner) => {
+  stopFollowedGame(appName)
   callAbortController(appName)
   return getGame(appName, runner).stop()
 })
@@ -1250,6 +1259,8 @@ addListener('setTitleBarOverlay', (e, args) =>
 addListener('addNewApp', (e, args) =>
   libraryManagerMap['sideload'].addNewApp(args)
 )
+
+addHandler('getStoreApps', async () => getStoreApps())
 
 addHandler('getSideloadPresetArtwork', async (e, presetId) =>
   getPresetArtwork(presetId)

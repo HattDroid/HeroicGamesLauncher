@@ -2262,10 +2262,6 @@
       "field": {
         "title": "Teideal"
       },
-      "import-hint": {
-        "title": "Tábhachtach! An bhfuil cluiche ó Epic/GOG/Amazon á chur agat?",
-        "content": "NÁ húsáid an ghné seo chuige sin.<br />Ina áit sin, <3>logáil isteach</3> sa siopa, cuardaigh an cluiche i do leabharlann, oscail an dialóg suiteála, agus cliceáil an cnaipe &quot;Iompórtáil Cluiche&quot;"
-      },
       "info": {
         "broser": "BrabhsálaíURL",
         "exe": "Roghnaigh Inrite",

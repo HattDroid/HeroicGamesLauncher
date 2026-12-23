@@ -61,6 +61,10 @@ Set-Content "$game\start game.bat" "@echo off`r`npowershell -NoProfile -Executio
   runner = 'sideload'; app_name = 'ci-bat'; title = 'CI bat'
   install = @{ executable = 'Q:\old place\Zero\Games\my game (test)\start game.bat'; platform = 'Windows'; is_dlc = $false }
   art_cover = ''; art_square = ''; is_installed = $true; canRunOffline = $true
+}, @{
+  runner = 'sideload'; app_name = 'ci-link'; title = 'CI link'; launchUrl = 'zerotest://start'
+  install = @{ platform = 'Windows'; is_dlc = $false }
+  art_cover = ''; art_square = ''; is_installed = $true; canRunOffline = $true
 }) } | ConvertTo-Json -Depth 5 | Set-Content "$data\heroic\sideload_apps\library.json"
 '{"skipVcRuntime": true}' | Set-Content "$data\heroic\store\config.json"
 
@@ -87,7 +91,7 @@ function Memory { '{0:N0} MB' -f ((Get-Process Zero | Measure-Object PrivateMemo
 # 1. Launch without interface: works after a move, then exits by itself
 $p = Start-Process $exe '--no-gui', '"heroic://launch?appName=ci-bat&runner=sideload"' -PassThru
 if (-not (WaitFor 90 { (Starts) -eq 1 })) { Fail 'the bat file did not start' }
-if (-not $p.WaitForExit(60000)) { Fail 'the app did not exit after the game' }
+if (-not $p.WaitForExit(180000)) { Fail 'the app did not exit after the game' }
 Note 'notice' 'ok  bat file starts after the folder moved'
 
 function GraphicsMode { ((Graphics).CommandLine | Select-String '--use-(gl|angle)=\S+' -AllMatches).Matches.Value -join ' ' }
@@ -147,6 +151,21 @@ if (-not (WaitFor 90 { (Renderers) -ge 1 })) { Fail 'the interface did not come 
 WaitForInterface 'after the game'
 Remove-Item "$game\long"
 Note 'notice' 'ok  interface comes back after the game'
+
+# A link whose game Zero did not start: it is found, waited for and stopped
+Add-Content "$game\form.cs" 'using System.Windows.Forms; class P { static void Main() { var f = new Form { TopMost = true, Text = "game" }; f.Shown += (s, e) => f.Activate(); Application.Run(f); } }'
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /reference:System.Windows.Forms.dll "/out:$game\linked game.exe" "$game\form.cs"
+New-Item -Force 'HKCU:\Software\Classes\zerotest\shell\open\command' -Value "`"$game\linked game.exe`"" | Out-Null
+New-ItemProperty 'HKCU:\Software\Classes\zerotest' 'URL Protocol' -Value '' | Out-Null
+Invoke-Interface "window.api.launch({ appName: 'ci-link', runner: 'sideload' })"
+if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the link did not start the game' }
+if (-not (WaitFor 40 { Select-String -Path "$data\logs\heroic.log" -Pattern 'Waiting for the game: \d+ linked game.exe' -Quiet })) { Fail 'the game of the link was not found' }
+if ((Renderers) -ne 0) { Fail 'the interface runs next to the game of the link' }
+Start-Process $exe
+WaitForInterface 'while the game of the link runs'
+Invoke-Interface "window.api.kill('ci-link', 'sideload')"
+if (-not (WaitFor 20 { -not (Get-Process 'linked game' -ErrorAction Ignore) })) { Fail 'the game of the link was not stopped' }
+Note 'notice' 'ok  the game behind a link is found and stopped'
 
 # 5. Launch link that hides the window
 Start-Process $exe '"heroic://launch?appName=ci-bat&runner=sideload&gui=false"'

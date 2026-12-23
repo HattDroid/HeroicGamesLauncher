@@ -523,9 +523,17 @@
       },
       "tabs": {
         "all": "All stores",
+        "free": "Free games",
         "label": "Store"
       },
-      "titleMulti": "Deals"
+      "titleMulti": "Deals",
+      "free": {
+        "empty": "No free games right now.",
+        "error": "Could not load the free games. Please try again later.",
+        "loading": "Loading free games...",
+        "source": "Found by LootScraper, by Eiko Wagenknecht",
+        "until": "Free until {{date}}"
+      }
     },
     "dlc": {
       "actions": "Actions",
@@ -1050,6 +1058,7 @@
         },
         "reparing": "Finished repairing"
       },
+      "free-game": "Free to keep right now. Click to open the store page.",
       "import": {
         "failed": "Importing failed"
       },
@@ -1626,6 +1635,13 @@
         "reset": "Back to red",
         "restart": "Restart Zero to give Zero.exe the new icon. The window and the taskbar already have it.",
         "title": "Program icon"
+      },
+      "game-program": {
+        "info": "Zero finds the running game by itself, also when a link, script or launcher starts it. If it waits for the wrong program or for none, enter the name shown in the Details tab of the Task Manager.",
+        "label": "Program of the game"
+      },
+      "free-games": {
+        "title": "Notify me about new free games on"
       }
     },
     "settings": {
@@ -2469,10 +2485,6 @@
         "preview": "Preview",
         "subheading": "Pick a square cover and a hero banner, or search SteamGridDB"
       },
-      "import-hint": {
-        "content": "Do NOT use this feature for that.<br />Instead, <3>log into</3> the store, look for the game in your library, open the installation dialog, and click the &quot;Import Game&quot; button",
-        "title": "Important! Are you adding a game from Epic/GOG/Amazon?"
-      },
       "info": {
         "broser": "BrowserURL",
         "cover-hint": "Cover/Hero Art (click on the image to search on SteamGridDB)",
@@ -2490,6 +2502,8 @@
           "title": "No shortcuts found"
         },
         "proton-shortcuts": "Detected software",
+        "store-app": "Or an installed Microsoft Store app",
+        "target": "What to start: a program, script, shortcut or link",
         "title": "Game/App Title",
         "useragent": "Custom User Agent"
       },
@@ -2499,6 +2513,8 @@
       },
       "placeholder": {
         "image": "Paste an URL of an Image or select one from your computer",
+        "store-app": "Choose an app",
+        "target": "C:\\Games\\game.exe or uplay://launch/16232/1",
         "title": "Add a title to your Game/App",
         "url": "Paste the Game URL here",
         "useragent": "Write a custom user agent here to be used on this browser app/game"

@@ -474,14 +474,6 @@
   gap: var(--space-md);
 }
 
-.sideloadImportHint {
-  line-height: 1.5;
-
-  a {
-    text-decoration: underline;
-  }
-}
-
 .sideloadImagesStep {
   display: flex;
   flex-direction: row;
@@ -662,7 +654,9 @@
 
 .sideloadFinish {
   display: flex;
-  height: 100%;
+  &:only-child {
+    height: 100%;
+  }
   flex-direction: column;
   justify-content: center;
   gap: var(--space-md);

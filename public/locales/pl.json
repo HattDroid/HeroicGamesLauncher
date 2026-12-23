@@ -2239,10 +2239,6 @@
         "url": "Wklej adres URL gry",
         "useragent": "Wpisz niestandardowy User Agent, który będzie używany w przeglądarkowej aplikacji/grze"
       },
-      "import-hint": {
-        "title": "Uwaga! Czy dodajesz grę z Epic/GOG/Amazon?",
-        "content": "NIE używaj do tego tej funkcjonalności.<br />. Zamiast tego <3>zaloguj się</3> do sklepu, poszukaj gry w swojej bibliotece, otwórz okno dialogowe instalacji i kliknij przycisk &quot;Import Game&quot;"
-      },
       "images": {
         "heading": "Wybierz okładkę gry",
         "preview": "Podgląd",
