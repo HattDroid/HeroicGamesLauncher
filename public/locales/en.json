@@ -531,7 +531,7 @@
         "empty": "No free games right now.",
         "error": "Could not load the free games. Please try again later.",
         "loading": "Loading free games...",
-        "source": "Found by LootScraper, by Eiko Wagenknecht",
+        "source": "Free games found by GamerPower.com",
         "until": "Free until {{date}}"
       }
     },

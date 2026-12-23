@@ -8,78 +8,70 @@ import { GlobalConfig } from 'backend/config'
 import { notify } from 'backend/dialog/dialog'
 import { addHandler } from 'backend/ipc'
 import { logWarning, LogPrefix } from 'backend/logger'
-import {
-  FREE_GAME_STORES,
-  type FreeGame,
-  type FreeGameStore
-} from 'common/types/discounts'
+import { FREE_GAME_STORES, type FreeGame } from 'common/types/discounts'
 
-// The feeds of LootScraper, https://eikowagenknecht.com/lootscraper/
-const FEED_URL = 'https://feed.phenx.de/lootscraper'
+// The official list for programs, https://www.gamerpower.com/api-read
+const LIST_URL =
+  'https://www.gamerpower.com/api/giveaways?platform=pc&type=game'
 const CACHE_MS = 60 * 60_000
 const CHECK_MS = 6 * 60 * 60_000
 
-const ENTITIES: Record<string, string> = {
-  lt: '<',
-  gt: '>',
-  quot: '"',
-  apos: "'",
-  amp: '&'
-}
-const decode = (text = '') =>
-  text.replace(/&(#x?)?(\w+);/gi, (all: string, type: string, value: string) =>
-    type
-      ? String.fromCodePoint(parseInt(value, type.length === 2 ? 16 : 10))
-      : (ENTITIES[value] ?? all)
-  )
+const requestOptions = () => ({
+  timeout: 15_000,
+  headers: { 'User-Agent': `ZeroGameLauncher/${app.getVersion()}` }
+})
 
-export function parseFeed(feed: string, store: FreeGameStore): FreeGame[] {
-  return feed
-    .split('<entry>')
-    .slice(1)
-    .flatMap((entry): FreeGame[] => {
-      const find = (pattern: RegExp) => decode(pattern.exec(entry)?.[1])
-      const id = find(/<id>(.*?)<\/id>/)
-      const url = find(/<link href="(.*?)"/)
-      if (!id || !url.startsWith('https://')) return []
-      const until = find(/valid to:<\/b> (\d{4}-\d\d-\d\d \d\d:\d\d)/)
-      // "Epic Games (Game, PC) - Title"
-      const title = find(/<title>(.*?)<\/title>/).replace(/^.*?\) - /, '')
-      return [
-        {
-          id,
-          store,
-          url,
-          title,
-          image: find(/<img src="(.*?)"/),
-          until: until && `${until.replace(' ', 'T')}Z`
-        }
-      ]
+interface Giveaway {
+  id: number
+  title: string
+  platforms: string
+  image: string
+  open_giveaway_url: string
+  end_date: string
+}
+
+/** Titles look like "Name (Epic Games) Giveaway" */
+export function parseGiveaway(giveaway: Giveaway): FreeGame[] {
+  const { id, title, platforms, image, open_giveaway_url, end_date } = giveaway
+  const source = `${title.slice(title.lastIndexOf('('))} ${platforms}`
+  const name = /\b(epic|gog|humble|steam)\b/i.exec(source)?.[1].toLowerCase()
+  const store = FREE_GAME_STORES.find((known) => known === name)
+  if (!store || !open_giveaway_url.startsWith('https://')) return []
+  return [
+    {
+      id: `${id}`,
+      store,
+      url: open_giveaway_url,
+      title: title.replace(/ \([^()]*\)[^()]*$/, ''),
+      image,
+      // "2027-01-03 23:59:00" or "N/A"
+      until: /^\d{4}-\d\d-\d\d/.exec(end_date)?.[0] ?? ''
+    }
+  ]
+}
+
+/** The links lead to the store through the site of the list */
+async function withStoreLink(game: FreeGame): Promise<FreeGame> {
+  try {
+    const { headers } = await axios.head(game.url, {
+      ...requestOptions(),
+      maxRedirects: 0,
+      validateStatus: () => true
     })
+    const url = `${headers.location}`
+    return url.startsWith('https://') ? { ...game, url } : game
+  } catch {
+    return game
+  }
 }
 
 let cached: { at: number; games: Promise<FreeGame[]> } | undefined
 
 async function fetchGames() {
-  const feeds = await Promise.allSettled(
-    FREE_GAME_STORES.map(async (store) => {
-      const url = `${FEED_URL}_${store}_game.xml`
-      const { data } = await axios.get<string>(url, {
-        responseType: 'text',
-        timeout: 15_000,
-        headers: { 'User-Agent': `ZeroGameLauncher/${app.getVersion()}` }
-      })
-      return parseFeed(data, store)
-    })
-  )
-  const failed = feeds.filter((feed) => feed.status === 'rejected')
-  for (const { reason } of failed) {
-    logWarning(['Could not load free games:', reason], LogPrefix.Backend)
-  }
-  if (failed.length === feeds.length) throw new Error('No feed could be loaded')
-  return feeds.flatMap((feed) =>
-    feed.status === 'fulfilled' ? feed.value : []
-  )
+  const { data } = await axios.get<Giveaway[]>(LIST_URL, requestOptions())
+  // Without any giveaway it is a message
+  const giveaways = Array.isArray(data) ? data : []
+  return Promise.all(giveaways.flatMap(parseGiveaway).map(withStoreLink))
 }
 
 async function getFreeGames(): Promise<FreeGame[]> {
@@ -88,11 +80,11 @@ async function getFreeGames(): Promise<FreeGame[]> {
     cached = { at: Date.now(), games }
     games.catch(() => (cached = undefined))
   }
-  const now = new Date().toISOString()
-  return (await cached.games).filter(({ until }) => !until || until > now)
+  const today = new Date().toISOString().slice(0, 10)
+  return (await cached.games).filter(({ until }) => !until || until >= today)
 }
 
-const seenStore = new CacheStore<string[]>('free_games', null)
+const seenStore = new CacheStore<string[]>('free_giveaways', null)
 
 /** Shows a notification for every game which was not there the last time */
 async function checkFreeGames(isSilent = false) {

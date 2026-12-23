@@ -128,7 +128,7 @@ to keep it open next to the page.
 
 The deals page lists the games you can keep for free right now. Zero can also tell you
 when there is a new one: choose the stores in the general settings. The list comes from
-[LootScraper](https://eikowagenknecht.com/lootscraper/).
+[GamerPower](https://www.gamerpower.com).
 
 </dd></dl>
 

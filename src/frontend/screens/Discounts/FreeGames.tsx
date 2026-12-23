@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
 
 import type { FreeGame } from 'common/types/discounts'
 import fallbackImage from 'frontend/assets/fallback_card.png'
@@ -9,7 +10,10 @@ import HumbleLogo from 'frontend/assets/humble-logo.svg?react'
 import SteamLogo from 'frontend/assets/steam-logo.svg?react'
 import { CachedImage, UpdateComponent } from 'frontend/components/UI'
 
-const SOURCE = 'https://eikowagenknecht.com/lootscraper/'
+const SOURCE = 'https://www.gamerpower.com'
+// Zero keeps the logins of these stores. Keys can come from any other site.
+const OPENS_IN_ZERO =
+  /^https:\/\/([\w-]+\.)*(epicgames|gog|steampowered)\.com\//
 const LOGOS = {
   epic: EpicLogo,
   gog: GOGLogo,
@@ -19,14 +23,23 @@ const LOGOS = {
 
 function FreeGameCard({ game }: { game: FreeGame }) {
   const { t, i18n } = useTranslation()
+  const navigate = useNavigate()
   const { title, image, store, until, url } = game
   const Logo = LOGOS[store]
+
+  const open = () => {
+    if (OPENS_IN_ZERO.test(url)) {
+      void navigate(`/store-page?store-url=${encodeURIComponent(url)}`)
+    } else {
+      window.api.openExternalUrl(url)
+    }
+  }
 
   return (
     <button
       type="button"
       className="discountCard discountCard--landscape"
-      onClick={() => window.api.openExternalUrl(url)}
+      onClick={open}
       title={title}
     >
       <div className="discountCard__cover">
@@ -45,9 +58,9 @@ function FreeGameCard({ game }: { game: FreeGame }) {
         {until && (
           <span className="discountCard__until">
             {t('discounts.free.until', {
-              date: new Date(until).toLocaleString(
+              date: new Date(until).toLocaleDateString(
                 i18n.language.replace('_', '-'),
-                { dateStyle: 'medium', timeStyle: 'short' }
+                { dateStyle: 'medium', timeZone: 'UTC' }
               )
             })}
           </span>

@@ -1,4 +1,4 @@
-import { parseFeed } from '../discounts/free_games'
+import { parseGiveaway } from '../discounts/free_games'
 
 jest.mock('backend/ipc', () => ({
   addHandler: jest.fn(),
@@ -6,34 +6,51 @@ jest.mock('backend/ipc', () => ({
   sendFrontendMessage: jest.fn()
 }))
 
-const entry = `<entry>
-  <id>https://feed.eikowagenknecht.com/lootscraper/11129</id>
-  <title>Epic Games (Game, PC) - Fortune &amp; Seller</title>
-    <content type="xhtml"><div><img src="https://cdn1.epicgames.com/fortune.jpg?a=1&#x26;b=2" /><ul><li><b>Offer valid from:</b> 2026-12-23 16:00</li><li><b>Offer valid to:</b> 2026-12-24 16:00</li></ul></div></content>
-  <link href="https://store.epicgames.com/en-US/p/fortune-seller-218103"/>
-</entry>`
+const giveaway = {
+  id: 3887,
+  title: 'Courier (of the Dead) (Epic Games) Giveaway',
+  platforms: 'PC, Epic Games Store',
+  image: 'https://www.gamerpower.com/offers/1b/6b21cfbee416f.jpg',
+  open_giveaway_url: 'https://www.gamerpower.com/open/courier',
+  end_date: '2027-01-03 23:59:00'
+}
 
-describe('parseFeed', () => {
-  it('reads the offers', () => {
-    const feed = `<feed><title>Free</title>${entry}</feed>`
-    expect(parseFeed(feed, 'epic')).toEqual([
+describe('parseGiveaway', () => {
+  it('reads a game', () => {
+    expect(parseGiveaway(giveaway)).toEqual([
       {
-        id: 'https://feed.eikowagenknecht.com/lootscraper/11129',
+        id: '3887',
         store: 'epic',
-        title: 'Fortune & Seller',
-        url: 'https://store.epicgames.com/en-US/p/fortune-seller-218103',
-        image: 'https://cdn1.epicgames.com/fortune.jpg?a=1&b=2',
-        until: '2026-12-24T16:00Z'
+        title: 'Courier (of the Dead)',
+        url: 'https://www.gamerpower.com/open/courier',
+        image: 'https://www.gamerpower.com/offers/1b/6b21cfbee416f.jpg',
+        until: '2027-01-03'
       }
     ])
   })
 
-  it('has nothing to show for a store without offers', () => {
-    expect(parseFeed('<feed><title>Free</title></feed>', 'gog')).toEqual([])
+  it('reads keys and games without an end', () => {
+    const [game] = parseGiveaway({
+      ...giveaway,
+      title: 'Dwarven Realms (Steam) Key Giveaway',
+      platforms: 'PC, Steam',
+      end_date: 'N/A'
+    })
+    expect(game).toMatchObject({
+      store: 'steam',
+      title: 'Dwarven Realms',
+      until: ''
+    })
   })
 
-  it('skips offers whose link is not a web page', () => {
-    const feed = entry.replace('https://store.', 'file://store.')
-    expect(parseFeed(feed, 'epic')).toEqual([])
+  it('skips other stores', () => {
+    const title = 'Leaper (IndieGala) Giveaway'
+    const platforms = 'PC, DRM-Free'
+    expect(parseGiveaway({ ...giveaway, title, platforms })).toEqual([])
+  })
+
+  it('skips links which are not a web page', () => {
+    const open_giveaway_url = 'file://courier'
+    expect(parseGiveaway({ ...giveaway, open_giveaway_url })).toEqual([])
   })
 })

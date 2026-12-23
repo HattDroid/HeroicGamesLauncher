@@ -44,7 +44,7 @@ export interface FreeGame {
   store: FreeGameStore
   url: string
   image: string
-  /** ISO date, empty if the end is not known */
+  /** Last day like 2027-01-03, empty if the end is not known */
   until: string
 }
 
