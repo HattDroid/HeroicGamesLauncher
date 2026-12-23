@@ -297,7 +297,6 @@
         "forceGrabCursor": "Sempre usar o modo relativo do mouse em vez de inverter dependendo da visibilidade do cursor. (Útil para quando os aplicativos continuam perdendo o foco)"
       },
       "title": {
-        "accessibility": "Acessibilidade",
         "settings": "Configurações",
         "downloadManager": "Gerenciador de downloads",
         "wineManager": "Gerenciador do Wine",
@@ -310,7 +309,6 @@
       "content": {
         "downloadManager": "Mostra downloads atuais e passados.",
         "library": "Mostra todos os jogos possuídos.",
-        "accessibility": "Mostra configurações de acessibilidade.",
         "customThemesPath": "Confira nossa Wiki.",
         "defaultInstallPath": "Este é o caminho padrão pré-selecionado quando jogos são instalados.",
         "wineManager": "Instalar diferentes versões do Wine, Proton, Crossover, etc.",

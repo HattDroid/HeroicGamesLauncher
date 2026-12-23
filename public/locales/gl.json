@@ -283,7 +283,6 @@
       },
       "disable_logs": "Activa esta opción para desactivar a maioría das escrituras nos ficheiros de rexistros (a información crítica sempre se rexistra). Asegúrate de desactivar esta configuración antes de informar de calquera problema.",
       "title": {
-        "accessibility": "Accesibilidade",
         "login": "Iniciar Sesión",
         "settings": "Preferencias",
         "downloadManager": "Xestor de Descargas",
@@ -297,7 +296,6 @@
         "close": "Pechar Axuda"
       },
       "content": {
-        "accessibility": "Amosar os axustes de accesibilidade.",
         "customThemesPath": "Bótalle un vistazo á nosa wiki.",
         "defaultInstallPath": "Esta é a localización por defecto para instalar xogos.",
         "downloadManager": "Amosa as descargas actuais e as pasadas.",

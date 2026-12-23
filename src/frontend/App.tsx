@@ -172,10 +172,6 @@ const router = createHashRouter([
             lazy: page(() => import('./screens/DownloadManager'))
           },
           {
-            path: 'accessibility',
-            lazy: page(() => import('./screens/Accessibility'))
-          },
-          {
             path: 'console',
             lazy: page(() => import('./screens/ConsoleMode'))
           },

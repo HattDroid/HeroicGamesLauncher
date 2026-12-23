@@ -353,7 +353,6 @@
         "forceGrabCursor": "Använd alltid relativt musläge i stället för att växla beroende på markörens synlighet. Användbart när program ofta tappar fokus."
       },
       "title": {
-        "accessibility": "Tillgänglighet",
         "login": "Inloggning",
         "settings": "Inställningar",
         "downloadManager": "Hämtningshanterare",
@@ -367,7 +366,6 @@
         "wineManager": "Installera olika versioner av Wine, Proton, CrossOver med mera.",
         "library": "Visar alla spel du äger.",
         "customThemesPath": "Läs vår wiki.",
-        "accessibility": "Visar tillgänglighetsinställningar.",
         "login": "Logga in i de olika spelbutikerna."
       },
       "button": {

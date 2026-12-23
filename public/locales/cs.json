@@ -423,7 +423,6 @@
         "adaptiveSync": "Povolit proměnnou obnovovací frekvenci pro herní okno, pokud to displej podporuje."
       },
       "title": {
-        "accessibility": "Přístupnost",
         "login": "Přihlásit se",
         "settings": "Nastavení",
         "downloadManager": "Správce Stahování",
@@ -437,7 +436,6 @@
         "wineManager": "Instalace různých verzí služeb Wine, Proton, Crossover atd.",
         "library": "Zobrazí všechny vlastněné hry.",
         "customThemesPath": "Podívejte se na naši wiki.",
-        "accessibility": "Zobrazit nastavení přístupnosti.",
         "login": "Přihlášení do různých obchodů."
       },
       "button": {

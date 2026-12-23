@@ -170,7 +170,6 @@
       },
       "disablePlaytimeSync": "Schakel speeltijd synkronisatie uit met de servers van de winkels (momenteel werkt enkel GOG)",
       "content": {
-        "accessibility": "Toont Toegankelijkheidsinstellingen.",
         "downloadManager": "Toont huidige en vorige downloads.",
         "library": "Toont alle games in het bezit.",
         "login": "Log in op de verschillende winkels.",

@@ -309,7 +309,6 @@
         "forceGrabCursor": "Fes servir sempre el mode de ratolí relatiu en lloc del gir dependent de la visibilitat del cursor. (Útil quan les aplicacions perden el focus)"
       },
       "title": {
-        "accessibility": "Accessibilitat",
         "login": "Inici de sessió",
         "settings": "Configuració",
         "downloadManager": "Gestor de baixades",
@@ -322,7 +321,6 @@
       },
       "content": {
         "settingsDefault": "Mostra tots els paràmetres de l'Zero i els predefinits dels jocs.",
-        "accessibility": "Mostra la configuració d'accessibilitat.",
         "customThemesPath": "Consulta la nostra wiki.",
         "defaultInstallPath": "Aquesta és la ruta predeterminada per a instal·lar jocs.",
         "downloadManager": "Mostra les baixades actuals i antigues.",

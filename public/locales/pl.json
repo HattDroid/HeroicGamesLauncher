@@ -436,7 +436,6 @@
         "adaptiveSync": "Włącz zmienną częstotliwość klatek dla okna gry, gdy jest ona wspierana przez wyświetlacz."
       },
       "title": {
-        "accessibility": "Ułatwienia dostępu",
         "login": "Logowanie",
         "settings": "Ustawienia",
         "downloadManager": "Menedżer pobierania",
@@ -450,7 +449,6 @@
       "content": {
         "library": "Pokazuje wszystkie posiadane gry.",
         "login": "Zaloguj się do innych sklepów.",
-        "accessibility": "Wyświetla ustawienia dostępności.",
         "customThemesPath": "Sprawdź naszą wiki.",
         "defaultInstallPath": "To jest domyślna ścieżka wybrana podczas instalowania gier.",
         "downloadManager": "Pokazuje obecne i przeszłe pobrania.",

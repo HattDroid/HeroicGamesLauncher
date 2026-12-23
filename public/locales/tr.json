@@ -373,7 +373,6 @@
         "wineManager": "Wine, Proton, CrossOver vb. araçların farklı sürümlerini kurun.",
         "library": "Sahip olunan tüm oyunları gösterir.",
         "customThemesPath": "Wiki sayfamıza göz atın.",
-        "accessibility": "Erişilebilirlik ayarlarını gösterir.",
         "login": "Farklı mağazalarda oturum açın."
       },
       "button": {
@@ -381,7 +380,6 @@
         "close": "Yardımı Kapat"
       },
       "title": {
-        "accessibility": "Erişilebilirlik",
         "login": "Oturum Aç",
         "settings": "Ayarlar",
         "downloadManager": "İndirme Yöneticisi",

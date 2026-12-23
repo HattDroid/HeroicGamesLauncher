@@ -290,7 +290,6 @@
         "forceGrabCursor": "Usar modo de mouse relativo en lugar de cambiar dependiendo de la visibilidad del cursor. (Sirve para cuando las aplicaciones pierden foco)"
       },
       "title": {
-        "accessibility": "Accesibilidad",
         "login": "Iniciar Sesión",
         "settings": "Ajustes",
         "downloadManager": "Administrador de Descargas",
@@ -304,7 +303,6 @@
         "wineManager": "Instala diferentes versiones de Wine, Proton, Crossover, etc.",
         "library": "Muestra todos tus juegos.",
         "customThemesPath": "Consulte nuestra wiki.",
-        "accessibility": "Muestra los ajustes de accesibilidad.",
         "login": "Entra en las diferentes tiendas."
       },
       "button": {

@@ -297,7 +297,6 @@
         "forceGrabCursor": "Use sempre o modo de movimento relativo do rato em vez de inverter, dependendo da visibilidade do cursor. (Torna-se útil em situações em que as aplicações perdem o foco)"
       },
       "title": {
-        "accessibility": "Acessibilidade",
         "login": "Iniciar Sessão",
         "settings": "Definições",
         "downloadManager": "Gestor de Transferências",
@@ -311,7 +310,6 @@
         "library": "Mostra todos os jogos que tem.",
         "login": "Iniciar sessão em lojas diferentes.",
         "wineManager": "Instalar versões diferentes do Wine, Proton, Crossover, etc.",
-        "accessibility": "Mostra as definições de acessibilidade.",
         "downloadManager": "Mostra as transferências atuais e do passado."
       },
       "msync": "O Mysnc tem como objetivo reduzir a sobrecarga do servidor wine em jogos que usam extensivamente a CPU. O desempenho pode aumentar se ativar esta opção em kernels suportados do Linux.",

@@ -299,12 +299,10 @@
         "login": "Innlogging",
         "library": "Bibliotek",
         "settings": "Innstillinger",
-        "accessibility": "Tilgjengelighet",
         "wineManager": "Wine-behandler"
       },
       "content": {
         "downloadManager": "Viser nåværende og tidligere nedlastinger.",
-        "accessibility": "Viser tilgjengelighetsinnstillinger.",
         "customThemesPath": "Sjekk wikien vår.",
         "library": "Viser alle eide spill.",
         "login": "Logg inn i de forskjellige butikkene.",

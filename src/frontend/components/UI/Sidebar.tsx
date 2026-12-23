@@ -12,7 +12,6 @@ import {
   Gamepad2,
   Settings as SettingsIcon,
   Store,
-  Accessibility,
   Wine,
   Tag,
   Pin,
@@ -362,12 +361,6 @@ function SidebarLinks() {
           label={t('wine.manager.link')}
         />
       )}
-
-      <SidebarItem
-        url="/accessibility"
-        icon={<Icon glyph={Accessibility} />}
-        label={t('accessibility.title')}
-      />
 
       <SidebarItem
         isActiveFallback={isSettings}

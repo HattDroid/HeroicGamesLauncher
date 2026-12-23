@@ -305,7 +305,6 @@
         "additionalOptions": "أعلام سطر الأوامر الأضافية المُمَرّرة إلى gamescope."
       },
       "title": {
-        "accessibility": "إمكانية الوصول",
         "login": "لِج",
         "settings": "الإعدادات",
         "wineManager": "مدير واين",
@@ -316,7 +315,6 @@
         "wineManager": "قم بتثبيت إصدارات مختلفة من Wine وProton وCrossover وما إلى ذلك.",
         "login": "قم بتسجيل الدخول إلى المتاجر المختلفة.",
         "settingsDefault": "يعرض جميع إعدادات Zero والإعدادات الافتراضية للألعاب.",
-        "accessibility": "عرض إعدادات إمكانية الوصول.",
         "customThemesPath": "تحقق من ويكيبيديا الخاص بنا.",
         "downloadManager": "عرض التنزيلات الحالية والسابقة.",
         "library": "عرض جميع الألعاب المملوكة.",

@@ -293,7 +293,6 @@
       },
       "disable_logs": "Aktifkan kotak centang ini untuk menonaktifkan sebagian besar penulisan ke berkas log (informasi penting selalu dicatat). Pastikan untuk MENONAKTIFKAN setelan ini sebelum melaporkan masalah apa pun.",
       "title": {
-        "accessibility": "Aksesibilitas",
         "login": "Masuk",
         "settings": "Pengaturan",
         "wineManager": "Manajer Wine",
@@ -307,7 +306,6 @@
         "open": "Buka Bantuan"
       },
       "content": {
-        "accessibility": "Menampilkan pengaturan aksesibilitas.",
         "customThemesPath": "Periksa wiki kami.",
         "defaultInstallPath": "Ini adalah jalur default yang dipilih sebelumnya saat menginstal game.",
         "downloadManager": "Menampilkan unduhan saat ini dan sebelumnya.",

@@ -434,11 +434,9 @@
         "wineManager": "安装不同版本的 Wine、Proton、Crossover 等。",
         "library": "显示您所拥有的全部游戏。",
         "customThemesPath": "查看 Wiki。",
-        "accessibility": "显示无障碍设置。",
         "login": "登录到不同商店。"
       },
       "title": {
-        "accessibility": "无障碍",
         "login": "登录",
         "settings": "设置",
         "downloadManager": "下载管理器",

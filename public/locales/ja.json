@@ -304,7 +304,6 @@
       "dxvknvapi": "DXVK-NVAPIは、DXVKとLinuxネイティブNVAPIの上に構築されたNVAPIの実装で、Nvidia GPU上でDLSSを使用することができます。",
       "disablePlaytimeSync": "指定したストアのサーバーとのプレイタイムの同期を無効にする（現時点ではGOGのみ対応）",
       "title": {
-        "accessibility": "アクセシビリティ",
         "login": "ログイン",
         "settings": "設定",
         "downloadManager": "ダウンロードマネージャー",
@@ -319,7 +318,6 @@
         "downloadManager": "現在および過去のダウンロードを表示します。",
         "library": "所有しているすべてのゲームを表示します。",
         "settingsDefault": "Zeroのすべての設定とゲームのデフォルト設定を表示します。",
-        "accessibility": "アクセシビリティの設定を表示します。",
         "customThemesPath": "Wikiをご覧ください。",
         "defaultInstallPath": "これは、ゲームのインストール時にあらかじめ選択されているデフォルトのパスです。",
         "login": "それぞれのストアにログインします。",

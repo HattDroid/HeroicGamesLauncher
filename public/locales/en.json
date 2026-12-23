@@ -688,7 +688,6 @@
         "open": "Open help"
       },
       "content": {
-        "accessibility": "Shows accessibility settings.",
         "customThemesPath": "Check our wiki.",
         "defaultInstallPath": "This is the default path preselected when installing games.",
         "downloadManager": "Shows current and past downloads.",
@@ -759,7 +758,6 @@
         "part4": "Autosync syncs the saves every time you start a game and after you finish playing."
       },
       "title": {
-        "accessibility": "Accessibility",
         "downloadManager": "Download manager",
         "library": "Library",
         "login": "Login",

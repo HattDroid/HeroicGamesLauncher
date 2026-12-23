@@ -255,7 +255,6 @@
       },
       "disable_logs": "將此核取方塊切換為“開啟”可停用對日誌檔案的大部分寫入（始終記錄關鍵訊息）。請確保在報告任何問題之前關閉此設定。",
       "title": {
-        "accessibility": "無障礙設定",
         "login": "登入",
         "settings": "設定",
         "downloadManager": "下載管理器",

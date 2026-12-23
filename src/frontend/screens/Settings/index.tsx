@@ -23,6 +23,7 @@ import {
   RunnersSettings
 } from './sections'
 import GamesSettings from './sections/GamesSettings'
+import AccessibilitySettings from './sections/AccessibilitySettings'
 import AdvancedSettings from './sections/AdvancedSettings'
 import SystemInfo from './sections/SystemInfo'
 import ImportExportSettings from './sections/ImportExportSettings'
@@ -40,6 +41,7 @@ import { useSettingsContext } from 'frontend/hooks/useSettingsContext'
 import { enterSettingsWithGamepad } from 'frontend/helpers/settingsFocus'
 import { isGamepadConnected } from 'frontend/helpers/gamepad'
 import {
+  Accessibility,
   ArchiveRestore,
   Boxes,
   Copy,
@@ -78,6 +80,7 @@ function Settings() {
   const isSystemInfo = type === 'systeminfo'
   const showSettingsSearch = [
     'general',
+    'accessibility',
     'gamepad',
     'runners',
     'advanced',
@@ -228,6 +231,12 @@ function Settings() {
       glyph: SlidersHorizontal
     },
     {
+      value: 'accessibility',
+      label: t('accessibility.title'),
+      description: t('accessibility.subtitle'),
+      glyph: Accessibility
+    },
+    {
       value: 'games_settings',
       label: t('settings.navbar.games_settings_defaults'),
       description: t('settings.pageSubtitle.games_settings_defaults'),
@@ -374,6 +383,7 @@ function Settings() {
               >
                 {!isNarrow && settingsSearchRow}
                 {type === 'general' && <GeneralSettings />}
+                {type === 'accessibility' && <AccessibilitySettings />}
                 {type === 'games_settings' && (
                   <GamesSettings
                     initialTab={

@@ -221,7 +221,6 @@
     },
     "help": {
       "title": {
-        "accessibility": "Inrochtaineacht",
         "downloadManager": "Bainisteoir Íoslódála",
         "library": "Leabharlann",
         "login": "Logáil Isteach",
@@ -235,7 +234,6 @@
         "open": "Oscail Cabhair"
       },
       "content": {
-        "accessibility": "Taispeáin socruithe inrochtaineachta.",
         "customThemesPath": "Seiceáil ár vicí.",
         "defaultInstallPath": "Seo an cosán réamhshocraithe a roghnaítear agus cluichí á suiteáil.",
         "downloadManager": "Taispeánann sé íoslódálacha reatha agus san am atá thart.",

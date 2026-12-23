@@ -201,7 +201,6 @@
       },
       "disable_logs": "Uključite ovaj okvir za potvrdu kako biste onemogućili većinu upisivanja u datoteke dnevnika (kritične informacije se uvijek evidentiraju). Obavezno ISKLJUČITE ovu postavku prije nego što prijavite bilo kakav problem.",
       "title": {
-        "accessibility": "Pristupačnost",
         "settings": "Postavke",
         "wineManager": "Wine menadžer",
         "library": "Biblioteka"

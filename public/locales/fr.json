@@ -313,7 +313,6 @@
         "forceGrabCursor": "Toujours utiliser le mode souris relatif au lieu de basculer en fonction de la visibilité du curseur. (Utile quand les applications ne cessent de perdre la focalisation)"
       },
       "title": {
-        "accessibility": "Accessibilité",
         "login": "Connexion",
         "settings": "Options",
         "downloadManager": "Gestionnaire de téléchargements",
@@ -327,7 +326,6 @@
         "wineManager": "Installe différentes versions de Wine, Proton, Crossover, etc...",
         "library": "Affiche tous les jeux possédés.",
         "customThemesPath": "Consultez notre wiki.",
-        "accessibility": "Affiche les paramètres d'accessibilité.",
         "login": "Se connecter aux différentes boutiques."
       },
       "button": {

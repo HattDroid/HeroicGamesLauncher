@@ -1,5 +1,6 @@
 export type SettingsSearchTab =
   | 'general'
+  | 'accessibility'
   | 'gamepad'
   | 'runners'
   | 'advanced'
@@ -106,6 +107,32 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     ['setting.start-in-console-mode', 'startInConsoleMode'],
     ['setting.remember-console-mode', 'rememberConsoleMode'],
     ['setting.hideChangelogsOnStartup', 'hideChangelogsOnStartup']
+  ),
+  ...section('accessibility', 'accessibility.section.appearance', undefined, [
+    'accessibility.zoom',
+    'zoomLevel'
+  ]),
+  ...section('accessibility', 'accessibility.title', undefined, [
+    'accessibility.fonts',
+    'content-font-family'
+  ]),
+  ...section(
+    'accessibility',
+    'accessibility.section.library',
+    undefined,
+    ['accessibility.all_tiles_in_color', 'setAllTitlesInColor'],
+    ['accessibility.titles_always_visible', 'setTitlesAlwaysVisible']
+  ),
+  ...section(
+    'accessibility',
+    'accessibility.section.motion',
+    undefined,
+    ['accessibility.disable_animations', 'disableAnimations'],
+    ['accessibility.disable_smooth_scrolling', 'disableSmoothScrolling'],
+    [
+      'accessibility.disable_dialog_backdrop_close',
+      'disableDialogBackdropClose'
+    ]
   ),
   ...section('general', 'settings.section.privacy', undefined, [
     'setting.discordRPC',

@@ -417,7 +417,6 @@
       },
       "disable_logs": "Lülitage see märkeruut sisse, et keelata suurem osa logifailidesse kirjutamisest (oluline teave logitakse alati sisse). Enne probleemist teatamist lülitage see seade kindlasti VÄLJA.",
       "title": {
-        "accessibility": "Ligipääsetavus",
         "login": "Sisselogimine",
         "settings": "Seaded",
         "downloadManager": "Allalaadimiste haldur",
@@ -444,7 +443,6 @@
         "wineManager": "Paigalda Wine'i, Protoni, Crossoveri jms. erinevaid versioone.",
         "defaultInstallPath": "See on vaikimisi asukoht, mida kasutatakse mängude paigaldamisel.",
         "library": "Näitab kõiki omatud mänge.",
-        "accessibility": "Näita ligipääsetavuse seadeid.",
         "downloadManager": "Näitab praeguseid ja eelnevaid allalaadimisi.",
         "login": "Logi sisse erinevatesse poodidesse.",
         "settingsDefault": "Näitab kõiki Zerou seadeid ja mängude vaikimisi sätteid."

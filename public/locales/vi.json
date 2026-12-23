@@ -272,7 +272,6 @@
       },
       "disable_logs": "BẬT hộp kiểm này để vô hiệu hóa hầu hết việc ghi vào tệp nhật ký (thông tin quan trọng luôn được ghi lại). Đảm bảo TẮT cài đặt này trước khi báo cáo bất kỳ sự cố nào.",
       "title": {
-        "accessibility": "Khả Năng Tiếp Cận",
         "settings": "Cài Đặt",
         "downloadManager": "Trình Quản Lý Tải Xuốn",
         "wineManager": "Trình Quản Lý Wine",
@@ -287,7 +286,6 @@
         "open": "Mở Trợ Giúp"
       },
       "content": {
-        "accessibility": "Hiển thị cài đặt trợ năng.",
         "customThemesPath": "Kiểm tra wiki của chúng tôi.",
         "defaultInstallPath": "Đây là đường dẫn mặc định được chọn sẵn khi cài đặt game.",
         "downloadManager": "Hiển thị các lượt tải xuống hiện tại và trước đây.",

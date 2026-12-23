@@ -273,7 +273,6 @@
     "help": {
       "title": {
         "settings": "Nustatymai",
-        "accessibility": "Prieinamumas",
         "downloadManager": "Atsisiuntimo tvarkytuvas/-ė",
         "login": "Prisijungti",
         "library": "Biblioteka",
@@ -290,7 +289,6 @@
         "part6": " , kad būtų pakviestas po komandos paleidimo, pavyzdžiui: "
       },
       "content": {
-        "accessibility": "Rodo prieinamumo nustatymus.",
         "downloadManager": "Rodo dabartinius ir buvusius atsisiuntimus.",
         "login": "Prisijungti prie kitų parduotuvių.",
         "settingsDefault": "Rodo visus „Zero“ nustatymus ir numatytąsias parinktis žaidimams.",

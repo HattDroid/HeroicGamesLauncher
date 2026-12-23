@@ -355,7 +355,6 @@
         "adaptiveSync": "Aktiviert variable Bildwiederholraten für das Spielfenster, wenn dies vom Display unterstützt wird."
       },
       "title": {
-        "accessibility": "Barrierefreiheit",
         "settings": "Einstellungen",
         "downloadManager": "Download-Manager",
         "wineManager": "Wine-Manager",
@@ -368,8 +367,7 @@
         "library": "Zeigt alle Spiele im Besitz.",
         "login": "An verschiedenen Plattformen anmelden.",
         "settingsDefault": "Zeigt alle Einstellungen des Zero Launchers und Standardwerte für Spiele.",
-        "wineManager": "Verschiedene Versionen für Wine, Proton, Crossover, usw. installieren.",
-        "accessibility": "Zeigt Einstellungen zur Barrierefreiheit."
+        "wineManager": "Verschiedene Versionen für Wine, Proton, Crossover, usw. installieren."
       },
       "button": {
         "close": "Hilfe schließen",

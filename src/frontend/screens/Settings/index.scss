@@ -8,15 +8,12 @@
   padding-inline: clamp(16px, 2.5vw, 32px);
 }
 
-:is(.Settings, .Accessibility, .InstallModal__dialog, .ModifyInstall__dialog)
-  .Field {
+:is(.Settings, .InstallModal__dialog, .ModifyInstall__dialog) .Field {
   padding: var(--space-md) 0;
   width: 100%;
 }
 
-:is(.Settings, .Accessibility, .InstallModal__dialog, .ModifyInstall__dialog)
-  .Field
-  label {
+:is(.Settings, .InstallModal__dialog, .ModifyInstall__dialog) .Field label {
   cursor: default;
   margin-bottom: var(--space-md);
   font-size: var(--text-md);

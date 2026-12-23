@@ -434,7 +434,6 @@
       "dxvknvapi": "DXVK-NVAPI a NVAPI egy megvalósítása, amely a DXVK-ra és a Linux eredeti NVAPI-jára épül, és lehetővé teszi a DLSS használatát az Nvidia videókártyákon.",
       "disablePlaytimeSync": "Letiltja a játék közbeni szinkronizációt az adott áruház kiszolgálóival (jelenleg csak a GOG támogatott)",
       "title": {
-        "accessibility": "Akadálymentesség",
         "login": "Bejelentkezés",
         "settings": "Beállítások",
         "downloadManager": "Letöltéskezelő",
@@ -449,7 +448,6 @@
         "defaultInstallPath": "A játékok telepítésénél előre kiválasztott, alapértelmezett elérési út.",
         "settingsDefault": "Megjeleníti a Zero összes beállítását és a játékok alapértelmezéseit.",
         "wineManager": "A Wine, Proton, Crossover stb. különböző verzióinak telepítése",
-        "accessibility": "Megjeleníti az akadálymentességi beállításokat.",
         "customThemesPath": "Nézd meg a wikinket.",
         "downloadManager": "Megjeleníti a jelenlegi és múltbéli letöltéseket.",
         "library": "Megjeleníti az összes birtokolt játékot.",

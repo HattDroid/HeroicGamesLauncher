@@ -270,7 +270,6 @@
       "disable_logs": "Attiva questa casella di controllo per disabilitare la maggior parte delle scritture sui file di registro (le informazioni critiche vengono sempre registrate). Assicurati di disattivare questa impostazione prima di segnalare qualsiasi problema.",
       "dxvknvapi": "DXVK-NVAPI è un'implementazione di NVAPI che utilizza DXVK e la versione linux di NVAPI, permette l'utilizzo del DLSS sulle GPU Nvidia.",
       "title": {
-        "accessibility": "Accessibilità",
         "settings": "Impostazioni",
         "downloadManager": "Gestore Download",
         "wineManager": "Gestore di Wine",
@@ -282,7 +281,6 @@
         "open": "Apri Aiuto"
       },
       "content": {
-        "accessibility": "Mostra le impostazioni di accessibilità.",
         "customThemesPath": "Controlla il nostro wiki.",
         "downloadManager": "Mostra i download attuali e passati.",
         "library": "Mostra tutti i giochi posseduti.",

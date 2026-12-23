@@ -16,6 +16,7 @@ import type { ResolvedSettingsSearchEntry, SettingsSearchTab } from '../search'
 
 const TAB_LABELS: Record<SettingsSearchTab, string> = {
   general: 'settings.navbar.general',
+  accessibility: 'accessibility.title',
   gamepad: 'settings.navbar.gamepad',
   runners: 'settings.navbar.runners',
   advanced: 'settings.navbar.advanced',

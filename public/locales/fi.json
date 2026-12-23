@@ -290,7 +290,6 @@
       "dxvknvapi": "DXVK-NVAPI on NVAPI:n sulautus joka on rakennettu DXVK:n ja kotoperäisen Linux-NVAPI:n päälle, ja se mahdollistaa DLSS:n käytön Nvidian näytönohjaimilla.",
       "disablePlaytimeSync": "Kytkee pois päältä peliaikojen synkronisoinnin kauppojen palvelimien kanssa (tällä hetkellä vain GOG on tuettu)",
       "title": {
-        "accessibility": "Käytettävyys",
         "login": "Kirjaudu",
         "settings": "Asetukset",
         "wineManager": "Wine-hallinta",
@@ -299,7 +298,6 @@
       "msync": "Fsync pyrkii vähentämään Wine-palvelimen taakkaa suoritinta kuormittavissa peleissä. Päällekytkentä voi parantaa suorituskykyä tuettujen Linux-ydinten kohdalla.",
       "content": {
         "library": "Näyttää kaikki omistetut pelit.",
-        "accessibility": "Näyttää käytettävyysasetukset.",
         "customThemesPath": "Lue Wiki-tietokantamme.",
         "downloadManager": "Näyttää nykyiset- ja menneet lataukset.",
         "login": "Sisäänkirjaudu eri kauppoihin.",
