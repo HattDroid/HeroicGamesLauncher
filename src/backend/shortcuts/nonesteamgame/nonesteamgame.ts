@@ -241,17 +241,26 @@ function matchesGame(
   return false
 }
 
-function isShortcutForGame(
-  entry: ShortcutEntry,
+const toShortcut = (entry: ShortcutEntry) => ({
+  launchOptions: getProperty(entry, 'launchoptions') ?? '',
+  exe: getProperty(entry, 'exe') ?? '',
+  shortcutPath: getProperty(entry, 'shortcutpath') ?? ''
+})
+
+/**
+ * Whether a shortcut of a game starts this program, and not Heroic or the
+ * folder Zero was in before it was moved
+ */
+function startsThisProgram(
+  { exe, shortcutPath }: { exe: string; shortcutPath: string },
   gameInfo: GameInfo
 ): boolean {
-  return matchesGame(
-    {
-      launchOptions: getProperty(entry, 'launchoptions') ?? '',
-      exe: getProperty(entry, 'exe') ?? '',
-      shortcutPath: getProperty(entry, 'shortcutpath') ?? ''
-    },
-    gameInfo
+  const wrapperPath = steamShortcutWrapperPath(gameInfo)
+  const normalize = (path: string) => path.replaceAll('"', '').toLowerCase()
+  return (
+    exe.includes(wrapperPath) ||
+    shortcutPath.includes(wrapperPath) ||
+    normalize(exe) === normalize(buildShortcutEntryConfig(gameInfo).exe)
   )
 }
 
@@ -351,7 +360,7 @@ function readValidShortcuts(
 }
 
 const findShortcut = (shortcuts: ShortcutEntry[], gameInfo: GameInfo) =>
-  shortcuts.findIndex((entry) => isShortcutForGame(entry, gameInfo))
+  shortcuts.findIndex((entry) => matchesGame(toShortcut(entry), gameInfo))
 
 /** The config folders of all users of this Steam installation */
 const configFoldersOf = (steamUserdataDir: string) =>
@@ -453,14 +462,15 @@ async function addNonSteamGameViaSteamClient(props: {
       matchesGame(shortcut, gameInfo)
     )
     let appId = existing?.appid
-    const alreadyAdded = appId !== undefined
+    const alreadyAdded = !!existing && startsThisProgram(existing, gameInfo)
 
-    if (appId === undefined) {
+    if (appId === undefined || !alreadyAdded) {
       const { exe, startDir, launchOptions } =
         buildShortcutEntryConfig(gameInfo)
 
       appId = await addShortcutViaSteamClient({
-        name: gameInfo.title,
+        appId,
+        name: existing?.appName || gameInfo.title,
         exe,
         startDir,
         launchOptions,
@@ -485,7 +495,7 @@ async function addNonSteamGameViaSteamClient(props: {
       }
       if (!persisted) {
         try {
-          await removeShortcutViaSteamClient(appId)
+          if (!existing) await removeShortcutViaSteamClient(appId)
         } catch (error) {
           logWarning(
             [
@@ -565,13 +575,16 @@ export async function addNonSteamGame(game: Game): Promise<boolean> {
       const { exe, startDir, launchOptions } =
         buildShortcutEntryConfig(gameInfo)
 
-      const addedViaUrlHandler = await addNonSteamGameViaUrlHandler({
-        gameInfo,
-        exe,
-        startDir,
-        launchOptions,
-        icon: await findIcon(gameInfo)
-      })
+      // It can only add, which would leave two when one starts another program
+      const addedViaUrlHandler =
+        !(await isAddedToSteam(game, true)) &&
+        (await addNonSteamGameViaUrlHandler({
+          gameInfo,
+          exe,
+          startDir,
+          launchOptions,
+          icon: await findIcon(gameInfo)
+        }))
 
       if (!addedViaUrlHandler) {
         showSteamRunningError(steamPath, gameInfo.title, true)
@@ -633,40 +646,55 @@ export async function addNonSteamGame(game: Game): Promise<boolean> {
       continue
     }
 
-    if (findShortcut(result.shortcuts, gameInfo) > -1) {
+    const existing = result.shortcuts[findShortcut(result.shortcuts, gameInfo)]
+    if (existing && startsThisProgram(toShortcut(existing), gameInfo)) {
       added = true
       continue
     }
 
     alreadyAdded = false
 
-    // add new Entry
     const { exe, startDir, launchOptions } = buildShortcutEntryConfig(gameInfo)
-    const appName = gameInfo.title
-    await prepareImagesForSteam({
-      steamUserConfigDir: configDir,
-      appID: gridAppIDs(exe, appName),
-      gameInfo,
-      steamID
-    })
-
     const icon = await findIcon(gameInfo)
-    const lastPlayed = tsStore.get_nodefault(`${gameInfo.app_name}.lastPlayed`)
-    result.shortcuts.push({
-      AppName: appName,
+    const target = {
       Exe: exe,
       StartDir: startDir,
-      appid: generateShortcutId(exe, appName),
       ...(icon && { icon }),
-      LaunchOptions: launchOptions,
-      IsHidden: false,
-      AllowDesktopConfig: true,
-      AllowOverlay: true,
-      OpenVR: false,
-      Devkit: false,
-      DevkitOverrideAppID: false,
-      LastPlayTime: lastPlayed ? new Date(lastPlayed) : new Date()
-    } as ShortcutEntry)
+      LaunchOptions: launchOptions
+    }
+
+    if (existing) {
+      // Keeps its id, and with it the name, pictures and playtime in Steam
+      const keys = Object.keys(existing)
+      for (const [name, value] of Object.entries(target)) {
+        const own = keys.find((key) => key.toLowerCase() === name.toLowerCase())
+        Object.assign(existing, { [own ?? name]: value })
+      }
+    } else {
+      const appName = gameInfo.title
+      await prepareImagesForSteam({
+        steamUserConfigDir: configDir,
+        appID: gridAppIDs(exe, appName),
+        gameInfo,
+        steamID
+      })
+
+      const lastPlayed = tsStore.get_nodefault(
+        `${gameInfo.app_name}.lastPlayed`
+      )
+      result.shortcuts.push({
+        AppName: appName,
+        ...target,
+        appid: generateShortcutId(exe, appName),
+        IsHidden: false,
+        AllowDesktopConfig: true,
+        AllowOverlay: true,
+        OpenVR: false,
+        Devkit: false,
+        DevkitOverrideAppID: false,
+        LastPlayTime: lastPlayed ? new Date(lastPlayed) : new Date()
+      } as ShortcutEntry)
+    }
 
     // rewrite shortcuts.vdf
     const writeError = writeShortcutFile(shortcutsFile, result.content)
@@ -778,7 +806,7 @@ async function removeFromSteam(game: Game): Promise<boolean> {
 
   if (isSteamRunning(steamPath)) {
     // Every uninstalled game gets here, most of them were never added
-    if (!(await isAddedToSteam(game))) return true
+    if (!(await isAddedToSteam(game, true))) return true
     if (await isSteamClientApiAvailable()) {
       return removeNonSteamGameViaSteamClient({ gameInfo, steamUserdataDir })
     }
@@ -876,9 +904,13 @@ async function removeFromSteam(game: Game): Promise<boolean> {
 /**
  * Checks if a game was added to shortcuts.vdf
  * @param game The {@link Game} to check
+ * @param anyProgram Also count shortcuts starting Heroic or a moved Zero
  * @returns boolean
  */
-export async function isAddedToSteam(game: Game): Promise<boolean> {
+export async function isAddedToSteam(
+  game: Game,
+  anyProgram = false
+): Promise<boolean> {
   const gameInfo = game.getGameInfo()
   const steamPath = getSteamPath()
   const steamUserdataDir = join(steamPath, 'userdata')
@@ -886,7 +918,11 @@ export async function isAddedToSteam(game: Game): Promise<boolean> {
   if (isSteamRunning(steamPath) && (await isSteamClientApiAvailable())) {
     try {
       const shortcuts = await getSteamClientShortcuts()
-      return shortcuts.some((shortcut) => matchesGame(shortcut, gameInfo))
+      return shortcuts.some(
+        (shortcut) =>
+          matchesGame(shortcut, gameInfo) &&
+          (anyProgram || startsThisProgram(shortcut, gameInfo))
+      )
     } catch (error) {
       logWarning(
         ['Failed to list Steam shortcuts with:', error],
@@ -904,6 +940,9 @@ export async function isAddedToSteam(game: Game): Promise<boolean> {
       )
       return false
     }
-    return findShortcut(result.shortcuts, gameInfo) > -1
+    const entry = result.shortcuts[findShortcut(result.shortcuts, gameInfo)]
+    return (
+      !!entry && (anyProgram || startsThisProgram(toShortcut(entry), gameInfo))
+    )
   })
 }

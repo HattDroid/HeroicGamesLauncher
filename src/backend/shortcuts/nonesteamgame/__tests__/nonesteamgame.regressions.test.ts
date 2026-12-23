@@ -185,6 +185,61 @@ describe('NonSteamGame regressions', () => {
     expect(messages).toContain('notify.finished.add.steam.already')
   })
 
+  test('points the shortcut of a moved Zero or of Heroic to this program', async () => {
+    const configDir = prepareUserConfigDir('steam_user')
+    copyTestFile('shortcuts_appid_zero.vdf', configDir)
+    jest.spyOn(app, 'getPath').mockReturnValue('/new/Zero')
+    const game = makeGameMock('New title')
+    const read = () => readFileSync(join(configDir, 'shortcuts.vdf')).toString()
+
+    await expect(isAddedToSteam(game)).resolves.toBe(false)
+    await expect(addNonSteamGame(game)).resolves.toBe(true)
+    await expect(isAddedToSteam(game)).resolves.toBe(true)
+
+    expect(read()).toContain('"/new/Zero"')
+    expect(read()).toContain('MyGame')
+    expect(read()).not.toContain('/opt/heroic')
+    expect(read()).not.toContain('New title')
+  })
+
+  test('removes a shortcut that starts another program', async () => {
+    const configDir = prepareUserConfigDir('steam_user')
+    copyTestFile('shortcuts_appid_zero.vdf', configDir)
+    jest.spyOn(app, 'getPath').mockReturnValue('/new/Zero')
+
+    await expect(removeNonSteamGame(makeGameMock())).resolves.toBe(true)
+
+    expect(readFileSync(join(configDir, 'shortcuts.vdf')).toString()).toBe(
+      '\x00shortcuts\x00\x08\x08'
+    )
+  })
+
+  test('changes a shortcut that starts another program in a running Steam', async () => {
+    ;(isSteamRunning as jest.Mock).mockReturnValue(true)
+    ;(isSteamClientApiAvailable as jest.Mock).mockResolvedValue(true)
+    ;(getSteamClientShortcuts as jest.Mock).mockResolvedValue([
+      {
+        appid: 1234,
+        appName: 'My name',
+        exe: '"/old/Zero"',
+        shortcutPath: '',
+        launchOptions: '"heroic://launch?appName=Game&runner=sideload"'
+      }
+    ])
+    prepareUserConfigDir('steam_user')
+
+    await expect(addNonSteamGame(makeGameMock())).resolves.toBe(true)
+
+    expect(addShortcutViaSteamClient).toBeCalledWith(
+      expect.objectContaining({
+        appId: 1234,
+        name: 'My name',
+        exe: '"/opt/heroic/heroic"'
+      })
+    )
+    expect(removeShortcutViaSteamClient).not.toBeCalled()
+  })
+
   test('fails loudly when the Steam client did not persist launchOptions', async () => {
     ;(isSteamRunning as jest.Mock).mockReturnValue(true)
     ;(isSteamClientApiAvailable as jest.Mock).mockResolvedValue(true)

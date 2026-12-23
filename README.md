@@ -173,6 +173,8 @@ the games that are new since you last looked and not in your library yet.
 - A Steam cloud save conflict you dismiss stays marked as open, and is no longer
 	reported as solved.
 - Removing a sideloaded game also removes its shortcuts.
+- "Add to Steam" repairs a Steam shortcut that still starts Heroic, or Zero from the
+	folder it was in before.
 - Uninstalling a game no longer complains about Steam running when the game was
 	never added to it, and a failed uninstall is no longer reported as done.
 - Environment variables work for GOG, Amazon and Zoom games on Windows.

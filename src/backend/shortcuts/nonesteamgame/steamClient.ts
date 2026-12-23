@@ -202,7 +202,9 @@ function unquote(value: string): string {
     : value
 }
 
+/** Adds a shortcut, or changes the one with the given id */
 export async function addShortcutViaSteamClient(props: {
+  appId?: number
   name: string
   exe: string
   startDir: string
@@ -214,10 +216,12 @@ export async function addShortcutViaSteamClient(props: {
   const startDir = JSON.stringify(unquote(props.startDir))
   const launchOptions = JSON.stringify(props.launchOptions)
   const icon = props.icon ? JSON.stringify(props.icon) : ''
+  const appId =
+    props.appId ?? `await SteamClient.Apps.AddShortcut(${name}, ${exe}, '', '')`
 
   return evalInSteamClient<number>(
     `(async () => {
-      const appId = await SteamClient.Apps.AddShortcut(${name}, ${exe}, '', '')
+      const appId = ${appId}
       if (typeof appId !== 'number' || appId <= 0) {
         throw new Error('AddShortcut did not return an app id')
       }
