@@ -135,6 +135,12 @@ button {
   background: transparent;
 }
 
+/* These reach the top right corner, where the window buttons cover them */
+body:has(> #root > .frameless:not(.fullscreen))::-webkit-scrollbar-track,
+.frameless:not(.fullscreen) .gamePage__scroller::-webkit-scrollbar-track {
+  margin-top: var(--overlay-controls-height);
+}
+
 ::-webkit-scrollbar-thumb {
   background: var(--scrollbar-thumb, rgba(255, 255, 255, 0.24));
   border: var(--scrollbar-inset, 2px) solid transparent;
