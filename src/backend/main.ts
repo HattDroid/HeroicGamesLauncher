@@ -305,19 +305,11 @@ async function initializeWindow(): Promise<BrowserWindow> {
     return { action: !details.url.match(pattern) ? 'allow' : 'deny' }
   })
 
-  addListener('setZoomFactor', async (event, zoomFactor) => {
-    const factor = processZoomForScreen(parseFloat(zoomFactor))
-    mainWindow.webContents.setZoomLevel(factor)
-    mainWindow.webContents.setVisualZoomLevelLimits(1, 1)
-  })
+  addListener('setZoomFactor', (event, zoomFactor) =>
+    setZoom(mainWindow, parseFloat(zoomFactor))
+  )
 
-  function applyZoom() {
-    const zoomFactor = processZoomForScreen(
-      configStore.get('zoomPercent', 100) / 100
-    )
-    mainWindow.webContents.setZoomLevel(zoomFactor)
-    mainWindow.webContents.setVisualZoomLevelLimits(1, 1)
-  }
+  const applyZoom = () => setZoom(mainWindow)
 
   mainWindow.on('maximize', applyZoom)
   mainWindow.on('unmaximize', applyZoom)
@@ -335,14 +327,14 @@ async function initializeWindow(): Promise<BrowserWindow> {
 const gotTheLock = app.requestSingleInstanceLock()
 let openUrlArgument = ''
 
-const processZoomForScreen = (zoomFactor: number) => {
-  const screenSize = screen.getPrimaryDisplay().workAreaSize.width
-  if (screenSize < 1200) {
-    const extraDPIZoomIn = screenSize / 1200
-    return (zoomFactor * extraDPIZoomIn - 1) / 0.2
-  } else {
-    return (zoomFactor - 1) / 0.2
-  }
+/** Small screens get a smaller interface */
+function setZoom(
+  { webContents }: BrowserWindow,
+  factor = configStore.get('zoomPercent', 100) / 100
+) {
+  const { width } = screen.getPrimaryDisplay().workAreaSize
+  webContents.setZoomLevel((factor * Math.min(width / 1200, 1) - 1) / 0.2)
+  webContents.setVisualZoomLevelLimits(1, 1)
 }
 
 if (!gotTheLock) {
@@ -494,14 +486,7 @@ if (!gotTheLock) {
     }
 
     // set initial zoom level after a moment, if set in sync the value stays as 1
-    setTimeout(() => {
-      const zoomFactor = processZoomForScreen(
-        configStore.get('zoomPercent', 100) / 100
-      )
-
-      mainWindow.webContents.setZoomLevel(zoomFactor)
-      mainWindow.webContents.setVisualZoomLevelLimits(1, 1)
-    }, 200)
+    setTimeout(() => setZoom(mainWindow), 200)
 
     addListener('changeLanguage', async (event, language) => {
       logInfo(['Changing Language to:', language], LogPrefix.Backend)
@@ -1028,7 +1013,16 @@ addHandler('repair', async (event, appName, runner) => {
   const { title } = libraryManagerMap[runner].getGame(appName).getGameInfo()
 
   try {
-    await libraryManagerMap[runner].getGame(appName).repair()
+    const { error, stderr, stdout, abort } = await libraryManagerMap[runner]
+      .getGame(appName)
+      .repair()
+    if (error) throw new Error(error)
+    // Some stores only tell what went wrong
+    if (!abort && !stdout && stderr) throw new Error(stderr)
+    if (!abort) {
+      notify({ title, body: i18next.t('notify.finished.reparing') })
+      logInfo('Finished repairing', LogPrefix.Backend)
+    }
   } catch (error) {
     notify({
       title,
@@ -1036,8 +1030,6 @@ addHandler('repair', async (event, appName, runner) => {
     })
     logError(error, LogPrefix.Backend)
   }
-  notify({ title, body: i18next.t('notify.finished.reparing') })
-  logInfo('Finished repairing', LogPrefix.Backend)
 
   sendGameStatusUpdate({
     appName,
@@ -1045,6 +1037,11 @@ addHandler('repair', async (event, appName, runner) => {
     status: 'done'
   })
 })
+
+const isInside = (folder: string, parent: string) => {
+  const relative = path.relative(parent, folder)
+  return !relative.startsWith('..') && !path.isAbsolute(relative)
+}
 
 addHandler(
   'moveInstall',
@@ -1087,7 +1084,7 @@ addHandler(
       })
     }
 
-    if (install.install_path && path.startsWith(install.install_path)) {
+    if (install.install_path && isInside(path, install.install_path)) {
       // we don't want to move a game in a subfolder of the current install directory
       // it will cause all game files to be deleted since moving moves all files to the
       // new directory and deletes the old one

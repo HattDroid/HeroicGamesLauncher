@@ -150,17 +150,10 @@ interface StateProps {
 
 // function to load the new key or fallback to the old one
 const loadCurrentCategories = () => {
-  const currentCategories = storage.getItem('current_custom_categories') || null
-  if (!currentCategories) {
-    const currentCategory = storage.getItem('current_custom_category') || null
-    if (!currentCategory) {
-      return []
-    } else {
-      return [currentCategory]
-    }
-  } else {
-    return JSON.parse(currentCategories) as string[]
-  }
+  const current = storage.getItem('current_custom_categories')
+  if (current) return JSON.parse(current) as string[]
+  const single = storage.getItem('current_custom_category')
+  return single ? [single] : []
 }
 
 type GameOverride = NonNullable<GameInfo['overrides']>
@@ -499,8 +492,10 @@ class GlobalState extends PureComponent<Props> {
     Array.from(new Set(this.state.currentCustomCategories)).sort()
 
   setCustomCategory = (newCategory: string) => {
-    const newCustomCategories = this.state.customCategories
-    newCustomCategories[newCategory] = []
+    const newCustomCategories = {
+      ...this.state.customCategories,
+      [newCategory]: []
+    }
 
     // when adding a new category, if there are categories selected, select the new
     // one too so the game doesn't disappear form the library
@@ -519,30 +514,27 @@ class GlobalState extends PureComponent<Props> {
   removeCustomCategory = (category: string) => {
     if (!this.state.customCategories[category]) return
 
-    const newCustomCategories = this.state.customCategories
+    const newCustomCategories = { ...this.state.customCategories }
     delete newCustomCategories[category]
-    this.setState({ customCategories: { ...newCustomCategories } })
+    this.setState({ customCategories: newCustomCategories })
 
     const updatedCategories = this.getCurrentCustomCategories().filter(
       (cat) => cat !== category
     )
-    this.setCurrentCustomCategories(updatedCategories)
-    const numberOfCategories = updatedCategories.length
-
-    if (numberOfCategories < 1) {
-      this.setCurrentCustomCategories(['preset_uncategorized'])
-    }
+    this.setCurrentCustomCategories(
+      updatedCategories.length ? updatedCategories : ['preset_uncategorized']
+    )
     configStore.set('games.customCategories', newCustomCategories)
   }
 
   renameCustomCategory = (oldName: string, newName: string) => {
     if (!this.state.customCategories[oldName]) return
 
-    const newCustomCategories = this.state.customCategories
+    const newCustomCategories = { ...this.state.customCategories }
     newCustomCategories[newName] = newCustomCategories[oldName]
     delete newCustomCategories[oldName]
 
-    this.setState({ customCategories: { ...newCustomCategories } })
+    this.setState({ customCategories: newCustomCategories })
     configStore.set('games.customCategories', newCustomCategories)
 
     const newCurrentCustomCategories = this.state.currentCustomCategories.map(
@@ -552,12 +544,9 @@ class GlobalState extends PureComponent<Props> {
   }
 
   addGameToCustomCategory = (category: string, appName: string) => {
-    const gamesInCategory = this.state.customCategories[category] || []
-    gamesInCategory.push(appName)
-
     const newCustomCategories = {
       ...this.state.customCategories,
-      [category]: gamesInCategory
+      [category]: [...(this.state.customCategories[category] || []), appName]
     }
 
     this.setState({
@@ -960,100 +949,48 @@ class GlobalState extends PureComponent<Props> {
     })
   }
 
-  handleGameStatus = async ({
-    appName,
-    status,
-    folder,
-    context,
-    progress,
-    runner
-  }: GameStatus) => {
-    const { libraryStatus, gameUpdates } = this.state
-    const currentApp = libraryStatus.find((game) => game.appName === appName)
+  // Several updates can arrive before the state has the first one of them
+  private statuses: GameStatus[] = []
 
-    // add app to libraryStatus if it was not present
-    if (!currentApp) {
-      if (['error', 'done'].includes(status)) {
-        clearInstallProgress(appName, runner)
-      }
-      return this.setState({
-        libraryStatus: [
-          ...libraryStatus,
-          { appName, status, folder, context, progress, runner }
-        ]
-      })
-    }
+  handleGameStatus = (update: GameStatus) => {
+    const { appName, status, context, runner } = update
+    const current = this.statuses.find((game) => game.appName === appName)
+    const others = this.statuses.filter((game) => game !== current)
 
-    // if the app's status didn't change, do nothing
-    if (currentApp.status === status && currentApp.context === context) {
+    if (status !== 'done' && status !== 'error') {
+      if (current?.status === status && current.context === context) return
+      this.statuses = [...others, update]
+      this.setState({ libraryStatus: this.statuses })
       return
     }
 
-    // if the app's status did change, remove it from the current list and then handle the new status
-    const newLibraryStatus = libraryStatus.filter(
-      (game) => game.appName !== appName
-    )
+    clearInstallProgress(appName, current?.runner ?? runner)
+    if (!current) return
 
-    // in these cases we just add the new status
-    if (
-      [
-        'installing',
-        'updating',
-        'playing',
-        'extracting',
-        'launching',
-        'winetricks',
-        'redist',
-        'queued'
-      ].includes(status)
-    ) {
-      newLibraryStatus.push({
-        appName,
-        status,
-        folder,
-        context,
-        progress,
-        runner
-      })
-      this.setState({ libraryStatus: newLibraryStatus })
-    }
-
-    // when error or done we remove it from the status info
-    if (['error', 'done'].includes(status)) {
-      clearInstallProgress(appName, currentApp.runner ?? runner)
-      const shouldCloseDialog = shouldCloseStopInstallationDialog(
-        this.state.dialogModalOptions,
-        appName,
-        status
-      )
-      const closedDialogState = shouldCloseDialog
-        ? { dialogModalOptions: { showDialog: false } }
-        : {}
-
-      // also remove from updates if it was updating; GOG updates end with a redist setup step
-      if (['updating', 'redist'].includes(currentApp.status)) {
-        const updatedGamesUpdates = gameUpdates.filter(
-          (game) => game !== appName
+    this.statuses = others
+    // GOG updates end with a redist setup step
+    const wasUpdating = ['updating', 'redist'].includes(current.status)
+    this.setState((prev) => {
+      const { gameUpdates, dialogModalOptions } = prev as StateProps
+      return {
+        libraryStatus: others,
+        gameUpdates: wasUpdating
+          ? gameUpdates.filter((game) => game !== appName)
+          : gameUpdates,
+        dialogModalOptions: shouldCloseStopInstallationDialog(
+          dialogModalOptions,
+          appName,
+          status
         )
-        // This avoids calling legendary again before the previous process is killed when canceling
-        this.refreshLibrary({
-          checkForUpdates: true,
-          runInBackground: true,
-          library: runner
-        })
-
-        storage.setItem('updates', JSON.stringify(updatedGamesUpdates))
-        return this.setState({
-          gameUpdates: updatedGamesUpdates,
-          libraryStatus: newLibraryStatus,
-          ...closedDialogState
-        })
+          ? { showDialog: false }
+          : dialogModalOptions
       }
-
-      this.refreshLibrary({ runInBackground: true, library: runner })
-
-      this.setState({ libraryStatus: newLibraryStatus, ...closedDialogState })
-    }
+    })
+    void this.refreshLibrary({
+      checkForUpdates: wasUpdating,
+      runInBackground: true,
+      library: runner
+    })
   }
 
   private updateSteam = (changes: Partial<StateProps['steam']>) =>
@@ -1105,7 +1042,7 @@ class GlobalState extends PureComponent<Props> {
       await openInstallGameModal({ appName, runner, gameInfo })
     })
     window.api.handleGameStatus((e, args) => {
-      this.handleGameStatus({ ...args })
+      this.handleGameStatus(args)
     })
     window.api.handleRefreshLibrary((e, runner) => {
       this.refreshLibrary({
@@ -1241,8 +1178,9 @@ class GlobalState extends PureComponent<Props> {
 
   removeHelpItem = (helpItemId: string) => {
     this.setState((previous: StateProps) => {
-      delete previous.helpItems[helpItemId]
-      return { helpItems: { ...previous.helpItems } }
+      const helpItems = { ...previous.helpItems }
+      delete helpItems[helpItemId]
+      return { helpItems }
     })
   }
 

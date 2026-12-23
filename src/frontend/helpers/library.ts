@@ -296,8 +296,11 @@ const updateGame = (args: UpdateParams) => {
 export const countGames = (games: GameInfo[]) =>
   games.filter((game) => !game.install.is_dlc).length
 
-export const normalizeTitle = (title: string) => {
-  return title.replace(/[^\w\s]/g, '').toLowerCase()
-}
+/** Titles without accents and signs, in any alphabet */
+export const normalizeTitle = (title: string) =>
+  title
+    .normalize('NFD')
+    .replace(/[^\p{L}\p{N}_\s]/gu, '')
+    .toLowerCase()
 
 export { handleStopInstallation, install, launch, repair, updateGame }

@@ -528,28 +528,28 @@ export function StepGlobalSettings({
             <ToggleSwitch
               htmlId="ie-overwrite-global"
               title={t(
-                'import-export.step3.overwrite',
-                'Overwrite current global settings'
-              )}
-              description={t(
-                'import-export.step3.overwriteBody',
-                'Off by default. Turn this on to replace your current Zero settings with the ones in the backup.'
-              )}
-              value={overwriteGlobal}
-              handleChange={() => setOverwriteGlobal(!overwriteGlobal)}
-            />
-          )}
-        </>
-      )}
-      {hasCategories && (
-        <div className="ImportExportWizard__categoriesToggle">
-          <ToggleSwitch
-            htmlId="ie-include-categories"
-            title={t(
-              'import-export.step3.categories',
-              'Import custom categories ({{count}})',
-              { count: manifest.counts.categories ?? 0 }
+              'import-export.step3.overwrite',
+              'Overwrite current global settings'
             )}
+            description={t(
+              'import-export.step3.overwriteBody',
+              'Off by default. Turn this on to replace your current Zero settings with the ones in the backup.'
+            )}
+            value={overwriteGlobal}
+            handleChange={() => setOverwriteGlobal(!overwriteGlobal)}
+          />
+        )}
+      </>
+    )}
+    {hasCategories && (
+      <div className="ImportExportWizard__categoriesToggle">
+        <ToggleSwitch
+          htmlId="ie-include-categories"
+          title={t(
+            'import-export.step3.categories',
+            'Import custom categories ({{count}})',
+            { count: manifest.counts.categories ?? 0 }
+          )}
             value={includeCategories}
             handleChange={() => setIncludeCategories(!includeCategories)}
           />
@@ -566,12 +566,12 @@ export function StepGlobalSettings({
           <ToggleSwitch
             htmlId="ie-include-playtime"
             title={t(
-              'import-export.step3.playtime',
-              'Import playtime and play history ({{count}} games)',
-              {
-                count: manifest.counts.playtimeGames ?? 0
-              }
-            )}
+            'import-export.step3.playtime',
+            'Import playtime and play history ({{count}} games)',
+            {
+              count: manifest.counts.playtimeGames ?? 0
+            }
+          )}
             value={includePlaytime}
             handleChange={() => setIncludePlaytime(!includePlaytime)}
           />
@@ -725,12 +725,7 @@ export function StepPerGame({
                   checked={includedApps.has(appName)}
                   onChange={() => toggleApp(appName)}
                 />
-                <span className="ImportExportWizard__appTitle">
-                  {title}{' '}
-                  <span className="ImportExportWizard__appStore">
-                    ({runnerLabel(runner, t)})
-                  </span>
-                </span>
+                <GameTitle title={title} runner={runner} />
               </label>
             </li>
           )
@@ -743,6 +738,85 @@ export function StepPerGame({
       </ul>
     </section>
   )
+}
+
+/** A part of the page which can be folded */
+function Section({
+  title,
+  hint,
+  open = true,
+  children
+}: {
+  title: string
+  hint: string
+  open?: boolean
+  children: ReactNode
+}) {
+  return (
+    <details open={open} className="ImportExportWizard__details">
+      <summary>
+        {title}
+        <ChevronRight className="ImportExportWizard__chevron" size={18} />
+      </summary>
+      <p className="ImportExportWizard__hint">{hint}</p>
+      {children}
+    </details>
+  )
+}
+
+function SelectButtons({
+  onSelect,
+  disabled
+}: {
+  onSelect: (all: boolean) => void
+  disabled?: boolean
+}) {
+  const { t } = useTranslation()
+  return (
+    <div className="ImportExportWizard__toolbar">
+      {[true, false].map((all) => (
+        <Button
+          key={String(all)}
+          variant="secondary"
+          size="sm"
+          onClick={() => onSelect(all)}
+          disabled={disabled}
+        >
+          {all
+            ? t('import-export.step4.selectAll', 'Select all')
+            : t('import-export.step4.deselectAll', 'Deselect all')}
+        </Button>
+      ))}
+    </div>
+  )
+}
+
+function GameTitle({
+  title,
+  runner,
+  path
+}: {
+  title: string
+  runner: Runner
+  path?: string
+}) {
+  const { t } = useTranslation()
+  return (
+    <span className="ImportExportWizard__appTitle">
+      {title}{' '}
+      <span className="ImportExportWizard__appStore">
+        ({runnerLabel(runner, t)})
+      </span>
+      {path !== undefined && (
+        <span className="ImportExportWizard__appBrokenPath">{path}</span>
+      )}
+    </span>
+  )
+}
+
+const KEEP_PATHS: PathChoice = {
+  installAction: 'ignore',
+  prefixAction: 'ignore'
 }
 
 interface StepLibrarySystemProps {
@@ -769,10 +843,7 @@ export function StepLibrarySystem({
     setPathChoices({
       ...pathChoices,
       [appName]: {
-        ...(pathChoices[appName] ?? {
-          installAction: 'ignore',
-          prefixAction: 'ignore'
-        }),
+        ...(pathChoices[appName] ?? KEEP_PATHS),
         ...patch
       }
     })
@@ -786,10 +857,7 @@ export function StepLibrarySystem({
     const next = { ...pathChoices }
     for (const issue of installIssues) {
       next[issue.appName] = {
-        ...(next[issue.appName] ?? {
-          installAction: 'ignore',
-          prefixAction: 'ignore'
-        }),
+        ...(next[issue.appName] ?? KEEP_PATHS),
         installAction: include ? 'download' : 'ignore'
       }
     }
@@ -824,37 +892,18 @@ export function StepLibrarySystem({
       </h3>
 
       {missingWineVersions.length > 0 && (
-        <details open className="ImportExportWizard__details">
-          <summary>
-            {t(
-              'import-export.step6.wineSummary',
-              'Missing Wine / Proton versions ({{count}})',
-              { count: missingWineVersions.length }
-            )}
-            <ChevronRight className="ImportExportWizard__chevron" size={18} />
-          </summary>
-          <p className="ImportExportWizard__hint">
-            {t(
-              'import-export.step6.wineHint',
-              'These versions were installed on the source system but are missing locally. Pick which ones to download — versions that are no longer available are disabled.'
-            )}
-          </p>
-          <div className="ImportExportWizard__toolbar">
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => selectAllWine(true)}
-            >
-              {t('import-export.step4.selectAll', 'Select all')}
-            </Button>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => selectAllWine(false)}
-            >
-              {t('import-export.step4.deselectAll', 'Deselect all')}
-            </Button>
-          </div>
+        <Section
+          title={t(
+            'import-export.step6.wineSummary',
+            'Missing Wine / Proton versions ({{count}})',
+            { count: missingWineVersions.length }
+          )}
+          hint={t(
+            'import-export.step6.wineHint',
+            'These versions were installed on the source system but are missing locally. Pick which ones to download — versions that are no longer available are disabled.'
+          )}
+        >
+          <SelectButtons onSelect={selectAllWine} />
           <ul className="ImportExportWizard__appList">
             {missingWineVersions.map((v) => {
               const versionKey = v.version ?? v.displayName
@@ -886,52 +935,34 @@ export function StepLibrarySystem({
               )
             })}
           </ul>
-        </details>
+        </Section>
       )}
 
       {installIssues.length > 0 && (
-        <details open className="ImportExportWizard__details">
-          <summary>
-            {t(
-              'import-export.step6.installPathsSummary',
-              'Games with missing install paths ({{count}})',
-              { count: installIssues.length }
-            )}
-            <ChevronRight className="ImportExportWizard__chevron" size={18} />
-          </summary>
-          <p className="ImportExportWizard__hint">
-            {t(
-              'import-export.step6.installPathsHint',
-              'The install folders these games used are not on this system. Re-download the ones you want back; unchecked games stay listed with their original (broken) path.'
-            )}
-          </p>
+        <Section
+          title={t(
+            'import-export.step6.installPathsSummary',
+            'Games with missing install paths ({{count}})',
+            { count: installIssues.length }
+          )}
+          hint={t(
+            'import-export.step6.installPathsHint',
+            'The install folders these games used are not on this system. Re-download the ones you want back; unchecked games stay listed with their original (broken) path.'
+          )}
+        >
           <ToggleSwitch
             htmlId="ie-download-missing"
             title={t(
-              'import-export.step6.downloadMissing',
-              'Re-download selected missing games after import'
-            )}
+            'import-export.step6.downloadMissing',
+            'Re-download selected missing games after import'
+          )}
             value={downloadMissingGames}
             handleChange={() => setDownloadMissingGames(!downloadMissingGames)}
           />
-          <div className="ImportExportWizard__toolbar">
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => selectAllInstall(true)}
-              disabled={!downloadMissingGames}
-            >
-              {t('import-export.step4.selectAll', 'Select all')}
-            </Button>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => selectAllInstall(false)}
-              disabled={!downloadMissingGames}
-            >
-              {t('import-export.step4.deselectAll', 'Deselect all')}
-            </Button>
-          </div>
+          <SelectButtons
+            onSelect={selectAllInstall}
+            disabled={!downloadMissingGames}
+          />
           <ul className="ImportExportWizard__appList">
             {installIssues.map((issue) => {
               const checked =
@@ -948,39 +979,31 @@ export function StepLibrarySystem({
                         })
                       }
                     />
-                    <span className="ImportExportWizard__appTitle">
-                      {issue.title}{' '}
-                      <span className="ImportExportWizard__appStore">
-                        ({runnerLabel(issue.runner, t)})
-                      </span>
-                      <span className="ImportExportWizard__appBrokenPath">
-                        {issue.installPath}
-                      </span>
-                    </span>
+                    <GameTitle
+                      title={issue.title}
+                      runner={issue.runner}
+                      path={issue.installPath}
+                    />
                   </label>
                 </li>
               )
             })}
           </ul>
-        </details>
+        </Section>
       )}
 
       {prefixIssues.length > 0 && (
-        <details open className="ImportExportWizard__details">
-          <summary>
-            {t(
-              'import-export.step6.prefixPathsSummary',
-              'Games with missing Wine prefixes ({{count}})',
-              { count: prefixIssues.length }
-            )}
-            <ChevronRight className="ImportExportWizard__chevron" size={18} />
-          </summary>
-          <p className="ImportExportWizard__hint">
-            {t(
-              'import-export.step6.prefixPathsHint',
-              'Choose what to do with each prefix individually — switching to the default prefix is usually the simplest fix.'
-            )}
-          </p>
+        <Section
+          title={t(
+            'import-export.step6.prefixPathsSummary',
+            'Games with missing Wine prefixes ({{count}})',
+            { count: prefixIssues.length }
+          )}
+          hint={t(
+            'import-export.step6.prefixPathsHint',
+            'Choose what to do with each prefix individually — switching to the default prefix is usually the simplest fix.'
+          )}
+        >
           <ul className="ImportExportWizard__issueList">
             {prefixIssues.map((issue) => (
               <li key={issue.appName} className="ImportExportWizard__issueCard">
@@ -1009,44 +1032,37 @@ export function StepLibrarySystem({
               </li>
             ))}
           </ul>
-        </details>
+        </Section>
       )}
 
       {validation.installedOK.length > 0 && (
-        <details className="ImportExportWizard__details">
-          <summary>
-            {t(
-              'import-export.step6.installedOKSummary',
-              'Games found and ready ({{count}})',
-              { count: validation.installedOK.length }
-            )}
-            <ChevronRight className="ImportExportWizard__chevron" size={18} />
-          </summary>
-          <p className="ImportExportWizard__hint">
-            {t(
-              'import-export.step6.installedOKHint',
-              'These games were installed on the source system and their folders still exist on this machine — they will be re-registered as-is.'
-            )}
-          </p>
+        <Section
+          title={t(
+            'import-export.step6.installedOKSummary',
+            'Games found and ready ({{count}})',
+            { count: validation.installedOK.length }
+          )}
+          hint={t(
+            'import-export.step6.installedOKHint',
+            'These games were installed on the source system and their folders still exist on this machine — they will be re-registered as-is.'
+          )}
+          open={false}
+        >
           <ul className="ImportExportWizard__appList">
             {validation.installedOK.map((game) => (
               <li key={game.appName} className="ImportExportWizard__appRow">
                 <div className="ImportExportWizard__okRow">
                   <CircleCheck className="ImportExportWizard__okIcon" size={20} />
-                  <span className="ImportExportWizard__appTitle">
-                    {game.title}{' '}
-                    <span className="ImportExportWizard__appStore">
-                      ({runnerLabel(game.runner, t)})
-                    </span>
-                    <span className="ImportExportWizard__appBrokenPath">
-                      {game.installPath}
-                    </span>
-                  </span>
+                  <GameTitle
+                    title={game.title}
+                    runner={game.runner}
+                    path={game.installPath}
+                  />
                 </div>
               </li>
             ))}
           </ul>
-        </details>
+        </Section>
       )}
 
       {missingWineVersions.length === 0 && pathIssues.length === 0 && (

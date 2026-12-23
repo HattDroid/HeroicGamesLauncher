@@ -679,11 +679,6 @@ export function LibraryFilters() {
   )
 }
 
-function fixFilter(text: string) {
-  const regex = new RegExp(/([?\\|*|+|(|)|[|]|])+/, 'g')
-  return text.replaceAll(regex, '')
-}
-
 const RUNNER_TO_STORE: Partial<Record<Runner, string>> = {
   legendary: 'Epic',
   gog: 'GOG',
@@ -703,13 +698,15 @@ export function LibrarySearchBar() {
   // Only shown while searching, so nothing to look for without a text
   const found = useMemo(() => {
     if (!filterText) return []
-    const text = normalizeTitle(fixFilter(filterText))
+    const text = normalizeTitle(filterText)
+    if (!text) return []
+    const titleOf = (game: GameInfo) => game.overrides?.title || game.title
     return allGames
       .filter(
         (game) =>
-          !game.install.is_dlc && normalizeTitle(game.title).includes(text)
+          !game.install.is_dlc && normalizeTitle(titleOf(game)).includes(text)
       )
-      .sort((g1, g2) => (g1.title < g2.title ? -1 : 1))
+      .sort((g1, g2) => (titleOf(g1) < titleOf(g2) ? -1 : 1))
       .slice(0, 8)
   }, [allGames, filterText])
 
