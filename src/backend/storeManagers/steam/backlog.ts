@@ -1,5 +1,5 @@
 import { logInfo, logWarning, LogPrefix } from 'backend/logger'
-import { AureliaError, runAurelia } from './aurelia'
+import { AureliaError, hasAureliaSession, runAurelia } from './aurelia'
 import type { AureliaInstallListEntry } from './aurelia_types'
 import { describeError, isSteamSupported } from './utils'
 
@@ -16,7 +16,8 @@ function sleep(ms: number): Promise<void> {
 
 /** Aurelia's unfinished installs, not running ones. */
 export async function getSteamBacklog(): Promise<AureliaInstallListEntry[]> {
-  if (!isSteamSupported()) return []
+  // Asking would start Aurelia's daemon for nothing
+  if (!isSteamSupported() || !hasAureliaSession()) return []
   try {
     const entries = await runAurelia<AureliaInstallListEntry[]>([
       'install',

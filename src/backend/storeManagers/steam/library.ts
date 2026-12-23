@@ -387,6 +387,7 @@ export default class SteamLibraryManager implements LibraryManager {
   }
 
   async listUpdateableGames(): Promise<string[]> {
+    if (!configStore.get('isLoggedIn', false)) return []
     return steamCall(
       async () => {
         // `--check-updates` is required

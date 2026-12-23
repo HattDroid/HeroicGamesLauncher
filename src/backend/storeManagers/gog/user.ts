@@ -101,6 +101,7 @@ export class GOGUser {
    * @returns user credentials
    */
   public static async getCredentials(): Promise<GOGCredentials | undefined> {
+    if (!this.isLoggedIn()) return
     if (!isOnline()) {
       logWarning('Unable to get credentials - app is offline', {
         prefix: LogPrefix.Gog

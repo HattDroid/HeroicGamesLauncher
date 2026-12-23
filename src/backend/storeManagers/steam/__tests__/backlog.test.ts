@@ -4,7 +4,7 @@ import {
   getSteamBacklogEntry,
   pruneSteamBacklog
 } from '../backlog'
-import { AureliaError, runAurelia } from '../aurelia'
+import { AureliaError, hasAureliaSession, runAurelia } from '../aurelia'
 
 jest.mock('../aurelia', () => {
   class AureliaError extends Error {
@@ -17,7 +17,7 @@ jest.mock('../aurelia', () => {
       super(message)
     }
   }
-  return { AureliaError, runAurelia: jest.fn() }
+  return { AureliaError, runAurelia: jest.fn(), hasAureliaSession: jest.fn() }
 })
 jest.mock('../utils', () => ({
   // Plain function: the config resets mocks.
@@ -31,6 +31,7 @@ jest.mock('backend/logger', () => ({
 }))
 
 const run = runAurelia as jest.MockedFunction<typeof runAurelia>
+const session = hasAureliaSession as jest.Mock
 
 // `install list --json` from v0.1.41.
 const LIST = [
@@ -42,6 +43,7 @@ const LIST = [
 
 beforeEach(() => {
   jest.useRealTimers()
+  session.mockReturnValue(true)
 })
 
 describe('getSteamBacklog', () => {
@@ -50,6 +52,12 @@ describe('getSteamBacklog', () => {
     const ids = (await getSteamBacklog()).map((e) => e.app_id)
     expect(ids).toEqual([1145360, 20, 30])
     expect(run).toHaveBeenCalledWith(['install', 'list'])
+  })
+
+  it('does not start Aurelia without a session', async () => {
+    session.mockReturnValue(false)
+    expect(await getSteamBacklog()).toEqual([])
+    expect(run).not.toHaveBeenCalled()
   })
 
   it('treats an older list without state as empty', async () => {
