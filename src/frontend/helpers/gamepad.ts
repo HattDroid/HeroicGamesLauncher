@@ -217,6 +217,7 @@ function moveThroughGames(direction: 1 | -1, page = false): boolean {
     document.querySelectorAll<HTMLElement>('.gameCardWrapper'),
     (card) => ({ card, rect: card.getBoundingClientRect() })
   ).filter(({ rect }) => rect.height)
+  type Card = (typeof cards)[number]
   const from =
     cards.find(({ card }) => card.contains(focused)) ??
     cards.find(({ rect }) => rect.top >= LIBRARY_HEADER)
@@ -224,15 +225,13 @@ function moveThroughGames(direction: 1 | -1, page = false): boolean {
 
   const { left, top, height } = from.rect
   const step = page ? window.innerHeight - LIBRARY_HEADER - height : 0
-  const down = ({ rect }: typeof from) => direction * (rect.top - top)
+  const down = ({ rect }: Card) => direction * (rect.top - top)
   const ahead = cards.filter((card) => down(card) > height / 2)
   // Up leads to the search and the filters
   if (!ahead.length) return page || direction === 1
 
-  const closest = (
-    list: typeof cards,
-    distance: (card: typeof from) => number
-  ) => list.reduce((a, b) => (distance(b) < distance(a) ? b : a))
+  const closest = (list: Card[], distance: (card: Card) => number) =>
+    list.reduce((a, b) => (distance(b) < distance(a) ? b : a))
   const row = closest(ahead, (card) => Math.abs(down(card) - step))
   const to = closest(
     ahead.filter((card) => Math.abs(down(card) - down(row)) < height / 2),
