@@ -716,7 +716,6 @@
       "space-after-install": "Po inštalácii",
       "wineversion": "Verzia Winu",
       "anticheat-warning": {
-        "disabled_installation": "Podpora anticheatov je prerušená alebo odmietnutá a funkcie pre viacerých hráčov nebudú fungovať. Hru nie je možné nainštalovať. Ak chcete nainštalovať túto hru, vypnite túto kontrolu v rozšírených nastaveniach.",
         "ok": "OK",
         "install_anyway": "Áno (Rozumiem že online funkcie hry nebudú fungovať)",
         "multiplayer_message": "Anticheat podpora je prerušená alebo odmietnutá. Hra sa môže otvoriť, ale funkcie pre viacerých hráčov nebudú fungovať. Chcete ho napriek tomu nainštalovať?",
