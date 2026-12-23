@@ -24,11 +24,7 @@ import {
   RefreshCw
 } from 'lucide-react'
 import LibraryContext from 'frontend/screens/Library/LibraryContext'
-import {
-  FilterOption,
-  FilterOptionList,
-  FormControl
-} from 'frontend/components/UI/fields'
+import { FilterOption, FilterOptionList } from 'frontend/components/UI/fields'
 import { PlatformsFilters, StoresFilters } from 'frontend/types'
 import {
   Button,
@@ -833,27 +829,23 @@ export const ActionIcons = React.memo(function ActionIcons({
 
   return (
     <div className="ActionIcons" data-tour={dataTour}>
-      <FormControl segmented small>
-        {buttons.map(({ tour, label, glyph, onClick, icon, active }) => (
-          <Tooltip key={tour} content={label} asChild>
-            <button
-              aria-label={label}
-              className={classNames('FormControl__button', { active })}
-              data-tour={tour}
-              onClick={onClick}
-            >
-              <Icon
-                glyph={glyph}
-                className={classNames('FormControl__segmentedLucideIcon', {
-                  'lucide-spin': active
-                })}
-                {...icon}
-              />
-            </button>
-          </Tooltip>
-        ))}
-        <TourButton tourId={LIBRARY_TOUR_ID} className="library-tour-button" />
-      </FormControl>
+      {buttons.map(({ tour, label, glyph, onClick, icon, active }) => (
+        <Tooltip key={tour} content={label} asChild>
+          <button
+            aria-label={label}
+            className={classNames({ active })}
+            data-tour={tour}
+            onClick={onClick}
+          >
+            <Icon
+              glyph={glyph}
+              className={classNames({ 'lucide-spin': active })}
+              {...icon}
+            />
+          </button>
+        </Tooltip>
+      ))}
+      <TourButton tourId={LIBRARY_TOUR_ID} className="library-tour-button" />
     </div>
   )
 })

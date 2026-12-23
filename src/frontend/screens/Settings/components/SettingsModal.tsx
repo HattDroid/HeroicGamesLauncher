@@ -1,5 +1,4 @@
 import '../index.scss'
-import { useMemo } from 'react'
 import { GameInfo } from 'common/types'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import GamesSettings from '../sections/GamesSettings'
@@ -32,15 +31,11 @@ function SettingsModal({ gameInfo, type, tab }: Props) {
     runner
   })
 
-  const titleType = useMemo(() => {
-    const titleTypeLiterals = {
-      settings: t('game.settings', 'Game settings'),
-      log: t('settings.navbar.log', 'Log'),
-      category: t('settings.navbar.categories', 'Categories')
-    }
-
-    return titleTypeLiterals[type]
-  }, [type])
+  const titles = {
+    settings: t('game.settings', 'Game settings'),
+    log: t('settings.navbar.log', 'Log'),
+    category: t('settings.navbar.categories', 'Categories')
+  }
 
   if (!contextValues) {
     return null
@@ -54,7 +49,7 @@ function SettingsModal({ gameInfo, type, tab }: Props) {
       fullHeight={type === 'settings'}
     >
       <ModalHeader>
-        <span className="settingsModal__title">{titleType}</span>
+        <span className="settingsModal__title">{titles[type]}</span>
         <span className="settingsModal__subtitle">{title}</span>
       </ModalHeader>
       <ModalContent className="settingsDialogContent">

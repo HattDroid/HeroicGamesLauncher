@@ -49,9 +49,9 @@ describe('LogSettings', () => {
     const toggle = await screen.findByRole('button', {
       name: 'Wrap long lines'
     })
-    const logBox = document.querySelector('.log-box')
-    expect(toggle.closest('.log-box-wrapper')).not.toBeNull()
-    expect(toggle.parentElement?.querySelector('.log-box')).toBe(logBox)
+    const logBox = document.querySelector('.LogPanel__box')
+    expect(toggle.closest('.LogPanel__wrapper')).not.toBeNull()
+    expect(toggle.parentElement?.querySelector('.LogPanel__box')).toBe(logBox)
     expect(toggle.getAttribute('aria-pressed')).toBe('false')
     expect(logBox?.classList.contains('is-wrapped')).toBe(false)
 
@@ -78,17 +78,17 @@ describe('LogSettings', () => {
         name: 'Wrap long lines'
       })
     )
-    const previousLogBox = document.querySelector('.log-box')
+    const previousLogBox = document.querySelector('.LogPanel__box')
 
     api.getLogContent.mockResolvedValue('gog log line')
     fireEvent.click(screen.getByRole('button', { name: 'GOG' }))
 
     await screen.findByText('gog log line')
     const toggle = screen.getByRole('button', { name: 'Wrap long lines' })
-    expect(document.querySelector('.log-box')).not.toBe(previousLogBox)
+    expect(document.querySelector('.LogPanel__box')).not.toBe(previousLogBox)
     expect(toggle.getAttribute('aria-pressed')).toBe('true')
     expect(
-      document.querySelector('.log-box')?.classList.contains('is-wrapped')
+      document.querySelector('.LogPanel__box')?.classList.contains('is-wrapped')
     ).toBe(true)
   })
 
@@ -98,7 +98,7 @@ describe('LogSettings', () => {
     const toggle = await screen.findByRole('button', {
       name: 'Wrap long lines'
     })
-    const logBox = document.querySelector('.log-box') as HTMLElement
+    const logBox = document.querySelector('.LogPanel__box') as HTMLElement
     let scrollHeight = 1000
     Object.defineProperty(logBox, 'scrollHeight', {
       configurable: true,
@@ -130,7 +130,7 @@ describe('LogSettings', () => {
     const toggle = await screen.findByRole('button', {
       name: 'Wrap long lines'
     })
-    const logBox = document.querySelector('.log-box') as HTMLElement
+    const logBox = document.querySelector('.LogPanel__box') as HTMLElement
     let scrollHeight = 1000
     Object.defineProperty(logBox, 'scrollHeight', {
       configurable: true,

@@ -346,7 +346,7 @@ export default function AppErrorPanel({
     () =>
       typeof navigator === 'undefined'
         ? 'unknown'
-        : `${navigator.platform || 'unknown'} — ${navigator.userAgent}`,
+        : `${navigator.platform || 'unknown'}, ${navigator.userAgent}`,
     []
   )
 

@@ -225,9 +225,8 @@ function StoreSync({ runner }: { runner: 'legendary' | 'gog' }) {
     <>
       {output && (
         <ProgressDialog
-          title={'Sync-Saves'}
+          title="Sync-Saves"
           progress={output}
-          showCloseButton={true}
           onClose={() => setOutput(undefined)}
           hideProgress
         />
@@ -244,7 +243,6 @@ function StoreSync({ runner }: { runner: 'legendary' | 'gog' }) {
         <div
           key={`saves-${name}`}
           className="saveFolderGroup"
-          style={{ width: '100%' }}
         >
           <PathSelectionBox
             type="directory"

@@ -224,21 +224,17 @@ export function SvgButton({
 interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   children: ReactNode
   external?: boolean
-  glyph?: LucideIcon
   className?: string
 }
 
 export function Link({
   children,
   external = false,
-  glyph,
   className,
   target,
   rel,
   ...rest
 }: LinkProps) {
-  const Glyph = glyph ?? (external ? ExternalLink : undefined)
-
   return (
     <a
       className={classNames('Link', className)}
@@ -247,7 +243,9 @@ export function Link({
       {...rest}
     >
       <span className="Link__label">{children}</span>
-      {Glyph && <Icon glyph={Glyph} size="sm" className="Link__icon" />}
+      {external && (
+        <Icon glyph={ExternalLink} size="sm" className="Link__icon" />
+      )}
     </a>
   )
 }
@@ -334,22 +332,13 @@ export function Badge({
 interface CountBadgeProps {
   count: number
   label?: string
-  className?: string
 }
 
-export function CountBadge({
-  count,
-  label,
-  className
-}: CountBadgeProps) {
+export function CountBadge({ count, label }: CountBadgeProps) {
   if (count <= 0) return null
 
   return (
-    <span
-      className={classNames('CountBadge', className)}
-      aria-label={label}
-      title={label}
-    >
+    <span className="CountBadge" aria-label={label} title={label}>
       {count}
     </span>
   )
@@ -360,7 +349,6 @@ interface ChipProps {
   icon?: ReactNode
   active?: boolean
   title?: string
-  className?: string
   onClick?: () => void
 }
 
@@ -369,7 +357,6 @@ export function Chip({
   icon,
   active = false,
   title,
-  className,
   onClick
 }: ChipProps) {
   return (
@@ -377,7 +364,7 @@ export function Chip({
       type="button"
       title={title}
       aria-pressed={active}
-      className={classNames('Chip', className, { 'Chip--active': active })}
+      className={classNames('Chip', { 'Chip--active': active })}
       onClick={onClick}
     >
       {icon}
@@ -398,19 +385,17 @@ interface SkeletonProps {
   width?: string
   height?: string
   radius?: string
-  className?: string
 }
 
 export function Skeleton({
   width = '100%',
   height = '1em',
-  radius = '8px',
-  className
+  radius = '8px'
 }: SkeletonProps) {
   return (
     <span
       aria-hidden="true"
-      className={classNames('Skeleton', className)}
+      className="Skeleton"
       style={{ width, height, borderRadius: radius }}
     />
   )
@@ -432,7 +417,6 @@ interface AlertProps {
   title?: string
   glyph?: LucideIcon
   actions?: ReactNode
-  actionsPlacement?: 'inline' | 'block'
   className?: string
 }
 
@@ -442,7 +426,6 @@ export function Alert({
   title,
   glyph,
   actions,
-  actionsPlacement = 'inline',
   className
 }: AlertProps) {
   const Glyph = glyph ?? GLYPHS[variant]
@@ -456,13 +439,8 @@ export function Alert({
       <div className="Alert__body">
         {title && <span className="Alert__title">{title}</span>}
         <span className="Alert__message">{children}</span>
-        {actions && actionsPlacement === 'block' && (
-          <div className="Alert__actions Alert__actions--block">{actions}</div>
-        )}
       </div>
-      {actions && actionsPlacement === 'inline' && (
-        <div className="Alert__actions">{actions}</div>
-      )}
+      {actions && <div className="Alert__actions">{actions}</div>}
     </div>
   )
 }
@@ -597,10 +575,7 @@ interface PlatformIconProps {
   className?: string
 }
 
-export function PlatformIcon({
-  platform,
-  className
-}: PlatformIconProps) {
+export function PlatformIcon({ platform }: { platform: string }) {
   const key = ALIASES[platform.toLowerCase()]
   if (!key) return null
 
@@ -608,7 +583,7 @@ export function PlatformIcon({
 
   return (
     <span
-      className={classNames('PlatformIcon', className)}
+      className="PlatformIcon"
       role="img"
       aria-label={label}
       title={label}
@@ -634,18 +609,13 @@ export function InfoIcon({ text }: InfoIconProps) {
 interface InfoTooltipProps {
   content: ReactNode
   label?: string
-  className?: string
 }
 
-export function InfoTooltip({
-  content,
-  label,
-  className
-}: InfoTooltipProps) {
+export function InfoTooltip({ content, label }: InfoTooltipProps) {
   return (
     <WithHint content={content} className="InfoTooltip__content">
       <span
-        className={classNames('InfoTooltip', className)}
+        className="InfoTooltip"
         data-gamepad-skip="true"
         tabIndex={0}
         role="note"
@@ -673,24 +643,14 @@ export const PopoverComponent: React.FC<PopoverComponentProps> = ({
     setOpen(!open)
   }
 
+  // A click outside closes it
   useEffect(() => {
-    if (open) {
-      // add a click listener to close the popover when clicking outside
-      const callback = (event: MouseEvent) => {
-        if (!wrapper.current!.contains(event.target as HTMLElement)) {
-          setOpen(false)
-        }
-      }
-
-      document.addEventListener('click', callback)
-
-      return () => {
-        // remove the listener when the popover is closed
-        document.removeEventListener('click', callback)
-      }
-    } else {
-      return () => ''
+    if (!open) return
+    const onClick = ({ target }: MouseEvent) => {
+      if (!wrapper.current!.contains(target as Node)) setOpen(false)
     }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
   }, [open])
 
   return (
@@ -763,7 +723,6 @@ interface MenuItemProps {
   icon?: ReactNode
   tone?: MenuItemTone
   disabled?: boolean
-  title?: string
   className?: string
   onClick?: () => void
 }
@@ -774,7 +733,6 @@ export function MenuItem({
   icon,
   tone = 'default',
   disabled = false,
-  title,
   className,
   onClick
 }: MenuItemProps) {
@@ -782,7 +740,6 @@ export function MenuItem({
     <button
       type="button"
       role="menuitem"
-      title={title}
       disabled={disabled}
       onClick={onClick}
       className={classNames('MenuItem', `MenuItem--${tone}`, className)}

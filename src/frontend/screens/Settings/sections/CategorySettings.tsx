@@ -33,14 +33,14 @@ const CategorySettings = () => {
     setNewCategory('')
   }
 
-  const handleRemoveCategory = (category: string) => {
-    customCategories.removeCategory(category)
+  const handleRemoveCategory = () => {
+    customCategories.removeCategory(categoryToDelete)
     setCategoryToDelete('')
   }
 
   return (
     <>
-      {categoryToDelete.length > 0 && (
+      {categoryToDelete && (
         <Modal
           showCloseButton
           size="sm"
@@ -51,15 +51,11 @@ const CategorySettings = () => {
           <ModalContent>
             {t(
               'category-settings.delete-question',
-              `Proceeding will permanently remove this category and unassign it
-            from all games. Continue?`
+              'Proceeding will permanently remove this category and unassign it from all games. Continue?'
             )}
           </ModalContent>
           <ModalFooter>
-            <Button
-              variant="dangerSubtle"
-              onClick={() => handleRemoveCategory(categoryToDelete)}
-            >
+            <Button variant="dangerSubtle" onClick={handleRemoveCategory}>
               {t('category-settings.remove-category', 'Remove category')}
             </Button>
             <Button variant="secondary" onClick={() => setCategoryToDelete('')}>

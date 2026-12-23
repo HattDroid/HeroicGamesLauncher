@@ -82,8 +82,10 @@ const PathSelectionBox = ({
   return (
     <TextInputWithIconField
       value={tmpPath}
-      onChange={(newVal) => setTmpPath(newVal)}
-      onBlur={(e) => onPathChange(e.target.value)}
+      onChange={setTmpPath}
+      onBlur={({ target }) => {
+        if (target.value !== path) onPathChange(target.value)
+      }}
       onIconClick={handleIconClick}
       placeholder={placeholder}
       icon={

@@ -4,12 +4,7 @@ import type { TFunction } from 'i18next'
 import { TriangleAlert } from 'lucide-react'
 import { AppSettings, Runner, WineInstallation } from 'common/types'
 import { formatSize } from 'common/format'
-import {
-
-  SelectField,
-  TextInputField,
-  ToggleSwitch
-} from 'frontend/components/UI'
+import { SelectField, TextInputField, ToggleSwitch } from 'frontend/components/UI'
 import { getGameInfo } from 'frontend/helpers'
 import {
   setControllerEnabledInConsole,
@@ -189,7 +184,7 @@ export const UseFramelessWindow = toggle(
     ),
     description: t(
       'setting.framelessWindow.description',
-      'Hide the native title bar and use Zero’s own window controls'
+      'Hide the native title bar and use Zero\'s own window controls'
     )
   }),
   {
@@ -228,10 +223,6 @@ export const PlaytimeSync = toggle(
   (t) => ({
     title: t('setting.disablePlaytimeSync', 'Disable playtime synchronization'),
     description: t(
-      'setting.playtimeSync.description',
-      'Keep your recorded playtime in sync with the store'
-    ),
-    info: t(
       'help.disablePlaytimeSync',
       "Disables playtime synchronization with given store's servers"
     )
@@ -286,8 +277,8 @@ export const DesktopShortcuts = toggle(
       'Add desktop shortcuts automatically'
     ),
     description: t(
-      'setting.addgamestosteam-description',
-      'Create a Steam shortcut whenever a game is installed'
+      'setting.adddesktopshortcuts-description',
+      'Create a desktop shortcut whenever a game is installed.'
     )
   }),
   { when: ({ isWin, isLinux }) => isWin || isLinux }
@@ -327,17 +318,19 @@ export const SteamShortcuts = toggle(
 )
 
 export const NoTrayIcon = toggle('noTrayIcon', 'noTrayIcon', (t) => ({
-  title: t('setting.no-tray-icon', 'Hide system tray icon (requires restart)'),
-  description: t(
-    'setting.exit-to-tray-description',
-    'Keep Zero running in the system tray instead of quitting'
-  )
+  title: t('setting.no-tray-icon', 'Hide system tray icon (requires restart)')
 }))
 
 export const ExitToTray = toggle(
   'exitToTray',
   'exitToTray',
-  (t) => ({ title: t('setting.exit-to-tray', 'Exit to system tray') }),
+  (t) => ({
+    title: t('setting.exit-to-tray', 'Exit to system tray'),
+    description: t(
+      'setting.exit-to-tray-description',
+      'Keep Zero running in the system tray instead of quitting'
+    )
+  }),
   { off: withoutTray }
 )
 
@@ -963,7 +956,7 @@ export const EnableMsync = toggle(
     ),
     info: t(
       'help.msync',
-      'Msync aims to reduce wineserver overhead in CPU-intensive games. Enabling may improve performance on supported linux kernels.'
+      'Msync aims to reduce wineserver overhead in CPU-intensive games. Enabling may improve performance.'
     )
   }),
   {

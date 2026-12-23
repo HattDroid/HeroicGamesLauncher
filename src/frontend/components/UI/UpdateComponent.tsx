@@ -52,19 +52,15 @@ export function ProgressBar({
 
 interface UpdateComponentProps {
   message?: string
-  progress?: number
   inline?: boolean
 }
 
 export function UpdateComponent({
-  message,
-  progress,
+  message: text,
   inline = false
 }: UpdateComponentProps) {
   const { t } = useTranslation()
-  if (message === undefined) {
-    message = t('loading.default')
-  }
+  const message = text ?? t('loading.default')
 
   return (
     <div
@@ -74,11 +70,7 @@ export function UpdateComponent({
     >
       <div className="UpdateComponent__body">
         {message && <span className="UpdateComponent__message">{message}</span>}
-        <ProgressBar
-          value={progress}
-          label={message}
-          showValue={progress !== undefined}
-        />
+        <ProgressBar label={message} />
       </div>
     </div>
   )

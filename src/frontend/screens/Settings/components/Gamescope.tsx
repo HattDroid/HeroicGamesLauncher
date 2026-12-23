@@ -1,4 +1,4 @@
-import { ChangeEvent, useContext, useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   Alert,
@@ -111,8 +111,7 @@ const Gamescope = () => {
       | 'enableAdaptiveSync'
   ) => ({
     value: gamescope[key] || false,
-    handleChange: () =>
-      setGamescope({ ...gamescope, [key]: !gamescope[key] })
+    handleChange: () => update({ [key]: !gamescope[key] })
   })
   const number = (
     key:
@@ -129,7 +128,7 @@ const Gamescope = () => {
     maxLength,
     value: gamescope[key],
     onChange: (value: string) => {
-      if (/^\d*$/.test(value)) setGamescope({ ...gamescope, [key]: value })
+      if (/^\d*$/.test(value)) update({ [key]: value })
     }
   })
 
@@ -146,20 +145,14 @@ const Gamescope = () => {
           gamescope[heightKey] === String(height)
         }
         onClick={() =>
-          setGamescope({
-            ...gamescope,
-            [widthKey]: String(width),
-            [heightKey]: String(height)
-          })
+          update({ [widthKey]: String(width), [heightKey]: String(height) })
         }
       >
         {label}
       </Chip>
     ))
 
-  if (!isLinux) {
-    return <></>
-  }
+  if (!isLinux) return <></>
 
   if (fetching) {
     return (
@@ -254,7 +247,7 @@ const Gamescope = () => {
             <div className="rowWithAction">
               <div className="row">
                 <TextInputField
-{...number('gameWidth')}
+                  {...number('gameWidth')}
                   label={t('options.gamescope.gameWidth', 'Game width')}
                   info={t(
                     'help.gamescope.gameWidth',
@@ -262,7 +255,7 @@ const Gamescope = () => {
                   )}
                 />
                 <TextInputField
-{...number('gameHeight')}
+                  {...number('gameHeight')}
                   label={t('options.gamescope.gameHeight', 'Game height')}
                   info={t(
                     'help.gamescope.gameHeight',
@@ -277,7 +270,7 @@ const Gamescope = () => {
             <div className="rowWithAction">
               <div className="row">
                 <TextInputField
-{...number('upscaleWidth')}
+                  {...number('upscaleWidth')}
                   label={t('options.gamescope.upscaleWidth', 'Upscale width')}
                   info={t(
                     'help.gamescope.upscaleWidth',
@@ -285,7 +278,7 @@ const Gamescope = () => {
                   )}
                 />
                 <TextInputField
-{...number('upscaleHeight')}
+                  {...number('upscaleHeight')}
                   label={t('options.gamescope.upscaleHeight', 'Upscale height')}
                   info={t(
                     'help.gamescope.upscaleHeight',
@@ -297,15 +290,10 @@ const Gamescope = () => {
                 <Chip
                   active={
                     !!monitor &&
-                    gamescope.upscaleWidth ===
-                      String(monitor.width) &&
+                    gamescope.upscaleWidth === String(monitor.width) &&
                     gamescope.upscaleHeight === String(monitor.height)
                   }
-                  title={
-                    monitor
-                      ? `${monitor.width}x${monitor.height}`
-                      : undefined
-                  }
+                  title={monitor && `${monitor.width}x${monitor.height}`}
                   onClick={() => void detectResolution()}
                 >
                   {t('options.gamescope.monitorResolution', 'Monitor')}
@@ -353,7 +341,7 @@ const Gamescope = () => {
         {gamescope.enableLimiter && (
           <div className="row">
             <TextInputField
-{...number('fpsLimiter', 3)}
+              {...number('fpsLimiter', 3)}
               label={t('options.gamescope.fpsLimiter', 'FPS limiter')}
               info={t(
                 'help.gamescope.fpsLimiter',
@@ -361,7 +349,7 @@ const Gamescope = () => {
               )}
             />
             <TextInputField
-{...number('fpsLimiterNoFocus', 3)}
+              {...number('fpsLimiterNoFocus', 3)}
               label={t(
                 'options.gamescope.fpsLimiterNoFocus',
                 'FPS limiter (no focus)'
@@ -431,7 +419,7 @@ const Gamescope = () => {
             'Additional commandline flags to pass into gamescope.'
           )}
           onChange={setAdditionalOptions}
-          onBlur={(event: ChangeEvent<HTMLInputElement>) =>
+          onBlur={(event) =>
             update({ additionalOptions: event.currentTarget.value })
           }
         />

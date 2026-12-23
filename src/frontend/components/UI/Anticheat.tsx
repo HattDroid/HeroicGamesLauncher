@@ -94,8 +94,6 @@ type Props = {
   anticheatInfo: AntiCheatInfo | null
   appName?: string
   runner?: Runner
-  // Lets stories and tests pick the platform without the app context.
-  platform?: NodeJS.Platform | 'unknown'
   compact?: boolean
 }
 
@@ -113,12 +111,10 @@ export default function Anticheat({
   anticheatInfo,
   appName,
   runner,
-  platform: platformOverride,
   compact = false
 }: Props) {
   const { t } = useTranslation()
-  const { platform: contextPlatform } = useContext(ContextProvider)
-  const platform = platformOverride ?? contextPlatform
+  const { platform } = useContext(ContextProvider)
   const [expanded, setExpanded] = useState(!compact)
   const detailsId = useId()
 

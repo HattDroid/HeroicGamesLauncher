@@ -21,6 +21,7 @@ import {
   PinOff
 } from 'lucide-react'
 import { getGameInfo, handleQuit } from 'frontend/helpers'
+import { pressable } from 'frontend/helpers/pressable'
 import { hasProgress, useInstallProgress } from 'frontend/state/InstallProgress'
 import { DownloadManagerState, Runner, DMQueueElement } from 'common/types'
 import { Icon } from 'frontend/components/UI/basics'
@@ -39,64 +40,39 @@ import { WebviewTag } from 'electron'
 
 interface SidebarItemProps {
   label: string
-  url?: string
+  url: string
   icon?: ReactNode
   badge?: ReactNode
   isActiveFallback?: boolean
   onClick?: MouseEventHandler
-  className?: string
-  elementType?: 'a' | 'button'
   dataTour?: string
 }
 
-export function SidebarItem({
+function SidebarItem({
   icon,
   label,
   badge,
-  url = '',
+  url,
   isActiveFallback = false,
   onClick,
-  className,
-  elementType,
   dataTour
 }: SidebarItemProps) {
-  const itemContent = (
-    <>
+  return (
+    <NavLink
+      className={({ isActive }) =>
+        classNames('Sidebar__item', { active: isActive || isActiveFallback })
+      }
+      to={url}
+      onClick={onClick}
+      data-tour={dataTour}
+    >
       {icon && <div className="Sidebar__itemIcon">{icon}</div>}
       <span>{label}</span>
-      {badge !== undefined && badge !== null && (
+      {badge !== undefined && (
         <span className="Sidebar__itemBadge">{badge}</span>
       )}
-    </>
+    </NavLink>
   )
-
-  switch (elementType) {
-    case 'button':
-      return (
-        <button
-          className="Sidebar__item"
-          onClick={onClick}
-          data-tour={dataTour}
-        >
-          {itemContent}
-        </button>
-      )
-    default:
-      return (
-        <NavLink
-          className={({ isActive }) =>
-            classNames('Sidebar__item', className, {
-              active: isActive || isActiveFallback
-            })
-          }
-          to={url}
-          onClick={onClick}
-          data-tour={dataTour}
-        >
-          {itemContent}
-        </NavLink>
-      )
-  }
 }
 
 type Props = {
@@ -133,7 +109,7 @@ export const CurrentDownload = React.memo(function CurrentDownload({
       ) {
         title = 'EOS Overlay'
       } else {
-        title = (await getGameInfo(appName, runner))!.title
+        title = (await getGameInfo(appName, runner))?.title ?? ''
       }
       setGameTitle(title)
     }
@@ -172,7 +148,7 @@ export const CurrentDownload = React.memo(function CurrentDownload({
       </span>
 
       <div className="full-size">
-        <span className="gameTitle">{gameTitle ?? 'GameName'}</span>
+        <span className="gameTitle">{gameTitle}</span>
         <span className="downloadStatus">{getStatus()}</span>
         <ProgressBar
           tone={isPreparing || isPaused ? 'warning' : 'success'}
@@ -207,7 +183,7 @@ export const HeroicVersion = React.memo(function HeroicVersion() {
   useEffect(() => {
     void window.api.getHeroicVersion().then((version) => {
       if (version !== lastVersion) {
-        window.api.logInfo('Updated to a new version, cleaaning up the cache.')
+        window.api.logInfo('Updated to a new version, cleaning up the cache.')
         window.api.clearCache(false, true)
       }
       storage.setItem('last_version', JSON.stringify(version))
@@ -218,6 +194,7 @@ export const HeroicVersion = React.memo(function HeroicVersion() {
   return (
     <div className="heroicVersionContainer" data-tour="sidebar-version">
       {((showChangelogModal &&
+        !!heroicVersion &&
         !hideChangelogsOnStartup &&
         heroicVersion !== lastChangelogShown) ||
         showChangelogModalOnClick) && (
@@ -234,19 +211,13 @@ export const HeroicVersion = React.memo(function HeroicVersion() {
       <div className="heroicVersionWrapper">
         <span
           className="heroicVersion"
-          role="link"
-          tabIndex={0}
           title={t(
             'info.heroic.click-to-see-changelog',
             'Click to see changelog'
           )}
-          onClick={() => setShowChangelogModalOnClick((current) => !current)}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter' || event.key === ' ') {
-              event.preventDefault()
-              setShowChangelogModalOnClick((current) => !current)
-            }
-          }}
+          {...pressable(() =>
+            setShowChangelogModalOnClick((current) => !current)
+          )}
         >
           <span className="heroicVersion__title">
             <span>{t('info.heroic.version', 'Zero version')}: </span>
@@ -277,8 +248,7 @@ export const QuitButton: React.FC<QuitButtonProps> = ({ dataTour }) => {
           onClick: handleQuit
         },
         {
-          text: t('userselector.cancel', 'Cancel'),
-          onClick: () => null
+          text: t('userselector.cancel', 'Cancel')
         }
       ]
     })
@@ -287,7 +257,7 @@ export const QuitButton: React.FC<QuitButtonProps> = ({ dataTour }) => {
   return (
     <button
       className="Sidebar__item"
-      onClick={() => handleQuitButton()}
+      onClick={handleQuitButton}
       data-tour={dataTour}
     >
       <div className="Sidebar__itemIcon">

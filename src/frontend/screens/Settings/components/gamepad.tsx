@@ -287,7 +287,7 @@ export const DetectedControllers = () => {
         `mapping: ${pad.mapping || 'none'}`,
         `vendor: ${vendor || 'unknown'}`,
         `product: ${product || 'unknown'}`,
-        `heroic layout: ${detectGamepadLayout(pad.id)}`
+        `layout: ${detectGamepadLayout(pad.id)}`
       ].join('\n')
     })
 
@@ -316,7 +316,7 @@ export const DetectedControllers = () => {
         key={`${key}-vendor`}
         label={t('settings.gamepad.detected.vendor', 'Vendor / product')}
       >
-        <span>{vendor ? `${vendor} / ${product}` : '—'}</span>
+        <span>{vendor ? `${vendor} / ${product}` : '-'}</span>
       </SettingRow>,
       <SettingRow
         key={`${key}-mapping`}

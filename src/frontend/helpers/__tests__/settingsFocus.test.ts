@@ -8,13 +8,9 @@ import {
   getActiveSettingsScope,
   getFocusableControls,
   getPreferredTabList,
-  beginSettingsGamepadFocus,
-  canContinueSettingsFocusRetry,
+  enterSettingsWithGamepad,
   hasSwitchableTablist,
-  isSettingsFocusTakeover,
   isTabSwitchingBlocked,
-  retrySettingsFocus,
-  shouldEnterSettingsGamepadFocus,
   moveSettingsFocus,
   moveSettingsFocusHorizontal,
   moveFocusSequentially,
@@ -427,222 +423,73 @@ describe('settingsFocus', () => {
   })
 })
 
-describe('settings focus retry', () => {
-  afterEach(() => {
-    jest.useRealTimers()
-  })
-
-  it('stops once focus succeeds', () => {
+describe('entering the settings with a controller', () => {
+  beforeEach(() => {
     jest.useFakeTimers()
-    const focus = jest
-      .fn()
-      .mockReturnValueOnce(false)
-      .mockReturnValueOnce(false)
-      .mockReturnValue(true)
-
-    retrySettingsFocus(focus, () => true, { retryMs: 50 })
-
-    expect(focus).toHaveBeenCalledTimes(1)
-    jest.advanceTimersByTime(100)
-    expect(focus).toHaveBeenCalledTimes(3)
-    jest.advanceTimersByTime(500)
-    expect(focus).toHaveBeenCalledTimes(3)
-  })
-
-  it('stops when the stop condition becomes false', () => {
-    jest.useFakeTimers()
-    const focus = jest.fn().mockReturnValue(false)
-    let canContinue = true
-
-    retrySettingsFocus(focus, () => canContinue, { retryMs: 50 })
-    canContinue = false
-
-    jest.advanceTimersByTime(500)
-    expect(focus).toHaveBeenCalledTimes(1)
-  })
-
-  it('keeps retrying while the body or nav is still valid', () => {
-    expect(canContinueSettingsFocusRetry(false, document.body, true)).toBe(true)
-    expect(canContinueSettingsFocusRetry(false, document.body, false)).toBe(
-      false
-    )
-    expect(canContinueSettingsFocusRetry(true, document.body, false)).toBe(true)
-
+    mockRects()
+    document.body.className = ''
     document.body.innerHTML = `
-      <div class="settingsNav" id="nav">nav</div>
-      <div class="settingsSearchRow"><input id="search" /></div>
-      <button id="control">control</button>
+      <div class="settingsNav"><a href="#" id="nav">nav</a></div>
+      <input id="search" />
     `
-
-    expect(
-      canContinueSettingsFocusRetry(false, document.getElementById('nav'), true)
-    ).toBe(true)
-    expect(
-      canContinueSettingsFocusRetry(
-        false,
-        document.getElementById('search'),
-        true
-      )
-    ).toBe(false)
-    expect(
-      canContinueSettingsFocusRetry(
-        false,
-        document.getElementById('control'),
-        true
-      )
-    ).toBe(false)
-  })
-})
-
-describe('settings gamepad entry after a takeover', () => {
-  it('lets the next entry refocus after a real controller action', () => {
-    expect(
-      shouldEnterSettingsGamepadFocus({
-        gamepadActive: true,
-        gamepadConnected: true,
-        bodyFocused: true,
-        userTookOver: true
-      })
-    ).toBe(true)
   })
 
-  it('stays out of the way for reconnects and config reloads', () => {
-    expect(
-      shouldEnterSettingsGamepadFocus({
-        gamepadActive: false,
-        gamepadConnected: true,
-        bodyFocused: true,
-        userTookOver: true
-      })
-    ).toBe(false)
-  })
-
-  it('enters on mount with a connected controller and body focused', () => {
-    expect(
-      shouldEnterSettingsGamepadFocus({
-        gamepadActive: false,
-        gamepadConnected: true,
-        bodyFocused: true,
-        userTookOver: false
-      })
-    ).toBe(true)
-    expect(
-      shouldEnterSettingsGamepadFocus({
-        gamepadActive: false,
-        gamepadConnected: true,
-        bodyFocused: false,
-        userTookOver: false
-      })
-    ).toBe(false)
-  })
-
-  it('counts real keyboard input but not the synthetic gamepad keys', () => {
-    expect(isSettingsFocusTakeover('pointer', true)).toBe(true)
-    expect(isSettingsFocusTakeover('keyboard', true)).toBe(false)
-    expect(isSettingsFocusTakeover('keyboard', false)).toBe(true)
-  })
-})
-
-describe('settings gamepad entry retry', () => {
   afterEach(() => {
     jest.useRealTimers()
+    jest.restoreAllMocks()
     document.body.innerHTML = ''
+    document.body.className = ''
   })
 
-  const createEntry = (
-    overrides: Partial<Parameters<typeof beginSettingsGamepadFocus>[0]> = {}
-  ) => {
-    let userTookOver = overrides.userTookOver ?? false
-    const focusFirst = jest.fn().mockReturnValue(false)
-    const clearTakeOver = jest.fn(() => {
-      userTookOver = false
-    })
-
-    const start = beginSettingsGamepadFocus({
-      gamepadActive: true,
-      gamepadConnected: true,
-      bodyFocused: true,
-      focusFirst,
-      clearTakeOver,
-      isTakenOver: () => userTookOver,
-      getActiveElement: () => document.body,
-      isGamepadActive: () => true,
-      retryMs: 50,
-      ...overrides,
-      userTookOver
-    })
-
-    return {
-      start,
-      focusFirst,
-      clearTakeOver,
-      isTakenOver: () => userTookOver,
-      setTakenOver: (value: boolean) => {
-        userTookOver = value
-      }
-    }
+  const addPane = () => {
+    const pane = document.createElement('div')
+    pane.className = 'settingsPane'
+    pane.innerHTML = '<button id="first">First</button>'
+    document.body.append(pane)
   }
 
-  it('refocuses after a retake with gamepad-active and a delayed pane', () => {
-    jest.useFakeTimers()
-    const { start, focusFirst, clearTakeOver, isTakenOver } = createEntry({
-      userTookOver: true
-    })
+  it('waits for the page and then focuses it', () => {
+    enterSettingsWithGamepad({ current: false }, true)
+    jest.advanceTimersByTime(100)
+    expect(document.activeElement).toBe(document.body)
 
-    expect(start).not.toBeNull()
-    // The first attempt runs while the pane is still missing. Without the
-    // clear, the retry would stop on the stale takeover flag instead.
-    expect(focusFirst).toHaveBeenCalledTimes(1)
-    expect(clearTakeOver).toHaveBeenCalledTimes(1)
-    expect(isTakenOver()).toBe(false)
-
-    focusFirst.mockReturnValue(true)
+    addPane()
     jest.advanceTimersByTime(50)
-    expect(focusFirst).toHaveBeenCalledTimes(2)
-
-    // Once the focus lands, the retry stops.
-    jest.advanceTimersByTime(500)
-    expect(focusFirst).toHaveBeenCalledTimes(2)
+    expect(document.activeElement?.id).toBe('first')
   })
 
-  it('does not start or clear the flag for a bare connected controller', () => {
-    const { start, focusFirst, clearTakeOver, isTakenOver } = createEntry({
-      gamepadActive: false,
-      userTookOver: true
-    })
-
-    expect(start).toBeNull()
-    expect(focusFirst).not.toHaveBeenCalled()
-    expect(clearTakeOver).not.toHaveBeenCalled()
-    expect(isTakenOver()).toBe(true)
+  it('leaves the focus alone without a controller or after a click', () => {
+    addPane()
+    expect(enterSettingsWithGamepad({ current: false }, false)).toBeUndefined()
+    expect(enterSettingsWithGamepad({ current: true }, true)).toBeUndefined()
+    expect(document.activeElement).toBe(document.body)
   })
 
-  it('stops the retry when the search takes focus during the entry', () => {
-    jest.useFakeTimers()
-    document.body.innerHTML = `
-      <div class="settingsSearchRow"><input id="search" /></div>
-      <div class="settingsNav" id="nav">nav</div>
-    `
-    const search = document.getElementById('search')
-    const { start, focusFirst } = createEntry({
-      getActiveElement: () => search
-    })
-
-    expect(start).not.toBeNull()
-    jest.advanceTimersByTime(500)
-    expect(focusFirst).not.toHaveBeenCalled()
+  it('takes over again when the controller is in use', () => {
+    addPane()
+    document.body.classList.add('gamepad-active')
+    document.getElementById('nav')!.focus()
+    const tookOver = { current: true }
+    enterSettingsWithGamepad(tookOver, true)
+    expect(document.activeElement?.id).toBe('first')
+    expect(tookOver.current).toBe(false)
   })
 
-  it('stops the retry when the user takes over mid-entry', () => {
-    jest.useFakeTimers()
-    const { start, focusFirst, setTakenOver } = createEntry()
-
-    expect(start).not.toBeNull()
-    jest.advanceTimersByTime(50)
-    expect(focusFirst).toHaveBeenCalledTimes(2)
-
-    setTakenOver(true)
+  it('stops when the search or the mouse is used', () => {
+    document.body.classList.add('gamepad-active')
+    enterSettingsWithGamepad({ current: false }, true)
+    document.getElementById('search')!.focus()
+    addPane()
     jest.advanceTimersByTime(500)
-    expect(focusFirst).toHaveBeenCalledTimes(2)
+    expect(document.activeElement?.id).toBe('search')
+
+    document.getElementById('search')!.blur()
+    document.querySelector('.settingsPane')!.remove()
+    const tookOver = { current: false }
+    enterSettingsWithGamepad(tookOver, true)
+    tookOver.current = true
+    addPane()
+    jest.advanceTimersByTime(500)
+    expect(document.activeElement).toBe(document.body)
   })
 })

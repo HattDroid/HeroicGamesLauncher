@@ -22,12 +22,6 @@
     "noFallthroughCasesInSwitch": true,
     "baseUrl": "./src/"
   },
-  "include": ["src", "meta/**/*.mts", "meta/downloadHelperBinaries.ts"],
-  "exclude": [
-    "vite.config.ts",
-    "**/__mocks__/**",
-    "sign",
-    "src/**/*.stories.ts",
-    "src/**/*.stories.tsx"
-  ]
+  "include": ["src"],
+  "exclude": ["**/__mocks__/**"]
 }

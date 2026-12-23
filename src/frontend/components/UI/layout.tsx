@@ -1,8 +1,6 @@
 import {
   HTMLAttributes,
   ReactNode,
-  CSSProperties,
-  KeyboardEvent,
   useState,
   useContext
 } from 'react'
@@ -83,36 +81,22 @@ export function FilterSection({
 interface SectionHeaderProps {
   title: string
   subtitle?: ReactNode
-  actions?: ReactNode
   className?: string
-  'data-tour'?: string
-  actionsTour?: string
 }
 
 export function SectionHeader({
   title,
   subtitle,
-  actions,
-  className,
-  'data-tour': dataTour,
-  actionsTour
+  className
 }: SectionHeaderProps) {
   return (
-    <div
-      className={classNames('SectionHeader', className)}
-      data-tour={dataTour}
-    >
+    <div className={classNames('SectionHeader', className)}>
       <div className="SectionHeader__text">
         <h2 className="SectionHeader__title">{title}</h2>
         {subtitle !== undefined && subtitle !== null && (
           <span className="SectionHeader__subtitle">{subtitle}</span>
         )}
       </div>
-      {actions && (
-        <div className="SectionHeader__actions" data-tour={actionsTour}>
-          {actions}
-        </div>
-      )}
     </div>
   )
 }
@@ -188,8 +172,6 @@ interface StatCardProps {
   glyph?: LucideIcon
   className?: string
   onClick?: () => void
-  title?: string
-  surface?: 'panel' | 'none'
 }
 
 export function StatCard({
@@ -197,22 +179,16 @@ export function StatCard({
   value,
   glyph,
   className,
-  onClick,
-  title,
-  surface = 'panel'
+  onClick
 }: StatCardProps) {
-  const isBare = surface === 'none'
-
   return (
     <Panel
-      tone={isBare ? 'none' : 'glass'}
-      padding={isBare ? 'none' : 'sm'}
+      tone="glass"
+      padding="sm"
       className={classNames('StatCard', className, {
-        'StatCard--clickable': !!onClick,
-        'StatCard--bare': isBare
+        'StatCard--clickable': !!onClick
       })}
       {...pressable(onClick)}
-      title={title}
     >
       <span className="StatCard__label">
         {glyph && <Icon glyph={glyph} size="sm" />}
@@ -630,9 +606,6 @@ interface TableProps<T> {
   loading?: boolean
   loadingRows?: number
   empty?: ReactNode
-  rowClassName?: (row: T) => string | undefined
-  rowStyle?: (row: T) => CSSProperties | undefined
-  onRowClick?: (row: T) => void
   className?: string
 }
 
@@ -646,9 +619,6 @@ export function Table<T>({
   loading = false,
   loadingRows = 6,
   empty,
-  rowClassName,
-  rowStyle,
-  onRowClick,
   className
 }: TableProps<T>) {
   const cellClassName = (column: TableColumn<T>) =>
@@ -658,13 +628,6 @@ export function Table<T>({
       column.className,
       { 'Table__cell--collapse': column.collapseOnNarrow }
     )
-
-  const activateRow =
-    (row: T) => (event: KeyboardEvent<HTMLTableRowElement>) => {
-      if (event.key !== 'Enter' && event.key !== ' ') return
-      event.preventDefault()
-      onRowClick?.(row)
-    }
 
   const renderBody = () => {
     if (loading) {
@@ -692,16 +655,7 @@ export function Table<T>({
     }
 
     return rows.map((row) => (
-      <tr
-        key={rowKey(row)}
-        className={classNames('Table__row', rowClassName?.(row), {
-          'Table__row--clickable': !!onRowClick
-        })}
-        style={rowStyle?.(row)}
-        onClick={onRowClick ? () => onRowClick(row) : undefined}
-        onKeyDown={onRowClick ? activateRow(row) : undefined}
-        tabIndex={onRowClick ? 0 : undefined}
-      >
+      <tr key={rowKey(row)} className="Table__row">
         {columns.map((column) => (
           <td className={cellClassName(column)} key={column.key}>
             <div className="Table__cellInner">{column.render(row)}</div>
@@ -759,15 +713,13 @@ interface Props {
   children: ReactNode
   title?: string
   variant?: BannerVariant
-  className?: string
 }
 
 export function DismissibleBanner({
   storageKey,
   children,
   title,
-  variant = 'warning',
-  className
+  variant = 'warning'
 }: Props) {
   const { t } = useTranslation()
   const [dismissed, setDismissed] = useState(
@@ -786,8 +738,7 @@ export function DismissibleBanner({
       className={classNames(
         'DismissibleBanner',
         `DismissibleBanner--${variant}`,
-        { 'DismissibleBanner--titleOnly': !title },
-        className
+        { 'DismissibleBanner--titleOnly': !title }
       )}
       role={variant === 'error' ? 'alert' : 'status'}
     >

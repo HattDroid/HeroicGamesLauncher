@@ -29,11 +29,7 @@ function TabPanel(props: Readonly<TabPanelProps>) {
       hidden={value !== index}
       {...other}
     >
-      {keepMounted ? (
-        <div hidden={value !== index}>{children}</div>
-      ) : (
-        value === index && <div>{children}</div>
-      )}
+      {(keepMounted || value === index) && <div>{children}</div>}
     </div>
   )
 }

@@ -30,7 +30,6 @@ const SCROLL_REPEAT_DELAY = 50
 let controllerIsDisabled = false
 let controllerEnabledInConsole = true
 let currentController = -1
-let connectedControllers = 0
 let webviewHasFocus = false
 let gamepadPassthrough = false
 let lastGamepadActionAt = 0
@@ -51,17 +50,15 @@ export const setGamepadPassthrough = (enabled: boolean) => {
 
 export const isUsingGamepad = () => currentController !== -1
 export const isGamepadConnected = () =>
-  connectedControllers > 0 ||
-  (typeof navigator !== 'undefined' &&
-    Array.from(navigator.getGamepads()).some(Boolean))
+  Array.from(navigator.getGamepads()).some(Boolean)
 
 export type NavigateDirection = 'up' | 'down' | 'left' | 'right'
 type ScrollDirection = 'up' | 'down'
 
 /**
  * High-level commands the host forwards to the focused store webview's
- * preload script (see `src/webviewPreload/index.ts`). The host keeps full
- * ownership of gamepad parsing — the guest only acts on these commands.
+ * preload script (see `src/webviewPreload/index.ts`). The host reads the
+ * controller, the guest only acts on these commands.
  */
 export type WebviewCommand =
   | { type: 'navigate'; direction: NavigateDirection }
@@ -78,7 +75,7 @@ export type WebviewCommand =
  * gamepad handler forward processed inputs to the guest and trigger host-side
  * actions: exit back to the host sidebar, or focus the URL bar. Note we never
  * move real focus into the webview (that would blur the host and kill gamepad
- * polling) — arming just sends an `enter` command via `send`.
+ * polling): arming just sends an `enter` command via `send`.
  */
 interface WebviewInputTarget {
   send: (cmd: WebviewCommand) => void
@@ -112,9 +109,9 @@ function isSidebarStoreLink(el: Element | null | undefined): boolean {
  * Decides whether a gamepad press on a store screen should hand control to the
  * webview (arming gamepad forwarding). Two ways in:
  *  - The user got here with the mouse and nothing host-focusable is focused
- *    (focus is on `<body>` or the `<webview>` itself) — any nav/select press
+ *    (focus is on `<body>` or the `<webview>` itself): any nav/select press
  *    enters. This covers the mouse→controller hand-off.
- *  - The user is on the sidebar "Stores" item/submenu and presses A — the
+ *  - The user is on the sidebar "Stores" item/submenu and presses A: the
  *    explicit "re-enter" affordance after leaving with B.
  */
 function shouldEnterWebview(action: ValidGamepadAction): boolean {
@@ -132,7 +129,7 @@ function shouldEnterWebview(action: ValidGamepadAction): boolean {
 function enterWebview() {
   if (!webviewTarget) return
   // Arm forwarding and tell the guest to show its cursor. We deliberately do
-  // NOT focus the webview element — see `WebviewInputTarget` docs.
+  // NOT focus the webview element, see `WebviewInputTarget` docs.
   webviewHasFocus = true
   webviewTarget.send({ type: 'enter' })
 }
@@ -171,12 +168,13 @@ function handleWebviewAction(action: ValidGamepadAction): boolean {
 }
 
 interface ActionState {
-  /** When it was pressed or repeated last, per controller. 0: not pressed */
-  triggeredAt: Record<number, number>
+  /** When it was pressed or repeated last. 0: not pressed */
+  triggeredAt?: number
   hasRepeated?: boolean
 }
 
-let actionStates: Partial<Record<ValidGamepadAction, ActionState>> = {}
+/** The state of every action, per controller */
+let actionStates: Partial<Record<ValidGamepadAction, ActionState>>[] = []
 let repeatDelay = 0
 let initialRepeatDelay = 0
 
@@ -224,7 +222,7 @@ export const updateGamepadActions = async () => {
 
   repeatDelay = settings.gamepadRepeatDelay
   initialRepeatDelay = settings.gamepadInitialRepeatDelay
-  actionStates = {}
+  actionStates = []
 }
 
 export const initGamepad = () => {
@@ -237,19 +235,8 @@ export const initGamepad = () => {
     })
     .catch(() => {})
 
-  // store the current controllers
-  let controllers: number[] = []
+  const controllers = new Set<number>()
   let isPolling = false
-
-  // Chromium does not always replay `gamepadconnected` for pads that were
-  // already connected when the renderer started, so seed the list from the
-  // snapshot rather than waiting for an event that may never come.
-  for (const gamepad of navigator.getGamepads()) {
-    if (gamepad) controllers.push(gamepad.index)
-  }
-  connectedControllers = controllers.length
-  isPolling = controllers.length > 0
-  if (isPolling) requestAnimationFrame(updateStatus)
 
   void updateGamepadActions()
 
@@ -259,15 +246,17 @@ export const initGamepad = () => {
     pressed: boolean,
     controllerIndex: number
   ) {
-    const data = (actionStates[action] ??= { triggeredAt: {} })
-    const triggeredAt = data.triggeredAt[controllerIndex]
+    const states = (actionStates[controllerIndex] ??= {})
+    const data = (states[action] ??= {})
 
     if (!pressed) {
-      data.triggeredAt[controllerIndex] = 0
+      data.triggeredAt = 0
       data.hasRepeated = false
       return
     }
 
+    // A button which was already held when this started does not count
+    const { triggeredAt = NaN } = data
     const now = Date.now()
     const wasActive = triggeredAt !== 0
 
@@ -284,7 +273,7 @@ export const initGamepad = () => {
 
     if (!wasActive || shouldRepeat) {
       // update timestamps for repeaters
-      data.triggeredAt[controllerIndex] = now
+      data.triggeredAt = now
 
       emitControllerEvent(controllerIndex)
       // Lets CSS draw focus rings for programmatic focus, which does not
@@ -655,40 +644,28 @@ export const initGamepad = () => {
   // check all the buttons and axes every frame if gamepads are connected
   function updateStatus() {
     readControllers()
-    isPolling = controllers.length > 0
-    if (isPolling) requestAnimationFrame(updateStatus)
+    isPolling = controllers.size > 0
+    if (!isPolling) return
+    // Input only counts with the focus, so there is no hurry without it, for
+    // example while a game runs
+    if (document.hasFocus()) requestAnimationFrame(updateStatus)
+    else setTimeout(updateStatus, 250)
   }
 
-  function connecthandler(e: GamepadEvent) {
-    console.log('controller connected event')
-    console.log(e)
+  function addGamepad(gamepad: Gamepad) {
     // Ignore Logitech's G29 Driving Force Racing Wheel
-    if (e.gamepad.id.match(/046d.*c24f/i)) {
-      return
-    }
-    addgamepad(e.gamepad)
-  }
-
-  function addgamepad(gamepad: Gamepad) {
-    console.log(`Gamepad added: ${JSON.stringify(gamepad.id)}`)
-    if (!controllers.includes(gamepad.index)) controllers.push(gamepad.index)
-    connectedControllers = controllers.length
+    if (/046d.*c24f/i.test(gamepad.id)) return
+    console.log(`Gamepad added: ${gamepad.id}`)
+    controllers.add(gamepad.index)
     if (!isPolling) {
       isPolling = true
       requestAnimationFrame(updateStatus)
     }
   }
 
-  function disconnecthandler(e: GamepadEvent) {
-    removegamepad(e.gamepad)
-  }
-
-  function removegamepad(gamepad: Gamepad) {
+  function removeGamepad(gamepad: Gamepad) {
     console.log(`Gamepad removed: ${gamepad.id}`)
-
-    // remove disconnected controller
-    controllers = controllers.filter((idx) => idx !== gamepad.index)
-    connectedControllers = controllers.length
+    controllers.delete(gamepad.index)
 
     // if controller was the current controller, reset, emit and drop the
     // controller focus styling even when another pad is still connected
@@ -697,7 +674,7 @@ export const initGamepad = () => {
       emitControllerEvent(-1)
     }
 
-    if (!controllers.length) clearGamepadActive()
+    if (!controllers.size) clearGamepadActive()
   }
 
   const onKeyboardInput = () => {
@@ -719,52 +696,35 @@ export const initGamepad = () => {
   window.addEventListener('keydown', onKeyboardInput, true)
   document.addEventListener('focusin', onModalFocus, true)
 
-  function dispatchControllerEvent(id: string) {
-    const controllerEvent = new CustomEvent('controller-changed', {
-      detail: {
-        controllerId: id
-      }
-    })
-
-    window.dispatchEvent(controllerEvent)
+  function onMouseMove() {
+    clearGamepadActive()
+    emitControllerEvent(-1)
   }
 
+  /** Tells which controller is in use, -1 for none */
   function emitControllerEvent(controllerIndex: number) {
-    // don't emit a change if it didn't change
-    if (currentController === controllerIndex) {
-      return
-    }
-
-    // if disconnected event
-    if (controllerIndex === -1) {
-      currentController = controllerIndex
-      dispatchControllerEvent('')
-      return
-    }
-
-    // if not disconnected event, look for id
-    const gamepads = navigator.getGamepads()
-    const gamepad = gamepads[controllerIndex]
-    if (!gamepad) {
-      return
-    }
+    if (currentController === controllerIndex) return
+    const controllerId =
+      controllerIndex === -1
+        ? ''
+        : navigator.getGamepads()[controllerIndex]?.id
+    if (controllerId === undefined) return
 
     currentController = controllerIndex
-    dispatchControllerEvent(gamepad.id)
-
-    window.addEventListener(
-      'mousemove',
-      () => {
-        currentController = -1
-        clearGamepadActive()
-        dispatchControllerEvent('')
-      },
-      { once: true }
+    window.dispatchEvent(
+      new CustomEvent('controller-changed', { detail: { controllerId } })
     )
+    if (controllerId) {
+      window.addEventListener('mousemove', onMouseMove, { once: true })
+    }
   }
 
-  window.addEventListener('gamepadconnected', connecthandler)
-  window.addEventListener('gamepaddisconnected', disconnecthandler)
+  // Chromium does not always report the ones connected before this page
+  for (const gamepad of navigator.getGamepads()) {
+    if (gamepad) addGamepad(gamepad)
+  }
+  window.addEventListener('gamepadconnected', (e) => addGamepad(e.gamepad))
+  window.addEventListener('gamepaddisconnected', (e) => removeGamepad(e.gamepad))
 
   window.addEventListener('pointerdown', clearGamepadActive, true)
 }

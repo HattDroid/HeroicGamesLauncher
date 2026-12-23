@@ -13,13 +13,7 @@ import HeroicIcon from 'frontend/assets/heroic-icon.svg?react'
 import { useAwaited } from 'frontend/hooks'
 import SteamDeckLogo from 'frontend/assets/steam-deck-logo.svg?react'
 
-interface vendorLogoProps {
-  model?: string
-}
-
-function VendorLogo({ model }: vendorLogoProps) {
-  if (!model) return <></>
-
+function VendorLogo({ model = '' }: { model?: string }) {
   model = model.toLowerCase()
 
   if (model.includes('nvidia'))
@@ -93,11 +87,7 @@ function GPUCard({ gpu, gpuNumber, showNumber }: GPUCardProps) {
   )
 }
 
-interface memoryProps {
-  memory: SystemInformation['memory']
-}
-
-function MemoryProgress({ memory }: memoryProps) {
+function MemoryProgress({ memory }: { memory: SystemInformation['memory'] }) {
   const { total, used, totalFormatted, usedFormatted } = memory
   const { t } = useTranslation()
 
@@ -159,30 +149,21 @@ function OSInfo({ os, isFlatpak }: OSInfoProps) {
   )
 }
 
-interface softwareProps {
+function SoftwareInfo({
+  software
+}: {
   software: SystemInformation['softwareInUse']
-}
-
-function SoftwareInfo({ software }: softwareProps) {
+}) {
   const { t } = useTranslation()
 
-  const {
-    heroicVersion,
-    legendaryVersion,
-    gogdlVersion,
-    cometVersion,
-    nileVersion,
-    aureliaVersion
-  } = software
-
-  const rows = [
-    { key: 'Zero', value: heroicVersion },
-    { key: 'Legendary', value: legendaryVersion },
-    { key: 'Gogdl', value: gogdlVersion },
-    { key: 'Comet', value: cometVersion },
-    { key: 'Nile', value: nileVersion },
-    { key: 'Aurelia', value: aureliaVersion }
-  ]
+  const rows = {
+    Zero: software.heroicVersion,
+    Legendary: software.legendaryVersion,
+    Gogdl: software.gogdlVersion,
+    Comet: software.cometVersion,
+    Nile: software.nileVersion,
+    Aurelia: software.aureliaVersion
+  }
 
   return (
     <SpecCard
@@ -190,7 +171,7 @@ function SoftwareInfo({ software }: softwareProps) {
       media={<HeroicIcon className="heroic-icon" />}
     >
       <ul className="SpecCard__list">
-        {rows.map(({ key, value }) => (
+        {Object.entries(rows).map(([key, value]) => (
           <li key={key} className="SpecCard__listRow">
             <span className="SpecCard__listKey">{key}</span>
             <span className="SpecCard__listValue">{value}</span>
@@ -198,51 +179,6 @@ function SoftwareInfo({ software }: softwareProps) {
         ))}
       </ul>
     </SpecCard>
-  )
-}
-
-interface SystemSpecificationsProps {
-  systemInformation: SystemInformation
-}
-
-function SystemSpecifications({
-  systemInformation
-}: SystemSpecificationsProps) {
-  return (
-    <>
-      <CPUCard cpu={systemInformation.CPU} />
-      <MemoryProgress memory={systemInformation.memory} />
-      {systemInformation.GPUs.map((gpu, index) => (
-        <GPUCard
-          key={index}
-          gpu={gpu}
-          gpuNumber={index}
-          showNumber={systemInformation.GPUs.length !== 1}
-        />
-      ))}
-    </>
-  )
-}
-
-function SteamDeckSystemSpecifications({
-  systemInformation
-}: SystemSpecificationsProps) {
-  const { t } = useTranslation()
-
-  return (
-    <>
-      <SpecCard
-        title={t('settings.systemInformation.systemModel', 'System model')}
-        media={<SteamDeckLogo className="logo fillWithThemeColor" />}
-      >
-        <span className="SpecCard__value">
-          {t('settings.systemInformation.steamDeck', 'Steam Deck {{model}}', {
-            model: systemInformation.steamDeckInfo.model
-          })}
-        </span>
-      </SpecCard>
-      <SystemSpecifications systemInformation={systemInformation} />
-    </>
   )
 }
 
@@ -258,34 +194,44 @@ function SpecCardSkeleton() {
 }
 
 export default function SystemInfo() {
-  const systemInformation = useAwaited(window.api.systemInfo.get, false)
-  if (!systemInformation) {
-    return (
-      <div className="systeminfo">
-        <div className="systeminfo__grid">
-          {[0, 1, 2, 3].map((i) => (
-            <SpecCardSkeleton key={i} />
-          ))}
-        </div>
-      </div>
-    )
-  }
+  const { t } = useTranslation()
+  const info = useAwaited(window.api.systemInfo.get, false)
 
   return (
     <div className="systeminfo">
       <div className="systeminfo__grid">
-        <SoftwareInfo software={systemInformation.softwareInUse} />
-        {systemInformation.steamDeckInfo.isDeck ? (
-          <SteamDeckSystemSpecifications
-            systemInformation={systemInformation}
-          />
+        {!info ? (
+          [0, 1, 2, 3].map((i) => <SpecCardSkeleton key={i} />)
         ) : (
-          <SystemSpecifications systemInformation={systemInformation} />
+          <>
+            <SoftwareInfo software={info.softwareInUse} />
+            {info.steamDeckInfo.isDeck && (
+              <SpecCard
+                title={t('settings.systemInformation.systemModel', 'System model')}
+                media={<SteamDeckLogo className="logo fillWithThemeColor" />}
+              >
+                <span className="SpecCard__value">
+                  {t(
+                    'settings.systemInformation.steamDeck',
+                    'Steam Deck {{model}}',
+                    { model: info.steamDeckInfo.model }
+                  )}
+                </span>
+              </SpecCard>
+            )}
+            <CPUCard cpu={info.CPU} />
+            <MemoryProgress memory={info.memory} />
+            {info.GPUs.map((gpu, index) => (
+              <GPUCard
+                key={index}
+                gpu={gpu}
+                gpuNumber={index}
+                showNumber={info.GPUs.length !== 1}
+              />
+            ))}
+            <OSInfo os={info.OS} isFlatpak={info.isFlatpak} />
+          </>
         )}
-        <OSInfo
-          os={systemInformation.OS}
-          isFlatpak={systemInformation.isFlatpak}
-        />
       </div>
     </div>
   )

@@ -183,41 +183,29 @@ export const EgsSettings = () => {
     useContext(ContextProvider)
   const [egsPath, setEgsPath] = useSetting('egsLinkedPath', '')
 
-  function handleSync(
-    path_or_change_event: string | ChangeEvent<HTMLInputElement>
-  ) {
+  // `path`: the Wine prefix the launcher is installed in, or 'windows'.
+  // Empty turns the sync off.
+  const handleSync = async (path: string) => {
     setIsSyncing(true)
-    let newPath: string
-    if (typeof path_or_change_event === 'string') {
-      // -> We're on macOS/Linux. "unlink" denotes that EGL sync should be
-      //    turned off, any other value is treated as a path to the Wine prefix
-      newPath = path_or_change_event || 'unlink'
-    } else {
-      // -> We're on Windows. "unlink" still means "turn EGL sync off",
-      //    "windows" now means "turn EGL sync on"
-      newPath = path_or_change_event.target.checked ? 'windows' : 'unlink'
+    const result = await window.api
+      .egsSync(path || 'unlink')
+      .catch(() => 'Error')
+    setIsSyncing(false)
+
+    if (result === 'Error') {
+      showDialogModal({
+        type: 'ERROR',
+        message: t('box.sync.error'),
+        title: t('box.error.title', 'Error')
+      })
+      return setEgsPath('')
     }
-    window.api.egsSync(newPath).then((res) => {
-      if (res === 'Error') {
-        showDialogModal({
-          showDialog: true,
-          type: 'ERROR',
-          message: t('box.sync.error'),
-          title: t('box.error.title', 'Error')
-        })
-        setEgsPath('')
-      } else {
-        showDialogModal({
-          showDialog: true,
-          message:
-            newPath === 'unlink' ? t('message.unsync') : t('message.sync'),
-          title: 'EGS Sync'
-        })
-        setEgsPath(newPath === 'unlink' ? '' : newPath)
-        refreshLibrary({ runInBackground: false })
-      }
-      setIsSyncing(false)
+    showDialogModal({
+      message: path ? t('message.sync') : t('message.unsync'),
+      title: 'EGS Sync'
     })
+    setEgsPath(path)
+    void refreshLibrary({ runInBackground: false })
   }
 
   // On Windows, Legendary only needs to be told to enable EGL sync
@@ -225,8 +213,8 @@ export const EgsSettings = () => {
     return (
       <ToggleSwitch
         htmlId="syncToggle"
-        value={egsPath}
-        handleChange={handleSync}
+        value={!!egsPath}
+        handleChange={() => void handleSync(egsPath ? '' : 'windows')}
         title={t('setting.egs-sync')}
         disabled={isSyncing}
       />
@@ -236,19 +224,17 @@ export const EgsSettings = () => {
   // On macOS/Linux, we have to give Legendary the path to the Wineprefix
   // the EGL is installed in
   return (
-    <>
-      <PathSelectionBox
-        type={'directory'}
-        onPathChange={handleSync}
-        path={egsPath}
-        placeholder={t('placeholder.egs-prefix')}
-        pathDialogTitle={t('box.choose-egs-prefix')}
-        canEditPath={!isSyncing}
-        label={t('setting.egs-sync')}
-        info={t('help.general')}
-        htmlId="set_epic_sync_path"
-      />
-    </>
+    <PathSelectionBox
+      type="directory"
+      onPathChange={(path) => void handleSync(path)}
+      path={egsPath}
+      placeholder={t('placeholder.egs-prefix')}
+      pathDialogTitle={t('box.choose-egs-prefix')}
+      canEditPath={!isSyncing}
+      label={t('setting.egs-sync')}
+      info={t('help.general')}
+      htmlId="set_epic_sync_path"
+    />
   )
 }
 
@@ -260,9 +246,7 @@ export const DefaultSteamPath = () => {
     ''
   )
 
-  if (!isDefault) {
-    return <></>
-  }
+  if (!isDefault) return <></>
 
   const helpContent = t(
     'help.steam_path.info',
@@ -641,9 +625,7 @@ export function WindowsSteamRuntime() {
 
   return (
     <div className="smallInputInfo">
-      <p>
-        {getStatusText()}
-      </p>
+      <p>{getStatusText()}</p>
       {status?.supported && (
         <>
           <SelectField
@@ -694,18 +676,18 @@ export function WindowsSteamRuntime() {
         </Button>
       )}
       {status?.installed && !isSignedIn && !status.running && (
-          <Button variant="secondary" disabled={busy} onClick={login}>
-            {busy
-              ? t(
-                  'setting.windowsSteamRuntime.opening',
-                  'Opening Windows Steam…'
-                )
-              : t(
-                  'setting.windowsSteamRuntime.signIn',
-                  'Sign in to Windows Steam'
-                )}
-          </Button>
-        )}
+        <Button variant="secondary" disabled={busy} onClick={login}>
+          {busy
+            ? t(
+                'setting.windowsSteamRuntime.opening',
+                'Opening Windows Steam…'
+              )
+            : t(
+                'setting.windowsSteamRuntime.signIn',
+                'Sign in to Windows Steam'
+              )}
+        </Button>
+      )}
       {status?.running && !isSignedIn && (
         <p>
           {t(

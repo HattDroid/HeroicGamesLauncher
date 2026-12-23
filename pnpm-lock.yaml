@@ -390,9 +390,6 @@ importers:
       typescript-eslint:
         specifier: ^8.34.1
         version: 8.34.1(eslint@9.29.0(jiti@2.6.1)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.3)
-      undici:
-        specifier: ^7.30.1
-        version: 7.30.2
       vite-plugin-svgr:
         specifier: ^4.3.0
         version: 4.3.0(rollup@4.60.1)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.6(@types/node@22.19.3(patch_hash=8c1b2354f08e74aa2381e5f6c314a45bb82ae9f8763bf63f0e1b6797e9232831))(jiti@2.6.1)(sass@1.89.0))

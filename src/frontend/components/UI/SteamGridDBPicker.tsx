@@ -13,20 +13,16 @@ interface Props {
   onSelect: (url: string) => void
   onClose: () => void
   mode?: 'grids' | 'heroes'
-  dimensions?: string[]
-  styles?: string[]
 }
 
-const DEFAULT_GRID_DIMENSIONS = ['600x900', '342x482', '660x930']
-const DEFAULT_GRID_STYLES = ['material', 'alternate', 'blurred']
+const GRID_DIMENSIONS = ['600x900', '342x482', '660x930']
+const GRID_STYLES = ['material', 'alternate', 'blurred']
 
 export default function SteamGridDBPicker({
   initialTitle,
   onSelect,
   onClose,
-  mode = 'grids',
-  dimensions,
-  styles
+  mode = 'grids'
 }: Props) {
   const { t } = useTranslation()
   const [query, setQuery] = useState(initialTitle)
@@ -43,19 +39,14 @@ export default function SteamGridDBPicker({
       setError(null)
       setGrids([])
       try {
-        const fetcher =
-          mode === 'heroes'
-            ? window.api.steamgriddb.getHeroes
-            : window.api.steamgriddb.getGrids
-        const fetchDims =
-          dimensions ?? (mode === 'heroes' ? [] : DEFAULT_GRID_DIMENSIONS)
-        const fetchStyles =
-          styles ?? (mode === 'heroes' ? [] : DEFAULT_GRID_STYLES)
-        const results = await fetcher({
-          gameId,
-          styles: fetchStyles,
-          dimensions: fetchDims
-        })
+        const { getHeroes, getGrids } = window.api.steamgriddb
+        const results = await (mode === 'heroes'
+          ? getHeroes({ gameId, styles: [], dimensions: [] })
+          : getGrids({
+              gameId,
+              styles: GRID_STYLES,
+              dimensions: GRID_DIMENSIONS
+            }))
         setGrids(results)
         if (results.length === 0) {
           setError(
@@ -69,7 +60,7 @@ export default function SteamGridDBPicker({
         setLoading(false)
       }
     },
-    [t, mode, dimensions, styles]
+    [t, mode]
   )
 
   const searchGames = useCallback(

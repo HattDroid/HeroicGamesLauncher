@@ -15,8 +15,8 @@ import CachyOSLogo from 'frontend/assets/cachyos-logo.svg?react'
 
 /** Where installed Wine and Proton versions are looked for */
 const WINE_FOLDERS = [
-  '~/.config/heroic/tools/wine',
-  '~/.config/heroic/tools/proton',
+  'data/heroic/tools/wine (Zero)',
+  'data/heroic/tools/proton (Zero)',
   '~/.steam/root/compatibilitytools.d',
   '~/.steam/steamapps/common',
   '~/.local/share/lutris/runners/wine',
@@ -113,7 +113,7 @@ export default function WineVersionSelector() {
     void window.api.requestAppSettings().then(({ showValveProton }) => {
       setShowHiddenProtonsMessage(!showValveProton)
     })
-  }, [isLinux])
+  }, [])
 
   useEffect(() => {
     void window.api.pathExists(wineVersion.bin).then(setValidWine)

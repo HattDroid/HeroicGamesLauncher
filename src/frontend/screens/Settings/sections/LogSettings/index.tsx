@@ -1,26 +1,17 @@
-import React, {
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState
-} from 'react'
+import { useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   Button,
   Icon,
+  LogPanel,
   SettingsCard,
   UpdateComponent
 } from 'frontend/components/UI'
 import {
-  ArrowDownToLine,
-  ArrowUpToLine,
   Cloud,
   FolderOpen,
   LifeBuoy,
   Upload,
-  WrapText,
   MessageCircle
 } from 'lucide-react'
 import SettingsContext from '../../SettingsContext'
@@ -32,150 +23,19 @@ import classNames from 'classnames'
 
 import type { GetLogFileArgs } from 'backend/logger/formatter'
 
-interface LogBoxProps {
-  logFileContent: string
-  wrapLines: boolean
-  showWrapToggle: boolean
-  onToggleWrap: () => void
-}
-
-const LogBox: React.FC<LogBoxProps> = ({
-  logFileContent,
-  wrapLines,
-  showWrapToggle,
-  onToggleWrap
-}) => {
-  const { t } = useTranslation()
-  const boxRef = useRef<HTMLSpanElement>(null)
-  const [atEnd, setAtEnd] = useState(false)
-  const [scrollable, setScrollable] = useState(false)
-  const atEndRef = useRef(atEnd)
-  const prevWrapLines = useRef(wrapLines)
-  const maxLines = 1000
-  let sliced = false
-  let lines = logFileContent.split('\n')
-  if (lines.length > maxLines) {
-    lines = ['...', ...lines.slice(-maxLines)]
-    sliced = true
-  }
-
-  const syncScrollState = useCallback(() => {
-    const box = boxRef.current
-    if (!box) return
-    const overflow = box.scrollHeight - box.clientHeight
-    setScrollable(overflow > 8)
-    const nextAtEnd = box.scrollTop >= overflow - 8
-    atEndRef.current = nextAtEnd
-    setAtEnd(nextAtEnd)
-  }, [])
-
-  useEffect(() => {
-    const box = boxRef.current
-    if (prevWrapLines.current !== wrapLines) {
-      prevWrapLines.current = wrapLines
-      // wrapping reflows the content: keep the view pinned to the end when
-      // the user was already there, otherwise preserve the scroll position
-      if (box && atEndRef.current) {
-        box.scrollTop = box.scrollHeight
-      }
-    }
-    syncScrollState()
-  }, [logFileContent, wrapLines, syncScrollState])
-
-  const jump = () => {
-    const box = boxRef.current
-    if (!box) return
-    box.scrollTo({
-      top: atEnd ? 0 : box.scrollHeight,
-      behavior: 'smooth'
-    })
-  }
-
-  const jumpLabel = atEnd
-    ? t('setting.log.jump-to-start', 'Jump to the start of the log')
-    : t('setting.log.jump-to-end', 'Jump to the end of the log')
-
-  const wrapLabel = t('setting.log.wrap-lines', 'Wrap long lines')
-
-  return (
-    <>
-      {sliced && (
-        <span className="setting long-log-hint">
-          {t(
-            'settings.log.long-log-hint',
-            'Log truncated, last 1000 lines are shown!'
-          )}
-        </span>
-      )}
-      <div className="log-box-wrapper">
-        {showWrapToggle && (
-          <Button
-            className="log-wrap"
-            variant="secondary"
-            size="sm"
-            icon={<Icon glyph={WrapText} size="md" strokeWidth={2} />}
-            onClick={onToggleWrap}
-            aria-pressed={wrapLines}
-            title={wrapLabel}
-            aria-label={wrapLabel}
-          />
-        )}
-        {scrollable && (
-          <Button
-            className="log-jump"
-            variant="secondary"
-            size="sm"
-            icon={
-              <Icon
-                glyph={atEnd ? ArrowUpToLine : ArrowDownToLine}
-                size="md"
-                strokeWidth={2}
-              />
-            }
-            onClick={jump}
-            title={jumpLabel}
-            aria-label={jumpLabel}
-          />
-        )}
-        <span
-          className={classNames('setting log-box', {
-            'is-wrapped': wrapLines
-          })}
-          ref={boxRef}
-          onScroll={syncScrollState}
-        >
-          {lines.map((line, key) => {
-            const text = line.toLowerCase()
-            const level = text.includes(' err')
-              ? 'error'
-              : text.includes(' warn')
-                ? 'warning'
-                : 'info'
-            return (
-              <p key={key} className={`log-${level}`}>
-                {line}
-              </p>
-            )
-          })}
-        </span>
-      </div>
-    </>
-  )
-}
-
 export default function LogSettings() {
   const { t } = useTranslation()
   const { appName, runner } = useContext(SettingsContext)
   const { setUploadLogFileProps } = useGlobalState.keys('setUploadLogFileProps')
   const isInSettingsMenu = appName === 'default'
 
-  const [logFileContent, setLogFileContent] = useState<string>('')
-  const [logFileExist, setLogFileExist] = useState<boolean>(false)
+  const [logFileContent, setLogFileContent] = useState('')
+  const [logFileExist, setLogFileExist] = useState(false)
   const [showLogOf, setShowLogOf] = useState<GetLogFileArgs>(
     !runner ? {} : { appName, runner }
   )
-  const [refreshing, setRefreshing] = useState<boolean>(true)
-  const [wrapLines, setWrapLines] = useState<boolean>(false)
+  const [refreshing, setRefreshing] = useState(true)
+  const [wrapLines, setWrapLines] = useState(false)
 
   const { allGames, zoom, itchio, steam } = useContext(ContextProvider)
 
@@ -187,7 +47,7 @@ export default function LogSettings() {
     [allGames]
   )
 
-  const isFetching = useRef<boolean>(false)
+  const isFetching = useRef(false)
 
   const getLogContent = async () => {
     if (isFetching.current) return
@@ -317,15 +177,14 @@ export default function LogSettings() {
         )}
 
         {refreshing ? (
-          <span className="setting log-box">
-            <UpdateComponent />
-          </span>
+          <UpdateComponent />
         ) : (
-          <LogBox
-            logFileContent={logFileContent}
-            wrapLines={wrapLines}
-            showWrapToggle={logFileExist}
-            onToggleWrap={() => setWrapLines((prev) => !prev)}
+          <LogPanel
+            content={logFileContent}
+            wrap={wrapLines}
+            onToggleWrap={
+              logFileExist ? () => setWrapLines(!wrapLines) : undefined
+            }
           />
         )}
       </div>
@@ -364,18 +223,16 @@ export default function LogSettings() {
           </>
         )}
         {isInSettingsMenu && (
-          <>
-            <Button
-              variant="ghost"
-              icon={<Icon glyph={Cloud} size="md" />}
-              onClick={() =>
-                useGlobalState.setState({ showUploadedLogFileList: true })
-              }
-              title={t('setting.log.show-uploads', 'Show uploaded log files')}
-            >
-              {t('setting.log.show-uploads', 'Show uploaded log files')}
-            </Button>
-          </>
+          <Button
+            variant="ghost"
+            icon={<Icon glyph={Cloud} size="md" />}
+            onClick={() =>
+              useGlobalState.setState({ showUploadedLogFileList: true })
+            }
+            title={t('setting.log.show-uploads', 'Show uploaded log files')}
+          >
+            {t('setting.log.show-uploads', 'Show uploaded log files')}
+          </Button>
         )}
       </span>
     </SettingsCard>

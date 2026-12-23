@@ -1,5 +1,5 @@
 import '../index.scss'
-import { useEffect, useRef, useState, useMemo, useContext } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   SvgButton,
@@ -97,7 +97,12 @@ interface EnvVariableRowProps {
   onDuplicate: () => void
 }
 
-const EnvVariableRow = ({ env, onSave, onRemove, onDuplicate }: EnvVariableRowProps) => {
+const EnvVariableRow = ({
+  env,
+  onSave,
+  onRemove,
+  onDuplicate
+}: EnvVariableRowProps) => {
   const { t } = useTranslation()
   const [isEditing, setIsEditing] = useState(false)
   const [editKey, setEditKey] = useState(env.key)
@@ -105,21 +110,12 @@ const EnvVariableRow = ({ env, onSave, onRemove, onDuplicate }: EnvVariableRowPr
   const [error, setError] = useState('')
   const rowRef = useRef<HTMLDivElement | null>(null)
 
-  useEffect(() => {
-    if (isEditing) {
-      const input = rowRef.current?.querySelector<HTMLInputElement>(
-        '.env-var-edit-fields input'
-      )
-      input?.focus()
-    }
-  }, [isEditing])
+  const focus = (selector: string) =>
+    rowRef.current?.querySelector<HTMLElement>(selector)?.focus()
 
-  const focusEditButton = () => {
-    const btn = rowRef.current?.querySelector<HTMLButtonElement>(
-      '.env-var-row-actions .svg-button'
-    )
-    btn?.focus()
-  }
+  useEffect(() => {
+    if (isEditing) focus('.env-var-edit-fields input')
+  }, [isEditing])
 
   const startEdit = () => {
     setEditKey(env.key)
@@ -128,26 +124,17 @@ const EnvVariableRow = ({ env, onSave, onRemove, onDuplicate }: EnvVariableRowPr
     setIsEditing(true)
   }
 
-  const cancelEdit = () => {
+  const endEdit = () => {
     setIsEditing(false)
     setError('')
-    setTimeout(focusEditButton, 0)
+    setTimeout(() => focus('.env-var-row-actions .svg-button'), 0)
   }
 
   const saveEdit = () => {
-    const validationError = validateEnvKey(editKey, t)
-    if (validationError) {
-      setError(validationError)
-      return
-    }
-    const saveError = onSave(editKey.trim(), editValue.trim())
-    if (saveError) {
-      setError(saveError)
-      return
-    }
-    setIsEditing(false)
-    setError('')
-    setTimeout(focusEditButton, 0)
+    const newError =
+      validateEnvKey(editKey, t) || onSave(editKey.trim(), editValue.trim())
+    if (newError) setError(newError)
+    else endEdit()
   }
 
   return (
@@ -190,7 +177,7 @@ const EnvVariableRow = ({ env, onSave, onRemove, onDuplicate }: EnvVariableRowPr
               <Check color="var(--success)" size={32} />
             </SvgButton>
             <SvgButton
-              onClick={cancelEdit}
+              onClick={endEdit}
               title={t('common.cancel', 'Cancel')}
             >
               <X color="var(--danger)" size={32} />
@@ -229,48 +216,32 @@ const BulkEditModal = ({
   onCancel
 }: BulkEditModalProps) => {
   const { t } = useTranslation()
-  const initialText = useMemo(
-    () => initialEnvs.map((env) => `${env.key}=${env.value}`).join('\n'),
-    [initialEnvs]
+  const [text, setText] = useState(() =>
+    initialEnvs.map(({ key, value }) => `${key}=${value}`).join('\n')
   )
-  const [currentText, setCurrentText] = useState(initialText)
   const [error, setError] = useState('')
 
   const handleSave = () => {
-    const lines = currentText.split('\n')
-    const envMap = new Map<string, string>()
+    const envs = new Map<string, string>()
+    for (const line of text.split('\n')) {
+      if (!line.trim()) continue
 
-    for (const line of lines) {
-      const trimmedLine = line.trim()
-      if (!trimmedLine) continue
-
-      if (!trimmedLine.includes('=')) {
-        setError(
+      const split = line.indexOf('=')
+      if (split < 0) {
+        return setError(
           t(
             'options.env_variables.bulk_edit_error',
             'Some variables are incorrect. Please check that all lines follow the KEY=VALUE format.'
           )
         )
-        return
       }
 
-      const [key, ...rest] = trimmedLine.split('=')
-      const trimmedKey = key.trim()
-      const trimmedVal = rest.join('=').trim()
-
-      const keyError = validateEnvKey(trimmedKey, t)
-      if (keyError) {
-        setError(keyError)
-        return
-      }
-
-      envMap.set(trimmedKey, trimmedVal)
+      const key = line.slice(0, split).trim()
+      const keyError = validateEnvKey(key, t)
+      if (keyError) return setError(keyError)
+      envs.set(key, line.slice(split + 1).trim())
     }
-
-    const newEnvs: EnviromentVariable[] = Array.from(envMap).map(
-      ([key, value]) => ({ key, value })
-    )
-    onSave(newEnvs)
+    onSave(Array.from(envs, ([key, value]) => ({ key, value })))
   }
 
   return (
@@ -278,9 +249,9 @@ const BulkEditModal = ({
       <ModalContent className="bulk-edit-wrapper">
         <textarea
           className="bulk-edit-textarea"
-          defaultValue={initialText}
+          value={text}
           onChange={(e) => {
-            setCurrentText(e.target.value)
+            setText(e.target.value)
             setError('')
           }}
           placeholder="KEY=VALUE"
@@ -300,9 +271,7 @@ const BulkEditModal = ({
 interface EnvVariablesTableProps {
   /** Controlled list. Useful outside the Settings screen, e.g. the Add Game modal. */
   environmentOptions?: EnviromentVariable[]
-  onEnvironmentOptionsChange?: (
-    environmentOptions: EnviromentVariable[]
-  ) => void
+  onEnvironmentOptionsChange?: (options: EnviromentVariable[]) => void
 }
 
 const EnvVariablesTable = ({
@@ -372,10 +341,7 @@ const EnvVariablesTable = ({
     newKey: string,
     newValue: string
   ): string | null => {
-    const duplicateIndex = environmentOptions.findIndex(
-      (env, i) => i !== index && env.key === newKey
-    )
-    if (duplicateIndex >= 0) {
+    if (environmentOptions.some((env, i) => i !== index && env.key === newKey)) {
       return t(
         'options.env_variables.error.duplicate_key',
         'A variable with this name already exists'
@@ -400,9 +366,7 @@ const EnvVariablesTable = ({
           variant: 'dangerSubtle',
           onClick: () => setEnvironmentOptions([])
         },
-        {
-          text: t('common.cancel', 'Cancel')
-        }
+        { text: t('common.cancel', 'Cancel') }
       ]
     })
   }

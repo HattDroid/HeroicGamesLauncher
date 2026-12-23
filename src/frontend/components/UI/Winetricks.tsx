@@ -230,9 +230,7 @@ export default function Winetricks({
     <ProgressDialog
       title="Winetricks"
       progress={logs}
-      showCloseButton={true}
       onClose={onClose}
-      className="winetricksDialog"
       hideProgress={
         !guiOpen && !installing && !loadingInstalled && !loadingAvailable
       }

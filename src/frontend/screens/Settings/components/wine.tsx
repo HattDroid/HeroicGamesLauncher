@@ -167,9 +167,9 @@ export function CustomWineProton() {
   }
 
   function removeCustomPath() {
-    const newPaths = customWinePaths.filter((path) => path !== selectedPath)
-    setCustomWinePaths(newPaths)
-    return setSelectedPath(customWinePaths.length ? customWinePaths[0] : '')
+    const paths = customWinePaths.filter((path) => path !== selectedPath)
+    setCustomWinePaths(paths)
+    setSelectedPath(paths[0] ?? '')
   }
 
   if (!isDefault || isWin) {
@@ -455,19 +455,19 @@ export const UmuGameId = () => {
   }
 
   return (
-      <TextInputField
-        htmlId="umuGameId"
-        label={t('setting.umuGameId', 'UMU GAMEID override')}
-        placeholder={t(
-          'placeholder.umuGameId',
-          'Leave blank to use the value from the UMU database'
-        )}
-        value={umuGameId}
-        onChange={(newValue) => setUmuGameId(newValue)}
-        info={t(
-          'help.umuGameId',
-          'UMU uses GAMEID to apply Proton fixes and store metadata. Set this only when the game is missing from the UMU database or the wrong fixes are applied.'
-        )}
-      />
+    <TextInputField
+      htmlId="umuGameId"
+      label={t('setting.umuGameId', 'UMU GAMEID override')}
+      placeholder={t(
+        'placeholder.umuGameId',
+        'Leave blank to use the value from the UMU database'
+      )}
+      value={umuGameId}
+      onChange={setUmuGameId}
+      info={t(
+        'help.umuGameId',
+        'UMU uses GAMEID to apply Proton fixes and store metadata. Set this only when the game is missing from the UMU database or the wrong fixes are applied.'
+      )}
+    />
   )
 }

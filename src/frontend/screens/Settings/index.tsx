@@ -37,11 +37,7 @@ import {
 import type { TabItem } from 'frontend/components/UI/Tabs'
 import { useMediaQuery, hasHelp } from 'frontend/hooks'
 import { useSettingsContext } from 'frontend/hooks/useSettingsContext'
-import {
-  beginSettingsGamepadFocus,
-  focusFirstSettingsControl,
-  isSettingsFocusTakeover
-} from 'frontend/helpers/settingsFocus'
+import { enterSettingsWithGamepad } from 'frontend/helpers/settingsFocus'
 import { isGamepadConnected } from 'frontend/helpers/gamepad'
 import {
   ArchiveRestore,
@@ -63,7 +59,6 @@ function Settings() {
   const navigate = useNavigate()
   const isNarrow = useMediaQuery('(max-width: 1100px)')
   const userTookOverFocus = useRef(false)
-  const lastEntryKey = useRef('')
   const isWin = platform === 'win32'
 
   const [isCopiedToClipboard, setCopiedToClipboard] = useState(false)
@@ -118,9 +113,9 @@ function Settings() {
     update()
 
     const observer = new ResizeObserver(update)
-    if (header) observer.observe(header)
-    if (sidebar) observer.observe(sidebar)
-    if (searchRow) observer.observe(searchRow)
+    for (const element of [header, sidebar, searchRow]) {
+      if (element) observer.observe(element)
+    }
 
     return () => observer.disconnect()
   }, [isNarrow, type, currentConfig])
@@ -180,86 +175,50 @@ function Settings() {
     return () => window.clearTimeout(timeout)
   }, [searchTarget, type, t])
 
-  const helpContent = t(
-    'help.content.settingsDefault',
-    'Shows all settings of Zero and defaults for games.'
-  )
-
   hasHelp(
     'settings',
     t('help.title.settings', 'Settings'),
-    <p>{helpContent}</p>
+    <p>
+      {t(
+        'help.content.settingsDefault',
+        'Shows all settings of Zero and defaults for games.'
+      )}
+    </p>
   )
+
+  // A new page starts over, whatever was used on the one before
+  useEffect(() => {
+    userTookOverFocus.current = false
+  }, [type])
 
   useEffect(() => {
     let cancelFocus: (() => void) | undefined
-
-    // A new route or app is a new entry: the takeover only silences the entry
-    // the user interrupted, not the next one.
-    const entryKey = `${type}:${appName}`
-    if (lastEntryKey.current !== entryKey) {
-      lastEntryKey.current = entryKey
-      userTookOverFocus.current = false
+    const enter = () => {
+      cancelFocus?.()
+      cancelFocus = enterSettingsWithGamepad(
+        userTookOverFocus,
+        isGamepadConnected()
+      )
+    }
+    const onPointerDown = () => {
+      userTookOverFocus.current = true
+    }
+    // The controller sends keys too
+    const onKeyDown = () => {
+      if (!document.body.classList.contains('gamepad-active')) onPointerDown()
     }
 
-    const focusOnGamepadEntry = () => {
-      const active = document.activeElement as HTMLElement | null
-      const gamepadActive = document.body.classList.contains('gamepad-active')
-      const bodyFocused =
-        !active ||
-        active === document.body ||
-        active === document.documentElement ||
-        active.id === 'app'
-      const start = beginSettingsGamepadFocus({
-        gamepadActive,
-        gamepadConnected: isGamepadConnected(),
-        bodyFocused,
-        userTookOver: userTookOverFocus.current,
-        clearTakeOver: () => {
-          userTookOverFocus.current = false
-        },
-        isTakenOver: () => userTookOverFocus.current,
-        focusFirst: focusFirstSettingsControl,
-        getActiveElement: () => document.activeElement as HTMLElement | null,
-        isGamepadActive: () =>
-          document.body.classList.contains('gamepad-active'),
-        beforeRetry: () => {
-          cancelFocus?.()
-          document.body.classList.add('gamepad-active')
-        }
-      })
-      if (!start) return
-      cancelFocus = start
-    }
-
-    const markTakeover = (source: 'pointer' | 'keyboard') => {
-      if (
-        isSettingsFocusTakeover(
-          source,
-          document.body.classList.contains('gamepad-active')
-        )
-      ) {
-        userTookOverFocus.current = true
-      }
-    }
-
-    const markPointerTakeover = () => markTakeover('pointer')
-    const markKeyboardTakeover = () => markTakeover('keyboard')
-
-    focusOnGamepadEntry()
-    // A controller connected after this screen loaded still gets the same
-    // behaviour, as long as the user has not focused something else.
-    window.addEventListener('gamepadconnected', focusOnGamepadEntry)
-    window.addEventListener('pointerdown', markPointerTakeover, true)
-    window.addEventListener('keydown', markKeyboardTakeover, true)
-
+    enter()
+    window.addEventListener('gamepadconnected', enter)
+    window.addEventListener('pointerdown', onPointerDown, true)
+    window.addEventListener('keydown', onKeyDown, true)
     return () => {
       cancelFocus?.()
-      window.removeEventListener('gamepadconnected', focusOnGamepadEntry)
-      window.removeEventListener('pointerdown', markPointerTakeover, true)
-      window.removeEventListener('keydown', markKeyboardTakeover, true)
+      window.removeEventListener('gamepadconnected', enter)
+      window.removeEventListener('pointerdown', onPointerDown, true)
+      window.removeEventListener('keydown', onKeyDown, true)
     }
-  }, [type, appName, currentConfig])
+  }, [type, currentConfig])
 
   // render `loading` while we fetch the settings
   if (!contextValues) return <UpdateComponent />
@@ -403,7 +362,7 @@ function Settings() {
         <div className={`Settings ${type}`}>
           <div role="list" className="settingsWrapper" ref={settingsWrapperRef}>
             <PageHeader
-              backTo="/library"
+              backTo="/"
               backLabel={t('button.backToLibrary', 'Back to library')}
               title={page?.label}
               description={page?.description}

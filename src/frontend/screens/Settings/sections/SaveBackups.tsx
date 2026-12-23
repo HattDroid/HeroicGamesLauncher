@@ -98,37 +98,34 @@ const Backups = ({ runner }: Props) => {
             void window.api
               .restoreSaveBackup(appName, runner, backup.id)
               .then((result) => {
-                  if (result.status !== 'done') {
-                    window.api.notify({
-                      title: t(
-                        'setting.backups-restore-failed',
-                        'Could not restore the backup'
-                      ),
-                      body: restoreErrorMessage(result.error)
-                    })
-                  } else if (result.alreadyCurrent) {
-                    window.api.notify({
-                      title: t(
-                        'setting.backups-already-current-title',
-                        'Saves already up to date'
-                      ),
-                      body: t(
-                        'setting.backups-already-current-body',
-                        'This backup matches your current saves'
-                      )
-                    })
-                  } else {
-                    window.api.notify({
-                      title: t(
-                        'setting.backups-restored-title',
-                        'Saves restored'
-                      ),
-                      body: t(
-                        'setting.backups-restored-body',
-                        'The save files were restored from the selected backup'
-                      )
-                    })
-                  }
+                if (result.status !== 'done') {
+                  window.api.notify({
+                    title: t(
+                      'setting.backups-restore-failed',
+                      'Could not restore the backup'
+                    ),
+                    body: restoreErrorMessage(result.error)
+                  })
+                } else if (result.alreadyCurrent) {
+                  window.api.notify({
+                    title: t(
+                      'setting.backups-already-current-title',
+                      'Saves already up to date'
+                    ),
+                    body: t(
+                      'setting.backups-already-current-body',
+                      'This backup matches your current saves'
+                    )
+                  })
+                } else {
+                  window.api.notify({
+                    title: t('setting.backups-restored-title', 'Saves restored'),
+                    body: t(
+                      'setting.backups-restored-body',
+                      'The save files were restored from the selected backup'
+                    )
+                  })
+                }
                 refresh()
               })
               .catch((error) =>
@@ -141,8 +138,23 @@ const Backups = ({ runner }: Props) => {
     })
   }
 
-  const locationName = (location: string) =>
-    location.split(/[\\/]/).filter(Boolean).pop()
+  const describe = ({
+    changed,
+    deleted,
+    location,
+    isCurrent
+  }: SaveBackupEntry) =>
+    [
+      t(
+        'setting.backups-summary',
+        '{{changed}} changed, {{deleted}} deleted',
+        { changed, deleted }
+      ),
+      location.split(/[\\/]/).filter(Boolean).pop(),
+      isCurrent && t('setting.backups-current', 'Matches your current saves')
+    ]
+      .filter(Boolean)
+      .join(' · ')
 
   return (
     <div>
@@ -157,15 +169,7 @@ const Backups = ({ runner }: Props) => {
             <SettingRow
               key={backup.id}
               label={formatBackupDate(backup.createdAt, i18n.language)}
-              description={`${t(
-                'setting.backups-summary',
-                '{{changed}} changed, {{deleted}} deleted',
-                { changed: backup.changed, deleted: backup.deleted }
-              )}${locationName(backup.location) ? ` · ${locationName(backup.location)}` : ''}${
-                backup.isCurrent
-                  ? ` · ${t('setting.backups-current', 'Matches your current saves')}`
-                  : ''
-              }`}
+              description={describe(backup)}
             >
               <Button
                 variant="secondary"

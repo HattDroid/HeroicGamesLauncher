@@ -154,21 +154,19 @@ export default function GamesSettings({ initialTab }: Props = {}) {
   const localStorageKey = gameInfo
     ? `${gameInfo.app_name}-setting_tab`
     : 'default'
-  const latestTabIndex =
+  const latestTab =
     initialTab ||
     localStorage.getItem(localStorageKey) ||
     getStartingTab(platform, gameInfo)
-  const [value, setValue] = useState(latestTabIndex)
+  const [value, setValue] = useState(latestTab)
 
-  const handleChange = (newValue: string) => {
-    setValue(newValue)
-    // Store the latest used tab index for the current game
-    localStorage.setItem(localStorageKey, newValue.toString())
+  const handleChange = (tab: string) => {
+    setValue(tab)
+    localStorage.setItem(localStorageKey, tab)
   }
 
   useEffect(() => {
-    if (!initialTab) return
-    setValue(initialTab)
+    if (initialTab) setValue(initialTab)
   }, [initialTab])
 
   useEffect(() => {
@@ -233,7 +231,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         </Alert>
       )}
 
-      <TabPanel value={activeTab} idPrefix="settings-games" index={'wine'}>
+      <TabPanel value={activeTab} idPrefix="settings-games" index="wine">
         <SettingsCard
           glyph={WineIcon}
           title={t('settings.section.wineVersion', 'Wine')}
@@ -255,8 +253,8 @@ export default function GamesSettings({ initialTab }: Props = {}) {
                   {!isAureliaProton && <AutoVKD3D />}
                   <ProtonNvapi />
                   <Fsr4Upgrade />
-<DlssUpgrade />
-<UseOptiScaler />
+                  <DlssUpgrade />
+                  <UseOptiScaler />
                 </>
               )}
               <HdrMode />
@@ -283,7 +281,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         )}
       </TabPanel>
 
-      <TabPanel value={activeTab} idPrefix="settings-games" index={'other'}>
+      <TabPanel value={activeTab} idPrefix="settings-games" index="other">
         <SettingsCard
           glyph={Gauge}
           title={t('settings.section.performance', 'Performance & overlays')}
@@ -311,7 +309,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         )}
       </TabPanel>
 
-      <TabPanel value={activeTab} idPrefix="settings-games" index={'advanced'}>
+      <TabPanel value={activeTab} idPrefix="settings-games" index="advanced">
         <SettingsCard
           glyph={SlidersHorizontal}
           title={t('settings.section.launch', 'Launch options')}
@@ -350,7 +348,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
               title={t('settings.section.umu', 'UMU (Proton)')}
             >
               <UmuGameId />
-<DisableProtonFixes />
+              <DisableProtonFixes />
             </SettingsCard>
           )}
         {showPreferredLanguage && (
@@ -363,7 +361,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         )}
       </TabPanel>
 
-      <TabPanel value={activeTab} idPrefix="settings-games" index={'saves'}>
+      <TabPanel value={activeTab} idPrefix="settings-games" index="saves">
         <SettingsCard
           glyph={Save}
           title={t('settings.navbar.sync', 'Cloud saves sync')}
@@ -372,12 +370,12 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         </SettingsCard>
       </TabPanel>
 
-      <TabPanel value={activeTab} idPrefix="settings-games" index={'gamescope'}>
+      <TabPanel value={activeTab} idPrefix="settings-games" index="gamescope">
         <Gamescope />
       </TabPanel>
 
       {isLinux && (
-        <TabPanel value={activeTab} idPrefix="settings-games" index={'legacy'}>
+        <TabPanel value={activeTab} idPrefix="settings-games" index="legacy">
           <Alert variant="warning">
             {t(
               'settings.legacy_warning',

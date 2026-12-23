@@ -1,4 +1,4 @@
-import { ChangeEvent, useContext, useEffect, useState } from 'react'
+import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import SettingsContext from '../SettingsContext'
 import { useSetting } from 'frontend/hooks'
@@ -7,12 +7,8 @@ import {
   SelectField,
   TextInputField
 } from 'frontend/components/UI'
-import { LaunchOption, WrapperVariable } from 'common/types'
 import { useLaunchOptions } from 'frontend/hooks/launchOptions'
-import {
-  ColumnProps,
-  TableInput
-} from 'frontend/components/UI/TwoColTableInput'
+import { TableInput } from 'frontend/components/UI/TwoColTableInput'
 import ContextProvider from 'frontend/state/ContextProvider'
 
 export const AlternativeExe = () => {
@@ -101,15 +97,9 @@ export const LaunchOptionSelector = ({
   const { t } = useTranslation()
   const { isDefault, appName, gameInfo } = useContext(SettingsContext)
 
-  const defaultLaunchOption: LaunchOption = {
-    type: 'basic',
-    name: '',
-    parameters: ''
-  }
-
   const [lastUsedLaunchOption, setLastUsedLaunchOption] = useSetting(
     'lastUsedLaunchOption',
-    defaultLaunchOption
+    { type: 'basic', name: '', parameters: '' }
   )
 
   const {
@@ -121,17 +111,9 @@ export const LaunchOptionSelector = ({
     appName: appName || '',
     runner: gameInfo?.runner,
     lastUsedOption: lastUsedLaunchOption,
-    onSelectionChange: (option) => {
-      setLastUsedLaunchOption(option)
-    },
+    onSelectionChange: setLastUsedLaunchOption,
     isInstalled: gameInfo?.is_installed
   })
-
-  const handleSelectChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    const value = event.target.value
-    const index = Number(value)
-    handleLaunchOptionChange(index)
-  }
 
   if (isDefault || launchOptions.length <= 1) {
     return null
@@ -145,14 +127,16 @@ export const LaunchOptionSelector = ({
       <div className="SettingsField">
         <SelectField
           htmlId="launch_options_settings"
-          onChange={handleSelectChange}
+          onChange={(event) =>
+            handleLaunchOptionChange(Number(event.target.value))
+          }
           value={selectedIndex.toString()}
         >
-          {selectedIndex === -1 ? (
-            <option key={'-1'} value={-1}>
+          {selectedIndex === -1 && (
+            <option value={-1}>
               {t('launch.options', 'Launch options...')}
             </option>
-          ) : null}
+          )}
           {launchOptions.map((option, index) => (
             <option key={index} value={index.toString()}>
               {labelForLaunchOption(option)}
@@ -168,54 +152,37 @@ export const LauncherArgs = () => {
   const { t } = useTranslation()
   const { isDefault, runner } = useContext(SettingsContext)
   const [launcherArgs, setLauncherArgs] = useSetting('launcherArgs', '')
-  const [error, setError] = useState('')
 
-  const handleLauncherArgs = (newValue: string) => setLauncherArgs(newValue)
+  if (isDefault) return <></>
 
-  useEffect(() => {
+  const getError = () => {
     // Aurelia accepts Steam launch lines
-    if (runner === 'steam') {
-      setError('')
-    } else if (launcherArgs.match(/%command/)) {
-      setError(
-        t(
-          'options.gameargs.error.command',
-          'The %command% syntax from Steam is not valid as game arguments.'
-        )
+    if (runner === 'steam') return
+    if (launcherArgs.includes('%command')) {
+      return t(
+        'options.gameargs.error.command',
+        'The %command% syntax from Steam is not valid as game arguments.'
       )
-    } else if (launcherArgs.match(/[A-Z_]+=\S/)) {
-      setError(
-        t(
-          'options.gameargs.error.env',
-          'Environment variables must be configured in the table below.'
-        )
-      )
-    } else {
-      setError('')
     }
-  }, [launcherArgs, runner])
-
-  if (isDefault) {
-    return <></>
+    if (/[A-Z_]+=\S/.test(launcherArgs)) {
+      return t(
+        'options.gameargs.error.env',
+        'Environment variables must be configured in the table below.'
+      )
+    }
   }
-
-  let errorDiv = <></>
-  if (error) {
-    errorDiv = <p className="error">{error}</p>
-  }
+  const error = getError()
 
   return (
     <TextInputField
       info={
-        <>
-          <span>
-            {t('help.other.part4')}
-            <strong>{t('help.other.part5')}</strong>
-            {t('help.other.part6')}
-            <strong>{` -nolauncher `}</strong>
-            {t('help.other.part7')}
-          </span>
-        </>
+        <span>
+          {t('help.other.part4')}
+          <strong>{t('help.other.part5')}</strong>
+          {t('help.other.part6')}
+          <strong>{` -nolauncher `}</strong>
+          {t('help.other.part7')}
+        </span>
       }
       label={t(
         'options.gameargs.title',
@@ -224,8 +191,8 @@ export const LauncherArgs = () => {
       htmlId="launcherArgs"
       placeholder={t('options.gameargs.placeholder')}
       value={launcherArgs}
-      onChange={handleLauncherArgs}
-      afterInput={<>{errorDiv}</>}
+      onChange={setLauncherArgs}
+      afterInput={error && <p className="error">{error}</p>}
     />
   )
 }
@@ -233,8 +200,6 @@ export const LauncherArgs = () => {
 export const PreferedLanguage = () => {
   const { t } = useTranslation()
   const [languageCode, setLanguageCode] = useSetting('language', '')
-
-  const handleLanguageCode = (newValue: string) => setLanguageCode(newValue)
 
   const languageInfo = (
     <>
@@ -267,7 +232,7 @@ export const PreferedLanguage = () => {
         '2-char or 4-char code (i.e.: "fr" or "pt-BR")'
       )}
       value={languageCode}
-      onChange={handleLanguageCode}
+      onChange={setLanguageCode}
       info={languageInfo}
     />
   )
@@ -276,38 +241,9 @@ export const PreferedLanguage = () => {
 export const WrappersTable = () => {
   const { t } = useTranslation()
   const { platform } = useContext(ContextProvider)
-  const isWindow = platform === 'win32'
-
   const [wrapperOptions, setWrapperOptions] = useSetting('wrapperOptions', [])
 
-  if (isWindow) {
-    return <></>
-  }
-
-  const getWrapperVariables = () => {
-    const columns: ColumnProps[] = []
-    wrapperOptions.forEach((opt) =>
-      columns.push({ key: opt.exe, value: opt.args })
-    )
-    return columns
-  }
-
-  const onWrappersChange = (cols: ColumnProps[]) => {
-    const wrappers: WrapperVariable[] = []
-    cols.forEach((col) =>
-      wrappers.push({ exe: col.key.trim(), args: col.value.trim() })
-    )
-    setWrapperOptions(wrappers)
-  }
-
-  const wrapperInfo = (
-    <>
-      {t(
-        'options.wrapper.arguments_example',
-        'Arguments example: --arg; --extra-file="file-path/ with/spaces"'
-      )}
-    </>
-  )
+  if (platform === 'win32') return <></>
 
   return (
     <TableInput
@@ -317,22 +253,32 @@ export const WrappersTable = () => {
         key: t('options.wrapper.exe', 'Wrapper'),
         value: t('options.wrapper.args', 'Arguments')
       }}
-      rows={getWrapperVariables()}
+      rows={wrapperOptions.map(({ exe, args }) => ({ key: exe, value: args }))}
       fullFills={{ key: true, value: false }}
-      onChange={onWrappersChange}
+      onChange={(rows) =>
+        setWrapperOptions(
+          rows.map(({ key, value }) => ({
+            exe: key.trim(),
+            args: value.trim()
+          }))
+        )
+      }
       inputPlaceHolder={{
         key: t('options.wrapper.placeHolderKey', 'New wrapper'),
         value: t('options.wrapper.placeHolderValue', 'Wrapper arguments')
       }}
       warning={
         <span className="warning">
-          {`${t(
+          {t(
             'options.quote-args-with-spaces',
             'Warning: Make sure to quote args with spaces! E.g.: "path/with spaces/"'
-          )}`}
+          )}
         </span>
       }
-      info={wrapperInfo}
+      info={t(
+        'options.wrapper.arguments_example',
+        'Arguments example: --arg; --extra-file="file-path/ with/spaces"'
+      )}
     />
   )
 }

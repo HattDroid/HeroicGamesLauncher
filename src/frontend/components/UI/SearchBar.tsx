@@ -1,8 +1,6 @@
 import {
-  Fragment,
   HTMLAttributes,
   InputHTMLAttributes,
-  useCallback,
   useEffect,
   useRef
 } from 'react'
@@ -33,28 +31,12 @@ export default function SearchBar({
   // we have to use an event listener instead of the react
   // onChange callback so it works with the virtual keyboard
   useEffect(() => {
-    if (input.current) {
-      const element = input.current
-      element.value = value
-      const handler = () => {
-        onInputChanged(element.value)
-      }
-      element.addEventListener('input', handler)
-      return () => {
-        element.removeEventListener('input', handler)
-      }
-    }
-    return
-  }, [input, value, onInputChanged])
-
-  // Sync external value changes (e.g., a reset button) into the uncontrolled
-  // input. The effect above only runs on mount, so without this a caller
-  // clearing the value wouldn't clear the visible text.
-  useEffect(() => {
-    if (input.current && input.current.value !== value) {
-      input.current.value = value
-    }
-  }, [value])
+    const element = input.current!
+    if (element.value !== value) element.value = value
+    const handler = () => onInputChanged(element.value)
+    element.addEventListener('input', handler)
+    return () => element.removeEventListener('input', handler)
+  }, [value, onInputChanged])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -76,13 +58,10 @@ export default function SearchBar({
     return () => document.removeEventListener('keydown', onKey)
   }, [])
 
-  const onClear = useCallback(() => {
+  const onClear = () => {
     onInputChanged('')
-    if (input.current) {
-      input.current.value = ''
-      input.current.focus()
-    }
-  }, [onInputChanged])
+    input.current?.focus()
+  }
 
   return (
     <div className="SearchBar" data-testid="searchBar">
@@ -106,11 +85,7 @@ export default function SearchBar({
       {value.length > 0 && (
         <>
           <ul className="autoComplete" role="listbox" {...suggestionsListProps}>
-            {suggestionsListItems &&
-              suggestionsListItems.length > 0 &&
-              suggestionsListItems.map((li, idx) => (
-                <Fragment key={idx}>{li}</Fragment>
-              ))}
+            {suggestionsListItems}
           </ul>
 
           <button

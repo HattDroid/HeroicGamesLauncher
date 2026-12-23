@@ -86,42 +86,32 @@ function Root() {
       // disable dragging for all elements by default
       onDragStart={(e) => e.preventDefault()}
     >
-      {isConsoleMode ? (
-        <main className="content consoleContent">
-          {/* dialogs and the on-screen keyboard must be reachable from the
-              console UI too, e.g. launch-option pickers and errors */}
-          <DialogHandler />
-          <LazyModals />
-          <StoreStatusWarning />
-          <LogFileUploadDialog />
-          <UploadedLogFilesList />
-          <Outlet />
-          <dialog className="simple-keyboard-wrapper">
-            <div className="simple-keyboard"></div>
-          </dialog>
-        </main>
-      ) : (
+      {!isConsoleMode && (
         <>
           <ConsoleComboListener />
           <OfflineMessage />
           <Sidebar />
-          <main className="content">
-            <DialogHandler />
-            <LazyModals />
-            <StoreStatusWarning />
-            <LogFileUploadDialog />
-            <UploadedLogFilesList />
-            <Outlet />
-          </main>
-          <div className="controller">
-            <ControllerHints />
-            <dialog className="simple-keyboard-wrapper">
-              <div className="simple-keyboard"></div>
-            </dialog>
-          </div>
-          {showOverlayControls && <WindowControls />}
-          {experimentalFeatures.enableHelp && <Help items={help.items} />}
         </>
+      )}
+      <main
+        className={classNames('content', { consoleContent: isConsoleMode })}
+      >
+        <DialogHandler />
+        <LazyModals />
+        <StoreStatusWarning />
+        <LogFileUploadDialog />
+        <UploadedLogFilesList />
+        <Outlet />
+      </main>
+      <div className="controller">
+        {!isConsoleMode && <ControllerHints />}
+        <dialog className="simple-keyboard-wrapper">
+          <div className="simple-keyboard"></div>
+        </dialog>
+      </div>
+      {!isConsoleMode && showOverlayControls && <WindowControls />}
+      {!isConsoleMode && experimentalFeatures.enableHelp && (
+        <Help items={help.items} />
       )}
     </div>
   )

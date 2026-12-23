@@ -33,16 +33,21 @@ const isInputBlocked = () => isControllerNavDisabled() || !document.hasFocus()
 
 // One loop for all hooks below, running only while a gamepad is connected
 const checks = new Set<() => void>()
-let frame = 0
+let isPolling = false
 
 const poll = () => {
   checks.forEach((check) => check())
-  frame =
-    checks.size && getGamepads().length ? requestAnimationFrame(poll) : 0
+  isPolling = !!checks.size && getGamepads().length > 0
+  if (!isPolling) return
+  // Only the quit combo counts without the focus, and that one is held
+  if (document.hasFocus()) requestAnimationFrame(poll)
+  else setTimeout(poll, 100)
 }
 
 const startPolling = () => {
-  if (!frame) frame = requestAnimationFrame(poll)
+  if (isPolling) return
+  isPolling = true
+  requestAnimationFrame(poll)
 }
 
 window.addEventListener('gamepadconnected', startPolling)

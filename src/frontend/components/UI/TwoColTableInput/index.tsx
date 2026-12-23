@@ -27,9 +27,6 @@ interface Props {
   onChange: (values: ColumnProps[]) => void
   inputPlaceHolder?: ColumnProps
   warning?: ReactNode
-  afterInput?: ReactNode
-  validation?: (key: string, value: string) => [string, string]
-  connector?: string
 }
 
 const EMPTY_INPUTS = { key: '', value: '' }
@@ -43,10 +40,7 @@ export function TableInput({
   fullFills = { key: true, value: true },
   onChange,
   inputPlaceHolder = EMPTY_INPUTS,
-  warning,
-  afterInput,
-  validation,
-  connector = ''
+  warning
 }: Props) {
   const { isRTL } = useContext(ContextProvider)
   const { t } = useTranslation()
@@ -55,21 +49,6 @@ export function TableInput({
   const [original, setOriginal] = useState<ColumnProps>(EMPTY_INPUTS)
 
   const isDirty = input.key !== original.key || input.value !== original.value
-  const [keyError, valueError] = validation?.(input.key, input.value) ?? [
-    '',
-    ''
-  ]
-
-  function onKeyInput(key: string) {
-    // "NAME=value" pasted into the first field fills both. The value may
-    // contain the connector itself.
-    const at = connector && !input.value ? key.indexOf(connector) : -1
-    setInput(
-      at === -1
-        ? { ...input, key }
-        : { key: key.slice(0, at), value: key.slice(at + connector.length) }
-    )
-  }
 
   function saveRows(newRows: ColumnProps[]) {
     setRowData(newRows)
@@ -77,7 +56,6 @@ export function TableInput({
   }
 
   function addRow() {
-    if (keyError) return
     if ((!input.key && fullFills.key) || (!input.value && fullFills.value)) {
       return
     }
@@ -98,12 +76,7 @@ export function TableInput({
   }
 
   return (
-    <div
-      className={classnames(`tableFieldWrapper Field`, {
-        isRTL,
-        'tableFieldWrapper--noConnector': !connector
-      })}
-    >
+    <div className={classnames('tableFieldWrapper Field', { isRTL })}>
       {label && (
         <label className="settingsSectionTitle" htmlFor={htmlId}>
           {label}
@@ -117,11 +90,6 @@ export function TableInput({
               <span className="tableFieldWrapper__key" title={row.key}>
                 {row.key}
               </span>
-              {connector && (
-                <span className="tableFieldWrapper__connector">
-                  {connector}
-                </span>
-              )}
               <span className="tableFieldWrapper__value" title={row.value}>
                 {row.value}
               </span>
@@ -154,13 +122,9 @@ export function TableInput({
           value={input.key}
           htmlId={`${header.key}-key`}
           placeholder={inputPlaceHolder.key}
-          extraClass={keyError ? 'error' : ''}
           title={input.key}
-          onChange={onKeyInput}
+          onChange={(key) => setInput({ ...input, key })}
         />
-        {connector && (
-          <span className="tableFieldWrapper__connector">{connector}</span>
-        )}
         <TextInputField
           label={header.value}
           value={input.value}
@@ -178,11 +142,7 @@ export function TableInput({
         />
       </div>
 
-      {(keyError || valueError) && (
-        <p className="tableFieldWrapper__error">{keyError || valueError}</p>
-      )}
-
-      {isDirty && !keyError && !valueError && input.key && (
+      {isDirty && input.key && (
         <p className="tableFieldWrapper__hint">
           {t(
             'two_col_table.save_hint',
@@ -193,7 +153,6 @@ export function TableInput({
       )}
 
       {input.value && warning}
-      {afterInput}
     </div>
   )
 }

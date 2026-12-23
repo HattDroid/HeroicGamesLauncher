@@ -23,8 +23,7 @@ interface AppErrorScreenProps {
  * page content only; `shell` renders full screen when the shell itself could
  * not load.
  */
-// Used by the Storybook stories, which ts-prune does not scan.
-export function AppErrorScreen({
+function AppErrorScreen({
   variant,
   error,
   route,

@@ -62,7 +62,7 @@ export default function ImportExportSettings() {
     refreshRollback().catch(() => null)
     window.api
       .getHomeDir()
-      .then((home) => setOutputDir(home))
+      .then(setOutputDir)
       .catch(() => null)
   }, [])
 
@@ -73,8 +73,7 @@ export default function ImportExportSettings() {
   }, [openImportFromNav, navigate, location.pathname])
 
   async function refreshRollback() {
-    const snap = await window.api.getRollbackSnapshot()
-    setRollbackSnapshot(snap)
+    setRollbackSnapshot(await window.api.getRollbackSnapshot())
   }
 
   function toggleStage(stage: HeroicBackupStageId) {
@@ -110,22 +109,15 @@ export default function ImportExportSettings() {
 
   function confirmRollback() {
     showDialogModal({
-      showDialog: true,
       title: t('import-export.rollback.confirm-title', 'Rollback last import?'),
       message: t(
         'import-export.rollback.confirm-message',
         'This will revert settings, logins and library changes made by the last import. This cannot be undone.'
       ),
       buttons: [
-        {
-          text: t('box.yes'),
-          onClick: () => {
-            void runRollback()
-          }
-        },
-        { text: t('box.no'), onClick: () => null }
-      ],
-      type: 'MESSAGE'
+        { text: t('box.yes'), onClick: () => void runRollback() },
+        { text: t('box.no') }
+      ]
     })
   }
 

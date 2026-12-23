@@ -1155,19 +1155,42 @@ body:has(.libraryStickyTop) {
   margin-top: var(--space-md);
 }
 
-.libraryToolbar .ActionIcons {
-  justify-self: auto;
-  flex-shrink: 0;
-}
-
-.libraryToolbar .ActionIcons .FormControl {
+.ActionIcons {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
+  gap: var(--space-2xs-fixed);
   height: 44px;
   padding: 0 var(--space-2xs-fixed);
   border-radius: var(--radius-sm);
   background: var(--input-background);
-  margin-inline-end: 0;
+}
+
+.ActionIcons > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--action-icon);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.ActionIcons > button:hover {
+  background: color-mix(in oklab, var(--on-panel) 12%, transparent);
+  color: var(--action-icon-hover);
+}
+
+.ActionIcons > button:active,
+.ActionIcons > button.active {
+  color: var(--action-icon-active);
 }
 
 .libraryToolbar__actions {

@@ -335,149 +335,39 @@ export function scrollTabPanelToTop(tab: HTMLElement) {
   }
 }
 
-export function canContinueSettingsFocusRetry(
-  requireBody: boolean,
-  active: HTMLElement | null,
-  gamepadActive: boolean
-): boolean {
-  const bodyFocused =
-    !active ||
-    active === document.body ||
-    active === document.documentElement ||
-    active.id === 'app'
-
-  if (bodyFocused) {
-    return requireBody || gamepadActive
+/**
+ * Moves the focus into the settings for somebody with a controller, unless
+ * mouse or keyboard were used since. Tries for a while, because the page may
+ * still be loading. Returns a function which stops it.
+ */
+export function enterSettingsWithGamepad(
+  tookOver: { current: boolean },
+  isConnected: boolean
+): (() => void) | undefined {
+  const { body } = document
+  const isActive = () => body.classList.contains('gamepad-active')
+  const getFocused = () => {
+    const active = document.activeElement
+    return active === body || active?.id === 'app' ? null : active
   }
 
-  if (requireBody) return false
+  const wasActive = isActive()
+  if (!wasActive && (tookOver.current || !isConnected || getFocused())) return
+  tookOver.current = false
+  body.classList.add('gamepad-active')
 
-  // A normal gamepad route change can leave focus on the section nav. Search
-  // and controls must stop the retry instead of being pulled into the pane.
-  return gamepadActive && !!active?.closest('.settingsNav')
-}
-
-export function retrySettingsFocus(
-  focus: () => boolean,
-  canContinue: () => boolean,
-  {
-    maxRetries = 40,
-    retryMs = 50
-  }: { maxRetries?: number; retryMs?: number } = {}
-): () => void {
-  let cancelled = false
   let timer: ReturnType<typeof setTimeout> | undefined
-
-  const attempt = (retry: number) => {
-    if (cancelled || !canContinue()) return
-    if (focus()) return
-    if (retry >= maxRetries) return
-
-    timer = setTimeout(() => attempt(retry + 1), retryMs)
+  const attempt = (retries: number) => {
+    const focused = getFocused()
+    // The focus stays on the section list after a normal page change. Search
+    // and controls keep it.
+    const mayMove = focused
+      ? wasActive && isActive() && !!focused.closest('.settingsNav')
+      : !wasActive || isActive()
+    if (tookOver.current || !mayMove) return
+    if (focusFirstSettingsControl() || !retries) return
+    timer = setTimeout(() => attempt(retries - 1), 50)
   }
-
-  attempt(0)
-  return () => {
-    cancelled = true
-    if (timer !== undefined) clearTimeout(timer)
-  }
-}
-
-/**
- * Decides whether the Settings screen should move focus on a gamepad entry.
- * A real controller action (body.gamepad-active) lets the next entry refocus
- * even after a keyboard/mouse takeover; only the bare connected-controller
- * path respects the takeover. There is no resume on the takeover itself.
- */
-export function shouldEnterSettingsGamepadFocus({
-  gamepadActive,
-  gamepadConnected,
-  bodyFocused,
-  userTookOver
-}: {
-  gamepadActive: boolean
-  gamepadConnected: boolean
-  bodyFocused: boolean
-  userTookOver: boolean
-}): boolean {
-  if (gamepadActive) return true
-  return !userTookOver && gamepadConnected && bodyFocused
-}
-
-/**
- * Runs the Settings gamepad entry: decides whether to focus, lets a real
- * controller action clear an earlier takeover, and retries while the pane
- * mounts. Returns the cancel handle, or null when this event is not an entry.
- * `beforeRetry` runs after the takeover is cleared and before the retry
- * starts, so the screen can cancel a previous retry and paint the ring class.
- */
-export function beginSettingsGamepadFocus({
-  gamepadActive,
-  gamepadConnected,
-  bodyFocused,
-  userTookOver,
-  clearTakeOver,
-  isTakenOver,
-  focusFirst,
-  getActiveElement,
-  isGamepadActive,
-  beforeRetry,
-  maxRetries,
-  retryMs
-}: {
-  gamepadActive: boolean
-  gamepadConnected: boolean
-  bodyFocused: boolean
-  userTookOver: boolean
-  clearTakeOver: () => void
-  isTakenOver: () => boolean
-  focusFirst: () => boolean
-  getActiveElement: () => HTMLElement | null
-  isGamepadActive: () => boolean
-  beforeRetry?: () => void
-  maxRetries?: number
-  retryMs?: number
-}): (() => void) | null {
-  if (
-    !shouldEnterSettingsGamepadFocus({
-      gamepadActive,
-      gamepadConnected,
-      bodyFocused,
-      userTookOver
-    })
-  ) {
-    return null
-  }
-
-  // A real controller action takes the wheel back from an earlier
-  // keyboard/mouse takeover, so the retry below must not stop on the stale
-  // flag.
-  if (gamepadActive) clearTakeOver()
-
-  beforeRetry?.()
-
-  const requireBody = !gamepadActive
-  return retrySettingsFocus(
-    focusFirst,
-    () =>
-      !isTakenOver() &&
-      canContinueSettingsFocusRetry(
-        requireBody,
-        getActiveElement(),
-        isGamepadActive()
-      ),
-    { maxRetries, retryMs }
-  )
-}
-
-/**
- * A pointer input always means the user took over. Keyboard input only counts
- * when the gamepad mode is already off, because gamepad actions replay
- * synthetic keys.
- */
-export function isSettingsFocusTakeover(
-  source: 'pointer' | 'keyboard',
-  gamepadActive: boolean
-): boolean {
-  return source === 'pointer' || !gamepadActive
+  attempt(40)
+  return () => clearTimeout(timer)
 }

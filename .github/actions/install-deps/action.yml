@@ -1,5 +1,5 @@
 name: 'Prerequisite setup'
-description: 'Installs dependencies (Node itself, node_modules, node-gyp, helper binaries)'
+description: 'Installs Node, the packages, Electron and the store programs'
 runs:
   using: 'composite'
   steps:
@@ -7,17 +7,13 @@ runs:
       with:
         runtime: node
         cache: true
-    - name: Install node-gyp
-      run: pnpm add --global node-gyp
+    # A download can fail once in a while
+    - name: Install packages
+      run: pnpm install || pnpm install
       shell: bash
-    - name: Install modules
-      run: pnpm install
+    - name: Install Electron
+      run: pnpm exec install-electron || pnpm exec install-electron
       shell: bash
-      env:
-        PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
-    - name: Run Electron installer
-      run: pnpm exec install-electron
-      shell: bash
-    - name: Download helper binaries
+    - name: Download the store programs
       run: pnpm download-helper-binaries
       shell: bash

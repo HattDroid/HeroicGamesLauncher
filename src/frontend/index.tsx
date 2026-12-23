@@ -46,12 +46,10 @@ storage.removeItem('nonAvailableGames')
 const languageCode: string =
   configStore.get_nodefault('language') ?? storage.getItem('language') ?? 'en'
 configStore.set('language', languageCode)
-document.querySelector('html')?.setAttribute('lang', languageCode)
+document.documentElement.lang = languageCode
 
 window.setCustomCSS = (cssString: string) => {
-  const style = document.createElement('style')
-  style.innerHTML = cssString
-  document.getElementById('customCSS')!.innerText = style.innerText
+  document.getElementById('customCSS')!.textContent = cssString
 }
 
 window.api
@@ -77,11 +75,10 @@ i18next
   })
 
 const container = document.getElementById('root')
-const root = createRoot(container!) // createRoot(container!) if you use TypeScript
+const root = createRoot(container!)
 const App = lazy(async () => import('./App'))
 
 root.render(
-  // <React.StrictMode>
   <GlobalState>
     <I18nextProvider i18n={i18next}>
       <Suspense fallback={<Loading />}>
@@ -89,7 +86,6 @@ root.render(
       </Suspense>
     </I18nextProvider>
   </GlobalState>
-  // </React.StrictMode>
 )
 
 // helper function to set the theme class and load custom css if needed
@@ -120,7 +116,7 @@ window.setTheme = async (themeClass: string) => {
   if (!isBuiltinTheme(theme)) {
     const style = document.createElement('style')
     style.classList.add('customTheme')
-    style.innerHTML = cssContent
+    style.textContent = cssContent
     document.body.insertAdjacentElement('afterbegin', style)
   }
 
@@ -148,58 +144,40 @@ window.setTheme = async (themeClass: string) => {
 const themeClass = configStore.get('theme', DEFAULT_THEME)
 void window.setTheme(themeClass)
 
-// helper function to generate images for steam
-// image is centered, sides are padded with blurred image
-// returns dataURL of the generated image
+/**
+ * Fits an image into another size, for the artwork of shortcuts. The sides are
+ * filled with a blurred copy. Called by the backend, returns a data URL.
+ */
+window.imageData = async (src: string, width: number, height: number) => {
+  const image = new Image()
+  image.crossOrigin = 'anonymous' // or the result can't be read
+  image.src = src
+  await image.decode()
 
-// This is added globally to be able to call it directly from the backend
-window.imageData = async (
-  src: string,
-  cw: number,
-  ch: number
-): Promise<string> => {
-  return new Promise((resolve, reject) => {
-    const canvas = document.createElement('CANVAS') as HTMLCanvasElement
-    const ctx = canvas.getContext('2d') as CanvasRenderingContext2D
-    const img = document.createElement('IMG') as HTMLImageElement
-    img.crossOrigin = 'anonymous' // prevents cors errors when exporting
+  const canvas = document.createElement('canvas')
+  canvas.width = width
+  canvas.height = height
+  const context = canvas.getContext('2d')!
 
-    img.addEventListener(
-      'load',
-      function () {
-        // measure canvas and image
-        canvas.width = cw
-        canvas.height = ch
-        const imgWidth = img.width
-        const imgHeight = img.height
+  const backgroundHeight = (image.height * width) / image.width
+  context.filter = 'blur(10px)'
+  context.drawImage(
+    image,
+    0,
+    (height - backgroundHeight) / 2,
+    width,
+    backgroundHeight
+  )
 
-        // calculate drawing of the background
-        const bkgW = cw
-        const bkgH = (imgHeight * cw) / imgWidth
-        const bkgX = 0
-        const bkgY = ch / 2 - bkgH / 2
-        ctx.filter = 'blur(10px)' // add blur and draw
-        ctx.drawImage(img, bkgX, bkgY, bkgW, bkgH)
+  const foregroundWidth = (image.width * height) / image.height
+  context.filter = 'none'
+  context.drawImage(
+    image,
+    (width - foregroundWidth) / 2,
+    0,
+    foregroundWidth,
+    height
+  )
 
-        // calculate drawing of the foreground
-        const drawH = ch
-        const drawW = (imgWidth * ch) / imgHeight
-        const drawY = 0
-        const drawX = cw / 2 - drawW / 2
-        ctx.filter = 'blur(0)' // remove blur and draw
-        ctx.drawImage(img, drawX, drawY, drawW, drawH)
-
-        // resolve with dataURL
-        resolve(canvas.toDataURL('image/jpeg', 0.9))
-      },
-      false
-    )
-
-    img.addEventListener('error', (error) => {
-      reject(new Error(error.message, { cause: error }))
-    })
-
-    // set src to trigger the callback
-    img.src = src
-  })
+  return canvas.toDataURL('image/jpeg', 0.9)
 }

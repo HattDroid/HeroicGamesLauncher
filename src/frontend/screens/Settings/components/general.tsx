@@ -162,12 +162,8 @@ export const MaxWorkers = () => {
   const [maxCpus, setMaxCpus] = useState(maxWorkers)
 
   useEffect(() => {
-    const getMoreInfo = async () => {
-      const cores = await window.api.getMaxCpus()
-      setMaxCpus(cores)
-    }
-    getMoreInfo()
-  }, [maxWorkers])
+    void window.api.getMaxCpus().then(setMaxCpus)
+  }, [])
 
   return (
     <SelectField
@@ -311,7 +307,7 @@ export const CustomCSS = () => {
       <Alert variant="warning">
         {t(
           'setting.custom_css.warning',
-          "Warning: this applies to the whole frontend. That means the wrong style can render Zero unusable. If needed, the setting can be changes manually in `~/.config/heroic/config.json`. Do NOT copy styles from sources you don't trust."
+          "Warning: this applies to the whole frontend. That means the wrong style can render Zero unusable. If needed, the setting can be changed by hand in `config.json`. Do NOT copy styles from sources you don't trust."
         )}
       </Alert>
     </div>
@@ -349,7 +345,6 @@ export const ExperimentalFeatures = () => {
 
   /*
     Translations:
-    t('setting.experimental_features.enableNewDesign', 'New design')
     t('setting.experimental_features.enableHelp', 'Help component')
     t('setting.experimental_features.cometSupport', 'Comet support')
     t('setting.experimental_features.steamExperimentalSupport', 'Steam integration (experimental)')
@@ -394,8 +389,7 @@ export const ClearCache = () => {
   const { t } = useTranslation()
 
   async function clearHeroicCache() {
-    const storage: Storage = window.localStorage
-    storage.removeItem('updates')
+    window.localStorage.removeItem('updates')
     window.api.clearCache(true)
     return refreshLibrary({ runInBackground: true })
   }
@@ -467,7 +461,7 @@ export const ClearCache = () => {
         <Button
           variant="dangerSubtle"
           icon={<Icon glyph={Brush} size="md" />}
-          onClick={async () => clearHeroicCache()}
+          onClick={clearHeroicCache}
         >
           {t('settings.clear-cache', 'Clear Zero cache')}
         </Button>
@@ -485,7 +479,7 @@ export const ClearCache = () => {
         <Button
           variant="dangerSubtle"
           icon={<Icon glyph={Brush} size="md" />}
-          onClick={async () => clearImagesCacheOnly()}
+          onClick={clearImagesCacheOnly}
         >
           {t('settings.clear-images-cache', 'Clear images cache')}
         </Button>

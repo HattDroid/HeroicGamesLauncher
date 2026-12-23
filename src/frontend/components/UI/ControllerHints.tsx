@@ -202,7 +202,7 @@ export default function ControllerHints() {
           button !== null && (
             <div className="hint" key={index}>
               <Bound button={button} />
-              {hint || '–'}
+              {hint || '-'}
             </div>
           )
       )}

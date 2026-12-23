@@ -235,14 +235,14 @@ export function GeneralSettings() {
         <PlaytimeSync />
         <BackupSaves />
         <DesktopShortcuts />
-<MenuShortcuts />
-<SteamShortcuts />
+        <MenuShortcuts />
+        <SteamShortcuts />
       </SettingsCard>
 
       <SettingsCard glyph={Bell} title={t('settings.section.system', 'System')}>
         <NoTrayIcon />
-<ExitToTray />
-<StartInTray />
+        <ExitToTray />
+        <StartInTray />
         <UseDarkTrayIcon />
         <StartInConsoleMode />
         <RememberConsoleMode />

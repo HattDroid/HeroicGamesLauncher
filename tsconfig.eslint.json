@@ -1,13 +1,5 @@
 {
   "extends": "./tsconfig.json",
-  "include": [
-    "src/**/*.ts",
-    "src/**/*.tsx",
-    "src/**/*.js",
-    "electron.vite.config.ts",
-    "meta/**/*.ts",
-    "meta/**/*.mts",
-    "eslint.config.mjs"
-  ],
-  "exclude": ["src/**/*.stories.ts", "src/**/*.stories.tsx"]
+  "include": ["src", "electron.vite.config.ts"],
+  "exclude": []
 }

@@ -557,18 +557,8 @@ a {
 
 /* --- log page --- */
 
-.Settings .log-box {
-  background: var(--panel-background, var(--background-darker));
-  padding: var(--space-sm);
-}
-
-.Settings .log-box {
-  border-radius: var(--radius-sm);
-}
-
 .Settings .settingsWrapper > p,
-.Settings .settingsPane > p,
-.Settings .logs-wrapper > p {
+.Settings .settingsPane > p {
   max-width: none;
 }
 
@@ -666,37 +656,8 @@ a {
     text-overflow: ellipsis;
   }
 
-  .log-box-wrapper {
+  .LogPanel {
     grid-column: 2;
-    position: relative;
-    min-width: 0;
-    min-height: 0;
-    height: 100%;
-
-    /* The log box is dark in every theme, so the floating controls cannot use
-       the theme panel colours (light themes end up with dark-on-dark icons).
-       They get their own light-on-dark palette instead. */
-    --log-control-surface: rgb(255 255 255 / 18%);
-    --log-control-surface-hover: rgb(255 255 255 / 30%);
-    --log-control-border: rgb(255 255 255 / 34%);
-    --log-control-ink: #f7f7f7;
-    --focus-ring: rgb(255 255 255 / 70%);
-  }
-
-  .setting.log-box {
-    display: block;
-    background-color: #1e1e1e;
-    border-radius: var(--radius-sm);
-    padding-block: 4px;
-    padding-inline: 6px;
-    overflow: auto;
-    user-select: text;
-    height: 100%;
-  }
-
-  .setting.log-box.is-wrapped {
-    overflow-x: hidden;
-    padding-inline: 8px;
   }
 }
 
@@ -711,18 +672,6 @@ a {
 @media screen and (max-width: 1024px) {
   .logs-wrapper.game-log {
     width: calc(80vw - 24px);
-  }
-}
-
-dialog .logs-wrapper {
-  grid-template-columns: 1fr;
-  flex-grow: 1;
-  height: 15em;
-  .log-buttongroup {
-    display: none;
-  }
-  .log-box-wrapper {
-    grid-column: 1;
   }
 }
 
@@ -749,100 +698,9 @@ dialog .logs-wrapper {
   color: var(--text-hover);
 }
 
-.log-error,
-.log-warning,
-.log-info {
-  text-align: start;
-  margin-block: 0;
-  min-height: 1em;
-  height: max-content;
-  white-space: pre;
-  font-family: monospace;
-}
-
-.log-box.is-wrapped .log-info,
-.log-box.is-wrapped .log-warning,
-.log-box.is-wrapped .log-error {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  line-height: 1.45;
-  padding-inline-start: 2ch;
-  text-indent: -2ch;
-}
-
-.log-error {
-  color: #c18672;
-}
-
-.log-warning {
-  color: var(--text-log);
-}
-
-.log-info {
-  color: rgb(175, 172, 172);
-}
-
-.long-log-hint {
-  font-style: italic;
-  color: var(--text-log);
-}
-
 .icon {
   font-size: var(--text-4xl);
   animation: refreshing 1.5s infinite;
-}
-
-.log-jump,
-.log-wrap {
-  position: absolute;
-  z-index: 1;
-  opacity: 1;
-}
-
-.log-jump {
-  inset-block-end: var(--space-sm-fixed);
-  inset-inline-end: var(--space-md-fixed);
-}
-
-.log-wrap {
-  inset-block-start: var(--space-sm-fixed);
-  inset-inline-end: var(--space-md-fixed);
-}
-
-.logs-wrapper .log-box-wrapper .log-jump:not(:disabled),
-.logs-wrapper .log-box-wrapper .log-wrap:not(:disabled) {
-  background: var(--log-control-surface);
-  border-color: var(--log-control-border);
-  color: var(--log-control-ink);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 45%);
-}
-
-.logs-wrapper .log-box-wrapper .log-jump:not(:disabled):hover,
-.logs-wrapper .log-box-wrapper .log-jump:not(:disabled):focus-visible,
-.logs-wrapper .log-box-wrapper .log-wrap:not(:disabled):hover,
-.logs-wrapper .log-box-wrapper .log-wrap:not(:disabled):focus-visible {
-  background: var(--log-control-surface-hover);
-  border-color: var(--log-control-border);
-  color: #fff;
-}
-
-.logs-wrapper .log-box-wrapper .log-wrap[aria-pressed='true']:not(:disabled) {
-  /* the pressed state is a near-white tint of the theme accent: a solid accent
-     fill can end up darker than the log box in some themes */
-  background: color-mix(in oklab, var(--accent) 22%, #f5f5f5);
-  border-color: color-mix(in oklab, var(--accent) 45%, #ffffff);
-  color: #1e1e1e;
-}
-
-.logs-wrapper
-  .log-box-wrapper
-  .log-wrap[aria-pressed='true']:not(:disabled):hover,
-.logs-wrapper
-  .log-box-wrapper
-  .log-wrap[aria-pressed='true']:not(:disabled):focus-visible {
-  background: color-mix(in oklab, var(--accent) 30%, #ffffff);
-  border-color: color-mix(in oklab, var(--accent) 55%, #ffffff);
-  color: #111;
 }
 
 .helpIcon {
@@ -1286,10 +1144,6 @@ details {
   display: flex;
   flex-direction: column;
 
-  .log-box {
-    width: 100%;
-  }
-
   > .Alert,
   > .settingsTabs {
     flex: 0 0 auto;
@@ -1336,9 +1190,6 @@ details {
     display: block;
   }
 
-  .logs-wrapper .setting.log-box {
-    border-radius: var(--radius-sm);
-  }
 }
 
 .uploadedLogFilesTable {

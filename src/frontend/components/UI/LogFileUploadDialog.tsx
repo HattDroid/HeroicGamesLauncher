@@ -104,7 +104,6 @@ export default function LogUploadDialog() {
       onClose={onClose}
       size="sm"
       tone={state === 'failed' ? 'error' : 'default'}
-      className="log-upload-result"
     >
       <ModalHeader>{title}</ModalHeader>
       <ModalContent>{content}</ModalContent>

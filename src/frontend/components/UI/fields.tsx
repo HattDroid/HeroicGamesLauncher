@@ -1,5 +1,4 @@
-import { ChevronDown, X } from 'lucide-react'
-import { Icon, InfoTooltip, SvgButton } from './basics'
+import { InfoTooltip, SvgButton } from './basics'
 import { Menu } from './Menu'
 import React, {
   Children,
@@ -33,18 +32,8 @@ export function Checkbox({
   )
 }
 
-interface FilterOptionListProps {
-  children: ReactNode
-  className?: string
-}
-
-export function FilterOptionList({
-  children,
-  className
-}: FilterOptionListProps) {
-  return (
-    <ul className={classNames('FilterOptionList', className)}>{children}</ul>
-  )
+export function FilterOptionList({ children }: { children: ReactNode }) {
+  return <ul className="FilterOptionList">{children}</ul>
 }
 
 interface FilterOptionProps {
@@ -91,67 +80,6 @@ export function FilterOption({
   )
 }
 
-interface FormControlProps {
-  children: ReactNode
-  className?: string
-  select?: boolean
-  segmented?: boolean
-  small?: boolean
-  onClear?: () => void
-  sideButton?: ReactNode
-  leftButton?: ReactNode
-}
-
-export const FormControl: React.FC<FormControlProps> = ({
-  children,
-  className,
-  select = false,
-  segmented = false,
-  small = false,
-  onClear,
-  sideButton,
-  leftButton
-}) => {
-  return (
-    <div
-      className={classNames('FormControl', className, {
-        'FormControl--select': select,
-        'FormControl--segmented': segmented,
-        'FormControl--small': small,
-        'FormControl--clearable': !!onClear,
-        'FormControl--hasSideButton': !!sideButton,
-        'FormControl--hasLeftButton': leftButton
-      })}
-    >
-      {leftButton && (
-        <span className="FormControl__leftButton" tabIndex={-1}>
-          {leftButton}
-        </span>
-      )}
-      {children}
-      {select && (
-        <span className="FormControl__caret">
-          <Icon glyph={ChevronDown} size="sm" />
-        </span>
-      )}
-      {onClear && (
-        <button className="FormControl__clear" onClick={onClear} tabIndex={-1}>
-          <Icon glyph={X} size="sm" />
-        </button>
-      )}
-      {sideButton && (
-        <span
-          className="FormControl__sideButton"
-          onClick={onClear}
-          tabIndex={-1}
-        >
-          {sideButton}
-        </span>
-      )}
-    </div>
-  )
-}
-
 interface SelectFieldProps {
   htmlId: string
   value: string
@@ -163,7 +91,6 @@ interface SelectFieldProps {
   label?: string
   description?: ReactNode
   info?: ReactNode
-  prompt?: string
   disabled?: boolean
   extraClass?: string
   /** Icon shown inside, before value. */
@@ -177,7 +104,6 @@ export function SelectField({
   label,
   description,
   info,
-  prompt,
   disabled = false,
   extraClass = '',
   afterSelect,
@@ -187,7 +113,6 @@ export function SelectField({
 }: SelectFieldProps) {
   const { isRTL } = useContext(ContextProvider)
   const hasValue =
-    (prompt && value === '') ||
     Children.toArray(children).some(
       (option) =>
         isValidElement<{ value: string | number }>(option) &&
@@ -229,7 +154,6 @@ export function SelectField({
       >
         {/* The browser would show the first option for an unknown value */}
         {!hasValue && <option value={value} hidden />}
-        {prompt && <option value="">{prompt}</option>}
         {children}
       </select>
       {afterSelect}
@@ -247,9 +171,7 @@ interface MultiSelectFieldProps {
   values: string[]
   options: MultiSelectOption[]
   onChange: (values: string[]) => void
-  label?: string
   placeholder?: string
-  disabled?: boolean
   extraClass?: string
 }
 
@@ -259,9 +181,7 @@ export function MultiSelectField({
   values,
   options,
   onChange,
-  label,
   placeholder = '',
-  disabled = false,
   extraClass = ''
 }: MultiSelectFieldProps) {
   const { isRTL } = useContext(ContextProvider)
@@ -281,12 +201,10 @@ export function MultiSelectField({
         isRTL
       })}
     >
-      {label && <label htmlFor={htmlId}>{label}</label>}
       <button
         type="button"
         id={htmlId}
         className="selectButton"
-        disabled={disabled}
         aria-haspopup="menu"
         aria-expanded={!!position}
         onClick={({ currentTarget }) => {
@@ -554,7 +472,6 @@ interface TextInputWithIconFieldProps {
   info?: ReactNode
   placeholder?: string
   disabled?: boolean
-  extraClass?: string
   onBlur?: (event: FocusEvent<HTMLInputElement>) => void
   onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void
 }
