@@ -1320,20 +1320,15 @@
         "detected": {
           "empty": "Nie wykryto kontrolera. Naciśnij na nim jakiś przycisk, dzięki czemu poinformuje o nim system.",
           "custom": "Niestandardowe",
-          "charging": "Ładowanie",
-          "full": "Naładowany",
           "device": "Urządzenie",
           "mapping": "Przypisanie w przeglądarce",
           "index": "Slot",
-          "discharging": "Na baterii",
           "copy": "Skopiuj szczegóły",
           "vendor": "Dostawca/produkt",
           "description": "Informacje, które przekazuje system w przypadku podłączonych kontrolerów. Przydatne dla padów firm trzecich, które pokazują się niepoprawnie.",
           "title": "Wykryty kontroler",
           "layout": "Układ Zero",
-          "battery": "Bateria",
-          "id": "Identyfikator",
-          "notReported": "System zgłasza baterię, ale kontroler nie jest jeszcze widoczny dla Zero. Naciśnij na nim jakiś przycisk."
+          "id": "Identyfikator"
         },
         "description": "Nawigacja, prędkość powtarzania i tolerancja drążków",
         "buttonMapping": {

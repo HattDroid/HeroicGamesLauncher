@@ -2341,7 +2341,7 @@ body.gamepad-active
 }
 
 .Chip:hover {
-  border-color: var(--panel-divider);
+  border-color: var(--divider, var(--panel-divider));
   color: var(--on-panel);
 }
 
@@ -2377,7 +2377,7 @@ body.gamepad-active
 
 .FilterSection + .FilterSection {
   padding-top: var(--space-sm);
-  border-top: 1px solid var(--panel-divider);
+  border-top: 1px solid var(--divider, var(--panel-divider));
 }
 
 .FilterSection__label {
@@ -2938,7 +2938,7 @@ body.gamepad-active
   height: 1px;
   margin: 0;
   border: none;
-  background: var(--panel-divider);
+  background: var(--divider, var(--panel-divider));
 }
 
 .Stepper {
@@ -5302,7 +5302,7 @@ body.controllerLayout label:focus + .InfoIcon > span {
   width: inherit;
   height: 48px;
   padding: 0 var(--space-sm-fixed);
-  border-bottom: 1px solid var(--panel-divider);
+  border-bottom: 1px solid var(--divider, var(--panel-divider));
   background: var(--background-darker);
   user-select: text;
 }
@@ -5374,7 +5374,7 @@ body.controllerLayout label:focus + .InfoIcon > span {
   max-width: 640px;
   height: 34px;
   padding: 0 var(--space-md-fixed);
-  border: 1px solid var(--panel-divider);
+  border: 1px solid var(--divider, var(--panel-divider));
   border-radius: var(--radius-sm);
   background: var(--input-background);
   font-family: inherit;

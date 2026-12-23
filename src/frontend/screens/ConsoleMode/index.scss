@@ -124,15 +124,15 @@
 
   &:hover.active,
   &:focus-visible.active {
-    border: 1px solid color-mix(in srgb, var(--on-panel) 90%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text-title, var(--on-panel)) 90%, transparent);
     background: color-mix(in srgb, var(--accent) 60%, transparent);
     outline: none;
   }
 
   &.active {
-    border: 1px solid color-mix(in srgb, var(--on-panel) 70%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text-title, var(--on-panel)) 70%, transparent);
     background: color-mix(in srgb, var(--accent) 30%, transparent);
-    color: var(--on-panel);
+    color: var(--text-title, var(--on-panel));
   }
 }
 
@@ -140,7 +140,7 @@
   height: 60%;
   margin-left: 0.2rem;
   margin-right: 0.2rem;
-  border: 1px solid color-mix(in srgb, var(--on-panel) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text-title, var(--on-panel)) 30%, transparent);
 }
 
 .consoleQuitButton {
@@ -399,7 +399,7 @@
   font-size: clamp(1.4rem, 2.2vw, 2.1rem);
   font-weight: var(--semibold);
   letter-spacing: 0.02em;
-  color: var(--on-panel);
+  color: var(--text-title, var(--on-panel));
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
   animation: titleFade 180ms ease;
 }
@@ -543,7 +543,7 @@
   .consoleInstallValue {
     font-size: 1rem;
     font-weight: var(--bold);
-    color: var(--on-panel);
+    color: var(--text-title, var(--on-panel));
     text-align: center;
     white-space: nowrap;
     overflow: hidden;
@@ -566,7 +566,7 @@
       background 120ms ease;
 
     &:hover:not(:disabled) {
-      color: var(--on-panel);
+      color: var(--text-title, var(--on-panel));
       background: color-mix(in srgb, var(--accent) 25%, transparent);
     }
 
@@ -631,7 +631,7 @@
 .consoleLaunchGameTitle {
   font-size: clamp(1.6rem, 2.4vw, 2.4rem);
   font-weight: var(--bold);
-  color: var(--on-panel);
+  color: var(--text-title, var(--on-panel));
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
   max-width: 80vw;
   text-align: center;

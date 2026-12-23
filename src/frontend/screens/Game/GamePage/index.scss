@@ -481,7 +481,7 @@
   white-space: nowrap;
   font-size: var(--text-md);
   background: none;
-  color: var(--on-panel-muted);
+  color: var(--navbar-inactive, var(--on-panel-muted));
 }
 
 .game-actions .gameTools .link:hover {
@@ -665,7 +665,7 @@
 
 .gameActions .gamePageCloudSync:hover,
 .gameActions .gamePageCloudSync:focus-visible {
-  border-color: var(--panel-divider);
+  border-color: var(--divider, var(--panel-divider));
   color: var(--text-default);
 }
 

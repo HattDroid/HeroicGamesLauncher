@@ -151,7 +151,7 @@
 
   &__extras {
     margin-top: var(--space-sm);
-    border-top: 1px solid var(--panel-divider);
+    border-top: 1px solid var(--divider, var(--panel-divider));
   }
 
   &__chevron {

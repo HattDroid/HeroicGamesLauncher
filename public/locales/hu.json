@@ -1307,20 +1307,15 @@
         "detected": {
           "empty": "Nem található kontroller. Nyomj meg rajta egy gombot, hogy a rendszer felismerje.",
           "custom": "Egyéni",
-          "charging": "Töltés alatt",
-          "full": "Feltöltve",
           "device": "Eszköz",
           "mapping": "Böngészőbeli gombkiosztás",
           "index": "Hely",
-          "discharging": "Akkumulátorról működik",
           "copy": "Részletek másolása",
           "vendor": "Gyártó / termék",
           "description": "A rendszer által az egyes csatlakoztatott kontrollerekről jelentett adatok. Különösen hasznos olyan külső gyártótól származó kontrollereknél, amelyeket a rendszer hibásan ismer fel.",
           "title": "Felismert kontroller",
           "layout": "Zero-kiosztás",
-          "battery": "Akkumulátor",
-          "id": "Rendszerazonosító",
-          "notReported": "A rendszer akkumulátort jelez, de a kontroller még nem jelenik meg a Zeroban. Nyomj meg rajta egy gombot."
+          "id": "Rendszerazonosító"
         },
         "description": "Navigáció, ismétlési sebesség és a karok érzékenységének beállítása",
         "buttonMapping": {

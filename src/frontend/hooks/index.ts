@@ -128,10 +128,10 @@ export const useSetting = <T extends keyof AppSettings>(
 }
 
 // Batteries last for hours, and Windows has to start a program to read them
-const POLL_INTERVAL = 5 * 60_000
+const POLL_INTERVAL = 10 * 60_000
 
 /** Batteries of connected controllers as reported by the system */
-export const useControllerBattery = (enabled = true) => {
+export const useControllerBattery = (enabled: boolean) => {
   const [batteries, setBatteries] = useState<ControllerBattery[]>([])
 
   useEffect(() => {

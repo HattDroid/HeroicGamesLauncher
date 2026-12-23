@@ -1,3 +1,5 @@
+/* --divider, --text-title and --navbar-inactive are only set by custom themes made
+   for Heroic. The styles use them with a fallback. */
 body {
   /* Shared by the themes, which override what differs */
   --background-darker: var(--body-background);

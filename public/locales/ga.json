@@ -1351,20 +1351,15 @@
         "detected": {
           "empty": "Níor aimsíodh aon rialtóir. Brúigh cnaipe air ionas go n-aithneoidh an córas é.",
           "custom": "Saincheaptha",
-          "charging": "Muirearú",
-          "full": "Lán",
           "device": "Gléas",
           "mapping": "Mapáil sa bhrabhsálaí",
           "index": "Sliotán",
-          "discharging": "Ar an gceallra",
           "copy": "Cóipeáil sonraí",
           "vendor": "Díoltóir / táirge",
           "description": "An méid a thuairiscíonn an córas i gcomhair gach rialtóra atá ceangailte. Áisiúil i gcás rialtóirí ó thríú páirtithe nach bhfuil na cnaipí mapáilte i gceart iontu.",
           "title": "Rialaitheoir braite",
           "layout": "Leagan amach laochúil",
-          "battery": "Ceallraí",
-          "id": "Aitheantóir córais",
-          "notReported": "Tuairiscíonn an córas go bhfuil ceallraí ann, ach níl an rialtóir le feiceáil ag Zero go fóill. Brúigh cnaipe air."
+          "id": "Aitheantóir córais"
         },
         "description": "Nascleanúint, luas athrá, agus cé chomh maith is a thugann na malacha maithiúnas",
         "buttonMapping": {

@@ -8,7 +8,7 @@ import {
   type CatalogProduct,
   type GogDealsRegion
 } from 'common/types/discounts'
-import { UpdateComponent } from 'frontend/components/UI'
+import { DismissibleBanner, UpdateComponent } from 'frontend/components/UI'
 import { SegmentedControl } from 'frontend/components/UI/layout'
 import { SelectField } from 'frontend/components/UI/fields'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -308,6 +308,12 @@ export default function Discounts() {
 
   return (
     <div className="discountsScreen">
+      <DismissibleBanner
+        storageKey="deals-affiliate-notice-dismissed"
+        title={t('discounts.affiliate.title')}
+      >
+        {t('discounts.affiliate.message')}
+      </DismissibleBanner>
       <div className="discountsScreen__topbar">
         <h2 className="discountsScreen__header">{t('discounts.titleMulti')}</h2>
 

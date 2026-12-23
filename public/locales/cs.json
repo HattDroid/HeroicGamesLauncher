@@ -1315,20 +1315,15 @@
         "detected": {
           "empty": "Nebyl zjištěn žádný ovladač. Stiskněte na něm tlačítko, aby jej systém rozpoznal.",
           "custom": "Vlastní",
-          "charging": "Nabíjení",
-          "full": "Plné",
           "device": "Zařízení",
           "mapping": "Mapování prohlížeče",
           "index": "Slot",
-          "discharging": "Na baterii",
           "copy": "Kopírovat podrobnosti",
           "vendor": "Dodavatel / produkt",
           "description": "Co systém zobrazuje u každého připojeného ovladače. Hodí se to u ovladačů jiných výrobců, u nichž je přiřazení tlačítek nesprávné.",
           "title": "Zjištěný ovladač",
           "layout": "Rozvržení Zero",
-          "battery": "Baterie",
-          "id": "ID systému",
-          "notReported": "Systém hlásí přítomnost baterie, ale ovladač zatím není pro Zero viditelný. Stiskněte na něm nějaké tlačítko."
+          "id": "ID systému"
         },
         "description": "Ovládání, rychlost opakování a jak jsou páčky citlivé",
         "buttonMapping": {

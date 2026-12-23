@@ -241,7 +241,8 @@ The script copies your Heroic logins, settings, library and playtime from
 - Installer and auto updater
 - `heroic://` links. New game shortcuts open `Zero.exe` directly.
 - The Community section of the sidebar: documentation, Discord and donations
-- Usage statistics, and the GOG and Humble affiliate links and their prompts
+- Usage statistics, and the GOG affiliate link. The Deals page still uses Heroic's
+	affiliate links to Humble and Green Man Gaming, and says so.
 - Linux, macOS and Windows ARM builds. They are not built right now, but will be
 	eventually.
 

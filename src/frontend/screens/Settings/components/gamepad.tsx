@@ -1,6 +1,6 @@
 import { SliderField } from 'frontend/components/UI/fields'
 import { updateGamepadActions } from 'frontend/helpers/gamepad'
-import { useSetting, useControllerBattery } from 'frontend/hooks'
+import { useSetting } from 'frontend/hooks'
 import { useTranslation } from 'react-i18next'
 import { Button, SelectField, SettingRow } from 'frontend/components/UI'
 import {
@@ -220,23 +220,9 @@ const LAYOUT_LABELS: Record<GamepadLayout, string> = {
   genius: 'Genius'
 }
 
-const batteryStatusLabel = (status: string, t: (key: string) => string) => {
-  switch (status) {
-    case 'Charging':
-      return t('settings.gamepad.detected.charging')
-    case 'Discharging':
-      return t('settings.gamepad.detected.discharging')
-    case 'Full':
-      return t('settings.gamepad.detected.full')
-    default:
-      return status
-  }
-}
-
 export const DetectedControllers = () => {
   const { t } = useTranslation()
   const [controllers, setControllers] = useState(readControllers)
-  const batteries = useControllerBattery()
 
   useEffect(() => {
     const refresh = () => setControllers(readControllers())
@@ -256,7 +242,7 @@ export const DetectedControllers = () => {
     }
   }, [])
 
-  if (!controllers.length && !batteries.length) {
+  if (!controllers.length) {
     return (
       <p className="detectedControllers__empty">
         {t('settings.gamepad.detected.empty')}
@@ -277,14 +263,7 @@ export const DetectedControllers = () => {
       ].join('\n')
     })
 
-    const batteryLines = batteries.map(
-      (battery) =>
-        `battery: ${battery.name} ${battery.approximate ? '~' : ''}${battery.capacity}% (${battery.status})`
-    )
-
-    void window.api.clipboardWriteText(
-      [...controllerLines, ...batteryLines].join('\n\n')
-    )
+    void window.api.clipboardWriteText(controllerLines.join('\n\n'))
   }
 
   const controllerRows = controllers.flatMap((pad) => {
@@ -334,25 +313,7 @@ export const DetectedControllers = () => {
 
   return (
     <>
-      {!controllers.length && (
-        <p className="detectedControllers__empty">
-          {t('settings.gamepad.detected.notReported')}
-        </p>
-      )}
       {controllerRows}
-      {batteries.map((battery) => (
-        <SettingRow
-          key={`battery-${battery.name}`}
-          label={t('settings.gamepad.detected.battery')}
-          layout="stacked"
-        >
-          <span>
-            {battery.approximate && '~'}
-            {battery.capacity}% · {batteryStatusLabel(battery.status, t)}{' '}
-            <span className="detectedControllers__id">{battery.name}</span>
-          </span>
-        </SettingRow>
-      ))}
       <div className="detectedControllers__actions">
         <Button variant="ghost" size="sm" onClick={copyDetails}>
           {t('settings.gamepad.detected.copy')}

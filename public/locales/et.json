@@ -1314,20 +1314,15 @@
         "detected": {
           "empty": "Kontrollerit ei tuvastatud. Vajutage nuppu, et süsteem sellest teada annaks.",
           "custom": "Kohandatud",
-          "charging": "Laadimas",
-          "full": "Täis",
           "device": "Seade",
           "mapping": "Brauseri määramine",
           "index": "Koht",
-          "discharging": "Töötab akul",
           "copy": "Kopeeri üksikasjad",
           "vendor": "Müüja / toode",
           "description": "Mida süsteem teatab igale ühendatud kontrollerile. Kasulik kolmanda osapoole kontrollerite jaoks, mis ei määra korrektselt.",
           "title": "Kontroller tuvastatud",
           "layout": "Zerou paigutus",
-          "battery": "Aku",
-          "id": "Süsteemi id",
-          "notReported": "Süsteem teatab akust, aga kontroller ei ole Zeroule veel nähtav. Vajutage mõnda kontrolleri nuppu."
+          "id": "Süsteemi id"
         },
         "description": "Navigatsioon, kordamiskiirus ja kui andestavad pulgad on",
         "buttonMapping": {
