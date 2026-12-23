@@ -1,11 +1,12 @@
 import i18next, { t } from 'i18next'
-import * as SteamGridDB from './steamgrid/utils'
 import {
-  encryptApiKey,
   decryptApiKey,
-  isEncryptedValue
+  encryptApiKey,
+  getArtwork,
+  isEncryptedValue,
+  searchGame
 } from './steamgrid/utils'
-import path from 'path'
+import { dirname } from 'path'
 import { backendEvents } from 'backend/backend_events'
 import { addHandler, addListener, sendFrontendMessage } from 'backend/ipc'
 import { downloadAntiCheatData, gameAnticheatInfo } from './anticheat/utils'
@@ -203,95 +204,46 @@ addHandler('steamgriddb.setApiKey', (event, key) => {
   GlobalConfig.get().setSetting('steamGridDbApiKey', stored)
 })
 
-addHandler('steamgriddb.searchGame', async (event, query) => {
+/** Asks SteamGridDB with the user's key. Finds nothing without one. */
+async function askSteamGridDB<T>(
+  request: (apiKey: string) => Promise<T[]>
+): Promise<T[]> {
   const apiKey = getDecryptedApiKey()
-  if (!apiKey) {
-    return []
-  }
-
+  if (!apiKey) return []
   try {
-    const results = await SteamGridDB.searchGame(apiKey, query)
-    return results.map((game) => ({
-      id: game.id,
-      name: game.name
-    }))
+    return await request(apiKey)
   } catch (error) {
-    logError(['SteamGridDB search failed:', error], LogPrefix.Backend)
+    logError(['SteamGridDB request failed:', error], LogPrefix.Backend)
     throw error
   }
-})
+}
 
-addHandler('steamgriddb.getGrids', async (event, args) => {
-  const apiKey = getDecryptedApiKey()
-  if (!apiKey) {
-    return []
-  }
+addHandler('steamgriddb.searchGame', async (event, query) =>
+  askSteamGridDB((apiKey) => searchGame(apiKey, query))
+)
 
-  try {
-    const results = await SteamGridDB.getGrids(apiKey, {
-      gameId: args.gameId,
-      dimensions: args.dimensions,
-      styles: args.styles
-    })
-    return results.map((grid) => ({
-      id: grid.id,
-      url: grid.url,
-      thumb: grid.thumb
-    }))
-  } catch (error) {
-    logError([`SteamGridDB getGrids failed:`, error], LogPrefix.Backend)
-    throw error
-  }
-})
+addHandler('steamgriddb.getGrids', async (event, args) =>
+  askSteamGridDB((apiKey) => getArtwork('grids', apiKey, args))
+)
 
-addHandler('steamgriddb.getHeroes', async (event, args) => {
-  const apiKey = getDecryptedApiKey()
-  if (!apiKey) {
-    return []
-  }
-
-  try {
-    const results = await SteamGridDB.getHeroes(apiKey, {
-      gameId: args.gameId,
-      dimensions: args.dimensions,
-      styles: args.styles
-    })
-    return results.map((grid) => ({
-      id: grid.id,
-      url: grid.url,
-      thumb: grid.thumb
-    }))
-  } catch (error) {
-    logError([`SteamGridDB getHeroes failed:`, error], LogPrefix.Backend)
-    throw error
-  }
-})
+addHandler('steamgriddb.getHeroes', async (event, args) =>
+  askSteamGridDB((apiKey) => getArtwork('heroes', apiKey, args))
+)
 
 // Calls WineCFG or Winetricks. If is WineCFG, use the same binary as wine to launch it to dont update the prefix
 addHandler('callTool', async (event, { tool, exe, appName, runner }) => {
-  const gameSettings = await libraryManagerMap[runner]
-    .getGame(appName)
-    .getSettings()
-
   switch (tool) {
     case 'winetricks':
       await Winetricks.run(runner, appName)
       break
     case 'winecfg':
-      await runWineCommandOnGame(runner, appName, {
-        gameSettings,
-        commandParts: ['winecfg'],
-        wait: false
-      })
+      await runWineCommandOnGame(runner, appName, { commandParts: ['winecfg'] })
       break
     case 'runExe':
       if (exe) {
-        const workingDir = path.parse(exe).dir
         await runWineCommandOnGame(runner, appName, {
-          gameSettings,
           commandParts: [exe],
-          wait: false,
-          startFolder: workingDir
+          startFolder: dirname(exe)
         })
       }
       break

@@ -1,4 +1,3 @@
-import './ipc_handler'
 import { existsSync } from 'graceful-fs'
 import { addHandler } from 'backend/ipc'
 import { importExportRollbackStore } from 'backend/constants/key_value_stores'

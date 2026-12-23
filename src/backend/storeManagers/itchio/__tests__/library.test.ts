@@ -24,7 +24,6 @@ jest.mock('../electronStores', () => ({
 jest.mock('../user', () => ({
   ItchioUser: { isLoggedIn: () => true }
 }))
-jest.mock('../setup', () => ({ __esModule: true, default: jest.fn() }))
 jest.mock('../games', () => ({ __esModule: true, default: class {} }))
 jest.mock('../constants', () => ({
   butlerDbPath: '/tmp/itchio/butler.db',
@@ -306,7 +305,7 @@ describe('itch.io catalog collection', () => {
     expect(added).toEqual({ profileId: 42, collectionId: 8, gameId: 12 })
   })
 
-  it('creates a private heroic collection when none exists', async () => {
+  it('creates a private collection when none exists', async () => {
     let created: Record<string, unknown> | undefined
     mockCall.mockImplementation((method, params) => {
       if (method === 'Fetch.ProfileCollections') {
@@ -324,7 +323,7 @@ describe('itch.io catalog collection', () => {
     expect(result.error).toBeUndefined()
     expect(created).toEqual({
       profileId: 42,
-      title: 'heroic',
+      title: 'zero',
       private: true,
       gameId: 12
     })

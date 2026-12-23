@@ -1,4 +1,4 @@
-import { ExecResult, GameInfo } from 'common/types'
+import { GameInfo } from 'common/types'
 import { readdirSync } from 'graceful-fs'
 import { dirname, join } from 'path'
 import { libraryStore, sideloadLibraryPath } from './electronStores'
@@ -49,7 +49,7 @@ export default class SideloadLibraryManager implements LibraryManager {
         providedFolderName ??
         (executable !== undefined ? dirname(executable) : undefined),
       art_cover,
-      is_installed: is_installed !== undefined ? is_installed : true,
+      is_installed,
       art_square,
       canRunOffline: providedCanRunOffline ?? !browserUrl,
       browserUrl,
@@ -63,15 +63,8 @@ export default class SideloadLibraryManager implements LibraryManager {
     }
 
     if (isMac && executable?.endsWith('.app')) {
-      const macAppExecutable = readdirSync(
-        join(executable, 'Contents', 'MacOS')
-      )[0]
-      game.install.executable = join(
-        executable,
-        'Contents',
-        'MacOS',
-        macAppExecutable
-      )
+      const folder = join(executable, 'Contents', 'MacOS')
+      game.install.executable = join(folder, readdirSync(folder)[0])
     }
 
     const current = libraryStore.get('games', [])
@@ -96,63 +89,18 @@ export default class SideloadLibraryManager implements LibraryManager {
     }
 
     sendFrontendMessage('refreshLibrary', 'sideload')
-
-    return
   }
 
-  installState() {
-    logWarning(`installState not implemented on Sideload Library Manager`)
-  }
-
-  async refresh() {
-    logWarning(`refresh not implemented on Sideload Library Manager`)
-    return null
-  }
-
-  getGameInfo(): GameInfo {
-    logWarning(`getGameInfo not implemented on Sideload Library Manager`)
-    return {
-      app_name: '',
-      runner: 'sideload',
-      art_cover: '',
-      art_square: '',
-      install: {},
-      is_installed: false,
-      title: '',
-      canRunOffline: false
-    }
-  }
-
-  async listUpdateableGames(): Promise<string[]> {
-    logWarning(
-      `listUpdateableGames not implemented on Sideload Library Manager`
-    )
-    return []
-  }
-
-  async runRunnerCommand(): Promise<ExecResult> {
-    logWarning(`runRunnerCommand not implemented on Sideload Library Manager`)
-    return { stdout: '', stderr: '' }
-  }
-
-  async changeGameInstallPath(): Promise<void> {
-    logWarning(
-      `changeGameInstallPath not implemented on Sideload Library Manager`
-    )
-  }
-
-  async getInstallInfo(): Promise<undefined> {
-    logWarning(`getInstallInfo not implemented on Sideload Library Manager`)
-    return undefined
-  }
-
+  // Added games are only in the store above, there is nothing to ask elsewhere
+  refresh = async () => null
+  listUpdateableGames = async () => []
+  getInstallInfo = async () => undefined
+  getGameInfo = (appName: string) =>
+    libraryStore.get('games', []).find((game) => game.app_name === appName)
+  changeGameInstallPath = async () => {}
+  changeVersionPinnedStatus = () => {}
+  installState = () => {}
   getLaunchOptions = () => []
-
-  changeVersionPinnedStatus() {
-    logWarning(
-      'changeVersionPinnedStatus not implemented on Sideload Library Manager'
-    )
-  }
 
   getBackupPaths(): RunnerBackupPaths {
     return {

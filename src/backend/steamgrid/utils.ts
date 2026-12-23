@@ -13,73 +13,65 @@ interface SGDBResponse<T> {
 
 const userAgent = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) ZeroGameLauncher/${app.getVersion()}`
 
-/**
- * Search for a game using autocomplete.
- * @param apiKey SteamGridDB API Key
- * @param query Game name query
- * @returns List of games found
- */
-export async function searchGame(
+async function request<T>(
   apiKey: string,
-  query: string
-): Promise<SGDBGame[]> {
-  const response = await axios.get<SGDBResponse<SGDBGame[]>>(
-    `${SGDB_API_URL}/search/autocomplete/${encodeURIComponent(query)}`,
-    {
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'User-Agent': userAgent
-      }
-    }
-  )
-
-  if (!response.data.success) {
-    throw new Error(response.data.errors?.join(', ') || 'Search failed')
-  }
-
-  return response.data.data
-}
-
-/**
- * Get grids for a specific game.
- * @param apiKey SteamGridDB API Key
- * @param args Request arguments
- * @returns List of grids
- */
-type ArtworkArgs = {
-  gameId: number
-  dimensions?: string[]
-  styles?: string[]
-  nsfw?: string
-}
-
-async function getArtwork(
-  type: 'grids' | 'heroes',
-  apiKey: string,
-  { gameId, dimensions, styles }: ArtworkArgs
-): Promise<SGDBGrid[]> {
-  const params: Record<string, string> = {}
-  if (dimensions?.length) params.dimensions = dimensions.join(',')
-  if (styles?.length) params.styles = styles.join(',')
-
-  const { data } = await axios.get<SGDBResponse<SGDBGrid[]>>(
-    `${SGDB_API_URL}/${type}/game/${gameId}`,
-    {
-      params,
-      headers: { Authorization: `Bearer ${apiKey}`, 'User-Agent': userAgent }
-    }
-  )
+  path: string,
+  params?: Record<string, string | undefined>
+): Promise<T> {
+  const { data } = await axios.get<SGDBResponse<T>>(`${SGDB_API_URL}/${path}`, {
+    params,
+    headers: { Authorization: `Bearer ${apiKey}`, 'User-Agent': userAgent }
+  })
   if (!data.success) {
-    throw new Error(data.errors?.join(', ') || `Failed to get ${type}`)
+    throw new Error(data.errors?.join(', ') || `Failed to get ${path}`)
   }
   return data.data
 }
 
-export const getGrids = async (apiKey: string, args: ArtworkArgs) =>
-  getArtwork('grids', apiKey, args)
+export async function searchGame(
+  apiKey: string,
+  query: string
+): Promise<SGDBGame[]> {
+  const games = await request<SGDBGame[]>(
+    apiKey,
+    `search/autocomplete/${encodeURIComponent(query)}`
+  )
+  return games.map(({ id, name }) => ({ id, name }))
+}
 
-export const getHeroes = async (apiKey: string, args: ArtworkArgs) =>
-  getArtwork('heroes', apiKey, args)
+export async function getArtwork(
+  type: 'grids' | 'heroes',
+  apiKey: string,
+  {
+    gameId,
+    dimensions,
+    styles
+  }: { gameId: number; dimensions?: string[]; styles?: string[] }
+): Promise<SGDBGrid[]> {
+  const images = await request<SGDBGrid[]>(apiKey, `${type}/game/${gameId}`, {
+    dimensions: dimensions?.join(',') || undefined,
+    styles: styles?.join(',') || undefined
+  })
+  return images.map(({ id, url, thumb }) => ({ id, url, thumb }))
+}
+
+/** A cover for a game which came without one */
+export async function findCover(title: string): Promise<string | undefined> {
+  try {
+    const { data } = await axios.get<unknown>(
+      `https://steamgrid.usebottles.com/api/search/${encodeURIComponent(title)}`,
+      { timeout: 5000 }
+    )
+    const image = typeof data === 'string' ? data.trim() : ''
+    return image.startsWith('http') ? image : undefined
+  } catch (error) {
+    logWarning(
+      [`Could not find a cover for "${title}":`, error],
+      LogPrefix.Backend
+    )
+    return undefined
+  }
+}
 
 const CIPHERTEXT_PREFIX = 'sgdb:v1:'
 

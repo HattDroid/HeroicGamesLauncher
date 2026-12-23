@@ -20,6 +20,7 @@ import {
   RunnerBackupPaths
 } from 'common/types/game_manager'
 
+import { mkdirSync } from 'graceful-fs'
 import { join, relative } from 'path'
 
 import {
@@ -32,13 +33,15 @@ import {
 import { BACKUP_PATHS, countInFile } from 'backend/importExport/constants'
 import { sendFrontendMessage } from 'backend/ipc'
 
-import { getClient } from './butlerd'
+import { getClient, type ButlerdClient } from './butlerd'
 import { configStore, installStore, libraryStore } from './electronStores'
-import { butlerDbPath, itchioStoreConfigPath } from './constants'
+import {
+  butlerDbPath,
+  itchioConfigPath,
+  itchioStoreConfigPath
+} from './constants'
 import { ItchioUser } from './user'
 import ItchioGameManager from './games'
-import setupItchio from './setup'
-import type { ButlerdClient } from './butlerdClient'
 
 interface DownloadKeyRecord {
   id: number
@@ -68,7 +71,7 @@ interface ButlerdBundleGame {
 
 interface ButlerdCollection {
   id: number
-  title: string
+  title?: string
 }
 
 interface ButlerdCollectionGame {
@@ -86,9 +89,9 @@ interface InstallGetUploadsResult {
   incompatibleUploads?: ItchioUpload[]
 }
 
-// Lutris-compatible escape hatch for games the owned-keys list misses.
-const DISCOVERY_COLLECTION_NAMES = ['heroic', 'lutris']
-const CATALOG_COLLECTION_NAME = 'heroic'
+// Collections with these names add games the owned-keys list misses. A new one
+// gets the first name, the others come from Heroic and Lutris.
+const CATALOG_NAMES = ['zero', 'heroic', 'lutris']
 
 const MAX_PAGES = 50
 const PLAYTIME_CACHE_TTL_MS = 5 * 60 * 1000
@@ -155,7 +158,8 @@ function loadFromCache(): GameInfo[] {
 }
 
 async function initItchioLibraryManager(): Promise<void> {
-  await setupItchio()
+  // butler can't create its database without the folder
+  mkdirSync(itchioConfigPath, { recursive: true })
   loadFromCache()
   if (!ItchioUser.isLoggedIn()) {
     logDebug(
@@ -268,29 +272,32 @@ async function fetchBundleGames(
   return games
 }
 
-// Lutris-style discovery from a collection the user named "heroic"/"lutris".
-async function fetchCollectionGames(
+/** The user's collections the library reads, the preferred one first */
+async function fetchCatalogs(
   client: ButlerdClient,
   profileId: number
-): Promise<ItchioGame[]> {
+): Promise<ButlerdCollection[]> {
   const collections = await fetchAllPages<ButlerdCollection>(
     client,
     'Fetch.ProfileCollections',
     { profileId },
     true
   )
-  const discovery = collections.filter((collection) =>
-    DISCOVERY_COLLECTION_NAMES.includes(
-      (collection.title ?? '').trim().toLowerCase()
-    )
+  return CATALOG_NAMES.flatMap((name) =>
+    collections.filter(({ title }) => title?.trim().toLowerCase() === name)
   )
+}
 
+async function fetchCollectionGames(
+  client: ButlerdClient,
+  profileId: number
+): Promise<ItchioGame[]> {
   const games: ItchioGame[] = []
-  for (const collection of discovery) {
+  for (const { id } of await fetchCatalogs(client, profileId)) {
     const collectionGames = await fetchAllPages<ButlerdCollectionGame>(
       client,
       'Fetch.Collection.Games',
-      { profileId, collectionId: collection.id },
+      { profileId, collectionId: id },
       false
     )
     for (const item of collectionGames) {
@@ -298,18 +305,6 @@ async function fetchCollectionGames(
     }
   }
   return games
-}
-
-function findCatalogCollection(
-  collections: ButlerdCollection[]
-): ButlerdCollection | undefined {
-  for (const name of DISCOVERY_COLLECTION_NAMES) {
-    const found = collections.find(
-      (collection) => (collection.title ?? '').trim().toLowerCase() === name
-    )
-    if (found) return found
-  }
-  return undefined
 }
 
 // Adds a game to the itch.io collection the library syncs, creating it if needed.
@@ -326,13 +321,7 @@ export async function addGameToCatalog(appName: string): Promise<ExecResult> {
 
   try {
     const client = await getClient()
-    const collections = await fetchAllPages<ButlerdCollection>(
-      client,
-      'Fetch.ProfileCollections',
-      { profileId },
-      true
-    )
-    const catalog = findCatalogCollection(collections)
+    const [catalog] = await fetchCatalogs(client, profileId)
 
     if (catalog) {
       await client.call('Collections.AddGame', {
@@ -343,7 +332,7 @@ export async function addGameToCatalog(appName: string): Promise<ExecResult> {
     } else {
       await client.call('Collections.Create', {
         profileId,
-        title: CATALOG_COLLECTION_NAME,
+        title: CATALOG_NAMES[0],
         private: true,
         gameId
       })
@@ -496,16 +485,10 @@ function pickUploadForPlatform(
   platform: InstallPlatform,
   strict: boolean
 ): ItchioUpload | undefined {
-  if (uploads.length === 0) return undefined
   const key = butlerdPlatformKey(platform)
-  if (key) {
-    const matching = uploads.filter((u) => Boolean(u.platforms?.[key]))
-    if (matching.length > 0) {
-      return matching.slice().sort((a, b) => b.size - a.size)[0]
-    }
-  }
-  if (strict) return undefined
-  return uploads.slice().sort((a, b) => b.size - a.size)[0]
+  const bySize = uploads.slice().sort((a, b) => b.size - a.size)
+  const matching = key && bySize.find((upload) => upload.platforms?.[key])
+  return matching ?? (strict ? undefined : bySize[0])
 }
 
 function markGameAsOwned(gameId: number): void {

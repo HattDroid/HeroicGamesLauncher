@@ -344,7 +344,8 @@ export default class HumbleBundleGame implements Game {
   ): Promise<boolean> {
     const info = this.getGameInfo()
     const { targetExe } = await this.getSettings()
-    if (!info.install.executable && !targetExe) {
+    const executable = targetExe || info.install.executable
+    if (!executable) {
       return showLaunchAborted(
         `No executable for ${this.appName}; auto-detection failed and the user has not set a target executable`,
         t(
@@ -357,7 +358,7 @@ export default class HumbleBundleGame implements Game {
     if (
       isMac &&
       info.install.platform === 'osx' &&
-      isThirtyTwoBitOnlyMachO(info.install.executable)
+      isThirtyTwoBitOnlyMachO(executable)
     ) {
       return showLaunchAborted(
         `${this.appName} is a 32-bit Intel build and cannot run on this macOS`,

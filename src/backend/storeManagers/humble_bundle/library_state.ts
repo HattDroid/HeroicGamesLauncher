@@ -495,24 +495,6 @@ export function logMissingItem(appName: string) {
   logError(['Could not find Humble item', appName], LogPrefix.HumbleBundle)
 }
 
-async function searchImage(title: string): Promise<string | undefined> {
-  try {
-    const response = await fetch(
-      `https://steamgrid.usebottles.com/api/search/${encodeURIComponent(title)}`,
-      { signal: AbortSignal.timeout(5000) }
-    )
-    if (!response.ok) {
-      return undefined
-    }
-    const image = (await response.json()) as unknown
-    return typeof image === 'string' && image.startsWith('http')
-      ? image
-      : undefined
-  } catch {
-    return undefined
-  }
-}
-
 async function enrichArtwork() {
   const pending = Array.from(libraryItems.values()).filter(
     (item) =>
@@ -526,7 +508,7 @@ async function enrichArtwork() {
 
   await mapLimit(pending, 4, async (item) => {
     artworkAttempts.add(item.contentId)
-    const image = await searchImage(item.title)
+    const image = await findCover(item.title)
     if (image) {
       gridImageCache.set(item.contentId, image)
     }

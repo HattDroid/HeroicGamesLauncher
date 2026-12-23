@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { searchGame, getGrids } from '../utils'
+import { getArtwork, searchGame } from '../utils'
 import { app } from 'electron'
 
 jest.mock('axios')
@@ -57,11 +57,13 @@ describe('SteamGridDB Utils', () => {
       }
       mockedAxios.get.mockResolvedValueOnce({ data: mockData })
 
-      await expect(searchGame(apiKey, 'query')).rejects.toThrow('Search failed')
+      await expect(searchGame(apiKey, 'query')).rejects.toThrow(
+        'Failed to get search/autocomplete/query'
+      )
     })
   })
 
-  describe('getGrids', () => {
+  describe('getArtwork', () => {
     it('should return a list of grids on success', async () => {
       const mockData = {
         success: true,
@@ -72,7 +74,7 @@ describe('SteamGridDB Utils', () => {
       }
       mockedAxios.get.mockResolvedValueOnce({ data: mockData })
 
-      const results = await getGrids(apiKey, { gameId: 123 })
+      const results = await getArtwork('grids', apiKey, { gameId: 123 })
 
       expect(results).toEqual(mockData.data)
       expect(mockedAxios.get).toHaveBeenCalledWith(
@@ -94,7 +96,7 @@ describe('SteamGridDB Utils', () => {
       }
       mockedAxios.get.mockResolvedValueOnce({ data: mockData })
 
-      await getGrids(apiKey, {
+      await getArtwork('grids', apiKey, {
         gameId: 123,
         dimensions: ['460x215', '920x430'],
         styles: ['alternate', 'blurred']
@@ -118,9 +120,9 @@ describe('SteamGridDB Utils', () => {
       }
       mockedAxios.get.mockResolvedValueOnce({ data: mockData })
 
-      await expect(getGrids(apiKey, { gameId: 123 })).rejects.toThrow(
-        'Game not found'
-      )
+      await expect(
+        getArtwork('grids', apiKey, { gameId: 123 })
+      ).rejects.toThrow('Game not found')
     })
   })
 })

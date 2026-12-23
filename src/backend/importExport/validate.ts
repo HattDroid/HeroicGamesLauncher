@@ -214,7 +214,9 @@ function buildCredentialsReport(
   manifest: HeroicBackupManifest,
   zip: AdmZip
 ): CredentialValidation[] {
-  const runners = Object.keys(credentialFiles) as (keyof typeof credentialFiles)[]
+  const runners = Object.keys(
+    credentialFiles
+  ) as (keyof typeof credentialFiles)[]
   return runners.map((runner) => {
     const { path, name } = credentialFiles[runner]
     const entry = zip.getEntry(path)
@@ -328,12 +330,12 @@ export function validateHeroicBackup(
       ['Failed to open backup archive:', error],
       LogPrefix.ImportExport
     )
-    return emptyReport(['Could not open archive', String(error)], [])
+    return emptyReport(['Could not open archive', String(error)])
   }
 
   const rawManifest = getManifest(zip)
   if (!isHeroicBackupManifest(rawManifest)) {
-    return emptyReport(['Archive is missing a valid manifest.json'], [])
+    return emptyReport(['Archive is missing a valid manifest.json'])
   }
 
   const manifest = rawManifest
@@ -375,10 +377,7 @@ export function validateHeroicBackup(
   }
 }
 
-function emptyReport(
-  errors: string[],
-  warnings: string[]
-): HeroicBackupValidationReport {
+function emptyReport(errors: string[]): HeroicBackupValidationReport {
   return {
     ok: false,
     manifest: {
@@ -412,6 +411,6 @@ function emptyReport(
     installedOK: [],
     missingWineVersions: [],
     errors,
-    warnings
+    warnings: []
   }
 }

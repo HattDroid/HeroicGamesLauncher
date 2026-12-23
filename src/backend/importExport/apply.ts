@@ -8,7 +8,7 @@ import {
   writeFileSync
 } from 'graceful-fs'
 import { app } from 'electron'
-import { isAbsolute, join, normalize, relative } from 'path'
+import { dirname, isAbsolute, join, normalize, relative } from 'path'
 
 import { logError, logInfo, LogPrefix } from 'backend/logger'
 import { sendFrontendMessage } from 'backend/ipc'
@@ -77,9 +77,7 @@ function rollbackArchivePath(): string {
   return join(app.getPath('userData'), ROLLBACK_FILENAME)
 }
 
-function ensureDir(path: string): void {
-  if (!existsSync(path)) mkdirSync(path, { recursive: true })
-}
+const ensureDir = (path: string) => mkdirSync(path, { recursive: true })
 
 interface WriteEntryOptions {
   removeIfMissing?: boolean
@@ -97,14 +95,9 @@ function writeEntry(
     if (removeIfMissing) rmSync(destFile, { force: true })
     return false
   }
-  ensureDir(dirOf(destFile))
+  ensureDir(dirname(destFile))
   writeFileSync(destFile, entry.getData(), mode ? { mode } : undefined)
   return true
-}
-
-function dirOf(path: string): string {
-  const idx = Math.max(path.lastIndexOf('/'), path.lastIndexOf('\\'))
-  return idx >= 0 ? path.slice(0, idx) : path
 }
 
 function safeZipRel(rel: string): string | null {
@@ -130,7 +123,7 @@ function writeFolder(zip: AdmZip, zipPrefix: string, destDir: string): number {
     const rel = safeZipRel(entry.entryName.slice(zipPrefix.length))
     if (!rel) continue
     const dest = join(destDir, rel)
-    ensureDir(dirOf(dest))
+    ensureDir(dirname(dest))
     writeFileSync(dest, entry.getData())
     written++
   }
@@ -359,7 +352,7 @@ async function applyCredentials(
     const { credentials } = libraryManagerMap[runner].getBackupPaths()
     if (credentials.length === 0 || !includeRunner(runner)) continue
     for (const file of credentials) {
-      ensureDir(dirOf(file.source()))
+      ensureDir(dirname(file.source()))
       if (writeEntry(zip, file.destInZip, file.source(), credentialOpts))
         wrote++
     }
@@ -494,7 +487,7 @@ function applyLibraryCache(
   ) => {
     const raw = safeJsonFromEntry<T>(zip, entryPath)
     if (raw) {
-      ensureDir(dirOf(destination))
+      ensureDir(dirname(destination))
       writeFileSync(destination, JSON.stringify(patch(raw), null, 2))
     } else if (restore) {
       rmSync(destination, { force: true })
@@ -622,7 +615,7 @@ function applySideloadLibrary(
     })
   ).map(([, game]) => game)
 
-  ensureDir(dirOf(sideloadLibraryPath))
+  ensureDir(dirname(sideloadLibraryPath))
   writeFileSync(
     sideloadLibraryPath,
     JSON.stringify({ ...raw, games: patched }, null, 2)
@@ -842,14 +835,19 @@ async function doApplyHeroicBackup(
     !isHeroicBackupManifest(manifest) ||
     manifest.formatVersion > BACKUP_FORMAT_VERSION
   ) {
-    return failed('Archive manifest missing or uses an unsupported format version.')
+    return failed(
+      'Archive manifest missing or uses an unsupported format version.'
+    )
   }
 
   let snapshot: HeroicRollbackSnapshot | null = null
   if (!rollbackMode) {
     snapshot = await writePreApplySnapshot(options.stages)
     if (!snapshot) {
-      return failed('Could not create a rollback snapshot. Import aborted; nothing was changed.', warnings)
+      return failed(
+        'Could not create a rollback snapshot. Import aborted; nothing was changed.',
+        warnings
+      )
     }
   }
 
@@ -921,7 +919,7 @@ async function doApplyHeroicBackup(
     [
       'Applied Zero backup from',
       options.sourcePath,
-      `— ${stages.length} stage(s), ${queuedDownloads.length} game(s) queued for download`
+      `(${stages.length} stage(s), ${queuedDownloads.length} game(s) queued for download)`
     ],
     LogPrefix.ImportExport
   )

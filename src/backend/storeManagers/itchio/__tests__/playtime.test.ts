@@ -17,7 +17,6 @@ jest.mock('../electronStores', () => ({
 jest.mock('../user', () => ({
   ItchioUser: { isLoggedIn: () => true }
 }))
-jest.mock('../setup', () => ({ __esModule: true, default: jest.fn() }))
 jest.mock('../games', () => ({ __esModule: true, default: class {} }))
 jest.mock('../constants', () => ({
   butlerDbPath: '/tmp/itchio/butler.db',

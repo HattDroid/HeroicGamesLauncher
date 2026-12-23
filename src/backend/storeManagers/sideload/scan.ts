@@ -1,7 +1,6 @@
 import { readFile, readdir, realpath, stat } from 'node:fs/promises'
 import { existsSync } from 'graceful-fs'
 import { basename, join } from 'path'
-import axios from 'axios'
 
 import {
   getSideloadPreset,
@@ -12,6 +11,7 @@ import {
 } from 'common/sideload_presets'
 import { GameConfig } from 'backend/game_config'
 import { isWindows } from 'backend/constants/environment'
+import { findCover } from 'backend/steamgrid/utils'
 import { writeConfig } from 'backend/utils'
 import { logInfo, logWarning, LogPrefix } from 'backend/logger'
 
@@ -496,24 +496,6 @@ export async function scanPresetGames(
   return { games, missing, prefix }
 }
 
-async function getBottlesArtwork(title: string): Promise<string | undefined> {
-  try {
-    const response = await axios.get(
-      `https://steamgrid.usebottles.com/api/search/${encodeURIComponent(title)}`,
-      { timeout: 5000 }
-    )
-    const artwork =
-      typeof response.data === 'string' ? response.data.trim() : ''
-    return artwork.startsWith('http') ? artwork : undefined
-  } catch (error) {
-    logWarning(
-      `Could not fetch Bottles artwork for "${title}": ${String(error)}`,
-      LogPrefix.Sideload
-    )
-    return undefined
-  }
-}
-
 function scannedAppName(preset: SideloadPreset, game: ScannedSideloadGame) {
   const suffix = game.id
     .toLowerCase()
@@ -548,7 +530,7 @@ export async function addScannedGames(
   const launcherSettings = await GameConfig.get(launcherAppName).getSettings()
   const artwork = getPresetArtwork(presetId)
   const scannedArtwork = await Promise.all(
-    selected.map((game) => getBottlesArtwork(game.title))
+    selected.map((game) => findCover(game.title))
   )
   const added: string[] = []
 
