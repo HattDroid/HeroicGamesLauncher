@@ -15,6 +15,8 @@ Less memory in use while you play, TRULY portable with nothing to install and ex
 
 **[Download the latest release](https://github.com/HattDroid/ZeroGameLauncher/releases/latest)**
 
+Please test it and report any issue you find. Updates come at least every two weeks.
+
 ## Towards Zero!
 
 | | Heroic, where we started | Zero, now | |
@@ -250,7 +252,7 @@ settings and library. Delete it and they are gone.
 
 1. Quit the launcher from the tray icon.
 2. Delete `Zero.exe` and `zero_files`.
-3. Unzip the new version into the same folder. The zip only has those two.
+3. Unpack the new version into the same folder. The zip and the 7z only have those two.
 
 Coming from a version without `zero_files`? Delete everything in the folder except
 `data`, `Games` and your own files first.

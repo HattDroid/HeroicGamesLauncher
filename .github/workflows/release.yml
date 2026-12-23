@@ -77,16 +77,24 @@ jobs:
         shell: pwsh
         run: |
           Set-Location dist/Zero
-          7z a -tzip -mx=9 ../Zero-Windows-Portable.zip Zero.exe zero_files | Select-Object -Last 3
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          Set-Location ..
-          $hash = (Get-FileHash Zero-Windows-Portable.zip).Hash.ToLower()
-          "$hash  Zero-Windows-Portable.zip" | Set-Content Zero-Windows-Portable.zip.sha256
-          '{0:N0} MB zip' -f ((Get-Item Zero-Windows-Portable.zip).Length / 1MB)
+          foreach ($type in 'zip', '7z') {
+            $file = "Zero-Windows-Portable.$type"
+            7z a "-t$type" -mx=9 "../$file" Zero.exe zero_files | Select-Object -Last 3
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            $hash = (Get-FileHash "../$file").Hash.ToLower()
+            "$hash  $file" | Set-Content "../$file.sha256"
+            '::notice::{0:N0} MB {1}' -f ((Get-Item "../$file").Length / 1MB), $type
+          }
       - uses: actions/upload-artifact@v6
         with:
           name: Zero-Windows-Portable
           path: dist/Zero-Windows-Portable.zip*
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Zero-Windows-Portable-7z
+          path: dist/Zero-Windows-Portable.7z*
           compression-level: 0
           if-no-files-found: error
       - name: Publish release
@@ -94,4 +102,4 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create $env:GITHUB_REF_NAME dist/Zero-Windows-Portable.zip dist/Zero-Windows-Portable.zip.sha256 --repo $env:GITHUB_REPOSITORY --title $env:GITHUB_REF_NAME --notes "Portable Windows x64 build. Unzip anywhere and run Zero.exe."
+        run: gh release create $env:GITHUB_REF_NAME (Get-Item dist/Zero-Windows-Portable.*).FullName --repo $env:GITHUB_REPOSITORY --title $env:GITHUB_REF_NAME --notes "Portable Windows x64 build. Unzip anywhere and run Zero.exe. The 7z has the same content and is smaller."
