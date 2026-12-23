@@ -28,6 +28,9 @@ describe('progress_bar', () => {
     window.setProgressBar = jest.fn()
   })
 
+  // Otherwise the next tests cannot add or remove listeners
+  afterEach(() => jest.restoreAllMocks())
+
   describe('on gameStatusUpdate with status="queued"', () => {
     it('does nothing', () => {
       sendGameStatusUpdate({
@@ -86,11 +89,11 @@ describe('progress_bar', () => {
 
   describe('on gameStatusUpdate with status="playing" or "error"', () => {
     it.each(['playing', 'error'] as const)('stops for %s', (status) => {
-      sendGameStatusUpdate({ appName: 'Test', status: 'launching' })
-      sendGameStatusUpdate({ appName: 'Test', status })
+      sendGameStatusUpdate({ appName: 'Ended', status: 'launching' })
+      sendGameStatusUpdate({ appName: 'Ended', status })
 
       expect(window.setProgressBar).toHaveBeenLastCalledWith(-1)
-      expect(backendEvents.listenerCount('progressUpdate-Test')).toBe(0)
+      expect(backendEvents.listenerCount('progressUpdate-Ended')).toBe(0)
     })
   })
 
