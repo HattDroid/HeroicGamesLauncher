@@ -185,6 +185,8 @@ the games that are new since you last looked and not in your library yet.
 - The Modify window of a GOG game says when its info can't be loaded, instead of
 	loading forever.
 - PlayStation 5 controllers show their own button pictures.
+- Going down through the library with a controller no longer jumps to the
+	sidebar.
 - The Epic, itch.io and Steam login windows can be used with a controller.
 - Store pages open logged in.
 - Several settings described something else than what they do. All of their texts can be

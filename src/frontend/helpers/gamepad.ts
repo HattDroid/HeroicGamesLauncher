@@ -206,30 +206,48 @@ const turnsPages = () =>
   !!document.querySelector('.gameCardWrapper') &&
   !document.activeElement?.closest(MODAL_SELECTOR)
 
-/** Moves the focus and the view to the card one page away */
-function turnPage(direction: 1 | -1) {
+/**
+ * Moves the focus from a game to the next row of its list, or a page further.
+ * The browser would only look at what is visible and end up in the sidebar.
+ * @returns Whether the press is dealt with
+ */
+function moveThroughGames(direction: 1 | -1, page = false): boolean {
+  const focused = document.activeElement as HTMLElement | null
   const cards = Array.from(
     document.querySelectorAll<HTMLElement>('.gameCardWrapper'),
     (card) => ({ card, rect: card.getBoundingClientRect() })
   ).filter(({ rect }) => rect.height)
-  if (!cards.length) return
-  const focused = document.activeElement as HTMLElement | null
   const from =
     cards.find(({ card }) => card.contains(focused)) ??
-    cards.find(({ rect }) => rect.top >= LIBRARY_HEADER) ??
-    cards[cards.length - 1]
-  const { left, top, height } = from.rect
+    cards.find(({ rect }) => rect.top >= LIBRARY_HEADER)
+  if (!from) return page
 
-  const page = Math.max(window.innerHeight - LIBRARY_HEADER - height, height)
-  const distance = ({ rect }: typeof from) =>
-    Math.hypot(rect.left - left, rect.top - top - direction * page)
-  const to = cards.reduce((best, card) =>
-    distance(card) < distance(best) ? card : best
+  const { left, top, height } = from.rect
+  const step = page ? window.innerHeight - LIBRARY_HEADER - height : 0
+  const down = ({ rect }: typeof from) => direction * (rect.top - top)
+  const ahead = cards.filter((card) => down(card) > height / 2)
+  // Up leads to the search and the filters
+  if (!ahead.length) return page || direction === 1
+
+  const closest = (
+    list: typeof cards,
+    distance: (card: typeof from) => number
+  ) => list.reduce((a, b) => (distance(b) < distance(a) ? b : a))
+  const row = closest(ahead, (card) => Math.abs(down(card) - step))
+  const to = closest(
+    ahead.filter((card) => Math.abs(down(card) - down(row)) < height / 2),
+    ({ rect }) => Math.abs(rect.left - left)
   )
 
-  // A focused card stays loaded
-  focused?.blur()
-  document.body.scrollBy(0, to.rect.top - top)
+  if (page) {
+    // A focused card stays loaded
+    focused?.blur()
+    document.body.scrollBy(0, to.rect.top - top)
+  } else {
+    // There may be buttons between two lists
+    if (to.card.parentElement !== from.card.parentElement) return false
+    to.card.firstElementChild?.scrollIntoView({ block: 'nearest' })
+  }
 
   // Cards far away are only loaded once they are near
   const focusCard = (tries: number) => {
@@ -238,6 +256,7 @@ function turnPage(direction: 1 | -1) {
     else if (tries) requestAnimationFrame(() => focusCard(tries - 1))
   }
   focusCard(30)
+  return true
 }
 
 // called whenever we update the timings in the settings
@@ -354,7 +373,10 @@ export const initGamepad = () => {
       // sort/quit, so never take those presses there.
       if (isTab) {
         if (isTabSwitchingBlocked()) return
-        if (turnsPages()) return turnPage(action === 'nextTab' ? 1 : -1)
+        if (turnsPages()) {
+          moveThroughGames(action === 'nextTab' ? 1 : -1, true)
+          return
+        }
         window.dispatchEvent(
           new CustomEvent(GAMEPAD_TAB_EVENT, {
             detail: { direction: action === 'nextTab' ? 1 : -1 }
@@ -555,11 +577,14 @@ export const initGamepad = () => {
   }
 
   /**
-   * Vertical focus step for the settings form and for sliders. Returns
+   * Vertical focus step for games, the settings form and sliders. Returns
    * true when the press belongs to the focus order (whether or not it moved)
    * so the caller does not send the arrow key to the control.
    */
   function moveVerticalFocus(direction: 1 | -1): boolean {
+    if (currentElement()?.closest('.gameCard, .gameListItem')) {
+      return moveThroughGames(direction)
+    }
     const onSlider = isSlider()
     if (!onSlider && !isSettingsRow()) return false
 
