@@ -82,29 +82,19 @@ export function hasPlaytime(gameInfo: GameInfo) {
 
     const fetchPlaytime = async () => {
       const playTime = await window.api.fetchPlaytimeFromServer(runner, appName)
-      if (!playTime) {
-        return
-      }
-
-      if (storedInfo?.totalPlayed) {
-        if (storedInfo.totalPlayed < playTime) {
-          const newInfo = { ...storedInfo, totalPlayed: playTime }
-          timestampStore.set(appName, newInfo)
-          setTsInfo(newInfo)
-        }
-        return
-      }
-
+      if (!playTime) return
+      if (playTime <= (storedInfo?.totalPlayed ?? 0)) return
       const newInfo = {
         firstPlayed: '',
         lastPlayed: '',
+        ...storedInfo,
         totalPlayed: playTime
       }
       timestampStore.set(appName, newInfo)
       setTsInfo(newInfo)
     }
 
-    fetchPlaytime()
+    void fetchPlaytime()
   }, [status, appName, runner])
 
   return {
@@ -125,15 +115,12 @@ export const hasAnticheatInfo = (gameInfo: GameInfo) => {
     ) {
       window.api
         .getAnticheatInfo(gameInfo.namespace)
-        .then((anticheatInfo: AntiCheatInfo | null) => {
-          setAnticheatInfo(anticheatInfo)
-        })
+        .then(setAnticheatInfo)
     }
   }, [gameInfo])
 
   return anticheatInfo
 }
 
-export const useKnownFixes = (appName: string, runner: Runner) => {
-  return useAwaited(window.api.getKnownFixes, appName, runner)
-}
+export const useKnownFixes = (appName: string, runner: Runner) =>
+  useAwaited(window.api.getKnownFixes, appName, runner)

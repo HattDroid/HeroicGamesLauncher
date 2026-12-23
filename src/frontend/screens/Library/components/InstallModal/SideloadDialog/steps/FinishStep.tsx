@@ -59,21 +59,15 @@ export default function FinishStep({
 
   const showSideloadExe = appPlatform !== 'Browser'
   function handleGameUrl(url: string) {
-    if (!url.startsWith('https://')) {
-      return setGameUrl(`https://${url}`)
-    }
-
-    setGameUrl(url)
-  }
-
-  async function loadProtonShortcuts() {
-    if (window.platform !== 'linux' || wineVersion?.type !== 'proton') return
-    const shortcuts = await window.api.getProtonShortcuts(winePrefix)
-    setProtonShortcuts(shortcuts)
+    setGameUrl(url.startsWith('https://') ? url : `https://${url}`)
   }
 
   useEffect(() => {
-    loadProtonShortcuts()
+    if (window.platform !== 'linux' || wineVersion?.type !== 'proton') return
+    window.api
+      .getProtonShortcuts(winePrefix)
+      .then(setProtonShortcuts)
+      .catch((error) => window.api.logError(`${error}`))
   }, [])
 
   return (

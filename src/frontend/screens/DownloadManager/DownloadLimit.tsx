@@ -13,9 +13,12 @@ export default function DownloadLimit() {
 
   useEffect(() => {
     let active = true
-    void window.api.getSteamDownloadLimit().then((kbit) => {
-      if (active) setLimit(kbit)
-    })
+    window.api
+      .getSteamDownloadLimit()
+      .then((kbit) => {
+        if (active) setLimit(kbit)
+      })
+      .catch((error) => window.api.logError(`${error}`))
     return () => {
       active = false
     }
@@ -29,7 +32,7 @@ export default function DownloadLimit() {
     try {
       setLimit(await window.api.setSteamDownloadLimit(next))
     } catch (error) {
-      console.error('Failed to set Steam download limit', error)
+      window.api.logError(`Failed to set Steam download limit: ${error}`)
       setLimit(previous)
     } finally {
       setSaving(false)

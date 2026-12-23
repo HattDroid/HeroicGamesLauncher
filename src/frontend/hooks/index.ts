@@ -1,12 +1,4 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type Dispatch,
-  type SetStateAction,
-  RefObject,
-  useContext
-} from 'react'
+import { useEffect, useState, RefObject, useContext } from 'react'
 import SettingsContext from 'frontend/screens/Settings/SettingsContext'
 import type { AppSettings, ControllerBattery } from 'common/types'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -32,16 +24,16 @@ export function useAwaited<T, Args extends unknown[]>(
   ...args: Args
 ): T | null {
   const [value, setValue] = useState<T | null>(null)
-  const setValueIfMounted = useRef<Dispatch<SetStateAction<T | null>>>(setValue)
 
   useEffect(() => {
-    void getter(...args).then((result) => setValueIfMounted.current(result))
+    let isCurrent = true
+    getter(...args)
+      .then((result) => {
+        if (isCurrent) setValue(result)
+      })
+      .catch((error) => window.api.logError(`${error}`))
     return () => {
-      // TODO: Send signal to BE to abort the promise
-      setValueIfMounted.current = () => {
-        // We want to do nothing with the value here, since the component
-        // requesting it no longer exists
-      }
+      isCurrent = false
     }
     // `args` is generated dynamically, so its identity will always change between function calls
     // Adding it to the dependency array directly will thus cause an infinite re-render

@@ -44,42 +44,18 @@ interface GlobalStateV2 {
 
 const useGlobalStateRaw = create<GlobalStateV2>()((set) => ({
   uploadLogFileProps: false,
-  setUploadLogFileProps: (uploadLogFileProps) => {
-    set({ uploadLogFileProps })
-  },
+  setUploadLogFileProps: (uploadLogFileProps) => set({ uploadLogFileProps }),
 
   settingsModalProps: { isOpen: false },
-  openGameSettingsModal: (gameInfo, tab) => {
+  openGameSettingsModal: (gameInfo, tab) =>
     set({
-      settingsModalProps: {
-        isOpen: true,
-        type: 'settings',
-        gameInfo,
-        tab
-      }
-    })
-  },
-  openGameLogsModal: (gameInfo) => {
-    set({
-      settingsModalProps: {
-        isOpen: true,
-        type: 'log',
-        gameInfo
-      }
-    })
-  },
-  openGameCategoriesModal: (gameInfo) => {
-    set({
-      settingsModalProps: {
-        isOpen: true,
-        type: 'category',
-        gameInfo
-      }
-    })
-  },
-  closeSettingsModal: () => {
-    set({ settingsModalProps: { isOpen: false } })
-  },
+      settingsModalProps: { isOpen: true, type: 'settings', gameInfo, tab }
+    }),
+  openGameLogsModal: (gameInfo) =>
+    set({ settingsModalProps: { isOpen: true, type: 'log', gameInfo } }),
+  openGameCategoriesModal: (gameInfo) =>
+    set({ settingsModalProps: { isOpen: true, type: 'category', gameInfo } }),
+  closeSettingsModal: () => set({ settingsModalProps: { isOpen: false } }),
 
   showUploadedLogFileList: false,
 

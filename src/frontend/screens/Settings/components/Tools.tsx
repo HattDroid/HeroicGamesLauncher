@@ -21,8 +21,11 @@ export default function Tools() {
 
   const callTool = async (tool: 'winecfg' | 'runExe', exe?: string) => {
     setRunning((state) => ({ ...state, [tool]: true }))
-    await window.api.callTool({ tool, exe, appName, runner })
-    setRunning((state) => ({ ...state, [tool]: false }))
+    try {
+      await window.api.callTool({ tool, exe, appName, runner })
+    } finally {
+      setRunning((state) => ({ ...state, [tool]: false }))
+    }
   }
 
   const handleRunExe = async () => {

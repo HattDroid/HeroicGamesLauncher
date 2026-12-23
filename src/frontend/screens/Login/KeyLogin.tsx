@@ -63,7 +63,10 @@ function KeyLogin({
   const handleLogin = async (key: string) => {
     if (!isTooShort(key)) {
       setStatus('loading')
-      if ((await login(key.trim())) === 'done') return onClose()
+      const result = await login(key.trim()).catch((error) =>
+        window.api.logError(`${error}`)
+      )
+      if (result === 'done') return onClose()
     }
     setStatus('error')
     setTimeout(() => setStatus(''), 2500)
@@ -132,7 +135,7 @@ function KeyLogin({
       </div>
       {status === 'loading' && (
         <p className="message">
-          <Icon glyph={RefreshCw} className="lucide-spin" />{' '}
+          <Icon glyph={RefreshCw} className="lucide-spin" />
         </p>
       )}
       <Button

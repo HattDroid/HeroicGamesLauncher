@@ -62,8 +62,11 @@ export default function StoreCard({
 
   async function performLogout() {
     setIsLoggingOut(true)
-    await logout()
-    setIsLoggingOut(false)
+    try {
+      await logout()
+    } finally {
+      setIsLoggingOut(false)
+    }
   }
 
   function handleLogout() {

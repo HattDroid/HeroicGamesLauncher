@@ -98,6 +98,12 @@ function SteamLoginForm({ onClose }: Props) {
       })
     ]
 
+    const onFailure = (error: unknown) => {
+      qrDone.current = true
+      window.api.logError(`${error}`)
+      if (mounted.current) setQrError(t('steam.qr.error'))
+    }
+
     void steam.loginQr(markAuthenticated).then((result) => {
       qrDone.current = true
       if (result.status === 'done') {
@@ -109,7 +115,7 @@ function SteamLoginForm({ onClose }: Props) {
       ) {
         setQrError(qrErrorMessage(result.error))
       }
-    })
+    }, onFailure)
   }
 
   useEffect(() => {
@@ -152,7 +158,9 @@ function SteamLoginForm({ onClose }: Props) {
     // Steam rejects two concurrent auth sessions
     window.api.cancelSteamQrLogin()
     loginActive.current = true
-    const result = await steam.login({ username, password }, markAuthenticated)
+    const result = await steam
+      .login({ username, password }, markAuthenticated)
+      .catch((error) => ({ status: 'error' as const, error: `${error}` }))
     loginActive.current = false
     if (!mounted.current) return
     if (result.status === 'done') {

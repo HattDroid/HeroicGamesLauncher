@@ -6,7 +6,6 @@ import SettingsContext from '../SettingsContext'
 import { useSettingsContext } from 'frontend/hooks/useSettingsContext'
 import LogSettings from '../sections/LogSettings'
 import { useTranslation } from 'react-i18next'
-import { SettingsContextType } from 'frontend/types'
 import CategorySettings from '../sections/CategorySettings'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 
@@ -24,8 +23,7 @@ function SettingsModal({ gameInfo, type, tab }: Props) {
 
   const { app_name: appName, runner, title } = gameInfo
 
-  // create setting context functions
-  const contextValues: SettingsContextType | null = useSettingsContext({
+  const contextValues = useSettingsContext({
     appName,
     gameInfo,
     runner
@@ -43,7 +41,7 @@ function SettingsModal({ gameInfo, type, tab }: Props) {
 
   return (
     <Modal
-      onClose={() => closeSettingsModal()}
+      onClose={closeSettingsModal}
       showCloseButton
       size="lg"
       fullHeight={type === 'settings'}

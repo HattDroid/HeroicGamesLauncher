@@ -7,7 +7,11 @@ import {
   SelectField,
   TextInputField
 } from 'frontend/components/UI'
-import { useLaunchOptions } from 'frontend/hooks/launchOptions'
+import {
+  isSameLaunchOption,
+  useLaunchOptions
+} from 'frontend/hooks/launchOptions'
+import { launchOptionLabel } from 'frontend/helpers/library'
 import { TableInput } from 'frontend/components/UI/TwoColTableInput'
 import ContextProvider from 'frontend/state/ContextProvider'
 
@@ -89,6 +93,7 @@ export const LaunchOptionSelector = ({
   showTitle?: boolean
 }) => {
   const { t } = useTranslation()
+  const { t: tGame } = useTranslation('gamepage')
   const { isDefault, appName, gameInfo } = useContext(SettingsContext)
 
   const [lastUsedLaunchOption, setLastUsedLaunchOption] = useSetting(
@@ -96,18 +101,14 @@ export const LaunchOptionSelector = ({
     { type: 'basic', name: '', parameters: '' }
   )
 
-  const {
-    launchOptions,
-    selectedIndex,
-    labelForLaunchOption,
-    handleLaunchOptionChange
-  } = useLaunchOptions({
-    appName: appName || '',
-    runner: gameInfo?.runner,
-    lastUsedOption: lastUsedLaunchOption,
-    onSelectionChange: setLastUsedLaunchOption,
-    isInstalled: gameInfo?.is_installed
-  })
+  const launchOptions = useLaunchOptions(
+    appName,
+    gameInfo?.runner,
+    gameInfo?.is_installed
+  )
+  const selectedIndex = launchOptions.findIndex((option) =>
+    isSameLaunchOption(option, lastUsedLaunchOption)
+  )
 
   if (isDefault || launchOptions.length <= 1) {
     return null
@@ -120,7 +121,7 @@ export const LaunchOptionSelector = ({
         <SelectField
           htmlId="launch_options_settings"
           onChange={(event) =>
-            handleLaunchOptionChange(Number(event.target.value))
+            setLastUsedLaunchOption(launchOptions[Number(event.target.value)])
           }
           value={selectedIndex.toString()}
         >
@@ -129,7 +130,7 @@ export const LaunchOptionSelector = ({
           )}
           {launchOptions.map((option, index) => (
             <option key={index} value={index.toString()}>
-              {labelForLaunchOption(option)}
+              {launchOptionLabel(option, tGame)}
             </option>
           ))}
         </SelectField>

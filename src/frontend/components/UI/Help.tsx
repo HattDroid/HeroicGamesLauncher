@@ -4,16 +4,12 @@ import { HelpItem } from 'frontend/types'
 import { useTranslation } from 'react-i18next'
 
 interface Props {
-  items: { [key: string]: HelpItem }
+  items: Record<string, HelpItem>
 }
 
 export default function Help({ items }: Props) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
-
-  const toggleOpen = () => {
-    setOpen(!open)
-  }
 
   return (
     <>
@@ -22,7 +18,7 @@ export default function Help({ items }: Props) {
         // eslint-disable-next-line @typescript-eslint/ban-ts-comment
         // @ts-ignore, this feature is new and not yet typed
         popovertarget="help_content"
-        onClick={() => toggleOpen()}
+        onClick={() => setOpen(!open)}
         title={open ? t('help.button.close') : t('help.button.open')}
       >
         ?
@@ -34,10 +30,10 @@ export default function Help({ items }: Props) {
         // @ts-ignore, this feature is new and not yet typed
         popover="manual"
       >
-        {Object.keys(items).map((key) => (
+        {Object.entries(items).map(([key, { title, content }]) => (
           <details key={key}>
-            <summary>{items[key]['title']}</summary>
-            {items[key]['content']}
+            <summary>{title}</summary>
+            {content}
           </details>
         ))}
       </div>

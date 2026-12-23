@@ -14,7 +14,7 @@ interface Props {
   isFavourite?: boolean
 }
 
-// When a card is focused in the library,
+// Keeps the focused card away from the edges
 const scrollCardIntoView = (ev: FocusEvent) => {
   const windowHeight = window.innerHeight
   const trgt = ev.target as HTMLElement

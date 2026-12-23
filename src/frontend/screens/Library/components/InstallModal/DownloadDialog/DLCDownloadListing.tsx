@@ -28,19 +28,15 @@ export const DLCDownloadListing: React.FC<Props> = ({
   const allIds = DLCList.map(({ app_name }) => app_name)
   const masterState: DlcMasterState = getDlcMasterState(dlcsToInstall, allIds)
 
-  const handleAllDlcs = () => {
+  const handleAllDlcs = () =>
     setDlcsToInstall(toggleAllDlcs(masterState, allIds))
-  }
 
-  const handleDlcToggle = (appName: string) => {
-    const newDlcsToInstall = [...dlcsToInstall]
-    if (newDlcsToInstall.includes(appName)) {
-      newDlcsToInstall.splice(newDlcsToInstall.indexOf(appName), 1)
-    } else {
-      newDlcsToInstall.push(appName)
-    }
-    setDlcsToInstall(newDlcsToInstall)
-  }
+  const handleDlcToggle = (appName: string) =>
+    setDlcsToInstall(
+      dlcsToInstall.includes(appName)
+        ? dlcsToInstall.filter((name) => name !== appName)
+        : [...dlcsToInstall, appName]
+    )
 
   return (
     <SettingsCard title={t('install.dlc.title')}>

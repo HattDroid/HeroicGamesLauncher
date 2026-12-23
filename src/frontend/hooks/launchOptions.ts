@@ -1,27 +1,14 @@
-import { useCallback, useEffect, useMemo, useState, useRef } from 'react'
-import { useTranslation } from 'react-i18next'
+import { useCallback, useEffect, useState, useRef } from 'react'
 import { LaunchOption, Runner, type GameInfo } from 'common/types'
 import type { SteamLaunchTarget } from 'common/types/steam'
 
-interface UseLaunchOptionsProps {
-  appName: string
-  runner: Runner | undefined
-  lastUsedOption?: LaunchOption
-  onSelectionChange?: (option: LaunchOption | undefined, index: number) => void
-  // Refetches once a game gets installed
+/** Ways to start a game, asked again once it gets installed */
+export const useLaunchOptions = (
+  appName: string,
+  runner?: Runner,
   isInstalled?: boolean
-}
-
-export const useLaunchOptions = ({
-  appName,
-  runner,
-  lastUsedOption,
-  onSelectionChange,
-  isInstalled
-}: UseLaunchOptionsProps) => {
-  const { t } = useTranslation('gamepage')
+) => {
   const [launchOptions, setLaunchOptions] = useState<LaunchOption[]>([])
-  const [selectedIndex, setSelectedIndex] = useState(-1)
   const [reloads, setReloads] = useState(0)
 
   // A Steam game's options depend on the version picked to launch
@@ -35,120 +22,38 @@ export const useLaunchOptions = ({
     }
   }, [appName])
 
-  // Fetch launch options
   useEffect(() => {
-    setSelectedIndex(-1)
-    const fetchOptions = async () => {
-      try {
-        const options = await window.api.getLaunchOptions(
-          appName,
-          runner as Runner
-        )
-        setLaunchOptions(options)
-      } catch (error) {
+    if (!appName || !runner) return
+    let cancelled = false
+    window.api
+      .getLaunchOptions(appName, runner)
+      .then((options) => {
+        if (!cancelled) setLaunchOptions(options)
+      })
+      .catch((error) =>
         console.error('Error fetching launch options:', error)
-      }
-    }
-
-    if (appName && runner) {
-      void fetchOptions()
+      )
+    return () => {
+      cancelled = true
     }
   }, [appName, runner, isInstalled, reloads])
 
-  // Find and set the previously used option
-  useMemo(() => {
-    if (lastUsedOption && launchOptions.length > 0) {
-      const foundIndex = findLaunchOptionIndex(launchOptions, lastUsedOption)
-      if (foundIndex !== -1 && foundIndex !== selectedIndex) {
-        setSelectedIndex(foundIndex)
-      }
-    }
-  }, [launchOptions, lastUsedOption, selectedIndex])
-
-  // Generate label for a launch option
-  const labelForLaunchOption = useCallback(
-    (option: LaunchOption) => {
-      if (
-        (option.type === undefined || option.type === 'basic') &&
-        option.name === 'Default' &&
-        option.parameters === ''
-      ) {
-        return t('launch.default')
-      }
-      switch (option.type) {
-        case undefined:
-        case 'basic':
-          return 'name' in option ? option.name : 'Launch Option'
-        case 'dlc':
-          return 'dlcTitle' in option ? option.dlcTitle : 'DLC'
-        case 'altExe':
-          return 'executable' in option
-            ? option.executable
-            : 'Alternative Executable'
-        default:
-          return 'Launch Option'
-      }
-    },
-    [t]
-  )
-
-  // Handle selection change
-  const handleLaunchOptionChange = useCallback(
-    (index: number) => {
-      setSelectedIndex(index)
-      const option = index >= 0 ? launchOptions[index] : undefined
-      onSelectionChange?.(option, index)
-    },
-    [launchOptions, onSelectionChange]
-  )
-
-  return {
-    launchOptions,
-    selectedIndex,
-    labelForLaunchOption,
-    handleLaunchOptionChange
-  }
+  return launchOptions
 }
 
-// Helper function to find launch option index by matching properties
-const findLaunchOptionIndex = (
-  options: LaunchOption[],
-  targetOption: LaunchOption
-): number => {
-  return options.findIndex((option) => {
-    if (option.type !== targetOption.type) return false
-
-    if (
-      (option.type === undefined || option.type === 'basic') &&
-      'name' in option &&
-      'name' in targetOption &&
-      'parameters' in option &&
-      'parameters' in targetOption
-    ) {
-      return (
-        option.name === targetOption.name &&
-        option.parameters === targetOption.parameters
-      )
-    }
-
-    if (
-      option.type === 'dlc' &&
-      'dlcAppName' in option &&
-      'dlcAppName' in targetOption
-    ) {
-      return option.dlcAppName === targetOption.dlcAppName
-    }
-
-    if (
-      option.type === 'altExe' &&
-      'executable' in option &&
-      'executable' in targetOption
-    ) {
-      return option.executable === targetOption.executable
-    }
-
-    return false
-  })
+export const isSameLaunchOption = (a: LaunchOption, b: LaunchOption) => {
+  if (a.type === 'dlc') {
+    return b.type === 'dlc' && a.dlcAppName === b.dlcAppName
+  }
+  if (a.type === 'altExe') {
+    return b.type === 'altExe' && a.executable === b.executable
+  }
+  return (
+    b.type !== 'dlc' &&
+    b.type !== 'altExe' &&
+    a.name === b.name &&
+    a.parameters === b.parameters
+  )
 }
 
 export interface SteamLaunchTargetsState {
@@ -248,9 +153,5 @@ export function useSteamLaunchTargets(
 }
 
 /** Platform encoded in a target id. */
-function targetIdPlatform(targetId: string): string | undefined {
-  if (targetId.startsWith('linux')) return 'linux'
-  if (targetId.startsWith('macos')) return 'macos'
-  if (targetId.startsWith('windows')) return 'windows'
-  return undefined
-}
+const targetIdPlatform = (targetId: string) =>
+  ['linux', 'macos', 'windows'].find((name) => targetId.startsWith(name))

@@ -38,7 +38,7 @@ interface Hints {
 
 const getLayout = (controller: string) => {
   if (/054c.*0ce6/i.test(controller)) return 'ps5'
-  if (/054c|PS3|0268|'2563.*0523/i.test(controller)) return 'ps4'
+  if (/054c|PS3|0268|2563.*0523/i.test(controller)) return 'ps4'
   if (/28de.*11ff/.test(controller)) return 'steam-deck'
   return /microsoft|xbox/i.test(controller) ? 'xbox' : 'steam-deck'
 }

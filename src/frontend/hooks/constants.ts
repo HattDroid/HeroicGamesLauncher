@@ -50,12 +50,13 @@ export function getStatusLabel({
   return labels[status]?.() || t('gamepage:status.notinstalled')
 }
 
-const storage = window.localStorage
-const nonAvailbleGames = storage.getItem('nonAvailableGames') || '[]'
-const nonAvailbleGamesArray = JSON.parse(nonAvailbleGames)
+const STORAGE_KEY = 'nonAvailableGames'
+let nonAvailableGames: string[] = JSON.parse(
+  window.localStorage.getItem(STORAGE_KEY) || '[]'
+)
 
 export const isKnownAsNonAvailable = (appName: string): boolean =>
-  nonAvailbleGamesArray.includes(appName)
+  nonAvailableGames.includes(appName)
 
 export async function handleNonAvailableGames(appName: string, runner: Runner) {
   let gameAvailable: boolean
@@ -71,22 +72,11 @@ export async function handleNonAvailableGames(appName: string, runner: Runner) {
     return true
   }
 
-  if (!gameAvailable) {
-    if (!nonAvailbleGamesArray.includes(appName)) {
-      nonAvailbleGamesArray.push(appName)
-      storage.setItem(
-        'nonAvailableGames',
-        JSON.stringify(nonAvailbleGamesArray)
-      )
-    }
-  } else {
-    if (nonAvailbleGamesArray.includes(appName)) {
-      nonAvailbleGamesArray.splice(nonAvailbleGamesArray.indexOf(appName), 1)
-      storage.setItem(
-        'nonAvailableGames',
-        JSON.stringify(nonAvailbleGamesArray)
-      )
-    }
+  if (gameAvailable === isKnownAsNonAvailable(appName)) {
+    nonAvailableGames = gameAvailable
+      ? nonAvailableGames.filter((name) => name !== appName)
+      : [...nonAvailableGames, appName]
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nonAvailableGames))
   }
   return gameAvailable
 }

@@ -31,7 +31,6 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
   const [deleteSettingsChecked, setDeleteSettingsChecked] = useState(false)
   const [disableDeleteWine, setDisableDeleteWine] = useState(false)
   const { t } = useTranslation('gamepage')
-  const [showUninstallModal, setShowUninstallModal] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
   const { installingEpicGame, libraryStatus } = useContext(ContextProvider)
@@ -43,30 +42,16 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
       st.appName === appName && st.runner === runner && st.status === 'playing'
   )
 
-  const checkIfIsNative = async () => {
-    // This assumes native games are installed should be changed in the future
-    // if we add option to install windows games even if native is available
-
-    setShowUninstallModal(true)
-
+  const loadGame = async () => {
     const gameInfo = await window.api.getGameInfo(appName, runner)
-
-    const isNative = await window.api.isNative({
-      runner,
-      appName
-    })
-    setIsNative(isNative)
-
-    if (isDlc) {
-      return
-    }
-
-    if (!gameInfo) {
-      return
-    }
-
+    if (!gameInfo) return
     setGameTitle(gameInfo.overrides?.title || gameInfo.title)
     setIsScannedGame(Boolean(gameInfo.sourcePresetId))
+    if (isDlc) return
+
+    // This assumes native games are installed should be changed in the future
+    // if we add option to install windows games even if native is available
+    setIsNative(await window.api.isNative({ runner, appName }))
 
     const { install } = gameInfo
     if (install.platform?.toLowerCase() !== 'windows') {
@@ -88,10 +73,9 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
   }
 
   useEffect(() => {
-    checkIfIsNative()
+    void loadGame()
   }, [])
 
-  const storage: Storage = window.localStorage
   const uninstallGame = async () => {
     onClose()
 
@@ -102,16 +86,14 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
       deleteSettingsChecked
     )
     if (runner === 'sideload' && location.pathname.match(/gamepage/)) {
-      navigate('/#library')
+      navigate('/')
     }
-    storage.removeItem(appName)
+    window.localStorage.removeItem(appName)
   }
 
   const showWineCheckbox = !isNative && !isDlc
 
   // disallow uninstalling epic games if an epic game is being installed
-  if (!showUninstallModal) return null
-
   const isBlocked = installingEpicGame && runner === 'legendary'
   if (isBlocked || isGameRunning) {
     return (

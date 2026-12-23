@@ -68,20 +68,24 @@ function EosOverlay() {
 
   const checkForUpdates = async () => {
     setIsChecking(true)
-    await window.api.updateEosOverlayInfo()
-    setLatestVersion(await window.api.getLatestEosOverlayVersion())
-    setIsChecking(false)
+    try {
+      await window.api.updateEosOverlayInfo()
+      setLatestVersion(await window.api.getLatestEosOverlayVersion())
+    } finally {
+      setIsChecking(false)
+    }
   }
 
   const install = async () => {
     setIsBusy(true)
-    const error = await window.api.installEosOverlay()
-    setIsBusy(false)
-    if (installed) return loadStatus()
-
-    setInstalled(!error)
+    try {
+      const error = await window.api.installEosOverlay()
+      await loadStatus()
+      if (installed || error) return
+    } finally {
+      setIsBusy(false)
+    }
     setIsEnabled(isWindows)
-    await loadStatus()
     await checkForUpdates()
   }
 

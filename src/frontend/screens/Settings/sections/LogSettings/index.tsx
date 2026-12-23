@@ -1,4 +1,4 @@
-import { useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   Button,
@@ -47,27 +47,33 @@ export default function LogSettings() {
     [allGames]
   )
 
-  const isFetching = useRef(false)
-
-  const getLogContent = async () => {
-    if (isFetching.current) return
-    isFetching.current = true
-    try {
-      const content = await window.api.getLogContent(showLogOf)
-      setLogFileExist(!!content)
-      setLogFileContent(content || t('setting.log.no-file'))
-    } catch {
-      setLogFileExist(false)
-      setLogFileContent(t('setting.log.error'))
-    }
-    isFetching.current = false
-    setRefreshing(false)
-  }
-
   useEffect(() => {
+    let cancelled = false
+    let isFetching = false
+
+    const getLogContent = async () => {
+      if (isFetching) return
+      isFetching = true
+      const content = await window.api
+        .getLogContent(showLogOf)
+        .catch(() => undefined)
+      isFetching = false
+      if (cancelled) return
+      setLogFileExist(!!content)
+      setLogFileContent(
+        content === undefined
+          ? t('setting.log.error')
+          : content || t('setting.log.no-file')
+      )
+      setRefreshing(false)
+    }
+
     void getLogContent()
     const interval = setInterval(getLogContent, 1000)
-    return () => clearInterval(interval)
+    return () => {
+      cancelled = true
+      clearInterval(interval)
+    }
   }, [showLogOf])
 
   function showLogFileInFolder() {

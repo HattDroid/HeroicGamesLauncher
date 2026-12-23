@@ -57,53 +57,18 @@ class TypeCheckedStoreFrontend<
   }
 }
 
-class CacheStore<ValueType, KeyType extends string = string> {
-  private readonly storeName: string
-  private readonly lifespan: number | null
-
-  /**
-   * Creates a new cache store
-   * @param filename
-   * @param max_value_lifespan How long an individual entry in the store will
-   *                           be cached (in minutes)
-   */
-  constructor(filename: string, max_value_lifespan: number | null = 60 * 6) {
-    this.storeName = filename
-    window.api.storeNew(filename, {
+/** The games of a store, as written by the backend */
+class LibraryStore<KeyType extends string> {
+  constructor(private readonly storeName: string) {
+    window.api.storeNew(storeName, {
       cwd: 'store_cache',
-      name: filename,
+      name: storeName,
       clearInvalidConfig: true
     })
-    this.lifespan = max_value_lifespan
   }
 
-  public get(key: KeyType): ValueType | undefined
-  public get(key: KeyType, fallback: ValueType): ValueType
-  public get(key: KeyType, fallback?: ValueType) {
-    if (!window.api.storeHas(this.storeName, key)) {
-      return fallback
-    }
-
-    const lastUpdateTimestamp = window.api.storeGet(
-      this.storeName,
-      `__timestamp.${key}`
-    ) as string | undefined
-    if (!lastUpdateTimestamp) {
-      return fallback
-    }
-    const age = Date.now() - new Date(lastUpdateTimestamp).getTime()
-    if (this.lifespan && age > this.lifespan * 60_000) {
-      window.api.storeDelete(this.storeName, key)
-      window.api.storeDelete(this.storeName, `__timestamp.${key}`)
-      return
-    }
-
-    return window.api.storeGet(this.storeName, key) as ValueType
-  }
-
-  public set(key: KeyType, value: ValueType) {
-    window.api.storeSet(this.storeName, key, value)
-    window.api.storeSet(this.storeName, `__timestamp.${key}`, Date())
+  public get(key: KeyType, fallback: GameInfo[]) {
+    return window.api.storeGet(this.storeName, key, fallback) as GameInfo[]
   }
 }
 
@@ -111,10 +76,7 @@ const configStore = new TypeCheckedStoreFrontend('configStore', {
   cwd: 'store'
 })
 
-const libraryStore = new CacheStore<GameInfo[], 'library'>(
-  'legendary_library',
-  null
-)
+const libraryStore = new LibraryStore<'library'>('legendary_library')
 
 const wineDownloaderInfoStore = new TypeCheckedStoreFrontend(
   'wineDownloaderInfoStore',
@@ -124,7 +86,7 @@ const wineDownloaderInfoStore = new TypeCheckedStoreFrontend(
   }
 )
 
-const gogLibraryStore = new CacheStore<GameInfo[], 'games'>('gog_library', null)
+const gogLibraryStore = new LibraryStore<'games'>('gog_library')
 const gogInstalledGamesStore = new TypeCheckedStoreFrontend(
   'gogInstalledGamesStore',
   {
@@ -136,10 +98,7 @@ const gogConfigStore = new TypeCheckedStoreFrontend('gogConfigStore', {
   cwd: 'gog_store'
 })
 
-const zoomLibraryStore = new CacheStore<GameInfo[], 'games'>(
-  'zoom_library',
-  null
-)
+const zoomLibraryStore = new LibraryStore<'games'>('zoom_library')
 const zoomInstalledGamesStore = new TypeCheckedStoreFrontend(
   'zoomInstalledGamesStore',
   {
@@ -150,10 +109,7 @@ const zoomInstalledGamesStore = new TypeCheckedStoreFrontend(
 const zoomConfigStore = new TypeCheckedStoreFrontend('zoomConfigStore', {
   cwd: 'zoom_store'
 })
-const humbleBundleLibraryStore = new CacheStore<GameInfo[], 'games'>(
-  'humble_bundle_library',
-  null
-)
+const humbleBundleLibraryStore = new LibraryStore<'games'>('humble_bundle_library')
 const humbleBundleConfigStore = new TypeCheckedStoreFrontend(
   'humbleConfigStore',
   {
@@ -161,10 +117,7 @@ const humbleBundleConfigStore = new TypeCheckedStoreFrontend(
   }
 )
 
-const steamLibraryStore = new CacheStore<GameInfo[], 'games'>(
-  'steam_library',
-  null
-)
+const steamLibraryStore = new LibraryStore<'games'>('steam_library')
 const steamInstalledGamesStore = new TypeCheckedStoreFrontend(
   'steamInstalledGamesStore',
   {
@@ -176,18 +129,12 @@ const steamConfigStore = new TypeCheckedStoreFrontend('steamConfigStore', {
   cwd: 'steam_store'
 })
 
-const nileLibraryStore = new CacheStore<GameInfo[], 'library'>(
-  'nile_library',
-  null
-)
+const nileLibraryStore = new LibraryStore<'library'>('nile_library')
 const nileConfigStore = new TypeCheckedStoreFrontend('nileConfigStore', {
   cwd: 'nile_store'
 })
 
-const itchioLibraryStore = new CacheStore<GameInfo[], 'library'>(
-  'itchio_library',
-  null
-)
+const itchioLibraryStore = new LibraryStore<'library'>('itchio_library')
 const itchioConfigStore = new TypeCheckedStoreFrontend('itchioConfigStore', {
   cwd: 'itchio_store'
 })

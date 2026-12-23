@@ -1,4 +1,4 @@
-import React, { ReactElement, useMemo, useEffect, useContext } from 'react'
+import { ReactElement, useEffect, useContext } from 'react'
 import {
   Modal,
   ModalContent,
@@ -35,65 +35,53 @@ function decodeHTML(html: string): Array<JSX.Element> {
   })
 }
 
-const MessageBoxModal: React.FC<MessageBoxModalProps> = function (props) {
+function MessageBoxModal({
+  title,
+  message,
+  onClose,
+  buttons,
+  buttonLayout = buttons.length > 2 ? 'stacked' : 'inline',
+  type,
+  className
+}: MessageBoxModalProps) {
   const { t } = useTranslation()
-  const { className: customClassName } = props
+  const isError = type === 'ERROR'
 
-  const message = useMemo(() => {
-    if (typeof props.message === 'string') return decodeHTML(props.message)
-    else return props.message
-  }, [props.message])
-
-  const getButtons = function () {
-    return props.buttons.map((button, i) => (
-      <Button
-        key={'messageBoxModalButton_' + i.toString()}
-        variant={button.variant ?? (i === 0 ? 'primary' : 'secondary')}
-        onClick={() => {
-          props.onClose()
-          button.onClick?.()
-        }}
-      >
-        {button.text}
-      </Button>
-    ))
-  }
-
-  const getContent = () => {
-    switch (props.type) {
-      case 'ERROR':
-        return (
+  return (
+    <Modal
+      onClose={onClose}
+      showCloseButton
+      tone={isError ? 'error' : 'default'}
+      className={classNames({ errorDialog: isError }, className)}
+    >
+      <ModalHeader>{title}</ModalHeader>
+      <ModalContent>
+        {isError ? (
           <>
             <div className="errorDialog contentHeader">
               {t('box.error.title')}:
             </div>
-            <div className="errorDialog error-box">{message}</div>
+            <div className="errorDialog error-box">
+              {typeof message === 'string' ? decodeHTML(message) : message}
+            </div>
           </>
-        )
-      default:
-        return props.message
-    }
-  }
-
-  return (
-    <Modal
-      onClose={props.onClose}
-      showCloseButton
-      tone={props.type === 'ERROR' ? 'error' : 'default'}
-      className={classNames(
-        { errorDialog: props.type === 'ERROR' },
-        customClassName
-      )}
-    >
-      <ModalHeader>{props.title}</ModalHeader>
-      <ModalContent>{getContent()}</ModalContent>
-      <ModalFooter
-        layout={
-          props.buttonLayout ??
-          (props.buttons.length > 2 ? 'stacked' : 'inline')
-        }
-      >
-        {getButtons()}
+        ) : (
+          message
+        )}
+      </ModalContent>
+      <ModalFooter layout={buttonLayout}>
+        {buttons.map((button, i) => (
+          <Button
+            key={i}
+            variant={button.variant ?? (i === 0 ? 'primary' : 'secondary')}
+            onClick={() => {
+              onClose()
+              button.onClick?.()
+            }}
+          >
+            {button.text}
+          </Button>
+        ))}
       </ModalFooter>
     </Modal>
   )
@@ -102,43 +90,34 @@ const MessageBoxModal: React.FC<MessageBoxModalProps> = function (props) {
 export default function DialogHandler() {
   const { dialogModalOptions, showDialogModal } = useContext(ContextProvider)
 
-  useEffect(() => {
-    const onMessage = (
-      e: Electron.IpcRendererEvent,
-      title: string,
-      message: string,
-      type: DialogType,
-      buttons?: Array<ButtonOptions>
-    ) => {
-      showDialogModal({ title, message, type, buttons })
-    }
+  useEffect(
+    () =>
+      window.api.handleShowDialog((_e, title, message, type, buttons) =>
+        showDialogModal({ title, message, type, buttons })
+      ),
+    []
+  )
 
-    const removeHandleShowDialogListener =
-      window.api.handleShowDialog(onMessage)
-
-    //useEffect unmount
-    return () => {
-      removeHandleShowDialogListener()
-    }
-  }, [])
+  if (!dialogModalOptions.showDialog) return null
+  const {
+    type = 'MESSAGE',
+    title = '',
+    message = '',
+    buttons = [],
+    buttonLayout,
+    className,
+    onClose = () => showDialogModal({ showDialog: false })
+  } = dialogModalOptions
 
   return (
-    <>
-      {dialogModalOptions.showDialog && (
-        <MessageBoxModal
-          type={dialogModalOptions.type ? dialogModalOptions.type : 'MESSAGE'}
-          title={dialogModalOptions.title ? dialogModalOptions.title : ''}
-          message={dialogModalOptions.message ? dialogModalOptions.message : ''}
-          buttons={dialogModalOptions.buttons ? dialogModalOptions.buttons : []}
-          buttonLayout={dialogModalOptions.buttonLayout}
-          className={dialogModalOptions.className}
-          onClose={() =>
-            dialogModalOptions.onClose
-              ? dialogModalOptions.onClose()
-              : showDialogModal({ showDialog: false })
-          }
-        />
-      )}
-    </>
+    <MessageBoxModal
+      type={type}
+      title={title}
+      message={message}
+      buttons={buttons}
+      buttonLayout={buttonLayout}
+      className={className}
+      onClose={onClose}
+    />
   )
 }

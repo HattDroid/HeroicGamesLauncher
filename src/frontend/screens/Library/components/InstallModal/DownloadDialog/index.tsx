@@ -7,6 +7,7 @@ import {
 
 import {
   GameInfo,
+  InstallProgress,
   InstallInfo,
   InstallPlatform,
   Runner,
@@ -57,7 +58,6 @@ import {
   rememberGamepadTabListForFocus
 } from 'frontend/helpers/settingsFocus'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { InstallProgress } from 'frontend/types'
 import React, {
   useCallback,
   useContext,
@@ -869,7 +869,6 @@ export default function DownloadDialog({
       {platformSelection}
       {languages.length > 1 && (
         <GameLanguageSelector
-          installPlatform={platformToInstall}
           installLanguage={installLanguage}
           setInstallLanguage={setInstallLanguage}
           installLanguages={languages}

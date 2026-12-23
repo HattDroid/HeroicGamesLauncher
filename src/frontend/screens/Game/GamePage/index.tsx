@@ -105,9 +105,7 @@ export default React.memo(function GamePage() {
 
   const gameInfo =
     state?.gameInfo ??
-    allGames.find(
-      (game) => game.app_name === appName && game.runner === runner
-    )
+    allGames.find((game) => game.app_name === appName && game.runner === runner)
   if (!gameInfo) return <Navigate to="/library" replace />
 
   return (

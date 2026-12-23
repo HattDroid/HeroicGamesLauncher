@@ -231,9 +231,7 @@ export function LaunchOverlay({ game, onDismiss }: OverlayProps) {
               ? label
               : t('console.launching')}
           </div>
-          <div className="consoleLaunchGameTitle">
-            {game.title}
-          </div>
+          <div className="consoleLaunchGameTitle">{game.title}</div>
           <BackHint
             prefix={t('console.cancel.hintPrefix')}
             suffix={

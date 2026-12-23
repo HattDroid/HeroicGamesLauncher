@@ -158,12 +158,15 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
 
   useEffect(() => {
     if (!hasWine) return
-    void window.api.getAlternativeWine().then((versions) => {
-      setWineVersionList(versions)
-      setWineVersion((current) =>
-        isWineVersionListed(current, versions) ? current : undefined
-      )
-    })
+    window.api
+      .getAlternativeWine()
+      .then((versions) => {
+        setWineVersionList(versions)
+        setWineVersion((current) =>
+          isWineVersionListed(current, versions) ? current : undefined
+        )
+      })
+      .catch((error) => window.api.logError(`${error}`))
   }, [hasWine])
 
   function renderPlatformSelection() {

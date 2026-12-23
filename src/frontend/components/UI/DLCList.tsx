@@ -33,59 +33,49 @@ const DLC = ({ dlc, runner, mainAppInfo, onClose }: DLCProps) => {
   const isInstalled = dlcInfo?.is_installed
 
   useEffect(() => {
-    const checkInstalled = async () => {
-      const info = await getGameInfo(app_name, runner)
-      if (!info) {
-        return
-      }
-      setDlcInfo(info)
-    }
-    checkInstalled()
+    void getGameInfo(app_name, runner).then((info) => {
+      if (info) setDlcInfo(info)
+    })
   }, [dlc, runner])
 
   useEffect(() => {
-    setRefreshing(true)
-    const getDlcSize = async () => {
-      if (!mainAppInfo.install.platform) {
-        return
+    const { platform } = mainAppInfo.install
+    const loadSize = async () => {
+      setRefreshing(true)
+      try {
+        const info =
+          platform && (await getInstallInfo(app_name, runner, platform))
+        setDlcSize((info && info.manifest?.download_size) || 0)
+      } finally {
+        setRefreshing(false)
       }
-      const info = await getInstallInfo(
-        app_name,
-        runner,
-        mainAppInfo.install.platform
-      )
-      setDlcSize(info?.manifest?.download_size || 0)
-      setRefreshing(false)
     }
-    getDlcSize()
+    void loadSize()
   }, [dlc, runner])
 
   const currentApp = libraryStatus.find((app) => app.appName === app_name)
   const isInstalling = currentApp?.status === 'installing'
-  const showInstallButton = !isInstalling && !refreshing
+  const label = isInstalling
+    ? t('button.cancel')
+    : isInstalled
+      ? t('button.uninstall')
+      : t('button.install')
 
   function mainAction() {
-    if (isInstalled) {
-      setShowUninstallModal(true)
-    } else {
-      const {
-        install: { platform, install_path }
-      } = mainAppInfo
+    if (isInstalled) return setShowUninstallModal(true)
 
-      if (!dlcInfo || !platform || !install_path) {
-        return
-      }
-      onClose()
-      install({
-        isInstalling,
-        progress,
-        showDialogModal,
-        t,
-        installPath: install_path,
-        gameInfo: dlcInfo,
-        platformToInstall: platform
-      })
-    }
+    const { platform, install_path } = mainAppInfo.install
+    if (!dlcInfo || !platform || !install_path) return
+    onClose()
+    void install({
+      isInstalling,
+      progress,
+      showDialogModal,
+      t,
+      installPath: install_path,
+      gameInfo: dlcInfo,
+      platformToInstall: platform
+    })
   }
 
   return (
@@ -101,24 +91,19 @@ const DLC = ({ dlc, runner, mainAppInfo, onClose }: DLCProps) => {
       <div className="dlcItem">
         <span className="title">{title}</span>
         {refreshing ? '...' : <span className="size">{size(dlcSize)}</span>}
-        {showInstallButton && (
+        {(isInstalling || !refreshing) && (
           <SvgButton
             className="action"
-            onClick={() => mainAction()}
-            title={`${
-              isInstalled ? t('button.uninstall') : t('button.install')
-            } (${title})`}
+            onClick={mainAction}
+            title={`${label} (${title})`}
           >
-            {isInstalled ? <StopIcon /> : <DownIcon />}
-          </SvgButton>
-        )}
-        {isInstalling && (
-          <SvgButton
-            className="action"
-            onClick={() => mainAction()}
-            title={`${t('button.cancel')} (${title})`}
-          >
-            <StopIconAlt />
+            {isInstalling ? (
+              <StopIconAlt />
+            ) : isInstalled ? (
+              <StopIcon />
+            ) : (
+              <DownIcon />
+            )}
           </SvgButton>
         )}
         {refreshing && (
@@ -141,30 +126,30 @@ type Props = {
 const DlcList = ({ dlcs, runner, mainAppInfo, onClose }: Props) => {
   const { t } = useTranslation()
 
+  if (!dlcs.length) {
+    return (
+      <div className="dlcList">
+        <div className="noDlcFound">{t('dlc.noDlcFound')}</div>
+      </div>
+    )
+  }
+
   return (
     <div className="dlcList">
-      {dlcs.length > 0 && (
-        <div className="dlcHeader">
-          <span className="title">{t('dlc.title')}</span>
-          <span className="size">{t('dlc.size')}</span>
-          <span className="actions">{t('dlc.actions')}</span>
-        </div>
-      )}
-      {dlcs.length > 0 &&
-        dlcs.map((dlc) => {
-          return (
-            <DLC
-              key={dlc.app_name}
-              dlc={dlc}
-              runner={runner}
-              mainAppInfo={mainAppInfo}
-              onClose={onClose}
-            />
-          )
-        })}
-      {dlcs.length === 0 && (
-        <div className="noDlcFound">{t('dlc.noDlcFound')}</div>
-      )}
+      <div className="dlcHeader">
+        <span className="title">{t('dlc.title')}</span>
+        <span className="size">{t('dlc.size')}</span>
+        <span className="actions">{t('dlc.actions')}</span>
+      </div>
+      {dlcs.map((dlc) => (
+        <DLC
+          key={dlc.app_name}
+          dlc={dlc}
+          runner={runner}
+          mainAppInfo={mainAppInfo}
+          onClose={onClose}
+        />
+      ))}
     </div>
   )
 }

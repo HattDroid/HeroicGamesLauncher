@@ -19,24 +19,26 @@ export const useSettingsContext = ({ appName, gameInfo, runner }: Props) => {
   const { settingsModalProps } = useGlobalState.keys('settingsModalProps')
 
   const isDefault = appName === 'default'
-  const isLinux = platform === 'linux'
-  const isMac = platform === 'darwin'
+  const installedPlatform = gameInfo?.install.platform ?? ''
   const isMacNative =
-    isMac &&
-    (['Mac', 'osx'].includes(gameInfo?.install.platform ?? '') || false)
-  const isLinuxNative =
-    isLinux && (gameInfo?.install.platform === 'linux' || false)
+    platform === 'darwin' && ['Mac', 'osx'].includes(installedPlatform)
+  const isLinuxNative = platform === 'linux' && installedPlatform === 'linux'
 
   // Load Zero's or game's config, only if not loaded already
   useEffect(() => {
+    let cancelled = false
     const getSettings = async () => {
       const config = isDefault
         ? await window.api.requestAppSettings()
         : await window.api.requestGameSettings(appName)
+      if (cancelled) return
       currentConfigRef.current = config
       setCurrentConfig(config)
     }
     void getSettings()
+    return () => {
+      cancelled = true
+    }
   }, [appName, isDefault, i18n.language, settingsModalProps.isOpen])
 
   const contextValues: SettingsContextType = {

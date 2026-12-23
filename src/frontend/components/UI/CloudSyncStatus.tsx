@@ -273,34 +273,32 @@ export function SteamCloudSyncPanel({
   return (
     <div className="cloudSyncPanel">
       {showFiles ? (
-          <SettingsCard
-            glyph={FolderOpen}
-            title={t('cloudSync.section.files')}
-            meta={fileCountHint}
-            actions={
-              <Button
-                variant="ghost"
-                size="sm"
-                icon={<Icon glyph={ArrowLeft} size="sm" />}
-                onClick={() => setShowFiles(false)}
-              >
-                {t('cloudSync.back')}
-              </Button>
-            }
-          >
-            <Table
-              className="cloudSyncFileTable"
-              density="compact"
-              columns={fileColumns}
-              rows={sortedFiles ?? []}
-              rowKey={(file) => file.filename}
-              loading={loadingFiles}
-              loadingRows={4}
-              empty={
-                <EmptyState glyph={Cloud} title={t('cloudSync.noFiles')} />
-              }
-            />
-          </SettingsCard>
+        <SettingsCard
+          glyph={FolderOpen}
+          title={t('cloudSync.section.files')}
+          meta={fileCountHint}
+          actions={
+            <Button
+              variant="ghost"
+              size="sm"
+              icon={<Icon glyph={ArrowLeft} size="sm" />}
+              onClick={() => setShowFiles(false)}
+            >
+              {t('cloudSync.back')}
+            </Button>
+          }
+        >
+          <Table
+            className="cloudSyncFileTable"
+            density="compact"
+            columns={fileColumns}
+            rows={sortedFiles ?? []}
+            rowKey={(file) => file.filename}
+            loading={loadingFiles}
+            loadingRows={4}
+            empty={<EmptyState glyph={Cloud} title={t('cloudSync.noFiles')} />}
+          />
+        </SettingsCard>
       ) : (
         <>
           <Alert
@@ -434,26 +432,22 @@ export function CloudSyncStatus(props: CloudSyncStatusProps) {
   ) : null
 }
 
-function SteamCloudBadge({ gameInfo, className }: CloudSyncStatusProps) {
-  const { t } = useTranslation()
+/** Also follows the syncs started elsewhere */
+export function useSteamCloudSyncStatus(appName: string) {
   const [status, setStatus] = useState<SteamCloudSyncStatus | null>(null)
-  const { openGameSettingsModal } = useGlobalState.keys('openGameSettingsModal')
-
-  const { app_name: appName } = gameInfo
 
   useEffect(() => {
     let cancelled = false
+    window.api
+      .getSteamCloudSyncStatus(appName)
+      .then((result) => {
+        if (!cancelled) setStatus(result)
+      })
+      .catch((error) => window.api.logError(`${error}`))
 
-    void window.api.getSteamCloudSyncStatus(appName).then((result) => {
-      if (!cancelled) setStatus(result)
-    })
-
-    // Pick up syncs triggered
     const removeListener = window.api.handleSteamCloudSyncStatusChanged(
       (_e, incoming) => {
-        if (!cancelled && incoming.appId === appName) {
-          setStatus(incoming)
-        }
+        if (incoming.appId === appName) setStatus(incoming)
       }
     )
     return () => {
@@ -461,6 +455,14 @@ function SteamCloudBadge({ gameInfo, className }: CloudSyncStatusProps) {
       removeListener()
     }
   }, [appName])
+
+  return status
+}
+
+function SteamCloudBadge({ gameInfo, className }: CloudSyncStatusProps) {
+  const { t } = useTranslation()
+  const status = useSteamCloudSyncStatus(gameInfo.app_name)
+  const { openGameSettingsModal } = useGlobalState.keys('openGameSettingsModal')
 
   // Open settings on the saves tab
   const openSettings = useCallback(

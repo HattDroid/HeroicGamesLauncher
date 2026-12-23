@@ -129,80 +129,67 @@ export const TourButton: React.FC<TourButtonProps> = ({
   )
 }
 
-interface LibraryTourStepsOptions {
-  t: TFunction<'translation'>
-  hasGames: boolean
-  includeWelcome?: boolean
-  includeEnd?: boolean
-}
-
-function buildLibraryTourSteps({
-  t,
-  hasGames,
-  includeWelcome = false,
-  includeEnd = false
-}: LibraryTourStepsOptions): TourStep[] {
-  return [
-    ...(includeWelcome
-      ? [
-          {
-            intro: t('tour.library.welcome.intro'),
-            title: t('tour.library.welcomeTitle')
-          } satisfies TourStep
-        ]
-      : []),
-    ...(hasGames
-      ? ([
-          {
-            element: '[data-tour="library-search"]',
-            intro: t('tour.library.search'),
-            title: t('tour.library.searchTitle'),
-            position: 'bottom'
-          },
-          {
-            element: '[data-tour="library-filter-controls"]',
-            intro: t('tour.library.filterControls'),
-            title: t('tour.library.filterControlsTitle'),
-            position: 'bottom'
-          },
-          {
-            element: '[data-tour="library-actions"]',
-            intro: t('tour.library.actions'),
-            title: t('tour.library.actionsTitle'),
-            position: 'bottom'
-          }
-        ] satisfies TourStep[])
-      : [
-          {
-            intro: t('tour.library.empty'),
-            title: t('tour.library.emptyTitle')
-          } satisfies TourStep
-        ]),
-    {
-      element: '[data-tour="library-section-actions"]',
-      intro: t('tour.library.sectionActions'),
-      title: t('tour.library.sectionActionsTitle'),
-      position: 'bottom'
-    },
-    ...(hasGames
-      ? [
-          {
-            element: '[data-tour="library-game-card"]',
-            intro: t('tour.library.gameCard'),
-            title: t('tour.library.gameCardTitle')
-          } satisfies TourStep
-        ]
-      : []),
-    ...(includeEnd
-      ? [
-          {
-            intro: t('tour.library.end.intro'),
-            title: t('tour.library.endTitle')
-          } satisfies TourStep
-        ]
-      : [])
-  ]
-}
+// Alone, or as a part of the sidebar tour
+const buildLibraryTourSteps = (
+  t: TFunction<'translation'>,
+  hasGames: boolean,
+  isAlone: boolean
+): TourStep[] => [
+  ...(isAlone
+    ? [
+        {
+          intro: t('tour.library.welcome.intro'),
+          title: t('tour.library.welcomeTitle')
+        }
+      ]
+    : []),
+  ...(hasGames
+    ? [
+        {
+          element: '[data-tour="library-search"]',
+          intro: t('tour.library.search'),
+          title: t('tour.library.searchTitle')
+        },
+        {
+          element: '[data-tour="library-filter-controls"]',
+          intro: t('tour.library.filterControls'),
+          title: t('tour.library.filterControlsTitle')
+        },
+        {
+          element: '[data-tour="library-actions"]',
+          intro: t('tour.library.actions'),
+          title: t('tour.library.actionsTitle')
+        }
+      ]
+    : [
+        {
+          intro: t('tour.library.empty'),
+          title: t('tour.library.emptyTitle')
+        }
+      ]),
+  {
+    element: '[data-tour="library-section-actions"]',
+    intro: t('tour.library.sectionActions'),
+    title: t('tour.library.sectionActionsTitle')
+  },
+  ...(hasGames
+    ? [
+        {
+          element: '[data-tour="library-game-card"]',
+          intro: t('tour.library.gameCard'),
+          title: t('tour.library.gameCardTitle')
+        }
+      ]
+    : []),
+  ...(isAlone
+    ? [
+        {
+          intro: t('tour.library.end.intro'),
+          title: t('tour.library.endTitle')
+        }
+      ]
+    : [])
+]
 
 export const LIBRARY_TOUR_ID = 'library-tour'
 
@@ -210,16 +197,7 @@ function LibrarySteps() {
   const { t } = useTranslation()
   const { allGames } = useContext(ContextProvider)
 
-  const hasGames = !!allGames.length
-
-  const steps = buildLibraryTourSteps({
-    t,
-    hasGames,
-    includeWelcome: true,
-    includeEnd: true
-  })
-
-  return <Tour steps={steps} />
+  return <Tour steps={buildLibraryTourSteps(t, !!allGames.length, true)} />
 }
 
 export const LibraryTour = () =>
@@ -238,7 +216,6 @@ function SidebarSteps({ isCollapsed }: SidebarTourProps) {
 
   const position = isRTL ? 'left' : 'right'
   const isLibrary = location.pathname === '/'
-  const hasGames = !!allGames.length
 
   const steps: TourStep[] = [
     {
@@ -255,7 +232,7 @@ function SidebarSteps({ isCollapsed }: SidebarTourProps) {
       title: t('tour.sidebar.generalTitle'),
       position
     },
-    ...(isLibrary ? buildLibraryTourSteps({ t, hasGames }) : []),
+    ...(isLibrary ? buildLibraryTourSteps(t, !!allGames.length, false) : []),
     {
       element: '[data-tour="sidebar-version"]',
       intro: t('tour.sidebar.version'),

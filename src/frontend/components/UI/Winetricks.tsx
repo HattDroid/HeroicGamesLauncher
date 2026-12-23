@@ -116,36 +116,26 @@ export default function Winetricks({
   }
 
   useEffect(() => {
-    async function onInstallingChange(
-      e: Electron.IpcRendererEvent,
-      component: string
-    ) {
-      if (component === '') {
-        listInstalled()
+    // Sent with the component when one starts, and with nothing at the end
+    const removeListener1 = window.api.handleWinetricksInstalling(
+      (_e, component) => {
+        setInstalling(!!component)
+        if (component) setInstallingComponent(component)
+        else void listInstalled()
       }
-      setInstalling(false)
-    }
+    )
 
-    async function onWinetricksProgress(
-      e: Electron.IpcRendererEvent,
-      payload: { messages: string[]; installingComponent: string }
-    ) {
-      // this conditionals help to show the correct state if the dialog
-      // is closed during an installation and then re-opened
-      if (payload.installingComponent.length) {
-        setInstalling(payload.messages[0] !== 'Done')
+    const removeListener2 = window.api.handleProgressOfWinetricks(
+      (_e, { messages, installingComponent }) => {
+        // Shows the correct state if the dialog is closed during an
+        // installation and then opened again
+        if (installingComponent) {
+          setInstalling(messages[0] !== 'Done')
+          setInstallingComponent(installingComponent)
+        }
+        setLogs((currentLogs) => [...currentLogs, ...messages])
       }
-      if (installingComponent !== payload.installingComponent) {
-        setInstallingComponent(payload.installingComponent)
-      }
-      setLogs((currentLogs) => [...currentLogs, ...payload.messages])
-    }
-
-    const removeListener1 =
-      window.api.handleProgressOfWinetricks(onWinetricksProgress)
-
-    const removeListener2 =
-      window.api.handleWinetricksInstalling(onInstallingChange)
+    )
 
     return () => {
       removeListener1()
@@ -153,7 +143,7 @@ export default function Winetricks({
     }
   }, [])
 
-  const [guiOpen, setGuiOpen] = useState<boolean>(false)
+  const [guiOpen, setGuiOpen] = useState(false)
   function launchWinetricks() {
     setGuiOpen(true)
     window.api
@@ -177,8 +167,7 @@ export default function Winetricks({
                 onInstallClicked={install}
               />
               <Button
-                disabled={installing}
-                onClick={async () => launchWinetricks()}
+                onClick={launchWinetricks}
                 variant="secondary"
               >
                 {t('winetricks.openGUI')}

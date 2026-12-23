@@ -6,10 +6,9 @@ import {
 } from 'frontend/components/UI'
 import { getIntlLocale, size } from 'frontend/helpers'
 import { BuildItem } from 'common/types/gog'
-import { useEffect, useState, useMemo, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Modal, ModalContent, ModalFooter } from 'frontend/components/UI/Modal'
 import Button from 'frontend/components/UI/Button'
-import { InstallPlatform } from 'common/types'
 import { SteamInstallLibrary } from 'common/types/steam'
 
 export function AnticheatDisabledMessage() {
@@ -52,30 +51,27 @@ export function BuildSelector({
 }: BuildSelectorProps) {
   const { t, i18n } = useTranslation('gamepage')
 
-  const getFormattedDate = (dateStr: string) => {
-    return new Date(dateStr).toLocaleDateString(getIntlLocale(i18n.language))
-  }
+  const formatDate = (date: string) =>
+    new Date(date).toLocaleDateString(getIntlLocale(i18n.language))
 
   return (
     <>
       <label htmlFor="buildsSelectorToggle">
         <ToggleSwitch
-          title={`${t('game.builds.toggle')}`}
+          title={t('game.builds.toggle')}
           htmlId="buildsSelectorToggle"
           value={!!selectedBuild}
-          handleChange={() => {
-            if (selectedBuild) {
-              setSelectedBuild(undefined)
-            } else {
-              setSelectedBuild(gameBuilds[0].build_id)
-            }
-          }}
+          handleChange={() =>
+            setSelectedBuild(
+              selectedBuild ? undefined : gameBuilds[0]?.build_id
+            )
+          }
         />
       </label>
 
       {!!selectedBuild && !!gameBuilds.length && (
         <SelectField
-          label={`${t('game.builds.buildsSelector')}`}
+          label={t('game.builds.buildsSelector')}
           htmlId="buildsSelectorField"
           value={selectedBuild}
           disabled={gameBuilds.length <= 1}
@@ -83,10 +79,8 @@ export function BuildSelector({
         >
           {gameBuilds.map((build) => (
             <option key={`build-${build.build_id}`} value={build.build_id}>
-              <>
-                {t('game.builds.version')} {build.version_name} -{' '}
-                {getFormattedDate(build.date_published)}
-              </>
+              {t('game.builds.version')} {build.version_name} -{' '}
+              {formatDate(build.date_published)}
             </option>
           ))}
         </SelectField>
@@ -115,10 +109,8 @@ export function BranchSelector({
   const { t } = useTranslation('gamepage')
   const { t: tr } = useTranslation()
 
-  const [showBranchPasswordInput, setShowBranchPasswordInput] =
-    useState<boolean>(false)
-  const [branchPassword, setBranchPassword] =
-    useState<string>(savedBranchPassword)
+  const [showBranchPasswordInput, setShowBranchPasswordInput] = useState(false)
+  const [branchPassword, setBranchPassword] = useState(savedBranchPassword)
 
   useEffect(() => {
     setBranchPassword(savedBranchPassword)
@@ -132,8 +124,8 @@ export function BranchSelector({
             <TextInputField
               htmlId="private-branch-password-input"
               value={branchPassword}
-              type={'password'}
-              onChange={(newValue) => setBranchPassword(newValue)}
+              type="password"
+              onChange={setBranchPassword}
               placeholder={t('game.branch.password')}
             />
           </ModalContent>
@@ -143,9 +135,7 @@ export function BranchSelector({
                 setShowBranchPasswordInput(false)
                 window.api
                   .setPrivateBranchPassword(appName, branchPassword)
-                  .finally(() => {
-                    onPasswordChange(branchPassword)
-                  })
+                  .finally(() => onPasswordChange(branchPassword))
               }}
             >
               {tr('box.ok')}
@@ -174,7 +164,7 @@ export function BranchSelector({
           } else if (value === 'update-password') {
             setShowBranchPasswordInput(true)
           } else {
-            setBranch(e.target.value)
+            setBranch(value)
           }
         }}
       >
@@ -183,7 +173,7 @@ export function BranchSelector({
             {branch || t('game.branch.disabled')}
           </option>
         ))}
-        <option value={'update-password'}>
+        <option value="update-password">
           {t('game.branch.setPrivateBranchPassword')}
         </option>
       </SelectField>
@@ -194,7 +184,6 @@ export function BranchSelector({
 interface GameLanguageSelectorProps {
   installLanguages: string[]
   installLanguage: string
-  installPlatform: InstallPlatform
   setInstallLanguage: (value: string) => void
   // Display locale per value
   languageLocales?: Record<string, string>
@@ -204,45 +193,34 @@ export function GameLanguageSelector({
   installLanguages,
   installLanguage,
   setInstallLanguage,
-  installPlatform,
   languageLocales
 }: GameLanguageSelectorProps) {
   const { t, i18n } = useTranslation('gamepage')
-  const getLanguageName = useMemo(() => {
-    return (language: string) => {
-      try {
-        const locale = (languageLocales?.[language] ?? language).replace(
-          '_',
-          '-'
-        )
-        const displayNames = new Intl.DisplayNames(
-          [locale, ...i18n.languages, 'en'],
-          {
-            type: 'language',
-            style: 'long'
-          }
-        )
-        return displayNames.of(locale)
-      } catch {
-        return language
-      }
+  const getLanguageName = (language: string) => {
+    try {
+      const locale = (languageLocales?.[language] ?? language).replace('_', '-')
+      return new Intl.DisplayNames([locale, ...i18n.languages, 'en'], {
+        type: 'language',
+        style: 'long'
+      }).of(locale)
+    } catch {
+      return language
     }
-  }, [i18n.languages, installPlatform, languageLocales])
+  }
 
   return (
     <SelectField
       label={`${t('game.language')}:`}
       htmlId="languagePick"
       value={installLanguage}
-      disabled={installLanguages?.length === 1}
+      disabled={installLanguages.length === 1}
       onChange={(e) => setInstallLanguage(e.target.value)}
     >
-      {installLanguages &&
-        installLanguages.map((value) => (
-          <option value={value} key={value}>
-            {getLanguageName(value)}
-          </option>
-        ))}
+      {installLanguages.map((value) => (
+        <option value={value} key={value}>
+          {getLanguageName(value)}
+        </option>
+      ))}
     </SelectField>
   )
 }
@@ -276,10 +254,14 @@ export function SteamLibrarySelector({
   const { t } = useTranslation('gamepage')
   const label = customLabel ?? t('install.steam-path')
 
-  const sourceLabel = (library: SteamInstallLibrary) =>
-    library.source === 'windows'
-      ? ` (${t('install.steam-windows-library')})`
-      : ''
+  const describe = ({ path, free_bytes, source }: SteamInstallLibrary) =>
+    [
+      path,
+      free_bytes !== null && `(${size(free_bytes)} ${t('install.free')})`,
+      source === 'windows' && `(${t('install.steam-windows-library')})`
+    ]
+      .filter(Boolean)
+      .join(' ')
 
   if (!libraries.length) {
     return (
@@ -295,21 +277,17 @@ export function SteamLibrarySelector({
   }
 
   if (libraries.length === 1) {
-    const library = libraries[0]
     return (
       <div className="InstallModal__steamLibraryNotice">
         <span>{t('install.steam-single-library')}</span>
         <span className="smallInputInfo">
-          {library.free_bytes !== null
-            ? `${library.path} (${size(library.free_bytes)} ${t('install.free')})${sourceLabel(library)}`
-            : `${library.path}${sourceLabel(library)}`}
+          {describe(libraries[0])}
         </span>
       </div>
     )
   }
 
-  // Guard against a value that isn't (yet) one of the options, which MUI warns
-  // about, fall back to the first library.
+  // The path isn't one of the libraries at first
   const value = libraries.some((lib) => lib.path === selectedPath)
     ? selectedPath
     : libraries[0].path
@@ -323,9 +301,7 @@ export function SteamLibrarySelector({
     >
       {libraries.map((lib) => (
         <option key={lib.path} value={lib.path}>
-          {lib.free_bytes !== null
-            ? `${lib.path}  (${size(lib.free_bytes)} ${t('install.free')})${sourceLabel(lib)}`
-            : `${lib.path}${sourceLabel(lib)}`}
+          {describe(lib)}
         </option>
       ))}
     </SelectField>

@@ -13,7 +13,6 @@ import type { InstallPlatform } from 'common/types'
 import type { SteamLaunchTarget as Target } from 'common/types/steam'
 import type { SteamLaunchTargetsState } from 'frontend/hooks/launchOptions'
 
-// MUI hides empty-string values
 const AUTOMATIC = 'automatic'
 
 const PLATFORMS: Record<Target['platform'], InstallPlatform> = {
@@ -23,7 +22,6 @@ const PLATFORMS: Record<Target['platform'], InstallPlatform> = {
 }
 
 interface Props {
-  // From useSteamLaunchTargets
   state: SteamLaunchTargetsState
 }
 
@@ -100,6 +98,7 @@ const SteamLaunchTarget = ({ state }: Props) => {
 
   const fallback = targets.find((target) => target.isDefault)
   const current = targets.find((target) => target.id === selected)
+  const missing = current?.missing
 
   const handleChange = async (event: ChangeEvent<HTMLSelectElement>) => {
     const value = event.target.value === AUTOMATIC ? '' : event.target.value
@@ -108,11 +107,24 @@ const SteamLaunchTarget = ({ state }: Props) => {
     await select(value)
   }
 
+  const run = async (action: () => Promise<string>) => {
+    setBusy(true)
+    try {
+      setMessage(await action())
+    } catch (error) {
+      setMessage('')
+      setError(error instanceof Error ? error.message : `${error}`)
+    } finally {
+      setBusy(false)
+    }
+    await refresh()
+  }
+
   const download = async () => {
     if (!current) return
     setError('')
     setMessage('')
-    if (current.missing === 'build' && installPath) {
+    if (missing === 'build' && installPath) {
       // Queued like any other download
       await window.api.install({
         appName,
@@ -124,36 +136,33 @@ const SteamLaunchTarget = ({ state }: Props) => {
         sdlList: [],
         installLanguage: 'en-US'
       })
-      return
-    }
-    if (current.missing === 'steam-wine') {
-      setBusy(true)
-      const result = await window.api.installSteamWineRuntime()
-      setBusy(false)
-      if (result.status === 'error') {
-        setError(result.error ?? '')
-      }
-      setMessage(t('setting.steamLaunchTarget.installDone'))
-      await refresh()
-    }
-    if (current.missing === 'steam-sign-in') {
-      setBusy(true)
+    } else if (missing === 'steam-wine') {
+      await run(async () => {
+        const { status, error } = await window.api.installSteamWineRuntime()
+        if (status === 'error') throw new Error(error)
+        return t('setting.steamLaunchTarget.installDone')
+      })
+    } else if (missing === 'steam-sign-in') {
       setMessage(t('setting.steamLaunchTarget.opening'))
-      const { error, running } = await openWindowsSteam()
-      if (error !== undefined) {
-        setBusy(false)
-        setError(error)
-        return
-      }
-      setBusy(false)
-      setSteamRunning(running)
-      setMessage(
-        running
+      await run(async () => {
+        const { error, running } = await openWindowsSteam()
+        if (error !== undefined) throw new Error(error)
+        setSteamRunning(running)
+        return running
           ? t('setting.steamLaunchTarget.signInOpened')
           : t('setting.steamLaunchTarget.openingFailed')
-      )
-      await refresh()
+      })
     }
+  }
+
+  const getActionLabel = () => {
+    if (missing === 'build') return t('setting.steamLaunchTarget.downloadBuild')
+    if (missing !== 'steam-sign-in') {
+      return t('setting.steamLaunchTarget.installRuntime')
+    }
+    return busy
+      ? t('setting.steamLaunchTarget.opening')
+      : t('setting.steamLaunchTarget.signIn')
   }
 
   // Only one platform's files stay installed
@@ -161,12 +170,15 @@ const SteamLaunchTarget = ({ state }: Props) => {
     new Set(targets.map((target) => target.platform)).size > 1
 
   // Pinned builds download on switch/play
-  const downloadsItself = pinsPlatform && current?.missing === 'build'
+  const downloadsItself = pinsPlatform && missing === 'build'
+  const waitsForSignIn = missing === 'steam-sign-in' && steamRunning
+  const shownFallback =
+    current && !current.available && !downloadsItself ? fallback : undefined
 
   const canDownload =
-    (current?.missing === 'build' && !downloadsItself) ||
-    current?.missing === 'steam-wine' ||
-    current?.missing === 'steam-sign-in'
+    (missing === 'build' && !downloadsItself) ||
+    missing === 'steam-wine' ||
+    (missing === 'steam-sign-in' && !steamRunning)
 
   const info = () => (
     <ul>
@@ -206,36 +218,29 @@ const SteamLaunchTarget = ({ state }: Props) => {
             </option>
           ))}
         </SelectField>
-        {canDownload &&
-          !(current?.missing === 'steam-sign-in' && steamRunning) && (
-            <Button
-              variant="secondary"
-              className="steamLaunchTarget__action"
-              disabled={busy}
-              onClick={download}
-            >
-              {busy && current?.missing === 'steam-sign-in'
-                ? t('setting.steamLaunchTarget.opening')
-                : current?.missing === 'build'
-                  ? t('setting.steamLaunchTarget.downloadBuild')
-                  : current?.missing === 'steam-sign-in'
-                    ? t('setting.steamLaunchTarget.signIn')
-                    : t('setting.steamLaunchTarget.installRuntime')}
-            </Button>
-          )}
+        {canDownload && (
+          <Button
+            variant="secondary"
+            className="steamLaunchTarget__action"
+            disabled={busy}
+            onClick={download}
+          >
+            {getActionLabel()}
+          </Button>
+        )}
       </SettingRow>
       {(message ||
         error ||
-        (current?.missing === 'steam-sign-in' && steamRunning) ||
+        waitsForSignIn ||
         switchesPlatform ||
-        (current && !current.available && !downloadsItself && fallback)) && (
+        shownFallback) && (
         <div className="steamLaunchTarget__hints">
-          {current && !current.available && !downloadsItself && fallback && (
+          {shownFallback && (
             <span className="smallInputInfo steamLaunchTarget__label">
-              {t('setting.steamLaunchTarget.fallback')} {modeLabel(fallback)}
+              {t('setting.steamLaunchTarget.fallback')} {modeLabel(shownFallback)}
             </span>
           )}
-          {current?.missing === 'steam-sign-in' && steamRunning && (
+          {waitsForSignIn && (
             <span className="smallInputInfo">
               {t('setting.steamLaunchTarget.steamRunning')}
             </span>

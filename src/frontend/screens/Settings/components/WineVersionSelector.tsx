@@ -1,5 +1,5 @@
 import { Wine } from 'lucide-react'
-import React, { useContext, useEffect, useMemo, useState } from 'react'
+import React, { useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { InfoTooltip, SelectField, PlatformGlyph } from 'frontend/components/UI'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -70,6 +70,9 @@ export default function WineVersionSelector() {
     'wineVersion',
     defaultWineVersion
   )
+  // The list is also read again later, when another version may be selected
+  const selected = useRef(wineVersion)
+  selected.current = wineVersion
   const { isDefault, runner } = useContext(SettingsContext)
   // Aurelia only runs Steam through Proton
   const protonOnly = isLinux && !isDefault && runner === 'steam'
@@ -88,19 +91,20 @@ export default function WineVersionSelector() {
       // will then lead to it not being found in the alt wine list, as it
       // is indexed by name. To resolve this, search for the current Wine
       // version by binary path and update it
-      const currentWine = wineList.find((wine) => wine.bin === wineVersion.bin)
+      const current = selected.current
+      const currentWine = wineList.find((wine) => wine.bin === current.bin)
       if (currentWine) {
         setWineVersion(currentWine)
       } else {
         // If the version the user selected for this game isn't in the list
         // anymore but is still valid, add it to the list
-        const isValid = await window.api.wine.isValidVersion(wineVersion)
-        if (isValid) wineList.push(wineVersion)
+        const isValid = await window.api.wine.isValidVersion(current)
+        if (isValid) wineList.push(current)
       }
 
       setAltWine(wineList)
       // Avoids not updating wine config when having one wine install only
-      if (wineList && wineList.length === 1) {
+      if (wineList.length === 1) {
         setWineVersion(wineList[0])
       }
       setRefreshing(false)
@@ -136,7 +140,7 @@ export default function WineVersionSelector() {
       afterSelect={
         <>
           {!refreshing && !altWine.length && (
-            <Link to={'/wine-manager'} className="smallInputInfo danger">
+            <Link to="/wine-manager" className="smallInputInfo danger">
               {t('infobox.wine-path-none-found')}
             </Link>
           )}

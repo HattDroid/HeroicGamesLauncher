@@ -50,18 +50,18 @@ export default function SteamMoveModal({
 
   useEffect(() => {
     let cancelled = false
-    void window.api.getSteamInstallLibraries().then((all) => {
+    const load = async () => {
+      const all = await window.api.getSteamInstallLibraries().catch(() => [])
       if (cancelled) return
-      const others = installPath
-        ? all.filter((lib) => !isInLibrary(installPath, lib.path))
-        : all
+      const isCurrent = ({ path }: SteamInstallLibrary) =>
+        !!installPath && isInLibrary(installPath, path)
+      const others = all.filter((library) => !isCurrent(library))
+      const current = all.find(isCurrent)
       setLibraries(others)
-      const current = all.find(
-        (lib) => installPath && isInLibrary(installPath, lib.path)
-      )
       if (current) setSource(current.path)
       setDestination(others[0]?.path ?? '')
-    })
+    }
+    void load()
     return () => {
       cancelled = true
     }

@@ -21,8 +21,10 @@ import ContextProvider from 'frontend/state/ContextProvider'
 import SettingsContext from '../SettingsContext'
 import { defaultWineVersion } from '../util'
 import SaveBackups from './SaveBackups'
-import type { SteamCloudSyncStatus } from 'common/types/steam'
-import { SteamCloudSyncPanel } from 'frontend/components/UI/CloudSyncStatus'
+import {
+  SteamCloudSyncPanel,
+  useSteamCloudSyncStatus
+} from 'frontend/components/UI/CloudSyncStatus'
 
 function AutoSync({ disabled }: { disabled?: boolean }) {
   const { t } = useTranslation()
@@ -46,26 +48,7 @@ function AutoSync({ disabled }: { disabled?: boolean }) {
 function SteamSync() {
   const { t } = useTranslation()
   const { appName } = useContext(SettingsContext)
-  const [status, setStatus] = useState<SteamCloudSyncStatus | null>(null)
-
-  useEffect(() => {
-    let cancelled = false
-    void window.api.getSteamCloudSyncStatus(appName).then((result) => {
-      if (!cancelled) setStatus(result)
-    })
-    // Follow syncs started elsewhere
-    const removeListener = window.api.handleSteamCloudSyncStatusChanged(
-      (_e, incoming) => {
-        if (!cancelled && incoming.appId === appName) {
-          setStatus(incoming)
-        }
-      }
-    )
-    return () => {
-      cancelled = true
-      removeListener()
-    }
-  }, [appName])
+  const status = useSteamCloudSyncStatus(appName)
 
   if (!status) {
     return <EmptyState glyph={Cloud} title={t('cloudSync.hint.checking')} />

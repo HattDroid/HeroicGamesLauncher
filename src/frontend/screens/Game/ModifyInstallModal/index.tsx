@@ -33,7 +33,12 @@ function SteamModifyInstallModal({
 
   useEffect(() => {
     let cancelled = false
-    void getInstallInfo(gameInfo.app_name, 'steam', platform).then((info) => {
+    const load = async () => {
+      const info = await getInstallInfo(
+        gameInfo.app_name,
+        'steam',
+        platform
+      ).catch(() => null)
       if (cancelled) return
       const steamInfo = info as SteamInstallInfo | null
       setInstallInfo(steamInfo)
@@ -41,7 +46,8 @@ function SteamModifyInstallModal({
       setLanguage(
         manifest?.installed_language ?? manifest?.default_language ?? ''
       )
-    })
+    }
+    void load()
     return () => {
       cancelled = true
     }
@@ -83,7 +89,6 @@ function SteamModifyInstallModal({
               installLanguages={languages}
               installLanguage={language}
               setInstallLanguage={setLanguage}
-              installPlatform={platform}
               languageLocales={manifest?.language_locales}
             />
           ) : (
@@ -124,7 +129,7 @@ export default function ModifyInstallModal({
       showCloseButton
       size="lg"
       onClose={onClose}
-      className={'ModifyInstall__dialog'}
+      className="ModifyInstall__dialog"
     >
       <ModalHeader>{t('game.modify')}</ModalHeader>
       {gameInfo.runner === 'steam' ? (

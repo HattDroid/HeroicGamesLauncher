@@ -117,14 +117,13 @@ function Root() {
   )
 }
 
-function makeLazyFunc(
-  importFile: () => Promise<Record<'default', React.ComponentType>>
-) {
-  return async () => {
-    const component = await importFile()
-    return { Component: component.default }
-  }
-}
+// Their code is only loaded once they are opened
+const page =
+  (load: () => Promise<{ default: React.ComponentType }>) => async () => ({
+    Component: (await load()).default
+  })
+
+const webView = page(() => import('./screens/WebView'))
 
 const router = createHashRouter([
   {
@@ -137,58 +136,34 @@ const router = createHashRouter([
         // page errors render inside main.content and leave the shell usable.
         errorElement: <PageErrorBoundary />,
         children: [
-          {
-            index: true,
-            lazy: makeLazyFunc(() => import('./screens/Library'))
-          },
-          {
-            path: 'login',
-            lazy: makeLazyFunc(() => import('./screens/Login'))
-          },
-          {
-            path: 'store/:store',
-            lazy: makeLazyFunc(() => import('./screens/WebView'))
-          },
+          { index: true, lazy: page(() => import('./screens/Library')) },
+          { path: 'login', lazy: page(() => import('./screens/Login')) },
           {
             path: 'gamepage/:runner/:appName',
-            lazy: makeLazyFunc(() => import('./screens/Game/GamePage'))
+            lazy: page(() => import('./screens/Game/GamePage'))
           },
-          {
-            path: 'store-page',
-            lazy: makeLazyFunc(() => import('./screens/WebView'))
-          },
-          {
-            path: 'discounts',
-            lazy: makeLazyFunc(() => import('./screens/Discounts'))
-          },
-          {
-            path: 'loginweb/:runner',
-            lazy: makeLazyFunc(() => import('./screens/WebView'))
-          },
+          { path: 'store/:store', lazy: webView },
+          { path: 'store-page', lazy: webView },
+          { path: 'loginweb/:runner', lazy: webView },
+          { path: 'discounts', lazy: page(() => import('./screens/Discounts')) },
           {
             path: 'settings/:type',
-            lazy: makeLazyFunc(() => import('./screens/Settings'))
+            lazy: page(() => import('./screens/Settings'))
           },
           {
             path: 'wine-manager',
-            lazy: makeLazyFunc(() => import('./screens/WineManager'))
+            lazy: page(() => import('./screens/WineManager'))
           },
           {
             path: 'download-manager',
-            lazy: makeLazyFunc(() => import('./screens/DownloadManager'))
+            lazy: page(() => import('./screens/DownloadManager'))
           },
           {
             path: 'accessibility',
-            lazy: makeLazyFunc(() => import('./screens/Accessibility'))
+            lazy: page(() => import('./screens/Accessibility'))
           },
-          {
-            path: 'console',
-            lazy: makeLazyFunc(() => import('./screens/ConsoleMode'))
-          },
-          {
-            path: '*',
-            element: <Navigate replace to="/" />
-          }
+          { path: 'console', lazy: page(() => import('./screens/ConsoleMode')) },
+          { path: '*', element: <Navigate replace to="/" /> }
         ]
       }
     ]

@@ -1,6 +1,5 @@
 import {
   InstallPlatform,
-  AppSettings,
   GameInfo,
   InstallProgress,
   Runner,
@@ -76,14 +75,10 @@ async function install({
 
   if (!(await confirmStoreStatus(gameInfo))) return
 
-  if (installPath !== 'default') {
-    if (setInstallPath) setInstallPath(installPath)
-  }
-
   if (installPath === 'default') {
-    const { defaultInstallPath }: AppSettings =
-      await window.api.requestAppSettings()
-    installPath = defaultInstallPath
+    installPath = (await window.api.requestAppSettings()).defaultInstallPath
+  } else {
+    setInstallPath?.(installPath)
   }
 
   // If the user changed the previous folder, the percentage should start from zero again.
@@ -212,9 +207,15 @@ const launch = async (options: LaunchOptions): Promise<LaunchResult> => {
   })
 }
 
-const launchOptionLabel = (option: LaunchOption) => {
+export const launchOptionLabel = (
+  option: LaunchOption,
+  t: TFunction<'gamepage'>
+) => {
   if (option.type === 'dlc') return option.dlcTitle
-  return option.type === 'altExe' ? option.executable : option.name
+  if (option.type === 'altExe') return option.executable
+  return option.name === 'Default' && !option.parameters
+    ? t('launch.default')
+    : option.name
 }
 
 /** Lets the user choose, takes the first option after 10 seconds */
@@ -231,7 +232,7 @@ async function selectLaunchOption(
         message: t('gamepage:box.selectLaunchOption.body'),
         title: t('gamepage:box.selectLaunchOption.title', { seconds }),
         buttons: available.map((option) => ({
-          text: launchOptionLabel(option),
+          text: launchOptionLabel(option, t),
           variant: 'secondary',
           onClick: () => resolve(option)
         })),
@@ -259,9 +260,7 @@ async function selectLaunchOption(
   return selected
 }
 
-const updateGame = (args: UpdateParams) => {
-  return window.api.updateGame(args)
-}
+const updateGame = (args: UpdateParams) => window.api.updateGame(args)
 
 export const countGames = (games: GameInfo[]) =>
   games.filter((game) => !game.install.is_dlc).length

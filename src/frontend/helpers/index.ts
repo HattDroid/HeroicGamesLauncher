@@ -63,10 +63,8 @@ function getProgress(progress?: InstallProgress | null): number {
   return Number(String(percent || 0).replace('%', ''))
 }
 
-function removeSpecialcharacters(text: string): string {
-  const regexp = new RegExp(/[:|/|*|?|<|>|\\|&|{|}|%|$|@|`|!|™|+|'|"|®]/, 'gi')
-  return text.replaceAll(regexp, '')
-}
+const removeSpecialcharacters = (text: string) =>
+  text.replace(/[:|/*?<>\\&{}%$@`!™+'"®]/g, '')
 
 const storeNames: Record<Runner, string> = {
   legendary: 'Epic Games',

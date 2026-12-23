@@ -14,7 +14,6 @@ import {
 import Button from 'frontend/components/UI/Button'
 import { install } from 'frontend/helpers/library'
 import { hasAnticheatInfo } from 'frontend/hooks/game'
-import { InstallProgress } from 'frontend/types'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import AllowedIcon from 'frontend/assets/rounded_checkmark_icon.svg?react'
@@ -57,7 +56,7 @@ export default function ThirdPartyDialog({
     backdropClick()
     return install({
       gameInfo,
-      progress: {} as InstallProgress,
+      progress: { eta: '', percent: 0 },
       installPath: 'thirdParty',
       isInstalling: false,
       t,

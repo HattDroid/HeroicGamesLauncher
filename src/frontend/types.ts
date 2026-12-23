@@ -171,13 +171,6 @@ export type DialogModalOptions = {
   stopInstallAppName?: string
 }
 
-export interface InstallProgress {
-  bytes?: number
-  eta: string
-  folder?: string
-  percent: number
-}
-
 declare global {
   interface Window {
     imageData: (

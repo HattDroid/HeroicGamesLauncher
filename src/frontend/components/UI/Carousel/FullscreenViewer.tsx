@@ -30,30 +30,15 @@ const FullscreenViewer = ({
   const total = images.length
   const image = images[index]
   const hasMany = total > 1
-  const [loadedSources, setLoadedSources] = useState<ReadonlySet<string>>(
-    () => new Set()
-  )
-  const [failedInViewer, setFailedInViewer] = useState<ReadonlySet<string>>(
-    () => new Set()
-  )
+  const [results, setResults] = useState<Record<string, 'loaded' | 'failed'>>({})
+  const setResult = (result: 'loaded' | 'failed') =>
+    setResults((others) => ({ ...others, [image.src]: result }))
   const imageFailed =
-    failedSources.has(image.src) || failedInViewer.has(image.src)
-  const isLoading = !imageFailed && !loadedSources.has(image.src)
+    failedSources.has(image.src) || results[image.src] === 'failed'
+  const isLoading = !imageFailed && !results[image.src]
   const closeRef = useRef<HTMLButtonElement>(null)
   const previousRef = useRef<HTMLButtonElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
-
-  const markLoaded = (src: string) => {
-    setLoadedSources((previous) =>
-      previous.has(src) ? previous : new Set(previous).add(src)
-    )
-  }
-
-  const markFailed = (src: string) => {
-    setFailedInViewer((previous) =>
-      previous.has(src) ? previous : new Set(previous).add(src)
-    )
-  }
 
   const goTo = useCallback(
     (offset: number) => {
@@ -73,7 +58,7 @@ const FullscreenViewer = ({
       if (event.key === 'Tab') {
         const buttons = [closeRef, previousRef, nextRef]
           .map((ref) => ref.current)
-          .filter((button): button is HTMLButtonElement => Boolean(button))
+          .filter((button) => button !== null)
         if (buttons.length === 0) return
 
         event.preventDefault()
@@ -154,8 +139,8 @@ const FullscreenViewer = ({
           alt={image.alt}
           loading="eager"
           className="CarouselFullscreen__image"
-          onLoad={() => markLoaded(image.src)}
-          onFinalError={() => markFailed(image.src)}
+          onLoad={() => setResult('loaded')}
+          onFinalError={() => setResult('failed')}
         />
       )}
 

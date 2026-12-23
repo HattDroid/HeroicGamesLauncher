@@ -295,144 +295,142 @@ export default function GamesSubmenu({
     )
 
   return (
-      <div className="gameTools subMenuContainer">
-        {showUninstallModal && (
-          <UninstallModal
-            appName={appName}
-            runner={runner}
-            onClose={() => setShowUninstallModal(false)}
-            isDlc={false}
-          />
-        )}
-        {showSteamMoveModal && (
-          <SteamMoveModal
-            installPath={gameInfo.install.install_path}
-            onMove={(destination) => void moveSteamGame(destination)}
-            onClose={() => setShowSteamMoveModal(false)}
-          />
-        )}
-        <div className="submenu">
-          {isInstalled && (
-            <>
-              <MenuItem glyph={Pencil} onClick={handleEdit}>
-                {isSideloaded
-                  ? t('button.sideload.edit')
-                  : t('button.edit-game')}
-              </MenuItem>
-              <MenuItem glyph={ExternalLink} onClick={handleShortcuts}>
-                {hasShortcuts
-                  ? t('submenu.removeShortcut')
-                  : t('submenu.addShortcut')}
-              </MenuItem>
-              <MenuItem
-                glyph={Trash2}
-                onClick={() => setShowUninstallModal(true)}
-                disabled={is.playing}
-              >
-                {t('button.uninstall')}
-              </MenuItem>
-              {canUpdate && notManaged && (
-                <MenuItem
-                  glyph={ArrowUpCircle}
-                  onClick={handleUpdate}
-                  disabled={disableUpdate}
-                >
-                  {t('button.force_update')}
-                </MenuItem>
-              )}
-              {notManaged && (
-                <MenuItem glyph={HardDriveDownload} onClick={handleMoveInstall}>
-                  {t('submenu.move')}
-                </MenuItem>
-              )}
-              {notManaged && (
-                <MenuItem glyph={FileSearch} onClick={handleChangeInstall}>
-                  {t('submenu.change')}
-                </MenuItem>
-              )}
-              {canUpdate && notManaged && (
-                <MenuItem glyph={CircleCheck} onClick={handleRepair}>
-                  {t('submenu.verify')}
-                </MenuItem>
-              )}
-              {isLinux &&
-                runner === 'legendary' &&
-                (eosOverlayRefresh ? (
-                  refreshCircle
-                ) : (
-                  <MenuItem glyph={PictureInPicture} onClick={handleEosOverlay}>
-                    {eosOverlayEnabled
-                      ? t('submenu.disableEosOverlay')
-                      : t('submenu.enableEosOverlay')}
-                  </MenuItem>
-                ))}
-            </>
-          )}
-          {/* Steam games already live in Steam */}
-          {runner !== 'steam' &&
-            (steamRefresh ? (
-              refreshCircle
-            ) : (
-              <MenuItem
-                icon={<BrandIcon name="steam" />}
-                onClick={handleAddToSteam}
-              >
-                {addedToSteam
-                  ? t('submenu.removeFromSteam')
-                  : t('submenu.addToSteam')}
-              </MenuItem>
-            ))}
-          <MenuItem
-            glyph={List}
-            onClick={() => openGameCategoriesModal(gameInfo)}
-          >
-            {t('submenu.categories')}
-          </MenuItem>
-          {!isSideloaded && storeUrl && (
-            <NavLink
-              className="MenuItem MenuItem--default"
-              to={`/store-page?store-url=${encodeURIComponent(storeUrl)}`}
-            >
-              <span className="MenuItem__icon">
-                <Icon glyph={ShoppingCart} size="md" />
-              </span>
-              <span className="MenuItem__label">{t('submenu.store')}</span>
-            </NavLink>
-          )}
-          {!isSideloaded && !!changelog?.length && (
-            <MenuItem glyph={Info} onClick={handleChangeLog}>
-              {t('button.changelog')}
+    <div className="gameTools subMenuContainer">
+      {showUninstallModal && (
+        <UninstallModal
+          appName={appName}
+          runner={runner}
+          onClose={() => setShowUninstallModal(false)}
+          isDlc={false}
+        />
+      )}
+      {showSteamMoveModal && (
+        <SteamMoveModal
+          installPath={gameInfo.install.install_path}
+          onMove={(destination) => void moveSteamGame(destination)}
+          onClose={() => setShowSteamMoveModal(false)}
+        />
+      )}
+      <div className="submenu">
+        {isInstalled && (
+          <>
+            <MenuItem glyph={Pencil} onClick={handleEdit}>
+              {isSideloaded ? t('button.sideload.edit') : t('button.edit-game')}
             </MenuItem>
-          )}
-          {!isSideloaded && isLinux && (
+            <MenuItem glyph={ExternalLink} onClick={handleShortcuts}>
+              {hasShortcuts
+                ? t('submenu.removeShortcut')
+                : t('submenu.addShortcut')}
+            </MenuItem>
             <MenuItem
-              icon={<BrandIcon name="linux" />}
-              onClick={() => createNewWindow(protonDBurl)}
+              glyph={Trash2}
+              onClick={() => setShowUninstallModal(true)}
+              disabled={is.playing}
             >
-              {t('submenu.protondb')}
+              {t('button.uninstall')}
             </MenuItem>
-          )}
-          {onShowRequirements && (
-            <MenuItem glyph={MonitorX} onClick={onShowRequirements}>
-              {t('game.requirements')}
+            {canUpdate && notManaged && (
+              <MenuItem
+                glyph={ArrowUpCircle}
+                onClick={handleUpdate}
+                disabled={disableUpdate}
+              >
+                {t('button.force_update')}
+              </MenuItem>
+            )}
+            {notManaged && (
+              <MenuItem glyph={HardDriveDownload} onClick={handleMoveInstall}>
+                {t('submenu.move')}
+              </MenuItem>
+            )}
+            {notManaged && (
+              <MenuItem glyph={FileSearch} onClick={handleChangeInstall}>
+                {t('submenu.change')}
+              </MenuItem>
+            )}
+            {canUpdate && notManaged && (
+              <MenuItem glyph={CircleCheck} onClick={handleRepair}>
+                {t('submenu.verify')}
+              </MenuItem>
+            )}
+            {isLinux &&
+              runner === 'legendary' &&
+              (eosOverlayRefresh ? (
+                refreshCircle
+              ) : (
+                <MenuItem glyph={PictureInPicture} onClick={handleEosOverlay}>
+                  {eosOverlayEnabled
+                    ? t('submenu.disableEosOverlay')
+                    : t('submenu.enableEosOverlay')}
+                </MenuItem>
+              ))}
+          </>
+        )}
+        {/* Steam games already live in Steam */}
+        {runner !== 'steam' &&
+          (steamRefresh ? (
+            refreshCircle
+          ) : (
+            <MenuItem
+              icon={<BrandIcon name="steam" />}
+              onClick={handleAddToSteam}
+            >
+              {addedToSteam
+                ? t('submenu.removeFromSteam')
+                : t('submenu.addToSteam')}
             </MenuItem>
-          )}
-          {showModifyItem && (
-            <MenuItem glyph={HardDriveDownload} onClick={onShowModifyInstall}>
-              {t('game.modify')}
-            </MenuItem>
-          )}
-          {isInstalled && (
-            <MenuItem glyph={FolderOpen} onClick={onBrowseFiles}>
-              {t('button.browse_files')}
-            </MenuItem>
-          )}
-          {hasWine && (
-            <MenuItem glyph={Wine} onClick={onBrowsePrefix}>
-              {t('button.browse_wine_prefix')}
-            </MenuItem>
-          )}
-        </div>
+          ))}
+        <MenuItem
+          glyph={List}
+          onClick={() => openGameCategoriesModal(gameInfo)}
+        >
+          {t('submenu.categories')}
+        </MenuItem>
+        {!isSideloaded && storeUrl && (
+          <NavLink
+            className="MenuItem MenuItem--default"
+            to={`/store-page?store-url=${encodeURIComponent(storeUrl)}`}
+          >
+            <span className="MenuItem__icon">
+              <Icon glyph={ShoppingCart} size="md" />
+            </span>
+            <span className="MenuItem__label">{t('submenu.store')}</span>
+          </NavLink>
+        )}
+        {!isSideloaded && !!changelog?.length && (
+          <MenuItem glyph={Info} onClick={handleChangeLog}>
+            {t('button.changelog')}
+          </MenuItem>
+        )}
+        {!isSideloaded && isLinux && (
+          <MenuItem
+            icon={<BrandIcon name="linux" />}
+            onClick={() => createNewWindow(protonDBurl)}
+          >
+            {t('submenu.protondb')}
+          </MenuItem>
+        )}
+        {onShowRequirements && (
+          <MenuItem glyph={MonitorX} onClick={onShowRequirements}>
+            {t('game.requirements')}
+          </MenuItem>
+        )}
+        {showModifyItem && (
+          <MenuItem glyph={HardDriveDownload} onClick={onShowModifyInstall}>
+            {t('game.modify')}
+          </MenuItem>
+        )}
+        {isInstalled && (
+          <MenuItem glyph={FolderOpen} onClick={onBrowseFiles}>
+            {t('button.browse_files')}
+          </MenuItem>
+        )}
+        {hasWine && (
+          <MenuItem glyph={Wine} onClick={onBrowsePrefix}>
+            {t('button.browse_wine_prefix')}
+          </MenuItem>
+        )}
       </div>
+    </div>
   )
 }

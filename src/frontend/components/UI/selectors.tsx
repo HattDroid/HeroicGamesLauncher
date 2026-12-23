@@ -4,12 +4,8 @@ import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { SelectField, PathSelectionBox } from '.'
-import { AppSettings } from 'common/types'
-import { writeConfig } from 'frontend/helpers'
 import { DEFAULT_THEME, defaultThemes } from 'frontend/helpers/themes'
-import { hasHelp } from 'frontend/hooks'
-
-const storage: Storage = window.localStorage
+import { hasHelp, useSetting } from 'frontend/hooks'
 
 export function LanguageSelector() {
   const { t, i18n } = useTranslation()
@@ -18,7 +14,7 @@ export function LanguageSelector() {
 
   const handleChangeLanguage = (newLanguage: string) => {
     window.api.changeLanguage(newLanguage)
-    storage.setItem('language', newLanguage)
+    window.localStorage.setItem('language', newLanguage)
     configStore.set('language', newLanguage)
     i18n.changeLanguage(newLanguage)
     setLanguage(newLanguage)
@@ -44,9 +40,8 @@ export function LanguageSelector() {
 export const ThemeSelector = () => {
   const { theme, setTheme } = useContext(ContextProvider)
   const { t } = useTranslation()
-  const [appConfig, setAppConfig] = useState<AppSettings | null>(null)
-  const [themesPath, setThemesPath] = useState('')
-  const [themes, setThemes] = useState<string[]>(Object.keys(defaultThemes))
+  const [themesPath, setThemesPath] = useSetting('customThemesPath', '')
+  const [themes, setThemes] = useState(Object.keys(defaultThemes))
   const selectedTheme = themes.includes(theme) ? theme : DEFAULT_THEME
   const themeLabel = (key: string) => defaultThemes[key] || key
   const isHexa = (key: string) => key.startsWith('heroicHexa')
@@ -63,35 +58,11 @@ export const ThemeSelector = () => {
     <p>{t('help.content.customThemesPath')}</p>
   )
 
-  // load themes from the custom themes path
-  const loadThemes = async () => {
-    const themes = await window.api.getCustomThemes()
-    setThemes([...Object.keys(defaultThemes), ...themes])
-  }
-
-  // update config, update component state, reload themes
-  const updatePath = async (path: string) => {
-    if (!appConfig) {
-      return
-    }
-
-    const newAppConfig = { ...appConfig, customThemesPath: path }
-    setThemesPath(path)
-    await writeConfig({ appName: 'default', config: newAppConfig })
-    setAppConfig(newAppConfig)
-    loadThemes()
-  }
-
   useEffect(() => {
-    const getPath = async () => {
-      const config = await window.api.requestAppSettings()
-      setAppConfig(config)
-      setThemesPath(config.customThemesPath || '')
-      loadThemes()
-    }
-
-    getPath()
-  }, [])
+    void window.api
+      .getCustomThemes()
+      .then((custom) => setThemes([...Object.keys(defaultThemes), ...custom]))
+  }, [themesPath])
 
   return (
     <>
@@ -113,7 +84,7 @@ export const ThemeSelector = () => {
         htmlId="custom_themes_path"
         placeholder={t('placeholder.custom_themes_path')}
         path={themesPath}
-        onPathChange={updatePath}
+        onPathChange={setThemesPath}
         pathDialogTitle={t('box.default-install-path')}
         type="directory"
         info={

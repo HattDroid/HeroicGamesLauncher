@@ -190,23 +190,14 @@ export default function PresetPicker({
   useEffect(() => {
     let cancelled = false
 
-    const loadArtwork = async () => {
-      const entries = await Promise.all(
-        availablePresets.map(async (preset) => {
-          try {
-            const art = await window.api.getSideloadPresetArtwork(preset.id)
-            return [preset.id, art.square] as const
-          } catch {
-            return [preset.id, ''] as const
-          }
+    for (const { id } of availablePresets) {
+      window.api
+        .getSideloadPresetArtwork(id)
+        .then(({ square }) => {
+          if (!cancelled) setArtwork((others) => ({ ...others, [id]: square }))
         })
-      )
-      if (!cancelled) {
-        setArtwork(Object.fromEntries(entries))
-      }
+        .catch(() => {})
     }
-
-    void loadArtwork()
     return () => {
       cancelled = true
     }
