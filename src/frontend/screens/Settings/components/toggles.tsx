@@ -304,15 +304,9 @@ export const StartInTray = toggle(
   { off: withoutTray, disabled: ({ isOn }) => !isOn('exitToTray') }
 )
 
-export const UseDarkTrayIcon = toggle(
-  'darkTrayIcon',
-  'changeTrayColor',
-  (t) => ({
-    title: t('setting.darktray'),
-    description: t('setting.darktrayicon.description')
-  }),
-  { after: () => window.api.changeTrayColor() }
-)
+export const LightIcon = toggle('lightIcon', 'lightIcon', (t) => ({
+  title: t('setting.program-icon.light')
+}))
 
 export const StartInConsoleMode = toggle(
   'startInConsoleMode',

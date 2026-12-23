@@ -25,7 +25,6 @@ import {
   StartInConsoleMode,
   StartInTray,
   SteamShortcuts,
-  UseDarkTrayIcon,
   UseFramelessWindow
 } from '../components/toggles'
 import {
@@ -62,12 +61,12 @@ import ContextProvider from 'frontend/state/ContextProvider'
 import {
   DefaultInstallPath,
   DownloadUnits,
-  IconColors,
   LaunchDelay,
   LibraryTopSection,
   Logo,
   MaxRecentGames,
   MaxWorkers,
+  ProgramIcon,
   SteamPlatformSwitchInstall,
   WinePrefixesBasePath
 } from '../components/general'
@@ -186,7 +185,7 @@ export function GeneralSettings() {
       <SettingsCard glyph={Monitor} title={t('settings.section.appearance')}>
         <ThemeSelector />
         <Logo />
-        <IconColors />
+        <ProgramIcon />
         <UseFramelessWindow />
         <LibraryTopSection />
         <MaxRecentGames />
@@ -222,7 +221,6 @@ export function GeneralSettings() {
         <NoTrayIcon />
         <ExitToTray />
         <StartInTray />
-        <UseDarkTrayIcon />
         <StartInConsoleMode />
         <RememberConsoleMode />
         <HideChangelogOnStartup />

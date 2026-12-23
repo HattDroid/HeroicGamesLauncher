@@ -723,7 +723,6 @@
       "crossover-version": "Crossover-/Wine-verzió",
       "custom_themes_path": "Egyéni témaútvonalak",
       "customWineProton": "Egyéni Wine-/Proton-útvonalak",
-      "darktray": "Sötét tálcaikon használata",
       "default-install-path": "Alapértelmezett telepítési útvonal",
       "default-steam-path": "A Steam alapértelmezett elérési útja",
       "defaultWinePrefix": "Mappa beállítása az új Wine-környezeteknek",
@@ -934,9 +933,6 @@
       },
       "allow-broken-anticheat": {
         "description": "Olyan játékok telepítésének engedélyezése, amelyek csalás elleni védelme ismerten nem működik ezen a rendszeren"
-      },
-      "darktrayicon": {
-        "description": "A tálcaikon sötét változatának használata, amely világos paneleken jobban látható"
       },
       "disableController": {
         "description": "A Zero ne reagáljon játékvezérlő-bemenetre"

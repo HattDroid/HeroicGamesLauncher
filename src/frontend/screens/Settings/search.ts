@@ -58,7 +58,8 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     undefined,
     ['setting.select_theme', 'theme_selector'],
     ['setting.logo.title', 'logo_selector'],
-    ['setting.icon-colors.title', 'icon_colors_selector', 'win32'],
+    ['setting.program-icon.title', 'programIconColor', 'win32'],
+    ['setting.program-icon.light', 'lightIcon', 'win32'],
     ['setting.custom_themes_path', 'custom_themes_path'],
     ['setting.frameless-window.description', 'framelessWindow'],
     ['setting.library_top_section', 'library_top_section_selector'],
@@ -102,7 +103,6 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     ['setting.no-tray-icon', 'noTrayIcon'],
     ['setting.exit-to-tray', 'exitToTray'],
     ['setting.start-in-tray', 'startInTray'],
-    ['setting.darktray', 'changeTrayColor'],
     ['setting.start-in-console-mode', 'startInConsoleMode'],
     ['setting.remember-console-mode', 'rememberConsoleMode'],
     ['setting.hideChangelogsOnStartup', 'hideChangelogsOnStartup']

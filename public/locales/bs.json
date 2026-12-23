@@ -364,7 +364,6 @@
       "change-target-exe": "Odaberite alternativni EXE za pokretanje",
       "crossover-version": "Crossover/Wine verzija",
       "customWineProton": "Prilagođeni putevi za Wine/Proton",
-      "darktray": "Koristite Dark Tray ikonu",
       "default-install-path": "Zadani instalacijski put",
       "default-steam-path": "Zadana staza Steam-a",
       "defaultWinePrefix": "Postavite mapu za nove Wine prefikse",

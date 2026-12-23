@@ -725,7 +725,6 @@
       "crossover-version": "Версія Crossover/Wine",
       "custom_themes_path": "Шлях до користувацьких тем",
       "customWineProton": "Інші шляхи до Wine/Proton",
-      "darktray": "Використовувати темну піктограму на панелі",
       "default-install-path": "Стандартний шлях встановлення",
       "default-steam-path": "Стандартний шлях Steam",
       "defaultWinePrefix": "Вибрати теку для нових префіксів Wine",
@@ -935,9 +934,6 @@
       },
       "allow-broken-anticheat": {
         "description": "Встановлювати ігри, навіть якщо відомо, що їхній античит не працює на цій системі"
-      },
-      "darktrayicon": {
-        "description": "Використовувати темний варіант значка в лотку, краще на світлих панелях"
       },
       "disable-gog-presence": {
         "description": "Не показувати друзям, у яку гру з GOG ви зараз граєте"

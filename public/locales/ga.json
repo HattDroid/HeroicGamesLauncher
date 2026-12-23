@@ -383,7 +383,6 @@
       "crossover-version": "Leagan Trasnaithe/Wine",
       "custom_themes_path": "Cosán Téamaí Saincheaptha",
       "customWineProton": "Cosáin Saincheaptha Wine/Proton",
-      "darktray": "Úsáid Deilbhín Tráidire Dorcha",
       "default-install-path": "Cosán Suiteála Réamhshocraithe",
       "default-steam-path": "Cosán réamhshocraithe Steam",
       "defaultWinePrefix": "Socraigh Fillteán le haghaidh Réimíreanna Wine nua",
@@ -551,9 +550,6 @@
       },
       "allow-broken-anticheat": {
         "description": "Suiteáil teidil fiú nuair is eol nach n-oibríonn a gcóras frith-aicearra ar an gcóras seo"
-      },
-      "darktrayicon": {
-        "description": "Úsáid an leagan dorcha de dheilbhín an tráidire; tá sé níos fearr ar phainéil éadroma"
       },
       "disable-gog-presence": {
         "description": "Ná roinn leis do chairde cén cluiche GOG atá á imirt agat"

@@ -989,3 +989,31 @@ details {
     padding: 0 0.5rem;
   }
 }
+
+.ProgramIcon {
+  .ProgramIcon__preview {
+    --logo-light: rgb(
+      from var(--logo-mark) calc(r + 44) calc(g + 44) calc(b + 44)
+    );
+
+    display: flex;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 2px;
+    background: #0e0c0f;
+
+    &.light {
+      background: #f4f1ee;
+    }
+  }
+
+  input {
+    width: 48px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+}

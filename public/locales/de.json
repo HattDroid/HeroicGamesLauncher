@@ -602,7 +602,6 @@
       "crossover-version": "Crossover-/Wine-Version",
       "custom_themes_path": "Pfad für benutzerdefinierte Designs",
       "customWineProton": "Wähle die Wine- oder Proton-Binärdatei",
-      "darktray": "Dunkles Taskleistensymbol verwenden",
       "default-install-path": "Standard-Installationspfad",
       "default-steam-path": "Standard-Steam-Pfad",
       "defaultWinePrefix": "Ordner für neue Wine-Präfixe festlegen",

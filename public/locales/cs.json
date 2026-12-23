@@ -706,7 +706,6 @@
       "crossover-version": "Verze Crossover/Wine",
       "custom_themes_path": "Vlastní cesta k motivům",
       "customWineProton": "Vlastní cesty pro Wine/Proton",
-      "darktray": "Použít tmavou ikonu v systémové oblasti",
       "default-install-path": "Výchozí cesta pro instalaci",
       "default-steam-path": "Výchozí cesta služby Steam",
       "defaultWinePrefix": "Nastavit složku pro nové Prefixy Wine",
@@ -915,9 +914,6 @@
       },
       "allow-broken-anticheat": {
         "description": "Nainstalovat tituly i v případě, že je známo, že jejich systém proti cheatování na tomto systému nefunguje"
-      },
-      "darktrayicon": {
-        "description": "Použijte tmavou verzi ikony v systémové liště, která lépe vynikne na světlých panelech"
       },
       "disable-gog-presence": {
         "description": "Přestaňte sdílet se svými přáteli, kterou hru z GOG právě hrajete"

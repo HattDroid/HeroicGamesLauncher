@@ -440,7 +440,6 @@
       "crossover-version": "Crossover/Wine 版本",
       "custom_themes_path": "自訂主題路徑",
       "customWineProton": "自訂 Wine/Proton 路徑",
-      "darktray": "使用暗色系統列圖示",
       "default-install-path": "預設安裝路徑",
       "default-steam-path": "預設 Steam 路徑",
       "defaultWinePrefix": "為新的 Wine Prefix 設定資料夾",

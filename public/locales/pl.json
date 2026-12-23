@@ -725,7 +725,6 @@
       "crossover-version": "Wersja Crossover/Wine",
       "custom_themes_path": "Ścieżka motywów niestandardowych",
       "customWineProton": "Niestandardowe ścieżki Wine/Proton",
-      "darktray": "Użyj ciemnej ikony w zasobniku systemowym",
       "default-install-path": "Domyślna ścieżka instalacji",
       "default-steam-path": "Domyślna ścieżka Steam",
       "defaultWinePrefix": "Wybierz folder dla nowych prefiksów Wine",
@@ -936,9 +935,6 @@
       },
       "allow-broken-anticheat": {
         "description": "Instaluj gry, nawet jeśli wiadomo, że ich antycheat nie działa na tym systemie"
-      },
-      "darktrayicon": {
-        "description": "Użyj ciemnego wariantu ikony na pasku zadań (wygląda ona lepiej w jasnych motywach)"
       },
       "disable-gog-presence": {
         "description": "Nie udostępniaj informacji o ogrywanej grze znajomym na GOG-u"

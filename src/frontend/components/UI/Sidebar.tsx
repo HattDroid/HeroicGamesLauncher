@@ -40,7 +40,7 @@ import {
 } from 'frontend/components/Tour'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
-import ZeroIcon from 'frontend/assets/zero-icon.svg?react'
+import ZeroIcon from 'frontend/components/UI/ZeroIcon'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { WebviewTag } from 'electron'
 

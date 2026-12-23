@@ -11,7 +11,17 @@ import {
   SettingRow,
   TextInputField
 } from 'frontend/components/UI'
-import { useContext, useEffect, useState, ChangeEvent } from 'react'
+import {
+  useContext,
+  useEffect,
+  useState,
+  type ChangeEvent,
+  type CSSProperties
+} from 'react'
+import classNames from 'classnames'
+import { defaultIconColor } from 'common/logo'
+import ZeroIcon from 'frontend/components/UI/ZeroIcon'
+import { LightIcon } from './toggles'
 import ContextProvider from 'frontend/state/ContextProvider'
 import {
   LibraryTopSectionOptions,
@@ -123,8 +133,6 @@ export const Logo = () => {
     const newLogo = event.target.value as typeof logo
     setLogo(newLogo)
     document.documentElement.dataset.logo = newLogo
-    // Also for the icon of the window
-    window.api.changeTrayColor()
   }
 
   return (
@@ -141,28 +149,54 @@ export const Logo = () => {
   )
 }
 
-export const IconColors = () => {
+export const ProgramIcon = () => {
   const { t } = useTranslation()
   const { platform } = useContext(ContextProvider)
-  const [colors, setColors] = useSetting('iconColors', 'red-on-black')
+  const [savedColor, saveColor] = useSetting('iconColor', defaultIconColor)
+  const [isLight] = useSetting('lightIcon', false)
+  const [color, setColor] = useState(savedColor)
+
+  useEffect(() => setColor(savedColor), [savedColor])
+
+  // The picker reports every colour the pointer moves over
+  useEffect(() => {
+    if (color === savedColor) return
+    const timer = setTimeout(() => saveColor(color), 400)
+    return () => clearTimeout(timer)
+  }, [color, savedColor])
 
   if (platform !== 'win32') return <></>
 
   return (
-    <SelectField
-      label={t('setting.icon-colors.title')}
-      description={t('setting.icon-colors.description')}
-      htmlId="icon_colors_selector"
-      onChange={(event) => {
-        setColors(event.target.value as typeof colors)
-        window.api.changeTrayColor()
-      }}
-      value={colors}
-    >
-      <option value="red-on-black">{t('setting.icon-colors.red')}</option>
-      <option value="white-on-black">{t('setting.icon-colors.white')}</option>
-      <option value="black-on-white">{t('setting.icon-colors.black')}</option>
-    </SelectField>
+    <>
+      <SettingRow
+        label={t('setting.program-icon.title')}
+        description={t('setting.program-icon.description')}
+        htmlFor="programIconColor"
+        className="ProgramIcon"
+      >
+        <span
+          className={classNames('ProgramIcon__preview', { light: isLight })}
+          style={{ '--logo-mark': color } as CSSProperties}
+        >
+          <ZeroIcon />
+        </span>
+        <input
+          id="programIconColor"
+          type="color"
+          value={color}
+          onChange={(event) => setColor(event.target.value)}
+        />
+        <Button
+          variant="secondary"
+          disabled={color === defaultIconColor}
+          onClick={() => setColor(defaultIconColor)}
+        >
+          {t('setting.program-icon.reset')}
+        </Button>
+      </SettingRow>
+      <LightIcon />
+    </>
   )
 }
 

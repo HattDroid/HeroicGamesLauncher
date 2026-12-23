@@ -20,7 +20,7 @@ import {
 } from 'lucide-react'
 
 import type { GameInfo, Runner, Status } from 'common/types'
-import ZeroIcon from 'frontend/assets/zero-icon.svg?react'
+import ZeroIcon from 'frontend/components/UI/ZeroIcon'
 import { ButtonGlyph, CachedImage, Icon } from 'frontend/components/UI'
 import { getProgress, sendKill, shortStoreNames } from 'frontend/helpers'
 import { timestampStore } from 'frontend/helpers/electronStores'

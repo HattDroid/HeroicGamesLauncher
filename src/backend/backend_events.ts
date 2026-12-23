@@ -12,6 +12,7 @@ type BackendEvents = {
   gameStatusUpdate: (payload: GameStatus) => void
   recentGamesChanged: (recentGames: RecentGame[]) => void
   languageChanged: () => void
+  programIconChanged: () => void
   settingChanged: (obj: {
     key: string
     oldValue: unknown

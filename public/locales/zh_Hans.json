@@ -710,7 +710,6 @@
       "crossover-version": "Crossover/Wine 版本",
       "custom_themes_path": "自定义主题路径",
       "customWineProton": "自定义 Wine/Proton 路径",
-      "darktray": "使用深色托盘图标",
       "default-install-path": "默认安装路径",
       "default-steam-path": "默认 Steam 路径",
       "defaultWinePrefix": "指定新的 Wine 前缀所在目录",
@@ -950,9 +949,6 @@
       "disableDiscounts": "停用“优惠”页",
       "dxfpslimit-description": "限制 DirectX 游戏帧率，以减少发热量和功耗",
       "gamepad-initial-repeat-delay": "手柄输入初始重复延迟",
-      "darktrayicon": {
-        "description": "使用深色版本的托盘图标，在浅色面板上效果更佳"
-      },
       "download-no-https-description": "获取游戏文件时不使用 HTTPS 加密传输。这在通过本地网络传输 CDN 缓存的游戏文件时很有用",
       "discordRPC-description": "在 Discord 个人资料中展示你正在玩的游戏",
       "preferSystemLibs-description": "请使用系统上已安装的库，而不是捆绑的库。",

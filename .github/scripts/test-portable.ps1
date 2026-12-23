@@ -19,7 +19,6 @@ $exe = "$root\Zero.exe"
 $top = (Get-ChildItem $root).Name -join ', '
 if ($top -ne 'Zero.exe, zero_files' -and $top -ne 'zero_files, Zero.exe') { Note 'error' "The top folder has more than two items: $top"; exit 1 }
 $data = "$root\data"
-if (@(Get-ChildItem "$root\zero_files\icons\*.ico").Count -ne 9) { Note 'error' 'The program icons are missing'; exit 1 }
 Note 'notice' ('{0:N0} MB unpacked' -f ((Get-ChildItem -Recurse $root | Measure-Object Length -Sum).Sum / 1MB))
 $largest = Get-ChildItem -Recurse -File $root | Sort-Object Length -Descending | Select-Object -First 22 |
   ForEach-Object { '{0,6:N1} MB  {1}' -f ($_.Length / 1MB), $_.FullName.Substring($root.Length + 1) }
@@ -181,7 +180,23 @@ Note 'notice' "ok  no graphics crashes counted after 7 launches`n$history"
 Get-Process Zero | Stop-Process -Force
 Start-Sleep 2
 
-# 7. Nothing written outside the folder
+# 7. The icon from the settings ends up in Zero.exe, which still works
+$before = (Get-FileHash $exe).Hash
+$settings = "$data\heroic\config.json"
+$config = if (Test-Path $settings) { Get-Content -Raw $settings | ConvertFrom-Json -AsHashtable } else { @{ version = 'v0'; defaultSettings = @{} } }
+$config.defaultSettings.iconColor = '#2f7fe0'
+$config | ConvertTo-Json -Depth 20 | Set-Content $settings
+Start-Process $exe
+if (-not (WaitFor 60 { (Get-FileHash $exe -ErrorAction Ignore).Hash -notin $before, $null })) { Fail 'Zero.exe did not get the icon from the settings' }
+Get-Process Zero | Stop-Process -Force
+Start-Sleep 2
+Start-Process $exe
+if (-not (WaitFor 60 { (Renderers) -ge 1 })) { Fail 'Zero.exe does not start with another icon' }
+Get-Process Zero | Stop-Process -Force
+Start-Sleep 2
+Note 'notice' 'ok  Zero.exe takes the icon from the settings and still starts'
+
+# 8. Nothing written outside the folder
 $leaks = @("$env:APPDATA\heroic", "$env:APPDATA\Heroic Games Launcher", "$env:LOCALAPPDATA\Heroic", "$env:APPDATA\Zero*", "$env:LOCALAPPDATA\Zero*",
   "$env:USERPROFILE\Games\Heroic", 'HKCU:\Software\Classes\heroic') | Where-Object { Test-Path $_ }
 if ($leaks) { Get-ChildItem -Recurse $leaks -ErrorAction Ignore | Select-Object -First 20 | Out-String | Write-Host; Fail "written outside the app folder: $leaks" }

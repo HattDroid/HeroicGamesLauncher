@@ -518,7 +518,6 @@
       "crossover-version": "Versione di Crossover/Wine",
       "custom_themes_path": "Percorso Temi Personalizzati",
       "customWineProton": "Percorsi di Wine/Proton personalizzati",
-      "darktray": "Usa l'icona scura della barra delle applicazioni",
       "default-install-path": "Percorso d'installazione predefinito",
       "default-steam-path": "Percorso Predefinito di Steam",
       "defaultWinePrefix": "Imposta cartella per i nuovi prefissi Wine",

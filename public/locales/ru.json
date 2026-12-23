@@ -565,7 +565,6 @@
       "crossover-version": "Версия Crossover/Wine",
       "custom_themes_path": "Путь к пользовательским темам",
       "customWineProton": "Пользовательские пути Wine/Proton",
-      "darktray": "Использовать темную иконку в трее",
       "default-install-path": "Стандартный путь установки",
       "default-steam-path": "Путь к Steam по умолчанию",
       "defaultWinePrefix": "Указать папку для новых префиксов Wine",

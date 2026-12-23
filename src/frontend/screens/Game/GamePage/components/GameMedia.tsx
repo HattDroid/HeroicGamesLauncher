@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { GameInfo } from 'common/types'
 import { Carousel, StoreBadge } from 'frontend/components/UI'
 import type { CarouselImage } from 'frontend/components/UI/Carousel'
-import ZeroIcon from 'frontend/assets/zero-icon.svg?react'
+import ZeroIcon from 'frontend/components/UI/ZeroIcon'
 import { createNewWindow, getStoreName } from 'frontend/helpers'
 import GameContext from '../../GameContext'
 

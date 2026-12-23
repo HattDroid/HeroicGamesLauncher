@@ -8,23 +8,20 @@ files:
   - build/**/*
   - node_modules/**/*
   - '!build/bin/*'
-  - '!build/icons/*'
+  - '!build/program.ico'
 
 # The licence of Zero, and of Legendary
 extraFiles:
   - COPYING
-  # For the taskbar, and for shortcuts people make themselves
-  - from: public/icons
-    to: icons
 
 asarUnpack:
-  - build/icon*.png
+  - build/icon.png
   - build/bin/**/*
   - build/preload/webviewPreload.js
 
 win:
   executableName: Zero
-  icon: public/icons/worn-red-on-black.ico
+  icon: public/program.ico
   target:
     - dir
   files:

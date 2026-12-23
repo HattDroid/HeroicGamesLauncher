@@ -196,7 +196,6 @@ export default {
   getLatestEosOverlayVersion: makeHandlerInvoker('getLatestEosOverlayVersion'),
   removeEosOverlay: makeHandlerInvoker('removeEosOverlay'),
   updateEosOverlayInfo: makeHandlerInvoker('updateEosOverlayInfo'),
-  changeTrayColor: makeListenerCaller('changeTrayColor'),
   getMaxCpus: makeHandlerInvoker('getMaxCpus'),
   egsSync: makeHandlerInvoker('egsSync'),
   showLogFileInFolder: makeListenerCaller('showLogFileInFolder'),

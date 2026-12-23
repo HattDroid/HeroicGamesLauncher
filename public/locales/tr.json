@@ -639,7 +639,6 @@
       "crossover-version": "Crossover/Wine Sürümü",
       "custom_themes_path": "Özel Temaların Yolu",
       "customWineProton": "Özel Wine/Proton Yolları",
-      "darktray": "Koyu tepsi simgesi kullan",
       "default-install-path": "Öntanımlı Kurulum Yolu",
       "default-steam-path": "Varsayılan Steam Yolu",
       "defaultWinePrefix": "Yeni Wine Prefix'leri için Klasörü Ayarla",
@@ -884,9 +883,6 @@
       "disableDiscounts": "Fırsatlar sayfasını devre dışı bırak",
       "exit-to-tray-description": "Zero'i kapatmak yerine sistem tepsisinde çalışmaya devam ettir",
       "dxfpslimit-description": "Isıyı ve güç tüketimini azaltmak için DirectX oyunlarının kare hızını sınırla",
-      "darktrayicon": {
-        "description": "Tepsi simgesinin koyu sürümünü kullan; açık renkli panellerde daha iyi görünür"
-      },
       "download-no-https-description": "Oyun dosyalarını alırken HTTPS'i atla; yerel bir CDN önbelleğiyle kullanışlıdır",
       "discordRPC-description": "Oynadığınız oyunu Discord profilinizde göster",
       "preferSystemLibs-description": "Paketle gelen kütüphaneler yerine sisteminizde kurulu kütüphaneleri kullan",

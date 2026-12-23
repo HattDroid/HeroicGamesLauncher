@@ -719,7 +719,6 @@
       "crossover-version": "Crossoveri/Wine'i versioon",
       "custom_themes_path": "Kohandatud teemade asukoht",
       "customWineProton": "Kohandatud Wine/Proton teed",
-      "darktray": "Kasuta tumedat süsteemisalve ikooni",
       "default-install-path": "Vaikimisi paigaldustee",
       "default-steam-path": "Steami vaiketee",
       "defaultWinePrefix": "Määrake uute Wine'i prefikside jaoks kaust",
@@ -930,9 +929,6 @@
       },
       "allow-broken-anticheat": {
         "description": "Paigalda mänge ka siis, kui on teada, et nende sohivastane tarkvara sellel süsteemil ei toimi"
-      },
-      "darktrayicon": {
-        "description": "Kasuta süsteemisalve ikooni tumedat varianti, mis näeb heledas parem välja"
       },
       "disable-gog-presence": {
         "description": "Ära enam jaga sõpradega, millist GOG-i mängu te mängite"

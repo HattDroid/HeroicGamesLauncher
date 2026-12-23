@@ -541,7 +541,6 @@
       "crossover-version": "Versión de Crossover/Wine",
       "custom_themes_path": "Ruta dos temas personalizados",
       "customWineProton": "Rutas personalizadas de Wine e Proton",
-      "darktray": "Usar icona escura na bandexa do sistema",
       "default-install-path": "Ruta de instalación predeterminada",
       "default-steam-path": "Ruta de Steam por defecto",
       "defaultWinePrefix": "Estabelecer cartafol para os prefixos de Wine",

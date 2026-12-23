@@ -557,7 +557,6 @@
       "crossover-version": "Crossover-versjon",
       "custom_themes_path": "Stil til egendefinerte temaer",
       "customWineProton": "Egendefinerte Wine-/Proton-stier",
-      "darktray": "Bruk mørkt skuff-ikon",
       "default-install-path": "Standard installasjonsbane",
       "default-steam-path": "Standard Steam-bane",
       "defaultWinePrefix": "Angi mappe for nye Wine-prefikser",
@@ -754,9 +753,6 @@
       },
       "allow-broken-anticheat": {
         "description": "Installer spill selv om det er kjent at anticheat hindrer det i å fungere på dette systemet"
-      },
-      "darktrayicon": {
-        "description": "Bruk den mørke varianten av skuffikonet, fungerer bedre på lyse paneler"
       },
       "disable-gog-presence": {
         "description": "Ikke del hvilket GOG-spill du spiller med vennene dine"

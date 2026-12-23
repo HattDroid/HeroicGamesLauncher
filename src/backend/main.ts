@@ -128,7 +128,8 @@ import {
   getSaveBackups,
   restoreSaveBackupById
 } from './cloud_saves/backup'
-import { initTrayIcon, setWindowIcon } from './tray_icon/tray_icon'
+import { initTrayIcon } from './tray_icon/tray_icon'
+import { initProgramIcon } from './program_icon'
 import { createMainWindow, getMainWindow, isFrameless } from './main_window'
 import { initWindowSuspend, onInterfaceReady } from './window_suspend'
 
@@ -222,7 +223,7 @@ async function initializeWindow(): Promise<BrowserWindow> {
 
   const globalConf = GlobalConfig.get().getSettings()
 
-  setWindowIcon(mainWindow)
+  initProgramIcon(mainWindow)
   app.commandLine.appendSwitch('enable-spatial-navigation')
 
   mainWindow.on('close', async (e) => {

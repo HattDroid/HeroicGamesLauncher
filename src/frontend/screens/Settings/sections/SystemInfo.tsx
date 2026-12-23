@@ -9,7 +9,7 @@ import {
 } from 'frontend/components/UI'
 import type { SystemInformation } from 'backend/utils/systeminfo'
 import { useTranslation } from 'react-i18next'
-import ZeroIcon from 'frontend/assets/zero-icon.svg?react'
+import ZeroIcon from 'frontend/components/UI/ZeroIcon'
 import { useAwaited } from 'frontend/hooks'
 import SteamDeckLogo from 'frontend/assets/steam-deck-logo.svg?react'
 

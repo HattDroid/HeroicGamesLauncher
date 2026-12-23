@@ -184,32 +184,10 @@ describe('TrayIcon', () => {
     // the mock returns the icon path, the width, and the height
     it('shows different size per platform', () => {
       let icon = testingExportsTrayIcon.getIcon('linux')
-      expect(icon).toMatch(/.*icon-light.png width=32 height=32/)
+      expect(icon).toMatch(/.*icon.png width=32 height=32/)
 
       icon = testingExportsTrayIcon.getIcon('darwin')
-      expect(icon).toMatch(/.*icon-light.png width=20 height=20/)
-    })
-
-    it('can show dark or light icon', () => {
-      GlobalConfig.setConfigValue('darkTrayIcon', true)
-
-      let icon = testingExportsTrayIcon.getIcon()
-      expect(icon).toMatch(/.*icon-dark.png/)
-
-      GlobalConfig.setConfigValue('darkTrayIcon', false)
-
-      icon = testingExportsTrayIcon.getIcon()
-      expect(icon).toMatch(/.*icon-light.png/)
-    })
-
-    it.each([
-      ['clean', 'icon-clean-light.png'],
-      ['worn', 'icon-light.png'],
-      ['cut', 'icon-cut-light.png']
-    ])('can show the %s logo', (logo, file) => {
-      GlobalConfig.setConfigValue('logo', logo)
-      expect(testingExportsTrayIcon.getIcon()).toContain(file)
-      GlobalConfig.setConfigValue('logo', undefined)
+      expect(icon).toMatch(/.*icon.png width=20 height=20/)
     })
   })
 })

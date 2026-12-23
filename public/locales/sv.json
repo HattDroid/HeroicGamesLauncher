@@ -614,7 +614,6 @@
       "crossover-version": "Version av CrossOver eller Wine",
       "custom_themes_path": "Sökväg till anpassade teman",
       "customWineProton": "Anpassade sökvägar till Wine och Proton",
-      "darktray": "Använd mörk ikon i systemfältet",
       "default-install-path": "Standardsökväg för spelinstallationer",
       "default-steam-path": "Standardsökväg till Steam",
       "defaultWinePrefix": "Välj mapp för nya Wine-prefix",
@@ -859,9 +858,6 @@
       "exit-to-tray-description": "Låt Zero fortsätta att köras i systemfältet när du stänger fönstret",
       "dxfpslimit-description": "Begränsa bildfrekvensen för DirectX-spel för att minska värmeutveckling och strömförbrukning",
       "gamepad-initial-repeat-delay": "Fördröjning före första upprepningen av ett knapptryck på handkontrollen",
-      "darktrayicon": {
-        "description": "Använd den mörka ikonen i systemfältet så att den syns bättre på ljusa paneler"
-      },
       "download-no-https-description": "Hämta spelfiler utan HTTPS, till exempel när du använder en lokal CDN-cache",
       "discordRPC-description": "Visa spelet du spelar på din Discord-profil",
       "preferSystemLibs-description": "Använd biblioteken som är installerade på systemet i stället för de medföljande",

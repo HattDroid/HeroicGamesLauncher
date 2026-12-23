@@ -514,7 +514,6 @@
       "crossover-version": "크로스오버/와인 버전",
       "custom_themes_path": "커스텀 테마 경로",
       "customWineProton": "커스텀 와인/프로톤 경로",
-      "darktray": "어두운 트레이 아이콘 사용",
       "default-install-path": "기본 설치 경로",
       "default-steam-path": "기본 스팀 경로",
       "defaultWinePrefix": "새 와인 설치 경로 폴더 설정",

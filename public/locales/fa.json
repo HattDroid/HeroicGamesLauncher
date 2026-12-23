@@ -433,7 +433,6 @@
       "crossover-version": "نسخه Crossover/Wine",
       "custom_themes_path": "مسیر تم های شخصی سازی شده",
       "customWineProton": "مسیرهای سفارشی Wine/Proton",
-      "darktray": "استفاده از آیکون میزکار تاریک",
       "default-install-path": "محل پیشفرض نصب",
       "default-steam-path": "مسیر پیش فرض استیم",
       "defaultWinePrefix": "تنظیم پوشه برای Wine Prefix جدید",

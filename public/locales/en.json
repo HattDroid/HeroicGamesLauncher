@@ -1261,10 +1261,6 @@
       },
       "custom_themes_path": "Custom themes path",
       "customWineProton": "Custom Wine/Proton paths",
-      "darktray": "Use dark tray icon",
-      "darktrayicon": {
-        "description": "Use the dark variant of the tray icon, better on light panels"
-      },
       "default-install-path": "Default installation path",
       "default-steam-path": "Default Steam path",
       "defaultWinePrefix": "Set folder for new Wine prefixes",
@@ -1379,13 +1375,6 @@
       "hide-window-on-protocol-launch": "Hide Zero window when launching games from heroic:// links",
       "hideChangelogsOnStartup": "Don't show changelogs on startup",
       "hideChangelogsOnStartup-description": "Skip the release notes shown after Zero updates",
-      "icon-colors": {
-        "black": "Black on white",
-        "description": "For the taskbar. If Zero is already pinned there, unpin it and pin it again while it runs. For a desktop shortcut, pick a file from zero_files\\icons in its properties.",
-        "red": "Red on black",
-        "title": "Program icon",
-        "white": "White on black"
-      },
       "ignoreGameUpdates": "Ignore game updates",
       "ignoreGameUpdates-description": "Never update this game, even when a new version is available",
       "itchio-collections": {
@@ -1632,7 +1621,13 @@
       "wow64": {
         "description": "Run 32-bit games inside a 64-bit prefix, no separate prefix needed"
       },
-      "WoW64": "Force new WoW64 mode"
+      "WoW64": "Force new WoW64 mode",
+      "program-icon": {
+        "description": "For the window, the taskbar, the icon next to the clock and Zero.exe. If Zero is already pinned to the taskbar, unpin it and pin it again.",
+        "light": "Light background for the program icon",
+        "reset": "Back to red",
+        "title": "Program icon"
+      }
     },
     "settings": {
       "advanced": {

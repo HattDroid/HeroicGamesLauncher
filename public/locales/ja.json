@@ -551,7 +551,6 @@
       "crossover-version": "CrossOver/Wineバージョン",
       "custom_themes_path": "カスタムテーマパス",
       "customWineProton": "カスタムWine/Protonパス",
-      "darktray": "ダークトレイアイコンを使用",
       "default-install-path": "デフォルトのインストール場所のパス",
       "default-steam-path": "デフォルトのSteamパス",
       "defaultWinePrefix": "新しいWine環境のフォルダを設定",
