@@ -615,14 +615,6 @@ xl	23.04	1.44
   --blur-light: 4px;
 }
 
-// Example breakpoint
-// @media screen and (max-width: 800px) {
-//   :root {
-//     font-size: 16px;
-//     --text-scale-ratio: 1.2;
-//   }
-// }
-
 // this fixes a problem with an extra horizontal scrollbar when
 // a vertical scrollbar is displayed, don't change
 html {
@@ -820,11 +812,6 @@ body {
   --border-success: color-mix(in oklab, var(--role-success) 46%, transparent);
   --border-info: color-mix(in oklab, var(--role-info) 46%, transparent);
 
-  --gradient-brand: linear-gradient(
-    100deg,
-    var(--role-brand) 0%,
-    var(--accent-overlay, var(--role-accent)) 100%
-  );
   --scrollbar-size: 10px;
   --scrollbar-radius: 999px;
   --scrollbar-inset: 2px;

@@ -100,7 +100,8 @@ import { stopAureliaDaemonOnExit } from './storeManagers/steam/aurelia'
 import { Game } from 'common/types/game_manager'
 import { getKnownFixesFor } from './known_fixes/utils'
 
-let powerDisplayId: number | null
+// The first id is 0
+let powerDisplayId: number | undefined
 
 const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
   appName,
@@ -194,12 +195,6 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
     mainWindow.hide()
   }
 
-  // Prevent display from sleep
-  if (!powerDisplayId) {
-    logInfo('Preventing display from sleep', LogPrefix.Backend)
-    powerDisplayId = powerSaveBlocker.start('prevent-display-sleep')
-  }
-
   const logWriter = await createGameLogWriter(appName, runner)
 
   if (!gameSettings.verboseLogs) {
@@ -234,6 +229,12 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
 
       return { status: 'error' }
     }
+  }
+
+  // Prevent display from sleep
+  if (powerDisplayId === undefined) {
+    logInfo('Preventing display from sleep', LogPrefix.Backend)
+    powerDisplayId = powerSaveBlocker.start('prevent-display-sleep')
   }
 
   // Browser games run inside Zero, there is nothing to make room for
@@ -287,10 +288,10 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
     await gogPresence.setPresence()
   }
   // Stop display sleep blocker
-  if (powerDisplayId !== null && powerDisplayId !== undefined) {
+  if (powerDisplayId !== undefined) {
     logInfo('Stopping Display Power Saver Blocker', LogPrefix.Backend)
     powerSaveBlocker.stop(powerDisplayId)
-    powerDisplayId = null
+    powerDisplayId = undefined
   }
 
   // Update playtime and last played date
@@ -498,11 +499,7 @@ async function prepareLaunch(
     'Launching',
     `"${gameInfo.title}" (${gameInfo.runner})`
   ])
-  const native = libraryManagerMap[gameInfo.runner]
-    .getGame(gameInfo.app_name)
-    .isNative()
-  await logWriter.logInfo(['Native?', native])
-
+  await logWriter.logInfo(['Native?', isNative])
 
   if (gameInfo.thirdPartyManagedApp) {
     if (!isWindows) {
@@ -537,7 +534,7 @@ async function prepareLaunch(
 
   await logWriter.logInfo([
     'Game Settings:',
-    filterGameSettingsForLog(gameSettings, !native),
+    filterGameSettingsForLog(gameSettings, !isNative),
     '\n',
     `Stored at: ${join(gamesConfigPath, gameInfo.app_name + '.json')}`,
     '\n\n'
@@ -1852,25 +1849,8 @@ function getRunnerCallWithoutCredentials(
     '-p',
     '--guard'
   ]) {
-    // PowerShell's argument formatting is quite different, instead of having
-    // arguments as members of `command`, they're all in one specific member
-    // (the one after "-ArgumentList")
-    if (runnerPath === 'powershell') {
-      const argumentListIndex = modifiedCommand.indexOf('-ArgumentList') + 1
-      if (!argumentListIndex) continue
-      modifiedCommand[argumentListIndex] = modifiedCommand[
-        argumentListIndex
-      ].replace(
-        new RegExp(`"${sensitiveArg}","(.*?)"`),
-        `"${sensitiveArg}","<redacted>"`
-      )
-    } else {
-      const sensitiveArgIndex = modifiedCommand.indexOf(sensitiveArg)
-      if (sensitiveArgIndex === -1) {
-        continue
-      }
-      modifiedCommand[sensitiveArgIndex + 1] = '<redacted>'
-    }
+    const index = modifiedCommand.indexOf(sensitiveArg)
+    if (index !== -1) modifiedCommand[index + 1] = '<redacted>'
   }
 
   // Only add variables if they aren't already defined in our own env
