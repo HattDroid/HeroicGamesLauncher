@@ -1,4 +1,4 @@
-# Zero Game Launcher
+# <img src="public/icon.png" alt="" width="40" align="top"> Zero Game Launcher
 
 From hero to Zero: the launcher that aims to take nothing from your game.
 
