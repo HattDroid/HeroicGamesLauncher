@@ -195,19 +195,9 @@ export default function SideloadDialog({
         } = info
 
         setSelectedExe(executable || launchUrl || '')
-
-        if (browserUrl) {
-          setGameUrl(browserUrl)
-        }
-
-        if (customUserAgent) {
-          setCustomUserAgent(customUserAgent)
-        }
-
-        if (launchFullScreen !== undefined) {
-          setLaunchFullScreen(launchFullScreen)
-        }
-
+        setGameUrl(browserUrl ?? '')
+        setCustomUserAgent(customUserAgent ?? '')
+        setLaunchFullScreen(launchFullScreen ?? false)
         setTitle(title)
         setImageUrl(art_square || '')
         setHeroUrl(art_cover && art_cover !== art_square ? art_cover : '')

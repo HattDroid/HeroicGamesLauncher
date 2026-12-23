@@ -414,22 +414,17 @@ export function WindowsSteamRuntime() {
   }, [])
 
   useEffect(() => {
-    if (platform === 'darwin') void refresh()
-  }, [platform, refresh])
-
-  useEffect(() => {
     if (platform !== 'darwin') return
+    void refresh()
     void window.api
       .getAlternativeWine()
       .then(setWines)
       .catch(() => setWines([]))
-  }, [platform])
+  }, [platform, refresh])
 
   useEffect(() => {
     if (
-      platform !== 'darwin' ||
-      !status ||
-      !status.supported ||
+      !status?.supported ||
       !status.installed ||
       status.loggedIn ||
       status.savedLogin ||
@@ -437,11 +432,9 @@ export function WindowsSteamRuntime() {
     ) {
       return
     }
-    const timer = setInterval(() => {
-      void refresh()
-    }, 3000)
+    const timer = setInterval(() => void refresh(), 3000)
     return () => clearInterval(timer)
-  }, [platform, status, refresh, signingIn])
+  }, [status, refresh, signingIn])
 
   if (platform !== 'darwin') return null
 

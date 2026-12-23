@@ -96,7 +96,6 @@ export interface ContextType {
     username?: string
     login: (url: string) => Promise<string>
     logout: () => Promise<void>
-    enabled: boolean
   }
   itchio: {
     library: GameInfo[]

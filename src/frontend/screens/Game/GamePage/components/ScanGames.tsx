@@ -246,11 +246,7 @@ function ScanGamesDialog({
                 ))}
               </ul>
             </div>
-            <Button
-              variant="dangerSubtle"
-              onClick={askRemoveMissing}
-              disabled={loading}
-            >
+            <Button variant="dangerSubtle" onClick={askRemoveMissing}>
               {t('scan-games.missing.remove')}
             </Button>
           </div>

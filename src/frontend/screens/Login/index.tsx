@@ -70,7 +70,7 @@ export default function Login() {
       user: amazon.username || 'Unknown',
       logout: amazon.logout
     },
-    zoom.enabled && {
+    {
       runner: 'zoom',
       title: t('login.title_zoom'),
       description: t('login.description_zoom'),

@@ -186,7 +186,7 @@ export default function ImagesStep({
             )}
           </div>
           <div
-            className={classNames('appImageContainer heroImageContainer', {
+            className={classNames('appImageContainer', {
               hasSgdbKey
             })}
             {...pressable(

@@ -40,7 +40,6 @@ body.midnightMirage {
   --body-background: var(--background-darker);
   --input-background: var(--background-lighter);
   --controller-hints-background: transparent;
-  --modal-background: var(--background-darker);
   --modal-border: var(--background);
   --search-bar-background: var(--neutral-02);
   --search-bar-border: var(--neutral-03);
@@ -134,7 +133,6 @@ body.heroicHexa {
   --controller-hints-background: transparent;
 
   --navbar-background: var(--color-hexa-warm-900);
-  --navbar-accent: var(--color-hexa-yellow-400);
   --sidebar-item-hover-bg: var(--color-hexa-warm-700);
 
   --brand-primary: var(--color-hexa-yellow-400);
@@ -224,7 +222,6 @@ body.heroicHexaLight {
   --controller-hints-background: transparent;
 
   --navbar-background: var(--color-hexa-warm-200);
-  --navbar-accent: var(--color-hexa-yellow-400);
   --on-nav-accent: var(--color-hexa-warm-900);
   --logo-mark: var(--color-hexa-yellow-700);
   --sidebar-item-hover-bg: color-mix(
@@ -315,7 +312,6 @@ body.cyberSpaceOasis {
   --navbar-background: var(--background);
   --input-background: var(--background-darker);
   --body-background: #13172a;
-  --modal-background: #13172a;
   --modal-border: #1f253f;
   --primary: #07c5ef;
   --primary-hover: #4cdafa;
@@ -347,7 +343,6 @@ body.cyberSpaceOasis {
 body.gruvbox_dark {
   --accent: #d1b24a;
   --accent-overlay: #e0c76a;
-  --navbar-accent: #d1b24a;
   --accent-icon: #8ec07c;
   --background: #1d2021;
   --body-background: #282828;
@@ -413,7 +408,6 @@ body.high-contrast {
 body.dracula {
   --accent: #bd93f9;
   --accent-overlay: #d6b6ff;
-  --navbar-accent: #bd93f9;
   --background: #21222c;
   --body-background: #282a36;
   --navbar-background: #21222c;
@@ -436,7 +430,6 @@ body.dracula {
 body.nord-light {
   --card-overlay-bg: rgba(46, 52, 64, 0.75);
   --background-light: #eceff4;
-  --body-background: var(--background-light);
   --accent-overlay: #81a1c1;
   --navbar-accent: #81a1c1;
   --on-nav-accent: #b0d8e4;
@@ -504,14 +497,10 @@ body.nord-light {
     color: var(--navbar-active);
   }
 
-  .CategoriesManager__modal {
-    .Modal__content {
-      .Category {
-        &:hover,
-        &:focus-within {
-          background-color: rgba(0, 0, 0, 0.05);
-        }
-      }
+  .CategoriesManager__modal .Modal__content .Category {
+    &:hover,
+    &:focus-within {
+      background-color: rgba(0, 0, 0, 0.05);
     }
   }
 }
@@ -519,7 +508,6 @@ body.nord-light {
 body.nord-dark {
   --accent: #88c0d0;
   --accent-overlay: #a3d0dc;
-  --navbar-accent: #88c0d0;
   --background: #242933;
   --navbar-background: #2e3440;
   --input-background: #3b4252;
@@ -539,8 +527,6 @@ body.marine {
   --accent: #d39f37;
   --accent-overlay: #d39f37;
   --background: #031b22;
-  --body-background: #031b22;
-  --background-darker: #031b22;
   --navbar-background: #0b3e4b;
   --input-background: #063442;
   --success: #80d8d0;
@@ -576,8 +562,6 @@ body.old-school {
   --accent-overlay: #ffc44f;
   --navbar-accent: #eae8e5;
   --background: #1d1f1f;
-  --body-background: #1d1f1f;
-  --background-darker: #1d1f1f;
   --navbar-background: #323232;
   --input-background: #323232;
   --success: #0bd48c;
@@ -600,9 +584,6 @@ body.sweet {
   --accent-overlay: #eea6e8;
   --navbar-accent: #c48fdc;
   --background: #110111;
-  --body-background: #110111;
-  --background-darker: #110111;
-  --current-background: #110111;
   --navbar-background: #220422;
   --input-background: #360a36;
   --success: #8f93e0;
@@ -618,7 +599,6 @@ body.sweet {
 body.candy {
   --accent: #f48cb0;
   --accent-overlay: #f8a9c4;
-  --navbar-accent: #f48cb0;
   --accent-icon: #22d6f5;
   --background: #2d1f26;
   --navbar-background: #3a2a33;
@@ -637,7 +617,6 @@ body.candy {
 body.candy-light {
   --accent: #c2487a;
   --accent-overlay: #d06a93;
-  --navbar-accent: #c2487a;
   --on-nav-accent: var(--navbar-accent);
   --accent-icon: #0e8043;
   --background: #faf1f5;
@@ -664,7 +643,6 @@ body.candy-light {
 body.vampyria {
   --accent: #fc425b;
   --accent-overlay: #ff4d6e;
-  --navbar-accent: #fc425b;
   --background: #1a0608;
   --navbar-background: #2a080e;
   --input-background: #2a080e;
@@ -682,7 +660,6 @@ body.vampyria {
 body.forest {
   --accent: #4fc97e;
   --accent-overlay: #6fd996;
-  --navbar-accent: #4fc97e;
   --background: #0d1510;
   --navbar-background: #15201a;
   --input-background: #15201a;
@@ -709,7 +686,6 @@ body.cyberpunk {
   --accent-icon: #f8f006;
   --selected: #7c3aed;
   --background: #0d0a1f;
-  --body-background: #0d0a1f;
   --background-darker: #05040f;
   --panel-glass: color-mix(in srgb, #1a1440 85%, transparent);
   --panel-background: color-mix(in srgb, #1a1440 92%, transparent);
@@ -732,13 +708,6 @@ body.cyberpunk {
     background: var(--accent);
     border-color: var(--accent);
     color: #0f1438;
-  }
-
-  .Button--secondary:hover:not(:disabled),
-  .Button--secondary:focus-visible:not(:disabled),
-  .Button--ghost:hover:not(:disabled),
-  .Button--ghost:focus-visible:not(:disabled) {
-    background: color-mix(in oklab, var(--on-panel) 7%, var(--panel-base));
   }
 }
 
@@ -800,13 +769,6 @@ body.onePiece {
     color: #ffffff;
   }
 
-  .Button--secondary:hover:not(:disabled),
-  .Button--secondary:focus-visible:not(:disabled),
-  .Button--ghost:hover:not(:disabled),
-  .Button--ghost:focus-visible:not(:disabled) {
-    background: color-mix(in oklab, var(--on-panel) 7%, var(--panel-base));
-  }
-
   .Sidebar {
     .appVersion:hover,
     .sidebar-tour-button,
@@ -845,6 +807,16 @@ body.onePiece .Sidebar.collapsed .Sidebar__brand::after {
   top: calc(var(--space-sm) + 9px);
 }
 
+body.cyberpunk,
+body.onePiece {
+  .Button--secondary:hover:not(:disabled),
+  .Button--secondary:focus-visible:not(:disabled),
+  .Button--ghost:hover:not(:disabled),
+  .Button--ghost:focus-visible:not(:disabled) {
+    background: color-mix(in oklab, var(--on-panel) 7%, var(--panel-base));
+  }
+}
+
 body.christmas {
   /* Gold */
   --accent: var(--color-christmas-gold-400);
@@ -867,7 +839,6 @@ body.christmas {
 
   /* Red sidebar, buttons */
   --navbar-background: var(--color-christmas-red-800);
-  --navbar-accent: var(--color-christmas-gold-400);
   --on-nav-accent: var(--color-christmas-gold-300);
   --role-brand: var(--color-christmas-red-600);
   --logo-mark: var(--color-christmas-gold-400);

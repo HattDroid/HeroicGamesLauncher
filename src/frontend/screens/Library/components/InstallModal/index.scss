@@ -177,10 +177,6 @@
 
   &__summaryRow {
     list-style: none;
-
-    &::-webkit-details-marker {
-      display: none;
-    }
   }
 
   &__summaryLabel {
@@ -566,10 +562,6 @@
     }
   }
 
-  .heroImageContainer {
-    width: 100%;
-  }
-
   .imageLoadingOverlay,
   .imageHoverOverlay {
     position: absolute;
@@ -589,10 +581,6 @@
       width: 48px;
       height: 48px;
     }
-  }
-
-  .imageLoadingOverlay {
-    opacity: 1;
   }
 
   .imageHoverOverlay {

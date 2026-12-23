@@ -83,10 +83,12 @@ export default function LogSettings() {
   const getLogName = () => {
     const { appName, runner } = showLogOf
     if (appName) {
-      const gameTitle = installedGames.find(
-        ({ app_name }) => app_name === appName
-      )?.title
-      return t('setting.log.descriptiveNames.game-log', { gameTitle })
+      const game = allGames.find(
+        (game) => game.app_name === appName && game.runner === runner
+      )
+      return t('setting.log.descriptiveNames.game-log', {
+        gameTitle: game?.overrides?.title || game?.title
+      })
     }
     switch (runner) {
       case 'legendary':

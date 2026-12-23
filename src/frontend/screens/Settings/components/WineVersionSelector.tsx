@@ -1,5 +1,5 @@
 import { Wine } from 'lucide-react'
-import React, { useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { InfoTooltip, SelectField, PlatformGlyph } from 'frontend/components/UI'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -29,17 +29,10 @@ interface ListItemProps {
   version: WineInstallation
 }
 
-export const WineVersionListItem = React.memo(function WineVersionListItem({
-  version
+export function WineVersionListItem({
+  version: { name, type }
 }: ListItemProps) {
-  const { name, type } = version
-
-  const substitutedName = useMemo(
-    () => name.replace(/(Proton-GE-Proton|Proton-GE)/, 'GE-Proton'),
-    [name]
-  )
-
-  const primaryIcon = useMemo(() => {
+  const icon = () => {
     switch (type) {
       case 'wine':
         return <Wine />
@@ -52,15 +45,17 @@ export const WineVersionListItem = React.memo(function WineVersionListItem({
       case 'toolkit':
         return <PlatformGlyph platform="mac" />
     }
-  }, [name, type])
+  }
 
   return (
     <span className="wineVersionOption">
-      <span className="wineVersionOption__icon">{primaryIcon}</span>
-      <span className="wineVersionOption__name">{substitutedName}</span>
+      <span className="wineVersionOption__icon">{icon()}</span>
+      <span className="wineVersionOption__name">
+        {name.replace(/Proton-GE(-Proton)?/, 'GE-Proton')}
+      </span>
     </span>
   )
-})
+}
 
 export default function WineVersionSelector() {
   const { t } = useTranslation()

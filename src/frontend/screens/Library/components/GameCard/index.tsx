@@ -216,13 +216,6 @@ const FullGameCard = ({
 
   const itchioBundle = gameInfo.itchio_source === 'bundle'
 
-  const itchioStatusLabel =
-    itchioStatus === 'free'
-      ? t('itchio.status.free')
-      : itchioStatus === 'unowned'
-        ? t('itchio.status.unowned')
-        : ''
-
   function openGameDetails() {
     if (itchioLocked) {
       openItchioLockedModal()
@@ -578,16 +571,18 @@ const FullGameCard = ({
           </Link>
           <div className="gameCardCaption">
             <span className="gameTitle">{title}</span>
-            {(itchioBundle || (showItchioStatus && itchioStatusLabel)) && (
+            {(itchioBundle || showItchioStatus) && (
               <div className="itchioTags">
                 {itchioBundle && (
                   <Badge variant="neutral">{t('itchio.status.bundle')}</Badge>
                 )}
-                {showItchioStatus && itchioStatusLabel && (
+                {showItchioStatus && (
                   <Badge
                     variant={itchioStatus === 'unowned' ? 'warning' : 'info'}
                   >
-                    {itchioStatusLabel}
+                    {itchioStatus === 'free'
+                      ? t('itchio.status.free')
+                      : t('itchio.status.unowned')}
                   </Badge>
                 )}
               </div>
@@ -630,7 +625,7 @@ const FullGameCard = ({
   )
 
   async function handlePlay() {
-    if (!isInstalled && !isQueued && gameInfo.runner !== 'sideload') {
+    if (!isInstalled && gameInfo.runner !== 'sideload') {
       return install({
         gameInfo,
         installPath: folder || 'default',
@@ -643,11 +638,6 @@ const FullGameCard = ({
 
     if (isPlaying || isUpdating) {
       return sendKill(appName, runner)
-    }
-
-    if (isQueued) {
-      localStorage.removeItem(appName)
-      return window.api.removeFromDMQueue(appName)
     }
 
     if (isInstalled) {

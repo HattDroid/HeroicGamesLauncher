@@ -360,12 +360,6 @@
   white-space: normal;
 }
 
-.steamDeckCompat {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
 .achievementsTab .achievement-container {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));

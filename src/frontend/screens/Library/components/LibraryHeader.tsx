@@ -436,7 +436,7 @@ function LibraryFilters() {
     ['gog', gog.username],
     ['steam', steam.enabled],
     ['nile', amazon.user_id],
-    ['zoom', zoom.enabled && zoom.username],
+    ['zoom', zoom.username],
     ['itchio', itchio.username],
     ['humble-bundle', humbleBundle.email],
     ['sideload', true]

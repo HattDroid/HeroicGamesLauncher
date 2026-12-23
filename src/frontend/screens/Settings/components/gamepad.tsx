@@ -9,7 +9,7 @@ import {
   type GamepadLayout
 } from 'frontend/helpers/gamepadLayouts'
 import { type RemappableGamepadAction } from 'common/types'
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 
 export const GamepadDeadzone = () => {
   const { t } = useTranslation()
@@ -192,23 +192,12 @@ const readControllers = () =>
 
 // Chromium reports "... Vendor: 054c Product: 0ce6 ..." on Windows/Linux and
 // "054c-0ce6-name" on macOS
+const VENDOR_PRODUCT =
+  /(?:Vendor:\s*|^)([0-9a-f]{4})(?:\s*Product:\s*|-)([0-9a-f]{4})/i
+
 const parseVendorProduct = (id: string) => {
-  const labelled = id.match(
-    /Vendor:\s*([0-9a-f]{4})\s*Product:\s*([0-9a-f]{4})/i
-  )
-  if (labelled) {
-    return {
-      vendor: labelled[1].toLowerCase(),
-      product: labelled[2].toLowerCase()
-    }
-  }
-
-  const dashed = id.match(/^([0-9a-f]{4})-([0-9a-f]{4})/i)
-  if (dashed) {
-    return { vendor: dashed[1].toLowerCase(), product: dashed[2].toLowerCase() }
-  }
-
-  return { vendor: '', product: '' }
+  const [, vendor = '', product = ''] = VENDOR_PRODUCT.exec(id) ?? []
+  return { vendor: vendor.toLowerCase(), product: product.toLowerCase() }
 }
 
 const LAYOUT_LABELS: Record<GamepadLayout, string> = {
@@ -266,49 +255,35 @@ export const DetectedControllers = () => {
     void window.api.clipboardWriteText(controllerLines.join('\n\n'))
   }
 
-  const controllerRows = controllers.flatMap((pad) => {
+  const controllerRows = controllers.map((pad) => {
     const { vendor, product } = parseVendorProduct(pad.id)
-    const key = `pad-${pad.index}`
+    const rows = {
+      device: pad.id.split(' (')[0] || pad.id,
+      vendor: vendor ? `${vendor} / ${product}` : '-',
+      mapping: pad.mapping || t('settings.gamepad.detected.custom'),
+      layout: LAYOUT_LABELS[detectGamepadLayout(pad.id)],
+      index: pad.index
+    }
+    const labels = {
+      device: t('settings.gamepad.detected.device'),
+      vendor: t('settings.gamepad.detected.vendor'),
+      mapping: t('settings.gamepad.detected.mapping'),
+      layout: t('settings.gamepad.detected.layout'),
+      index: t('settings.gamepad.detected.index')
+    }
 
-    return [
-      <SettingRow
-        key={`${key}-device`}
-        label={t('settings.gamepad.detected.device')}
-      >
-        <span>{pad.id.split(' (')[0] || pad.id}</span>
-      </SettingRow>,
-      <SettingRow
-        key={`${key}-vendor`}
-        label={t('settings.gamepad.detected.vendor')}
-      >
-        <span>{vendor ? `${vendor} / ${product}` : '-'}</span>
-      </SettingRow>,
-      <SettingRow
-        key={`${key}-mapping`}
-        label={t('settings.gamepad.detected.mapping')}
-      >
-        <span>{pad.mapping || t('settings.gamepad.detected.custom')}</span>
-      </SettingRow>,
-      <SettingRow
-        key={`${key}-layout`}
-        label={t('settings.gamepad.detected.layout')}
-      >
-        <span>{LAYOUT_LABELS[detectGamepadLayout(pad.id)]}</span>
-      </SettingRow>,
-      <SettingRow
-        key={`${key}-slot`}
-        label={t('settings.gamepad.detected.index')}
-      >
-        <span>{pad.index}</span>
-      </SettingRow>,
-      <SettingRow
-        key={`${key}-id`}
-        label={t('settings.gamepad.detected.id')}
-        layout="stacked"
-      >
-        <code className="detectedControllers__id">{pad.id}</code>
-      </SettingRow>
-    ]
+    return (
+      <Fragment key={pad.index}>
+        {(Object.keys(rows) as (keyof typeof rows)[]).map((name) => (
+          <SettingRow key={name} label={labels[name]}>
+            <span>{rows[name]}</span>
+          </SettingRow>
+        ))}
+        <SettingRow label={t('settings.gamepad.detected.id')} layout="stacked">
+          <code className="detectedControllers__id">{pad.id}</code>
+        </SettingRow>
+      </Fragment>
+    )
   })
 
   return (

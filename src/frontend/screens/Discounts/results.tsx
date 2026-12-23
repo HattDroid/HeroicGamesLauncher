@@ -8,6 +8,8 @@ import HumbleLogo from 'frontend/assets/humble-logo.svg?react'
 import type { CatalogProduct } from 'common/types/discounts'
 import { getStoreLink, normalizeRating, parseDiscountPercent } from './helpers'
 
+const LOGOS = { gog: GOGLogo, gmg: GMGLogo, humble: HumbleLogo }
+
 export function DiscountCard({ product }: { product: CatalogProduct }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
@@ -19,7 +21,7 @@ export function DiscountCard({ product }: { product: CatalogProduct }) {
   // Humble ships only landscape store art; render it in a wide box so it isn't
   // cropped to a portrait crop. (GOG and GMG provide portrait covers.)
   const landscape = store === 'humble'
-  const isExternalKey = store === 'gmg' || store === 'humble'
+  const isExternalKey = store !== 'gog'
   const drm = isExternalKey ? product.features?.[0]?.name : undefined
 
   const handleClick = () => {
@@ -43,8 +45,7 @@ export function DiscountCard({ product }: { product: CatalogProduct }) {
     return 'GOG'
   }
 
-  const StoreLogo =
-    store === 'gmg' ? GMGLogo : store === 'humble' ? HumbleLogo : GOGLogo
+  const StoreLogo = LOGOS[store]
 
   return (
     <button

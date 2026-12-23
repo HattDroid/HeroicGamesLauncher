@@ -215,7 +215,6 @@ function GamePageContent({
 
   // Hide a background that never loads
   const [backgroundFailed, setBackgroundFailed] = useState(false)
-  useEffect(() => setBackgroundFailed(false), [appName])
 
   const [dlcs, setDlcs] = useState<SteamDLCInfo[]>([])
   // Fresh on open, cached within the page

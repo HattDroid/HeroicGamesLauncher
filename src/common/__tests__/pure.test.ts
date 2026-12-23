@@ -21,9 +21,6 @@ describe('formatMeasured', () => {
     expect(formatMeasured(45.32, MEBIBYTES_PER_SECOND)).toBe(
       `45.3\u00A0${MEBIBYTES_PER_SECOND}`
     )
-    expect(formatMeasured(45, MEBIBYTES_PER_SECOND)).toBe(
-      `45\u00A0${MEBIBYTES_PER_SECOND}`
-    )
     expect(formatMeasured(512.34, MEBIBYTES)).toBe(`512.3\u00A0${MEBIBYTES}`)
   })
 

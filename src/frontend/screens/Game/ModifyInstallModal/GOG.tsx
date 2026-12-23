@@ -73,7 +73,8 @@ export default function GOGModifyInstallModal({
   const handleConfirm = () => {
     const gameBuild = selectedBuild || builds[0]?.build_id
     const versionPinned = !!selectedBuild
-    const buildModified = gameBuild !== gameInfo.install.buildId
+    const buildModified =
+      !!gameBuild && gameBuild !== gameInfo.install.buildId
     const languageModified = installLanguage !== gameInfo.install.language
     const branchModified = branch !== gameInfo.install.branch
 

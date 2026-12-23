@@ -40,9 +40,6 @@ export const useCloudSaveDetail = (gameInfo: GameInfo): CloudSaveDetail => {
     gameInfo.runner === 'sideload' ||
     !gameInfo.cloud_save_enabled
 
-  const cloud_save_enabled = gameInfo.cloud_save_enabled || false
-  const showCloudSaveInfo = cloud_save_enabled && !is.linuxNative
-
   const handleOpen = (event: React.MouseEvent<HTMLElement>) => {
     const { bottom, left } = event.currentTarget.getBoundingClientRect()
     setPosition({ top: bottom, left })
@@ -176,8 +173,8 @@ export const useCloudSaveDetail = (gameInfo: GameInfo): CloudSaveDetail => {
   }
 
   return {
-    item: showCloudSaveInfo ? supportedItem : unsupportedItem,
-    menu: showCloudSaveInfo && position && (
+    item: is.linuxNative ? unsupportedItem : supportedItem,
+    menu: !is.linuxNative && position && (
       <Menu position={position} onClose={handleClose}>
         {syncCommands.map((command) => (
           <MenuItem

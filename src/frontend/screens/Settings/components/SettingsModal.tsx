@@ -21,7 +21,7 @@ function SettingsModal({ gameInfo, type, tab }: Props) {
   const { t } = useTranslation()
   const { closeSettingsModal } = useGlobalState.keys('closeSettingsModal')
 
-  const { app_name: appName, runner, title } = gameInfo
+  const { app_name: appName, runner, title, overrides } = gameInfo
 
   const contextValues = useSettingsContext({
     appName,
@@ -48,7 +48,9 @@ function SettingsModal({ gameInfo, type, tab }: Props) {
     >
       <ModalHeader>
         <span className="settingsModal__title">{titles[type]}</span>
-        <span className="settingsModal__subtitle">{title}</span>
+        <span className="settingsModal__subtitle">
+          {overrides?.title || title}
+        </span>
       </ModalHeader>
       <ModalContent className="settingsDialogContent">
         <SettingsContext.Provider value={contextValues}>

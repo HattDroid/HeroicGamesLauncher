@@ -59,18 +59,16 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
     is.notInstallable ||
     is.importing
 
-  const busy = (label: string, glyph: LucideIcon | null = null) =>
+  const muted = (label: string, glyph: LucideIcon | null = null) =>
     ({ glyph, label, variant: 'ghost' }) as const
 
   function getPlayContent(): ButtonContent {
-    if (is.syncing) return busy(t('label.saves.syncing'), CloudCog)
-    if (is.installingRedist) {
-      return busy(t('label.redist'))
-    }
+    if (is.syncing) return muted(t('label.saves.syncing'), CloudCog)
+    if (is.installingRedist) return muted(t('label.redist'))
     if (is.installingWinetricksPackages) {
-      return busy(t('label.winetricks'))
+      return muted(t('label.winetricks'))
     }
-    if (is.launching) return busy(t('label.launching'))
+    if (is.launching) return muted(t('label.launching'))
     if (is.playing) {
       return {
         glyph: Square,
@@ -78,13 +76,7 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
         variant: 'danger'
       }
     }
-    if (is.notAvailable) {
-      return {
-        glyph: Ban,
-        label: t('status.gameNotAvailable'),
-        variant: 'ghost'
-      }
-    }
+    if (is.notAvailable) return muted(t('status.gameNotAvailable'), Ban)
     return {
       glyph: Play,
       label: t('label.playing.start'),
@@ -93,19 +85,9 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
   }
 
   function getInstallContent(): ButtonContent {
-    if (is.notInstallable) {
-      return {
-        glyph: CircleAlert,
-        label: t('status.goodie'),
-        variant: 'ghost'
-      }
-    }
+    if (is.notInstallable) return muted(t('status.goodie'), CircleAlert)
     if (is.notSupportedGame) {
-      return {
-        glyph: TriangleAlert,
-        label: t('status.notSupported'),
-        variant: 'ghost'
-      }
+      return muted(t('status.notSupported'), TriangleAlert)
     }
     if (is.queued) {
       return {

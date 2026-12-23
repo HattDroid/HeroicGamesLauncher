@@ -16,7 +16,6 @@ import {
   Package,
   Gauge
 } from 'lucide-react'
-import type { HowLongToBeatInfo } from 'backend/wiki_game_info/howlongtobeat'
 import { StatCard, type DetailItem } from 'frontend/components/UI/layout'
 import { GameAchievement, GameInfo } from 'common/types'
 import { useMemo, useContext, useState } from 'react'
@@ -35,47 +34,6 @@ import { SteamDLCInfo } from 'common/types/steam'
 import ContextProvider from 'frontend/state/ContextProvider'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 import { ScoreValue } from 'frontend/components/UI/basics'
-
-type Props = {
-  info: HowLongToBeatInfo
-}
-
-export function HowLongToBeat({ info }: Props) {
-  const { t } = useTranslation('gamepage')
-
-  if (!info) {
-    return null
-  }
-
-  const { completionist, mainExtra, mainStory, gameWebLink = '' } = info
-  const openWebLink = gameWebLink
-    ? () => createNewWindow(gameWebLink)
-    : undefined
-  const hours = (value: number) => `${value} ${t('hours')}`
-
-  return (
-    <div className="howLongToBeat">
-      <StatCard
-        glyph={Flag}
-        label={t('how-long-to-beat.main-story')}
-        value={hours(mainStory)}
-        onClick={openWebLink}
-      />
-      <StatCard
-        glyph={ListChecks}
-        label={t('how-long-to-beat.main-plus-extras')}
-        value={hours(mainExtra)}
-        onClick={openWebLink}
-      />
-      <StatCard
-        glyph={Trophy}
-        label={t('how-long-to-beat.completionist')}
-        value={hours(completionist)}
-        onClick={openWebLink}
-      />
-    </div>
-  )
-}
 
 interface AchievementsProps {
   achievements: GameAchievement[]
@@ -160,7 +118,7 @@ export const CompatibilityInfo = ({ gameInfo }: CompatibilityInfoProps) => {
     return null
   }
 
-  const hasSteamDeckCompat = Number.isFinite(steamInfo.steamDeckCatagory)
+  const steamDeck = steamInfo.steamDeckCatagory
   const items: DetailItem[] = []
 
   if (steamInfo.compatibilityLevel) {
@@ -179,10 +137,8 @@ export const CompatibilityInfo = ({ gameInfo }: CompatibilityInfoProps) => {
     })
   }
 
-  if (hasSteamDeckCompat) {
-    const level =
-      STEAM_DECK_LEVELS[steamInfo.steamDeckCatagory ?? 3] ??
-      STEAM_DECK_LEVELS[0]
+  if (typeof steamDeck === 'number') {
+    const level = STEAM_DECK_LEVELS[steamDeck] ?? STEAM_DECK_LEVELS[0]
     const labels = [
       t('info.steamdeck.unknown'),
       t('info.steamdeck.unsupported'),
@@ -194,8 +150,8 @@ export const CompatibilityInfo = ({ gameInfo }: CompatibilityInfoProps) => {
       glyph: level.glyph,
       label: t('info.steamdeck-compatibility-info'),
       value: (
-        <span className="steamDeckCompat" style={{ color: level.color }}>
-          {labels[steamInfo.steamDeckCatagory ?? 3] ?? labels[0]}
+        <span style={{ color: level.color }}>
+          {labels[steamDeck] ?? labels[0]}
         </span>
       )
     })
@@ -374,13 +330,18 @@ export const DownloadSizeInfo = ({ gameInfo }: DownloadSizeInfoProps) => {
 
 export const HLTB = () => {
   const { t } = useTranslation('gamepage')
-  const { wikiInfo } = useContext(GameContext)
+  const info = useContext(GameContext).wikiInfo?.howlongtobeat
+  if (!info) return null
 
-  const howlongtobeat = wikiInfo?.howlongtobeat
-
-  if (!howlongtobeat) {
-    return null
-  }
+  const { completionist, mainExtra, mainStory, gameWebLink } = info
+  const card = (glyph: LucideIcon, label: string, hours: number) => (
+    <StatCard
+      glyph={glyph}
+      label={label}
+      value={`${hours} ${t('hours')}`}
+      onClick={gameWebLink ? () => createNewWindow(gameWebLink) : undefined}
+    />
+  )
 
   return (
     <Panel tone="glass">
@@ -388,7 +349,11 @@ export const HLTB = () => {
         <Icon glyph={Gauge} size="sm" />
         {t('howLongToBeat')}
       </h3>
-      <HowLongToBeat info={howlongtobeat} />
+      <div className="howLongToBeat">
+        {card(Flag, t('how-long-to-beat.main-story'), mainStory)}
+        {card(ListChecks, t('how-long-to-beat.main-plus-extras'), mainExtra)}
+        {card(Trophy, t('how-long-to-beat.completionist'), completionist)}
+      </div>
     </Panel>
   )
 }

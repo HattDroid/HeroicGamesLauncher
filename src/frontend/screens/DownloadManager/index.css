@@ -210,10 +210,6 @@
   white-space: nowrap;
 }
 
-.DownloadItem__time svg {
-  color: var(--on-panel-faint);
-}
-
 .DownloadItem__status {
   grid-area: status;
   display: inline-flex;
@@ -376,7 +372,6 @@ body.gamepad-active .DownloadItem__reorder {
   flex-direction: column;
   gap: var(--space-3xs-fixed);
   width: 100%;
-  margin-block-start: 0;
 }
 
 .DownloadItem__progressSummary {

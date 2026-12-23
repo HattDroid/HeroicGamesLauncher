@@ -181,20 +181,10 @@ export default function PresetPicker({ onSelectPreset, onCustom }: Props) {
         })
         .catch(() => {})
     }
-    return () => {
-      cancelled = true
-    }
-  }, [])
-
-  useEffect(() => {
-    let cancelled = false
-
     window.api
       .getSideloadPresetStatuses()
       .then((result) => {
-        if (!cancelled) {
-          setStatuses(result)
-        }
+        if (!cancelled) setStatuses(result)
       })
       .catch(() => {})
 

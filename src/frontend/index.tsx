@@ -122,6 +122,8 @@ createRoot(document.getElementById('root')!).render(
   </GlobalState>
 )
 
+let themeClasses: string[] = []
+
 // helper function to set the theme class and load custom css if needed
 window.setTheme = async (themeClass: string) => {
   document.querySelector('style.customTheme')?.remove()
@@ -154,9 +156,10 @@ window.setTheme = async (themeClass: string) => {
     document.body.insertAdjacentElement('afterbegin', style)
   }
 
-  document.body.className = isBuiltinTheme(theme)
-    ? theme
-    : toThemeClassName(theme)
+  // The body has other classes too, which stay
+  document.body.classList.remove(...themeClasses)
+  themeClasses = toThemeClassName(theme).match(/\S+/g) ?? []
+  document.body.classList.add(...themeClasses)
 
   if (navigator.windowControlsOverlay?.visible) {
     const titlebarOverlay = Object.fromEntries(

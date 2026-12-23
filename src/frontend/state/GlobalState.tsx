@@ -235,9 +235,7 @@ class GlobalState extends PureComponent<Props> {
     },
     zoom: {
       library: loadLibrary('zoom'),
-      username: zoomConfigStore.get_nodefault('username'),
-      // Zoom is a regular store now; the login card and filters key on username
-      enabled: true
+      username: zoomConfigStore.get_nodefault('username')
     },
     itchio: {
       library: loadLibrary('itchio'),
@@ -453,7 +451,7 @@ class GlobalState extends PureComponent<Props> {
   }
 
   getCustomCategories = () =>
-    Array.from(new Set(Object.keys(this.state.customCategories))).sort()
+    Object.keys(this.state.customCategories).sort()
 
   private storeCustomCategories = (categories: Record<string, string[]>) => {
     this.setState({ customCategories: categories })
@@ -692,10 +690,7 @@ class GlobalState extends PureComponent<Props> {
   }
 
   zoomLogin = async (url: string) =>
-    this.login('zoom', this.authZoom(url), ({ username }) => ({
-      username,
-      enabled: true
-    }))
+    this.login('zoom', this.authZoom(url), ({ username }) => ({ username }))
 
   zoomLogout = async () => this.logout(window.api.logoutZoom())
 
@@ -783,7 +778,7 @@ class GlobalState extends PureComponent<Props> {
       epic: epic.username,
       gog: gog.username,
       amazon: amazon.user_id,
-      zoom: zoom.enabled && zoom.username,
+      zoom: zoom.username,
       itchio: itchio.username,
       steam: steam.enabled && steam.username,
       humbleBundle: humbleBundle.email
@@ -1053,7 +1048,7 @@ class GlobalState extends PureComponent<Props> {
     if (nileConfigStore.has('userData')) {
       checks.push(window.api.getAmazonUserInfo)
     }
-    if (this.state.zoom.enabled && zoomConfigStore.get('isLoggedIn', false)) {
+    if (zoomConfigStore.get('isLoggedIn', false)) {
       checks.push(window.api.getZoomUserInfo)
     }
     if (itchioConfigStore.has('userData')) {
@@ -1084,24 +1079,13 @@ class GlobalState extends PureComponent<Props> {
   private awake?: 'no' | 'pending' | 'playing'
 
   componentDidUpdate(_: Props, previous: StateProps) {
-    const {
-      gameUpdates,
-      libraryStatus,
-      hideChangelogsOnStartup,
-      lastChangelogShown,
-      language
-    } = this.state
+    const { gameUpdates, libraryStatus, lastChangelogShown, language } =
+      this.state
 
     document.body.classList.toggle('isRTL', RTL_LANGUAGES.includes(language))
 
     if (gameUpdates !== previous.gameUpdates) {
       storage.setItem('updates', JSON.stringify(gameUpdates))
-    }
-    if (hideChangelogsOnStartup !== previous.hideChangelogsOnStartup) {
-      storage.setItem(
-        'hide_changelogs',
-        JSON.stringify(hideChangelogsOnStartup)
-      )
     }
     if (lastChangelogShown !== previous.lastChangelogShown) {
       storage.setItem('last_changelog', JSON.stringify(lastChangelogShown))
@@ -1195,7 +1179,7 @@ class GlobalState extends PureComponent<Props> {
         logout: this.amazonLogout
       }),
       zoom: this.keep('zoom', {
-        ...(zoom.enabled ? zoom : { library: NO_GAMES, enabled: false }),
+        ...zoom,
         login: this.zoomLogin,
         logout: this.zoomLogout
       }),

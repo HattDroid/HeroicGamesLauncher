@@ -170,13 +170,7 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
   }, [hasWine])
 
   function renderPlatformSelection() {
-    const showPlatformSelection =
-      availablePlatforms.length > 1 || Boolean(sideloadedPlatform)
-
-    if (!showPlatformSelection) {
-      return null
-    }
-    const disabledPlatformSelection = Boolean(runner === 'sideload' && appName)
+    if (availablePlatforms.length < 2 && !sideloadedPlatform) return null
     const showArmWarning =
       isLinuxArm && !isSideload && platformToInstall === 'linux'
     return (
@@ -186,7 +180,7 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
           htmlId="platformPick"
           value={platformToInstall}
           startIcon={<PlatformGlyph platform={platformToInstall} />}
-          disabled={disabledPlatformSelection}
+          disabled={isSideload && !!appName}
           onChange={(e) => {
             userPickedPlatform.current = true
             setPlatformToInstall(e.target.value as InstallPlatform)
@@ -208,7 +202,6 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
     )
   }
 
-  const showDownloadDialog = !isSideload && gameInfo
   const isThirdPartyManagedApp = gameInfo && !!gameInfo.thirdPartyManagedApp
   const isImportMode = action === 'import'
 
@@ -241,7 +234,7 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
     setCrossoverBottle('')
   }
   const isDownloadDialog =
-    showDownloadDialog && !isThirdPartyManagedApp && !isImportMode
+    gameInfo && !isSideload && !isThirdPartyManagedApp && !isImportMode
   const title = isSideload ? sideloadTitle : gameInfo?.title
 
   const platformSelection = renderPlatformSelection()

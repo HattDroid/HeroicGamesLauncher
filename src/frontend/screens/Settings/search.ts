@@ -74,7 +74,7 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     'settings.section.locations',
     undefined,
     ['setting.default-install-path', 'default_install_path'],
-    ['setting.defaultWinePrefix', 'selectDefaultWinePrefix']
+    ['setting.defaultWinePrefix', 'selectDefaultWinePrefix', 'linux', 'darwin']
   ),
   ...section(
     'general',
@@ -91,6 +91,7 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     ['setting.minimize-on-launch', 'minimizeOnLaunch'],
     ['setting.launch-delay.label', 'launchDelay'],
     ['setting.disablePlaytimeSync', 'disablePlaytimeSync'],
+    ['setting.backupSaves', 'backupSaves'],
     ['setting.adddesktopshortcuts', 'shortcutsToDesktop', 'linux', 'win32'],
     ['setting.addgamestostartmenu', 'shortcutsToMenu', 'linux', 'win32'],
     ['setting.addgamestoapplications', 'shortcutsToMenu', 'darwin'],
@@ -143,6 +144,10 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     'settings.section.controller',
     undefined,
     ['setting.disable_controller', 'disableController'],
+    [
+      'setting.enable-controller-in-console-mode',
+      'enableControllerInConsoleMode'
+    ],
     ['setting.gamepad-deadzone', 'gamepadDeadzone'],
     ['setting.disable_guide_button', 'disableGuideButton'],
     ['setting.gamepad-initial-repeat-delay', 'gamePadDelayRepeat'],

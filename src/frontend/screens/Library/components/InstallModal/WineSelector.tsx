@@ -6,7 +6,7 @@ import {
   Icon,
   Divider
 } from 'frontend/components/UI'
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect } from 'react'
 import { WineInstallation } from 'common/types'
 import { Trans, useTranslation } from 'react-i18next'
 import { removeSpecialcharacters } from 'common/utils'
@@ -55,11 +55,6 @@ export default function WineSelector({
   const { t, i18n } = useTranslation('gamepage')
 
   const globalConfig = useAwaited(window.api.requestAppSettings)
-
-  const sharedToggleDescription = useMemo(() => {
-    if (!globalConfig) return ''
-    return `${globalConfig.wineVersion.name}\n${globalConfig.defaultWinePrefix}`
-  }, [globalConfig])
 
   useEffect(() => {
     if (!globalConfig) return
@@ -121,7 +116,11 @@ export default function WineSelector({
         title={t('setting.use-shared-wine-config')}
         value={useSharedPrefix}
         handleChange={() => setUseSharedPrefix(!useSharedPrefix)}
-        description={sharedToggleDescription}
+        description={
+          globalConfig
+            ? `${globalConfig.wineVersion.name}\n${globalConfig.defaultWinePrefix}`
+            : ''
+        }
       />
       {useSharedPrefix && (
         <div className="infoBox">

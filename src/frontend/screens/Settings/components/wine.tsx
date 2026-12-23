@@ -142,7 +142,7 @@ export function CustomWineProton() {
   const [selectedPath, setSelectedPath] = useState('')
 
   useEffect(() => {
-    setSelectedPath(customWinePaths.length ? customWinePaths[0] : '')
+    setSelectedPath(customWinePaths[0] ?? '')
   }, [customWinePaths])
 
   function selectCustomPath() {
@@ -160,9 +160,7 @@ export function CustomWineProton() {
   }
 
   function removeCustomPath() {
-    const paths = customWinePaths.filter((path) => path !== selectedPath)
-    setCustomWinePaths(paths)
-    setSelectedPath(paths[0] ?? '')
+    setCustomWinePaths(customWinePaths.filter((path) => path !== selectedPath))
   }
 
   if (!isDefault || isWin) {

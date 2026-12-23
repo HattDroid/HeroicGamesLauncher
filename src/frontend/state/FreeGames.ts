@@ -39,7 +39,10 @@ export function useNewFreeGames(isEnabled: boolean) {
   return useMemo(() => {
     const unseen = games.filter(({ id }) => !seen.includes(id))
     if (!unseen.length) return 0
-    const owned = new Set(allGames.map(({ title }) => normalizeTitle(title)))
+    // Cached games can lack a title
+    const owned = new Set(
+      allGames.map(({ title }) => normalizeTitle(title || ''))
+    )
     return unseen.filter(({ title }) => !owned.has(normalizeTitle(title)))
       .length
   }, [games, seen, allGames])
