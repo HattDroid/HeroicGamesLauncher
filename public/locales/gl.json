@@ -4,7 +4,6 @@
       "all_tiles_in_color": "Amosar todos os xogos a cor na biblioteca",
       "fonts": "Tipografías",
       "title": "Accesibilidade",
-      "zoom": "Zoom",
       "actions_font_family_default": "Tipografía das accións (Por defecto: {{fontFamily}})",
       "content_font_family_default": "Tipografía dos contidos (Por defecto: {{fontFamily}})",
       "titles_always_visible": "Mostrar sempre os títulos na biblioteca",
@@ -88,7 +87,6 @@
         },
         "remove": {
           "steam": {
-            "body": "Removing {{game}} from Steam failed with:{{newLine}} {{error}}",
             "title": "Error ao Eliminar o Xogo dende Steam"
           }
         }
@@ -177,7 +175,6 @@
     "controller": {
       "hints": {
         "back": "Volver",
-        "backspace": "Backspace",
         "close_dialog": "Pechar diálogo",
         "close_keyboard": "Ocultar o teclado",
         "close_options": "Pechar opcións",
@@ -186,9 +183,7 @@
         "install_game": "Instalar xogo",
         "move_cursor": "Mover o cursor",
         "open_virtual_keyboard": "Abrir o teclado virtual",
-        "options": "Options",
         "play_game": "Lanzar xogo",
-        "scroll": "Scroll",
         "select": "Seleccionar",
         "space": "Espazo",
         "update_game": "Actualizar o xogo",
@@ -200,34 +195,21 @@
         "url_bar": "Barra de URL"
       }
     },
-    "docs": "Documentación",
     "download-manager": {
       "install-type": {
         "install": "Instalar",
         "update": "Actualizar"
       },
-      "label": {
-        "speed": "Download"
-      },
-      "link": "Downloads",
       "queue": {
         "end-time": "Rematado en",
         "queue-time": "Engadido en",
-        "type": "Type",
         "status": "Estado"
-      },
-      "title": "Downloads"
+      }
     },
     "epic": {
-      "offline-notification-body": "Os servizos en liña podería non funcionar correctamente xa que os servidores de Epic Games están sen conexión!",
-      "offline-notification-title": "offline"
+      "offline-notification-body": "Os servizos en liña podería non funcionar correctamente xa que os servidores de Epic Games están sen conexión!"
     },
     "error": {
-      "version-caption": "Versión de Zero",
-      "context": {
-        "error": "Error",
-        "store": "Store"
-      },
       "unknown-error": "Erro descoñecido"
     },
     "favourites": "Favoritos",
@@ -399,10 +381,7 @@
       "logout_confirm": {
         "message": "Tes certeza que queres pechar a sesión?",
         "title": "Pechar sesión"
-      },
-      "title_amazon": "Amazon Games",
-      "title_epic": "Epic Games",
-      "title_gog": "GOG"
+      }
     },
     "message": {
       "sync": "Sincronización completa",
@@ -460,15 +439,11 @@
     },
     "offline-message": {
       "hint": "Estamos comprobando a conectividade en:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com e{{newline}}cloudflare-dns.com",
-      "ignore": "Ignore",
-      "offline": "Offline",
       "offline-retry-in": "Sen conexión. Intentando de novo en {{seconds}} segundos.",
       "retrying": "Intentando de novo"
     },
     "options": {
       "advanced": {
-        "key": "Variable Name",
-        "placeHolderKey": "NAME",
         "title": "Variables de entorno",
         "value": "Valor",
         "placeHolderV": "VALOR"
@@ -513,7 +488,6 @@
         "gameHeight": "Altura do xogo",
         "gameWidth": "Ancho do xogo",
         "interger": "Escalado de enteiros",
-        "nis": "NVIDIA Image Scale (NIS)",
         "stretch": "Estirar a imaxe",
         "upscaleHeight": "Altura do reescalado",
         "upscaleWidth": "Ancho do reescalado",
@@ -543,7 +517,6 @@
       "browser": "Navegador"
     },
     "please-wait": "Por favor, espera...",
-    "progress": "Progress",
     "queue": {
       "label": {
         "clear": "Limpar lista",
@@ -594,7 +567,6 @@
         "remove": "Desinstalar",
         "removeConfirm": "Estás seguro de que queres desinstalar a superposición de Epic (EOS Overlay)?",
         "removeConfirmTitle": "Confirmar desinstalación da superposición",
-        "updateNow": "Update",
         "updating": "Actualizando..."
       },
       "esync": "Activar Esync",
@@ -703,17 +675,13 @@
         "label": "Permitir a instalación de xogos con antitrampas roto ou rexeitado"
       },
       "before-launch-script-path": "Selecciona unha secuencia de comandos para executar antes de lanzar o xogo",
-      "custom_css": {
-        "warning": "Advertencia: isto aplícase a todo o frontend. Isto significa que un estilo incorrecto podería facer Zero inusable. En caso de ser necesario, a configuración pódese cambiar manualmente en `~/.config/heroic/config.json`. NON copies estilos de fontes non confiables."
-      },
       "disablePlaytimeSync": "Desactivar a sincronización do tempo de xogo",
       "disableUMU": "Desactivar umu",
       "download-proton-steam": "Descargar GE-Proton no cartafol de Steam",
       "dxfpslimit": "Limitar FPS en xogos de DirectX",
       "experimental_features": {
         "cometSupport": "Soporte para Comet",
-        "enableHelp": "Compoñente de axuda",
-        "enableNewDesign": "Novo deseño"
+        "enableHelp": "Compoñente de axuda"
       },
       "frameless-window": {
         "confirmation": {
@@ -764,9 +732,6 @@
         "selectExe": "Seleccionar EXE"
       },
       "alt-aurelia-bin": "Escolle un binario alternativo de Nile",
-      "steamLaunchTarget": {
-        "downloadBuild": "Download"
-      },
       "aurelia-idle-timeout-never": "Nunca"
     },
     "settings": {
@@ -802,7 +767,6 @@
         "log": "Rexistro",
         "other": "Outro",
         "sync": "Sincronización dos xogos gardados na nube",
-        "gamescope": "Gamescope",
         "systemInformation": "Información do sistema",
         "legacy": "Obsoleto",
         "categories": "Categorías"
@@ -839,13 +803,11 @@
         "cpu": "CPU:",
         "gpu": "GPU:",
         "gpuDriver": "Cotrolador: {{driverVersion}}",
-        "gpuWithNumber": "GPU {{number}}:",
         "memory": "Memoria:",
         "os": "Sistema operativo:",
         "osNameFlatpak": "{{osName}} (dentro de Flatpak)",
         "osVersion": "Versión {{versionNumber}}",
         "software": "Software:",
-        "steamDeck": "Steam Deck {{model}}",
         "systemModel": "Modelo do sistema:"
       },
       "gamescope": {
@@ -871,14 +833,8 @@
       },
       "open-game-settings-file-hint": "Clic para abrir o arquivo de configuración do xogo",
       "section": {
-        "downloads": "Downloads",
         "experimental": "Funcións experimentais",
         "launch": "Opcións de arranque",
-        "wineTools": "Tools",
-        "wineVersion": "Wine",
-        "amazon": "Amazon Games",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "gamescopeAdditionalOptions": "Opcións Adicionais"
       },
       "gamepad": {
@@ -1071,8 +1027,7 @@
         "pageSize": "Por páxina",
         "releaseYear": "Ano de lanzamento",
         "hideOwned": "Ocultar Propios",
-        "wishlistOnly": "Só lista de desexos",
-        "platform": "Platform"
+        "wishlistOnly": "Só lista de desexos"
       },
       "region": {
         "countries": {
@@ -1085,11 +1040,8 @@
           "KR": "Corea do Sur",
           "US": "Estados Unidos",
           "HU": "Hungría",
-          "PT": "Portugal",
           "NL": "Países Baixos",
-          "AU": "Australia",
           "TW": "Taiwán",
-          "IL": "Israel",
           "JP": "Xapón",
           "DK": "Dinamarca",
           "DE": "Alemaña",
@@ -1098,7 +1050,6 @@
           "UA": "Ucraína",
           "GB": "Reino Unido",
           "SE": "Suecia",
-          "CN": "China",
           "RU": "Rusia",
           "CA": "Canadá",
           "PL": "Polonia",
@@ -1133,7 +1084,6 @@
         "prev": "Anterior"
       },
       "tabs": {
-        "label": "Store",
         "all": "Todas as tendas"
       },
       "titleMulti": "Ofertas",
@@ -1180,12 +1130,10 @@
         "message": "Este xogo está a instalarse actualmente. Queres cancelar a instalación?"
       },
       "install": {
-        "platform": "Platform",
         "title": "Instalar xogo",
         "wineLoading": "Cargando…",
         "path": "Instalar en",
-        "wineMissing": "Ningunha localización seleccionada",
-        "wine": "Wine"
+        "wineMissing": "Ningunha localización seleccionada"
       },
       "cancelUpdate": {
         "message": "Este xogo está a descargarse actualmente. Queres cancelar a actualización en curso?",
@@ -1210,7 +1158,6 @@
     "cloudSync": {
       "back": "Volver",
       "button": {
-        "download": "Download",
         "sync": "Sincronizar",
         "upload": "Subir"
       },
@@ -1226,7 +1173,6 @@
       "installed-games": "Xogos instalados",
       "next": "Seguinte",
       "per-game": "Configuración do xogo",
-      "platform": "Platform",
       "rollback": {
         "saved": "Gardar"
       },
@@ -1387,7 +1333,6 @@
     "game": {
       "downloadSize": "Tamaño da descarga",
       "firstPlayed": "Xogado por primeira vez",
-      "getting-download-size": "Geting download size",
       "getting-install-size": "Obtendo tamaño da instalación",
       "installSize": "Tamaño da instalación",
       "language": "Idioma",
@@ -1396,7 +1341,6 @@
       "platform": "Selecciona a versión da plataforma a instalar",
       "requirements": "Requisitos do sistema",
       "totalPlayed": "Tempo xogado",
-      "dlcs": "DLCs",
       "branch": {
         "disabled": "Desactivada",
         "password": "Establecer contrasinal da canle privada",
@@ -1415,7 +1359,6 @@
       "about": "Sobre",
       "detailsSection": "Detalles",
       "appLogoAlt": "Zero Game Launcher",
-      "info": "Info",
       "installation": "Deter a instalación"
     },
     "gamecard": {
@@ -1467,9 +1410,7 @@
       },
       "flatpak-path-not-writtable": "Erro: Non foi concedido o acceso ao Sandbox nesta ruta, perderanse os datos.",
       "tabs": {
-        "dlcs": "DLCs",
-        "installation": "Deter a instalación",
-        "wine": "Wine"
+        "installation": "Deter a instalación"
       },
       "steam": {
         "install-steam": "Instalar Steam"
@@ -1502,7 +1443,6 @@
     "not_logged_in": {
       "epic": "Non se iniciou sesión cunha conta de Epic en Zero. Non uses a páxina da tenda para iniciar sesión, mellor fai clic no seguinte botón:",
       "gog": "Non se iniciou sesión cunha conta de GOG en Zero. Non uses a páxina da tenda para iniciar sesión, mellor fai clic no seguinte botón:",
-      "login": "Log in",
       "title": "NON se iniciou sesión",
       "amazon": "Non se iniciou sesión cunha conta de Amazon en Zero. Non uses a páxina da tenda para iniciar sesión, mellor fai clic no seguinte botón:",
       "zoom": "Non se iniciou sesión cunha conta de GOG en Zero. Non uses a páxina da tenda para iniciar sesión, mellor fai clic no seguinte botón:",
@@ -1549,8 +1489,7 @@
       },
       "presets": {
         "step": {
-          "install": "Deter a instalación",
-          "options": "Options"
+          "install": "Deter a instalación"
         },
         "closing": {
           "cancel": "Seguir instalando"
@@ -1616,8 +1555,7 @@
       "store": "Páxina da tenda",
       "verify": "Verificar e reparar",
       "logs": "Rexistros",
-      "categories": "Categorías",
-      "options": "Options"
+      "categories": "Categorías"
     },
     "help": {
       "cloud_save_unsupported": "Este xogo non admite gardados na nube. Esta información é proporcionada polos desenvolvedores do xogo. Algúns xogos implementan o seu propio sistema de gardado na nube.",
@@ -1637,7 +1575,6 @@
       }
     },
     "modifyInstall": {
-      "dlcsCollapsible": "DLC",
       "nodlcs": "Ningún DLC dispoñible",
       "redMod": {
         "collapsible": "Integración de REDmod",
@@ -1661,9 +1598,6 @@
         "no-key-prefix": "Para buscar portadas en SteamGridDB, engade unha clave API en",
         "no-key-link": "Axustes → Avanzado"
       },
-      "placeholder": {
-        "image": "Paste an Image URL here"
-      },
       "cover": "Portada",
       "info": {
         "cover": "Imaxe da Portada",
@@ -1674,7 +1608,6 @@
     "steam": {
       "data": {
         "achievements": "Logros",
-        "dlc": "DLC",
         "installInfo": "Tamaño da descarga",
         "launchOptions": "Opcións de arranque",
         "storeInfo": "Información do sistema"

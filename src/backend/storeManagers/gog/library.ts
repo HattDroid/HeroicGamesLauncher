@@ -770,7 +770,8 @@ export default class GOGLibraryManager implements LibraryManager {
 
   async importGame(data: GOGImportData, executablePath: string) {
     const info = await this.getInstallInfo(data.appName)
-    if (!info) return
+    const gameData = library.get(data.appName)
+    if (!info || !gameData) return
     const { disk_size } = info.manifest
 
     const installInfo: InstalledInfo = {
@@ -788,7 +789,6 @@ export default class GOGLibraryManager implements LibraryManager {
       installedWithDLCs: !!data.dlcs.length
     }
     installedGames.set(data.appName, installInfo)
-    const gameData = library.get(data.appName)!
     gameData.install = installInfo
     gameData.is_installed = true
     saveInstalled()

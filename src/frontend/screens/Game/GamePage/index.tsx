@@ -679,7 +679,7 @@ function GamePageContent({
                   <InstalledInfo gameInfo={gameInfo} />
                 </TabPanel>
 
-                <TabPanel value={activeTab} index="dlcs" className="dlcsTab">
+                <TabPanel value={activeTab} index="dlcs">
                   <Panel tone="glass" className="installationInfo">
                     <DlcList dlcs={dlcs} onChange={() => loadDlcs()} />
                   </Panel>
@@ -698,11 +698,7 @@ function GamePageContent({
                   <CompatibilityInfo gameInfo={gameInfo} />
                 </TabPanel>
 
-                <TabPanel
-                  value={activeTab}
-                  index="requirements"
-                  className="requirementsTab"
-                >
+                <TabPanel value={activeTab} index="requirements">
                   <GameRequirements reqs={extraInfo?.reqs} />
                 </TabPanel>
               </Panel>

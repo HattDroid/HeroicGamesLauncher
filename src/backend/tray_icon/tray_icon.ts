@@ -19,7 +19,7 @@ import { fixAsarPath, publicDir } from 'backend/constants/paths'
 const iconDark = fixAsarPath(join(publicDir, 'icon-dark.png'))
 const iconLight = fixAsarPath(join(publicDir, 'icon-light.png'))
 
-export const initTrayIcon = async (mainWindow: BrowserWindow) => {
+export const initTrayIcon = (mainWindow: BrowserWindow) => {
   const { noTrayIcon } = GlobalConfig.get().getSettings()
   if (noTrayIcon) return null
 
@@ -27,17 +27,15 @@ export const initTrayIcon = async (mainWindow: BrowserWindow) => {
   const appIcon = new Tray(getIcon(process.platform))
 
   // helper function to set/update the context menu and on macOS the dock menu
-  const loadContextMenu = async (recentGames?: RecentGame[]) => {
-    recentGames ??= await getRecentGames()
-    recentGames = visibleRecentGames(recentGames).slice(
-      0,
-      await maxRecentGames()
+  const loadContextMenu = (recentGames = getRecentGames()) => {
+    const newContextMenu = contextMenu(
+      mainWindow,
+      visibleRecentGames(recentGames).slice(0, maxRecentGames())
     )
-    const newContextMenu = contextMenu(mainWindow, recentGames)
     appIcon.setContextMenu(newContextMenu)
     if (isMac) app.dock?.setMenu(newContextMenu)
   }
-  await loadContextMenu()
+  loadContextMenu()
 
   appIcon.setToolTip('Zero')
 
@@ -52,20 +50,17 @@ export const initTrayIcon = async (mainWindow: BrowserWindow) => {
     }
   })
 
-  backendEvents.on('languageChanged', () => void loadContextMenu())
+  backendEvents.on('languageChanged', () => loadContextMenu())
 
   addListener('changeTrayColor', () => {
     logInfo('Changing Tray icon Color...', LogPrefix.Backend)
-    setTimeout(async () => {
+    setTimeout(() => {
       appIcon.setImage(getIcon(process.platform))
-      await loadContextMenu()
+      loadContextMenu()
     }, 500)
   })
 
-  backendEvents.on(
-    'recentGamesChanged',
-    (recentGames: RecentGame[]) => void loadContextMenu(recentGames)
-  )
+  backendEvents.on('recentGamesChanged', loadContextMenu)
 
   return appIcon
 }

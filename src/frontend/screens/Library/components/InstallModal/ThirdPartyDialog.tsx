@@ -1,3 +1,4 @@
+import { CircleCheck } from 'lucide-react'
 import { type GameDialogProps, PlatformIcons, saveWineSettings } from './shared'
 import Anticheat from 'frontend/components/UI/Anticheat'
 import {
@@ -9,7 +10,6 @@ import Button from 'frontend/components/UI/Button'
 import { install } from 'frontend/helpers/library'
 import { hasAnticheatInfo } from 'frontend/hooks/game'
 import { useTranslation } from 'react-i18next'
-import AllowedIcon from 'frontend/assets/rounded_checkmark_icon.svg?react'
 
 export default function ThirdPartyDialog({
   appName,
@@ -53,7 +53,7 @@ export default function ThirdPartyDialog({
       <ModalContent>
         <div className="thirdPartyNotice">
           <div className="noticeIcon">
-            <AllowedIcon />
+            <CircleCheck size={26} />
           </div>
           <div className="noticeInfo">
             <h4>{t('third-party-managed.header')}</h4>

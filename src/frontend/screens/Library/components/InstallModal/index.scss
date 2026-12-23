@@ -872,8 +872,8 @@
     flex-direction: column;
     text-align: start;
   }
-  & .noticeIcon path {
-    fill: var(--anticheat-supported);
+  & .noticeIcon {
+    color: var(--anticheat-supported);
   }
   & h4 {
     margin: 0 0 var(--space-md);

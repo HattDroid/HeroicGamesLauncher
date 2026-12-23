@@ -5,8 +5,8 @@
       "fonts": "فونت ها",
       "title": "دسترسی ها",
       "zoom": "زوم",
-      "actions_font_family_default": "خانواده فونت فعالیت ها (Default:",
-      "content_font_family_default": "خانواده فونت محتوا (Default:",
+      "actions_font_family_default": "خانواده فونت فعالیت ها (پیش‌فرض: {{fontFamily}})",
+      "content_font_family_default": "خانواده فونت محتوا (پیش‌فرض: {{fontFamily}})",
       "section": {
         "library": "کتابخانه"
       }
@@ -15,8 +15,6 @@
     "anticheat": {
       "anticheats": "آنتی چیت ها",
       "reference": "مرجع",
-      "source": "Source",
-      "status": "Status",
       "title": "این بازی شامل نرم افزار آنتی چیت می باشد",
       "multiplayer_may_not_work": "ممکن است به خاطر پشتیبانی ناقص یا عدم پشتیبانی آنتی چیت کار نکند."
     },
@@ -91,8 +89,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "آیا از بازنشانی Zero مطمئن هستید؟ این کار تمام تنظیمات و کش ها را پاک می کند اما بازی های نصب شده شما یا اعتبارهای Epic شما را پاک نمی کند. نسخه های پورتابل (AppImage, WinPortable, ...) نیازمند راه اندازی مجدد دستی پس از آن هستند.",
-          "title": "Reset Zero"
+          "message": "آیا از بازنشانی Zero مطمئن هستید؟ این کار تمام تنظیمات و کش ها را پاک می کند اما بازی های نصب شده شما یا اعتبارهای Epic شما را پاک نمی کند. نسخه های پورتابل (AppImage, WinPortable, ...) نیازمند راه اندازی مجدد دستی پس از آن هستند."
         }
       },
       "runexe": {
@@ -157,7 +154,6 @@
     "controller": {
       "hints": {
         "back": "بازگشت",
-        "backspace": "Backspace",
         "close_dialog": "بستن دیالوگ",
         "close_keyboard": "بستن صفحه کلید",
         "close_options": "گزینه های بستن",
@@ -166,43 +162,25 @@
         "install_game": "نصب بازی",
         "move_cursor": "انتقال اشاره گر",
         "open_virtual_keyboard": "باز کردن صفحه کلید مجازی",
-        "options": "Options",
         "play_game": "اجرای بازی",
-        "scroll": "Scroll",
         "select": "انتخاب",
         "space": "فضا",
         "update_game": "به روزرسانی بازی",
         "exit": "خروج"
       }
     },
-    "docs": "Documentation",
     "download-manager": {
-      "install-type": {
-        "install": "Install",
-        "update": "Update"
-      },
-      "label": {
-        "speed": "Download"
-      },
-      "link": "Downloads",
       "queue": {
         "end-time": "به پایان رسیده در",
-        "queue-time": "افزوده شده در",
-        "type": "Type",
-        "status": "Status"
-      },
-      "title": "Downloads"
+        "queue-time": "افزوده شده در"
+      }
     },
     "epic": {
-      "offline-notification-body": "به علت آفلاین بودن سرورهای اپیک گیمز سرویسهای آنلاین ممکن است کار نکنند!",
-      "offline-notification-title": "offline"
+      "offline-notification-body": "به علت آفلاین بودن سرورهای اپیک گیمز سرویسهای آنلاین ممکن است کار نکنند!"
     },
     "error": {
-      "version-caption": "Zero Version",
       "context": {
-        "error": "Error",
-        "game": "بازی‌ها",
-        "store": "Store"
+        "game": "بازی‌ها"
       },
       "unknown-error": "خطای نامشخص"
     },
@@ -266,9 +244,7 @@
       "disablePlaytimeSync": "همگام سازی میزان زمان بازی با سروهای استور ارائه شده را غیر فعال می کند(فعلا فقط از GOG پشتیبانی می شود)",
       "title": {
         "accessibility": "دسترسی ها",
-        "login": "Login",
         "settings": "تنظیمات",
-        "downloadManager": "Download Manager",
         "wineManager": "مدیریت کننده Wine",
         "library": "کتابخانه"
       },
@@ -283,8 +259,7 @@
     },
     "info": {
       "app": {
-        "click-to-see-changelog": "برای نمایش تغییرات کلیک کنید",
-        "version": "Zero Version"
+        "click-to-see-changelog": "برای نمایش تغییرات کلیک کنید"
       },
       "save-sync": {
         "searching": "در حال تلاش برای یافتن پوشه ذخیره صحیح (برای انصراف کیک کنید)"
@@ -326,8 +301,7 @@
         "message": "آیا میخواهید از حساب خود خارج شوید؟",
         "title": "خروج از حساب"
       },
-      "title_epic": "اپیک گیمز",
-      "title_gog": "GOG"
+      "title_epic": "اپیک گیمز"
     },
     "message": {
       "sync": "همگامسازی کامل شد",
@@ -380,15 +354,11 @@
     },
     "offline-message": {
       "hint": "در حال بررسی ارتباط با:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com و{{newline}}cloudflare-dns.com",
-      "ignore": "Ignore",
-      "offline": "Offline",
       "offline-retry-in": "آفلاین. تلاش مجدد در {{seconds}} ثانیه.",
       "retrying": "تلاش مجدد"
     },
     "options": {
       "advanced": {
-        "key": "Variable Name",
-        "placeHolderKey": "NAME",
         "title": "متغیرهای محیطی",
         "value": "مقدار"
       },
@@ -409,7 +379,6 @@
       "wrapper": {
         "args": "آرگومان ها",
         "arguments_example": "مثال آرگومان ها: --arg; --extra-file=\"file-path/ with/spaces\"",
-        "exe": "Wrapper",
         "placeHolderKey": "Wrapper جدید",
         "placeHolderValue": "آرگومان های Wrapper",
         "title": "دستور Wrapper:"
@@ -423,7 +392,6 @@
       "legendary-version": "نسخه Legendary: ",
       "nile-version": "نسخه نیل: "
     },
-    "Other": "Other",
     "placeholder": {
       "alt-gogdl-bin": "استفاده از باینری GOGDL داخلی...",
       "alt-legendary-bin": "استفاده از باینری Legendary داخلی...",
@@ -441,7 +409,6 @@
       "browser": "مرورگر"
     },
     "please-wait": "لطفا صیر کنید...",
-    "progress": "Progress",
     "queue": {
       "label": {
         "clear": "پاک کردن لیست",
@@ -482,7 +449,6 @@
         "currentVersion": "نسخه فعلی: {{version}}",
         "disable": "غیرفعال سازی",
         "enable": "فعال سازی",
-        "install": "Install",
         "installed": "EOS Overlay نصب شده است",
         "installing": "EOS Overlay در حال نصب شدن است...",
         "latestVersion": "آخرین نسخه: {{version}}",
@@ -492,7 +458,6 @@
         "remove": "حذف",
         "removeConfirm": "آیا مطمئن هستید که می خواهید EOS Overlay را حذف کنید؟",
         "removeConfirmTitle": "تایید حذف overlay",
-        "updateNow": "Update",
         "updating": "در حال به روزرسانی..."
       },
       "esync": "فعالسازی Esync",
@@ -547,7 +512,6 @@
       "select_theme": "انتخاب تم",
       "showfps": "نمایش تعداد فریم (11 و DX9, 10)",
       "start-in-tray": "شروع در حالت پسزمینه",
-      "winecrossoverbottle": "CrossOver Bottle",
       "wineprefix": "پوشه محل Wine",
       "wineversion": "نسخه Wine",
       "ignoreGameUpdates": "نادیده گرفتن به‌روزرسانی‌های بازی",
@@ -567,9 +531,6 @@
         "selectExe": "انتخاب EXE"
       },
       "alt-aurelia-bin": "یک باینری جایگزین نیل را انتخاب کنید",
-      "steamLaunchTarget": {
-        "downloadBuild": "Download"
-      },
       "aurelia-idle-timeout-never": "هرگز"
     },
     "settings": {
@@ -602,19 +563,14 @@
         "advanced": "پیشرفته",
         "games_settings_defaults": "پیش فرض های بازی",
         "general": "عمومی",
-        "log": "Log",
         "other": "بقیه",
         "sync": "همگام سازی ذخیره های ابری"
       },
       "open-config-file": "باز کردن فایل پیکربندی",
-      "reset-app": "Reset Zero",
       "advanced": {
         "clearCache": {
           "help8": "بازی‌های نصب شده",
           "help9": "تنظیمات بازی"
-        },
-        "title": {
-          "resetApp": "Reset Zero"
         },
         "resetApp": {
           "help": "آیا از بازنشانی Zero مطمئن هستید؟ این کار تمام تنظیمات و کش ها را پاک می کند اما بازی های نصب شده شما یا اعتبارهای Epic شما را پاک نمی کند. نسخه های پورتابل (AppImage, WinPortable, ...) نیازمند راه اندازی مجدد دستی پس از آن هستند."
@@ -626,11 +582,9 @@
       },
       "launchOptions": "گزینه های اجرا...",
       "section": {
-        "downloads": "Downloads",
         "launch": "گزینه های اجرا...",
         "wineTools": "ابزارها",
-        "epic": "اپیک گیمز",
-        "gog": "GOG"
+        "epic": "اپیک گیمز"
       },
       "copySettings": {
         "button": "کپی"
@@ -687,16 +641,13 @@
       }
     },
     "wine": {
-      "actions": "Action",
       "manager": {
         "link": "مدیریت کننده Wine",
         "not-found": "هیچ نسخه Wine یافت نشد. برای تلاش مجدد روی آیکون بارگذاری کلیک کنید.",
         "title": "مدیریت کننده Wine",
         "unzipping": "در حال خارج کردن از حالت فشرده",
-        "update": "Update",
         "settings": "تنظیمات"
       },
-      "release": "Release Date",
       "size": "اندازه"
     },
     "dlc": {
@@ -707,7 +658,6 @@
       "title": "عنوان"
     },
     "winetricks": {
-      "install": "Install",
       "loading": "درحال بارگذاری"
     },
     "window": {
@@ -731,11 +681,7 @@
     },
     "discounts": {
       "filters": {
-        "ageRatingAll": "همه",
-        "platform": "Platform"
-      },
-      "tabs": {
-        "label": "Store"
+        "ageRatingAll": "همه"
       }
     },
     "steamgriddb": {
@@ -756,12 +702,10 @@
       },
       "launching": "در حال راه اندازی",
       "filter": {
-        "sideload": "Other",
         "all": "همه"
       },
       "games": "بازی‌های نصب شده",
       "install": {
-        "platform": "Platform",
         "title": "نصب بازی",
         "wineLoading": "درحال بارگذاری",
         "path": "نصب در",
@@ -776,7 +720,6 @@
     "cloudSync": {
       "back": "بازگشت",
       "button": {
-        "download": "Download",
         "sync": "همگام سازی",
         "upload": "آپلود"
       },
@@ -791,7 +734,6 @@
       "close": "بستن",
       "installed-games": "بازی‌های نصب شده",
       "per-game": "تنظیمات بازی",
-      "platform": "Platform",
       "stage": {
         "globalSettings": "تنظیمات عمومی",
         "perGameSettings": "تنظیمات بازی"
@@ -800,7 +742,6 @@
         "title": "تنظیمات عمومی"
       },
       "step6": {
-        "prefixPath": "Wine Prefix",
         "wine-downloadable": "Download"
       },
       "steps": {
@@ -808,7 +749,6 @@
         "per-game": "تنظیمات بازی"
       },
       "summaryValue": "مقدار",
-      "version": "Zero Version",
       "wine-versions": "نسخه Wine"
     },
     "zoom": {
@@ -928,7 +868,6 @@
       },
       "about": "درباره",
       "appLogoAlt": "Zero Game Launcher",
-      "info": "Info",
       "installation": "توقف نصب"
     },
     "gamecard": {
@@ -966,12 +905,10 @@
       "path": "انتخاب محل نصب",
       "path-not-writtable": "خطا: مسیر ممکن است قابل نوشتن نباشد.",
       "space-after-install": "بعد از نصب",
-      "wineprefix": "Wine Prefix",
       "wineversion": "نسخه Wine",
       "anticheat-warning": {
         "title": "آنتی چیت ناقص / رد شده",
         "cancel": "نه",
-        "ok": "Ok",
         "multiplayer_message": "پشتیبانی از آنتی چیت ناقص و یا رد شده است. بازی ممکن است کار نکند. آیا می خواهید با این وجود نصب کنید؟"
       },
       "flatpak-path-not-writtable": "خطا: دسترسی سندباکس برای این مسیر داده نشده است، از دست دادن داده رخ خواهد داد.",
@@ -992,8 +929,7 @@
       "saves": {
         "syncing": "در حال همگام سازی ذخیره ها"
       },
-      "launching": "در حال راه اندازی",
-      "releaseDate": "Release Date"
+      "launching": "در حال راه اندازی"
     },
     "not_logged_in": {
       "epic": "شما با حساب Epic در Zero وارد نشده اید. از صفحه استور برای ورود استفاده نکنید، به جای آن بر دکمه زیر کلیک کنید:",
@@ -1007,17 +943,13 @@
     "sdl": {
       "title": "انتخاب محتواها برای نصب"
     },
-    "setting": {
-      "winecrossoverbottle": "CrossOver Bottle"
-    },
     "sideload": {
       "field": {
         "title": "عنوان"
       },
       "info": {
         "exe": "انتخاب فایل اجرایی",
-        "title": "عنوان بازی/نرم افزار",
-        "broser": "BrowserURL"
+        "title": "عنوان بازی/نرم افزار"
       },
       "placeholder": {
         "image": "آدرس ایمیج را اینجا درج کنید",
@@ -1031,8 +963,7 @@
       },
       "presets": {
         "step": {
-          "install": "توقف نصب",
-          "options": "Options"
+          "install": "توقف نصب"
         },
         "closing": {
           "cancel": "ادامه به نصب"
@@ -1049,8 +980,7 @@
     },
     "specs": {
       "minimum": "حداقل",
-      "recommended": "پیشنهادی",
-      "other": "Other"
+      "recommended": "پیشنهادی"
     },
     "status": {
       "gameNotAvailable": "بازی در دسترس نیست",
@@ -1091,8 +1021,7 @@
       "settings": "تنظیمات",
       "store": "صفحه فروشگاه",
       "verify": "بررسی و تعمیر",
-      "logs": "لاگ ها",
-      "options": "Options"
+      "logs": "لاگ ها"
     },
     "help": {
       "cloud_save_unsupported": "این بازی از ذخیره ابری پشتیبانی نمی کند. این اطلاعات توسط سازندگان بازی ارائه شده است. برخی از بازی ها سیستم ذخیره ابری خود را پیاده سازی می کنند"
@@ -1109,7 +1038,6 @@
       "dlcsCollapsible": "DLCها"
     },
     "edit-game": {
-      "advanced": "Advanced",
       "placeholder": {
         "image": "آدرس ایمیج را اینجا درج کنید"
       },

@@ -138,7 +138,7 @@ export default function WineSelector({
           </Trans>
         </div>
       )}
-      {noDetails && <Divider className="sideloadWineDivider" />}
+      {noDetails && <Divider />}
       {!usesBottle && (
         <PathSelectionBox
           type="directory"

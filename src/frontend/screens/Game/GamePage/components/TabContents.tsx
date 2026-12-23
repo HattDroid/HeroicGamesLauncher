@@ -206,7 +206,7 @@ export const CompatibilityInfo = ({ gameInfo }: CompatibilityInfoProps) => {
   }
 
   return (
-    <Panel tone="glass" className="compatibilityInfo">
+    <Panel tone="glass">
       <DetailList items={items} />
     </Panel>
   )
@@ -329,7 +329,7 @@ export const DownloadSizeInfo = ({ gameInfo }: DownloadSizeInfoProps) => {
 
   if (gameInfo.thirdPartyManagedApp) {
     return (
-      <div className="downloadSizeInfo">
+      <div>
         <DetailList
           items={[
             {
@@ -366,7 +366,7 @@ export const DownloadSizeInfo = ({ gameInfo }: DownloadSizeInfoProps) => {
   ]
 
   return (
-    <div className="downloadSizeInfo">
+    <div>
       <DetailList items={items} columns={2} />
     </div>
   )
@@ -383,7 +383,7 @@ export const HLTB = () => {
   }
 
   return (
-    <Panel tone="glass" className="hltbWrapper">
+    <Panel tone="glass">
       <h3 className="extraTab__title">
         <Icon glyph={Gauge} size="sm" />
         {t('howLongToBeat')}

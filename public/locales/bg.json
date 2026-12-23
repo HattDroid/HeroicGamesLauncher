@@ -228,7 +228,6 @@
     "controller": {
       "hints": {
         "back": "Назад",
-        "backspace": "Backspace",
         "close_dialog": "Затваряне на прозореца",
         "close_keyboard": "Затваряне на клавиатурата",
         "close_options": "Затваряне на настройките",
@@ -253,7 +252,6 @@
         "toggle": "Превключване"
       }
     },
-    "docs": "Документация",
     "download-manager": {
       "install-type": {
         "install": "Инсталиране",
@@ -296,9 +294,7 @@
       "recovery": "Опресняването на библиотеката обикновено оправя нещата. Ако това не помогне, следващите стъпки са изчистване на кеша и нулиране на настройките на Zero.",
       "back-to-library": "Обратно към библиотеката",
       "preparing-report": "Подготвяне…",
-      "version-caption": "Zero {{version}}",
       "context": {
-        "error": "Error",
         "game": "Игри",
         "runner": "Изпълняващи програми",
         "store": "Магазин"
@@ -344,8 +340,6 @@
       "modify": "Промени инсталацията",
       "settings": "Настройки за играта",
       "drm": {
-        "steam": "Steam DRM",
-        "denuvo": "Denuvo",
         "noSteamHint": "Няма намерена обвивка за Steam DRM. Не беше направена проверка за друг вид DRM.",
         "thirdParty": "Външен DRM",
         "steamworksHint": "Разпознато е ползване на Steamworks API. Тази игра може да се нуждае от клиента на Steam.",
@@ -357,9 +351,6 @@
       }
     },
     "generic": {
-      "library": {
-        "refresh": "Refresh Library"
-      },
       "abort": "Прекъсване",
       "install": "Инсталиране",
       "uninstall": "Деинсталиране"
@@ -550,17 +541,12 @@
         "title": "Отписване?"
       },
       "title_amazon": "Игри от Amazon",
-      "title_epic": "Epic Games",
-      "title_gog": "GOG",
-      "title_steam": "Steam",
       "description_amazon": "Получавайте и играйте игри с Amazon Prime Gaming.",
       "description_steam": "Купувайте и играйте игри от Steam.",
-      "title_itchio": "itch.io",
       "browse_store": "Разглеждане на магазина",
       "description_gog": "Купувайте и играйте игри без DRM от GOG.com.",
       "description_zoom": "Купувайте и играйте игри без DRM от Zoom Platform.",
       "description_itchio": "Откривайте и играйте игри от независими разработчици от itch.io.",
-      "title_zoom": "Zoom Platform",
       "description_epic": "Купувайте и играйте игри от магазина на Epic Games.",
       "status": {
         "connected": "Свързано",
@@ -625,8 +611,6 @@
     },
     "offline-message": {
       "hint": "Извършва се проверка на връзката с:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com и{{newline}}cloudflare-dns.com",
-      "ignore": "Ignore",
-      "offline": "Offline",
       "offline-retry-in": "Извън линия. Повторен опит след {{seconds}} секунди.",
       "retrying": "Извършва се повторен опит",
       "hint-label": "Подробности за проверката на връзката"
@@ -691,11 +675,9 @@
     },
     "other": {
       "gogdl-version": "Версия на GOGDL: ",
-      "legendary-version": "Legendary Version: ",
       "nile-version": "Версия на Nile: ",
       "aurelia-version": "Версия на Aurelia: "
     },
-    "Other": "Other",
     "placeholder": {
       "alt-gogdl-bin": "Използване на вградения изпълним файл на GOGDL…",
       "alt-legendary-bin": "Използване на вградения изпълним файл на Legendary…",
@@ -766,7 +748,6 @@
         "remove": "Деинсталиране",
         "removeConfirm": "Наистина ли искате да деинсталирате слоя на EOS?",
         "removeConfirmTitle": "Потвърждаване на премахването на слоя",
-        "updateNow": "Update",
         "updating": "Обновяване…",
         "description": "Игралният слой на Epic — необходим за някои заглавия от Epic, за да са налични приятелите и постиженията"
       },
@@ -873,7 +854,6 @@
       "alt-nile-bin": "Избиране на алтернативен изпълним файл на Nile",
       "autodxvknvapi": "Автоматично инсталиране/обновяване на DXVK-NVAPI в префикса",
       "experimental_features": {
-        "enableNewDesign": "Нов дизайн",
         "enableHelp": "Помощен компонент",
         "cometSupport": "Поддръжка на Comet"
       },
@@ -910,9 +890,6 @@
       "before-launch-script-path": "Изберете скрипт, който да се изпълни преди да се стартира играта",
       "after-launch-script-path": "Изберете скрипт, който да се изпълни след като играта се затвори",
       "disableUMU": "Изключване на UMU",
-      "custom_css": {
-        "warning": "Внимание: това се прилага към целия интерфейс. Което значи, че ако използвате неправилен стил, приложението може да се окаже неизползваемо. Ако е необходимо, настройките могат да се променят ръчно и във файла `~/.config/heroic/config.json`. НЕ копирайте стилове от места, на които нямате доверие."
-      },
       "verboseLogs": {
         "description": "Включване на подробните журнали",
         "hint": "Записване на подробен журнал при всяко пускане — полезно за докладване на проблеми"
@@ -1048,7 +1025,6 @@
       "nvapiMode": {
         "off": "Изключено",
         "auto": "Автоматично (препоръчително)",
-        "label": "NVAPI / DLSS",
         "force": "Принудително"
       },
       "disableProtonFixes-description": "Пропускане на umu-protonfixes за тази игра",
@@ -1056,8 +1032,7 @@
       "hdrMode": {
         "off": "Изключено",
         "auto": "Автоматично (препоръчително)",
-        "force": "Принудително",
-        "label": "HDR"
+        "force": "Принудително"
       },
       "umuGameId": "Заместване на GAMEID на UMU",
       "maxSaveBackupSize": "Ограничение за размера на резервните копия",
@@ -1170,7 +1145,6 @@
         "other": "Други",
         "sync": "Синхронизиране на запазените файлове",
         "systemInformation": "Системна информация",
-        "gamescope": "Gamescope",
         "legacy": "Стари",
         "categories": "Категории",
         "tabs": "Раздели на настройките",
@@ -1194,7 +1168,6 @@
         "osNameFlatpak": "{{osName}} (във Flatpak)",
         "memory": "Памет",
         "copyToClipboard": "Копиране в буфера",
-        "steamDeck": "Steam Deck {{model}}",
         "software": "Софтуер",
         "systemModel": "Модел на системата",
         "cpuCores": "{{numOfCores}} ядра",
@@ -1255,7 +1228,6 @@
         "experimental": "Експериментални функционалности",
         "launch": "Пускови опции",
         "wineTools": "Инструменти",
-        "wineVersion": "Wine",
         "appearance": "Външен вид",
         "behaviour": "Поведение",
         "controller": "Контролер",
@@ -1271,15 +1243,11 @@
         "runtimes": "Среди за изпълнение",
         "system": "Система",
         "winePerformance": "Производителност",
-        "steam": "Steam",
         "amazon": "Игри от Amazon",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "eosOverlay": "Слой на EOS",
         "gamescopeAdditionalOptions": "Допълнителни настройки",
         "gamescopeDisplay": "Показване",
         "legacyGraphics": "Графика",
-        "umu": "UMU (Proton)",
         "anticheat": "Среди за изпълнение за системи против измами",
         "gamescopeUpscaling": "Мащабиране",
         "gamescopeLimiter": "Ограничение на кадрите",
@@ -1404,7 +1372,6 @@
         "unzipping": "Разархивиране",
         "search": "Търсене на версии…",
         "open_folder": "Отваряне на папката",
-        "update": "Update",
         "settings": "Настройки",
         "no-results": "Няма версии на Wine отговарящи на търсенето Ви.",
         "subtitle": "Сваляне и управление на версиите на Wine, Proton и CrossOver, които Zero може да ползва"
@@ -1566,7 +1533,6 @@
         "releaseYear": "Дата на издаване",
         "hideOwned": "Скриване на притежаваните неща",
         "wishlistOnly": "Само от списъка с желания",
-        "platform": "Platform",
         "platformAny": "Всякакви системи",
         "showMature": "Показване на съдържание за възрастни"
       },
@@ -1656,11 +1622,9 @@
         "message": "Тази игра се инсталира в момента. Искате ли да прекратите инсталирането?"
       },
       "install": {
-        "platform": "Platform",
         "title": "Инсталиране на играта",
         "wineLoading": "Зареждане…",
         "path": "Инсталиране в",
-        "wine": "Wine",
         "wineMissing": "Не е избрано"
       },
       "cancelUpdate": {
@@ -1702,7 +1666,6 @@
     "cloudSync": {
       "back": "Назад",
       "button": {
-        "download": "Download",
         "sync": "Синхронизиране",
         "upload": "Качване",
         "view": "Преглед",
@@ -1771,7 +1734,6 @@
       "installed-games": "Инсталираните игри",
       "next": "Следващо",
       "per-game": "Настройки за играта",
-      "platform": "Platform",
       "rollback": {
         "saved": "Запазване",
         "confirm-message": "Това ще анулира настройките, вписаните акаунти и промените по библиотеката, направени чрез последното внасяне. Това действие е необратимо.",
@@ -2119,7 +2081,6 @@
       "tabs": "Информация за играта",
       "detailsSection": "Подробности",
       "appLogoAlt": "Zero Game Launcher",
-      "info": "Info",
       "installation": "Инсталация",
       "coverAlt": "Обложка на {{title}}",
       "logoAlt": "Лого на {{title}}",
@@ -2194,7 +2155,6 @@
       "tabs": {
         "dlcs": "Сваляеми съдържания",
         "installation": "Инсталация",
-        "wine": "Wine",
         "ariaLabel": "Инсталационни раздели",
         "components": "Компоненти"
       },
@@ -2411,7 +2371,6 @@
         "hint": "Незадължително. Настройте зависимостите на Wine, UMU GAMEID и променливите на средата преди инсталацията.",
         "umu-placeholder": "Оставете празно за ползване на стандартното",
         "umu-info": "UMU използва GAMEID за прилагане на поправки за Proton и съхраняване на метаданни. Задайте го, когато игра или стартираща програма липсва от базата данни на UMU.",
-        "umu-id": "UMU GAMEID",
         "winetricks": "Стартиране на winetricks",
         "winetricks-description": "Инсталиране на зависимостите на Wine в избрания префикс. Те се използват от инсталатора и от приложението, след добавянето.",
         "title": "Разширени"
@@ -2420,8 +2379,7 @@
     "specs": {
       "minimum": "Минимални",
       "recommended": "Препоръчителни",
-      "notes": "Бележки",
-      "other": "Other"
+      "notes": "Бележки"
     },
     "status": {
       "gameNotAvailable": "Играта не е налична",
@@ -2470,8 +2428,7 @@
       "store": "Страница в магазина",
       "verify": "Проверка и поправяне",
       "logs": "Журнали",
-      "categories": "Категории",
-      "options": "Options"
+      "categories": "Категории"
     },
     "help": {
       "cloud_save_unsupported": "Тази игра не поддържа запазване в облака. Информацията за това е предоставена от разработчиците на играта. Някои игри имат собствена система за запазване в облака.",

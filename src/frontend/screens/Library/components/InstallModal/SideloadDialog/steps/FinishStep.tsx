@@ -77,7 +77,7 @@ export default function FinishStep({
       {showSideloadExe && (
         <>
           {launcherMode && (
-            <Alert variant="warning" className="sideloadLauncherExeNotice">
+            <Alert variant="warning">
               {t('sideload.info.launcher-exe', { title: presetTitle ?? '' })}
             </Alert>
           )}

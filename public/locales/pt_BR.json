@@ -4,7 +4,6 @@
       "all_tiles_in_color": "Exibir todas as capas de jogos como coloridas",
       "fonts": "Fontes",
       "title": "Acessibilidade",
-      "zoom": "Zoom",
       "disable_dialog_backdrop_close": "Desative o fechamento de caixas de diálogo ao clicar fora",
       "titles_always_visible": "Sempre exibir títulos dos jogos na biblioteca",
       "actions_font_family_default": "Família da fonte das ações (padrão: {{fontFamily}})",
@@ -22,7 +21,6 @@
     "anticheat": {
       "anticheats": "Anti trapaças",
       "reference": "Referência",
-      "source": "Source",
       "status": "Atividade",
       "title": "Este jogo inclui software antitrapaças",
       "multiplayer_may_not_work": "A função multijogador pode não funcionar devido ao sistema anti trapaças ter o suporte negado ou comprometido."
@@ -92,7 +90,6 @@
         }
       },
       "no": "NÃO",
-      "ok": "OK",
       "protocol": {
         "install": {
           "not_installed": "Não está instalado. Instalar?"
@@ -176,7 +173,6 @@
     "controller": {
       "hints": {
         "back": "Voltar",
-        "backspace": "Backspace",
         "close_dialog": "Fechar caixa de diálogo",
         "close_keyboard": "Fechar teclado",
         "close_options": "Fechar opções",
@@ -187,7 +183,6 @@
         "open_virtual_keyboard": "Abrir teclado virtual",
         "options": "Opções",
         "play_game": "Jogar um jogo",
-        "scroll": "Scroll",
         "select": "Selecionar",
         "space": "Espaço",
         "update_game": "Atualizar jogo",
@@ -199,35 +194,24 @@
         "url_bar": "Barra de URL"
       }
     },
-    "docs": "Documentação",
     "download-manager": {
       "install-type": {
         "install": "Instalação",
         "update": "Atualização"
       },
-      "label": {
-        "speed": "Download"
-      },
-      "link": "Downloads",
       "queue": {
         "end-time": "Finalizou às",
         "queue-time": "Adicionado às",
-        "type": "Tipo",
-        "status": "Status"
-      },
-      "title": "Downloads"
+        "type": "Tipo"
+      }
     },
     "epic": {
-      "offline-notification-body": "Serviços online podem não funcionar totalmente, os servidores da Epic Games estão offline!",
-      "offline-notification-title": "offline"
+      "offline-notification-body": "Serviços online podem não funcionar totalmente, os servidores da Epic Games estão offline!"
     },
     "error": {
       "back-to-library": "Voltar à biblioteca",
-      "version-caption": "Versão do Zero",
       "context": {
-        "error": "Error",
-        "game": "Jogos",
-        "store": "Store"
+        "game": "Jogos"
       },
       "unknown-error": "Erro desconhecido"
     },
@@ -236,7 +220,6 @@
       "store": "Loja",
       "title": "Título do jogo",
       "modify": "Modificar instalação",
-      "settings": "Game settings",
       "drm": {
         "none": "Nenhuma DLC encontrada"
       }
@@ -269,7 +252,6 @@
       "custom_themes_wiki": "Cheque a Wiki para mais detalhes sobre adicionar temas personalizados. Clique aqui.",
       "dxvk": "DXVK é uma camada de tradução baseada em Vulkan para jogos DirectX 9, 10 e 11. A ativação pode melhorar a compatibilidade. Pode causar problemas especialmente para jogos DirectX mais antigos.",
       "esync": "O Esync visa reduzir a sobrecarga do wineserver em jogos com uso intensivo de CPU. A ativação pode melhorar o desempenho.",
-      "fsync": "Fsync aims to reduce wineserver overhead in CPU-intensive games. Enabling may improve performance on supported Linux kernels.",
       "game_language": {
         "fallback": "Deixe em branco para usar a linguagem do Zero.",
         "in_game_config": "Nem todos os jogos suportam essa configuração, alguns têm configuração interna de idioma.",
@@ -316,7 +298,6 @@
       },
       "title": {
         "accessibility": "Acessibilidade",
-        "login": "Login",
         "settings": "Configurações",
         "downloadManager": "Gerenciador de downloads",
         "wineManager": "Gerenciador do Wine",
@@ -400,9 +381,7 @@
       "logout_confirm": {
         "message": "Tem certeza que deseja desconectar da sua conta?",
         "title": "Desconectar"
-      },
-      "title_epic": "Epic Games",
-      "title_gog": "GOG"
+      }
     },
     "message": {
       "sync": "Sincronização completa",
@@ -458,8 +437,6 @@
     },
     "offline-message": {
       "hint": "Estamos checando a conectividade em:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com e {{newline}}cloudflare-dns.com",
-      "ignore": "Ignore",
-      "offline": "Offline",
       "offline-retry-in": "Offline. Tentando novamente em {{seconds}} segundos.",
       "retrying": "Tentando novamente"
     },
@@ -492,12 +469,10 @@
         "args": "Argumentos",
         "arguments_example": "Exemplo de argumentos: --arg; -extra-file=\"caminho-arquivo/ com/espaços\"",
         "exe": "Empacotador",
-        "placeHolderKey": "New Wrapper",
         "placeHolderValue": "Argumentos do Wrapper",
         "title": "Comando do Wrapper:"
       },
       "gamescope": {
-        "nis": "NVIDIA Image Scale (NIS)",
         "borderless": "Sem borda",
         "fpsLimiter": "Limitador de FPS",
         "gameHeight": "Altura do jogo",
@@ -535,7 +510,6 @@
       "browser": "Navegador"
     },
     "please-wait": "Aguarde...",
-    "progress": "Progress",
     "queue": {
       "label": {
         "clear": "Limpar lista",
@@ -573,18 +547,12 @@
         "cancelInstall": "Cancelar",
         "checkForUpdates": "Verifique se há atualizações",
         "checkingForUpdates": "Verificando atualizações...",
-        "currentVersion": "Current Version: {{version}}",
         "disable": "Desabilitar",
         "enable": "Habilitar",
         "install": "Instalar",
-        "installed": "The EOS Overlay is installed",
-        "installing": "The EOS Overlay is being installed...",
-        "latestVersion": "Latest Version: {{version}}",
-        "notInstalled": "The EOS Overlay is not installed",
         "notInstalledMsg": "O EOS Overlay não está instalado. Instalar agora?",
         "notInstalledTitle": "Overlay não instalado",
         "remove": "Desinstalar",
-        "removeConfirm": "Are you sure you want to uninstall the EOS Overlay?",
         "removeConfirmTitle": "Confirme a remoção do overlay",
         "updateNow": "Atualizar",
         "updating": "Atualizando..."
@@ -647,13 +615,11 @@
       },
       "mangohud": "Habilitar o MangoHud (precisa estar instalado)",
       "manualsync": {
-        "download": "Download",
         "forcedownload": "Forçar download",
         "forceupload": "Forçar upload",
         "sync": "Sincronizar",
         "syncing": "Sincronizando",
-        "title": "Sincronizar manualmente os saves",
-        "upload": "Upload"
+        "title": "Sincronizar manualmente os saves"
       },
       "maxRecentGames": "Máximo de jogos em Jogados recentemente",
       "maxworkers": "Número máximo de workers ao baixar",
@@ -672,7 +638,6 @@
       "select_theme": "Selecione um tema",
       "showfps": "Exibir contador de FPS (DX9, 10 e 11)",
       "start-in-tray": "Iniciar minimizado",
-      "winecrossoverbottle": "CrossOver Bottle",
       "wineprefix": "Pasta do prefixo Wine",
       "wineversion": "Versão do Wine",
       "autoUpdateGames": "Atualizar jogos automaticamente",
@@ -683,7 +648,6 @@
       "alt-nile-bin": "Escolha um Binário Alternativo do Nile",
       "autodxvknvapi": "Auto Instalar/atualizar o DXVK-NVAPI automaticamente no prefixo",
       "experimental_features": {
-        "enableNewDesign": "Novo design",
         "enableHelp": "Componente de ajuda",
         "cometSupport": "Suporte ao Comet"
       },
@@ -718,9 +682,6 @@
         "description": "Habilitar logs detalhados"
       },
       "disableUMU": "Desabilitar umu",
-      "custom_css": {
-        "warning": "Alerta: Isso é aplicado a todo o frontend. Isto significa que o estilo errado pode tornar o Zero inutilizável. Se necessário, as configurações podem ser alteradas manualmente em `~/.config/heroic/config.json`. NÃO copie estilos de fontes que você não confia."
-      },
       "download-proton-steam": "Baixar Proton-GE no diretório da Steam",
       "dxfpslimit": "Limitar o FPS em jogos DirectX",
       "wineWayland": "Ativar o Wine-Wayland (Experimental) (A versão do Wine precisa o suportar)",
@@ -756,14 +717,10 @@
         "selectExe": "Selecionar EXE"
       },
       "alt-aurelia-bin": "Escolha um Binário Alternativo do Nile",
-      "steamLaunchTarget": {
-        "downloadBuild": "Download"
-      },
       "aurelia-idle-timeout-never": "Nunca"
     },
     "settings": {
       "battlEyeRuntime": {
-        "installing": "Installing BattlEye Runtime...",
         "name": "BattlEye Anti-Trapaça Runtime"
       },
       "clear-cache": "Limpar cache do Zero",
@@ -775,7 +732,6 @@
           "message": "O GameMode é necessário para que o EAC runtime funcione no Flatpak. Habilitá-lo agora?",
           "title": "GameMode necessário"
         },
-        "installing": "Installing EAC Runtime...",
         "name": "Execução do EasyAntiCheat"
       },
       "gameMode": {
@@ -791,11 +747,9 @@
         "advanced": "Avançado",
         "games_settings_defaults": "Padrões do jogo",
         "general": "Config. Gerais",
-        "log": "Log",
         "other": "Outros",
         "sync": "Sincronização de saves na Nuvem",
         "systemInformation": "Informações do sistema",
-        "gamescope": "Gamescope",
         "legacy": "Legado",
         "categories": "Categorias"
       },
@@ -807,9 +761,6 @@
       },
       "systemInformation": {
         "cpu": "CPU:",
-        "gpuWithNumber": "GPU {{number}}:",
-        "steamDeck": "Steam Deck {{model}}",
-        "gpuDriver": "Driver: {{driverVersion}}",
         "os": "Sistema operacional",
         "gpu": "GPU:",
         "osVersion": "Versão {{versionNumber}}",
@@ -862,14 +813,10 @@
         }
       },
       "section": {
-        "downloads": "Downloads",
         "experimental": "Recursos experimentais",
         "launch": "Opções de inicialização",
         "wineTools": "Ferramentas",
-        "wineVersion": "Wine",
         "appearance": "Aparencia",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "gamescopeAdditionalOptions": "Opções adicionais"
       },
       "copySettings": {
@@ -1046,11 +993,7 @@
           "KR": "Coreia do Sul",
           "US": "Estados Unidos",
           "HU": "Hungria",
-          "PT": "Portugal",
           "NL": "Holanda",
-          "AU": "Australia",
-          "TW": "Taiwan",
-          "IL": "Israel",
           "JP": "Japão",
           "DK": "Dinamarca",
           "DE": "Alemanha",
@@ -1059,8 +1002,6 @@
           "UA": "Ucrânia",
           "GB": "Reino Unido",
           "SE": "Suécia",
-          "CN": "China",
-          "RU": "Russia",
           "CA": "Canadá",
           "PL": "Polônia",
           "BR": "Brasil",
@@ -1068,7 +1009,6 @@
           "TR": "Turquia",
           "ZA": "África do Sul"
         },
-        "auto": "Auto ({{code}})",
         "label": "Região da Loja"
       },
       "filters": {
@@ -1086,8 +1026,7 @@
         "pageSize": "Por página",
         "releaseYear": "Ano de lançamento",
         "hideOwned": "Ocultar possuídos",
-        "wishlistOnly": "Apenas lista de desejos",
-        "platform": "Platform"
+        "wishlistOnly": "Apenas lista de desejos"
       },
       "sidebar": "Descontos",
       "sort": {
@@ -1159,7 +1098,6 @@
         "needsUpdate": "Precisa atualizar"
       },
       "filter": {
-        "sideload": "Other",
         "all": "Todos"
       },
       "empty": "Não há nenhum jogo instalado. Instale algum primeiro.",
@@ -1171,11 +1109,9 @@
         "message": "Este jogo está sendo instalado no momento. Cancelar a instalação?"
       },
       "install": {
-        "platform": "Platform",
         "title": "Instalar jogo",
         "wineLoading": "Carregando…",
         "path": "Instalar em",
-        "wine": "Wine",
         "wineMissing": "Não selecionado"
       },
       "cancelUpdate": {
@@ -1196,9 +1132,7 @@
     "cloudSync": {
       "back": "Voltar",
       "button": {
-        "download": "Download",
-        "sync": "Sincronizar",
-        "upload": "Upload"
+        "sync": "Sincronizar"
       },
       "column": {
         "file": "Filtrar",
@@ -1211,12 +1145,9 @@
       "close": "Fechar",
       "installed-games": "Jogos instalados",
       "next": "Próximo",
-      "per-game": "Game settings",
-      "platform": "Platform",
       "stage": {
         "credentials": "Login na Loja",
-        "globalSettings": "Configurações globais",
-        "perGameSettings": "Game settings"
+        "globalSettings": "Configurações globais"
       },
       "step3": {
         "title": "Configurações globais"
@@ -1236,10 +1167,8 @@
       "steps": {
         "credentials": "Login na Loja",
         "done": "Pronto",
-        "global-settings": "Configurações globais",
-        "per-game": "Game settings"
+        "global-settings": "Configurações globais"
       },
-      "summaryValue": "Value",
       "version": "Versão do Zero",
       "wine-versions": "Versão do Wine"
     },
@@ -1320,7 +1249,6 @@
         "force_download_warning": "Saves locais serão deletados. Você deseja continuar?",
         "force_upload_warning": "Os Saves na nuvem serão sobrescritos. Você deseja continuar?"
       },
-      "ok": "OK",
       "offline_warning": {
         "message": "Este jogo pode não funcionar adequadamente offline. Gostaria de jogar mesmo assim?",
         "playAnyway": "Jogar mesmo assim",
@@ -1381,7 +1309,6 @@
       "platform": "Selecione a versão da plataforma para instalar",
       "requirements": "Requisitos do sistema",
       "totalPlayed": "Tempo de jogo",
-      "dlcs": "DLCs",
       "branch": {
         "disabled": "Desabilitada",
         "select": "Selecione o canal beta",
@@ -1451,16 +1378,13 @@
       "anticheat-warning": {
         "cancel": "Não",
         "title": "Anti trapaça quebrado/negado",
-        "ok": "Ok",
         "install_anyway": "Sim (Entendo que a função multijogador não funcionará)",
         "multiplayer_message": "Suporte ao sistema anti trapaça foi negado ou comprometido. Talvez o jogo funcione, mas a função multijogador não funcionará. Instalar mesmo assim?",
         "disabled_installation": "Este jogo utiliza sistema anti-trapaça que não é compatível com seu sistema operacional ou o suporte não esta disponível pelos desenvolvedores. Isto significa que recursos multijogador não funcionarão e não há nada que você (ou o Time Zero) possa fazer sobre isso. <br /><br /> Para instalar este jogo ou tentar de alguma forma, vá para Configurações, Avançado e marque a opção para permitir a instalação de jogos com anti-trapaça quebrado ou negado.<br /><br /> Note que não há solução para isso e você terá risco de ser banido do jogo."
       },
       "flatpak-path-not-writtable": "Erro: Acesso ao sandbox não concedido a este caminho, ocorrerá perda de dados.",
       "tabs": {
-        "dlcs": "DLCs",
-        "installation": "Parar a Instalação",
-        "wine": "Wine"
+        "installation": "Parar a Instalação"
       },
       "steam": {
         "install-steam": "Instalar Steam"
@@ -1505,7 +1429,6 @@
       "title": "Selecione os componentes para instalar"
     },
     "setting": {
-      "winecrossoverbottle": "CrossOver Bottle",
       "show-wine-settings": "Mostrar configurações do Wine",
       "warn-use-shared-wine-config": "Somente use essa opção se souber o que está fazendo.<br/>Compartilhar o mesmo prefixo para múltiplos jogos pode gerar problemas.",
       "use-shared-wine-config": "Usar prefixo Wine compartilhado"
@@ -1562,8 +1485,7 @@
     "specs": {
       "minimum": "Mínimo",
       "recommended": "Recomendado",
-      "notes": "Notas",
-      "other": "Other"
+      "notes": "Notas"
     },
     "status": {
       "gameNotAvailable": "Jogo indisponível",
@@ -1621,7 +1543,6 @@
       }
     },
     "modifyInstall": {
-      "dlcsCollapsible": "DLC",
       "nodlcs": "Nenhuma DLC disponível",
       "versionCollapsable": "Versão do jogo",
       "redMod": {
@@ -1671,7 +1592,6 @@
     "steam": {
       "data": {
         "achievements": "Conquistas",
-        "dlc": "DLC",
         "installInfo": "Tamanho do download",
         "launchOptions": "Opções de inicialização",
         "storeInfo": "Informações do sistema"

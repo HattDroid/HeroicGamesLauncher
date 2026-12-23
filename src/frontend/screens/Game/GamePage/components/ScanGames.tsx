@@ -49,7 +49,6 @@ function ScanGamesButton({ presetId, launcherTitle }: Props) {
       <Tooltip content={t('scan-games.button')} asChild>
         <Button
           variant="secondary"
-          className="gameActions__scan"
           aria-label={t('scan-games.button')}
           onClick={() => setOpen(true)}
           icon={<Icon glyph={ScanSearch} size="md" />}
@@ -162,7 +161,7 @@ function ScanGamesDialog({
         added.length ? (
           <div>
             <p>{t('scan-games.success.message', { count: added.length })}</p>
-            <ul className="scanGamesDialog__addedList">
+            <ul>
               {games
                 .filter((game) => selected.has(game.id))
                 .map((game) => (

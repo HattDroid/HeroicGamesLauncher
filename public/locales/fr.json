@@ -19,7 +19,6 @@
     "anticheat": {
       "anticheats": "Dispositifs anti-triche",
       "reference": "Référence",
-      "source": "Source",
       "status": "État",
       "title": "Ce jeu inclut un logiciel anti-triche",
       "multiplayer_may_not_work": "Les éléments multijoueur pourraient ne pas fonctionner en raison d'une incompatibilité (volontaire ou accidentelle) causée par un dispositif anti-triche."
@@ -177,7 +176,6 @@
     "controller": {
       "hints": {
         "back": "Retour",
-        "backspace": "Backspace",
         "close_dialog": "Fermer la fenêtre",
         "close_keyboard": "Faire disparaître le clavier",
         "close_options": "Fermer « Options »",
@@ -186,7 +184,6 @@
         "install_game": "Installer le jeu",
         "move_cursor": "Déplacer le curseur",
         "open_virtual_keyboard": "Afficher le clavier virtuel",
-        "options": "Options",
         "play_game": "Lancer le jeu",
         "scroll": "Faire défiler",
         "select": "Sélectionner",
@@ -200,7 +197,6 @@
         "move_focus": "Changer le focus"
       }
     },
-    "docs": "Documentation",
     "download-manager": {
       "install-type": {
         "install": "Installation",
@@ -213,7 +209,6 @@
       "queue": {
         "end-time": "Achevé le",
         "queue-time": "Ajouté le",
-        "type": "Type",
         "status": "État"
       },
       "title": "Téléchargements"
@@ -223,7 +218,6 @@
       "offline-notification-title": "hors ligne"
     },
     "error": {
-      "version-caption": "Version d'Zero",
       "context": {
         "error": "Erreur",
         "game": "Jeux",
@@ -404,9 +398,7 @@
       "logout_confirm": {
         "message": "Êtes-vous certain(e) de vouloir vous déconnecter de {{store}}?",
         "title": "Se déconnecter?"
-      },
-      "title_epic": "Epic Games",
-      "title_gog": "GOG"
+      }
     },
     "message": {
       "sync": "Synchronisation effectuée",
@@ -503,7 +495,6 @@
       "wrapper": {
         "args": "Paramètres",
         "arguments_example": "Exemples d'arguments : --arg --extra-file=\"file-path/ with/spaces\"",
-        "exe": "Wrapper",
         "placeHolderKey": "Nouveau Wrapper",
         "placeHolderValue": "Arguments du Wrapper",
         "title": "Commande du Wrapper :"
@@ -542,7 +533,6 @@
     },
     "platforms": {
       "linux": "Linux",
-      "mac": "mac",
       "win": "Windows",
       "browser": "navigateur"
     },
@@ -620,7 +610,6 @@
         "no-file": "Aucun rapport de fonctionnement n'a été trouvé",
         "show-in-folder": "Montrer le rapport de fonctionnement dans le dossier",
         "upload": {
-          "actions": "Actions",
           "button": "Envoyer le rapport",
           "confirm": {
             "content": "Voulez-vous vraiment envoyer « {{name}} » ?",
@@ -697,7 +686,6 @@
       "autodxvknvapi": "Installer/Mettre à jour DXVK-NVAPI automatiquement dans le préfixe",
       "disablePlaytimeSync": "Désactiver la synchronisation du temps de jeu",
       "experimental_features": {
-        "enableNewDesign": "Nouveau concept",
         "enableHelp": "Composant d'Aide",
         "cometSupport": "Intégration de Comet"
       },
@@ -729,9 +717,6 @@
       },
       "verboseLogs": {
         "description": "Rendre les rapports d'événements verbeux"
-      },
-      "custom_css": {
-        "warning": "Avertissement : ceci s'applique à toute l'interface. Cela signifie qu'un style erroné peut rendre Zero inutilisable. Si nécessaire, ce paramètre peut être modifié depuis `~/.config/heroic/config.json`. Ne copiez PAS de styles provenant de sources auxquelles vous ne faites pas confiance."
       },
       "disableUMU": "Désactiver UMU",
       "download-proton-steam": "Télécharger GE-Proton dans le répertoire de Steam",
@@ -781,7 +766,6 @@
         "installing": "Installation du processus BattlEye...",
         "name": "Processus anti-triche BattlEye"
       },
-      "clear-cache": "Clear Zero Cache",
       "copiedToClipboard": "Copié dans le presse-papier !",
       "copyToClipboard": "Copier tous les paramètres dans le presse-papier",
       "default_hint": "Les changements faits dans cette section ne s'appliquent que comme valeurs par défaut lors de l'installation des jeux. Si vous voulez changer les paramètres d'un jeu déjà installé, utilisez le bouton « Options » sur la page dudit jeu.",
@@ -810,7 +794,6 @@
         "other": "Autre",
         "sync": "Synchronisation des sauvegardes distantes",
         "systemInformation": "Caractéristiques du système",
-        "gamescope": "Gamescope",
         "legacy": "Obsolète",
         "categories": "Catégories"
       },
@@ -823,11 +806,9 @@
       "systemInformation": {
         "cpu": "Processeurs :",
         "gpuWithNumber": "Processeur graphique {{number}} :",
-        "steamDeck": "Steam Deck {{model}}",
         "gpuDriver": "Pilote : {{driverVersion}}",
         "os": "Système d'exploitation :",
         "gpu": "Processeur graphique :",
-        "osVersion": "Version {{versionNumber}}",
         "osNameFlatpak": "{{osName}} (à l'intérieur de Flatpak)",
         "software": "Logiciel :",
         "memory": "Mémoire vive :",
@@ -882,9 +863,6 @@
         "experimental": "Fonctionnalités expérimentales",
         "launch": "Options de lancement",
         "wineTools": "Outils",
-        "wineVersion": "Wine",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "gamescopeAdditionalOptions": "Options supplémentaires"
       },
       "copySettings": {
@@ -951,7 +929,6 @@
       }
     },
     "wine": {
-      "actions": "Action",
       "manager": {
         "link": "Gestion de Wine",
         "not-found": "Aucune version de Wine trouvée. Cliquez sur l'icône de rafraîchissement pour réessayer.",
@@ -964,11 +941,9 @@
         "no-results": "Aucune version de Wine ne correspond à votre recherche."
       },
       "release": "Date de publication",
-      "size": "Taille",
-      "notes": "Notes"
+      "size": "Taille"
     },
     "dlc": {
-      "actions": "Actions",
       "installDlcs": "Installer tous les contenus additionnels",
       "noDlcFound": "Aucune extension n'a été trouvée",
       "size": "Taille",
@@ -1063,29 +1038,23 @@
           "KR": "Corée du Sud",
           "US": "États-Unis",
           "HU": "Hongrie",
-          "PT": "Portugal",
           "NL": "Pays-Bas",
           "AU": "Australie",
-          "TW": "Taiwan",
           "IL": "Israël",
           "JP": "Japon",
           "DK": "Danemark",
           "DE": "Allemagne",
           "CZ": "Tchéquie",
-          "FR": "France",
-          "UA": "Ukraine",
           "GB": "Royaume-Uni",
           "SE": "Suède",
           "CN": "Chine",
           "RU": "Russie",
-          "CA": "Canada",
           "PL": "Pologne",
           "BR": "Brésil",
           "CH": "Suisse",
           "TR": "Turquie",
           "ZA": "Afrique du Sud"
         },
-        "auto": "Auto ({{code}})",
         "label": "Région de la boutique"
       },
       "filters": {
@@ -1093,7 +1062,6 @@
         "price": "Prix",
         "hideDlcs": "Cacher les DLC",
         "ageRatingOption": "PEGI {{age}} ou inférieur",
-        "genres": "Genres",
         "rating": "Note",
         "sort": "Trier par",
         "genresPlaceholder": "Tout les genres",
@@ -1119,7 +1087,6 @@
       },
       "noMatches": "Aucun jeu ne correspond aux filtres actuels.",
       "aria": {
-        "pagination": "Pagination",
         "rating": "Noté {{rating}} sur 10"
       },
       "error": "Impossible de charger les soldes. Veuillez réessayer plus tard.",
@@ -1176,7 +1143,6 @@
         "needsUpdate": "Requiert une mise à jour"
       },
       "filter": {
-        "sideload": "Other",
         "all": "Tout"
       },
       "empty": "Pas de jeu installé à afficher. Commencez par installer quelque chose.",
@@ -1196,8 +1162,7 @@
         "title": "Installer le jeu",
         "wineLoading": "Chargement…",
         "path": "Installer sur",
-        "wineMissing": "Aucun chemin sélectionné",
-        "wine": "Wine"
+        "wineMissing": "Aucun chemin sélectionné"
       },
       "removeFromQueue": {
         "message": "Ce jeu est dans la file d'attente des téléchargements. Le retirer de la file d'attente ?"
@@ -1338,8 +1303,7 @@
           "title": "Jeu déjà installé"
         },
         "steam-source": "Emplacement actuel",
-        "steam-confirm": "Déplacer",
-        "steam-destination": "Destination"
+        "steam-confirm": "Déplacer"
       },
       "no": "NON",
       "repair": {
@@ -1471,7 +1435,6 @@
         "setPrivateBranchPassword": "Définir le mot de passe du canal privé"
       },
       "builds": {
-        "version": "Version",
         "buildsSelector": "Choisir la version du jeu",
         "toggle": "Conserver une version spécifique de ce jeu"
       },
@@ -1484,8 +1447,6 @@
       "about": "À propos",
       "detailsSection": "Détails",
       "appLogoAlt": "Zero Game Launcher",
-      "info": "Info",
-      "installation": "Installation",
       "showMore": "Afficher plus",
       "showLess": "Afficher moins",
       "openStorePage": "Ouvrir la page du jeu",
@@ -1512,7 +1473,6 @@
       "path": "Répertoire d’installation",
       "size": "Taille",
       "syncsaves": "Synchroniser les sauvegardes",
-      "version": "Version",
       "clickToOpen": "Cliquez pour ouvrir",
       "game-scores": "Scores",
       "protondb-compatibility-info": "Niveau de compatibilité Proton",
@@ -1553,9 +1513,7 @@
       "steam-path": "Répertoire d'installation (bibliothèque Steam)",
       "linux-arm-native-warning": "Les jeux Linux natifs sont compilés pour l'architecture x86_64 et nécessitent un émulateur tel que FEX pour fonctionner sur ARM. Installer la version Windows est recommandé.",
       "tabs": {
-        "dlcs": "DLC",
-        "installation": "Installation",
-        "wine": "Wine"
+        "dlcs": "DLC"
       },
       "components": {
         "required": "Requis"
@@ -1628,14 +1586,9 @@
       "step": {
         "compat": "Vérifier la compatibilité",
         "finish": "Terminer",
-        "images": "Images",
         "install": "Arrêter l'installation"
       },
       "presets": {
-        "step": {
-          "install": "Installation",
-          "options": "Options"
-        },
         "error": {
           "description": "Zero n'a pas pu achever la configuration de {{title}}. Vous pouvez réessayer ou sélectionner l'exécutable manuellement.",
           "title": "Quelque chose s'est mal passé"
@@ -1668,10 +1621,7 @@
       }
     },
     "specs": {
-      "minimum": "Minimum",
-      "recommended": "Recommandé",
-      "notes": "Notes",
-      "other": "Other"
+      "recommended": "Recommandé"
     },
     "status": {
       "gameNotAvailable": "Jeu indisponible",
@@ -1717,8 +1667,7 @@
       "store": "Page de la boutique",
       "verify": "Vérifier et réparer la structure des fichiers",
       "logs": "Journaux d'événements",
-      "categories": "Catégories",
-      "options": "Options"
+      "categories": "Catégories"
     },
     "help": {
       "cloud_save_unsupported": "Ce jeu n’est pas compatible avec la sauvegarde à distance. Cette information est fournie par les développeurs du jeu. Certains jeux implémentent leur propre système de sauvegarde à distance.",
@@ -1809,8 +1758,7 @@
       }
     },
     "store_status_warning": {
-      "cancel": "Annuler",
-      "title": "Attention"
+      "cancel": "Annuler"
     },
     "scan-games": {
       "empty": "Aucun jeu installé n'a été trouvé. Installez un jeu via {{launcher}}, puis réessayez.",
@@ -1855,9 +1803,6 @@
     },
     "steam": {
       "submitCode": "Envoyer le code",
-      "notice": {
-        "title": "Attention"
-      },
       "signingIn": "Connexion…",
       "password": "Mot de passe",
       "qr": {

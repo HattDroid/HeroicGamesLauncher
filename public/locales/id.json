@@ -20,7 +20,6 @@
       "anticheats": "Anticheat",
       "reference": "Referensi",
       "source": "Sumber",
-      "status": "Status",
       "title": "Gim ini mengandung perangkat lunak anticheat",
       "multiplayer_may_not_work": "Fitur multipemain mungkin tidak bekerja dikarenakan dukungan anticheat yang ditolak atau rusak."
     },
@@ -105,8 +104,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Anda yakin ingin menyetel ulang Zero? Ini akan menghapus semua Pengaturan dan Tembolok tetapi tidak akan menghapus permainan yang Terpasang atau kredensial Epic Anda. Versi portable (AppImage, WinPortable, ...) dari Zero perlu dijalankan ulang secara manual setelah melakukan proses ini.",
-          "title": "Reset Zero"
+          "message": "Anda yakin ingin menyetel ulang Zero? Ini akan menghapus semua Pengaturan dan Tembolok tetapi tidak akan menghapus permainan yang Terpasang atau kredensial Epic Anda. Versi portable (AppImage, WinPortable, ...) dari Zero perlu dijalankan ulang secara manual setelah melakukan proses ini."
         }
       },
       "runexe": {
@@ -199,7 +197,6 @@
         "url_bar": "Bilah URL"
       }
     },
-    "docs": "Dokumentasi",
     "download-manager": {
       "install-type": {
         "install": "Instal",
@@ -212,8 +209,7 @@
       "queue": {
         "end-time": "Selesai pada",
         "queue-time": "Ditambahkan pada",
-        "type": "Tipe",
-        "status": "Status"
+        "type": "Tipe"
       },
       "title": "Unduhan"
     },
@@ -222,7 +218,6 @@
       "offline-notification-title": "luring"
     },
     "error": {
-      "version-caption": "Versi Zero",
       "context": {
         "error": "Kesalahan",
         "game": "Games",
@@ -301,7 +296,6 @@
         "accessibility": "Aksesibilitas",
         "login": "Masuk",
         "settings": "Pengaturan",
-        "downloadManager": "Download Manager",
         "wineManager": "Manajer Wine",
         "library": "Pustaka"
       },
@@ -373,9 +367,7 @@
       "loading": "Memuat"
     },
     "library": {
-      "sortAscending": "Sort Ascending",
       "sortByStatus": "Urutkan Berdasarkan Status",
-      "sortDescending": "Sort Descending",
       "toggleLayout": {
         "grid": "Rubah tata letak menjadi kisi",
         "list": "Rubah tata letak menjadi daftar"
@@ -397,9 +389,7 @@
         "message": "Apakah Anda yakin ingin keluar?",
         "title": "Keluar"
       },
-      "title_amazon": "Amazon Games",
-      "title_epic": "Game Epic",
-      "title_gog": "GOG"
+      "title_epic": "Game Epic"
     },
     "message": {
       "sync": "Sinkronisasi Selesai",
@@ -457,8 +447,6 @@
     },
     "offline-message": {
       "hint": "Kami sedang memeriksa konektivitas ke:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com dan{{newline}}cloudflare-dns.com",
-      "ignore": "Ignore",
-      "offline": "Offline",
       "offline-retry-in": "Luring. Mencoba dalam {{seconds}} detik.",
       "retrying": "Mencoba kembali"
     },
@@ -496,7 +484,6 @@
       "wrapper": {
         "args": "Argumen",
         "arguments_example": "Contoh argumen: --arg; --extra-file=\"file-path/ with/spaces\"",
-        "exe": "Wrapper",
         "placeHolderKey": "Wrapper baru",
         "placeHolderValue": "Argumen Wrapper",
         "title": "Perintah Wrapper:"
@@ -540,7 +527,6 @@
       "browser": "Peramban"
     },
     "please-wait": "Mohon tunggu...",
-    "progress": "Progress",
     "queue": {
       "label": {
         "clear": "Hapus Daftar",
@@ -581,7 +567,6 @@
         "currentVersion": "Versi Saat Ini: {{version}}",
         "disable": "Nonaktif",
         "enable": "Aktif",
-        "install": "Install",
         "installed": "EOS Overlay terinstal",
         "installing": "EOS Overlay sedang diinstal....",
         "latestVersion": "Versi Terbaru: {{version}}",
@@ -591,7 +576,6 @@
         "remove": "Copot",
         "removeConfirm": "Apakah Anda yakin ingin mencopot EOS Overlay?",
         "removeConfirmTitle": "Konfirmasi penghapusan Overlay",
-        "updateNow": "Update",
         "updating": "Memperbarui..."
       },
       "esync": "Aktifkan Esync",
@@ -678,7 +662,6 @@
       "select_theme": "Pilih Tema",
       "showfps": "Tampilkan FPS (DX9, 10, dan 11)",
       "start-in-tray": "Mulai Diminimalkan",
-      "winecrossoverbottle": "CrossOver Bottle",
       "wineprefix": "Folder Prefiks Wine",
       "wineversion": "Versi Wine",
       "autoUpdateGames": "Perbarui gim secara otomatis",
@@ -697,7 +680,6 @@
         "enableHDR": "Aktifkan HDR"
       },
       "experimental_features": {
-        "enableNewDesign": "Desain baru",
         "cometSupport": "Dukungan Comet",
         "enableHelp": "Komponen Bantuan"
       },
@@ -720,9 +702,6 @@
         "label": "Izinkan pemasangan game dengan anticheat rusak atau ditolak"
       },
       "before-launch-script-path": "Pilih skrip untuk dijalankan sebelum game diluncurkan",
-      "custom_css": {
-        "warning": "Peringatan: ini berlaku untuk seluruh antarmuka. Artinya, gaya yang salah dapat membuat Zero tidak dapat digunakan. Jika diperlukan, pengaturan dapat diubah secara manual di `~/.config/heroic/config.json`. Jangan menyalin gaya dari sumber yang tidak tepercaya."
-      },
       "disablePlaytimeSync": "Nonaktifkan sinkronisasi waktu bermain",
       "disableUMU": "Nonaktifkan umu",
       "download-proton-steam": "Unduh GE-Proton ke direktori Steam",
@@ -762,15 +741,11 @@
         "selectExe": "Pilih EXE"
       },
       "alt-aurelia-bin": "Pilih Nile Binary Alternatif",
-      "steamLaunchTarget": {
-        "downloadBuild": "Download"
-      },
       "aurelia-idle-timeout-never": "Tidak pernah"
     },
     "settings": {
       "battlEyeRuntime": {
-        "installing": "Menginstal BattlEye Runtime...",
-        "name": "BattlEye AntiCheat Runtime"
+        "installing": "Menginstal BattlEye Runtime..."
       },
       "clear-cache": "Hapus Tembolok Zero",
       "copiedToClipboard": "Disalin ke Papan Klip!",
@@ -781,8 +756,7 @@
           "message": "GameMode dibutuhkan untuk menjalankan EAC runtime di Flatpak. Apakah anda ingin menghidupkannya sekarang?",
           "title": "GameMode dibutuhkan"
         },
-        "installing": "Menginstal EAC Runtime...",
-        "name": "EasyAntiCheat Runtime"
+        "installing": "Menginstal EAC Runtime..."
       },
       "gameMode": {
         "eacRuntimeEnabled": {
@@ -797,16 +771,13 @@
         "advanced": "Tambahan",
         "games_settings_defaults": "Bawaan dari Gim",
         "general": "Umum",
-        "log": "Log",
         "other": "Lainnya",
         "sync": "Sinkronisasi Penyimpanan",
-        "gamescope": "Gamescope",
         "systemInformation": "Informasi Sistem",
         "legacy": "Warisan",
         "categories": "Kategori"
       },
       "open-config-file": "Buka Berkas Pengaturan",
-      "reset-app": "Reset Zero",
       "saves": {
         "gog_linux_native_warning": "Game native Linux tidak mendukung fitur Cloud Saves milik GOG. Gunakan versi Windows sebagai gantinya.",
         "not_supported": "Game ini tidak mendukung Cloud Saves."
@@ -825,7 +796,6 @@
           "help7": "Login toko"
         },
         "title": {
-          "resetApp": "Reset Zero",
           "clearCache": "Hapus Cache"
         },
         "resetApp": {
@@ -836,14 +806,11 @@
         "copyToClipboard": "Disalin ke Papan Klip!",
         "cpu": "CPU:",
         "gpu": "GPU:",
-        "gpuDriver": "Driver: {{driverVersion}}",
-        "gpuWithNumber": "GPU {{number}}:",
         "memory": "Memori:",
         "os": "Sistem Operasi:",
         "osNameFlatpak": "{{osName}} (di dalam Flatpak)",
         "osVersion": "Versi {{versionNumber}}",
         "software": "Perangkat Lunak:",
-        "steamDeck": "Steam Deck {{model}}",
         "systemModel": "Model Sistem:"
       },
       "custom_css": {
@@ -873,10 +840,7 @@
         "experimental": "Fitur Eksperimental",
         "launch": "Opsi Peluncuran",
         "wineTools": "Peralatan",
-        "wineVersion": "Wine",
-        "amazon": "Amazon Games",
         "epic": "Game Epic",
-        "gog": "GOG",
         "gamescopeAdditionalOptions": "Opsi Tambahan"
       },
       "gamepad": {
@@ -920,7 +884,6 @@
     "two_col_table": {
       "save_hint": "Perubahan di tabel ini tidak disimpan secara otomatis. Klik tombol +",
       "add": "Tambah",
-      "edit": "Edit",
       "remove": "Hapus"
     },
     "userselector": {
@@ -952,7 +915,6 @@
         "settings": "Pengaturan",
         "no-results": "Tidak ada versi Wine yang cocok dengan pencarian Anda."
       },
-      "release": "Release Date",
       "size": "Ukuran",
       "notes": "Catatan"
     },
@@ -1052,13 +1014,8 @@
           "KR": "Korea Selatan",
           "US": "Amerika Serikat",
           "HU": "Hungaria",
-          "PT": "Portugal",
           "NL": "Belanda",
-          "AU": "Australia",
-          "TW": "Taiwan",
-          "IL": "Israel",
           "JP": "Jepang",
-          "DK": "Denmark",
           "DE": "Jerman",
           "CZ": "Ceko",
           "FR": "Prancis",
@@ -1083,7 +1040,6 @@
         "hideDlcs": "Sembunyikan DLC",
         "ageRatingOption": "Tampilkan game berperingkat PEGI {{age}} atau lebih rendah",
         "genres": "Genre",
-        "rating": "Rating",
         "sort": "Urutkan berdasarkan",
         "genresPlaceholder": "Genre apa saja",
         "features": "Fitur",
@@ -1092,8 +1048,7 @@
         "pageSize": "Per halaman",
         "releaseYear": "Tahun rilis",
         "hideOwned": "Sembunyikan yang Dimiliki",
-        "wishlistOnly": "Daftar Keinginan Saja",
-        "platform": "Platform"
+        "wishlistOnly": "Daftar Keinginan Saja"
       },
       "sidebar": "Penawaran",
       "sort": {
@@ -1165,7 +1120,6 @@
         "needsUpdate": "Perlu pembaruan"
       },
       "filter": {
-        "sideload": "Other",
         "all": "Semua"
       },
       "empty": "Tidak ada game yang terpasang untuk ditampilkan. Pasang sesuatu terlebih dahulu.",
@@ -1173,11 +1127,9 @@
       "quitApp": "Keluar dari Aplikasi",
       "loading": "Memuat perpustakaan Anda…",
       "install": {
-        "platform": "Platform",
         "title": "Instal gim",
         "wineLoading": "Loading",
         "path": "Instal ke",
-        "wine": "Wine",
         "wineMissing": "Tidak dipilih"
       },
       "cancelInstall": {
@@ -1200,7 +1152,6 @@
       "clear_all": "Hapus Semua",
       "confirm": "Konfirmasi",
       "duplicate": "Duplikasikan",
-      "edit": "Edit",
       "remove": "Hapus",
       "save": "Simpan"
     },
@@ -1208,7 +1159,6 @@
     "cloudSync": {
       "back": "Kembali",
       "button": {
-        "download": "Download",
         "sync": "Sinkronisasi",
         "upload": "Unggah"
       },
@@ -1224,7 +1174,6 @@
       "installed-games": "Gim Terinstal",
       "next": "Berikutnya",
       "per-game": "Pengaturan gim",
-      "platform": "Platform",
       "rollback": {
         "saved": "Simpan"
       },
@@ -1334,7 +1283,6 @@
         "force_download_warning": "Penyimpanan lokal akan dihapus. Apakah Anda ingin melanjutkan?",
         "force_upload_warning": "Penyimpanan cloud akan ditimpa. Apakah Anda ingin melanjutkan?"
       },
-      "ok": "OK",
       "offline_warning": {
         "message": "Game ini mungkin tidak berfungsi dengan baik saat offline. Apakah Anda tetap ingin bermain?",
         "playAnyway": "Tetap Mainkan",
@@ -1370,7 +1318,6 @@
       "browse_files": "Jelajahi File",
       "browse_wine_prefix": "Jelajahi Wine Prefix",
       "play": "MAIN",
-      "edit-game": "Edit Game",
       "favourite": "Tambahkan Ke Favorit",
       "unfavourite": "Hapus Dari Favorit",
       "back": "Kembali",
@@ -1396,7 +1343,6 @@
       "totalPlayed": "Lama Dimainkan",
       "dlcs": "DLC",
       "branch": {
-        "disabled": "Disabled",
         "password": "Atur kata sandi kanal privat",
         "select": "Pilih kanal beta",
         "setPrivateBranchPassword": "Atur kata sandi kanal privat"
@@ -1413,7 +1359,6 @@
       "about": "Tentang",
       "detailsSection": "Detail",
       "appLogoAlt": "Zero Game Launcher",
-      "info": "Info",
       "installation": "Hentikan Pemasangan"
     },
     "gamecard": {
@@ -1458,7 +1403,6 @@
       "anticheat-warning": {
         "cancel": "Tidak",
         "title": "Anticheat Rusak/Ditolak",
-        "ok": "Ok",
         "install_anyway": "Ya (Saya mengerti bahwa fitur multipemain tidak akan bekerja)",
         "disabled_installation": "Game ini menggunakan perangkat lunak anticheat yang tidak kompatibel dengan sistem operasi Anda atau dukungan untuk perangkat lunak tersebut tidak diaktifkan oleh pengembang game. Hal ini berarti fitur multiplayer tidak akan berfungsi, dan tidak ada yang dapat Anda (atau tim Zero) lakukan untuk mengatasinya. <br /><br />Untuk menginstal game ini dan mencobanya meskipun demikian, pergi ke Pengaturan, Lanjutan, dan centang opsi untuk mengizinkan instalasi game dengan anticheat yang rusak atau ditolak.<br /><br />Perlu diingat bahwa tidak ada solusi untuk ini dan Anda berisiko diblokir dalam game.",
         "multiplayer_message": "Dukungan anticheat rusak atau ditolak. Gim mungkin bisa dibuka namun fitur multipemain tidak akan bekerja. Apakah Anda ingin menginstalnya?"
@@ -1466,8 +1410,7 @@
       "flatpak-path-not-writtable": "Kesalahan: Akses sandbox tidak diberikan ke lokasi ini, kehilangan data mungkin bisa terjadi.",
       "tabs": {
         "dlcs": "DLC",
-        "installation": "Hentikan Pemasangan",
-        "wine": "Wine"
+        "installation": "Hentikan Pemasangan"
       }
     },
     "label": {
@@ -1485,8 +1428,7 @@
       },
       "launching": "Meluncurkan",
       "winetricks": "Menginstal Paket Winetricks",
-      "redist": "Menginstal Redistributable",
-      "releaseDate": "Release Date"
+      "redist": "Menginstal Redistributable"
     },
     "launch": {
       "default": "Bawaan"
@@ -1504,7 +1446,6 @@
       "title": "Pilih komponen untuk diinstal"
     },
     "setting": {
-      "winecrossoverbottle": "CrossOver Bottle",
       "show-wine-settings": "Tampilkan pengaturan Wine",
       "warn-use-shared-wine-config": "Hanya gunakan opsi ini jika Anda tahu apa yang Anda lakukan. <br/> Berbagi prefiks yang sama untuk beberapa gim dapat menimbulkan masalah jika dependensinya tidak kompatibel.",
       "use-shared-wine-config": "Gunakan Wine prefix bersama"
@@ -1559,10 +1500,8 @@
       }
     },
     "specs": {
-      "minimum": "Minimum",
       "recommended": "Direkomendasikan",
-      "notes": "Catatan",
-      "other": "Other"
+      "notes": "Catatan"
     },
     "status": {
       "gameNotAvailable": "Gim tidak tersedia",
@@ -1626,8 +1565,7 @@
         "collapsible": "Integrasi REDmod",
         "enable": "Aktifkan mod"
       },
-      "versionCollapsable": "Versi Gim",
-      "dlcsCollapsible": "DLC"
+      "versionCollapsable": "Versi Gim"
     },
     "third-party-managed": {
       "notice1": "Gim ini dikelola oleh aplikasi pihak ketiga: \"{{application_name}}\"",
@@ -1647,7 +1585,6 @@
     "open-saves-folder": "Buka Folder Penyimpanan",
     "edit-game": {
       "advanced": "Tambahan",
-      "title": "Edit Game",
       "cover": "Gambar Sampul",
       "info": {
         "cover": "Gambar Sampul",
@@ -1666,7 +1603,6 @@
     "steam": {
       "data": {
         "achievements": "Pencapaian",
-        "dlc": "DLC",
         "installInfo": "Ukuran Unduhan",
         "launchOptions": "Opsi Peluncuran"
       }

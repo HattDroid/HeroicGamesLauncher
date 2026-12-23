@@ -172,7 +172,6 @@
     "controller": {
       "hints": {
         "back": "Πίσω",
-        "backspace": "Backspace",
         "close_dialog": "Κλείσιμο παραθύρου διαλόγου",
         "close_keyboard": "Κλείσιμο πληκτρολογίου",
         "close_options": "Κλείσιμο Επιλογών",
@@ -181,38 +180,24 @@
         "install_game": "Εγκατάσταση παιχνιδιού",
         "move_cursor": "Μετακίνηση του δείκτη ποντικιού",
         "open_virtual_keyboard": "Άνοιγκα ψηφιακού πληκτρολογίου",
-        "options": "Options",
         "play_game": "Παίξτε",
-        "scroll": "Scroll",
         "select": "Επιλογή",
-        "space": "Space",
         "update_game": "Ενημέρωση παιχνιδιού"
       }
     },
-    "docs": "Εγχειρίδιο χρήσης",
     "download-manager": {
-      "install-type": {
-        "install": "Install",
-        "update": "Update"
-      },
-      "label": {
-        "speed": "Download"
-      },
       "link": "Λήψεις",
       "queue": {
         "end-time": "Ολοκληρώθηκε στις",
         "queue-time": "Προστέθηκε στις",
-        "type": "Type",
         "status": "Κατάσταση"
-      },
-      "title": "Downloads"
+      }
     },
     "epic": {
       "offline-notification-body": "Οι διαδικτυακές υπηρεσίες πιθανό να μη λειτουργούν πλήρως καθώς οι διακομιστές Epic Games ειναι εκτός σύνδεσης!",
       "offline-notification-title": "Εκτός Σύνδεσης"
     },
     "error": {
-      "version-caption": "Έκδοση Zero",
       "context": {
         "error": "Σφάλμα",
         "game": "Games",
@@ -288,8 +273,6 @@
       "disable_logs": "Ενεργοποιήστε αυτό το πλαίσιο ελέγχου για να απενεργοποιήσετε τις περισσότερες εγγραφές σε αρχεία καταγραφής (οι κρίσιμες πληροφορίες καταγράφονται πάντα). Βεβαιωθείτε ότι έχετε απενεργοποιήσει αυτήν τη ρύθμιση πριν αναφέρετε οποιοδήποτε πρόβλημα.",
       "title": {
         "accessibility": "Προσβασιμότητα",
-        "login": "Login",
-        "downloadManager": "Download Manager",
         "wineManager": "Διαχειριστής Wine",
         "library": "Συλλογή",
         "settings": "Ρυθμίσεις"
@@ -326,10 +309,7 @@
         "upscaleWidth": "Η ανάλυση πλάτους που χρησιμοποιείται από το gamescope. Θεωρείται αναλογία διαστάσεων 16:9."
       },
       "wine-wayland": "Το πειραματικό πρόγραμμα οδήγησης Wine-Wayland επιτρέπει στα παιχνίδια να εκτελούνται εγγενώς με το πρωτόκολλο εμφάνισης Wayland. Η ενεργοποίησή του ενδέχεται να προκαλέσει προβλήματα σε ορισμένα παιχνίδια.",
-      "WoW64": "Η λειτουργία Wine WoW64 επιτρέπει την εκτέλεση παιχνιδιών 32-bit Windows σε Wine 64-bit. Η ενεργοποίησή της μπορεί να βελτιώσει την απόδοση, αλλά θα μπορούσε επίσης να προκαλέσει προβλήματα σε παλαιότερα 32-bit παιχνίδια.",
-      "nvidiaprime": {
-        "details": "Use dedicated graphics card to render game on multi-GPU systems. Only needed on gaming laptops or desktops that use a headless GPU for rendering (NVIDIA Optimus, AMD CrossFire)"
-      }
+      "WoW64": "Η λειτουργία Wine WoW64 επιτρέπει την εκτέλεση παιχνιδιών 32-bit Windows σε Wine 64-bit. Η ενεργοποίησή της μπορεί να βελτιώσει την απόδοση, αλλά θα μπορούσε επίσης να προκαλέσει προβλήματα σε παλαιότερα 32-bit παιχνίδια."
     },
     "info": {
       "app": {
@@ -383,9 +363,7 @@
       "logout_confirm": {
         "message": "Είστε σίγουροι πως θέλετε να αποσυνδεθείτε;",
         "title": "Αποσύνδεση"
-      },
-      "title_epic": "Epic Games",
-      "title_gog": "GOG"
+      }
     },
     "message": {
       "sync": "Ο συγχρονισμός ολοκληρώθηκε",
@@ -441,15 +419,11 @@
     },
     "offline-message": {
       "hint": "Ελέγχουμε την συνδεσιμότητα στα:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com και {{newline}}cloudflare-dns.com",
-      "ignore": "Ignore",
-      "offline": "Offline",
       "offline-retry-in": "Εκτός σύνδεσης. Επανάληψη σε {{seconds}} δευτερόλεπτα.",
       "retrying": "Επανάληψη προσπάθειας"
     },
     "options": {
       "advanced": {
-        "key": "Variable Name",
-        "placeHolderKey": "NAME",
         "title": "Μεταβλητές Περιβάλλοντος",
         "value": "Τιμή"
       },
@@ -474,7 +448,6 @@
       "wrapper": {
         "args": "Ορίσματα",
         "arguments_example": "Παράδειγμα ορισμάτων: --arg; --extra-file=\"διαδρομή-αρχείου/ με/κενά\"",
-        "exe": "Wrapper",
         "placeHolderKey": "Νέος Wrapper",
         "placeHolderValue": "Ορίσματα Wrapper",
         "title": "Εντολή Wrapper:"
@@ -489,7 +462,6 @@
         "fpsLimiter": "Περιορισμός FPS",
         "fpsLimiterNoFocus": "Περιορισμός FPS (χωρίς εστίαση)",
         "interger": "Ακέραιο Upscale",
-        "nis": "NVIDIA Image Scale (NIS)",
         "stretch": "Επέκταση Eικόνας",
         "upscaleHeight": "Ύψος Upscale",
         "upscaleWidth": "Πλάτος Upscale"
@@ -500,7 +472,6 @@
       "legendary-version": "Έκδοση Legendary: ",
       "nile-version": "Έκδοση Nile: "
     },
-    "Other": "Other",
     "placeholder": {
       "alt-gogdl-bin": "Χρήση ενσωματωμένου δυαδικού αρχείου GOGDL...",
       "alt-legendary-bin": "Χρήση ενσωματωμένου δυαδικού αρχείου Legendary...",
@@ -518,7 +489,6 @@
       "browser": "Πρόγραμμα περιήγησης"
     },
     "please-wait": "Παρακαλώ περιμένετε...",
-    "progress": "Progress",
     "queue": {
       "label": {
         "clear": "Εκκαθάριση Λίστας",
@@ -685,7 +655,6 @@
       },
       "experimental_features": {
         "cometSupport": "Υποστήριξη Comet",
-        "enableNewDesign": "Νέα σχεδίαση",
         "enableHelp": "Στοιχείο βοήθειας"
       },
       "show_valve_proton": {
@@ -702,9 +671,6 @@
       "advertiseAvxForRosetta": "Advertise AVX για το Rosetta",
       "after-launch-script-path": "Επιλέξτε ένα script για εκτέλεση μετά την έξοδο από το παιχνίδι",
       "before-launch-script-path": "Επιλέξτε ένα script για εκτέλεση πριν από την εκκίνηση του παιχνιδιού",
-      "custom_css": {
-        "warning": "Προειδοποίηση: αυτό ισχύει για ολόκληρο το UI. Αυτό σημαίνει ότι ένα λάθος στυλ μπορεί να καταστήσει το Zero άχρηστο. Εάν χρειαστεί, η ρύθμιση μπορεί να αλλάξει χειροκίνητα από το `~/.config/heroic/config.json`. ΜΗΝ αντιγράφετε στυλ από πηγές που δεν εμπιστεύεστε."
-      },
       "download-proton-steam": "Κατεβάστε το GE-Proton στον φάκελο του Steam",
       "dxfpslimit": "Περιορισμός FPS παιχνιδιών DirectX",
       "gamescope": {
@@ -732,9 +698,6 @@
         "selectExe": "Επιλογή αρχείου EXE"
       },
       "alt-aurelia-bin": "Επιλέξτε ένα εναλλακτικό δυαδικό αρχείο Legendary",
-      "steamLaunchTarget": {
-        "downloadBuild": "Download"
-      },
       "aurelia-idle-timeout-never": "Ποτέ"
     },
     "settings": {
@@ -770,9 +733,7 @@
         "log": "Αρχεία καταγραφής",
         "other": "Άλλα",
         "sync": "Συγχρονισμός αρχείων αποθήκευσης στο cloud",
-        "gamescope": "Gamescope",
         "systemInformation": "Πληροφορίες Συστήματος",
-        "legacy": "Legacy",
         "categories": "Κατηγορίες"
       },
       "open-config-file": "Άνοιγμα αρχείου παραμετροποίησης",
@@ -813,7 +774,6 @@
         "osNameFlatpak": "{{osName}} (εντός Flatpak)",
         "osVersion": "Έκδοση {{versionNumber}}",
         "software": "Λογισμικό:",
-        "steamDeck": "Steam Deck {{model}}",
         "systemModel": "Μοντέλο συστήματος:"
       },
       "launchOptions": "Ρυθμίσεις Εκκίνησης",
@@ -828,12 +788,9 @@
       },
       "legacy_warning": "Προειδοποίηση: Οι ρυθμίσεις σε αυτή την καρτέλα είναι παραχωρημένες και μπορεί να μην δουλέψουν.",
       "section": {
-        "downloads": "Downloads",
         "experimental": "Πειραματικές Λειτουργίες",
         "launch": "Ρυθμίσεις Εκκίνησης",
         "wineTools": "Εργαλεία",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "gamescopeAdditionalOptions": "Επιπρόσθετες επιλογές"
       },
       "copySettings": {
@@ -988,8 +945,7 @@
     },
     "discounts": {
       "filters": {
-        "ageRatingAll": "Όλα",
-        "platform": "Platform"
+        "ageRatingAll": "Όλα"
       },
       "sidebar": "Προσφορές",
       "error": "Δεν ήταν δυνατή η φόρτωση των προσφορών. Παρακαλώ δοκιμάστε αργότερα.",
@@ -1019,11 +975,9 @@
       },
       "games": "Εγκατεστημένα Παιχνίδια",
       "install": {
-        "platform": "Platform",
         "title": "Εγκατάσταση παιχνιδιού",
         "wineLoading": "Φόρτωση",
-        "path": "Εγκατάσταση",
-        "wineMissing": "No path selected"
+        "path": "Εγκατάσταση"
       }
     },
     "next": "Επόμενο",
@@ -1034,9 +988,6 @@
     },
     "cloudSync": {
       "back": "Πίσω",
-      "button": {
-        "download": "Download"
-      },
       "column": {
         "size": "Μέγεθος"
       },
@@ -1048,7 +999,6 @@
       "installed-games": "Εγκατεστημένα Παιχνίδια",
       "next": "Επόμενο",
       "per-game": "Ρυθμίσεις παιχνιδιού",
-      "platform": "Platform",
       "stage": {
         "credentials": "Σύνδεση στο κατάστημα",
         "globalSettings": "Καθολικές Ρυθμίσεις",
@@ -1064,7 +1014,6 @@
         "title": "Σύνδεση στο κατάστημα"
       },
       "step6": {
-        "prefixPath": "Wine Prefix",
         "wine-downloadable": "Download",
         "wine-unavailable": "Δεν υπάρχει διαθέσιμο DLC"
       },
@@ -1118,9 +1067,7 @@
       "stopInstall": {
         "keepInstalling": "Συνέχιση εγκατάστασης",
         "message": "Θέλετε να ΔΙΑΤΗΡΗΣΕΤΕ τα ληφθέντα αρχεία;",
-        "title": "Διακοπή εγκατάστασης",
-        "removeFromQueue": "Remove from Queue",
-        "titleQueued": "Remove from Queue"
+        "title": "Διακοπή εγκατάστασης"
       },
       "uninstall": {
         "checkbox": "Αφαίρεση prefix: {{prefix}}{{newLine}}Σημείωση: Αυτή η ενέργεια δεν μπορεί να αναιρεθεί και θα αφαιρέσει επίσης τα αρχεία αποθήκευσης που δεν έχουν αντίγραφα ασφαλείας.",
@@ -1186,7 +1133,6 @@
       "browse_files": "Περιήγηση Αρχείων",
       "browse_wine_prefix": "Περιήγηση στο πρόθεμα Wine",
       "play": "ΠΑΙΞΤΕ",
-      "edit-game": "Edit App/Game",
       "favourite": "Προσθήκη στα Αγαπημένα",
       "unfavourite": "Κατάργηση από τα Αγαπημένα",
       "back": "Πίσω",
@@ -1210,7 +1156,6 @@
       "platform": "Επιλέξτε Έκδοση Πλατφόρμας για εγκατάσταση",
       "requirements": "Απαιτήσεις Συστήματος",
       "totalPlayed": "Συνολικός Χρόνος Παιχνιδιού",
-      "dlcs": "DLCs",
       "branch": {
         "disabled": "Απενεργοποιημένο",
         "password": "Ορισμός κωδικού πρόσβασης ιδιωτικού καναλιού",
@@ -1228,7 +1173,6 @@
       "achievements": "Επιτεύγματα",
       "detailsSection": "Λεπτομέριες",
       "appLogoAlt": "Zero Game Launcher",
-      "info": "Info",
       "installation": "Εγκατάσταση"
     },
     "gamecard": {
@@ -1257,9 +1201,6 @@
       "protondb-compatibility-info": "Επίπεδο συμβατότητας πρωτονίων",
       "steamdeck-compatibility-info": "Συμβατότητα SteamDeck",
       "third-party-app": "Third-Party Διαχειριστής",
-      "steamdeck": {
-        "unsupported": "Unsupported"
-      },
       "scoreNotAvailable": "Δεν υπάρχει διαθέσιμο DLC"
     },
     "install": {
@@ -1275,12 +1216,10 @@
         "multiplayer_message": "Η υποστήριξη anticheat είναι κατεστραμμένη ή απορριφθείσα. Το παιχνίδι μπορεί να ανοίξει, αλλά οι λειτουργίες πολλαπλών παικτών δεν θα λειτουργήσουν. Θέλετε να το εγκαταστήσετε ούτως ή άλλως;",
         "cancel": "Όχι",
         "title": "Anticheat Κατεστραμμένο/Απορριφτεί",
-        "ok": "Ok",
         "disabled_installation": "Αυτό το παιχνίδι χρησιμοποιεί λογισμικό anticheat που δεν είναι συμβατό με το λειτουργικό σας σύστημα ή η υποστήριξη δεν έχει ενεργοποιηθεί από τους προγραμματιστές του παιχνιδιού. Αυτό σημαίνει ότι οι λειτουργίες multiplayer δεν θα λειτουργούν και δεν υπάρχει τίποτα που να μπορείτε να κάνετε εσείς (ή η ομάδα του Zero) γι’ αυτό.<br /><br />Για να εγκαταστήσετε αυτό το παιχνίδι και να το δοκιμάσετε ούτως ή άλλως, μεταβείτε στις Ρυθμίσεις, Προχωρημένες και επιλέξτε την επιλογή να επιτρέψετε την εγκατάσταση παιχνιδιών με σπασμένο ή αποκλεισμένο anti-cheat.<br /><br />Σημειώστε ότι δεν υπάρχει λύση για αυτό και διατρέχετε τον κίνδυνο αποκλεισμού από το παιχνίδι."
       },
       "flatpak-path-not-writtable": "Σφάλμα: Δεν έχει χορηγηθεί πρόσβαση στο Sandbox, Θα προκληθεί απώλεια δεδομένων.",
       "tabs": {
-        "dlcs": "DLCs",
         "installation": "Εγκατάσταση"
       },
       "steam": {
@@ -1314,11 +1253,7 @@
     "not_logged_in": {
       "epic": "Δεν έχετε συνδεθεί με λογαριασμό Epic στο Zero. Μην χρησιμοποιείτε τη σελίδα του καταστήματος για να συνδεθείτε, κάντε κλικ στο ακόλουθο κουμπί:",
       "gog": "Δεν έχετε συνδεθεί με λογαριασμό GOG στο Zero. Μην χρησιμοποιείτε τη σελίδα του καταστήματος για να συνδεθείτε, κάντε κλικ στο ακόλουθο κουμπί:",
-      "login": "Log in",
-      "title": "ΔΕΝ είστε συνδεδεμένοι",
-      "amazon": "You are not logged in with an Epic account in Zero. Don't use the store page to login, click the following button instead:",
-      "zoom": "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:",
-      "humble-bundle": "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:"
+      "title": "ΔΕΝ είστε συνδεδεμένοι"
     },
     "report_problem": "Αναφορά προβλήματος κατά την εκτέλεση του παιχνιδιού",
     "sdl": {
@@ -1352,13 +1287,11 @@
         "content": "ΜΗΝ χρησιμοποιείτε αυτήν τη λειτουργία για αυτό.<br />Αντίθετα, <3>συνδεθείτε</3> στο κατάστημα, αναζητήστε το παιχνίδι στη συλλογή σας, ανοίξτε το παράθυρο διαλόγου εγκατάστασης και κάντε κλικ στο κουμπί &quot;Εισαγωγή παιχνιδιού&quot;"
       },
       "step": {
-        "finish": "Finish",
         "install": "Εγκατάσταση"
       },
       "presets": {
         "step": {
-          "install": "Εγκατάσταση",
-          "options": "Options"
+          "install": "Εγκατάσταση"
         },
         "warning": {
           "cancel": "Ακύρωση"
@@ -1374,8 +1307,7 @@
     "specs": {
       "minimum": "Ελάχιστα",
       "recommended": "Προτεινόμενα",
-      "notes": "Σημειώσεις",
-      "other": "Other"
+      "notes": "Σημειώσεις"
     },
     "status": {
       "gameNotAvailable": "Το παιχνίδι δεν είναι διαθέσιμο",
@@ -1419,8 +1351,7 @@
       "store": "Κατάστημα",
       "verify": "Επαλήθευση και Επιδιόρθωση",
       "logs": "κούτσουρα",
-      "categories": "Κατηγορίες",
-      "options": "Options"
+      "categories": "Κατηγορίες"
     },
     "help": {
       "cloud_save_unsupported": "Αυτό το παιχνίδι δεν υποστηρίζει αποθήκευση στο cloud. Αυτές οι πληροφορίες παρέχονται από τους προγραμματιστές παιχνιδιών. Ορισμένα παιχνίδια εφαρμόζουν το δικό τους σύστημα αποθήκευσης cloud",
@@ -1437,8 +1368,7 @@
         "collapsible": "Ενσωμάτωση REDmod",
         "enable": "Ενεργοποίηση mods"
       },
-      "versionCollapsable": "Έκδοση Παιχνιδιού",
-      "dlcsCollapsible": "DLC"
+      "versionCollapsable": "Έκδοση Παιχνιδιού"
     },
     "queue": {
       "label": {
@@ -1457,16 +1387,11 @@
       "notice2": "Αφού κάνετε κλικ στην Εγκατάσταση, το Zero θα εκτελέσει την εφαρμογή για να ολοκληρώσει τη διαδικασία εγκατάστασης"
     },
     "edit-game": {
-      "advanced": "Προχωρημένες",
-      "placeholder": {
-        "image": "Paste an Image URL here"
-      },
-      "title": "Edit App/Game"
+      "advanced": "Προχωρημένες"
     },
     "steam": {
       "data": {
         "achievements": "Επιτεύγματα",
-        "dlc": "DLC",
         "installInfo": "Μέγεθος λήψης",
         "launchOptions": "Ρυθμίσεις Εκκίνησης"
       }

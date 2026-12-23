@@ -223,7 +223,7 @@ const AppVersion = React.memo(function AppVersion() {
     appVersion !== lastChangelogShown
 
   return (
-    <div className="appVersionContainer" data-tour="sidebar-version">
+    <div data-tour="sidebar-version">
       {(isChangelogOpen ?? isNewVersion) && (
         <ChangelogModal
           onClose={() => {

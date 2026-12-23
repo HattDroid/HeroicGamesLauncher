@@ -739,7 +739,7 @@ const ActionIcons = React.memo(function ActionIcons() {
           </button>
         </Tooltip>
       ))}
-      <TourButton tourId={LIBRARY_TOUR_ID} className="library-tour-button" />
+      <TourButton tourId={LIBRARY_TOUR_ID} />
     </div>
   )
 })

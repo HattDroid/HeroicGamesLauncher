@@ -116,7 +116,6 @@
         "steam-move-no-library": "Válassz egy Steam-könyvtármappát, ahová át szeretnéd helyezni a játékot."
       },
       "no": "NEM",
-      "ok": "OK",
       "protocol": {
         "install": {
           "not_installed": "Jelenleg nincs telepítve. Telepíted?"
@@ -228,7 +227,6 @@
     "controller": {
       "hints": {
         "back": "Vissza",
-        "backspace": "Backspace",
         "close_dialog": "Párbeszédablak bezárása",
         "close_keyboard": "Billentyűzet bezárása",
         "close_options": "Beállítások bezárása",
@@ -253,7 +251,6 @@
         "toggle": "Átváltás"
       }
     },
-    "docs": "Dokumentáció",
     "download-manager": {
       "install-type": {
         "install": "Telepítés",
@@ -287,8 +284,7 @@
       }
     },
     "epic": {
-      "offline-notification-body": "Az online szolgáltatások lehet, hogy nem működnek teljesen, mert az Epic Games kiszolgálói nem működnek.",
-      "offline-notification-title": "offline"
+      "offline-notification-body": "Az online szolgáltatások lehet, hogy nem működnek teljesen, mert az Epic Games kiszolgálói nem működnek."
     },
     "error": {
       "recovery": "A könyvtár frissítése általában megoldja a problémát. Ha mégsem, a gyorsítótár törlése vagy a Zero alaphelyzetbe állítása a következő lépés.",
@@ -316,7 +312,6 @@
       "retry-page": "Lap újbóli kipróbálása",
       "show-full-message": "Teljes üzenet megjelenítése",
       "technical-details": "Műszaki részletek",
-      "version-caption": "Zero {{version}}",
       "context": {
         "error": "Hiba",
         "game": "Játékok",
@@ -342,9 +337,7 @@
       "modify": "Telepítés módosítása",
       "settings": "Játék beállításai",
       "drm": {
-        "steam": "Steam DRM",
         "none": "Nem található DRM",
-        "denuvo": "Denuvo",
         "noSteamHint": "Nem található Steam DRM-csomagoló. A külső féltől származó DRM nem lett ellenőrizve.",
         "thirdParty": "Külső féltől származó DRM",
         "steamworksHint": "Steamworks API észlelve. Ehhez a játékhoz szükség lehet a Steam kliensre.",
@@ -547,18 +540,12 @@
         "message": "Biztosan ki szeretnél jelentkezni innen: {{store}}?",
         "title": "Kijelentkezés?"
       },
-      "title_epic": "Epic Games",
-      "title_gog": "GOG",
-      "title_steam": "Steam",
       "description_amazon": "Szerezz be és játssz játékokkal az Amazon Prime Gaminggel.",
       "description_steam": "Vásárolj és játssz játékokkal a Steamről.",
-      "title_itchio": "itch.io",
       "browse_store": "Áruház böngészése",
       "description_gog": "Vásárolj és játssz DRM-mentes játékokkal a GOG.com-ról.",
-      "title_amazon": "Amazon Games",
       "description_zoom": "Vásárolj és játssz DRM-mentes játékokkal a Zoom Platformról.",
       "description_itchio": "Fedezz fel és játssz indie játékokat az itch.io-ról.",
-      "title_zoom": "Zoom Platform",
       "description_epic": "Vásárolj és játssz játékokkal az Epic Games Store-ból.",
       "status": {
         "connected": "Csatlakozva",
@@ -624,7 +611,6 @@
     "offline-message": {
       "hint": "Ellenőrizzük a kapcsolatot a következő szolgáltatókkal:{{newline}}github.com,{{newline}}gog.com, {{newline}}store.epicgames.com és{{newline}}cloudflare-dns.com",
       "ignore": "Figyelmen kívül hagyás",
-      "offline": "Offline",
       "offline-retry-in": "Offline. Újrapróbálkozás {{seconds}} másodperc múlva.",
       "retrying": "Újrapróbálkozás",
       "hint-label": "Kapcsolat-ellenőrzés részletei"
@@ -682,7 +668,6 @@
         "stretch": "Kép nyújtása",
         "windowed": "Ablakos mód",
         "additionalOptions": "További kapcsolók",
-        "monitorResolution": "Monitor",
         "upscaleMethod": "Felskálázási mód",
         "windowType": "Ablaktípus"
       }
@@ -882,7 +867,7 @@
         "missingMsg": "A gamescope nem található a PATH-on. Telepítsd, vagy add hozzá a PATH-hoz.",
         "enableLimiter": "FPS korlátozó engedélyezése",
         "enableForceGrabCursor": "Mutató kényszerített megragadásának engedélyezése",
-        "warningFlatpak": "Nem található kompatibilis Gamescope-verzió. Telepítsd a Gamescope flatpak csomagját a 25.08-as futtatókörnyezettel és indítsd újra a Zeroot.",
+        "warningFlatpak": "Nem található kompatibilis Gamescope-verzió. Telepítsd a Gamescope flatpak csomagját a {{runtimeVersion}}-as futtatókörnyezettel és indítsd újra a Zeroot.",
         "additionalOptionsWarning": "A beállítások változtatás nélkül kerülnek átadásra a Gamescope-nak. Az érvénytelen vagy nem támogatott kapcsolók megakadályozhatják a játék elindulását.",
         "additionalOptionsDocs": "Nézd meg a Gamescope dokumentációját",
         "enableLimiter-description": "Képkockasebesség korlátozása a Gamescope-pal",
@@ -892,7 +877,6 @@
       },
       "disablePlaytimeSync": "Játék közbeni szinkronizáció letiltása",
       "experimental_features": {
-        "enableNewDesign": "Új dizájn",
         "enableHelp": "Súgó összetevő",
         "cometSupport": "Comet támogatás"
       },
@@ -911,9 +895,6 @@
       "verboseLogs": {
         "description": "Bőbeszédű naplók engedélyezése",
         "hint": "Részletes napló készítése minden indításkor, ami hasznos lehet a problémák bejelentésekor"
-      },
-      "custom_css": {
-        "warning": "Figyelmeztetés: ez az egész felhasználói felületre érvényes. Ez azt jelenti, hogy a hibás stílus használhatatlanná teheti a Zeroot. Ha szükséges, a beállítás kézileg megváltoztatható a `~/.config/heroic/config.json` fájlban. NE másolj stílusokat olyan forrásokból, melyekben nem bízol."
       },
       "advertiseAvxForRosetta": "AVX hirdetése a Rosetta esetén",
       "dxfpslimit": "A DirectX-es játékok FPS-ének korlátozása",
@@ -1046,7 +1027,6 @@
       "nvapiMode": {
         "off": "Ki",
         "auto": "Automatikus (ajánlott)",
-        "label": "NVAPI / DLSS",
         "force": "Kényszerítés"
       },
       "disableProtonFixes-description": "Az umu-protonfixes kihagyása ennél a játéknál",
@@ -1054,8 +1034,7 @@
       "hdrMode": {
         "off": "Ki",
         "auto": "Automatikus (ajánlott)",
-        "force": "Kényszerítés",
-        "label": "HDR"
+        "force": "Kényszerítés"
       },
       "umuGameId": "UMU GAMEID felülbírálása",
       "maxSaveBackupSize": "Biztonsági mentés méretkorlátja",
@@ -1097,7 +1076,6 @@
       "aureliaLinuxRuntime": {
         "none": "Nincs (futtatás a gazdagépen)",
         "host": "nincs tároló",
-        "label": "Steam Linux Runtime",
         "auto": "Automatikus",
         "autoNative": "Automatikus ({{name}})"
       },
@@ -1163,7 +1141,6 @@
         "other": "Egyéb",
         "sync": "Felhőmentések szinkronizálása",
         "systemInformation": "Rendszer-információk",
-        "gamescope": "Gamescope",
         "legacy": "Örökölt",
         "categories": "Kategóriák",
         "tabs": "Beállítási kategóriák",
@@ -1178,12 +1155,9 @@
         "not_supported": "Ez a játék nem támogatja a felhőmentéseket."
       },
       "systemInformation": {
-        "cpu": "CPU",
         "gpuWithNumber": "{{number}}. GPU",
-        "steamDeck": "Steam Deck {{model}}",
         "gpuDriver": "Illesztőprogram: {{driverVersion}}",
         "os": "Operációs rendszer",
-        "gpu": "GPU",
         "osVersion": "Verzió: {{versionNumber}}",
         "osNameFlatpak": "{{osName}} (Flatpaken belül)",
         "software": "Szoftver",
@@ -1248,7 +1222,6 @@
         "experimental": "Kísérleti funkciók",
         "launch": "Indítási kapcsolók",
         "wineTools": "Eszközök",
-        "wineVersion": "Wine",
         "appearance": "Megjelenés",
         "behaviour": "Működés",
         "controller": "Játékvezérlő",
@@ -1264,14 +1237,9 @@
         "runtimes": "Futtatókörnyezetek",
         "system": "Rendszer",
         "winePerformance": "Teljesítmény",
-        "steam": "Steam",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "legacyGraphics": "Grafika",
-        "umu": "UMU (Proton)",
         "anticheat": "Csalás elleni futtatókörnyezetek",
         "eosOverlay": "EOS-átfedés",
-        "amazon": "Amazon Games",
         "gamescopeUpscaling": "Felskálázás",
         "gamescopeLimiter": "Képkockasebesség-korlátozó",
         "legacySync": "Szinkronizáció",
@@ -1559,7 +1527,6 @@
         "releaseYear": "Megjelenési év",
         "hideOwned": "Meglévők elrejtése",
         "wishlistOnly": "Csak kívánságlistás",
-        "platform": "Platform",
         "platformAny": "Bármely platform",
         "showMature": "Felnőtt tartalmak megjelenítése"
       },
@@ -1615,9 +1582,7 @@
     "console": {
       "sort": {
         "label": "Rendezés",
-        "last_played": "Utoljára játszva",
-        "alpha_asc": "A → Z",
-        "alpha_desc": "Z → A"
+        "last_played": "Utoljára játszva"
       },
       "cancel": {
         "hintSuffix": "gombot 3 másodpercig a megszakításhoz",
@@ -1653,11 +1618,9 @@
         "message": "A játék letöltése folyamatban van. Megszakítod a frissítést?"
       },
       "install": {
-        "platform": "Platform",
         "title": "Játék telepítése",
         "wineLoading": "Betöltés…",
         "path": "Telepítési hely",
-        "wine": "Wine",
         "wineMissing": "Nincs kiválasztva"
       },
       "removeFromQueue": {
@@ -1764,7 +1727,6 @@
       "installed-games": "Telepített játékok",
       "next": "Következő",
       "per-game": "Játék beállításai",
-      "platform": "Platform",
       "rollback": {
         "saved": "Mentés",
         "run": "Utolsó importálás visszavonása",
@@ -2006,7 +1968,6 @@
         "force_download_warning": "A helyi mentések törlődnek. Folytatod?",
         "force_upload_warning": "A felhőmentések felülíródnak. Folytatod?"
       },
-      "ok": "OK",
       "offline_warning": {
         "message": "Ez a játék offline módban nem biztos, hogy megfelelően működik. Szeretnéd így is elindítani?",
         "playAnyway": "Indítás így is",
@@ -2095,7 +2056,6 @@
       "about": "Névjegy",
       "detailsSection": "Részletek",
       "appLogoAlt": "Zero játékindító",
-      "info": "Info",
       "installation": "Telepítés",
       "backgroundAlt": "{{title}} illusztrációja",
       "coverAlt": "{{title}} borítóképe",
@@ -2154,7 +2114,6 @@
       "anticheat-warning": {
         "cancel": "Nem",
         "title": "A csalás elleni védelem hibás vagy tiltásra került",
-        "ok": "Ok",
         "install_anyway": "Igen (Megértettem, hogy a többjátékos funkciók nem fognak működni)",
         "multiplayer_message": "A csalás elleni szoftver támogatása hibás vagy tiltásra került. A játékot lehet, hogy meg lehet nyitni, de a többjátékos funkciók nem fognak működni. Mindenképp telepíted?",
         "disabled_installation": "A játék olyan csalás elleni szoftvert használ, amely nem kompatibilis az operációs rendszereddel, vagy a támogatást a játék fejlesztői nem engedélyezték. Ez azt jelenti, hogy a többjátékos funkciók nem fognak működni, és ez ellen semmit sem tehetsz (ahogy a Zero csapata sem).<br /><br />A játék telepítéséhez, és hogy mégis megpróbáld, kattints a Beállítások, Speciális menüpontra, és kapcsold be a hibás vagy letiltott csalás elleni szoftverrel rendelkező játékok telepítésének engedélyezését.<br /><br />Vedd figyelembe, hogy erre nincs megoldás, és azt kockáztatod, hogy kitiltsanak a játékból."
@@ -2166,8 +2125,7 @@
       "linux-arm-native-warning": "A natív Linux-játékok x86_64 architektúrára készülnek, ezért ARM rendszeren egy FEX-hez hasonló emulátorra van szükség a futtatásukhoz. A windowsos verzió telepítése ajánlott.",
       "tabs": {
         "dlcs": "DLC-k",
-        "installation": "Telepítés",
-        "wine": "Wine"
+        "installation": "Telepítés"
       }
     },
     "label": {
@@ -2295,7 +2253,6 @@
       }
     },
     "specs": {
-      "minimum": "Minimum",
       "recommended": "Ajánlott",
       "notes": "Megjegyzések",
       "other": "Egyéb"
@@ -2364,7 +2321,6 @@
         "enable": "Modok engedélyezése",
         "collapsible": "REDmod integráció"
       },
-      "dlcsCollapsible": "DLC",
       "nodlcs": "Nem érhető el DLC",
       "versionCollapsable": "Játékverzió",
       "steam": {
@@ -2420,7 +2376,6 @@
     "steam": {
       "data": {
         "achievements": "Teljesítmények",
-        "dlc": "DLC",
         "installInfo": "Letöltési méret",
         "launchOptions": "Indítási kapcsolók",
         "storeInfo": "Áruház adatai"

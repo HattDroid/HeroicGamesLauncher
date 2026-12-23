@@ -272,7 +272,7 @@ export function BackButton({
       )}
     >
       <Icon glyph={ArrowLeft} size="md" />
-      {!iconOnly && <span className="BackButton__label">{label}</span>}
+      {!iconOnly && <span>{label}</span>}
     </NavLink>
   )
 }
@@ -643,11 +643,7 @@ export function InfoBox({ children, text }: InfoBoxProps) {
         <Icon glyph={Info} size="md" />
         <span>{text}</span>
       </button>
-      {open && (
-        <div className="popover">
-          <div className="poppedElement">{children}</div>
-        </div>
-      )}
+      {open && <div className="popover">{children}</div>}
     </div>
   )
 }

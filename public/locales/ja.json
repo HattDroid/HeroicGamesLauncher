@@ -88,13 +88,11 @@
         "executableNotFoundMessage": "Zeroはこのゲームの実行ファイルを見つけられませんでした。ゲームの設定で手動で設定してください。",
         "remove": {
           "steam": {
-            "body": "Removing {{game}} from Steam failed with:{{newLine}} {{error}}",
             "title": "Steamからゲームを削除する際にエラーが発生しました"
           }
         }
       },
       "no": "いいえ",
-      "ok": "OK",
       "protocol": {
         "install": {
           "not_installed": "現在、インストールされていません。インストールしますか?"
@@ -200,7 +198,6 @@
         "url_bar": "URLバー"
       }
     },
-    "docs": "ドキュメント",
     "download-manager": {
       "install-type": {
         "install": "インストール",
@@ -223,11 +220,8 @@
       "offline-notification-title": "オフライン"
     },
     "error": {
-      "version-caption": "Zeroバージョン",
       "context": {
-        "error": "Error",
-        "game": "ゲーム",
-        "store": "Store"
+        "game": "ゲーム"
       },
       "unknown-error": "不明なエラー"
     },
@@ -242,9 +236,7 @@
       "library": {
         "refresh": "ライブラリを更新"
       },
-      "abort": "中止",
-      "install": "Install",
-      "uninstall": "Uninstall"
+      "abort": "中止"
     },
     "globalSettings": "グローバル設定",
     "header": {
@@ -333,14 +325,12 @@
         "login": "それぞれのストアにログインします。",
         "wineManager": "各バージョンのWine、Proton、Crossoverなどをインストールします。"
       },
-      "msync": "Fsync aims to reduce wineserver overhead in CPU-intensive games. Enabling may improve performance on supported Linux kernels.",
       "dxfpslimit": "DXVKゲームのフレームレート上限を設定します",
       "download_proton_steam": "この機能を有効にすると、GE-ProtonはデフォルトのZeroパスではなく、Steam互換性ツールのディレクトリに直接ダウンロードされます。この際、上記の「デフォルトのSteamパス」設定で指定されたパスが使用されます。",
       "WoW64": "WineのWoW64モードを使用すると、64ビット版のWine上で32ビット版のWindowsゲームを実行できます。このモードを有効にするとパフォーマンスが向上する可能性がありますが、古い32ビット版のゲームが正常に動作しなくなる恐れもあります。",
       "wine-wayland": "Wine-Wayland実験用ドライバーを使用すると、Waylandディスプレイプロトコル上でゲームをネイティブに実行できるようになります。有効にすると、一部のゲームが正常に動作しなくなる可能性があります。",
       "advertiseAvxForRosetta": "Apple Silicon搭載MacでRosetta経由でWindowsゲームを実行する際、AVX命令セットのサポートを有効にします。これは、『Death Stranding』のようにAVXサポートを必要とする一部のゲームで必要となる場合があります。",
       "nvidiaprime": {
-        "details": "Use dedicated graphics card to render game on multi-GPU systems. Only needed on gaming laptops or desktops that use a headless GPU for rendering (NVIDIA Optimus, AMD CrossFire)",
         "link": "詳細についてはWikiをご確認ください"
       },
       "hide-window-on-protocol-launch": "「Steamに追加」機能などの外部ショートカットからゲームが起動された際、Zeroのウィンドウを非表示にしたままにします。"
@@ -397,10 +387,7 @@
       "logout_confirm": {
         "message": "ログアウトしてもよろしいですか?",
         "title": "ログアウト"
-      },
-      "title_amazon": "Amazon Games",
-      "title_epic": "Epic Games",
-      "title_gog": "GOG"
+      }
     },
     "message": {
       "sync": "同期を完了しました",
@@ -466,10 +453,8 @@
     "options": {
       "advanced": {
         "key": "変数名",
-        "placeHolderKey": "NAME",
         "title": "環境変数",
-        "value": "値",
-        "placeHolderV": "VALUE"
+        "value": "値"
       },
       "env_variables": {
         "error": {
@@ -701,12 +686,11 @@
         "enableUpscaling": "アップスケーリングを有効",
         "missingMsg": "PATHにGamescopeが見つかりません。インストールするか、PATHに追加してください。",
         "enableForceGrabCursor": "強制的にグラブカーソルを有効にする",
-        "warningFlatpak": "互換性のあるバージョンのGamescopeが見つかりませんでした。Gamescopeのflatpakパッケージとランタイム25.08をインストールし、Zeroを再起動してください。",
+        "warningFlatpak": "互換性のあるバージョンのGamescopeが見つかりませんでした。Gamescopeのflatpakパッケージとランタイム{{runtimeVersion}}をインストールし、Zeroを再起動してください。",
         "enableHDR": "HDRを有効化"
       },
       "disablePlaytimeSync": "プレイ時間の同期を無効",
       "experimental_features": {
-        "enableNewDesign": "新デザイン",
         "enableHelp": "ヘルプコンポーネント",
         "cometSupport": "Cometサポート"
       },
@@ -722,9 +706,6 @@
       "before-launch-script-path": "ゲーム起動前に実行するスクリプトを選択",
       "after-launch-script-path": "ゲーム終了後に実行するスクリプトを選択",
       "disableUMU": "UMUを無効にする",
-      "custom_css": {
-        "warning": "警告：これはフロントエンド全体に適用されます。間違ったCSSスタイルはZeroを利用できなくなる可能性があります。必要に応じて、設定は`~/.config/heroic/config.json`で手動で変更できます。信頼できないソースからCSSスタイルをコピーしないでください。"
-      },
       "verboseLogs": {
         "description": "詳細なログを有効にする"
       },
@@ -763,9 +744,6 @@
         "selectExe": "EXEを選択"
       },
       "alt-aurelia-bin": "代替のNileバイナリを選択する",
-      "steamLaunchTarget": {
-        "downloadBuild": "Download"
-      },
       "aurelia-idle-timeout-never": "未プレイ"
     },
     "settings": {
@@ -801,7 +779,6 @@
         "log": "ログ",
         "other": "その他",
         "sync": "クラウドセーブ同期",
-        "gamescope": "Gamescope",
         "systemInformation": "システム情報",
         "legacy": "レガシー設定",
         "categories": "カテゴリー"
@@ -814,8 +791,6 @@
       },
       "systemInformation": {
         "cpu": "CPU:",
-        "gpuWithNumber": "GPU {{number}}:",
-        "steamDeck": "Steam Deck {{model}}",
         "gpuDriver": "ドライバー: {{driverVersion}}",
         "os": "オペレーティングシステム:",
         "gpu": "GPU:",
@@ -834,11 +809,9 @@
       },
       "advanced": {
         "title": {
-          "resetApp": "Reset Zero",
           "clearCache": "キャッシュクリア"
         },
         "clearCache": {
-          "help8": "Installed Games",
           "help9": "ゲーム設定",
           "help1": "このアクションは以下のキャッシュをクリアします:",
           "help10": "Zero 設定",
@@ -873,11 +846,6 @@
         "downloads": "ダウンロード",
         "experimental": "実験的機能",
         "launch": "起動オプション…",
-        "wineTools": "Tools",
-        "wineVersion": "Wine",
-        "amazon": "Amazon Games",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "gamescopeAdditionalOptions": "追加オプション"
       },
       "gamepad": {
@@ -949,7 +917,6 @@
         "unzipping": "展開中",
         "search": "バージョンを検索...",
         "open_folder": "フォルダを開く",
-        "update": "Update",
         "settings": "設定",
         "no-results": "検索条件に一致するWineのバージョンはありません。"
       },
@@ -1038,9 +1005,6 @@
       "startTour": "ツアーを開始",
       "skip": "スキップ"
     },
-    "launch": {
-      "options": "Launch Options..."
-    },
     "console": {
       "cancel": {
         "hintSuffix": "3秒間長押しでキャンセル",
@@ -1070,12 +1034,9 @@
         "last_played": "最終プレイ日時"
       },
       "install": {
-        "platform": "Platform",
-        "title": "Install game",
         "wineLoading": "Loading",
         "path": "にインストール",
-        "wineMissing": "パスが選択されていません",
-        "wine": "Wine"
+        "wineMissing": "パスが選択されていません"
       },
       "cancelInstall": {
         "message": "このゲームは現在インストール中です。インストールをキャンセルしますか？",
@@ -1141,8 +1102,7 @@
         "pageSize": "1ページの表示件数",
         "releaseYear": "発売年",
         "hideOwned": "所有済みゲームを非表示",
-        "wishlistOnly": "ウィッシュリストのみ",
-        "platform": "Platform"
+        "wishlistOnly": "ウィッシュリストのみ"
       },
       "sidebar": "セール情報",
       "sort": {
@@ -1167,7 +1127,6 @@
         "prev": "前へ"
       },
       "tabs": {
-        "label": "Store",
         "all": "すべてのストア"
       },
       "titleMulti": "セール情報",
@@ -1209,7 +1168,6 @@
     "cloudSync": {
       "back": "戻る",
       "button": {
-        "download": "Download",
         "sync": "同期",
         "upload": "アップロード"
       },
@@ -1222,10 +1180,8 @@
     "import-export": {
       "back": "戻る",
       "close": "閉じる",
-      "installed-games": "Installed Games",
       "next": "進む",
       "per-game": "ゲームの設定",
-      "platform": "Platform",
       "rollback": {
         "saved": "保存"
       },
@@ -1327,7 +1283,6 @@
       "warning": {
         "title": "警告"
       },
-      "ok": "OK",
       "offline_warning": {
         "message": "このゲームはオフラインでは正常に動作しない可能性があります。それでもプレイしますか？",
         "playAnyway": "とにかくプレイする",
@@ -1414,7 +1369,6 @@
       "about": "Zeroについて",
       "detailsSection": "詳細",
       "appLogoAlt": "Zeroゲームランチャー",
-      "info": "Info",
       "installation": "インストールを中止"
     },
     "gamecard": {
@@ -1459,7 +1413,6 @@
       "anticheat-warning": {
         "cancel": "いいえ",
         "title": "アンチチート 破損/拒否",
-        "ok": "Ok",
         "disabled_installation": "このゲームは、お使いのOSと互換性のないアンチチートソフトウェアを使用しているか、ゲーム開発者によってそのサポートが有効化されていないようです。そのため、マルチプレイヤー機能は動作せず、これについてあなた（またはZeroチーム）にできることは何もありません。<br /><br />それでもこのゲームをインストールして試してみたい場合は、[設定] > [詳細設定] へ進み、アンチチート機能が破損しているか無効化されているゲームのインストールを許可するオプションにチェックを入れてください。<br /><br />なお、この問題に対する解決策はなく、ゲーム内でアカウント停止処分を受けるリスクがあることにご注意ください。",
         "install_anyway": "OK（マルチプレイ機能が使えないことを理解しました）",
         "multiplayer_message": "アンチチートのサポートが壊れているか拒否されています。 マルチプレイ機能は動作しませんが、インストールしますか？"
@@ -1467,8 +1420,7 @@
       "flatpak-path-not-writtable": "エラー：このパスにサンドボックスへのアクセスが許可されていないため、データの損失が発生します。",
       "tabs": {
         "dlcs": "DLC一覧",
-        "installation": "インストールを中止",
-        "wine": "Wine"
+        "installation": "インストールを中止"
       }
     },
     "label": {
@@ -1622,7 +1574,6 @@
       }
     },
     "modifyInstall": {
-      "dlcsCollapsible": "DLC",
       "nodlcs": "DLCはありません",
       "redMod": {
         "enable": "MODを有効化",
@@ -1667,7 +1618,6 @@
     "steam": {
       "data": {
         "achievements": "実績",
-        "dlc": "DLC",
         "installInfo": "ダウンロードサイズ",
         "storeInfo": "システム情報"
       }
@@ -1676,9 +1626,7 @@
       "cancel": "キャンセル"
     },
     "scan-games": {
-      "button": "Installed Games",
-      "cancel": "キャンセル",
-      "title": "Installed Games"
+      "cancel": "キャンセル"
     }
   },
   "login": {

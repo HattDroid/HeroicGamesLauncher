@@ -381,9 +381,6 @@
       "before-launch-script-path": "Roghnaigh script le rith sula seoltar an cluiche",
       "change-target-exe": "Roghnaigh EXE malartach le rith",
       "crossover-version": "Leagan Trasnaithe/Wine",
-      "custom_css": {
-        "warning": "Rabhadh: baineann sé seo leis an taobh tosaigh ar fad. Ciallaíonn sé sin gur féidir le stíl mhícheart Zero a dhéanamh neamh-inúsáidte. Más gá, is féidir an socrú a athrú de láimh i `~/.config/heroic/config.json`. NÁ cóipeáil stíleanna ó fhoinsí nach bhfuil muinín agat astu."
-      },
       "custom_themes_path": "Cosán Téamaí Saincheaptha",
       "customWineProton": "Cosáin Saincheaptha Wine/Proton",
       "darktray": "Úsáid Deilbhín Tráidire Dorcha",
@@ -404,8 +401,7 @@
       "exit-to-tray": "Scoir go Tráidire an Chórais",
       "experimental_features": {
         "cometSupport": "Tacaíocht Cóiméad",
-        "enableHelp": "Comhpháirt chabhrach",
-        "enableNewDesign": "Dearadh nua"
+        "enableHelp": "Comhpháirt chabhrach"
       },
       "frameless-window": {
         "confirmation": {
@@ -648,7 +644,6 @@
       "nvapiMode": {
         "off": "As",
         "auto": "Uath (molta)",
-        "label": "NVAPI / DLSS",
         "force": "Fórsa"
       },
       "disableProtonFixes-description": "Ná húsáid umu-protonfixes don chluiche seo",
@@ -656,8 +651,7 @@
       "hdrMode": {
         "off": "As",
         "auto": "Uath (molta)",
-        "force": "Fórsa",
-        "label": "HDR"
+        "force": "Fórsa"
       },
       "umuGameId": "Sárú ar UMU GAMEID",
       "maxSaveBackupSize": "Teorainn méide an chúltaca",
@@ -796,7 +790,6 @@
       "size": "Méid",
       "title": "Teideal"
     },
-    "docs": "Doiciméadú",
     "download-manager": {
       "install-type": {
         "install": "Suiteáil",
@@ -896,7 +889,6 @@
       "drm": {
         "steam": "DRM Steam",
         "none": "Níor aimsíodh aon DRM",
-        "denuvo": "Denuvo",
         "noSteamHint": "Níor aimsíodh aon chlúdach DRM de chuid Steam. Níor seiceáladh DRM ó thríú páirtí.",
         "thirdParty": "DRM tríú páirtí",
         "steamworksHint": "Aimsíodh API Steamworks. D’fhéadfadh sé go mbeadh cliant Steam ag teastáil don chluiche seo.",
@@ -1001,12 +993,8 @@
         "message": "An bhfuil tú cinnte gur mian leat logáil amach as {{store}}?"
       },
       "title_amazon": "Cluichí Amazon",
-      "title_epic": "Epic Games",
-      "title_gog": "GOG",
-      "title_steam": "Steam",
       "description_amazon": "Éiligh cluichí agus imir iad le Amazon Prime Gaming.",
       "description_steam": "Ceannaigh agus imir cluichí ó Steam.",
-      "title_itchio": "itch.io",
       "browse_store": "Brabhsáil an siopa",
       "description_gog": "Ceannaigh agus imir cluichí atá saor ó DRM ó GOG.com.",
       "description_zoom": "Ceannaigh agus imir cluichí atá saor ó DRM ó Zoom Platform.",
@@ -1150,7 +1138,6 @@
     "platforms": {
       "browser": "Brabhsálaí",
       "linux": "Linux",
-      "mac": "mac",
       "win": "Windows"
     },
     "please-wait": "Fan le do thoil...",
@@ -1231,7 +1218,6 @@
       "navbar": {
         "advanced": "Ardleibhéil",
         "games_settings_defaults": "Réamhshocruithe Cluiche",
-        "gamescope": "Gamescope",
         "general": "Ginearálta",
         "log": "Logáil",
         "other": "Eile",
@@ -1256,15 +1242,12 @@
       "systemInformation": {
         "copyToClipboard": "Cóipeáil chuig an ghearrthaisce",
         "cpu": "LAP",
-        "gpu": "GPU",
         "gpuDriver": "Tiománaí: {{driverVersion}}",
-        "gpuWithNumber": "GPU {{number}}",
         "memory": "Cuimhne",
         "os": "Córas oibriúcháin",
         "osNameFlatpak": "{{osName}} (taobh istigh de Flatpak)",
         "osVersion": "Leagan {{versionNumber}}",
         "software": "Bogearraí",
-        "steamDeck": "Steam Deck {{model}}",
         "systemModel": "Samhail Chórais",
         "cpuCores": "{{numOfCores}} croí",
         "memoryPercent": "Úsáideadh {{percentUsed}}%",
@@ -1287,7 +1270,6 @@
         "downloads": "Íoslódálacha",
         "experimental": "Gnéithe Turgnamhacha",
         "launch": "Roghanna Seolta",
-        "wineVersion": "Wine",
         "appearance": "Cuma",
         "behaviour": "Iompar",
         "controller": "Rialaitheoir",
@@ -1304,14 +1286,10 @@
         "system": "Córas",
         "winePerformance": "Feidhmíocht",
         "wineTools": "Uirlisí",
-        "steam": "Steam",
         "amazon": "Cluichí Amazon",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "gamescopeAdditionalOptions": "Roghanna Breise",
         "gamescopeDisplay": "Taispeáint",
         "legacyGraphics": "Grafaicí",
-        "umu": "UMU (Proton)",
         "anticheat": "Amanna rite frith-chalaoise",
         "eosOverlay": "Forleagan EOS",
         "gamescopeUpscaling": "Uasghrádú scála",
@@ -1612,9 +1590,7 @@
       "launching": "Ag lainseáil",
       "sort": {
         "label": "Sórtáil",
-        "last_played": "Imríodh go deireanach",
-        "alpha_asc": "A → Z",
-        "alpha_desc": "Z → A"
+        "last_played": "Imríodh go deireanach"
       },
       "cancel": {
         "hintSuffix": "le haghaidh 3s le cealú",
@@ -1636,7 +1612,6 @@
         "wineLoading": "Ag lódáil…",
         "path": "Suiteáil chuig",
         "platform": "Ardán",
-        "wine": "Wine",
         "wineMissing": "Níor roghnaíodh"
       },
       "cancelUpdate": {
@@ -2195,7 +2170,6 @@
       "path": "Roghnaigh Cosán Suiteála",
       "path-not-writtable": "Rabhadh: b'fhéidir nach féidir an cosán a scríobh.",
       "space-after-install": "Tar éis Suiteála",
-      "wineprefix": "WinePrefix",
       "wineversion": "Leagan Wine",
       "free": "saor in aisce",
       "steam-no-libraries": "Níor aimsíodh aon fhillteáin leabharlainne Steam — cuir tiomántán leis i Steam ar dtús.",
@@ -2204,7 +2178,6 @@
       "tabs": {
         "dlcs": "Ábhar In-íoslódáilte",
         "installation": "Suiteáil",
-        "wine": "Wine",
         "components": "Comhpháirteanna",
         "ariaLabel": "Suiteáil rannáin"
       },
@@ -2251,7 +2224,6 @@
       "default": "Réamhshocrú"
     },
     "modifyInstall": {
-      "dlcsCollapsible": "DLC",
       "nodlcs": "Níl aon DLC ar fáil",
       "redMod": {
         "collapsible": "Comhtháthú REDmod",
@@ -2444,7 +2416,6 @@
         "hint": "Roghnach. Cumraigh spleáchais Wine, an UMU GAMEID agus athróga timpeallachta sula ndéantar an tsuiteáil.",
         "umu-placeholder": "Fág bán chun an réamhshocrú a úsáid",
         "umu-info": "Úsáideann UMU GAMEID chun ceartúcháin Proton a chur i bhfeidhm agus chun meiteashonraí a stóráil. Socraigh é nuair a bhíonn an cluiche nó an seolaitheoir in easnamh ó bhunachar sonraí UMU.",
-        "umu-id": "UMU GAMEID",
         "winetricks": "Rith winetricks",
         "winetricks-description": "Suiteáil spleáchais Wine sa réimír roghnaithe. Úsáideann an suiteálaí iad, chomh maith leis an bhfeidhmchlár tar éis é a chur leis.",
         "title": "Ardleibhéil"
@@ -2559,7 +2530,6 @@
     "steam": {
       "data": {
         "achievements": "Éachtaí",
-        "dlc": "DLC",
         "installInfo": "Méid Íoslódála",
         "launchOptions": "Roghanna Seolta",
         "storeInfo": "eolas faoin siopa"

@@ -4,7 +4,6 @@
       "all_tiles_in_color": "Mostra tutte le tessere dei giochi a colori",
       "fonts": "Caratteri",
       "title": "Accessibilità",
-      "zoom": "Zoom",
       "disable_dialog_backdrop_close": "Disattiva la chiusura delle finestre di dialogo facendo clic all'esterno",
       "titles_always_visible": "Mostra sempre i titoli in libreria",
       "actions_font_family_default": "Famiglia Font Azioni (Predefinito: {{fontFamily}})",
@@ -89,7 +88,6 @@
         }
       },
       "no": "NO",
-      "ok": "OK",
       "protocol": {
         "install": {
           "not_installed": "Attualmente non installato. Installarlo?"
@@ -172,7 +170,6 @@
     "controller": {
       "hints": {
         "back": "Indietro",
-        "backspace": "Backspace",
         "close_dialog": "Chiudi finestra di dialogo",
         "close_keyboard": "Chiudi tastiera",
         "close_options": "Chiudi Opzioni",
@@ -181,24 +178,14 @@
         "install_game": "Installa gioco",
         "move_cursor": "Muovi il cursore",
         "open_virtual_keyboard": "Apri tastiera virtuale",
-        "options": "Options",
         "play_game": "Gioca",
-        "scroll": "Scroll",
         "select": "Seleziona",
         "space": "Barra Spaziatrice",
         "update_game": "Aggiorna il gioco",
         "exit": "Esci"
       }
     },
-    "docs": "Documentazione",
     "download-manager": {
-      "install-type": {
-        "install": "Install",
-        "update": "Update"
-      },
-      "label": {
-        "speed": "Download"
-      },
       "link": "Download",
       "queue": {
         "end-time": "Finito alle",
@@ -209,15 +196,12 @@
       "title": "Download"
     },
     "epic": {
-      "offline-notification-body": "I servizi online potrebbero non funzionare completamente poiché i server di Epic Games sono offline!",
-      "offline-notification-title": "offline"
+      "offline-notification-body": "I servizi online potrebbero non funzionare completamente poiché i server di Epic Games sono offline!"
     },
     "error": {
-      "version-caption": "Versione Zero",
       "context": {
         "error": "Errore",
-        "game": "Games",
-        "store": "Store"
+        "game": "Games"
       },
       "unknown-error": "Errore sconosciuto"
     },
@@ -229,9 +213,6 @@
       "settings": "Impostazioni di gioco"
     },
     "generic": {
-      "library": {
-        "refresh": "Refresh Library"
-      },
       "abort": "Interrompi",
       "install": "Installa",
       "uninstall": "Disinstalla"
@@ -241,7 +222,6 @@
       "show_favourites_only": "Mostra solo i preferiti",
       "filters": "Filtri",
       "categories": "Categorie",
-      "reset": "Reset",
       "show_installed_only": "Visualizza Solo Installati",
       "show_support_offline_only": "Mostra solo giochi che supportano offline",
       "only": "solo",
@@ -291,7 +271,6 @@
       "dxvknvapi": "DXVK-NVAPI è un'implementazione di NVAPI che utilizza DXVK e la versione linux di NVAPI, permette l'utilizzo del DLSS sulle GPU Nvidia.",
       "title": {
         "accessibility": "Accessibilità",
-        "login": "Login",
         "settings": "Impostazioni",
         "downloadManager": "Gestore Download",
         "wineManager": "Gestore di Wine",
@@ -387,9 +366,7 @@
       "logout_confirm": {
         "message": "Sei sicuro di voler uscire dall'account?",
         "title": "Disconnetti"
-      },
-      "title_epic": "Epic Games",
-      "title_gog": "GOG"
+      }
     },
     "message": {
       "sync": "Sincronizzazione completata",
@@ -446,14 +423,11 @@
     "offline-message": {
       "hint": "Stiamo controllando la connessione per:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com e{{newline}}cloudflare-dns.com",
       "ignore": "Ignora",
-      "offline": "Offline",
       "offline-retry-in": "Offline. Riprova tra {{seconds}} secondi.",
       "retrying": "Riprova"
     },
     "options": {
       "advanced": {
-        "key": "Variable Name",
-        "placeHolderKey": "NAME",
         "title": "Variabili di Ambiente",
         "value": "Valore"
       },
@@ -478,7 +452,6 @@
       "wrapper": {
         "args": "Parametri",
         "arguments_example": "Esempio di parametro: --arg; --extra-file=\"file-path/ with/spaces\"",
-        "exe": "Wrapper",
         "placeHolderKey": "Nuovo Wrapper",
         "placeHolderValue": "Parametri del Wrapper",
         "title": "Comando del Wrapper:"
@@ -487,7 +460,6 @@
         "borderless": "Senza bordi",
         "gameWidth": "Larghezza del gioco",
         "fpsLimiter": "Limitatore FPS",
-        "nis": "NVIDIA Image Scale (NIS)",
         "fpsLimiterNoFocus": "Limitatore FPS (Senza focus)",
         "stretch": "Allunga immagine",
         "fullscreen": "Schermo intero",
@@ -504,7 +476,6 @@
       "legendary-version": "Versione Legendary: ",
       "nile-version": "Versione di Nile: "
     },
-    "Other": "Other",
     "placeholder": {
       "alt-gogdl-bin": "Usando i binari built-in di GOGDL...",
       "alt-legendary-bin": "In uso i binari Legendary integrati...",
@@ -563,7 +534,6 @@
         "currentVersion": "Version Attuale: {{version}}",
         "disable": "Disabilita",
         "enable": "Abilita",
-        "install": "Install",
         "installed": "EOS Overlay è installato",
         "installing": "L'installazione dell'EOS Overlay è in corso...",
         "latestVersion": "Ultima Versione: {{version}}",
@@ -573,7 +543,6 @@
         "remove": "Disinstalla",
         "removeConfirm": "Sei sicuro di voler disinstallare l'Overlay EOS?",
         "removeConfirmTitle": "Conferma la rimozione dell'overlay",
-        "updateNow": "Update",
         "updating": "Aggiornando..."
       },
       "esync": "Abilita l'Esync",
@@ -627,20 +596,17 @@
           "game-log": "Log di gioco di {{gameTitle}}",
           "gog": "Log GOG",
           "legendary": "Registro Epic Games / Legendary",
-          "nile": "Amazon / Nile log",
           "zoom": "Registro di Zoom"
         },
         "show-uploads": "Mostra file di log caricati"
       },
       "mangohud": "Abilita Mangohud (Mangohud necessita di essere installato)",
       "manualsync": {
-        "download": "Download",
         "forcedownload": "Forza Download",
         "forceupload": "Forza Upload",
         "sync": "Sincronizza",
         "syncing": "Sincronizzazione in corso",
-        "title": "Sincronizza i salvataggi manualmente",
-        "upload": "Upload"
+        "title": "Sincronizza i salvataggi manualmente"
       },
       "maxRecentGames": "Giocati di recente da mostrare",
       "maxworkers": "Numero massimo di connessioni durante il download",
@@ -670,7 +636,6 @@
       "alt-nile-bin": "Scegli un binario Nile alternativo",
       "autodxvknvapi": "Installa/Aggiorna automaticamente DXVK-NVAPI sul Prefix",
       "experimental_features": {
-        "enableNewDesign": "Nuovo design",
         "enableHelp": "Componente aiuto",
         "cometSupport": "Supporto Comet"
       },
@@ -705,9 +670,6 @@
       "verboseLogs": {
         "description": "Attiva log dettagliati"
       },
-      "custom_css": {
-        "warning": "Attenzione: questo vale per tutta l'interfaccia grafica. Questo significa che uno stile sbagliato può rendere Zero inutilizzabile. Se necessario, l'impostazione può essere modificata manualmente in `~/.config/heroic/config.json`. NON copiare stili da una fonte poco attendibile."
-      },
       "advertiseAvxForRosetta": "Pubblicizza AVX per Rosetta",
       "dxfpslimit": "Limita gli FPS dei giochi DirectX",
       "download-proton-steam": "Scarica GE-Proton nella directory di Steam",
@@ -741,9 +703,6 @@
         "selectExe": "Seleziona l'EXE"
       },
       "alt-aurelia-bin": "Scegli un binario Nile alternativo",
-      "steamLaunchTarget": {
-        "downloadBuild": "Download"
-      },
       "aurelia-idle-timeout-never": "Mai"
     },
     "settings": {
@@ -776,25 +735,18 @@
         "advanced": "Avanzate",
         "games_settings_defaults": "Ripristina valori predefiniti",
         "general": "Generale",
-        "log": "Log",
         "other": "Altro",
         "sync": "Sincronizzazione salvataggi in cloud",
         "systemInformation": "Informazioni di Sistema",
-        "gamescope": "Gamescope",
-        "legacy": "Legacy",
         "categories": "Categorie"
       },
       "open-config-file": "Apri File di Configurazione",
-      "reset-app": "Reset Zero",
       "saves": {
         "gog_linux_native_warning": "I giochi nativi per Linux non supportano la funzionalità Salvataggi Cloud di GOG. Usa la versione per Windows.",
         "not_supported": "Questo gioco non supporta i Salvataggi Cloud."
       },
       "systemInformation": {
         "cpu": "CPU:",
-        "gpuWithNumber": "GPU {{number}}:",
-        "steamDeck": "Steam Deck {{model}}",
-        "gpuDriver": "Driver: {{driverVersion}}",
         "os": "Sistema operativo",
         "gpu": "GPU:",
         "osVersion": "Versione {{versionNumber}}",
@@ -818,7 +770,6 @@
           "help9": "Impostazioni giochi"
         },
         "title": {
-          "resetApp": "Reset Zero",
           "clearCache": "Pulisci cache"
         },
         "resetApp": {
@@ -851,9 +802,6 @@
         "experimental": "Funzioni Sperimentali",
         "launch": "Opzioni di avvio",
         "wineTools": "Strumenti",
-        "wineVersion": "Wine",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "gamescopeAdditionalOptions": "Opzioni aggiuntive"
       },
       "copySettings": {
@@ -917,7 +865,6 @@
       }
     },
     "wine": {
-      "actions": "Action",
       "manager": {
         "link": "Gestore di Wine",
         "not-found": "Nessuna versione di Wine trovata. Per favore clicca l'icona ricarica per provare ancora.",
@@ -1023,15 +970,12 @@
           "ES": "Spagna",
           "FI": "Finlandia",
           "GR": "Grecia",
-          "RO": "Romania",
           "NO": "Norvegia",
           "KR": "Corea Del Sud",
           "US": "Stati Uniti",
           "HU": "Ungheria",
           "PT": "Portogallo",
           "NL": "Olanda",
-          "AU": "Australia",
-          "TW": "Taiwan",
           "IL": "Israele",
           "JP": "Giappone",
           "DK": "Danimarca",
@@ -1042,15 +986,12 @@
           "GB": "Regno Unito",
           "SE": "Svezia",
           "CN": "Cina",
-          "RU": "Russia",
-          "CA": "Canada",
           "PL": "Polonia",
           "BR": "Brasile",
           "CH": "Svizzera",
           "TR": "Turchia",
           "ZA": "Sudafrica"
         },
-        "auto": "Auto ({{code}})",
         "label": "Regione Negozio"
       },
       "filters": {
@@ -1094,7 +1035,6 @@
         "prev": "Precedente"
       },
       "tabs": {
-        "label": "Store",
         "all": "Tutti i negozi"
       },
       "titleMulti": "Offerte",
@@ -1161,7 +1101,6 @@
         "title": "Installa gioco",
         "wineLoading": "Caricamento…",
         "path": "Installa in",
-        "wine": "Wine",
         "wineMissing": "Non selezionato"
       },
       "removeFromQueue": {
@@ -1178,9 +1117,7 @@
     "cloudSync": {
       "back": "Indietro",
       "button": {
-        "download": "Download",
-        "sync": "Sincronizza",
-        "upload": "Upload"
+        "sync": "Sincronizza"
       },
       "column": {
         "file": "Filtra",
@@ -1197,7 +1134,6 @@
       "installed-games": "Giochi installati",
       "next": "Prossimo",
       "per-game": "Impostazioni di gioco",
-      "platform": "Platform",
       "stage": {
         "credentials": "Memorizza login",
         "globalSettings": "Impostazioni globali",
@@ -1250,7 +1186,6 @@
         "path": "Seleziona dove vuoi spostarla",
         "title": "Sposta l'installazione del gioco"
       },
-      "no": "NO",
       "repair": {
         "message": "Vuoi provare a riparare questo gioco? Potrebbe richiedere molto tempo.",
         "title": "Verifica e ripara"
@@ -1292,7 +1227,6 @@
       "warning": {
         "title": "Attenzione"
       },
-      "ok": "OK",
       "offline_warning": {
         "message": "Questo gioco potrebbe non funzionare correttamente offline. Vuoi giocare comunque?",
         "playAnyway": "Gioca comunque",
@@ -1379,7 +1313,6 @@
       "about": "Informazioni su",
       "detailsSection": "Dettagli",
       "appLogoAlt": "Zero Game Launcher",
-      "info": "Info",
       "installation": "Ferma l'installazione"
     },
     "gamecard": {
@@ -1422,9 +1355,7 @@
       "wineprefix": "Prefisso Wine",
       "wineversion": "Versione di Wine",
       "anticheat-warning": {
-        "cancel": "No",
         "title": "Anticheat Rotto/Negato",
-        "ok": "Ok",
         "install_anyway": "Sì (comprendo che le funzionalità multiplayer non funzioneranno)",
         "disabled_installation": "Questo gioco utilizza un anticheat che non è compatibile con il tuo sistema operativo o il supporto non è stato abilitato dagli sviluppatori. Questo significa che le funzionalità multigiocatore non saranno disponibili e non c'è nulla che tu (o il team di Zero) possa fare.<br /><br />Per installare questo gioco e provarlo comunque, vai nelle Impostazioni, Avanzate, e abilita l'opzione per consentire l'installazione di giochi con anticheat non funzionanti o rifiutati.<br /><br />Considera che non c'è alcuna soluzione e che rischi di essere bannato in gioco.",
         "multiplayer_message": "Il supporto dell'anticheat è bloccato o non funzionante. Il gioco potrebbe aprirsi ma le funzionalità multiplayer non funzioneranno. Vuoi installarlo comunque?"
@@ -1432,8 +1363,7 @@
       "flatpak-path-not-writtable": "Errore: accesso a Sandbox non garantito su questa posizione, i dati andranno persi.",
       "tabs": {
         "dlcs": "DLC",
-        "installation": "Ferma l'installazione",
-        "wine": "Wine"
+        "installation": "Ferma l'installazione"
       }
     },
     "label": {
@@ -1516,8 +1446,7 @@
         },
         "installed": "Installata",
         "step": {
-          "install": "Ferma l'installazione",
-          "options": "Options"
+          "install": "Ferma l'installazione"
         },
         "warning": {
           "cancel": "Annulla"
@@ -1527,8 +1456,7 @@
     "specs": {
       "minimum": "Minime",
       "recommended": "Raccomandate",
-      "notes": "Note",
-      "other": "Other"
+      "notes": "Note"
     },
     "status": {
       "gameNotAvailable": "Gioco non disponibile",
@@ -1573,8 +1501,7 @@
       "store": "Pagina dello store",
       "verify": "Verifica e ripara",
       "logs": "Registri",
-      "categories": "Categorie",
-      "options": "Options"
+      "categories": "Categorie"
     },
     "help": {
       "cloud_save_unsupported": "Questo gioco non supporta i salvataggi nel cloud. Queste informazioni sono fornite dagli sviluppatori del gioco. Alcuni giochi implementano il proprio sistema di salvataggio nel cloud.",
@@ -1586,7 +1513,6 @@
       }
     },
     "modifyInstall": {
-      "dlcsCollapsible": "DLC",
       "nodlcs": "Nessun DLC disponibile",
       "redMod": {
         "collapsible": "Integrazione REDmod",
@@ -1631,7 +1557,6 @@
     "steam": {
       "data": {
         "achievements": "Trofei",
-        "dlc": "DLC",
         "installInfo": "Dimensione del download",
         "launchOptions": "Opzioni di avvio",
         "storeInfo": "Informazioni di Sistema"

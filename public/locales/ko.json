@@ -7,8 +7,7 @@
       "zoom": "확대/축소",
       "disable_dialog_backdrop_close": "안내창 바깥을 클릭하여 종료하지 않기",
       "titles_always_visible": "라이브러리에 항상 제목 표시",
-      "content_font_family_default": "콘텐츠 글꼴 패밀리 (기본값:",
-      "actions_font_family_default": "Actions Font Family (Default:",
+      "content_font_family_default": "콘텐츠 글꼴 패밀리 (기본값: {{fontFamily}})",
       "section": {
         "library": "라이브러리"
       }
@@ -73,11 +72,6 @@
         "moving": "게임 이동 중 오류 {{error}}",
         "legendary": {
           "generic": "오류가 발생했습니다! 에픽 계정에서 로그아웃하고 로그인해 보세요. {{newline}}  {{error}}"
-        },
-        "remove": {
-          "steam": {
-            "body": "Removing {{game}} from Steam failed with:{{newLine}} {{error}}"
-          }
         }
       },
       "no": "아니오",
@@ -178,7 +172,6 @@
         "exit": "나가기"
       }
     },
-    "docs": "문서",
     "download-manager": {
       "install-type": {
         "install": "설치",
@@ -201,11 +194,8 @@
       "offline-notification-title": "오프라인"
     },
     "error": {
-      "version-caption": "Zero 버전",
       "context": {
-        "error": "Error",
-        "game": "게임",
-        "store": "Store"
+        "game": "게임"
       },
       "unknown-error": "알수 없는 오류"
     },
@@ -369,8 +359,7 @@
         "message": "정말 로그아웃 하겠습니까?",
         "title": "로그아웃"
       },
-      "title_epic": "에픽 게임즈",
-      "title_gog": "GOG"
+      "title_epic": "에픽 게임즈"
     },
     "message": {
       "sync": "동기화 완료",
@@ -664,7 +653,6 @@
       "before-launch-script-path": "게임을 시작하기 전에 실행할 스크립트를 선택",
       "disablePlaytimeSync": "플레이타임 동기화 비활성화",
       "experimental_features": {
-        "enableNewDesign": "새 디자인",
         "enableHelp": "도움말 구성 요소",
         "cometSupport": "코멧 지원"
       },
@@ -688,9 +676,6 @@
         "selectExe": "EXE 파일 선택"
       },
       "alt-aurelia-bin": "다른 나일 바이너리 선택",
-      "steamLaunchTarget": {
-        "downloadBuild": "Download"
-      },
       "aurelia-idle-timeout-never": "플레이 한 적 없음"
     },
     "settings": {
@@ -700,7 +685,6 @@
       },
       "clear-cache": "Zero 캐시 지우기",
       "copiedToClipboard": "클립보드에 복사되었습니다!",
-      "copyToClipboard": "Copy All Setting to Clipboard",
       "default_hint": "이 섹션의 변경 사항은 게임을 설치할 때 기본값으로만 적용됩니다. 이미 설치된 게임의 설정을 변경하려면 게임 페이지에서 설정 버튼을 사용하세요.",
       "eacRuntime": {
         "gameModeRequired": {
@@ -727,7 +711,6 @@
         "other": "기타",
         "sync": "클라우드 저장 동기화",
         "systemInformation": "시스템 정보",
-        "gamescope": "Gamescope",
         "categories": "범주"
       },
       "open-config-file": "구성 파일 열기",
@@ -763,7 +746,6 @@
         "steamDeck": "스팀 덱 {{model}}",
         "gpuDriver": "드라이버: {{driverVersion}}",
         "osNameFlatpak": "{{osName}} (Flatpak 내부)",
-        "gpuWithNumber": "GPU {{number}}:",
         "gpu": "GPU:",
         "systemModel": "시스템 모델:"
       },
@@ -780,7 +762,6 @@
         "launch": "실행 옵션...",
         "wineTools": "도구",
         "epic": "에픽 게임즈",
-        "gog": "GOG",
         "gamescopeAdditionalOptions": "추가 옵션"
       },
       "gamepad": {
@@ -908,13 +889,9 @@
     },
     "discounts": {
       "filters": {
-        "ageRatingAll": "모두",
-        "platform": "Platform"
+        "ageRatingAll": "모두"
       },
       "sidebar": "세부 사항",
-      "tabs": {
-        "label": "Store"
-      },
       "titleMulti": "세부 사항"
     },
     "steamgriddb": {
@@ -935,12 +912,10 @@
       },
       "launching": "실행 중",
       "filter": {
-        "sideload": "Other",
         "all": "모두"
       },
       "games": "설치된 게임",
       "install": {
-        "platform": "Platform",
         "title": "게임 설치",
         "wineLoading": "Loading",
         "path": "다음에 설치",
@@ -956,7 +931,6 @@
     "cloudSync": {
       "back": "뒤로",
       "button": {
-        "download": "Download",
         "sync": "동기화",
         "upload": "업로드"
       },
@@ -971,7 +945,6 @@
       "close": "닫기",
       "installed-games": "설치된 게임",
       "per-game": "게임 설정",
-      "platform": "Platform",
       "stage": {
         "credentials": "스토어 로그인",
         "globalSettings": "글로벌 설정",
@@ -1111,7 +1084,6 @@
       "platform": "설치할 플랫폼 버전 선택",
       "requirements": "시스템 요구 사항",
       "totalPlayed": "플레이 시간",
-      "dlcs": "DLCs",
       "branch": {
         "disabled": "비활성화됨",
         "password": "개인 채널 비밀번호 설정",
@@ -1129,7 +1101,6 @@
       "about": "정보",
       "detailsSection": "세부 사항",
       "appLogoAlt": "Zero 게임 실행기",
-      "info": "Info",
       "installation": "설치 중지"
     },
     "gamecard": {
@@ -1169,7 +1140,6 @@
       "path": "설치 경로 선택",
       "path-not-writtable": "경고: 경로가 쓰기가 불가능할 수 있습니다.",
       "space-after-install": "설치 후",
-      "wineprefix": "WinePrefix",
       "wineversion": "와인 버전",
       "anticheat-warning": {
         "cancel": "아니오",
@@ -1181,7 +1151,6 @@
       },
       "flatpak-path-not-writtable": "오류: 이 경로에 대한 샌드박스 접속이 허용되지 않아 데이터 손실이 발생합니다.",
       "tabs": {
-        "dlcs": "DLCs",
         "installation": "설치 중지"
       }
     },
@@ -1262,8 +1231,7 @@
     },
     "specs": {
       "minimum": "최소 사양",
-      "recommended": "권장 사양",
-      "other": "Other"
+      "recommended": "권장 사양"
     },
     "status": {
       "gameNotAvailable": "게임을 사용할 수 없음",
@@ -1326,7 +1294,6 @@
         "collapsible": "REDmod 통합",
         "enable": "모드 활성화"
       },
-      "dlcsCollapsible": "DLC",
       "versionCollapsable": "게임 버전"
     },
     "third-party-managed": {
@@ -1351,7 +1318,6 @@
     },
     "steam": {
       "data": {
-        "dlc": "DLC",
         "installInfo": "설치 크기",
         "launchOptions": "실행 옵션...",
         "storeInfo": "시스템 정보"

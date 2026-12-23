@@ -381,7 +381,6 @@ const EnvVariablesTable = ({
           <Button
             variant="ghost"
             size="sm"
-            className="env-vars-clear"
             onClick={handleClearAll}
             title={t('common.clear_all')}
             disabled={environmentOptions.length === 0}

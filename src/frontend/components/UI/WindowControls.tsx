@@ -43,15 +43,10 @@ export default function WindowControls() {
 
   return (
     <div className="windowControls">
-      <SvgButton
-        className="minimize"
-        title={t('window.minimize')}
-        onClick={handleMinimize}
-      >
+      <SvgButton title={t('window.minimize')} onClick={handleMinimize}>
         <Icon glyph={Minus} size="lg" />
       </SvgButton>
       <SvgButton
-        className="maximize"
         title={maximized ? t('window.restore') : t('window.maximize')}
         onClick={handleMaximize}
       >

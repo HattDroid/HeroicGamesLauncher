@@ -7,8 +7,8 @@
       "zoom": "Маштаб",
       "disable_dialog_backdrop_close": "Адключыць закрыццё дыялогавых вокнаў пры націсканні па-за іх межамі",
       "titles_always_visible": "Заўсёды паказваць загалоўкі ў бібліятэцы",
-      "actions_font_family_default": "Шрыфт для дзеянняў (Па змаўчанні:",
-      "content_font_family_default": "Шрыфт для змесціва (Па змаўчанні:",
+      "actions_font_family_default": "Шрыфт для дзеянняў (Па змаўчанні: {{fontFamily}})",
+      "content_font_family_default": "Шрыфт для змесціва (Па змаўчанні: {{fontFamily}})",
       "disable_smooth_scrolling": "Адключыць плаўную пракрутку (патрабуецца перазапуск)",
       "disable_animations": "Адключыць анімацыі інтэрфейсу",
       "section": {
@@ -26,8 +26,7 @@
     },
     "box": {
       "cache-cleared": {
-        "message": "Кэш Zero ачышчаны.",
-        "title": "Cache Cleared"
+        "message": "Кэш Zero ачышчаны."
       },
       "choose": "Выбраць",
       "choose-egs-prefix": "Выбраць прэфікс, у якім усталяваны EGS",
@@ -166,7 +165,6 @@
     "controller": {
       "hints": {
         "back": "Назад",
-        "backspace": "Backspace",
         "close_dialog": "Закрыць акно",
         "close_keyboard": "Закрыць клавіятуру",
         "close_options": "Закрыць налады",
@@ -177,14 +175,12 @@
         "open_virtual_keyboard": "Адкрыць віртуальную клавіятуру",
         "options": "Параметры",
         "play_game": "Запусціць гульню",
-        "scroll": "Scroll",
         "select": "Выбраць",
         "space": "Прабел",
         "update_game": "Абнавіць гульню",
         "exit": "Выхад"
       }
     },
-    "docs": "Дакументацыя",
     "download-manager": {
       "install-type": {
         "install": "Усталяванне",
@@ -207,7 +203,6 @@
       "offline-notification-title": "недаступны"
     },
     "error": {
-      "version-caption": "Zero Version",
       "context": {
         "error": "Памылка",
         "store": "Крама"
@@ -328,8 +323,7 @@
     },
     "info": {
       "app": {
-        "click-to-see-changelog": "Націсніце, каб убачыць журнал змяненняў",
-        "version": "Zero Version"
+        "click-to-see-changelog": "Націсніце, каб убачыць журнал змяненняў"
       },
       "save-sync": {
         "searching": "Спроба вызначыць правільную папку захавання (націсніце, каб скасаваць)"
@@ -378,10 +372,7 @@
       "logout_confirm": {
         "message": "Вы ўпэўнены, што хочаце выйсці?",
         "title": "Выйсці з уліковага запісу"
-      },
-      "title_amazon": "Amazon Games",
-      "title_epic": "Epic Games",
-      "title_gog": "GOG"
+      }
     },
     "message": {
       "sync": "Сінхранізацыя завершана",
@@ -437,15 +428,12 @@
     },
     "offline-message": {
       "hint": "Мы правяраем падключэнне да:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com і{{newline}}cloudflare-dns.com",
-      "ignore": "Ignore",
-      "offline": "Offline",
       "offline-retry-in": "У аўтаномным рэжыме. Паўторная спроба праз {{seconds}} секунд.",
       "retrying": "Паўторная спроба"
     },
     "options": {
       "advanced": {
         "key": "Назва пераменнай",
-        "placeHolderKey": "NAME",
         "title": "Пераменныя асяроддзя",
         "value": "Значэнне"
       },
@@ -514,7 +502,6 @@
       "browser": "Браўзер"
     },
     "please-wait": "Пачакайце...",
-    "progress": "Progress",
     "queue": {
       "label": {
         "clear": "Ачысціць спіс",
@@ -565,7 +552,6 @@
         "remove": "Выдаліць",
         "removeConfirm": "Сапраўды хочаце выдаліць EOS Overlay?",
         "removeConfirmTitle": "Пацвердзіце выдаленне overlay",
-        "updateNow": "Update",
         "updating": "Ідзе абнаўленне..."
       },
       "esync": "Уключыць Esync",
@@ -638,9 +624,6 @@
       "offlinemode": "Запусціць гульню ў аўтаномным рэжыме",
       "prefered_language": "Пажаданая мова (код мовы)",
       "preferSystemLibs": "Аддаю перавагу сістэмным бібліятэкам",
-      "runexe": {
-        "title": "Select EXE to Run"
-      },
       "savefolder": {
         "not-found": "Папка захаванняў не знойдзена, выберыце яе ўручную (націсніце, каб паўтарыць)",
         "placeholder": "Выберыце дакладную папку захаванняў гульні",
@@ -661,7 +644,6 @@
       "autodxvknvapi": "Аўтаматычнае ўсталяванне/абнаўленне DXVK-NVAPI на прэфіксе",
       "experimental_features": {
         "enableHelp": "Кампанент даведкі",
-        "enableNewDesign": "Новы дызайн",
         "cometSupport": "Падтрымка Comet"
       },
       "disablePlaytimeSync": "Адключыць сінхранізацыю часу гульні",
@@ -677,7 +659,7 @@
         "enableUpscaling": "Уключыць маштабаванне",
         "missingMsg": "Нам не ўдалося знайсці gamescope у PATH. Усталюйце яго ці дадайце ў PATH.",
         "enableForceGrabCursor": "Уключыць прымусовае захопліванне курсора",
-        "warningFlatpak": "Нам не ўдалося знайсці сумяшчальную версію Gamescope. Усталюйце flatpak-пакет Gamescope з асяроддзем выканання версіі 25.08 і перазапусціце Zero.",
+        "warningFlatpak": "Нам не ўдалося знайсці сумяшчальную версію Gamescope. Усталюйце flatpak-пакет Gamescope з асяроддзем выканання версіі {{runtimeVersion}} і перазапусціце Zero.",
         "enableHDR": "Уключыць HDR"
       },
       "msync": "Уключыць Msync",
@@ -697,9 +679,6 @@
       },
       "disableUMU": "Адключыць umu",
       "download-proton-steam": "Спампаваць GE-Proton у каталог Steam",
-      "custom_css": {
-        "warning": "Папярэджанне: гэта тычыцца ўсяго фронтэнда. Гэта азначае, що няправільны стыль можа зрабіць Zero непрыдатным для выкарыстання. Пры неабходнасці налады можна змяніць уручную ў `~/.config/heroic/config.json`. НЕ капіюйце стылі з крыніц, якім вы не давяраеце."
-      },
       "dxfpslimit": "Абмежаваць FPS у гульнях DirectX",
       "show_valve_proton": {
         "confirmation": {
@@ -731,8 +710,7 @@
     },
     "settings": {
       "battlEyeRuntime": {
-        "installing": "Усталяванне BattlEye Runtime...",
-        "name": "BattlEye AntiCheat Runtime"
+        "installing": "Усталяванне BattlEye Runtime..."
       },
       "clear-cache": "Ачысціць кэш Zero",
       "copiedToClipboard": "Скапіявана ў буфер абмену!",
@@ -743,8 +721,7 @@
           "message": "GameMode патрабуецца для працы EAC на Flatpak. Уключыць яго зараз?",
           "title": "Патрабуецца GameMode"
         },
-        "installing": "Усталяванне EAC Runtime...",
-        "name": "EasyAntiCheat Runtime"
+        "installing": "Усталяванне EAC Runtime..."
       },
       "gameMode": {
         "eacRuntimeEnabled": {
@@ -763,7 +740,6 @@
         "other": "Іншае",
         "sync": "Сінхранізацыя захаванняў з воблакам",
         "systemInformation": "Інфармацыя аб сістэме",
-        "gamescope": "Gamescope",
         "categories": "Катэгорыі"
       },
       "open-config-file": "Адкрыйце файл канфігурацыі",
@@ -775,7 +751,6 @@
       "systemInformation": {
         "cpu": "ЦП:",
         "gpuWithNumber": "ГП {{number}}:",
-        "steamDeck": "Steam Deck {{model}}",
         "gpuDriver": "Драйвер: {{driverVersion}}",
         "os": "Аперацыйная сістэма:",
         "gpu": "ГП:",
@@ -822,9 +797,6 @@
         "experimental": "Эксперыментальныя асаблівасці",
         "launch": "Параметры запуску...",
         "wineTools": "інструменты",
-        "amazon": "Amazon Games",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "gamescopeAdditionalOptions": "Дадатковыя параметры"
       },
       "copySettings": {
@@ -975,8 +947,7 @@
     },
     "discounts": {
       "filters": {
-        "ageRatingAll": "Усе",
-        "platform": "Platform"
+        "ageRatingAll": "Усе"
       },
       "sidebar": "Падрабязнасці",
       "tabs": {
@@ -994,7 +965,6 @@
         "last_played": "Апошні запуск"
       },
       "filter": {
-        "sideload": "Other",
         "all": "Усе"
       },
       "games": "Усталяваныя гульні",
@@ -1002,7 +972,6 @@
         "title": "Скасаваць усталяванне"
       },
       "install": {
-        "platform": "Platform",
         "title": "Усталяваць гульню",
         "wineLoading": "Загрузка",
         "path": "Усталяванне",
@@ -1037,7 +1006,6 @@
       "installed-games": "Усталяваныя гульні",
       "next": "Далей",
       "per-game": "Налады гульні",
-      "platform": "Platform",
       "stage": {
         "credentials": "Уваход у краму",
         "globalSettings": "Глабальныя налады",
@@ -1064,7 +1032,6 @@
         "per-game": "Налады гульні"
       },
       "summaryValue": "Значэнне",
-      "version": "Zero Version",
       "wine-versions": "Версія Wine"
     },
     "uncategorized": "Без катэгорыі",
@@ -1243,7 +1210,6 @@
       "path": "Выберыце шлях усталявання",
       "path-not-writtable": "Увага: шлях можа быць недаступным для запісу.",
       "space-after-install": "Пасля ўсталявання",
-      "wineprefix": "WinePrefix",
       "wineversion": "Версія Wine",
       "anticheat-warning": {
         "cancel": "Не",
@@ -1349,8 +1315,7 @@
     },
     "specs": {
       "minimum": "Мінімальныя",
-      "recommended": "Рэкамендаваныя",
-      "other": "Other"
+      "recommended": "Рэкамендаваныя"
     },
     "status": {
       "gameNotAvailable": "Гульня недаступна",
@@ -1408,7 +1373,6 @@
       }
     },
     "modifyInstall": {
-      "dlcsCollapsible": "DLC",
       "redMod": {
         "collapsible": "Інтэграцыя REDmod",
         "enable": "Уключыць моды"
@@ -1440,7 +1404,6 @@
     },
     "steam": {
       "data": {
-        "dlc": "DLC",
         "installInfo": "Памер спампоўкі",
         "storeInfo": "Інфармацыя аб сістэме"
       }

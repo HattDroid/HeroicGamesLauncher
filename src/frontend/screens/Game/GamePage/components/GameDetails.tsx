@@ -109,7 +109,7 @@ const GameDetails = ({
   }
 
   return (
-    <section className="gameDetails gamePage__infoColumn">
+    <section className="gamePage__infoColumn">
       <h3 className="gamePage__infoTitle">{t('game.detailsSection')}</h3>
       <DetailList items={items} />
     </section>

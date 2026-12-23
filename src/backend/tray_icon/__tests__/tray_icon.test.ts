@@ -9,9 +9,6 @@ import { configStore } from 'backend/constants/key_value_stores'
 jest.mock('../../logger')
 jest.mock('../../config')
 
-const wait = async (ms: number) =>
-  new Promise((resolve) => setTimeout(resolve, ms))
-
 const separator = { type: 'separator' }
 const game = (label: string) => ({ click: expect.any(Function), label })
 
@@ -26,15 +23,15 @@ describe('TrayIcon', () => {
     configStore.get = jest.fn()
   })
 
-  it('shows no icon if noTrayIcon setting', async () => {
+  it('shows no icon if noTrayIcon setting', () => {
     GlobalConfig.setConfigValue('noTrayIcon', true)
 
-    const noAppIcon = await initTrayIcon(mainWindow)
+    const noAppIcon = initTrayIcon(mainWindow)
     expect(noAppIcon).toBeNull()
 
     GlobalConfig.setConfigValue('noTrayIcon', false)
 
-    const appIcon = await initTrayIcon(mainWindow)
+    const appIcon = initTrayIcon(mainWindow)
     expect(appIcon).not.toBeNull()
   })
 
@@ -71,12 +68,10 @@ describe('TrayIcon', () => {
       })
 
       describe('when recent games change', () => {
-        it('updates the content', async () => {
+        it('updates the content', () => {
           setRecentGames([{ title: 'game 1', appName: '12345' }])
 
-          const appIcon = (await initTrayIcon(
-            mainWindow
-          )) as Electron.CrossProcessExports.Tray
+          const appIcon = initTrayIcon(mainWindow)!
 
           expect(appIcon.menu.slice(0, 2)).toEqual([game('game 1'), separator])
 
@@ -85,9 +80,6 @@ describe('TrayIcon', () => {
             { title: 'game 1', appName: '12345' }
           ])
 
-          // wait for a moment since the event handler is async
-          await wait(5)
-
           expect(appIcon.menu.slice(0, 3)).toEqual([
             game('game 2'),
             game('game 1'),
@@ -95,15 +87,13 @@ describe('TrayIcon', () => {
           ])
         })
 
-        it('limits the number games displayed based on config', async () => {
+        it('limits the number games displayed based on config', () => {
           // limits to maxRecentGames config
           GlobalConfig.setConfigValue('maxRecentGames', 3)
 
           setRecentGames([])
 
-          const appIcon = (await initTrayIcon(
-            mainWindow
-          )) as Electron.CrossProcessExports.Tray
+          const appIcon = initTrayIcon(mainWindow)!
 
           expect(appIcon.menu[0]).toEqual(separator)
 
@@ -114,9 +104,6 @@ describe('TrayIcon', () => {
             { title: 'game 4', appName: '4' },
             { title: 'game 5', appName: '5' }
           ])
-
-          // wait for a moment since the event handler is async
-          await wait(5)
 
           const items = appIcon.menu
 
@@ -130,7 +117,7 @@ describe('TrayIcon', () => {
       })
 
       describe('when language changes', () => {
-        it('reloads the menu with the new language', async () => {
+        it('reloads the menu with the new language', () => {
           // mock some translation
           const original_t = i18next.t
           jest.spyOn(i18next, 't').mockImplementation((key) => {
@@ -142,17 +129,13 @@ describe('TrayIcon', () => {
 
           // check it renders english
           i18next.language = 'en'
-          const appIcon = (await initTrayIcon(
-            mainWindow
-          )) as Electron.CrossProcessExports.Tray
+          const appIcon = initTrayIcon(mainWindow)!
           let items = appIcon.menu
           expect(items[items.length - 1].label).toEqual('Quit')
 
           // change language
           i18next.language = 'es'
           backendEvents.emit('languageChanged')
-          // wait for a moment since the event handler is async
-          await wait(5)
 
           // check it renders spanish
           items = appIcon.menu
@@ -164,7 +147,7 @@ describe('TrayIcon', () => {
       })
     })
 
-    it('limits the number of recent games to show at creation', async () => {
+    it('limits the number of recent games to show at creation', () => {
       const recentGames = [
         { title: 'game 1', appName: '1' },
         { title: 'game 2', appName: '2' },
@@ -182,9 +165,7 @@ describe('TrayIcon', () => {
       // defaults to 5
       GlobalConfig.setConfigValue('maxRecentGames', undefined)
 
-      const appIcon = (await initTrayIcon(
-        mainWindow
-      )) as Electron.CrossProcessExports.Tray
+      const appIcon = initTrayIcon(mainWindow)!
 
       const items = appIcon.menu
 

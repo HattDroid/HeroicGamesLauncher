@@ -23,7 +23,6 @@
       "anticheats": "Anticheat-Software",
       "reference": "Referenz",
       "source": "Quelle",
-      "status": "Status",
       "title": "Dieses Spiel enthält Anticheat-Software",
       "multiplayer_may_not_work": "Multiplayer-Funktionen funktionieren möglicherweise nicht, da die Anticheat-Unterstützung abgelehnt wurde oder defekt ist.",
       "removed": "Anticheat entfernt"
@@ -194,7 +193,7 @@
       "saveConflict": {
         "cancel": "Absagen",
         "keepCloud": "Verwende Cloud Spielstand",
-        "message": "Die Cloud und lokalen Spielstände für {{game}} unterscheiden sich, wähle welche Kopie behalten werden soll:\n\n{{files}}",
+        "message": "Die Cloud und lokalen Spielstände für {{game}} unterscheiden sich, wähle welche Kopie behalten werden soll.",
         "title": "Speicherkonflikt",
         "keepLocal": "Verwende die Spielstände des PCs",
         "detail": "Die Benutzung der Spielstände dieses PCs wird die Cloud-Kopie dauerhaft ersetzt. Cloud Spielstände sind nicht in lokalen Backups enthalten."
@@ -232,23 +231,16 @@
         "url_bar": "URL Zeile"
       }
     },
-    "docs": "Dokumentation",
     "download-manager": {
       "install-type": {
         "install": "Installieren",
         "update": "Aktualisierung"
       },
-      "label": {
-        "speed": "Download"
-      },
-      "link": "Downloads",
       "queue": {
         "end-time": "Beendet am",
         "queue-time": "Hinzugefügt am",
-        "type": "Typ",
-        "status": "Status"
+        "type": "Typ"
       },
-      "title": "Downloads",
       "empty": {
         "queue": {
           "description": "Downloads die Du startest, während ein anderer läuft, warten hier.",
@@ -263,31 +255,24 @@
       }
     },
     "epic": {
-      "offline-notification-body": "Online-Dienste funktionieren möglicherweise nicht vollständig, da die Server von Epic Games offline sind!",
-      "offline-notification-title": "offline"
+      "offline-notification-body": "Online-Dienste funktionieren möglicherweise nicht vollständig, da die Server von Epic Games offline sind!"
     },
     "error": {
       "recovery": "Aktualisieren der Bibliothek behebt gewöhnlich den Fehler. Wenn nicht, sind das Löschen des Caches oder das Zurücksetzen von Zero die nächsten Schritte.",
       "back-to-library": "Zurück zur Bibliothek",
-      "version-caption": "Zero-Version",
       "context": {
         "error": "Fehler",
-        "game": "Spiele",
-        "store": "Store"
+        "game": "Spiele"
       },
       "unknown-error": "Unbekannter Fehler"
     },
     "favourites": "Favoriten",
     "game": {
-      "store": "Store",
       "title": "Spieltitel",
       "modify": "Installation anpassen",
       "settings": "Spiel-Einstellungen"
     },
     "generic": {
-      "library": {
-        "refresh": "Refresh Library"
-      },
       "abort": "Abbruch",
       "install": "Installieren",
       "uninstall": "Deinstallieren"
@@ -371,7 +356,6 @@
       },
       "title": {
         "accessibility": "Barrierefreiheit",
-        "login": "Login",
         "settings": "Einstellungen",
         "downloadManager": "Download-Manager",
         "wineManager": "Wine-Manager",
@@ -428,11 +412,6 @@
       "wine-path-invalid": "Der Wine-Pfad ist ungültig. Bitte wähle einen anderen aus.",
       "wine-path-none-found": "Es wurde keine Wine-Version gefunden. Lade eine vom Wine Manager herunter"
     },
-    "install": {
-      "anticheat": {
-        "details": "Details"
-      }
-    },
     "label": {
       "loading": "Wird geladen"
     },
@@ -461,9 +440,7 @@
         "message": "Möchtest du dich wirklich von {{store}} abmelden?",
         "title": "Abmelden?"
       },
-      "title_amazon": "Amazon Spiele",
-      "title_epic": "Epic Games",
-      "title_gog": "GOG"
+      "title_amazon": "Amazon Spiele"
     },
     "message": {
       "sync": "Synchronisation abgeschlossen",
@@ -521,15 +498,12 @@
     },
     "offline-message": {
       "hint": "Wir testen die Verbindung mit:{{newline}}github.com,{{newline}}gog.com, {{newline}}store.epicgames.com und{{newline}}cloudflare-dns.com",
-      "ignore": "Ignore",
-      "offline": "Offline",
       "offline-retry-in": "Offline. Verbinde erneut in {{seconds}} Sekunden.",
       "retrying": "Versuche erneut"
     },
     "options": {
       "advanced": {
         "key": "Variablenname",
-        "placeHolderKey": "NAME",
         "title": "Umgebungsvariablen",
         "value": "Wert",
         "placeHolderV": "WERT"
@@ -560,7 +534,6 @@
       "wrapper": {
         "args": "Argumente",
         "arguments_example": "Beispiel für Argumente: --arg; --extra-file=\"Datei-Pfad/ mit/Leerzeichen\"",
-        "exe": "Wrapper",
         "placeHolderKey": "Neuer Wrapper",
         "placeHolderValue": "Wrapper-Argumente",
         "title": "Wrapper-Befehl:"
@@ -717,13 +690,11 @@
       },
       "mangohud": "Mangohud aktivieren (Mangohud muss installiert sein)",
       "manualsync": {
-        "download": "Download",
         "forcedownload": "Download erzwingen",
         "forceupload": "Upload erzwingen",
         "sync": "Synchronisieren",
         "syncing": "Wird synchronisiert",
-        "title": "Spielstände manuell synchronisieren",
-        "upload": "Upload"
+        "title": "Spielstände manuell synchronisieren"
       },
       "maxRecentGames": "Zuletzt gespielte Spiele anzeigen",
       "maxworkers": "Maximale Anzahl gleichzeitiger Downloads",
@@ -742,7 +713,6 @@
       "select_theme": "Design",
       "showfps": "FPS anzeigen (DX9, 10 und 11)",
       "start-in-tray": "Minimiert starten",
-      "winecrossoverbottle": "CrossOver Bottle",
       "wineprefix": "Wine-Präfix-Ordner",
       "wineversion": "Wine-Version",
       "autoUpdateGames": "Spiele automatisch aktualisieren",
@@ -754,7 +724,6 @@
       "autodxvknvapi": "Automatisches Installieren/Aktualisieren von DXVK-NVAPI im Präfix",
       "disablePlaytimeSync": "Spielzeit-Synchronisation deaktivieren",
       "experimental_features": {
-        "enableNewDesign": "Neues Design",
         "enableHelp": "Hilfe aktivieren",
         "cometSupport": "Comet Support"
       },
@@ -785,9 +754,6 @@
         "label": "Installation von Spielen mit defektem oder abgelehntem Anticheat zulassen"
       },
       "disableUMU": "umu ausschalten",
-      "custom_css": {
-        "warning": "Achtung: Dies bezieht sich auf das gesamte Frontend. Das bedeutet, das ein falscher Style Zero unbenutzbar machen kann. Falls nötig, kann diese Einstellung manuell in `~/.config/heroic/config.json` geändert werden. Kopiere KEINE Styles aus Quellen, denen du nicht vertraust."
-      },
       "verboseLogs": {
         "description": "Aktiviere ausführliche Logs"
       },
@@ -826,9 +792,6 @@
         "selectExe": "EXE auswählen"
       },
       "alt-aurelia-bin": "Wählen Sie eine alternative Nile-Binärdatei",
-      "steamLaunchTarget": {
-        "downloadBuild": "Download"
-      },
       "maxworkers-description": "Mehr parallele Downloads laden schneller, aber verwenden Sie mehr CPU und Bandbreite. Max verwendet jeden Kern.",
       "aurelia-idle-timeout-never": "Nie"
     },
@@ -862,11 +825,9 @@
         "advanced": "Erweitert",
         "games_settings_defaults": "Standardeinstellungen für Spiele",
         "general": "Allgemein",
-        "log": "Log",
         "other": "Andere",
         "sync": "Cloud-Speichersynchronisation",
         "systemInformation": "Systeminformationen",
-        "gamescope": "Gamescope",
         "legacy": "Veraltet",
         "categories": "Kategorien"
       },
@@ -877,15 +838,9 @@
         "gog_linux_native_warning": "Native Linux Spiele unterstützen GOGs Cloud-Speicherungen nicht. Nutze stattdessen die Windows-version."
       },
       "systemInformation": {
-        "cpu": "CPU",
         "gpuDriver": "Treiber: {{driverVersion}}",
         "copyToClipboard": "In die Zwischenablage kopieren",
-        "gpu": "GPU",
-        "gpuWithNumber": "GPU {{number}}",
-        "steamDeck": "Steam Deck {{model}}",
         "os": "Betriebssystem",
-        "software": "Software",
-        "osVersion": "Version {{versionNumber}}",
         "memory": "Arbeitsspeicher",
         "osNameFlatpak": "{{osName}} (in Flatpak)",
         "systemModel": "Systemmodell"
@@ -934,15 +889,11 @@
       },
       "open-game-settings-file-hint": "Klicken Sie hier, um die Spielkonfigurationsdatei zu öffnen",
       "section": {
-        "downloads": "Downloads",
         "experimental": "Experimentelle Funktionen",
         "launch": "Startoptionen",
         "wineTools": "Werkzeuge",
-        "wineVersion": "Wine",
         "appearance": "Aussehen",
         "amazon": "Amazon Spiele",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "gamescopeAdditionalOptions": "Weitere Optionen",
         "gamescopeDisplay": "Anzeige"
       },
@@ -1015,7 +966,6 @@
         "unzipping": "Entpacke",
         "search": "Suche Versionen ...",
         "open_folder": "Öffne Ordner",
-        "update": "Update",
         "settings": "Einstellungen",
         "no-results": "Keine zu Deiner Suche passende Wine Version gefunden."
       },
@@ -1122,20 +1072,14 @@
           "KR": "Südkorea",
           "US": "Vereinigte Staaten",
           "HU": "Ungarn",
-          "PT": "Portugal",
           "NL": "Niederlande",
           "AU": "Australien",
-          "TW": "Taiwan",
-          "IL": "Israel",
-          "JP": "Japan",
           "DK": "Dänemark",
           "DE": "Deutschland",
           "CZ": "Tschechien",
           "FR": "Frankreich",
-          "UA": "Ukraine",
           "GB": "Vereinigtes Königreich",
           "SE": "Schweden",
-          "CN": "China",
           "RU": "Russland",
           "CA": "Kanada",
           "PL": "Polen",
@@ -1144,7 +1088,6 @@
           "TR": "Türkei",
           "ZA": "Südafrika"
         },
-        "auto": "Auto ({{code}})",
         "label": "Store Region"
       },
       "filters": {
@@ -1163,7 +1106,6 @@
         "releaseYear": "Erscheinungsjahr",
         "hideOwned": "bereits im Besitz ausblenden",
         "wishlistOnly": "Nur Wunschliste",
-        "platform": "Platform",
         "platformAny": "Jede Plattform",
         "showMature": "NSFW anzeigen"
       },
@@ -1190,7 +1132,6 @@
         "prev": "Vorherige"
       },
       "tabs": {
-        "label": "Store",
         "all": "Alle Stores"
       },
       "titleMulti": "Angebote",
@@ -1212,16 +1153,13 @@
       },
       "picker": {
         "search": "Suche Spiel",
-        "title": "SteamGridDB Covers",
         "select-game": "Wähle ein Spiel aus:"
       }
     },
     "console": {
       "sort": {
         "label": "Sortieren",
-        "last_played": "Zuletzt gespielt",
-        "alpha_asc": "A → Z",
-        "alpha_desc": "Z → A"
+        "last_played": "Zuletzt gespielt"
       },
       "cancel": {
         "hintSuffix": "für 3s zum abbrechen",
@@ -1240,7 +1178,6 @@
         "needsUpdate": "benötigt Update"
       },
       "filter": {
-        "sideload": "Other",
         "all": "Alle"
       },
       "empty": "Keine installieren Spiele zum Anzeigen. Installiere erst etwas.",
@@ -1252,11 +1189,9 @@
         "message": "Das Spiel wird gerade heruntergeladen. Möchten Sie das laufende Update abbrechen?"
       },
       "install": {
-        "platform": "Platform",
         "title": "Spiel installieren",
         "wineLoading": "Wird geladen…",
         "path": "Installieren nach",
-        "wine": "Wine",
         "wineMissing": "Nicht ausgewählt"
       },
       "cancelInstall": {
@@ -1298,9 +1233,6 @@
     "cloudSync": {
       "back": "Zurück",
       "button": {
-        "download": "Download",
-        "sync": "Sync",
-        "upload": "Upload",
         "view": "Ansicht",
         "keep": "Behalten"
       },
@@ -1367,7 +1299,6 @@
       "installed-games": "Installierte Spiele",
       "next": "Weiter",
       "per-game": "Spiel-Einstellungen",
-      "platform": "Platform",
       "rollback": {
         "saved": "Speichern"
       },
@@ -1557,7 +1488,6 @@
       "unhide_game": "Spiel einblenden",
       "uninstall": "Deinstallieren",
       "update": "Aktualisieren",
-      "details": "Details",
       "changelog": "Änderungsprotokoll anzeigen",
       "browse_files": "Dateien durchsuchen",
       "browse_wine_prefix": "Wine-Präfix durchsuchen",
@@ -1594,7 +1524,6 @@
       "platform": "Plattform für die Installation auswählen",
       "requirements": "Systemanforderungen",
       "totalPlayed": "Spielzeit",
-      "dlcs": "DLCs",
       "branch": {
         "disabled": "Deaktiviert",
         "password": "Passwort für privaten Kanal festlegen",
@@ -1602,7 +1531,6 @@
         "select": "Beta-Kanal auswählen"
       },
       "builds": {
-        "version": "Version",
         "buildsSelector": "Spielversion auswählen",
         "toggle": "Das Spiel auf einer bestimmten Version belassen"
       },
@@ -1613,15 +1541,12 @@
       "tabs": "Spielinformationen",
       "hoursPlayedShort": "{{hours}} Stunden",
       "about": "Über Zero",
-      "detailsSection": "Details",
       "appLogoAlt": "Zero Game Launcher",
-      "info": "Info",
       "installation": "Installation abbrechen",
       "logoAlt": "{{title}} Logo",
       "backgroundAlt": "{{title}} Bild",
       "showMore": "Mehr anzeigen",
       "screenshotAlt": "{{title}} Screenshot {{index}}",
-      "screenshots": "Screenshots",
       "coverAlt": "{{title}} Titelbild"
     },
     "gamecard": {
@@ -1644,7 +1569,6 @@
       "path": "Installationspfad",
       "size": "Größe",
       "syncsaves": "Spielstände synchronisieren",
-      "version": "Version",
       "clickToOpen": "Zum Öffnen klicken",
       "game-scores": "Spielbewertungen",
       "protondb-compatibility-info": "Proton-Kompatibilitätsstufe",
@@ -1675,7 +1599,6 @@
       "anticheat-warning": {
         "title": "Anticheat-Unterstützung defekt/abgelehnt",
         "cancel": "Nein",
-        "ok": "Ok",
         "disabled_installation": "Dieses Spiel verwendet eine Anticheat-Software, die mit deinem Betriebssystem nicht kompatibel ist oder deren Unterstützung von den Spieleentwicklern nicht aktiviert wurde. Das bedeutet, dass die Multiplayer-Funktionen nicht funktionieren und weder du noch das Zero-Team etwas dagegen unternehmen können. <br /><br />Um dieses Spiel dennoch zu installieren und auszuprobieren, gehe zu „Einstellungen“, „Erweitert“ und aktiviere die Option, welche die Installation von Spielen mit defekter oder abgelehnter Anticheat-Software zulässt. <br /><br />Beachte, dass es hierfür keine Lösung gibt und du riskierst, für das Spiel gesperrt zu werden.",
         "install_anyway": "Ja (ich verstehe, dass die Multiplayer-Funktionen nicht funktionieren werden)",
         "multiplayer_message": "Die Anticheat-Unterstützung ist defekt oder wird abgelehnt. Das Spiel lässt sich möglicherweise öffnen, aber die Multiplayer-Funktionen funktionieren nicht. Möchtest du es trotzdem installieren?"
@@ -1687,8 +1610,7 @@
       "linux-arm-native-warning": "Native Linux-Spiele sind für x86 64 gebaut und benötigen einen Emulator wie FEX um auf ARM laufen. Die Installation der Windows-Version wird empfohlen.",
       "tabs": {
         "dlcs": "Spieleerweiterung",
-        "installation": "Installation abbrechen",
-        "wine": "Wine"
+        "installation": "Installation abbrechen"
       },
       "components": {
         "required": "Erforderlich"
@@ -1738,7 +1660,6 @@
       "title": "Zu installierende Komponenten auswählen"
     },
     "setting": {
-      "winecrossoverbottle": "CrossOver Bottle",
       "show-wine-settings": "Wine-Einstellungen anzeigen",
       "warn-use-shared-wine-config": "Verwende diese Option nur, wenn du weißt, was du tust.<br />Denselben Wine-Präfix für mehrere Spiele zu verwenden, kann zu Problemen führen, wenn deren Abhängigkeiten zueinander inkompatibel sind.",
       "use-shared-wine-config": "Gemeinsames Wine-Präfix verwenden"
@@ -1769,7 +1690,7 @@
       },
       "import-hint": {
         "title": "Wichtig! Fügst du ein Spiel von Epic/GOG/Amazon hinzu?",
-        "content": "Verwende diese Funktion NICHT dafür.<br />Logge dich stattdessen im Store ein, suche das Spiel in deiner Bibliothek, öffne den Installationsdialog und klicke auf die Schaltfläche &quot;Spiel importieren&quot;"
+        "content": "Verwende diese Funktion NICHT dafür.<br /><3>Logge dich</3> stattdessen im Store ein, suche das Spiel in deiner Bibliothek, öffne den Installationsdialog und klicke auf die Schaltfläche &quot;Spiel importieren&quot;"
       },
       "images": {
         "heading": "Wähle ein Deckbild für das Spiel aus",
@@ -1817,10 +1738,8 @@
       }
     },
     "specs": {
-      "minimum": "Minimum",
       "recommended": "Empfohlen",
-      "notes": "Notizen",
-      "other": "Other"
+      "notes": "Notizen"
     },
     "status": {
       "gameNotAvailable": "Spiel nicht verfügbar",
@@ -1865,9 +1784,7 @@
       "settings": "Einstellungen",
       "store": "Store-Seite",
       "verify": "Auf Fehler überprüfen und reparieren",
-      "logs": "Logs",
-      "categories": "Kategorien",
-      "options": "Options"
+      "categories": "Kategorien"
     },
     "help": {
       "cloud_save_unsupported": "Dieses Spiel unterstützt keinen Cloud-Speicher. Diese Informationen werden von den Spieleentwicklern bereitgestellt. Einige Spiele implementieren ihr eigenes Cloud-Speichersystem.",

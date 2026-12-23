@@ -21,9 +21,6 @@
     "add_game": "Přidat hru",
     "anticheat": {
       "anticheats": "Anticheaty",
-      "reference": "Reference",
-      "source": "Source",
-      "status": "Status",
       "title": "Tato hra obsahuje anticheatový software",
       "multiplayer_may_not_work": "Funkce hry více hráčů nemusí fungovat kvůli rozbité nebo zakázané podpoře anticheatu.",
       "removed": "Anticheat odstraněn",
@@ -75,7 +72,6 @@
           "title": "Vyberte EXE ke spuštění"
         },
         "launchAborted": "Spouštění přerušeno",
-        "title": "Error",
         "uncaught-exception": {
           "message": "Vyskytla se neočekávaná chyba:{{newLine}}{{error}}{{newLine}}{{newLine}} Nahlaste ji prosím v našem GitHub repozitáři.",
           "title": "Došlo k nezachycené výjimce!"
@@ -116,7 +112,6 @@
         "steam-move-no-library": "Vyberte složku v knihovně Steamu, do které chcete hru přesunout."
       },
       "no": "NE",
-      "ok": "OK",
       "protocol": {
         "install": {
           "not_installed": "Není nainstalován, chcete jej nainstalovat?"
@@ -228,7 +223,6 @@
     "controller": {
       "hints": {
         "back": "Zpět",
-        "backspace": "Backspace",
         "close_dialog": "Zavřít dialogové okno",
         "close_keyboard": "Zavřít klávesnici",
         "close_options": "Zavřít možnosti",
@@ -239,7 +233,6 @@
         "open_virtual_keyboard": "Otevřít virtuální klávesnici",
         "options": "Volby",
         "play_game": "Hrát hru",
-        "scroll": "Scroll",
         "select": "Vybrat",
         "space": "Místo",
         "update_game": "Aktualizovat hru",
@@ -253,7 +246,6 @@
         "toggle": "Přepnout"
       }
     },
-    "docs": "Dokumentace",
     "download-manager": {
       "install-type": {
         "install": "Instalovat",
@@ -267,8 +259,7 @@
       "queue": {
         "end-time": "Dokončeno",
         "queue-time": "Přidáno",
-        "type": "Typ",
-        "status": "Status"
+        "type": "Typ"
       },
       "title": "Stahování",
       "empty": {
@@ -282,19 +273,16 @@
       "limit": {
         "label": "Limit stahování",
         "unlimited": "Neomezená",
-        "tooltip": "Limit stahování: {{limit}} (≈ {{speed}})",
-        "short": "Limit {{value}}"
+        "tooltip": "Limit stahování: {{limit}} (≈ {{speed}})"
       }
     },
     "epic": {
-      "offline-notification-body": "Online služby nemusí plně fungovat, protože servery Epic Games jsou offline!",
-      "offline-notification-title": "offline"
+      "offline-notification-body": "Online služby nemusí plně fungovat, protože servery Epic Games jsou offline!"
     },
     "error": {
       "recovery": "Obvykle stačí knihovnu aktualizovat. Pokud to nepomůže, dalším krokem je vymazání mezipaměti nebo resetování aplikace Zero.",
       "back-to-library": "Zpět do knihovny",
       "preparing-report": "Připravuji…",
-      "version-caption": "Zero {{version}}",
       "context": {
         "error": "Chyba",
         "game": "Games",
@@ -342,8 +330,6 @@
       "modify": "Upravit instalaci",
       "settings": "Nastavení hry",
       "drm": {
-        "steam": "Steam DRM",
-        "denuvo": "Denuvo",
         "noSteamHint": "Nebyl nalezen žádný obal DRM Steamu. DRM od jiných poskytovatelů nebylo zkontrolováno.",
         "thirdParty": "DRM od třetích stran",
         "steamworksHint": "Bylo zjištěno rozhraní API Steamworks. K hraní této hry může být zapotřebí klient Steam.",
@@ -355,9 +341,6 @@
       }
     },
     "generic": {
-      "library": {
-        "refresh": "Refresh Library"
-      },
       "abort": "Zrušit",
       "install": "Instalovat",
       "uninstall": "Odinstalovat"
@@ -547,12 +530,8 @@
         "title": "Odhlásit se?"
       },
       "title_amazon": "Hry Amazon",
-      "title_epic": "Epic Games",
-      "title_gog": "GOG",
-      "title_steam": "Steam",
       "description_amazon": "Získejte hry a hrajte je s Amazon Prime Gaming.",
       "description_steam": "Nakupujte a hrajte hry ze služby Steam.",
-      "title_itchio": "itch.io",
       "browse_store": "Prohlédnout si obchod",
       "description_gog": "Nakupujte a hrajte hry bez DRM na GOG.com.",
       "description_zoom": "Nakupujte a hrajte hry bez DRM na platformě Zoom.",
@@ -622,16 +601,12 @@
     },
     "offline-message": {
       "hint": "Kontrolujeme připojení s:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com a{{newline}}cloudflare-dns.com",
-      "ignore": "Ignore",
-      "offline": "Offline",
       "offline-retry-in": "Offline. Opakování pokusu za {{seconds}} sekund.",
       "retrying": "Opakování pokusu",
       "hint-label": "Podrobnosti o kontrole připojení"
     },
     "options": {
       "advanced": {
-        "key": "Variable Name",
-        "placeHolderKey": "NAME",
         "title": "Proměnné prostředí",
         "value": "Hodnota",
         "placeHolderV": "HODNOTA"
@@ -662,7 +637,6 @@
       "wrapper": {
         "args": "Argumenty",
         "arguments_example": "Příklad argumentů: --arg; --extra-file=\"cesta/s mezerami\"",
-        "exe": "Wrapper",
         "placeHolderKey": "Nový Wrapper",
         "placeHolderValue": "Argumenty Wrapperu",
         "title": "Příkaz Wrapper:"
@@ -681,7 +655,6 @@
         "stretch": "Roztáhnout obraz",
         "windowed": "V okně",
         "additionalOptions": "Další možnosti",
-        "monitorResolution": "Monitor",
         "upscaleMethod": "Metoda upscalingu",
         "windowType": "Typ okna"
       }
@@ -692,7 +665,6 @@
       "nile-version": "Verze Nile: ",
       "aurelia-version": "Verze Aurelia: "
     },
-    "Other": "Other",
     "placeholder": {
       "alt-gogdl-bin": "Pomocí vestavěného GOGDL...",
       "alt-legendary-bin": "Pomocí vestavěného Legendary...",
@@ -706,12 +678,9 @@
     },
     "platforms": {
       "linux": "Linux",
-      "mac": "mac",
-      "win": "windows",
       "browser": "prohlížeč"
     },
     "please-wait": "Čekejte prosím...",
-    "progress": "Progress",
     "queue": {
       "label": {
         "clear": "Vymazat seznam",
@@ -819,7 +788,6 @@
           "game-log": "Protokol hry {{gameTitle}}",
           "legendary": "Protokol Epic Games / Legendary",
           "nile": "Protokol Amazon / Nile",
-          "zoom": "Zoom log",
           "itchio": "Log itch.io",
           "steam": "Protokol Steam / Aurelia"
         },
@@ -859,7 +827,6 @@
       "select_theme": "Vybrat motiv",
       "showfps": "Zobrazit FPS (DX9, 10 a 11)",
       "start-in-tray": "Spustit minimalizované",
-      "winecrossoverbottle": "CrossOver Bottle",
       "wineprefix": "Složka WinePrefix",
       "wineversion": "Verze Wine",
       "autoUpdateGames": "Automaticky aktualizovat hry",
@@ -870,7 +837,6 @@
       "alt-nile-bin": "Vyberte alternativní binární soubor Nile",
       "autodxvknvapi": "Automaticky instalovat/aktualizovat DXVK-NVAPI na prefixu",
       "experimental_features": {
-        "enableNewDesign": "Nový design",
         "enableHelp": "Komponenta nápovědy",
         "cometSupport": "Podpora Comet"
       },
@@ -907,9 +873,6 @@
         "label": "Povolit instalaci her s rozbitým nebo zakázaným anticheatem"
       },
       "disableUMU": "Zakázat umu",
-      "custom_css": {
-        "warning": "Upozornění: toto se vztahuje na celý frontend. To znamená, že nesprávný styl může způsobit, že Zero nebude použitelný. V případě potřeby lze nastavení změnit ručně v souboru `~/.config/heroic/config.json`. NEKOPÍRUJTE styly ze zdrojů, kterým nedůvěřujete."
-      },
       "verboseLogs": {
         "description": "Povolit zobrazení protokolů",
         "hint": "Při každém spuštění zaznamenávejte podrobný log, který se hodí pro hlášení problémů"
@@ -1009,14 +972,12 @@
       "gamemode-description": "Požádat systém, aby během spuštění hry upřednostnil její běh",
       "alt-aurelia-bin": "Vyberte alternativní binární soubor Nile",
       "steamLaunchTarget": {
-        "downloadBuild": "Download",
         "info": {
           "none": "Bez Steamu: spustí hru bez Steamu. Online funkce a hry chráněné systémem DRM nemusí fungovat.",
           "runtime": "Spuštění Steam v prostředí Wine: spustí samostatného klienta Steam v prostředí Wine, pokud nemáte Steam nainstalovaný ve svém systému.",
           "host": "Spustit Steam: spustí nainstalovaného klienta Steam tiše na pozadí. Je to nutné pro online hraní, hru pro více hráčů a DRM."
         },
         "native": "Původní",
-        "runtime": "Windows Steam",
         "installRuntime": "Nainstalovat Windows Steam",
         "none": "Bez Steamu",
         "automatic": "Automatický",
@@ -1045,7 +1006,6 @@
       "nvapiMode": {
         "off": "Vypnuto",
         "auto": "Auto (doporučeno)",
-        "label": "NVAPI / DLSS",
         "force": "Vynutit"
       },
       "disableProtonFixes-description": "Přeskočit opravy umu-proton pro tuto hru",
@@ -1053,8 +1013,7 @@
       "hdrMode": {
         "off": "Vypnuto",
         "auto": "Auto (doporučeno)",
-        "force": "Vynutit",
-        "label": "HDR"
+        "force": "Vynutit"
       },
       "umuGameId": "Přepsání GAMEID v UMU",
       "maxSaveBackupSize": "Limit velikosti zálohy",
@@ -1113,10 +1072,7 @@
       "windowsSteamPrefix": "Předpona pro Windows ve Steamu",
       "aureliaLinuxRuntime": {
         "none": "Žádné (spuštění na hostitelském počítači)",
-        "host": "žádný kontejner",
-        "label": "Steam Linux Runtime",
-        "auto": "Auto",
-        "autoNative": "Auto ({{name}})"
+        "host": "žádný kontejner"
       },
       "legendary-api-timeout": "Časový limit API Epic (v sekundách)",
       "units-option-mb": "{{unit}} (desítková)",
@@ -1129,7 +1085,6 @@
     "settings": {
       "battlEyeRuntime": {
         "installing": "Instaluji BattleEye Runtime...",
-        "name": "BattlEye AntiCheat Runtime",
         "hint": "Starší runtime pro hry chráněné systémem BattlEye"
       },
       "clear-cache": "Vymazat mezipaměť Zero",
@@ -1162,13 +1117,10 @@
         "other": "Ostatní",
         "sync": "Synchronizace uložených dat v cloudu",
         "systemInformation": "Systémové informace",
-        "gamescope": "Gamescope",
         "legacy": "Zastaralé",
         "categories": "Kategorie",
         "tabs": "Sekce nastavení",
-        "importExport": "Import / Export",
-        "runners": "Běžci",
-        "gamepad": "Gamepad"
+        "runners": "Běžci"
       },
       "open-config-file": "Otevřít soubor konfigurace",
       "reset-app": "Resetovat Zero",
@@ -1177,15 +1129,10 @@
         "not_supported": "Tato hra nepodporuje ukládání v cloudu."
       },
       "systemInformation": {
-        "cpu": "CPU",
-        "gpuWithNumber": "GPU {{number}}",
-        "steamDeck": "Steam Deck {{model}}",
         "gpuDriver": "Ovladač: {{driverVersion}}",
         "os": "Operační systém",
-        "gpu": "GPU",
         "osVersion": "Verze {{versionNumber}}",
         "osNameFlatpak": "{{osName}} (uvnitř Flatpaku)",
-        "software": "Software",
         "systemModel": "Model systému",
         "memory": "Paměť",
         "copyToClipboard": "Zkopírovat do schránky",
@@ -1247,7 +1194,6 @@
         "experimental": "Experimentální funkce",
         "launch": "Možnosti spuštění",
         "wineTools": "Nástroje",
-        "wineVersion": "Wine",
         "appearance": "Vzhled",
         "behaviour": "Chování",
         "controller": "Řadič",
@@ -1263,15 +1209,11 @@
         "runtimes": "Běhové prostředí",
         "system": "Systém",
         "winePerformance": "Výkon",
-        "steam": "Steam",
         "amazon": "Hry Amazon",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "eosOverlay": "Překryv EOS",
         "gamescopeAdditionalOptions": "Další možnosti",
         "gamescopeDisplay": "Zobrazované",
         "legacyGraphics": "Grafika",
-        "umu": "UMU (Proton)",
         "anticheat": "Runtime moduly proti podvádění",
         "gamescopeUpscaling": "Zvětšení rozlišení",
         "gamescopeLimiter": "Omezovač snímků",
@@ -1317,7 +1259,6 @@
           "custom": "Vlastní",
           "device": "Zařízení",
           "mapping": "Mapování prohlížeče",
-          "index": "Slot",
           "copy": "Kopírovat podrobnosti",
           "vendor": "Dodavatel / produkt",
           "description": "Co systém zobrazuje u každého připojeného ovladače. Hodí se to u ovladačů jiných výrobců, u nichž je přiřazení tlačítek nesprávné.",
@@ -1388,7 +1329,6 @@
       }
     },
     "wine": {
-      "actions": "Action",
       "manager": {
         "link": "Správce Wine",
         "not-found": "Nebyly nalezeny žádné verze Wine. Klikněte na ikonu obnovení a zkuste to znovu.",
@@ -1520,7 +1460,6 @@
           "PT": "Portugalsko",
           "NL": "Nizozemsko",
           "AU": "Austrálie",
-          "TW": "Taiwan",
           "IL": "Izrael",
           "JP": "Japonsko",
           "DK": "Dánsko",
@@ -1614,9 +1553,7 @@
     "console": {
       "sort": {
         "label": "Seřadit",
-        "last_played": "Naposledy hráno",
-        "alpha_asc": "A → Z",
-        "alpha_desc": "Z → A"
+        "last_played": "Naposledy hráno"
       },
       "cancel": {
         "hintSuffix": "po dobu tří sekund pro zrušení",
@@ -1656,7 +1593,6 @@
         "title": "Instalovat hru",
         "wineLoading": "Načítání…",
         "path": "Instalovat do",
-        "wine": "Wine",
         "wineMissing": "Nevybráno"
       },
       "removeFromQueue": {
@@ -1694,7 +1630,6 @@
     "cloudSync": {
       "back": "Zpět",
       "button": {
-        "download": "Download",
         "sync": "Synchronizovat",
         "upload": "Nahrát",
         "view": "Zobrazit",
@@ -1763,7 +1698,6 @@
       "installed-games": "Nainstalované Hry",
       "next": "Další",
       "per-game": "Nastavení hry",
-      "platform": "Platform",
       "rollback": {
         "saved": "Uložit",
         "confirm-message": "Tím se obnoví nastavení, přihlašovací údaje a změny v knihovně provedené při posledním importu. Tuto akci nelze vrátit zpět.",
@@ -2019,7 +1953,6 @@
       "warning": {
         "title": "Varování"
       },
-      "ok": "OK",
       "offline_warning": {
         "message": "Tato hra nemusí v režimu offline fungovat správně. Chcete ji přesto spustit?",
         "playAnyway": "Přesto Hrát",
@@ -2101,14 +2034,12 @@
       },
       "changelogFor": "Seznam změn hry {{gameTitle}}",
       "modify": "Upravit instalaci",
-      "extra_info": "Extra",
       "achievements": "Úspěchy",
       "about": "O aplikaci",
       "hoursPlayedShort": "{{hours}} hodin",
       "tabs": "Informace o hře",
       "detailsSection": "Podrobnosti",
       "appLogoAlt": "Zero Game Launcher",
-      "info": "Info",
       "installation": "Zastavit instalaci",
       "logoAlt": "Logo {{title}}",
       "backgroundAlt": "Ilustrace k {{title}}",
@@ -2165,14 +2096,12 @@
       "path": "Vyberte cestu instalace",
       "path-not-writtable": "Varování: na cestu možná nelze zapisovat.",
       "space-after-install": "Po instalaci",
-      "wineprefix": "WinePrefix",
       "wineversion": "Verze Wine",
       "anticheat-warning": {
         "cancel": "Ne",
         "title": "Rozbitý/zakázaný anticheat",
         "install_anyway": "Ano (rozumím, že funkce hry více hráčů nebudou fungovat)",
         "multiplayer_message": "Podpora anticheatu je rozbitá nebo odmítnutá. Hra se může otevřít, ale nebudou fungovat funkce hry více hráčů. Chcete ji přesto nainstalovat?",
-        "ok": "Ok",
         "disabled_installation": "Tato hra používá anticheat program, který není kompatibilní s vaším operačním systémem, nebo vývojáři hry nepovolili jeho podporu. To znamená, že funkce pro více hráčů nebudou fungovat a vy (ani tým Zero) s tím nemůžete nic udělat.<br /><br />Chcete-li tuto hru přesto nainstalovat a vyzkoušet, přejděte do Nastavení, Rozšířené a zaškrtněte možnost povolit instalaci her s nefunkčním nebo zakázaným anticheatem.<br /><br />Upozorňujeme, že pro tuto situaci neexistuje žádné řešení a riskujete, že budete ve hře zablokován."
       },
       "flatpak-path-not-writtable": "Chyba: této cestě nebyl udělen přístup k sandboxu, vyskytne se ztráta dat.",
@@ -2183,7 +2112,6 @@
       "tabs": {
         "dlcs": "DLC",
         "installation": "Zastavit instalaci",
-        "wine": "Wine",
         "components": "Součásti",
         "ariaLabel": "Instalace jednotlivých částí"
       },
@@ -2218,7 +2146,6 @@
     "not_logged_in": {
       "epic": "V Zero nejste přihlášeni pomocí účtu Epic. K přihlášení nepoužívejte stránku obchodu, ale klikněte na následující tlačítko:",
       "gog": "V Zero nejste přihlášeni pomocí účtu GOG. K přihlášení nepoužívejte stránku obchodu, ale klikněte na následující tlačítko:",
-      "login": "Log in",
       "title": "Nejste přihlášeni",
       "amazon": "V Zero nejste přihlášeni pomocí účtu Amazon. K přihlášení nepoužívejte stránku obchodu, ale klikněte na následující tlačítko:",
       "zoom": "Nejste přihlášeni k účtu Zoom v Zero. Nepoužívejte stránku obchodu k přihlášení, místo toho klikněte na následující tlačítko:"
@@ -2228,7 +2155,6 @@
       "title": "Vyberte součásti k instalaci"
     },
     "setting": {
-      "winecrossoverbottle": "CrossOver Bottle",
       "warn-use-shared-wine-config": "Tuto možnost použijte pouze pokud víte, co děláte.<br/>Sdílení stejného prefixu pro více her může způsobit problémy, pokud jsou jejich závislosti nekompatibilní.",
       "show-wine-settings": "Zobrazit nastavení Wine",
       "use-shared-wine-config": "Použít sdílený prefix Wine"
@@ -2281,7 +2207,6 @@
         "finish-desc": "Spustitelný soubor a volby",
         "images-desc": "Obal a obrázek hrdiny",
         "install-desc": "Spustit instalační program",
-        "meta": "Metadata",
         "meta-desc": "Název a platforma"
       },
       "install": {
@@ -2385,7 +2310,6 @@
         "hint": "Volitelné. Před instalací nakonfigurujte závislosti Wine, identifikátor hry UMU (GAMEID) a proměnné prostředí.",
         "umu-placeholder": "Chcete-li použít výchozí nastavení, ponechte pole prázdné",
         "umu-info": "UMU používá GAMEID k instalaci oprav Protonu a ukládání metadat. Nastavte jej, pokud hra nebo spouštěč chybí v databázi UMU.",
-        "umu-id": "UMU GAMEID",
         "winetricks": "Spustit winetricks",
         "winetricks-description": "Nainstalujte závislosti Wine do zvoleného prefixu. Využívá je instalační program i samotná aplikace po jejím přidání.",
         "title": "Pokročilé"
@@ -2394,8 +2318,7 @@
     "specs": {
       "minimum": "Minimální",
       "recommended": "Doporučené",
-      "notes": "Poznámky",
-      "other": "Other"
+      "notes": "Poznámky"
     },
     "status": {
       "gameNotAvailable": "Hra není k dispozici",
@@ -2444,8 +2367,7 @@
       "store": "Stránka obchodu",
       "verify": "Zkontrolovat a opravit",
       "logs": "Protokoly",
-      "categories": "Kategorie",
-      "options": "Options"
+      "categories": "Kategorie"
     },
     "help": {
       "cloud_save_unsupported": "Tato hra nepodporuje ukládání do cloudu. Tyto informace poskytují vývojáři hry. Některé hry implementují svůj vlastní cloudový systém ukládání.",
@@ -2457,7 +2379,6 @@
       }
     },
     "modifyInstall": {
-      "dlcsCollapsible": "DLC",
       "redMod": {
         "enable": "Povolit mody",
         "collapsible": "Integrace REDmod"
@@ -2532,7 +2453,6 @@
     "steam": {
       "data": {
         "achievements": "Úspěchy",
-        "dlc": "DLC",
         "installInfo": "Velikost ke stažení",
         "launchOptions": "Možnosti spuštění",
         "storeInfo": "Systémové informace"

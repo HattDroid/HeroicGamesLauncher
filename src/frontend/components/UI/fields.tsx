@@ -555,7 +555,7 @@ export function ToggleSwitch({
         onChange={handleChange}
         aria-label={title}
         aria-checked={indeterminate ? 'mixed' : undefined}
-        className="ToggleSwitch__input hiddenCheckbox"
+        className="ToggleSwitch__input"
       />
       <label className="ToggleSwitch__track" htmlFor={htmlId} tabIndex={-1}>
         <span className="ToggleSwitch__thumb" />

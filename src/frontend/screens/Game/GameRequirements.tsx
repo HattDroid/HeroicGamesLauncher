@@ -68,7 +68,7 @@ function GameRequirements({ reqs }: Props) {
         .map(({ key, label }) => (
           <section
             key={key}
-            className="gameRequirements__column gameRequirements__specs"
+            className="gameRequirements__specs"
             style={{ '--requirements-rows': specs.length + 1 } as CSSProperties}
           >
             <h3 className="gameRequirements__title">{label}</h3>
@@ -83,7 +83,7 @@ function GameRequirements({ reqs }: Props) {
         return text ? (
           <section
             key={title}
-            className="gameRequirements__column gameRequirements__section"
+            className="gameRequirements__section"
           >
             <h3 className="gameRequirements__title">{label}</h3>
             <p className="gameRequirements__text">{text}</p>

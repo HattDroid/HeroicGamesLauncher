@@ -363,8 +363,8 @@ export default function DownloadItem({
         <StoreBadge runner={runner} title={storeName} />
       </span>
       <span className="DownloadItem__time" title={fullDate}>
-        <span className="DownloadItem__date">{date}</span>
-        <span className="DownloadItem__hour">{hour}</span>
+        <span>{date}</span>
+        <span>{hour}</span>
       </span>
       {actionButtons}
     </div>

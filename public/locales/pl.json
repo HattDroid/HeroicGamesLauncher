@@ -23,7 +23,6 @@
       "anticheats": "Antycheaty",
       "reference": "Odniesienie",
       "source": "Źródło",
-      "status": "Status",
       "title": "Ta gra wykorzystuje system antycheat",
       "multiplayer_may_not_work": "Funkcje wieloosobowe mogą nie działać z powodu odmowy lub uszkodzenia wsparcia systemu antycheat.",
       "removed": "Usunięto antycheat",
@@ -116,7 +115,6 @@
         "steam-move-no-library": "Wybierz folder biblioteki Steam, do którego chcesz przenieść grę."
       },
       "no": "NIE",
-      "ok": "OK",
       "protocol": {
         "install": {
           "not_installed": "Obecnie niezainstalowane. Zainstalować?"
@@ -228,7 +226,6 @@
     "controller": {
       "hints": {
         "back": "Cofnij",
-        "backspace": "Backspace",
         "close_dialog": "Zamknij okno",
         "close_keyboard": "Zamknij klawiaturę",
         "close_options": "Zamknij Opcje",
@@ -253,7 +250,6 @@
         "toggle": "Przełącz"
       }
     },
-    "docs": "Dokumentacja",
     "download-manager": {
       "install-type": {
         "install": "Instalacja",
@@ -284,19 +280,16 @@
       "limit": {
         "label": "Limit pobierania",
         "unlimited": "Bez limitu",
-        "short": "Limit {{value}}",
         "tooltip": "Limit pobierania: {{limit}} (≈ {{speed}})"
       }
     },
     "epic": {
-      "offline-notification-body": "Usługi sieciowe mogą nie działać w pełni, ponieważ serwery Epic Games są niedostępne!",
-      "offline-notification-title": "offline"
+      "offline-notification-body": "Usługi sieciowe mogą nie działać w pełni, ponieważ serwery Epic Games są niedostępne!"
     },
     "error": {
       "recovery": "Zazwyczaj w tej sytuacji pomaga odświeżenie biblioteki. Jeśli to nic nie zmieni, wyczyść pamięć podręczną lub zresetuj Zero.",
       "back-to-library": "Wróć do biblioteki",
       "preparing-report": "Przygotowywanie…",
-      "version-caption": "Zero {{version}}",
       "boundary": {
         "subtitle": "Zero nie mógł dokończyć ładowania tego ekranu. Zazwyczaj przeładowanie strony rozwiązuje ten problem.",
         "title": "Coś poszło nie tak"
@@ -346,7 +339,6 @@
       "drm": {
         "steam": "DRM od Steam",
         "none": "Nie znaleziono DRM",
-        "denuvo": "Denuvo",
         "noSteamHint": "Nie znaleziono wrappera DRM od Steam. Nie sprawdzano obecności DRM firm trzecich.",
         "thirdParty": "DRM firm trzecich",
         "steamworksHint": "Wykryto API Steamworks. Gra może wymagać klienta Steam.",
@@ -550,10 +542,6 @@
         "message": "Na pewno chcesz się wylogować z {{store}}?",
         "title": "Wylogować się?"
       },
-      "title_amazon": "Amazon Games",
-      "title_epic": "Epic Games",
-      "title_gog": "GOG",
-      "title_steam": "Steam",
       "browse_store": "Przeglądaj sklep",
       "description_amazon": "Odbieraj i graj w gry z Amazon Prime Gaming.",
       "description_epic": "Kupuj i graj w gry z Epic Games Store.",
@@ -561,8 +549,6 @@
       "description_itchio": "Odkrywaj i graj w gry indie z itch.io.",
       "description_steam": "Kupuj i graj w gry ze Steam.",
       "description_zoom": "Kupuj i graj w gry bez DRM z Zoom Platform.",
-      "title_itchio": "itch.io",
-      "title_zoom": "Zoom Platform",
       "status": {
         "connected": "Połączono",
         "connected_as": "Połączono jako {{user}}",
@@ -666,7 +652,6 @@
       "wrapper": {
         "args": "Argumenty",
         "arguments_example": "Przykładowe argumenty: --arg; --extra-file=\"ścieżka-do-pliku/ ze/spacjami\"",
-        "exe": "Wrapper",
         "placeHolderKey": "Nowy wrapper",
         "placeHolderValue": "Argumenty wrappera",
         "title": "Polecenie Wrappera:"
@@ -685,7 +670,6 @@
         "stretch": "Rozciągnij obraz",
         "additionalOptions": "Opcje dodatkowe",
         "windowed": "W oknie",
-        "monitorResolution": "Monitor",
         "upscaleMethod": "Metoda skalowania",
         "windowType": "Typ okna"
       }
@@ -875,7 +859,6 @@
       "autodxvknvapi": "Automatycznie instaluj/aktualizuj DXVK-NVAPI w prefiksie",
       "disablePlaytimeSync": "Wyłącz synchronizację czasu gry",
       "experimental_features": {
-        "enableNewDesign": "Nowy design",
         "enableHelp": "Element pomocy",
         "cometSupport": "Wsparcie Comet"
       },
@@ -913,9 +896,6 @@
       "verboseLogs": {
         "description": "Włącz szczegółowe logi",
         "hint": "Wykonuj szczegółowy log przy każdym uruchomieniu, przydatny do zgłaszania problemów"
-      },
-      "custom_css": {
-        "warning": "Ostrzeżenie: dotyczy to całego frontendu. Oznacza to, że niewłaściwy styl może sprawić, że Zero będzie nieużywalny. W razie potrzeby, można zmienić ustawienia ręcznie w `~/.config/heroic/config.json`. NIE kopiuj stylów ze źródeł, którym nie ufasz."
       },
       "disableUMU": "Wyłącz umu",
       "advertiseAvxForRosetta": "Promuj AVX dla Rosetty",
@@ -1049,7 +1029,6 @@
       "nvapiMode": {
         "off": "Wyłączone",
         "auto": "Automatycznie (zalecane)",
-        "label": "NVAPI / DLSS",
         "force": "Wymuś"
       },
       "disableProtonFixes-description": "Pomiń umu-protonfixes dla tej gry",
@@ -1057,8 +1036,7 @@
       "hdrMode": {
         "off": "Wyłączone",
         "auto": "Automatycznie (zalecane)",
-        "force": "Wymuś",
-        "label": "HDR"
+        "force": "Wymuś"
       },
       "umuGameId": "Nadpisz UMU GAMEID",
       "maxSaveBackupSize": "Limit rozmiaru kopii zapasowej",
@@ -1100,7 +1078,6 @@
       "aureliaLinuxRuntime": {
         "none": "Brak (uruchom na hoście)",
         "host": "bez kontenera",
-        "label": "Steam Linux Runtime",
         "auto": "Automatycznie",
         "autoNative": "Automatycznie ({{name}})"
       },
@@ -1163,11 +1140,9 @@
         "advanced": "Zaawansowane",
         "games_settings_defaults": "Domyślne opcje gry",
         "general": "Główne",
-        "log": "Log",
         "other": "Inne",
         "sync": "Synchronizuj zapisy w chmurze",
         "systemInformation": "Informacje o systemie",
-        "gamescope": "Gamescope",
         "legacy": "Przestarzałe",
         "categories": "Kategorie",
         "tabs": "Sekcje ustawień",
@@ -1184,7 +1159,6 @@
       "systemInformation": {
         "cpu": "Procesor",
         "gpuWithNumber": "Karta graficzna nr {{number}}",
-        "steamDeck": "Steam Deck {{model}}",
         "gpuDriver": "Sterownik: {{driverVersion}}",
         "os": "System operacyjny",
         "gpu": "Karta graficzna",
@@ -1252,7 +1226,6 @@
         "experimental": "Funkcje eksperymentalne",
         "launch": "Opcje startowe",
         "wineTools": "Narzędzia",
-        "wineVersion": "Wine",
         "appearance": "Wygląd",
         "behaviour": "Zachowanie",
         "controller": "Kontroler",
@@ -1266,15 +1239,9 @@
         "performance": "Wydajność i nakładki",
         "privacy": "Prywatność",
         "runtimes": "Środowiska uruchomieniowe",
-        "system": "System",
         "winePerformance": "Wydajność",
-        "steam": "Steam",
-        "amazon": "Amazon Games",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "eosOverlay": "Nakładka EOS",
         "legacyGraphics": "Grafika",
-        "umu": "UMU (Proton)",
         "anticheat": "Środowiska antycheat",
         "gamescopeUpscaling": "Skalowanie",
         "gamescopeLimiter": "Ogranicznik klatek",
@@ -1322,7 +1289,6 @@
           "custom": "Niestandardowe",
           "device": "Urządzenie",
           "mapping": "Przypisanie w przeglądarce",
-          "index": "Slot",
           "copy": "Skopiuj szczegóły",
           "vendor": "Dostawca/produkt",
           "description": "Informacje, które przekazuje system w przypadku podłączonych kontrolerów. Przydatne dla padów firm trzecich, które pokazują się niepoprawnie.",
@@ -1524,7 +1490,6 @@
           "HU": "Węgry",
           "PT": "Portugalia",
           "NL": "Holandia",
-          "AU": "Australia",
           "TW": "Tajwan",
           "IL": "Izrael",
           "JP": "Japonia",
@@ -1619,9 +1584,7 @@
     "console": {
       "sort": {
         "label": "Sortuj",
-        "last_played": "Ostatnie uruchomienie",
-        "alpha_asc": "A → Z",
-        "alpha_desc": "Z → A"
+        "last_played": "Ostatnie uruchomienie"
       },
       "cancel": {
         "hintSuffix": "przez 3 s, aby anulować",
@@ -1660,7 +1623,6 @@
         "platform": "Platforma",
         "title": "Zainstaluj grę",
         "wineLoading": "Wczytywanie…",
-        "wine": "Wine",
         "path": "Zainstaluj do",
         "wineMissing": "Nie wybrano"
       },
@@ -2027,7 +1989,6 @@
         "force_download_warning": "Lokalne zapisy zostaną usunięte. Chcesz kontynuować?",
         "force_upload_warning": "Zapisy w chmurze będą nadpisane. Chcesz kontynuować?"
       },
-      "ok": "OK",
       "offline_warning": {
         "message": "Ta gra może nie działać poprawnie bez dostępu do internetu. Czy chcesz zagrać pomimo tego?",
         "playAnyway": "Zagraj mimo to",
@@ -2178,7 +2139,6 @@
       "anticheat-warning": {
         "cancel": "Nie",
         "title": "Niewspierany/Zepsuty antycheat",
-        "ok": "Ok",
         "install_anyway": "Tak (rozumiem, że funkcje wieloosobowe nie będą działać)",
         "disabled_installation": "Ta gra używa systemu antycheat, który jest niekompatybilny z twoim systemem operacyjnym, lub twórcy nie włączyli dla niego wsparcia. Oznacza to, że funkcje wieloosobowe nie będą działać i nikt (ani ty, ani zespół Zero) nie jest w stanie nic z tym zrobić.<br /><br />Aby mimo tego zainstalować tę grę, przejdź do Ustawienia, Zaawansowane i zaznacz opcję zezwalania na instalowanie gier z uszkodzonym lub niedostępnym antycheatem.<br /><br />Uwaga: nie ma na to żadnego rozwiązania i będziesz ryzykować otrzymaniem bana w grze.",
         "multiplayer_message": "Wsparcie antycheata nie działa lub jest zablokowane. Gra może się uruchomić ale funkcje wieloosobowe mogą nie działać. Czy chcesz zainstalować?"
@@ -2191,7 +2151,6 @@
       "tabs": {
         "dlcs": "DLC",
         "installation": "Instalacja",
-        "wine": "Wine",
         "ariaLabel": "Sekcje instalacji",
         "components": "Komponenty"
       },
@@ -2314,7 +2273,6 @@
       "advanced": {
         "title": "Zaawansowane",
         "hint": "Opcjonalne. Skonfiguruj zależności Wine, UMU GAMEID i zmienne środowiskowe przed instalacją.",
-        "umu-id": "UMU GAMEID",
         "umu-info": "UMU używa GAMEID, aby zastosować poprawki Protona i metadane sklepu. Ustaw go, gdy w bazie danych UMU nie ma danej gry bądź launchera.",
         "umu-placeholder": "Zostaw puste, aby użyć domyślnej wartości",
         "winetricks": "Uruchom winetricks",
@@ -2322,7 +2280,6 @@
       },
       "presets": {
         "add": "Dodaj",
-        "badge-launcher": "Launcher",
         "cancel": "Anuluj",
         "closing": {
           "cancel": "Kontynuuj instalację",
@@ -2480,7 +2437,6 @@
       }
     },
     "modifyInstall": {
-      "dlcsCollapsible": "DLC",
       "nodlcs": "Brak dostępnych DLC",
       "redMod": {
         "collapsible": "Integracja REDmod",
@@ -2555,7 +2511,6 @@
     "steam": {
       "data": {
         "achievements": "osiągnięcia",
-        "dlc": "DLC",
         "installInfo": "rozmiar pobierania",
         "launchOptions": "opcje uruchamiania",
         "storeInfo": "informacje ze sklepu"

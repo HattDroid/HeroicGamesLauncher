@@ -40,13 +40,13 @@ describe('visibleRecentGames', () => {
 })
 
 describe('tagRecentGames', () => {
-  it('tags only untagged matching entries', async () => {
+  it('tags only untagged matching entries', () => {
     mockRecent = [
       { appName: '10', title: 'Steam game' },
       { appName: '20', title: 'GOG game', runner: 'gog' },
       { appName: '30', title: 'Other' }
     ]
-    await tagRecentGames('steam', new Set(['10', '20']))
+    tagRecentGames('steam', new Set(['10', '20']))
     expect(mockRecent.map((g) => g.runner)).toEqual(['steam', 'gog', undefined])
   })
 })

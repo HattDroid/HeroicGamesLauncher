@@ -137,7 +137,6 @@ export default function LogSettings() {
       glyph={LifeBuoy}
       title={t('setting.log.instructions_title')}
       description={t('setting.log.instructions')}
-      className="logSettingsCard"
     >
       <div
         className={classNames('logs-wrapper', {

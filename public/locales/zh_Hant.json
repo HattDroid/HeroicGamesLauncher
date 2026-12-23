@@ -7,8 +7,7 @@
       "zoom": "縮放",
       "titles_always_visible": "總是在遊戲庫中顯示標題",
       "disable_dialog_backdrop_close": "停用在對話框外點擊關閉",
-      "actions_font_family_default": "Actions Font Family (Default:",
-      "content_font_family_default": "內容字型家族（預設：",
+      "content_font_family_default": "內容字型家族（預設：{{fontFamily}})",
       "section": {
         "library": "遊戲庫"
       }
@@ -62,12 +61,7 @@
         },
         "launchAborted": "啟動已中止",
         "title": "錯誤",
-        "uncaught-exception": {
-          "message": "A uncaught exception occured:{{newLine}}{{error}}{{newLine}}{{newLine}} Report the exception on our Github repository.",
-          "title": "Uncaught Exception occured!"
-        },
         "winetricks": {
-          "message": "Winetricks returned the following error during execution:{{newLine}}{{error}}",
           "title": "Winetricks 錯誤"
         },
         "moving": "錯誤移動遊戲 {{error}}",
@@ -93,7 +87,6 @@
       },
       "reset-app": {
         "question": {
-          "message": "Are you sure you want to reset Zero? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards.",
           "title": "重置 Zero"
         }
       },
@@ -160,7 +153,6 @@
     "controller": {
       "hints": {
         "back": "返回",
-        "backspace": "Backspace",
         "close_dialog": "關閉對話",
         "close_keyboard": "關閉鍵盤",
         "close_options": "關閉選項",
@@ -171,13 +163,10 @@
         "open_virtual_keyboard": "開啟虛擬鍵盤",
         "options": "選項",
         "play_game": "開始遊戲",
-        "scroll": "Scroll",
         "select": "選擇",
-        "space": "Space",
         "update_game": "更新遊戲"
       }
     },
-    "docs": "文件",
     "download-manager": {
       "install-type": {
         "install": "安裝",
@@ -200,7 +189,6 @@
       "offline-notification-title": "離線"
     },
     "error": {
-      "version-caption": "Zero 版本",
       "context": {
         "error": "錯誤",
         "store": "商店"
@@ -218,7 +206,6 @@
       "library": {
         "refresh": "重新整理遊戲庫"
       },
-      "install": "Install",
       "uninstall": "解除安裝"
     },
     "globalSettings": "全域設定",
@@ -236,7 +223,6 @@
     },
     "help": {
       "amdfsr": "AMD FSR 通過在全螢幕模式下提高較低解析度來提高畫面幀率。影像品質從 5 提高到 1，但代價是效能稍有下降。啟用可能會提高效能。",
-      "custom_themes_wiki": "Check the Wiki for more details on adding custom themes. Click here.",
       "dxvk": "DXVK 是一個基於 Vulkan 的轉譯層，用於 DirectX 9、10 和 11 遊戲。啟用也許會提高相容性。但可能會導致問題，特別是對老舊的 DirectX 遊戲。",
       "esync": "Esync 的目標是在 CPU 消耗很大的遊戲中減少 wineserver 的開銷。啟用可能會提高效能。",
       "fsync": "Fsync 的目標是在 CPU 消耗很大的遊戲中減少 wineserver 的開銷。啟用可能會提高受支援的 Linux 內核的效能。",
@@ -255,9 +241,6 @@
         "part7": " 在某些遊戲中跳過啟動器等。"
       },
       "preferSystemLibs": "自訂 Wine 版本(Wine- ge、Wine- lutris)隨它們的庫依賴項一起發布。啟用此選項，這些附帶的庫將被忽略，Wine 將載入系統庫。警告！如果不滿足依賴關系，可能會出現問題。",
-      "steam_path": {
-        "info": "This path lets Zero determine what version of Proton Steam uses, for adding non-Steam games to Steam."
-      },
       "steamruntime": "Steam 提供的用於幫助執行 Linux 和 Windows（Proton）遊戲的自訂庫。啟用可能會提高相容性。",
       "sync": {
         "part1": "大多數情況下，Zero 啟動器會正確猜測存檔的位置。但如果位置是錯誤的，請使用覆蓋框更改。",
@@ -283,10 +266,6 @@
       "button": {
         "open": "開啟幫助",
         "close": "關閉幫助"
-      },
-      "dxfpslimit": "Sets a frame rate cap for DXVK games",
-      "nvidiaprime": {
-        "details": "Use dedicated graphics card to render game on multi-GPU systems. Only needed on gaming laptops or desktops that use a headless GPU for rendering (NVIDIA Optimus, AMD CrossFire)"
       }
     },
     "info": {
@@ -294,18 +273,12 @@
         "click-to-see-changelog": "點擊查看更新日誌",
         "version": "Zero 版本"
       },
-      "save-sync": {
-        "searching": "Trying to detect the correct save folder (click to cancel)"
-      },
       "settings": "設定會自動保存",
       "version": "Wine 版本"
     },
     "infobox": {
       "help": "幫助",
       "wine-path": "Wine 路徑",
-      "wine-repfix": {
-        "message": "Wine uses what is called a WINEPREFIX to encapsulate Windows applications. This prefix contains the Wine configuration files and a reproduction of the file hierarchy of C: (the main disk on a Windows OS). In this reproduction of the C: drive, your game save files and dependencies installed via winetricks are stored."
-      },
       "wine-path-invalid": "Wine Path 無效，請選擇另一個。",
       "wine-path-none-found": "沒有找到 Wine 版本，從 Wine Manager 下載一個"
     },
@@ -341,8 +314,7 @@
         "title": "登出"
       },
       "title_amazon": "Amazon 遊戲",
-      "title_epic": "Epic Games1",
-      "title_gog": "GOG"
+      "title_epic": "Epic Games1"
     },
     "message": {
       "sync": "同步完成",
@@ -356,15 +328,11 @@
       "finished": {
         "add": {
           "steam": {
-            "corrupt": "{{game}} could not be added to all found Steam users. See logs for more info. A restart of Steam is required for changes to take effect.",
-            "success": "{{game}} was successfully added to Steam. A restart of Steam is required for changes to take effect.",
             "title": "已新增至 Steam"
           }
         },
         "remove": {
           "steam": {
-            "corrupt": "{{game}} could not be removed from all found Steam users. See logs for more info. A restart of Steam is required for changes to take effect.",
-            "success": "{{game}} was successfully removed from Steam. A restart of Steam is required for changes to take effect.",
             "title": "已從 Steam 移除"
           }
         },
@@ -395,9 +363,6 @@
     },
     "offline-message": {
       "hint": "我們正在檢查下列域名的連結狀態：{{newline}}github.com，{{newline}}gog.com，{{newline}}store.epicgames.com 及 {{newline}}cloudflare-dns.com",
-      "ignore": "Ignore",
-      "offline": "Offline",
-      "offline-retry-in": "Offline. Retrying in {{seconds}} seconds.",
       "retrying": "重試中"
     },
     "options": {
@@ -406,15 +371,6 @@
         "placeHolderKey": "名稱",
         "title": "環境變數",
         "value": "數值"
-      },
-      "env_variables": {
-        "error": {
-          "empty_key": "Variable names can't be empty",
-          "equal_sign_in_key": "Variable names can't contain the \"=\" sign",
-          "space_in_key": "Variable names can't contain spaces"
-        },
-        "example": "Do NOT include the \"=\" sign, e.g: for a setting like \"MY_FLAG=123\", set MY_FLAG in NAME and 123 in VALUE.",
-        "info": "Set environment variables to append to the command."
       },
       "gameargs": {
         "placeholder": "將啟動參數放在這裡",
@@ -448,8 +404,6 @@
     "placeholder": {
       "alt-gogdl-bin": "使用內建 GOGDL 二進位檔案…",
       "alt-legendary-bin": "使用內建 Legendary 二進位檔案…",
-      "custom_themes_path": "Select the path to look for custom CSS files",
-      "dxvkfpsvalue": "Positive integer value (e.g. 30, 60, ...)",
       "egs-prefix": "EGS 安裝位置",
       "prefered_language": "雙字元代碼（如：\"en\" 或 \"fr\"）",
       "alt-nile-bin": "使用內建 Nile 二進位檔案…",
@@ -462,7 +416,6 @@
       "browser": "瀏覽器"
     },
     "please-wait": "請等待…",
-    "progress": "Progress",
     "queue": {
       "label": {
         "clear": "清除列表",
@@ -568,9 +521,7 @@
         "title": "在 Prefix 上執行 EXE 檔案"
       },
       "savefolder": {
-        "not-found": "Save folder not found, please select it manually (click to retry)",
-        "placeholder": "選擇存檔的儲存位置",
-        "warning": "Please check twice if the path is correct (click to retry)"
+        "placeholder": "選擇存檔的儲存位置"
       },
       "select_theme": "選擇主題",
       "showfps": "顯示幀數（Directx 9，10 和 11）",
@@ -592,8 +543,7 @@
         "enableLimiter": "啟用 FPS 限制器"
       },
       "experimental_features": {
-        "enableHelp": "幫助元件",
-        "enableNewDesign": "新設計"
+        "enableHelp": "幫助元件"
       },
       "allow_installation_broken_anticheat": {
         "confirmation": {
@@ -620,20 +570,17 @@
     },
     "settings": {
       "battlEyeRuntime": {
-        "installing": "安裝 BattlEye Runtime 中...",
-        "name": "BattlEye AntiCheat Runtime"
+        "installing": "安裝 BattlEye Runtime 中..."
       },
       "clear-cache": "清理 Zero 快取",
       "copiedToClipboard": "已複製到剪貼簿！",
       "copyToClipboard": "複製所有設定至剪貼簿",
-      "default_hint": "Changes in this section only apply as default values when installing games. If you want to change the settings of an already installed game, use the Settings button in the game page.",
       "eacRuntime": {
         "gameModeRequired": {
           "message": "需要 GameMode 才能讓 EAC runtime 在 Flatpak 上執行。您想馬上啟用它嗎？",
           "title": "需要啟用 GameMode"
         },
-        "installing": "安裝 EAC Runtime 中...",
-        "name": "EasyAntiCheat Runtime"
+        "installing": "安裝 EAC Runtime 中..."
       },
       "gameMode": {
         "eacRuntimeEnabled": {
@@ -690,7 +637,6 @@
         "wineTools": "工具",
         "amazon": "Amazon 遊戲",
         "epic": "Epic Games1",
-        "gog": "GOG",
         "gamescopeAdditionalOptions": "額外選項"
       },
       "gamepad": {
@@ -727,11 +673,9 @@
       "show": "顯示"
     },
     "two_col_table": {
-      "save_hint": "Changes in this table are not saved automatically. Click the + button",
       "add": "新增"
     },
     "userselector": {
-      "logging_out": "Logging out",
       "logout": "登出",
       "quit": "退出",
       "cancel": "取消",
@@ -749,10 +693,8 @@
       "actions": "操作",
       "manager": {
         "link": "Wine 管理員",
-        "not-found": "No Wine versions found. Please click the refresh icon to try again.",
         "title": "Wine 管理員",
         "unzipping": "解壓縮",
-        "update": "Update",
         "settings": "設定"
       },
       "release": "發行日期",
@@ -842,9 +784,6 @@
         "auto": "自動 ({{code}})",
         "label": "商店區域"
       },
-      "filters": {
-        "platform": "Platform"
-      },
       "sidebar": "內容",
       "tabs": {
         "label": "商店"
@@ -869,8 +808,6 @@
       },
       "games": "已安裝的遊戲",
       "install": {
-        "platform": "Platform",
-        "title": "Install game",
         "wineLoading": "Loading",
         "path": "下載",
         "wineMissing": "未選擇路徑"
@@ -897,7 +834,6 @@
       "close": "關閉",
       "installed-games": "已安裝的遊戲",
       "per-game": "遊戲設定",
-      "platform": "Platform",
       "stage": {
         "credentials": "儲存登入訊息",
         "globalSettings": "全域設定",
@@ -913,7 +849,6 @@
         "title": "儲存登入訊息"
       },
       "step6": {
-        "prefixPath": "Wine Prefix",
         "wine-downloadable": "下載"
       },
       "steps": {
@@ -969,9 +904,7 @@
         "titleQueued": "從佇列中移除"
       },
       "uninstall": {
-        "checkbox": "Remove prefix: {{prefix}}{{newLine}}Note: This can't be undone and will also remove not backed up save files.",
         "message": "您要解除安裝「{{title}}」嗎？",
-        "settingcheckbox": "Erase settings and remove log{{newLine}}Note: This can't be undone. Any modified settings will be forgotten and log will be deleted.",
         "title": "解除安裝",
         "prefix_warning": "此遊戲的 Wine 前綴是預設前綴。如果您真的想刪除它，必須手動進行。",
         "dlc": "您要解除安裝「{{title}}」 DLC 嗎？",
@@ -996,7 +929,6 @@
       "cancel": "暫停/取消",
       "continue": "繼續下載",
       "finish": "完成",
-      "force_update": "Force Update if Available",
       "force-innstall": "強制安裝",
       "hide_game": "隱藏遊戲",
       "import": "導入",
@@ -1028,8 +960,6 @@
     "game": {
       "downloadSize": "下載大小",
       "firstPlayed": "首次遊玩",
-      "getting-download-size": "Geting download size",
-      "getting-install-size": "Geting install size",
       "installSize": "安裝大小",
       "language": "語言",
       "lastPlayed": "上次遊玩",
@@ -1037,7 +967,6 @@
       "platform": "選擇要安裝的平台版本",
       "requirements": "系統需求",
       "totalPlayed": "遊玩時間",
-      "dlcs": "DLCs",
       "branch": {
         "disabled": "已關閉",
         "select": "選擇測試版頻道",
@@ -1092,15 +1021,12 @@
       "path": "選擇安裝路徑",
       "path-not-writtable": "警告：路徑可能不可寫入。",
       "space-after-install": "安裝後",
-      "wineprefix": "WinePrefix",
       "wineversion": "Wine 版本",
       "anticheat-warning": {
-        "ok": "Ok",
         "install_anyway": "是（我理解多人遊戲功能不會正常工作）",
         "cancel": "否"
       },
       "tabs": {
-        "dlcs": "DLCs",
         "installation": "正在安裝"
       }
     },
@@ -1120,12 +1046,8 @@
       "releaseDate": "發行日期"
     },
     "not_logged_in": {
-      "epic": "You are not logged in with an Epic account in Zero. Don't use the store page to login, click the following button instead:",
-      "gog": "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:",
       "login": "登入",
-      "title": "您未登入",
-      "amazon": "You are not logged in with an Epic account in Zero. Don't use the store page to login, click the following button instead:",
-      "zoom": "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:"
+      "title": "您未登入"
     },
     "report_problem": "回報執行此遊戲時出現的問題",
     "sdl": {
@@ -1141,12 +1063,9 @@
       },
       "info": {
         "exe": "選擇可執行檔",
-        "title": "Game/App Title",
         "broser": "瀏覽器網址"
       },
       "placeholder": {
-        "image": "Paste an Image URL here",
-        "title": "Add a title to your Game/App",
         "url": "在此處貼上遊戲網址"
       },
       "step": {
@@ -1176,7 +1095,6 @@
       "other": "其它"
     },
     "status": {
-      "gameNotAvailable": "Game not available",
       "hasUpdates": "新版本可用！",
       "installed": "已安裝",
       "installing": "正在安裝",
@@ -1187,7 +1105,6 @@
       "processing": "檔案處理中，請等待",
       "queued": "佇列中",
       "reparing": "遊戲修復中，請稍等",
-      "this-game-uses-third-party": "This game uses third party launcher and it is not supported yet",
       "totalDownloaded": "總共已下載",
       "uninstalling": "解除安裝中",
       "updating": "遊戲更新中",
@@ -1227,8 +1144,7 @@
       "redMod": {
         "enable": "啟用模組",
         "collapsible": "REDmod 整合"
-      },
-      "dlcsCollapsible": "DLC"
+      }
     },
     "Open": "開啟",
     "queue": {
@@ -1239,14 +1155,10 @@
     },
     "edit-game": {
       "advanced": "進階",
-      "placeholder": {
-        "image": "Paste an Image URL here"
-      },
       "title": "編輯應用程式/遊戲"
     },
     "steam": {
       "data": {
-        "dlc": "DLC",
         "installInfo": "下載大小",
         "storeInfo": "系統資訊"
       }

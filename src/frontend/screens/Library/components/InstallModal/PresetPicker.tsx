@@ -92,11 +92,7 @@ function PresetCard({
         description={description}
         meta={
           <>
-            <Badge
-              variant="neutral"
-              glyph={isLauncher ? Layers : Globe}
-              className="presetCard__typeBadge"
-            >
+            <Badge variant="neutral" glyph={isLauncher ? Layers : Globe}>
               {isLauncher
                 ? t('sideload.presets.badge-launcher')
                 : t('sideload.presets.badge-web')}

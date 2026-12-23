@@ -81,12 +81,7 @@
           "title": "DXMT:n latausvirhe"
         },
         "executableNotFound": "Sovellusta ei löytynyt",
-        "executableNotFoundMessage": "Zero ei löytänyt tämän pelin sovellusta. Ole hyvä ja aseta se manuaalisesti peliasetuksissa.",
-        "remove": {
-          "steam": {
-            "body": "Removing {{game}} from Steam failed with:{{newLine}} {{error}}"
-          }
-        }
+        "executableNotFoundMessage": "Zero ei löytänyt tämän pelin sovellusta. Ole hyvä ja aseta se manuaalisesti peliasetuksissa."
       },
       "no": "EI",
       "ok": "Selvä",
@@ -195,7 +190,6 @@
         "url_bar": "URL-osoitepalkki"
       }
     },
-    "docs": "Dokumentaatio",
     "download-manager": {
       "install-type": {
         "install": "Asenna",
@@ -218,11 +212,8 @@
       "offline-notification-title": "yhteydetön"
     },
     "error": {
-      "version-caption": "Zero-versio",
       "context": {
-        "error": "Error",
-        "game": "Pelit",
-        "store": "Store"
+        "game": "Pelit"
       },
       "unknown-error": "Tuntematon virhe"
     },
@@ -302,7 +293,6 @@
         "accessibility": "Käytettävyys",
         "login": "Kirjaudu",
         "settings": "Asetukset",
-        "downloadManager": "Download Manager",
         "wineManager": "Wine-hallinta",
         "library": "Kirjasto"
       },
@@ -396,9 +386,7 @@
         "message": "Haluatko varmasti kirjautua ulos?",
         "title": "Kirjaudu ulos"
       },
-      "title_amazon": "Amazon-pelit",
-      "title_epic": "Epic Games",
-      "title_gog": "GOG"
+      "title_amazon": "Amazon-pelit"
     },
     "message": {
       "sync": "Synkronointi valmis",
@@ -547,8 +535,6 @@
       "adddesktopshortcuts": "Lisää työpöydän pikakuvakkeet automaattisesti",
       "addgamestostartmenu": "Lisää pelit aloitusvalikkoon automaattisesti",
       "addgamestosteam": "Lisää pelit Steam:iin automaattisesti",
-      "alt-gogdl-bin": "Choose an alternative Legendary Binary to use",
-      "alt-legendary-bin": "Choose an alternative Legendary Binary to use",
       "autodxvk": "Asenna automaattisesti/päivitä DXVK etuasteessa",
       "autosync": "Synkronoi tallennukset automaattisesti",
       "autovkd3d": "VKD3D:n automaattinen asennus/päivitys etuasteeseen",
@@ -668,7 +654,6 @@
       "select_theme": "Valitse teema",
       "showfps": "Näytä ruudunpäivitys (DX9, 10 ja 11)",
       "start-in-tray": "Käynnistä minimoituna ilmoitusalueelle",
-      "winecrossoverbottle": "CrossOver Bottle",
       "wineprefix": "WinePrefix-kansio",
       "wineversion": "Wine-versio",
       "autoUpdateGames": "Päivitä pelit automaattisesti",
@@ -679,7 +664,6 @@
       "alt-nile-bin": "Valitse vaihtoehtoinen Nile-binääri",
       "autodxvknvapi": "Asenna automaattisesti/päivitä DXVK-NVAPI etuasteessa",
       "experimental_features": {
-        "enableNewDesign": "Uusi malli",
         "cometSupport": "Comet-tuki",
         "enableHelp": "Apukomponentti"
       },
@@ -732,9 +716,6 @@
       "no-tray-icon": "Piiloita ilmoitusalueen kuvake (vaatii uudelleenkäynnistyksen)",
       "before-launch-script-path": "Valitse skripti, joka ajetaan ennen kuin peli käynnistyy",
       "disableUMU": "Poista umu käytöstä",
-      "custom_css": {
-        "warning": "Varoitus: tämä pätee koko käyttöliittymään. Tämä tarkoittaa, että väärä tyyli voi tehdä Zeroista käyttökelvottoman. Asetusta voi tarvittaessa muuttaa `~/.config/heroic/config.json` tiedostossa. Älä kopioi tyylejä lähteistä joihin et luota."
-      },
       "start-in-console-mode": "Käynnistä konsolitilassa",
       "disable_gog_presence": "Poista GOG:n läsnäolopäivitykset käytöstä",
       "nvidiaprime": {
@@ -752,9 +733,6 @@
         "selectExe": "Valitse EXE"
       },
       "alt-aurelia-bin": "Valitse vaihtoehtoinen Nile-binääri",
-      "steamLaunchTarget": {
-        "downloadBuild": "Download"
-      },
       "aurelia-idle-timeout-never": "Ei koskaan"
     },
     "settings": {
@@ -791,7 +769,6 @@
         "other": "Muut",
         "sync": "Pilven tallennusten yhdennys",
         "systemInformation": "Järjestelmätiedot",
-        "gamescope": "Gamescope",
         "legacy": "Vanhentuneet",
         "categories": "Kategoriat"
       },
@@ -804,7 +781,6 @@
       "systemInformation": {
         "cpu": "Suoritin:",
         "gpuWithNumber": "Näytönohjain {{number}}:",
-        "steamDeck": "Steam Deck {{model}}",
         "gpuDriver": "Ajuri: {{driverVersion}}",
         "os": "Käyttöjärjestelmä:",
         "gpu": "Näytönohjain:",
@@ -861,11 +837,7 @@
         "downloads": "Lataukset",
         "experimental": "Kokeelliset ominaisuudet",
         "launch": "Käynnistysasetukset...",
-        "wineTools": "Tools",
-        "wineVersion": "Wine",
         "amazon": "Amazon-pelit",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "gamescopeAdditionalOptions": "Lisämuuttujat"
       },
       "copySettings": {
@@ -1037,16 +1009,12 @@
           "ES": "Espanja",
           "FI": "Suomi",
           "GR": "Kreikka",
-          "RO": "Romania",
           "NO": "Norja",
           "KR": "Etelä-Korea",
           "US": "Yhdysvallat",
           "HU": "Unkari",
           "PT": "Portugali",
           "NL": "Alankomaat",
-          "AU": "Australia",
-          "TW": "Taiwan",
-          "IL": "Israel",
           "JP": "Japani",
           "DK": "Tanska",
           "DE": "Saksa",
@@ -1082,8 +1050,7 @@
         "pageSize": "Per sivu",
         "releaseYear": "Julkaisuvuosi",
         "hideOwned": "Piilota omistetut",
-        "wishlistOnly": "Vain toivelistalla olevat",
-        "platform": "Platform"
+        "wishlistOnly": "Vain toivelistalla olevat"
       },
       "sidebar": "Tarjoukset",
       "sort": {
@@ -1108,7 +1075,6 @@
         "prev": "Edellinen"
       },
       "tabs": {
-        "label": "Store",
         "all": "Kaikki kaupat"
       },
       "titleMulti": "Tarjoukset",
@@ -1167,12 +1133,10 @@
         "message": "Tälle pelille on käynnissä lataus. Peruutetaanko päivittäminen?"
       },
       "install": {
-        "platform": "Platform",
         "title": "Asenna peli",
         "wineLoading": "Ladataan",
         "path": "Asenna sijaintiin",
-        "wineMissing": "Ei valittua polkua",
-        "wine": "Wine"
+        "wineMissing": "Ei valittua polkua"
       },
       "cancelInstall": {
         "message": "Tämä peli on tällä hetkellä asentumassa. Peruutetaanko asentaminen?",
@@ -1192,7 +1156,6 @@
     "cloudSync": {
       "back": "Takaisin",
       "button": {
-        "download": "Download",
         "sync": "Synkronoi",
         "upload": "Lähetä"
       },
@@ -1208,7 +1171,6 @@
       "installed-games": "Asennetut pelit",
       "next": "Seuraava",
       "per-game": "Peliasetukset",
-      "platform": "Platform",
       "stage": {
         "credentials": "Kaupan kirjautuminen",
         "globalSettings": "Yleisvaikutteiset asetukset",
@@ -1366,8 +1328,6 @@
     "game": {
       "downloadSize": "Latauksen koko",
       "firstPlayed": "Ensimmäisen kerran pelattu",
-      "getting-download-size": "Geting download size",
-      "getting-install-size": "Geting install size",
       "installSize": "Asennuskoko",
       "language": "Kieli",
       "lastPlayed": "Viimeksi pelattu",
@@ -1375,7 +1335,6 @@
       "platform": "Valitse alustaversio asentaaksesi",
       "requirements": "Järjestelmävaatimukset",
       "totalPlayed": "Pelattu aika",
-      "dlcs": "DLCs",
       "branch": {
         "disabled": "Kytketty pois",
         "setPrivateBranchPassword": "Aseta yksityisen kanavan salasana",
@@ -1394,7 +1353,6 @@
       "about": "Tietoja",
       "detailsSection": "Yksityiskohdat",
       "appLogoAlt": "Zero Game Launcher",
-      "info": "Info",
       "installation": "Pysäytä asennus"
     },
     "gamecard": {
@@ -1434,21 +1392,16 @@
       "path": "Valitse asennuspolku",
       "path-not-writtable": "Varoitus: polkuun ei ehkä pysty kirjoittamaan.",
       "space-after-install": "Asennuksen jälkeen",
-      "wineprefix": "WinePrefix",
-      "wineversion": "Wine Version",
       "anticheat-warning": {
         "cancel": "Ei",
         "title": "Huijauksenesto rikki/evätty",
-        "ok": "Ok",
         "install_anyway": "Kyllä (ymmärrän että moninpeliominaisuudet eivät tule toimimaan)",
         "multiplayer_message": "Huijaukseneston tuki on rikki tai evätty. Peli voi käynnistyä mutta moninpeliominaisuudet eivät tule toimimaan. Haluatko asentaa pelin tästä huolimatta?",
         "disabled_installation": "Tämä peli käyttää huijauksenestojärjestelmää joka ei ole yhteensopiva käyttöjärjestelmäsi kanssa, tai pelinkehittäjät eivät ole aktivoineet sitä. Tämä tarkoittaa, että moninpeliominaisuudet eivät toimi, etkä sinä (tai Zero-tiimi) voi asialle mitään.<br /><br />Asentaaksesi tämän pelin jokatapauksessa, mene asetuksiin, sieltä lisäasetuksiin ja salli niiden pelien asennus joissa huijauksenesto on rikki tai muutoin estetty.<br /><br />Huomaa, että tähän ei ole ratkaisua ja saatat saada peliin pelikiellon."
       },
       "flatpak-path-not-writtable": "Virhe: pääsy tähän polkuun on hiekkalaatikoinnin ulkopuolella ja evätty, tiedonmenetystä tulee tapahtumaan.",
       "tabs": {
-        "dlcs": "DLCs",
-        "installation": "Pysäytä asennus",
-        "wine": "Wine"
+        "installation": "Pysäytä asennus"
       }
     },
     "label": {
@@ -1475,17 +1428,13 @@
     "not_logged_in": {
       "epic": "Et ole kirjautunut sisään Epic-käyttäjällä. Älä käytä kauppaa sisäänkirjautumiseen, vaan paina seuraavaa nappia:",
       "gog": "Et ole kirjautunut sisään GOG-käyttäjällä. Älä käytä kauppaa sisäänkirjautumiseen, vaan paina seuraavaa nappia:",
-      "login": "Log in",
-      "title": "ET ole kirjautunut sisään",
-      "amazon": "You are not logged in with an Epic account in Zero. Don't use the store page to login, click the following button instead:",
-      "zoom": "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:"
+      "title": "ET ole kirjautunut sisään"
     },
     "report_problem": "Ilmoita ongelmasta tässä pelissä",
     "sdl": {
       "title": "Valitse asennettavat komponentit"
     },
     "setting": {
-      "winecrossoverbottle": "CrossOver Bottle",
       "warn-use-shared-wine-config": "Käytä tätä vaihtoehtoa vain, jos tiedät, mitä olet tekemässä.<br/>Saman prefixin käyttäminen useissa peleissä voi aiheuttaa ongelmia, jos niiden riippuvuudet eivät ole yhteensopivia.",
       "show-wine-settings": "Näytä Wine-asetukset",
       "use-shared-wine-config": "Käytä jaettua Wine-prefix kansiota"
@@ -1601,7 +1550,6 @@
       }
     },
     "modifyInstall": {
-      "dlcsCollapsible": "DLC",
       "nodlcs": "Ei DLC:tä saatavilla",
       "redMod": {
         "collapsible": "REDmod-integraatio",
@@ -1646,7 +1594,6 @@
     "steam": {
       "data": {
         "achievements": "Saavutukset",
-        "dlc": "DLC",
         "installInfo": "Latauksen koko",
         "storeInfo": "Järjestelmätiedot"
       }

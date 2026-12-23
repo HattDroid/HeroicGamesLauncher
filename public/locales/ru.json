@@ -94,7 +94,6 @@
         }
       },
       "no": "НЕТ",
-      "ok": "OK",
       "protocol": {
         "install": {
           "not_installed": "Сейчас не установлено. Установить?"
@@ -178,7 +177,6 @@
     "controller": {
       "hints": {
         "back": "Назад",
-        "backspace": "Backspace",
         "close_dialog": "Закрыть диалог",
         "close_keyboard": "Закрыть клавиатуру",
         "close_options": "Закрыть параметры",
@@ -201,7 +199,6 @@
         "url_bar": "Строка адреса"
       }
     },
-    "docs": "Документация",
     "download-manager": {
       "install-type": {
         "install": "Установка",
@@ -224,11 +221,9 @@
       "offline-notification-title": "Не в сети"
     },
     "error": {
-      "version-caption": "Версия Zero",
       "context": {
         "error": "Ошибка",
-        "game": "Игры",
-        "store": "Store"
+        "game": "Игры"
       },
       "unknown-error": "Неизвестная ошибка",
       "install-info": {
@@ -250,9 +245,6 @@
       }
     },
     "generic": {
-      "library": {
-        "refresh": "Refresh Library"
-      },
       "abort": "Прервать",
       "install": "Установка",
       "uninstall": "Удалить"
@@ -408,10 +400,7 @@
       "logout_confirm": {
         "message": "Вы уверены, что хотите выйти?",
         "title": "Выйти из аккаунта"
-      },
-      "title_amazon": "Amazon Games",
-      "title_epic": "Epic Games",
-      "title_gog": "GOG"
+      }
     },
     "message": {
       "sync": "Синхронизация завершена",
@@ -469,7 +458,6 @@
     },
     "offline-message": {
       "hint": "Проверяем подключение к:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com и{{newline}}cloudflare-dns.com",
-      "ignore": "Ignore",
       "offline": "Не в сети",
       "offline-retry-in": "Не в сети. Повторная попытка через {{seconds}} секунд.",
       "retrying": "Повтор"
@@ -701,7 +689,6 @@
       "alt-nile-bin": "Выберите альтернативный двоичный файл Nile",
       "autodxvknvapi": "Автоматически устанавливать/обновлять DXVK-NVAPI в префиксе",
       "experimental_features": {
-        "enableNewDesign": "Новый дизайн",
         "enableHelp": "Компонент Справки",
         "cometSupport": "Поддержка Comet"
       },
@@ -744,9 +731,6 @@
         "wine_selector_warning": "Версии Proton от Valve по умолчанию игнорируются, включите их в расширенных глобальных настройках"
       },
       "advertiseAvxForRosetta": "Реклама AVX для Rosetta",
-      "custom_css": {
-        "warning": "Warning: это относится ко всему фронтенду. Это означает, что неправильный стиль может сделать Zero непригодным к использованию. При необходимости настройку можно изменить вручную в файле `~/.config/heroic/config.json`. НЕ копируйте стили из источников, которым вы не доверяете."
-      },
       "disableUMU": "Отключить уму",
       "download-proton-steam": "Загрузите GE-Proton в каталог Steam",
       "dxfpslimit": "Ограничить FPS в играх DirectX",
@@ -813,7 +797,6 @@
         "other": "Другие",
         "sync": "Синхронизация облачных сохранений",
         "systemInformation": "Информация о системе",
-        "gamescope": "Gamescope",
         "legacy": "Старые",
         "categories": "Категории"
       },
@@ -826,7 +809,6 @@
       "systemInformation": {
         "cpu": "ЦП:",
         "gpuWithNumber": "ГП {{number}}:",
-        "steamDeck": "Steam Deck {{model}}",
         "gpuDriver": "Драйвер: {{driverVersion}}",
         "os": "Операционная система:",
         "gpu": "ГП:",
@@ -885,10 +867,6 @@
         "experimental": "Экспериментальные возможности",
         "launch": "Параметры запуска",
         "wineTools": "Инструменты",
-        "wineVersion": "Wine",
-        "amazon": "Amazon Games",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "gamescopeAdditionalOptions": "Дополнительные опции"
       },
       "gamepad": {
@@ -1106,7 +1084,6 @@
         "ageRatingAll": "Все",
         "pageSize": "На каждой странице",
         "releaseYear": "Год выпуска",
-        "platform": "Platform",
         "hideOwned": "Скрыть игры из вашей библиотеки",
         "wishlistOnly": "Только из вашего списка желаемого"
       },
@@ -1133,7 +1110,6 @@
         "prev": "Предыдущая"
       },
       "tabs": {
-        "label": "Store",
         "all": "Все магазины"
       },
       "titleMulti": "Подробности",
@@ -1196,12 +1172,10 @@
         "message": "Игра сейчас загружается. Отменить текущее обновление?"
       },
       "install": {
-        "platform": "Platform",
         "title": "Установить игру",
         "wineLoading": "Загрузка…",
         "path": "Установить в",
-        "wineMissing": "Не выбрано",
-        "wine": "Wine"
+        "wineMissing": "Не выбрано"
       },
       "removeFromQueue": {
         "message": "Эта игра стоит в очереди на загрузку. Удалить её из очереди?"
@@ -1243,7 +1217,6 @@
       "installed-games": "Установленные игры",
       "next": "Следующий",
       "per-game": "Настройки игры",
-      "platform": "Platform",
       "rollback": {
         "saved": "Сохранить"
       },
@@ -1361,7 +1334,6 @@
       "warning": {
         "title": "Предупреждение"
       },
-      "ok": "OK",
       "offline_warning": {
         "message": "Эта игра может работать некорректно в автономном режиме. Вы точно хотите играть?",
         "playAnyway": "Все равно играть",
@@ -1503,8 +1475,7 @@
       "flatpak-path-not-writtable": "Ошибка: доступ к песочнице по этому пути не предоставлен, произойдёт потеря данных.",
       "tabs": {
         "dlcs": "DLC",
-        "installation": "Прекращение установки",
-        "wine": "Wine"
+        "installation": "Прекращение установки"
       },
       "steam": {
         "install-steam": "Установить Steam"
@@ -1687,7 +1658,6 @@
       }
     },
     "modifyInstall": {
-      "dlcsCollapsible": "DLC",
       "nodlcs": "Нет доступных DLC",
       "redMod": {
         "collapsible": "Интеграция REDmod",
@@ -1738,7 +1708,6 @@
     "steam": {
       "data": {
         "achievements": "Достижения",
-        "dlc": "DLC",
         "installInfo": "Размер загрузки",
         "launchOptions": "Параметры запуска",
         "storeInfo": "Информация о системе"

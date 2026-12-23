@@ -117,7 +117,6 @@ export default function ImagesStep({
     <div className="sideloadImagesStep">
       <div className="sideloadImagesMain">
         <SectionHeader
-          className="sideloadImagesHeader"
           title={t('sideload.images.heading')}
           subtitle={t('sideload.images.subheading')}
         />

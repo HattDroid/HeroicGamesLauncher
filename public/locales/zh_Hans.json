@@ -223,7 +223,6 @@
     "controller": {
       "hints": {
         "back": "返回",
-        "backspace": "Backspace",
         "close_dialog": "关闭对话框",
         "close_keyboard": "关闭键盘",
         "close_options": "关闭选项",
@@ -248,7 +247,6 @@
         "toggle": "勾选"
       }
     },
-    "docs": "文档",
     "download-manager": {
       "install-type": {
         "install": "安装",
@@ -289,7 +287,6 @@
     },
     "error": {
       "recovery": "刷新游戏库通常能解决问题。若问题依旧存在，请尝试清理缓存或重置 Zero。",
-      "version-caption": "Zero {{version}}",
       "context": {
         "error": "错误",
         "game": "游戏",
@@ -335,9 +332,7 @@
       "modify": "修改安装",
       "settings": "游戏设置",
       "drm": {
-        "steam": "Steam DRM",
         "none": "未发现 DRM",
-        "denuvo": "Denuvo",
         "noSteamHint": "未发现 Steam DRM 封装。未检测第三方 DRM。",
         "thirdParty": "第三方 DRM",
         "steamworksHint": "检测到 Steam 创意工坊 API。此游戏可能需要 Steam 客户端才能运行。",
@@ -538,17 +533,12 @@
         "title": "确认退出登录？"
       },
       "title_amazon": "Amazon 游戏",
-      "title_epic": "Epic Games",
-      "title_gog": "GOG",
-      "title_steam": "Steam",
       "description_amazon": "领取并畅玩 Amazon Luna (Amazon Prime Gaming) 的游戏。",
       "description_steam": "购买并畅玩 Steam 游戏。",
-      "title_itchio": "itch.io",
       "browse_store": "浏览商店",
       "description_gog": "购买并畅玩无 DRM 的 GOG 游戏。",
       "description_zoom": "购买并畅玩无 DRM 的 Zoom Platform 游戏。",
       "description_itchio": "探索并畅玩 itch.io 上的独立游戏。",
-      "title_zoom": "Zoom Platform",
       "description_epic": "购买并畅玩 Epic 游戏商城的游戏。",
       "status": {
         "connected": "已关联",
@@ -692,12 +682,10 @@
     },
     "platforms": {
       "linux": "Linux",
-      "mac": "mac",
       "win": "Windows",
       "browser": "浏览器"
     },
     "please-wait": "请稍等……",
-    "progress": "Progress",
     "queue": {
       "label": {
         "clear": "清除列表",
@@ -855,7 +843,6 @@
       "alt-nile-bin": "选择备选 Nile 二进制文件",
       "autodxvknvapi": "自动在前缀中安装并更新 DXVK-NVAPI",
       "experimental_features": {
-        "enableNewDesign": "新设计",
         "enableHelp": "帮助组件",
         "cometSupport": "Comet 支持"
       },
@@ -890,9 +877,6 @@
         "label": "允许在反作弊系统失效或被禁用时安装游戏"
       },
       "disableUMU": "禁用 UMU",
-      "custom_css": {
-        "warning": "警告：这应用到整个前端，意味着错误样式可以造成 Zero 不稳定。如果有需要，可以手动在 `~/.config/heroic/config.json`文件中更改设置。不要从你不信任的来源复制样式。"
-      },
       "verboseLogs": {
         "description": "启用详细记录",
         "hint": "每次启动时都会记录详细日志，方便报告问题。"
@@ -988,7 +972,6 @@
           "host": "主机 Steam：后台静默启动已安装的 Steam 客户端。用于在线游戏、多人游戏和 DRM 保护的游戏。"
         },
         "native": "原生",
-        "runtime": "Windows Steam",
         "installRuntime": "安装 Windows Steam",
         "none": "无 Steam",
         "automatic": "自动",
@@ -1013,15 +996,13 @@
       "nvapiMode": {
         "off": "禁用",
         "auto": "自动（推荐）",
-        "label": "NVAPI / DLSS",
         "force": "强制开启"
       },
       "disableProtonFixes-description": "跳过此游戏的 umu-protonfixes",
       "hdrMode": {
         "off": "关闭",
         "auto": "自动（推荐）",
-        "force": "强制开启",
-        "label": "HDR"
+        "force": "强制开启"
       },
       "maxSaveBackupSize": "备份大小限制",
       "disableGuideButton": {
@@ -1108,7 +1089,6 @@
         "other": "其他",
         "sync": "云存档同步",
         "systemInformation": "系统信息",
-        "gamescope": "Gamescope",
         "legacy": "老古董",
         "categories": "分类",
         "gamepad": "游戏控制",
@@ -1123,12 +1103,10 @@
       "systemInformation": {
         "cpu": "CPU：",
         "gpuWithNumber": "GPU {{number}}：",
-        "steamDeck": "Steam Deck {{model}}",
         "gpuDriver": "驱动：{{driverVersion}}",
         "os": "操作系统：",
         "gpu": "GPU：",
         "osVersion": "版本 {{versionNumber}}",
-        "osNameFlatpak": "{{osName}} (inside Flatpak)",
         "software": "软件：",
         "systemModel": "系统型号",
         "memory": "内存：",
@@ -1186,7 +1164,6 @@
         "experimental": "实验性功能",
         "launch": "启动选项",
         "wineTools": "工具",
-        "wineVersion": "Wine",
         "system": "系统",
         "maintenance": "自定义与维护",
         "behaviour": "行为",
@@ -1198,16 +1175,11 @@
         "controller": "控制器",
         "language": "语言与地区",
         "privacy": "隐私",
-        "steam": "Steam",
         "amazon": "Amazon 游戏",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "gamescopeAdditionalOptions": "额外选项",
         "gamescopeDisplay": "筛选",
         "legacyGraphics": "图形",
-        "umu": "UMU (Proton)",
         "anticheat": "反作弊运行时库",
-        "eosOverlay": "EOS Overlay",
         "gamescopeUpscaling": "正在超采样",
         "gamescopeLimiter": "帧率限制",
         "legacySync": "同步"
@@ -1523,9 +1495,7 @@
     "console": {
       "sort": {
         "label": "排序",
-        "last_played": "最近游玩",
-        "alpha_asc": "A → Z",
-        "alpha_desc": "Z → A"
+        "last_played": "最近游玩"
       },
       "cancel": {
         "hintSuffix": "持续 3 秒后退出",
@@ -1565,8 +1535,7 @@
         "title": "安装游戏",
         "wineLoading": "加载中……",
         "path": "安装到",
-        "wineMissing": "未选择路径",
-        "wine": "Wine"
+        "wineMissing": "未选择路径"
       },
       "removeFromQueue": {
         "message": "这款游戏已在下载队列中。是否从队列里移除？"
@@ -1995,7 +1964,6 @@
       "path": "选择安装路径",
       "path-not-writtable": "警告：路径可能不可写。",
       "space-after-install": "安装后",
-      "wineprefix": "WinePrefix",
       "wineversion": "Wine 版本",
       "anticheat-warning": {
         "cancel": "否",
@@ -2008,8 +1976,7 @@
       "flatpak-path-not-writtable": "错误：未授予此路径沙盒访问权限，可能发生数据丢失。",
       "tabs": {
         "dlcs": "DLC",
-        "installation": "停止安装",
-        "wine": "Wine"
+        "installation": "停止安装"
       }
     },
     "label": {
@@ -2164,7 +2131,6 @@
       }
     },
     "modifyInstall": {
-      "dlcsCollapsible": "DLC",
       "nodlcs": "无 DLC 可用",
       "redMod": {
         "collapsible": "REDmod 集成",
@@ -2214,7 +2180,6 @@
     "steam": {
       "data": {
         "achievements": "成就",
-        "dlc": "DLC",
         "installInfo": "下载大小",
         "launchOptions": "启动选项",
         "storeInfo": "系统信息"

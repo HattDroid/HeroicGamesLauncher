@@ -92,7 +92,7 @@ backendEvents.on('releasesInfoReady', (releasesInfo) => {
   if (!isWindows) void updateWineListsIfOutdated(releasesInfo)
 })
 
-addHandler('removeRecent', async (_event, appName) => removeRecentGame(appName))
+addHandler('removeRecent', (_event, appName) => removeRecentGame(appName))
 
 addHandler('getWikiGameInfo', async (e, title, appName, runner) =>
   getWikiGameInfo(getGame(appName, runner))

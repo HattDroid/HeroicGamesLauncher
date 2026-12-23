@@ -81,15 +81,9 @@
         "dxmt": {
           "message": "Lỗi tải DXMT! Kiểm tra kết nối của bạn!",
           "title": "Lỗi tải xuống DXMT"
-        },
-        "remove": {
-          "steam": {
-            "body": "Removing {{game}} from Steam failed with:{{newLine}} {{error}}"
-          }
         }
       },
       "no": "KHÔNG",
-      "ok": "OK",
       "protocol": {
         "install": {
           "not_installed": "Hiện tại chưa được cài đặt. Cài đặt nó?"
@@ -158,11 +152,7 @@
       "wineprefix": "Chọn thư mục WinePrefix",
       "yes": "CÓ",
       "dontShowAgain": "Không hiển thị lại",
-      "choose-nile-binary": "Chọn Nile binary",
-      "cancel": "Cancel",
-      "saveConflict": {
-        "cancel": "Cancel"
-      }
+      "choose-nile-binary": "Chọn Nile binary"
     },
     "button": {
       "cancel": "Hủy",
@@ -173,7 +163,6 @@
     "controller": {
       "hints": {
         "back": "Lùi",
-        "backspace": "Backspace",
         "close_dialog": "Đóng hộp thoại",
         "close_keyboard": "Đóng bàn phím",
         "close_options": "Đóng Tùy Chọn",
@@ -191,7 +180,6 @@
         "exit": "Thoát"
       }
     },
-    "docs": "Tài Liệu",
     "download-manager": {
       "install-type": {
         "install": "Cài Đặt",
@@ -204,8 +192,7 @@
       "queue": {
         "end-time": "Hoàn thành lúc",
         "queue-time": "Đã thêm vào lúc",
-        "type": "Kiểu",
-        "status": "Status"
+        "type": "Kiểu"
       },
       "title": "Tải Xuống"
     },
@@ -215,9 +202,7 @@
     },
     "error": {
       "back-to-library": "Trở lại thư viện",
-      "version-caption": "Phiên bản Zero",
       "context": {
-        "error": "Error",
         "store": "Cửa Hàng"
       },
       "unknown-error": "Lỗi chưa xác định"
@@ -226,16 +211,13 @@
     "game": {
       "store": "Cửa Hàng",
       "title": "Tiêu Đề Trò Chơi",
-      "modify": "Sửa Đổi Cài Đặt",
-      "settings": "Game settings"
+      "modify": "Sửa Đổi Cài Đặt"
     },
     "generic": {
       "library": {
         "refresh": "Làm Mới Thư Viện"
       },
-      "abort": "Giới thiệu",
-      "install": "Install",
-      "uninstall": "Uninstall"
+      "abort": "Giới thiệu"
     },
     "globalSettings": "Cài Đặt Chung",
     "header": {
@@ -329,10 +311,7 @@
         "upscaleWidth": "Độ phân giải chiều rộng được sử dụng bởi gamescope. Tỷ lệ khung hình 16:9 được giả định."
       },
       "wine-wayland": "Trình điều khiển thử nghiệm Wine-Wayland cho phép trò chơi chạy nguyên bản theo giao thức hiển thị Wayland. Việc kích hoạt có thể làm hỏng một số trò chơi.",
-      "WoW64": "Chế độ Wine WoW64 cho phép các trò chơi Windows 32 bit chạy trên Wine 64 bit. Việc kích hoạt có thể cải thiện hiệu suất nhưng cũng có thể làm hỏng các trò chơi 32 bit cũ hơn.",
-      "nvidiaprime": {
-        "details": "Use dedicated graphics card to render game on multi-GPU systems. Only needed on gaming laptops or desktops that use a headless GPU for rendering (NVIDIA Optimus, AMD CrossFire)"
-      }
+      "WoW64": "Chế độ Wine WoW64 cho phép các trò chơi Windows 32 bit chạy trên Wine 64 bit. Việc kích hoạt có thể cải thiện hiệu suất nhưng cũng có thể làm hỏng các trò chơi 32 bit cũ hơn."
     },
     "info": {
       "app": {
@@ -382,14 +361,12 @@
       "alternative_method": "Phương Thức Đăng Nhập Thay Thế",
       "message": "Đăng nhập với nền tảng của bạn. Bạn có thể đăng nhập vào nhiều nền tảng cùng một lúc.",
       "old-mac": "Phiên bản macOS của bạn là {{version}}. Cần có macOS 12 hoặc mới hơn để đăng nhập.",
-      "button": "Log in",
       "logout_confirm": {
         "message": "Xác nhận đăng xuất?",
         "title": "Đăng xuất"
       },
       "title_amazon": "Trò Chơi Amazon",
-      "title_epic": "Epic Game",
-      "title_gog": "GOG"
+      "title_epic": "Epic Game"
     },
     "message": {
       "sync": "Đồng Bộ Hóa Hoàn Tất",
@@ -478,7 +455,6 @@
       "wrapper": {
         "args": "Đối Số",
         "arguments_example": "Ví dụ về đối số: --arg; --extra-file=\"đường dẫn tập tin/với/dấu cách\"",
-        "exe": "Wrapper",
         "placeHolderKey": "Wrapper Mới",
         "placeHolderValue": "Đối Số Wrapper",
         "title": "Lệnh Wrapper:"
@@ -658,7 +634,6 @@
       "select_theme": "Chọn Chủ Đề",
       "showfps": "Hiển Thị FPS (DX9, 10 và 11)",
       "start-in-tray": "Thu Nhỏ Khi Khởi Động",
-      "winecrossoverbottle": "CrossOver Bottle",
       "wineprefix": "Thư Mục WinePrefix",
       "wineversion": "Phiên bản Wine",
       "autoUpdateGames": "Tự động cập nhật trò chơi",
@@ -680,17 +655,13 @@
         "label": "Cho phép cài đặt các trò chơi có chống gian lận bị hỏng hoặc bị từ chối"
       },
       "before-launch-script-path": "Chọn tập lệnh để chạy trước khi trò chơi được khởi chạy",
-      "custom_css": {
-        "warning": "Cảnh báo: điều này áp dụng cho toàn bộ giao diện người dùng. Điều đó có nghĩa là kiểu dáng sai có thể khiến Zero không thể sử dụng được. Nếu cần, bạn có thể thay đổi cài đặt theo cách thủ công trong `~/.config/heroic/config.json`. KHÔNG sao chép kiểu từ các nguồn mà bạn không tin tưởng."
-      },
       "disablePlaytimeSync": "Vô hiệu hóa đồng bộ hóa thời gian chơi",
       "disableUMU": "Tắt umu",
       "download-proton-steam": "Tải GE-Proton về thư mục Steam",
       "dxfpslimit": "Giới Hạn FPS Của Trò Chơi DirectX",
       "experimental_features": {
         "cometSupport": "Hỗ trợ Comet",
-        "enableHelp": "Thành phần trợ giúp",
-        "enableNewDesign": "Thiết kế mới"
+        "enableHelp": "Thành phần trợ giúp"
       },
       "frameless-window": {
         "confirmation": {
@@ -734,15 +705,11 @@
         "selectExe": "Chọn file EXE"
       },
       "alt-aurelia-bin": "Chọn Legendary binary thay thế để sử dụng",
-      "steamLaunchTarget": {
-        "downloadBuild": "Download"
-      },
       "aurelia-idle-timeout-never": "Không Bao Giờ"
     },
     "settings": {
       "battlEyeRuntime": {
-        "installing": "Đang cài đặt BattlEye Runtime...",
-        "name": "BattlEye AntiCheat Runtime"
+        "installing": "Đang cài đặt BattlEye Runtime..."
       },
       "clear-cache": "Xóa Bộ Nhớ Đệm Của Zero",
       "copiedToClipboard": "Đã sao chép vào Bộ Nhớ Tạm!",
@@ -753,8 +720,7 @@
           "message": "Cần có GameMode để thời gian chạy EAC hoạt động trên Flatpak. Bạn có muốn kích hoạt nó bây giờ không?",
           "title": "Yêu cầu GameMode"
         },
-        "installing": "Đang cài đặt EAC Runtime...",
-        "name": "EasyAntiCheat Runtime"
+        "installing": "Đang cài đặt EAC Runtime..."
       },
       "gameMode": {
         "eacRuntimeEnabled": {
@@ -772,7 +738,6 @@
         "log": "Nhật Ký",
         "other": "Khác",
         "sync": "Đồng Bộ Hóa Lưu Trữ Đám Mây",
-        "gamescope": "Gamescope",
         "systemInformation": "Thông Tin Hệ Thống",
         "categories": "Phân Loại"
       },
@@ -807,15 +772,12 @@
         "copyToClipboard": "Sao chép vào bộ nhớ tạm",
         "cpu": "CPU:",
         "gpu": "GPU:",
-        "gpuDriver": "Driver: {{driverVersion}}",
-        "gpuWithNumber": "GPU {{number}}:",
         "memory": "Bộ Nhớ:",
         "os": "Hệ Điều Hành:",
         "osNameFlatpak": "{{osName}} (bên trong Flatpak)",
         "osVersion": "Phiên bản {{versionNumber}}",
         "software": "Phần mềm:",
-        "systemModel": "Mô Hình Hệ Thống:",
-        "steamDeck": "Steam Deck {{model}}"
+        "systemModel": "Mô Hình Hệ Thống:"
       },
       "custom_css": {
         "title": "Kiểu CSS Tùy Chỉnh"
@@ -828,19 +790,12 @@
       },
       "launchOptions": "Tùy chọn khởi chạy",
       "section": {
-        "downloads": "Downloads",
         "experimental": "Tính Năng Thử Nghiệm",
         "launch": "Tùy chọn khởi chạy",
         "wineTools": "Công cụ",
         "amazon": "Trò Chơi Amazon",
         "epic": "Epic Game",
-        "gog": "GOG",
         "gamescopeAdditionalOptions": "Tùy Chọn Bổ Sung"
-      },
-      "gamepad": {
-        "button": {
-          "back": "Back"
-        }
       }
     },
     "Settings": "Cài Đặt",
@@ -896,10 +851,8 @@
         "not-found": "Không tìm thấy phiên bản Wine nào. Vui lòng nhấp vào biểu tượng làm mới để thử lại.",
         "title": "Trình Quản Lý Wine (thử nghiệm)",
         "unzipping": "Đang Giải Nén",
-        "update": "Update",
         "settings": "Cài đặt"
       },
-      "release": "Release Date",
       "size": "Kích Thước",
       "notes": "Ghi chú"
     },
@@ -984,8 +937,7 @@
     },
     "discounts": {
       "filters": {
-        "ageRatingAll": "Tất cả",
-        "platform": "Platform"
+        "ageRatingAll": "Tất cả"
       },
       "sidebar": "Chi tiết",
       "tabs": {
@@ -1007,13 +959,10 @@
       },
       "launching": "Ra Mắt",
       "filter": {
-        "sideload": "Other",
         "all": "Tất cả"
       },
       "games": "Game đã cài",
       "install": {
-        "platform": "Platform",
-        "title": "Install game",
         "wineLoading": "Loading",
         "path": "Install",
         "wineMissing": "Chưa chọn thư mục"
@@ -1021,15 +970,11 @@
     },
     "next": "Tiếp",
     "common": {
-      "add": "Thêm",
-      "cancel": "Cancel",
-      "warning": "Warning"
+      "add": "Thêm"
     },
     "General": "Tổng quan",
     "cloudSync": {
-      "back": "Back",
       "button": {
-        "download": "Download",
         "sync": "Đồng bộ",
         "upload": "Tải lên"
       },
@@ -1043,16 +988,12 @@
       "action": {
         "browse": "Duyệt"
       },
-      "back": "Back",
       "close": "Đóng",
       "installed-games": "Game đã cài",
       "next": "Tiếp",
-      "per-game": "Game settings",
-      "platform": "Platform",
       "stage": {
         "credentials": "Đăng nhập cửa hàng",
-        "globalSettings": "Cài đặt chung",
-        "perGameSettings": "Game settings"
+        "globalSettings": "Cài đặt chung"
       },
       "step3": {
         "title": "Cài đặt chung"
@@ -1064,16 +1005,13 @@
         "title": "Đăng nhập cửa hàng"
       },
       "step6": {
-        "prefixPath": "Wine Prefix",
         "wine-downloadable": "Download"
       },
       "steps": {
         "credentials": "Đăng nhập cửa hàng",
         "done": "Xong",
-        "global-settings": "Cài đặt chung",
-        "per-game": "Game settings"
+        "global-settings": "Cài đặt chung"
       },
-      "summaryValue": "Value",
       "version": "Phiên bản Zero",
       "wine-versions": "Phiên bản Wine"
     },
@@ -1150,7 +1088,6 @@
         "force_download_warning": "Các bản lưu cục bộ sẽ bị xóa. Bạn có muốn tiếp tục không?",
         "force_upload_warning": "Lưu trữ trên đám mây sẽ bị ghi đè. Bạn có muốn tiếp tục không?"
       },
-      "ok": "OK",
       "offline_warning": {
         "message": "Trò chơi có thể không hoạt động như ý khi ngoại tuyến. Bạn có muốn chơi không?"
       },
@@ -1188,7 +1125,6 @@
       "favourite": "Thêm vào mục ưa thích",
       "unfavourite": "Xóa khỏi mục ưa thích",
       "backToLibrary": "Trở lại thư viện",
-      "back": "Back",
       "next": "Tiếp",
       "skip-installer": {
         "title": "Bỏ Qua"
@@ -1227,7 +1163,6 @@
       "about": "Giới thiệu",
       "detailsSection": "Chi Tiết",
       "appLogoAlt": "Zero Game Launcher",
-      "info": "Info",
       "installation": "Dừng quá trình cài đặt"
     },
     "gamecard": {
@@ -1266,14 +1201,12 @@
       "path": "Chọn Đường Dẫn Cài Đặt",
       "path-not-writtable": "Cảnh báo: đường dẫn có thể không ghi được.",
       "space-after-install": "Sau Khi Cài Đặt",
-      "wineprefix": "WinePrefix",
       "wineversion": "Phiên bản Wine",
       "anticheat-warning": {
         "cancel": "Không",
         "disabled_installation": "Trò chơi này sử dụng chống gian lận không tương thích với hệ điều hành của bạn hoặc nhà phát triển trò chơi không kích hoạt hỗ trợ. Điều này có nghĩa là các tính năng nhiều người chơi sẽ không hoạt động và bạn (hoặc nhóm Zero) không thể làm gì với điều đó.<br /><br />Để cài đặt trò chơi này và dùng thử, hãy đi tới Cài đặt, Nâng cao và chọn tùy chọn cho phép cài đặt các trò chơi có tính năng chống gian lận bị hỏng hoặc bị từ chối.<br /><br />Lưu ý rằng không có giải pháp nào cho vấn đề này và bạn sẽ có nguy cơ bị cấm trong trò chơi.",
         "install_anyway": "Có (Tôi hiểu rằng tính năng nhiều người chơi sẽ không hoạt động)",
         "multiplayer_message": "Hỗ trợ chống gian lận bị hỏng hoặc bị từ chối. Trò chơi có thể mở nhưng tính năng nhiều người chơi sẽ không hoạt động. Bạn có muốn cài đặt nó không?",
-        "ok": "Ok",
         "title": "Chống Gian Lận Bị Hỏng/Từ Chối"
       },
       "flatpak-path-not-writtable": "Lỗi: Quyền truy cập sandbox không được cấp cho đường dẫn này, mất dữ liệu sẽ xảy ra.",
@@ -1306,9 +1239,7 @@
     "not_logged_in": {
       "epic": "Bạn chưa đăng nhập bằng tài khoản Epic trong Zero. Không sử dụng trang cửa hàng để đăng nhập, thay vào đó hãy nhấp vào nút sau:",
       "gog": "Bạn chưa đăng nhập bằng tài khoản GOG trong Zero. Không sử dụng trang cửa hàng để đăng nhập, thay vào đó hãy nhấp vào nút sau:",
-      "login": "Log in",
       "title": "Bạn CHƯA đăng nhập",
-      "amazon": "You are not logged in with an Epic account in Zero. Don't use the store page to login, click the following button instead:",
       "zoom": "Bạn chưa đăng nhập bằng tài khoản Zoom trong Zero. Không sử dụng trang cửa hàng để đăng nhập, thay vào đó hãy nhấp vào nút sau:"
     },
     "report_problem": "Báo cáo sự cố khi chạy game này",
@@ -1369,8 +1300,7 @@
     "specs": {
       "minimum": "Thu Nhỏ",
       "recommended": "Đề Xuất",
-      "notes": "Ghi chú",
-      "other": "Other"
+      "notes": "Ghi chú"
     },
     "status": {
       "gameNotAvailable": "Trò chơi không có sẵn",
@@ -1414,8 +1344,7 @@
       "store": "Trang Cửa Hàng",
       "verify": "Kiểm Tra và Sửa Chữa",
       "logs": "Nhật ký",
-      "categories": "Phân Loại",
-      "options": "Options"
+      "categories": "Phân Loại"
     },
     "help": {
       "cloud_save_unsupported": "Trò chơi này không hỗ trợ lưu vào đám mây. Thông tin này được cung cấp bởi các nhà phát triển trò chơi. Một số trò chơi triển khai hệ thống lưu trữ đám mây của riêng họ",
@@ -1435,7 +1364,6 @@
       }
     },
     "modifyInstall": {
-      "dlcsCollapsible": "DLC",
       "nodlcs": "Không có DLC",
       "redMod": {
         "collapsible": "Tích Hợp REDmod",
@@ -1453,14 +1381,10 @@
     "open-saves-folder": "Mở thư mục lưu",
     "edit-game": {
       "advanced": "Nâng cao",
-      "placeholder": {
-        "image": "Paste an Image URL here"
-      },
       "title": "Sửa đổi App/Game"
     },
     "steam": {
       "data": {
-        "dlc": "DLC",
         "installInfo": "Kích thước tải",
         "launchOptions": "Tùy chọn khởi chạy"
       }

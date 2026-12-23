@@ -13,7 +13,6 @@ function EmptyLibraryMessage() {
   if (allGames.length) {
     return (
       <EmptyState
-        className="noResultsMessage"
         glyph={SearchX}
         title={t('emptyLibrary.noResultsTitle')}
         description={t('emptyLibrary.noResults')}
@@ -23,7 +22,6 @@ function EmptyLibraryMessage() {
 
   return (
     <EmptyState
-      className="noResultsMessage"
       glyph={LibraryBig}
       title={t('emptyLibrary.title')}
       description={

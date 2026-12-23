@@ -20,6 +20,7 @@ async function request<T>(
 ): Promise<T> {
   const { data } = await axios.get<SGDBResponse<T>>(`${SGDB_API_URL}/${path}`, {
     params,
+    timeout: 15_000,
     headers: { Authorization: `Bearer ${apiKey}`, 'User-Agent': userAgent }
   })
   if (!data.success) {

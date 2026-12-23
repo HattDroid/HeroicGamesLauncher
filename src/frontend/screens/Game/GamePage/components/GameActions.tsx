@@ -38,7 +38,6 @@ const SettingsButton = ({ gameInfo }: SettingsButtonProps) => {
     <Tooltip content={label}>
       <Button
         variant="ghost"
-        className="settings-icon"
         aria-label={label}
         onClick={() => openGameSettingsModal(gameInfo)}
         icon={<Icon glyph={Settings} size="lg" />}
@@ -103,7 +102,7 @@ const DotsMenu = ({ gameInfo, handleUpdate }: DotsMenuProps) => {
           />
         </Tooltip>
 
-        <div className="gameToolsWrapper" onClick={() => setShowMenu(false)}>
+        <div onClick={() => setShowMenu(false)}>
           <GameSubMenu
             appName={appName}
             isInstalled={is_installed}

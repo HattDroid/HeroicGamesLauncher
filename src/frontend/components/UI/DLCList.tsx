@@ -1,4 +1,4 @@
-import { LoaderCircle } from 'lucide-react'
+import { Download, LoaderCircle, Trash2, X } from 'lucide-react'
 import React, { useContext, useEffect, useState } from 'react'
 import { DLCInfo } from 'common/types/legendary'
 import { useTranslation } from 'react-i18next'
@@ -8,9 +8,6 @@ import { GameInfo, Runner } from 'common/types'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { hasProgress } from 'frontend/state/InstallProgress'
-import DownIcon from 'frontend/assets/down-icon.svg?react'
-import StopIcon from 'frontend/assets/stop-icon.svg?react'
-import StopIconAlt from 'frontend/assets/stop-icon-alt.svg?react'
 import { SvgButton } from './basics'
 
 type DLCProps = {
@@ -98,11 +95,11 @@ const DLC = ({ dlc, runner, mainAppInfo, onClose }: DLCProps) => {
             title={`${label} (${title})`}
           >
             {isInstalling ? (
-              <StopIconAlt />
+              <X color="var(--status-warning)" />
             ) : isInstalled ? (
-              <StopIcon />
+              <Trash2 color="var(--status-danger)" />
             ) : (
-              <DownIcon />
+              <Download color="var(--status-info)" />
             )}
           </SvgButton>
         )}

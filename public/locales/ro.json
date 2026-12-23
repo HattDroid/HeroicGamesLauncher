@@ -4,7 +4,6 @@
       "all_tiles_in_color": "Afișați toate titlurile de joc în culori",
       "fonts": "Fonturi",
       "title": "Accesibilitate",
-      "zoom": "Zoom",
       "actions_font_family_default": "Actions Font Family (Default:{{fontFamily}})",
       "content_font_family_default": "Familia fontului de conținut (Implicit:{{fontFamily}})",
       "disable_animations": "Dezactivează animațiile UI",
@@ -62,10 +61,8 @@
           "message": "Mesaj de eroare generic",
           "title": "Selectează EXE-ul pentru rulare"
         },
-        "launchAborted": "Launch aborted",
         "title": "Eroare",
         "uncaught-exception": {
-          "message": "A uncaught exception occured:{{newLine}}{{error}}{{newLine}}{{newLine}} Report the exception on our Github repository.",
           "title": "A avut loc o excepție neprinsă!"
         },
         "winetricks": {
@@ -110,9 +107,7 @@
       },
       "shortcuts": {
         "message": "Scurtăturile au fost create pe Desktop și pe meniul Start",
-        "message-mac": "Shortcuts were created on the Applications folder",
         "message-remove": "Comenzile rapide au fost eliminate din Desktop și din meniul Start",
-        "message-remove-mac": "Shortcuts were removed from the Applications folder",
         "title": "Scurtături"
       },
       "sync": {
@@ -153,33 +148,24 @@
       "wineprefix": "Selectați folderul WinePrefix",
       "yes": "DA",
       "dontShowAgain": "Nu mai arăta",
-      "choose-nile-binary": "Selectați binarul Nil",
-      "cancel": "Cancel",
-      "saveConflict": {
-        "cancel": "Cancel"
-      }
+      "choose-nile-binary": "Selectați binarul Nil"
     },
     "button": {
-      "cancel": "Cancel",
       "continue": "Continua",
       "close": "Închide"
     },
     "controller": {
       "hints": {
         "back": "Negru",
-        "backspace": "Backspace",
         "close_dialog": "Închide caseta de dialog",
         "close_keyboard": "Închideți tastatura",
-        "close_options": "Close Options",
         "game_details": "Detalii joc",
         "game_settings": "Setările jocului",
         "install_game": "Instalează jocul",
         "move_cursor": "Mutați cursorul",
         "open_virtual_keyboard": "Deschideți tastatura virtuală",
-        "options": "Options",
         "play_game": "Joaca jocul",
         "scroll": "Sul",
-        "select": "Select",
         "space": "Spaţiu",
         "update_game": "Actualizați jocul",
         "exit": "Ieșire",
@@ -189,48 +175,29 @@
         "search": "Caută"
       }
     },
-    "docs": "Documentație",
     "download-manager": {
-      "install-type": {
-        "install": "Install",
-        "update": "Update"
-      },
-      "label": {
-        "speed": "Download"
-      },
-      "link": "Downloads",
       "queue": {
-        "end-time": "Finished at",
-        "queue-time": "Added at",
-        "type": "Type",
         "status": "Stare"
-      },
-      "title": "Downloads"
+      }
     },
     "epic": {
       "offline-notification-body": "Este posibil ca serviciile online să nu funcționeze complet, deoarece serverele Epic Games sunt offline!",
       "offline-notification-title": "deconectat"
     },
     "error": {
-      "context": {
-        "error": "Error",
-        "store": "Store"
-      },
       "unknown-error": "Eroare Necunoscută"
     },
     "favourites": "Favorite",
     "game": {
       "store": "Magazin",
       "title": "Titlul jocului",
-      "modify": "Modifică Instalarea",
-      "settings": "Game Settings"
+      "modify": "Modifică Instalarea"
     },
     "generic": {
       "library": {
         "refresh": "Actualizează biblioteca"
       },
       "abort": "Despre",
-      "install": "Install",
       "uninstall": "Dezinstalează"
     },
     "globalSettings": "Setări Globale",
@@ -242,7 +209,6 @@
     },
     "help": {
       "amdfsr": "FSR de la AMD ajută la creșterea ratei de cadre prin creșterea rezoluțiilor mai mici în modul Ecran complet. Calitatea imaginii crește de la 5 la 1 cu prețul unei ușoare atingeri de performanță. Activarea poate îmbunătăți performanța.",
-      "custom_themes_wiki": "Check the Wiki for more details on adding custom themes. Click here.",
       "dxvk": "DXVK este un strat translațional bazat pe Vulkan pentru jocurile DirectX 9, 10 și 11. Activarea poate îmbunătăți compatibilitatea. Poate cauza probleme în special pentru jocurile DirectX mai vechi.",
       "esync": "Esync își propune să reducă supraîncărcarea serverului de vin în jocurile care necesită un proces intensiv. Activarea poate îmbunătăți performanța.",
       "fsync": "Fsync își propune să reducă supraîncărcarea serverului de vin în jocurile care necesită un proces intensiv. Activarea poate îmbunătăți performanța pe nucleele Linux acceptate.",
@@ -261,9 +227,6 @@
         "part7": " pentru a sări peste lansatorul în unele jocuri, etc."
       },
       "preferSystemLibs": "Versiunile personalizate de vin (Wine-GE, Wine-Lutris) sunt livrate cu dependențele lor de bibliotecă. Prin activarea acestei opțiuni, aceste biblioteci livrate vor fi ignorate și Wine va încărca biblioteci de sistem. Avertizare! Pot apărea probleme dacă dependențele nu sunt îndeplinite.",
-      "steam_path": {
-        "info": "This path lets Zero determine what version of Proton Steam uses, for adding non-Steam games to Steam."
-      },
       "steamruntime": "Biblioteci personalizate furnizate de Steam pentru a ajuta la rularea jocurilor Linux și Windows (Proton). Activarea ar putea îmbunătăți compatibilitatea.",
       "sync": {
         "part1": "Zero încearcă să ghicească folderul de salvare corect și acest lucru va funcționa în majoritatea cazurilor. În cazul în care folderul este greșit, utilizați caseta de înlocuire pentru a-l schimba.",
@@ -280,10 +243,8 @@
       "title": {
         "login": "Autentificare",
         "settings": "Setări",
-        "downloadManager": "Download Manager",
         "library": "Bibliotecă"
       },
-      "dxfpslimit": "Sets a frame rate cap for DXVK games",
       "advertiseAvxForRosetta": "Activează suportul de instrucțiuni AVX când rulezi jocuri Windows prin Rosetta pe chip-uri Apple Silicon. Acestea ar putea fi necesare pentru unele jocuri precum Death Stranding care necesită suport AVX.",
       "button": {
         "close": "Închide Help",
@@ -314,11 +275,7 @@
     },
     "info": {
       "app": {
-        "click-to-see-changelog": "Click to see changelog",
         "version": "Versiune eroică"
-      },
-      "save-sync": {
-        "searching": "Trying to detect the correct save folder (click to cancel)"
       },
       "settings": "Setările sunt salvate automat",
       "version": "Versiune Wine"
@@ -337,9 +294,6 @@
         "details": "Detalii"
       }
     },
-    "label": {
-      "loading": "Loading"
-    },
     "library": {
       "sortAscending": "Sortare ascendentă",
       "sortByStatus": "Sortați după Stare",
@@ -355,15 +309,11 @@
       "website": "Se încarcă site-ul web"
     },
     "login": {
-      "alternative_method": "Alternative Login Method",
-      "message": "Login with your platform. You can login to more than one platform at the same time.",
       "button": "Autentificare",
       "logout_confirm": {
         "message": "Sigur doriți să vă deconectați?",
         "title": "Deconectare"
-      },
-      "title_amazon": "Amazon Games",
-      "title_epic": "Epic Games"
+      }
     },
     "message": {
       "sync": "Sincronizare Completă",
@@ -414,13 +364,6 @@
         "paused": "Actualizare întreruptă"
       }
     },
-    "offline-message": {
-      "hint": "We are checking the connectivity against:{{newline}}github.com,{{newline}}gog.com and{{newline}}store.epicgames.com",
-      "ignore": "Ignore",
-      "offline": "Offline",
-      "offline-retry-in": "Offline. Retrying in {{seconds}} seconds.",
-      "retrying": "Retrying"
-    },
     "options": {
       "advanced": {
         "key": "Nume variabilă",
@@ -456,12 +399,9 @@
       "legendary-version": "Versiune Legendary: ",
       "nile-version": "Versiunea Nile: "
     },
-    "Other": "Other",
     "placeholder": {
       "alt-gogdl-bin": "Se utilizează binarul GOGDL încorporat...",
       "alt-legendary-bin": "Folosind binarul Legendary încorporat...",
-      "custom_themes_path": "Select the path to look for custom CSS files",
-      "dxvkfpsvalue": "Positive integer value (e.g. 30, 60, ...)",
       "egs-prefix": "Prefixul unde este instalat EGS",
       "prefered_language": "Cod de 2 caractere (adică: „en” sau „fr”)",
       "alt-nile-bin": "Folosind binarul Nile încorporat...",
@@ -473,23 +413,12 @@
       "win": "Windows",
       "browser": "Browser"
     },
-    "please-wait": "Please wait...",
     "progress": "Progres",
-    "queue": {
-      "label": {
-        "clear": "Clear List",
-        "downloading": "Downloading",
-        "empty": "Nothing to download",
-        "finished": "Completed",
-        "queued": "Queued"
-      }
-    },
     "Recent": "Jocuri Recente",
     "search": "Introdu numele jocului aici...",
     "setting": {
       "adddesktopshortcuts": "Adăugați automat comenzi rapide pe desktop",
       "addgamestostartmenu": "Adăugați jocuri în meniul Start automat",
-      "addgamestosteam": "Add games to Steam automatically",
       "alt-gogdl-bin": "Alegeți un Legendary Binary alternativ pe care să îl utilizați",
       "alt-legendary-bin": "Alegeți un Legendary Binary alternativ pe care să îl utilizați",
       "autodxvk": "Instalare/Actualizare automată DXVK în Prefix",
@@ -497,7 +426,6 @@
       "autovkd3d": "Instalare/Actualizare automată DXVK/VKD3D în Prefix",
       "change-target-exe": "Selectați un EXE alternativ pentru a rula",
       "crossover-version": "Versiune crossover",
-      "custom_themes_path": "Custom Themes Path",
       "customWineProton": "Căi personalizate pentru Wine/Proton",
       "darktray": "Utilizați Tray Icon întunecat",
       "default-install-path": "Calea de instalare implicită",
@@ -533,7 +461,6 @@
       "FsrSharpnessStrenght": "Forța de claritate FSR",
       "fsync": "Activați Fsync",
       "gamemode": "Utilizați GameMode (Feral GameMode trebuie instalat)",
-      "hideChangelogsOnStartup": "Don't show changelogs on Startup",
       "language": "Alegeți Limba aplicației",
       "library_top_option": {
         "disabled": "Dezactivat",
@@ -573,14 +500,11 @@
         "title": "Rulați EXE pe Prefix"
       },
       "savefolder": {
-        "not-found": "Save folder not found, please select it manually (click to retry)",
-        "placeholder": "Selectați folderul exact de salvare a jocurilor",
-        "warning": "Please check twice if the path is correct (click to retry)"
+        "placeholder": "Selectați folderul exact de salvare a jocurilor"
       },
       "select_theme": "Selectează tema",
       "showfps": "Afișați FPS (DX9, 10 și 11)",
       "start-in-tray": "Pornește minimizat",
-      "winecrossoverbottle": "CrossOver Bottle",
       "wineprefix": "dosar WinePrefix",
       "wineversion": "Versiune Wine",
       "autoUpdateGames": "Actualizați automat jocurile",
@@ -594,27 +518,21 @@
       "tools": {
         "selectExe": "Selectați EXE"
       },
-      "steamLaunchTarget": {
-        "downloadBuild": "Download"
-      },
       "aurelia-idle-timeout-never": "Niciodată"
     },
     "settings": {
       "battlEyeRuntime": {
-        "installing": "Se instalează BattlEye Runtime...",
-        "name": "BattlEye AntiCheat Runtime"
+        "installing": "Se instalează BattlEye Runtime..."
       },
       "clear-cache": "Goliți memoria cache eroică",
       "copiedToClipboard": "Copiat în Clipboard!",
       "copyToClipboard": "Copiați toate setările în Clipboard",
-      "default_hint": "Changes in this section only apply as default values when installing games. If you want to change the settings of an already installed game, use the Settings button in the game page.",
       "eacRuntime": {
         "gameModeRequired": {
           "message": "GameMode este necesar pentru ca EAC runtime să funcționeze pe Flatpak. Doriți să-l activați acum?",
           "title": "GameMode necesar"
         },
-        "installing": "Se instalează EAC Runtime...",
-        "name": "EasyAntiCheat Runtime"
+        "installing": "Se instalează EAC Runtime..."
       },
       "gameMode": {
         "eacRuntimeEnabled": {
@@ -627,8 +545,6 @@
       },
       "navbar": {
         "advanced": "Avansat",
-        "games_settings_defaults": "Game Defaults",
-        "general": "General",
         "log": "Buturuga",
         "other": "Altele",
         "sync": "Salvare-Sincronizare",
@@ -638,8 +554,7 @@
       "reset-app": "Resetează eroic",
       "advanced": {
         "clearCache": {
-          "help8": "Jocuri instalate",
-          "help9": "Game Settings"
+          "help8": "Jocuri instalate"
         },
         "resetApp": {
           "help": "Sigur doriți să resetați Zero? Acest lucru va elimina toate setările și stocarea în cache, dar nu va elimina jocurile dvs. instalate sau acreditările Epic. Versiunile portabile (AppImage, WinPortable, ...) ale Zero trebuiesc restartate manual după aceea."
@@ -647,11 +562,7 @@
       },
       "launchOptions": "Opțiuni de Lansare...",
       "section": {
-        "downloads": "Downloads",
-        "launch": "Opțiuni de Lansare...",
-        "wineVersion": "Wine",
-        "amazon": "Amazon Games",
-        "epic": "Epic Games"
+        "launch": "Opțiuni de Lansare..."
       },
       "gamepad": {
         "button": {
@@ -692,10 +603,8 @@
       "add": "Adaugă"
     },
     "userselector": {
-      "logging_out": "Logging out",
       "logout": "Deconectare",
       "quit": "Părăsește",
-      "cancel": "Cancel",
       "quitMessage": "Esti sigur ca vrei sa renunti?"
     },
     "webview": {
@@ -710,10 +619,8 @@
       "actions": "Acțiune",
       "manager": {
         "link": "Manager de vinuri",
-        "not-found": "No Wine versions found. Please click the refresh icon to try again.",
         "title": "Manager de vinuri",
         "unzipping": "Dezarhivare",
-        "update": "Update",
         "settings": "Setări"
       },
       "release": "Data de lansare",
@@ -723,16 +630,9 @@
       "actions": "Acțiuni",
       "installDlcs": "Instalați toate DLC-urile",
       "noDlcFound": "Nu s-au găsit DLC",
-      "size": "Mărime",
-      "title": "Title"
-    },
-    "winetricks": {
-      "install": "Install",
-      "loading": "Loading"
+      "size": "Mărime"
     },
     "category-settings": {
-      "cancel": "Cancel",
-      "warning": "Warning",
       "add-new-category": "Adaugă o categorie nouă",
       "remove-category": "Șterge categoria",
       "delete-question": "Continuarea va șterge permanent această categorie și o va elimina de la toate jocurile. Doriți să continuați?",
@@ -767,13 +667,9 @@
     },
     "discounts": {
       "filters": {
-        "ageRatingAll": "Toate",
-        "platform": "Platform"
+        "ageRatingAll": "Toate"
       },
       "sidebar": "Detalii",
-      "tabs": {
-        "label": "Store"
-      },
       "titleMulti": "Detalii"
     },
     "steamgriddb": {
@@ -799,7 +695,6 @@
         "needsUpdate": "Necesită actualizare"
       },
       "filter": {
-        "sideload": "Other",
         "all": "Toate"
       },
       "empty": "Nu există jocuri instalate de afișat. Instalează mai întâi un joc.",
@@ -807,12 +702,10 @@
       "quitApp": "Ieși din aplicație",
       "loading": "Se încarcă biblioteca ta…",
       "install": {
-        "platform": "Platform",
         "wineLoading": "Loading",
         "path": "Instalează în",
         "title": "Instalează jocul",
-        "wineMissing": "Nici o cale selectată",
-        "wine": "Wine"
+        "wineMissing": "Nici o cale selectată"
       },
       "cancelInstall": {
         "title": "Anulezi instalarea?"
@@ -826,14 +719,11 @@
       }
     },
     "common": {
-      "add": "Adaugă",
-      "cancel": "Cancel",
-      "warning": "Warning"
+      "add": "Adaugă"
     },
     "cloudSync": {
       "back": "Negru",
       "button": {
-        "download": "Download",
         "sync": "Sincronizare",
         "upload": "Încărcați"
       },
@@ -847,7 +737,6 @@
       "back": "Negru",
       "close": "Închide",
       "installed-games": "Jocuri instalate",
-      "platform": "Platform",
       "stage": {
         "globalSettings": "Setări Globale"
       },
@@ -926,9 +815,6 @@
       "wineprefix": "Selectați folderul WinePrefix",
       "yes": "DA",
       "close": "Închide",
-      "warning": {
-        "title": "Warning"
-      },
       "ok": "O.K",
       "offline_warning": {
         "playAnyway": "Joacă oricum",
@@ -941,8 +827,7 @@
       "sync": {
         "force_download_warning": "Salvările locale vor fi șterse. Doriți să continuați?",
         "force_upload_warning": "Salvările din cloud vor fi suprascrise. Doriți să continuați?"
-      },
-      "cancel": "Cancel"
+      }
     },
     "button": {
       "add_to_favourites": "Adaugă la favorite",
@@ -981,8 +866,6 @@
     "game": {
       "downloadSize": "Dimensiune descărcare",
       "firstPlayed": "Prima dată jucat",
-      "getting-download-size": "Geting download size",
-      "getting-install-size": "Geting install size",
       "installSize": "Mărime Instalare",
       "language": "Limba",
       "lastPlayed": "Ultima Dată Jucat",
@@ -1018,12 +901,6 @@
       "noDescription": "fara descriere"
     },
     "hours": "Ore",
-    "how-long-to-beat": {
-      "completionist": "Completionist",
-      "main-plus-extras": "Main + Extras",
-      "main-story": "Main Story"
-    },
-    "howLongToBeat": "How Long To Beat",
     "info": {
       "canRunOffline": "Online Necesar",
       "installedPlatform": "Platformă instalată",
@@ -1043,10 +920,8 @@
       "path": "Selectați Calea de instalare",
       "path-not-writtable": "Atenție: este posibil ca calea să nu poată fi scrisă.",
       "space-after-install": "După instalare",
-      "wineprefix": "WinePrefix",
       "wineversion": "Versiune Wine",
       "anticheat-warning": {
-        "ok": "Ok",
         "cancel": "Nu",
         "disabled_installation": "Acest joc folosește software anticheat care nu este compatibil cu sistemul tău de operare sau suportul nu a fost activat de dezvoltatorii jocului. Asta înseamnă că funcțiile multiplayer nu vor funcționa, iar tu (sau echipa Zero) nu puteți face nimic în privința asta. <br /><br /> Pentru a instala acest joc și a-l încerca oricum, mergi la Setări, Avansat și bifează opțiunea de a permite instalarea jocurilor cu anticheat defect sau refuzat. <br /><br />Reține că nu există nicio soluție pentru asta și vei risca să fii restricționat (Ban Permanent) în joc.",
         "install_anyway": "Da (Ințeleg că funcțiile multiplayer nu vor funcționa)",
@@ -1055,8 +930,7 @@
       },
       "tabs": {
         "dlcs": "DLC-uri",
-        "installation": "Opriți instalarea",
-        "wine": "Wine"
+        "installation": "Opriți instalarea"
       },
       "steam": {
         "install-steam": "Mărime Instalare"
@@ -1064,7 +938,6 @@
     },
     "label": {
       "game": {
-        "third-party-game": "Third-Party Game NOT Supported",
         "not-installable-game": "Jocul NU este instalabil"
       },
       "playing": {
@@ -1076,34 +949,16 @@
       },
       "launching": "Lansare"
     },
-    "not_logged_in": {
-      "epic": "You are not logged in with an Epic account in Zero. Don't use the store page to login, click the following button instead:",
-      "gog": "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:",
-      "login": "Log in",
-      "title": "You are NOT logged in",
-      "amazon": "You are not logged in with an Epic account in Zero. Don't use the store page to login, click the following button instead:",
-      "zoom": "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:",
-      "humble-bundle": "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:"
-    },
     "report_problem": "Raportați o problemă la rularea acestui joc",
     "sdl": {
       "title": "Selectați componentele de instalat"
     },
-    "setting": {
-      "winecrossoverbottle": "CrossOver Bottle"
-    },
     "sideload": {
-      "field": {
-        "title": "Title"
-      },
       "info": {
-        "exe": "Select Executable",
-        "title": "Game/App Title",
         "broser": "URL browser"
       },
       "placeholder": {
         "image": "Lipește adresa URL a unei imagini sau selectează una de pe computer",
-        "title": "Add a title to your Game/App",
         "url": "Lipiți adresa URL a jocului aici"
       },
       "step": {
@@ -1113,16 +968,11 @@
       },
       "presets": {
         "step": {
-          "install": "Opriți instalarea",
-          "options": "Options"
+          "install": "Opriți instalarea"
         },
         "closing": {
           "cancel": "Continuați să instalați"
         },
-        "warning": {
-          "cancel": "Cancel"
-        },
-        "cancel": "Cancel",
         "installed": "Instalat",
         "add": "Adaugă",
         "badge-launcher": "Lansează"
@@ -1133,29 +983,21 @@
     },
     "specs": {
       "minimum": "Minim",
-      "recommended": "Recomandat",
-      "other": "Other"
+      "recommended": "Recomandat"
     },
     "status": {
-      "gameNotAvailable": "Game not available",
       "hasUpdates": "Versiune nouă disponibilă!",
       "installed": "Instalat",
       "installing": "Se Instalează",
       "moving": "Se mută instalarea, așteptați",
       "notinstalled": "Acest joc nu este instalat",
-      "notSupported": "Not supported",
-      "notSupportedGame": "Not Supported",
       "processing": "Se procesează fișierele, așteptați",
-      "queued": "Queued",
       "reparing": "Reparare joc, vă rugăm așteptați",
-      "this-game-uses-third-party": "This game uses third party launcher and it is not supported yet",
       "totalDownloaded": "Descărcat total",
-      "uninstalling": "Uninstalling",
       "updating": "Joc in curs de actualizare",
       "playing": "Joc",
       "syncingSaves": "Sincronizează Salvările",
       "launching": "Lansare",
-      "downloading": "Downloading",
       "extracting": "Extragerea",
       "gog-goodie": "Acest joc nu pare a fi instalabil. Verificați conținutul descărcabil pe https://gog.com/account",
       "goodie": "Nu se poate instala",
@@ -1176,8 +1018,7 @@
       "store": "Pagina magazinului",
       "verify": "Verificați și Reparați",
       "logs": "Bușteni",
-      "categories": "Categorii",
-      "options": "Options"
+      "categories": "Categorii"
     },
     "help": {
       "cloud_save_unsupported": "Acest joc nu acceptă salvări în cloud. Aceste informații sunt furnizate de dezvoltatorii jocului. Unele jocuri implementează propriul sistem de salvare în cloud.",
@@ -1186,12 +1027,6 @@
       },
       "title": {
         "gamePage": "Pagina jocului"
-      }
-    },
-    "queue": {
-      "label": {
-        "canceled": "Canceled",
-        "remove": "Remove from Downloads"
       }
     },
     "modifyInstall": {
@@ -1228,12 +1063,8 @@
         "installInfo": "Dimensiune descărcare"
       }
     },
-    "store_status_warning": {
-      "cancel": "Cancel"
-    },
     "scan-games": {
       "button": "Jocuri instalate",
-      "cancel": "Cancel",
       "title": "Jocuri instalate"
     }
   },
@@ -1244,18 +1075,13 @@
       "copy": "Copie",
       "copied": "Copiat!",
       "error": "Eroare, încercați un alt cod",
-      "loading": "Loading",
       "close": "Închide"
     },
     "message": {
-      "part1": "In order to log in and install your games, you first need to follow the steps below:",
       "part2": "Deschide",
       "part3": "Epic Store aici",
-      "part4": ", log in to your account and copy your",
       "part5": "numărul de informații authorization code",
-      "part6": "Paste your",
-      "part7": "număr authorization code",
-      "part8": "in the input box below and click on the login button."
+      "part7": "număr authorization code"
     },
     "welcome": "Bun venit!"
   }

@@ -371,7 +371,7 @@ export default function GamesSubmenu({
         </MenuItem>
         {!isSideloaded && storeUrl && (
           <NavLink
-            className="MenuItem MenuItem--default"
+            className="MenuItem"
             to={`/store-page?store-url=${encodeURIComponent(storeUrl)}`}
           >
             <span className="MenuItem__icon">

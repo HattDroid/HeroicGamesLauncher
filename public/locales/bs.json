@@ -5,18 +5,13 @@
       "fonts": "Fontovi",
       "title": "Pristupačnost",
       "zoom": "Povećanje",
-      "actions_font_family_default": "Actions Font Family (Default:",
-      "content_font_family_default": "Content Font Family (Default:",
       "section": {
         "library": "Biblioteka"
       }
     },
-    "add_game": "Add Game",
     "anticheat": {
-      "anticheats": "Anticheats",
       "reference": "Referenca",
       "source": "Izvor",
-      "status": "Status",
       "title": "Ova igra uključuje anticheat softver"
     },
     "box": {
@@ -30,7 +25,6 @@
       "choose-legendary-binary": "Izaberi Legendary binary",
       "customWine": "Izaberi Wine ili Proton binary",
       "default-install-path": "Izaberi osnovni put instalacije",
-      "default-steam-path": "Steam path.",
       "downloadNow": "Preuzeti sada",
       "error": {
         "add": {
@@ -54,13 +48,10 @@
           "title": "Čini se da je mapa za video igre izbrisana. Da li želite da uklonite igru sa liste instaliranih?"
         },
         "generic": {
-          "message": "generička poruka o grešci",
-          "title": "Select EXE to Run"
+          "message": "generička poruka o grešci"
         },
-        "launchAborted": "Launch aborted",
         "title": "Greška",
         "uncaught-exception": {
-          "message": "A uncaught exception occured:{{newLine}}{{error}}{{newLine}}{{newLine}} Report the exception on our Github repository.",
           "title": "Došlo je do neuhvaćenog izuzetka!"
         },
         "winetricks": {
@@ -89,18 +80,13 @@
           "title": "Resetujte Zero"
         }
       },
-      "runexe": {
-        "title": "Select EXE to Run"
-      },
       "select": {
         "button": "Izaberi",
         "exe": "Izaberi EXE"
       },
       "shortcuts": {
         "message": "Prečice su kreirane na radnoj površini i Start meniju",
-        "message-mac": "Shortcuts were created on the Applications folder",
         "message-remove": "Prečice su uklonjene sa radne površine i Start menija",
-        "message-remove-mac": "Shortcuts were removed from the Applications folder",
         "title": "Prečice"
       },
       "sync": {
@@ -136,79 +122,44 @@
       "wineprefix": "Izaberite WinePrefix mapu",
       "yes": "DA",
       "dontShowAgain": "Ne prikazuj ponovo",
-      "choose-nile-binary": "Odaberite binarni Nil",
-      "cancel": "Cancel",
-      "saveConflict": {
-        "cancel": "Cancel"
-      }
+      "choose-nile-binary": "Odaberite binarni Nil"
     },
     "button": {
-      "cancel": "Cancel",
       "continue": "Nastavi"
     },
     "controller": {
       "hints": {
         "back": "Nazad",
-        "backspace": "Backspace",
         "close_dialog": "Zatvori dijalog",
         "close_keyboard": "Zatvorite tastaturu",
-        "close_options": "Close Options",
         "game_details": "Detalji igre",
         "game_settings": "Postavke igre",
         "install_game": "Instaliraj igru",
         "move_cursor": "Pomeri kursor",
         "open_virtual_keyboard": "Otvorite virtuelnu tastaturu",
-        "options": "Options",
         "play_game": "Igrati igru",
-        "scroll": "Scroll",
-        "select": "Select",
         "space": "Prostor",
         "update_game": "Ažurirajte igru",
         "exit": "Izlaz"
       }
-    },
-    "docs": "Dokumentacija",
-    "download-manager": {
-      "install-type": {
-        "install": "Install",
-        "update": "Update"
-      },
-      "label": {
-        "speed": "Download"
-      },
-      "link": "Downloads",
-      "queue": {
-        "end-time": "Finished at",
-        "queue-time": "Added at",
-        "type": "Type",
-        "status": "Status"
-      },
-      "title": "Downloads"
     },
     "epic": {
       "offline-notification-body": "Online usluge možda neće raditi u potpunosti jer su Epic Games serveri van mreže!",
       "offline-notification-title": "van mreže"
     },
     "error": {
-      "version-caption": "Zero verzija",
-      "context": {
-        "error": "Error",
-        "store": "Store"
-      },
       "unknown-error": "Nepoznata greška"
     },
     "favourites": "Favoriti",
     "game": {
       "store": "Trgovina",
-      "title": "Ime video igre",
-      "settings": "Game Settings"
+      "title": "Ime video igre"
     },
     "generic": {
       "library": {
         "refresh": "Osvježi biblioteku"
       },
       "abort": "U vezi sa",
-      "install": "Install",
       "uninstall": "Deinstaliraj"
     },
     "globalSettings": "Globalne postavke",
@@ -218,7 +169,6 @@
     },
     "help": {
       "amdfsr": "AMD-ov FSR pomaže u povećanju frekvencije kadrova povećavajući niže rezolucije u načinu rada preko cijelog ekrana. Kvalitet slike se povećava sa 5 na 1 po cenu blagog smanjenja performansi. Omogućavanje može poboljšati performanse.",
-      "custom_themes_wiki": "Check the Wiki for more details on adding custom themes. Click here.",
       "dxvk": "DXVK je translacijski sloj baziran na Vulkanu za DirectX 9, 10 i 11 igre. Omogućavanje može poboljšati kompatibilnost. Može uzrokovati probleme posebno za starije DirectX igre.",
       "esync": "Esync ima za cilj smanjenje troškova wineservera u igrama koje zahtijevaju CPU. Omogućavanje može poboljšati performanse.",
       "fsync": "Fsync ima za cilj smanjenje troškova wineservera u igrama koje zahtijevaju CPU. Omogućavanje može poboljšati performanse na podržanim Linux kernelima.",
@@ -237,9 +187,6 @@
         "part7": " preskočiti pokretač u nekim igrama itd."
       },
       "preferSystemLibs": "Prilagođene verzije Wine-a (Wine-GE, Wine-Lutris) se isporučuju sa njihovim zavisnostima biblioteke. Ako omogućite ovu opciju, ove isporučene biblioteke će biti zanemarene i Wine će umjesto njih učitati sistemske biblioteke. Upozorenje! Problemi se mogu pojaviti ako ovisnosti nisu ispunjene.",
-      "steam_path": {
-        "info": "This path lets Zero determine what version of Proton Steam uses, for adding non-Steam games to Steam."
-      },
       "steamruntime": "Prilagođene biblioteke koje pruža Steam za pomoć u pokretanju Linux i Windows (Proton) igara. Omogućavanje može poboljšati kompatibilnost.",
       "sync": {
         "part1": "Zero pokušava pogoditi pravu mapu za čuvanje i to će raditi u većini slučajeva. U slučaju da je mapa pogrešna, koristite okvir za preglasavanje da biste je promijenili.",
@@ -256,12 +203,9 @@
       "title": {
         "accessibility": "Pristupačnost",
         "settings": "Postavke",
-        "downloadManager": "Download Manager",
         "wineManager": "Wine menadžer",
-        "library": "Biblioteka",
-        "login": "Log in"
+        "library": "Biblioteka"
       },
-      "dxfpslimit": "Sets a frame rate cap for DXVK games",
       "button": {
         "open": "Otvorite"
       },
@@ -271,11 +215,7 @@
     },
     "info": {
       "app": {
-        "click-to-see-changelog": "Click to see changelog",
         "version": "Zero verzija"
-      },
-      "save-sync": {
-        "searching": "Trying to detect the correct save folder (click to cancel)"
       },
       "settings": "Postavke se automatski spremaju",
       "version": "Wine verzija"
@@ -288,9 +228,6 @@
       },
       "wine-path-invalid": "Wine Path je nevažeći, molimo odaberite drugi.",
       "wine-path-none-found": "Nije pronađena nijedna Wine verzija, preuzmite je iz Wine Managera"
-    },
-    "label": {
-      "loading": "Loading"
     },
     "library": {
       "sortAscending": "Poredaj uzlazno",
@@ -307,15 +244,10 @@
       "website": "Učitavanje webstranice"
     },
     "login": {
-      "alternative_method": "Alternative Login Method",
-      "message": "Login with your platform. You can login to more than one platform at the same time.",
-      "button": "Log in",
       "logout_confirm": {
         "message": "Jeste li sigurni da se želite odjaviti?",
         "title": "Odjavite se"
-      },
-      "title_epic": "Epic Games",
-      "title_gog": "GOG"
+      }
     },
     "message": {
       "sync": "Sinhranizovanje završeno",
@@ -367,16 +299,11 @@
       }
     },
     "offline-message": {
-      "hint": "Provjeravamo povezanost sa: {{newline}}github.com, {{newline}}gog.com, {{newline}}store.epicgames.com i {{newline}}cloudflare-dns.com",
-      "ignore": "Ignore",
-      "offline": "Offline",
-      "offline-retry-in": "Offline. Retrying in {{seconds}} seconds.",
-      "retrying": "Retrying"
+      "hint": "Provjeravamo povezanost sa: {{newline}}github.com, {{newline}}gog.com, {{newline}}store.epicgames.com i {{newline}}cloudflare-dns.com"
     },
     "options": {
       "advanced": {
         "key": "Ime varijable",
-        "placeHolderKey": "NAME",
         "title": "Napredne opcije (varijable okruženja):",
         "value": "Vrijednost"
       },
@@ -397,8 +324,6 @@
       "wrapper": {
         "args": "Argumenti",
         "arguments_example": "Primjer argumenata: --arg; --extra-file=\"putanja do datoteke/ sa/razmacima\"",
-        "exe": "Wrapper",
-        "placeHolderKey": "New Wrapper",
         "placeHolderValue": "Argumenti omotača",
         "title": "Naredba omotača:"
       },
@@ -411,12 +336,9 @@
       "legendary-version": "Legendary verzija: ",
       "nile-version": "Nil verzija: "
     },
-    "Other": "Other",
     "placeholder": {
       "alt-gogdl-bin": "Korištenje ugrađenog GOGDL binarne datoteke",
       "alt-legendary-bin": "Korištenje ugrađene Legendary binarne datoteke...",
-      "custom_themes_path": "Select the path to look for custom CSS files",
-      "dxvkfpsvalue": "Positive integer value (e.g. 30, 60, ...)",
       "egs-prefix": "Prefiks gdje je EGS instaliran",
       "prefered_language": "kod od 2 znaka (tj.: \"en\" ili \"fr\")",
       "alt-nile-bin": "Koristeći ugrađeni binarni Nil...",
@@ -428,23 +350,12 @@
       "win": "Windows",
       "browser": "Pretraživač"
     },
-    "please-wait": "Please wait...",
     "progress": "Napredak",
-    "queue": {
-      "label": {
-        "clear": "Clear List",
-        "downloading": "Downloading",
-        "empty": "Nothing to download",
-        "finished": "Completed",
-        "queued": "Queued"
-      }
-    },
     "Recent": "Igrano nedavno",
     "search": "Potražite igre",
     "setting": {
       "adddesktopshortcuts": "Automatski dodajte prečice na radnoj površini",
       "addgamestostartmenu": "Automatski dodajte igre u početni meni",
-      "addgamestosteam": "Add games to Steam automatically",
       "alt-gogdl-bin": "Odaberite alternativnu GOGDL binarnu datoteku koju želite koristiti",
       "alt-legendary-bin": "Odaberite alternativnu Legendary binarnu datoteku",
       "autodxvk": "Automatska instalacija/ažuriranje DXVK na prefiksu",
@@ -452,7 +363,6 @@
       "autovkd3d": "Automatska instalacija/ažuriranje VKD3D na prefiksu",
       "change-target-exe": "Odaberite alternativni EXE za pokretanje",
       "crossover-version": "Crossover/Wine verzija",
-      "custom_themes_path": "Custom Themes Path",
       "customWineProton": "Prilagođeni putevi za Wine/Proton",
       "darktray": "Koristite Dark Tray ikonu",
       "default-install-path": "Zadani instalacijski put",
@@ -488,7 +398,6 @@
       "FsrSharpnessStrenght": "FSR jačina oštrine",
       "fsync": "Omogućite Fsync",
       "gamemode": "Koristite GameMode (Feral Game Mode mora biti instaliran)",
-      "hideChangelogsOnStartup": "Don't show changelogs on Startup",
       "language": "Odaberite jezik aplikacije",
       "library_top_option": {
         "disabled": "Onemogućeno",
@@ -528,14 +437,11 @@
         "title": "Pokrenite EXE na prefiksu"
       },
       "savefolder": {
-        "not-found": "Save folder not found, please select it manually (click to retry)",
-        "placeholder": "Odaberite tačnu mapu za spremanje video igara",
-        "warning": "Please check twice if the path is correct (click to retry)"
+        "placeholder": "Odaberite tačnu mapu za spremanje video igara"
       },
       "select_theme": "Izaberite temu",
       "showfps": "Pokaži FPS (DX9, 10 i 11)",
       "start-in-tray": "Pokreni minimizirano",
-      "winecrossoverbottle": "CrossOver Bottle",
       "wineprefix": "WinePrefix mapa",
       "wineversion": "Wine verzija",
       "ignoreGameUpdates": "Zanemari ažuriranja igre",
@@ -553,27 +459,21 @@
         "selectExe": "Izaberi EXE"
       },
       "alt-aurelia-bin": "Odaberite alternativnu Legendary binarnu datoteku",
-      "steamLaunchTarget": {
-        "downloadBuild": "Download"
-      },
       "aurelia-idle-timeout-never": "Nikada"
     },
     "settings": {
       "battlEyeRuntime": {
-        "installing": "Instaliranje BattlEye Runtime...",
-        "name": "BattlEye AntiCheat Runtime"
+        "installing": "Instaliranje BattlEye Runtime..."
       },
       "clear-cache": "Obrišite Zero predmemoriju",
       "copiedToClipboard": "Kopirano u međuspremnik!",
       "copyToClipboard": "Kopirajte sve postavke u međuspremnik",
-      "default_hint": "Changes in this section only apply as default values when installing games. If you want to change the settings of an already installed game, use the Settings button in the game page.",
       "eacRuntime": {
         "gameModeRequired": {
           "message": "GameMode je neophodan da EAC runtime radi na Flatpaku. Želite li ga sada omogućiti?",
           "title": "Potreban je GameMode"
         },
-        "installing": "Instaliranje EAC Runtime...",
-        "name": "EasyAntiCheat Runtime"
+        "installing": "Instaliranje EAC Runtime..."
       },
       "gameMode": {
         "eacRuntimeEnabled": {
@@ -586,7 +486,6 @@
       },
       "navbar": {
         "advanced": "Napredno",
-        "games_settings_defaults": "Game Defaults",
         "general": "Generalno",
         "log": "Prijavite se",
         "other": "Drugi",
@@ -597,9 +496,6 @@
       "advanced": {
         "title": {
           "resetApp": "Resetujte Zero"
-        },
-        "clearCache": {
-          "help9": "Game Settings"
         }
       },
       "systemInformation": {
@@ -607,11 +503,8 @@
       },
       "launchOptions": "Opcije za pokretanje...",
       "section": {
-        "downloads": "Downloads",
         "launch": "Opcije za pokretanje...",
-        "wineTools": "Alati",
-        "epic": "Epic Games",
-        "gog": "GOG"
+        "wineTools": "Alati"
       }
     },
     "Settings": "Postavke",
@@ -645,10 +538,8 @@
       "save_hint": "Promjene u ovoj tabeli se ne pohranjuju automatski. Kliknite na dugme +"
     },
     "userselector": {
-      "logging_out": "Logging out",
       "logout": "Odjavite se",
       "quit": "Odustani",
-      "cancel": "Cancel",
       "quitMessage": "Jeste li sigurni da želite odustati?"
     },
     "webview": {
@@ -663,10 +554,8 @@
       "actions": "Akcija",
       "manager": {
         "link": "Wine menadžer",
-        "not-found": "No Wine versions found. Please click the refresh icon to try again.",
         "title": "Wine menadžer",
         "unzipping": "Raspakivanje",
-        "update": "Update",
         "settings": "Postavke"
       },
       "release": "Datum izlaska",
@@ -676,16 +565,7 @@
       "actions": "Akcije",
       "installDlcs": "Instaliraj sve DLC-ove",
       "noDlcFound": "Nije pronađen nijedan DLC",
-      "size": "Veličina",
-      "title": "Title"
-    },
-    "winetricks": {
-      "install": "Install",
-      "loading": "Loading"
-    },
-    "category-settings": {
-      "cancel": "Cancel",
-      "warning": "Warning"
+      "size": "Veličina"
     },
     "launch": {
       "options": "Opcije za pokretanje..."
@@ -697,11 +577,7 @@
     },
     "discounts": {
       "filters": {
-        "ageRatingAll": "Sve",
-        "platform": "Platform"
-      },
-      "tabs": {
-        "label": "Store"
+        "ageRatingAll": "Sve"
       }
     },
     "steamgriddb": {
@@ -714,24 +590,16 @@
         "last_played": "Zadnji put odigrano"
       },
       "filter": {
-        "sideload": "Other",
         "all": "Sve"
       },
       "install": {
-        "platform": "Platform",
         "wineLoading": "Loading",
-        "path": "Install",
-        "wineMissing": "No path selected"
+        "path": "Install"
       }
-    },
-    "common": {
-      "cancel": "Cancel",
-      "warning": "Warning"
     },
     "General": "Generalno",
     "cloudSync": {
       "button": {
-        "download": "Download",
         "sync": "Sinhroniziraj",
         "upload": "Učitaj"
       },
@@ -741,7 +609,6 @@
       "never": "Nikada"
     },
     "import-export": {
-      "platform": "Platform",
       "stage": {
         "globalSettings": "Globalne postavke"
       },
@@ -783,26 +650,13 @@
         "message": "Želite li pokušati popraviti ovu video igru? Ovo može potrajati.",
         "title": "Provjeri i popravi"
       },
-      "runexe": {
-        "title": "Select EXE to Run"
-      },
-      "select": {
-        "button": "Select"
-      },
-      "sideload": {
-        "exe": "Select Executable"
-      },
       "stopInstall": {
         "keepInstalling": "Nastavite instalaciju",
         "message": "Želite li ZADRŽATI preuzete datoteke?",
-        "title": "Zaustavi instalaciju",
-        "removeFromQueue": "Remove from Queue",
-        "titleQueued": "Remove from Queue"
+        "title": "Zaustavi instalaciju"
       },
       "uninstall": {
-        "checkbox": "Želite li obrisati i prefiks? Ovo se ne može poništiti.",
         "message": "Želite li izbrisati video igru?",
-        "settingcheckbox": "Erase settings and remove log{{newLine}}Note: This can't be undone. Any modified settings will be forgotten and log will be deleted.",
         "title": "Izbriši",
         "prefix_warning": "Wine prefiks za ovu igru je podrazumevani prefiks. Ako ga zaista želite izbrisati, morate to učiniti ručno.",
         "dlc": "Želite li deinstalirati ovaj DLC?"
@@ -813,37 +667,21 @@
       },
       "wineprefix": "Izaberite WinePrefix mapu",
       "yes": "DA",
-      "warning": {
-        "title": "Warning"
-      },
-      "ok": "U redu",
-      "cancel": "Cancel"
+      "ok": "U redu"
     },
     "button": {
       "add_to_favourites": "Dodaj u favorite",
       "cancel": "Otkaži/Prekini",
       "continue": "Nastavi preuzimanje",
-      "finish": "Finish",
       "force_update": "Prisilno ažuriranje ako je dostupno",
-      "force-innstall": "Force Install",
       "hide_game": "Sakrij igru",
       "import": "Uvezi igru",
       "install": "Instaliraj",
-      "no-path-selected": "No path selected",
-      "queue": {
-        "remove": "Remove from Queue"
-      },
       "remove_from_favourites": "Otkloni iz favorita",
-      "remove_from_recent": "Remove From Recent",
-      "running-setup": "Running Setup",
-      "sideload": {
-        "edit": "Edit App/Game"
-      },
       "unhide_game": "Prikaži igru",
       "uninstall": "Deinstaliraj",
       "update": "Ažuriraj",
       "details": "Detalji",
-      "edit-game": "Edit App/Game",
       "favourite": "Dodaj u favorite",
       "unfavourite": "Otkloni iz favorita"
     },
@@ -853,8 +691,6 @@
     "game": {
       "downloadSize": "Veličina Preuzimanja",
       "firstPlayed": "Prvi put odigrano",
-      "getting-download-size": "Geting download size",
-      "getting-install-size": "Geting install size",
       "installSize": "Veličina Instalacije",
       "language": "Jezik",
       "lastPlayed": "Zadnji put odigrano",
@@ -871,7 +707,6 @@
       },
       "about": "U vezi sa",
       "appLogoAlt": "Zero pokretač igara",
-      "info": "Info",
       "installation": "Zaustavi instalaciju"
     },
     "gamecard": {
@@ -881,13 +716,6 @@
     "generic": {
       "noDescription": "Nema dostupnog opisa"
     },
-    "hours": "Hours",
-    "how-long-to-beat": {
-      "completionist": "Completionist",
-      "main-plus-extras": "Main + Extras",
-      "main-story": "Main Story"
-    },
-    "howLongToBeat": "How Long To Beat",
     "info": {
       "canRunOffline": "Internet veza potrebna",
       "installedPlatform": "Instalirane platforme",
@@ -897,7 +725,6 @@
       "version": "Verzija",
       "clickToOpen": "Kliknite da otvorite",
       "game-scores": "Rezultati igre",
-      "protondb-compatibility-info": "Proton Compatibility Tier",
       "steamdeck-compatibility-info": "SteamDeck kompatibilnost"
     },
     "install": {
@@ -906,7 +733,6 @@
       "path": "Izaberi put instalacije",
       "path-not-writtable": "Upozorenje: put možda nije upisiv.",
       "space-after-install": "Nakon instalacije",
-      "wineprefix": "WinePrefix",
       "wineversion": "Wine verzija",
       "tabs": {
         "dlcs": "DLC",
@@ -915,7 +741,6 @@
     },
     "label": {
       "game": {
-        "third-party-game": "Third-Party Game NOT Supported",
         "not-installable-game": "Igra NIJE instalirana"
       },
       "playing": {
@@ -928,52 +753,25 @@
       "launching": "Lansiranje",
       "releaseDate": "Datum izlaska"
     },
-    "not_logged_in": {
-      "epic": "You are not logged in with an Epic account in Zero. Don't use the store page to login, click the following button instead:",
-      "gog": "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:",
-      "login": "Log in",
-      "title": "You are NOT logged in",
-      "amazon": "You are not logged in with an Epic account in Zero. Don't use the store page to login, click the following button instead:",
-      "zoom": "You are not logged in with a GOG account in Zero. Don't use the store page to login, click the following button instead:"
-    },
     "report_problem": "Prijavi problem za ovu video igru",
     "sdl": {
       "title": "Odaberite komponente za instalaciju"
     },
-    "setting": {
-      "winecrossoverbottle": "CrossOver Bottle"
-    },
     "sideload": {
-      "field": {
-        "title": "Title"
-      },
-      "info": {
-        "exe": "Select Executable",
-        "title": "Game/App Title",
-        "broser": "BrowserURL"
-      },
       "placeholder": {
-        "image": "Paste an Image URL here",
-        "title": "Add a title to your Game/App",
         "url": "Ovdje zalijepite URL igre"
       },
       "step": {
         "compat": "Provjeri kompatibilnost",
-        "finish": "Finish",
         "install": "Zaustavi instalaciju"
       },
       "presets": {
         "step": {
-          "install": "Zaustavi instalaciju",
-          "options": "Options"
+          "install": "Zaustavi instalaciju"
         },
         "closing": {
           "cancel": "Nastavite instalaciju"
         },
-        "warning": {
-          "cancel": "Cancel"
-        },
-        "cancel": "Cancel",
         "installed": "Instalirano"
       },
       "advanced": {
@@ -982,29 +780,21 @@
     },
     "specs": {
       "minimum": "Minimalno",
-      "recommended": "Preporučeno",
-      "other": "Other"
+      "recommended": "Preporučeno"
     },
     "status": {
-      "gameNotAvailable": "Game not available",
       "hasUpdates": "Nova verzija dostupna!",
       "installed": "Instalirano",
       "installing": "Instalira se",
       "moving": "Premještanje instalacije, molimo pričekajte",
       "notinstalled": "Ova video igra nije instalirana",
-      "notSupported": "Not supported",
-      "notSupportedGame": "Not Supported",
       "processing": "Obrada datoteka, pričekajte",
-      "queued": "Queued",
       "reparing": "Popravljanje video igre, molimo čekajte",
-      "this-game-uses-third-party": "This game uses third party launcher and it is not supported yet",
       "totalDownloaded": "Ukupno preuzeto",
-      "uninstalling": "Uninstalling",
       "updating": "Ažuriranje video igre",
       "playing": "Igranje",
       "syncingSaves": "Sinhoniziranje podataka",
       "launching": "Lansiranje",
-      "downloading": "Downloading",
       "extracting": "Ekstrakcija",
       "goodie": "Nije moguće instalirati",
       "gog-goodie": "Čini se da se ova igra ne može instalirati. Provjerite sadržaj koji se može preuzeti na https://gog.com/account",
@@ -1023,35 +813,18 @@
       "settings": "Postavke",
       "store": "Webstranica Trgovine",
       "verify": "Provjeri i popravi",
-      "logs": "Dnevnici",
-      "options": "Options"
+      "logs": "Dnevnici"
     },
     "help": {
       "cloud_save_unsupported": "Ova igra ne podržava spremanje u oblaku. Ove informacije daju programeri igre. Neke igre implementiraju sopstveni sistem čuvanja u oblaku"
     },
-    "queue": {
-      "label": {
-        "remove": "Remove from Downloads",
-        "canceled": "Canceled"
-      }
-    },
     "edit-game": {
-      "advanced": "Napredno",
-      "placeholder": {
-        "image": "Paste an Image URL here"
-      },
-      "title": "Edit App/Game"
+      "advanced": "Napredno"
     },
     "steam": {
       "data": {
         "installInfo": "Veličina Preuzimanja"
       }
-    },
-    "store_status_warning": {
-      "cancel": "Cancel"
-    },
-    "scan-games": {
-      "cancel": "Cancel"
     }
   },
   "login": {
@@ -1060,8 +833,7 @@
       "copy": "Kopiraj",
       "open": "Otvorite vezu",
       "copied": "Kopirano!",
-      "error": "Greška, pokušajte s drugim kodom",
-      "loading": "Loading"
+      "error": "Greška, pokušajte s drugim kodom"
     },
     "message": {
       "part1": "Da biste se prijavili i instalirali svoje igre, prvo morate slijediti korake u nastavku:",

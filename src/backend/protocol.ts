@@ -82,6 +82,15 @@ function handlePing(url: URL) {
   logInfo(['Received ping! Args:', url.searchParams], LogPrefix.ProtocolHandler)
 }
 
+/** Shortcuts encode their values twice. A lone % is not an error */
+function decode(value: string): string {
+  try {
+    return decodeURIComponent(value)
+  } catch {
+    return value
+  }
+}
+
 async function handleLaunch(url: URL) {
   let appName
   let runnerStr
@@ -101,11 +110,11 @@ async function handleLaunch(url: URL) {
     // `heroic://launch?appName=Quail&runner=legendary&arg=foo&arg=bar`
     appName = url.searchParams.get('appName')
     runnerStr = url.searchParams.get('runner')
-    args = url.searchParams.getAll('arg').map(decodeURIComponent)
+    args = url.searchParams.getAll('arg').map(decode)
 
     const altExeParameter = url.searchParams.get('altExe')
     if (altExeParameter) {
-      const altExeParse = Path.safeParse(decodeURIComponent(altExeParameter))
+      const altExeParse = Path.safeParse(decode(altExeParameter))
       if (altExeParse.success) altExe = altExeParse.data
     }
   }

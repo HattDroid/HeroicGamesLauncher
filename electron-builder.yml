@@ -8,7 +8,10 @@ files:
   - build/**/*
   - node_modules/**/*
   - '!build/bin/*'
-  - build/bin/legendary.LICENSE
+
+# The licence of Zero, and of Legendary
+extraFiles:
+  - COPYING
 
 asarUnpack:
   - build/icon.png
@@ -16,7 +19,6 @@ asarUnpack:
   - build/icon-dark.png
   - build/icon-light.png
   - build/bin/**/*
-  - '!build/bin/legendary.LICENSE'
   - build/preload/webviewPreload.js
 
 win:

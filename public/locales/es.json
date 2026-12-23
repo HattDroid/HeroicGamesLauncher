@@ -4,7 +4,6 @@
       "all_tiles_in_color": "Mostrar todos los juegos a color en la biblioteca",
       "fonts": "Tipografías",
       "title": "Accesibilidad",
-      "zoom": "Zoom",
       "disable_dialog_backdrop_close": "Desactivar el cierre de diálogos pulsando fuera",
       "titles_always_visible": "Siempre mostrar títulos en biblioteca",
       "actions_font_family_default": "Tipografía de acciones (Por Defecto: {{fontFamily}})",
@@ -63,7 +62,6 @@
           "title": "Seleccionar EXE a ejecutar"
         },
         "launchAborted": "Ejecución abortada",
-        "title": "Error",
         "uncaught-exception": {
           "message": "Ocurrió un error:{{newLine}}{{error}}{{newLine}}{{newLine}} Reporte el error en nuestro repositorio de GitHub.",
           "title": "¡Ocurrió un error!"
@@ -181,29 +179,18 @@
         "install_game": "Instalar juego",
         "move_cursor": "Mover puntero",
         "open_virtual_keyboard": "Abrir teclado virtual",
-        "options": "Options",
         "play_game": "Ejecutar juego",
-        "scroll": "Scroll",
         "select": "Seleccionar",
         "space": "Espacio",
         "update_game": "Actualizar juego",
         "exit": "Salir"
       }
     },
-    "docs": "Documentación",
     "download-manager": {
-      "install-type": {
-        "install": "Install",
-        "update": "Update"
-      },
-      "label": {
-        "speed": "Download"
-      },
       "link": "Descargas",
       "queue": {
         "end-time": "Terminado en",
         "queue-time": "Añadido en",
-        "type": "Type",
         "status": "Estado"
       },
       "title": "Descargas"
@@ -213,9 +200,7 @@
       "offline-notification-title": "Sin conexión"
     },
     "error": {
-      "version-caption": "Versión de Zero",
       "context": {
-        "error": "Error",
         "game": "Games",
         "store": "Tienda"
       },
@@ -390,10 +375,7 @@
       "logout_confirm": {
         "message": "¿Estás seguro de que quieres cerrar sesión?",
         "title": "Cerrar sesión"
-      },
-      "title_amazon": "Amazon Games",
-      "title_epic": "Epic Games",
-      "title_gog": "GOG"
+      }
     },
     "message": {
       "sync": "Sincronización completa",
@@ -449,7 +431,6 @@
     },
     "offline-message": {
       "hint": "Estamos comprobando la conectividad con:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com y{{newline}}cloudflare-dns.com",
-      "ignore": "Ignore",
       "offline": "Sin conexión",
       "offline-retry-in": "Sin conexión. Reintento en {{seconds}} segundos.",
       "retrying": "Reintentando"
@@ -489,7 +470,6 @@
       },
       "gamescope": {
         "upscaleHeight": "Altura de reescalado",
-        "nis": "NVIDIA Image Scale (NIS)",
         "borderless": "Sin bordes",
         "fpsLimiter": "Limitador de FPS",
         "gameHeight": "Altura del juego",
@@ -662,7 +642,6 @@
       },
       "select_theme": "Seleccionar Tema",
       "showfps": "Mostrar FPS (Cuadros Por Segundo) (DX9, 10 y 11)",
-      "start-in-tray": "Start Minimized",
       "winecrossoverbottle": "Botella de CrossOver",
       "wineprefix": "Carpeta de Prefijo de Wine",
       "wineversion": "Versión de Wine",
@@ -674,7 +653,6 @@
       "alt-nile-bin": "Elige un binario alternativo de Nile",
       "autodxvknvapi": "Instalar/Actualizar automáticamente DXVK-NVAPI en el Prefijo",
       "experimental_features": {
-        "enableNewDesign": "Nuevo diseño",
         "enableHelp": "Componente de ayuda",
         "cometSupport": "Soporte para Comet"
       },
@@ -709,9 +687,6 @@
       "dxfpslimit": "Limitar FPS en Juegos con DirectX",
       "verboseLogs": {
         "description": "Activar registrados detallados"
-      },
-      "custom_css": {
-        "warning": "Advertencia: esto se aplica a todo el frontend. Eso significa que el estilo incorrecto podría provocar que Zero no se pueda usar. De ser necesario, la configuración se puede cambiar manualmente en `~/.config/heroic/config.json`. NO COPIAR estilos de fuentes no confiables."
       },
       "disableUMU": "Desactivar umu",
       "advertiseAvxForRosetta": "Promociona AVX para Rosetta",
@@ -779,12 +754,10 @@
       "navbar": {
         "advanced": "Avanzado",
         "games_settings_defaults": "Valores predeterminados del juego",
-        "general": "General",
         "log": "Registro",
         "other": "Otro",
         "sync": "Sincronización de los juegos guardados en la nube",
         "systemInformation": "Información del sistema",
-        "gamescope": "Gamescope",
         "legacy": "Obsoleto",
         "categories": "Categorías"
       },
@@ -796,8 +769,6 @@
       },
       "systemInformation": {
         "cpu": "CPU:",
-        "gpuWithNumber": "GPU {{number}}:",
-        "steamDeck": "Steam Deck {{model}}",
         "gpuDriver": "Controlador: {{driverVersion}}",
         "os": "Sistema operativo",
         "gpu": "GPU:",
@@ -855,9 +826,6 @@
         "experimental": "Funciones experimentales",
         "launch": "Opciones de arranque",
         "wineTools": "Herramientas",
-        "amazon": "Amazon Games",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "gamescopeAdditionalOptions": "Opciones Adicionales"
       },
       "gamepad": {
@@ -1008,8 +976,7 @@
         "welcome": {
           "intro": "Bienvenido a Zero! Esta barra lateral controla toda las opciones de navegación para explorar la app."
         },
-        "welcomeTitle": "Bienvenido a Zero!",
-        "generalTitle": "General"
+        "welcomeTitle": "Bienvenido a Zero!"
       },
       "skip": "Saltar",
       "startTour": "Empezar tour"
@@ -1029,9 +996,7 @@
           "KR": "Corea del Sur",
           "US": "Estados Unidos",
           "HU": "Hungría",
-          "PT": "Portugal",
           "NL": "Países Bajos",
-          "AU": "Australia",
           "TW": "Taiwán",
           "IL": "Israél",
           "JP": "Japón",
@@ -1042,7 +1007,6 @@
           "UA": "Ucrania",
           "GB": "Reino Unido",
           "SE": "Suecia",
-          "CN": "China",
           "RU": "Rusia",
           "CA": "Canadá",
           "PL": "Polonia",
@@ -1050,7 +1014,6 @@
           "CH": "Suiza",
           "TR": "Turquía"
         },
-        "auto": "Auto ({{code}})",
         "label": "Región de la tienda"
       },
       "filters": {
@@ -1068,8 +1031,7 @@
         "pageSize": "Por página",
         "releaseYear": "Año de lanzamiento",
         "hideOwned": "Ocultar adquiridos",
-        "wishlistOnly": "Solo lista de deseos",
-        "platform": "Platform"
+        "wishlistOnly": "Solo lista de deseos"
       },
       "sidebar": "Ofertas",
       "sort": {
@@ -1148,7 +1110,6 @@
         "message": "El juego se está descargando actualmente. ¿Quieres cancelar la actualización en curso?"
       },
       "install": {
-        "platform": "Platform",
         "title": "Instalar juego",
         "wineLoading": "Cargando…",
         "path": "Instalar en",
@@ -1164,12 +1125,10 @@
       "cancel": "Cancelar",
       "warning": "Advertencia"
     },
-    "General": "General",
     "cloudSync": {
       "back": "Volver",
       "button": {
         "download": "Descargar",
-        "sync": "Sync",
         "upload": "Subida"
       },
       "column": {
@@ -1184,7 +1143,6 @@
       "installed-games": "Juegos Instalados",
       "next": "Siguiente",
       "per-game": "Configuración del juego",
-      "platform": "Platform",
       "stage": {
         "credentials": "Sesión iniciada en la tienda",
         "globalSettings": "Ajustes globales",
@@ -1237,7 +1195,6 @@
         "path": "Selecciona hacia dónde lo quieres mover",
         "title": "Mover la instalación del juego"
       },
-      "no": "NO",
       "repair": {
         "message": "¿Deseas intentar reparar este juego? Esto puede llevar mucho tiempo.",
         "title": "Verificar y reparar"
@@ -1347,7 +1304,6 @@
       "platform": "Selecciona la versión de la plataforma a instalar",
       "requirements": "Requisitos del sistema",
       "totalPlayed": "Tiempo jugado",
-      "dlcs": "DLCs",
       "branch": {
         "disabled": "Desactivada",
         "select": "Seleccionar canal beta",
@@ -1366,7 +1322,6 @@
       "about": "Acerca",
       "detailsSection": "Detalles",
       "appLogoAlt": "Zero Game Launcher",
-      "info": "Info",
       "installation": "Detener la instalación"
     },
     "gamecard": {
@@ -1409,16 +1364,13 @@
       "wineprefix": "Prefijo de Wine",
       "wineversion": "Version de Wine",
       "anticheat-warning": {
-        "cancel": "No",
         "title": "Anticheat Roto/Denegado",
-        "ok": "Ok",
         "install_anyway": "Sí (Entiendo que las características multijugador no funcionarán)",
         "disabled_installation": "Este juego utiliza un software antitrampas que no es compatible con tu sistema operativo o cuyos desarrolladores no lo habilitaron. Esto significa que las funciones multijugador no funcionarán y no hay nada que tú (ni el equipo de Zero) puedan hacer al respecto.<br /><br />Para instalar este juego y probarlo de todos modos, ve a Configuración, Avanzado y marca la opción para permitir la instalación de juegos con antitrampas defectuosos o denegados.<br /><br />Ten en cuenta que no hay solución para esto y corres el riesgo de ser baneado del juego.",
         "multiplayer_message": "El soporte antitrampas está roto o ha sido denegado. El juego podría ejecutarse, pero las características multijugador no funcionarán. ¿Deseas instalarlo de todos modos?"
       },
       "flatpak-path-not-writtable": "Error: No se ha concedido acceso al Sandbox a esta ruta, se perderán los datos.",
       "tabs": {
-        "dlcs": "DLCs",
         "installation": "Detener la instalación"
       },
       "steam": {
@@ -1498,8 +1450,7 @@
       },
       "presets": {
         "step": {
-          "install": "Detener la instalación",
-          "options": "Options"
+          "install": "Detener la instalación"
         },
         "closing": {
           "cancel": "Seguir instalando"
@@ -1565,8 +1516,7 @@
       "store": "Página de la tienda",
       "verify": "Verificar y reparar",
       "logs": "Registros",
-      "categories": "Categorías",
-      "options": "Options"
+      "categories": "Categorías"
     },
     "help": {
       "cloud_save_unsupported": "Este juego no admite guardados en la nube. Esta información es proporcionada por los desarrolladores del juego. Algunos juegos implementan su propio sistema de guardado en la nube.",
@@ -1583,8 +1533,7 @@
         "collapsible": "Integración de REDmod",
         "enable": "Activar mods"
       },
-      "versionCollapsable": "Versión del juego",
-      "dlcsCollapsible": "DLC"
+      "versionCollapsable": "Versión del juego"
     },
     "third-party-managed": {
       "notice2": "Después de hacer clic en Instalar, Zero ejecutará la aplicación para poder completar el proceso de instalación",
@@ -1623,7 +1572,6 @@
     "steam": {
       "data": {
         "achievements": "Logros",
-        "dlc": "DLC",
         "installInfo": "Tamaño de descarga",
         "launchOptions": "Opciones de arranque",
         "storeInfo": "Información del sistema"

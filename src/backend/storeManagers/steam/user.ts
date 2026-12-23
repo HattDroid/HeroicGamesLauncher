@@ -265,7 +265,7 @@ export class SteamUser {
     }
     clearCache('steam')
     forgetAccount()
-    await notifyRecentGamesChanged()
+    notifyRecentGamesChanged()
     logInfo('Logging user out from Steam', LogPrefix.Steam)
   }
 

@@ -5,34 +5,19 @@ import { GlobalConfig } from '../config'
 import { configStore } from 'backend/constants/key_value_stores'
 import { configStore as steamConfigStore } from 'backend/storeManagers/steam/electronStores'
 
-export const maxRecentGames = async () => {
-  const { maxRecentGames } = GlobalConfig.get().getSettings()
-  return maxRecentGames || 5
-}
+export const maxRecentGames = () =>
+  GlobalConfig.get().getSettings().maxRecentGames || 5
 
-export const getRecentGames = async (options?: { limited: boolean }) => {
-  const games = configStore.get('games.recent', [])
-  if (options?.limited) {
-    return games.slice(0, await maxRecentGames())
-  } else {
-    return games
-  }
-}
+export const getRecentGames = () => configStore.get('games.recent', [])
 
 const setRecentGames = (recentGames: RecentGame[]) => {
-  // store
   configStore.set('games.recent', recentGames)
-
-  // emit
   sendFrontendMessage('recentGamesChanged', recentGames)
   backendEvents.emit('recentGamesChanged', recentGames)
 }
 
-export const addRecentGame = async (game: GameInfo) => {
-  const games = await getRecentGames()
-
-  // update list
-  const updatedList = games.filter(
+export const addRecentGame = (game: GameInfo) => {
+  const updatedList = getRecentGames().filter(
     (a) => a.appName && a.appName !== game.app_name
   )
   updatedList.unshift({
@@ -43,8 +28,8 @@ export const addRecentGame = async (game: GameInfo) => {
   setRecentGames(updatedList)
 }
 
-export const removeRecentGame = async (appName: string) => {
-  const games = await getRecentGames()
+export const removeRecentGame = (appName: string) => {
+  const games = getRecentGames()
 
   if (games.length) {
     const updatedList = games.filter((a) => a.appName && a.appName !== appName)
@@ -59,8 +44,8 @@ export const visibleRecentGames = (games: RecentGame[]) => {
 }
 
 /** Tag older untagged entries with a runner. */
-export const tagRecentGames = async (runner: Runner, appNames: Set<string>) => {
-  const games = await getRecentGames()
+export const tagRecentGames = (runner: Runner, appNames: Set<string>) => {
+  const games = getRecentGames()
   let tagged = false
   const updatedList = games.map((game) => {
     if (game.runner || !appNames.has(game.appName)) return game
@@ -71,6 +56,4 @@ export const tagRecentGames = async (runner: Runner, appNames: Set<string>) => {
 }
 
 /** Re-send the list after a login change. */
-export const notifyRecentGamesChanged = async () => {
-  setRecentGames(await getRecentGames())
-}
+export const notifyRecentGamesChanged = () => setRecentGames(getRecentGames())

@@ -63,7 +63,6 @@
           "title": "Tria un EXE per executar"
         },
         "launchAborted": "L'execució ha fallat",
-        "title": "Error",
         "uncaught-exception": {
           "message": "S'ha produït un error imprevist: {{newLine}}{{error}}{{newLine}}{{newLine}} Informa'n al nostre repositori de GitHub.",
           "title": "S'ha produït un error imprevist."
@@ -200,7 +199,6 @@
         "url_bar": "Barra d'URL"
       }
     },
-    "docs": "Documentació",
     "download-manager": {
       "install-type": {
         "install": "Instal·la",
@@ -223,11 +221,8 @@
       "offline-notification-title": "fora de línia"
     },
     "error": {
-      "version-caption": "Versió del Zero",
       "context": {
-        "error": "Error",
-        "game": "Jocs",
-        "store": "Store"
+        "game": "Jocs"
       },
       "unknown-error": "Error desconegut"
     },
@@ -254,7 +249,6 @@
       "show_favourites_only": "Mostra'n només els preferits",
       "filters": "Filtres",
       "show_installed_only": "Mostra només els instal·lats",
-      "categories": "Categories",
       "only": "només",
       "reset": "Restableix",
       "show_support_offline_only": "Mostra només els disponibles sense connexió",
@@ -395,9 +389,7 @@
       "logout_confirm": {
         "message": "Segur que vols tancar la sessió?",
         "title": "Tanca la sessió"
-      },
-      "title_epic": "Epic Games",
-      "title_gog": "GOG"
+      }
     },
     "message": {
       "sync": "S'ha completat la sincronització",
@@ -538,7 +530,6 @@
       "browser": "Navegador"
     },
     "please-wait": "Espera...",
-    "progress": "Progress",
     "queue": {
       "label": {
         "clear": "Esborra la llista",
@@ -688,7 +679,6 @@
       "autodxvknvapi": "Instal·la/Actualitza el DXVK-NVAPI al prefix automàticament",
       "disablePlaytimeSync": "Desactiva la sincronització del temps de reproducció",
       "experimental_features": {
-        "enableNewDesign": "Disseny nou",
         "enableHelp": "Component d'ajuda",
         "cometSupport": "Suport Comet"
       },
@@ -722,9 +712,6 @@
         "description": "Activa els registres detallats"
       },
       "disableUMU": "Desactiva l'umu",
-      "custom_css": {
-        "warning": "Avís: s'aplica a tota la interfície. Això significa que amb un estil erroni pots inutilitzar l'Zero. Si ho necessites, pots canviar manualment l'opció des de `~/.config/heroic/config.json`. No copiïs estils d'orígens desconeguts o de poca confiança."
-      },
       "dxfpslimit": "Limita els FPS dels jocs per DirectX",
       "download-proton-steam": "Baixa el GE-Proton a la carpeta del Steam",
       "advertiseAvxForRosetta": "Promociona l'AVX per a Rosetta",
@@ -794,14 +781,11 @@
       "navbar": {
         "advanced": "Avançat",
         "games_settings_defaults": "Valors per defecte",
-        "general": "General",
         "log": "Registre",
         "other": "Altres",
         "sync": "Sincronització de desades al núvol",
         "systemInformation": "Informació del sistema",
-        "gamescope": "Gamescope",
-        "legacy": "Obsolets",
-        "categories": "Categories"
+        "legacy": "Obsolets"
       },
       "open-config-file": "Obre el fitxer de configuració",
       "reset-app": "Restableix l'Zero",
@@ -811,8 +795,6 @@
       },
       "systemInformation": {
         "cpu": "CPU:",
-        "gpuWithNumber": "GPU {{number}}:",
-        "steamDeck": "Steam Deck {{model}}",
         "gpuDriver": "Controlador: {{driverVersion}}",
         "os": "Sistema operatiu",
         "gpu": "GPU:",
@@ -871,9 +853,6 @@
         "experimental": "Funcions experimentals",
         "launch": "Opcions d'execució",
         "wineTools": "Eines",
-        "wineVersion": "Wine",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "gamescopeAdditionalOptions": "Opcions addicionals"
       },
       "copySettings": {
@@ -953,8 +932,7 @@
         "no-results": "No hi ha cap versió del Wine que coincideixi amb la cerca."
       },
       "release": "Data de llançament",
-      "size": "Mida",
-      "notes": "Notes"
+      "size": "Mida"
     },
     "dlc": {
       "actions": "Accions",
@@ -1031,8 +1009,7 @@
         "welcome": {
           "intro": "Us donem la benvinguda a l'Zero! Aquesta barra lateral conté totes les opcions de navegació per a explorar l'aplicació."
         },
-        "welcomeTitle": "Us donem la benvinguda a l'Zero!",
-        "generalTitle": "General"
+        "welcomeTitle": "Us donem la benvinguda a l'Zero!"
       },
       "skip": "Salta",
       "startTour": "Inicia la guia"
@@ -1047,16 +1024,12 @@
           "ES": "Espanya",
           "FI": "Finlàndia",
           "GR": "Grècia",
-          "RO": "Romania",
           "NO": "Noruega",
           "KR": "Corea del Sud",
           "US": "Estats Units d'Amèrica",
           "HU": "Hongria",
-          "PT": "Portugal",
           "NL": "Països Baixos",
           "AU": "Austràlia",
-          "TW": "Taiwan",
-          "IL": "Israel",
           "JP": "Japó",
           "DK": "Dinamarca",
           "DE": "Alemanya",
@@ -1074,7 +1047,6 @@
           "TR": "Turquia",
           "ZA": "Sud-àfrica"
         },
-        "auto": "Auto ({{code}})",
         "label": "Regió de la botiga"
       },
       "filters": {
@@ -1092,8 +1064,7 @@
         "pageSize": "Per pàgina",
         "releaseYear": "Any de publicació",
         "hideOwned": "Amaga els que tens",
-        "wishlistOnly": "Només en la llista de desitjats",
-        "platform": "Platform"
+        "wishlistOnly": "Només en la llista de desitjats"
       },
       "sidebar": "Ofertes",
       "sort": {
@@ -1165,7 +1136,6 @@
         "needsUpdate": "Cal actualitzar"
       },
       "filter": {
-        "sideload": "Other",
         "all": "Tot"
       },
       "empty": "No hi ha cap joc instal·lat. Instal·la'n algun primer.",
@@ -1177,11 +1147,9 @@
         "message": "El joc s'està instal·lant. Vols cancel·lar la instal·lació?"
       },
       "install": {
-        "platform": "Platform",
         "title": "Instal·la el joc",
         "wineLoading": "Es carrega…",
         "path": "Instal·la en",
-        "wine": "Wine",
         "wineMissing": "No seleccionat"
       },
       "cancelUpdate": {
@@ -1204,7 +1172,6 @@
       "remove": "Suprimeix",
       "save": "Desa"
     },
-    "General": "General",
     "cloudSync": {
       "back": "Enrere",
       "button": {
@@ -1224,7 +1191,6 @@
       "installed-games": "Jocs instal·lats",
       "next": "Següent",
       "per-game": "Configuració del joc",
-      "platform": "Platform",
       "rollback": {
         "saved": "Desa"
       },
@@ -1284,7 +1250,6 @@
         "path": "Tria on vols moure el joc",
         "title": "Mou la ruta d'instal·lació del joc"
       },
-      "no": "NO",
       "repair": {
         "message": "Vols provar de reparar aquest joc? Això pot trigar molt de temps.",
         "title": "Verifica i repara"
@@ -1394,7 +1359,6 @@
       "platform": "Selecciona la versió de la plataforma a instal·lar",
       "requirements": "Requisits del sistema",
       "totalPlayed": "Temps jugat",
-      "dlcs": "DLCs",
       "branch": {
         "disabled": "Desactivat",
         "password": "Estableix una contrasenya per al canal privat",
@@ -1412,7 +1376,6 @@
       "achievements": "Assoliments",
       "about": "Quant a",
       "appLogoAlt": "Llançador de jocs Zero",
-      "info": "Info",
       "installation": "Atura la instal·lació"
     },
     "gamecard": {
@@ -1452,10 +1415,8 @@
       "path": "Selecciona la ruta d'instal·lació",
       "path-not-writtable": "Avís: potser no es pot escriure a la ruta indicada.",
       "space-after-install": "Després de la instal·lació",
-      "wineprefix": "WinePrefix",
       "wineversion": "Versió del Wine",
       "anticheat-warning": {
-        "cancel": "No",
         "title": "Antitrampes trencat/rebutjat",
         "multiplayer_message": "El suport antitrampes està trencat o s'ha blocat. El joc pot executar-se, però les característiques multijugador no funcionaran. Vols instal·lar-lo igualment?",
         "install_anyway": "Sí (entenc que les funcions multijugador no funcionen)",
@@ -1464,9 +1425,7 @@
       },
       "flatpak-path-not-writtable": "Error: L'accés lliure a aquest camí no està garantit. Potser es perden dades.",
       "tabs": {
-        "dlcs": "DLCs",
-        "installation": "Atura la instal·lació",
-        "wine": "Wine"
+        "installation": "Atura la instal·lació"
       },
       "steam": {
         "install-steam": "Instal·la Steam"
@@ -1565,9 +1524,7 @@
     },
     "specs": {
       "minimum": "Mínim",
-      "recommended": "Recomanat",
-      "notes": "Notes",
-      "other": "Other"
+      "recommended": "Recomanat"
     },
     "status": {
       "gameNotAvailable": "Joc no disponible",
@@ -1613,7 +1570,6 @@
       "store": "Pàgina de la botiga",
       "verify": "Verifica i repara",
       "logs": "Registres",
-      "categories": "Categories",
       "options": "Opcions"
     },
     "help": {
@@ -1626,7 +1582,6 @@
       }
     },
     "modifyInstall": {
-      "dlcsCollapsible": "DLC",
       "nodlcs": "No hi ha DLC disponibles",
       "redMod": {
         "collapsible": "Integració REDmod",
@@ -1671,7 +1626,6 @@
     "steam": {
       "data": {
         "achievements": "Assoliments",
-        "dlc": "DLC",
         "installInfo": "Mida de la baixada",
         "launchOptions": "Opcions d'execució",
         "storeInfo": "Informació del sistema"

@@ -228,7 +228,6 @@
     "controller": {
       "hints": {
         "back": "Повернутися",
-        "backspace": "Backspace",
         "close_dialog": "Закрити діалогове віконце",
         "close_keyboard": "Сховати клавіатуру",
         "close_options": "Закрити параметри",
@@ -253,7 +252,6 @@
         "toggle": "Перемикнутися"
       }
     },
-    "docs": "Документація",
     "download-manager": {
       "install-type": {
         "install": "Установлення",
@@ -294,9 +292,7 @@
       "recovery": "Зазвичай проблему вирішує оновлення бібліотеки. Якщо це не допоможе, наступними кроками буде очищення кешу або скидання налаштувань Zero.",
       "back-to-library": "Повернутися до бібліотеки",
       "preparing-report": "Підготовка…",
-      "version-caption": "Zero {{version}}",
       "context": {
-        "error": "Error",
         "game": "Ігри",
         "runner": "Середовища виконання",
         "store": "Крамниця"
@@ -342,9 +338,7 @@
       "modify": "Змінити встановлення",
       "settings": "Налаштування гри",
       "drm": {
-        "steam": "Steam DRM",
         "none": "DRM не знайдено",
-        "denuvo": "Denuvo",
         "noSteamHint": "Обгортку Steam DRM не знайдено. Сторонні засоби DRM не перевірялися.",
         "thirdParty": "Сторонній DRM",
         "steamworksHint": "Виявлено Steamworks API. Для цієї гри може знадобитися клієнт Steam.",
@@ -547,18 +541,12 @@
         "message": "Упевнені, що хочете вийти з {{store}}?",
         "title": "Вийти з облікового запису?"
       },
-      "title_amazon": "Amazon Games",
-      "title_epic": "Epic Games",
-      "title_gog": "GOG",
-      "title_steam": "Steam",
       "description_amazon": "Отримуйте ігри та грайте в них з Amazon Prime Gaming.",
       "description_steam": "Придбайте та грайте в ігри у Steam.",
-      "title_itchio": "itch.io",
       "browse_store": "Переглянути крамницю",
       "description_gog": "Придбайте й грайте в ігри без DRM на GOG.com.",
       "description_zoom": "Придбайте та грайте в ігри без DRM на Zoom Platform.",
       "description_itchio": "Відкривайте для себе та грайте в інді-ігри з itch.io.",
-      "title_zoom": "Zoom Platform",
       "description_epic": "Придбайте та грайте в ігри в Epic Games Store.",
       "status": {
         "connected": "Під’єднано",
@@ -669,7 +657,6 @@
         "title": "Команда до Wrapper:"
       },
       "gamescope": {
-        "nis": "NVIDIA Image Scale (NIS)",
         "borderless": "Без рамки",
         "fpsLimiter": "Обмежувач к/с",
         "gameHeight": "Висота гри",
@@ -860,7 +847,6 @@
       "select_theme": "Вибір теми",
       "showfps": "Показувати кількість кадрів (DX9, 10 та 11)",
       "start-in-tray": "Запускати згорнутим",
-      "winecrossoverbottle": "CrossOver Bottle",
       "wineprefix": "Тека префікса Wine",
       "wineversion": "Версія Wine",
       "autoUpdateGames": "Оновлювати ігри автоматично",
@@ -871,7 +857,6 @@
       "alt-nile-bin": "Вибрати альтернативний двійковий файл Nile",
       "autodxvknvapi": "Автоматично встановлювати/оновлювати DXVK-NVAPI на префіксі",
       "experimental_features": {
-        "enableNewDesign": "Новий дизайн",
         "enableHelp": "Компонент допомоги",
         "cometSupport": "Підтримка Comet"
       },
@@ -908,9 +893,6 @@
         "label": "Дозволити встановлення ігор зі зламаним або забороненим античитом"
       },
       "disableUMU": "Вимкнути umu",
-      "custom_css": {
-        "warning": "Попередження: це стосується всього інтерфейсу. Це означає, що неправильний стиль може зробити Zero непридатним для використання. Якщо потрібно, налаштування можна змінити вручну в «~/.config/heroic/config.json». НЕ копіюйте стилі з джерел, яким ви не довіряєте."
-      },
       "verboseLogs": {
         "description": "Увімкнути розлогі журнали",
         "hint": "Вести докладний журнал кожного запуску, аби було зручно повідомляти про проблеми"
@@ -1046,7 +1028,6 @@
       "nvapiMode": {
         "off": "Вимк.",
         "auto": "Авто (рекомендовано)",
-        "label": "NVAPI / DLSS",
         "force": "Примусово"
       },
       "disableProtonFixes-description": "Пропускати umu-protonfixes для цієї гри",
@@ -1054,8 +1035,7 @@
       "hdrMode": {
         "off": "Вимк.",
         "auto": "Авто (рекомендовано)",
-        "force": "Примусово",
-        "label": "HDR"
+        "force": "Примусово"
       },
       "umuGameId": "Перевизначення GAMEID UMU",
       "maxSaveBackupSize": "Обмеження розміру резервної копії",
@@ -1163,7 +1143,6 @@
         "other": "Інше",
         "sync": "Хмарна синхронізація збережень",
         "systemInformation": "Інформація про систему",
-        "gamescope": "Gamescope",
         "legacy": "Старий",
         "categories": "Категорії",
         "tabs": "Розділи налаштувань",
@@ -1180,7 +1159,6 @@
       "systemInformation": {
         "cpu": "ЦП",
         "gpuWithNumber": "ГП {{number}}",
-        "steamDeck": "Steam Deck {{model}}",
         "gpuDriver": "Драйвер: {{driverVersion}}",
         "os": "Операційна система",
         "gpu": "ГП",
@@ -1248,7 +1226,6 @@
         "experimental": "Експериментальні особливості",
         "launch": "Параметри запуску",
         "wineTools": "Інструменти",
-        "wineVersion": "Wine",
         "environment": "Обгортка та середовище",
         "system": "Система",
         "maintenance": "Персоналізація та технічне обслуговування",
@@ -1264,14 +1241,9 @@
         "controller": "Контролер",
         "language": "Мова та регіон",
         "privacy": "Приватність",
-        "steam": "Steam",
-        "amazon": "Amazon Games",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "gamescopeAdditionalOptions": "Додаткові налаштування",
         "gamescopeDisplay": "Екран",
         "legacyGraphics": "Графіка",
-        "umu": "UMU (Proton)",
         "anticheat": "Системи захисту від читів",
         "eosOverlay": "Накладання EOS",
         "gamescopeUpscaling": "Масштабування",
@@ -1559,7 +1531,6 @@
         "releaseYear": "Рік виходу",
         "hideOwned": "Приховати придбані",
         "wishlistOnly": "Тільки в списку бажаного",
-        "platform": "Platform",
         "platformAny": "Будь-яка платформа",
         "showMature": "Показувати NSFW"
       },
@@ -1615,9 +1586,7 @@
     "console": {
       "sort": {
         "label": "Сортувати",
-        "last_played": "Востаннє Зіграно",
-        "alpha_asc": "A → Z",
-        "alpha_desc": "Z → A"
+        "last_played": "Востаннє Зіграно"
       },
       "cancel": {
         "hintSuffix": "на 3 с для скасування",
@@ -1637,7 +1606,6 @@
         "needsUpdate": "Необхідно оновити"
       },
       "filter": {
-        "sideload": "Other",
         "all": "Все"
       },
       "empty": "Немає встановлених ігор для показу. Спочатку встановіть щось.",
@@ -1649,11 +1617,9 @@
         "message": "Ця гра зараз встановлюється. Скасувати встановлення?"
       },
       "install": {
-        "platform": "Platform",
         "title": "Встановити гру",
         "wineLoading": "Завантаження…",
         "path": "Встановити до",
-        "wine": "Wine",
         "wineMissing": "Не вибрано"
       },
       "cancelUpdate": {
@@ -1764,7 +1730,6 @@
       "installed-games": "Встановлені ігри",
       "next": "Далі",
       "per-game": "Налаштування гри",
-      "platform": "Platform",
       "rollback": {
         "saved": "Зберегти",
         "run": "Відкатити останній імпорт",
@@ -2098,7 +2063,6 @@
       "tabs": "Інформація про гру",
       "detailsSection": "Подробиці",
       "appLogoAlt": "Zero Game Launcher",
-      "info": "Info",
       "installation": "Зупинити Встановлення"
     },
     "gamecard": {
@@ -2155,8 +2119,7 @@
       "flatpak-path-not-writtable": "Помилка: доступ до пісочниці не надано для цього шляху, можлива втрата даних.",
       "tabs": {
         "dlcs": "DLCs (завантажуваний вміст)",
-        "installation": "Зупинити Встановлення",
-        "wine": "Wine"
+        "installation": "Зупинити Встановлення"
       },
       "humble-windows-warning": {
         "continue": "Продовжити"
@@ -2273,8 +2236,7 @@
     "specs": {
       "minimum": "Мінімальні",
       "recommended": "Рекомендовані",
-      "notes": "Примітки",
-      "other": "Other"
+      "notes": "Примітки"
     },
     "status": {
       "gameNotAvailable": "Гра недоступна",
@@ -2335,7 +2297,6 @@
       }
     },
     "modifyInstall": {
-      "dlcsCollapsible": "DLC",
       "nodlcs": "DLC недоступні",
       "redMod": {
         "collapsible": "Інтеграція REDmod",
@@ -2389,7 +2350,6 @@
     "steam": {
       "data": {
         "achievements": "Досягнення",
-        "dlc": "DLC",
         "installInfo": "Розмір Завантаження",
         "launchOptions": "Параметри запуску",
         "storeInfo": "Інформація про систему"

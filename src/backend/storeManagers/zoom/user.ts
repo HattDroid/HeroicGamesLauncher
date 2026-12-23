@@ -126,7 +126,7 @@ export class ZoomUser {
     }
 
     const response = await axios
-      .get<T>(url, { headers })
+      .get<T>(url, { headers, timeout: 30_000 })
       .catch((error: AxiosError) => {
         logError(['Zoom API request failed:', error.message], LogPrefix.Zoom)
         throw error

@@ -194,7 +194,7 @@
       "saveConflict": {
         "cancel": "İptal",
         "keepCloud": "Bulut kaydını kullan",
-        "message": "{{game}} için Bulut ve Yerel kayıtlar birbirinden farklılaştı, hangi kopyanın tutulacağını seçin:\n\n{{files}}",
+        "message": "{{game}} için Bulut ve Yerel kayıtlar birbirinden farklılaştı, hangi kopyanın tutulacağını seçin.",
         "title": "Çakışmayı kaydet",
         "keepLocal": "Bu bilgisayarın kayıtlarını kullan",
         "detail": "Bu bilgisayardaki kayıtları kullanmak, bulut kopyasını kalıcı olarak değiştirecektir. Bulut kayıtları, yerel yedeklemelere dahil edilmez."
@@ -209,7 +209,6 @@
     "controller": {
       "hints": {
         "back": "Geri",
-        "backspace": "Backspace",
         "close_dialog": "İletişim kutusunu kapat",
         "close_keyboard": "Klavyeyi kapat",
         "close_options": "Seçenekleri kapat",
@@ -232,7 +231,6 @@
         "url_bar": "URL çubuğu"
       }
     },
-    "docs": "Dokümantasyon",
     "download-manager": {
       "install-type": {
         "install": "Kurulum",
@@ -270,7 +268,6 @@
       "recovery": "Kütüphaneyi yenilemek genellikle sorunu çözer. Çözmezse sonraki adımlar önbelleği temizlemek veya Zero'i sıfırlamaktır.",
       "back-to-library": "Kütüphaneye Dön",
       "preparing-report": "Hazırlanıyor…",
-      "version-caption": "Zero Sürümü",
       "context": {
         "error": "Hata",
         "game": "Oyunlar",
@@ -467,19 +464,13 @@
         "message": "{{store}} oturumunu kapatmak istediğinizden emin misiniz?",
         "title": "Oturum kapatılsın mı?"
       },
-      "title_amazon": "Amazon Games",
-      "title_epic": "Epic Games",
-      "title_gog": "GOG",
       "browse_store": "Mağazaya göz at",
       "description_amazon": "Amazon Prime Gaming ile oyunları talep edin ve oynayın.",
       "description_epic": "Epic Games Store'dan oyun satın alın ve oynayın.",
       "description_gog": "GOG.com'dan DRM'siz oyunlar satın alın ve oynayın.",
       "description_itchio": "itch.io'daki bağımsız oyunları keşfedin ve oynayın.",
       "description_steam": "Steam'den oyun satın alın ve oynayın.",
-      "description_zoom": "Zoom Platform'dan DRM'siz oyunlar satın alın ve oynayın.",
-      "title_itchio": "itch.io",
-      "title_steam": "Steam",
-      "title_zoom": "Zoom Platform"
+      "description_zoom": "Zoom Platform'dan DRM'siz oyunlar satın alın ve oynayın."
     },
     "message": {
       "sync": "Eşitleme Tamamlandı",
@@ -781,7 +772,6 @@
       "autodxvknvapi": "Prefix'e Otomatik DXVK-NVAPI Kur/Güncelle",
       "disablePlaytimeSync": "Oynama süresi eşzamanlamasını devre dışı bırak",
       "experimental_features": {
-        "enableNewDesign": "Yeni tasarım",
         "enableHelp": "Yardım bileşeni",
         "cometSupport": "Comet desteği"
       },
@@ -815,9 +805,6 @@
       "download-proton-steam": "GE-Protonu Steam dizinine indirin",
       "dxfpslimit": "DirectX Oyunlarında FPS Sınırla",
       "disableUMU": "Umu devre dışı bırak",
-      "custom_css": {
-        "warning": "Uyarı: Bu değişiklik tüm arayüzü etkiler. Bu, yanlış bir stilin Zero'i kullanılamaz hale getirebileceği anlamına gelir. Gerekirse, ayar `~/.config/heroic/config.json` dosyası üzerinden elle değiştirilebilir. Güvenmediğiniz kaynaklardan stil KOPYALAMAYIN."
-      },
       "verboseLogs": {
         "description": "Ayrıntılı günlükleri etkinleştir",
         "hint": "Her başlatmada ayrıntılı bir günlük kaydet; sorun bildirirken kullanışlıdır"
@@ -935,8 +922,7 @@
         "off": "Kapalı"
       },
       "hdrMode": {
-        "off": "Kapalı",
-        "label": "HDR"
+        "off": "Kapalı"
       },
       "aurelia-idle-timeout-never": "Hiç"
     },
@@ -976,7 +962,6 @@
         "other": "Diğer",
         "sync": "Bulut Kayıt Senkronizasyonu",
         "systemInformation": "Sistem bilgisi",
-        "gamescope": "Gamescope",
         "legacy": "Klasik",
         "categories": "Kategoriler",
         "tabs": "Ayar bölümleri"
@@ -988,12 +973,8 @@
         "gog_linux_native_warning": "Linux tabanlı oyunlar GOG'un Buluta Kaydetme özelliğini desteklemez. Bunun yerine Windows sürümünü kullanın."
       },
       "systemInformation": {
-        "cpu": "CPU",
-        "gpuWithNumber": "GPU {{number}}",
-        "steamDeck": "Steam Deck {{model}}",
         "gpuDriver": "Sürücü: {{driverVersion}}",
         "os": "İşletim sistemi",
-        "gpu": "GPU",
         "osVersion": "Sürüm {{versionNumber}}",
         "osNameFlatpak": "{{osName}} (Flatpak'ın içinde)",
         "software": "Yazılım",
@@ -1058,7 +1039,6 @@
         "experimental": "Deneysel Özellikler",
         "launch": "Başlatma Seçenekleri",
         "wineTools": "Araçlar",
-        "wineVersion": "Wine",
         "environment": "Sarmalayıcı ve ortam",
         "system": "Sistem",
         "maintenance": "Özelleştirme ve bakım",
@@ -1074,10 +1054,6 @@
         "controller": "Oyun kumandası",
         "language": "Dil ve bölge",
         "privacy": "Gizlilik",
-        "steam": "Steam",
-        "amazon": "Amazon Games",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "gamescopeAdditionalOptions": "Ek Seçenekler",
         "gamescopeDisplay": "Görüntüleme"
       },
@@ -1287,7 +1263,6 @@
         "releaseYear": "Çıkış yılı",
         "hideOwned": "Sahip olunanları gizle",
         "wishlistOnly": "Yalnızca istek listesi",
-        "platform": "Platform",
         "platformAny": "Herhangi bir platform",
         "showMature": "18+ göster"
       },
@@ -1380,9 +1355,7 @@
       "launching": "Başlatılıyor",
       "sort": {
         "label": "Sırala",
-        "last_played": "Son Oynanan",
-        "alpha_asc": "A → Z",
-        "alpha_desc": "Z → A"
+        "last_played": "Son Oynanan"
       },
       "cancel": {
         "hintSuffix": "tuşunu 3 sn basılı tutun",
@@ -1404,10 +1377,8 @@
         "message": "Bu oyun şu anda indiriliyor. Devam eden güncelleme iptal edilsin mi?"
       },
       "install": {
-        "platform": "Platform",
         "title": "Oyunu kur",
         "wineLoading": "Yükleniyor…",
-        "wine": "Wine",
         "wineMissing": "Seçilmedi",
         "path": "Şuraya kur"
       },
@@ -1514,7 +1485,6 @@
       "installed-games": "Kurulu oyunlar",
       "next": "Sonraki",
       "per-game": "Oyun ayarları",
-      "platform": "Platform",
       "rollback": {
         "saved": "Kaydet"
       },
@@ -1716,7 +1686,6 @@
       "tabs": "Oyun bilgisi",
       "detailsSection": "Ayrıntılar",
       "appLogoAlt": "Zero Games Başlatıcısı",
-      "info": "Info",
       "installation": "Kurulumu Durdur"
     },
     "gamecard": {
@@ -1765,7 +1734,6 @@
       "path": "Kurulum Yolunu Seç",
       "path-not-writtable": "Uyarı: yol yazılabilir olmayabilir.",
       "space-after-install": "Kurulumdan Sonra",
-      "wineprefix": "WinePrefix",
       "wineversion": "Wine sürümü",
       "anticheat-warning": {
         "cancel": "Hayır",
@@ -1782,8 +1750,7 @@
       "linux-arm-native-warning": "Linux için geliştirilmiş oyunlar x86_64 için tasarlanmıştır ve ARM üzerinde çalışabilmeleri için FEX gibi bir emülatöre ihtiyaç duyar. Windows sürümünün yüklenmesi tavsiye edilir.",
       "tabs": {
         "dlcs": "DLC'ler",
-        "installation": "Kurulumu Durdur",
-        "wine": "Wine"
+        "installation": "Kurulumu Durdur"
       },
       "steam": {
         "install-steam": "Steam'i Yükle"
@@ -1829,7 +1796,6 @@
       "title": "Kurulacak bileşenleri seç"
     },
     "setting": {
-      "winecrossoverbottle": "CrossOver Bottle",
       "warn-use-shared-wine-config": "Bu seçeneği yalnızca ne yaptığınızı biliyorsanız kullanın.<br />Birden fazla oyun için aynı prefix'i paylaşmak, bağımlılıkları uyumsuzsa sorunlara yol açabilir.",
       "show-wine-settings": "Wine ayarlarını göster",
       "use-shared-wine-config": "Paylaşılan Wine prefix kullan"
@@ -1972,7 +1938,6 @@
       }
     },
     "modifyInstall": {
-      "dlcsCollapsible": "DLC",
       "nodlcs": "DLC yok",
       "redMod": {
         "collapsible": "REDmod Tümleşimi",
@@ -2031,7 +1996,6 @@
     "steam": {
       "data": {
         "achievements": "Başarımlar",
-        "dlc": "DLC",
         "installInfo": "İndirme Boyutu",
         "launchOptions": "Başlatma Seçenekleri",
         "storeInfo": "mağaza bilgileri"

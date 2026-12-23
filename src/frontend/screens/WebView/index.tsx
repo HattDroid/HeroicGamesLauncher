@@ -89,7 +89,7 @@ function LoginWarning({
   }
 
   return (
-    <Modal onClose={onClose} size="sm" className="notLoggedIn" showCloseButton>
+    <Modal onClose={onClose} size="sm" showCloseButton>
       <ModalHeader>{t('not_logged_in.title')}</ModalHeader>
       <ModalContent>
         <p>{texts[runner]}</p>

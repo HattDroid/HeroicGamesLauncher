@@ -4,7 +4,6 @@
       "all_tiles_in_color": "Vis alle spillfliser i farger",
       "fonts": "Skrifttyper",
       "title": "Tilgjengelighet",
-      "zoom": "Zoom",
       "disable_dialog_backdrop_close": "Deaktiver lukking av dialogbokser ved å klikke utenfor",
       "titles_always_visible": "Vis alltid titler i biblioteket",
       "content_font_family_default": "Content Font Family (Standard: {{fontFamily}})",
@@ -22,7 +21,6 @@
       "anticheats": "Anti-juks",
       "reference": "Referanse",
       "source": "Kilde",
-      "status": "Status",
       "title": "Dette spillet inkluderer anticheat-programvare",
       "multiplayer_may_not_work": "Flerspillerfunksjoner kan være utilgjengelige på grunn av avvist eller ødelagt støtte for anti-juks."
     },
@@ -96,7 +94,6 @@
         }
       },
       "no": "NEI",
-      "ok": "OK",
       "protocol": {
         "install": {
           "not_installed": "Ikke installert. Vil du installere det?"
@@ -189,7 +186,6 @@
         "install_game": "Installer spillet",
         "move_cursor": "Flytt markøren",
         "open_virtual_keyboard": "Åpne virtuelt tastatur",
-        "options": "Options",
         "play_game": "Spill",
         "scroll": "Rull",
         "select": "Velg",
@@ -203,20 +199,11 @@
         "url_bar": "Addresselinje"
       }
     },
-    "docs": "Dokumentasjon",
     "download-manager": {
-      "install-type": {
-        "install": "Install",
-        "update": "Update"
-      },
-      "label": {
-        "speed": "Download"
-      },
       "link": "Nedlastninger",
       "queue": {
         "end-time": "Fullført",
-        "queue-time": "Lagt til",
-        "type": "Type"
+        "queue-time": "Lagt til"
       },
       "title": "Nedlastninger",
       "empty": {
@@ -229,14 +216,11 @@
       "pageSubtitle": "Hva som installeres nå, hva som er neste på lista, og hva som allerede er ferdig"
     },
     "epic": {
-      "offline-notification-body": "Netttjenester fungerer kanskje ikke fullt ut siden Epic Games-servere er offline!",
-      "offline-notification-title": "offline"
+      "offline-notification-body": "Netttjenester fungerer kanskje ikke fullt ut siden Epic Games-servere er offline!"
     },
     "error": {
       "back-to-library": "Tilbake til biblioteket",
-      "version-caption": "Zero-versjon",
       "context": {
-        "error": "Error",
         "store": "Butikk"
       },
       "unknown-error": "Ukjent feil"
@@ -313,7 +297,6 @@
       "disable_logs": "Slå denne avmerkingsboksen PÅ for å deaktivere de fleste skrivingene til loggfiler (kritisk informasjon logges alltid). Sørg for å slå AV denne innstillingen før du rapporterer problemer.",
       "title": {
         "login": "Innlogging",
-        "downloadManager": "Download Manager",
         "library": "Bibliotek",
         "settings": "Innstillinger",
         "accessibility": "Tilgjengelighet",
@@ -411,8 +394,7 @@
       "button": "Logg inn",
       "logout_confirm": {
         "title": "Logg ut"
-      },
-      "title_epic": "Epic Games"
+      }
     },
     "message": {
       "sync": "Synkronisering fullført",
@@ -470,8 +452,6 @@
     },
     "offline-message": {
       "hint": "Vi sjekker om vi kan koble til:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com, og{{newline}}cloudflare-dns.com",
-      "ignore": "Ignore",
-      "offline": "Offline",
       "offline-retry-in": "Offline. Prøver på nytt om {{seconds}} sekunder.",
       "retrying": "Prøver på nytt"
     },
@@ -535,7 +515,6 @@
       "legendary-version": "Legendarisk versjon: ",
       "nile-version": "Nile versjon: "
     },
-    "Other": "Other",
     "placeholder": {
       "alt-gogdl-bin": "Bruker innebygd GOGDL binær...",
       "alt-legendary-bin": "Bruker innebygd Legendary binær...",
@@ -695,7 +674,6 @@
       "select_theme": "Velg Tema",
       "showfps": "Vis FPS (DX9, 10 og 11)",
       "start-in-tray": "Start Minimert",
-      "winecrossoverbottle": "CrossOver Bottle",
       "wineprefix": "WinePrefix-mappe",
       "wineversion": "Wine-versjon",
       "autoUpdateGames": "Oppdater spill automatisk",
@@ -727,8 +705,7 @@
       "before-launch-script-path": "Velg et skript som skal kjøres før spillet starter",
       "experimental_features": {
         "enableHelp": "Hjelpskomponent",
-        "cometSupport": "Comet støtte",
-        "enableNewDesign": "Nytt design"
+        "cometSupport": "Comet støtte"
       },
       "frameless-window": {
         "confirmation": {
@@ -740,9 +717,6 @@
       "disableUMU": "Skru av umu",
       "verboseLogs": {
         "description": "Aktiver detaljerte logger"
-      },
-      "custom_css": {
-        "warning": "Advarsel: dette gjelder hele brukerflaten. Det betyr at feil stil kan gjøre Zero ubrukelig. Om nødvendig kan innstillingen endres manuelt i «~/.config/heroic/config.json». IKKE kopier stiler fra kilder du ikke stoler på."
       },
       "advertiseAvxForRosetta": "Oppgi AVX til Rosetta",
       "download-proton-steam": "Last ned GE-Proton til Steam-mappen",
@@ -798,15 +772,11 @@
       },
       "nvidiaPrime": {
         "description": "Kjør spillet med det dedikerte grafikkortet fra Nvidia istedenfor det integrerte"
-      },
-      "steamLaunchTarget": {
-        "downloadBuild": "Download"
       }
     },
     "settings": {
       "battlEyeRuntime": {
-        "installing": "Installerer BattlEye Runtime...",
-        "name": "BattlEye AntiCheat Runtime"
+        "installing": "Installerer BattlEye Runtime..."
       },
       "clear-cache": "Tøm Zero hurtigbuffer",
       "copiedToClipboard": "Kopier til utklippstavle",
@@ -817,8 +787,7 @@
           "message": "GameMode kreves for at EAC-kjøretiden skal fungere på Flatpak. Vil du aktivere det nå?",
           "title": "Spillmodus kreves"
         },
-        "installing": "Installerer EAC Runtime...",
-        "name": "EasyAntiCheat Runtime"
+        "installing": "Installerer EAC Runtime..."
       },
       "gameMode": {
         "eacRuntimeEnabled": {
@@ -837,7 +806,6 @@
         "other": "Annen",
         "sync": "Skylagring-synkronisering",
         "systemInformation": "Systeminformasjon",
-        "gamescope": "Gamescope",
         "legacy": "Foreldret",
         "categories": "Kategorier"
       },
@@ -872,15 +840,12 @@
         "osVersion": "Versjon {{versionNumber}}",
         "os": "Operativsystem:",
         "software": "Programvare:",
-        "steamDeck": "Steam Deck {{model}}",
         "systemModel": "Systemmodell:",
-        "gpuWithNumber": "GPU {{number}}:",
         "memory": "Minne:",
         "cpu": "CPU:",
         "copyToClipboard": "Kopier til utklippstavle",
         "osNameFlatpak": "{{osName}} (inni Flatpak)",
-        "gpu": "GPU:",
-        "gpuDriver": "Driver: {{driverVersion}}"
+        "gpu": "GPU:"
       },
       "gamescope": {
         "searchMsg": "Søker etter gamescope-kjørbar fil."
@@ -909,8 +874,6 @@
         "downloads": "Nedlastninger",
         "experimental": "Eksperimentelle funksjoner",
         "launch": "Startalternativer",
-        "wineVersion": "Wine",
-        "epic": "Epic Games",
         "gamescopeAdditionalOptions": "Ytterlige alternativer"
       },
       "gamepad": {
@@ -982,7 +945,6 @@
         "unzipping": "Pakker ut",
         "search": "Søk etter versjoner...",
         "open_folder": "Åpne mappe",
-        "update": "Update",
         "settings": "Innstillinger",
         "no-results": "Ingen Wine-versjoner passer søket ditt."
       },
@@ -1081,19 +1043,12 @@
         "countries": {
           "IT": "Italia",
           "ES": "Spania",
-          "FI": "Finland",
           "GR": "Hellas",
-          "RO": "Romania",
           "NO": "Norge",
           "KR": "Sør-Korea",
           "US": "USA",
           "HU": "Ungarn",
-          "PT": "Portugal",
           "NL": "Nederland",
-          "AU": "Australia",
-          "TW": "Taiwan",
-          "IL": "Israel",
-          "JP": "Japan",
           "DK": "Danmark",
           "DE": "Tyskland",
           "CZ": "Tsjekkia",
@@ -1103,14 +1058,12 @@
           "SE": "Sverige",
           "CN": "Kina",
           "RU": "Russland",
-          "CA": "Canada",
           "PL": "Polen",
           "BR": "Brasil",
           "CH": "Sveits",
           "TR": "Tyrkia",
           "ZA": "Sør-Afrika"
         },
-        "auto": "Auto ({{code}})",
         "label": "Butikkregion"
       },
       "filters": {
@@ -1128,8 +1081,7 @@
         "pageSize": "Per side",
         "releaseYear": "Utgivelsesår",
         "hideOwned": "Skjul eide spill",
-        "wishlistOnly": "Bare ønskeliste",
-        "platform": "Platform"
+        "wishlistOnly": "Bare ønskeliste"
       },
       "sidebar": "Tilbud",
       "sort": {
@@ -1201,7 +1153,6 @@
         "needsUpdate": "Trenger oppdatering"
       },
       "filter": {
-        "sideload": "Other",
         "all": "Alle"
       },
       "empty": "Ingen installerte spill å vise. Installer noe først.",
@@ -1213,11 +1164,9 @@
         "message": "Dette spillet installeres for øyeblikket. Vil du avbryte installasjonen?"
       },
       "install": {
-        "platform": "Platform",
         "wineLoading": "Laster…",
         "path": "Installer til",
         "title": "Installer spill",
-        "wine": "Wine",
         "wineMissing": "Ikke valgt"
       },
       "cancelUpdate": {
@@ -1244,7 +1193,6 @@
     "cloudSync": {
       "back": "Tilbake",
       "button": {
-        "download": "Download",
         "sync": "Synkroniser",
         "upload": "Last opp"
       },
@@ -1257,7 +1205,6 @@
       "close": "Lukk",
       "installed-games": "Installerte spill",
       "next": "Neste",
-      "platform": "Platform",
       "rollback": {
         "saved": "Lagre"
       },
@@ -1364,7 +1311,6 @@
         "playAnyway": "Spill likevel",
         "title": "Offline-advarsel"
       },
-      "ok": "OK",
       "cancel": "Avbryt"
     },
     "button": {
@@ -1489,10 +1435,8 @@
       "path": "Velg installasjonssti",
       "path-not-writtable": "Advarsel: banen er kanskje ikke skrivbar.",
       "space-after-install": "Etter installasjon",
-      "wineprefix": "WinePrefix",
       "wineversion": "Wine-versjon",
       "anticheat-warning": {
-        "ok": "Ok",
         "install_anyway": "Ja (jeg forstår at flerspillerfunksjonene ikke vil fungere)",
         "disabled_installation": "Dette spillet bruker anti-jukse-programvare som ikke er kompatibelt med operativsystemet ditt, eller at har ikke utviklerne til dette spillet skrudd det på. Dette betyr at flerspillerdelen av spillet ikke kommer til å fungere, og det er ingenting du (eller Zero) kan gjøre med det.<br /><br /> Hvis du vil installere det og prøve det allikevel, gå til «Innstillinger», «Avansert», og skru på installering av spill med ødelagt eller ikke-fungerende anti-jukse-programmer.<br /><br />Merk at det ikke finnes noen løsning på dette problemet og du kan risikere å bli bannlyst fra spillet.",
         "multiplayer_message": "Støtten for anti-juks er ødelagt eller avvist. Spillet vil kanskje starte, men flerspillerfunksjonene vil ikke fungere. Vil du installere det likevel?",
@@ -1505,8 +1449,7 @@
       "steam-path": "Installasjonssti (Steam-bibliotek)",
       "tabs": {
         "dlcs": "DLC",
-        "installation": "Stopp installasjon",
-        "wine": "Wine"
+        "installation": "Stopp installasjon"
       }
     },
     "label": {
@@ -1545,7 +1488,6 @@
       "title": "Velg komponenter som skal installeres"
     },
     "setting": {
-      "winecrossoverbottle": "CrossOver Bottle",
       "show-wine-settings": "Vis Wine-innstillinger",
       "warn-use-shared-wine-config": "Bruk kun dette alternativet hvis du vet hva du gjør.<br/>Å dele samme prefiks for flere spill kan skape problemer hvis avhengighetene deres er inkompatible.",
       "use-shared-wine-config": "Bruk delt Wine-prefiks"
@@ -1580,8 +1522,7 @@
       },
       "presets": {
         "step": {
-          "install": "Stopp installasjon",
-          "options": "Options"
+          "install": "Stopp installasjon"
         },
         "closing": {
           "cancel": "Fortsett å installere"
@@ -1599,10 +1540,8 @@
       }
     },
     "specs": {
-      "minimum": "Minimum",
       "recommended": "Anbefalt",
-      "notes": "Bemerkninger",
-      "other": "Other"
+      "notes": "Bemerkninger"
     },
     "status": {
       "gameNotAvailable": "Spill ikke tilgjengelig",
@@ -1649,8 +1588,7 @@
       "store": "Butikkside",
       "verify": "Bekreft og reparer",
       "logs": "Logger",
-      "categories": "Kategorier",
-      "options": "Options"
+      "categories": "Kategorier"
     },
     "help": {
       "cloud_save_unsupported": "Dette spillet støtter ikke skylagring. Denne informasjonen er gitt av spillutviklerne. Noen spill implementerer sitt eget skylagringssystem.",
@@ -1662,7 +1600,6 @@
       }
     },
     "modifyInstall": {
-      "dlcsCollapsible": "DLC",
       "nodlcs": "Ingen DLC tilgjengelig",
       "redMod": {
         "collapsible": "REDmod-integrering",
@@ -1715,7 +1652,6 @@
     "steam": {
       "data": {
         "achievements": "Prestasjoner",
-        "dlc": "DLC",
         "installInfo": "Nedlastningsstørrelse",
         "launchOptions": "Startalternativer",
         "storeInfo": "Systeminformasjon"

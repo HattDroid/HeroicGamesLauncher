@@ -171,7 +171,6 @@ const Carousel = ({
                 ref={zoomButtonRef}
                 variant="ghost"
                 size="sm"
-                className="Carousel__control"
                 aria-label={expandLabel}
                 title={expandLabel}
                 onClick={() => setIsFullscreen(true)}
@@ -182,7 +181,6 @@ const Carousel = ({
               <Button
                 variant="ghost"
                 size="sm"
-                className="Carousel__control"
                 aria-label={playLabel}
                 title={playLabel}
                 onClick={() => setIsPausedByUser((paused) => !paused)}

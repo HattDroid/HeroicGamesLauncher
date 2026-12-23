@@ -315,7 +315,7 @@ export const launchEventCallback = async ({
       { prefix: LogPrefix.Backend }
     )
   }
-  await addRecentGame(gameInfo)
+  addRecentGame(gameInfo)
 
   await syncSaves('upload')
 

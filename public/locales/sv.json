@@ -23,7 +23,6 @@
       "anticheats": "Fuskskydd",
       "reference": "Referens",
       "source": "Källa",
-      "status": "Status",
       "title": "Det här spelet använder fuskskydd",
       "multiplayer_may_not_work": "Flerspelarläget kanske inte fungerar eftersom stödet för fuskskydd har nekats eller inte fungerar.",
       "removed": "Fuskskyddet har tagits bort"
@@ -99,7 +98,6 @@
         "steam-running": "Steam körs. Stäng Steam och försök sedan igen."
       },
       "no": "Nej",
-      "ok": "OK",
       "protocol": {
         "install": {
           "not_installed": "Inte installerat. Vill du installera det nu?"
@@ -192,7 +190,7 @@
       "saveConflict": {
         "cancel": "Avbryt",
         "keepCloud": "Använd sparfilen i molnet",
-        "message": "Sparfilerna för {{game}} skiljer sig åt på datorn och i molnet. Välj vilken kopia du vill behålla:\n\n{{files}}"
+        "message": "Sparfilerna för {{game}} skiljer sig åt på datorn och i molnet. Välj vilken kopia du vill behålla."
       }
     },
     "button": {
@@ -227,7 +225,6 @@
         "url_bar": "Adressfält"
       }
     },
-    "docs": "Dokumentation",
     "download-manager": {
       "install-type": {
         "install": "Installation",
@@ -240,8 +237,7 @@
       "queue": {
         "end-time": "Slutfördes",
         "queue-time": "Lades till",
-        "type": "Typ",
-        "status": "Status"
+        "type": "Typ"
       },
       "title": "Hämtningar",
       "empty": {
@@ -265,11 +261,9 @@
       "recovery": "Oftast räcker det att uppdatera biblioteket. Om problemet kvarstår kan du rensa cacheminnet eller återställa Zero.",
       "back-to-library": "Tillbaka till biblioteket",
       "preparing-report": "Förbereder…",
-      "version-caption": "Zero-version",
       "context": {
         "error": "Fel",
-        "game": "Games",
-        "store": "Store"
+        "game": "Games"
       },
       "unknown-error": "Okänt fel"
     },
@@ -447,19 +441,13 @@
         "message": "Vill du logga ut från {{store}}?",
         "title": "Logga ut?"
       },
-      "title_amazon": "Amazon Games",
-      "title_epic": "Epic Games",
-      "title_gog": "GOG",
       "browse_store": "Bläddra i butiken",
       "description_amazon": "Hämta och spela spel med Amazon Prime Gaming.",
       "description_epic": "Köp och spela spel från Epic Games Store.",
       "description_gog": "Köp och spela DRM-fria spel från GOG.com.",
       "description_itchio": "Upptäck och spela indiespel från itch.io.",
       "description_steam": "Köp och spela spel från Steam.",
-      "description_zoom": "Köp och spela DRM-fria spel från Zoom Platform.",
-      "title_itchio": "itch.io",
-      "title_steam": "Steam",
-      "title_zoom": "Zoom Platform"
+      "description_zoom": "Köp och spela DRM-fria spel från Zoom Platform."
     },
     "message": {
       "sync": "Synkronisering slutförd",
@@ -518,7 +506,6 @@
     "offline-message": {
       "hint": "Anslutningen kontrolleras mot följande servrar:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com och{{newline}}cloudflare-dns.com",
       "ignore": "Ignorera",
-      "offline": "Offline",
       "offline-retry-in": "Offline. Försöker igen om {{seconds}} sekunder.",
       "retrying": "Försöker igen",
       "hint-label": "Information om anslutningskontrollen"
@@ -563,7 +550,6 @@
         "title": "Kommando för omslutande program:"
       },
       "gamescope": {
-        "nis": "NVIDIA Image Scale (NIS)",
         "borderless": "Kantlöst",
         "fpsLimiter": "Gräns för bildfrekvens",
         "fullscreen": "Helskärm",
@@ -761,7 +747,6 @@
       "autodxvknvapi": "Installera och uppdatera DXVK-NVAPI automatiskt i Wine-prefixet",
       "disablePlaytimeSync": "Inaktivera synkronisering av speltid",
       "experimental_features": {
-        "enableNewDesign": "Ny design",
         "enableHelp": "Hjälpkomponent",
         "cometSupport": "Stöd för Comet"
       },
@@ -796,9 +781,6 @@
         "hint": "Spara en detaljerad logg vid varje start för att underlätta felrapportering"
       },
       "disableUMU": "Inaktivera umu",
-      "custom_css": {
-        "warning": "Varning: detta gäller hela gränssnittet. En felaktig stil kan göra Zero oanvändbart. Vid behov kan inställningen ändras manuellt i `~/.config/heroic/config.json`. Kopiera INTE stilar från källor du inte litar på."
-      },
       "show_valve_proton": {
         "confirmation": {
           "title": "Är du säker?",
@@ -949,7 +931,6 @@
         "other": "Övrigt",
         "sync": "Synkronisering av sparfiler i molnet",
         "systemInformation": "Systeminformation",
-        "gamescope": "Gamescope",
         "legacy": "Äldre",
         "categories": "Kategorier",
         "tabs": "Inställningsavsnitt"
@@ -963,11 +944,9 @@
       "systemInformation": {
         "cpu": "Processor",
         "gpuWithNumber": "Grafikprocessor {{number}}",
-        "steamDeck": "Steam Deck {{model}}",
         "gpuDriver": "Drivrutin: {{driverVersion}}",
         "os": "Operativsystem",
         "gpu": "Grafikprocessor",
-        "osVersion": "Version {{versionNumber}}",
         "osNameFlatpak": "{{osName}} (i Flatpak)",
         "software": "Programvara",
         "systemModel": "Systemmodell",
@@ -1030,9 +1009,7 @@
         "experimental": "Experimentella funktioner",
         "launch": "Startalternativ",
         "wineTools": "Verktyg",
-        "wineVersion": "Wine",
         "environment": "Omslutande program och miljö",
-        "system": "System",
         "maintenance": "Anpassning och underhåll",
         "behaviour": "Beteende",
         "graphics": "Grafik och översättningslager",
@@ -1046,10 +1023,6 @@
         "controller": "Handkontroll",
         "language": "Språk och region",
         "privacy": "Integritet",
-        "steam": "Steam",
-        "amazon": "Amazon Games",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "gamescopeDisplay": "Visning",
         "gamescopeAdditionalOptions": "Ytterligare alternativ"
       },
@@ -1234,19 +1207,14 @@
         "countries": {
           "IT": "Italien",
           "ES": "Spanien",
-          "FI": "Finland",
           "GR": "Grekland",
           "RO": "Rumänien",
           "NO": "Norge",
           "KR": "Sydkorea",
           "US": "USA",
           "HU": "Ungern",
-          "PT": "Portugal",
           "NL": "Nederländerna",
           "AU": "Australien",
-          "TW": "Taiwan",
-          "IL": "Israel",
-          "JP": "Japan",
           "DK": "Danmark",
           "DE": "Tyskland",
           "CZ": "Tjeckien",
@@ -1373,8 +1341,7 @@
         "title": "Installera spel",
         "wineLoading": "Läser in …",
         "path": "Installera i",
-        "wineMissing": "Ingen version vald",
-        "wine": "Wine"
+        "wineMissing": "Ingen version vald"
       },
       "removeFromQueue": {
         "message": "Spelet står i hämtningskön. Vill du ta bort det från kön?"
@@ -1596,7 +1563,6 @@
         "playAnyway": "Spela ändå",
         "title": "Varning för offlineläge"
       },
-      "ok": "OK",
       "cancel": "Avbryt"
     },
     "button": {
@@ -1667,7 +1633,6 @@
         "setPrivateBranchPassword": "Ange lösenordet för den privata kanalen"
       },
       "builds": {
-        "version": "Version",
         "buildsSelector": "Välj spelversion",
         "toggle": "Behåll en viss version av spelet"
       },
@@ -1680,8 +1645,6 @@
       "about": "Om",
       "detailsSection": "Detaljer",
       "appLogoAlt": "Zero Game Launchers logotyp",
-      "info": "Info",
-      "installation": "Installation",
       "backgroundAlt": "Bakgrundsbild för {{title}}",
       "coverAlt": "Omslag till {{title}}",
       "logoAlt": "Logotyp för {{title}}",
@@ -1711,7 +1674,6 @@
       "path": "Installationssökväg",
       "size": "Storlek",
       "syncsaves": "Synkronisera sparfiler",
-      "version": "Version",
       "clickToOpen": "Klicka för att öppna",
       "game-scores": "Spelbetyg",
       "protondb-compatibility-info": "Kompatibilitetsnivå för Proton",
@@ -1754,8 +1716,6 @@
       "linux-arm-native-warning": "Linuxversionen är byggd för x86_64 och behöver en emulator som FEX för att kunna köras på ARM. Vi rekommenderar att du installerar Windowsversionen.",
       "tabs": {
         "dlcs": "Speltillägg",
-        "installation": "Installation",
-        "wine": "Wine",
         "ariaLabel": "Installationsflikar",
         "components": "Komponenter"
       },
@@ -1841,10 +1801,8 @@
         "compat": "Kompatibilitet",
         "finish": "Slutför",
         "images": "Bilder",
-        "install": "Installation",
         "install-desc": "Kör installationsprogrammet",
         "finish-desc": "Körbar fil och inställningar",
-        "meta": "Metadata",
         "meta-desc": "Namn och plattform",
         "compat-desc": "Inställningar för Wine och Proton",
         "images-desc": "Omslagsbild och bannerbild"
@@ -1855,7 +1813,6 @@
       },
       "presets": {
         "step": {
-          "install": "Installation",
           "options": "Alternativ",
           "options-desc": "Körbar fil och inställningar"
         },

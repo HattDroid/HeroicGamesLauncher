@@ -115,7 +115,6 @@ export default function StoreCard({
       icon={<Icon glyph={Store} size="md" />}
       disabled={disabled}
       onClick={openStore}
-      className="storeCard__browse"
     >
       {t('login.browse_store')}
     </Button>
@@ -147,7 +146,6 @@ export default function StoreCard({
                   }
                   disabled={isLoggingOut}
                   onClick={handleLogout}
-                  className="storeCard__logout"
                 >
                   {isLoggingOut
                     ? `${t('userselector.logging_out')}...`
@@ -167,7 +165,6 @@ export default function StoreCard({
                   icon={<Icon glyph={LogIn} size="md" />}
                   disabled={disabled}
                   onClick={login}
-                  className="storeCard__login"
                 >
                   {t('login.button')}
                 </Button>

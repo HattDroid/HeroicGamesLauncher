@@ -196,7 +196,6 @@ export default function DownloadManager() {
             title={t('queue.label.queued')}
             glyph={ListOrdered}
             meta={<Badge>{planned.length}</Badge>}
-            className="DownloadManager__section"
           >
             {planned.length > 0 ? (
               <div
@@ -246,7 +245,6 @@ export default function DownloadManager() {
                 {t('queue.label.clear')}
               </Button>
             }
-            className="DownloadManager__section"
           >
             <div className="DownloadList DownloadList--finished">
               <ListHeader finished />

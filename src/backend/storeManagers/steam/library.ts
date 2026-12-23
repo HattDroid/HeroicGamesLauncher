@@ -107,7 +107,7 @@ export default class SteamLibraryManager implements LibraryManager {
     }
 
     // Tag before a clear loses ids
-    await tagRecentGames(
+    tagRecentGames(
       'steam',
       new Set(libraryStore.get('games', []).map((game) => game.app_name))
     )
@@ -118,7 +118,7 @@ export default class SteamLibraryManager implements LibraryManager {
       installedGames.clear()
       libraryStore.set('games', [])
       installedGamesStore.set('installed', [])
-      await notifyRecentGamesChanged()
+      notifyRecentGamesChanged()
       return { stdout: 'Not logged in to Steam', stderr: '' }
     }
     // Offline: keep the cached list
@@ -153,8 +153,8 @@ export default class SteamLibraryManager implements LibraryManager {
 
     installedGamesStore.set('installed', Array.from(installedGames.values()))
     libraryStore.set('games', Array.from(library.values()))
-    await tagRecentGames('steam', new Set(library.keys()))
-    await notifyRecentGamesChanged()
+    tagRecentGames('steam', new Set(library.keys()))
+    notifyRecentGamesChanged()
 
     logGamesList('steam', Array.from(library.values()))
 

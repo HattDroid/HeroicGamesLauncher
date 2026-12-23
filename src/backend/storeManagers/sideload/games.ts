@@ -80,7 +80,7 @@ export default class SideloadGame implements Game {
     // These need the title and program of the game, which are gone afterwards
     await removeShortcuts(this)
     await removeNonSteamGame(this)
-    await removeRecentGame(this.id)
+    removeRecentGame(this.id)
 
     libraryStore.set(
       'games',

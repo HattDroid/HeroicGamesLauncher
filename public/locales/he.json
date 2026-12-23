@@ -375,7 +375,6 @@
       "minimize-on-launch": "צמצם את Zero לאחר הפעלת המשחק",
       "showfps": "הצג FPS (קצב פריימים) (DX9, 10, ו-11)",
       "start-in-tray": "התחל מצומצם",
-      "winecrossoverbottle": "CrossOver Bottle",
       "wineprefix": "תיקיית WinePrefix",
       "msync": "הפעל Esync",
       "frameless-window": {
@@ -408,13 +407,12 @@
       "all_tiles_in_color": "הצג את כל אריחי המשחק בצבע",
       "fonts": "גופנים",
       "title": "נגישות",
-      "actions_font_family_default": "משפחת גופני פעולות (ברירת מחדל:",
-      "content_font_family_default": "משפחת גופני תוכן (ברירת מחדל:",
+      "actions_font_family_default": "משפחת גופני פעולות (ברירת מחדל: {{fontFamily}})",
+      "content_font_family_default": "משפחת גופני תוכן (ברירת מחדל: {{fontFamily}})",
       "section": {
         "library": "ספריה"
       }
     },
-    "docs": "תיעוד",
     "epic": {
       "offline-notification-title": "לא מחובר לרשת",
       "offline-notification-body": "שירותים מקוונים עשויים לא לעבוד באופן מלא כי שרתי Epic Games אינם פעילים!"
@@ -455,7 +453,7 @@
         "part3": "סנכרון ידני: בחרו \"הורד\" כדי להוריד את השמירות של המשחקים שנשמרים בענן. בחרו \"העלה\" על מנת להעלות את האלה הלוקאליים לענן. \"אלץ הורדה\" ו\"אלץ העלאה\" יתעלמו מהגרסה הלוקאלית או זאת שבענן בהתאמה.",
         "part4": "\"סנכרן שמירות\" אוטומטית יסנכרן את השמירות כל פעם שתתחילו ותסגרו משחק.",
         "part1": "Zero מנסה לנחש את תיקיית השמירה הנכונה, זה יעבוד ברוב המקרים. במקרים שבהם התיקייה שגויה, השתמשו בתיבת הoverride כדי לשנות אותה.",
-        "part2": "במקרה שתשנו את תיקיית הprefix עבור Wine או Proton, תצטרכו לבדוק שוב את הנתיב מכיוון ש-Proton משתמש בprefix שונה (/pfx) ובשם משתמש (steamuser) שונה. אז אתם יכולים פשוט למחוק את הנתיב הנוכחי לצאת מדף הגדרות הסנכרון ולחזור שוב כדי ש-Heroic ינחש את התיקייה פעם נוספת עם הprefix הנכונה."
+        "part2": "במקרה שתשנו את תיקיית הprefix עבור Wine או Proton, תצטרכו לבדוק שוב את הנתיב מכיוון ש-Proton משתמש בprefix שונה (/pfx) ובשם משתמש (steamuser) שונה. אז אתם יכולים פשוט למחוק את הנתיב הנוכחי לצאת מדף הגדרות הסנכרון ולחזור שוב כדי ש-Zero ינחש את התיקייה פעם נוספת עם הprefix הנכונה."
       },
       "wine": {
         "part1": "Zero מחפש גרסאות של Wine, Proton, ו-CrossOver בתיקיות הבאות:",
@@ -560,7 +558,6 @@
           "message": "GameMode נדרש בשביל להפעיל את EAC על Flatpak. אתם רוצים להפעיל את זה עכשיו?",
           "title": "GameMode נדרש"
         },
-        "name": "EasyAntiCheat Runtime",
         "installing": "מתקין EAC Runtime..."
       },
       "gameMode": {
@@ -584,14 +581,12 @@
       "open-config-file": "פתח את קובץ התצורה",
       "reset-app": "אפס את Zero",
       "battlEyeRuntime": {
-        "installing": "מתקין BattlEye Runtime...",
-        "name": "BattlEye AntiCheat Runtime"
+        "installing": "מתקין BattlEye Runtime..."
       },
       "copiedToClipboard": "הועתק!",
       "systemInformation": {
         "cpu": "מעבד:",
         "gpuWithNumber": "מעבד גרפי מס' {{number}}:",
-        "steamDeck": "Steam Deck",
         "gpuDriver": "מנהל התקן: {{driverVersion}}",
         "os": "מערכת הפעלה:",
         "gpu": "מעבד גרפי:",
@@ -618,10 +613,7 @@
       "section": {
         "downloads": "הורדות",
         "experimental": "תכונות ניסיוניות",
-        "launch": "פותח הגדרות...",
-        "amazon": "Amazon Games",
-        "epic": "Epic Games",
-        "gog": "GOG"
+        "launch": "פותח הגדרות..."
       },
       "copySettings": {
         "button": "העתק"
@@ -680,7 +672,6 @@
       "multiplayer_may_not_work": "זה עלול לא לעבוד בשל חוסר תמיכה באנטיציט."
     },
     "error": {
-      "version-caption": "גרסת Zero",
       "context": {
         "error": "שגיאה",
         "store": "חנות"
@@ -696,10 +687,7 @@
       "logout_confirm": {
         "message": "אתם בטוחים שאתם רוצים להתנתק?",
         "title": "התנתק"
-      },
-      "title_amazon": "Amazon Games",
-      "title_epic": "Epic Games",
-      "title_gog": "GOG"
+      }
     },
     "library": {
       "sortByStatus": "מיין על פי סטטוס",
@@ -1101,7 +1089,6 @@
       "wineversion": "גרסת Wine",
       "disk-space-left": "חלל זמין",
       "space-after-install": "לאחר ההתקנה",
-      "wineprefix": "WinePrefix",
       "not-enough-disk-space": "לא מספיק שטח דיסק",
       "path": "בחרו מיקום התקנה",
       "path-not-writtable": "אזהרה: מיקום עלול להיות בלתי ניתן לכתיבה.",
@@ -1126,9 +1113,6 @@
     "report_problem": "דיווח על בעיה בהפעלת המשחק",
     "sdl": {
       "title": "בחרו רכיבים להתקין"
-    },
-    "setting": {
-      "winecrossoverbottle": "CrossOver Bottle"
     },
     "specs": {
       "minimum": "מינימום",

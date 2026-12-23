@@ -116,7 +116,6 @@
         "steam-move-no-library": "Valige Steami varamu kaust, kuhu mäng liigutada."
       },
       "no": "EI",
-      "ok": "OK",
       "protocol": {
         "install": {
           "not_installed": "Hetkel ei ole paigaldatud, kas soovite selle paigaldada?"
@@ -228,7 +227,6 @@
     "controller": {
       "hints": {
         "back": "Tagasi",
-        "backspace": "Backspace",
         "close_dialog": "Sulge dialoog",
         "close_keyboard": "Sulge klaviatuur",
         "close_options": "Sulge valikud",
@@ -239,7 +237,6 @@
         "open_virtual_keyboard": "Ava virtuaalne klaviatuur",
         "options": "Valikud",
         "play_game": "Mängi mängu",
-        "scroll": "Scroll",
         "select": "Vali",
         "space": "Tühik",
         "update_game": "Uuenda mängu",
@@ -253,7 +250,6 @@
         "toggle": "Sees/väljas"
       }
     },
-    "docs": "Dokumentatsioon",
     "download-manager": {
       "install-type": {
         "install": "Paigaldus",
@@ -296,9 +292,7 @@
       "recovery": "Varamu värskendamine tavaliselt parandab selle. Muul juhul võivad aidata vahemälu tühjendamine või Zerou lähtestamine.",
       "back-to-library": "Tagasi varamusse",
       "preparing-report": "Ette valmistumas…",
-      "version-caption": "Zero {{version}}",
       "context": {
-        "error": "Error",
         "game": "Mängud",
         "runner": "Jooksutaja",
         "store": "Pood"
@@ -346,7 +340,6 @@
       "drm": {
         "steam": "Steami DRM",
         "none": "DRM-i ei leitud",
-        "denuvo": "Denuvo",
         "noSteamHint": "Steami DRM-i ümbrist ei leitud. Kolmanda osapoole DRM-i ei kontrollitud.",
         "thirdParty": "Kolmanda osapoole DRM",
         "steamworksHint": "Steamworksi API tuvastatud. Steami klient võib olla vajalik selle mängu puhul.",
@@ -357,9 +350,6 @@
       }
     },
     "generic": {
-      "library": {
-        "refresh": "Refresh Library"
-      },
       "abort": "Katkesta",
       "install": "Paigaldus",
       "uninstall": "Desinstalleeri"
@@ -549,18 +539,12 @@
         "message": "Kas olete kindel, et soovite välja logida {{store}} poest?",
         "title": "Logi välja?"
       },
-      "title_amazon": "Amazon Games",
-      "title_epic": "Epic Games",
-      "title_gog": "GOG",
-      "title_steam": "Steam",
       "description_amazon": "Kasseeri ja mängi mänge Amazon Prime Gaming poest.",
       "description_steam": "Osta ja mängi mänge Steam poest.",
-      "title_itchio": "itch.io",
       "browse_store": "Sirvi poodi",
       "description_gog": "Osta ja mängi DRM-vabalt mänge GOG.com poest.",
       "description_zoom": "Osta ja mängi DRM-vabalt mänge Zoom Platform poest.",
       "description_itchio": "Avasta ja mängi indie-mänge itch.io poest.",
-      "title_zoom": "Zoom Platform",
       "description_epic": "Osta ja mängi mänge Epic Games Store poest.",
       "status": {
         "connected": "Ühendatud",
@@ -679,12 +663,10 @@
         "gameHeight": "Mängu kõrgus",
         "fullscreen": "Täisekraan",
         "interger": "Täisarvuline ülesskaleerimine",
-        "nis": "NVIDIA Image Scale (NIS)",
         "stretch": "Pikenda pilti",
         "upscaleHeight": "Ülesskaleerimise kõrgus",
         "upscaleWidth": "Ülesskaleerimise laius",
         "windowed": "Aknas",
-        "monitorResolution": "Monitor",
         "upscaleMethod": "Ülesskaleerimise meetod",
         "windowType": "Akna tüüp"
       }
@@ -692,7 +674,6 @@
     "other": {
       "gogdl-version": "GOGDL versioon: ",
       "legendary-version": "Legendary versioon: ",
-      "nile-version": "Nile Version: ",
       "aurelia-version": "Aurelia versioon: "
     },
     "Other": "Muu",
@@ -709,12 +690,10 @@
     },
     "platforms": {
       "linux": "Linux",
-      "mac": "mac",
       "win": "Windows",
       "browser": "brauser"
     },
     "please-wait": "Palun oodake...",
-    "progress": "Progress",
     "queue": {
       "label": {
         "clear": "Tühjenda loend",
@@ -890,7 +869,6 @@
       "disablePlaytimeSync": "Keela mänguaja sünkroonimine",
       "experimental_features": {
         "enableHelp": "Abi komponent",
-        "enableNewDesign": "Uus disain",
         "cometSupport": "Comet tugi"
       },
       "before-launch-script-path": "Vali skript, mida käitada enne mängu käivitamist",
@@ -913,9 +891,6 @@
       "verboseLogs": {
         "description": "Luba üksikasjalised logid",
         "hint": "Salvesta üksikasjalik logi igal käivitusel, kasulik probleemidest teavitamiseks"
-      },
-      "custom_css": {
-        "warning": "Hoiatus: see rakendub tervele eesliidesele. See tähendab, et vale stiil võib teha Zerou kasutuskõlbmatuks. Kui vaja, võib seda sätet käsitsi muuta failis `~/.config/heroic/config.json`. ÄRGE KOPEERIGE stiile allikatest, mida te ei usalda."
       },
       "advertiseAvxForRosetta": "Kuuluta Rosettale AVX-tuge",
       "download-proton-steam": "Lae alla GE-Proton Steami kausta",
@@ -1048,7 +1023,6 @@
       "nvapiMode": {
         "off": "Väljas",
         "auto": "Auto (soovitatav)",
-        "label": "NVAPI / DLSS",
         "force": "Sunni"
       },
       "disableProtonFixes-description": "Jäta umu-protonfixes selle mängu puhul vahele",
@@ -1056,8 +1030,7 @@
       "hdrMode": {
         "off": "Väljas",
         "auto": "Auto (soovitatav)",
-        "force": "Sunni",
-        "label": "HDR"
+        "force": "Sunni"
       },
       "umuGameId": "UMU GAMEID asendamine",
       "maxSaveBackupSize": "Varukoopia suuruse limiit",
@@ -1098,10 +1071,7 @@
       "legendary-api-timeout-description": "Kui kaua Legendary ootab Epicu serverite järele enne allaandmist. Tõsta seda arvu, kui teie Epicu varamu laadimine ebaõnnestub timeout veaga, mis võib juhtuda suurte varamute puhul.",
       "aureliaLinuxRuntime": {
         "none": "Puudub (otse masinal)",
-        "host": "pole konteinerit",
-        "label": "Steam Linux Runtime",
-        "auto": "Auto",
-        "autoNative": "Auto ({{name}})"
+        "host": "pole konteinerit"
       },
       "steam_linux_runtime": {
         "enabled-description": "Nagu Steam: juhtmasinal otse töötavad mängud kasutavad Steami poolt valitud runtime'i, Proton töötab runtime'is, mida see nõuab. Mängud võivad seda oma seadetes üle määrata.",
@@ -1170,7 +1140,6 @@
         "other": "Muu",
         "sync": "Pilvesalvestuste sünkroonimine",
         "systemInformation": "Süsteemi teave",
-        "gamescope": "Gamescope",
         "legacy": "Igand",
         "categories": "Kategooriad",
         "tabs": "Seadete sektsioonid",
@@ -1223,7 +1192,6 @@
         "gpu": "Graafikaprotsessor",
         "memory": "Mälu",
         "osNameFlatpak": "{{osName}} (Flatpakis)",
-        "steamDeck": "Steam Deck {{model}}",
         "cpuCores": "{{numOfCores}} tuuma",
         "memoryPercent": "{{percentUsed}}% kasutuses",
         "memoryUsage": "{{usedGib}} kokku {{totalGib}}-st"
@@ -1254,7 +1222,6 @@
         "experimental": "Eksperimentaalsed funktsioonid",
         "launch": "Käivitusvalikud",
         "wineTools": "Tööriistad",
-        "wineVersion": "Wine",
         "appearance": "Väljanägemine",
         "behaviour": "Käitumine",
         "controller": "Kontroller",
@@ -1270,14 +1237,9 @@
         "runtimes": "Runtime'id",
         "system": "Süsteem",
         "winePerformance": "Jõudlus",
-        "steam": "Steam",
-        "amazon": "Amazon Games",
-        "epic": "Epic Games",
-        "gog": "GOG",
         "gamescopeAdditionalOptions": "Muud seaded",
         "gamescopeDisplay": "Kuva",
         "legacyGraphics": "Graafika",
-        "umu": "UMU (Proton)",
         "anticheat": "Sohivastased runtime'id",
         "eosOverlay": "EOS ülekate",
         "gamescopeUpscaling": "Ülesskaleerimine",
@@ -1525,10 +1487,8 @@
           "KR": "Lõuna-Korea",
           "US": "Ameerika Ühendriigid",
           "HU": "Ungari",
-          "PT": "Portugal",
           "NL": "Holland",
           "AU": "Austraalia",
-          "TW": "Taiwan",
           "IL": "Iisrael",
           "JP": "Jaapan",
           "DK": "Taani",
@@ -1566,7 +1526,6 @@
         "releaseYear": "Väljalaske aasta",
         "hideOwned": "Peida kuuluvad",
         "wishlistOnly": "Ainult soovinimekirjas",
-        "platform": "Platform",
         "platformAny": "Iga platvorm",
         "showMature": "Näita vulgaarset sisu"
       },
@@ -1622,9 +1581,7 @@
     "console": {
       "sort": {
         "label": "Sorteeri",
-        "last_played": "Viimati mängitud",
-        "alpha_asc": "A → Z",
-        "alpha_desc": "Z → A"
+        "last_played": "Viimati mängitud"
       },
       "cancel": {
         "hintSuffix": "3 sekundit tühistamiseks",
@@ -1644,7 +1601,6 @@
         "needsUpdate": "Vajab uuendamist"
       },
       "filter": {
-        "sideload": "Other",
         "all": "Kõik"
       },
       "empty": "Pole ühtegi paigaldatud mängu näidata. Paigalda midagi.",
@@ -1656,12 +1612,10 @@
         "message": "Mängu hetkel paigaldatakse. Katkestada paigaldamine?"
       },
       "install": {
-        "platform": "Platform",
         "title": "Paigalda mäng",
         "wineLoading": "Laadimine…",
         "path": "Paigalda",
-        "wineMissing": "Kohta pole valitud",
-        "wine": "Wine"
+        "wineMissing": "Kohta pole valitud"
       },
       "cancelUpdate": {
         "message": "Mängu laetakse hetkel alla. Katkestada uuendamine?",
@@ -1771,7 +1725,6 @@
       "installed-games": "Paigaldatud mängud",
       "next": "Järgmine",
       "per-game": "Mängu seaded",
-      "platform": "Platform",
       "rollback": {
         "saved": "Salvesta",
         "run": "Pööra tagasi viimane importimine",
@@ -2030,7 +1983,6 @@
         "force_download_warning": "Kohalikud salvestused kustutatakse. Kas soovite jätkata?",
         "force_upload_warning": "Pilvesalvestused kirjutatakse üle. Kas soovite jätkata?"
       },
-      "ok": "OK",
       "offline_warning": {
         "message": "See mäng ei pruugi netiühenduseta korralikult toimida. Kas soovite ikkagi mängida?",
         "playAnyway": "Mängi ikkagi",
@@ -2118,10 +2070,8 @@
       "hoursPlayedShort": "{{hours}} tundi",
       "tabs": "Teave mängu kohta",
       "detailsSection": "Üksikasjad",
-      "appLogoAlt": "Zero Game Launcher logo",
       "info": "Teave",
       "installation": "Paigaldamine",
-      "logoAlt": "{{title}} logo",
       "backgroundAlt": "{{title}} kunst",
       "showMore": "Näita rohkem",
       "showLess": "Näita vähem",
@@ -2181,7 +2131,6 @@
       "anticheat-warning": {
         "cancel": "Ei",
         "title": "Sohivastased meetmed katkised/keelatud",
-        "ok": "Ok",
         "multiplayer_message": "Sohivastased meetmed on katkised või keelatud. Mäng võib käivituda, aga mitmikmängu funktsioonid ei toimi. Kas soovite seda siiski paigaldada?",
         "install_anyway": "Jah (ma saan aru, et mitmikmängu funktsioonid ei toimi)",
         "disabled_installation": "See mäng kasutab sohivastast tarkvara, mis ei ühildu teie operatsioonisüsteemiga, või mängu loojad ei ole selle tuge lubanud. See tähendab, et mitmikmängu funktsioonid ei toimi ning selle vastu pole teil (ega Zerou tiimil) võimalik midagi teha.<br /><br />Et seda mängu siiski paigaldada ja käivitada, minge Seaded, Täpsem, ja pange linnuke sättele, mis lubab katkiste või keelatud sohivastaste meetmetega mängude paigaldamist.<br /><br />Pange tähele, et selle vastu ei ole lahendust ning mäng võib teie konto blokeerida."
@@ -2194,7 +2143,6 @@
       "tabs": {
         "dlcs": "DLC-d",
         "installation": "Paigaldamine",
-        "wine": "Wine",
         "components": "Komponendid",
         "ariaLabel": "Paigalda sektsioonid"
       },
@@ -2234,8 +2182,7 @@
       "launching": "Käivitamine",
       "redist": "Vajaliku tarkvara paigaldamine",
       "winetricks": "Winetricksi pakkide paigaldamine",
-      "releaseDate": "Väljalaske kuupäev",
-      "steam-family-share": "Steam Family Sharing"
+      "releaseDate": "Väljalaske kuupäev"
     },
     "launch": {
       "default": "Vaikimisi"
@@ -2266,7 +2213,6 @@
       "info": {
         "exe": "Vali programmifail",
         "title": "Mängu/rakenduse pealkiri",
-        "broser": "BrowserURL",
         "fullscreen": "Käivita täisekraanis (välju klahviga F11)",
         "useragent": "Kohandatud User Agent",
         "cover-hint": "Kaane/Sangarikunst (klikkige pildile, et otsida SteamGridDB-st)",
@@ -2411,7 +2357,6 @@
         "hint": "Valikuline. Enne paigaldamist seadke üles vajalikud Wine'i komponendid, UMU GAMEID ja keskkonnamuutujad.",
         "umu-placeholder": "Jätke tühjaks, et kasutada vaikimisi väärtust",
         "umu-info": "UMU kasutab GAMEID-d, et rakendada Protoni parandusi ja hoiustada metaandmeid. Seadke see üles, kui mäng või käivitaja puudub UMU andmebaasist.",
-        "umu-id": "UMU GAMEID",
         "winetricks": "Käivita winetricks",
         "winetricks-description": "Paigaldage vajalikud Wine'i komponendid valitud prefiksis. Neid kasutavad paigaldaja ja äpp pärast selle lisamist.",
         "title": "Täpsem"
@@ -2420,8 +2365,7 @@
     "specs": {
       "minimum": "Miinimum",
       "recommended": "Soovitatav",
-      "notes": "Märkused",
-      "other": "Other"
+      "notes": "Märkused"
     },
     "status": {
       "gameNotAvailable": "Mäng ei ole saadaval",
@@ -2483,7 +2427,6 @@
       }
     },
     "modifyInstall": {
-      "dlcsCollapsible": "DLC",
       "nodlcs": "DLC ei ole saadaval",
       "redMod": {
         "collapsible": "REDmod integratsioon",
@@ -2558,7 +2501,6 @@
     "steam": {
       "data": {
         "achievements": "Saavutused",
-        "dlc": "DLC",
         "installInfo": "Allalaadimise suurus",
         "launchOptions": "Käivitusvalikud",
         "storeInfo": "Süsteemi teave"

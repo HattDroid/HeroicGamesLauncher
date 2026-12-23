@@ -641,7 +641,7 @@ export function Table<T>({
 
     if (!rows.length) {
       return (
-        <tr className="Table__row Table__row--empty">
+        <tr className="Table__row">
           <td className="Table__emptyCell" colSpan={columns.length}>
             {empty}
           </td>

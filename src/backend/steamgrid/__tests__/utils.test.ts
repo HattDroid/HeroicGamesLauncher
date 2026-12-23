@@ -21,7 +21,7 @@ describe('SteamGridDB', () => {
     await expect(searchGame(apiKey, 'query')).resolves.toEqual(data)
     expect(mockedAxios.get).toHaveBeenCalledWith(
       'https://www.steamgriddb.com/api/v2/search/autocomplete/query',
-      { headers }
+      { headers, timeout: 15_000 }
     )
   })
 
@@ -43,7 +43,8 @@ describe('SteamGridDB', () => {
           dimensions: '460x215,920x430',
           styles: 'alternate,blurred'
         },
-        headers
+        headers,
+        timeout: 15_000
       }
     )
   })
