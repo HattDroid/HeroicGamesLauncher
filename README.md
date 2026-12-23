@@ -19,6 +19,18 @@ Less memory in use while you play, TRULY portable with nothing to install and ex
 > **When you update, only replace `Zero.exe` and `zero_files`.** The `data` folder
 > holds your logins, settings and library. Delete it and they are gone.
 
+## Towards Zero!
+
+| | Heroic, where we started | Zero, now | |
+|---|---|---|---|
+| Files | 1,652 | **629** | **62% fewer** |
+| Lines of code | 163,634 | **117,656** | **28% fewer** |
+| Source size | 26.6 MB | **8.1 MB** | **69% smaller** |
+| Dependencies | 111 | **66** | **41% fewer** |
+
+Lines of code include styles and tests. Dependencies include the ones only used to
+build it.
+
 ## Differences from Heroic
 
 <dl><dd>
@@ -40,8 +52,6 @@ start. Zero Game Launcher gives it back before they look and decide that your co
 
 Launches, downloads and cloud saves run in the backend, so they carry on without
 the interface. Hardware acceleration stays on.
-
-**24% less code and 58% fewer files than where we started.**
 
 Memory, measured on a real PC with 1000+ games:
 
