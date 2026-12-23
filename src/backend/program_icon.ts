@@ -1,12 +1,6 @@
 import { execFile } from 'child_process'
 import { app, BrowserWindow } from 'electron'
-import {
-  existsSync,
-  readFileSync,
-  renameSync,
-  rmSync,
-  writeFileSync
-} from 'graceful-fs'
+import { readFileSync, renameSync, rmSync, writeFileSync } from 'graceful-fs'
 import { join } from 'path'
 import { defaultIconColor, logoParts, logoShapes } from 'common/logo'
 import type { AppSettings } from 'common/types'
@@ -17,46 +11,44 @@ import { appFolder, windowIcon } from './constants/paths'
 import { portableData, zeroExe } from './constants/portable'
 import { logInfo, LogPrefix, logWarning } from './logger'
 
-type Color = [red: number, green: number, blue: number]
+/** Blue, green, red and opacity, the order icon files use */
+type Pixel = number[]
 
 /** The logo is drawn on this many pixels in both directions */
 const GRID = 32
 const SIZES = [16, 24, 32, 48, 64, 128, 256]
 const HEADER = 40
 
-const backgrounds: Record<'dark' | 'light', { tile: Color; edge: Color }> = {
-  dark: { tile: [14, 12, 15], edge: [38, 32, 38] },
-  light: { tile: [244, 241, 238], edge: [206, 200, 196] }
-}
-
 function drawGrid(
   logo: keyof typeof logoShapes,
   color: string,
-  light: boolean
+  isLight: boolean
 ) {
-  const { tile, edge } = backgrounds[light ? 'light' : 'dark']
-  const grid: (Color | undefined)[] = []
+  const tile = isLight ? [238, 241, 244] : [15, 12, 14]
+  const edge = isLight ? [196, 200, 206] : [38, 32, 38]
+  const grid: Pixel[] = []
   for (let y = 0; y < GRID; y++) {
     for (let x = 0; x < GRID; x++) {
-      const fromSide = Math.min(x, GRID - 1 - x)
-      const fromTop = Math.min(y, GRID - 1 - y)
-      const corner = fromSide + fromTop
-      if (corner < 2) grid.push(undefined)
-      else grid.push(!fromSide || !fromTop || corner === 2 ? edge : tile)
+      const side = Math.min(x, GRID - 1 - x)
+      const top = Math.min(y, GRID - 1 - y)
+      const isTile = side && top && side + top > 2
+      // Without the corners
+      grid.push([...(isTile ? tile : edge), side + top < 2 ? 0 : 255])
     }
   }
 
-  const base = [1, 3, 5].map((at) => parseInt(color.slice(at, at + 2), 16))
+  const mark = [5, 3, 1].map((at) => parseInt(color.slice(at, at + 2), 16))
   const colors = {
-    light: base.map((part) => Math.min(255, part + 44)) as Color,
-    mark: base as Color,
-    shade: base.map((part) => Math.floor(part * 0.62)) as Color
+    light: mark.map((part) => Math.min(255, part + 44)),
+    mark,
+    shade: mark.map((part) => part * 0.62)
   }
   for (const part of logoParts) {
     const runs = logoShapes[logo][part].matchAll(/M(\d+) (\d+)h(\d+)/g)
     for (const run of runs) {
       const [x, y, width] = run.slice(1).map(Number)
-      grid.fill(colors[part], y * GRID + x, y * GRID + x + width)
+      const start = y * GRID + x
+      grid.fill([...colors[part], 255], start, start + width)
     }
   }
   return grid
@@ -66,7 +58,7 @@ function drawGrid(
  * Every image is stored without compression, so that all icons have the same
  * size and one can be written over another inside Zero.exe.
  */
-function drawImage(grid: (Color | undefined)[], size: number) {
+function drawImage(grid: Pixel[], size: number) {
   const maskSize = Math.ceil(size / 32) * 4 * size
   const image = Buffer.alloc(HEADER + size * size * 4 + maskSize)
   image.writeUInt32LE(HEADER, 0)
@@ -74,31 +66,26 @@ function drawImage(grid: (Color | undefined)[], size: number) {
   image.writeInt32LE(size * 2, 8)
   image.writeUInt16LE(1, 12)
   image.writeUInt16LE(32, 14)
-  image.writeUInt32LE(size * size * 4 + maskSize, 20)
 
   // Sizes that do not fit the grid are blended from several points
   const points = size % GRID ? 4 : 1
-  const position = (pixel: number, point: number) =>
-    Math.floor(((pixel * points + point) * GRID) / (size * points))
+  const onGrid = (pixel: number, point: number) =>
+    Math.floor(((pixel + point / points) * GRID) / size)
 
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
-      const sum = [0, 0, 0]
-      let count = 0
+      const sum = [0, 0, 0, 0]
       for (let a = 0; a < points; a++) {
         for (let b = 0; b < points; b++) {
-          const color = grid[position(y, a) * GRID + position(x, b)]
-          if (!color) continue
-          count++
-          color.forEach((part, index) => (sum[index] += part))
+          const pixel = grid[onGrid(y, a) * GRID + onGrid(x, b)]
+          pixel.forEach((part, index) => (sum[index] += part))
         }
       }
-      if (!count) continue
-      const [red, green, blue] = sum.map((part) => Math.floor(part / count))
-      const alpha = Math.floor((count * 255) / (points * points))
-      // The lowest row comes first
-      const at = HEADER + ((size - 1 - y) * size + x) * 4
-      image.set([blue, green, red, alpha], at)
+      image.set(
+        sum.map((part) => part / points ** 2),
+        // The lowest row comes first
+        HEADER + ((size - 1 - y) * size + x) * 4
+      )
     }
   }
   return image
@@ -181,9 +168,7 @@ export function initProgramIcon(mainWindow: BrowserWindow) {
 
   const update = () => {
     const { ico, images } = drawIcon(GlobalConfig.get().getSettings())
-    if (!existsSync(iconFile) || !readFileSync(iconFile).equals(ico)) {
-      writeFileSync(iconFile, ico)
-    }
+    writeFileSync(iconFile, ico)
     mainWindow.setIcon(iconFile)
     // What Windows uses when Zero gets pinned to the taskbar
     mainWindow.setAppDetails({

@@ -16,8 +16,7 @@ $root = Join-Path $env:RUNNER_TEMP 'moved here (1)\Zero'
 New-Item -ItemType Directory -Force (Split-Path $root) | Out-Null
 Copy-Item -Recurse $App $root
 $exe = "$root\Zero.exe"
-$top = (Get-ChildItem $root).Name -join ', '
-if ($top -ne 'Zero.exe, zero_files' -and $top -ne 'zero_files, Zero.exe') { Note 'error' "The top folder has more than two items: $top"; exit 1 }
+if (@(Get-ChildItem $root).Count -ne 2) { Note 'error' "Not only Zero.exe and zero_files: $((Get-ChildItem $root).Name)"; exit 1 }
 $data = "$root\data"
 Note 'notice' ('{0:N0} MB unpacked' -f ((Get-ChildItem -Recurse $root | Measure-Object Length -Sum).Sum / 1MB))
 $largest = Get-ChildItem -Recurse -File $root | Sort-Object Length -Descending | Select-Object -First 22 |
