@@ -453,7 +453,11 @@ export default React.memo(function Library(): JSX.Element {
     handleAddGameButtonClick: addGame,
     setShowCategories,
     showAlphabetFilter,
-    onToggleAlphabetFilter: () => setShowAlphabetFilter(!showAlphabetFilter),
+    onToggleAlphabetFilter: () => {
+      setShowAlphabetFilter(!showAlphabetFilter)
+      // A letter that can't be seen must not filter
+      setAlphabetFilterLetter(null)
+    },
     gamesForAlphabetFilter,
     alphabetFilterLetter,
     setAlphabetFilterLetter

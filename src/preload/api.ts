@@ -41,7 +41,6 @@ export default {
   getAmazonLoginData: makeHandlerInvoker('getAmazonLoginData'),
   authAmazon: makeHandlerInvoker('authAmazon'),
   logoutAmazon: makeHandlerInvoker('logoutAmazon'),
-  getItchioLoginData: makeHandlerInvoker('getItchioLoginData'),
   getItchioUserInfo: makeHandlerInvoker('getItchioUserInfo'),
   itchioAddGameToCatalog: makeHandlerInvoker('itchioAddGameToCatalog'),
   authItchio: makeHandlerInvoker('authItchio'),

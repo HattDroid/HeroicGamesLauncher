@@ -310,7 +310,8 @@ export default class ZoomLibraryManager implements LibraryManager {
       appName,
       newInstallPath
     )
-    const game = library.get(appName)
+    // Not `library`, which is empty while offline
+    const game = this.getGameInfo(appName)
     if (!game || !installed) {
       logError(
         `Changing install path failed: ${appName} is not installed`,

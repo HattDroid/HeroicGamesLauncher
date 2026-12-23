@@ -77,6 +77,11 @@ export class GameConfig {
     return instance
   }
 
+  /** Makes every game read its file again, after a backup replaced them */
+  public static forgetAll() {
+    GameConfig.instances.clear()
+  }
+
   /** Deletes the settings, a later installation starts with the default ones */
   public static remove(appName: string) {
     GameConfig.instances.delete(appName)

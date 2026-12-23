@@ -3,7 +3,6 @@ import { createHash, randomBytes } from 'crypto'
 import { LogPrefix, logError, logInfo, logWarning } from 'backend/logger'
 import {
   ITCHIO_OAUTH_REDIRECT_URI,
-  ItchioLoginData,
   ItchioOAuthCodeData,
   ItchioOAuthLoginData,
   ItchioRegisterData,
@@ -30,8 +29,6 @@ interface ProfileResult {
 interface ProfileListResult {
   profiles: ButlerdProfile[]
 }
-
-const API_KEYS_URL = 'https://itch.io/user/settings/api-keys'
 
 const OAUTH_CLIENT_ID = '85252daf268d27fbefac93e1ac462bfd'
 const OAUTH_SCOPE = 'itch'
@@ -79,14 +76,6 @@ async function loginWith(
 }
 
 export class ItchioUser {
-  /**
-   * Tell the renderer where to send the user to generate a personal API key.
-   * The renderer then collects the key and passes it back via `login()`.
-   */
-  static getLoginData(): Promise<ItchioLoginData> {
-    return Promise.resolve({ apiKeysUrl: API_KEYS_URL })
-  }
-
   static getOAuthUrl(): ItchioOAuthLoginData {
     const codeVerifier = randomBytes(32).toString('base64url')
     const codeChallenge = createHash('sha256')

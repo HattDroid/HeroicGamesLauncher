@@ -730,7 +730,6 @@ export function installState(appName: string, state: boolean): void {
     delete info.caveId
     delete info.folder_name
   }
-  inMemoryLibrary.set(appName, info)
   libraryStore.set('library', Array.from(inMemoryLibrary.values()))
 }
 

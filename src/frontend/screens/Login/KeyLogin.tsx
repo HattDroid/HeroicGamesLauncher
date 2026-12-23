@@ -1,4 +1,4 @@
-import { ReactNode, useContext, useEffect, useState } from 'react'
+import { ReactNode, useContext, useState } from 'react'
 import {
   ClipboardPaste,
   Globe,
@@ -213,18 +213,11 @@ export function EpicKeyLogin({ onClose }: { onClose: () => void }) {
 export function ItchioKeyLogin({ onClose }: { onClose: () => void }) {
   const { itchio } = useContext(ContextProvider)
   const { t } = useTranslation('login')
-  const [url, setUrl] = useState('https://itch.io/user/settings/api-keys')
-
-  useEffect(() => {
-    void itchio.getLoginData().then(({ apiKeysUrl }) => {
-      if (apiKeysUrl) setUrl(apiKeysUrl)
-    })
-  }, [])
 
   return (
     <KeyLogin
       onClose={onClose}
-      url={url}
+      url="https://itch.io/user/settings/api-keys"
       minLength={20}
       placeholder={t('itchio.api_key_placeholder')}
       pasteLabel={t('itchio.paste_and_login')}

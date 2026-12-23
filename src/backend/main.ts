@@ -816,7 +816,6 @@ addHandler('authAmazon', async (event, data) => NileUser.login(data))
 addHandler('logoutAmazon', () => NileUser.logout())
 
 addHandler('getItchioUserInfo', async () => ItchioUser.getUserData())
-addHandler('getItchioLoginData', async () => ItchioUser.getLoginData())
 addHandler('authItchio', async (_event, data) => ItchioUser.login(data))
 addHandler('getItchioOAuthUrl', async () => ItchioUser.getOAuthUrl())
 addHandler('authItchioOAuth', async (_event, data) =>

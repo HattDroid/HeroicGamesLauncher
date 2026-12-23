@@ -664,8 +664,6 @@ class GlobalState extends PureComponent<Props> {
 
   amazonLogout = async () => this.logout(window.api.logoutAmazon())
 
-  getAmazonLoginData = async () => window.api.getAmazonLoginData()
-
   itchioLogin = async (data: ItchioRegisterData) =>
     this.login('itchio', window.api.authItchio(data), ({ user }) => ({
       username: user?.username
@@ -677,10 +675,6 @@ class GlobalState extends PureComponent<Props> {
     }))
 
   itchioLogout = async () => this.logout(window.api.logoutItchio())
-
-  getItchioLoginData = async () => window.api.getItchioLoginData()
-
-  getItchioOAuthUrl = async () => window.api.getItchioOAuthUrl()
 
   private authZoom = async (url: string) => {
     const { status } = await window.api.authZoom(url)
@@ -1174,7 +1168,6 @@ class GlobalState extends PureComponent<Props> {
       }),
       amazon: this.keep('amazon', {
         ...amazon,
-        getLoginData: this.getAmazonLoginData,
         login: this.amazonLogin,
         logout: this.amazonLogout
       }),
@@ -1185,8 +1178,6 @@ class GlobalState extends PureComponent<Props> {
       }),
       itchio: this.keep('itchio', {
         ...itchio,
-        getLoginData: this.getItchioLoginData,
-        getOAuthUrl: this.getItchioOAuthUrl,
         login: this.itchioLogin,
         loginWithOAuthCode: this.itchioOAuthLogin,
         logout: this.itchioLogout

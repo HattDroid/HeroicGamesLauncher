@@ -169,8 +169,8 @@ export default function WebView() {
 
     let cancelled = false
     const getUrl = async () => {
-      if (runner === 'itchio') return (await itchio.getOAuthUrl()).url
-      nileLogin.current = await amazon.getLoginData()
+      if (runner === 'itchio') return (await window.api.getItchioOAuthUrl()).url
+      nileLogin.current = await window.api.getAmazonLoginData()
       return nileLogin.current.url
     }
 

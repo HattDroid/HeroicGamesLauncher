@@ -48,10 +48,6 @@ export interface ItchioOAuthCodeData {
   state: string
 }
 
-export interface ItchioLoginData {
-  apiKeysUrl: string
-}
-
 export interface ItchioRegisterData {
   apiKey: string
 }

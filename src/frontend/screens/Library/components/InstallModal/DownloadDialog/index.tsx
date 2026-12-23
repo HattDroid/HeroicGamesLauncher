@@ -394,6 +394,9 @@ export default function DownloadDialog({
     }
   }
 
+  // Every platform has its own versions
+  useEffect(() => setSelectedBuild(undefined), [platformToInstall])
+
   useEffect(() => {
     let isCurrent = true
 
@@ -942,7 +945,11 @@ export default function DownloadDialog({
             appName={gameInfo.app_name}
             branches={branches}
             branch={branch}
-            setBranch={setBranch}
+            setBranch={(value) => {
+              setBranch(value)
+              // The chosen version belongs to the branch before
+              setSelectedBuild(undefined)
+            }}
             savedBranchPassword={savedBranchPassword}
             onPasswordChange={setSavedBranchPassword}
           />

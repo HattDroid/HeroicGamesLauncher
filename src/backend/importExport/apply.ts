@@ -60,6 +60,7 @@ import {
   tsStore
 } from 'backend/constants/key_value_stores'
 import { GlobalConfig } from 'backend/config'
+import { GameConfig } from 'backend/game_config'
 
 import { exportBackup } from './export'
 import { isBackupManifest } from './validate'
@@ -316,6 +317,7 @@ function applyPerGameSettings(
     }
     written++
   }
+  GameConfig.forgetAll()
   return {
     stage: 'perGameSettings',
     ok: true,

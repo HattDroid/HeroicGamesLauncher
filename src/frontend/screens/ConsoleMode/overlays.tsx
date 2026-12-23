@@ -86,7 +86,7 @@ export function ConfirmDialog({
   const { connected, layout } = useGamepadInfo()
   const last = choices.length - 1
 
-  useBodyClass('console-ignore-back')
+  useBodyClass('console-modal-open', 'console-ignore-back')
 
   useEffect(() => {
     buttons.current[focused]?.focus({ preventScroll: true })
@@ -189,6 +189,11 @@ export function LaunchOverlay({ game, onDismiss }: OverlayProps) {
   // On success the overlay closes; on error it shows the failure and closes
   // after a short delay.
   useEffect(() => {
+    // Another dialog may be open by the time a killed launch ends
+    let isOpen = true
+    const dismiss = () => {
+      if (isOpen) onDismiss()
+    }
     const showError = (error?: string) => {
       setLaunchError(
         !error
@@ -197,7 +202,7 @@ export function LaunchOverlay({ game, onDismiss }: OverlayProps) {
             ? t('console.launchErrorNotLoggedIn')
             : `${t('console.launchErrorPrefix')} ${error}`
       )
-      setTimeout(onDismiss, error ? 5000 : 3000)
+      setTimeout(dismiss, error ? 5000 : 3000)
     }
 
     launch({
@@ -209,9 +214,12 @@ export function LaunchOverlay({ game, onDismiss }: OverlayProps) {
     })
       .then((result) => {
         if (result.status === 'error') showError(result.error)
-        else onDismiss()
+        else dismiss()
       })
       .catch((err) => showError(err instanceof Error ? err.message : `${err}`))
+    return () => {
+      isOpen = false
+    }
   }, [])
 
   return (
@@ -289,7 +297,7 @@ export function InstallOverlay({ game, onDismiss }: OverlayProps) {
     {}
   )
 
-  useBodyClass('console-modal-open')
+  useBodyClass('console-modal-open', 'console-ignore-back')
 
   useEffect(() => {
     void window.api

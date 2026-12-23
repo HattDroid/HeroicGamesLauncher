@@ -64,7 +64,6 @@ import type {
 import type { GOGCloudSavesLocation, UserData } from './gog'
 import type { NileLoginData, NileRegisterData, NileUserData } from './nile'
 import type {
-  ItchioLoginData,
   ItchioOAuthCodeData,
   ItchioOAuthLoginData,
   ItchioRegisterData,
@@ -423,7 +422,6 @@ export interface AsyncIPCFunctions {
     appName: string
   ) => Promise<number | undefined>
   getAmazonLoginData: () => Promise<NileLoginData>
-  getItchioLoginData: () => Promise<ItchioLoginData>
   hasExecutable: (executable: string) => Promise<boolean>
   getPrimaryDisplay: () => Promise<{
     width: number

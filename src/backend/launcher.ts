@@ -155,10 +155,8 @@ export const launchEventCallback = async ({
 
   const { minimizeOnLaunch, noTrayIcon } = GlobalConfig.get().getSettings()
 
-  const startPlayingDate = new Date()
-
   if (!tsStore.has(appName)) {
-    tsStore.set(`${appName}.firstPlayed`, startPlayingDate.toISOString())
+    tsStore.set(`${appName}.firstPlayed`, new Date().toISOString())
   }
 
   logInfo(`Launching ${title} (${appName})`, LogPrefix.Backend)
@@ -276,7 +274,7 @@ export const launchEventCallback = async ({
 
     if (runner === 'gog') {
       gogPresence.setCurrentGame(appName)
-      await gogPresence.setPresence()
+      void gogPresence.setPresence()
     }
     return command
   }
@@ -340,7 +338,7 @@ export const launchEventCallback = async ({
   tsStore.set(`${appName}.lastPlayed`, finishedPlayingDate.toISOString())
   // Playtime of this session in minutes
   const sessionPlaytime =
-    (finishedPlayingDate.getTime() - startPlayingDate.getTime()) / 1000 / 60
+    (finishedPlayingDate.getTime() - launchedAt.getTime()) / 1000 / 60
   const totalPlaytime =
     sessionPlaytime + tsStore.get(`${appName}.totalPlayed`, 0)
   tsStore.set(`${appName}.totalPlayed`, Math.round(totalPlaytime))
@@ -350,11 +348,11 @@ export const launchEventCallback = async ({
     if (runner === 'gog') {
       await libraryManagerMap['gog']
         .getGame(appName)
-        .updateGOGPlaytime(startPlayingDate, finishedPlayingDate)
+        .updateGOGPlaytime(launchedAt, finishedPlayingDate)
     } else if (runner === 'legendary') {
       await libraryManagerMap['legendary']
         .getGame(appName)
-        .updateEpicPlaytime(startPlayingDate, finishedPlayingDate)
+        .updateEpicPlaytime(launchedAt, finishedPlayingDate)
     }
   } else if (runner === 'gog' || runner === 'legendary') {
     logWarning(

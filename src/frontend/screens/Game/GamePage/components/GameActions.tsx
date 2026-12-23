@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { GameInfo } from 'common/types'
 import { Button, Icon, Tooltip } from 'frontend/components/UI'
 import useGlobalState from 'frontend/state/GlobalStateV2'
-import { useContext, useEffect, useRef, useState, useMemo } from 'react'
+import { useContext, useRef, useState, useMemo } from 'react'
+import { useDismiss } from 'frontend/hooks'
 import GameContext from '../../GameContext'
 import GameSubMenu from '../../GameSubMenu'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
@@ -61,27 +62,7 @@ const DotsMenu = ({ gameInfo, handleUpdate }: DotsMenuProps) => {
   const [showMenu, setShowMenu] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    if (!showMenu) return
-
-    const handlePointerDown = (event: MouseEvent) => {
-      if (!menuRef.current?.contains(event.target as Node)) {
-        setShowMenu(false)
-      }
-    }
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setShowMenu(false)
-    }
-
-    document.addEventListener('mousedown', handlePointerDown)
-    document.addEventListener('keydown', handleKeyDown)
-
-    return () => {
-      document.removeEventListener('mousedown', handlePointerDown)
-      document.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [showMenu])
+  useDismiss(menuRef, showMenu, () => setShowMenu(false))
 
   const { is_installed, title } = gameInfo
 

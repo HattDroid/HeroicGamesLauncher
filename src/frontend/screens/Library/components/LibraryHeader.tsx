@@ -40,6 +40,7 @@ import {
 } from 'frontend/screens/Library/itchioFilters'
 import { defaultStoresFilters } from 'frontend/helpers/games'
 import { pressable } from 'frontend/helpers/pressable'
+import { useDismiss } from 'frontend/hooks'
 import { useNavigate } from 'react-router-dom'
 import type { GameInfo } from 'common/types'
 import { getStoreName, shortStoreNames } from 'frontend/helpers'
@@ -214,27 +215,11 @@ function Dropdown({ title, children, className }: Props) {
     if (!active || active === document.body || active === buttonRef.current) {
       getItems()[0]?.focus()
     }
-
-    const handlePointerDown = (event: MouseEvent) => {
-      if (!containerRef.current?.contains(event.target as Node)) {
-        setIsExpanded(false)
-      }
-    }
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
-      const focusInside = containerRef.current?.contains(document.activeElement)
-      close(!!focusInside)
-    }
-
-    document.addEventListener('mousedown', handlePointerDown)
-    document.addEventListener('keydown', handleKeyDown)
-
-    return () => {
-      document.removeEventListener('mousedown', handlePointerDown)
-      document.removeEventListener('keydown', handleKeyDown)
-    }
   }, [isExpanded])
+
+  useDismiss(containerRef, isExpanded, (byKey) =>
+    close(byKey && !!containerRef.current?.contains(document.activeElement))
+  )
 
   const handleMenuKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'Escape') {
@@ -651,7 +636,7 @@ function LibrarySearchBar() {
       aria-selected={false}
       {...pressable(() => handleClick(game))}
       role="option"
-      key={game.app_name}
+      key={`${game.runner}-${game.app_name}`}
     >
       {game.overrides?.title || game.title}{' '}
       <span>({shortStoreNames[game.runner]})</span>

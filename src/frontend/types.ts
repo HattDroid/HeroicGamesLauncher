@@ -17,11 +17,9 @@ import {
   ExtraInfo,
   InstallInfo
 } from 'common/types'
-import { NileLoginData, NileRegisterData } from 'common/types/nile'
+import { NileRegisterData } from 'common/types/nile'
 import {
-  ItchioLoginData,
   ItchioOAuthCodeData,
-  ItchioOAuthLoginData,
   ItchioRegisterData
 } from 'common/types/itchio'
 import { SteamAccount, SteamLoginData } from 'common/types/steam'
@@ -87,7 +85,6 @@ export interface ContextType {
     library: GameInfo[]
     user_id?: string
     username?: string
-    getLoginData: () => Promise<NileLoginData>
     login: (data: NileRegisterData) => Promise<string>
     logout: () => Promise<void>
   }
@@ -100,8 +97,6 @@ export interface ContextType {
   itchio: {
     library: GameInfo[]
     username?: string
-    getLoginData: () => Promise<ItchioLoginData>
-    getOAuthUrl: () => Promise<ItchioOAuthLoginData>
     login: (data: ItchioRegisterData) => Promise<string>
     loginWithOAuthCode: (data: ItchioOAuthCodeData) => Promise<string>
     logout: () => Promise<void>

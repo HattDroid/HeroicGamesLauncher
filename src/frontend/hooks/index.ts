@@ -43,6 +43,34 @@ export function useAwaited<T, Args extends unknown[]>(
   return value
 }
 
+/**
+ * Closes an open menu on Escape or on a click outside of it
+ * @param close Is told whether it was Escape
+ */
+export function useDismiss(
+  ref: RefObject<HTMLElement>,
+  isOpen: boolean,
+  close: (byKey: boolean) => void
+) {
+  useEffect(() => {
+    if (!isOpen) return
+
+    const onMouseDown = ({ target }: MouseEvent) => {
+      if (!ref.current?.contains(target as Node)) close(false)
+    }
+    const onKeyDown = ({ key }: KeyboardEvent) => {
+      if (key === 'Escape') close(true)
+    }
+
+    document.addEventListener('mousedown', onMouseDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', onMouseDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [isOpen])
+}
+
 const MARGIN = '800px'
 
 type Callback = (isNear: boolean, height: number) => void

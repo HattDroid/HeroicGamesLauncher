@@ -1141,8 +1141,7 @@ body.gamepad-active
   }
 
   .controller-hints .buttonImage {
-    width: 28px;
-    height: 28px;
+    --size: 28px;
   }
 }
 
@@ -3310,11 +3309,6 @@ body.gamepad-active
 
 .StatCard--clickable {
   cursor: pointer;
-  transition: border-color 150ms ease;
-}
-
-.StatCard--clickable:hover {
-  border-color: color-mix(in oklab, var(--accent) 45%, transparent);
 }
 
 .StatCard__label {
@@ -4927,13 +4921,9 @@ body.isRTL .dropdownContainer .dropdown {
     gap: var(--space-sm);
     text-align: center;
     cursor: pointer;
-    transition:
-      border-color 160ms ease,
-      background-color 160ms ease,
-      transform 160ms ease;
+    transition: transform 160ms ease;
 
     &:hover {
-      border-color: var(--accent);
       transform: translateY(-2px);
     }
 

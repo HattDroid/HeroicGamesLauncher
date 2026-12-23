@@ -430,12 +430,6 @@ export function createNecessaryFolders() {
   folders.forEach((folder) => mkdirSync(folder, { recursive: true }))
 }
 
-function getFormattedOsName(): string {
-  if (isWindows) return 'Windows'
-  if (isMac) return 'macOS'
-  return isLinux ? 'Linux' : 'Unknown OS'
-}
-
 export async function getSteamLibraries(): Promise<string[]> {
   const { defaultSteamPath } = GlobalConfig.get().getSettings()
   const root = unquotePath(defaultSteamPath)
@@ -488,12 +482,13 @@ export function constructAndUpdateRPC(gameInfo: GameInfo): RpcClient {
         largeImageText: versionText
       }
 
+  const os = isWindows ? 'Windows' : isMac ? 'macOS' : 'Linux'
   client.on('ready', async () => {
     await client.user?.setActivity({
       name: title,
       type: 0,
       startTimestamp: Date.now(),
-      state: 'via Zero on ' + getFormattedOsName(),
+      state: `via Zero on ${os}`,
       statusDisplayType: 0, // Use game title for name plate
       ...overrides
     })
