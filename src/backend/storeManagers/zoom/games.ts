@@ -57,9 +57,7 @@ import {
   parseBatchLauncher
 } from './install'
 import { ZoomFileGroups, zoomFilesBytes } from 'common/zoomFiles'
-import {
-  stopNativeGame
-} from './stop'
+import { stopNativeGame } from './stop'
 import { t } from 'i18next'
 import { showDialogBoxModalAuto } from '../../dialog/dialog'
 import { Game, InstallResult } from 'common/types/game_manager'

@@ -164,7 +164,8 @@ const newBackup = (overrides: Record<string, unknown> = {}) => {
 }
 
 const apply = (
-  options: Pick<BackupApplyOptions, 'sourcePath' | 'stages'> & Partial<BackupApplyOptions>
+  options: Pick<BackupApplyOptions, 'sourcePath' | 'stages'> &
+    Partial<BackupApplyOptions>
 ) =>
   applyBackup({
     overwriteGlobalSettings: false,

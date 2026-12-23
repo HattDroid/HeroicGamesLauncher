@@ -446,9 +446,7 @@ describe('restore safety', () => {
         backupRoot
       })
     ).toBeUndefined()
-    expect(
-      restore('../../etc/passwd', backupRoot)
-    ).toBeUndefined()
+    expect(restore('../../etc/passwd', backupRoot)).toBeUndefined()
   })
 })
 
@@ -475,7 +473,10 @@ describe('restore into the current location', () => {
     backup(saveDir, backupRoot)
 
     const [saved] = listSaveBackups('Game', backupRoot)
-    const restored = restore(saved.id, backupRoot, [otherDir, join(otherDir, 'second')])
+    const restored = restore(saved.id, backupRoot, [
+      otherDir,
+      join(otherDir, 'second')
+    ])
 
     expect(restored?.error).toBe('location-changed')
   })

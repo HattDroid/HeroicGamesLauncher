@@ -60,9 +60,9 @@ describe('getStopInstallationDialog', () => {
       queued,
       update
     )
-    expect(
-      dialog.buttons?.map(({ text, variant }) => [text, variant])
-    ).toEqual(buttons)
+    expect(dialog.buttons?.map(({ text, variant }) => [text, variant])).toEqual(
+      buttons
+    )
     expect(dialog.buttons?.[0].onClick).toBeUndefined()
     const isEmpty = buttons[1][0] === 'Remove from queue'
     expect(dialog.title).toBe(

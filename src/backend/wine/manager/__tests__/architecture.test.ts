@@ -55,20 +55,16 @@ test('refresh replaces stale versioned download URLs', async () => {
   setReleases(entry('x86_64'))
   setAvailable(entry('arm64'))
   await refresh()
-  expect(getReleases()).toEqual([
-    entry('arm64')
-  ])
+  expect(getReleases()).toEqual([entry('arm64')])
 })
 
 test('refresh preserves installed state and marks changed artifacts for update', async () => {
-  setReleases(
-    {
-      ...entry('x86_64'),
-      installDir,
-      isInstalled: true,
-      disksize: 456
-    }
-  )
+  setReleases({
+    ...entry('x86_64'),
+    installDir,
+    isInstalled: true,
+    disksize: 456
+  })
   setAvailable(entry('arm64'))
   await refresh()
   expect(getReleases()).toEqual([
@@ -91,21 +87,16 @@ test('an empty fetch preserves compatible cache entries and unrelated providers'
   setReleases(entry('arm64'), unrelated)
   setAvailable()
   await refresh()
-  expect(getReleases()).toEqual([
-    entry('arm64'),
-    unrelated
-  ])
+  expect(getReleases()).toEqual([entry('arm64'), unrelated])
 })
 
 test('an installed artifact without a checksum is marked for update when its URL changes', async () => {
-  setReleases(
-    {
-      ...entry('x86_64'),
-      checksum: '',
-      installDir,
-      isInstalled: true
-    }
-  )
+  setReleases({
+    ...entry('x86_64'),
+    checksum: '',
+    installDir,
+    isInstalled: true
+  })
   setAvailable({ ...entry('arm64'), checksum: '' })
   await refresh()
   expect(getReleases()[0]).toMatchObject({
@@ -121,10 +112,7 @@ test('refresh does not replace another provider with the same version label', as
   setReleases(unrelated)
   setAvailable(entry('arm64'))
   await refresh()
-  expect(getReleases()).toEqual([
-    unrelated,
-    entry('arm64')
-  ])
+  expect(getReleases()).toEqual([unrelated, entry('arm64')])
 })
 
 test('cached reads omit incompatible uninstalled downloads', async () => {
@@ -173,28 +161,22 @@ test.each([
     await updateWineListsIfOutdated(currentReleases)
 
     expect(getAvailableVersions).toHaveBeenCalledWith(['Proton-CachyOS'], 50)
-    expect(getReleases()).toEqual([
-      latest(newArch)
-    ])
+    expect(getReleases()).toEqual([latest(newArch)])
   }
 )
 
 test('startup does not refetch a current compatible catalog', async () => {
-  setReleases(
-    { ...entry('arm64'), version: 'Proton-CachyOS-latest' }
-  )
+  setReleases({ ...entry('arm64'), version: 'Proton-CachyOS-latest' })
   await updateWineListsIfOutdated(currentReleases)
   expect(getAvailableVersions).not.toHaveBeenCalled()
 })
 
 test('startup still refreshes a compatible catalog when a newer release exists', async () => {
-  setReleases(
-    {
-      ...entry('arm64'),
-      version: 'Proton-CachyOS-latest',
-      date: '2026-08-01'
-    }
-  )
+  setReleases({
+    ...entry('arm64'),
+    version: 'Proton-CachyOS-latest',
+    date: '2026-08-01'
+  })
   setAvailable(entry('arm64'))
   await updateWineListsIfOutdated(currentReleases)
   expect(getAvailableVersions).toHaveBeenCalledWith(['Proton-CachyOS'], 50)

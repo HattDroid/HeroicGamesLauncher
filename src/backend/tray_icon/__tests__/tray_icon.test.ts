@@ -88,7 +88,11 @@ describe('TrayIcon', () => {
           // wait for a moment since the event handler is async
           await wait(5)
 
-          expect(appIcon.menu.slice(0, 3)).toEqual([game('game 2'), game('game 1'), separator])
+          expect(appIcon.menu.slice(0, 3)).toEqual([
+            game('game 2'),
+            game('game 1'),
+            separator
+          ])
         })
 
         it('limits the number games displayed based on config', async () => {
@@ -116,7 +120,12 @@ describe('TrayIcon', () => {
 
           const items = appIcon.menu
 
-          expect(items.slice(0, 4)).toEqual([game('game 1'), game('game 2'), game('game 3'), separator])
+          expect(items.slice(0, 4)).toEqual([
+            game('game 1'),
+            game('game 2'),
+            game('game 3'),
+            separator
+          ])
         })
       })
 
@@ -179,7 +188,14 @@ describe('TrayIcon', () => {
 
       const items = appIcon.menu
 
-      expect(items.slice(0, 6)).toEqual([game('game 1'), game('game 2'), game('game 3'), game('game 4'), game('game 5'), separator])
+      expect(items.slice(0, 6)).toEqual([
+        game('game 1'),
+        game('game 2'),
+        game('game 3'),
+        game('game 4'),
+        game('game 5'),
+        separator
+      ])
     })
   })
 

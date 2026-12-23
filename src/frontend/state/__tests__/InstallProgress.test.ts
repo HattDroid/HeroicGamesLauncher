@@ -39,9 +39,7 @@ describe('mergeProgress', () => {
     const { mergeProgress } = await load()
     expect(
       mergeProgress(
-        stored === undefined
-          ? undefined
-          : { percent: stored, eta: '00:10:00' },
+        stored === undefined ? undefined : { percent: stored, eta: '00:10:00' },
         { percent, eta: '00:01:00' }
       )
     ).toEqual({ percent: merged, eta: '00:01:00' })

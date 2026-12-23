@@ -9,7 +9,7 @@ import type { CarouselImage } from '..'
 const twelveImages: CarouselImage[] = Array.from(
   { length: 12 },
   (_, index) => ({
-    src: `https://example.com/screenshot-${index + 1}.jpg`,
+    src: `screenshot-${index + 1}.png`,
     alt: `Screenshot ${index + 1}`
   })
 )

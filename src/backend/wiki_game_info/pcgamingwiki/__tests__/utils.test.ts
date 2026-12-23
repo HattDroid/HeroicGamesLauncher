@@ -37,9 +37,9 @@ const answer = (...responses: object[]) => {
 describe('fetchPCGamingWikiInfo', () => {
   test('reads the page found by title', async () => {
     answer(found({ pageid: 1 }), page)
-    await expect(
-      fetchPCGamingWikiInfo('The Witcher 3')
-    ).resolves.toStrictEqual({ status: 'found', info })
+    await expect(fetchPCGamingWikiInfo('The Witcher 3')).resolves.toStrictEqual(
+      { status: 'found', info }
+    )
   })
 
   test('resolves the GOG id through the redirect API', async () => {

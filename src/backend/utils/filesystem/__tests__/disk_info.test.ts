@@ -1,14 +1,12 @@
-import {
-  existsSync,
-  mkdtempSync,
-  readdirSync,
-  rmSync,
-  writeFileSync
-} from 'fs'
+import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { logError } from 'backend/logger'
-import { getDiskInfo, isWritable, readLastBytes } from 'backend/utils/filesystem'
+import {
+  getDiskInfo,
+  isWritable,
+  readLastBytes
+} from 'backend/utils/filesystem'
 import type { Path } from 'backend/schemas'
 
 jest.mock('backend/logger', () => ({ logError: jest.fn() }))
