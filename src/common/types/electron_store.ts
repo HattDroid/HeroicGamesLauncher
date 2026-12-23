@@ -54,6 +54,7 @@ export interface StoreStructure {
     disableAnimations: boolean
     language: string
     'window-props': WindowProps
+    consoleModeOpen: boolean
     settings: AppSettings
     skipVcRuntime: boolean
   }

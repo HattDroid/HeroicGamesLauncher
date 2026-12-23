@@ -177,8 +177,8 @@ function ControllerHints({ layout }: { layout: ControllerLayout }) {
   )
 }
 
-function Battery() {
-  const [battery] = useControllerBattery()
+function Battery({ connected }: { connected: boolean }) {
+  const [battery] = useControllerBattery(connected)
   if (!battery) return null
 
   const charging = battery.status === 'Charging'
@@ -202,7 +202,7 @@ function Battery() {
         }
         size="sm"
       />
-      {battery.capacity}%
+      {!battery.approximate && `${battery.capacity}%`}
     </span>
   )
 }
@@ -245,10 +245,14 @@ export default function ConsoleMode() {
 
   useEffect(() => {
     window.api.setFullscreen(true)
+    window.api.setConsoleMode(true)
     if (!refreshing && allGames.every(({ runner }) => runner === 'sideload')) {
       void refreshLibrary({ runInBackground: true })
     }
-    return () => window.api.setFullscreen(wasFullscreen.current)
+    return () => {
+      window.api.setFullscreen(wasFullscreen.current)
+      window.api.setConsoleMode(false)
+    }
   }, [])
 
   const shownGames = useMemo(() => {
@@ -447,7 +451,10 @@ export default function ConsoleMode() {
         ref={topBarRef}
         onKeyDown={onTopBarKeyDown}
       >
-        <HeroicIcon className="consoleLogo" />
+        <div className="consoleTopLeft">
+          <HeroicIcon className="consoleLogo" />
+          <Battery connected={connected} />
+        </div>
         <div className="consoleFilters">
           <button
             className={classNames('consoleChip', {
@@ -554,7 +561,6 @@ export default function ConsoleMode() {
 
       <div className="consoleFooter">
         {connected && !isLaunching && <ControllerHints layout={layout} />}
-        {!isLaunching && <Battery />}
       </div>
 
       {isQuitting && (

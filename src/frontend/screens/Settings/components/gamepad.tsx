@@ -293,7 +293,7 @@ export const DetectedControllers = () => {
 
     const batteryLines = batteries.map(
       (battery) =>
-        `battery: ${battery.name} ${battery.capacity}% (${battery.status})`
+        `battery: ${battery.name} ${battery.approximate ? '~' : ''}${battery.capacity}% (${battery.status})`
     )
 
     void window.api.clipboardWriteText(
@@ -366,6 +366,7 @@ export const DetectedControllers = () => {
           layout="stacked"
         >
           <span>
+            {battery.approximate && '~'}
             {battery.capacity}% · {batteryStatusLabel(battery.status, t)}{' '}
             <span className="detectedControllers__id">{battery.name}</span>
           </span>

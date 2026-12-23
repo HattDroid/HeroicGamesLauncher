@@ -151,6 +151,7 @@ interface SyncIPCFunctions {
   unmaximizeWindow: () => void
   closeWindow: () => void
   setFullscreen: (enabled: boolean) => void
+  setConsoleMode: (isOpen: boolean) => void
   setTitleBarOverlay: (options: TitleBarOverlay) => void
   winetricksInstall: (
     runner: Runner,

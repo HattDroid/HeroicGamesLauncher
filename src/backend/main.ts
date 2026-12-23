@@ -274,7 +274,12 @@ async function initializeWindow(): Promise<BrowserWindow> {
   void detectVCRedist(mainWindow)
 
   const startHash =
-    isCLIConsoleMode || globalConf.startInConsoleMode ? '/console' : undefined
+    isCLIConsoleMode ||
+    globalConf.startInConsoleMode ||
+    (globalConf.rememberConsoleMode &&
+      configStore.get('consoleModeOpen', false))
+      ? '/console'
+      : undefined
 
   if (process.env.ELECTRON_RENDERER_URL) {
     const devUrl = startHash
@@ -619,6 +624,9 @@ addListener('unmaximizeWindow', () => getMainWindow()?.unmaximize())
 addListener('closeWindow', () => getMainWindow()?.close())
 addListener('setFullscreen', (_e, enabled) =>
   getMainWindow()?.setFullScreen(enabled)
+)
+addListener('setConsoleMode', (_e, isOpen) =>
+  configStore.set('consoleModeOpen', isOpen)
 )
 addListener('quit', async () => handleExit())
 

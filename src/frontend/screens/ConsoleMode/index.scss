@@ -59,6 +59,12 @@
   padding: 24px 32px 12px;
 }
 
+.consoleTopLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
 .consoleLogo {
   width: 40px;
   height: 40px;
@@ -351,10 +357,6 @@
 }
 
 .consoleBattery {
-  position: absolute;
-  inset-inline-end: 32px;
-  inset-block-start: 50%;
-  transform: translateY(-50%);
   display: inline-flex;
   align-items: center;
   gap: 6px;

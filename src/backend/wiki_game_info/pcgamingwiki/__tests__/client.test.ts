@@ -118,7 +118,7 @@ describe('parseRetryAfter', () => {
 describe('pcgamingWikiUserAgent', () => {
   it('names Zero, its website and the Electron version', () => {
     expect(pcgamingWikiUserAgent('3.0.0', '45.1.0')).toBe(
-      'ZeroGameLauncher/3.0.0 (https://github.com/HattDroid/HeroicGamesLauncher) Electron/45.1.0'
+      'ZeroGameLauncher/3.0.0 (https://github.com/HattDroid/ZeroGameLauncher) Electron/45.1.0'
     )
   })
 })

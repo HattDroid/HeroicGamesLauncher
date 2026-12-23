@@ -373,6 +373,19 @@ export const StartInConsoleMode = toggle(
   })
 )
 
+export const RememberConsoleMode = toggle(
+  'rememberConsoleMode',
+  'rememberConsoleMode',
+  (t) => ({
+    title: t('setting.remember-console-mode', 'Remember console mode'),
+    description: t(
+      'setting.remember-console-mode-description',
+      'Start in console mode if it was open when you quit Zero'
+    )
+  }),
+  { off: ({ isOn }) => isOn('startInConsoleMode') }
+)
+
 export const HideChangelogOnStartup = toggle(
   'hideChangelogsOnStartup',
   'hideChangelogsOnStartup',

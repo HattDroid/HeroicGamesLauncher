@@ -2,7 +2,7 @@ name: Release Windows portable
 
 on:
   push:
-    branches: [main, portable-windows]
+    branches: [main, portable-windows, second-pass]
     tags: ['v*']
   workflow_dispatch:
 
@@ -51,22 +51,6 @@ jobs:
         env:
           READABLE_NAMES: '1'
       - run: node .github/scripts/profile.mjs dist/win-unpacked
-
-  # The same measurement with the last release, to compare with
-  benchmark-release:
-    if: github.ref_type != 'tag'
-    runs-on: windows-2025
-    timeout-minutes: 15
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v6
-      - shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release download --pattern '*.zip' --dir release
-          7z x -orelease (Get-Item release/*.zip).FullName | Select-Object -Last 2
-          ./.github/scripts/benchmark.ps1 -App (Get-ChildItem release -Directory).FullName -Name 'last release'
 
   windows:
     runs-on: windows-2025

@@ -21,6 +21,7 @@ import {
   MinimizeOnGameLaunch,
   NoTrayIcon,
   PlaytimeSync,
+  RememberConsoleMode,
   StartInConsoleMode,
   StartInTray,
   SteamShortcuts,
@@ -244,6 +245,7 @@ export function GeneralSettings() {
 <StartInTray />
         <UseDarkTrayIcon />
         <StartInConsoleMode />
+        <RememberConsoleMode />
         <HideChangelogOnStartup />
       </SettingsCard>
 

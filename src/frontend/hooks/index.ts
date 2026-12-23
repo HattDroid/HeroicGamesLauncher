@@ -137,14 +137,12 @@ export const useSetting = <T extends keyof AppSettings>(
 
 const POLL_INTERVAL = 60_000
 
-/**
- * Batteries of connected controllers as reported by the system. Empty on
- * platforms where Zero cannot read them (anything but Linux).
- */
-export const useControllerBattery = () => {
+/** Batteries of connected controllers as reported by the system */
+export const useControllerBattery = (enabled = true) => {
   const [batteries, setBatteries] = useState<ControllerBattery[]>([])
 
   useEffect(() => {
+    if (!enabled) return setBatteries([])
     let cancelled = false
 
     const load = async () => {
@@ -159,7 +157,7 @@ export const useControllerBattery = () => {
       cancelled = true
       window.clearInterval(interval)
     }
-  }, [])
+  }, [enabled])
 
   return batteries
 }

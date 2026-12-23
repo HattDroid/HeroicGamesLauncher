@@ -24,6 +24,7 @@ export default {
   unmaximizeWindow: makeListenerCaller('unmaximizeWindow'),
   closeWindow: makeListenerCaller('closeWindow'),
   setFullscreen: makeListenerCaller('setFullscreen'),
+  setConsoleMode: makeListenerCaller('setConsoleMode'),
   handleMaximized: frontendListenerSlot('maximized'),
   handleUnmaximized: frontendListenerSlot('unmaximized'),
   handleFullscreen: frontendListenerSlot('fullscreen'),

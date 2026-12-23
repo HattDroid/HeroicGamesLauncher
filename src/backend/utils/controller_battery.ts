@@ -1,7 +1,9 @@
 import { existsSync, readFileSync, readdirSync } from 'graceful-fs'
 import { join } from 'path'
+import { z } from 'zod'
 
 import type { ControllerBattery } from 'common/types'
+import { genericSpawnWrapper } from './os/processes'
 
 const POWER_SUPPLY_PATH = '/sys/class/power_supply'
 
@@ -21,15 +23,9 @@ const readAttribute = (dir: string, attribute: string) => {
 const displayName = (node: string) =>
   node.replace(/(-([0-9a-f]{2}:){5}[0-9a-f]{2})$/i, '')
 
-/**
- * Batteries of connected peripherals, read from sysfs. Linux only: Windows and
- * macOS would need HID/IOKit access that the renderer has no way to reach.
- * Entries with `scope: System` are the laptop battery, not a controller.
- */
-export const getControllerBatteries = (): ControllerBattery[] => {
-  if (process.platform !== 'linux' || !existsSync(POWER_SUPPLY_PATH)) {
-    return []
-  }
+/** Entries with `scope: System` are the laptop battery, not a controller */
+function readLinuxBatteries(): ControllerBattery[] {
+  if (!existsSync(POWER_SUPPLY_PATH)) return []
 
   const batteries: ControllerBattery[] = []
 
@@ -52,4 +48,75 @@ export const getControllerBatteries = (): ControllerBattery[] => {
   }
 
   return batteries
+}
+
+// Bluetooth controllers which report a percentage have it as a property of
+// their device. Xbox controllers on the wireless adapter only tell XInput one
+// of four levels, which is asked for if there is no percentage.
+const WINDOWS_SCRIPT = `
+$ErrorActionPreference = 'SilentlyContinue'
+$level = '{104EA319-6EE2-4701-BD47-8DDBF425BBE5} 2'
+$connected = '{83DA6326-97A6-4088-9453-A1923F573B29} 15'
+$found = @(Get-PnpDevice -Class Bluetooth -PresentOnly |
+  Where-Object FriendlyName -Match 'xbox|controller|gamepad|joy-con|8bitdo|dualsense|dualshock|stadia' |
+  ForEach-Object {
+    $percent = (Get-PnpDeviceProperty -InstanceId $_.InstanceId -KeyName $level).Data
+    $isConnected = (Get-PnpDeviceProperty -InstanceId $_.InstanceId -KeyName $connected).Data
+    if ($null -ne $percent -and $isConnected -ne $false) {
+      @{ name = $_.FriendlyName; percent = [int]$percent }
+    }
+  })
+if (!$found.Count) {
+  $xinput = Add-Type -PassThru -Namespace Zero -Name XInput -MemberDefinition '
+    [DllImport("xinput1_4.dll")]
+    public static extern int XInputGetBatteryInformation(int user, byte device, byte[] info);'
+  $found = @(foreach ($user in 0..3) {
+    $info = [byte[]]::new(2)
+    if ($xinput::XInputGetBatteryInformation($user, 0, $info) -eq 0 -and $info[0] -in 2, 3) {
+      @{ name = "Xbox controller $($user + 1)"; level = [int]$info[1] }
+    }
+  })
+}
+ConvertTo-Json -Compress -InputObject $found
+`
+
+const WindowsBatteries = z.array(
+  z.object({
+    name: z.string(),
+    percent: z.number().min(0).max(100).optional(),
+    level: z.number().min(0).max(3).optional()
+  })
+)
+
+// Empty, low, medium and full
+const LEVEL_CAPACITY = [5, 20, 60, 100]
+
+export function parseWindowsBatteries(output: string): ControllerBattery[] {
+  let json: unknown
+  try {
+    json = JSON.parse(output)
+  } catch {
+    return []
+  }
+  const { data = [] } = WindowsBatteries.safeParse(json)
+  return data.map(({ name, percent, level = 0 }) => ({
+    name,
+    capacity: percent ?? LEVEL_CAPACITY[level],
+    status: 'Discharging',
+    ...(percent === undefined && { approximate: true })
+  }))
+}
+
+/** Batteries of connected controllers. Not available on macOS. */
+export async function getControllerBatteries(): Promise<ControllerBattery[]> {
+  if (process.platform === 'linux') return readLinuxBatteries()
+  if (process.platform !== 'win32') return []
+
+  const { stdout } = await genericSpawnWrapper('powershell', [
+    '-NoProfile',
+    '-NonInteractive',
+    '-Command',
+    WINDOWS_SCRIPT
+  ])
+  return parseWindowsBatteries(stdout)
 }

@@ -103,6 +103,7 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     ['setting.start-in-tray', 'startInTray'],
     ['setting.darktray', 'changeTrayColor'],
     ['setting.start-in-console-mode', 'startInConsoleMode'],
+    ['setting.remember-console-mode', 'rememberConsoleMode'],
     ['setting.hideChangelogsOnStartup', 'hideChangelogsOnStartup']
   ),
   ...section(

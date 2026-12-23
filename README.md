@@ -1,14 +1,17 @@
 # Zero Game Launcher
 
-A portable fork, currently for Windows, of
+A portable game launcher, currently for Windows, that gets out of the way when you
+play.
+
+It started as a fork of
 [Heroic Games Launcher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher)
-that gets out of the way when you play.
+and is now a full refactor of its code.
 
 Same interface, same stores, same cloud save, cover art and Galaxy code.
 
 Less memory in use while you play, TRULY portable with nothing to install and extra fixes.
 
-**[Download the latest release](https://github.com/HattDroid/HeroicGamesLauncher/releases/latest)**
+**[Download the latest release](https://github.com/HattDroid/ZeroGameLauncher/releases/latest)**
 
 > [!IMPORTANT]
 > **When you update, keep the `data` folder!** It holds your logins, settings and
@@ -80,6 +83,20 @@ write their own saves and settings to the Windows profile.
 Only a slim strip of icons takes up space. The sidebar opens over the page when you
 point at it, or reach it with the keyboard or a controller. Click the pin at its top
 to keep it open next to the page.
+
+</dd></dl>
+
+</details>
+
+<details>
+	<summary><b>Console mode: controller battery, and it can remember where you were</b></summary>
+
+<dl><dd>
+
+- The battery of your controller is shown at the top left. Bluetooth controllers
+	that report a percentage show it, others only show a rough level.
+- Turn on **Remember console mode** in the settings, and Zero starts in console mode
+	if it was open when you quit.
 
 </dd></dl>
 
@@ -185,5 +202,5 @@ The script copies your Heroic logins, settings, library and playtime from
 
 ## License
 
-GPL-3.0, see [COPYING](COPYING). This is an unofficial fork, not affiliated with
-the Heroic team. Credit for Heroic goes to its contributors.
+GPL-3.0, see [COPYING](COPYING). This is an unofficial project based on Heroic,
+not affiliated with the Heroic team. Credit for Heroic goes to its contributors.

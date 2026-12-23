@@ -175,6 +175,7 @@ export interface AppSettings extends GameSettings {
   downloadUnits: DisplayUnits
   minimizeOnLaunch: boolean
   startInConsoleMode: boolean
+  rememberConsoleMode: boolean
   enableControllerInConsoleMode: boolean
   startInTray: boolean
   allowInstallationBrokenAnticheat: boolean
@@ -1054,9 +1055,10 @@ export interface UploadedLogData {
 }
 
 export interface ControllerBattery {
-  /** sysfs node name, e.g. `ps-controller-battery` */
   name: string
   capacity: number
+  /** The system only knows a rough level, `capacity` stands for it */
+  approximate?: boolean
   status: string
 }
 

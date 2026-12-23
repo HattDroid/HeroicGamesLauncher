@@ -1,6 +1,6 @@
 import type { GameInfo, GameSettings, Runner } from './types'
 
-export const REPO_URL = 'https://github.com/HattDroid/HeroicGamesLauncher'
+export const REPO_URL = 'https://github.com/HattDroid/ZeroGameLauncher'
 export const NEW_ISSUE_URL = `${REPO_URL}/issues/new`
 
 export const storeMap = {
