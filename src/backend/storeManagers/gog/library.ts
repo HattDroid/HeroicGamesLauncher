@@ -236,7 +236,11 @@ export default class GOGLibraryManager implements LibraryManager {
         failed.push(session)
       }
     }
-    playtimeSyncQueue.set(credentials.user_id, failed)
+    // Sessions which ended in the meantime were added after the ones above
+    const added = playtimeSyncQueue
+      .get(credentials.user_id, [])
+      .slice(queue.length)
+    playtimeSyncQueue.set(credentials.user_id, [...failed, ...added])
     playtimeSyncQueue.delete('lock')
     logInfo(
       [
@@ -922,7 +926,6 @@ export default class GOGLibraryManager implements LibraryManager {
     return updateable
   }
 
-
   async getBuilds(appName: string, platform: string, access_token?: string) {
     const url = new URL(
       `https://content-system.gog.com/products/${appName}/os/${platform}/builds?generation=2&_version=2`
@@ -1292,11 +1295,6 @@ export default class GOGLibraryManager implements LibraryManager {
       .catch(() => null)
   }
 
-  /**
-   * For now returns a version (we can extend it later)
-   * @param appName
-   * @returns
-   */
   private async hasNewLinuxInstaller({ appName, version }: InstalledInfo) {
     const installer = await this.getLinuxInstallerInfo(appName!)
     return !!installer && installer.version !== version

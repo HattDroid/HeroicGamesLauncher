@@ -10,6 +10,7 @@ import { configStore, tokenPath, apiUrl } from './electronStores'
 import { isOnline } from '../../online_monitor'
 import { ZoomCredentials } from 'common/types/zoom'
 import { clearCache } from 'backend/utils'
+import { httpStatus } from 'backend/utils/text'
 import { session } from 'electron'
 
 export class ZoomUser {
@@ -123,6 +124,8 @@ export class ZoomUser {
       return true
     } catch (error) {
       logError(['Zoom API login verification failed:', error], LogPrefix.Zoom)
+      // A server that can't be reached says nothing about the login
+      if (![401, 403].includes(httpStatus(error) ?? 0)) return isLoggedInStore
       this.logout()
       return false
     }

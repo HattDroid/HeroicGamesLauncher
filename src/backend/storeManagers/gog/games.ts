@@ -140,27 +140,18 @@ export default class GOGGame implements Game {
       targetPlatform
     )
 
-    let gogStoreUrl = gamesData?._links?.store.href
     const releaseDate =
       gamesData?._embedded.product?.globalReleaseDate?.substring(0, 19)
 
-    if (gogStoreUrl) {
-      const storeUrl = new URL(gogStoreUrl)
-      storeUrl.hostname = 'af.gog.com'
-      storeUrl.searchParams.set('as', '1838482841')
-      gogStoreUrl = storeUrl.toString()
-    }
-
-    const extra: ExtraInfo = {
+    return {
       about: gameInfo.extra?.about,
       genres: gameInfo.extra?.genres,
       reqs,
       releaseDate,
-      storeUrl: gogStoreUrl,
+      storeUrl: gamesData?._links?.store.href,
       changelog: productInfo?.data.changelog,
       screenshots: getGogScreenshots(gamesData)
     }
-    return extra
   }
 
   async getAchievements(lang = 'en-US'): Promise<GOGAchievement[]> {
@@ -606,6 +597,10 @@ export default class GOGGame implements Game {
         userData.username,
         '--quit'
       ])
+      // The game runs without it, only achievements are missing then
+      child.on('error', (error) =>
+        logError(['Unable to run Comet:', error], LogPrefix.Gog)
+      )
       child.stdout.setEncoding('utf-8')
       child.stderr.setEncoding('utf-8')
       child.stdout.on('data', (data: string) => {
@@ -1217,7 +1212,10 @@ export default class GOGGame implements Game {
     const newInstalled = installed.filter((g) => g.appName !== this.id)
     installedGamesStore.set('installed', newInstalled)
     libraryManagerMap['gog'].refreshInstalled()
-    sendFrontendMessage('pushGameToLibrary', this.getGameInfo())
+    const gameInfo = this.getGameInfo()
+    gameInfo.is_installed = false
+    gameInfo.install = { is_dlc: false }
+    sendFrontendMessage('pushGameToLibrary', gameInfo)
   }
 
   // GOGDL now handles the signal, this is no longer needed

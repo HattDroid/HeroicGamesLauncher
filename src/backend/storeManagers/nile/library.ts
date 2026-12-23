@@ -139,11 +139,6 @@ export default class NileLibraryManager implements LibraryManager {
     })
   }
 
-  /**
-   * Removes a game entry directly from Niles' installed.json config file
-   *
-   * @param appName The id of the app entry to remove
-   */
   private readInstalled(): NileInstallMetadataInfo[] {
     if (!existsSync(nileInstalled)) return []
     try {
@@ -157,9 +152,11 @@ export default class NileLibraryManager implements LibraryManager {
     }
   }
 
+  /**
+   * Removes a game entry directly from Nile's installed.json config file
+   */
   removeFromInstalledConfig(appName: string) {
     const installed = this.readInstalled()
-    this.installedGames.clear()
     if (installed.length) {
       writeFileSync(
         nileInstalled,
@@ -167,6 +164,7 @@ export default class NileLibraryManager implements LibraryManager {
         'utf-8'
       )
     }
+    this.installState(appName, false)
   }
 
   /**

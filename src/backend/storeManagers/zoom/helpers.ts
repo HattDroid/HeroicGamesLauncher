@@ -93,7 +93,12 @@ export function remapInstallPath(
 }
 
 export function withInstallPath<
-  T extends { appName?: string; install_path: string; executable?: string }
+  T extends {
+    appName?: string
+    install_path: string
+    executable?: string
+    dosboxConf?: string[]
+  }
 >(installed: T[], appName: string, newInstallPath: string): T[] | undefined {
   const index = installed.findIndex((game) => game.appName === appName)
 
@@ -103,16 +108,17 @@ export function withInstallPath<
 
   const updated = [...installed]
   const game = installed[index]
+  const remap = (path: string | undefined) =>
+    remapInstallPath(path, game.install_path, newInstallPath)
   updated[index] = {
     ...game,
     install_path: newInstallPath,
-    // The executable is stored as an absolute path, so moving the game without
-    // this leaves the launch pointing at the folder it was moved out of.
-    executable: remapInstallPath(
-      game.executable,
-      game.install_path,
-      newInstallPath
-    )
+    // These are stored as absolute paths, so moving the game without this
+    // leaves the launch pointing at the folder it was moved out of.
+    executable: remap(game.executable),
+    ...(game.dosboxConf && {
+      dosboxConf: game.dosboxConf.map((conf) => remap(conf)!)
+    })
   }
 
   return updated

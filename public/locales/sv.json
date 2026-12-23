@@ -1327,8 +1327,7 @@
         "gmgDrmHint": "Green Man Gaming – {{drm}}-nyckel som löses in utanför Zero",
         "gmgHint": "Green Man Gaming – nyckel till en annan butik. Spelet kan inte installeras via Zero.",
         "humbleHint": "Humble Bundle – nyckel till en annan butik. Spelet kan inte installeras via Zero."
-      },
-      "affiliateBanner": "Länkarna på den här sidan är partnerlänkar. När du köper spel via dem bidrar du till utvecklingen av Heroic."
+      }
     },
     "steamgriddb": {
       "error": {

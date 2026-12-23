@@ -727,7 +727,6 @@ export default class LegendaryGame implements Game {
       abortId: this.appName,
       logWriters: [logWriter]
     })
-    this.addShortcuts()
     const errorMatch = res.stderr.match(/^.*ERROR:.*$/gm)?.join('') ?? ''
     res.error = (res.error ?? '') + errorMatch
     if (res.error) {
@@ -735,6 +734,8 @@ export default class LegendaryGame implements Game {
         ['Failed to import', `${this.appName}:`, res.error],
         LogPrefix.Legendary
       )
+    } else {
+      this.addShortcuts()
     }
     return res
   }
@@ -970,15 +971,10 @@ export default class LegendaryGame implements Game {
     }
   }
 
-  // Could be removed if legendary handles SIGKILL and SIGTERM for us
-  // which is send via AbortController
   async stop(stopWine = true) {
-    // until the legendary bug gets fixed, kill legendary on mac
-    // not a perfect solution but it's the only choice for now
-
-    // @adityaruplaha: this is kinda arbitary and I don't understand it.
-    const pattern = isWindows ? 'legendary' : this.appName
-    killPattern(pattern)
+    // On Windows, aborting the command already ended everything it started.
+    // Legendary may be busy with another game, so it can't be ended by name.
+    if (!isWindows) killPattern(this.appName)
 
     if (stopWine && !this.isNative()) {
       const gameSettings = await this.getSettings()

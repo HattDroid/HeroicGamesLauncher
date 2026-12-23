@@ -1369,8 +1369,7 @@
         "gmgDrmHint": "Green Man Gaming - {{drm}} anahtarı, Zero dışında etkinleştirilir",
         "gmgHint": "Green Man Gaming — harici bir mağaza için anahtar, Zero aracılığıyla yüklenemez",
         "humbleHint": "Humble Bundle - harici bir mağaza için anahtar, Zero aracılığıyla yüklenemez"
-      },
-      "affiliateBanner": "Bu sayfadaki bağlantılar ortaklık bağlantılarıdır. Oyunları bu bağlantılar üzerinden satın almak Heroic'in geliştirilmesine destek olur."
+      }
     },
     "next": "Sonraki",
     "console": {

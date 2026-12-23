@@ -1120,11 +1120,6 @@ export default class SteamGame implements Game {
     return { stdout: res.stdout, stderr: res.stderr }
   }
 
-  // TODO: Add Aurelia Functionality here
-  onInstallOrUpdateOutput(): void {
-    return
-  }
-
   private invalidateExtraInfoCache() {
     const language = GlobalConfig.get().getSettings().language || 'en-US'
     extraInfoStore.delete(`${this.id}-${toSteamApiLanguage(language)}`)

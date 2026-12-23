@@ -26,7 +26,6 @@ import {
   shutdownWine
 } from 'backend/utils'
 import {
-  callAbortController,
   createAbortController,
   deleteAbortController
 } from 'backend/utils/aborthandler/aborthandler'
@@ -293,10 +292,6 @@ export default class HumbleBundleGame implements Game {
     return { stdout: 'Imported', stderr: '' }
   }
 
-  onInstallOrUpdateOutput(): void {
-    // Progress is reported directly by runDownloadAndInstall.
-  }
-
   async install(args: InstallArgs): Promise<InstallResult> {
     const platform = toHumblePlatform(args.platformToInstall)
     const installPath = join(
@@ -348,7 +343,8 @@ export default class HumbleBundleGame implements Game {
     args?: string[]
   ): Promise<boolean> {
     const info = this.getGameInfo()
-    if (!info.install.executable) {
+    const { targetExe } = await this.getSettings()
+    if (!info.install.executable && !targetExe) {
       return showLaunchAborted(
         `No executable for ${this.appName}; auto-detection failed and the user has not set a target executable`,
         t(
@@ -394,7 +390,8 @@ export default class HumbleBundleGame implements Game {
     if (result.status === 'abort') {
       return { stdout: '', stderr: 'Repair aborted', abort: true }
     }
-    return { stdout: '', stderr: result.error ?? 'Repair failed' }
+    const error = result.error ?? 'Repair failed'
+    return { stdout: '', stderr: error, error }
   }
 
   async syncSaves(): Promise<CloudSyncResult> {
@@ -456,7 +453,6 @@ export default class HumbleBundleGame implements Game {
   }
 
   async stop(stopWine = true): Promise<void> {
-    callAbortController(this.appName)
     const executable = getInstalled(this.appName)?.executable
     killPattern(executable ? basename(executable) : this.appName)
 

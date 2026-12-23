@@ -1611,8 +1611,7 @@
         "gmgDrmHint": "Green Man Gaming — {{drm}}-kulcs, a Zeroon kívül beváltva",
         "gmgHint": "Green Man Gaming — külső áruházhoz tartozó kulcs, nem telepíthető a Zeroon keresztül",
         "humbleHint": "Humble Bundle — külső áruházhoz tartozó kulcs, nem telepíthető a Zeroon keresztül"
-      },
-      "affiliateBanner": "Az ezen az oldalon található hivatkozások partnerhivatkozások. A rajtuk keresztül történő játék vásárlásával a Heroic fejlesztését támogatod."
+      }
     },
     "steamgriddb": {
       "error": {

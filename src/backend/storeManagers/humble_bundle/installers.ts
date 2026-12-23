@@ -12,6 +12,7 @@ import {
   statSync
 } from 'graceful-fs'
 import { basename, extname, join } from 'path'
+import { pipeline } from 'stream/promises'
 import { LogPrefix, logError, logInfo, logWarning } from 'backend/logger'
 import { isMac, isWindows } from 'backend/constants/environment'
 import { runWineCommand } from 'backend/launcher'
@@ -35,7 +36,7 @@ interface DownloadProgress {
 type ProgressCallback = (progress: DownloadProgress) => void
 
 const getDownloadDir = (basePath: string) =>
-  join(basePath, '.heroic-downloads')
+  join(basePath, '.zero-downloads')
 
 export async function downloadToFile({
   url,
@@ -69,35 +70,30 @@ export async function downloadToFile({
     })
 
     const totalBytes = Number(response.headers['content-length'] ?? 0)
-    const writer = createWriteStream(tempPath)
     const md5 = createHash('md5')
 
     let bytesDownloaded = 0
     let lastTick = Date.now()
     let lastBytes = 0
 
-    await new Promise<void>((resolve, reject) => {
-      response.data.on('data', (chunk: Buffer) => {
-        bytesDownloaded += chunk.length
-        md5.update(chunk)
-        const now = Date.now()
-        if (now - lastTick >= 500) {
-          const elapsed = (now - lastTick) / 1000
-          onProgress({
-            bytesDownloaded,
-            totalBytes,
-            percent: totalBytes ? (bytesDownloaded / totalBytes) * 100 : 0,
-            speedBytesPerSecond: (bytesDownloaded - lastBytes) / elapsed
-          })
-          lastTick = now
-          lastBytes = bytesDownloaded
-        }
-      })
-      response.data.on('error', reject)
-      response.data.pipe(writer)
-      writer.on('close', () => resolve())
-      writer.on('error', reject)
+    response.data.on('data', (chunk: Buffer) => {
+      bytesDownloaded += chunk.length
+      md5.update(chunk)
+      const now = Date.now()
+      if (now - lastTick >= 500) {
+        const elapsed = (now - lastTick) / 1000
+        onProgress({
+          bytesDownloaded,
+          totalBytes,
+          percent: totalBytes ? (bytesDownloaded / totalBytes) * 100 : 0,
+          speedBytesPerSecond: (bytesDownloaded - lastBytes) / elapsed
+        })
+        lastTick = now
+        lastBytes = bytesDownloaded
+      }
     })
+    // Closes the file on errors too, else Windows can't delete it below
+    await pipeline(response.data, createWriteStream(tempPath))
 
     const actual = md5.digest('hex')
     if (expectedMd5 && actual !== expectedMd5.toLowerCase()) {
@@ -225,7 +221,7 @@ async function copyEntries(from: string, entries: string[], to: string) {
 const macTempPath = (kind: string, appName: string) =>
   join(
     process.env.TMPDIR ?? '/tmp',
-    `heroic-humble-${kind}-${Date.now()}-${appName}`
+    `zero-humble-${kind}-${Date.now()}-${appName}`
   )
 
 async function mountAndCopyDmg(ctx: InstallContext) {

@@ -256,7 +256,8 @@ async function initializeWindow(): Promise<BrowserWindow> {
     if (!isCLIFullscreen && !isSteamDeckGameMode) {
       // store windows properties
       configStore.set('window-props', {
-        ...mainWindow.getBounds(),
+        // The size to go back to, also if it is maximized or in console mode
+        ...mainWindow.getNormalBounds(),
         maximized: mainWindow.isMaximized()
       })
     }
@@ -297,18 +298,19 @@ async function initializeWindow(): Promise<BrowserWindow> {
   }
 
   // Changelog links workaround
+  const isOwnPage = (url: string) =>
+    url.startsWith(process.env.ELECTRON_RENDERER_URL ?? 'file://')
+
   mainWindow.webContents.on('will-navigate', (event, url) => {
-    const pattern = app.isPackaged ? publicDir : 'localhost:5173'
-    if (!url.match(pattern)) {
+    if (!isOwnPage(url)) {
       event.preventDefault()
       openUrlOrFile(url)
     }
   })
 
-  mainWindow.webContents.setWindowOpenHandler((details) => {
-    const pattern = app.isPackaged ? publicDir : 'localhost:5173'
-    return { action: !details.url.match(pattern) ? 'allow' : 'deny' }
-  })
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => ({
+    action: isOwnPage(url) ? 'deny' : 'allow'
+  }))
 
   addListener('setZoomFactor', (event, zoomFactor) =>
     setZoom(mainWindow, parseFloat(zoomFactor))
@@ -745,9 +747,7 @@ addHandler('getGameSdl', async (event, appName) =>
   libraryManagerMap['legendary'].getGameSdl(appName)
 )
 
-addHandler('getCurrentChangelog', async () => {
-  return getCurrentChangelog()
-})
+addHandler('getCurrentChangelog', getCurrentChangelog)
 
 addListener('clearCache', (event, showDialog, fromVersionChange = false) => {
   clearCache(undefined, fromVersionChange)
@@ -981,10 +981,7 @@ addHandler('refreshLibrary', async (e, library = 'all') => {
   )
 })
 
-// get pid/tid on launch and inject
-addHandler('launch', (event, args): StatusPromise => {
-  return launchEventCallback(args)
-})
+addHandler('launch', (event, args) => launchEventCallback(args))
 
 addHandler('openDialog', async (e, args) => {
   const mainWindow = getMainWindow()
@@ -1068,7 +1065,6 @@ addHandler(
       .getGameInfo()
     notify({ title, body: i18next.t('notify.moving', 'Moving game') })
 
-    let validNewPath = true
     const outcome: MoveGameOutcome = {}
 
     const onMoveError = (error: string) => {
@@ -1096,13 +1092,10 @@ addHandler(
       // we don't want to move a game in a subfolder of the current install directory
       // it will cause all game files to be deleted since moving moves all files to the
       // new directory and deletes the old one
-      validNewPath = false
-
-      const error = `New install path (${path}) cannot be inside the current install path (${install.install_path}).`
-      onMoveError(error)
-    }
-
-    if (validNewPath) {
+      onMoveError(
+        `New install path (${path}) cannot be inside the current install path (${install.install_path}).`
+      )
+    } else {
       const moveRes: InstallResult = await libraryManagerMap[runner]
         .getGame(appName)
         .moveInstall(path, { restartSteam, unify })

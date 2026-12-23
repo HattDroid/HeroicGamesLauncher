@@ -25,7 +25,6 @@ import {
   logWarning
 } from 'backend/logger'
 import { parseSize } from '../../utils'
-import CacheStore from '../../cache'
 import {
   libraryStore,
   installedGamesStore,
@@ -39,14 +38,12 @@ import { isOnline } from '../../online_monitor'
 import { isAxiosError } from 'axios'
 import {
   installerLookupError,
-  remapInstallPath,
   withInstallPath
 } from './helpers'
 import { isInstallableZoomFile } from 'common/zoomFiles'
 import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
 import { BACKUP_PATHS } from 'backend/importExport/constants'
 
-const libraryCache = new CacheStore<ZoomGameInfo[]>('zoom-library')
 const library: Map<string, GameInfo> = new Map()
 const installedGames: Map<string, InstalledInfo> = new Map()
 
@@ -60,7 +57,6 @@ export default class ZoomLibraryManager implements LibraryManager {
   }
 
   async refresh(): Promise<ExecResult> {
-    libraryCache.clear()
     this.refreshInstalled()
     if (!(await ZoomUser.isLoggedIn())) {
       return { stdout: '', stderr: '' }
@@ -104,12 +100,6 @@ export default class ZoomLibraryManager implements LibraryManager {
   }
 
   private async getZoomLibrary(): Promise<ZoomGameInfo[]> {
-    const cachedGames = libraryCache.get('library')
-    if (cachedGames) {
-      logDebug('Returning cached Zoom library', LogPrefix.Zoom)
-      return cachedGames
-    }
-
     const url = `${apiUrl}/li/games`
     try {
       const response: ZoomLibraryResponse = await ZoomUser.makeRequest(url)
@@ -126,7 +116,6 @@ export default class ZoomLibraryManager implements LibraryManager {
         allGames.push(...nextResponse.games)
       }
 
-      libraryCache.set('library', allGames)
       return allGames
     } catch (error) {
       logError(['Error fetching Zoom library:', error], LogPrefix.Zoom)
@@ -388,14 +377,8 @@ export default class ZoomLibraryManager implements LibraryManager {
     }
 
     installedGamesStore.set('installed', updatedArray)
-    cachedGameData.install.executable =
-      remapInstallPath(
-        cachedGameData.install.executable,
-        cachedGameData.install.install_path ?? '',
-        newInstallPath
-      ) ?? cachedGameData.install.executable
-    cachedGameData.install.install_path = newInstallPath
     this.refreshInstalled()
+    cachedGameData.install = installedGames.get(appName)!
     sendFrontendMessage('pushGameToLibrary', cachedGameData)
   }
 
@@ -433,10 +416,26 @@ export default class ZoomLibraryManager implements LibraryManager {
     return []
   }
 
-  updateGameInLibrary(game: GameInfo) {
-    if (library.has(game.app_name)) {
-      library.set(game.app_name, game)
-    }
+  /** Without `info`, the game isn't installed (anymore) */
+  setInstalled(appName: string, info?: InstalledInfo) {
+    const installed = installedGamesStore
+      .get('installed', [])
+      .filter((game) => game.appName !== appName)
+    if (info) installed.push(info)
+    installedGamesStore.set('installed', installed)
+    this.refreshInstalled()
+
+    const game = this.getGameInfo(appName)
+    if (!game) return
+    game.is_installed = !!info
+    game.install = info ?? { is_dlc: false }
+    libraryStore.set(
+      'games',
+      libraryStore
+        .get('games', [])
+        .map((other) => (other.app_name === appName ? game : other))
+    )
+    sendFrontendMessage('pushGameToLibrary', game)
   }
 
   getBackupPaths(): RunnerBackupPaths {

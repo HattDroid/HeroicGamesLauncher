@@ -162,7 +162,6 @@ export default class LegendaryLibraryManager implements LibraryManager {
     if (res.error) {
       logError(['Failed to refresh library:', res.error], LogPrefix.Legendary)
     }
-    this.refreshInstalled()
     return res
   }
 
@@ -332,7 +331,9 @@ export default class LegendaryLibraryManager implements LibraryManager {
         failed.push(item)
       }
     } finally {
-      epicPlaytimeSyncQueue.set('queue', failed)
+      // Sessions which ended in the meantime were added after the ones above
+      const added = epicPlaytimeSyncQueue.get('queue', []).slice(queue.length)
+      epicPlaytimeSyncQueue.set('queue', [...failed, ...added])
       epicPlaytimeSyncQueue.delete('lock')
     }
 

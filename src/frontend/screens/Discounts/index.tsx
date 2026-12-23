@@ -4,7 +4,7 @@ import { useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import type { CatalogProduct, GogDealsRegion } from 'common/types/discounts'
-import { DismissibleBanner, UpdateComponent } from 'frontend/components/UI'
+import { UpdateComponent } from 'frontend/components/UI'
 import { SegmentedControl } from 'frontend/components/UI/layout'
 import { SelectField } from 'frontend/components/UI/fields'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -320,12 +320,6 @@ export default function Discounts() {
 
   return (
     <div className="discountsScreen">
-      <DismissibleBanner storageKey="deals-affiliate-banner-dismissed">
-        {t(
-          'discounts.affiliateBanner',
-          'The links on this page are affiliate links. Buying games through them helps fund Heroic development.'
-        )}
-      </DismissibleBanner>
       <div className="discountsScreen__topbar">
         <h2 className="discountsScreen__header">
           {t('discounts.titleMulti', 'Deals')}

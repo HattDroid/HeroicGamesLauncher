@@ -33,11 +33,6 @@ export interface Game {
   getGameInfo: () => GameInfo
   getExtraInfo: (lang?: string) => Promise<ExtraInfo>
   importGame: (path: string, platform: InstallPlatform) => Promise<ExecResult>
-  onInstallOrUpdateOutput: (
-    action: 'installing' | 'updating',
-    data: string,
-    totalDownloadSize: number
-  ) => void
   install: (args: InstallArgs) => Promise<InstallResult>
   isNative: () => boolean
   addShortcuts: (fromMenu?: boolean) => Promise<void>

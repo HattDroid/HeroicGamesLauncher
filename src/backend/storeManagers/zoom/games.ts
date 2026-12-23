@@ -1,14 +1,20 @@
 import {
+  calculateEta,
   errorHandler,
   getFileSize,
   spawnAsync,
   sendGameStatusUpdate,
   sendProgressUpdate,
-  shutdownWine
+  shutdownWine,
+  startWindowsProcess
 } from '../../utils'
+import {
+  createAbortController,
+  deleteAbortController
+} from '../../utils/aborthandler/aborthandler'
 import { join, relative, dirname, basename, isAbsolute } from 'node:path'
 import * as fs from 'fs'
-import axios, { AxiosProgressEvent } from 'axios'
+import axios from 'axios'
 import { createWriteStream } from 'node:fs'
 import { pipeline } from 'node:stream/promises'
 import {
@@ -22,7 +28,6 @@ import {
   CloudSyncResult
 } from 'common/types'
 import { existsSync, rmSync } from 'graceful-fs'
-import { installedGamesStore, libraryStore } from './electronStores'
 import {
   logError,
   logInfo,
@@ -58,8 +63,7 @@ import {
 } from './stop'
 import { t } from 'i18next'
 import { showDialogBoxModalAuto } from '../../dialog/dialog'
-import { sendFrontendMessage } from '../../ipc'
-import { Game } from 'common/types/game_manager'
+import { Game, InstallResult } from 'common/types/game_manager'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { libraryManagerMap } from '..'
 import { getZoomScreenshots } from './screenshots'
@@ -163,38 +167,12 @@ export default class ZoomGame implements Game {
     return { stdout: '', stderr: 'Import not fully implemented' }
   }
 
-  onInstallOrUpdateOutput(
-    action: 'installing' | 'updating',
-    data: string,
-    total: number
-  ) {
-    if (data.length === 0) return
-    logDebug(
-      `Installer output for ${this.id}: ${data}% (total: ${getFileSize(total)})`,
-      LogPrefix.Zoom
-    )
-    sendProgressUpdate({
-      appName: this.id,
-      runner: 'zoom',
-      status: action,
-      progress: {
-        percent: Math.min(parseInt(data), 100),
-        eta: 'N/A',
-        downSpeed: 0,
-        diskSpeed: 0
-      }
-    })
-  }
-
   async install({
     path,
     platformToInstall,
     installLanguage,
     zoomFileIds
-  }: InstallArgs): Promise<{
-    status: 'done' | 'error' | 'abort'
-    error?: string
-  }> {
+  }: InstallArgs): Promise<InstallResult> {
     logInfo(
       `Installing ${this.id} to ${path} for platform ${platformToInstall}`,
       LogPrefix.Zoom
@@ -248,13 +226,11 @@ export default class ZoomGame implements Game {
 
     let totalSize = zoomFilesBytes(selectedFiles)
     let downloaded = 0
+    const { signal } = createAbortController(this.id)
+    fs.mkdirSync(downloadRoot, { recursive: true })
 
     for (const file of selectedFiles) {
       const downloadPath = join(downloadRoot, file.filename)
-      let fileDownloaded = 0
-
-      // Create game directory
-      fs.mkdirSync(downloadRoot, { recursive: true })
 
       // Download the file
       logInfo(`Downloading ${file.name} to ${downloadPath}`, LogPrefix.Zoom)
@@ -266,22 +242,22 @@ export default class ZoomGame implements Game {
             (await libraryManagerMap['zoom'].getDownloadUrl(file.id))
           const response = await axios.get(url, {
             responseType: 'stream',
-            onDownloadProgress: (progressEvent: AxiosProgressEvent) => {
-              let percent: undefined | number
-              if (progressEvent.bytes) {
-                fileDownloaded = fileDownloaded + progressEvent.bytes
-                percent = totalSize
-                  ? Math.round(
-                      ((downloaded + fileDownloaded) * 100) / totalSize
-                    )
-                  : 0
-              }
-
-              this.onInstallOrUpdateOutput(
-                'installing',
-                `${percent}`,
-                totalSize
-              )
+            signal,
+            onDownloadProgress: ({ loaded, rate = 0 }) => {
+              const done = downloaded + loaded
+              sendProgressUpdate({
+                appName: this.id,
+                runner: 'zoom',
+                status: 'installing',
+                progress: {
+                  bytes: Math.round(done / 1024 / 1024),
+                  percent: totalSize
+                    ? Math.min(Math.round((done * 100) / totalSize), 100)
+                    : 0,
+                  eta: calculateEta(done, rate, totalSize) ?? '',
+                  downSpeed: Number((rate / 1024 / 1024).toFixed(2))
+                }
+              })
             }
           })
 
@@ -289,7 +265,9 @@ export default class ZoomGame implements Game {
           // dropped connection cannot leave a truncated file that the next
           // attempt would trust as already downloaded.
           const partialPath = `${downloadPath}.partial`
-          await pipeline(response.data, createWriteStream(partialPath))
+          await pipeline(response.data, createWriteStream(partialPath), {
+            signal
+          })
           await fs.promises.rename(partialPath, downloadPath)
           logInfo(`Downloaded ${file.name} to ${downloadPath}`, LogPrefix.Zoom)
 
@@ -300,6 +278,10 @@ export default class ZoomGame implements Game {
             .catch(() => {
               // The original failure is the one worth reporting.
             })
+          if (signal.aborted) {
+            deleteAbortController(this.id)
+            return { status: 'abort' }
+          }
 
           if (selection.extras.some((extra) => extra.id === file.id)) {
             logWarning(
@@ -311,6 +293,7 @@ export default class ZoomGame implements Game {
           }
 
           logError(['Failed to download file:', error], LogPrefix.Zoom)
+          deleteAbortController(this.id)
           return {
             status: 'error',
             error: `Failed to download ${file.name}: ${error}`
@@ -321,6 +304,7 @@ export default class ZoomGame implements Game {
         logDebug(`File already exists ${downloadPath}, skipping`)
       }
     }
+    deleteAbortController(this.id)
 
     // Execute the selected game files in the order the API lists them
     let installResult: ExecResult = { stdout: '', stderr: '' }
@@ -361,7 +345,6 @@ export default class ZoomGame implements Game {
         return { status: 'error', error }
       }
 
-      installResult = { stdout: '', stderr: '' }
     } else {
       // windows
 
@@ -386,12 +369,30 @@ export default class ZoomGame implements Game {
         const installerPath = join(downloadRoot, file.filename)
         logInfo(`Executing installer: ${installerPath}`, LogPrefix.Zoom)
 
+        const installerArgs = ['/NORESTART', '/NOICONS', '/SP-']
+        if (isWindows) {
+          const { code, stdout, stderr } = await startWindowsProcess(
+            installerPath,
+            [
+              ...installerArgs,
+              `/DIR=${installPath}`,
+              `/LOADINF=${infFilePath}`,
+              `/LOG=${join(downloadRoot, 'zoom_installer.log')}`
+            ]
+          )
+          installResult = {
+            stdout,
+            stderr,
+            error: code ? stderr || `exit code ${code}` : undefined
+          }
+          if (installResult.error) break
+          continue
+        }
+
         installResult = await runWineCommand({
           commandParts: [
             installerPath,
-            '/NORESTART',
-            '/NOICONS',
-            '/SP-',
+            ...installerArgs,
             `/DIR=Z:${installPath.replaceAll('/', '\\')}`,
             `/LOADINF=Z:${infFilePath.replaceAll('/', '\\')}`,
             '/LOG=C:\\zoom_installer.log'
@@ -581,7 +582,7 @@ export default class ZoomGame implements Game {
 
     const installedData: InstalledInfo = {
       platform: finalInstallPlatform,
-      executable: finalExecutable.replace('{app}', installPath),
+      executable: finalExecutable,
       install_path: installPath,
       isDosbox,
       dosboxConf,
@@ -596,22 +597,7 @@ export default class ZoomGame implements Game {
       buildId: '',
       pinnedVersion: false
     }
-    const array = installedGamesStore.get('installed', [])
-    array.push(installedData)
-    installedGamesStore.set('installed', array)
-    libraryManagerMap['zoom'].refresh()
-    const libraryGame = this.getGameInfo()
-    if (libraryGame) {
-      libraryGame.is_installed = true
-      libraryGame.install = installedData
-      libraryManagerMap['zoom'].updateGameInLibrary(libraryGame)
-      libraryStore.set(
-        'games',
-        libraryStore
-          .get('games', [])
-          .map((g) => (g.app_name === this.id ? libraryGame : g))
-      )
-    }
+    libraryManagerMap['zoom'].setInstalled(this.id, installedData)
 
     logInfo(`Installation of ${this.id} completed.`, LogPrefix.Zoom)
     return { status: 'done' }
@@ -649,12 +635,13 @@ export default class ZoomGame implements Game {
   ): Promise<boolean> {
     const gameSettings = await this.getSettings()
     const gameInfo = this.getGameInfo()
+    const installedExecutable =
+      gameSettings.targetExe || gameInfo.install.executable
 
     if (
-      !gameInfo.install ||
       !gameInfo.install.install_path ||
       !gameInfo.install.platform ||
-      !gameInfo.install.executable
+      !installedExecutable
     ) {
       logError(`Missing install info for ${this.id}`, LogPrefix.Zoom)
       return false
@@ -704,8 +691,13 @@ export default class ZoomGame implements Game {
         {
           name: 'zoom',
           logPrefix: LogPrefix.Zoom,
-          bin: gameInfo.install.executable,
-          dir: gameInfo.install.isDosbox ? undefined : gameInfo.install.install_path
+          bin: installedExecutable,
+          // On Linux and macOS, DOSBox games use the one of the system
+          dir:
+            isAbsolute(installedExecutable) ||
+            (gameInfo.install.isDosbox && !isWindows)
+              ? undefined
+              : gameInfo.install.install_path
         },
         {
           env,
@@ -729,7 +721,7 @@ export default class ZoomGame implements Game {
 
       return !error
     } else {
-      let executable = gameSettings.targetExe || gameInfo.install.executable
+      let executable = installedExecutable
       let batchArgs: string[] = []
       let batchFolder: string | undefined
 
@@ -868,26 +860,16 @@ export default class ZoomGame implements Game {
   }
 
   async uninstall(): Promise<ExecResult> {
-    const array = installedGamesStore.get('installed', [])
-    const index = array.findIndex((game) => game.appName === this.id)
-    if (index === -1) {
-      throw Error("Game isn't installed")
-    }
+    const { is_installed, install } = this.getGameInfo()
+    if (!is_installed) throw Error("Game isn't installed")
+    logInfo(['Removing', install.install_path], LogPrefix.Zoom)
 
-    const [object] = array.splice(index, 1)
-    logInfo(['Removing', object.install_path], LogPrefix.Zoom)
-
-    if (existsSync(object.install_path)) {
-      rmSync(object.install_path, { recursive: true })
+    if (install.install_path && existsSync(install.install_path)) {
+      rmSync(install.install_path, { recursive: true })
     }
-    installedGamesStore.set('installed', array)
-    libraryManagerMap['zoom'].refresh()
-    const gameInfo = this.getGameInfo()
-    gameInfo.is_installed = false
-    gameInfo.install = { is_dlc: false }
     await removeShortcutsUtil(this)
     await removeNonSteamGame(this)
-    sendFrontendMessage('pushGameToLibrary', gameInfo)
+    libraryManagerMap['zoom'].setInstalled(this.id)
     return { stdout: 'Uninstalled', stderr: '' }
   }
 
@@ -897,14 +879,7 @@ export default class ZoomGame implements Game {
   }
 
   async forceUninstall(): Promise<void> {
-    const installed = installedGamesStore.get('installed', [])
-    const newInstalled = installed.filter((g) => g.appName !== this.id)
-    installedGamesStore.set('installed', newInstalled)
-    libraryManagerMap['zoom'].refresh()
-    const gameInfo = this.getGameInfo()
-    gameInfo.is_installed = false
-    gameInfo.install = { is_dlc: false }
-    sendFrontendMessage('pushGameToLibrary', gameInfo)
+    libraryManagerMap['zoom'].setInstalled(this.id)
   }
 
   async stop(): Promise<void> {

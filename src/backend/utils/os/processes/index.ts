@@ -18,10 +18,7 @@ async function genericSpawnWrapper(
   args: string[] = [],
   options: SpawnWrapperOptions = {}
 ): Promise<SpawnWrapperReturn> {
-  const child = spawn(command, args, {
-    env: options.env,
-    windowsHide: true
-  })
+  const child = spawn(command, args, { env: options?.env })
   child.stdout.setEncoding('utf-8')
   child.stderr.setEncoding('utf-8')
 

@@ -165,35 +165,23 @@ async function isEpicServiceOffline(
   if (!isOnline()) return true
 
   const epicStatusApi = 'https://status.epicgames.com/api/v2/components.json'
-  const notification = new Notification({
-    title: `${type} ${t('epic.offline-notification-title', 'offline')}`,
-    body: t(
-      'epic.offline-notification-body',
-      'Zero will maybe not work probably!'
-    ),
-    urgency: 'normal',
-    timeoutType: 'default',
-    silent: false
-  })
 
   try {
-    const { data } = await axiosClient.get(epicStatusApi)
+    const { data } = await axiosClient.get<{
+      components: { name: string; status: string }[]
+    }>(epicStatusApi)
 
-    for (const component of data.components) {
-      const { name: name, status: indicator } = component
+    const component = data.components.find(({ name }) => name === type)
+    if (component?.status !== 'major') return false
 
-      // found component and checking status
-      if (name === type) {
-        const isOffline = indicator === 'major'
-        if (isOffline) {
-          notification.show()
-        }
-        return isOffline
-      }
-    }
-
-    notification.show()
-    return false
+    new Notification({
+      title: `${type} ${t('epic.offline-notification-title', 'offline')}`,
+      body: t(
+        'epic.offline-notification-body',
+        'Zero will maybe not work probably!'
+      )
+    }).show()
+    return true
   } catch (error) {
     logError(
       ['Failed to get epic service status with', error],
@@ -622,7 +610,7 @@ async function detectVCRedist(mainWindow: BrowserWindow) {
     )
     const detectedVCRInstallations = lists
       .flatMap((list) => list.split('\n'))
-      .filter((line) => line.includes('Microsoft Visual C++ 2022'))
+      .filter((line) => /Microsoft Visual C\+\+ (2022|v14)/.test(line))
     // VCR installers install both the "Minimal" and "Additional" runtime, and we have 2 installers (x86 and x64) -> 4 installations in total
     if (detectedVCRInstallations.length < 4) {
       const { response } = await dialog.showMessageBox(mainWindow, {
@@ -762,7 +750,7 @@ export const startWindowsProcess = async (
     .join(' ')
   return spawnAsync(
     'powershell',
-    ['-NoProfile', '-Command', `${script}; exit $p.ExitCode`],
+    ['-NoProfile', '-Command', `${script}; if (!$p) { exit 1 }; exit $p.ExitCode`],
     { cwd }
   )
 }
@@ -1227,10 +1215,9 @@ function sendGameStatusUpdate(payload: GameStatus) {
 let activeFocusProcess: ChildProcess | null = null
 
 /**
- * Polls for a newly-created game window and brings it to the foreground.
- * On Windows, polls for up to 10 seconds (500ms intervals) using AppActivate,
- * which is more robust than a single attempt since the game process may take
- * time to start and create its window.
+ * Brings the window of the game which just started to the foreground, once.
+ * On Windows it waits up to 10 seconds for that window. Programs which were
+ * running before are left alone.
  *
  * Only one polling loop runs at a time — starting a new one cancels any
  * in-progress focus attempt to prevent overlapping loops from activating the
@@ -1257,13 +1244,14 @@ function focusGameWindow() {
           '-Command',
           [
             'Add-Type -AssemblyName Microsoft.VisualBasic;',
+            '$since = [DateTime]::Now.AddSeconds(-20);',
             '$deadline = [DateTime]::Now.AddSeconds(10);',
             'while ([DateTime]::Now -lt $deadline) {',
             '  $p = Get-Process | Where-Object {',
-            '    $_.MainWindowHandle -ne 0 -and',
+            '    $_.MainWindowHandle -ne 0 -and $_.StartTime -gt $since -and',
             '    $_.ProcessName -ne "Zero"',
             '  } | Sort-Object StartTime -Descending | Select-Object -First 1;',
-            '  if ($p -and [Microsoft.VisualBasic.Interaction]::AppActivate($p.Id)) { break };',
+            '  if ($p) { try { [Microsoft.VisualBasic.Interaction]::AppActivate($p.Id); break } catch {} };',
             '  Start-Sleep -Milliseconds 500',
             '}'
           ].join('')
@@ -1470,9 +1458,7 @@ function calculateEta(
     return null
   }
 
-  // Format the remaining seconds as "hh:mm:ss"
-  const eta = formatTime(Math.floor(remainingSeconds))
-  return eta
+  return formatTime(Math.floor(remainingSeconds))
 }
 
 interface ExtractOptions {

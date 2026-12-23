@@ -1618,8 +1618,7 @@
         "gmgDrmHint": "Green Man Gaming — {{drm}} võti, lunastatud väljaspool Zerout",
         "gmgHint": "Green Man Gaming — võti välise poe jaoks, ei saa läbi Zerou paigaldada",
         "humbleHint": "Humble Bundle — võti välise poe jaoks, ei saa läbi Zerou paigaldada"
-      },
-      "affiliateBanner": "Lingid sellel lehel on partnerlingid. Nende läbi ostmine toetab Heroicu arendamist rahaliselt."
+      }
     },
     "steamgriddb": {
       "error": {

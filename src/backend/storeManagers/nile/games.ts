@@ -387,11 +387,13 @@ export default class NileGameManager implements Game {
 
   async forceUninstall() {
     libraryManagerMap['nile'].removeFromInstalledConfig(this.id)
+    sendFrontendMessage('refreshLibrary', 'nile')
   }
 
   async stop(stopWine = true) {
-    const pattern = isLinux ? this.id : 'nile'
-    killPattern(pattern)
+    // On Windows, aborting the command already ended everything it started.
+    // Nile may be busy with another game, so it can't be ended by name.
+    if (!isWindows) killPattern(isLinux ? this.id : 'nile')
 
     if (stopWine && !this.isNative()) {
       const gameSettings = await this.getSettings()

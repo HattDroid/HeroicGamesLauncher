@@ -1615,8 +1615,7 @@
         "gmgDrmHint": "Green Man Gaming — klucz {{drm}}, wykorzystany poza Zeroem",
         "gmgHint": "Green Man Gaming — klucz dla zewnętrznego sklepu, nie do zainstalowania przez Zero",
         "humbleHint": "Humble Bundle — klucz dla zewnętrznego sklepu, nie do zainstalowania przez Zero"
-      },
-      "affiliateBanner": "Linki na tej stronie są linkami afiliacyjnymi. Kupując za ich pomocą gry, wspomagasz rozwój Heroic."
+      }
     },
     "steamgriddb": {
       "error": {

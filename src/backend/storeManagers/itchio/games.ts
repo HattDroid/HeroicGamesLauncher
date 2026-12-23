@@ -71,6 +71,10 @@ import {
 import type { ButlerdVerdict } from './executables'
 import { getItchioScreenshots } from './screenshots'
 import { withTimeout } from 'backend/utils/with_timeout'
+import {
+  createAbortController,
+  deleteAbortController
+} from 'backend/utils/aborthandler/aborthandler'
 
 const warn = (message: string, err: unknown) =>
   logWarning([message, (err as Error).message], LogPrefix.Itchio)
@@ -240,7 +244,11 @@ function ensureGameWrapperFolder(
   const base = sanitised || appName
   let wrapper = join(parent, base)
   let n = 2
-  while (existsSync(wrapper)) {
+  // Only `downloads` in it: butlerd's leftovers of a cancelled install
+  while (
+    existsSync(wrapper) &&
+    readdirSync(wrapper).some((name) => name !== 'downloads')
+  ) {
     wrapper = join(parent, `${base} (${n})`)
     n += 1
   }
@@ -282,6 +290,15 @@ function caveInstallInfo(
   }
 }
 
+class CancelledError extends Error {}
+
+function failedInstall(what: string, err: unknown): InstallResult {
+  if (err instanceof CancelledError) return { status: 'abort' }
+  const { message } = err as Error
+  logError([`itch.io ${what} failed:`, message], LogPrefix.Itchio)
+  return { status: 'error', error: message }
+}
+
 /** Installs, updates or repairs through butlerd's queue */
 async function runInstallQueue(
   appName: string,
@@ -294,18 +311,30 @@ async function runInstallQueue(
   const unsub = client.on('Progress', (progress) =>
     onProgress(progress as ButlerdProgress)
   )
+  const { signal } = createAbortController(appName)
   try {
     const queued = await client.call<InstallQueueResult>(
       'Install.Queue',
       params
     )
+    signal.throwIfAborted()
+    // Makes the call below fail
+    signal.addEventListener('abort', () => {
+      client
+        .call('Install.Cancel', { id: queued.id })
+        .catch((err) => warn(`itch.io: could not cancel ${appName}:`, err))
+    })
     await client.call('Install.Perform', {
       id: queued.id,
       stagingFolder: queued.stagingFolder
     })
     return queued
+  } catch (err) {
+    if (signal.aborted) throw new CancelledError()
+    throw err
   } finally {
     unsub()
+    deleteAbortController(appName)
   }
 }
 
@@ -367,7 +396,6 @@ async function adoptCaveFromScan(
 
     const upload = cave.upload ?? installInfo?.upload
     if (!upload) return false
-
 
     await persistInstalledCave(
       appName,
@@ -466,7 +494,6 @@ async function importGame(
   await addShortcuts(appName)
   return { stdout: 'done', stderr: '' }
 }
-
 
 // Per-call closure-bound progress emitter. butlerd fires Progress
 // several times per second; throttle the log output (once per percent
@@ -615,6 +642,7 @@ async function install(
     'itchio',
     'install'
   )
+  let wrapperFolder: string | undefined
   try {
     const headline = `Installing ${appName} (${platformToInstall})`
     logInfo(headline, LogPrefix.Itchio)
@@ -639,12 +667,11 @@ async function install(
       }
     }
 
-
     // Create a `<path>/<Game Name>` wrapper and register IT as butlerd's
     // install location, so butlerd's `game-<id>` slug ends up nested
     // inside the title-named folder. Cave path stays stable (updates keep
     // working) while the file manager shows a friendly name.
-    const wrapperFolder = ensureGameWrapperFolder(path, info.title, appName)
+    wrapperFolder = ensureGameWrapperFolder(path, info.title, appName)
 
     const queued = await runInstallQueue(
       appName,
@@ -670,11 +697,8 @@ async function install(
     await addShortcuts(appName)
     return { status: 'done' }
   } catch (err) {
-    logError(
-      ['itch.io install failed:', (err as Error).message],
-      LogPrefix.Itchio
-    )
-    return { status: 'error', error: (err as Error).message }
+    if (wrapperFolder) removeEmptyWrapper(wrapperFolder)
+    return failedInstall('install', err)
   } finally {
     await closeWriter(installLogWriter)
   }
@@ -729,7 +753,8 @@ async function launch(
     logError(`itch.io launch: unknown app ${appName}`, LogPrefix.Itchio)
     return false
   }
-  if (!cached.install?.executable) {
+  const { targetExe } = await getAppSettings(appName)
+  if (!cached.install?.executable && !targetExe) {
     logError(
       `itch.io launch: ${appName} has no executable recorded. Set Target ` +
         'Executable in the game settings, or reinstall.',
@@ -739,7 +764,7 @@ async function launch(
   }
   repairDebugSymbolExecutable(cached)
   ensureExecutablePermission(
-    cached.install.executable,
+    targetExe || cached.install.executable,
     cached.install.platform
       ? butlerdPlatformKey(cached.install.platform)
       : undefined
@@ -937,11 +962,7 @@ async function performCaveOperation(
     )
     return { status: 'done' }
   } catch (err) {
-    logError(
-      [`itch.io ${reason} failed:`, (err as Error).message],
-      LogPrefix.Itchio
-    )
-    return { status: 'error', error: (err as Error).message }
+    return failedInstall(reason, err)
   } finally {
     await closeWriter(logWriter)
   }
@@ -970,7 +991,6 @@ async function repair(appName: string): Promise<ExecResult> {
     stderr: result.status === 'error' ? (result.error ?? '') : ''
   }
 }
-
 
 function getCaveId(appName: string): string | undefined {
   return getItchioLibraryGameInfo(appName)?.caveId
@@ -1118,11 +1138,6 @@ export default class ItchioGame implements Game {
 
   importGame(path: string, platform: InstallPlatform): Promise<ExecResult> {
     return importGame(this.appName, path, platform)
-  }
-
-  // butlerd reports progress through JSON-RPC, see `createProgressEmitter`
-  onInstallOrUpdateOutput(): void {
-    return
   }
 
   install(args: InstallArgs): Promise<InstallResult> {

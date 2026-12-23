@@ -386,13 +386,8 @@ export async function launchGame(
 
   const { browserUrl, customUserAgent, launchFullScreen, launchUrl } = gameInfo
 
-  const gameSettingsOverrides = await GameConfig.get(appName).getSettings()
-  if (
-    gameSettingsOverrides.targetExe !== undefined &&
-    gameSettingsOverrides.targetExe !== ''
-  ) {
-    executable = gameSettingsOverrides.targetExe
-  }
+  const { targetExe } = await GameConfig.get(appName).getSettings()
+  if (targetExe) executable = targetExe
 
   if (browserUrl) {
     sendGameStatusUpdate({
@@ -470,6 +465,17 @@ export async function launchGame(
       steamRuntime
     } = await prepareLaunch(gameSettings, logWriter, gameInfo, isNative)
 
+    if (!launchPrepSuccess) {
+      logWriter.logError(['Launch aborted:', launchPrepFailReason])
+      launchCleanup(rpcClient)
+      showDialogBoxModalAuto({
+        title: i18next.t('box.error.launchAborted', 'Launch aborted'),
+        message: launchPrepFailReason!,
+        type: 'ERROR'
+      })
+      return false
+    }
+
     if (!isNative) {
       await prepareWineLaunch(game, logWriter)
     }
@@ -492,17 +498,6 @@ export async function launchGame(
       ...setupWrapperEnvVars({ appName, appRunner: runner }),
       ...setupEnvVars(gameSettings, gameInfo.install.install_path),
       ...getKnownFixesEnvVariables(appName, runner)
-    }
-
-    if (!launchPrepSuccess) {
-      logWriter.logError(['Launch aborted:', launchPrepFailReason])
-      launchCleanup()
-      showDialogBoxModalAuto({
-        title: i18next.t('box.error.launchAborted', 'Launch aborted'),
-        message: launchPrepFailReason!,
-        type: 'ERROR'
-      })
-      return false
     }
 
     sendGameStatusUpdate({
@@ -547,6 +542,8 @@ export async function launchGame(
         {
           env,
           wrappers,
+          // Lets Stop end the game and everything it started
+          abortId: appName,
           logWriters: [logWriter],
           logMessagePrefix: LogPrefix.Backend
         }

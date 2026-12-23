@@ -100,9 +100,6 @@ import { stopAureliaDaemonOnExit } from './storeManagers/steam/aurelia'
 import { Game } from 'common/types/game_manager'
 import { getKnownFixesFor } from './known_fixes/utils'
 
-// The first id is 0
-let powerDisplayId: number | undefined
-
 const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
   appName,
   launchArguments,
@@ -231,11 +228,9 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
     }
   }
 
-  // Prevent display from sleep
-  if (powerDisplayId === undefined) {
-    logInfo('Preventing display from sleep', LogPrefix.Backend)
-    powerDisplayId = powerSaveBlocker.start('prevent-display-sleep')
-  }
+  // Every game has its own, another one may still run when this one ends
+  logInfo('Preventing display from sleep', LogPrefix.Backend)
+  const displayBlocker = powerSaveBlocker.start('prevent-display-sleep')
 
   // Browser games run inside Zero, there is nothing to make room for
   const restoreWindow = gameInfo.browserUrl
@@ -287,12 +282,8 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
     gogPresence.setCurrentGame('')
     await gogPresence.setPresence()
   }
-  // Stop display sleep blocker
-  if (powerDisplayId !== undefined) {
-    logInfo('Stopping Display Power Saver Blocker', LogPrefix.Backend)
-    powerSaveBlocker.stop(powerDisplayId)
-    powerDisplayId = undefined
-  }
+  logInfo('Stopping Display Power Saver Blocker', LogPrefix.Backend)
+  powerSaveBlocker.stop(displayBlocker)
 
   // Update playtime and last played date
   const finishedPlayingDate = new Date()
@@ -302,7 +293,7 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
     (finishedPlayingDate.getTime() - startPlayingDate.getTime()) / 1000 / 60
   const totalPlaytime =
     sessionPlaytime + tsStore.get(`${appName}.totalPlayed`, 0)
-  tsStore.set(`${appName}.totalPlayed`, Math.floor(totalPlaytime))
+  tsStore.set(`${appName}.totalPlayed`, Math.round(totalPlaytime))
 
   const { disablePlaytimeSync } = GlobalConfig.get().getSettings()
   if (!disablePlaytimeSync) {
@@ -1911,7 +1902,6 @@ async function getWinePath({
 
   return result
 }
-
 
 /* Execute script before launch/after exit, wait until the script
  * exits to continue

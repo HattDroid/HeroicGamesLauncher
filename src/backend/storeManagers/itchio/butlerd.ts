@@ -14,16 +14,11 @@ import { butlerDbPath } from './constants'
 import { getButlerBin } from 'backend/utils'
 import { app } from 'electron'
 
-let cachedUserAgent: string | undefined
-
-function getUserAgent(): string {
-  if (!cachedUserAgent) {
-    cachedUserAgent = `heroic/${app.getVersion?.() ?? 'dev'}`
-  }
-  return cachedUserAgent
-}
-
 export async function getClient(): Promise<ButlerdClient> {
   const { dir, bin } = getButlerBin()
-  return getButlerdClient(join(dir, bin), butlerDbPath, getUserAgent())
+  return getButlerdClient(
+    join(dir, bin),
+    butlerDbPath,
+    `zero/${app.getVersion()}`
+  )
 }

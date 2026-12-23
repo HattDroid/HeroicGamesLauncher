@@ -156,7 +156,7 @@ describe('pcgwGet', () => {
     const [url, config] = get.mock.calls[0]
     expect(url).toBe('https://www.pcgamingwiki.com/w/api.php?action=query')
     expect(config?.headers?.['User-Agent']).toMatch(
-      /^ZeroGameLauncher\/\S+ \(https:\/\/github\.com\/HattDroid\/HeroicGamesLauncher\) Electron\/\S+$/
+      /^ZeroGameLauncher\/\S+ \(https:\/\/github\.com\/HattDroid\/ZeroGameLauncher\) Electron\/\S+$/
     )
   })
 

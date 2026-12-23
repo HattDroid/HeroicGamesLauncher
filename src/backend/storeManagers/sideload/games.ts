@@ -121,7 +121,7 @@ export default class SideloadGame implements Game {
     sendFrontendMessage('refreshLibrary', 'sideload')
 
     if (deleteFiles && executable !== undefined) {
-      rmSync(dirname(executable), { recursive: true })
+      rmSync(dirname(executable), { recursive: true, force: true })
     }
 
     notify({ title, body: i18next.t('notify.uninstalled') })
@@ -170,10 +170,6 @@ export default class SideloadGame implements Game {
     logWarning(
       `${method} not implemented on Sideload Game Manager. called for ID = ${this.id}`
     )
-  }
-
-  onInstallOrUpdateOutput() {
-    this.warnNotImplemented('onInstallOrUpdateOutput')
   }
 
   async moveInstall(): Promise<InstallResult> {
