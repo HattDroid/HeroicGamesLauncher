@@ -62,17 +62,17 @@ describe('scanForExecutable on Linux', () => {
     writeFile('ALightLongGoneInstrumental.x86_64', ELF, 0o755)
     writeFile(
       'UnityPlayer_s.debug',
-      Buffer.concat([ELF, Buffer.alloc(41306552)]),
+      Buffer.concat([ELF, Buffer.alloc(9000)]),
       0o755
     )
     writeFile(
       'LinuxPlayer_s.debug',
-      Buffer.concat([ELF, Buffer.alloc(16064)]),
+      Buffer.concat([ELF, Buffer.alloc(7000)]),
       0o755
     )
     writeFile(
       'UnityPlayer.so',
-      Buffer.concat([ELF, Buffer.alloc(33486160)]),
+      Buffer.concat([ELF, Buffer.alloc(8000)]),
       0o755
     )
 

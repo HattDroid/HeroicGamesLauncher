@@ -18,237 +18,144 @@ jest.mock('../steamProcess', () => ({
 }))
 
 let tmpDir = {} as DirResult
-let tmpSteamUserConfigDir = ''
 
-function makeGameMock(title: string = 'MyGame', id: string = 'Game'): Game {
+function makeGameMock(title = 'MyGame', id = 'Game'): Game {
   return {
     getGameInfo: () => ({ title, app_name: id })
   } as Game
 }
 
-function copyTestFile(file: string, alternativeUserPath = '') {
-  const testFileDir = join(__dirname, 'test_data')
-  const userDir = alternativeUserPath
-    ? join(alternativeUserPath, 'shortcuts.vdf')
-    : join(tmpSteamUserConfigDir, 'shortcuts.vdf')
-  copyFileSync(join(testFileDir, file), userDir)
+function userFile(user = 'steam_user') {
+  const dir = join(tmpDir.name, 'userdata', user, 'config')
+  mkdirSync(dir, { recursive: true })
+  return join(dir, 'shortcuts.vdf')
+}
+
+const copyTestFile = (file: string, user?: string) =>
+  copyFileSync(join(__dirname, 'test_data', file), userFile(user))
+
+const read = (user?: string) => readFileSync(userFile(user)).toString()
+
+/** The file before, between and after adding and removing a game */
+async function addAndRemove(game: Game, removed = game) {
+  const before = read()
+  await addNonSteamGame(game)
+  const between = read()
+  await removeNonSteamGame(removed)
+  return { before, between, after: read() }
+}
+
+const expectLogged = (log: unknown, ...messages: string[]) => {
+  for (const message of messages) {
+    expect(log).toBeCalledWith(message, 'Shortcuts')
+  }
 }
 
 describe('NonSteamGame', () => {
   beforeEach(() => {
     tmpDir = dirSync({ unsafeCleanup: true })
     GlobalConfig.setConfigValue('defaultSteamPath', tmpDir.name + "'")
-    tmpSteamUserConfigDir = join(
-      tmpDir.name,
-      'userdata',
-      'steam_user',
-      'config'
-    )
-    mkdirSync(tmpSteamUserConfigDir, { recursive: true })
+    userFile()
   })
 
   afterEach(() => {
     tmpDir.removeCallback()
   })
 
-  test('Does not touch shortcuts with the same title from other tools', async () => {
+  test('does not touch shortcuts with the same title from other tools', async () => {
+    // Has a "Discord" entry of another tool
     copyTestFile('shortcuts_valid.vdf')
-    const shortcutFilePath = join(tmpSteamUserConfigDir, 'shortcuts.vdf')
+    const { before, between, after } = await addAndRemove(
+      makeGameMock('Discord', 'Discord')
+    )
 
-    const contentBefore = readFileSync(shortcutFilePath).toString()
-    // shortcuts_valid.vdf already contains a non-heroic "Discord" entry
-    const game = makeGameMock('Discord', 'Discord')
+    expect(between).not.toBe(before)
+    expect(between).toContain('heroic://launch')
+    expect(after).toBe(before)
+    expect(after).toContain('Discord')
+  })
 
-    await addNonSteamGame(game)
+  test('adds and removes a game', async () => {
+    copyTestFile('shortcuts_valid.vdf')
+    const { before, between, after } = await addAndRemove(makeGameMock())
 
-    const contentBetween = readFileSync(shortcutFilePath).toString()
-
-    await removeNonSteamGame(game)
-
-    const contentAfter = readFileSync(shortcutFilePath).toString()
-    // heroic creates its own entry instead of reusing the existing one
-    expect(contentBetween).not.toBe(contentBefore)
-    expect(contentBetween).toContain('heroic://launch')
-    // and removing only removes heroic's entry
-    expect(contentAfter).toStrictEqual(contentBefore)
-    expect(contentAfter).toContain('Discord')
-    expect(logInfo).toBeCalledWith(
-      `${game.getGameInfo().title} was successfully added to Steam.`,
-      'Shortcuts'
+    expect(after).toBe(before)
+    expect(between).not.toBe(before)
+    expect(between).toContain('MyGame')
+    expectLogged(
+      logInfo,
+      'Prepare Steam images for MyGame',
+      'MyGame was successfully added to Steam.',
+      'MyGame was successfully removed from Steam.'
     )
   })
 
-  test('Add and remove game to shortcuts.vdf', async () => {
+  test('removes a game whose title changed since it was added', async () => {
     copyTestFile('shortcuts_valid.vdf')
-    const shortcutFilePath = join(tmpSteamUserConfigDir, 'shortcuts.vdf')
+    const { before, between, after } = await addAndRemove(
+      makeGameMock(),
+      makeGameMock('Renamed Title')
+    )
+
+    expect(between).toContain('MyGame')
+    expect(after).toBe(before)
+  })
+
+  test('creates a missing shortcuts.vdf', async () => {
     const game = makeGameMock()
-    const contentBefore = readFileSync(shortcutFilePath).toString()
-
     await addNonSteamGame(game)
-
-    const contentBetween = readFileSync(shortcutFilePath).toString()
-
     await removeNonSteamGame(game)
 
-    const contentAfter = readFileSync(shortcutFilePath).toString()
-    expect(contentBefore).toStrictEqual(contentAfter)
-    expect(contentBefore).not.toBe(contentBetween)
-    expect(contentBetween).toContain(game.getGameInfo().title)
-    expect(logInfo).toBeCalledWith(
-      `${game.getGameInfo().title} was successfully added to Steam.`,
-      'Shortcuts'
-    )
-    expect(logInfo).toBeCalledWith(
-      `${game.getGameInfo().title} was successfully removed from Steam.`,
-      'Shortcuts'
-    )
-    expect(logInfo).toBeCalledWith(
-      `Prepare Steam images for ${game.getGameInfo().title}`,
-      'Shortcuts'
+    expect(read()).toBe('\x00shortcuts\x00\x08\x08')
+    expectLogged(
+      logInfo,
+      'MyGame was successfully added to Steam.',
+      'MyGame was successfully removed from Steam.'
     )
   })
 
-  test('Remove game even if title changed since it was added', async () => {
+  test('keeps going when the file of another Steam user is corrupted', async () => {
     copyTestFile('shortcuts_valid.vdf')
-    const shortcutFilePath = join(tmpSteamUserConfigDir, 'shortcuts.vdf')
-    const contentBefore = readFileSync(shortcutFilePath).toString()
-
-    await addNonSteamGame(makeGameMock('MyGame', 'Game'))
-
-    const contentBetween = readFileSync(shortcutFilePath).toString()
-
-    // the launch url still points to the same app_name
-    await removeNonSteamGame(makeGameMock('Renamed Title', 'Game'))
-
-    const contentAfter = readFileSync(shortcutFilePath).toString()
-    expect(contentBetween).toContain('MyGame')
-    expect(contentBefore).toStrictEqual(contentAfter)
-  })
-
-  test('Create shortcuts.vdf if not exist', async () => {
-    const shortcutFilePath = join(tmpSteamUserConfigDir, 'shortcuts.vdf')
+    copyTestFile('shortcuts_missing_appname.vdf', 'steam_user2')
+    const corrupted = read('steam_user2')
 
     const game = makeGameMock()
-
-    // add and remove to see if empty shortcuts.vdf is correctly created
+    const before = read()
     await addNonSteamGame(game)
-
+    expect(read()).toContain('MyGame')
+    expect(read('steam_user2')).toBe(corrupted)
     await removeNonSteamGame(game)
+    expect(read()).toBe(before)
+    expect(read('steam_user2')).toBe(corrupted)
 
-    const contentAfter = readFileSync(shortcutFilePath)
-
-    // checks if shortcuts.vdf is "\x00shortcuts\x00\x08\x08"
-    // \x00 = NULL
-    // \x08 = Backspace
-    expect(contentAfter).toStrictEqual(
-      Buffer.from([0, 115, 104, 111, 114, 116, 99, 117, 116, 115, 0, 8, 8])
+    expect(logInfo).toBeCalledTimes(1)
+    expectLogged(logInfo, 'Prepare Steam images for MyGame')
+    expectLogged(
+      logWarning,
+      'MyGame could not be added to all found Steam users.',
+      'MyGame could not be removed from all found Steam users.'
     )
-    expect(logInfo).toBeCalledWith(
-      `${game.getGameInfo().title} was successfully added to Steam.`,
-      'Shortcuts'
+    const reason =
+      `Steam user "steam_user2". "${userFile('steam_user2')}" is corrupted!\n` +
+      'One of the game entries is missing the AppName parameter!'
+    expectLogged(
+      logError,
+      `Can't add "MyGame" to ${reason}`,
+      `Can't remove "MyGame" from ${reason}`
     )
-    expect(logInfo).toBeCalledWith(
-      `${game.getGameInfo().title} was successfully removed from Steam.`,
-      'Shortcuts'
-    )
-    expect(logInfo).toBeCalledWith(
-      `Prepare Steam images for ${game.getGameInfo().title}`,
-      'Shortcuts'
-    )
+    expect(showDialogBoxModalAuto).not.toBeCalled()
   })
 
-  test(
-    'Test that adding or removing does not fail, if one Steam user shortcuts.vdf ' +
-      ' is corrupted and other Steam user shortcuts.vdf succeeds',
-    async () => {
-      copyTestFile('shortcuts_valid.vdf')
+  test.each(['commandmc', 'redromnon', 'felipecrs'])(
+    'adds to the file of %s',
+    async (name) => {
+      copyTestFile(`shortcuts_${name}.vdf`)
+      await addNonSteamGame(makeGameMock())
 
-      //prepare second user folder
-      const secondUserDir = join(
-        tmpDir.name,
-        'userdata',
-        'steam_user2',
-        'config'
-      )
-      mkdirSync(secondUserDir, { recursive: true })
-      copyTestFile('shortcuts_missing_appname.vdf', secondUserDir)
-
-      const shortcutFilePath = join(tmpSteamUserConfigDir, 'shortcuts.vdf')
-      const shortcutFilePath2 = join(secondUserDir, 'shortcuts.vdf')
-
-      const game = makeGameMock()
-      const contentBefore = readFileSync(shortcutFilePath).toString()
-      const contentBefore2 = readFileSync(shortcutFilePath2).toString()
-
-      await addNonSteamGame(game)
-
-      const contentBetween = readFileSync(shortcutFilePath).toString()
-      const contentBetween2 = readFileSync(shortcutFilePath2).toString()
-
-      await removeNonSteamGame(game)
-
-      const contentAfter = readFileSync(shortcutFilePath).toString()
-      const contentAfter2 = readFileSync(shortcutFilePath2).toString()
-
-      expect(contentBefore).toStrictEqual(contentAfter)
-      expect(contentBefore).not.toBe(contentBetween)
-      expect(contentBetween).toContain(game.getGameInfo().title)
-
-      expect(contentBefore2).toStrictEqual(contentAfter2)
-      expect(contentBefore2).toStrictEqual(contentBetween2)
-
-      expect(logInfo).toBeCalledWith(
-        `Prepare Steam images for ${game.getGameInfo().title}`,
-        'Shortcuts'
-      )
-
-      expect(logInfo).toBeCalledTimes(1)
-      expect(logWarning).toBeCalledWith(
-        `${game.getGameInfo().title} could not be added to all found Steam users.`,
-        'Shortcuts'
-      )
-      expect(logWarning).toBeCalledWith(
-        `${game.getGameInfo().title} could not be removed from all found Steam users.`,
-        'Shortcuts'
-      )
-      expect(logError).toBeCalledWith(
-        `Can't add "${game.getGameInfo().title}" to Steam user "steam_user2". "${shortcutFilePath2}" is corrupted!\n` +
-          'One of the game entries is missing the AppName parameter!',
-        'Shortcuts'
-      )
-      expect(logError).toBeCalledWith(
-        `Can't remove "${game.getGameInfo().title}" from Steam user "steam_user2". "${shortcutFilePath2}" is corrupted!\n` +
-          'One of the game entries is missing the AppName parameter!',
-        'Shortcuts'
-      )
-      expect(showDialogBoxModalAuto).not.toBeCalled()
-    }
-  )
-
-  test('Test for shortcuts.vdf provided by users/dev', async () => {
-    const userFiles = [
-      'shortcuts_commandmc.vdf',
-      'shortcuts_redromnon.vdf',
-      'shortcuts_felipecrs.vdf'
-    ]
-
-    for (const file of userFiles) {
-      copyTestFile(file)
-
-      const shortcutFilePath = join(tmpSteamUserConfigDir, 'shortcuts.vdf')
-
-      const game = makeGameMock()
-
-      await addNonSteamGame(game)
-
-      const contentAfter = readFileSync(shortcutFilePath).toString()
-      expect(contentAfter).toContain('MyGame')
-      expect(logInfo).toBeCalledWith(
-        `${game.getGameInfo().title} was successfully added to Steam.`,
-        'Shortcuts'
-      )
+      expect(read()).toContain('MyGame')
+      expectLogged(logInfo, 'MyGame was successfully added to Steam.')
       expect(logError).not.toBeCalled()
       expect(showDialogBoxModalAuto).not.toBeCalled()
     }
-  })
+  )
 })

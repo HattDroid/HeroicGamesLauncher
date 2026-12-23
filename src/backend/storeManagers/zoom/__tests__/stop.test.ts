@@ -25,10 +25,11 @@ import {
 function nativeProcess(
   pid: number,
   ppid: number,
-  cmdline: string[],
-  options: { cwd?: string; executable?: string } = {}
+  cwd: string,
+  executable: string,
+  ...args: string[]
 ): NativeProcess {
-  return { pid, ppid, cmdline, ...options }
+  return { pid, ppid, cwd, executable, cmdline: [executable, ...args] }
 }
 
 // POSIX permissions and symlinks decide the match, so these cases do not
@@ -52,71 +53,50 @@ describePosix('findNativeGamePids', () => {
     linkedInstall = join(root, 'GamesLink', 'Foo')
   })
 
+  const find = (...processes: NativeProcess[]) =>
+    findNativeGamePids(processes, 'start.sh', install)
+
+  /** The launcher script and the game it started */
+  const running = () => [
+    nativeProcess(100, 1, install, '/usr/bin/bash', script),
+    nativeProcess(101, 100, join(install, 'bin'), join(install, 'bin', 'game'))
+  ]
+
   afterEach(() => {
     rmSync(root, { recursive: true, force: true })
   })
 
   it('finds the launcher script and its children', () => {
-    const processes = [
-      nativeProcess(100, 1, ['/bin/bash', script], {
-        cwd: install,
-        executable: '/usr/bin/bash'
-      }),
-      nativeProcess(101, 100, [join(install, 'bin', 'game')], {
-        cwd: join(install, 'bin'),
-        executable: join(install, 'bin', 'game')
-      }),
-      nativeProcess(200, 1, ['/usr/bin/unrelated'], {
-        cwd: root,
-        executable: '/usr/bin/unrelated'
-      })
-    ]
-
-    expect(findNativeGamePids(processes, 'start.sh', install)).toEqual([
+    expect(
+      find(...running(), nativeProcess(200, 1, root, '/usr/bin/unrelated'))
+    ).toEqual([
       100, 101
     ])
   })
 
   it('finds a child that was reparented after the script was aborted', () => {
-    const processes = [
-      nativeProcess(101, 1, [join(install, 'bin', 'game')], {
-        cwd: join(install, 'bin'),
-        executable: join(install, 'bin', 'game')
-      })
-    ]
-
-    expect(findNativeGamePids(processes, 'start.sh', install)).toEqual([101])
+    expect(
+      find(nativeProcess(101, 1, join(install, 'bin'), join(install, 'bin', 'game')))
+    ).toEqual([101])
   })
 
   it('finds an interpreter with cwd inside the install and no game argv', () => {
-    const processes = [
-      nativeProcess(301, 1, ['/usr/bin/python3'], {
-        cwd: install,
-        executable: '/usr/bin/python3'
-      })
-    ]
-
-    expect(findNativeGamePids(processes, 'start.sh', install)).toEqual([301])
+    expect(
+      find(nativeProcess(301, 1, install, '/usr/bin/python3'))
+    ).toEqual([301])
   })
 
   it('finds a script that is not executable when an interpreter runs it', () => {
     chmodSync(script, 0o644)
-    const processes = [
-      nativeProcess(300, 1, ['/usr/bin/python3', script], {
-        cwd: root,
-        executable: '/usr/bin/python3'
-      })
-    ]
-
-    expect(findNativeGamePids(processes, 'start.sh', install)).toEqual([300])
+    expect(
+      find(nativeProcess(300, 1, root, '/usr/bin/python3', script))
+    ).toEqual([300])
   })
 
   it('matches the script through a symlinked install path', () => {
+    const linkedScript = join(linkedInstall, 'start.sh')
     const processes = [
-      nativeProcess(400, 1, ['/bin/bash', join(linkedInstall, 'start.sh')], {
-        cwd: linkedInstall,
-        executable: '/usr/bin/bash'
-      })
+      nativeProcess(400, 1, linkedInstall, '/usr/bin/bash', linkedScript)
     ]
 
     expect(findNativeGamePids(processes, 'start.sh', linkedInstall)).toEqual([
@@ -128,14 +108,9 @@ describePosix('findNativeGamePids', () => {
     const soundtrack = join(install, 'soundtrack.ogg')
     writeFileSync(soundtrack, 'audio')
 
-    const processes = [
-      nativeProcess(500, 1, ['/usr/bin/mpv', soundtrack], {
-        cwd: root,
-        executable: '/usr/bin/mpv'
-      })
-    ]
-
-    expect(findNativeGamePids(processes, 'start.sh', install)).toEqual([])
+    expect(
+      find(nativeProcess(500, 1, root, '/usr/bin/mpv', soundtrack))
+    ).toEqual([])
   })
 
   it('does not match a sibling folder with the same prefix', () => {
@@ -144,14 +119,9 @@ describePosix('findNativeGamePids', () => {
     const siblingScript = join(sibling, 'start.sh')
     writeFileSync(siblingScript, '#!/bin/sh\n', { mode: 0o755 })
 
-    const processes = [
-      nativeProcess(700, 1, ['/bin/bash', siblingScript], {
-        cwd: sibling,
-        executable: '/usr/bin/bash'
-      })
-    ]
-
-    expect(findNativeGamePids(processes, 'start.sh', install)).toEqual([])
+    expect(
+      find(nativeProcess(700, 1, sibling, '/usr/bin/bash', siblingScript))
+    ).toEqual([])
   })
 
   it('returns no processes when proc cannot be read', () => {
@@ -167,29 +137,15 @@ describePosix('findNativeGamePids', () => {
     mkdirSync(join(root, 'Bar'), { recursive: true })
     writeFileSync(outside, '')
 
-    const processes = [
-      nativeProcess(600, 1, ['/usr/bin/love', outside], {
-        cwd: root,
-        executable: '/usr/bin/love'
-      })
-    ]
-
-    expect(findNativeGamePids(processes, 'start.sh', install)).toEqual([])
+    expect(
+      find(nativeProcess(600, 1, root, '/usr/bin/love', outside))
+    ).toEqual([])
   })
 
   it('terminates the matched processes', () => {
     const kill = jest.fn()
     const killed = stopNativeGame('start.sh', install, {
-      readProcesses: () => [
-        nativeProcess(100, 1, ['/bin/bash', script], {
-          cwd: install,
-          executable: '/usr/bin/bash'
-        }),
-        nativeProcess(101, 100, [join(install, 'bin', 'game')], {
-          cwd: join(install, 'bin'),
-          executable: join(install, 'bin', 'game')
-        })
-      ],
+      readProcesses: () => running(),
       kill
     })
 
@@ -207,16 +163,7 @@ describePosix('findNativeGamePids', () => {
     })
 
     const killed = stopNativeGame('start.sh', install, {
-      readProcesses: () => [
-        nativeProcess(100, 1, ['/bin/bash', script], {
-          cwd: install,
-          executable: '/usr/bin/bash'
-        }),
-        nativeProcess(101, 100, [join(install, 'bin', 'game')], {
-          cwd: join(install, 'bin'),
-          executable: join(install, 'bin', 'game')
-        })
-      ],
+      readProcesses: () => running(),
       kill
     })
 
@@ -239,10 +186,7 @@ describePosix('findNativeGamePids', () => {
     const kill = jest.fn()
     const killed = stopNativeGame('start.sh', install, {
       readProcesses: () => [
-        nativeProcess(process.pid, 1, ['/bin/bash', script], {
-          cwd: install,
-          executable: '/usr/bin/node'
-        })
+        nativeProcess(process.pid, 1, install, '/usr/bin/node', script)
       ],
       kill
     })

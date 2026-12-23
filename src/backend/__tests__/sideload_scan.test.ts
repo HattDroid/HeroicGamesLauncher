@@ -67,6 +67,19 @@ describe('sideload registry adapters', () => {
     rmSync(root, { recursive: true, force: true })
   })
 
+  const scan = (preset: string, registry: string) =>
+    scanGamesForPreset(
+      getSideloadPreset(preset)!,
+      root,
+      parseWineRegistry(registry)
+    )
+
+  const eaEntry = (title: string, location: string) =>
+    `[Software\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{GUID}] 1
+"DisplayName"="${title}"
+"Publisher"="Electronic Arts Inc."
+"InstallLocation"="${location}"`
+
   it('scans Ubisoft installs and builds the uplay URL', async () => {
     const gameDir = join(
       root,
@@ -78,16 +91,10 @@ describe('sideload registry adapters', () => {
       'Assassin’s Creed Chronicles Russia'
     )
     mkdirSync(gameDir, { recursive: true })
-    const sections = parseWineRegistry(
-      `[Software\\Wow6432Node\\Ubisoft\\Launcher\\Installs\\1848] 1
+    const registry = `[Software\\Wow6432Node\\Ubisoft\\Launcher\\Installs\\1848] 1
 "InstallDir"="C:/Program Files (x86)/Ubisoft/Ubisoft Game Launcher/games/Assassin\\x2019s Creed Chronicles Russia/"`
-    )
 
-    const games = await scanGamesForPreset(
-      getSideloadPreset('ubisoft-connect')!,
-      root,
-      sections
-    )
+    const games = await scan('ubisoft-connect', registry)
 
     expect(games).toHaveLength(1)
     expect(games[0].title).toBe('Assassin’s Creed Chronicles Russia')
@@ -106,17 +113,9 @@ describe('sideload registry adapters', () => {
     mkdirSync(binDir, { recursive: true })
     writeFileSync(join(binDir, 'TS3.exe'), '')
     writeFileSync(join(binDir, 'Sims3Launcher.exe'), '')
-    const sections = parseWineRegistry(
-      `[Software\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{GUID}] 1
-"DisplayName"="The Sims\\x2122 3"
-"Publisher"="Electronic Arts Inc."
-"InstallLocation"="C:\\Program Files\\EA Games\\The Sims 3\\"`
-    )
-
-    const games = await scanGamesForPreset(
-      getSideloadPreset('ea-app')!,
-      root,
-      sections
+    const games = await scan(
+      'ea-app',
+      eaEntry('The Sims\\x2122 3', 'C:\\Program Files\\EA Games\\The Sims 3\\')
     )
 
     expect(games).toHaveLength(1)
@@ -134,20 +133,14 @@ describe('sideload registry adapters', () => {
     )
     mkdirSync(gameDir, { recursive: true })
     writeFileSync(join(gameDir, 'StarCraft.exe'), '')
-    const sections = parseWineRegistry(
-      `[Software\\Classes\\battlenet] 1
+    const registry = `[Software\\Classes\\battlenet] 1
 "URL Protocol"=hex(1):
 [Software\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\StarCraft] 1
 "DisplayName"="StarCraft"
 "InstallLocation"="C:\\Program Files (x86)\\StarCraft"
 "UninstallString"="\\"C:\\ProgramData\\Battle.net\\Agent\\Blizzard Uninstaller.exe\\" --lang=enUS --uid=s1 --displayname=\\"StarCraft\\""`
-    )
 
-    const games = await scanGamesForPreset(
-      getSideloadPreset('battlenet')!,
-      root,
-      sections
-    )
+    const games = await scan('battlenet', registry)
 
     expect(games).toHaveLength(1)
     expect(games[0].title).toBe('StarCraft')
@@ -162,17 +155,9 @@ describe('sideload registry adapters', () => {
     mkdirSync(join(root, 'dosdevices'), { recursive: true })
     symlinkSync('../drive_d', join(root, 'dosdevices', 'd:'))
 
-    const sections = parseWineRegistry(
-      `[Software\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{GUID}] 1
-"DisplayName"="The Sims 3"
-"Publisher"="Electronic Arts Inc."
-"InstallLocation"="D:\\EA Games\\The Sims 3\\"`
-    )
-
-    const games = await scanGamesForPreset(
-      getSideloadPreset('ea-app')!,
-      root,
-      sections
+    const games = await scan(
+      'ea-app',
+      eaEntry('The Sims 3', 'D:\\EA Games\\The Sims 3\\')
     )
 
     expect(games).toHaveLength(1)
@@ -187,17 +172,9 @@ describe('sideload registry adapters', () => {
     writeFileSync(join(realDir, 'TS3.exe'), '')
     symlinkSync(realDir, join(installDir, 'linked'))
 
-    const sections = parseWineRegistry(
-      `[Software\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{GUID}] 1
-"DisplayName"="The Sims 3"
-"Publisher"="Electronic Arts Inc."
-"InstallLocation"="C:\\EA Games\\The Sims 3\\"`
-    )
-
-    const games = await scanGamesForPreset(
-      getSideloadPreset('ea-app')!,
-      root,
-      sections
+    const games = await scan(
+      'ea-app',
+      eaEntry('The Sims 3', 'C:\\EA Games\\The Sims 3\\')
     )
 
     expect(games).toHaveLength(1)
