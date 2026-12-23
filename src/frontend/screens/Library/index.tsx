@@ -485,7 +485,7 @@ export default React.memo(function Library(): JSX.Element {
               title={t('favourites')}
               subtitle={gamesCount(favourites)}
             />
-            <GamesList library={favourites} isFavourite isFirstLane />
+            <GamesList library={favourites} isFirstLane />
           </>
         )}
 

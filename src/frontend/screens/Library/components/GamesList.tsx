@@ -11,7 +11,6 @@ interface Props {
   isFirstLane?: boolean
   onlyInstalled?: boolean
   isRecent?: boolean
-  isFavourite?: boolean
 }
 
 // Keeps the focused card away from the edges
@@ -40,8 +39,7 @@ const GamesList = ({
   layout = 'grid',
   isFirstLane = false,
   onlyInstalled = false,
-  isRecent = false,
-  isFavourite = false
+  isRecent = false
 }: Props): JSX.Element => {
   const {
     gameUpdates,
@@ -102,7 +100,6 @@ const GamesList = ({
             grid={layout === 'grid'}
             isRecent={isRecent}
             gameInfo={gameInfo}
-            justPlayed={(isFavourite || isRecent) && index === 0}
             dataTour={index === 0 ? 'library-game-card' : undefined}
           />
         )

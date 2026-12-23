@@ -70,6 +70,38 @@ body.midnightMirage {
   --secondary: var(--brand-secondary);
 }
 
+/* The colours of the logo: blood red and bone on black */
+body.zeroRed {
+  --accent: #ff5a4a;
+  --accent-overlay: #ff8a7a;
+  --navbar-accent: #d42028;
+  --on-nav-accent: #ff7a6c;
+  --accent-icon: #ff5a4a;
+  --logo-mark: #c4161c;
+  --logo-light: #f0483a;
+  --background: #0e0c0f;
+  --navbar-background: #171317;
+  --input-background: #221c22;
+  --modal-background: #171317;
+  --modal-border: #352b33;
+  --search-bar-background: #1b161b;
+  --search-bar-border: #352b33;
+  --brand-primary: #d42028;
+  --brand-secondary: #ece8e4;
+  --primary: #f0483a;
+  --primary-hover: #ff7a6c;
+  --success: #8fbf6a;
+  --status-success: #8fbf6a;
+  --status-success-hover: #a9d486;
+  --status-warning: #e0a93a;
+  --status-danger: #ff8a5c;
+  --status-danger-hover: #ffab88;
+  --status-info: #c8bfc4;
+  --osk-button-border: #352b33;
+  --action-icon: #a1969c;
+  --controller-hints-background: transparent;
+}
+
 body.heroicHexa {
   --neutral-01: var(--color-hexa-warm-900);
   --neutral-02: var(--color-hexa-warm-800);
@@ -194,6 +226,7 @@ body.heroicHexaLight {
   --navbar-background: var(--color-hexa-warm-200);
   --navbar-accent: var(--color-hexa-yellow-400);
   --on-nav-accent: var(--color-hexa-warm-900);
+  --logo-mark: var(--color-hexa-yellow-700);
   --sidebar-item-hover-bg: color-mix(
     in oklab,
     var(--color-hexa-warm-200) 60%,
@@ -270,14 +303,6 @@ body.heroicHexa,
 body.heroicHexaLight {
   .NavList__item:not(.NavList__item--active) .NavList__chevron {
     opacity: 0.7;
-  }
-
-  .Sidebar .zeroIcon {
-    background: url('./assets/zero-logo-hexa.svg') no-repeat center / contain;
-
-    > * {
-      visibility: hidden;
-    }
   }
 }
 
@@ -638,7 +663,6 @@ body.candy-light {
 
 body.vampyria {
   --accent: #fc425b;
-  --logo-ink: #000000;
   --accent-overlay: #ff4d6e;
   --navbar-accent: #fc425b;
   --background: #1a0608;
@@ -737,7 +761,7 @@ body.midnightMirage {
 
 body.onePiece {
   --accent: #1f6fb2;
-  --logo-ink: var(--on-nav-accent);
+  --logo-mark: var(--on-nav-accent);
   --accent-overlay: #2a84cf;
   --navbar-accent: #d62828;
   --on-nav-accent: #ffd84d;
@@ -805,8 +829,8 @@ body.onePiece .Sidebar__brand::after {
   content: '';
   position: absolute;
   left: 50%;
-  top: calc(var(--space-sm) - 8px);
-  width: 46px;
+  top: calc(var(--space-sm) - 10px);
+  width: 57px;
   aspect-ratio: 1703 / 1347;
   transform: translateX(-50%) translateX(3px) rotate(-10deg);
   transform-origin: center bottom;
@@ -847,7 +871,6 @@ body.christmas {
   --on-nav-accent: var(--color-christmas-gold-300);
   --role-brand: var(--color-christmas-red-600);
   --logo-mark: var(--color-christmas-gold-400);
-  --logo-ink: var(--color-christmas-red-900);
   --ink-on-accent: var(--color-christmas-red-950);
   --bg-brand-subtle: color-mix(
     in oklab,
@@ -888,13 +911,13 @@ body.christmas {
     position: relative;
   }
 
-  /* Brim sits on shield top */
+  /* Brim sits on top of the zero */
   .Sidebar__brand::after {
     content: '';
     position: absolute;
     left: 50%;
-    top: calc(var(--space-sm) - 22px);
-    width: 57px;
+    top: calc(var(--space-sm) - 27px);
+    width: 71px;
     aspect-ratio: 64 / 52;
     transform: translateX(-50%) translateX(2px) rotate(23deg);
     transform-origin: center bottom;

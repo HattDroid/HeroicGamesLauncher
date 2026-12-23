@@ -4,6 +4,7 @@ export const defaultThemes: Record<string, string> = {
   heroicHexa: 'Zero Hexa Dark',
   heroicHexaLight: 'Zero Hexa Light',
   midnightMirage: 'Zero Blue Theme',
+  zeroRed: 'Zero Red',
   cyberSpaceOasis: 'Cyberspace Oasis',
   'high-contrast': 'High Contrast',
   'old-school': 'Old School',

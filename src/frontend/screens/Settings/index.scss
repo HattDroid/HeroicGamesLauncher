@@ -679,9 +679,13 @@ details {
     align-items: center;
   }
 
-  .logo,
-  .zero-icon {
+  .logo {
     height: 48px;
+    width: auto;
+  }
+
+  .zero-icon {
+    height: 60px;
     width: auto;
   }
 

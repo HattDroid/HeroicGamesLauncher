@@ -619,8 +619,15 @@ body:has(.Modal__backdrop, .CarouselFullscreen) {
   fill: var(--logo-mark, var(--role-brand));
 }
 
-.zeroLogo__ink {
-  fill: var(--logo-ink, var(--text-on-brand));
+.zeroLogo__light {
+  fill: var(
+    --logo-light,
+    color-mix(in oklab, var(--logo-mark, var(--role-brand)) 70%, white)
+  );
+}
+
+.zeroLogo__shade {
+  fill: color-mix(in oklab, var(--logo-mark, var(--role-brand)) 62%, black);
 }
 
 // These are always wrapped by a component that draws the ring itself.

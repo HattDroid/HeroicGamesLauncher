@@ -1,4 +1,4 @@
-import fallbackImage from 'frontend/assets/fallback_card.jpg'
+import fallbackImage from 'frontend/assets/fallback_card.png'
 import type { GameInfo, HiddenGame, Runner, AntiCheatInfo } from 'common/types'
 import type { ContextType, StoresFilters } from 'frontend/types'
 

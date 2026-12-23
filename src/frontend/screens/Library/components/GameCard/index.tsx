@@ -55,7 +55,7 @@ import UninstallModal from 'frontend/components/UI/UninstallModal'
 import { hasProgress } from 'frontend/state/InstallProgress'
 import { hasStatus } from 'frontend/hooks/game'
 import { useIsNearViewport } from 'frontend/hooks'
-import fallBackImage from 'frontend/assets/fallback_card.jpg'
+import fallBackImage from 'frontend/assets/fallback_card.png'
 import { formatSize } from 'common/format'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import useGlobalState from 'frontend/state/GlobalStateV2'
@@ -65,7 +65,6 @@ import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 interface Card {
   hasUpdate: boolean
   isRecent: boolean
-  justPlayed: boolean
   gameInfo: GameInfo
   grid: boolean
   dataTour?: string
@@ -94,7 +93,7 @@ const PENDING_STATUSES = ['launching', 'syncing-saves', 'uninstalling']
  * full card needs backend calls, images and a lot of elements.
  */
 const GameCard = (props: Card) => {
-  const { grid, justPlayed, gameInfo, dataTour } = props
+  const { grid, gameInfo, dataTour } = props
   const wrapperRef = useRef<HTMLDivElement>(null)
   const { isNear, height } = useIsNearViewport(wrapperRef)
   return (
@@ -104,8 +103,7 @@ const GameCard = (props: Card) => {
       ) : (
         <div
           className={classNames(grid ? 'gameCard' : 'gameListItem', {
-            installed: gameInfo.is_installed,
-            justPlayed
+            installed: gameInfo.is_installed
           })}
           style={{ minHeight: height }}
           data-app-name={gameInfo.app_name}
@@ -121,7 +119,6 @@ const FullGameCard = ({
   hasUpdate,
   grid,
   isRecent,
-  justPlayed,
   gameInfo,
   dataTour
 }: Card) => {
@@ -493,8 +490,7 @@ const FullGameCard = ({
     installed: isInstalled,
     hidden: isHiddenGame,
     notAvailable,
-    gamepad: activeController,
-    justPlayed
+    gamepad: activeController
   })
 
   const showStatus = haveStatus && !notAvailable
@@ -560,27 +556,19 @@ const FullGameCard = ({
                 </span>
               </Tooltip>
             )}
-            {justPlayed ? (
-              <CachedImage
-                src={art_cover || fallBackImage}
-                className="gameImg installed"
-                alt={title}
-              />
-            ) : (
-              <CachedImage
-                src={
-                  grid
-                    ? steamCover || getImageFormatting(cover, runner)
-                    : art_cover || getImageFormatting(cover, runner)
-                }
-                fallback={art_cover}
-                className={classNames('gameImg', { installed: isInstalled })}
-                alt={title}
-                onError={handleCoverError}
-                onFinalError={handleCoverGone}
-              />
-            )}
-            {grid && logo && (justPlayed || runner !== 'nile') && (
+            <CachedImage
+              src={
+                grid
+                  ? steamCover || getImageFormatting(cover, runner)
+                  : art_cover || getImageFormatting(cover, runner)
+              }
+              fallback={art_cover}
+              className={classNames('gameImg', { installed: isInstalled })}
+              alt={title}
+              onError={handleCoverError}
+              onFinalError={handleCoverGone}
+            />
+            {grid && logo && runner !== 'nile' && (
               <CachedImage
                 alt=""
                 src={`${logo}?h=400&resize=1&w=300`}
