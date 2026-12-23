@@ -22,6 +22,9 @@ import {
 } from './settingsFocus'
 
 const SCROLL_REPEAT_DELAY = 50
+const PAGE_REPEAT_DELAY = 300
+/** Height the header of the library covers, see its `scroll-margin` */
+const LIBRARY_HEADER = 220
 
 /*
  * For more documentation, check here https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/Gamepad-Navigation
@@ -198,6 +201,45 @@ function scrollFocusedIntoView() {
   })
 }
 
+/** L2/R2 turn the pages of the library, unless a dialog is open */
+const turnsPages = () =>
+  !!document.querySelector('.gameCardWrapper') &&
+  !document.activeElement?.closest(MODAL_SELECTOR)
+
+/** Moves the focus and the view to the card one page away */
+function turnPage(direction: 1 | -1) {
+  const cards = Array.from(
+    document.querySelectorAll<HTMLElement>('.gameCardWrapper'),
+    (card) => ({ card, rect: card.getBoundingClientRect() })
+  ).filter(({ rect }) => rect.height)
+  if (!cards.length) return
+  const focused = document.activeElement as HTMLElement | null
+  const from =
+    cards.find(({ card }) => card.contains(focused)) ??
+    cards.find(({ rect }) => rect.top >= LIBRARY_HEADER) ??
+    cards[cards.length - 1]
+  const { left, top, height } = from.rect
+
+  const page = Math.max(window.innerHeight - LIBRARY_HEADER - height, height)
+  const distance = ({ rect }: typeof from) =>
+    Math.hypot(rect.left - left, rect.top - top - direction * page)
+  const to = cards.reduce((best, card) =>
+    distance(card) < distance(best) ? card : best
+  )
+
+  // A focused card stays loaded
+  focused?.blur()
+  document.body.scrollBy(0, to.rect.top - top)
+
+  // Cards far away are only loaded once they are near
+  const focusCard = (tries: number) => {
+    const link = to.card.querySelector('a')
+    if (link) link.focus({ preventScroll: true })
+    else if (tries) requestAnimationFrame(() => focusCard(tries - 1))
+  }
+  focusCard(30)
+}
+
 // called whenever we update the timings in the settings
 export const updateGamepadActions = async () => {
   const settings = await window.api.requestAppSettings()
@@ -250,8 +292,15 @@ export const initGamepad = () => {
 
     let shouldRepeat = false
     const isNavigation = NAVIGATION_ACTIONS.includes(action)
-    if (wasActive && (isNavigation || action.startsWith('rightStick'))) {
-      let delay = isNavigation ? repeatDelay : SCROLL_REPEAT_DELAY
+    const isTab = action === 'prevTab' || action === 'nextTab'
+    if (
+      wasActive &&
+      (isNavigation ||
+        action.startsWith('rightStick') ||
+        (isTab && turnsPages()))
+    ) {
+      let delay = isTab ? PAGE_REPEAT_DELAY : SCROLL_REPEAT_DELAY
+      if (isNavigation) delay = repeatDelay
       if (isNavigation && !data.hasRepeated) delay += initialRepeatDelay
       if (now - triggeredAt > delay) {
         shouldRepeat = true
@@ -301,10 +350,11 @@ export const initGamepad = () => {
       }
       if (webviewHasFocus && handleWebviewAction(action)) return
 
-      // L2/R2 switch tabs. Console Mode owns R2 for sort/quit, so never take
-      // those presses there.
-      if (action === 'prevTab' || action === 'nextTab') {
+      // L2/R2 switch tabs, or pages in the library. Console Mode owns R2 for
+      // sort/quit, so never take those presses there.
+      if (isTab) {
         if (isTabSwitchingBlocked()) return
+        if (turnsPages()) return turnPage(action === 'nextTab' ? 1 : -1)
         window.dispatchEvent(
           new CustomEvent(GAMEPAD_TAB_EVENT, {
             detail: { direction: action === 'nextTab' ? 1 : -1 }

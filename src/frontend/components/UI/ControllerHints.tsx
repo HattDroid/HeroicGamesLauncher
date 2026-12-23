@@ -181,6 +181,11 @@ export default function ControllerHints() {
       [boundButtons.prev, t('controller.hints.previous_page')],
       [boundButtons.next, t('controller.hints.next_page')]
     )
+  } else if (location.pathname === '/' && !hasTablist) {
+    buttonHints.push(
+      [boundButtons.prevTab, t('controller.hints.previous_page')],
+      [boundButtons.nextTab, t('controller.hints.next_page')]
+    )
   }
 
   return (
