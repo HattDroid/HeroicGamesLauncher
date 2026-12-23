@@ -14,8 +14,6 @@ Less memory in use while you play, TRULY portable with nothing to install and ex
 > **When you update, keep the `data` folder!** It holds your logins, settings and
 > library. Delete it and they are gone.
 
-> The program is `Zero.exe`. Inside, the app still shows the Heroic name.
-
 ## Differences from Heroic
 
 <dl><dd>
@@ -88,12 +86,18 @@ to keep it open next to the page.
 </details>
 
 <details>
-	<summary><b>Fixes: .bat games start again</b></summary>
+	<summary><b>Fixes: .bat games, the Stop button, moving games and more</b></summary>
 
 <dl><dd>
 
-Sideloaded `.bat` files start again. They stopped working in Heroic 2.22.2
-([#5926](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/issues/5926)).
+- Sideloaded `.bat` files start again. They stopped working in Heroic 2.22.2
+	([#5926](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/issues/5926)).
+- Stop ends the game itself, not only the program that started it.
+- A game can't be moved into its own folder anymore, and a move or repair that
+	failed is reported as failed.
+- A damaged settings file no longer keeps the app from starting.
+- GOG and Epic playtime from offline sessions is no longer dropped after 6 hours.
+- Search finds titles in any alphabet, with or without accents.
 
 </dd></dl>
 
