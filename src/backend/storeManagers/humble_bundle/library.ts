@@ -20,8 +20,6 @@ import {
   updateLibraryEntry
 } from './library_state'
 
-const defaultExecResult: ExecResult = { stderr: '', stdout: '' }
-
 export default class HumbleBundleLibraryManager implements LibraryManager {
   async init(): Promise<void> {
     loadState()
@@ -29,10 +27,7 @@ export default class HumbleBundleLibraryManager implements LibraryManager {
 
   getBackupPaths(): RunnerBackupPaths {
     // Login lives in session cookies
-    return {
-      credentials: [],
-      libraryCache: []
-    }
+    return { credentials: [], libraryCache: [] }
   }
 
   getGame(id: string): HumbleBundleGame {
@@ -40,12 +35,8 @@ export default class HumbleBundleLibraryManager implements LibraryManager {
   }
 
   async refresh(): Promise<ExecResult> {
-    if (!(await HumbleBundleUser.isLoggedIn())) {
-      return defaultExecResult
-    }
-
     try {
-      await refreshLibrary()
+      if (await HumbleBundleUser.isLoggedIn()) await refreshLibrary()
     } catch (error) {
       logError(
         ['Failed to refresh Humble library:', error],
@@ -54,7 +45,7 @@ export default class HumbleBundleLibraryManager implements LibraryManager {
       return { stdout: '', stderr: `${error}` }
     }
 
-    return defaultExecResult
+    return { stdout: '', stderr: '' }
   }
 
   getGameInfo(appName: string): GameInfo | undefined {
@@ -77,9 +68,7 @@ export default class HumbleBundleLibraryManager implements LibraryManager {
   }
 
   installState(appName: string, state: boolean): void {
-    if (!state) {
-      removeInstalled(appName)
-    }
+    if (!state) removeInstalled(appName)
     updateLibraryEntry(appName)
   }
 

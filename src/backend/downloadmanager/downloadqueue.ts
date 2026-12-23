@@ -482,6 +482,8 @@ function cancelElement(element: DMQueueElement, removeDownloaded: boolean) {
     }
   }
   removeFromQueue(element.params.appName)
+  // The files of an update are the installed game
+  if (element.type === 'update') removeDownloaded = false
 
   const { appName, runner } = element.params
   const external = externalDownloads.get(keyOf(element))

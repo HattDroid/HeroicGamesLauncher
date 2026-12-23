@@ -37,6 +37,21 @@ describe('getStopInstallationDialog', () => {
     expect(dialog.message).toContain('Keep the files downloaded')
   })
 
+  it('never offers to delete the files of an update', () => {
+    const dialog = getStopInstallationDialog(
+      t,
+      baseProgress,
+      actions(),
+      false,
+      true
+    )
+
+    expect(dialog.buttons?.map((button) => button.text)).toEqual([
+      'Keep installing',
+      'Stop and keep files'
+    ])
+  })
+
   it('keeps files then cancels without deleting for stop-and-keep', () => {
     const handlers = actions()
     const stopKeep = getStopInstallationDialog(t, baseProgress, handlers)

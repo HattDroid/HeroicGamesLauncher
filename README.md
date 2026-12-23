@@ -121,6 +121,9 @@ to keep it open next to the page.
 - The screen stays awake until the last running game ends, not the first one.
 - Two controllers no longer repeat each other's buttons, and controllers are not read
 	at all while a game has the focus.
+- GOG games stay on the beta branch you chose, and can go back to the main one.
+- Pausing a GOG or Epic update no longer reports it as finished, and cancelling an
+	update doesn't offer to delete the installed game.
 - When Steam refuses to start a game, the reason is shown instead of nothing.
 - A Steam cloud save conflict you dismiss stays marked as open, and is no longer
 	reported as solved.

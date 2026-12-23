@@ -59,14 +59,15 @@ async function install({
 
   const { is_installed, app_name: appName, runner } = gameInfo
   if (isInstalling) {
-    return handleStopInstallation(
+    return openStopInstallationDialog({
       appName,
-      installPath,
+      path: installPath,
       t,
       progress,
-      runner,
-      showDialogModal
-    )
+      showDialogModal,
+      api: window.api,
+      storage
+    })
   }
 
   if (is_installed) {
@@ -103,27 +104,6 @@ async function install({
     build,
     branch,
     zoomFileIds
-  })
-}
-
-function handleStopInstallation(
-  appName: string,
-  path: string,
-  t: TFunction<'gamepage'>,
-  progress: InstallProgress,
-  runner: Runner,
-  showDialogModal: (options: DialogModalOptions) => void,
-  queued = false
-) {
-  openStopInstallationDialog({
-    appName,
-    path,
-    t,
-    progress,
-    showDialogModal,
-    api: window.api,
-    storage,
-    queued
   })
 }
 
@@ -293,4 +273,4 @@ export const normalizeTitle = (title: string) =>
     .replace(/[^\p{L}\p{N}_\s]/gu, '')
     .toLowerCase()
 
-export { handleStopInstallation, install, launch, repair, updateGame }
+export { install, launch, repair, updateGame }

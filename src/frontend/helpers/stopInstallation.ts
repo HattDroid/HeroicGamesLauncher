@@ -33,7 +33,8 @@ export function getStopInstallationDialog(
   t: TFunction<'gamepage'>,
   progress: InstallProgress,
   actions: StopInstallationActions,
-  queued = false
+  queued = false,
+  isUpdate = false
 ): DialogModalOptions {
   const title = t('gamepage:box.stopInstall.title')
   const keepInstalling: ButtonOptions = {
@@ -72,19 +73,34 @@ export function getStopInstallationDialog(
           actions.cancel(false)
         }
       },
-      {
-        text: t('gamepage:box.stopInstall.stopDeleteFiles'),
-        variant: 'danger',
-        onClick: () => {
-          actions.removeProgress()
-          actions.cancel(true)
-        }
-      }
+      // The files of an update are the installed game
+      ...(isUpdate
+        ? []
+        : [
+            {
+              text: t('gamepage:box.stopInstall.stopDeleteFiles'),
+              variant: 'danger' as const,
+              onClick: () => {
+                actions.removeProgress()
+                actions.cancel(true)
+              }
+            }
+          ])
     ]
   }
 }
 
-export function openStopInstallationDialog(params: {
+export function openStopInstallationDialog({
+  appName,
+  path,
+  t,
+  progress,
+  showDialogModal,
+  api,
+  storage,
+  queued = false,
+  isUpdate = false
+}: {
   appName: string
   path: string
   t: TFunction<'gamepage'>
@@ -93,18 +109,8 @@ export function openStopInstallationDialog(params: {
   api: StopInstallationCancelApi
   storage: StopInstallationStorage
   queued?: boolean
+  isUpdate?: boolean
 }): void {
-  const {
-    appName,
-    path,
-    t,
-    progress,
-    showDialogModal,
-    api,
-    storage,
-    queued = false
-  } = params
-
   showDialogModal({
     ...getStopInstallationDialog(
       t,
@@ -118,7 +124,8 @@ export function openStopInstallationDialog(params: {
           ),
         removeProgress: () => storage.removeItem(appName)
       },
-      queued
+      queued,
+      isUpdate
     ),
     stopInstallAppName: appName
   })

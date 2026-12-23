@@ -38,7 +38,9 @@ import { isLinux, isWindows } from 'backend/constants/environment'
 import {
   DownloadProgress,
   getAppSettings,
+  launchParameters,
   missingGameInfo,
+  overrideExeArgs,
   prepareStoreLaunch
 } from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
@@ -47,6 +49,10 @@ export default class NileGameManager implements Game {
   private readonly id: string
 
   private readonly progress: DownloadProgress
+
+  private get library() {
+    return libraryManagerMap['nile']
+  }
 
   constructor(id: string) {
     this.id = id
@@ -59,7 +65,7 @@ export default class NileGameManager implements Game {
 
   getGameInfo(): GameInfo {
     return (
-      libraryManagerMap['nile'].getGameInfo(this.id) ??
+      this.library.getGameInfo(this.id) ??
       missingGameInfo(this.id, 'nile', LogPrefix.Nile)
     )
   }
@@ -68,21 +74,21 @@ export default class NileGameManager implements Game {
     const info = this.getGameInfo()
     return {
       reqs: [],
-      about: info?.description
+      about: info.description
         ? {
             description: info.description,
             shortDescription: info.description
           }
         : undefined,
-      releaseDate: info?.extra?.releaseDate,
-      genres: info?.extra?.genres,
-      screenshots: info?.extra?.screenshots
+      releaseDate: info.extra?.releaseDate,
+      genres: info.extra?.genres,
+      screenshots: info.extra?.screenshots
     }
   }
 
   async importGame(folderPath: string): Promise<ExecResult> {
     const importLogWriter = await createGameLogWriter(this.id, 'nile', 'import')
-    const res = await libraryManagerMap['nile'].runRunnerCommand(
+    const res = await this.library.runRunnerCommand(
       ['import', '--path', folderPath, this.id],
       {
         abortId: this.id,
@@ -91,34 +97,16 @@ export default class NileGameManager implements Game {
       }
     )
 
-    if (res.abort) {
-      return res
-    }
+    if (res.abort) return res
 
+    res.error ??= res.stderr.match(/ERROR \[IMPORT]:\t(.*)/)?.[1]
     if (res.error) {
       logError(['Failed to import', `${this.id}:`, res.error], LogPrefix.Nile)
       return res
     }
 
-    const errorMatch = res.stderr.match(/ERROR \[IMPORT]:\t(.*)/)
-    if (errorMatch) {
-      logError(
-        ['Failed to import', `${this.id}:`, errorMatch[1]],
-        LogPrefix.Nile
-      )
-      return {
-        ...res,
-        error: errorMatch[1]
-      }
-    }
-
-    try {
-      this.addShortcuts()
-      libraryManagerMap['nile'].installState(this.id, true)
-    } catch (error) {
-      logError(['Failed to import', `${this.id}:`, error], LogPrefix.Nile)
-    }
-
+    this.addShortcuts()
+    this.library.installState(this.id, true)
     return res
   }
 
@@ -126,47 +114,48 @@ export default class NileGameManager implements Game {
     this.progress.read(action, data, () => this.getGameInfo().title)
   }
 
-  async install({ path }: InstallArgs): Promise<InstallResult> {
+  /** Installs or updates the game with nile */
+  private async download(
+    action: 'install' | 'update',
+    args: string[] = []
+  ): Promise<InstallResult> {
     const { maxWorkers } = GlobalConfig.get().getSettings()
-    const workers = maxWorkers ? ['--max-workers', `${maxWorkers}`] : []
-
-    const commandParts = ['install', '--base-path', path, ...workers, this.id]
-
-    const onOutput = (data: string) => {
-      this.onInstallOrUpdateOutput('installing', data)
-    }
-
-    const installLogWriter = await createGameLogWriter(
-      this.id,
-      'nile',
-      'install'
-    )
-    const res = await libraryManagerMap['nile'].runRunnerCommand(commandParts, {
-      abortId: this.id,
-      logWriters: [installLogWriter],
-      onOutput,
-      logMessagePrefix: `Installing ${this.id}`
-    })
-
-    if (res.abort) {
-      return { status: 'abort' }
-    }
-
-    if (res.error) {
-      if (!res.error.includes('signal')) {
-        logError(['Failed to install', this.id, res.error], LogPrefix.Nile)
+    const res = await this.library.runRunnerCommand(
+      [
+        action,
+        ...args,
+        ...(maxWorkers ? ['--max-workers', `${maxWorkers}`] : []),
+        this.id
+      ],
+      {
+        abortId: this.id,
+        logWriters: [await createGameLogWriter(this.id, 'nile', action)],
+        onOutput: (data) =>
+          this.onInstallOrUpdateOutput(
+            action === 'install' ? 'installing' : 'updating',
+            data
+          ),
+        logMessagePrefix: `Running ${action} of ${this.id}`
       }
+    )
+    if (res.abort) return { status: 'abort' }
+    if (res.error) {
+      logError([`Failed to ${action} ${this.id}:`, res.error], LogPrefix.Nile)
       return { status: 'error', error: res.error }
     }
-    this.addShortcuts()
-    libraryManagerMap['nile'].installState(this.id, true)
-    const metadata = libraryManagerMap['nile'].getInstallMetadata(this.id)
-
-    if (isWindows) {
-      await setup(this.id, metadata?.path)
-    }
-
     return { status: 'done' }
+  }
+
+  async install({ path }: InstallArgs): Promise<InstallResult> {
+    const result = await this.download('install', ['--base-path', path])
+    if (result.status !== 'done') return result
+
+    this.addShortcuts()
+    this.library.installState(this.id, true)
+    if (isWindows) {
+      await setup(this.id, this.library.getInstallMetadata(this.id)?.path)
+    }
+    return result
   }
 
   isNative(): boolean {
@@ -202,13 +191,6 @@ export default class NileGameManager implements Game {
     if (!prepared) return false
     const { gameSettings, gameInfo, rpcClient, env, wrappers } = prepared
 
-    let exeOverrideFlag: string[] = []
-    if (launchArguments?.type === 'altExe') {
-      exeOverrideFlag = ['--override-exe', launchArguments.executable]
-    } else if (gameSettings.targetExe) {
-      exeOverrideFlag = ['--override-exe', gameSettings.targetExe]
-    }
-
     let wineFlag: string[] = []
     if (!prepared.isNative) {
       wineFlag = [
@@ -220,17 +202,11 @@ export default class NileGameManager implements Game {
       wineFlag = ['--wrapper', shlex.join(wrappers)]
     }
 
-    const launchArgumentsArgs =
-      launchArguments &&
-      (launchArguments.type === undefined || launchArguments.type === 'basic')
-        ? launchArguments.parameters
-        : ''
-
     const commandParts = [
       'launch',
-      ...exeOverrideFlag, // Check if this works
+      ...overrideExeArgs(launchArguments, gameSettings),
       ...wineFlag,
-      ...shlex.split(launchArgumentsArgs),
+      ...shlex.split(launchParameters(launchArguments)),
       ...shlex.split(gameSettings.launcherArgs ?? ''),
       this.id,
       ...args
@@ -242,7 +218,7 @@ export default class NileGameManager implements Game {
       status: 'playing'
     })
 
-    const { error } = await libraryManagerMap['nile'].runRunnerCommand(
+    const { error } = await this.library.runRunnerCommand(
       commandParts,
       {
         abortId: this.id,
@@ -264,11 +240,10 @@ export default class NileGameManager implements Game {
   }
 
   async moveInstall(newInstallPath: string): Promise<InstallResult> {
-    const gameInfo = this.getGameInfo()
-    const moveResult = await moveGame(newInstallPath, gameInfo)
+    const moveResult = await moveGame(newInstallPath, this.getGameInfo())
     if (moveResult.status === 'error') return moveResult
 
-    await libraryManagerMap['nile'].changeGameInstallPath(
+    await this.library.changeGameInstallPath(
       this.id,
       moveResult.installPath
     )
@@ -276,22 +251,16 @@ export default class NileGameManager implements Game {
   }
 
   async repair(): Promise<ExecResult> {
-    const installInfo = this.getGameInfo()
-    const { install_path } = installInfo.install ?? {}
-
+    const { install_path } = this.getGameInfo().install
     if (!install_path) {
       const error = `Could not find install path for ${this.id}`
       logError(error, LogPrefix.Nile)
-      return {
-        stderr: '',
-        stdout: '',
-        error
-      }
+      return { stderr: '', stdout: '', error }
     }
 
     logDebug([this.id, 'is installed at', install_path], LogPrefix.Nile)
     const repairLogWriter = await createGameLogWriter(this.id, 'nile', 'repair')
-    const res = await libraryManagerMap['nile'].runRunnerCommand(
+    const res = await this.library.runRunnerCommand(
       ['verify', '--path', install_path, this.id],
       {
         abortId: this.id,
@@ -320,9 +289,7 @@ export default class NileGameManager implements Game {
 
   // FIXME: This doesn't respect the `RemoveArgs` passed to it
   async uninstall(): Promise<ExecResult> {
-    const commandParts = ['uninstall', this.id]
-
-    const res = await libraryManagerMap['nile'].runRunnerCommand(commandParts, {
+    const res = await this.library.runRunnerCommand(['uninstall', this.id], {
       abortId: this.id,
       logMessagePrefix: `Uninstalling ${this.id}`
     })
@@ -335,52 +302,18 @@ export default class NileGameManager implements Game {
     } else if (!res.abort) {
       await removeShortcutsUtil(this)
       await removeNonSteamGame(this)
-      libraryManagerMap['nile'].installState(this.id, false)
+      this.library.installState(this.id, false)
     }
     sendFrontendMessage('refreshLibrary', 'nile')
     return res
   }
 
   async update(): Promise<InstallResult> {
-    const { maxWorkers } = GlobalConfig.get().getSettings()
-    const workers = maxWorkers ? ['--max-workers', `${maxWorkers}`] : []
-
-    const commandParts = ['update', ...workers, this.id]
-
-    const onOutput = (data: string) => {
-      this.onInstallOrUpdateOutput('updating', data)
-    }
-
-    const updateLogWriter = await createGameLogWriter(this.id, 'nile', 'update')
-    const res = await libraryManagerMap['nile'].runRunnerCommand(commandParts, {
-      abortId: this.id,
-      logWriters: [updateLogWriter],
-      onOutput,
-      logMessagePrefix: `Updating ${this.id}`
-    })
-
-    if (res.abort) {
-      return { status: 'abort' }
-    }
-
-    if (res.error) {
-      if (!res.error.includes('signal')) {
-        logError(['Failed to update', this.id, res.error], LogPrefix.Nile)
-      }
-      return { status: 'error', error: res.error }
-    }
-
-    sendGameStatusUpdate({
-      appName: this.id,
-      runner: 'nile',
-      status: 'done'
-    })
-
-    return { status: 'done' }
+    return this.download('update')
   }
 
   async forceUninstall() {
-    libraryManagerMap['nile'].removeFromInstalledConfig(this.id)
+    this.library.removeFromInstalledConfig(this.id)
     sendFrontendMessage('refreshLibrary', 'nile')
   }
 
@@ -390,8 +323,7 @@ export default class NileGameManager implements Game {
     if (!isWindows) killPattern(isLinux ? this.id : 'nile')
 
     if (stopWine && !this.isNative()) {
-      const gameSettings = await this.getSettings()
-      await shutdownWine(gameSettings)
+      await shutdownWine(await this.getSettings())
     }
   }
 

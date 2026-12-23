@@ -13,7 +13,7 @@ import {
   createAbortController,
   deleteAbortController
 } from '../../utils/aborthandler/aborthandler'
-import { join, relative, dirname, basename, isAbsolute } from 'node:path'
+import { join, relative, dirname, basename, isAbsolute, sep } from 'node:path'
 import * as fs from 'fs'
 import axios from 'axios'
 import { createWriteStream } from 'node:fs'
@@ -71,11 +71,28 @@ import { getZoomScreenshots } from './screenshots'
 
 import {
   getAppSettings,
+  launchParameters,
   missingGameInfo,
   prepareStoreLaunch
 } from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
-import { rm, writeFile } from 'node:fs/promises'
+import { readdir, rm, writeFile } from 'node:fs/promises'
+
+/** All files with this ending in a folder and its subfolders, absolute */
+async function findFiles(folder: string, ending: string): Promise<string[]> {
+  try {
+    const files = await readdir(folder, { recursive: true })
+    return files
+      .filter((file) => (sep + file).toLowerCase().endsWith(ending))
+      .map((file) => join(folder, file))
+  } catch (error) {
+    logError(`Error reading ${folder}: ${error}`, LogPrefix.Zoom)
+    return []
+  }
+}
+
+const onlyLetters = (text: string) =>
+  text.toLowerCase().replace(/[^a-z0-9]/g, '')
 
 export default class ZoomGame implements Game {
   private readonly id: string
@@ -84,70 +101,21 @@ export default class ZoomGame implements Game {
     this.id = id
   }
 
-  private async findDosboxExecutable(dir: string): Promise<string | undefined> {
-    let list: fs.Dirent[]
-    try {
-      list = await fs.promises.readdir(dir, { withFileTypes: true })
-    } catch (error) {
-      logError(
-        `Error reading directory ${dir} for dosbox.exe: ${error}`,
-        LogPrefix.Zoom
-      )
-      return undefined // Cannot read dir, so stop here for this branch
-    }
-
-    for (const file of list) {
-      const fullPath = join(dir, file.name)
-      if (file.isDirectory()) {
-        const result = await this.findDosboxExecutable(fullPath)
-        if (result) {
-          return result
-        }
-      } else if (file.name.toLowerCase() === 'dosbox.exe') {
-        return fullPath
-      }
-    }
-
-    return undefined
-  }
-
-  private async findConfFiles(dir: string): Promise<string[]> {
-    let confFiles: string[] = []
-    try {
-      const list = await fs.promises.readdir(dir, { withFileTypes: true })
-      for (const file of list) {
-        const fullPath = join(dir, file.name)
-        if (file.isDirectory()) {
-          confFiles = confFiles.concat(await this.findConfFiles(fullPath))
-        } else if (file.name.toLowerCase().endsWith('.conf')) {
-          confFiles.push(fullPath)
-        }
-      }
-    } catch (error) {
-      logError(`Error finding .conf files in ${dir}: ${error}`, LogPrefix.Zoom)
-    }
-    return confFiles
+  private get library() {
+    return libraryManagerMap['zoom']
   }
 
   async getExtraInfo(): Promise<ExtraInfo> {
-    // Zoom.py doesn't have direct equivalents for reqs, changelog, etc.
-    // This part would need to be implemented if the Zoom API provides such data.
-    const title = this.getGameInfo().title
-    const screenshots = await getZoomScreenshots(this.id, title)
-    const extra: ExtraInfo = {
+    return {
       about: { description: '', shortDescription: '' },
       reqs: [],
-      releaseDate: undefined,
-      storeUrl: undefined,
-      changelog: undefined,
-      screenshots
+      screenshots: await getZoomScreenshots(this.id, this.getGameInfo().title)
     }
-    return extra
   }
 
   getGameInfo(): GameInfo {
     return (
-      libraryManagerMap['zoom'].getGameInfo(this.id) ??
+      this.library.getGameInfo(this.id) ??
       missingGameInfo(this.id, 'zoom', LogPrefix.Zoom)
     )
   }
@@ -157,9 +125,6 @@ export default class ZoomGame implements Game {
   }
 
   async importGame(): Promise<ExecResult> {
-    // The original zoom.py doesn't have an explicit "import" function for installed games.
-    // It relies on scanning the library. This function might need to be adapted
-    // if Zoom has a way to import already installed games.
     logWarning(
       `Import game not fully implemented for Zoom: ${this.id}`,
       LogPrefix.Zoom
@@ -177,10 +142,8 @@ export default class ZoomGame implements Game {
       `Installing ${this.id} to ${path} for platform ${platformToInstall}`,
       LogPrefix.Zoom
     )
-    logInfo(`Installation path: ${path}`, LogPrefix.Zoom)
-
     const gameInfo = this.getGameInfo()
-    if (!gameInfo || !gameInfo.folder_name) {
+    if (!gameInfo.folder_name) {
       logError(`Game info not found for ${this.id}`, LogPrefix.Zoom)
       return { status: 'error', error: 'Game info not found' }
     }
@@ -191,7 +154,7 @@ export default class ZoomGame implements Game {
 
     let files: ZoomFileGroups
     try {
-      files = await libraryManagerMap['zoom'].getFiles(this.id, installPlatform)
+      files = await this.library.getFiles(this.id, installPlatform)
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error)
       logError([`File lookup failed for ${this.id}:`, message], LogPrefix.Zoom)
@@ -236,7 +199,7 @@ export default class ZoomGame implements Game {
         try {
           const url =
             file.url ||
-            (await libraryManagerMap['zoom'].getDownloadUrl(file.id))
+            (await this.library.getDownloadUrl(file.id))
           const response = await axios.get(url, {
             responseType: 'stream',
             signal,
@@ -352,7 +315,7 @@ export default class ZoomGame implements Game {
       )
 
       if (fs.existsSync(installPath)) {
-        confFilesBefore = await this.findConfFiles(installPath)
+        confFilesBefore = await findFiles(installPath, '.conf')
       } else {
         fs.mkdirSync(installPath, { recursive: true })
       }
@@ -428,7 +391,7 @@ export default class ZoomGame implements Game {
     if (installPlatform === 'windows') {
       logInfo(`Searching for executable in ${installPath}`, LogPrefix.Zoom)
 
-      const confFilesAfter = await this.findConfFiles(installPath)
+      const confFilesAfter = await findFiles(installPath, '.conf')
       const newConfFiles = confFilesAfter.filter(
         (f) => !confFilesBefore.includes(f)
       )
@@ -436,7 +399,9 @@ export default class ZoomGame implements Game {
       if (newConfFiles.length > 0) {
         dosboxConf = newConfFiles
         const gameDirectory = dirname(newConfFiles[0])
-        const dosboxExePath = await this.findDosboxExecutable(gameDirectory)
+        const dosboxExePath = (
+          await findFiles(gameDirectory, `${sep}dosbox.exe`)
+        ).at(0)
         if (dosboxExePath) {
           isDosbox = true
           if (isWindows) {
@@ -444,20 +409,17 @@ export default class ZoomGame implements Game {
           } else {
             finalExecutable = 'dosbox'
             finalInstallPlatform = 'linux'
-            const sourceDir = gameDirectory
-            const destDir = join(path, gameInfo.folder_name)
-            logInfo(
-              `Copying DOSBox game files from ${sourceDir} to ${destDir}`,
-              LogPrefix.Zoom
-            )
-            const items = await fs.promises.readdir(sourceDir)
-            for (const item of items) {
-              await fs.promises.cp(join(sourceDir, item), join(destDir, item), {
+            if (gameDirectory !== installPath) {
+              logInfo(
+                `Copying DOSBox game files from ${gameDirectory} to ${installPath}`,
+                LogPrefix.Zoom
+              )
+              await fs.promises.cp(gameDirectory, installPath, {
                 recursive: true
               })
             }
             dosboxConf = newConfFiles.map((file) =>
-              join(destDir, basename(file))
+              join(installPath, basename(file))
             )
           }
         }
@@ -483,61 +445,18 @@ export default class ZoomGame implements Game {
           finalExecutable = launcher
           logInfo(`Using launcher: ${launcher}`, LogPrefix.Zoom)
         } else {
-          const findExes = async (dir: string): Promise<string[]> => {
-            let exes: string[] = []
-            try {
-              const list = await fs.promises.readdir(dir, {
-                withFileTypes: true
-              })
-              for (const file of list) {
-                const fullPath = join(dir, file.name)
-                if (file.isDirectory()) {
-                  exes = exes.concat(await findExes(fullPath))
-                } else if (file.name.toLowerCase().endsWith('.exe')) {
-                  exes.push(fullPath)
-                }
-              }
-            } catch (error) {
-              logError(
-                `Error finding .exe files in ${dir}: ${error}`,
-                LogPrefix.Zoom
-              )
-            }
-            return exes
-          }
-          const exes = (await findExes(installPath))
-            .map((f) => relative(installPath, f))
+          const exes = (await findFiles(installPath, '.exe'))
+            .map((file) => relative(installPath, file))
             .filter((name) => !/setup|unins|redist/i.test(name))
+          const sizeOf = (exe: string) => fs.statSync(join(installPath, exe)).size
 
-          if (exes.length === 1) {
-            finalExecutable = exes[0]
-          } else if (exes.length > 1) {
-            // Try to find an exe with the game's name in it
-            const gameInfo = this.getGameInfo()
-            const gameName = gameInfo.title
-              .toLowerCase()
-              .replace(/[^a-z0-9]/g, '')
-            const bestMatch = exes.find((exe) =>
-              exe
-                .toLowerCase()
-                .replace(/[^a-z0-9]/g, '')
-                .includes(gameName)
-            )
-            if (bestMatch) {
-              finalExecutable = bestMatch
-            } else {
-              // As a fallback, pick the largest exe
-              let largestSize = 0
-              for (const exe of exes) {
-                const exePath = join(installPath, exe)
-                const stats = fs.statSync(exePath)
-                if (stats.size > largestSize) {
-                  largestSize = stats.size
-                  finalExecutable = exe
-                }
-              }
-            }
-          }
+          // The one with the name of the game, or else the largest
+          finalExecutable =
+            exes.find((exe) =>
+              onlyLetters(exe).includes(onlyLetters(gameInfo.title))
+            ) ??
+            exes.toSorted((a, b) => sizeOf(b) - sizeOf(a)).at(0) ??
+            ''
         }
       }
     } else {
@@ -557,7 +476,7 @@ export default class ZoomGame implements Game {
       }
     }
 
-    libraryManagerMap['zoom'].saveInstalledFileIds(
+    this.library.saveInstalledFileIds(
       this.id,
       installPlatform,
       selectedFileIds
@@ -590,27 +509,19 @@ export default class ZoomGame implements Game {
       buildId: '',
       pinnedVersion: false
     }
-    libraryManagerMap['zoom'].setInstalled(this.id, installedData)
+    this.library.setInstalled(this.id, installedData)
 
     logInfo(`Installation of ${this.id} completed.`, LogPrefix.Zoom)
     return { status: 'done' }
   }
 
   isNative(): boolean {
-    const gameInfo = this.getGameInfo()
-    if (isWindows) {
-      return true
-    }
-
-    if (isMac && gameInfo.install.platform === 'osx') {
-      return true
-    }
-
-    if (isLinux && gameInfo.install.platform === 'linux') {
-      return true
-    }
-
-    return false
+    const { platform } = this.getGameInfo().install
+    return (
+      isWindows ||
+      (isMac && platform === 'osx') ||
+      (isLinux && platform === 'linux')
+    )
   }
 
   async addShortcuts(fromMenu?: boolean) {
@@ -628,19 +539,16 @@ export default class ZoomGame implements Game {
   ): Promise<boolean> {
     const gameSettings = await this.getSettings()
     const gameInfo = this.getGameInfo()
-    const installedExecutable =
-      gameSettings.targetExe || gameInfo.install.executable
+    const { install, title } = gameInfo
+    const { install_path: installPath } = install
+    const installedExecutable = gameSettings.targetExe || install.executable
 
-    if (
-      !gameInfo.install.install_path ||
-      !gameInfo.install.platform ||
-      !installedExecutable
-    ) {
+    if (!installPath || !install.platform || !installedExecutable) {
       logError(`Missing install info for ${this.id}`, LogPrefix.Zoom)
       return false
     }
 
-    if (!existsSync(gameInfo.install.install_path)) {
+    if (!existsSync(installPath)) {
       errorHandler('appears to be deleted', this.id, 'zoom')
       return false
     }
@@ -649,22 +557,16 @@ export default class ZoomGame implements Game {
     if (!prepared) return false
     const { rpcClient, env, wrappers, isNative } = prepared
 
-    const launchArgumentsArgs =
-      launchArguments &&
-      (launchArguments.type === undefined || launchArguments.type === 'basic')
-        ? launchArguments.parameters
-        : ''
-
     const commandParts = [
-      ...shlex.split(launchArgumentsArgs),
+      ...shlex.split(launchParameters(launchArguments)),
       ...shlex.split(gameSettings.launcherArgs ?? ''),
       ...args
     ]
 
-    if (gameInfo.install.isDosbox && gameInfo.install.dosboxConf) {
-      gameInfo.install.dosboxConf.forEach((conf) => {
-        commandParts.push('-conf', conf)
-      })
+    if (install.isDosbox) {
+      commandParts.push(
+        ...(install.dosboxConf ?? []).flatMap((conf) => ['-conf', conf])
+      )
     }
 
     sendGameStatusUpdate({
@@ -683,18 +585,18 @@ export default class ZoomGame implements Game {
           // On Linux and macOS, DOSBox games use the one of the system
           dir:
             isAbsolute(installedExecutable) ||
-            (gameInfo.install.isDosbox && !isWindows)
+            (install.isDosbox && !isWindows)
               ? undefined
-              : gameInfo.install.install_path
+              : installPath
         },
         {
           env,
           wrappers,
-          logMessagePrefix: `Launching ${gameInfo.title}`,
+          logMessagePrefix: `Launching ${title}`,
           logWriters: [logWriter],
           abortId: this.id,
           waitForChildProcesses: true,
-          cwd: gameInfo.install.install_path
+          cwd: installPath
         }
       )
 
@@ -721,7 +623,7 @@ export default class ZoomGame implements Game {
         /scummvm(\.exe)?$/i.test(basename(executable))
       ) {
         try {
-          const launcher = findBatchLauncher(gameInfo.install.install_path)
+          const launcher = findBatchLauncher(installPath)
           if (launcher) {
             executable = launcher
           }
@@ -736,7 +638,7 @@ export default class ZoomGame implements Game {
       if (!isAbsolute(executable)) {
         executable =
           resolveCaseInsensitivePath(
-            gameInfo.install.install_path,
+            installPath,
             executable
           ) ?? executable
       }
@@ -748,7 +650,7 @@ export default class ZoomGame implements Game {
       if (executable.toLowerCase().endsWith('.bat')) {
         const launcherPath = isAbsolute(executable)
           ? executable
-          : join(gameInfo.install.install_path, executable)
+          : join(installPath, executable)
         batchFolder = dirname(launcherPath)
         try {
           const content = await fs.promises.readFile(launcherPath, 'utf8')
@@ -757,7 +659,7 @@ export default class ZoomGame implements Game {
             executable = isAbsolute(parsed.executable)
               ? parsed.executable
               : (resolveCaseInsensitivePath(
-                  gameInfo.install.install_path,
+                  installPath,
                   parsed.executable
                 ) ?? parsed.executable)
             batchArgs = parsed.args
@@ -775,7 +677,7 @@ export default class ZoomGame implements Game {
         batchFolder ??
         (isAbsolute(executable)
           ? dirname(executable)
-          : dirname(join(gameInfo.install.install_path, executable)))
+          : dirname(join(installPath, executable)))
 
       // A parsed launcher keeps its relative path so subfolders resolve. An
       // unparsed batch is handed to Wine as-is, never through cmd.
@@ -786,14 +688,14 @@ export default class ZoomGame implements Game {
       const result = await runWineCommand({
         commandParts: executableParts,
         gameSettings,
-        gameInstallPath: gameInfo.install.install_path,
+        gameInstallPath: installPath,
         installFolderName: gameInfo.folder_name,
         protonVerb: 'waitforexitandrun',
         startFolder,
         options: {
           env,
           wrappers,
-          logMessagePrefix: `Launching ${gameInfo.title}`,
+          logMessagePrefix: `Launching ${title}`,
           logWriters: [logWriter],
           abortId: this.id
         }
@@ -811,14 +713,11 @@ export default class ZoomGame implements Game {
     }
   }
 
-  async moveInstall(
-    newInstallPath: string
-  ): Promise<{ status: 'done' } | { status: 'error'; error: string }> {
-    const gameInfo = this.getGameInfo()
-    const moveResult = await moveGame(newInstallPath, gameInfo)
+  async moveInstall(newInstallPath: string): Promise<InstallResult> {
+    const moveResult = await moveGame(newInstallPath, this.getGameInfo())
     if (moveResult.status === 'error') return moveResult
 
-    await libraryManagerMap['zoom'].changeGameInstallPath(
+    await this.library.changeGameInstallPath(
       this.id,
       moveResult.installPath
     )
@@ -849,39 +748,35 @@ export default class ZoomGame implements Game {
     if (!is_installed) throw Error("Game isn't installed")
     logInfo(['Removing', install.install_path], LogPrefix.Zoom)
 
-    if (install.install_path && existsSync(install.install_path)) {
-      rmSync(install.install_path, { recursive: true })
+    if (install.install_path) {
+      rmSync(install.install_path, { recursive: true, force: true })
     }
     await removeShortcutsUtil(this)
     await removeNonSteamGame(this)
-    libraryManagerMap['zoom'].setInstalled(this.id)
+    this.library.setInstalled(this.id)
     return { stdout: 'Uninstalled', stderr: '' }
   }
 
-  async update(): Promise<{ status: 'done' | 'error'; error?: string }> {
+  async update(): Promise<InstallResult> {
     logWarning(`Update not implemented for Zoom: ${this.id}`, LogPrefix.Zoom)
     return { status: 'error', error: 'Update not implemented' }
   }
 
   async forceUninstall(): Promise<void> {
-    libraryManagerMap['zoom'].setInstalled(this.id)
+    this.library.setInstalled(this.id)
   }
 
   async stop(): Promise<void> {
     logInfo(`Stopping ${this.id}`, LogPrefix.Zoom)
-    const isNative = this.isNative()
-
-    if (stopNeedsWineShutdown(isNative)) {
-      const gameSettings = await this.getSettings()
+    if (stopNeedsWineShutdown(this.isNative())) {
       try {
-        await shutdownWine(gameSettings)
+        await shutdownWine(await this.getSettings())
       } catch (error) {
         logError(['Error shutting down Wine:', error], LogPrefix.Zoom)
       }
     } else if (isLinux) {
-      const gameInfo = this.getGameInfo()
-      const { executable, install_path: installPath } = gameInfo.install
-
+      const { executable, install_path: installPath } =
+        this.getGameInfo().install
       if (executable && installPath) {
         const killed = stopNativeGame(executable, installPath)
         if (killed.length) {

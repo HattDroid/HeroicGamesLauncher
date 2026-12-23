@@ -17,6 +17,7 @@ import {
   getQueueInformation
 } from 'backend/downloadmanager/downloadqueue'
 import { DMQueueElement } from 'common/types'
+import type { InstallResult } from 'common/types/game_manager'
 import { GOGUser } from './user'
 import { isOnline } from 'backend/online_monitor'
 import { axiosClient } from 'backend/utils'
@@ -118,9 +119,7 @@ export function getManifestDependencies(
   return manifest.dependencies ?? []
 }
 
-export async function updateRedist(redistToSync: string[]): Promise<{
-  status: 'done' | 'error'
-}> {
+export async function updateRedist(redistToSync: string[]): Promise<InstallResult> {
   const { maxWorkers } = GlobalConfig.get().getSettings()
   const workers = maxWorkers ? ['--max-workers', `${maxWorkers}`] : []
   const logPath = path.join(gamesConfigPath, 'gog-redist.log')
@@ -147,6 +146,7 @@ export async function updateRedist(redistToSync: string[]): Promise<{
         .onInstallOrUpdateOutput('updating', output)
   })
 
+  if (res.abort) return { status: 'abort' }
   if (res.error) {
     logError(['Failed to update redist', res.error], LogPrefix.Gog)
     return { status: 'error' }

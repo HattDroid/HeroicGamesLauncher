@@ -864,7 +864,10 @@ async function moveInstall(
     appName
   )
   const moveResult = await moveGame(wrapperFolder, cached)
-  if (moveResult.status === 'error') return moveResult
+  if (moveResult.status === 'error') {
+    removeEmptyWrapper(wrapperFolder)
+    return moveResult
+  }
   const movedPath = moveResult.installPath
 
   // Clean up the old wrapper folder

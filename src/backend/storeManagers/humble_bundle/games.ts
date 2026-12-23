@@ -447,8 +447,7 @@ export default class HumbleBundleGame implements Game {
     killPattern(executable ? basename(executable) : this.appName)
 
     if (stopWine && !this.isNative()) {
-      const gameSettings = await this.getSettings()
-      await shutdownWine(gameSettings)
+      await shutdownWine(await this.getSettings())
     }
   }
 

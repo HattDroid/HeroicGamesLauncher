@@ -1,4 +1,10 @@
-import { GameInfo, GameSettings, InstallProgress, Runner } from 'common/types'
+import {
+  GameInfo,
+  GameSettings,
+  InstallProgress,
+  LaunchOption,
+  Runner
+} from 'common/types'
 import {
   getSideloadPreset,
   getSideloadPresetLaunchArgs,
@@ -92,6 +98,21 @@ export function logGamesList(
   void getRunnerLogWriter(runner).logInfo(
     `Games List:\n${lines.join('\n')}\n\nTotal: ${lines.length}\n`
   )
+}
+
+/** The parameters of a launch option, the other types change what is started */
+export const launchParameters = (option?: LaunchOption) =>
+  option && (option.type === undefined || option.type === 'basic')
+    ? option.parameters
+    : ''
+
+/** For gogdl and nile, which take the program to start the same way */
+export const overrideExeArgs = (
+  option: LaunchOption | undefined,
+  { targetExe }: GameSettings
+) => {
+  const exe = option?.type === 'altExe' ? option.executable : targetExe
+  return exe ? ['--override-exe', exe] : []
 }
 
 const readNumber = (data: string, pattern: RegExp) => {

@@ -2,7 +2,6 @@ import { existsSync, mkdirSync, readFileSync, readdirSync } from 'graceful-fs'
 
 import {
   GameInfo,
-  InstalledInfo,
   CallRunnerOptions,
   ExecResult,
   InstallPlatform,
@@ -74,6 +73,18 @@ import {
 import { httpStatus, summarizeError } from 'backend/utils/text'
 import { randomUUID } from 'node:crypto'
 
+/** legendary keeps its lists as JSON next to its config */
+function readLegendaryJson<T>(name: string): Record<string, T> {
+  const file = join(legendaryConfigPath, name)
+  if (!existsSync(file)) return {}
+  try {
+    return JSON.parse(readFileSync(file, 'utf-8'))
+  } catch (error) {
+    logError([`Failed to read ${file}:`, error], LogPrefix.Legendary)
+    return {}
+  }
+}
+
 const fallBackImage = 'fallback'
 
 const allGames: Set<string> = new Set()
@@ -81,12 +92,7 @@ let installedGames: Map<string, InstalledJsonMetadata> = new Map()
 const library: Map<string, GameInfo> = new Map()
 
 function getEpicMachineId(): string {
-  const existing = epicPlaytimeMachineId.get('machineId')
-  if (existing) {
-    return existing
-  }
-
-  const machineId = randomUUID()
+  const machineId = epicPlaytimeMachineId.get('machineId') ?? randomUUID()
   epicPlaytimeMachineId.set('machineId', machineId)
   return machineId
 }
@@ -101,11 +107,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
 
   getGame(id: string): LegendaryGame {
     const appName = LegendaryAppName.parse(id)
-
-    const cached = this.gameCache.get(appName)
-    if (cached) return cached
-
-    const game = new LegendaryGame(appName)
+    const game = this.gameCache.get(appName) ?? new LegendaryGame(appName)
     this.gameCache.set(appName, game)
     return game
   }
@@ -114,17 +116,11 @@ export default class LegendaryLibraryManager implements LibraryManager {
    * Loads all of the user's games into `allGames`
    */
   loadGamesInAccount() {
-    if (!existsSync(legendaryMetadata)) {
-      return
-    }
-    readdirSync(legendaryMetadata).forEach((filename) => {
+    if (!existsSync(legendaryMetadata)) return
+    for (const filename of readdirSync(legendaryMetadata)) {
       // This shouldn't ever happen, but just in case
-      if (!filename.endsWith('.json')) {
-        return
-      }
-      const appName = filename.split('.').slice(0, -1).join('.')
-      allGames.add(appName)
-    })
+      if (filename.endsWith('.json')) allGames.add(filename.slice(0, -5))
+    }
   }
 
   private lastListing?: { time: number; result: Promise<ExecResult> }
@@ -148,8 +144,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
    */
   private async refreshLegendary(): Promise<ExecResult> {
     logInfo('Refreshing Epic Games...', LogPrefix.Legendary)
-    const epicOffline = await isEpicServiceOffline()
-    if (epicOffline) {
+    if (await isEpicServiceOffline()) {
       logWarning(
         'Epic is Offline right now, cannot update game list!',
         LogPrefix.Backend
@@ -169,32 +164,19 @@ export default class LegendaryLibraryManager implements LibraryManager {
    * Refresh `installedGames` from file.
    */
   public refreshInstalled() {
-    let installed: Record<string, InstalledJsonMetadata> = {}
-    if (existsSync(legendaryInstalled)) {
-      try {
-        installed = JSON.parse(readFileSync(legendaryInstalled, 'utf-8'))
-      } catch (error) {
-        logError(
-          ['Corrupted installed.json file, cannot load installed games', error],
-          LogPrefix.Legendary
-        )
-      }
-    }
     installedGames = new Map([
-      ...Object.entries(installed),
+      ...Object.entries(
+        readLegendaryJson<InstalledJsonMetadata>('installed.json')
+      ),
       ...thirdParty.getInstalledGames()
     ])
   }
 
   async getEpicPlaytime(appName: string): Promise<number | undefined> {
-    if (!isOnline()) {
-      return
-    }
+    if (!isOnline()) return
     try {
       const auth = await LegendaryUser.getAuthToken()
-      if (!auth) {
-        return
-      }
+      if (!auth) return
       const totals = await getPlaytimeTotals(
         auth.accessToken,
         auth.accountId
@@ -270,13 +252,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
   }
 
   async syncQueuedEpicPlaytime() {
-    if (epicPlaytimeSyncQueue.has('lock')) {
-      return
-    }
-
-    if (!isOnline()) {
-      return
-    }
+    if (epicPlaytimeSyncQueue.has('lock') || !isOnline()) return
 
     const auth = await LegendaryUser.getAuthToken()
     if (!auth) {
@@ -288,9 +264,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
     }
 
     const queue = epicPlaytimeSyncQueue.get('queue', [])
-    if (queue.length === 0) {
-      return
-    }
+    if (!queue.length) return
 
     epicPlaytimeSyncQueue.set('lock', [])
     const failed: EpicPlaytimeQueueItem[] = []
@@ -343,11 +317,6 @@ export default class LegendaryLibraryManager implements LibraryManager {
     )
   }
 
-  private defaultExecResult = {
-    stderr: '',
-    stdout: ''
-  }
-
   /**
    * Get the game info of all games in the library
    *
@@ -355,18 +324,15 @@ export default class LegendaryLibraryManager implements LibraryManager {
    */
   async refresh(): Promise<ExecResult | null> {
     logInfo('Refreshing library...', LogPrefix.Legendary)
-    if (!LegendaryUser.isLoggedIn()) {
-      return this.defaultExecResult
-    }
+    const result: ExecResult = { stdout: '', stderr: '' }
+    if (!LegendaryUser.isLoggedIn()) return result
 
     await this.refreshLegendary()
     this.loadGamesInAccount()
     this.refreshInstalled()
 
-    try {
-      await this.loadAll()
-    } catch (error) {
-      logError(error, LogPrefix.Legendary)
+    if (existsSync(legendaryMetadata)) {
+      allGames.forEach((appName) => this.loadFile(appName))
     }
     const arr = Array.from(library.values())
     libraryStore.set('library', arr)
@@ -374,7 +340,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
       ['Game list updated, got', `${arr.length}`, 'games & DLCs'],
       LogPrefix.Legendary
     )
-    return this.defaultExecResult
+    return result
   }
 
   /**
@@ -405,12 +371,10 @@ export default class LegendaryLibraryManager implements LibraryManager {
   async getInstallInfo(
     appName: string,
     installPlatform: InstallPlatform,
-    options?: { retries?: number }
+    { retries = 3 }: { retries?: number } = {}
   ): Promise<LegendaryInstallInfo> {
-    const retries = options?.retries
-
     const cache = installStore.get(appName)
-    if (cache && cache.manifest) {
+    if (cache?.manifest) {
       logDebug('Using cached install info', LogPrefix.Legendary)
       return cache
     }
@@ -422,41 +386,32 @@ export default class LegendaryLibraryManager implements LibraryManager {
       '--json': true,
       '--platform': LegendaryPlatform.parse(installPlatform)
     }
-    if (await isEpicServiceOffline()) {
-      command['--offline'] = true
-    }
-    const res = await this.runRunnerCommand(command, { abortId: appName })
+    if (await isEpicServiceOffline()) command['--offline'] = true
 
-    if (res.error) {
-      logError(['Failed to get more details:', res.error], LogPrefix.Legendary)
-    }
-    try {
-      const info: LegendaryInstallInfo = JSON.parse(res.stdout)
+    for (; ; retries--) {
+      const res = await this.runRunnerCommand(command, { abortId: appName })
+      if (res.error) {
+        logError(
+          ['Failed to get more details:', res.error],
+          LogPrefix.Legendary
+        )
+      }
+      let info: LegendaryInstallInfo
+      try {
+        info = JSON.parse(res.stdout)
+      } catch (error) {
+        throw Error(
+          `Failed to parse install info for ${appName} with: ${error}`,
+          { cause: error }
+        )
+      }
       if (info.manifest) {
         installStore.set(appName, info)
         return info
-      } else {
-        const nextRetry = retries !== undefined ? retries - 1 : 3
-        if (nextRetry > 0) {
-          logWarning(
-            `Install info for ${appName} does not include manifest data. Retrying.`
-          )
-          const retriedInfo = await this.getInstallInfo(
-            appName,
-            installPlatform,
-            {
-              retries: nextRetry
-            }
-          )
-          return retriedInfo
-        } else {
-          throw Error(
-            `Install info for ${appName} does not include manifest data after 3 retries.`
-          )
-        }
       }
-    } catch (error) {
-      throw Error(`Failed to parse install info for ${appName} with: ${error}`)
+      const problem = `Install info for ${appName} does not include manifest data`
+      if (retries <= 1) throw Error(problem)
+      logWarning(`${problem}. Retrying.`, LogPrefix.Legendary)
     }
   }
 
@@ -466,13 +421,8 @@ export default class LegendaryLibraryManager implements LibraryManager {
    * @returns App names of updateable games.
    */
   async listUpdateableGames(): Promise<string[]> {
-    const isLoggedIn = LegendaryUser.isLoggedIn()
-
-    if (!isLoggedIn || !isOnline()) {
-      return []
-    }
-    const epicOffline = await isEpicServiceOffline()
-    if (epicOffline) {
+    if (!LegendaryUser.isLoggedIn() || !isOnline()) return []
+    if (await isEpicServiceOffline()) {
       logWarning(
         'Epic servers are offline, cannot check for game updates',
         LogPrefix.Backend
@@ -482,11 +432,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
 
     // The library was usually refreshed just before, with the same command
     const res = await this.listGames(60_000)
-
-    if (res.abort) {
-      return []
-    }
-
+    if (res.abort) return []
     if (res.error) {
       logError(
         ['Failed to check for game updates:', res.error],
@@ -495,92 +441,43 @@ export default class LegendaryLibraryManager implements LibraryManager {
       return []
     }
 
-    // Once we ran `legendary list`, `assets.json` will be updated with the newest
-    // game versions, and `installed.json` has our currently installed ones
-    const installedJsonFile = join(legendaryConfigPath, 'installed.json')
-    let installedJson: Record<string, InstalledJsonMetadata> = {}
-    try {
-      installedJson = JSON.parse(
-        readFileSync(installedJsonFile, { encoding: 'utf-8' })
+    // `legendary list` wrote the newest versions to `assets.json`, one list
+    // for each platform
+    const assets = readLegendaryJson<
+      { app_name: string; build_version: string }[]
+    >('assets.json')
+    const newestVersions = new Map(
+      Object.entries(assets).flatMap(([platform, games]) =>
+        games.map((game): [string, string] => [
+          `${platform}:${game.app_name}`,
+          game.build_version
+        ])
       )
-    } catch (error) {
-      logWarning(
-        ['Failed to parse games from', installedJsonFile, 'with:', error],
-        LogPrefix.Legendary
-      )
-    }
-
-    // First go through all our installed games and store their versions...
-    const installedGames: Map<string, { version: string; platform: string }> =
-      new Map()
-    for (const [appName, data] of Object.entries(installedJson)) {
-      installedGames.set(appName, {
-        version: data.version,
-        platform: data.platform
-      })
-    }
-    // ...and now go through all games in `assets.json` to get the newest version
-    // HACK: Same as above,                         ↓ this isn't always `string`, but it works for now
-    const assetsJsonFile = join(legendaryConfigPath, 'assets.json')
-    let assetsJson: Record<string, Record<string, string>[]> = {}
-    try {
-      assetsJson = JSON.parse(
-        readFileSync(assetsJsonFile, { encoding: 'utf-8' })
-      )
-    } catch (error) {
-      logWarning(
-        ['Failed to parse games from', assetsJsonFile, 'with:', error],
-        LogPrefix.Legendary
-      )
-    }
-
-    const updateableGames: string[] = []
-    for (const [platform, assets] of Object.entries(assetsJson)) {
-      installedGames.forEach(
-        ({ version: currentVersion, platform: installedPlatform }, appName) => {
-          if (installedPlatform === platform) {
-            const currentAsset = assets.find((asset) => {
-              return asset.app_name === appName
-            })
-            if (!currentAsset) {
-              logWarning(
-                [
-                  'Game with AppName',
-                  appName,
-                  'is installed but was not found on account'
-                ],
-                LogPrefix.Legendary
-              )
-              return
-            }
-            const latestVersion = currentAsset.build_version
-            if (currentVersion !== latestVersion) {
-              logDebug(
-                [
-                  'Update is available for',
-                  `${appName}:`,
-                  currentVersion,
-                  '!=',
-                  latestVersion
-                ],
-                LogPrefix.Legendary
-              )
-              updateableGames.push(appName)
-            }
-          }
-        }
-      )
-    }
-    logInfo(
-      [
-        'Found',
-        `${updateableGames.length}`,
-        'game' + (updateableGames.length !== 1 ? 's' : ''),
-        'to update'
-      ],
-      LogPrefix.Legendary
     )
-    return updateableGames
+
+    const updateable = Object.entries(
+      readLegendaryJson<InstalledJsonMetadata>('installed.json')
+    ).flatMap(([appName, { version, platform }]) => {
+      const newest = newestVersions.get(`${platform}:${appName}`)
+      if (!newest) {
+        logWarning(
+          [
+            'Game with AppName',
+            appName,
+            'is installed but was not found on account'
+          ],
+          LogPrefix.Legendary
+        )
+      }
+      if (!newest || newest === version) return []
+      logDebug(
+        ['Update is available for', `${appName}:`, version, '!=', newest],
+        LogPrefix.Legendary
+      )
+      return appName
+    })
+    logInfo(`Found ${updateable.length} game(s) to update`, LogPrefix.Legendary)
+    return updateable
   }
 
   /**
@@ -617,9 +514,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
         newBasePath: Path.parse(dirname(newPath)),
         '--skip-move': true
       },
-      {
-        abortId: appName
-      }
+      { abortId: appName }
     )
 
     if (error) {
@@ -637,17 +532,8 @@ export default class LegendaryLibraryManager implements LibraryManager {
    * @param state true if its installed, false otherwise.
    */
   installState(appName: string, state: boolean) {
-    if (state) {
-      // This assumes that fileName and appName are same.
-      // If that changes, this will break.
-      this.loadFile(appName)
-    } else {
-      // @ts-expect-error TODO: Make sure game info is loaded & appName is valid here
-      library.get(appName).is_installed = false
-      // @ts-expect-error Same as above
-      library.get(appName).install = {} as InstalledInfo
-      installedGames.delete(appName)
-    }
+    if (!state) installedGames.delete(appName)
+    this.loadFile(appName)
   }
 
   private loadGameMetadata(appName: string): GameMetadata {
@@ -656,203 +542,119 @@ export default class LegendaryLibraryManager implements LibraryManager {
   }
 
   /**
-   * Load the file completely into our in-memory library.
-   * Largely derived from legacy code.
-   *
-   * @returns True/False, whether or not the file was loaded
+   * Loads the metadata of a game into our in-memory library. Leaves out
+   * everything which is not a game for a computer.
    */
-  private loadFile(app_name: string): boolean {
-    let metadata
+  private loadFile(app_name: string) {
+    let metadata: GameMetadata['metadata']
     try {
-      const data = this.loadGameMetadata(app_name)
-      metadata = data.metadata
+      metadata = this.loadGameMetadata(app_name).metadata
     } catch (error) {
       logError(
         [`Failed to parse metadata for ${app_name}:`, error],
         LogPrefix.Legendary
       )
-      return false
-    }
-    const { namespace } = metadata
-
-    const ueCategories = ['assets', 'asset-format', 'plugins', 'projects']
-    const isUeTitle =
-      namespace === 'ue' ||
-      !!metadata.categories.find((category) =>
-        ueCategories.includes(category.path)
-      )
-
-    if (isUeTitle) {
-      return false
+      return
     }
 
     const {
+      namespace,
       description,
       shortDescription = '',
       keyImages = [],
       title,
       developer,
       dlcItemList,
-      releaseInfo,
+      releaseInfo = [],
       customAttributes,
-      categories,
+      categories = [],
       mainGameItem
     } = metadata
 
-    // skip mods from the library
-    if (categories.some(({ path }) => path === 'mods')) {
-      return false
+    // Unreal Engine content and mods
+    const ignored = ['assets', 'asset-format', 'plugins', 'projects', 'mods']
+    if (
+      namespace === 'ue' ||
+      categories.some(({ path }) => ignored.includes(path))
+    ) {
+      return
     }
 
-    // skip games that are only available for Android or iOS, obtanied from the Epic Mobile Store app
-    if (
-      releaseInfo.every((info) =>
-        info.platform?.every((plat) => plat === 'Android' || plat === 'iOS')
-      )
-    ) {
-      return false
-    }
+    // games that are only available for Android or iOS, obtained from the Epic Mobile Store app
+    const isMobileOnly = releaseInfo.every(({ platform }) =>
+      platform?.every((name) => name === 'Android' || name === 'iOS')
+    )
+    if (isMobileOnly) return
 
     if (!customAttributes) {
       logWarning(['Incomplete metadata for', app_name], LogPrefix.Legendary)
     }
+    if (!releaseInfo[0].platform) {
+      logWarning(['No platforms info for', app_name], LogPrefix.Legendary)
+    }
 
-    const dlcs: string[] = []
-    const FolderName = customAttributes?.FolderName
-    const canRunOffline = customAttributes?.CanRunOffline?.value === 'true'
     const thirdPartyManagedApp =
       customAttributes?.ThirdPartyManagedApp?.value ||
       customAttributes?.ThirdPartyManagedProvider?.value ||
       undefined
-
-    if (dlcItemList) {
-      dlcItemList.forEach((v: { releaseInfo: { appId: string }[] }) => {
-        if (v.releaseInfo && v.releaseInfo[0]) {
-          dlcs.push(v.releaseInfo[0].appId)
-        }
-      })
-    }
+    const managedBy = thirdPartyManagedApp?.toLowerCase() ?? ''
 
     const info = installedGames.get(app_name)
-    const {
-      executable,
-      version,
-      install_size,
-      install_path,
-      platform,
-      save_path
-    } = info ?? {}
-
-    const saveFolder =
-      (platform === 'Mac'
+    const installSize = Number(info?.install_size ?? 0)
+    const save_folder =
+      (info?.platform === 'Mac'
         ? customAttributes?.CloudSaveFolder_MAC?.value
         : customAttributes?.CloudSaveFolder?.value) ?? ''
-    const installFolder = FolderName ? FolderName.value : app_name
 
-    const gameBox = keyImages.find(
-      ({ type }) => type === 'DieselGameBox' || type === 'OfferImageWide'
-    )
+    const image = (...types: string[]) =>
+      keyImages.find(({ type }) => types.includes(type))?.url
+    const wide = image('DieselGameBox', 'OfferImageWide')
+    const tall = image('DieselGameBoxTall', 'OfferImageTall')
 
-    const gameBoxTall = keyImages.find(
-      ({ type }) => type === 'DieselGameBoxTall' || type === 'OfferImageTall'
-    )
-
-    const gameBoxStore = keyImages.find(
-      ({ type }) => type === 'DieselStoreFrontTall'
-    )
-
-    const logo = keyImages.find(({ type }) => type === 'DieselGameBoxLogo')
-
-    const art_cover = gameBox ? gameBox.url : undefined
-    const art_logo = logo ? logo.url : undefined
-    const art_square = gameBoxTall ? gameBoxTall.url : undefined
-    const art_square_front = gameBoxStore ? gameBoxStore.url : undefined
-
-    const is_dlc = Boolean(metadata.mainGameItem)
-
-    const convertedSize = install_size ? getFileSize(Number(install_size)) : '0'
-    const installSizeBytes = install_size ? Number(install_size) : 0
-
-    if (releaseInfo && !releaseInfo[0].platform) {
-      logWarning(['No platforms info for', app_name], LogPrefix.Legendary)
-    }
-
-    let metadataPlatform: LegendaryInstallPlatform[] = []
-    // some DLCs don't have a platform value
-    if (releaseInfo[0].platform) {
-      metadataPlatform = releaseInfo[0].platform
-    } else if (mainGameItem && mainGameItem.releaseInfo[0].platform) {
-      // when there's no platform, the DLC might reference the base game with the info
-      metadataPlatform = mainGameItem.releaseInfo[0].platform
-    }
+    // some DLCs have no platforms, but might reference the base game with them
+    const platforms: LegendaryInstallPlatform[] =
+      releaseInfo[0].platform ?? mainGameItem?.releaseInfo[0]?.platform ?? []
 
     library.set(app_name, {
       app_name,
-      art_cover: art_cover || art_square || fallBackImage,
-      art_logo,
-      art_square: art_square || art_square_front || art_cover || fallBackImage,
-      cloud_save_enabled: Boolean(saveFolder),
+      art_cover: wide || tall || fallBackImage,
+      art_logo: image('DieselGameBoxLogo'),
+      art_square:
+        tall || image('DieselStoreFrontTall') || wide || fallBackImage,
+      cloud_save_enabled: Boolean(save_folder),
       developer,
       extra: {
-        about: {
-          description,
-          shortDescription
-        },
+        about: { description, shortDescription },
         reqs: [],
         storeUrl: formatEpicStoreUrl(title)
       },
       dlcList: dlcItemList,
-      folder_name: installFolder,
+      folder_name: customAttributes?.FolderName?.value ?? app_name,
       install: {
-        executable,
-        install_path,
-        install_size: convertedSize,
-        install_size_bytes: installSizeBytes,
-        is_dlc,
-        version,
-        platform
+        executable: info?.executable,
+        install_path: info?.install_path,
+        install_size: installSize ? getFileSize(installSize) : '0',
+        install_size_bytes: installSize,
+        is_dlc: Boolean(mainGameItem),
+        version: info?.version,
+        platform: info?.platform
       },
       is_installed: info !== undefined,
       namespace,
       is_mac_native: info
-        ? platform === 'Mac'
-        : metadataPlatform.includes('Mac'),
-      save_folder: saveFolder,
-      save_path,
+        ? info.platform === 'Mac'
+        : platforms.includes('Mac'),
+      save_folder,
+      save_path: info?.save_path,
       title,
-      canRunOffline,
+      canRunOffline: customAttributes?.CanRunOffline?.value === 'true',
       thirdPartyManagedApp,
-      isEAManaged:
-        !!thirdPartyManagedApp &&
-        ['origin', 'the ea app'].includes(thirdPartyManagedApp.toLowerCase()),
-      isUbisoftManaged:
-        !!thirdPartyManagedApp &&
-        'ubisoftconnect' == thirdPartyManagedApp.toLowerCase(),
+      isEAManaged: ['origin', 'the ea app'].includes(managedBy),
+      isUbisoftManaged: managedBy === 'ubisoftconnect',
       is_linux_native: false,
       runner: 'legendary',
       store_url: formatEpicStoreUrl(title)
     })
-
-    return true
-  }
-
-  /**
-   * Fully loads all files in library into memory.
-   *
-   * @returns App names of loaded files.
-   */
-  private async loadAll(): Promise<string[]> {
-    if (existsSync(legendaryMetadata)) {
-      const loadedFiles: string[] = []
-      allGames.forEach((appName) => {
-        const wasLoaded = this.loadFile(appName)
-        if (wasLoaded) {
-          loadedFiles.push(appName)
-        }
-      })
-      return loadedFiles
-    }
-    return []
   }
 
   /**
@@ -880,8 +682,9 @@ export default class LegendaryLibraryManager implements LibraryManager {
     // so they are added here instead of through `LegendaryCommand`.
     // Unset (0) keeps Legendary's own default of 10 seconds
     const { legendaryApiTimeout = 0 } = GlobalConfig.get().getSettings()
-    if (legendaryApiTimeout > 0)
+    if (legendaryApiTimeout > 0) {
       commandParts.unshift('-A', legendaryApiTimeout.toString())
+    }
 
     return callRunner(
       commandParts,
@@ -892,20 +695,16 @@ export default class LegendaryLibraryManager implements LibraryManager {
 
   async getGameOverride(): Promise<GameOverride> {
     const cached = gamesOverrideStore.get('gamesOverride')
-    if (cached) {
-      return cached
-    }
+    if (cached) return cached
 
     try {
-      const response = await axiosClient.get<ResponseDataLegendaryAPI>(
+      const {
+        data: { game_overrides }
+      } = await axiosClient.get<ResponseDataLegendaryAPI>(
         'https://heroic.legendary.gl/v1/version.json'
       )
-
-      if (response.data.game_overrides) {
-        gamesOverrideStore.set('gamesOverride', response.data.game_overrides)
-      }
-
-      return response.data.game_overrides
+      if (game_overrides) gamesOverrideStore.set('gamesOverride', game_overrides)
+      return game_overrides
     } catch (error) {
       logWarning(['Error fetching Legendary API:', error], LogPrefix.Legendary)
       throw error
@@ -927,19 +726,11 @@ export default class LegendaryLibraryManager implements LibraryManager {
         return []
       }
 
-      const list = Object.keys(response.data)
-      const sdlList: SelectiveDownload[] = []
-
-      list.forEach((key) => {
-        const { name, description, tags } = response.data[key]
-        if (key === '__required') {
-          sdlList.unshift({ name, description, tags, required: true })
-        } else {
-          sdlList.push({ name, description, tags })
-        }
-      })
-
-      return sdlList
+      const { __required, ...others } = response.data
+      return [
+        ...(__required ? [{ ...__required, required: true }] : []),
+        ...Object.values(others)
+      ]
     } catch (error) {
       logWarning(
         ['Error fetching Selective Download data for', appName, error],
@@ -986,18 +777,15 @@ export default class LegendaryLibraryManager implements LibraryManager {
     const { error, stderr, stdout } = await this.runRunnerCommand(command, {
       abortId: 'toggle-sync'
     })
-
-    if (error) {
-      logError(['Failed to toggle EGS-Sync', error], LogPrefix.Legendary)
+    if (error || /error/i.test(stderr)) {
+      logError(
+        ['Failed to toggle EGS-Sync', error ?? stderr],
+        LogPrefix.Legendary
+      )
       return 'Error'
-    } else {
-      logInfo(`${stdout}`, LogPrefix.Legendary)
-      if (stderr.includes('ERROR') || stderr.includes('error')) {
-        logError(`${stderr}`, LogPrefix.Legendary)
-        return 'Error'
-      }
-      return `${stdout} - ${stderr}`
     }
+    logInfo(stdout, LogPrefix.Legendary)
+    return `${stdout} - ${stderr}`
   }
 
   /*

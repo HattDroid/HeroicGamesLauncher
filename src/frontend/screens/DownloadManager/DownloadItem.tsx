@@ -29,7 +29,7 @@ import {
   Tooltip
 } from 'frontend/components/UI'
 import { getIntlLocale, getStoreName } from 'frontend/helpers'
-import { handleStopInstallation } from 'frontend/helpers/library'
+import { openStopInstallationDialog } from 'frontend/helpers/stopInstallation'
 import { pressable } from 'frontend/helpers/pressable'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
@@ -123,15 +123,17 @@ export default function DownloadItem({
     if (!isCurrent && !waitingPaused) {
       window.api.removeFromDMQueue(appName)
     } else {
-      handleStopInstallation(
+      openStopInstallationDialog({
         appName,
         path,
         t,
         progress,
-        runner,
         showDialogModal,
-        waitingPaused
-      )
+        api: window.api,
+        storage: localStorage,
+        queued: waitingPaused,
+        isUpdate: type === 'update'
+      })
     }
   }
 

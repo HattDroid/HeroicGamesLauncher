@@ -31,49 +31,29 @@ const artworkAttempts = new Set<string>()
 const isMacHost = process.platform === 'darwin'
 const isLinuxHost = process.platform === 'linux'
 
-function platformMatches(
-  variant: HumbleDownloadVariant,
-  platform: HumbleInstallPlatform
-): boolean {
-  const value = variant.platform?.toLowerCase()
-  if (platform === 'osx') {
-    return value === 'mac' || value === 'osx'
-  }
-  if (platform === 'linux') {
-    return value === 'linux'
-  }
-  return value === 'windows'
+const PLATFORMS: Record<string, HumbleInstallPlatform | undefined> = {
+  windows: 'windows',
+  mac: 'osx',
+  osx: 'osx',
+  linux: 'linux'
 }
 
-function variantPlatform(
-  variant: HumbleDownloadVariant
-): HumbleInstallPlatform {
-  const value = variant.platform?.toLowerCase()
-  if (value === 'mac' || value === 'osx') return 'osx'
-  if (value === 'linux') return 'linux'
-  return 'windows'
-}
-
-function hasVariant(
-  item: HumbleLibraryItem,
+const findVariant = (
+  { downloads }: HumbleLibraryItem,
   platform: HumbleInstallPlatform
-): boolean {
-  return item.downloads.some((variant) => platformMatches(variant, platform))
-}
+) =>
+  downloads.find(
+    (variant) => PLATFORMS[variant.platform?.toLowerCase() ?? ''] === platform
+  )
 
 function defaultPlatform(item: HumbleLibraryItem): HumbleInstallPlatform {
-  if (isMacHost && hasVariant(item, 'osx')) return 'osx'
-  if (isLinuxHost && hasVariant(item, 'linux')) return 'linux'
+  if (isMacHost && findVariant(item, 'osx')) return 'osx'
+  if (isLinuxHost && findVariant(item, 'linux')) return 'linux'
   return 'windows'
 }
 
-function isInstallable(item: HumbleLibraryItem): boolean {
-  return (
-    hasVariant(item, 'windows') ||
-    (isMacHost && hasVariant(item, 'osx')) ||
-    (isLinuxHost && hasVariant(item, 'linux'))
-  )
-}
+const isInstallable = (item: HumbleLibraryItem) =>
+  !!(findVariant(item, 'windows') ?? findVariant(item, defaultPlatform(item)))
 
 const STRUCT_PRIORITY: Record<HumbleInstallPlatform, string[]> = {
   windows: ['.zip', '.exe', '.msi'],
@@ -91,86 +71,37 @@ const STRUCT_PRIORITY: Record<HumbleInstallPlatform, string[]> = {
   ]
 }
 
-const KNOWN_EXTENSIONS = [
-  '.tar.gz',
-  '.tar.xz',
-  '.tar.bz2',
-  '.appimage',
-  '.dmg',
-  '.pkg',
-  '.mpkg',
-  '.msi',
-  '.zip',
-  '.exe',
-  '.sh',
-  '.deb',
-  '.rpm',
-  '.tar'
-]
-
-function structExtension(struct: HumbleDownloadFile): string {
-  const name = (struct.url?.web || struct.name || '').toLowerCase()
-  return KNOWN_EXTENSIONS.find((extension) => name.endsWith(extension)) ?? ''
-}
-
 function pickStruct(
-  variant: HumbleDownloadVariant,
+  { downloadStruct = [] }: HumbleDownloadVariant,
   platform: HumbleInstallPlatform
 ): HumbleDownloadFile | undefined {
-  const structs = variant.downloadStruct ?? []
-  const priority = STRUCT_PRIORITY[platform] ?? []
-  let selected: HumbleDownloadFile | undefined
-  let selectedIndex = priority.length
-
-  for (const struct of structs) {
-    const index = priority.indexOf(structExtension(struct))
-    if (index >= 0 && index < selectedIndex) {
-      selected = struct
-      selectedIndex = index
-    }
+  const nameOf = ({ url, name }: HumbleDownloadFile) =>
+    (url?.web || name || '').toLowerCase()
+  for (const extension of STRUCT_PRIORITY[platform]) {
+    const struct = downloadStruct.find((file) =>
+      nameOf(file).endsWith(extension)
+    )
+    if (struct) return struct
   }
-
-  return selected ?? structs[0]
+  return downloadStruct[0]
 }
 
-function pickVariant(
-  item: HumbleLibraryItem,
-  platform: HumbleInstallPlatform = 'windows'
-): { variant: HumbleDownloadVariant; struct: HumbleDownloadFile } | undefined {
-  let variant = item.downloads.find((entry) => platformMatches(entry, platform))
-
-  if (!variant) {
-    const fallback = defaultPlatform(item)
-    if (fallback !== platform) {
-      variant = item.downloads.find((entry) => platformMatches(entry, fallback))
-    }
+/** The download for a platform, or for the one of this computer */
+function pickVariant(item: HumbleLibraryItem, platform: HumbleInstallPlatform) {
+  for (const candidate of [platform, defaultPlatform(item)]) {
+    const variant = findVariant(item, candidate)
+    if (!variant) continue
+    const struct = pickStruct(variant, candidate)
+    return struct && { variant, struct }
   }
-
-  if (!variant) {
-    return undefined
-  }
-
-  const struct = pickStruct(variant, variantPlatform(variant))
-  if (!struct) {
-    return undefined
-  }
-  return { variant, struct }
+  return
 }
 
 function buildGameInfo(appName: string): GameInfo | undefined {
   const item = libraryItems.get(appName)
-  if (!item) {
-    return undefined
-  }
-
   const installed = installedGames.get(appName)
-  const preferred = pickVariant(
-    item,
-    installed?.platform ?? defaultPlatform(item)
-  )
-  if (!preferred) {
-    return undefined
-  }
+  if (!item || !pickVariant(item, installed?.platform ?? defaultPlatform(item)))
+    return
 
   const description = item.subTitle || item.title
   const artwork = gridImageCache.get(appName) ?? ''
@@ -196,8 +127,8 @@ function buildGameInfo(appName: string): GameInfo | undefined {
         }
       : { is_dlc: false },
     is_installed: Boolean(installed),
-    is_mac_native: isMacHost && hasVariant(item, 'osx'),
-    is_linux_native: isLinuxHost && hasVariant(item, 'linux'),
+    is_mac_native: isMacHost && !!findVariant(item, 'osx'),
+    is_linux_native: isLinuxHost && !!findVariant(item, 'linux'),
     save_folder: '',
     canRunOffline: true,
     title: item.title,
@@ -213,6 +144,9 @@ function buildGameInfo(appName: string): GameInfo | undefined {
   }
 }
 
+const saveInstalled = () =>
+  installedStore.set('installed', [...installedGames.values()])
+
 function persistLibrary() {
   libraryStore.set('games', Array.from(library.values()))
 }
@@ -221,9 +155,7 @@ function rebuildLibrary() {
   library.clear()
   for (const appName of libraryItems.keys()) {
     const info = buildGameInfo(appName)
-    if (info) {
-      library.set(appName, info)
-    }
+    if (info) library.set(appName, info)
   }
   persistLibrary()
 }
@@ -231,9 +163,7 @@ function rebuildLibrary() {
 function loadItems(items: HumbleLibraryItem[]) {
   libraryItems.clear()
   for (const item of items) {
-    if (isInstallable(item)) {
-      libraryItems.set(item.contentId, item)
-    }
+    if (isInstallable(item)) libraryItems.set(item.contentId, item)
   }
   rebuildLibrary()
 }
@@ -272,32 +202,27 @@ function repairInstalledExecutables() {
   }
 
   if (changed) {
-    installedStore.set('installed', Array.from(installedGames.values()))
+    saveInstalled()
     rebuildLibrary()
   }
 }
 
 export function loadState() {
   installedGames.clear()
-
   const installed = installedStore.get('installed', [])
-  const legacyInstalled = configStore.get_nodefault('installed')
-  if (!installed.length && legacyInstalled?.length) {
-    installedStore.set('installed', legacyInstalled)
+  // They were kept somewhere else before
+  const legacy = configStore.get_nodefault('installed')
+  const useLegacy = !installed.length && !!legacy?.length
+  for (const item of useLegacy ? legacy : installed) {
+    installedGames.set(item.app_name, item)
+  }
+  if (useLegacy) {
+    saveInstalled()
     configStore.delete('installed')
-    for (const item of legacyInstalled) {
-      installedGames.set(item.app_name, item)
-    }
-  } else {
-    for (const item of installed) {
-      installedGames.set(item.app_name, item)
-    }
   }
 
   const cached = itemsCache.get('items')
-  if (cached) {
-    loadItems(cached)
-  }
+  if (cached) loadItems(cached)
 
   repairInstalledExecutables()
 
@@ -323,7 +248,7 @@ export async function refreshLibrary(): Promise<void> {
         [`Could not load Humble downloads for ${item.title}:`, error],
         LogPrefix.HumbleBundle
       )
-      return undefined
+      return libraryItems.get(item.contentId)
     }
   })
   const detailed = loaded.filter((item) => item !== undefined)
@@ -351,19 +276,17 @@ export function getInstalled(appName: string): HumbleInstalledInfo | undefined {
 
 export function persistInstalled(info: HumbleInstalledInfo) {
   installedGames.set(info.app_name, info)
-  installedStore.set('installed', Array.from(installedGames.values()))
+  saveInstalled()
 }
 
 export function removeInstalled(appName: string) {
   installedGames.delete(appName)
-  installedStore.set('installed', Array.from(installedGames.values()))
+  saveInstalled()
 }
 
 export function updateLibraryEntry(appName: string) {
   const info = buildGameInfo(appName)
-  if (info) {
-    library.set(appName, info)
-  }
+  if (info) library.set(appName, info)
   persistLibrary()
 }
 
@@ -409,36 +332,22 @@ export function changeInstallPath(appName: string, newPath: string) {
 }
 
 export function listUpdateableGames(): string[] {
-  const updates: string[] = []
-  for (const [appName, installed] of installedGames.entries()) {
-    const item = libraryItems.get(appName)
-    if (!item) {
-      continue
-    }
-    const preferred = pickVariant(item, installed.platform)
-    if (preferred?.struct.md5 && preferred.struct.md5 !== installed.md5) {
-      updates.push(appName)
-    }
-  }
-  return updates
+  return [...installedGames.values()]
+    .filter(({ app_name, platform, md5 }) => {
+      const newest = getDownloadForApp(app_name, platform)?.struct.md5
+      return newest && newest !== md5
+    })
+    .map(({ app_name }) => app_name)
 }
 
 export function getInstallInfo(
   appName: string,
   installPlatform?: InstallPlatform | HumbleInstallPlatform
 ): InstallInfo | undefined {
-  const item = libraryItems.get(appName)
-  if (!item) {
-    return undefined
-  }
-
-  const platform = toHumblePlatform(installPlatform)
-  const preferred = pickVariant(item, platform)
-  if (!preferred) {
-    return undefined
-  }
-
-  const downloadSize = preferred.struct.fileSize || 0
+  const download = getDownloadForApp(appName, toHumblePlatform(installPlatform))
+  if (!download) return
+  const { item, struct } = download
+  const downloadSize = struct.fileSize || 0
 
   return {
     manifest: {
@@ -448,7 +357,7 @@ export function getInstallInfo(
     },
     game: {
       id: appName,
-      version: preferred.struct.md5?.slice(0, 8) || '',
+      version: struct.md5?.slice(0, 8) || '',
       cloud_saves_supported: false,
       external_activation: '',
       app_name: appName,
@@ -467,30 +376,13 @@ export function getDownloadForApp(
   platform: HumbleInstallPlatform
 ) {
   const item = libraryItems.get(appName)
-  if (!item) {
-    return undefined
-  }
-  const preferred = pickVariant(item, platform)
-  if (!preferred) {
-    return undefined
-  }
-  return { item, ...preferred }
+  const picked = item && pickVariant(item, platform)
+  return picked && { item, ...picked }
 }
 
-export function toHumblePlatform(
-  platform?: InstallPlatform | HumbleInstallPlatform
-): HumbleInstallPlatform {
-  switch (`${platform ?? ''}`.toLowerCase()) {
-    case 'mac':
-    case 'osx':
-    case 'darwin':
-      return 'osx'
-    case 'linux':
-      return 'linux'
-    default:
-      return 'windows'
-  }
-}
+export const toHumblePlatform = (
+  platform: InstallPlatform | HumbleInstallPlatform = 'windows'
+) => PLATFORMS[platform.toLowerCase()] ?? 'windows'
 
 export function logMissingItem(appName: string) {
   logError(['Could not find Humble item', appName], LogPrefix.HumbleBundle)
@@ -503,16 +395,12 @@ async function enrichArtwork() {
       !artworkAttempts.has(item.contentId)
   )
 
-  if (!pending.length) {
-    return
-  }
+  if (!pending.length) return
 
   await mapLimit(pending, 4, async (item) => {
     artworkAttempts.add(item.contentId)
     const image = await findCover(item.title)
-    if (image) {
-      gridImageCache.set(item.contentId, image)
-    }
+    if (image) gridImageCache.set(item.contentId, image)
   })
 
   rebuildLibrary()

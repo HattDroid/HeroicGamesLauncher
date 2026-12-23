@@ -18,6 +18,7 @@ import { cpSync, existsSync, readFileSync, writeFileSync } from 'graceful-fs'
 import { installStore, libraryStore } from './electronStores'
 import { getFileSize, getNileBin, removeSpecialcharacters } from 'backend/utils'
 import { callRunner } from 'backend/launcher'
+import { isOnline } from 'backend/online_monitor'
 import { dirname, join } from 'path'
 import { app } from 'electron'
 import { NileUser } from './user'
@@ -61,14 +62,11 @@ export default class NileLibraryManager implements LibraryManager {
       }
     }
 
-    this.refresh()
+    void this.refresh()
   }
 
   getGame(id: string): NileGame {
-    const cached = this.gameCache.get(id)
-    if (cached) return cached
-
-    const game = new NileGame(id)
+    const game = this.gameCache.get(id) ?? new NileGame(id)
     this.gameCache.set(id, game)
     return game
   }
@@ -77,79 +75,62 @@ export default class NileLibraryManager implements LibraryManager {
    * Loads all the user's games into `library`
    */
   loadGamesInAccount() {
-    if (!existsSync(nileLibrary)) {
-      return
-    }
-    const libraryJSON: NileGameInfo[] = JSON.parse(
-      readFileSync(nileLibrary, 'utf-8')
-    )
-    libraryJSON.forEach((game) => {
-      const { product } = game
-      const { title, productDetail } = product
-      const {
-        details: {
-          shortDescription,
-          developer,
-          genres,
-          releaseDate,
-          backgroundUrl1,
-          backgroundUrl2,
-          logoUrl,
-          screenshots
-        },
-        iconUrl
-      } = productDetail
+    for (const { product } of this.readList<NileGameInfo>(nileLibrary)) {
+      const { id, title, productDetail } = product
+      const { details, iconUrl } = productDetail
+      const { backgroundUrl1, backgroundUrl2 } = details
+      const info = this.installedGames.get(id)
+      // For some time size was undefined in installed.json
+      const size = info?.size ?? 0
 
-      const info = this.installedGames.get(product.id)
-      // Create save folder name like nile
-      const safeFolderName = removeSpecialcharacters(title ?? '')
-      this.library.set(product.id, {
-        app_name: product.id,
+      this.library.set(id, {
+        app_name: id,
         art_cover: backgroundUrl2 || iconUrl,
-        art_logo: logoUrl,
+        art_logo: details.logoUrl,
         art_background: backgroundUrl1 || backgroundUrl2,
         art_square: iconUrl,
         canRunOffline: true, // Amazon Games only has offline games
         install: info
           ? {
               install_path: info.path,
-              // For some time size was undefined in installed.json, that's why we
-              // need to keep this fallback to 0
-              install_size: getFileSize(info.size ?? 0),
-              install_size_bytes: info.size ?? 0,
+              install_size: getFileSize(size),
+              install_size_bytes: size,
               version: info.version,
               platform: 'Windows' // Amazon Games only supports Windows
             }
           : {},
-        folder_name: safeFolderName,
+        // The same name nile uses for the folder
+        folder_name: removeSpecialcharacters(title ?? ''),
         is_installed: info !== undefined,
         runner: 'nile',
         title: title ?? '???',
-        description: shortDescription,
-        developer,
+        description: details.shortDescription,
+        developer: details.developer,
         extra: {
           reqs: [],
-          genres,
-          releaseDate,
-          screenshots: getUrlScreenshots(screenshots)
+          genres: details.genres,
+          releaseDate: details.releaseDate,
+          screenshots: getUrlScreenshots(details.screenshots)
         },
         is_linux_native: false,
         is_mac_native: false
       })
-    })
+    }
   }
 
-  private readInstalled(): NileInstallMetadataInfo[] {
-    if (!existsSync(nileInstalled)) return []
+  /** Reads one of the lists nile keeps */
+  private readList<T>(file: string): T[] {
+    if (!existsSync(file)) return []
     try {
-      return JSON.parse(readFileSync(nileInstalled, 'utf-8'))
+      return JSON.parse(readFileSync(file, 'utf-8'))
     } catch (error) {
-      logError(
-        ['Corrupted installed.json file, cannot load installed games', error],
-        LogPrefix.Nile
-      )
+      logError([`Failed to read ${file}:`, error], LogPrefix.Nile)
       return []
     }
+  }
+
+  private readInstalled() {
+    return this.readList<NileInstallMetadataInfo>(nileInstalled)
   }
 
   /**
@@ -181,17 +162,13 @@ export default class NileLibraryManager implements LibraryManager {
     const fuelJSONPath = join(basePath, 'fuel.json')
     logDebug(['fuel.json path:', fuelJSONPath], LogPrefix.Nile)
 
-    if (!existsSync(fuelJSONPath)) {
-      return null
-    }
-
+    if (!existsSync(fuelJSONPath)) return null
     try {
       return JSON5.parse(readFileSync(fuelJSONPath, 'utf-8'))
     } catch (error) {
       logError(['Could not read', `${fuelJSONPath}:`, error], LogPrefix.Nile)
+      return null
     }
-
-    return null
   }
 
   /**
@@ -200,48 +177,20 @@ export default class NileLibraryManager implements LibraryManager {
    * @returns App names of updateable games.
    */
   async listUpdateableGames(): Promise<string[]> {
-    if (!NileUser.isLoggedIn()) {
-      return []
-    }
+    if (!NileUser.isLoggedIn()) return []
     logInfo('Looking for updates...', LogPrefix.Nile)
 
-    const { stdout: output } = await this.runRunnerCommand(
-      ['list-updates', '--json'],
-      { abortId: 'nile-list-updates' }
-    )
+    const { stdout } = await this.runRunnerCommand(['list-updates', '--json'], {
+      abortId: 'nile-list-updates'
+    })
+    // Without installed games there is no output at all
+    if (!stdout) return []
 
-    if (!output) {
-      /*
-       * Nothing installed: nothing to update, output will be empty and JSON.parse can't
-       * handle empty strings (they aren't proper JSON).
-       */
-      return []
-    }
-
-    const updates: string[] = JSON.parse(output)
+    const updates: string[] = JSON.parse(stdout)
     if (updates.length) {
       logInfo(['Found', `${updates.length}`, 'games to update'], LogPrefix.Nile)
     }
     return updates
-  }
-
-  /**
-   * Refresh games in the user's library
-   */
-  private async refreshNile(): Promise<ExecResult> {
-    logInfo('Refreshing Amazon Games...', LogPrefix.Nile)
-
-    const res = await this.runRunnerCommand(['library', 'sync'], {
-      abortId: 'nile-refresh'
-    })
-
-    if (res.error) {
-      logError(['Failed to refresh library:', res.error], LogPrefix.Nile)
-    }
-    return {
-      stderr: '',
-      stdout: ''
-    }
   }
 
   getInstallMetadata(appName: string): NileInstallMetadataInfo | undefined {
@@ -257,34 +206,30 @@ export default class NileLibraryManager implements LibraryManager {
     )
   }
 
-  private defaultExecResult = {
-    stderr: '',
-    stdout: ''
-  }
-
-  /**
-   * Get the game info of all games in the library
-   *
-   * @returns Array of objects.
-   */
+  /** Reads the games from Amazon and from disk */
   async refresh(): Promise<ExecResult | null> {
-    if (!NileUser.isLoggedIn()) {
-      return this.defaultExecResult
-    }
+    const result: ExecResult = { stdout: '', stderr: '' }
+    if (!NileUser.isLoggedIn()) return result
     logInfo('Refreshing library...', LogPrefix.Nile)
 
-    this.refreshNile()
+    if (isOnline()) {
+      const { error } = await this.runRunnerCommand(['library', 'sync'], {
+        abortId: 'nile-refresh'
+      })
+      if (error) {
+        logError(['Failed to refresh library:', error], LogPrefix.Nile)
+      }
+    }
     this.refreshInstalled()
     this.loadGamesInAccount()
 
-    const arr = Array.from(this.library.values())
-    libraryStore.set('library', arr)
+    const games = [...this.library.values()]
+    libraryStore.set('library', games)
     logInfo(
-      ['Game list updated, got', `${arr.length}`, 'games'],
+      ['Game list updated, got', `${games.length}`, 'games'],
       LogPrefix.Nile
     )
-
-    return this.defaultExecResult
+    return result
   }
 
   /**
@@ -295,12 +240,8 @@ export default class NileLibraryManager implements LibraryManager {
    * @returns GameInfo
    */
   getGameInfo(appName: string, forceReload = false): GameInfo | undefined {
-    if (!forceReload) {
-      const gameInMemory = this.library.get(appName)
-      if (gameInMemory) {
-        return gameInMemory
-      }
-    }
+    const loaded = this.library.get(appName)
+    if (loaded && !forceReload) return loaded
 
     logInfo(['Loading', appName, 'from metadata files'], LogPrefix.Nile)
     this.refreshInstalled()
@@ -312,7 +253,6 @@ export default class NileLibraryManager implements LibraryManager {
         ['Could not find game with id', appName, `in user's library`],
         LogPrefix.Nile
       )
-      return
     }
     return game
   }
@@ -331,63 +271,39 @@ export default class NileLibraryManager implements LibraryManager {
     this.refreshInstalled()
 
     const game = this.library.get(appName)
+    if (!game) {
+      logError(['Could not find game with id', appName], LogPrefix.Nile)
+    }
+    const metadata = this.installedGames.get(appName)
+    let download_size = 0
     if (game) {
-      const metadata = this.installedGames.get(appName)
-      // Get size info from Nile
-      const { stdout: output } = await this.runRunnerCommand(
+      const { stdout } = await this.runRunnerCommand(
         ['install', '--info', '--json', appName],
         { abortId: appName }
       )
-
-      const { download_size }: NileGameDownloadInfo = JSON.parse(output)
-      const installInfo = {
-        game: {
-          id: appName,
-          path: '',
-          version: '',
-          launch_options: [],
-          owned_dlc: [],
-          app_name: game.app_name,
-          cloud_saves_supported: false,
-          external_activation: '',
-          is_dlc: false,
-          platform_versions: {
-            Windows: metadata?.version ?? ''
-          },
-          title: game.title,
-          ...metadata
-        },
-        manifest: {
-          download_size,
-          disk_size: download_size
-        }
-      }
-      installStore.set(appName, installInfo)
-      return installInfo
+      const info: NileGameDownloadInfo = JSON.parse(stdout)
+      download_size = info.download_size
     }
 
-    logError(['Could not find game with id', appName], LogPrefix.Nile)
-    return {
+    const installInfo: NileInstallInfo = {
       game: {
-        app_name: '',
-        cloud_saves_supported: false,
-        external_activation: '',
-        id: '',
-        is_dlc: false,
+        id: game ? appName : '',
+        path: '',
+        version: '',
         launch_options: [],
         owned_dlc: [],
-        path: '',
-        platform_versions: {
-          Windows: ''
-        },
-        title: '',
-        version: ''
+        app_name: game?.app_name ?? '',
+        cloud_saves_supported: false,
+        external_activation: '',
+        is_dlc: false,
+        platform_versions: { Windows: metadata?.version ?? '' },
+        title: game?.title ?? '',
+        ...metadata
       },
-      manifest: {
-        disk_size: 0,
-        download_size: 0
-      }
+      manifest: { download_size, disk_size: download_size }
     }
+    if (game) installStore.set(appName, installInfo)
+    return installInfo
   }
 
   /**
@@ -397,42 +313,20 @@ export default class NileLibraryManager implements LibraryManager {
    * @param newPath
    */
   async changeGameInstallPath(appName: string, newAppPath: string) {
-    const libraryGameInfo = this.library.get(appName)
-    if (libraryGameInfo) libraryGameInfo.install.install_path = newAppPath
-    else {
-      logWarning(
-        `library game info not found in changeGameInstallPath for ${appName}`,
-        LogPrefix.Nile
-      )
-    }
-
-    this.updateInstalledPathInJSON(appName, newAppPath)
-  }
-
-  private updateInstalledPathInJSON(appName: string, newAppPath: string) {
     // Make sure we get the latest installed info
     this.refreshInstalled()
 
-    const installedGameInfo = this.installedGames.get(appName)
-    if (installedGameInfo) installedGameInfo.path = newAppPath
-    else {
-      logWarning(
-        `installed game info not found in changeGameInstallPath for ${appName}`,
-        LogPrefix.Nile
-      )
-    }
-
-    if (!existsSync(nileInstalled)) {
-      logError(
-        ['Could not find installed.json in', nileInstalled],
-        LogPrefix.Nile
-      )
+    const game = this.library.get(appName)
+    const installed = this.installedGames.get(appName)
+    if (game) game.install.install_path = newAppPath
+    if (!installed) {
+      logError(['No install data of', appName, 'found'], LogPrefix.Nile)
       return
     }
-
+    installed.path = newAppPath
     writeFileSync(
       nileInstalled,
-      JSON.stringify(Array.from(this.installedGames.values())),
+      JSON.stringify([...this.installedGames.values()]),
       'utf-8'
     )
     logInfo(
@@ -464,18 +358,13 @@ export default class NileLibraryManager implements LibraryManager {
 
   async runRunnerCommand(
     commandParts: string[],
-    options?: CallRunnerOptions
+    options: CallRunnerOptions = {}
   ): Promise<ExecResult> {
     const { dir, bin } = getNileBin()
 
     // Set NILE_CONFIG_PATH to a custom, Zero-specific location so user-made
     // changes to Nile's main config file don't affect us
-    if (!options) {
-      options = {}
-    }
-    if (!options.env) {
-      options.env = {}
-    }
+    options.env ??= {}
     options.env.NILE_CONFIG_PATH = dirname(nileConfigPath)
 
     return callRunner(

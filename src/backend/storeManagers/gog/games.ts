@@ -21,6 +21,7 @@ import {
   ExecResult,
   InstallArgs,
   InstalledInfo,
+  InstallPlatform,
   LaunchOption,
   GameAchievement,
   CloudSyncReason,
@@ -56,17 +57,13 @@ import {
 import setup from './setup'
 import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'
 import shlex from 'shlex'
-import {
-  GOGCloudSavesLocation,
-  GogInstallPlatform,
-  UserData
-} from 'common/types/gog'
+import { GOGCloudSavesLocation, GogInstallPlatform } from 'common/types/gog'
 import { t } from 'i18next'
 import { dialog } from 'electron'
 import { showDialogBoxModalAuto } from '../../dialog/dialog'
 import { sendFrontendMessage } from '../../ipc'
 import { getGogScreenshots } from '../storeManagerCommon/screenshots'
-import { Game, RemoveArgs } from 'common/types/game_manager'
+import { Game, InstallResult, RemoveArgs } from 'common/types/game_manager'
 import { getWineFlagsArray } from 'backend/utils/compatibility_layers'
 import axios, { AxiosError, AxiosResponse } from 'axios'
 import { isOnline, runOnceWhenOnline } from 'backend/online_monitor'
@@ -81,10 +78,21 @@ import { installLanguageArgs } from './metadata'
 import {
   DownloadProgress,
   getAppSettings,
+  launchParameters,
   missingGameInfo,
+  overrideExeArgs,
   prepareStoreLaunch
 } from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
+
+const REDMOD_ID = '1597316373'
+
+const uninstallArgs = (productId: string) => [
+  '/VERYSILENT',
+  `/ProductId=${productId}`,
+  '/galaxyclient',
+  '/KEEPSAVES'
+]
 
 const promptGogSaveConflict = async (
   title: string
@@ -113,6 +121,10 @@ export default class GOGGame implements Game {
 
   private readonly progress: DownloadProgress
 
+  private get library() {
+    return libraryManagerMap['gog']
+  }
+
   constructor(id: string) {
     this.id = id
     this.progress = new DownloadProgress(id, 'gog', LogPrefix.Gog)
@@ -125,10 +137,10 @@ export default class GOGGame implements Game {
     else if (isLinux && gameInfo.is_linux_native) targetPlatform = 'linux'
 
     const [productInfo, gamesData] = await Promise.all([
-      libraryManagerMap['gog'].getProductApi(this.id, ['changelog']),
-      libraryManagerMap['gog'].getGamesData(this.id)
+      this.library.getProductApi(this.id, ['changelog']),
+      this.library.getGamesData(this.id)
     ])
-    const reqs = libraryManagerMap['gog'].createReqsArray(
+    const reqs = this.library.createReqsArray(
       gamesData,
       targetPlatform
     )
@@ -180,7 +192,7 @@ export default class GOGGame implements Game {
 
   getGameInfo(): GameInfo {
     return (
-      libraryManagerMap['gog'].getGameInfo(this.id) ??
+      this.library.getGameInfo(this.id) ??
       missingGameInfo(this.id, 'gog', LogPrefix.Gog)
     )
   }
@@ -190,7 +202,7 @@ export default class GOGGame implements Game {
   }
 
   async importGame(folderPath: string): Promise<ExecResult> {
-    const res = await libraryManagerMap['gog'].runRunnerCommand(
+    const res = await this.library.runRunnerCommand(
       ['import', folderPath],
       {
         abortId: this.id,
@@ -208,7 +220,7 @@ export default class GOGGame implements Game {
     }
 
     try {
-      await libraryManagerMap['gog'].importGame(
+      await this.library.importGame(
         JSON.parse(res.stdout),
         folderPath
       )
@@ -228,6 +240,62 @@ export default class GOGGame implements Game {
     this.progress.read(action, data, () => this.getGameInfo().title)
   }
 
+  /** Downloads, updates or repairs the game with gogdl */
+  private async download(
+    action: 'install' | 'update' | 'repair',
+    options: {
+      platform: InstallPlatform
+      path: string
+      /** `undefined` leaves the choice to gogdl */
+      dlcs?: string[]
+      withDlcs?: boolean
+      language?: string
+      build?: string
+      branch?: string
+    }
+  ) {
+    const { platform, path, dlcs, language, build, branch } = options
+    const withDlcs = options.withDlcs ?? !!dlcs?.length
+    const { maxWorkers } = GlobalConfig.get().getSettings()
+    const password = privateBranchesStore.get(this.id, '')
+
+    const res = await this.library.runRunnerCommand(
+      [
+        action === 'install' ? 'download' : action,
+        this.id,
+        '--platform',
+        platform,
+        '--path',
+        path,
+        '--support',
+        join(gogSupportPath, this.id),
+        withDlcs ? '--with-dlcs' : '--skip-dlcs',
+        ...(dlcs?.length ? ['--dlcs', dlcs.join(',')] : []),
+        ...installLanguageArgs(language),
+        ...(build ? ['--build', build] : []),
+        ...(branch ? ['--branch', branch] : []),
+        ...(maxWorkers ? ['--max-workers', `${maxWorkers}`] : []),
+        ...(password ? ['--password', password] : [])
+      ],
+      {
+        abortId: this.id,
+        logWriters: [await createGameLogWriter(this.id, 'gog', action)],
+        onOutput: (data) => {
+          if (action === 'repair') return
+          this.onInstallOrUpdateOutput(
+            action === 'install' ? 'installing' : 'updating',
+            data
+          )
+        },
+        logMessagePrefix: `Running ${action} of ${this.id}`
+      }
+    )
+    if (res.error && !res.abort) {
+      logError([`Failed to ${action} ${this.id}:`, res.error], LogPrefix.Gog)
+    }
+    return res
+  }
+
   async install({
     path,
     installDlcs,
@@ -235,23 +303,10 @@ export default class GOGGame implements Game {
     installLanguage,
     build,
     branch
-  }: InstallArgs): Promise<{
-    status: 'done' | 'error' | 'abort'
-    error?: string
-  }> {
-    const { maxWorkers } = GlobalConfig.get().getSettings()
-    const workers = maxWorkers ? ['--max-workers', `${maxWorkers}`] : []
-    const privateBranchPassword = privateBranchesStore.get(this.id, '')
-    const withDlcs = installDlcs?.length
-      ? ['--with-dlcs', '--dlcs', installDlcs.join(',')]
-      : ['--skip-dlcs']
+  }: InstallArgs): Promise<InstallResult> {
+    if (branch === 'null') branch = undefined
 
-    const buildArgs = build ? ['--build', build] : []
-    const branchArgs = branch ? ['--branch', branch] : []
-
-    const credentials = await GOGUser.getCredentials()
-
-    if (!credentials) {
+    if (!(await GOGUser.getCredentials())) {
       logError(
         ['Failed to install', `${this.id}:`, 'No credentials'],
         LogPrefix.Gog
@@ -259,136 +314,109 @@ export default class GOGGame implements Game {
       return { status: 'error' }
     }
 
-    const installPlatform =
+    const platform =
       platformToInstall === 'Mac'
         ? 'osx'
         : (platformToInstall.toLowerCase() as GogInstallPlatform)
 
-    const commandParts: string[] = [
-      'download',
-      this.id,
-      '--platform',
-      installPlatform,
-      '--path',
+    const res = await this.download('install', {
+      platform,
       path,
-      '--support',
-      join(gogSupportPath, this.id),
-      ...withDlcs,
-      ...installLanguageArgs(installLanguage),
-      ...buildArgs,
-      ...branchArgs,
-      ...workers
-    ]
-
-    if (privateBranchPassword.length) {
-      commandParts.push('--password', privateBranchPassword)
-    }
-
-    const onOutput = (data: string) => {
-      this.onInstallOrUpdateOutput('installing', data)
-    }
-
-    const installLogWriter = await createGameLogWriter(
-      this.id,
-      'gog',
-      'install'
-    )
-    const res = await libraryManagerMap['gog'].runRunnerCommand(commandParts, {
-      abortId: this.id,
-      logWriters: [installLogWriter],
-      onOutput,
-      logMessagePrefix: `Installing ${this.id}`
+      dlcs: installDlcs,
+      language: installLanguage,
+      build,
+      branch
     })
-
-    if (res.abort) {
-      return { status: 'abort' }
-    }
-
-    if (res.error) {
-      logError(
-        ['Failed to install GOG game ', `${this.id}:`, res.error],
-        LogPrefix.Gog
-      )
-      return { status: 'error', error: res.error }
-    }
+    if (res.abort) return { status: 'abort' }
+    if (res.error) return { status: 'error', error: res.error }
 
     // Installation succeded
     // Save new game info to installed games store
-    const installInfo = await libraryManagerMap['gog'].getInstallInfo(
-      this.id,
-      installPlatform,
-      {
-        branch,
-        build
-      }
-    )
-    if (installInfo === undefined) {
-      logError('install info is undefined in GOG install', LogPrefix.Gog)
-      return { status: 'error' }
-    }
+    const installInfo = await this.library.getInstallInfo(this.id, platform, {
+      branch,
+      build
+    })
     const gameInfo = this.getGameInfo()
-    const isLinuxNative = installPlatform === 'linux'
-    const additionalInfo = isLinuxNative
-      ? await libraryManagerMap['gog'].getLinuxInstallerInfo(this.id)
-      : null
-
-    if (
-      gameInfo.folder_name === undefined ||
-      gameInfo.folder_name.length === 0
-    ) {
-      logError('game info folder is undefined in GOG install', LogPrefix.Gog)
+    if (!installInfo || !gameInfo.folder_name) {
+      logError('No install info or folder in GOG install', LogPrefix.Gog)
       return { status: 'error' }
     }
 
-    const sizeOnDisk = await getPathDiskSize(join(path, gameInfo.folder_name))
+    const isLinuxNative = platform === 'linux'
+    const linuxInstaller = isLinuxNative
+      ? await this.library.getLinuxInstallerInfo(this.id)
+      : undefined
     const install_path = join(path, gameInfo.folder_name)
+    const sizeOnDisk = await getPathDiskSize(install_path)
 
     const installedData: InstalledInfo = {
-      platform: installPlatform,
+      platform,
       executable: '',
       install_path,
       install_size: getFileSize(sizeOnDisk),
       install_size_bytes: sizeOnDisk,
       is_dlc: false,
-      version: additionalInfo
-        ? additionalInfo.version
-        : installInfo.game.version,
+      version: linuxInstaller?.version ?? installInfo.game.version,
       appName: this.id,
       installedDLCs: installDlcs,
       language: installLanguage,
       versionEtag: isLinuxNative ? '' : installInfo.manifest.versionEtag,
       buildId: isLinuxNative ? '' : installInfo.game.buildId,
+      branch,
       pinnedVersion: !!build
     }
-    const array = installedGamesStore.get('installed', [])
-    array.push(installedData)
-    installedGamesStore.set('installed', array)
+    this.saveInstalled(installedData)
     gameInfo.is_installed = true
     gameInfo.install = installedData
-    libraryManagerMap['gog'].refreshInstalled()
+
     if (isWindows) {
       logInfo(
         'Windows os, running setup instructions on install',
         LogPrefix.Gog
       )
-      try {
-        await setup(this.id, installedData)
-      } catch (e) {
+      await setup(this.id, installedData).catch((error) =>
         logWarning(
           [
             `Failed to run setup instructions on install for ${gameInfo.title}`,
             'Error:',
-            e
+            error
           ],
           LogPrefix.Gog
         )
-      }
+      )
     } else if (isLinuxNative) {
       this.useDefaultSteamRuntime()
       await this.runLinuxInstaller(install_path)
     }
     this.addShortcuts()
     return { status: 'done' }
+  }
+
+  /** Writes what is installed of this game to disk, nothing removes it */
+  private saveInstalled(installed?: InstalledInfo) {
+    const others = installedGamesStore
+      .get('installed', [])
+      .filter(({ appName }) => appName !== this.id)
+    installedGamesStore.set(
+      'installed',
+      installed ? [...others, installed] : others
+    )
+    this.library.refreshInstalled()
+  }
+
+  private showUninstalled() {
+    const gameInfo = this.getGameInfo()
+    gameInfo.is_installed = false
+    gameInfo.install = { is_dlc: false }
+    sendFrontendMessage('pushGameToLibrary', gameInfo)
+  }
+
+  /** The setup of a Windows game needs Windows or an existing Wine prefix */
+  private async canRunSetup() {
+    return (
+      this.getGameInfo().install.platform === 'windows' &&
+      (isWindows || existsSync((await this.getSettings()).winePrefix))
+    )
   }
 
   isNative(): boolean {
@@ -438,15 +466,10 @@ export default class GOGGame implements Game {
     const gameSettings = await this.getSettings()
     const gameInfo = this.getGameInfo()
 
-    if (
-      !gameInfo.install ||
-      !gameInfo.install.install_path ||
-      !gameInfo.install.platform
-    ) {
-      return false
-    }
+    const { install_path, platform, cyberpunk } = gameInfo.install
+    if (!install_path || !platform) return false
 
-    if (!existsSync(gameInfo.install.install_path)) {
+    if (!existsSync(install_path)) {
       errorHandler('appears to be deleted', this.id, 'gog')
       return false
     }
@@ -455,13 +478,6 @@ export default class GOGGame implements Game {
     if (!prepared) return false
     const { rpcClient, env, wrappers, isNative } = prepared
 
-    let exeOverrideFlag: string[] = []
-    if (launchArguments?.type === 'altExe') {
-      exeOverrideFlag = ['--override-exe', launchArguments.executable]
-    } else if (gameSettings.targetExe) {
-      exeOverrideFlag = ['--override-exe', gameSettings.targetExe]
-    }
-
     let wineFlag: string[] = []
     if (!isNative) {
       wineFlag = await getWineFlagsArray(gameSettings, shlex.join(wrappers))
@@ -469,56 +485,32 @@ export default class GOGGame implements Game {
       wineFlag = ['--wrapper', shlex.join(wrappers)]
     }
 
-    const launchArgumentsArgs =
-      launchArguments &&
-      (launchArguments.type === undefined || launchArguments.type === 'basic')
-        ? launchArguments.parameters
-        : ''
-
     const commandParts = [
       'launch',
-      gameInfo.install.install_path,
-      ...exeOverrideFlag,
-      gameInfo.app_name === '1423049311' &&
-      gameInfo.install.cyberpunk?.modsEnabled
-        ? '1597316373'
-        : gameInfo.app_name,
+      install_path,
+      ...overrideExeArgs(launchArguments, gameSettings),
+      cyberpunk?.modsEnabled ? REDMOD_ID : this.id,
       ...wineFlag,
       '--platform',
-      gameInfo.install.platform.toLowerCase(),
-      ...shlex.split(launchArgumentsArgs),
+      platform.toLowerCase(),
+      ...shlex.split(launchParameters(launchArguments)),
       ...shlex.split(gameSettings.launcherArgs ?? ''),
       ...args
     ]
 
-    if (gameInfo.install.cyberpunk?.modsEnabled) {
-      const startFolder = join(
-        gameInfo.install.install_path,
-        'tools',
-        'redmod',
-        'bin'
-      )
+    if (cyberpunk?.modsEnabled) {
+      const startFolder = join(install_path, 'tools', 'redmod', 'bin')
 
       if (existsSync(startFolder)) {
-        const installDirectory = isWindows
-          ? gameInfo.install.install_path
-          : await getWinePath({
-              path: gameInfo.install.install_path,
-              variant: 'win',
-              gameSettings
-            })
-
-        const availableMods = await libraryManagerMap['gog'].getCyberpunkMods()
-        const modsEnabledToLoad = gameInfo.install.cyberpunk.modsToLoad
-        const modsAbleToLoad = modsEnabledToLoad.filter((mod) =>
+        const availableMods = await this.library.getCyberpunkMods()
+        let mods = cyberpunk.modsToLoad.filter((mod) =>
           availableMods.includes(mod)
         )
-
-        if (!modsEnabledToLoad.length && !!availableMods.length) {
+        if (!cyberpunk.modsToLoad.length && availableMods.length) {
           logWarning(
             'No mods selected to load, loading all in alphabetic order'
           )
-          modsAbleToLoad.push(...availableMods)
+          mods = availableMods
         }
 
         const redModCommand = [
@@ -526,34 +518,34 @@ export default class GOGGame implements Game {
           'deploy',
           '-reportProgress',
           '-root',
-          installDirectory,
-          ...modsAbleToLoad.map((mod) => ['-mod', mod]).flat()
+          isWindows
+            ? install_path
+            : await getWinePath({
+                path: install_path,
+                variant: 'win',
+                gameSettings
+              }),
+          ...mods.flatMap((mod) => ['-mod', mod])
         ]
 
-        let result: { stdout: string; stderr: string; code?: number | null } = {
-          stdout: '',
-          stderr: ''
-        }
-        if (isWindows) {
-          const [bin, ...args] = redModCommand
-          result = await spawnAsync(bin, args, { cwd: startFolder })
-        } else {
-          result = await runWineCommand({
-            commandParts: redModCommand,
-            wait: true,
-            gameSettings,
-            gameInstallPath: gameInfo.install.install_path,
-            startFolder
-          })
-        }
-        logInfo(result.stdout, { prefix: LogPrefix.Gog })
+        const [bin, ...redModArgs] = redModCommand
+        const { stdout, stderr } = isWindows
+          ? await spawnAsync(bin, redModArgs, { cwd: startFolder })
+          : await runWineCommand({
+              commandParts: redModCommand,
+              wait: true,
+              gameSettings,
+              gameInstallPath: install_path,
+              startFolder
+            })
+        logInfo(stdout, { prefix: LogPrefix.Gog })
         logWriter.writeString(
-          `\nMods deploy log:\n${result.stdout}\n\n${result.stderr}\n\n\n`
+          `\nMods deploy log:\n${stdout}\n\n${stderr}\n\n\n`
         )
-        if (result.stderr.includes('deploy has succeeded')) {
+        if (stderr.includes('deploy has succeeded')) {
           showDialogBoxModalAuto({
             title: 'Mod deploy failed',
-            message: `Following logs are also available in game log\n\nredMod log:\n ${result.stdout}\n\n\n${result.stderr}`,
+            message: `Following logs are also available in game log\n\nredMod log:\n ${stdout}\n\n\n${stderr}`,
             type: 'ERROR'
           })
           return true
@@ -564,43 +556,10 @@ export default class GOGGame implements Game {
       }
     }
 
-    const userData: UserData | undefined = configStore.get_nodefault('userData')
-
     sendGameStatusUpdate({ appName: this.id, runner: 'gog', status: 'playing' })
+    const comet = this.startComet()
 
-    let child = undefined
-
-    const cometLogWriter = getRunnerLogWriter('comet')
-
-    if (
-      userData &&
-      userData.username &&
-      GlobalConfig.get().getSettings().experimentalFeatures?.cometSupport !==
-        false
-    ) {
-      const path = getCometBin()
-      child = spawn(join(path.dir, path.bin), [
-        '--from-heroic',
-        '--username',
-        userData.username,
-        '--quit'
-      ])
-      // The game runs without it, only achievements are missing then
-      child.on('error', (error) =>
-        logError(['Unable to run Comet:', error], LogPrefix.Gog)
-      )
-      child.stdout.setEncoding('utf-8')
-      child.stderr.setEncoding('utf-8')
-      child.stdout.on('data', (data: string) => {
-        cometLogWriter.writeString(data)
-      })
-      child.stderr.on('data', (data: string) => {
-        cometLogWriter.writeString(data)
-      })
-      logInfo(`Launching Comet!`, LogPrefix.Gog)
-    }
-
-    const { error, abort } = await libraryManagerMap['gog'].runRunnerCommand(
+    const { error, abort } = await this.library.runRunnerCommand(
       commandParts,
       {
         abortId: this.id,
@@ -612,9 +571,9 @@ export default class GOGGame implements Game {
       }
     )
 
-    if (child) {
+    if (comet) {
       logInfo(`Killing Comet!`, LogPrefix.Gog)
-      child.kill()
+      comet.kill()
     }
     launchCleanup(rpcClient)
 
@@ -629,24 +588,41 @@ export default class GOGGame implements Game {
     return !error
   }
 
-  async moveInstall(
-    newInstallPath: string
-  ): Promise<{ status: 'done' } | { status: 'error'; error: string }> {
-    const gameInfo = this.getGameInfo()
-    const gameConfig = await this.getSettings()
-    const moveResult = await moveGame(newInstallPath, gameInfo)
+  /** Stands in for GOG Galaxy: achievements and multiplayer */
+  private startComet() {
+    const username = configStore.get_nodefault('userData')?.username
+    const { experimentalFeatures } = GlobalConfig.get().getSettings()
+    if (!username || experimentalFeatures?.cometSupport === false) return
+
+    logInfo(`Launching Comet!`, LogPrefix.Gog)
+    const { dir, bin } = getCometBin()
+    const comet = spawn(join(dir, bin), [
+      '--from-heroic',
+      '--username',
+      username,
+      '--quit'
+    ])
+    // The game runs without it, only achievements are missing then
+    comet.on('error', (error) =>
+      logError(['Unable to run Comet:', error], LogPrefix.Gog)
+    )
+    const logWriter = getRunnerLogWriter('comet')
+    for (const stream of [comet.stdout, comet.stderr]) {
+      stream.setEncoding('utf-8')
+      stream.on('data', (data: string) => logWriter.writeString(data))
+    }
+    return comet
+  }
+
+  async moveInstall(newInstallPath: string): Promise<InstallResult> {
+    const moveResult = await moveGame(newInstallPath, this.getGameInfo())
     if (moveResult.status === 'error') return moveResult
 
-    await libraryManagerMap['gog'].changeGameInstallPath(
+    await this.library.changeGameInstallPath(
       this.id,
       moveResult.installPath
     )
-    if (
-      gameInfo.install.platform === 'windows' &&
-      (isWindows || existsSync(gameConfig.winePrefix))
-    ) {
-      await setup(this.id, undefined, false)
-    }
+    if (await this.canRunSetup()) await setup(this.id, undefined, false)
     return { status: 'done' }
   }
 
@@ -655,47 +631,18 @@ export default class GOGGame implements Game {
    * verification step doesn't have progress, but download does
    */
   async repair(): Promise<ExecResult> {
-    const { installPlatform, gameData, credentials, withDlcs, workers } =
-      await this.getCommandParameters()
-
-    if (!credentials) {
+    if (!(await GOGUser.getCredentials())) {
       return { stderr: 'Unable to repair game, no credentials', stdout: '' }
     }
-    const privateBranchPassword = privateBranchesStore.get(this.id, '')
-
     // Most of the data provided here is discarded and read from manifest instead
-    const commandParts = [
-      'repair',
-      this.id,
-      '--platform',
-      installPlatform!,
-      '--path',
-      gameData.install.install_path!,
-      '--support',
-      join(gogSupportPath, this.id),
-      withDlcs,
-      '--lang',
-      gameData.install.language || 'en-US',
-      '-b=' + gameData.install.buildId,
-      ...workers
-    ]
-
-    if (privateBranchPassword.length) {
-      commandParts.push('--password', privateBranchPassword)
-    }
-
-    const repairLogWriter = await createGameLogWriter(this.id, 'gog', 'repair')
-    const res = await libraryManagerMap['gog'].runRunnerCommand(commandParts, {
-      abortId: this.id,
-      logWriters: [repairLogWriter],
-      logMessagePrefix: `Repairing ${this.id}`
+    const { install } = this.getGameInfo()
+    return this.download('repair', {
+      platform: install.platform!,
+      path: install.install_path!,
+      withDlcs: install.installedWithDLCs || !!install.installedDLCs?.length,
+      language: install.language || 'en-US',
+      build: install.buildId
     })
-
-    if (res.error) {
-      logError(['Failed to repair', `${this.id}:`, res.error], LogPrefix.Gog)
-    }
-
-    return res
   }
 
   async syncSaves(
@@ -710,52 +657,41 @@ export default class GOGGame implements Game {
       state: 'failed',
       output: ''
     }
+    const fail = (output: string, reason: CloudSyncReason) => ({
+      ...result,
+      reason,
+      output
+    })
 
     if (!gogSaves?.length) {
-      return {
-        ...result,
-        reason: 'no-path',
-        output: 'No save locations configured for this game'
-      }
+      return fail('No save locations configured for this game', 'no-path')
+    }
+    if (!(await GOGUser.getCredentials())) {
+      return fail('Unable to sync saves, no credentials', 'provider-error')
     }
 
-    const credentials = await GOGUser.getCredentials()
-    if (!credentials) {
-      return {
-        ...result,
-        reason: 'provider-error',
-        output: 'Unable to sync saves, no credentials'
-      }
+    const { title, install } = this.getGameInfo()
+    if (!install.platform) {
+      return fail('Unable to sync saves, game info not found', 'provider-error')
     }
 
-    const gameInfo = this.getGameInfo()
-    if (!gameInfo || !gameInfo.install.platform) {
-      return {
-        ...result,
-        reason: 'provider-error',
-        output: 'Unable to sync saves, game info not found'
-      }
-    }
-
-    const isDownload = arg === '--skip-upload' || arg === '--force-download'
-    if (isDownload) {
-      const backedUp = backupSaves({
+    const backUp = (force?: boolean) =>
+      backupSaves({
         appName: this.id,
         runner: 'gog',
-        title: gameInfo.title,
+        title,
         locations: gogSaves
-          .filter((location) => isAbsolute(location.location))
-          .map((location) => location.location),
-        force: true
+          .map(({ location }) => location)
+          .filter((location) => isAbsolute(location)),
+        force
       })
-      if (!backedUp) {
-        return {
-          ...result,
-          reason: 'provider-error',
-          output:
-            'Could not back up the current saves, aborting the download to protect them'
-        }
-      }
+
+    const isDownload = arg === '--skip-upload' || arg === '--force-download'
+    if (isDownload && !backUp(true)) {
+      return fail(
+        'Could not back up the current saves, aborting the download to protect them',
+        'provider-error'
+      )
     }
 
     const counts = { local: 0, cloud: 0, deletedLocal: 0, deletedCloud: 0 }
@@ -780,7 +716,7 @@ export default class GOGGame implements Game {
         location.location,
         this.id,
         '--os',
-        gameInfo.install.platform,
+        install.platform,
         '--ts',
         syncStore.get(`${this.id}.${location.name}`, '0'),
         '--name',
@@ -788,13 +724,13 @@ export default class GOGGame implements Game {
         arg
       ]
 
-      logInfo([`Syncing saves for ${gameInfo.title}`], LogPrefix.Gog)
+      logInfo([`Syncing saves for ${title}`], LogPrefix.Gog)
 
-      const res = await libraryManagerMap['gog'].runRunnerCommand(
+      const res = await this.library.runRunnerCommand(
         commandParts,
         {
           abortId: this.id,
-          logMessagePrefix: `Syncing saves for ${gameInfo.title}`,
+          logMessagePrefix: `Syncing saves for ${title}`,
           onOutput: (chunk) => (output += chunk)
         }
       )
@@ -831,81 +767,51 @@ export default class GOGGame implements Game {
     }
 
     if (state === 'conflicts' && promptOnConflict) {
-      const forcedArg = await promptGogSaveConflict(gameInfo.title)
+      const forcedArg = await promptGogSaveConflict(title)
       if (forcedArg) {
         logInfo(
-          ['Resolving save conflict for', gameInfo.title, 'with', forcedArg],
+          ['Resolving save conflict for', title, 'with', forcedArg],
           LogPrefix.Gog
         )
         return this.syncSaves(forcedArg, path, gogSaves, false)
       }
       logInfo(
-        ['Save conflict for', gameInfo.title, 'left unresolved'],
+        ['Save conflict for', title, 'left unresolved'],
         LogPrefix.Gog
       )
     }
 
-    if (state !== 'failed') {
-      backupSaves({
-        appName: this.id,
-        runner: 'gog',
-        title: this.getGameInfo().title,
-        locations: gogSaves
-          .filter((location) => isAbsolute(location.location))
-          .map((location) => location.location)
-      })
-    }
+    if (state !== 'failed') backUp()
 
     return { ...result, state, reason, counts, output }
   }
 
   async uninstall({ shouldRemovePrefix }: RemoveArgs): Promise<ExecResult> {
-    const array = installedGamesStore.get('installed', [])
-    const index = array.findIndex((game) => game.appName === this.id)
-    if (index === -1) {
-      throw Error("Game isn't installed")
-    }
+    const object = installedGamesStore
+      .get('installed', [])
+      .find(({ appName }) => appName === this.id)
+    if (!object) throw Error("Game isn't installed")
 
-    const [object] = array.splice(index, 1)
     logInfo(['Removing', object.install_path], LogPrefix.Gog)
-    // Run unins000.exe /verysilent /dir=Z:/path/to/game
     const uninstallerPath = join(object.install_path, 'unins000.exe')
 
-    const res: ExecResult = { stdout: '', stderr: '' }
     if (existsSync(uninstallerPath)) {
-      const gameSettings = await this.getSettings()
-
-      const installDirectory = isWindows
-        ? object.install_path
-        : await getWinePath({
-            path: object.install_path,
-            gameSettings
-          })
-
-      const command = [
-        uninstallerPath,
-        '/VERYSILENT',
-        `/ProductId=${this.id}`,
-        '/galaxyclient',
-        '/KEEPSAVES'
-      ]
-
-      logInfo(['Executing uninstall command', command.join(' ')], LogPrefix.Gog)
-
-      if (!isWindows) {
+      logInfo(['Executing uninstall command', uninstallerPath], LogPrefix.Gog)
+      if (isWindows) {
+        await startWindowsProcess(
+          uninstallerPath,
+          ['/verysilent', `/dir=${object.install_path}`],
+          { asAdmin: true }
+        )
+      } else {
+        const gameSettings = await this.getSettings()
         if (existsSync(gameSettings.winePrefix) && !shouldRemovePrefix) {
           await runWineCommand({
             gameSettings,
-            commandParts: command,
+            commandParts: [uninstallerPath, ...uninstallArgs(this.id)],
             wait: true
           })
         }
-      } else {
-        await startWindowsProcess(
-          uninstallerPath,
-          ['/verysilent', `/dir=${installDirectory}`],
-          { asAdmin: true }
-        )
       }
     }
     for (const path of [
@@ -916,296 +822,148 @@ export default class GOGGame implements Game {
     ]) {
       rmSync(path, { recursive: true, force: true })
     }
-    installedGamesStore.set('installed', array)
-    libraryManagerMap['gog'].refreshInstalled()
-    const gameInfo = this.getGameInfo()
-    gameInfo.is_installed = false
-    gameInfo.install = { is_dlc: false }
+    this.saveInstalled()
     await removeShortcutsUtil(this)
     syncStore.delete(this.id)
     await removeNonSteamGame(this)
-    sendFrontendMessage('pushGameToLibrary', gameInfo)
-    return res
+    this.showUninstalled()
+    return { stdout: '', stderr: '' }
   }
 
-  async update(updateOverwrites?: {
-    build?: string
-    branch?: string
-    language?: string
-    dlcs?: string[]
-    dependencies?: string[]
-  }): Promise<{ status: 'done' | 'error' }> {
+  async update(
+    changes: {
+      build?: string
+      /** 'null' is the main branch, `undefined` keeps the current one */
+      branch?: string
+      language?: string
+      dlcs?: string[]
+      dependencies?: string[]
+    } = {}
+  ): Promise<InstallResult> {
     // TODO: Implement GOG redist as a subclass of GOGGame & move this logic to it
     if (this.id === 'gog-redist') {
-      const redist = await getRequiredRedistList()
-      if (updateOverwrites?.dependencies?.length) {
-        for (const dep of updateOverwrites.dependencies) {
-          if (!redist.includes(dep)) {
-            redist.push(dep)
-          }
-        }
-      }
-      return updateRedist(redist)
-    }
-    const {
-      installPlatform,
-      gameData,
-      credentials,
-      withDlcs,
-      workers,
-      dlcs,
-      branch
-    } = await this.getCommandParameters()
-    if (!installPlatform || !credentials) {
-      return { status: 'error' }
+      const required = await getRequiredRedistList()
+      return updateRedist([
+        ...new Set([...required, ...(changes.dependencies ?? [])])
+      ])
     }
 
-    const gameConfig = await this.getSettings()
-    const installedDlcs = gameData.install.installedDLCs || []
-
-    if (updateOverwrites?.dlcs) {
-      const removedDlcs = installedDlcs.filter(
-        (dlc) => !updateOverwrites.dlcs?.includes(dlc)
-      )
-      if (
-        removedDlcs.length &&
-        gameData.install.platform === 'windows' &&
-        (isWindows || existsSync(gameConfig.winePrefix))
-      ) {
-        // Run uninstaller per DLC
-        // Find uninstallers of dlcs we are looking for first
-        const installPath = gameData.install.install_path!
-        const uninstallerIniList = (await readdir(installPath)).filter((file) =>
-          file.match(/unins\d{3}\.ini/)
-        )
-
-        for (const uninstallerFile of uninstallerIniList) {
-          // Parse ini and find all uninstallers we need
-          const rawData = await readFile(join(installPath, uninstallerFile), {
-            encoding: 'utf8'
-          })
-          const parsedData = ini.parse(rawData)
-          const productId = parsedData['InstallSettings']['productID']
-          if (!removedDlcs.includes(productId)) continue
-
-          // Run uninstall on DLC
-          const uninstaller = join(
-            installPath,
-            uninstallerFile.replace('ini', 'exe')
-          )
-          const args = [
-            `/ProductId=${productId}`,
-            '/VERYSILENT',
-            '/galaxyclient',
-            '/KEEPSAVES'
-          ]
-          if (isWindows) {
-            await startWindowsProcess(uninstaller, args, {
-              asAdmin: true,
-              cwd: installPath
-            })
-          } else {
-            await runWineCommand({
-              gameSettings: gameConfig,
-              protonVerb: 'run',
-              commandParts: [uninstaller, ...args],
-              startFolder: installPath
-            })
-          }
-        }
-      }
-    }
-
-    const privateBranchPassword = privateBranchesStore.get(this.id, '')
-
-    const overwrittenBuild: string[] = updateOverwrites?.build
-      ? ['--build', updateOverwrites.build]
-      : []
-
-    const overwrittenBranch: string[] = updateOverwrites?.branch
-      ? ['--branch', updateOverwrites.branch]
-      : branch
-
-    const overwrittenLanguage: string =
-      updateOverwrites?.language || gameData.install.language || 'en-US'
-
-    const overwrittenDlcs: string[] = updateOverwrites?.dlcs?.length
-      ? ['--dlcs', updateOverwrites.dlcs.join(',')]
-      : dlcs
-
-    const overwrittenWithDlcs: string = updateOverwrites?.dlcs
-      ? updateOverwrites.dlcs.length
-        ? '--with-dlcs'
-        : '--skip-dlcs'
-      : withDlcs
-
-    const commandParts = [
-      'update',
-      this.id,
-      '--platform',
-      installPlatform,
-      '--path',
-      gameData.install.install_path!,
-      '--support',
-      join(gogSupportPath, this.id),
-      overwrittenWithDlcs,
-      '--lang',
-      overwrittenLanguage,
-      ...overwrittenDlcs,
-      ...workers,
-      ...overwrittenBuild,
-      ...overwrittenBranch
-    ]
-    if (privateBranchPassword.length) {
-      commandParts.push('--password', privateBranchPassword)
-    }
-
-    const onOutput = (data: string) => {
-      this.onInstallOrUpdateOutput('updating', data)
-    }
-
-    const updateLogWriter = await createGameLogWriter(this.id, 'gog', 'update')
-    const res = await libraryManagerMap['gog'].runRunnerCommand(commandParts, {
-      abortId: this.id,
-      logWriters: [updateLogWriter],
-      onOutput,
-      logMessagePrefix: `Updating ${this.id}`
-    })
-
-    if (res.abort) {
-      return { status: 'done' }
-    }
-
-    if (res.error) {
-      logError(['Failed to update', `${this.id}:`, res.error], LogPrefix.Gog)
-      sendGameStatusUpdate({
-        appName: this.id,
-        runner: 'gog',
-        status: 'done'
-      })
-      return { status: 'error' }
-    }
-
-    const installedArray = installedGamesStore.get('installed', [])
-    const gameIndex = installedArray.findIndex(
-      (value) => this.id === value.appName
-    )
-    const gameObject = installedArray[gameIndex]
-
-    if (gameData.install.platform !== 'linux') {
-      const installInfo = await libraryManagerMap['gog'].getInstallInfo(
-        this.id,
-        gameData.install.platform ?? 'windows',
-        {
-          branch: updateOverwrites?.branch,
-          build: updateOverwrites?.build
-        }
-      )
-      // TODO: use installInfo.game.builds
-      const { etag } = await libraryManagerMap['gog'].getMetaResponse(
-        this.id,
-        gameData.install.platform ?? 'windows',
-        installInfo?.manifest.versionEtag
-      )
-      if (installInfo === undefined) return { status: 'error' }
-      gameObject.buildId = installInfo.game.buildId
-      gameObject.version = installInfo.game.version
-      gameObject.branch = updateOverwrites?.branch
-      gameObject.language = overwrittenLanguage
-      gameObject.versionEtag = etag
-    } else {
-      const installerInfo = await libraryManagerMap[
-        'gog'
-      ].getLinuxInstallerInfo(this.id)
-      if (!installerInfo) {
-        return { status: 'error' }
-      }
-      gameObject.version = installerInfo.version
-    }
-    if (updateOverwrites?.dlcs) {
-      gameObject.installedDLCs = updateOverwrites?.dlcs
-    }
-    const sizeOnDisk = await getPathDiskSize(join(gameObject.install_path))
-    gameObject.install_size = getFileSize(sizeOnDisk)
-    gameObject.install_size_bytes = sizeOnDisk
-    installedGamesStore.set('installed', installedArray)
-    libraryManagerMap['gog'].refreshInstalled()
-    const gameSettings = await this.getSettings()
-    // Simple check if wine prefix exists and setup can be performed because of an
-    // update
+    const gameInfo = this.getGameInfo()
+    const { platform, install_path } = gameInfo.install
+    const installed = installedGamesStore
+      .get('installed', [])
+      .find(({ appName }) => appName === this.id)
     if (
-      gameObject.platform === 'windows' &&
-      (isWindows || existsSync(gameSettings.winePrefix))
+      !installed ||
+      !platform ||
+      !install_path ||
+      !(await GOGUser.getCredentials())
     ) {
-      await setup(this.id, gameObject, false)
-    } else if (gameObject.platform === 'linux') {
-      await this.runLinuxInstaller(gameObject.install_path)
+      return { status: 'error' }
     }
-    sendGameStatusUpdate({
-      appName: this.id,
-      runner: 'gog',
-      status: 'done'
+
+    const { build } = changes
+    const dlcs = changes.dlcs ?? installed.installedDLCs
+    const language = changes.language || installed.language || 'en-US'
+    const branch =
+      changes.branch === 'null'
+        ? undefined
+        : (changes.branch ?? installed.branch)
+
+    if (changes.dlcs) {
+      await this.uninstallDlcs(
+        (installed.installedDLCs ?? []).filter((dlc) => !dlcs?.includes(dlc))
+      )
+    }
+
+    const res = await this.download('update', {
+      platform,
+      path: install_path,
+      dlcs,
+      withDlcs:
+        !!dlcs?.length || (!changes.dlcs && !!installed.installedWithDLCs),
+      language,
+      build,
+      branch
     })
-    gameData.install = gameObject
-    sendFrontendMessage('pushGameToLibrary', gameData)
+    if (res.abort) return { status: 'abort' }
+    if (res.error) return { status: 'error', error: res.error }
+
+    if (platform === 'linux') {
+      const installer = await this.library.getLinuxInstallerInfo(this.id)
+      if (!installer) return { status: 'error' }
+      installed.version = installer.version
+    } else {
+      const installInfo = await this.library.getInstallInfo(this.id, platform, {
+        branch,
+        build
+      })
+      if (!installInfo) return { status: 'error' }
+      // TODO: use installInfo.game.builds
+      const { etag } = await this.library.getMetaResponse(
+        { ...installed, branch },
+        installInfo.manifest.versionEtag
+      )
+      installed.buildId = installInfo.game.buildId
+      installed.version = installInfo.game.version
+      installed.branch = branch
+      installed.language = language
+      installed.versionEtag = etag
+    }
+    installed.installedDLCs = dlcs
+    installed.install_size_bytes = await getPathDiskSize(install_path)
+    installed.install_size = getFileSize(installed.install_size_bytes)
+    this.saveInstalled(installed)
+
+    // Only possible with an existing prefix outside of Windows
+    if (await this.canRunSetup()) await setup(this.id, installed, false)
+    else if (platform === 'linux') await this.runLinuxInstaller(install_path)
+
+    gameInfo.install = installed
+    sendFrontendMessage('pushGameToLibrary', gameInfo)
     return { status: 'done' }
   }
 
-  /**
-   * Reads game installed data and returns proper parameters
-   * Useful for Update and Repair
-   */
-  private async getCommandParameters() {
-    const { maxWorkers } = GlobalConfig.get().getSettings()
-    const workers = maxWorkers ? ['--max-workers', `${maxWorkers}`] : []
-    const gameData = this.getGameInfo()
-    const credentials = await GOGUser.getCredentials()
+  /** Runs the uninstallers of DLCs, which are listed in `unins000.ini` etc. */
+  private async uninstallDlcs(dlcs: string[]) {
+    if (!dlcs.length || !(await this.canRunSetup())) return
+    const installPath = this.getGameInfo().install.install_path!
 
-    const numberOfDLCs = gameData.install?.installedDLCs?.length || 0
+    for (const file of await readdir(installPath)) {
+      if (!/unins\d{3}\.ini/.test(file)) continue
+      const { InstallSettings } = ini.parse(
+        await readFile(join(installPath, file), 'utf8')
+      )
+      const productId = InstallSettings?.productID
+      if (!dlcs.includes(productId)) continue
 
-    const withDlcs =
-      gameData.install.installedWithDLCs || numberOfDLCs > 0
-        ? '--with-dlcs'
-        : '--skip-dlcs'
-
-    const dlcs =
-      gameData.install.installedDLCs && numberOfDLCs > 0
-        ? ['--dlcs', gameData.install.installedDLCs.join(',')]
-        : []
-
-    const branch = gameData.install.branch
-      ? ['--branch', gameData.install.branch]
-      : []
-
-    const installPlatform = gameData.install.platform
-
-    return {
-      withDlcs,
-      workers,
-      installPlatform,
-      credentials,
-      gameData,
-      dlcs,
-      branch
+      const uninstaller = join(installPath, file.replace('ini', 'exe'))
+      const args = uninstallArgs(productId)
+      if (isWindows) {
+        await startWindowsProcess(uninstaller, args, {
+          asAdmin: true,
+          cwd: installPath
+        })
+      } else {
+        await runWineCommand({
+          gameSettings: await this.getSettings(),
+          protonVerb: 'run',
+          commandParts: [uninstaller, ...args],
+          startFolder: installPath
+        })
+      }
     }
   }
 
   async forceUninstall(): Promise<void> {
-    const installed = installedGamesStore.get('installed', [])
-    const newInstalled = installed.filter((g) => g.appName !== this.id)
-    installedGamesStore.set('installed', newInstalled)
-    libraryManagerMap['gog'].refreshInstalled()
-    const gameInfo = this.getGameInfo()
-    gameInfo.is_installed = false
-    gameInfo.install = { is_dlc: false }
-    sendFrontendMessage('pushGameToLibrary', gameInfo)
+    this.saveInstalled()
+    this.showUninstalled()
   }
 
   // GOGDL now handles the signal, this is no longer needed
   async stop(stopWine = true): Promise<void> {
     if (stopWine && !this.isNative()) {
-      const gameSettings = await this.getSettings()
-      await shutdownWine(gameSettings)
+      await shutdownWine(await this.getSettings())
     }
   }
 
@@ -1248,16 +1006,11 @@ export default class GOGGame implements Game {
         prefix: LogPrefix.Gog
       })
       queueSession(credentials.user_id)
-      runOnceWhenOnline(() => libraryManagerMap['gog'].syncQueuedPlaytime())
+      runOnceWhenOnline(() => this.library.syncQueuedPlaytime())
       return
     }
 
-    const response = await libraryManagerMap['gog']
-      .postPlaytimeSession(session)
-      .catch(() => null)
-
-    if (!response || response.status !== 201) {
-      logError('Failed to post session', { prefix: LogPrefix.Gog })
+    if (!(await this.library.postPlaytimeSession(session))) {
       queueSession(credentials.user_id)
       return
     }

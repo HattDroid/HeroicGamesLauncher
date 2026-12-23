@@ -100,7 +100,8 @@ export default function GOGModifyInstallModal({
         runner: gameInfo.runner,
         installDlcs: installedDlcs,
         installLanguage: installLanguage,
-        branch: branch,
+        // Without a branch the current one is kept
+        branch: branch ?? 'null',
         build: selectedBuild
       })
     }
@@ -128,7 +129,7 @@ export default function GOGModifyInstallModal({
       'gog',
       gameInfo.install.platform || 'windows',
       undefined,
-      branch || gameInfo.install.branch
+      branch
     ).then((info) => {
       if (!info || !isCurrent) return
       const { manifest } = info as GogInstallInfo
