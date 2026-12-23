@@ -118,17 +118,19 @@ import {
   pauseCurrentDownload
 } from './downloadmanager/downloadqueue'
 import { isOnline } from './online_monitor'
-import type { Game } from 'common/types/game_manager'
+import type { Game, InstallResult } from 'common/types/game_manager'
 
-const execAsync = promisify(exec)
+export const execAsync = promisify(exec)
 
-function getGame(id: string, runner: Runner): Game {
+export function getGame(id: string, runner: Runner): Game {
   return libraryManagerMap[runner].getGame(id)
 }
 
-const getFileSize = fileSize.partial({ base: 2 }) as (arg: unknown) => string
+export const getFileSize = fileSize.partial({ base: 2 }) as (
+  arg: unknown
+) => string
 
-async function getWineFromProton(
+export async function getWineFromProton(
   gameSettings: GameSettings
 ): Promise<{ winePrefix: string; wineVersion: WineInstallation }> {
   const wineVersion = gameSettings.wineVersion
@@ -170,7 +172,7 @@ async function getWineFromProton(
   return { wineVersion, winePrefix }
 }
 
-async function isEpicServiceOffline(
+export async function isEpicServiceOffline(
   type: 'Epic Games Store' | 'Fortnite' | 'Rocket League' = 'Epic Games Store'
 ) {
   if (!isOnline()) return true
@@ -199,7 +201,7 @@ async function isEpicServiceOffline(
   }
 }
 
-const showAboutWindow = () => {
+export const showAboutWindow = () => {
   app.setAboutPanelOptions({
     applicationName: 'Zero Game Launcher',
     applicationVersion: getAppVersion(),
@@ -210,7 +212,7 @@ const showAboutWindow = () => {
   return app.showAboutPanel()
 }
 
-async function handleExit(relaunch = false) {
+export async function handleExit(relaunch = false) {
   const isLocked = existsSync(join(gamesConfigPath, 'lock'))
   const mainWindow = getMainWindow()
 
@@ -250,7 +252,7 @@ export async function askForceUninstall(game: Game) {
 }
 
 /** Asks or tells about the few errors the user can do something about */
-async function errorHandler(
+export async function errorHandler(
   error: string,
   appName: string,
   runner: Runner
@@ -284,12 +286,12 @@ async function errorHandler(
 
 // If you ever modify this range of characters, please also add them to nile
 // source as this function is used to determine how game directory will be named
-function removeSpecialcharacters(text: string): string {
+export function removeSpecialcharacters(text: string): string {
   const regexp = new RegExp(/[:|/|*|?|<|>|\\|&|{|}|%|$|@|`|!|™|+|'|"|®]/, 'gi')
   return text.replaceAll(regexp, '')
 }
 
-async function openUrlOrFile(url: string): Promise<string | void> {
+export async function openUrlOrFile(url: string): Promise<string | void> {
   if (url.includes('://') && URL.canParse(url)) {
     return shell.openExternal(url)
   }
@@ -311,7 +313,7 @@ const cachesOf: Partial<Record<Runner, { clear: () => void }[]>> = {
 }
 
 /** Clears the caches of one store or all of them */
-function clearCache(runner?: Runner, fromVersionChange = false) {
+export function clearCache(runner?: Runner, fromVersionChange = false) {
   wikiGameInfoStore.clear()
   const caches = runner ? cachesOf[runner] : Object.values(cachesOf).flat()
   caches?.forEach((cache) => cache.clear())
@@ -334,7 +336,7 @@ function clearCache(runner?: Runner, fromVersionChange = false) {
 }
 
 /** Signs the login window of a store out */
-async function clearStoreSession(name: string) {
+export async function clearStoreSession(name: string) {
   const store = session.fromPartition(`persist:${name}`)
   try {
     await Promise.all([
@@ -350,11 +352,11 @@ async function clearStoreSession(name: string) {
   }
 }
 
-function clearAchievementCache(appName: string) {
+export function clearAchievementCache(appName: string) {
   GOGAchievementStore.delete(appName)
 }
 
-function resetApp() {
+export function resetApp() {
   for (const folder of [gamesConfigPath, configPath]) {
     rmSync(folder, { recursive: true, force: true })
   }
@@ -365,7 +367,7 @@ function resetApp() {
   }, 1000)
 }
 
-function showItemInFolder(item: string) {
+export function showItemInFolder(item: string) {
   if (existsSync(item)) {
     try {
       shell.showItemInFolder(item)
@@ -413,18 +415,18 @@ function helperBinary(name: string, customPath?: string): HelperBinary {
   return splitPathAndName(path)
 }
 
-const getLegendaryBin = () =>
+export const getLegendaryBin = () =>
   helperBinary('legendary', GlobalConfig.get().getSettings()?.altLegendaryBin)
-const getGOGdlBin = () =>
+export const getGOGdlBin = () =>
   helperBinary('gogdl', GlobalConfig.get().getSettings()?.altGogdlBin)
-const getCometBin = () =>
+export const getCometBin = () =>
   helperBinary('comet', GlobalConfig.get().getSettings()?.altCometBin)
-const getNileBin = () =>
+export const getNileBin = () =>
   helperBinary('nile', GlobalConfig.get().getSettings()?.altNileBin)
-const getButlerBin = () =>
+export const getButlerBin = () =>
   helperBinary('butler', GlobalConfig.get().getSettings()?.altButlerBin)
 
-function getAureliaBin(): HelperBinary {
+export function getAureliaBin(): HelperBinary {
   const { altAureliaBin } = GlobalConfig.get().getSettings()
   const binary = helperBinary('aurelia', altAureliaBin)
   // Not bundled for every platform, look for it on the PATH then
@@ -475,7 +477,7 @@ export async function getSteamLibraries(): Promise<string[]> {
   return [...libraries].filter((path) => existsSync(path))
 }
 
-function constructAndUpdateRPC(gameInfo: GameInfo): RpcClient {
+export function constructAndUpdateRPC(gameInfo: GameInfo): RpcClient {
   const client = new discordClient({
     clientId: '852942976564723722'
   })
@@ -523,18 +525,18 @@ const cleanTitle = (title: string) =>
     .toLowerCase()
     .split('--definitive')[0]
 
-const formatEpicStoreUrl = (title: string) => {
+export const formatEpicStoreUrl = (title: string) => {
   const storeUrl = `https://www.epicgames.com/store/product/`
   return `${storeUrl}${cleanTitle(title)}`
 }
 
 const isQuoted = (text: string) => text.startsWith('"') && text.endsWith('"')
 
-function quoteIfNecessary(text: string) {
+export function quoteIfNecessary(text: string) {
   return text.includes(' ') && !isQuoted(text) ? `"${text}"` : text
 }
 
-function removeQuoteIfNecessary(text: string) {
+export function removeQuoteIfNecessary(text: string) {
   return isQuoted(text) ? text.replace(/^"+|"+$/g, '') : text
 }
 
@@ -544,7 +546,7 @@ function removeQuoteIfNecessary(text: string) {
  *
  * Only works on Windows of course
  */
-async function detectVCRedist(mainWindow: BrowserWindow) {
+export async function detectVCRedist(mainWindow: BrowserWindow) {
   if (!isWindows || configStore.get('skipVcRuntime', false)) return
 
   // Reads the list of installed programs, without starting PowerShell for it
@@ -598,7 +600,7 @@ async function detectVCRedist(mainWindow: BrowserWindow) {
   }
 }
 
-const getCurrentChangelog = async (): Promise<Release | null> => {
+export const getCurrentChangelog = async (): Promise<Release | null> => {
   logInfo('Checking for current version changelog', LogPrefix.Backend)
 
   try {
@@ -617,7 +619,7 @@ const getCurrentChangelog = async (): Promise<Release | null> => {
   }
 }
 
-function killPattern(pattern: string) {
+export function killPattern(pattern: string) {
   logInfo(['Trying to kill', pattern], LogPrefix.Backend)
   if (isWindows) {
     const image = /\.exe$/i.test(pattern) ? pattern : `${pattern}.exe`
@@ -627,7 +629,7 @@ function killPattern(pattern: string) {
   }
 }
 
-async function shutdownWine(gameSettings: GameSettings) {
+export async function shutdownWine(gameSettings: GameSettings) {
   if (gameSettings.wineVersion.wineserver) {
     spawnSync(gameSettings.wineVersion.wineserver, ['-k'], {
       env: { WINEPREFIX: gameSettings.winePrefix }
@@ -642,7 +644,7 @@ async function shutdownWine(gameSettings: GameSettings) {
   }
 }
 
-const getShellPath = async (path: string): Promise<string> =>
+export const getShellPath = async (path: string): Promise<string> =>
   normalize((await execAsync(`echo ${path}`)).stdout.trim())
 
 export const spawnAsync = async (
@@ -745,18 +747,12 @@ export async function downloadDefaultWine() {
   // get list of wines on wineDownloaderInfoStore
   const availableWine = wineDownloaderInfoStore.get('wine-releases', [])
   const isMacOSUpToDate = await isMacSonomaOrHigher()
-  const release = availableWine.find((version) => {
-    if (isLinux) {
-      return version.type === 'Proton-CachyOS'
-    } else if (isMac) {
-      if (isIntelMac || !isMacOSUpToDate) {
-        return version.type === 'Wine-Crossover'
-      } else {
-        return version.type === 'Game-Porting-Toolkit'
-      }
-    }
-    return false
-  })
+  const wantedType = isLinux
+    ? 'Proton-CachyOS'
+    : isIntelMac || !isMacOSUpToDate
+      ? 'Wine-Crossover'
+      : 'Game-Porting-Toolkit'
+  const release = availableWine.find(({ type }) => type === wantedType)
 
   if (!release) {
     logError('Could not find default wine version', LogPrefix.Backend)
@@ -769,23 +765,16 @@ export async function downloadDefaultWine() {
   }
   const result = await installWineVersion(release, onProgress)
 
-  if (result === 'success') {
-    let downloadedWine = null
-    try {
-      const wineList = await GlobalConfig.get().getAlternativeWine()
-      // update the game config to use that wine
-      downloadedWine = wineList[0]
-      logInfo(`Changing wine version to ${downloadedWine.name}`)
-      GlobalConfig.get().setSetting('wineVersion', downloadedWine)
-    } catch (error) {
-      logError(
-        ['Error when changing wine version to default', error],
-        LogPrefix.Backend
-      )
-    }
-    return downloadedWine
+  if (result !== 'success') return null
+
+  const downloadedWine = (await GlobalConfig.get().getAlternativeWine()).at(0)
+  if (!downloadedWine) {
+    logError('The downloaded wine version was not found', LogPrefix.Backend)
+    return null
   }
-  return null
+  logInfo(`Changing wine version to ${downloadedWine.name}`)
+  GlobalConfig.get().setSetting('wineVersion', downloadedWine)
+  return downloadedWine
 }
 
 export async function checkWineBeforeLaunch(
@@ -901,6 +890,21 @@ export async function moveGame(
   return { status: 'done', installPath: destination }
 }
 
+/** Moves a game and tells its store about the new place */
+export async function moveStoreGame(
+  newInstallPath: string,
+  gameInfo: GameInfo
+): Promise<InstallResult> {
+  const result = await moveGame(newInstallPath, gameInfo)
+  if (result.status === 'error') return result
+  const { app_name, runner } = gameInfo
+  await libraryManagerMap[runner].changeGameInstallPath(
+    app_name,
+    result.installPath
+  )
+  return { status: 'done' }
+}
+
 type MoveFunction = (
   source: string,
   destination: string,
@@ -987,7 +991,7 @@ const moveOnUnix: MoveFunction = async (source, destination, onProgress) => {
 // this is used when calling system processes to not store the complete output in memory
 //
 // the `limit` is the number of messages, it doesn't mean it will be exactly `limit` lines since a message can be multi-line
-const memoryLog = (limit = 50) => {
+export const memoryLog = (limit = 50) => {
   const lines: string[] = []
 
   return {
@@ -999,7 +1003,7 @@ const memoryLog = (limit = 50) => {
   }
 }
 
-function removeFolder(path: string, folderName: string) {
+export function removeFolder(path: string, folderName: string) {
   // Would be the folder with all games
   if (!folderName) return
 
@@ -1015,7 +1019,7 @@ function removeFolder(path: string, folderName: string) {
   }, 2000)
 }
 
-async function getPathDiskSize(path: string): Promise<number> {
+export async function getPathDiskSize(path: string): Promise<number> {
   const statData = await lstat(path)
   if (statData.isSymbolicLink()) return 0
   if (!statData.isDirectory()) return statData.size
@@ -1028,35 +1032,23 @@ async function getPathDiskSize(path: string): Promise<number> {
 }
 
 export async function checkRosettaInstall() {
-  if (isIntelMac) {
-    return
-  }
+  if (isIntelMac) return
 
-  // the spawn itself fails when Rosetta is not installed
-  const result = await execAsync(
-    'arch -x86_64 /usr/sbin/sysctl sysctl.proc_translated'
-  )
-    .then(() => true)
-    .catch(() => false)
-
-  logInfo(
-    `Rosetta is ${result ? 'available' : 'not available'} on this system.`,
-    LogPrefix.Backend
-  )
-
-  if (!result) {
-    // show a dialog saying that Zero wont run without rosetta and add information on how to install it
+  try {
+    // Fails when Rosetta is not installed
+    await execAsync('arch -x86_64 /usr/sbin/sysctl sysctl.proc_translated')
+    logInfo('Rosetta is available on this system.', LogPrefix.Backend)
+  } catch {
+    logInfo(
+      'Rosetta is not available, install it with: softwareupdate --install-rosetta from the terminal',
+      LogPrefix.Backend
+    )
     await dialog.showMessageBox({
       title: i18next.t('box.warning.rosetta.title'),
       message: i18next.t('box.warning.rosetta.message'),
       buttons: ['OK'],
       icon: windowIcon
     })
-
-    logInfo(
-      'Rosetta is not available, install it with: softwareupdate --install-rosetta from the terminal',
-      LogPrefix.Backend
-    )
   }
 }
 
@@ -1066,19 +1058,14 @@ export async function isMacSonomaOrHigher() {
 
   const release = (await getSystemInfo(true)).OS.version
   const [major] = release.split('.').map(Number)
-  const isMacSonomaOrHigher = major >= 14
-
   logInfo(
-    `macOS is ${
-      isMacSonomaOrHigher ? 'Sonoma or higher' : 'not Sonoma or higher'
-    }`,
+    `macOS is ${major >= 14 ? '' : 'not '}Sonoma or higher`,
     LogPrefix.Backend
   )
-
-  return isMacSonomaOrHigher
+  return major >= 14
 }
 
-function sendGameStatusUpdate(payload: GameStatus) {
+export function sendGameStatusUpdate(payload: GameStatus) {
   sendFrontendMessage('gameStatusUpdate', payload)
   backendEvents.emit('gameStatusUpdate', payload)
 
@@ -1088,7 +1075,21 @@ function sendGameStatusUpdate(payload: GameStatus) {
   }
 }
 
-let activeFocusProcess: ChildProcess | null = null
+let activeFocusProcess: ChildProcess | undefined
+
+const FOCUS_NEWEST_WINDOW = [
+  'Add-Type -AssemblyName Microsoft.VisualBasic;',
+  '$since = [DateTime]::Now.AddSeconds(-20);',
+  '$deadline = [DateTime]::Now.AddSeconds(10);',
+  'while ([DateTime]::Now -lt $deadline) {',
+  '  $p = Get-Process | Where-Object {',
+  '    $_.MainWindowHandle -ne 0 -and $_.StartTime -gt $since -and',
+  '    $_.ProcessName -ne "Zero"',
+  '  } | Sort-Object StartTime -Descending | Select-Object -First 1;',
+  '  if ($p) { try { [Microsoft.VisualBasic.Interaction]::AppActivate($p.Id); break } catch {} };',
+  '  Start-Sleep -Milliseconds 500',
+  '}'
+].join('')
 
 /**
  * Brings the window of the game which just started to the foreground, once.
@@ -1100,74 +1101,26 @@ let activeFocusProcess: ChildProcess | null = null
  * wrong window.
  */
 function focusGameWindow() {
-  // Cancel any in-progress focus attempt.
-  if (activeFocusProcess) {
-    try {
-      activeFocusProcess.kill()
-    } catch {
-      // process may already be dead
-    }
-    activeFocusProcess = null
-  }
+  activeFocusProcess?.kill()
 
-  try {
-    let child: ChildProcess
-    if (isWindows) {
-      child = spawn(
-        'powershell',
-        [
-          '-NoProfile',
-          '-Command',
-          [
-            'Add-Type -AssemblyName Microsoft.VisualBasic;',
-            '$since = [DateTime]::Now.AddSeconds(-20);',
-            '$deadline = [DateTime]::Now.AddSeconds(10);',
-            'while ([DateTime]::Now -lt $deadline) {',
-            '  $p = Get-Process | Where-Object {',
-            '    $_.MainWindowHandle -ne 0 -and $_.StartTime -gt $since -and',
-            '    $_.ProcessName -ne "Zero"',
-            '  } | Sort-Object StartTime -Descending | Select-Object -First 1;',
-            '  if ($p) { try { [Microsoft.VisualBasic.Interaction]::AppActivate($p.Id); break } catch {} };',
-            '  Start-Sleep -Milliseconds 500',
-            '}'
-          ].join('')
-        ],
-        { timeout: 15000, stdio: 'ignore' }
-      )
-    } else if (isLinux) {
-      child = spawn(
-        'xdotool',
-        ['search', '--onlyvisible', '--class', '.', 'windowactivate'],
-        { timeout: 3000, stdio: 'ignore' }
-      )
-    } else if (isMac) {
-      child = spawn(
-        'osascript',
-        [
+  const [command, ...args] = isWindows
+    ? ['powershell', '-NoProfile', '-Command', FOCUS_NEWEST_WINDOW]
+    : isLinux
+      ? ['xdotool', 'search', '--onlyvisible', '--class', '.', 'windowactivate']
+      : [
+          'osascript',
           '-e',
           'tell application "System Events" to set frontmost of (first process whose visible is true and name is not "Zero") to true'
-        ],
-        { timeout: 3000, stdio: 'ignore' }
-      )
-    } else {
-      return
-    }
-
-    activeFocusProcess = child
-    child.on('error', () => {
-      // best-effort, process failed to start or was killed
-    })
-    child.on('close', () => {
-      if (activeFocusProcess === child) {
-        activeFocusProcess = null
-      }
-    })
-  } catch {
-    // best-effort
-  }
+        ]
+  activeFocusProcess = spawn(command, args, {
+    timeout: isWindows ? 15000 : 3000,
+    stdio: 'ignore'
+  })
+  // The game also runs without it
+  activeFocusProcess.on('error', () => undefined)
 }
 
-function sendProgressUpdate(payload: GameStatus) {
+export function sendProgressUpdate(payload: GameStatus) {
   sendFrontendMessage('progressUpdate', payload)
   backendEvents.emit(`progressUpdate-${payload.appName}`, payload)
 }
@@ -1268,7 +1221,7 @@ function bytesToSize(bytes: number) {
   return `${parseFloat((bytes / Math.pow(1024, i)).toFixed(2))} ${sizes[i]}`
 }
 
-function parseSize(size: string): number {
+export function parseSize(size: string): number {
   const units = ['bytes', 'kb', 'mb', 'gb', 'tb', 'pb']
   size = size.trim().toLowerCase()
   const exponent = units.findIndex((unit) => size.endsWith(unit))
@@ -1278,16 +1231,14 @@ function parseSize(size: string): number {
   return 0
 }
 
-function formatTime(seconds: number): string {
-  const hours = Math.floor(seconds / 3600)
-  const minutes = Math.floor((seconds - hours * 3600) / 60)
-  const remainingSeconds = seconds - hours * 3600 - minutes * 60
-  return `${hours.toString().padStart(2, '0')}:${minutes
-    .toString()
-    .padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`
+export function formatTime(seconds: number): string {
+  const parts = [seconds / 3600, (seconds / 60) % 60, seconds % 60]
+  return parts
+    .map((part) => Math.floor(part).toString().padStart(2, '0'))
+    .join(':')
 }
 
-function calculateEta(
+export function calculateEta(
   downloadedBytes: number,
   downloadSpeed: number,
   downloadSize: number,
@@ -1314,7 +1265,7 @@ interface ExtractOptions {
   strip?: number
 }
 
-async function extractFiles({
+export async function extractFiles({
   path,
   destination,
   strip = 0
@@ -1335,7 +1286,7 @@ async function extractFiles({
   return { error: stderr || `tar exited with ${code ?? 'a signal'}` }
 }
 
-const axiosClient = axios.create({
+export const axiosClient = axios.create({
   timeout: 10 * 1000,
   httpsAgent: new https.Agent({ keepAlive: true }),
   headers: {
@@ -1383,48 +1334,4 @@ export const writeConfig = async (
     GameConfig.get(appName).config = config as GameSettings
     GameConfig.get(appName).flush()
   }
-}
-
-export {
-  errorHandler,
-  execAsync,
-  getCurrentChangelog,
-  handleExit,
-  isEpicServiceOffline,
-  openUrlOrFile,
-  showAboutWindow,
-  showItemInFolder,
-  removeSpecialcharacters,
-  clearCache,
-  clearStoreSession,
-  clearAchievementCache,
-  resetApp,
-  getLegendaryBin,
-  getGOGdlBin,
-  getCometBin,
-  getNileBin,
-  getButlerBin,
-  getAureliaBin,
-  formatEpicStoreUrl,
-  constructAndUpdateRPC,
-  quoteIfNecessary,
-  removeQuoteIfNecessary,
-  detectVCRedist,
-  killPattern,
-  shutdownWine,
-  getShellPath,
-  getWineFromProton,
-  getFileSize,
-  memoryLog,
-  removeFolder,
-  getPathDiskSize,
-  sendGameStatusUpdate,
-  sendProgressUpdate,
-  calculateEta,
-  formatTime,
-  extractFiles,
-  axiosClient,
-  parseSize,
-  getGame,
-  focusGameWindow
 }

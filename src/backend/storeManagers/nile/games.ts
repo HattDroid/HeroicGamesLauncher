@@ -16,19 +16,18 @@ import {
   createGameLogWriter
 } from 'backend/logger'
 import { launchCleanup } from 'backend/launcher'
-import { existsSync } from 'graceful-fs'
 import { getWineFlagsArray } from 'backend/utils/compatibility_layers'
 import shlex from 'shlex'
 import {
   killPattern,
   sendGameStatusUpdate,
   shutdownWine,
-  moveGame
+  moveStoreGame
 } from 'backend/utils'
 import { GlobalConfig } from 'backend/config'
 import {
-  addShortcuts as addShortcutsUtil,
-  removeShortcuts as removeShortcutsUtil
+  addShortcuts,
+  removeShortcuts
 } from '../../shortcuts/shortcuts/shortcuts'
 import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
 import { sendFrontendMessage } from '../../ipc'
@@ -40,6 +39,7 @@ import {
   execFailure,
   getAppSettings,
   launchParameters,
+  isInstalledOnDisk,
   missingGameInfo,
   overrideExeArgs,
   prepareStoreLaunch
@@ -106,7 +106,7 @@ export default class NileGameManager implements Game {
       return res
     }
 
-    this.addShortcuts()
+    addShortcuts(this)
     this.library.installState(this.id, true)
     return res
   }
@@ -151,7 +151,7 @@ export default class NileGameManager implements Game {
     const result = await this.download('install', ['--base-path', path])
     if (result.status !== 'done') return result
 
-    this.addShortcuts()
+    addShortcuts(this)
     this.library.installState(this.id, true)
     if (isWindows) {
       await setup(this.id, this.library.getInstallMetadata(this.id)?.path)
@@ -163,25 +163,7 @@ export default class NileGameManager implements Game {
     return isWindows
   }
 
-  /**
-   * Adds a desktop shortcut to $HOME/Desktop and to /usr/share/applications
-   * so that the game can be opened from the start menu and the desktop folder.
-   * Both can be disabled with addDesktopShortcuts and addStartMenuShortcuts
-   * @async
-   * @public
-   */
-  async addShortcuts(fromMenu?: boolean) {
-    return addShortcutsUtil(this, fromMenu)
-  }
 
-  /**
-   * Removes a desktop shortcut from $HOME/Desktop and to $HOME/.local/share/applications
-   * @async
-   * @public
-   */
-  async removeShortcuts() {
-    return removeShortcutsUtil(this)
-  }
 
   async launch(
     logWriter: LogWriter,
@@ -237,11 +219,7 @@ export default class NileGameManager implements Game {
   }
 
   async moveInstall(newInstallPath: string): Promise<InstallResult> {
-    const moveResult = await moveGame(newInstallPath, this.getGameInfo())
-    if (moveResult.status === 'error') return moveResult
-
-    await this.library.changeGameInstallPath(this.id, moveResult.installPath)
-    return { status: 'done' }
+    return moveStoreGame(newInstallPath, this.getGameInfo())
   }
 
   async repair(): Promise<ExecResult> {
@@ -294,7 +272,7 @@ export default class NileGameManager implements Game {
         LogPrefix.Nile
       )
     } else if (!res.abort) {
-      await removeShortcutsUtil(this)
+      await removeShortcuts(this)
       await removeNonSteamGame(this)
       this.library.installState(this.id, false)
     }
@@ -322,9 +300,6 @@ export default class NileGameManager implements Game {
   }
 
   async isGameAvailable(): Promise<boolean> {
-    const { is_installed, install } = this.getGameInfo()
-    return Boolean(
-      is_installed && install.install_path && existsSync(install.install_path)
-    )
+    return isInstalledOnDisk(this.getGameInfo())
   }
 }

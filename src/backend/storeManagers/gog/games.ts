@@ -12,7 +12,7 @@ import {
   getPathDiskSize,
   getCometBin,
   axiosClient,
-  moveGame
+  moveStoreGame
 } from '../../utils'
 import {
   ExtraInfo,
@@ -51,8 +51,8 @@ import { parseGogdlOutput } from 'backend/cloud_saves/parse'
 import { backupSaves } from 'backend/cloud_saves/backup'
 import { getWinePath, launchCleanup, runWineCommand } from '../../launcher'
 import {
-  addShortcuts as addShortcutsUtil,
-  removeShortcuts as removeShortcutsUtil
+  addShortcuts,
+  removeShortcuts
 } from '../../shortcuts/shortcuts/shortcuts'
 import setup from './setup'
 import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'
@@ -80,6 +80,7 @@ import {
   execFailure,
   getAppSettings,
   launchParameters,
+  isInstalledOnDisk,
   missingGameInfo,
   overrideExeArgs,
   prepareStoreLaunch
@@ -216,7 +217,7 @@ export default class GOGGame implements Game {
 
     try {
       await this.library.importGame(JSON.parse(res.stdout), folderPath)
-      this.addShortcuts()
+      addShortcuts(this)
 
       if (isLinux && this.isNative()) {
         this.useDefaultSteamRuntime()
@@ -380,7 +381,7 @@ export default class GOGGame implements Game {
       this.useDefaultSteamRuntime()
       await this.runLinuxInstaller(install_path)
     }
-    this.addShortcuts()
+    addShortcuts(this)
     return { status: 'done' }
   }
 
@@ -442,13 +443,7 @@ export default class GOGGame implements Game {
     )
   }
 
-  async addShortcuts(fromMenu?: boolean) {
-    return addShortcutsUtil(this, fromMenu)
-  }
 
-  async removeShortcuts() {
-    return removeShortcutsUtil(this)
-  }
 
   async launch(
     logWriter: LogWriter,
@@ -603,12 +598,11 @@ export default class GOGGame implements Game {
   }
 
   async moveInstall(newInstallPath: string): Promise<InstallResult> {
-    const moveResult = await moveGame(newInstallPath, this.getGameInfo())
-    if (moveResult.status === 'error') return moveResult
-
-    await this.library.changeGameInstallPath(this.id, moveResult.installPath)
-    if (await this.canRunSetup()) await setup(this.id, undefined, false)
-    return { status: 'done' }
+    const result = await moveStoreGame(newInstallPath, this.getGameInfo())
+    if (result.status === 'done' && (await this.canRunSetup())) {
+      await setup(this.id, undefined, false)
+    }
+    return result
   }
 
   /*
@@ -801,7 +795,7 @@ export default class GOGGame implements Game {
       rmSync(path, { recursive: true, force: true })
     }
     this.saveInstalled()
-    await removeShortcutsUtil(this)
+    await removeShortcuts(this)
     syncStore.delete(this.id)
     await removeNonSteamGame(this)
     this.showUninstalled()
@@ -946,10 +940,7 @@ export default class GOGGame implements Game {
   }
 
   async isGameAvailable(): Promise<boolean> {
-    const { is_installed, install } = this.getGameInfo()
-    return Boolean(
-      is_installed && install.install_path && existsSync(install.install_path)
-    )
+    return isInstalledOnDisk(this.getGameInfo())
   }
 
   async updateGOGPlaytime(startPlayingDate: Date, finishedPlayingDate: Date) {

@@ -1,5 +1,5 @@
 import { access, mkdtemp, rmdir, statfs } from 'fs/promises'
-import { promises as fsp } from 'graceful-fs'
+import { closeSync, openSync, promises as fsp, readSync } from 'graceful-fs'
 import { dirname, join } from 'path'
 import type { Path } from 'backend/schemas'
 import { logError } from 'backend/logger'
@@ -30,7 +30,21 @@ export async function readLastBytes(path: string, n: number): Promise<Buffer> {
   }
 }
 
-interface DiskInfo {
+/** Reads a part of a file, less if the file ends before or can't be read */
+export function readBytes(path: string, position: number, length: number) {
+  let descriptor: number | undefined
+  try {
+    descriptor = openSync(path, 'r')
+    const buffer = Buffer.alloc(length)
+    return buffer.subarray(0, readSync(descriptor, buffer, 0, length, position))
+  } catch {
+    return Buffer.alloc(0)
+  } finally {
+    if (descriptor !== undefined) closeSync(descriptor)
+  }
+}
+
+export interface DiskInfo {
   freeSpace: number
   totalSpace: number
 }
@@ -49,7 +63,7 @@ async function findFirstExistingPath(path: string): Promise<string> {
  * Gathers information about the disk `path` is on.
  * `path` does not have to exist.
  */
-async function getDiskInfo(path: Path): Promise<DiskInfo> {
+export async function getDiskInfo(path: Path): Promise<DiskInfo> {
   try {
     const { bavail, blocks, bsize } = await statfs(
       await findFirstExistingPath(path)
@@ -65,7 +79,7 @@ async function getDiskInfo(path: Path): Promise<DiskInfo> {
  * Whether `path` can be written to, or created if it does not exist. Trying it
  * is the only answer that covers groups, read-only disks and portable drives.
  */
-async function isWritable(path: Path): Promise<boolean> {
+export async function isWritable(path: Path): Promise<boolean> {
   try {
     const folder = await findFirstExistingPath(path)
     await rmdir(await mkdtemp(join(folder, '.zero-')))
@@ -75,8 +89,5 @@ async function isWritable(path: Path): Promise<boolean> {
   }
 }
 
-const isAccessibleWithinFlatpakSandbox = (path: Path): boolean =>
+export const isAccessibleWithinFlatpakSandbox = (path: Path): boolean =>
   !isFlatpak || !path.startsWith(process.env.XDG_RUNTIME_DIR || '/run/user/')
-
-export { getDiskInfo, isWritable, isAccessibleWithinFlatpakSandbox }
-export type { DiskInfo }

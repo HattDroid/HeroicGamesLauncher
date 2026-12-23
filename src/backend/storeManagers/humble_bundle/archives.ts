@@ -1,10 +1,7 @@
 import {
-  closeSync,
   createReadStream,
   createWriteStream,
   mkdirSync,
-  openSync,
-  readSync,
   rmSync,
   statSync,
   symlinkSync
@@ -15,6 +12,7 @@ import { text } from 'stream/consumers'
 import { pipeline } from 'stream/promises'
 import { Entry, open as openZip, ZipFile } from 'yauzl'
 import { LogPrefix, logInfo } from 'backend/logger'
+import { readBytes } from 'backend/utils/filesystem'
 
 const ZIP_LOCAL_FILE_SIGNATURE = 0x04034b50
 const ZIP_END_OF_CENTRAL_DIRECTORY_SIGNATURE = 0x06054b50
@@ -47,21 +45,6 @@ interface EmbeddedZip {
   centralDirectoryTail: Buffer
 }
 
-function readFileSlice(
-  filePath: string,
-  position: number,
-  length: number
-): Buffer {
-  const descriptor = openSync(filePath, 'r')
-  try {
-    const buffer = Buffer.alloc(length)
-    const bytesRead = readSync(descriptor, buffer, 0, length, position)
-    return buffer.subarray(0, bytesRead)
-  } finally {
-    closeSync(descriptor)
-  }
-}
-
 function lastSignatureIndex(buffer: Buffer, signature: number): number {
   for (let index = buffer.length - 4; index >= 0; index--) {
     if (buffer.readUInt32LE(index) === signature) {
@@ -84,7 +67,7 @@ const ARCHIVE_SIGNATURES: [ArchiveKind, number, Buffer][] = [
 ]
 
 export function detectArchiveKind(filePath: string): ArchiveKind | undefined {
-  const header = readFileSlice(filePath, 0, 512)
+  const header = readBytes(filePath, 0, 512)
   return ARCHIVE_SIGNATURES.find(([, offset, magic]) =>
     header.subarray(offset, offset + magic.length).equals(magic)
   )?.[0]
@@ -108,7 +91,7 @@ function locateEmbeddedZip(archivePath: string): EmbeddedZip | undefined {
     return undefined
   }
 
-  const tail = readFileSlice(archivePath, size - tailLength, tailLength)
+  const tail = readBytes(archivePath, size - tailLength, tailLength)
   const eocdIndex = lastSignatureIndex(
     tail,
     ZIP_END_OF_CENTRAL_DIRECTORY_SIGNATURE
@@ -133,7 +116,7 @@ function locateEmbeddedZip(archivePath: string): EmbeddedZip | undefined {
     if (locatorPosition < 0) {
       return undefined
     }
-    const locator = readFileSlice(
+    const locator = readBytes(
       archivePath,
       locatorPosition,
       ZIP64_END_OF_CENTRAL_DIRECTORY_LOCATOR_SIZE
@@ -149,7 +132,7 @@ function locateEmbeddedZip(archivePath: string): EmbeddedZip | undefined {
     // The locator offset is relative to the start of the embedded archive in
     // these bundles, so locate the zip64 EOCD record right before the locator.
     const searchLength = Math.min(locatorPosition, EMBEDDED_ZIP_TRAILER_SIZE)
-    const search = readFileSlice(
+    const search = readBytes(
       archivePath,
       locatorPosition - searchLength,
       searchLength
@@ -164,7 +147,7 @@ function locateEmbeddedZip(archivePath: string): EmbeddedZip | undefined {
       return undefined
     }
 
-    const record = readFileSlice(
+    const record = readBytes(
       archivePath,
       zip64Position,
       ZIP64_END_OF_CENTRAL_DIRECTORY_SIZE
@@ -183,7 +166,7 @@ function locateEmbeddedZip(archivePath: string): EmbeddedZip | undefined {
     return undefined
   }
 
-  const localHeader = readFileSlice(archivePath, offset, 4)
+  const localHeader = readBytes(archivePath, offset, 4)
   if (
     localHeader.length < 4 ||
     localHeader.readUInt32LE(0) !== ZIP_LOCAL_FILE_SIGNATURE
@@ -194,7 +177,7 @@ function locateEmbeddedZip(archivePath: string): EmbeddedZip | undefined {
   // The installer markers sit at the end of the central directory, so a
   // bounded tail is enough and keeps huge archives from being fully buffered.
   const tailSize = Math.min(centralDirectorySize, EMBEDDED_ZIP_TRAILER_SIZE)
-  const centralDirectoryTail = readFileSlice(
+  const centralDirectoryTail = readBytes(
     archivePath,
     centralDirectoryEnd - tailSize,
     tailSize
@@ -216,7 +199,7 @@ function findZip64EndRecord(
       continue
     }
     const position = searchStart + index
-    const record = readFileSlice(
+    const record = readBytes(
       archivePath,
       position,
       ZIP64_END_OF_CENTRAL_DIRECTORY_SIZE

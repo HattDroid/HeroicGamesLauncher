@@ -1,3 +1,4 @@
+import { availablePlatforms } from 'common/utils'
 import { logGamesList } from '../storeManagerCommon/games'
 import { mapLimit } from 'backend/utils/with_timeout'
 import { sendFrontendMessage } from '../../ipc'
@@ -898,10 +899,6 @@ export default class GOGLibraryManager implements LibraryManager {
       info.supported_operating_systems.some(({ slug }) => slug === system)
     const isMacNative = supports('osx')
     const isLinuxNative = supports('linux')
-    const availablePlatforms: InstallPlatform[] = []
-    if (isLinuxNative) availablePlatforms.push('linux')
-    if (isMacNative) availablePlatforms.push('Mac')
-    availablePlatforms.push('Windows')
 
     return {
       runner: 'gog',
@@ -928,7 +925,7 @@ export default class GOGLibraryManager implements LibraryManager {
       canRunOffline: true,
       is_mac_native: isMacNative,
       is_linux_native: isLinuxNative,
-      availablePlatforms,
+      availablePlatforms: availablePlatforms(isLinuxNative, isMacNative),
       thirdPartyManagedApp: undefined
     }
   }
@@ -1182,12 +1179,6 @@ export default class GOGLibraryManager implements LibraryManager {
       res.error = `gogdl exited with code ${res.exitCode}`
     }
     return res
-  }
-
-  /* eslint-disable @typescript-eslint/no-unused-vars */
-
-  installState(appName: string, state: boolean) {
-    logWarning(`installState not implemented on GOG Library Manager`)
   }
 
   getLaunchOptions(appName: string): LaunchOption[] {

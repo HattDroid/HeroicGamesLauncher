@@ -27,7 +27,11 @@ import {
   isAddedToSteam,
   removeNonSteamGame
 } from './shortcuts/nonesteamgame/nonesteamgame'
-import { shortcutFiles } from './shortcuts/shortcuts/shortcuts'
+import {
+  addShortcuts,
+  removeShortcuts,
+  shortcutFiles
+} from './shortcuts/shortcuts/shortcuts'
 import { notify } from 'backend/dialog/dialog'
 import { GlobalConfig } from 'backend/config'
 import { libraryManagerMap } from 'backend/storeManagers'
@@ -105,7 +109,7 @@ const notifyShortcuts = (body: string) =>
   notify({ body, title: i18next.t('box.shortcuts.title') })
 
 addListener('addShortcut', async (event, appName, runner, fromMenu) => {
-  await getGame(appName, runner).addShortcuts(fromMenu)
+  await addShortcuts(getGame(appName, runner), fromMenu)
   notifyShortcuts(
     isMac
       ? i18next.t('box.shortcuts.message-mac')
@@ -114,7 +118,7 @@ addListener('addShortcut', async (event, appName, runner, fromMenu) => {
 })
 
 addListener('removeShortcut', async (event, appName, runner) => {
-  await getGame(appName, runner).removeShortcuts()
+  await removeShortcuts(getGame(appName, runner))
   notifyShortcuts(
     isMac
       ? i18next.t('box.shortcuts.message-remove-mac')

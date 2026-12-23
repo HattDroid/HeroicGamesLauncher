@@ -33,7 +33,7 @@ const REPOSITORIES: Record<Type, string> = {
 }
 
 /** The newest `count` releases of each repository which can be reached */
-async function getAvailableVersions(
+export async function getAvailableVersions(
   repositories: Type[],
   count: number
 ): Promise<VersionInfo[]> {
@@ -72,7 +72,7 @@ interface installProps {
  *            directory
  *          * rejects with an {@link Error}
  */
-async function installVersion({
+export async function installVersion({
   versionInfo,
   installDir,
   overwrite = false,
@@ -168,5 +168,3 @@ async function sha512(file: string) {
   await pipeline(createReadStream(file), hash)
   return hash.digest('hex')
 }
-
-export { getAvailableVersions, installVersion }

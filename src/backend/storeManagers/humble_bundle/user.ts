@@ -1,5 +1,6 @@
 import { HumbleBundleUserInfo } from 'common/types/humble_bundle'
 import { session } from 'electron'
+import { humbleSession } from './api'
 import { configStore } from './electronStores'
 import { clearCache, clearStoreSession } from 'backend/utils'
 import { LogPrefix, logWarning } from 'backend/logger'
@@ -13,10 +14,6 @@ interface WhoamiResponse {
 
 interface LogoutFlow {
   logout_url?: string
-}
-
-function humbleSession() {
-  return session.fromPartition('persist:humble-bundle')
 }
 
 export class HumbleBundleUser {

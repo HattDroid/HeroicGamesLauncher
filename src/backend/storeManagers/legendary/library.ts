@@ -902,13 +902,6 @@ export default class LegendaryLibraryManager implements LibraryManager {
     return launchOptions
   }
 
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
-  changeVersionPinnedStatus(appName: string, status: boolean) {
-    logWarning(
-      'changeVersionPinnedStatus not implemented on Legendary Library Manager'
-    )
-  }
-
   getBackupPaths(): RunnerBackupPaths {
     return {
       credentials: [

@@ -41,7 +41,7 @@ const gridFiles = (
   }
 }
 
-async function prepareImagesForSteam(props: {
+export async function prepareImagesForSteam(props: {
   steamUserConfigDir: string
   appID: GridAppIDs
   gameInfo: GameInfo
@@ -122,7 +122,10 @@ async function prepareImagesForSteam(props: {
   return files
 }
 
-function removeImagesFromSteam(steamUserConfigDir: string, appID: GridAppIDs) {
+export function removeImagesFromSteam(
+  steamUserConfigDir: string,
+  appID: GridAppIDs
+) {
   const files = [
     ...Object.values(gridFiles(steamUserConfigDir, appID)),
     join(steamUserConfigDir, 'grid', appID.bigPictureAppID + pictureExt)
@@ -149,7 +152,7 @@ function generatePreliminaryId(exe: string, appname: string) {
   return (top << BigInt(32)) | BigInt(0x02000000)
 }
 
-function gridAppIDs(exe: string, appname: string): GridAppIDs {
+export function gridAppIDs(exe: string, appname: string): GridAppIDs {
   const id = generatePreliminaryId(exe, appname)
   return {
     bigPictureAppID: String(id),
@@ -158,17 +161,10 @@ function gridAppIDs(exe: string, appname: string): GridAppIDs {
 }
 
 // Used as appid in shortcuts.vdf
-function generateShortcutId(exe: string, appname: string) {
+export function generateShortcutId(exe: string, appname: string) {
   return Number(
     (generatePreliminaryId(exe, appname) >> BigInt(32)) - BigInt(0x100000000)
   )
-}
-
-export {
-  prepareImagesForSteam,
-  gridAppIDs,
-  generateShortcutId,
-  removeImagesFromSteam
 }
 
 const transparentSteamLogoHex =

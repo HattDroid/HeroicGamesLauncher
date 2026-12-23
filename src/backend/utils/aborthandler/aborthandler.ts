@@ -2,14 +2,14 @@ import { LogPrefix, logError } from 'backend/logger'
 
 const abortControllers = new Map<string, AbortController>()
 
-function createAbortController(id: string): AbortController {
+export function createAbortController(id: string): AbortController {
   const abortController = new AbortController()
   // add or update map entry
   abortControllers.set(id, abortController)
   return abortController
 }
 
-function callAbortController(id: string) {
+export function callAbortController(id: string) {
   if (abortControllers.has(id)) {
     const abortController = abortControllers.get(id)!
     if (abortController && !abortController.signal.aborted) {
@@ -26,8 +26,6 @@ function callAbortController(id: string) {
   )
 }
 
-function deleteAbortController(id: string) {
+export function deleteAbortController(id: string) {
   abortControllers.delete(id)
 }
-
-export { createAbortController, callAbortController, deleteAbortController }

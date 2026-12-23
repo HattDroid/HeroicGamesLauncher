@@ -21,7 +21,7 @@ const wrapperDir = join(
   '.local/share/applications/heroic-steam-shortcuts'
 )
 
-function steamShortcutWrapperPath(gameInfo: {
+export function steamShortcutWrapperPath(gameInfo: {
   app_name: string
   runner: string
 }): string {
@@ -43,7 +43,7 @@ function escapeDesktopValue(value: string): string {
  * host.
  * @returns true if the url was handed to Steam
  */
-async function addNonSteamGameViaUrlHandler(props: {
+export async function addNonSteamGameViaUrlHandler(props: {
   gameInfo: { app_name: string; runner: string; title: string }
   exe: string
   startDir: string
@@ -94,7 +94,7 @@ async function addNonSteamGameViaUrlHandler(props: {
   }
 }
 
-function removeSteamShortcutWrapper(gameInfo: {
+export function removeSteamShortcutWrapper(gameInfo: {
   app_name: string
   runner: string
 }) {
@@ -107,10 +107,4 @@ function removeSteamShortcutWrapper(gameInfo: {
       LogPrefix.Shortcuts
     )
   }
-}
-
-export {
-  addNonSteamGameViaUrlHandler,
-  removeSteamShortcutWrapper,
-  steamShortcutWrapperPath
 }

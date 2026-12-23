@@ -7,7 +7,7 @@ import {
   GogInstallInfo
 } from 'common/types/gog'
 
-const installedGamesStore = new TypeCheckedStoreBackend(
+export const installedGamesStore = new TypeCheckedStoreBackend(
   'gogInstalledGamesStore',
   {
     cwd: 'gog_store',
@@ -15,44 +15,40 @@ const installedGamesStore = new TypeCheckedStoreBackend(
   }
 )
 
-const configStore = new TypeCheckedStoreBackend('gogConfigStore', {
+export const configStore = new TypeCheckedStoreBackend('gogConfigStore', {
   cwd: 'gog_store'
 })
 
-const apiInfoCache = new CacheStore<GamesDBData>('gog_api_info')
-const libraryStore = new CacheStore<GameInfo[], 'games'>('gog_library', null)
-const achievementStore = new CacheStore<{
+export const apiInfoCache = new CacheStore<GamesDBData>('gog_api_info')
+export const libraryStore = new CacheStore<GameInfo[], 'games'>(
+  'gog_library',
+  null
+)
+export const achievementStore = new CacheStore<{
   locale: string
   achievements: GameAchievement[]
 }>('gog_achievements', null)
-const syncStore = new TypeCheckedStoreBackend('gogSyncStore', {
+export const syncStore = new TypeCheckedStoreBackend('gogSyncStore', {
   cwd: 'gog_store',
   name: 'saveTimestamps',
   clearInvalidConfig: true
 })
 
-const installInfoStore = new CacheStore<GogInstallInfo>('gog_install_info')
+export const installInfoStore = new CacheStore<GogInstallInfo>(
+  'gog_install_info'
+)
 
-const privateBranchesStore = new TypeCheckedStoreBackend('gogPrivateBranches', {
-  cwd: 'gog_store',
-  name: 'privateBranches',
-  clearInvalidConfig: true
-})
+export const privateBranchesStore = new TypeCheckedStoreBackend(
+  'gogPrivateBranches',
+  {
+    cwd: 'gog_store',
+    name: 'privateBranches',
+    clearInvalidConfig: true
+  }
+)
 
-const playtimeSyncQueue = new CacheStore<Array<GOGSessionSyncQueueItem>>(
+export const playtimeSyncQueue = new CacheStore<Array<GOGSessionSyncQueueItem>>(
   'gog_playtime_sync_queue',
   // Sessions wait here until they could be sent, however long that takes
   null
 )
-
-export {
-  configStore,
-  installedGamesStore,
-  apiInfoCache,
-  libraryStore,
-  achievementStore,
-  syncStore,
-  installInfoStore,
-  playtimeSyncQueue,
-  privateBranchesStore
-}

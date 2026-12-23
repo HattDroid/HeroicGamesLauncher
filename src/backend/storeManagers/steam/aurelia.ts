@@ -1,3 +1,4 @@
+import { withTimeout } from 'backend/utils/with_timeout'
 import { join } from 'path'
 import { userInfo } from 'os'
 import { spawn } from 'child_process'
@@ -60,7 +61,7 @@ const aureliaConfigDir = join(appFolder, 'aurelia')
  */
 const aureliaDaemonSocket =
   process.platform === 'win32'
-    ? `\\\\.\\pipe\\aurelia-heroic-${userInfo().username}`
+    ? `\\\\.\\pipe\\aurelia-zero-${userInfo().username}`
     : join(aureliaConfigDir, 'daemon.sock')
 
 let daemonReady: Promise<void> | undefined
@@ -90,7 +91,7 @@ const aureliaDaemonInfoPath =
     : join(aureliaConfigDir, 'daemon.info')
 
 /** Zero's record of the daemon's binary. */
-const aureliaDaemonStampPath = join(aureliaConfigDir, 'daemon.heroic.json')
+const aureliaDaemonStampPath = join(aureliaConfigDir, 'daemon.zero.json')
 
 function readJsonFile<T>(path: string): T | undefined {
   try {
@@ -386,10 +387,11 @@ export async function stopAureliaDaemonOnExit(): Promise<void> {
     LogPrefix.Steam
   )
   // Pipe drain; continues after exit.
-  await Promise.race([
+  await withTimeout(
     runAureliaDirect(['daemon', 'drain'], { AURELIA_NO_SPAWN: '1' }),
-    new Promise<void>((resolve) => setTimeout(resolve, DAEMON_STOP_WAIT_MS))
-  ])
+    DAEMON_STOP_WAIT_MS,
+    undefined
+  )
 }
 
 export async function runAureliaCommand(

@@ -42,7 +42,7 @@ const sendStatus = (status: GameStatus['status']) =>
     status
   })
 
-function getStatus(): {
+export function getStatus(): {
   isInstalled: boolean
   version?: string
   install_path?: string
@@ -65,7 +65,7 @@ function getStatus(): {
   return { isInstalled: true, version, install_path }
 }
 
-async function getLatestVersion(): Promise<string> {
+export async function getLatestVersion(): Promise<string> {
   if (!existsSync(currentVersionPath())) {
     // HACK: `overlay_version.json` isn't created when the overlay isn't installed
     if (!isInstalled()) {
@@ -86,7 +86,7 @@ async function getLatestVersion(): Promise<string> {
   return buildVersion
 }
 
-async function updateInfo() {
+export async function updateInfo() {
   // Without the overlay being installed, this will do nothing at all.
   // So we can just skip running the command if that's the case
   if (!isInstalled()) {
@@ -103,7 +103,7 @@ async function updateInfo() {
  * Installs the EOS overlay
  * @returns The error encountered when installing, if any
  */
-async function install() {
+export async function install() {
   sendStatus(isInstalled() ? 'updating' : 'installing')
 
   const command: OverlayCommand = {
@@ -150,7 +150,7 @@ async function install() {
  * Asks the user to confirm the removal
  * @returns True if the overlay was removed, False if it wasn't
  */
-async function remove(): Promise<boolean> {
+export async function remove(): Promise<boolean> {
   const { response } = await dialog.showMessageBox({
     title: t('setting.eosOverlay.removeConfirmTitle'),
     message: t('setting.eosOverlay.removeConfirm'),
@@ -168,7 +168,7 @@ async function remove(): Promise<boolean> {
   return true
 }
 
-async function enable(
+export async function enable(
   appName: string
 ): Promise<{ wasEnabled: boolean; installNow?: boolean }> {
   if (!isInstalled()) {
@@ -190,7 +190,7 @@ async function enable(
 }
 
 // If we don't have a valid prefix anymore, we have nothing to disable
-const disable = async (appName: string) => {
+export const disable = async (appName: string) => {
   await runForGame('disable', appName, {
     logMessagePrefix: 'Disabling EOS Overlay'
   })
@@ -216,7 +216,7 @@ async function runForGame(
  * Checks if the EOS Overlay is enabled (either for a specific game on Linux or globally on Windows)
  * @param appName required on Linux, does nothing on Windows
  */
-async function isEnabled(appName?: string): Promise<boolean> {
+export async function isEnabled(appName?: string): Promise<boolean> {
   let enabled = false
   await runForGame('info', appName, {
     logMessagePrefix: 'Checking if EOS Overlay is enabled',
@@ -249,15 +249,4 @@ async function getWinePrefixFolder(
     wineVersion.type === 'proton' ? join(winePrefix, 'pfx') : winePrefix
   const maybePrefix = ValidWinePrefix.safeParse(prefixPath)
   return maybePrefix.success ? maybePrefix.data : false
-}
-
-export {
-  getStatus,
-  getLatestVersion,
-  updateInfo,
-  install,
-  remove,
-  enable,
-  disable,
-  isEnabled
 }

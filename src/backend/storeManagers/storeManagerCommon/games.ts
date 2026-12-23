@@ -20,7 +20,7 @@ import {
   logWarning
 } from 'backend/logger'
 import { basename, dirname } from 'path'
-import { constants as FS_CONSTANTS } from 'graceful-fs'
+import { constants as FS_CONSTANTS, existsSync } from 'graceful-fs'
 import i18next from 'i18next'
 import {
   callRunner,
@@ -82,6 +82,11 @@ export function missingGameInfo(
     canRunOffline: false
   }
 }
+
+export const isInstalledOnDisk = ({ is_installed, install }: GameInfo) =>
+  Boolean(
+    is_installed && install.install_path && existsSync(install.install_path)
+  )
 
 export function logGamesList(
   runner: 'gog' | 'zoom' | 'steam',

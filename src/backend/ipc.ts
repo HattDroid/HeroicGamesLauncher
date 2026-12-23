@@ -9,7 +9,7 @@ import type {
   FrontendMessages
 } from 'common/types/ipc'
 
-function addListener<ChannelName extends keyof SyncIPCFunctions>(
+export function addListener<ChannelName extends keyof SyncIPCFunctions>(
   channel: ChannelName,
   listener: (
     e: IpcMainEvent,
@@ -19,7 +19,7 @@ function addListener<ChannelName extends keyof SyncIPCFunctions>(
   ipcMain.on(channel, listener as never)
 }
 
-function addOneTimeListener<ChannelName extends keyof SyncIPCFunctions>(
+export function addOneTimeListener<ChannelName extends keyof SyncIPCFunctions>(
   channel: ChannelName,
   listener: (
     e: IpcMainEvent,
@@ -29,7 +29,7 @@ function addOneTimeListener<ChannelName extends keyof SyncIPCFunctions>(
   ipcMain.once(channel, listener as never)
 }
 
-function addHandler<ChannelName extends keyof AsyncIPCFunctions>(
+export function addHandler<ChannelName extends keyof AsyncIPCFunctions>(
   channel: ChannelName,
   handler: (
     e: IpcMainEvent,
@@ -45,7 +45,7 @@ function addHandler<ChannelName extends keyof AsyncIPCFunctions>(
  * Sends a message to the main window's webContents if available
  * @returns Whether the message got sent
  */
-function sendFrontendMessage<ChannelName extends keyof FrontendMessages>(
+export function sendFrontendMessage<ChannelName extends keyof FrontendMessages>(
   channel: ChannelName,
   ...args: Parameters<FrontendMessages[ChannelName]>
 ): boolean {
@@ -56,5 +56,3 @@ function sendFrontendMessage<ChannelName extends keyof FrontendMessages>(
   mainWindow.webContents.send(channel, ...args)
   return true
 }
-
-export { addListener, addOneTimeListener, addHandler, sendFrontendMessage }

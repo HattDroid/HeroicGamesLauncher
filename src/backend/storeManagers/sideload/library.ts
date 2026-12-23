@@ -98,9 +98,6 @@ export default class SideloadLibraryManager implements LibraryManager {
   getGameInfo = (appName: string) =>
     libraryStore.get('games', []).find((game) => game.app_name === appName)
   changeGameInstallPath = async () => {}
-  changeVersionPinnedStatus = () => {}
-  installState = () => {}
-  getLaunchOptions = () => []
 
   getBackupPaths(): RunnerBackupPaths {
     return {

@@ -58,7 +58,7 @@ const migrateSavePaths = async (
   }
 }
 
-async function getDefaultSavePath(
+export async function getDefaultSavePath(
   appName: string,
   runner: Runner,
   alreadyDefinedGogSaves: GOGCloudSavesLocation[]
@@ -342,7 +342,7 @@ async function readPathConfiguration(
   return { settings, fingerprint, gameConfig: GameConfig.get(appName) }
 }
 
-async function detectAndPersistSavePaths(
+export async function detectAndPersistSavePaths(
   appName: string,
   runner: Runner,
   origin: PathDetectionOrigin = 'settings'
@@ -401,14 +401,14 @@ async function detectAndPersistSavePaths(
   }
 }
 
-const cancelSavePathsDetection = (appName: string, runner: Runner) => {
+export const cancelSavePathsDetection = (appName: string, runner: Runner) => {
   if (!supportsDetection(runner)) {
     return
   }
   cancelledPathDetections.add(pathDetectionKey(appName, runner, 'settings'))
 }
 
-async function refreshSavePathsIfConfigurationChanged(
+export async function refreshSavePathsIfConfigurationChanged(
   appName: string,
   runner: Runner
 ): Promise<boolean> {
@@ -462,11 +462,4 @@ async function refreshSavePathsIfConfigurationChanged(
     )
   }
   return result.updated
-}
-
-export {
-  cancelSavePathsDetection,
-  detectAndPersistSavePaths,
-  getDefaultSavePath,
-  refreshSavePathsIfConfigurationChanged
 }

@@ -98,7 +98,7 @@ export function migrateLegacyBooleans(
 type LegacyKeys = 'hdrMode' | 'enableHDR' | 'nvapiMode' | 'autoInstallDxvkNvapi'
 
 /** The global settings, kept in config.json. Use the static method get(). */
-class GlobalConfig {
+export class GlobalConfig {
   private static instance?: GlobalConfig
 
   private config?: AppSettings
@@ -286,5 +286,3 @@ class GlobalConfig {
     })
   }
 }
-
-export { GlobalConfig }

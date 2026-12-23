@@ -18,7 +18,7 @@ let physical_versions: ReturnType<typeof spawnSync> | null = null
  * Note that this is the interface version, not the version a user's GPU(s)
  * support. For that, see {@link get_supported_vulkan_versions}
  */
-function get_vulkan_instance_version(): VulkanVersion | false {
+export function get_vulkan_instance_version(): VulkanVersion | false {
   if (!instance_version)
     instance_version = spawnSync(vulkanHelperBin, ['instance-version'], {
       encoding: 'utf-8'
@@ -58,7 +58,7 @@ function get_supported_vulkan_versions(): [
   }
 }
 
-function get_nvngx_path(): string {
+export function get_nvngx_path(): string {
   const { stdout } = spawnSync(vulkanHelperBin, ['nvapi-path'], {
     encoding: 'utf-8'
   })
@@ -70,7 +70,7 @@ function get_nvngx_path(): string {
  * Helper function to detect if any GPU in the system supports a specified Vulkan version
  * @returns The name of first the adapter supporting the target version, or `false` if none do
  */
-function any_gpu_supports_version(
+export function any_gpu_supports_version(
   target_version: VulkanVersion
 ): string | false {
   for (const [name, supported_version] of get_supported_vulkan_versions()) {
@@ -80,5 +80,3 @@ function any_gpu_supports_version(
   }
   return false
 }
-
-export { get_vulkan_instance_version, any_gpu_supports_version, get_nvngx_path }

@@ -2,8 +2,6 @@ import {
   CallRunnerOptions,
   GameInfo,
   Runner,
-  EnviromentVariable,
-  WrapperVariable,
   ExecResult,
   LaunchPreperationResult,
   RpcClient,
@@ -68,7 +66,6 @@ import {
 import { download, isInstalled } from './wine/runtimes/runtimes'
 import { getMainWindow } from './main_window'
 import { releaseForGame } from './window_suspend'
-import { sendFrontendMessage } from './ipc'
 import { getUmuPath, isUmuSupported } from './utils/compatibility_layers'
 import { extractWinePath } from './cloud_saves/paths'
 import { app, powerSaveBlocker } from 'electron'
@@ -105,13 +102,13 @@ import { stopAureliaDaemonOnExit } from './storeManagers/steam/aurelia'
 import { Game } from 'common/types/game_manager'
 import { getKnownFixesFor } from './known_fixes/utils'
 
-const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
+export const launchEventCallback = async ({
   appName,
   launchArguments,
   runner,
   skipVersionCheck,
   args
-}) => {
+}: LaunchParams): StatusPromise => {
   const game = libraryManagerMap[runner].getGame(appName)
   const gameInfo = game.getGameInfo()
   const sendStatus = (status: 'done' | 'launching' | 'syncing-saves') =>
@@ -465,7 +462,7 @@ function filterGameSettingsForLog(
   return gameSettings
 }
 
-async function prepareLaunch(
+export async function prepareLaunch(
   gameSettings: GameSettings,
   logWriter: LogWriter,
   gameInfo: GameInfo,
@@ -708,7 +705,7 @@ async function getCrossoverBottleFolder(gameSettings: GameSettings) {
   }
 }
 
-async function prepareWineLaunch(
+export async function prepareWineLaunch(
   game: Game,
   logWriter: LogWriter
 ): Promise<{
@@ -784,36 +781,20 @@ async function prepareWineLaunch(
   const experimentalFeatures =
     GlobalConfig.get().getSettings().experimentalFeatures
 
-  let hasUpdated = false
-
   let prefixOrBottleFolder: string | null = gameSettings.winePrefix
   if (isMac && gameSettings.wineVersion.type === 'crossover') {
     prefixOrBottleFolder = await getCrossoverBottleFolder(gameSettings)
   }
 
-  // we check this because if the Crossover's bottle is not configured
-  // properly, this path will be null
-  if (prefixOrBottleFolder) {
-    const appsNamesPath = join(prefixOrBottleFolder, 'installed_games')
-    mkdirSync(prefixOrBottleFolder, { recursive: true })
-    const installedGames: string[] = existsSync(appsNamesPath)
-      ? JSON.parse(readFileSync(appsNamesPath, 'utf-8'))
-      : []
-    if (!installedGames.includes(gameInfo.app_name)) {
-      installedGames.push(gameInfo.app_name)
-      writeFileSync(appsNamesPath, JSON.stringify(installedGames), 'utf-8')
-      hasUpdated = true
-    }
-  }
-
-  if (hasUpdated) {
+  // The path is null if Crossover's bottle is not configured properly
+  if (prefixOrBottleFolder && isNewInPrefix(prefixOrBottleFolder, gameInfo)) {
     logInfo(
       ['Created/Updated Wineprefix at', gameSettings.winePrefix],
       LogPrefix.Backend
     )
     if (gameInfo.runner === 'gog') {
       await gogSetup(gameInfo.app_name)
-      sendFrontendMessage('gameStatusUpdate', {
+      sendGameStatusUpdate({
         appName: gameInfo.app_name,
         runner: 'gog',
         status: 'launching'
@@ -907,6 +888,18 @@ async function prepareWineLaunch(
   return { success: true, envVars: envVars }
 }
 
+/** Remembers the games which were set up in a prefix */
+function isNewInPrefix(folder: string, { app_name }: GameInfo) {
+  const listPath = join(folder, 'installed_games')
+  mkdirSync(folder, { recursive: true })
+  const installedGames: string[] = existsSync(listPath)
+    ? JSON.parse(readFileSync(listPath, 'utf-8'))
+    : []
+  if (installedGames.includes(app_name)) return false
+  writeFileSync(listPath, JSON.stringify([...installedGames, app_name]))
+  return true
+}
+
 async function installFixes(appName: string, runner: Runner) {
   const knownFixes = getKnownFixesFor(appName, runner)
 
@@ -945,7 +938,7 @@ async function installFixes(appName: string, runner: Runner) {
   }
 }
 
-function getKnownFixesEnvVariables(appName: string, runner: Runner) {
+export function getKnownFixesEnvVariables(appName: string, runner: Runner) {
   const knownFixes = getKnownFixesFor(appName, runner)
 
   return knownFixes?.envVariables || {}
@@ -956,7 +949,7 @@ function getKnownFixesEnvVariables(appName: string, runner: Runner) {
  * @param gameSettings The GameSettings to get the environment variables for
  * @returns A big string of environment variables, structured key=value
  */
-function setupEnvVars(gameSettings: GameSettings, installPath?: string) {
+export function setupEnvVars(gameSettings: GameSettings, installPath?: string) {
   const ret: Record<string, string> = {}
   if (gameSettings.nvidiaPrime) {
     ret.DRI_PRIME = '1'
@@ -978,11 +971,9 @@ function setupEnvVars(gameSettings: GameSettings, installPath?: string) {
     ret.PROTONPATH = gameSettings.steamRuntime
   }
 
-  if (gameSettings.enviromentOptions) {
-    gameSettings.enviromentOptions.forEach((envEntry: EnviromentVariable) => {
-      ret[envEntry.key] = removeQuoteIfNecessary(envEntry.value)
-    })
-  }
+  gameSettings.enviromentOptions?.forEach(({ key, value }) => {
+    ret[key] = removeQuoteIfNecessary(value)
+  })
 
   // setup LD_PRELOAD if not defined
   // fixes the std::log_error for Fall Guys
@@ -1010,7 +1001,7 @@ const WRAPPER_SOURCES: Partial<Record<Runner, [string, string?]>> = {
  * @param wrapperEnv The info to be added into the environment variables
  * @returns Environment variables
  */
-function setupWrapperEnvVars({
+export function setupWrapperEnvVars({
   appName,
   appRunner
 }: {
@@ -1034,7 +1025,7 @@ function setupWrapperEnvVars({
  * @param gameId If Proton and the Steam Runtime are used, the SteamGameId variable will be set to `heroic-gameId` if it's unset
  * @returns A Record that can be passed to execAsync/spawn
  */
-function setupWineEnvVars(gameSettings: GameSettings, gameId = '0') {
+export function setupWineEnvVars(gameSettings: GameSettings, gameId = '0') {
   const { wineVersion, winePrefix, wineCrossoverBottle } = gameSettings
 
   const ret: Record<string, string> = {}
@@ -1292,7 +1283,7 @@ const PROTON_LAUNCH_KEYS = [
 ]
 
 /** Proton tweaks for an external launcher. */
-function setupProtonSettingsEnvVars(
+export function setupProtonSettingsEnvVars(
   gameSettings: GameSettings
 ): Record<string, string> {
   const { wineVersion } = gameSettings
@@ -1305,36 +1296,25 @@ function setupProtonSettingsEnvVars(
   return env
 }
 
-function setupWrappers(
+export function setupWrappers(
   gameSettings: GameSettings,
   mangoHudCommand?: string[],
   gameModeBin?: string,
   gameScopeCommand?: string[],
   steamRuntime?: string[]
 ): Array<string> {
-  const wrappers: string[] = []
-
-  // let gamescope be first wrapper always
-  if (gameScopeCommand) {
-    wrappers.push(...gameScopeCommand)
-  }
-
-  if (gameSettings.wrapperOptions) {
-    gameSettings.wrapperOptions.forEach((wrapperEntry: WrapperVariable) => {
-      wrappers.push(wrapperEntry.exe)
-      wrappers.push(...shlex.split(wrapperEntry.args ?? ''))
-    })
-  }
-  if (mangoHudCommand && gameScopeCommand?.length === 0) {
-    wrappers.push(...mangoHudCommand)
-  }
-  if (gameModeBin) {
-    wrappers.push(gameModeBin)
-  }
-  if (steamRuntime) {
-    wrappers.push(...steamRuntime)
-  }
-  return wrappers.filter((n) => n)
+  const ownWrappers = (gameSettings.wrapperOptions ?? []).flatMap(
+    ({ exe, args }) => [exe, ...shlex.split(args ?? '')]
+  )
+  return [
+    // let gamescope be first wrapper always
+    ...(gameScopeCommand ?? []),
+    ...ownWrappers,
+    // Gamescope shows it itself
+    ...(gameScopeCommand?.length === 0 ? (mangoHudCommand ?? []) : []),
+    gameModeBin ?? '',
+    ...(steamRuntime ?? [])
+  ].filter(Boolean)
 }
 
 /**
@@ -1411,14 +1391,14 @@ export async function verifyWinePrefix(
   }
 }
 
-function launchCleanup(rpcClient?: RpcClient) {
+export function launchCleanup(rpcClient?: RpcClient) {
   if (rpcClient) {
     rpcClient.destroy()
     logInfo('Stopped Discord Rich Presence', LogPrefix.Backend)
   }
 }
 
-async function runWineCommand({
+export async function runWineCommand({
   gameSettings,
   commandParts,
   wait,
@@ -1600,7 +1580,7 @@ function appNameFromCommandParts(commandParts: string[], runner: Runner) {
   }
 }
 
-function buildPowerShellCommand(
+export function buildPowerShellCommand(
   commandParts: string[],
   fullRunnerPath: string
 ): string[] {
@@ -1626,7 +1606,7 @@ export function endStoreCommands() {
   for (const controller of endedOnExit) controller.abort()
 }
 
-async function callRunner(
+export async function callRunner(
   commandParts: string[],
   runner: RunnerProps,
   options: CallRunnerOptions
@@ -1807,7 +1787,7 @@ async function callRunner(
  * @param runnerPath The full path to the runner executable
  * @returns
  */
-function getRunnerCallWithoutCredentials(
+export function getRunnerCallWithoutCredentials(
   command: string[] | LegendaryCommand,
   env: Record<string, string> | NodeJS.ProcessEnv = {},
   runnerPath: string
@@ -1850,7 +1830,7 @@ function getRunnerCallWithoutCredentials(
  * @param variant The path variant (Windows/Unix) that you'd like to get (passed to `winepath` as -u/-w)
  * @returns The path returned by `winepath`
  */
-async function getWinePath({
+export async function getWinePath({
   path,
   gameSettings,
   variant = 'unix'
@@ -1961,22 +1941,4 @@ async function runLaunchScript(
 
     child.on('exit', () => resolve())
   })
-}
-
-export {
-  prepareLaunch,
-  launchCleanup,
-  prepareWineLaunch,
-  setupEnvVars,
-  setupWrapperEnvVars,
-  setupWineEnvVars,
-  setupProtonSettingsEnvVars,
-  setupWrappers,
-  runWineCommand,
-  callRunner,
-  buildPowerShellCommand,
-  getRunnerCallWithoutCredentials,
-  getWinePath,
-  launchEventCallback,
-  getKnownFixesEnvVariables
 }

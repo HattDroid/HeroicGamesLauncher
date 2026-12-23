@@ -561,7 +561,7 @@ async function addNonSteamGameViaSteamClient(props: {
  * @param game the {@link Game} to add
  * @returns boolean
  */
-async function addNonSteamGame(game: Game): Promise<boolean> {
+export async function addNonSteamGame(game: Game): Promise<boolean> {
   const gameInfo = game.getGameInfo()
   const steamPath = await getSteamPath()
   const steamUserdataDir = join(steamPath, 'userdata')
@@ -774,7 +774,7 @@ async function removeNonSteamGameViaSteamClient(props: {
  * @param steamUserdataDir Path to steam userdata directory, optional
  * @returns true if the game is no longer added to Steam
  */
-async function removeNonSteamGame(game: Game): Promise<boolean> {
+export async function removeNonSteamGame(game: Game): Promise<boolean> {
   try {
     return await removeFromSteam(game)
   } catch (error) {
@@ -894,7 +894,7 @@ async function removeFromSteam(game: Game): Promise<boolean> {
  * @param game The {@link Game} to check
  * @returns boolean
  */
-async function isAddedToSteam(game: Game): Promise<boolean> {
+export async function isAddedToSteam(game: Game): Promise<boolean> {
   const gameInfo = game.getGameInfo()
   const steamPath = await getSteamPath()
   const steamUserdataDir = join(steamPath, 'userdata')
@@ -923,5 +923,3 @@ async function isAddedToSteam(game: Game): Promise<boolean> {
     return findShortcut(result.shortcuts, gameInfo) > -1
   })
 }
-
-export { addNonSteamGame, removeNonSteamGame, isAddedToSteam }

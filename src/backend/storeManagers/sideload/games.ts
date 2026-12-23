@@ -12,10 +12,7 @@ import { sendFrontendMessage } from '../../ipc'
 import { logWarning } from 'backend/logger'
 import { basename } from 'path'
 import { existsSync } from 'graceful-fs'
-import {
-  addShortcuts as addShortcutsUtil,
-  removeShortcuts as removeShortcutsUtil
-} from '../../shortcuts/shortcuts/shortcuts'
+import { removeShortcuts } from '../../shortcuts/shortcuts/shortcuts'
 import {
   getAppSettings,
   launchGame
@@ -50,13 +47,7 @@ export default class SideloadGame implements Game {
     return getAppSettings(this.id)
   }
 
-  async addShortcuts(fromMenu?: boolean): Promise<void> {
-    return addShortcutsUtil(this, fromMenu)
-  }
 
-  async removeShortcuts(): Promise<void> {
-    return removeShortcutsUtil(this)
-  }
 
   async isGameAvailable(): Promise<boolean> {
     const { install, launchUrl } = this.getGameInfo()
@@ -88,7 +79,7 @@ export default class SideloadGame implements Game {
 
   async uninstall(): Promise<ExecResult> {
     // These need the title and program of the game, which are gone afterwards
-    await removeShortcutsUtil(this)
+    await removeShortcuts(this)
     await removeNonSteamGame(this)
     await removeRecentGame(this.id)
 

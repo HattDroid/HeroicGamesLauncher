@@ -11,7 +11,7 @@ import { existsSync } from 'graceful-fs'
 
 const anticheatDataPath = join(appFolder, 'areweanticheatyet.json')
 
-async function downloadAntiCheatData(latestFileHash?: string) {
+export async function downloadAntiCheatData(latestFileHash?: string) {
   if (isWindows) return
 
   if (existsSync(anticheatDataPath)) {
@@ -53,7 +53,7 @@ async function downloadAntiCheatData(latestFileHash?: string) {
   })
 }
 
-async function gameAnticheatInfo(
+export async function gameAnticheatInfo(
   appNamespace: string | undefined
 ): Promise<AntiCheatInfo | null> {
   if (appNamespace === undefined) return null
@@ -78,5 +78,3 @@ async function gameAnticheatInfo(
     return null
   }
 }
-
-export { downloadAntiCheatData, gameAnticheatInfo }

@@ -7,13 +7,13 @@ import { tmpdir } from 'os'
 import { join } from 'path'
 
 const appBasePath = tmpdir()
-const dialog = {
+export const dialog = {
   // dialog override
   showErrorBox: jest.fn(),
   showMessageBox: jest.fn()
 }
 
-const app = {
+export const app = {
   // app override
   getPath: (path: string) => {
     if (path === 'exe') return join(appBasePath, 'heroic')
@@ -25,7 +25,7 @@ const app = {
   }
 }
 
-class Notification {
+export class Notification {
   public show() {
     return
   }
@@ -35,7 +35,7 @@ class Notification {
   }
 }
 
-class BrowserWindow {
+export class BrowserWindow {
   static windows: BrowserWindow[] = []
   options: BrowserWindowConstructorOptions = {}
   webContents = new EventEmitter()
@@ -57,20 +57,20 @@ class BrowserWindow {
   }
 }
 
-const Menu = {
+export const Menu = {
   buildFromTemplate(options: MenuItemConstructorOptions[]) {
     return options
   }
 }
 
-const nativeImage = {
+export const nativeImage = {
   createFromPath: (path: string) => ({
     resize: (size: { width: number; height: number }) =>
       `${path} width=${size.width} height=${size.height}`
   })
 }
 
-const screen = {
+export const screen = {
   getPrimaryDisplay: () => {
     return {
       workAreaSize: {
@@ -81,7 +81,7 @@ const screen = {
   }
 }
 
-class Tray {
+export class Tray {
   icon = ''
   menu: MenuItemConstructorOptions[] = []
   tooltip = ''
@@ -101,16 +101,4 @@ class Tray {
   }
 }
 
-const ipcMain = new EventEmitter()
-
-export {
-  dialog,
-  app,
-  Notification,
-  BrowserWindow,
-  Menu,
-  nativeImage,
-  Tray,
-  ipcMain,
-  screen
-}
+export const ipcMain = new EventEmitter()

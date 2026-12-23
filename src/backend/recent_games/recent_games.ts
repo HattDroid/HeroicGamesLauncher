@@ -5,12 +5,12 @@ import { GlobalConfig } from '../config'
 import { configStore } from 'backend/constants/key_value_stores'
 import { configStore as steamConfigStore } from 'backend/storeManagers/steam/electronStores'
 
-const maxRecentGames = async () => {
+export const maxRecentGames = async () => {
   const { maxRecentGames } = GlobalConfig.get().getSettings()
   return maxRecentGames || 5
 }
 
-const getRecentGames = async (options?: { limited: boolean }) => {
+export const getRecentGames = async (options?: { limited: boolean }) => {
   const games = configStore.get('games.recent', [])
   if (options?.limited) {
     return games.slice(0, await maxRecentGames())
@@ -28,7 +28,7 @@ const setRecentGames = (recentGames: RecentGame[]) => {
   backendEvents.emit('recentGamesChanged', recentGames)
 }
 
-const addRecentGame = async (game: GameInfo) => {
+export const addRecentGame = async (game: GameInfo) => {
   const games = await getRecentGames()
 
   // update list
@@ -43,7 +43,7 @@ const addRecentGame = async (game: GameInfo) => {
   setRecentGames(updatedList)
 }
 
-const removeRecentGame = async (appName: string) => {
+export const removeRecentGame = async (appName: string) => {
   const games = await getRecentGames()
 
   if (games.length) {
@@ -53,13 +53,13 @@ const removeRecentGame = async (appName: string) => {
 }
 
 /** Hide Steam games while logged out. */
-const visibleRecentGames = (games: RecentGame[]) => {
+export const visibleRecentGames = (games: RecentGame[]) => {
   const steamLoggedIn = steamConfigStore.get('isLoggedIn', false)
   return games.filter((game) => steamLoggedIn || game.runner !== 'steam')
 }
 
 /** Tag older untagged entries with a runner. */
-const tagRecentGames = async (runner: Runner, appNames: Set<string>) => {
+export const tagRecentGames = async (runner: Runner, appNames: Set<string>) => {
   const games = await getRecentGames()
   let tagged = false
   const updatedList = games.map((game) => {
@@ -71,16 +71,6 @@ const tagRecentGames = async (runner: Runner, appNames: Set<string>) => {
 }
 
 /** Re-send the list after a login change. */
-const notifyRecentGamesChanged = async () => {
+export const notifyRecentGamesChanged = async () => {
   setRecentGames(await getRecentGames())
-}
-
-export {
-  getRecentGames,
-  addRecentGame,
-  removeRecentGame,
-  maxRecentGames,
-  visibleRecentGames,
-  tagRecentGames,
-  notifyRecentGamesChanged
 }

@@ -1,6 +1,6 @@
 import type { AppSettings } from 'common/types'
 
-const GlobalConfig = (() => {
+export const GlobalConfig = (() => {
   const config: Partial<AppSettings> = {
     darkTrayIcon: false
   }
@@ -18,5 +18,3 @@ const GlobalConfig = (() => {
     }
   }
 })()
-
-export { GlobalConfig }

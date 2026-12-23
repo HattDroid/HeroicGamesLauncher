@@ -84,7 +84,7 @@ const KNOWN_VENDORS: Record<string, string | undefined> = {
   '8086': 'Intel Corporation'
 }
 
-async function populateDeviceAndVendorName(
+export async function populateDeviceAndVendorName(
   partialGpus: PartialGpuInfo[]
 ): Promise<GPUInfo[]> {
   const fullGpuInfo: GPUInfo[] = []
@@ -110,8 +110,6 @@ async function populateDeviceAndVendorName(
   }
   return fullGpuInfo
 }
-
-export { populateDeviceAndVendorName }
 
 /**
  * Schema describing the return type of {@link app.getGPUInfo}

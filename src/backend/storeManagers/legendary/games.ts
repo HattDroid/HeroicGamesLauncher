@@ -19,7 +19,7 @@ import {
   shutdownWine,
   spawnAsync,
   axiosClient,
-  moveGame
+  moveStoreGame
 } from '../../utils'
 import {
   logDebug,
@@ -32,8 +32,8 @@ import {
 import { httpStatus, summarizeError } from 'backend/utils/text'
 import { launchCleanup, getWinePath } from '../../launcher'
 import {
-  addShortcuts as addShortcutsUtil,
-  removeShortcuts as removeShortcutsUtil
+  addShortcuts,
+  removeShortcuts
 } from '../../shortcuts/shortcuts/shortcuts'
 import { basename, join } from 'path'
 import { epicPlaytimeSyncQueue, gameInfoStore } from './electronStores'
@@ -71,6 +71,7 @@ import {
   DownloadProgress,
   getAppSettings,
   launchParameters,
+  isInstalledOnDisk,
   missingGameInfo,
   prepareStoreLaunch
 } from '../storeManagerCommon/games'
@@ -298,14 +299,7 @@ export default class LegendaryGame implements Game {
    * Amends install path by adding the appropriate folder name.
    */
   async moveInstall(newInstallPath: string): Promise<InstallResult> {
-    const moveResult = await moveGame(newInstallPath, this.getGameInfo())
-    if (moveResult.status === 'error') return moveResult
-
-    await this.library.changeGameInstallPath(
-      this.appName,
-      moveResult.installPath
-    )
-    return { status: 'done' }
+    return moveStoreGame(newInstallPath, this.getGameInfo())
   }
 
   // used when downloading games, store the download size read from Legendary's output
@@ -416,25 +410,7 @@ export default class LegendaryGame implements Game {
       : { status: 'done' }
   }
 
-  /**
-   * Adds a desktop shortcut to $HOME/Desktop and to /usr/share/applications
-   * so that the game can be opened from the start menu and the desktop folder.
-   * Both can be disabled with addDesktopShortcuts and addStartMenuShortcuts
-   * @async
-   * @public
-   */
-  async addShortcuts(fromMenu?: boolean) {
-    return addShortcutsUtil(this, fromMenu)
-  }
 
-  /**
-   * Removes a desktop shortcut from $HOME/Desktop and to $HOME/.local/share/applications
-   * @async
-   * @public
-   */
-  async removeShortcuts() {
-    return removeShortcutsUtil(this)
-  }
 
   /**
    * Install game.
@@ -497,7 +473,7 @@ export default class LegendaryGame implements Game {
     if (res.abort) return { status: 'abort' }
     if (res.error) return { status: 'error', error: res.error }
 
-    this.addShortcuts()
+    addShortcuts(this)
 
     this.library.refreshInstalled()
 
@@ -557,7 +533,7 @@ export default class LegendaryGame implements Game {
       )
     } else if (!res.abort) {
       this.library.installState(this.appName, false)
-      await removeShortcutsUtil(this)
+      await removeShortcuts(this)
       await removeNonSteamGame(this)
     }
     sendFrontendMessage('refreshLibrary', 'legendary')
@@ -603,7 +579,7 @@ export default class LegendaryGame implements Game {
         LogPrefix.Legendary
       )
     } else {
-      this.addShortcuts()
+      addShortcuts(this)
     }
     return res
   }
@@ -814,10 +790,7 @@ export default class LegendaryGame implements Game {
   }
 
   async isGameAvailable(): Promise<boolean> {
-    const { is_installed, install } = this.getGameInfo()
-    return Boolean(
-      is_installed && install.install_path && existsSync(install.install_path)
-    )
+    return isInstalledOnDisk(this.getGameInfo())
   }
 
   async updateEpicPlaytime(startPlayingDate: Date, finishedPlayingDate: Date) {

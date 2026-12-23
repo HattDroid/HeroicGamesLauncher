@@ -7,7 +7,7 @@ import { downloadFile } from 'backend/utils'
 import { logWarning, LogPrefix } from 'backend/logger'
 import { shortcutIconsFolder as iconsFolder } from 'backend/constants/paths'
 
-function createImage(
+export function createImage(
   buffer: Buffer,
   outputFilePath: string
 ): string | undefined {
@@ -19,7 +19,7 @@ function createImage(
   return
 }
 
-async function downloadImage(
+export async function downloadImage(
   imageURL: string,
   outputFilePath: string
 ): Promise<string | undefined> {
@@ -36,12 +36,12 @@ async function downloadImage(
   return
 }
 
-function checkImageExistsAlready(image: string): boolean {
+export function checkImageExistsAlready(image: string): boolean {
   const { dir, name } = parse(image)
   return ['.png', '.jpg'].some((ext) => existsSync(join(dir, name + ext)))
 }
 
-async function getIcon(appName: string, gameInfo: GameInfo) {
+export async function getIcon(appName: string, gameInfo: GameInfo) {
   mkdirSync(iconsFolder, { recursive: true })
 
   // By default use vertical image - art_square in jpg format
@@ -67,5 +67,3 @@ async function getIcon(appName: string, gameInfo: GameInfo) {
   }
   return icon
 }
-
-export { createImage, downloadImage, checkImageExistsAlready, getIcon }

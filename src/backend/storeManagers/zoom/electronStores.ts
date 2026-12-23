@@ -10,7 +10,7 @@ export const zoomConfigPath = join(zoomStorePath, 'config.json')
 export const apiUrl = 'https://www.zoom-platform.com'
 export const tokenPath = join(zoomStorePath, '.zoom.token')
 
-const installedGamesStore = new TypeCheckedStoreBackend(
+export const installedGamesStore = new TypeCheckedStoreBackend(
   'zoomInstalledGamesStore',
   {
     cwd: 'zoom_store',
@@ -18,12 +18,15 @@ const installedGamesStore = new TypeCheckedStoreBackend(
   }
 )
 
-const configStore = new TypeCheckedStoreBackend('zoomConfigStore', {
+export const configStore = new TypeCheckedStoreBackend('zoomConfigStore', {
   cwd: 'zoom_store'
 })
 
-const libraryStore = new CacheStore<GameInfo[], 'games'>('zoom_library', null)
+export const libraryStore = new CacheStore<GameInfo[], 'games'>(
+  'zoom_library',
+  null
+)
 
-const installInfoStore = new CacheStore<ZoomInstallInfo>('zoom_install_info')
-
-export { configStore, installedGamesStore, libraryStore, installInfoStore }
+export const installInfoStore = new CacheStore<ZoomInstallInfo>(
+  'zoom_install_info'
+)

@@ -15,7 +15,7 @@ import {
   getAureliaVersion
 } from '../helperBinaries'
 
-function getAppVersion(): string {
+export function getAppVersion(): string {
   const VERSION_NUMBER = app.getVersion()
   const BETA_VERSION_NAME = pkg_json.versionNames.beta
   const STABLE_VERSION_NAME = pkg_json.versionNames.stable
@@ -25,8 +25,6 @@ function getAppVersion(): string {
 
   return `${VERSION_NUMBER} ${VERSION_NAME}`
 }
-
-export { getAppVersion }
 
 type SteamDeckInfo =
   | { isDeck: true; model: string; mode: 'game' | 'desktop' }

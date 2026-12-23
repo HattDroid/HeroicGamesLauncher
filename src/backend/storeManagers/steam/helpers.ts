@@ -52,57 +52,6 @@ export function dlcSelectionArgs(
 
 // Zero locales versus Steam language names
 
-// Region or script decides these
-const STEAM_LANG_EXACT: Record<string, string> = {
-  'pt-br': 'brazilian',
-  'zh-cn': 'schinese',
-  'zh-hans': 'schinese',
-  'zh-sg': 'schinese',
-  'zh-tw': 'tchinese',
-  'zh-hk': 'tchinese',
-  'zh-hant': 'tchinese',
-  'es-419': 'latam',
-  'es-mx': 'latam'
-}
-
-const STEAM_LANG_BY_PRIMARY: Record<string, string> = {
-  ar: 'arabic',
-  bg: 'bulgarian',
-  cs: 'czech',
-  da: 'danish',
-  nl: 'dutch',
-  en: 'english',
-  fi: 'finnish',
-  fr: 'french',
-  de: 'german',
-  el: 'greek',
-  hu: 'hungarian',
-  id: 'indonesian',
-  it: 'italian',
-  ja: 'japanese',
-  ko: 'koreana',
-  no: 'norwegian',
-  nb: 'norwegian',
-  pl: 'polish',
-  pt: 'portuguese',
-  ro: 'romanian',
-  ru: 'russian',
-  es: 'spanish',
-  sv: 'swedish',
-  th: 'thai',
-  tr: 'turkish',
-  uk: 'ukrainian',
-  vi: 'vietnamese',
-  zh: 'schinese'
-}
-
-// Locale code to Steam name
-export function toSteamApiLanguage(lang: string): string {
-  const lc = lang.toLowerCase().replace('_', '-')
-  if (STEAM_LANG_EXACT[lc]) return STEAM_LANG_EXACT[lc]
-  return STEAM_LANG_BY_PRIMARY[lc.split('-')[0]] ?? 'english'
-}
-
 // Steam name to display locale
 const STEAM_LANG_LOCALES: Record<string, string> = {
   arabic: 'ar',
@@ -135,6 +84,33 @@ const STEAM_LANG_LOCALES: Record<string, string> = {
   turkish: 'tr',
   ukrainian: 'uk',
   vietnamese: 'vi'
+}
+
+// Lowercase locales, and the ones Steam has no own language for
+const STEAM_LANG_BY_LOCALE: Record<string, string> = {
+  ...Object.fromEntries(
+    Object.entries(STEAM_LANG_LOCALES).map(([name, locale]) => [
+      locale.toLowerCase(),
+      name
+    ])
+  ),
+  zh: 'schinese',
+  'zh-cn': 'schinese',
+  'zh-sg': 'schinese',
+  'zh-tw': 'tchinese',
+  'zh-hk': 'tchinese',
+  'es-mx': 'latam',
+  nb: 'norwegian'
+}
+
+// Locale code to Steam name
+export function toSteamApiLanguage(lang: string): string {
+  const locale = lang.toLowerCase().replace('_', '-')
+  return (
+    STEAM_LANG_BY_LOCALE[locale] ??
+    STEAM_LANG_BY_LOCALE[locale.split('-')[0]] ??
+    'english'
+  )
 }
 
 // Unknown names map to themselves

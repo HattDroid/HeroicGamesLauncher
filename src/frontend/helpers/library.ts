@@ -34,7 +34,7 @@ type InstallArgs = {
   zoomFileIds?: string[]
 }
 
-async function install({
+export async function install({
   gameInfo,
   installPath,
   t,
@@ -102,7 +102,7 @@ async function install({
   })
 }
 
-const repair = async (appName: string, runner: Runner): Promise<void> =>
+export const repair = async (appName: string, runner: Runner): Promise<void> =>
   window.api.repair(appName, runner)
 
 type LaunchOptions = {
@@ -121,7 +121,7 @@ type LaunchResult = {
   error?: string
 }
 
-const launch = async (options: LaunchOptions): Promise<LaunchResult> => {
+export const launch = async (options: LaunchOptions): Promise<LaunchResult> => {
   const { appName, t, runner, hasUpdate, showDialogModal } = options
 
   /** Answer of the clicked button, undefined if the dialog was closed */
@@ -264,7 +264,7 @@ async function selectLaunchOption(
   return selected
 }
 
-const updateGame = (args: UpdateParams) => window.api.updateGame(args)
+export const updateGame = (args: UpdateParams) => window.api.updateGame(args)
 
 export const countGames = (games: GameInfo[]) =>
   games.filter((game) => !game.install.is_dlc).length
@@ -275,5 +275,3 @@ export const normalizeTitle = (title: string) =>
     .normalize('NFD')
     .replace(/[^\p{L}\p{N}_\s]/gu, '')
     .toLowerCase()
-
-export { install, launch, repair, updateGame }

@@ -1091,8 +1091,9 @@ addHandler('syncGOGSaves', async (event, gogSaves, appName, arg) => {
 })
 
 addHandler('getLaunchOptions', async (event, appName, runner) => {
+  const manager: LibraryManager = libraryManagerMap[runner]
   const availableLaunchOptions =
-    await libraryManagerMap[runner].getLaunchOptions(appName)
+    (await manager.getLaunchOptions?.(appName)) ?? []
 
   // add a default option if there are other options but no default
   if (
@@ -1331,7 +1332,8 @@ addHandler('setCyberpunkModConfig', async (e, props) =>
 )
 
 addListener('changeGameVersionPinnedStatus', (e, appName, runner, status) => {
-  libraryManagerMap[runner].changeVersionPinnedStatus(appName, status)
+  const manager: LibraryManager = libraryManagerMap[runner]
+  manager.changeVersionPinnedStatus?.(appName, status)
 })
 
 addHandler('wine.isValidVersion', async (e, wineVersion: WineInstallation) =>

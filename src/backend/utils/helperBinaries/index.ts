@@ -36,7 +36,7 @@ async function cachedVersion(
   return version
 }
 
-const getLegendaryVersion = async () =>
+export const getLegendaryVersion = async () =>
   cachedVersion('legendary', getLegendaryBin(), async () => {
     const { stdout, error, abort } = await libraryManagerMap[
       'legendary'
@@ -63,12 +63,14 @@ const runnerVersion = async (
     return error ? 'invalid' : stdout.trimEnd()
   })
 
-const getGogdlVersion = async () => runnerVersion('gogdl', 'gog', getGOGdlBin())
-const getNileVersion = async () => runnerVersion('nile', 'nile', getNileBin())
-const getAureliaVersion = async () =>
+export const getGogdlVersion = async () =>
+  runnerVersion('gogdl', 'gog', getGOGdlBin())
+export const getNileVersion = async () =>
+  runnerVersion('nile', 'nile', getNileBin())
+export const getAureliaVersion = async () =>
   runnerVersion('aurelia', 'steam', getAureliaBin())
 
-const getCometVersion = async () => {
+export const getCometVersion = async () => {
   const binary = getCometBin()
   return cachedVersion('comet', binary, async () => {
     const { stdout } = await genericSpawnWrapper(join(binary.dir, binary.bin), [
@@ -76,12 +78,4 @@ const getCometVersion = async () => {
     ])
     return stdout.trimEnd() || 'invalid'
   })
-}
-
-export {
-  getLegendaryVersion,
-  getGogdlVersion,
-  getNileVersion,
-  getCometVersion,
-  getAureliaVersion
 }

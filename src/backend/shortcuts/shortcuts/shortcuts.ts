@@ -27,7 +27,7 @@ import type { Game } from 'common/types/game_manager'
  * @async
  * @public
  */
-async function addShortcuts(game: Game, fromMenu?: boolean) {
+export async function addShortcuts(game: Game, fromMenu?: boolean) {
   const gameInfo = game.getGameInfo()
   if (gameInfo.install.is_dlc) return
 
@@ -112,7 +112,7 @@ Categories=Game;
  * @async
  * @public
  */
-async function removeShortcuts(game: Game) {
+export async function removeShortcuts(game: Game) {
   const gameInfo = game.getGameInfo()
   if (gameInfo.install.is_dlc) return
 
@@ -126,7 +126,7 @@ async function removeShortcuts(game: Game) {
   }
 }
 
-function shortcutFiles(gameTitle: string): [string?, string?] {
+export function shortcutFiles(gameTitle: string): [string?, string?] {
   const name = sanitize(gameTitle)
 
   switch (process.platform) {
@@ -242,18 +242,11 @@ async function convertPngToICNS(
   }
 }
 
-function buildMacOsShortcutLaunchCommand(
+export function buildMacOsShortcutLaunchCommand(
   executable: string,
   appName: string,
   runner: string
 ) {
   const launchUrl = `heroic://launch?appName=${appName}&runner=${runner}`
   return `"${executable}" --no-gui "${launchUrl}"`
-}
-
-export {
-  removeShortcuts,
-  addShortcuts,
-  shortcutFiles,
-  buildMacOsShortcutLaunchCommand
 }

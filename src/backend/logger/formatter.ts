@@ -42,7 +42,7 @@ type GetLogFileArgs =
  * Returns the path to the log file of a game / runner / Zero
  * @param args Parameters to find the log file. See {@link GetLogFileArgs}
  */
-function getLogFilePath(args: GetLogFileArgs): string {
+export function getLogFilePath(args: GetLogFileArgs): string {
   let relativeFilePath: string
   if (!(args?.appName || args?.runner)) {
     relativeFilePath = 'heroic'
@@ -56,7 +56,6 @@ function getLogFilePath(args: GetLogFileArgs): string {
   return join(getBaseLogPath(), relativeFilePath + '.log')
 }
 
-export { getLogFilePath }
 export type { GameLogType, GetLogFileArgs }
 
 async function formatLogMessage(

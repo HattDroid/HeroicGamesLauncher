@@ -1,6 +1,7 @@
+import { availablePlatforms } from 'common/utils'
 import { ProductsEndpointData } from 'common/types/gog'
 import type { GOGClientsResponse, GOGCloudSavesInfo } from 'common/types/gog'
-import { GameInfo, InstallPlatform } from 'common/types'
+import { GameInfo } from 'common/types'
 
 export function installLanguageArgs(installLanguage?: string): string[] {
   return installLanguage ? ['--lang', installLanguage] : []
@@ -45,10 +46,6 @@ export function productToGameInfo(
   const description = info.description?.full || info.description?.lead || ''
   const isMacNative = info.content_system_compatibility.osx
   const isLinuxNative = info.content_system_compatibility.linux
-  const availablePlatforms: InstallPlatform[] = []
-  if (isLinuxNative) availablePlatforms.push('linux')
-  if (isMacNative) availablePlatforms.push('Mac')
-  availablePlatforms.push('Windows')
 
   return {
     runner: 'gog',
@@ -77,6 +74,6 @@ export function productToGameInfo(
     canRunOffline: true,
     is_mac_native: isMacNative,
     is_linux_native: isLinuxNative,
-    availablePlatforms
+    availablePlatforms: availablePlatforms(isLinuxNative, isMacNative)
   }
 }

@@ -64,7 +64,7 @@ async function getSharedJSContextSocketUrl(): Promise<string | null> {
   }
 }
 
-async function isSteamClientApiAvailable(): Promise<boolean> {
+export async function isSteamClientApiAvailable(): Promise<boolean> {
   // A reachable debugging socket does not guarantee the SteamClient API exists.
   try {
     const probe = await evalInSteamClient<boolean>(
@@ -161,7 +161,9 @@ async function evalInSteamClient<T>(expression: string): Promise<T> {
   })
 }
 
-async function getSteamClientShortcuts(): Promise<SteamClientShortcut[]> {
+export async function getSteamClientShortcuts(): Promise<
+  SteamClientShortcut[]
+> {
   const shortcuts = await evalInSteamClient<SteamClientShortcut[]>(
     `(async () => {
       const apps = appStore.allApps.filter((app) => app.BIsShortcut())
@@ -200,7 +202,7 @@ function unquote(value: string): string {
     : value
 }
 
-async function addShortcutViaSteamClient(props: {
+export async function addShortcutViaSteamClient(props: {
   name: string
   exe: string
   startDir: string
@@ -229,7 +231,9 @@ async function addShortcutViaSteamClient(props: {
   )
 }
 
-async function removeShortcutViaSteamClient(appId: number): Promise<void> {
+export async function removeShortcutViaSteamClient(
+  appId: number
+): Promise<void> {
   await evalInSteamClient<boolean>(
     `(async () => {
       await SteamClient.Apps.RemoveShortcut(${Math.trunc(appId)})
@@ -238,14 +242,14 @@ async function removeShortcutViaSteamClient(appId: number): Promise<void> {
   )
 }
 
-const steamClientArtworkTypes = {
+export const steamClientArtworkTypes = {
   grid: 0,
   hero: 1,
   logo: 2,
   wideGrid: 3
 } as const
 
-async function setShortcutArtworkViaSteamClient(props: {
+export async function setShortcutArtworkViaSteamClient(props: {
   appId: number
   imagePath: string
   assetType: (typeof steamClientArtworkTypes)[keyof typeof steamClientArtworkTypes]
@@ -274,13 +278,4 @@ async function setShortcutArtworkViaSteamClient(props: {
       LogPrefix.Shortcuts
     )
   }
-}
-
-export {
-  isSteamClientApiAvailable,
-  getSteamClientShortcuts,
-  addShortcutViaSteamClient,
-  removeShortcutViaSteamClient,
-  setShortcutArtworkViaSteamClient,
-  steamClientArtworkTypes
 }

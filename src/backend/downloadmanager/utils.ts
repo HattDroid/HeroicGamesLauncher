@@ -107,9 +107,7 @@ async function runQueueElement(
   }
 }
 
-const installQueueElement = async (params: InstallParams) =>
+export const installQueueElement = async (params: InstallParams) =>
   runQueueElement(params, 'install')
-const updateQueueElement = async (params: InstallParams) =>
+export const updateQueueElement = async (params: InstallParams) =>
   runQueueElement(params, 'update')
-
-export { installQueueElement, updateQueueElement }

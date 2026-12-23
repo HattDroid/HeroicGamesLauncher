@@ -34,8 +34,6 @@ export interface Game {
   importGame: (path: string, platform: InstallPlatform) => Promise<ExecResult>
   install: (args: InstallArgs) => Promise<InstallResult>
   isNative: () => boolean
-  addShortcuts: (fromMenu?: boolean) => Promise<void>
-  removeShortcuts: () => Promise<void>
   launch: (
     logWriter: LogWriter,
     launchArguments?: LaunchOption,
@@ -108,9 +106,9 @@ export interface LibraryManager {
   ) => Promise<InstallInfo | undefined>
   listUpdateableGames: () => Promise<string[]>
   changeGameInstallPath: (appName: string, newPath: string) => Promise<void>
-  changeVersionPinnedStatus: (appName: string, status: boolean) => void
-  installState: (appName: string, state: boolean) => void
-  getLaunchOptions: (
+  /** Only for stores which can install older versions */
+  changeVersionPinnedStatus?: (appName: string, status: boolean) => void
+  getLaunchOptions?: (
     appName: string
   ) => LaunchOption[] | Promise<LaunchOption[]>
 }

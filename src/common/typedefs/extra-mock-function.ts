@@ -32,5 +32,3 @@ declare module 'backend/config' {
     const setConfigValue: (key: string, value: unknown) => void
   }
 }
-
-export {}

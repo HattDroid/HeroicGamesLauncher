@@ -40,7 +40,7 @@ async function readPartOfFile(file: string, size: number) {
  * @param getLogFileArgs Used to get the log file path. See {@link getLogFilePath}
  * @returns `false` if an error occurred, otherwise the URL to the uploaded file and {@link UploadedLogData}
  */
-async function uploadLogFile(
+export async function uploadLogFile(
   name: string,
   getLogFileArgs: Parameters<typeof getLogFilePath>[0]
 ): Promise<false | [string, UploadedLogData]> {
@@ -87,7 +87,9 @@ async function uploadLogFile(
  * Returns all log files which are still valid. Also deletes expired
  * ones from {@link uploadedLogFileStore}
  */
-async function getUploadedLogFiles(): Promise<Record<string, UploadedLogData>> {
+export async function getUploadedLogFiles(): Promise<
+  Record<string, UploadedLogData>
+> {
   const allStoredLogs = uploadedLogFileStore.raw_store
   const validUploadedLogs: Record<string, UploadedLogData> = {}
   // Filter and delete expired logs
@@ -102,5 +104,3 @@ async function getUploadedLogFiles(): Promise<Record<string, UploadedLogData>> {
   }
   return validUploadedLogs
 }
-
-export { uploadLogFile, getUploadedLogFiles }

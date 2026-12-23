@@ -50,7 +50,7 @@ function isSteamProcessRunning(): boolean {
  * so editing the file while Steam runs silently loses the changes.
  * @param steamPath Path to the Steam install folder
  */
-function isSteamRunning(steamPath: string): boolean {
+export function isSteamRunning(steamPath: string): boolean {
   if (isSteamDeckGameMode) {
     return true
   }
@@ -81,5 +81,3 @@ function isSteamRunning(steamPath: string): boolean {
   // Steam can run without any reachable pid file (e.g. Steam Flatpak)
   return isSteamProcessRunning()
 }
-
-export { isSteamRunning }

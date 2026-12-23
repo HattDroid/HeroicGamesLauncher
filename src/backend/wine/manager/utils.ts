@@ -100,7 +100,7 @@ const isSameRelease = (release: WineVersionInfo, old: WineVersionInfo) =>
         (release.version === 'GE-Proton-latest' &&
           old.version === 'Proton-GE-latest'))))
 
-async function updateWineVersionInfos(
+export async function updateWineVersionInfos(
   fetch = false,
   repositories = offeredProjects().map(([type]) => type),
   count = 50
@@ -210,7 +210,7 @@ function getInstallDir(release: WineVersionInfo): string {
   return join(toolsPath, 'proton')
 }
 
-async function installWineVersion(
+export async function installWineVersion(
   release: WineVersionInfo,
   onProgress: (status: WineManagerStatus) => void
 ) {
@@ -265,7 +265,9 @@ async function installWineVersion(
   return 'success'
 }
 
-async function removeWineVersion(release: WineVersionInfo): Promise<boolean> {
+export async function removeWineVersion(
+  release: WineVersionInfo
+): Promise<boolean> {
   // remove folder if exist
   if (release.installDir !== undefined && existsSync(release.installDir)) {
     try {
@@ -296,5 +298,3 @@ async function removeWineVersion(release: WineVersionInfo): Promise<boolean> {
   sendFrontendMessage('wineVersionsUpdated')
   return true
 }
-
-export { updateWineVersionInfos, installWineVersion, removeWineVersion }

@@ -2,8 +2,7 @@ import {
   ExecResult,
   GameInfo,
   InstallInfo,
-  InstallPlatform,
-  LaunchOption
+  InstallPlatform
 } from 'common/types'
 import {
   ItchioGame,
@@ -691,13 +690,6 @@ export function changeGameInstallPath(
   return Promise.resolve()
 }
 
-function changeVersionPinnedStatus(appName: string, status: boolean): void {
-  logDebug(
-    `itch.io changeVersionPinnedStatus(${appName}, ${status}) is a no-op`,
-    LogPrefix.Itchio
-  )
-}
-
 export function installState(appName: string, state: boolean): void {
   const info = inMemoryLibrary.get(appName)
   if (!info) return
@@ -711,11 +703,6 @@ export function installState(appName: string, state: boolean): void {
   libraryStore.set('library', Array.from(inMemoryLibrary.values()))
 }
 
-function getLaunchOptions(appName: string): LaunchOption[] {
-  const cached = installStore.get(appName)
-  return cached?.launch_options ?? []
-}
-
 // Library-level manager. The functions above hold the implementation; this
 // class binds them to the class-based store-manager contract.
 export default class ItchioLibraryManager implements LibraryManager {
@@ -725,9 +712,6 @@ export default class ItchioLibraryManager implements LibraryManager {
   getInstallInfo = getInstallInfo
   listUpdateableGames = listUpdateableGames
   changeGameInstallPath = changeGameInstallPath
-  changeVersionPinnedStatus = changeVersionPinnedStatus
-  installState = installState
-  getLaunchOptions = getLaunchOptions
   getItchioPlaytime = getItchioPlaytime
 
   getGame(id: string): Game {

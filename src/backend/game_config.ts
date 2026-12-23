@@ -57,7 +57,7 @@ const INHERITED_SETTINGS = [
 ] as const satisfies (keyof AppSettings)[]
 
 /** The settings of one game. Use the static method get(). */
-class GameConfig {
+export class GameConfig {
   private static instances = new Map<string, GameConfig>()
 
   public config: GameSettings
@@ -148,5 +148,3 @@ class GameConfig {
     })
   }
 }
-
-export { GameConfig }

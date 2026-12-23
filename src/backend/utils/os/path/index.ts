@@ -22,7 +22,7 @@ function possibleNames(executable: string): string[] {
  * @param executable The executable to find
  * @returns The full path to the executable, or null if it was not found
  */
-async function searchForExecutableOnPath(
+export async function searchForExecutableOnPath(
   executable: string
 ): Promise<string | null> {
   const pathVar = process.env['PATH'] ?? ''
@@ -41,7 +41,5 @@ async function searchForExecutableOnPath(
  * Helper function; useful if you just need to know whether an executable
  * exists and don't need its path
  */
-const hasExecutable = async (executable: string) =>
+export const hasExecutable = async (executable: string) =>
   searchForExecutableOnPath(executable).then((res) => res !== null)
-
-export { searchForExecutableOnPath, hasExecutable }

@@ -19,7 +19,7 @@ async function _get(): Promise<Runtime[]> {
   return data ?? []
 }
 
-async function download(name: RuntimeName): Promise<boolean> {
+export async function download(name: RuntimeName): Promise<boolean> {
   try {
     const runtimes = await _get()
     const runtime = runtimes.find((inst) => inst.name === name)
@@ -61,7 +61,7 @@ async function download(name: RuntimeName): Promise<boolean> {
   }
 }
 
-async function isInstalled(name: RuntimeName) {
+export async function isInstalled(name: RuntimeName) {
   if (!existsSync(join(runtimePath, name))) return false
 
   const runtimes = await _get().catch(() => [])
@@ -79,5 +79,3 @@ async function isInstalled(name: RuntimeName) {
     readFileSync(versionFile, 'utf-8') === runtime.created_at
   )
 }
-
-export { download, isInstalled }

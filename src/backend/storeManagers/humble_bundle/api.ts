@@ -19,9 +19,8 @@ import {
 } from './flight'
 import { configStore } from './electronStores'
 
-function humbleSession() {
-  return session.fromPartition('persist:humble-bundle')
-}
+export const humbleSession = () =>
+  session.fromPartition('persist:humble-bundle')
 
 async function fetchText(url: string, init?: RequestInit): Promise<string> {
   const response = await humbleSession().fetch(url, init)

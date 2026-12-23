@@ -26,7 +26,7 @@ interface Release {
 
 const TARBALL = /\.tar\.(gz|xz)$/
 
-function isCompatibleDownload(
+export function isCompatibleDownload(
   type: Type,
   download: string | undefined
 ): boolean {
@@ -79,7 +79,7 @@ function pickAssets(
  * @returns * resolves with an array of {@link VersionInfo}
  *          * rejects with an {@link Error}
  */
-async function fetchReleases({
+export async function fetchReleases({
   url,
   type,
   count
@@ -125,7 +125,7 @@ async function fetchReleases({
  * @param folder absolute path to folder
  * @returns size of folder in bytes
  */
-function getFolderSize(folder: string): number {
+export function getFolderSize(folder: string): number {
   const param = isMac ? '-sk' : '-sb'
   const { stdout } = spawnSync('du', [param, folder])
   const value = parseInt(stdout.toString())
@@ -148,7 +148,7 @@ interface unzipProps {
  * @param onProgress callback to get unzip progress
  * @returns resolves or rejects with a message
  */
-async function unzipFile({
+export async function unzipFile({
   filePath,
   unzipDir,
   onProgress
@@ -178,5 +178,3 @@ async function unzipFile({
   }
   return `Succesfully unzip ${filePath} to ${unzipDir}.`
 }
-
-export { fetchReleases, isCompatibleDownload, getFolderSize, unzipFile }

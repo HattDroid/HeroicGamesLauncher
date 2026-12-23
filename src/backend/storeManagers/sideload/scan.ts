@@ -16,7 +16,7 @@ import { writeConfig } from 'backend/utils'
 import { logInfo, logWarning, LogPrefix } from 'backend/logger'
 
 import { libraryStore } from './electronStores'
-import { getPresetArtwork } from './presets'
+import { getPresetArtwork, getPresetGameSettings } from './presets'
 import { libraryManagerMap } from '..'
 
 import type { GameInfo } from 'common/types'
@@ -34,7 +34,7 @@ interface RegistrySection {
 }
 
 const executableExcludePattern =
-  /(unins|uninstall|setup|installer|helper|cleanup|touchup|crash|report|update|patch|launcher|dxsetup|redist|vc_|eula|readme|autorun|touchup)/i
+  /unins|setup|installer|helper|cleanup|touchup|crash|report|update|patch|launcher|redist|vc_|eula|readme|autorun/i
 
 const registryEscapes: Record<string, string> = {
   n: '\n',
@@ -464,9 +464,7 @@ export async function scanPresetGames(
     return { games: [], missing: [], error: 'unsupported-platform' }
   }
 
-  const appName = getSideloadPresetAppName(preset)
-  const gameConfig = GameConfig.get(appName)
-  const settings = gameConfig.config ?? (await gameConfig.getSettings())
+  const settings = await getPresetGameSettings(preset)
   const prefix = settings?.winePrefix
   if (!prefix || prefix === '...' || !existsSync(prefix)) {
     return { games: [], missing: [], error: 'prefix-not-found' }

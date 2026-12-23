@@ -56,14 +56,14 @@ function getPreset(presetId: string): SideloadPreset {
   return preset
 }
 
-function getLauncherPreset(presetId: string): SideloadPreset & {
-  launcher: SideloadPresetLauncher
-} {
+type LauncherPreset = SideloadPreset & { launcher: SideloadPresetLauncher }
+
+function getLauncherPreset(presetId: string): LauncherPreset {
   const preset = getPreset(presetId)
   if (!preset.launcher) {
     throw new Error(`SideLoad preset "${presetId}" is not a launcher preset`)
   }
-  return preset as SideloadPreset & { launcher: SideloadPresetLauncher }
+  return preset as LauncherPreset
 }
 
 interface SideloadPresetStatus {
@@ -206,13 +206,21 @@ export async function downloadPresetInstaller(
   return { installerPath }
 }
 
-async function getPresetGameSettings(
+export async function getPresetGameSettings(
   preset: SideloadPreset
 ): Promise<GameSettings> {
   const appName = getSideloadPresetAppName(preset)
   const gameConfig = GameConfig.get(appName)
   return gameConfig.config ?? (await gameConfig.getSettings())
 }
+
+type InstallerResult = { status: 'done' | 'error'; error?: string }
+
+/** Without a code the installer was killed, which is a failure too */
+const installerResult = (code: number | null | undefined): InstallerResult =>
+  code === 0
+    ? { status: 'done' }
+    : { status: 'error', error: `installer-exit-${code ?? 'unknown'}` }
 
 /**
  * Runs the cached installer: natively on Windows, through Wine/Proton
@@ -222,10 +230,7 @@ async function getPresetGameSettings(
 export async function runPresetInstaller(
   presetId: string,
   silent = true
-): Promise<{
-  status: 'done' | 'error'
-  error?: string
-}> {
+): Promise<InstallerResult> {
   const preset = getLauncherPreset(presetId)
   const installerPath = getPresetInstallerPath(preset)
   if (!existsSync(installerPath)) {
@@ -244,15 +249,7 @@ export async function runPresetInstaller(
       const result = await startWindowsProcess(installerPath, args, {
         ignoreChildren: true
       })
-      // A null code means the installer was killed by a signal, which is a
-      // failure too, so both branches treat anything but 0 the same way.
-      if (result.code !== 0) {
-        return {
-          status: 'error',
-          error: `installer-exit-${result.code ?? 'unknown'}`
-        }
-      }
-      return { status: 'done' }
+      return installerResult(result.code)
     }
 
     const gameSettings = await getPresetGameSettings(preset)
@@ -268,14 +265,7 @@ export async function runPresetInstaller(
       options: { logWriters: [logWriter], env }
     })
 
-    if (result.code !== 0) {
-      return {
-        status: 'error',
-        error: `installer-exit-${result.code ?? 'unknown'}`
-      }
-    }
-
-    return { status: 'done' }
+    return installerResult(result.code)
   } catch (error) {
     logWarning(
       `Failed to run ${preset.title} installer: ${String(error)}`,
@@ -287,21 +277,14 @@ export async function runPresetInstaller(
 
 function findExecutableInSearchRoots(
   preset: SideloadPreset,
-  winePrefix: string | undefined
+  options: CandidatePathsOptions
 ): string | null {
   const search = preset.launcher?.exeSearch
   if (!search) {
     return null
   }
 
-  const roots = getPresetSearchRoots(preset, {
-    isWindows,
-    winePrefix,
-    programFiles: process.env.ProgramFiles,
-    programFilesX86: process.env['ProgramFiles(x86)']
-  })
-
-  for (const root of roots) {
+  for (const root of getPresetSearchRoots(preset, options)) {
     if (!existsSync(root)) {
       continue
     }
@@ -346,34 +329,24 @@ export async function detectPresetExecutable(
 ): Promise<string | null> {
   const preset = getLauncherPreset(presetId)
   const gameSettings = await getPresetGameSettings(preset).catch(() => null)
-  const candidates = getPresetCandidatePaths(preset, {
+  const options = {
     isWindows,
     winePrefix: gameSettings?.winePrefix,
     programFiles: process.env.ProgramFiles,
     programFilesX86: process.env['ProgramFiles(x86)']
-  })
+  }
+  const candidates = getPresetCandidatePaths(preset, options)
 
   for (let attempt = 0; attempt < attempts; attempt++) {
-    const searched = findExecutableInSearchRoots(
-      preset,
-      gameSettings?.winePrefix
-    )
-    if (searched) {
+    const found =
+      findExecutableInSearchRoots(preset, options) ??
+      candidates.find((candidate) => existsSync(candidate))
+    if (found) {
       logInfo(
-        `Detected ${preset.title} executable at ${searched}`,
+        `Detected ${preset.title} executable at ${found}`,
         LogPrefix.Sideload
       )
-      return searched
-    }
-
-    for (const candidate of candidates) {
-      if (existsSync(candidate)) {
-        logInfo(
-          `Detected ${preset.title} executable at ${candidate}`,
-          LogPrefix.Sideload
-        )
-        return candidate
-      }
+      return found
     }
     if (attempt < attempts - 1) {
       await new Promise((resolve) => setTimeout(resolve, intervalMs))
@@ -418,8 +391,6 @@ export function getPresetArtwork(presetId: string): SideloadPresetArtwork {
   return artwork
 }
 
-type LauncherPreset = SideloadPreset & { launcher: SideloadPresetLauncher }
-
 interface CandidatePathsOptions {
   isWindows: boolean
   winePrefix?: string
@@ -427,101 +398,45 @@ interface CandidatePathsOptions {
   programFilesX86?: string
 }
 
-function resolveWindowsRelativePath(
-  relativePath: string,
-  programFiles?: string,
-  programFilesX86?: string
-): string | undefined {
-  const normalized = relativePath.replaceAll('\\', '/')
-  const match = /^(Program Files \(x86\)|Program Files)\/(.+)$/.exec(normalized)
-  if (!match) {
-    return undefined
-  }
-  const base =
-    match[1] === 'Program Files (x86)'
-      ? (programFilesX86 ?? 'C:\\Program Files (x86)')
-      : (programFiles ?? 'C:\\Program Files')
-  return join(base, match[2].replaceAll('/', '\\'))
-}
-
 /**
- * Where the executable of a launcher preset may live.
- *
- * On Windows the candidates are resolved against the Program Files folders; in
- * a Wine prefix they are relative to the prefix' `drive_c` (and to `pfx/drive_c`
- * for Proton prefixes). Returns an empty list for web presets.
+ * Where a path below Program Files is on this computer, or in a Wine prefix
+ * (`pfx/drive_c` for Proton, `drive_c` for the others).
  */
-export function getPresetCandidatePaths(
-  preset: SideloadPreset,
-  {
-    isWindows,
-    winePrefix,
-    programFiles,
-    programFilesX86
-  }: CandidatePathsOptions
+function resolveInstallPaths(
+  relativePath: string,
+  options: CandidatePathsOptions
 ): string[] {
-  if (!preset.launcher) {
-    return []
+  const { isWindows, winePrefix, programFiles, programFilesX86 } = options
+  const path = relativePath.replaceAll('\\', '/')
+  if (!isWindows) {
+    return winePrefix
+      ? ['pfx/drive_c', 'drive_c'].map((root) => join(winePrefix, root, path))
+      : []
   }
-
-  const candidates = (preset as LauncherPreset).launcher.exeCandidates
-
-  if (isWindows) {
-    return candidates.flatMap((candidate) => {
-      const resolved = resolveWindowsRelativePath(
-        candidate,
-        programFiles,
-        programFilesX86
-      )
-      return resolved ? [resolved] : []
-    })
-  }
-
-  if (!winePrefix) {
-    return []
-  }
-
-  return [
-    join(winePrefix, 'pfx', 'drive_c'),
-    join(winePrefix, 'drive_c')
-  ].flatMap((root) =>
-    candidates.map((candidate) => join(root, candidate.replaceAll('\\', '/')))
-  )
+  const [, folder, rest] =
+    /^(Program Files(?: \(x86\))?)\/(.+)$/.exec(path) ?? []
+  if (!folder) return []
+  const base = folder === 'Program Files' ? programFiles : programFilesX86
+  return [join(base ?? `C:\\${folder}`, rest.replaceAll('/', '\\'))]
 }
+
+/** Where the program of a launcher preset may be, nothing for web presets */
+export const getPresetCandidatePaths = (
+  { launcher }: SideloadPreset,
+  options: CandidatePathsOptions
+): string[] =>
+  (launcher?.exeCandidates ?? []).flatMap((candidate) =>
+    resolveInstallPaths(candidate, options)
+  )
 
 /**
  * Roots where versioned install folders may live (for example the EA app,
  * which installs into `EA Desktop/<version>/EA Desktop`).
  */
 export function getPresetSearchRoots(
-  preset: SideloadPreset,
-  {
-    isWindows,
-    winePrefix,
-    programFiles,
-    programFilesX86
-  }: CandidatePathsOptions
+  { launcher }: SideloadPreset,
+  options: CandidatePathsOptions
 ): string[] {
-  const root = preset.launcher?.exeSearch?.root
-  if (!root) {
-    return []
-  }
-
-  if (isWindows) {
-    const resolved = resolveWindowsRelativePath(
-      root,
-      programFiles,
-      programFilesX86
-    )
-    return resolved ? [resolved] : []
-  }
-
-  if (!winePrefix) {
-    return []
-  }
-
-  return [
-    join(winePrefix, 'pfx', 'drive_c', root.replaceAll('\\', '/')),
-    join(winePrefix, 'drive_c', root.replaceAll('\\', '/'))
-  ]
+  const root = launcher?.exeSearch?.root
+  return root ? resolveInstallPaths(root, options) : []
 }

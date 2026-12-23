@@ -1,13 +1,8 @@
+import { availablePlatforms } from 'common/utils'
 import { logGamesList } from '../storeManagerCommon/games'
 import { sendFrontendMessage } from '../../ipc'
 import { ZoomUser } from './user'
-import {
-  GameInfo,
-  InstalledInfo,
-  ExecResult,
-  InstallPlatform,
-  LaunchOption
-} from 'common/types'
+import { GameInfo, InstalledInfo, ExecResult } from 'common/types'
 import {
   ZoomGameInfo,
   ZoomLibraryResponse,
@@ -113,10 +108,6 @@ export default class ZoomLibraryManager implements LibraryManager {
   zoomToUnifiedInfo(zoomGame: ZoomGameInfo): GameInfo {
     const isMacNative = zoomGame.operating_systems.includes('osx')
     const isLinuxNative = zoomGame.operating_systems.includes('linux')
-    const availablePlatforms: InstallPlatform[] = []
-    if (isLinuxNative) availablePlatforms.push('linux')
-    if (isMacNative) availablePlatforms.push('Mac')
-    availablePlatforms.push('Windows')
 
     return {
       runner: 'zoom',
@@ -142,7 +133,7 @@ export default class ZoomLibraryManager implements LibraryManager {
       canRunOffline: true, // Assuming DRM-free as per zoom.py
       is_mac_native: isMacNative,
       is_linux_native: isLinuxNative,
-      availablePlatforms,
+      availablePlatforms: availablePlatforms(isLinuxNative, isMacNative),
       thirdPartyManagedApp: undefined
     }
   }
@@ -313,10 +304,6 @@ export default class ZoomLibraryManager implements LibraryManager {
     }
   }
 
-  getLaunchOptions(): LaunchOption[] {
-    return []
-  }
-
   async changeGameInstallPath(
     appName: string,
     newInstallPath: string
@@ -339,13 +326,6 @@ export default class ZoomLibraryManager implements LibraryManager {
     this.refreshInstalled()
     game.install = installedGames.get(appName)!
     sendFrontendMessage('pushGameToLibrary', game)
-  }
-
-  installState() {
-    logWarning(
-      `installState not implemented on Zoom Library Manager`,
-      LogPrefix.Zoom
-    )
   }
 
   changeVersionPinnedStatus(appName: string, pinnedVersion: boolean) {

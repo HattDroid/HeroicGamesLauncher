@@ -7,7 +7,7 @@ import {
   sendProgressUpdate,
   shutdownWine,
   startWindowsProcess,
-  moveGame
+  moveStoreGame
 } from '../../utils'
 import {
   createAbortController,
@@ -38,10 +38,7 @@ import {
   logDebug
 } from 'backend/logger'
 import { launchCleanup, callRunner, runWineCommand } from '../../launcher'
-import {
-  addShortcuts as addShortcutsUtil,
-  removeShortcuts as removeShortcutsUtil
-} from '../../shortcuts/shortcuts/shortcuts'
+import { removeShortcuts } from '../../shortcuts/shortcuts/shortcuts'
 import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'
 import shlex from 'shlex'
 import { ZoomInstallPlatform } from 'common/types/zoom'
@@ -69,6 +66,7 @@ import {
   execFailure,
   getAppSettings,
   launchParameters,
+  isInstalledOnDisk,
   missingGameInfo,
   prepareStoreLaunch
 } from '../storeManagerCommon/games'
@@ -516,13 +514,7 @@ export default class ZoomGame implements Game {
     )
   }
 
-  async addShortcuts(fromMenu?: boolean) {
-    return addShortcutsUtil(this, fromMenu)
-  }
 
-  async removeShortcuts() {
-    return removeShortcutsUtil(this)
-  }
 
   async launch(
     logWriter: LogWriter,
@@ -700,11 +692,7 @@ export default class ZoomGame implements Game {
   }
 
   async moveInstall(newInstallPath: string): Promise<InstallResult> {
-    const moveResult = await moveGame(newInstallPath, this.getGameInfo())
-    if (moveResult.status === 'error') return moveResult
-
-    await this.library.changeGameInstallPath(this.id, moveResult.installPath)
-    return { status: 'done' }
+    return moveStoreGame(newInstallPath, this.getGameInfo())
   }
 
   async repair(): Promise<ExecResult> {
@@ -734,7 +722,7 @@ export default class ZoomGame implements Game {
     if (install.install_path) {
       rmSync(install.install_path, { recursive: true, force: true })
     }
-    await removeShortcutsUtil(this)
+    await removeShortcuts(this)
     await removeNonSteamGame(this)
     this.library.setInstalled(this.id)
     return { stdout: 'Uninstalled', stderr: '' }
@@ -780,9 +768,6 @@ export default class ZoomGame implements Game {
   }
 
   async isGameAvailable(): Promise<boolean> {
-    const { is_installed, install } = this.getGameInfo()
-    return Boolean(
-      is_installed && install.install_path && existsSync(install.install_path)
-    )
+    return isInstalledOnDisk(this.getGameInfo())
   }
 }

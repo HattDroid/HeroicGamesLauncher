@@ -1,11 +1,5 @@
 import JSON5 from 'json5'
-import {
-  LogPrefix,
-  logDebug,
-  logError,
-  logInfo,
-  logWarning
-} from 'backend/logger'
+import { LogPrefix, logDebug, logError, logInfo } from 'backend/logger'
 import { CallRunnerOptions, ExecResult, GameInfo } from 'common/types'
 import {
   FuelSchema,
@@ -371,15 +365,6 @@ export default class NileLibraryManager implements LibraryManager {
       commandParts,
       { name: 'nile', logPrefix: LogPrefix.Nile, bin, dir },
       options
-    )
-  }
-
-  getLaunchOptions = () => []
-
-  /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
-  changeVersionPinnedStatus(appName: string, status: boolean) {
-    logWarning(
-      'changeVersionPinnedStatus not implemented on Nile Library Manager'
     )
   }
 

@@ -435,13 +435,6 @@ export default class SteamLibraryManager implements LibraryManager {
     )
   }
 
-  changeVersionPinnedStatus(): void {
-    logWarning(
-      'changeVersionPinnedStatus not implemented on Steam Library Manager',
-      LogPrefix.Steam
-    )
-  }
-
   private pushInstallState(appName: string, install?: InstalledInfo): void {
     const game = this.getGameInfo(appName)
     if (!game) return
@@ -451,9 +444,7 @@ export default class SteamLibraryManager implements LibraryManager {
     sendFrontendMessage('pushGameToLibrary', game)
   }
 
-  installState(appName: string, state: boolean): void {
-    if (state) return
-
+  markUninstalled(appName: string): void {
     installedGames.delete(appName)
     installedGamesStore.set(
       'installed',
@@ -462,7 +453,7 @@ export default class SteamLibraryManager implements LibraryManager {
         .filter((value) => value.appName !== appName)
     )
 
-    this.pushInstallState(appName, undefined)
+    this.pushInstallState(appName)
   }
 
   /** Drops cached dry-runs, e.g. after installing. */

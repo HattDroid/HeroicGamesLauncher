@@ -1,4 +1,4 @@
-import type { GameInfo, GameSettings, Runner } from './types'
+import type { GameInfo, GameSettings, InstallPlatform, Runner } from './types'
 
 export const REPO_URL = 'https://github.com/HattDroid/ZeroGameLauncher'
 export const NEW_ISSUE_URL = `${REPO_URL}/issues/new`
@@ -13,6 +13,16 @@ export const storeMap = {
   steam: 'steam',
   'humble-bundle': 'humble-bundle'
 } as const satisfies Record<Runner, string | undefined>
+
+/** For stores whose games always have a Windows version */
+export const availablePlatforms = (
+  linux: boolean,
+  mac: boolean
+): InstallPlatform[] => [
+  ...(linux ? (['linux'] as const) : []),
+  ...(mac ? (['Mac'] as const) : []),
+  'Windows'
+]
 
 // Sentinel `Reqs.title` values for rows that aren't a Minimum/Recommended spec
 export const REQS_OTHER_TITLE = '__other__'

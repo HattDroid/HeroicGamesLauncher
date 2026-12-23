@@ -24,8 +24,8 @@ import {
   createGameLogWriter
 } from 'backend/logger'
 import {
-  addShortcuts as addShortcutsUtil,
-  removeShortcuts as removeShortcutsUtil
+  addShortcuts,
+  removeShortcuts
 } from '../../shortcuts/shortcuts/shortcuts'
 import { Game, InstallResult, RemoveArgs } from 'common/types/game_manager'
 import {
@@ -131,6 +131,7 @@ import type {
 import {
   execFailure,
   getAppSettings,
+  isInstalledOnDisk,
   missingGameInfo
 } from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
@@ -158,6 +159,9 @@ const steamLaunchId = (option?: LaunchOption) =>
   option && option.type !== 'dlc' && option.type !== 'altExe'
     ? option.steamLaunchId
     : undefined
+
+const defaultEntry = (entries: AureliaLaunchOption[]) =>
+  entries.find((entry) => String(entry.id) === '0') ?? entries[0]
 
 /** Games currently launched through the in-Wine Steam client. */
 const macSteamRuntimeLaunches = new Set<string>()
@@ -618,6 +622,16 @@ export default class SteamGame implements Game {
     return id
   }
 
+  /** The programs Steam can start for this game */
+  private async fetchLaunchEntries(): Promise<AureliaLaunchOption[]> {
+    const { launch_options = [] } =
+      await runAurelia<AureliaLaunchOptionsResponse>([
+        'launch-options',
+        this.id
+      ])
+    return launch_options.filter((option) => option.executable)
+  }
+
   /**
    * The Windows launch entry Zero should start for a macOS Wine launch.
    */
@@ -625,26 +639,22 @@ export default class SteamGame implements Game {
     launchArguments: LaunchOption | undefined,
     logWriter: LogWriter
   ): Promise<AureliaLaunchOption | undefined> {
-    let response: AureliaLaunchOptionsResponse
+    let entries: AureliaLaunchOption[]
     try {
-      response = await runAurelia<AureliaLaunchOptionsResponse>([
-        'launch-options',
-        this.id
-      ])
+      entries = await this.fetchLaunchEntries()
     } catch (error) {
       await logWriter.logWarning(
         `Could not list Windows launch options: ${describeError(error)}`
       )
       return undefined
     }
-    const options = (response.launch_options ?? []).filter(
-      (option) =>
-        option.executable &&
-        (!option.oslist ||
-          option.oslist
-            .toLowerCase()
-            .split(',')
-            .some((os) => os.trim() === 'windows'))
+    const options = entries.filter(
+      ({ oslist }) =>
+        !oslist ||
+        oslist
+          .toLowerCase()
+          .split(',')
+          .some((os) => os.trim() === 'windows')
     )
     if (!options.length) {
       await logWriter.logWarning('No Windows launch options found')
@@ -661,7 +671,7 @@ export default class SteamGame implements Game {
         `Launch option ${selectedId} is not a Windows launch option, using the default`
       )
     }
-    return options.find((option) => String(option.id) === '0') ?? options[0]
+    return defaultEntry(options)
   }
 
   /**
@@ -799,15 +809,7 @@ export default class SteamGame implements Game {
 
     let executable: string | undefined
     try {
-      const response = await runAurelia<AureliaLaunchOptionsResponse>([
-        'launch-options',
-        this.id
-      ])
-      const options = (response.launch_options ?? []).filter(
-        (option) => option.executable
-      )
-      const entry =
-        options.find((option) => String(option.id) === '0') ?? options[0]
+      const entry = defaultEntry(await this.fetchLaunchEntries())
       if (entry?.executable) {
         executable = this.installRelativePath(installPath, entry.executable)
       }
@@ -1161,7 +1163,7 @@ export default class SteamGame implements Game {
 
     if (result.status === 'done') {
       this.invalidateExtraInfoCache()
-      void this.addShortcuts()
+      void addShortcuts(this)
       await libraryManagerMap['steam'].markInstalled(this.id)
       logInfo(
         `Steam finished installing ${gameInfo.title} (${this.id})`,
@@ -1187,13 +1189,7 @@ export default class SteamGame implements Game {
     return join(installPath, ...cleaned.split(/[/\\]+/).filter(Boolean))
   }
 
-  async addShortcuts(fromMenu?: boolean): Promise<void> {
-    return addShortcutsUtil(this, fromMenu)
-  }
 
-  async removeShortcuts(): Promise<void> {
-    return removeShortcutsUtil(this)
-  }
 
   /**
    * Runs a Steam Cloud sync and records its outcome.
@@ -1914,8 +1910,8 @@ export default class SteamGame implements Game {
     }
 
     this.invalidateExtraInfoCache()
-    await removeShortcutsUtil(this)
-    libraryManagerMap['steam'].installState(this.id, false)
+    await removeShortcuts(this)
+    libraryManagerMap['steam'].markUninstalled(this.id)
     await libraryManagerMap['steam'].refresh()
 
     logInfo(
@@ -1979,8 +1975,8 @@ export default class SteamGame implements Game {
   }
 
   async forceUninstall(): Promise<void> {
-    await removeShortcutsUtil(this)
-    libraryManagerMap['steam'].installState(this.id, false)
+    await removeShortcuts(this)
+    libraryManagerMap['steam'].markUninstalled(this.id)
     sendFrontendMessage('refreshLibrary', 'steam')
   }
 
@@ -2059,19 +2055,6 @@ export default class SteamGame implements Game {
   }
 
   async isGameAvailable(): Promise<boolean> {
-    if (!isSteamSupported()) {
-      return false
-    }
-
-    // ignore unknown ids.
-    const info = libraryManagerMap['steam'].getGameInfo(this.id)
-    if (!info) {
-      return false
-    }
-    return Boolean(
-      info.is_installed &&
-      info.install?.install_path &&
-      existsSync(info.install.install_path)
-    )
+    return isSteamSupported() && isInstalledOnDisk(this.getGameInfo())
   }
 }

@@ -2,11 +2,10 @@ import {
   ExecResult,
   GameInfo,
   InstallInfo,
-  InstallPlatform,
-  LaunchOption
+  InstallPlatform
 } from 'common/types'
 import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
-import { logError, LogPrefix, logWarning } from 'backend/logger'
+import { logError, LogPrefix } from 'backend/logger'
 import { HumbleBundleUser } from './user'
 import HumbleBundleGame from './games'
 import {
@@ -15,9 +14,7 @@ import {
   getInstallInfo,
   listUpdateableGames,
   loadState,
-  refreshLibrary,
-  removeInstalled,
-  updateLibraryEntry
+  refreshLibrary
 } from './library_state'
 
 export default class HumbleBundleLibraryManager implements LibraryManager {
@@ -61,19 +58,6 @@ export default class HumbleBundleLibraryManager implements LibraryManager {
 
   async listUpdateableGames(): Promise<string[]> {
     return listUpdateableGames()
-  }
-
-  changeVersionPinnedStatus(): void {
-    logWarning('changeVersionPinnedStatus not implemented on Humble')
-  }
-
-  installState(appName: string, state: boolean): void {
-    if (!state) removeInstalled(appName)
-    updateLibraryEntry(appName)
-  }
-
-  getLaunchOptions(): LaunchOption[] {
-    return []
   }
 
   async changeGameInstallPath(appName: string, newPath: string): Promise<void> {

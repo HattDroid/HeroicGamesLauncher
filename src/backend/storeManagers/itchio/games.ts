@@ -41,8 +41,8 @@ import {
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { getMainWindow } from 'backend/main_window'
 import {
-  addShortcuts as addShortcutsUtil,
-  removeShortcuts as removeShortcutsUtil
+  addShortcuts,
+  removeShortcuts
 } from 'backend/shortcuts/shortcuts/shortcuts'
 import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
 
@@ -172,7 +172,7 @@ async function adoptOrClearExistingCaves(
           installInfo,
           platform
         )
-        await addShortcuts(appName)
+        await addShortcuts(new ItchioGame(appName))
         return true
       }
       try {
@@ -411,7 +411,7 @@ async function adoptCaveFromScan(
         ),
       platform
     )
-    await addShortcuts(appName)
+    await addShortcuts(new ItchioGame(appName))
     return true
   } catch (err) {
     warn(`itch.io import ${appName}: butlerd scan adoption failed:`, err)
@@ -496,7 +496,7 @@ async function importGame(
   info.is_installed = true
   info.folder_name = path
   saveInstallState(appName, true)
-  await addShortcuts(appName)
+  await addShortcuts(new ItchioGame(appName))
   return { stdout: 'done', stderr: '' }
 }
 
@@ -702,7 +702,7 @@ async function install(
       installInfo,
       platformToInstall
     )
-    await addShortcuts(appName)
+    await addShortcuts(new ItchioGame(appName))
     return { status: 'done' }
   } catch (err) {
     if (wrapperFolder) removeEmptyWrapper(wrapperFolder)
@@ -717,10 +717,6 @@ function isNative(appName: string): boolean {
   if (!platform) return false
   const key = butlerdPlatformKey(platform)
   return isWindows || (isMac && key === 'osx') || (isLinux && key === 'linux')
-}
-
-function addShortcuts(appName: string, fromMenu?: boolean): Promise<void> {
-  return addShortcutsUtil(new ItchioGame(appName), fromMenu)
 }
 
 // Installs recorded before the debug-symbol filter pointed at Unity's
@@ -1010,7 +1006,7 @@ function removeEmptyWrapper(folder: string) {
 async function uninstall(appName: string): Promise<ExecResult> {
   const caveId = getCaveId(appName)
   const removeFromLibrary = async () => {
-    await removeShortcutsUtil(new ItchioGame(appName))
+    await removeShortcuts(new ItchioGame(appName))
     await removeNonSteamGame(new ItchioGame(appName))
     forceUninstall(appName)
   }
@@ -1137,13 +1133,7 @@ export default class ItchioGame implements Game {
     return isNative(this.appName)
   }
 
-  addShortcuts(fromMenu?: boolean): Promise<void> {
-    return addShortcuts(this.appName, fromMenu)
-  }
 
-  removeShortcuts(): Promise<void> {
-    return removeShortcutsUtil(this)
-  }
 
   launch(
     logWriter: LogWriter,

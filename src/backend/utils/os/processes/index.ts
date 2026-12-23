@@ -13,7 +13,7 @@ interface SpawnWrapperReturn {
   signalName: string | null
 }
 
-async function genericSpawnWrapper(
+export async function genericSpawnWrapper(
   command: string,
   args: string[] = [],
   options: SpawnWrapperOptions = {}
@@ -52,5 +52,3 @@ async function genericSpawnWrapper(
     )
   })
 }
-
-export { genericSpawnWrapper }

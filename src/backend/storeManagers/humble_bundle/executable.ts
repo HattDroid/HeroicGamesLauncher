@@ -1,14 +1,7 @@
-import {
-  chmodSync,
-  closeSync,
-  existsSync,
-  openSync,
-  readdirSync,
-  readSync,
-  statSync
-} from 'graceful-fs'
-import { basename, extname, join } from 'path'
+import { chmodSync, existsSync, readdirSync, statSync } from 'graceful-fs'
+import { basename, join } from 'path'
 import { LogPrefix, logError, logInfo, logWarning } from 'backend/logger'
+import { readBytes } from 'backend/utils/filesystem'
 import { HumbleInstallPlatform } from 'common/types/humble_bundle'
 
 const EXE_BLOCKLIST = [
@@ -154,19 +147,6 @@ function pickBest(
   return best.path
 }
 
-function readHeader(filePath: string, length: number): Buffer {
-  let descriptor: number | undefined
-  try {
-    descriptor = openSync(filePath, 'r')
-    const header = Buffer.alloc(length)
-    return header.subarray(0, readSync(descriptor, header, 0, length, 0))
-  } catch {
-    return Buffer.alloc(0)
-  } finally {
-    if (descriptor !== undefined) closeSync(descriptor)
-  }
-}
-
 const dirContainsLikelyGameExe = (dir: string) =>
   findExes(dir, 3).some(({ path }) => isLikelyGameExe(path))
 
@@ -237,7 +217,7 @@ const CPU_X86_64 = 0x01000007
 const CPU_ARM64 = 0x0100000c
 
 export function isThirtyTwoBitOnlyMachO(filePath: string): boolean {
-  const header = readHeader(filePath, 4096)
+  const header = readBytes(filePath, 0, 4096)
   if (header.length < 8) return false
 
   const magic = header.readUInt32BE(0)
@@ -255,63 +235,13 @@ export function isThirtyTwoBitOnlyMachO(filePath: string): boolean {
   return true
 }
 
-const LINUX_SKIP_DIRS = [
-  'lib',
-  'lib32',
-  'lib64',
-  'libs',
-  'redist',
-  '_commonredist',
-  'directx',
-  'dotnet',
-  'support',
-  'docs',
-  'documentation'
-]
+const LINUX_SKIP_DIR =
+  /^(lib(32|64|s)?|redist|_commonredist|directx|dotnet|support|docs|documentation|.*_data)$/i
 
-const LINUX_SKIP_EXTENSIONS = [
-  '.so',
-  '.a',
-  '.o',
-  '.pak',
-  '.dat',
-  '.dll',
-  '.exe',
-  '.msi',
-  '.png',
-  '.jpg',
-  '.jpeg',
-  '.svg',
-  '.ico',
-  '.txt',
-  '.md',
-  '.json',
-  '.xml',
-  '.html',
-  '.css',
-  '.js',
-  '.pdf',
-  '.wav',
-  '.ogg',
-  '.mp3',
-  '.desktop',
-  '.ttf',
-  '.otf',
-  '.mo',
-  '.po'
-]
-
-const LINUX_SKIP_NAMES = [
-  'uninstall',
-  'unins000',
-  'steam_api',
-  'steamclient',
-  'steamerrorreporter',
-  'chrome-sandbox',
-  'crashpad_handler',
-  'icudtl',
-  'nw.pak',
-  'libcef'
+const LINUX_SKIP_FILES = [
+  /\.so/,
+  /\.(a|o|mo|po|pak|dat|dll|exe|msi|png|jpe?g|svg|ico|txt|md|json|xml|html|css|js|pdf|wav|ogg|mp3|desktop|[ot]tf)$/,
+  /uninstall|unins000|steam_api|steamclient|steamerrorreporter|chrome-sandbox|crashpad_handler|icudtl|nw\.pak|libcef/
 ]
 
 const ELF_MAGIC = Buffer.from([0x7f, 0x45, 0x4c, 0x46])
@@ -321,29 +251,15 @@ const ELF_MAGIC = Buffer.from([0x7f, 0x45, 0x4c, 0x46])
  * zips often lose the executable bit, so the file mode alone is not reliable.
  */
 export function isNativeLinuxExecutable(filePath: string): boolean {
-  const header = readHeader(filePath, 4)
+  const header = readBytes(filePath, 0, 4)
   return header.equals(ELF_MAGIC) || header.toString('latin1', 0, 2) === '#!'
-}
-
-function shouldSkipLinuxDir(name: string): boolean {
-  const lowerName = name.toLowerCase()
-  return LINUX_SKIP_DIRS.includes(lowerName) || lowerName.endsWith('_data')
 }
 
 function isLikelyLinuxExecutable({ path, executable }: Candidate): boolean {
   const name = basename(path).toLowerCase()
-  const lowerPath = path.toLowerCase().replace(/\\/g, '/')
-
-  if (
-    LINUX_SKIP_DIRS.some((dir) => lowerPath.includes(`/${dir}/`)) ||
-    name.includes('.so') ||
-    LINUX_SKIP_EXTENSIONS.includes(extname(name)) ||
-    LINUX_SKIP_NAMES.some((skip) => name.includes(skip))
-  ) {
-    return false
-  }
   return (
-    executable || isLinuxLauncherName(name) || isNativeLinuxExecutable(path)
+    !LINUX_SKIP_FILES.some((pattern) => pattern.test(name)) &&
+    (executable || isLinuxLauncherName(name) || isNativeLinuxExecutable(path))
   )
 }
 
@@ -357,7 +273,7 @@ function findLinuxExecutable(
   const filtered = walkFiles(
     installPath,
     () => true,
-    shouldSkipLinuxDir
+    (name) => LINUX_SKIP_DIR.test(name)
   ).filter(isLikelyLinuxExecutable)
   if (!filtered.length) {
     logError(

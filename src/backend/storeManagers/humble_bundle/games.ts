@@ -24,16 +24,13 @@ import {
   sendGameStatusUpdate,
   sendProgressUpdate,
   shutdownWine,
-  moveGame
+  moveStoreGame
 } from 'backend/utils'
 import {
   createAbortController,
   deleteAbortController
 } from 'backend/utils/aborthandler/aborthandler'
-import {
-  addShortcuts as addShortcutsUtil,
-  removeShortcuts as removeShortcutsUtil
-} from '../../shortcuts/shortcuts/shortcuts'
+import { removeShortcuts } from '../../shortcuts/shortcuts/shortcuts'
 import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
 import { removeRecentGame } from 'backend/recent_games/recent_games'
 import { removePrefix } from 'backend/utils/uninstaller'
@@ -52,7 +49,6 @@ import { cleanDownloadDir, downloadToFile, runInstaller } from './installers'
 import { findGameExecutable, isThirtyTwoBitOnlyMachO } from './executable'
 import { fetchSignedUrls } from './api'
 import {
-  changeInstallPath,
   getDownloadForApp,
   getGameInfo,
   getInstalled,
@@ -329,13 +325,7 @@ export default class HumbleBundleGame implements Game {
     return isWindows
   }
 
-  async addShortcuts(fromMenu?: boolean): Promise<void> {
-    return addShortcutsUtil(this, fromMenu)
-  }
 
-  async removeShortcuts(): Promise<void> {
-    return removeShortcutsUtil(this)
-  }
 
   async launch(
     logWriter: LogWriter,
@@ -367,10 +357,7 @@ export default class HumbleBundleGame implements Game {
   }
 
   async moveInstall(newInstallPath: string): Promise<InstallResult> {
-    const result = await moveGame(newInstallPath, this.getGameInfo())
-    if (result.status === 'error') return result
-    changeInstallPath(this.appName, result.installPath)
-    return { status: 'done' }
+    return moveStoreGame(newInstallPath, this.getGameInfo())
   }
 
   async repair(): Promise<ExecResult> {
@@ -413,7 +400,7 @@ export default class HumbleBundleGame implements Game {
         logWarning([`Could not ${what}:`, error], LogPrefix.HumbleBundle)
       }
     }
-    await attempt('remove desktop shortcuts', () => removeShortcutsUtil(this))
+    await attempt('remove desktop shortcuts', () => removeShortcuts(this))
     await attempt('remove the Steam shortcut', () => removeNonSteamGame(this))
     if (shouldRemovePrefix) {
       await attempt('remove the Wine prefix', () =>

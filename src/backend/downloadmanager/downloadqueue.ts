@@ -96,7 +96,7 @@ onConnectivityChange((status) => {
 
 const getFirstQueueElement = () => getQueue().at(0) ?? null
 
-function isPaused(): boolean {
+export function isPaused(): boolean {
   return queueState === 'paused'
 }
 
@@ -104,7 +104,7 @@ function isIdle(): boolean {
   return queueState === 'idle' || !currentElement
 }
 
-function isRunning(): boolean {
+export function isRunning(): boolean {
   return queueState === 'running'
 }
 
@@ -143,7 +143,7 @@ function addToFinished(element: DMQueueElement, status: DMStatus) {
  *
  * A paused element stays queued and resumes as a normal install.
  */
-function trackExternalDownload(
+export function trackExternalDownload(
   element: DMQueueElement
 ): ((status: DMStatus) => Promise<void>) | undefined {
   const { appName, runner } = element.params
@@ -196,7 +196,7 @@ function trackExternalDownload(
   }
 }
 
-function initQueue(): Promise<void> {
+export function initQueue(): Promise<void> {
   queueLoop ??= runQueue().finally(() => {
     queueLoop = null
   })
@@ -260,7 +260,7 @@ async function runQueue() {
 }
 
 /** Whether this session's update failed. */
-function hasFailedUpdate(appName: string, runner: string): boolean {
+export function hasFailedUpdate(appName: string, runner: string): boolean {
   return failedUpdates.has(updateKey(appName, runner))
 }
 
@@ -268,7 +268,7 @@ function hasFailedUpdate(appName: string, runner: string): boolean {
  * Queue a download. `userStarted` lets it
  * jump ahead of a paused download.
  */
-async function addToQueue(
+export async function addToQueue(
   element: DMQueueElement,
   { userStarted = false }: { userStarted?: boolean } = {}
 ) {
@@ -394,7 +394,7 @@ async function addToQueue(
   }
 }
 
-function removeFromQueue(appName: string) {
+export function removeFromQueue(appName: string) {
   if (!appName || !downloadManager.has('queue')) return
 
   const elements = getQueue()
@@ -414,7 +414,7 @@ function removeFromQueue(appName: string) {
   sendQueue(elements)
 }
 
-function getQueueInformation() {
+export function getQueueInformation() {
   const stored = getQueue()
   const elements = dedupeQueue(stored)
   const finished = downloadManager.get('finished', [])
@@ -449,7 +449,7 @@ function dedupeQueue(elements: DMQueueElement[]) {
  * Move a queued download next to another one. The queue head is the download
  * in progress (or the paused one owning it) and never moves.
  */
-function moveQueueItem(
+export function moveQueueItem(
   appName: string,
   targetAppName: string,
   place: 'before' | 'after'
@@ -505,7 +505,7 @@ function cancelElement(element: DMQueueElement, removeDownloaded: boolean) {
   }
 }
 
-function cancelCurrentDownload({ removeDownloaded = false }) {
+export function cancelCurrentDownload({ removeDownloaded = false }) {
   if (currentElement) {
     if (isRunning()) {
       stopCurrentDownload()
@@ -516,7 +516,10 @@ function cancelCurrentDownload({ removeDownloaded = false }) {
 }
 
 /** Cancel a paused game waiting in queue. */
-function cancelQueuedDownload(appName: string, removeDownloaded = false) {
+export function cancelQueuedDownload(
+  appName: string,
+  removeDownloaded = false
+) {
   if (currentElement?.params.appName === appName) {
     cancelCurrentDownload({ removeDownloaded })
     return
@@ -527,7 +530,7 @@ function cancelQueuedDownload(appName: string, removeDownloaded = false) {
   }
 }
 
-function pauseCurrentDownload() {
+export function pauseCurrentDownload() {
   // Set first: runners check isPaused().
   queueState = 'paused'
   if (currentElement) {
@@ -542,7 +545,7 @@ function pauseCurrentDownload() {
   sendQueue(getQueue())
 }
 
-async function resumeCurrentDownload() {
+export async function resumeCurrentDownload() {
   autoPaused = false
   // Let a pausing run wind down.
   await queueLoop
@@ -574,20 +577,4 @@ function processNotification(element: DMQueueElement, status: DMStatus) {
   const log = status === 'done' ? logInfo : logWarning
   log([action, 'of', appName, outcome], LogPrefix.DownloadManager)
   notify({ title, body: i18next.t(`notify.${element.type}.${outcome}`) })
-}
-
-export {
-  initQueue,
-  addToQueue,
-  removeFromQueue,
-  moveQueueItem,
-  getQueueInformation,
-  cancelCurrentDownload,
-  cancelQueuedDownload,
-  hasFailedUpdate,
-  trackExternalDownload,
-  pauseCurrentDownload,
-  resumeCurrentDownload,
-  isRunning,
-  isPaused
 }

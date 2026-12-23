@@ -5,7 +5,7 @@ import { getMainWindow } from '../main_window'
 import { sendFrontendMessage } from '../ipc'
 import { isSteamDeckGameMode } from 'backend/constants/environment'
 
-function showDialogBoxModalAuto({
+export function showDialogBoxModalAuto({
   event,
   title,
   message,
@@ -46,7 +46,7 @@ type NotifyType = {
   body: string
 }
 
-function notify({ body, title }: NotifyType) {
+export function notify({ body, title }: NotifyType) {
   if (Notification.isSupported() && !isSteamDeckGameMode) {
     const mainWindow = getMainWindow()
     const notify = new Notification({
@@ -58,5 +58,3 @@ function notify({ body, title }: NotifyType) {
     notify.show()
   }
 }
-
-export { showDialogBoxModalAuto, notify }
