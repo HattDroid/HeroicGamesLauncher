@@ -1618,6 +1618,14 @@ function buildPowerShellCommand(
   return ['-NoProfile', '-Command', script]
 }
 
+// What can be ended when Zero quits: a started game keeps running, and Steam's
+// commands belong to its daemon
+const endedOnExit = new Set<AbortController>()
+
+export function endStoreCommands() {
+  for (const controller of endedOnExit) controller.abort()
+}
+
 async function callRunner(
   commandParts: string[],
   runner: RunnerProps,
@@ -1632,6 +1640,8 @@ async function callRunner(
   // Necessary to get rid of possible undefined or null entries, else
   // TypeError is triggered
   commandParts = commandParts.filter(Boolean)
+
+  const isLaunch = commandParts.includes('launch')
 
   let bin = runner.bin
   let fullRunnerPath = runner.dir ? join(runner.dir, bin) : bin
@@ -1682,6 +1692,7 @@ async function callRunner(
 
   const abortId = options?.abortId || appName || Math.random().toString()
   const abortController = createAbortController(abortId)
+  if (!isLaunch && runner.name !== 'steam') endedOnExit.add(abortController)
 
   let promise = new Promise<ExecResult>((res, rej) => {
     // Ending only the process itself would leave the game or download it
@@ -1778,6 +1789,7 @@ async function callRunner(
     .finally(() => {
       // remove from list when done
       delete commandsRunning[key]
+      endedOnExit.delete(abortController)
       deleteAbortController(abortId)
     })
 

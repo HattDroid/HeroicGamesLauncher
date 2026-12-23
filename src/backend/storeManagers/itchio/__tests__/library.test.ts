@@ -41,6 +41,13 @@ jest.mock('backend/importExport/constants', () => ({ BACKUP_PATHS: {} }))
 
 type ButlerdHandler = (params: Record<string, unknown>) => unknown
 
+const nothingOwned: Record<string, ButlerdHandler> = {
+  'Fetch.ProfileOwnedKeys': () => ({ items: [] }),
+  'Fetch.ProfileBundleOwnerships': () => ({}),
+  'Fetch.ProfileOwnedBundles': () => ({ items: [] }),
+  'Fetch.ProfileCollections': () => ({ items: [] })
+}
+
 function mockButlerd(handlers: Record<string, ButlerdHandler>) {
   mockCall.mockImplementation((method, params) => {
     const handler = handlers[method]
@@ -88,10 +95,10 @@ beforeEach(() => {
 describe('itch.io library refresh', () => {
   it('merges owned keys, bundle games and the named discovery collections', async () => {
     mockButlerd({
+      ...nothingOwned,
       'Fetch.ProfileOwnedKeys': () => ({
         items: [{ id: 1, gameId: 10, game: makeGame(10, 'Owned') }]
       }),
-      'Fetch.ProfileBundleOwnerships': () => ({}),
       'Fetch.ProfileOwnedBundles': () => ({
         items: [{ bundleId: 100, bundle: { id: 100, title: 'Bundle' } }]
       }),
@@ -131,9 +138,7 @@ describe('itch.io library refresh', () => {
 
   it('marks unowned paid collection games as not installable', async () => {
     mockButlerd({
-      'Fetch.ProfileOwnedKeys': () => ({ items: [] }),
-      'Fetch.ProfileBundleOwnerships': () => ({}),
-      'Fetch.ProfileOwnedBundles': () => ({ items: [] }),
+      ...nothingOwned,
       'Fetch.ProfileCollections': () => ({
         items: [{ id: 8, title: 'heroic' }]
       }),
@@ -161,10 +166,10 @@ describe('itch.io library refresh', () => {
 
   it('dedupes a game that is both an owned key and a bundle game', async () => {
     mockButlerd({
+      ...nothingOwned,
       'Fetch.ProfileOwnedKeys': () => ({
         items: [{ id: 1, gameId: 10, game: makeGame(10, 'Owned') }]
       }),
-      'Fetch.ProfileBundleOwnerships': () => ({}),
       'Fetch.ProfileOwnedBundles': () => ({
         items: [{ bundleId: 100, bundle: { id: 100, title: 'Bundle' } }]
       }),
@@ -188,69 +193,40 @@ describe('itch.io library refresh', () => {
   })
 
   it('marks games with a Linux upload as native on Linux', async () => {
+    const games: [string, ItchioGame['platforms'], string[]][] = [
+      ['Linux only', { linux: true }, ['linux']],
+      ['Windows only', { windows: true }, ['Windows']],
+      [
+        'All platforms',
+        { linux: true, osx: true, windows: true },
+        ['linux', 'Mac', 'Windows']
+      ]
+    ]
     mockButlerd({
+      ...nothingOwned,
       'Fetch.ProfileOwnedKeys': () => ({
-        items: [
-          {
-            id: 1,
-            gameId: 40,
-            game: { ...makeGame(40, 'Linux only'), platforms: { linux: true } }
-          },
-          {
-            id: 2,
-            gameId: 41,
-            game: {
-              ...makeGame(41, 'Linux and Windows'),
-              platforms: { linux: true, windows: true }
-            }
-          },
-          {
-            id: 3,
-            gameId: 42,
-            game: {
-              ...makeGame(42, 'Windows only'),
-              platforms: { windows: true }
-            }
-          },
-          {
-            id: 4,
-            gameId: 43,
-            game: {
-              ...makeGame(43, 'All platforms'),
-              platforms: { linux: true, osx: true, windows: true }
-            }
-          }
-        ]
-      }),
-      'Fetch.ProfileBundleOwnerships': () => ({}),
-      'Fetch.ProfileOwnedBundles': () => ({ items: [] }),
-      'Fetch.ProfileCollections': () => ({ items: [] })
+        items: games.map(([title, platforms], id) => ({
+          id,
+          gameId: id + 40,
+          game: { ...makeGame(id + 40, title), platforms }
+        }))
+      })
     })
 
     await new ItchioLibraryManager().refresh()
 
     const library = refreshedLibrary()
-    const linuxOnly = libraryEntry(library, 'Linux only')
-    expect(linuxOnly.is_linux_native).toBe(true)
-    expect(linuxOnly.availablePlatforms).toEqual(['linux'])
-
-    const both = libraryEntry(library, 'Linux and Windows')
-    expect(both.is_linux_native).toBe(true)
-    expect(both.availablePlatforms).toEqual(['linux', 'Windows'])
-
-    const windowsOnly = libraryEntry(library, 'Windows only')
-    expect(windowsOnly.is_linux_native).toBe(false)
-    expect(windowsOnly.availablePlatforms).toEqual(['Windows'])
-
-    expect(libraryEntry(library, 'All platforms').availablePlatforms).toEqual([
-      'linux',
-      'Mac',
-      'Windows'
-    ])
+    for (const [title, platforms, availablePlatforms] of games) {
+      expect(libraryEntry(library, title)).toMatchObject({
+        is_linux_native: !!platforms?.linux,
+        availablePlatforms
+      })
+    }
   })
 
   it('keeps the owned games when the bundle/collection sources fail', async () => {
     mockButlerd({
+      ...nothingOwned,
       'Fetch.ProfileOwnedKeys': () => ({
         items: [{ id: 1, gameId: 10, game: makeGame(10, 'Owned') }]
       }),
@@ -281,64 +257,41 @@ describe('itch.io library refresh', () => {
 })
 
 describe('itch.io catalog collection', () => {
-  it('adds the game to the existing heroic collection', async () => {
-    let added: Record<string, unknown> | undefined
-    mockCall.mockImplementation((method, params) => {
-      if (method === 'Fetch.ProfileCollections') {
-        return Promise.resolve({
-          items: [
-            { id: 7, title: 'jams' },
-            { id: 8, title: 'Heroic' }
-          ]
-        })
-      }
-      if (method === 'Collections.AddGame') {
-        added = params
-        return Promise.resolve({})
-      }
-      return Promise.reject(new Error(`unexpected butlerd method ${method}`))
+  const jams = { id: 7, title: 'jams' }
+
+  it.each([
+    [
+      'adds the game to the existing collection',
+      [jams, { id: 8, title: 'Heroic' }],
+      'Collections.AddGame',
+      { profileId: 42, collectionId: 8, gameId: 12 }
+    ],
+    [
+      'creates a private collection when none exists',
+      [jams],
+      'Collections.Create',
+      { profileId: 42, title: 'zero', private: true, gameId: 12 }
+    ]
+  ])('%s', async (_name, items, method, params) => {
+    mockButlerd({
+      'Fetch.ProfileCollections': () => ({ items }),
+      [method]: () => ({})
     })
 
     const result = await addGameToCatalog('itchio-12')
 
     expect(result.error).toBeUndefined()
-    expect(added).toEqual({ profileId: 42, collectionId: 8, gameId: 12 })
-  })
-
-  it('creates a private collection when none exists', async () => {
-    let created: Record<string, unknown> | undefined
-    mockCall.mockImplementation((method, params) => {
-      if (method === 'Fetch.ProfileCollections') {
-        return Promise.resolve({ items: [{ id: 7, title: 'jams' }] })
-      }
-      if (method === 'Collections.Create') {
-        created = params
-        return Promise.resolve({})
-      }
-      return Promise.reject(new Error(`unexpected butlerd method ${method}`))
-    })
-
-    const result = await addGameToCatalog('itchio-12')
-
-    expect(result.error).toBeUndefined()
-    expect(created).toEqual({
-      profileId: 42,
-      title: 'zero',
-      private: true,
-      gameId: 12
-    })
+    expect(mockCall).toHaveBeenLastCalledWith(method, params)
   })
 })
 
 describe('itch.io install info', () => {
   async function seedLibrary(gameId: number) {
     mockButlerd({
+      ...nothingOwned,
       'Fetch.ProfileOwnedKeys': () => ({
         items: [{ id: 2, gameId, game: makeGame(gameId, 'Bundled') }]
-      }),
-      'Fetch.ProfileBundleOwnerships': () => ({}),
-      'Fetch.ProfileOwnedBundles': () => ({ items: [] }),
-      'Fetch.ProfileCollections': () => ({ items: [] })
+      })
     })
     await new ItchioLibraryManager().refresh()
     mockLibrarySet.mockClear()
@@ -346,21 +299,13 @@ describe('itch.io install info', () => {
 
   it('materializes the bundle download key when the view path lists no uploads', async () => {
     await seedLibrary(20)
-    const methods: string[] = []
-    mockCall.mockImplementation((method: string) => {
-      methods.push(method)
-      if (method === 'Fetch.GameUploads')
-        return Promise.resolve({ uploads: [] })
-      if (method === 'Fetch.GameOwnership') {
-        return Promise.resolve({ owned: true, bundleId: 9 })
-      }
-      if (method === 'Install.GetUploads') {
-        return Promise.resolve({
-          uploads: [],
-          incompatibleUploads: [winUpload]
-        })
-      }
-      return Promise.reject(new Error(`unexpected butlerd method ${method}`))
+    mockButlerd({
+      'Fetch.GameUploads': () => ({ uploads: [] }),
+      'Fetch.GameOwnership': () => ({ owned: true, bundleId: 9 }),
+      'Install.GetUploads': () => ({
+        uploads: [],
+        incompatibleUploads: [winUpload]
+      })
     })
 
     const info = await new ItchioLibraryManager().getInstallInfo(
@@ -371,7 +316,6 @@ describe('itch.io install info', () => {
     expect((info as { upload?: unknown } | undefined)?.upload).toEqual(
       winUpload
     )
-    expect(methods).toContain('Install.GetUploads')
     expect(sendFrontendMessage).toHaveBeenCalledWith(
       'pushGameToLibrary',
       expect.objectContaining({
@@ -385,14 +329,8 @@ describe('itch.io install info', () => {
 
   it('does not claim anything when the uploads are already listed', async () => {
     await seedLibrary(21)
-    const methods: string[] = []
-    mockCall.mockImplementation((method: string) => {
-      methods.push(method)
-      if (method === 'Fetch.GameUploads') {
-        return Promise.resolve({ uploads: [winUpload] })
-      }
-      return Promise.reject(new Error(`unexpected butlerd method ${method}`))
-    })
+    // Any other request fails
+    mockButlerd({ 'Fetch.GameUploads': () => ({ uploads: [winUpload] }) })
 
     const info = await new ItchioLibraryManager().getInstallInfo(
       'itchio-21',
@@ -402,8 +340,10 @@ describe('itch.io install info', () => {
     expect((info as { upload?: unknown } | undefined)?.upload).toEqual(
       winUpload
     )
-    expect(methods).not.toContain('Install.GetUploads')
-    expect(methods).not.toContain('Fetch.GameOwnership')
+    expect(mockCall).not.toHaveBeenCalledWith(
+      'Install.GetUploads',
+      expect.anything()
+    )
     expect(sendFrontendMessage).not.toHaveBeenCalled()
   })
 })

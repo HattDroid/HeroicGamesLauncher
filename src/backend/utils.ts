@@ -81,7 +81,7 @@ import { getMainWindow } from './main_window'
 import { sendFrontendMessage } from './ipc'
 import { GlobalConfig } from './config'
 import { GameConfig } from './game_config'
-import { validWine, runWineCommand } from './launcher'
+import { endStoreCommands, validWine, runWineCommand } from './launcher'
 import { libraryManagerMap } from 'backend/storeManagers'
 import {
   installWineVersion,
@@ -220,11 +220,7 @@ async function handleExit(relaunch = false) {
 
     if (response === 0) return
 
-    // This is very hacky and can be removed if binaries handle SIGTERM and SIGKILL
-    // FIXME: we should keep track of what we are doing and kill just that
-    // this is really dangerous cause we can be killing other processes unrelated
-    // to what we are doing x_x
-    for (const name of ['legendary', 'gogdl', 'nile']) killPattern(name)
+    endStoreCommands()
   }
 
   mainWindow?.hide()
@@ -616,8 +612,6 @@ const getCurrentChangelog = async (): Promise<Release | null> => {
   }
 }
 
-// can be removed if legendary and gogdl handle SIGTERM and SIGKILL
-// for us
 function killPattern(pattern: string) {
   logInfo(['Trying to kill', pattern], LogPrefix.Backend)
   if (isWindows) {

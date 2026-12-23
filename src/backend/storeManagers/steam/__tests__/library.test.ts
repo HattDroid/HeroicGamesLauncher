@@ -107,9 +107,11 @@ describe('SteamLibraryManager.getLaunchOptions', () => {
     jest.mocked(runAurelia).mockResolvedValue(chasmOptions)
   })
 
+  const getOptions = () => new SteamLibraryManager().getLaunchOptions('312200')
+
   it('offers nothing before the game is installed', async () => {
     storeGame(false)
-    const options = await new SteamLibraryManager().getLaunchOptions('312200')
+    const options = await getOptions()
     expect(options).toEqual([])
     expect(runAurelia).not.toHaveBeenCalled()
   })
@@ -117,7 +119,7 @@ describe('SteamLibraryManager.getLaunchOptions', () => {
   it('offers the Windows options of a Windows build', async () => {
     storeGame(true)
     mockGetLaunchPlatform.mockResolvedValue('windows')
-    const options = await new SteamLibraryManager().getLaunchOptions('312200')
+    const options = await getOptions()
     expect(options).toEqual([
       {
         type: 'basic',
@@ -137,7 +139,7 @@ describe('SteamLibraryManager.getLaunchOptions', () => {
   it('offers the Linux option of a native build', async () => {
     storeGame(true)
     mockGetLaunchPlatform.mockResolvedValue('linux')
-    const options = await new SteamLibraryManager().getLaunchOptions('312200')
+    const options = await getOptions()
     expect(options).toEqual([
       { type: 'basic', name: 'Launch', parameters: '', steamLaunchId: '2' }
     ])
@@ -149,11 +151,17 @@ describe('SteamLibraryManager.refresh', () => {
     jest.clearAllMocks()
     jest.mocked(runAurelia).mockResolvedValue([])
     mockLibraryGames.mockReturnValue([])
+    mockLoggedIn.mockReturnValue(true)
+    mockOnline.mockReturnValue(true)
   })
+
+  const storedGames = () => {
+    const [, games] = mockLibrarySet.mock.calls[0] as [string, GameInfo[]]
+    return games
+  }
 
   it('lists nothing while logged out', async () => {
     mockLoggedIn.mockReturnValue(false)
-    mockOnline.mockReturnValue(true)
     await new SteamLibraryManager().refresh()
     expect(runAurelia).not.toHaveBeenCalled()
     expect(mockLibrarySet).toHaveBeenCalledWith('games', [])
@@ -162,14 +170,12 @@ describe('SteamLibraryManager.refresh', () => {
 
   it('tags cached Steam recents before clearing', async () => {
     mockLoggedIn.mockReturnValue(false)
-    mockOnline.mockReturnValue(true)
     mockLibraryGames.mockReturnValue([{ app_name: '312200' } as GameInfo])
     await new SteamLibraryManager().refresh()
     expect(mockTagRecent).toHaveBeenCalledWith('steam', new Set(['312200']))
   })
 
   it('keeps the cached list while offline', async () => {
-    mockLoggedIn.mockReturnValue(true)
     mockOnline.mockReturnValue(false)
     await new SteamLibraryManager().refresh()
     expect(runAurelia).not.toHaveBeenCalled()
@@ -177,8 +183,6 @@ describe('SteamLibraryManager.refresh', () => {
   })
 
   it('lists games while logged in and online', async () => {
-    mockLoggedIn.mockReturnValue(true)
-    mockOnline.mockReturnValue(true)
     jest
       .mocked(runAurelia)
       .mockResolvedValue([
@@ -186,8 +190,7 @@ describe('SteamLibraryManager.refresh', () => {
       ])
     await new SteamLibraryManager().refresh()
     expect(runAurelia).toHaveBeenCalledWith(['list'])
-    const [, games] = mockLibrarySet.mock.calls[0] as [string, GameInfo[]]
-    expect(games.map((g) => [g.app_name, g.canRunOffline])).toEqual([
+    expect(storedGames().map((g) => [g.app_name, g.canRunOffline])).toEqual([
       ['312200', false]
     ])
     expect(mockTagRecent).toHaveBeenLastCalledWith('steam', new Set(['312200']))
@@ -195,8 +198,6 @@ describe('SteamLibraryManager.refresh', () => {
   })
 
   it('leaves soundtracks out of the library', async () => {
-    mockLoggedIn.mockReturnValue(true)
-    mockOnline.mockReturnValue(true)
     jest.mocked(runAurelia).mockResolvedValue([
       { app_id: 1501750, name: 'Lords of the Fallen', type: 'Game' },
       {
@@ -208,21 +209,17 @@ describe('SteamLibraryManager.refresh', () => {
       }
     ])
     await new SteamLibraryManager().refresh()
-    const [, games] = mockLibrarySet.mock.calls[0] as [string, GameInfo[]]
-    expect(games.map((g) => g.app_name)).toEqual(['1501750'])
+    expect(storedGames().map((g) => g.app_name)).toEqual(['1501750'])
   })
 
   it('flags removed and delisted games', async () => {
-    mockLoggedIn.mockReturnValue(true)
-    mockOnline.mockReturnValue(true)
     jest.mocked(runAurelia).mockResolvedValue([
       { app_id: 227700, name: 'Firefall', type: 'Delisted' },
       { app_id: 12345, name: 'Gone Game', type: 'Removed' },
       { app_id: 1501750, name: 'Lords of the Fallen', type: 'Game' }
     ])
     await new SteamLibraryManager().refresh()
-    const [, games] = mockLibrarySet.mock.calls[0] as [string, GameInfo[]]
-    expect(games.map((g) => [g.app_name, g.storeStatus])).toEqual([
+    expect(storedGames().map((g) => [g.app_name, g.storeStatus])).toEqual([
       ['227700', 'delisted'],
       ['12345', 'removed'],
       ['1501750', undefined]
@@ -230,8 +227,6 @@ describe('SteamLibraryManager.refresh', () => {
   })
 
   it('adds licence-only games, flagged', async () => {
-    mockLoggedIn.mockReturnValue(true)
-    mockOnline.mockReturnValue(true)
     jest.mocked(runAurelia).mockImplementation((args: string[]) =>
       Promise.resolve(
         args.includes('--license')
@@ -257,9 +252,8 @@ describe('SteamLibraryManager.refresh', () => {
       '--filter',
       'Game;Delisted;Removed'
     ])
-    const [, games] = mockLibrarySet.mock.calls[0] as [string, GameInfo[]]
     expect(
-      games.map((g) => [g.app_name, g.licenseOnly, g.storeStatus])
+      storedGames().map((g) => [g.app_name, g.licenseOnly, g.storeStatus])
     ).toEqual([
       ['312200', undefined, undefined],
       ['570', true, undefined],
@@ -268,21 +262,16 @@ describe('SteamLibraryManager.refresh', () => {
   })
 
   it('keeps owned games if licences fail', async () => {
-    mockLoggedIn.mockReturnValue(true)
-    mockOnline.mockReturnValue(true)
     jest
       .mocked(runAurelia)
       .mockResolvedValueOnce([{ app_id: 312200, name: 'Chasm' }])
       .mockRejectedValueOnce(new Error('offline session'))
     const res = await new SteamLibraryManager().refresh()
     expect(res?.stderr).toBe('')
-    const [, games] = mockLibrarySet.mock.calls[0] as [string, GameInfo[]]
-    expect(games.map((g) => g.app_name)).toEqual(['312200'])
+    expect(storedGames().map((g) => g.app_name)).toEqual(['312200'])
   })
 
   it('reports an error when the list is not an array', async () => {
-    mockLoggedIn.mockReturnValue(true)
-    mockOnline.mockReturnValue(true)
     jest
       .mocked(runAurelia)
       .mockResolvedValue({ name: 'Chasm', platform: 'windows' })
@@ -292,8 +281,6 @@ describe('SteamLibraryManager.refresh', () => {
   })
 
   it('skips entries without a numeric app id', async () => {
-    mockLoggedIn.mockReturnValue(true)
-    mockOnline.mockReturnValue(true)
     jest
       .mocked(runAurelia)
       .mockResolvedValue([
@@ -303,16 +290,13 @@ describe('SteamLibraryManager.refresh', () => {
         { app_id: 620 }
       ])
     await new SteamLibraryManager().refresh()
-    const [, games] = mockLibrarySet.mock.calls[0] as [string, GameInfo[]]
-    expect(games.map((g) => [g.app_name, g.title])).toEqual([
+    expect(storedGames().map((g) => [g.app_name, g.title])).toEqual([
       ['312200', 'Chasm'],
       ['620', '620']
     ])
   })
 
   it('shows the installed size Aurelia reports', async () => {
-    mockLoggedIn.mockReturnValue(true)
-    mockOnline.mockReturnValue(true)
     jest.mocked(runAurelia).mockResolvedValue([
       {
         app_id: 312200,
@@ -323,8 +307,7 @@ describe('SteamLibraryManager.refresh', () => {
       }
     ])
     await new SteamLibraryManager().refresh()
-    const [, games] = mockLibrarySet.mock.calls[0] as [string, GameInfo[]]
-    expect(games[0].install).toMatchObject({
+    expect(storedGames()[0].install).toMatchObject({
       install_size: '1024 B',
       install_size_bytes: 1024
     })
@@ -338,6 +321,9 @@ describe('SteamLibraryManager.getInstallInfo', () => {
     disk_size: 20,
     platform: 'windows'
   }
+
+  const getInfo = () =>
+    new SteamLibraryManager().getInstallInfo('312200', 'windows')
 
   function mockDryRun(extra: object) {
     jest
@@ -361,10 +347,7 @@ describe('SteamLibraryManager.getInstallInfo', () => {
       default_language: 'english',
       installed_language: null
     })
-    const info = await new SteamLibraryManager().getInstallInfo(
-      '312200',
-      'windows'
-    )
+    const info = await getInfo()
     expect(info?.manifest).toEqual({
       download_size: 10,
       disk_size: 20,
@@ -377,20 +360,14 @@ describe('SteamLibraryManager.getInstallInfo', () => {
 
   it('has no languages from older Aurelia', async () => {
     mockDryRun({})
-    const info = await new SteamLibraryManager().getInstallInfo(
-      '312200',
-      'windows'
-    )
+    const info = await getInfo()
     expect(info?.manifest).toEqual({ download_size: 10, disk_size: 20 })
   })
 
   it('reuses info from the same Aurelia', async () => {
     const cached = { manifest: { download_size: 1 }, aurelia: 'aurelia:2' }
     mockInstallInfoGet.mockReturnValueOnce(cached)
-    const info = await new SteamLibraryManager().getInstallInfo(
-      '312200',
-      'windows'
-    )
+    const info = await getInfo()
     expect(info).toBe(cached)
     expect(runAurelia).not.toHaveBeenCalled()
   })
@@ -403,10 +380,7 @@ describe('SteamLibraryManager.getInstallInfo', () => {
         manifest: { download_size: 1 },
         aurelia
       })
-      const info = await new SteamLibraryManager().getInstallInfo(
-        '312200',
-        'windows'
-      )
+      const info = await getInfo()
       expect(info?.manifest).toEqual({ download_size: 10, disk_size: 20 })
       expect(mockInstallInfoSet).toHaveBeenCalledWith(
         '312200_windows',

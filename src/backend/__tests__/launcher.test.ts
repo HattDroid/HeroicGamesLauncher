@@ -1,6 +1,7 @@
 import {
   buildPowerShellCommand,
   callRunner,
+  endStoreCommands,
   getRunnerCallWithoutCredentials
 } from '../launcher'
 import { LogPrefix } from '../logger'
@@ -20,6 +21,17 @@ describe('callRunner', () => {
 
     expect((await callRunner(['-c', 'exit 3'], runner, {})).exitCode).toBe(3)
     expect((await callRunner(['-c', 'exit 0'], runner, {})).exitCode).toBe(0)
+  })
+
+  unixIt('ends downloads but no games when Zero quits', async () => {
+    const runner = { name: 'gog' as const, logPrefix: LogPrefix.Gog, bin: 'sh' }
+    const download = callRunner(['-c', 'exec sleep 20'], runner, {})
+    const game = callRunner(['-c', 'sleep 1; exit 4', 'launch'], runner, {})
+    await new Promise((resolve) => setTimeout(resolve, 300))
+    endStoreCommands()
+
+    expect((await download).abort).toBe(true)
+    expect((await game).exitCode).toBe(4)
   })
 })
 

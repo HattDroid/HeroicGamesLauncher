@@ -32,9 +32,8 @@ export default function GOGModifyInstallModal({
   const { t, i18n } = useTranslation('gamepage')
   const { t: tr } = useTranslation()
   const isLinux = gameInfo.install.platform === 'linux'
-  const [gameInstallInfo, setGameInstallInfo] = useState<
-    GogInstallInfo | null
-  >()
+  const [gameInstallInfo, setGameInstallInfo] =
+    useState<GogInstallInfo | null>()
 
   const [installLanguage, setInstallLanguage] = useState<string>(
     gameInfo.install.language ?? 'en-US'
