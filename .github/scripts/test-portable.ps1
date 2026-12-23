@@ -156,10 +156,7 @@ WaitForInterface 'after the launch link'
 # 6. More launches than the number of crashes Chromium normally accepts
 # The last one waits first
 foreach ($start in 4..7) {
-  if ($start -eq 7) {
-    New-Item -ItemType Directory -Force "$data\heroic\GamesConfig" | Out-Null
-    '{"ci-bat": {"launchDelay": 5}, "version": "v0", "explicit": true}' | Set-Content "$data\heroic\GamesConfig\ci-bat.json"
-  }
+  if ($start -eq 7) { Invoke-Interface "window.api.setSetting({ appName: 'ci-bat', key: 'launchDelay', value: 5 })" }
   Invoke-Interface "window.api.launch({ appName: 'ci-bat', runner: 'sideload' })"
   if (-not (WaitFor 60 { (Starts) -eq $start })) { Fail "launch $start did not start the game" }
   WaitForInterface "after launch $start"
