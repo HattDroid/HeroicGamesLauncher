@@ -6,7 +6,6 @@ electronLanguages:
   - en-US
 files:
   - build/**/*
-  - node_modules/**/*
   - '!build/bin/*'
   - '!build/program.ico'
 

@@ -198,40 +198,6 @@ patchedDependencies:
 importers:
 
   .:
-    dependencies:
-      adm-zip:
-        specifier: ^0.5.17
-        version: 0.5.18
-      easydl:
-        specifier: ^1.2.0
-        version: 1.2.0
-      electron-store:
-        specifier: ^8.2.0
-        version: 8.2.0
-      filesize:
-        specifier: ^10.1.6
-        version: 10.1.6
-      graceful-fs:
-        specifier: ^4.2.11
-        version: 4.2.11
-      ini:
-        specifier: ^3.0.1
-        version: 3.0.1
-      json5:
-        specifier: ^2.2.3
-        version: 2.2.3
-      plist:
-        specifier: ^3.1.0
-        version: 3.1.0
-      sanitize-filename:
-        specifier: ^1.6.3
-        version: 1.6.4
-      semver:
-        specifier: ^7.7.1
-        version: 7.7.4
-      shlex:
-        specifier: ^2.1.2
-        version: 2.1.2
     devDependencies:
       '@eslint/js':
         specifier: ^9.29.0
@@ -293,18 +259,27 @@ importers:
       '@xhayper/discord-rpc':
         specifier: ^1.5.1
         version: 1.5.1
+      adm-zip:
+        specifier: ^0.5.17
+        version: 0.5.18
       axios:
         specifier: ^1.20.0
         version: 1.21.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       classnames:
         specifier: ^2.5.1
         version: 2.5.1
+      easydl:
+        specifier: ^1.2.0
+        version: 1.2.0
       electron:
         specifier: ^45.1.0
         version: 45.1.0(supports-color@8.1.1)
       electron-builder:
         specifier: ^26.18.0
         version: 26.18.0(electron-builder-squirrel-windows@26.18.0)(supports-color@8.1.1)
+      electron-store:
+        specifier: ^8.2.0
+        version: 8.2.0
       electron-vite:
         specifier: ^3.1.0
         version: 3.1.0(@swc/core@1.11.24)(supports-color@8.1.1)(vite@6.4.6(@types/node@22.19.3(patch_hash=8c1b2354f08e74aa2381e5f6c314a45bb82ae9f8763bf63f0e1b6797e9232831))(jiti@2.6.1)(sass@1.89.0))
@@ -326,21 +301,36 @@ importers:
       eslint-plugin-react-hooks:
         specifier: ^5.2.0
         version: 5.2.0(eslint@9.29.0(jiti@2.6.1)(supports-color@8.1.1))
+      filesize:
+        specifier: ^10.1.6
+        version: 10.1.6
       fuse.js:
         specifier: ^6.6.2
         version: 6.6.2
+      graceful-fs:
+        specifier: ^4.2.11
+        version: 4.2.11
       i18next:
         specifier: ^22.5.1
         version: 22.5.1
+      ini:
+        specifier: ^3.0.1
+        version: 3.0.1
       jest:
         specifier: ^29.7.0
         version: 29.7.0(@types/node@22.19.3(patch_hash=8c1b2354f08e74aa2381e5f6c314a45bb82ae9f8763bf63f0e1b6797e9232831))(babel-plugin-macros@3.1.0)(supports-color@8.1.1)
       jest-environment-jsdom:
         specifier: ^29.7.0
         version: 29.7.0(supports-color@8.1.1)
+      json5:
+        specifier: ^2.2.3
+        version: 2.2.3
       lucide-react:
         specifier: ^1.48.0
         version: 1.61.0(@types/react@18.3.21)(react@18.3.1)
+      plist:
+        specifier: ^3.1.0
+        version: 3.1.0
       prettier:
         specifier: ^3.7.4
         version: 3.7.4
@@ -359,9 +349,18 @@ importers:
       react-router-dom:
         specifier: ^7.18.5
         version: 7.18.5(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      sanitize-filename:
+        specifier: ^1.6.3
+        version: 1.6.4
       sass:
         specifier: ^1.87.0
         version: 1.89.0
+      semver:
+        specifier: ^7.7.1
+        version: 7.7.4
+      shlex:
+        specifier: ^2.1.2
+        version: 2.1.2
       simple-keyboard:
         specifier: ^3.8.53
         version: 3.8.54
