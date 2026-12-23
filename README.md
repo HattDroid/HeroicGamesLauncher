@@ -126,9 +126,9 @@ to keep it open next to the page.
 
 <dl><dd>
 
-The deals page lists the games you can keep for free right now. Zero can also tell you
-when there is a new one: choose the stores in the general settings. The list comes from
-[GamerPower](https://www.gamerpower.com).
+The Free Games & Deals page lists the games you can keep for free right now. Zero can
+also tell you when there is a new one: choose the stores in the general settings. The
+list comes from [GamerPower](https://www.gamerpower.com).
 
 </dd></dl>
 
@@ -280,7 +280,7 @@ The script copies your Heroic logins, settings, library and playtime from
 - Installer and auto updater
 - `heroic://` links. New game shortcuts open `Zero.exe` directly.
 - The Community section of the sidebar: documentation, Discord and donations
-- Usage statistics, and the GOG affiliate link. The Deals page still uses Heroic's
+- Usage statistics, and the GOG affiliate link. The Free Games & Deals page still uses Heroic's
 	affiliate links to Humble and Green Man Gaming, and says so.
 - Linux, macOS and Windows ARM builds. They are not built right now, but will be
 	eventually.

@@ -2,6 +2,7 @@ import './index.scss'
 
 import { useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 import {
   GMG_CURRENCIES,
@@ -116,7 +117,10 @@ export default function Discounts() {
   const [wishlist, setWishlist] = useState(new Set<string>())
   const [filters, setFilters] = useState(loadFilters)
   const [page, setPage] = useState(1)
-  const [showFree, setShowFree] = useState(false)
+  // The free games come first. The history keeps the other tabs, to get back to
+  // them from the page of a deal.
+  const navigate = useNavigate()
+  const showFree = useLocation().state !== 'deals'
 
   const updateFilters = (changed: Partial<Filters & View>) => {
     setFilters((previous) => ({ ...previous, ...changed }))
@@ -332,7 +336,8 @@ export default function Discounts() {
           aria-label={t('discounts.tabs.label')}
           value={showFree ? 'free' : storeTab}
           onChange={(value) => {
-            setShowFree(value === 'free')
+            const state = value === 'free' ? null : 'deals'
+            void navigate('.', { replace: true, state })
             if (value === 'free') return
             // each tab has its own scale of prices and years
             updateFilters({
@@ -341,7 +346,7 @@ export default function Discounts() {
               releaseYearRange: null
             })
           }}
-          items={(['all', ...tab.stores, 'free'] as const).map((value) => ({
+          items={(['free', 'all', ...tab.stores] as const).map((value) => ({
             value,
             label:
               value === 'all' || value === 'free'
