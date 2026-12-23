@@ -180,7 +180,6 @@ export interface GamesDBData extends GamesDBDataBase {
   dlcs: Release[]
   supported_operating_systems: SingleLanguageDataObjectWithoutId[]
   game: GamesDBDataInner
-  etag: string
 }
 
 interface GamesDBDataInner extends GamesDBDataBase {

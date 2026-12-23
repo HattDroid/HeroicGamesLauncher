@@ -60,9 +60,7 @@ export function parseMetacriticScore(
  * The endpoint is not documented and has no key, so treat it as best effort:
  * it is cached for a month and any failure simply yields an empty score.
  */
-async function getMetacriticScore(
-  title: string
-): Promise<GameScoreInfo> {
+async function getMetacriticScore(title: string): Promise<GameScoreInfo> {
   if (!title.trim()) {
     return EMPTY_SCORE
   }
@@ -215,9 +213,7 @@ function ensureIndex(): void {
  * page. The next lookup (the scores are not cached together with the wiki info)
  * finds the game.
  */
-async function getOpenCriticScore(
-  title: string
-): Promise<GameScoreInfo> {
+async function getOpenCriticScore(title: string): Promise<GameScoreInfo> {
   if (!title.trim()) {
     return EMPTY_SCORE
   }

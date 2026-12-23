@@ -410,8 +410,6 @@ export default class LegendaryGame implements Game {
       : { status: 'done' }
   }
 
-
-
   /**
    * Install game.
    * Does NOT check for online connectivity.

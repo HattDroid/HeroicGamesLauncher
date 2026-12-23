@@ -17,6 +17,7 @@ import { wineDownloaderInfoStore } from 'backend/wine/manager/utils'
 import {
   BACKUP_FORMAT_VERSION,
   BACKUP_PATHS,
+  emptyCounts,
   readZipJson,
   toBackupPlatform
 } from './constants'
@@ -357,21 +358,7 @@ function emptyReport(errors: string[]): BackupValidationReport {
       heroicVersion: '',
       platform: 'linux',
       stages: [],
-      counts: {
-        perGameSettings: 0,
-        installedGames: {},
-        credentials: {
-          legendary: false,
-          gog: false,
-          nile: false,
-          zoom: false,
-          itchio: false
-        },
-        fixesIncluded: false,
-        themesIncluded: false,
-        wineVersions: 0,
-        sideloadGames: 0
-      }
+      counts: emptyCounts()
     },
     perGameAppNames: [],
     gameTitles: {},

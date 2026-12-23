@@ -14,23 +14,25 @@ import LogWriter from './log_writer'
 
 import type { Runner } from 'common/types'
 
+export { LogPrefix, RunnerToLogPrefixMap, getLogFilePath }
+
 let appLogWriter: LogWriter
 const runnerLogWriters = new Map<RunnerOrComet, LogWriter>()
 
-const logDebug = (...params: Parameters<LogWriter['logDebug']>) => {
+export const logDebug = (...params: Parameters<LogWriter['logDebug']>) => {
   appLogWriter.logDebug(...params)
 }
-const logInfo = (...params: Parameters<LogWriter['logInfo']>) => {
+export const logInfo = (...params: Parameters<LogWriter['logInfo']>) => {
   appLogWriter.logInfo(...params)
 }
-const logWarning = (...params: Parameters<LogWriter['logWarning']>) => {
+export const logWarning = (...params: Parameters<LogWriter['logWarning']>) => {
   appLogWriter.logWarning(...params)
 }
-const logError = (...params: Parameters<LogWriter['logError']>) => {
+export const logError = (...params: Parameters<LogWriter['logError']>) => {
   appLogWriter.logError(...params)
 }
 
-function getRunnerLogWriter(runner: RunnerOrComet) {
+export function getRunnerLogWriter(runner: RunnerOrComet) {
   const writer = runnerLogWriters.get(runner)
   if (writer) return writer
 
@@ -44,7 +46,7 @@ function getRunnerLogWriter(runner: RunnerOrComet) {
   return newWriter
 }
 
-async function createGameLogWriter(
+export async function createGameLogWriter(
   appName: string,
   runner: Runner,
   type: GameLogType = 'launch'
@@ -62,7 +64,7 @@ async function createGameLogWriter(
   )
 }
 
-function init() {
+export function init() {
   // Add a basic error handler to our stdout/stderr. If we don't do this,
   // the main `process.on('uncaughtException', ...)` handler catches them (and
   // presents an error message to the user, which is hardly necessary for
@@ -117,17 +119,4 @@ function init() {
       newValue
     ])
   )
-}
-
-export {
-  init,
-  logDebug,
-  logInfo,
-  logWarning,
-  logError,
-  getRunnerLogWriter,
-  createGameLogWriter,
-  LogPrefix,
-  RunnerToLogPrefixMap,
-  getLogFilePath
 }

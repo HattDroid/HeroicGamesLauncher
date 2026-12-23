@@ -68,6 +68,7 @@ import {
   launchParameters,
   isInstalledOnDisk,
   missingGameInfo,
+  noCloudSaves,
   prepareStoreLaunch
 } from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
@@ -514,8 +515,6 @@ export default class ZoomGame implements Game {
     )
   }
 
-
-
   async launch(
     logWriter: LogWriter,
     launchArguments?: LaunchOption,
@@ -705,13 +704,7 @@ export default class ZoomGame implements Game {
       `Sync saves not implemented for Zoom: ${this.id}`,
       LogPrefix.Zoom
     )
-    return {
-      appName: this.id,
-      runner: 'zoom',
-      state: 'failed',
-      reason: 'not-supported',
-      output: 'Sync saves not implemented'
-    }
+    return noCloudSaves(this.id, 'zoom', 'Sync saves not implemented')
   }
 
   async uninstall(): Promise<ExecResult> {

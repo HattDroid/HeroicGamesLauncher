@@ -70,7 +70,6 @@ import {
   gogdlConfigPath
 } from './constants'
 import { BACKUP_PATHS, countInFile } from 'backend/importExport/constants'
-import { userDataPath } from 'backend/constants/paths'
 import GOGGame from './games'
 import type {
   LibraryManager,
@@ -501,7 +500,7 @@ export default class GOGLibraryManager implements LibraryManager {
     const appName = String(external_id)
     for (let retries = 4; retries >= 0; retries--) {
       try {
-        const { data } = await this.getGamesdbData(
+        const data = await this.getGamesdbData(
           'gog',
           appName,
           false,
@@ -1049,8 +1048,7 @@ export default class GOGLibraryManager implements LibraryManager {
    * @param forceUpdate (optional) force data update check
    * @param certificate (optional) Galaxy library certificate
    * @param accessToken (optional) GOG Galaxy access token
-   * multiple entries)
-   * @returns object {isUpdated, data}, where isUpdated is true when Etags match
+   * @returns undefined if GOG does not know the game
    */
   async getGamesdbData(
     store: string,
@@ -1058,24 +1056,22 @@ export default class GOGLibraryManager implements LibraryManager {
     forceUpdate?: boolean,
     certificate?: string,
     accessToken?: string
-  ): Promise<{ isUpdated: boolean; data?: GamesDBData | undefined }> {
+  ): Promise<GamesDBData | undefined> {
     if (store == 'humble-bundle') {
       store = 'humble'
     }
     const pieceId = `${store}_${game_id}`
     const cachedData = !forceUpdate ? apiInfoCache.get(pieceId) : null
-    if (cachedData?.id) {
-      return { isUpdated: false, data: cachedData }
-    }
+    if (cachedData?.id) return cachedData
+
     const url = `https://gamesdb.gog.com/platforms/${store}/external_releases/${game_id}`
     const headers = {
-      ...(cachedData?.etag ? { 'If-None-Match': cachedData.etag } : {}),
       ...(certificate ? { 'X-GOG-Library-Cert': certificate } : {}),
       ...authHeaders(accessToken)
     }
 
     const response = await axiosClient
-      .get<GamesDBData>(url, { headers: headers })
+      .get<GamesDBData>(url, { headers })
       .catch((error: AxiosError) => {
         logError(
           [
@@ -1090,19 +1086,8 @@ export default class GOGLibraryManager implements LibraryManager {
         throw new Error('connection error', { cause: error })
       })
 
-    if (!response) {
-      return { isUpdated: false }
-    }
-    const resEtag = response.headers?.etag
-    const isUpdated = cachedData?.etag === resEtag
-    const data = response.data
-
-    data.etag = resEtag
-    apiInfoCache.set(pieceId, data)
-    return {
-      isUpdated,
-      data
-    }
+    if (response) apiInfoCache.set(pieceId, response.data)
+    return response?.data
   }
 
   /**
@@ -1154,13 +1139,12 @@ export default class GOGLibraryManager implements LibraryManager {
     options: CallRunnerOptions = {}
   ): Promise<ExecResult> {
     const { dir, bin } = getGOGdlBin()
-    const authConfig = join(userDataPath, 'gog_store', 'auth.json')
 
     options.env ??= {}
     options.env.GOGDL_CONFIG_PATH = dirname(gogdlConfigPath)
 
     const res = await callRunner(
-      ['--auth-config-path', authConfig, ...commandParts],
+      ['--auth-config-path', gogdlAuthConfig, ...commandParts],
       { name: 'gog', logPrefix: LogPrefix.Gog, bin, dir },
       options
     )

@@ -11,6 +11,7 @@ import {
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { sendFrontendMessage } from 'backend/ipc'
 import { getFileSize } from 'backend/utils'
+import { isLinux, isMac } from 'backend/constants/environment'
 import { existsSync } from 'graceful-fs'
 import { isAbsolute, join, relative } from 'path'
 import { fetchItemDownloads, fetchLibraryItems } from './api'
@@ -28,9 +29,6 @@ const installedGames = new Map<string, HumbleInstalledInfo>()
 const libraryItems = new Map<string, HumbleLibraryItem>()
 const artworkAttempts = new Set<string>()
 
-const isMacHost = process.platform === 'darwin'
-const isLinuxHost = process.platform === 'linux'
-
 const PLATFORMS: Record<string, HumbleInstallPlatform | undefined> = {
   windows: 'windows',
   mac: 'osx',
@@ -47,8 +45,8 @@ const findVariant = (
   )
 
 function defaultPlatform(item: HumbleLibraryItem): HumbleInstallPlatform {
-  if (isMacHost && findVariant(item, 'osx')) return 'osx'
-  if (isLinuxHost && findVariant(item, 'linux')) return 'linux'
+  if (isMac && findVariant(item, 'osx')) return 'osx'
+  if (isLinux && findVariant(item, 'linux')) return 'linux'
   return 'windows'
 }
 
@@ -127,8 +125,8 @@ function buildGameInfo(appName: string): GameInfo | undefined {
         }
       : { is_dlc: false },
     is_installed: Boolean(installed),
-    is_mac_native: isMacHost && !!findVariant(item, 'osx'),
-    is_linux_native: isLinuxHost && !!findVariant(item, 'linux'),
+    is_mac_native: isMac && !!findVariant(item, 'osx'),
+    is_linux_native: isLinux && !!findVariant(item, 'linux'),
     save_folder: '',
     canRunOffline: true,
     title: item.title,

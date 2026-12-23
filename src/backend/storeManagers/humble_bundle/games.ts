@@ -42,6 +42,7 @@ import {
   execFailure,
   getAppSettings,
   launchGame,
+  noCloudSaves,
   missingGameInfo
 } from '../storeManagerCommon/games'
 import { getSteamScreenshotsByTitle } from '../storeManagerCommon/steam_storefront'
@@ -325,8 +326,6 @@ export default class HumbleBundleGame implements Game {
     return isWindows
   }
 
-
-
   async launch(
     logWriter: LogWriter,
     _launchArguments?: LaunchOption,
@@ -372,13 +371,11 @@ export default class HumbleBundleGame implements Game {
   }
 
   async syncSaves(): Promise<CloudSyncResult> {
-    return {
-      appName: this.appName,
-      runner: 'humble-bundle',
-      state: 'failed',
-      reason: 'not-supported',
-      output: 'Cloud saves are not supported by Humble Bundle'
-    }
+    return noCloudSaves(
+      this.appName,
+      'humble-bundle',
+      'Cloud saves are not supported by Humble Bundle'
+    )
   }
 
   async uninstall({ shouldRemovePrefix }: RemoveArgs): Promise<ExecResult> {

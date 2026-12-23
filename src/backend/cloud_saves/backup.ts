@@ -149,16 +149,6 @@ const stateHash = (files: Record<string, FileState>): string =>
     )
     .digest('hex')
 
-const locationStateHash = (
-  location: string,
-  previous?: Record<string, FileState>
-): string | undefined => {
-  if (!location || !isDirectory(location)) {
-    return undefined
-  }
-  return stateHash(collectFiles(location, previous))
-}
-
 const readManifest = (dir: string) =>
   readJson<BackupManifest>(dir, 'manifest.json')
 
@@ -539,7 +529,9 @@ export const restoreSaveBackup = ({
   const manifest = readManifest(locationDir)
   const currentHash =
     currentStateHashFromManifest(restoreLocation, manifest) ??
-    locationStateHash(restoreLocation, manifest?.files)
+    (isDirectory(restoreLocation)
+      ? stateHash(collectFiles(restoreLocation, manifest?.files))
+      : undefined)
   if (
     restoreLocation === target.location &&
     target.stateHash &&

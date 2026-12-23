@@ -14,7 +14,7 @@ type StoreSearchResponse = {
 
 type AppDetailsResponse = Record<
   string,
-  { success?: boolean; data?: { screenshots?: unknown } }
+  { data?: { screenshots?: unknown } } | undefined
 >
 
 // The store cache is keyed by title and lives for a month: a title and its
@@ -49,11 +49,14 @@ async function findSteamAppId(title: string): Promise<number | undefined> {
   }
 }
 
-async function getSteamStoreScreenshots(
-  appId: number
+/** The screenshots on the store page of an app */
+export async function fetchSteamScreenshots(
+  appId: string
 ): Promise<GameScreenshot[]> {
+  if (!/^\d+$/.test(appId)) return []
+
   try {
-    const { data } = await axiosClient.get<AppDetailsResponse>(
+    const { data } = await axiosClient.get<AppDetailsResponse | null>(
       APP_DETAILS_URL,
       { params: { appids: appId, filters: 'screenshots' } }
     )
@@ -85,7 +88,7 @@ export async function getSteamScreenshotsByTitle(
   }
 
   const appId = await findSteamAppId(title)
-  const screenshots = appId ? await getSteamStoreScreenshots(appId) : []
+  const screenshots = appId ? await fetchSteamScreenshots(`${appId}`) : []
 
   if (screenshots.length > 0) {
     screenshotsCache.set(title, screenshots)

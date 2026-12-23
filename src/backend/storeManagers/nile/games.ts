@@ -41,6 +41,7 @@ import {
   launchParameters,
   isInstalledOnDisk,
   missingGameInfo,
+  noCloudSaves,
   overrideExeArgs,
   prepareStoreLaunch
 } from '../storeManagerCommon/games'
@@ -163,8 +164,6 @@ export default class NileGameManager implements Game {
     return isWindows
   }
 
-
-
   async launch(
     logWriter: LogWriter,
     launchArguments?: LaunchOption,
@@ -250,13 +249,7 @@ export default class NileGameManager implements Game {
 
   async syncSaves(): Promise<CloudSyncResult> {
     // Amazon Games doesn't support cloud saves
-    return {
-      appName: this.id,
-      runner: 'nile',
-      state: 'failed',
-      reason: 'not-supported',
-      output: ''
-    }
+    return noCloudSaves(this.id, 'nile')
   }
 
   // FIXME: This doesn't respect the `RemoveArgs` passed to it

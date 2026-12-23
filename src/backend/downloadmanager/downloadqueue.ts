@@ -115,11 +115,8 @@ function addToFinished(element: DMQueueElement, status: DMStatus) {
     (el) => el.params.appName === element.params.appName
   )
 
-  if (elementIndex >= 0) {
-    elements[elementIndex] = { ...element, status: status ?? 'abort' }
-  } else {
-    elements.push({ ...element, status })
-  }
+  if (elementIndex >= 0) elements[elementIndex] = { ...element, status }
+  else elements.push({ ...element, status })
 
   downloadManager.set('finished', elements)
   logInfo(

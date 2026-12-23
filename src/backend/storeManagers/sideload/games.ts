@@ -15,7 +15,8 @@ import { existsSync } from 'graceful-fs'
 import { removeShortcuts } from '../../shortcuts/shortcuts/shortcuts'
 import {
   getAppSettings,
-  launchGame
+  launchGame,
+  noCloudSaves
 } from 'backend/storeManagers/storeManagerCommon/games'
 import { Game, InstallResult } from 'common/types/game_manager'
 import { removeRecentGame } from 'backend/recent_games/recent_games'
@@ -46,8 +47,6 @@ export default class SideloadGame implements Game {
   async getSettings(): Promise<GameSettings> {
     return getAppSettings(this.id)
   }
-
-
 
   async isGameAvailable(): Promise<boolean> {
     const { install, launchUrl } = this.getGameInfo()
@@ -131,13 +130,7 @@ export default class SideloadGame implements Game {
 
   async syncSaves(): Promise<CloudSyncResult> {
     this.warnNotImplemented('syncSaves')
-    return {
-      appName: this.id,
-      runner: 'sideload',
-      state: 'failed',
-      reason: 'not-supported',
-      output: ''
-    }
+    return noCloudSaves(this.id, 'sideload')
   }
 
   async forceUninstall(): Promise<void> {

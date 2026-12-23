@@ -443,8 +443,6 @@ export default class GOGGame implements Game {
     )
   }
 
-
-
   async launch(
     logWriter: LogWriter,
     launchArguments?: LaunchOption,

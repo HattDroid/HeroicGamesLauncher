@@ -14,20 +14,15 @@ import { libraryManagerMap } from '..'
 import { existsSync, readFileSync, unlinkSync } from 'graceful-fs'
 import { configStore } from './electronStores'
 import { clearCache, clearStoreSession } from 'backend/utils'
+import { redactJson } from 'backend/utils/text'
 import { nileUserData } from './constants'
 
-function authLogSanitizer(line: string) {
-  try {
-    const output = JSON.parse(line)
-    output.url = '<redacted>'
-    output.code_verifier = '<redacted>'
-    output.serial = '<redacted>'
-    output.client_id = '<redacted>'
-    return JSON.stringify(output) + '\n'
-  } catch {
-    return line
-  }
-}
+const authLogSanitizer = redactJson(
+  'url',
+  'code_verifier',
+  'serial',
+  'client_id'
+)
 
 export class NileUser {
   private static requestLoginData() {

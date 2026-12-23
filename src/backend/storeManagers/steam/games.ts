@@ -102,12 +102,8 @@ import {
   pickLaunchTarget,
   withoutPlatformFlag
 } from './utils'
-import {
-  buildReqs,
-  stripSteamMarkup,
-  toInstallPlatforms,
-  fetchSteamScreenshots
-} from './store_info'
+import { buildReqs, stripSteamMarkup, toInstallPlatforms } from './store_info'
+import { fetchSteamScreenshots } from '../storeManagerCommon/steam_storefront'
 import { GlobalConfig } from 'backend/config'
 import type {
   AureliaAchievementsResponse,

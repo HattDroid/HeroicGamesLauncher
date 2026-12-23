@@ -36,6 +36,7 @@ import {
   execFailure,
   getAppSettings,
   launchGame,
+  noCloudSaves,
   missingGameInfo
 } from 'backend/storeManagers/storeManagerCommon/games'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
@@ -1133,8 +1134,6 @@ export default class ItchioGame implements Game {
     return isNative(this.appName)
   }
 
-
-
   launch(
     logWriter: LogWriter,
     _launchArguments?: LaunchOption,
@@ -1153,13 +1152,7 @@ export default class ItchioGame implements Game {
 
   // itch.io has no save sync
   async syncSaves(): Promise<CloudSyncResult> {
-    return {
-      appName: this.appName,
-      runner: 'itchio',
-      state: 'failed',
-      reason: 'not-supported',
-      output: ''
-    }
+    return noCloudSaves(this.appName, 'itchio')
   }
 
   uninstall(): Promise<ExecResult> {

@@ -147,6 +147,14 @@ export async function setSteamLinuxRuntimeSetting(
   return getSteamLinuxRuntimeSettings()
 }
 
+const gameRuntime = (
+  result: AureliaGameLinuxRuntimeResponse
+): SteamLinuxRuntimeGame => ({
+  supported: true,
+  choice: result.linux_runtime,
+  effective: result.linux_runtime_effective
+})
+
 /** Read a game's runtime without changing it. */
 export async function getSteamLinuxRuntime(
   appId: string
@@ -155,16 +163,7 @@ export async function getSteamLinuxRuntime(
     return { supported: false }
   }
   try {
-    const result = await runAurelia<AureliaGameLinuxRuntimeResponse>([
-      'config',
-      'game',
-      appId
-    ])
-    return {
-      supported: true,
-      choice: result.linux_runtime,
-      effective: result.linux_runtime_effective
-    }
+    return gameRuntime(await runAurelia(['config', 'game', appId]))
   } catch (error) {
     logWarning(
       ['Unable to read the Steam Linux Runtime of', appId, error],
@@ -182,16 +181,7 @@ export async function setSteamLinuxRuntime(
   if (!(await aureliaHasFeature('play.linux_runtime'))) {
     return { supported: false }
   }
-  const result = await runAurelia<AureliaGameLinuxRuntimeResponse>([
-    'config',
-    'game',
-    appId,
-    '--linux-runtime',
-    choice
-  ])
-  return {
-    supported: true,
-    choice: result.linux_runtime,
-    effective: result.linux_runtime_effective
-  }
+  return gameRuntime(
+    await runAurelia(['config', 'game', appId, '--linux-runtime', choice])
+  )
 }

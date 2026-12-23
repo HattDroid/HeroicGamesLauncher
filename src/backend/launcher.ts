@@ -93,14 +93,13 @@ import {
   flatpakRuntimeVersion
 } from './constants/environment'
 import { formatSystemInfo, getSystemInfo } from './utils/systeminfo'
-import { gameAnticheatInfo } from './anticheat'
+import { gameAnticheatInfo, getKnownFixesFor } from './community_data'
 
 import type { PartialDeep } from 'type-fest'
 import type LogWriter from './logger/log_writer'
 import { isEnabled } from './storeManagers/legendary/eos_overlay'
 import { stopAureliaDaemonOnExit } from './storeManagers/steam/aurelia'
 import { Game } from 'common/types/game_manager'
-import { getKnownFixesFor } from './known_fixes'
 
 export const launchEventCallback = async ({
   appName,

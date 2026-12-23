@@ -1,4 +1,5 @@
 import {
+  CloudSyncResult,
   ExecResult,
   GameInfo,
   GameSettings,
@@ -104,6 +105,19 @@ export function logGamesList(
 }
 
 /** The result of a command that could not do its work */
+/** For stores which don't keep saves */
+export const noCloudSaves = (
+  appName: string,
+  runner: Runner,
+  output = ''
+): CloudSyncResult => ({
+  appName,
+  runner,
+  state: 'failed',
+  reason: 'not-supported',
+  output
+})
+
 export const execFailure = (error: string): ExecResult => ({
   stdout: '',
   stderr: error,

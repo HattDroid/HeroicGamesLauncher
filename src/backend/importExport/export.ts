@@ -16,6 +16,7 @@ import type {
 import {
   BACKUP_FORMAT_VERSION,
   BACKUP_PATHS,
+  emptyCounts,
   toBackupPlatform
 } from './constants'
 import { sourcePaths, countPlaytimeGames } from './paths'
@@ -68,22 +69,7 @@ export async function exportBackup(
     heroicVersion: app.getVersion(),
     platform: toBackupPlatform(),
     stages: [...stages],
-    counts: {
-      perGameSettings: 0,
-      installedGames: {},
-      credentials: {
-        legendary: false,
-        gog: false,
-        nile: false,
-        zoom: false,
-        itchio: false
-      },
-      fixesIncluded: false,
-      themesIncluded: false,
-      wineVersions: 0,
-      sideloadGames: 0,
-      categories: 0
-    }
+    counts: emptyCounts()
   }
 
   try {

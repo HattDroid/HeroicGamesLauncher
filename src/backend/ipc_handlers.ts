@@ -9,15 +9,14 @@ import {
 import { dirname } from 'path'
 import { backendEvents } from 'backend/backend_events'
 import { addHandler, addListener, sendFrontendMessage } from 'backend/ipc'
-import { downloadAntiCheatData, gameAnticheatInfo } from './anticheat'
+import { gameAnticheatInfo, getKnownFixesFor } from './community_data'
 import {
   isMac,
   isWindows,
   isIntelMac,
   isLinuxArm
 } from 'backend/constants/environment'
-import { logDebug, LogPrefix, logError, logInfo } from 'backend/logger'
-import { downloadFileIfNeeded, getKnownFixesFor } from './known_fixes'
+import { LogPrefix, logError, logInfo } from 'backend/logger'
 import { removeRecentGame } from './recent_games/recent_games'
 import { getWikiGameInfo } from './wiki_game_info/wiki_game_info'
 import { getGame, sendGameStatusUpdate, showItemInFolder } from 'backend/utils'
@@ -90,13 +89,7 @@ addHandler('getKnownFixes', (e, appName, runner) =>
 )
 
 backendEvents.on('releasesInfoReady', (releasesInfo) => {
-  logDebug('Releases info ready, checking known fixes', LogPrefix.Backend)
-  void downloadFileIfNeeded(releasesInfo.knownFixesSha)
-  if (isWindows) return
-
-  const { shaMac, shaLinux } = releasesInfo.anticheatFiles
-  void downloadAntiCheatData(isMac ? shaMac : shaLinux)
-  void updateWineListsIfOutdated(releasesInfo)
+  if (!isWindows) void updateWineListsIfOutdated(releasesInfo)
 })
 
 addHandler('removeRecent', async (_event, appName) => removeRecentGame(appName))

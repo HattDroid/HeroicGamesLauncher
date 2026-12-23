@@ -5,7 +5,7 @@ import {
   clearImagesCache,
   removeImageFromCache
 } from './images_cache'
-import { fetchLastestReleases } from './utils/releases'
+import { fetchLatestReleases } from './community_data'
 import { getControllerBatteries } from './utils/controller_battery'
 import {
   DiskSpaceData,
@@ -486,7 +486,7 @@ if (!gotTheLock) {
       backendEvents.emit('languageChanged')
     })
 
-    fetchLastestReleases()
+    fetchLatestReleases()
 
     initTrayIcon(mainWindow)
 

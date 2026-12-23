@@ -8,20 +8,15 @@ import { GOGCredentials, UserData } from 'common/types/gog'
 import { libraryManagerMap } from '../index'
 import { clearCache, clearStoreSession } from 'backend/utils'
 import { app } from 'electron'
+import { redactJson } from 'backend/utils/text'
 import { gogdlAuthConfig } from './constants'
 
-function authLogSanitizer(line: string) {
-  try {
-    const output = JSON.parse(line)
-    output.access_token = '<redacted>'
-    output.session_id = '<redacted>'
-    output.refresh_token = '<redacted>'
-    output.user_id = '<redacted>'
-    return JSON.stringify(output) + '\n'
-  } catch {
-    return line
-  }
-}
+const authLogSanitizer = redactJson(
+  'access_token',
+  'session_id',
+  'refresh_token',
+  'user_id'
+)
 
 export class GOGUser {
   static async login(

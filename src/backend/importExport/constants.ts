@@ -1,5 +1,6 @@
 import type AdmZip from 'adm-zip'
 import { readFileSync } from 'graceful-fs'
+import type { BackupManifest } from 'common/types/importExport'
 
 export const BACKUP_FORMAT_VERSION = 1
 
@@ -49,6 +50,23 @@ export const BACKUP_PATHS = {
     store: 'wineMetadata/wine-downloader-info.json'
   }
 } as const
+
+export const emptyCounts = (): BackupManifest['counts'] => ({
+  perGameSettings: 0,
+  installedGames: {},
+  credentials: {
+    legendary: false,
+    gog: false,
+    nile: false,
+    zoom: false,
+    itchio: false
+  },
+  fixesIncluded: false,
+  themesIncluded: false,
+  wineVersions: 0,
+  sideloadGames: 0,
+  categories: 0
+})
 
 /** Null if the backup does not have the file, or it is damaged */
 export function readZipJson<T>(zip: AdmZip, path: string): T | null {

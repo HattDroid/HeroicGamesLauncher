@@ -1,9 +1,6 @@
 import { logInfo, LogPrefix } from 'backend/logger'
 import { AppleGamingWikiInfo } from 'common/types'
-import {
-  agwGet,
-  wikiFailureLogger
-} from 'backend/wiki_game_info/wiki_client'
+import { agwGet, wikiFailureLogger } from './wiki_client'
 
 const crossoverLinkIDRegEx = /codeweavers {2}= (\S+)/m
 const crossoverRatingRegEx = /\|crossover {12}= (\S+)/m

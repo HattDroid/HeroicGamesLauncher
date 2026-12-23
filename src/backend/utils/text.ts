@@ -107,3 +107,16 @@ export function pickBestTitleMatch<T extends TitleCandidate>(
 
   return edition?.candidate
 }
+
+/** Makes a log filter which hides these values of a JSON line */
+export const redactJson =
+  (...keys: string[]) =>
+  (line: string) => {
+    try {
+      const output = JSON.parse(line)
+      for (const key of keys) output[key] = '<redacted>'
+      return JSON.stringify(output) + '\n'
+    } catch {
+      return line
+    }
+  }

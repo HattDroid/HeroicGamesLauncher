@@ -30,7 +30,7 @@ import {
   zoomConfigPath
 } from './electronStores'
 import { isOnline } from '../../online_monitor'
-import { isAxiosError } from 'axios'
+import { httpStatus } from 'backend/utils/text'
 import { installerLookupError, withInstallPath } from './helpers'
 import { isInstallableZoomFile, zoomFilesBytes } from 'common/zoomFiles'
 import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
@@ -272,7 +272,7 @@ export default class ZoomLibraryManager implements LibraryManager {
         ].map(toDownloadFile)
       }
     } catch (error) {
-      const status = isAxiosError(error) ? error.response?.status : undefined
+      const status = httpStatus(error)
       logError(
         [
           `Zoom file lookup failed for ${appName} on ${platform}`,
@@ -295,7 +295,7 @@ export default class ZoomLibraryManager implements LibraryManager {
       )
       return downloadRequest.url
     } catch (error) {
-      const status = isAxiosError(error) ? error.response?.status : undefined
+      const status = httpStatus(error)
       logError(
         [`Zoom download link failed for ${fileId}`, endpoint, status, error],
         LogPrefix.Zoom
