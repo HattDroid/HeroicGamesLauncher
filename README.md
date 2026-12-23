@@ -15,10 +15,6 @@ Less memory in use while you play, TRULY portable with nothing to install and ex
 
 **[Download the latest release](https://github.com/HattDroid/ZeroGameLauncher/releases/latest)**
 
-> [!IMPORTANT]
-> **When you update, only replace `Zero.exe` and `zero_files`.** The `data` folder
-> holds your logins, settings and library. Delete it and they are gone.
-
 ## Towards Zero!
 
 | | Heroic, where we started | Zero, now | |
@@ -234,9 +230,12 @@ the games that are new since you last looked and not in your library yet.
 </details>
 
 <details>
-	<summary>How to update</summary>
+	<summary>How to update on Windows</summary>
 
 <dl><dd>
+
+**Only replace `Zero.exe` and `zero_files`.** The `data` folder holds your logins,
+settings and library. Delete it and they are gone.
 
 | In your folder | What it is | When you update |
 |---|---|---|
