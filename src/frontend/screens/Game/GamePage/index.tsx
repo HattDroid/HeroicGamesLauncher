@@ -37,7 +37,7 @@ import {
   WikiInfo,
   InstallInfo,
   GameAchievement,
-  supportsCapability
+  canUpdateAndRepair
 } from 'common/types'
 
 import { ErrorComponent } from 'frontend/components/UI/layout'
@@ -394,7 +394,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
   const art_cover = gameInfo.overrides?.art_cover || gameInfo.art_cover
 
   const hasUpdate =
-    supportsCapability(runner, 'update') &&
+    canUpdateAndRepair(runner) &&
     is_installed &&
     gameUpdates?.includes(appName)
 
@@ -554,10 +554,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
 
             <div className="gamePage__content">
               {runner === 'steam' && (
-                <SteamLoginBanner
-                  appName={appName}
-                  failures={steamFailures}
-                />
+                <SteamLoginBanner appName={appName} failures={steamFailures} />
               )}
               <section className="gamePage__hero">
                 <div className="gamePage__heroMain">
@@ -673,11 +670,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
                   <Achievements achievements={achievements} />
                 </TabPanel>
 
-                <TabPanel
-                  value={activeTab}
-                  index="extra"
-                  className="extraTab"
-                >
+                <TabPanel value={activeTab} index="extra" className="extraTab">
                   <HLTB />
                   <CompatibilityInfo gameInfo={gameInfo} />
                 </TabPanel>

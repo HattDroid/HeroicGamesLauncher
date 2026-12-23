@@ -3,7 +3,11 @@ import './index.scss'
 import { useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import type { CatalogProduct, GogDealsRegion } from 'common/types/discounts'
+import {
+  GMG_CURRENCIES,
+  type CatalogProduct,
+  type GogDealsRegion
+} from 'common/types/discounts'
 import { UpdateComponent } from 'frontend/components/UI'
 import { SegmentedControl } from 'frontend/components/UI/layout'
 import { SelectField } from 'frontend/components/UI/fields'
@@ -15,7 +19,6 @@ import {
   getLocaleSettings,
   getSavedChoice,
   getTab,
-  GMG_CURRENCIES,
   hasActiveFilters,
   loadFilters,
   REGION_OPTIONS,
@@ -245,9 +248,7 @@ export default function Discounts() {
   }
 
   const loadingMessage = (
-    <UpdateComponent
-      message={t('discounts.loading')}
-    />
+    <UpdateComponent message={t('discounts.loading')} />
   )
   const message = (text: string) => (
     <p className="discountsScreen__message">{text}</p>
@@ -283,9 +284,7 @@ export default function Discounts() {
         <div className="discountsScreen__main">
           {loading ? (
             loadingMessage
-          ) : !shown.length ? (
-            message(t('discounts.noMatches'))
-          ) : (
+          ) : !shown.length ? (message(t('discounts.noMatches'))) : (
             <>
               <div className="discountsScreen__grid">
                 {shown

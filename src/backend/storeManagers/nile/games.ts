@@ -196,12 +196,7 @@ export default class NileGameManager implements Game {
     launchArguments?: LaunchOption,
     args: string[] = []
   ): Promise<boolean> {
-    const prepared = await prepareStoreLaunch(
-      this,
-      this.id,
-      'nile',
-      logWriter
-    )
+    const prepared = await prepareStoreLaunch(this, this.id, 'nile', logWriter)
     if (!prepared) return false
     const { gameSettings, gameInfo, rpcClient, env, wrappers } = prepared
 

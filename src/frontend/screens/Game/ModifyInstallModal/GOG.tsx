@@ -312,9 +312,7 @@ export default function GOGModifyInstallModal({
                       value={enabledModsList.includes(mod)}
                       handleChange={() =>
                         setEnabledModsList((enabled) => {
-                          const others = enabled.filter(
-                            (name) => name !== mod
-                          )
+                          const others = enabled.filter((name) => name !== mod)
                           if (others.length === enabled.length) {
                             return [...enabled, mod]
                           }

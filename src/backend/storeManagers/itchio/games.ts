@@ -810,14 +810,13 @@ async function maybePrepareInstallerLaunch(
       type: 'warning',
       title: i18next.t('box.warning.itchio.installer.title'),
       message: i18next.t('box.warning.itchio.installer.message', {
-          title: cached.title,
-          exe: basename(executable),
-          path: installPath,
-          // Native Electron dialog renders text verbatim, so i18next's
-          // default HTML-escaping turns "/" into "&#x2F;" on screen.
-          interpolation: { escapeValue: false }
-        }
-      ),
+        title: cached.title,
+        exe: basename(executable),
+        path: installPath,
+        // Electron's dialog renders the text verbatim, so without this "/"
+        // would show up as "&#x2F;"
+        interpolation: { escapeValue: false }
+      }),
       buttons: [i18next.t('box.yes'), i18next.t('box.no')],
       defaultId: 0,
       cancelId: 1
@@ -962,7 +961,7 @@ async function performCaveOperation(
   }
 }
 
-async func)ion repair(appName: string): Promise<ExecResult> {
+async function repair(appName: string): Promise<ExecResult> {
   const cached = getItchioLibraryGameInfo(appName)
   if (!cached?.is_installed) {
     return { stdout: '', stderr: `${appName} is not installed` }

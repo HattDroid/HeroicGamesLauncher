@@ -195,10 +195,7 @@ const launch = async (options: LaunchOptions): Promise<LaunchResult> => {
       : await ask(
           t('gamepage:box.update.title'),
           t('gamepage:box.update.message'),
-          [
-            [t('gamepage:box.yes'), true],
-            [t('box.no'), false]
-          ]
+          [[t('gamepage:box.yes'), true], [t('box.no'), false]]
         )
     if (update === undefined) return { status: 'abort' }
     if (update) {

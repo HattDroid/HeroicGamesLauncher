@@ -37,8 +37,7 @@ import {
 import {
   type WineInstallation,
   Runner,
-  runnerCapabilities,
-  supportsCapability
+  canUpdateAndRepair
 } from 'common/types'
 import {
   MAX_SCREENSHOTS,
@@ -1087,36 +1086,12 @@ describe('getUrlScreenshots', () => {
   })
 })
 
-describe('runner capabilities', () => {
-  it('offers no update, repair or cloud saves for zoom', () => {
-    expect(runnerCapabilities.zoom).toEqual({
-      update: false,
-      repair: false,
-      cloudSaves: false
-    })
-  })
-
-  it('keeps update and repair for the stores that implement them', () => {
-    for (const runner of ['legendary', 'gog', 'nile', 'steam', 'itchio']) {
-      expect(supportsCapability(runner as Runner, 'update')).toBe(true)
-      expect(supportsCapability(runner as Runner, 'repair')).toBe(true)
-    }
-  })
-
-  it('reserves cloudSaves for real support, not syncSaves stubs', () => {
-    expect(runnerCapabilities.nile.cloudSaves).toBe(false)
-    expect(runnerCapabilities.itchio.cloudSaves).toBe(false)
-    expect(runnerCapabilities.legendary.cloudSaves).toBe(true)
-  })
-
-  it('does not report capabilities for sideloaded games', () => {
-    expect(supportsCapability('sideload', 'update')).toBe(false)
-    expect(supportsCapability('sideload', 'cloudSaves')).toBe(false)
-  })
-
-  it('falls back to false for unknown runners', () => {
-    expect(supportsCapability('unknown' as Runner, 'update')).toBe(false)
-  })
+it('updates and repairs only in the stores that implement it', () => {
+  for (const runner of ['legendary', 'gog', 'nile', 'steam', 'itchio']) {
+    expect(canUpdateAndRepair(runner as Runner)).toBe(true)
+  }
+  expect(canUpdateAndRepair('zoom')).toBe(false)
+  expect(canUpdateAndRepair('sideload')).toBe(false)
 })
 
 const { translation: catalog } = JSON.parse(

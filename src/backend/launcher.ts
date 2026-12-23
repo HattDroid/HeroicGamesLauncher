@@ -3,7 +3,6 @@ import {
   GameInfo,
   Runner,
   EnviromentVariable,
-  WrapperEnv,
   WrapperVariable,
   ExecResult,
   LaunchPreperationResult,
@@ -704,10 +703,7 @@ async function getCrossoverBottleFolder(gameSettings: GameSettings) {
   }
 }
 
-async function prepareWineLaunch(
-  game: Game,
-  logWriter: LogWriter
-): Promise<{
+async function prepareWineLaunch(game: Game, logWriter: LogWriter): Promise<{
   success: boolean
   failureReason?: string
   envVars?: Record<string, string>
@@ -1013,7 +1009,13 @@ const WRAPPER_SOURCES: Partial<Record<Runner, [string, string?]>> = {
  * @param wrapperEnv The info to be added into the environment variables
  * @returns Environment variables
  */
-function setupWrapperEnvVars({ appName, appRunner }: WrapperEnv) {
+function setupWrapperEnvVars({
+  appName,
+  appRunner
+}: {
+  appName: string
+  appRunner: Runner
+}) {
   const ret: Record<string, string> = {
     HEROIC_APP_NAME: appName,
     HEROIC_APP_RUNNER: appRunner,
@@ -1720,9 +1722,7 @@ async function callRunner(
         const stringToLog = options.logSanitizer?.(data) ?? data
         options.logWriters?.forEach((writer) => writer.writeString(stringToLog))
         options.onOutput?.(data, child, stream)
-        log.push(
-          options.fullOutput && stream === 'stdout' ? data : data.trim()
-        )
+        log.push(options.fullOutput && stream === 'stdout' ? data : data.trim())
       }
     child.stdout.setEncoding('utf-8')
     child.stderr.setEncoding('utf-8')

@@ -369,10 +369,7 @@ export async function getAureliaExitWithHeroic(): Promise<boolean | undefined> {
 /** Applies from the next daemon start. */
 export function setAureliaExitWithHeroic(enabled: boolean): boolean {
   configStore.set('aureliaExitWithHeroic', enabled)
-  logInfo(
-    ['Aurelia daemon exits with Zero:', String(enabled)],
-    LogPrefix.Steam
-  )
+  logInfo(['Aurelia daemon exits with Zero:', String(enabled)], LogPrefix.Steam)
   return enabled
 }
 

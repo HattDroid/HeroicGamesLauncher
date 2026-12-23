@@ -15,7 +15,7 @@ import {
   ToolArgs,
   ValidGamepadAction,
   WineInstallation,
-  runnerCapabilities
+  canUpdateAndRepair
 } from 'common/types'
 import { isDuplicateInstallError } from 'backend/storeManagers/steam/utils'
 import type { InstallResult, LibraryManager } from 'common/types/game_manager'
@@ -151,12 +151,6 @@ import {
 } from './game_overrides'
 import { backendEvents } from './backend_events'
 import { configStore } from './constants/key_value_stores'
-import {
-  customThemesWikiLink,
-  epicLoginUrl,
-  sidInfoUrl,
-  wineprefixFAQ
-} from './constants/others'
 import {
   isCLIConsoleMode,
   isCLIFullscreen,
@@ -664,13 +658,6 @@ addListener('focusMainWindow', async () => {
     )
   )
 })
-addListener('openLoginPage', async () => openUrlOrFile(epicLoginUrl))
-addListener('openWinePrefixFAQ', async () => openUrlOrFile(wineprefixFAQ))
-addListener('openWebviewPage', async (event, url) => openUrlOrFile(url))
-addListener('openSidInfoPage', async () => openUrlOrFile(sidInfoUrl))
-addListener('openCustomThemesWiki', async () =>
-  openUrlOrFile(customThemesWikiLink)
-)
 addListener('showConfigFileInFolder', async (event, appName) => {
   if (appName === 'default') {
     return openUrlOrFile(configPath)
@@ -710,7 +697,7 @@ addHandler('checkGameUpdates', async (): Promise<string[]> => {
     libraryManagerMap
   ) as (keyof typeof libraryManagerMap)[]) {
     // Stores without an update flow never contribute to the update badges
-    if (!runnerCapabilities[runner].update) continue
+    if (!canUpdateAndRepair(runner)) continue
 
     let gamesToUpdate = await libraryManagerMap[runner].listUpdateableGames()
     if (autoUpdateGames) {
@@ -863,7 +850,6 @@ addHandler('getHumbleBundleUserInfo', async () =>
 addHandler('getAmazonUserInfo', async () => NileUser.getUserData())
 
 // Checks if the user have logged in with Legendary already
-addHandler('isLoggedIn', () => LegendaryUser.isLoggedIn())
 
 addHandler('login', async (event, sid) => LegendaryUser.login(sid))
 addHandler('authGOG', async (event, code) => GOGUser.login(code))

@@ -8,7 +8,7 @@ import {
   InstallInfo,
   LaunchOption,
   MoveUnify,
-  GOGAchievement,
+  GameAchievement,
   CloudSyncResult
 } from 'common/types'
 import { GOGCloudSavesLocation } from './gog'
@@ -64,7 +64,7 @@ export interface Game {
   forceUninstall: () => Promise<void>
   stop: (stopWine?: boolean) => Promise<void>
   isGameAvailable: () => Promise<boolean>
-  getAchievements?: (lang: string) => Promise<GOGAchievement[]>
+  getAchievements?: (lang: string) => Promise<GameAchievement[]>
 }
 
 interface BackupFile {

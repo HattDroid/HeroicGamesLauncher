@@ -1,16 +1,8 @@
 import { GlobalConfig } from 'backend/config'
-import {
-  defaultWinePrefix,
-  sharedWinePrefix
-} from 'backend/constants/paths'
+import { defaultWinePrefix, sharedWinePrefix } from 'backend/constants/paths'
 import { notify } from 'backend/dialog/dialog'
 import { GameConfig } from 'backend/game_config'
-import {
-  getLogFilePath,
-  logError,
-  logInfo,
-  LogPrefix
-} from 'backend/logger'
+import { getLogFilePath, logError, logInfo, LogPrefix } from 'backend/logger'
 import { libraryManagerMap } from 'backend/storeManagers'
 import { sendGameStatusUpdate } from 'backend/utils'
 import { Runner } from 'common/types'

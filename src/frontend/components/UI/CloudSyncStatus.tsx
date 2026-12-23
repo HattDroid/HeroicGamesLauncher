@@ -48,9 +48,7 @@ const CLOUD_SYNC_ICONS: Record<SteamCloudSyncState, LucideIcon> = {
 }
 
 /** States that warrant the attention dot. */
-function issueLevel(
-  state: SteamCloudSyncState
-): 'none' | 'warning' | 'error' {
+function issueLevel(state: SteamCloudSyncState): 'none' | 'warning' | 'error' {
   if (state === 'conflicts' || state === 'failed') return 'error'
   if (state === 'incomplete') return 'warning'
   return 'none'
@@ -327,10 +325,7 @@ export function SteamCloudSyncPanel({ appName, status }: SteamCloudSyncPanelProp
               loading={loadingFiles}
               loadingRows={4}
               empty={
-                <EmptyState
-                  glyph={Cloud}
-                  title={t('cloudSync.noFiles')}
-                />
+                <EmptyState glyph={Cloud} title={t('cloudSync.noFiles')} />
               }
             />
           </SettingsCard>

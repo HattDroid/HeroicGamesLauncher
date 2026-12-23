@@ -18,10 +18,7 @@ export default function MetadataStep({
 
   return (
     <div className="sideloadMetadataForm">
-      <Alert
-        variant="warning"
-        title={t('sideload.import-hint.title')}
-      >
+      <Alert variant="warning" title={t('sideload.import-hint.title')}>
         <span className="sideloadImportHint">
           <Trans
             i18n={i18n}

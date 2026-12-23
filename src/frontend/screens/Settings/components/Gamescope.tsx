@@ -156,9 +156,7 @@ const Gamescope = () => {
 
   if (fetching) {
     return (
-      <UpdateComponent
-        message={t('settings.gamescope.searchMsg')}
-      />
+      <UpdateComponent message={t('settings.gamescope.searchMsg')} />
     )
   }
 

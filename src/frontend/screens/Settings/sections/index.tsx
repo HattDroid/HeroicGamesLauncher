@@ -142,10 +142,7 @@ export function RunnersSettings() {
 
   return (
     <div className="settingsSections">
-      <SettingsCard
-        glyph={Gamepad2}
-        title={t('settings.section.epic')}
-      >
+      <SettingsCard glyph={Gamepad2} title={t('settings.section.epic')}>
         <AltLegendaryBin />
         <LegendaryApiTimeout />
         <EgsSettings />
@@ -156,10 +153,7 @@ export function RunnersSettings() {
         <DisableGOGPresence />
       </SettingsCard>
 
-      <SettingsCard
-        glyph={Package}
-        title={t('settings.section.amazon')}
-      >
+      <SettingsCard glyph={Package} title={t('settings.section.amazon')}>
         <AltNileBin />
       </SettingsCard>
 
@@ -180,45 +174,30 @@ export function GeneralSettings() {
 
   return (
     <div className="settingsSections">
-      <SettingsCard
-        glyph={Monitor}
-        title={t('settings.section.appearance')}
-      >
+      <SettingsCard glyph={Monitor} title={t('settings.section.appearance')}>
         <ThemeSelector />
         <UseFramelessWindow />
         <LibraryTopSection />
         <MaxRecentGames />
       </SettingsCard>
 
-      <SettingsCard
-        glyph={Globe}
-        title={t('settings.section.language')}
-      >
+      <SettingsCard glyph={Globe} title={t('settings.section.language')}>
         <LanguageSelector />
       </SettingsCard>
 
-      <SettingsCard
-        glyph={FolderCog}
-        title={t('settings.section.locations')}
-      >
+      <SettingsCard glyph={FolderCog} title={t('settings.section.locations')}>
         <DefaultInstallPath />
         <WinePrefixesBasePath />
       </SettingsCard>
 
-      <SettingsCard
-        glyph={Download}
-        title={t('settings.section.downloads')}
-      >
+      <SettingsCard glyph={Download} title={t('settings.section.downloads')}>
         <AutoUpdateGames />
         <MaxWorkers />
         <SteamPlatformSwitchInstall />
         <DownloadUnits />
       </SettingsCard>
 
-      <SettingsCard
-        glyph={Gamepad2}
-        title={t('settings.section.gameplay')}
-      >
+      <SettingsCard glyph={Gamepad2} title={t('settings.section.gameplay')}>
         <MinimizeOnGameLaunch />
         <PlaytimeSync />
         <BackupSaves />
@@ -237,10 +216,7 @@ export function GeneralSettings() {
         <HideChangelogOnStartup />
       </SettingsCard>
 
-      <SettingsCard
-        glyph={ShieldCheck}
-        title={t('settings.section.privacy')}
-      >
+      <SettingsCard glyph={ShieldCheck} title={t('settings.section.privacy')}>
         <DiscordRPC />
       </SettingsCard>
     </div>

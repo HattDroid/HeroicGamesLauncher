@@ -212,9 +212,7 @@ export function MultiSelectField({
           setPosition({ top: bottom, left })
         }}
       >
-        {selected.length ? (
-          selected.map(({ label }) => label).join(', ')
-        ) : (
+        {selected.length ? selected.map(({ label }) => label).join(', ') : (
           <span className="selectFieldPlaceholder">{placeholder}</span>
         )}
       </button>

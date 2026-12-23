@@ -70,10 +70,7 @@ export default function PresetInstallStep({
   if (phase === 'done') {
     return (
       <div className="sideloadPresetInstall">
-        {status(
-          CircleCheck,
-          t('sideload.presets.done')
-        )}
+        {status(CircleCheck, t('sideload.presets.done'))}
         <p className="sideloadPresetInstall__hint">
           {t('sideload.presets.next-steps', { title: presetTitle })}
         </p>
@@ -188,14 +185,8 @@ export default function PresetInstallStep({
   return (
     <div className="sideloadPresetInstall">
       {phase === 'detecting'
-        ? status(
-            Search,
-            t('sideload.presets.detecting')
-          )
-        : status(
-            TriangleAlert,
-            t('sideload.presets.preparing')
-          )}
+        ? status(Search, t('sideload.presets.detecting'))
+        : status(TriangleAlert, t('sideload.presets.preparing'))}
       <div className="sideloadPresetInstall__actions">{cancelButton}</div>
     </div>
   )

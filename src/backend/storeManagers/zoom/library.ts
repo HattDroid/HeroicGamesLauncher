@@ -36,10 +36,7 @@ import {
 } from './electronStores'
 import { isOnline } from '../../online_monitor'
 import { isAxiosError } from 'axios'
-import {
-  installerLookupError,
-  withInstallPath
-} from './helpers'
+import { installerLookupError, withInstallPath } from './helpers'
 import { isInstallableZoomFile } from 'common/zoomFiles'
 import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
 import { BACKUP_PATHS } from 'backend/importExport/constants'

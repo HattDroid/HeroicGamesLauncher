@@ -214,17 +214,11 @@ export default function AdvancedSetting({
 
   return (
     <div className="settingsSections">
-      <SettingsCard
-        glyph={Code2}
-        title={t('settings.section.integrations')}
-      >
+      <SettingsCard glyph={Code2} title={t('settings.section.integrations')}>
         <SteamGridDbApiKey />
       </SettingsCard>
 
-      <SettingsCard
-        glyph={ShieldAlert}
-        title={t('settings.section.behaviour')}
-      >
+      <SettingsCard glyph={ShieldAlert} title={t('settings.section.behaviour')}>
         <DownloadNoHTTPS />
         <DisableLogs />
         <DisableDiscounts />
@@ -234,17 +228,11 @@ export default function AdvancedSetting({
 
       <EosOverlay />
 
-      <SettingsCard
-        glyph={Bug}
-        title={t('settings.section.experimental')}
-      >
+      <SettingsCard glyph={Bug} title={t('settings.section.experimental')}>
         <ExperimentalFeatures />
       </SettingsCard>
 
-      <SettingsCard
-        glyph={Terminal}
-        title={t('settings.section.maintenance')}
-      >
+      <SettingsCard glyph={Terminal} title={t('settings.section.maintenance')}>
         <CustomCSS />
         <SettingRow
           label={t('settings.copyToClipboard')}

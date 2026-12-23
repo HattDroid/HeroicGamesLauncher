@@ -7,7 +7,7 @@ import {
   DMStatus,
   DownloadManagerState,
   Status,
-  runnerCapabilities
+  canUpdateAndRepair
 } from 'common/types'
 import type { LibraryManager } from 'common/types/game_manager'
 import { installQueueElement, updateQueueElement } from './utils'
@@ -287,7 +287,7 @@ async function addToQueue(
   // matter who asked: game page, menu, bulk action or auto-update.
   if (
     element.type === 'update' &&
-    !runnerCapabilities[element.params.runner].update
+    !canUpdateAndRepair(element.params.runner)
   ) {
     logWarning(
       `Skipping update for ${element.params.appName}: ${element.params.runner} has no update flow`,

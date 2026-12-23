@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { ReleasesInfo, Repositorys, WineVersionInfo } from 'common/types'
+import { ReleasesInfo, WineVersionInfo } from 'common/types'
 import { getAvailableVersions } from '../downloader/main'
 import {
   updateWineListsIfOutdated,
@@ -44,7 +44,7 @@ afterEach(() => {
 test('refresh replaces stale versioned download URLs', async () => {
   wineDownloaderInfoStore.set('wine-releases', [entry('x86_64')])
   jest.mocked(getAvailableVersions).mockResolvedValue([entry('arm64')])
-  await updateWineVersionInfos(true, [Repositorys.PROTONCACHYOS])
+  await updateWineVersionInfos(true, ['Proton-CachyOS'])
   expect(wineDownloaderInfoStore.get('wine-releases', [])).toEqual([
     entry('arm64')
   ])
@@ -62,7 +62,7 @@ test('refresh preserves installed state and marks changed artifacts for update',
       }
     ])
     jest.mocked(getAvailableVersions).mockResolvedValue([entry('arm64')])
-    await updateWineVersionInfos(true, [Repositorys.PROTONCACHYOS])
+    await updateWineVersionInfos(true, ['Proton-CachyOS'])
     expect(wineDownloaderInfoStore.get('wine-releases', [])).toEqual([
       {
         ...entry('arm64'),
@@ -85,7 +85,7 @@ test('an empty fetch preserves compatible cache entries and unrelated providers'
   }
   wineDownloaderInfoStore.set('wine-releases', [entry('arm64'), unrelated])
   jest.mocked(getAvailableVersions).mockResolvedValue([])
-  await updateWineVersionInfos(true, [Repositorys.PROTONCACHYOS])
+  await updateWineVersionInfos(true, ['Proton-CachyOS'])
   expect(wineDownloaderInfoStore.get('wine-releases', [])).toEqual([
     entry('arm64'),
     unrelated
@@ -106,7 +106,7 @@ test('an installed artifact without a checksum is marked for update when its URL
     jest
       .mocked(getAvailableVersions)
       .mockResolvedValue([{ ...entry('arm64'), checksum: '' }])
-    await updateWineVersionInfos(true, [Repositorys.PROTONCACHYOS])
+    await updateWineVersionInfos(true, ['Proton-CachyOS'])
     expect(wineDownloaderInfoStore.get('wine-releases', [])[0]).toMatchObject({
       download: entry('arm64').download,
       installDir,
@@ -122,7 +122,7 @@ test('refresh does not replace another provider with the same version label', as
   const unrelated = { ...entry('arm64'), type: 'Wine-Crossover' as const }
   wineDownloaderInfoStore.set('wine-releases', [unrelated])
   jest.mocked(getAvailableVersions).mockResolvedValue([entry('arm64')])
-  await updateWineVersionInfos(true, [Repositorys.PROTONCACHYOS])
+  await updateWineVersionInfos(true, ['Proton-CachyOS'])
   expect(wineDownloaderInfoStore.get('wine-releases', [])).toEqual([
     unrelated,
     entry('arm64')
@@ -158,10 +158,7 @@ const currentReleases = {
   }
 } as ReleasesInfo
 
-test.each([
-  ['arm64', 'x86_64', 'arm64'],
-  ['x64', 'arm64', 'x86_64']
-])(
+test.each([['arm64', 'x86_64', 'arm64'], ['x64', 'arm64', 'x86_64']])(
   'startup refreshes incompatible cached URLs on %s without a newer release',
   async (hostArch, oldArch, newArch) => {
     Object.defineProperty(process, 'arch', { value: hostArch })
@@ -174,10 +171,7 @@ test.each([
 
     await updateWineListsIfOutdated(currentReleases)
 
-    expect(getAvailableVersions).toHaveBeenCalledWith({
-      repositorys: [Repositorys.PROTONCACHYOS],
-      count: 50
-    })
+    expect(getAvailableVersions).toHaveBeenCalledWith(['Proton-CachyOS'], 50)
     expect(wineDownloaderInfoStore.get('wine-releases', [])).toEqual([
       latest(newArch)
     ])
@@ -202,10 +196,7 @@ test('startup still refreshes a compatible catalog when a newer release exists',
   ])
   jest.mocked(getAvailableVersions).mockResolvedValue([entry('arm64')])
   await updateWineListsIfOutdated(currentReleases)
-  expect(getAvailableVersions).toHaveBeenCalledWith({
-    repositorys: [Repositorys.PROTONCACHYOS],
-    count: 50
-  })
+  expect(getAvailableVersions).toHaveBeenCalledWith(['Proton-CachyOS'], 50)
 })
 
 test('startup leaves a missing catalog lazy', async () => {

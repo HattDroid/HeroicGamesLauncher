@@ -30,11 +30,7 @@ import {
   Users,
   X
 } from 'lucide-react'
-import {
-  getProgress,
-  getStoreName,
-  sendKill
-} from 'frontend/helpers'
+import { getProgress, getStoreName, sendKill } from 'frontend/helpers'
 import { install, launch, updateGame } from 'frontend/helpers/library'
 import { isGameHidden, isHiddenByDefault } from 'frontend/helpers/games'
 import { useTranslation } from 'react-i18next'
@@ -574,10 +570,7 @@ const FullGameCard = ({
           >
             {!(grid && showStatus) && <StoreBadge runner={runner} />}
             {gameInfo.isFamilyShare && (
-              <Tooltip
-                content={t('label.steam-family-share')}
-                asChild
-              >
+              <Tooltip content={t('label.steam-family-share')} asChild>
                 <span className="family-share-icon">
                   <Users />
                 </span>

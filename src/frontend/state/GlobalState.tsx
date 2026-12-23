@@ -13,11 +13,7 @@ import {
   ExperimentalFeatures,
   Status
 } from 'common/types'
-import {
-  DialogModalOptions,
-  HelpItem,
-  StoresFilters
-} from 'frontend/types'
+import { DialogModalOptions, HelpItem, StoresFilters } from 'frontend/types'
 import { withTranslation } from 'react-i18next'
 import { shallow } from 'zustand/shallow'
 import { getGameInfo } from '../helpers'

@@ -9,12 +9,7 @@ import {
   statSync
 } from 'graceful-fs'
 
-import {
-  VersionInfo,
-  Repositorys,
-  Type,
-  WineVersionInfo
-} from 'common/types'
+import { VersionInfo, Type, WineVersionInfo } from 'common/types'
 import {
   fetchReleases,
   isCompatibleDownload,
@@ -29,55 +24,25 @@ import { backendEvents } from 'backend/backend_events'
 const github = (repository: string) =>
   `https://api.github.com/repos/${repository}/releases`
 
-const REPOSITORIES: Record<Repositorys, { type: Type; url: string }> = {
-  [Repositorys.PROTONGE]: {
-    type: 'GE-Proton',
-    url: github('GloriousEggroll/proton-ge-custom')
-  },
-  [Repositorys.PROTON]: { type: 'Proton', url: github('ValveSoftware/Proton') },
-  [Repositorys.WINELUTRIS]: { type: 'Wine-Lutris', url: github('lutris/wine') },
-  [Repositorys.WINECROSSOVER]: {
-    type: 'Wine-Crossover',
-    url: github('Heroic-Games-Launcher/wine-crossover')
-  },
-  [Repositorys.WINESTAGINGMACOS]: {
-    type: 'Wine-Staging-macOS',
-    url: github('Gcenx/macOS_Wine_builds')
-  },
-  [Repositorys.GPTK]: {
-    type: 'Game-Porting-Toolkit',
-    url: github('Gcenx/game-porting-toolkit')
-  },
-  [Repositorys.PROTONCACHYOS]: {
-    type: 'Proton-CachyOS',
-    url: github('CachyOS/proton-cachyos')
-  }
+const REPOSITORIES: Record<Type, string> = {
+  'GE-Proton': github('GloriousEggroll/proton-ge-custom'),
+  'Wine-Crossover': github('Heroic-Games-Launcher/wine-crossover'),
+  'Wine-Staging-macOS': github('Gcenx/macOS_Wine_builds'),
+  'Game-Porting-Toolkit': github('Gcenx/game-porting-toolkit'),
+  'Proton-CachyOS': github('CachyOS/proton-cachyos')
 }
 
-interface getVersionsProps {
-  repositorys?: Repositorys[]
-  count?: number
-}
+/** The newest `count` releases of each repository which can be reached */
+async function getAvailableVersions(
+  repositories: Type[],
+  count: number
+): Promise<VersionInfo[]> {
+  const releases: VersionInfo[] = []
 
-/**
- * Fetch all available releases for given {@link Repositorys}.
- * If no repository is given, all {@link Repositorys} are checked.
- * @param repositorys array of {@link Repositorys}.
- * @defaultValue all {@link Repositorys}
- * @param count max versions to fetch for each {@link Repository}
- * @defaultValue 100
- * @returns * resolves with an array of {@link VersionInfo}
- *          * rejects with an {@link Error}
- */
-async function getAvailableVersions({
-  repositorys = [Repositorys.PROTONGE],
-  count = 100
-}: getVersionsProps): Promise<VersionInfo[]> {
-  const releases: Array<VersionInfo> = []
-
-  for (const repo of repositorys) {
+  for (const type of repositories) {
     try {
-      releases.push(...(await fetchReleases({ ...REPOSITORIES[repo], count })))
+      const url = REPOSITORIES[type]
+      releases.push(...(await fetchReleases({ type, url, count })))
     } catch (error) {
       logError(error, LogPrefix.WineDownloader)
     }

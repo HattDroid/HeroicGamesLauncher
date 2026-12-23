@@ -180,10 +180,7 @@ export default function ControllerHints() {
   ]
   if (inWebview) {
     buttonHints.push(
-      [
-        boundButtons.prev,
-        t('controller.hints.previous_page')
-      ],
+      [boundButtons.prev, t('controller.hints.previous_page')],
       [boundButtons.next, t('controller.hints.next_page')]
     )
   }

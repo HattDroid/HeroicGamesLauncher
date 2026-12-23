@@ -106,11 +106,6 @@ interface SyncIPCFunctions {
   openExternalUrl: (url: string) => void
   openFolder: (folder: string) => void
   focusMainWindow: () => void
-  openLoginPage: () => void
-  openWinePrefixFAQ: () => void
-  openWebviewPage: (url: string) => void
-  openSidInfoPage: () => void
-  openCustomThemesWiki: () => void
   showConfigFileInFolder: (appName: string) => void
   clearCache: (showDialog?: boolean, fromVersionChange?: boolean) => void
   clearAchievementCache: (appName: string) => void
@@ -285,7 +280,6 @@ interface AsyncIPCFunctions {
     error?: string
   }>
   getHumbleBundleUserInfo: () => Promise<HumbleBundleUserInfo | undefined>
-  isLoggedIn: () => boolean
   login: (sid: string) => Promise<{
     status: 'done' | 'failed'
     data: UserInfo | undefined

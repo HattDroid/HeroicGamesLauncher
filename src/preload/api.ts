@@ -28,7 +28,6 @@ export default {
   handleMaximized: frontendListenerSlot('maximized'),
   handleUnmaximized: frontendListenerSlot('unmaximized'),
   handleFullscreen: frontendListenerSlot('fullscreen'),
-  openWebviewPage: makeListenerCaller('openWebviewPage'),
   setZoomFactor: makeListenerCaller('setZoomFactor'),
   frontendReady: makeListenerCaller('frontendReady'),
   lock: makeListenerCaller('lock'),
@@ -99,14 +98,9 @@ export default {
 
   // helpers
   notify: makeListenerCaller('notify'),
-  openLoginPage: makeListenerCaller('openLoginPage'),
-  openSidInfoPage: makeListenerCaller('openSidInfoPage'),
   quit: makeListenerCaller('quit'),
   focusMainWindow: makeListenerCaller('focusMainWindow'),
-  openWinePrefixFAQ: makeListenerCaller('openWinePrefixFAQ'),
-  openCustomThemesWiki: makeListenerCaller('openCustomThemesWiki'),
   createNewWindow: makeListenerCaller('createNewWindow'),
-  isLoggedIn: makeHandlerInvoker('isLoggedIn'),
   writeConfig: makeHandlerInvoker('writeConfig'),
   kill: makeHandlerInvoker('kill'),
   abort: makeListenerCaller('abort'),

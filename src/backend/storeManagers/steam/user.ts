@@ -86,9 +86,7 @@ export class SteamUser {
   /**
    * Signs in with a username and password {@link submitGuardCode}
    */
-  static async login(
-    credentials: SteamLoginData
-  ): Promise<LoginResult> {
+  static async login(credentials: SteamLoginData): Promise<LoginResult> {
     logInfo('Logging in to Steam through Aurelia', LogPrefix.Steam)
 
     const { username, password } = credentials

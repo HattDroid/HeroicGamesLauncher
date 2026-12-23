@@ -167,10 +167,7 @@ const EnvVariableRow = ({
             >
               <Check color="var(--success)" size={32} />
             </SvgButton>
-            <SvgButton
-              onClick={endEdit}
-              title={t('common.cancel')}
-            >
+            <SvgButton onClick={endEdit} title={t('common.cancel')}>
               <X color="var(--danger)" size={32} />
             </SvgButton>
           </>
@@ -179,10 +176,7 @@ const EnvVariableRow = ({
             <SvgButton onClick={startEdit} title={t('common.edit')}>
               <Pencil size={28} />
             </SvgButton>
-            <SvgButton
-              onClick={onDuplicate}
-              title={t('common.duplicate')}
-            >
+            <SvgButton onClick={onDuplicate} title={t('common.duplicate')}>
               <Copy size={28} />
             </SvgButton>
             <SvgButton onClick={onRemove} title={t('common.remove')}>

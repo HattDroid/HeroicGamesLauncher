@@ -84,9 +84,7 @@ export default function UploadedLogFilesList() {
               ))}
             </tbody>
           </table>
-        ) : (
-          t('setting.log.upload.no-files')
-        )}
+        ) : t('setting.log.upload.no-files')}
       </ModalContent>
     </Modal>
   )

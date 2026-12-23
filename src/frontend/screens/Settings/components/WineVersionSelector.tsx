@@ -130,9 +130,7 @@ export default function WineVersionSelector() {
       }
       htmlId="setWineVersion"
       onChange={(event) =>
-        setWineVersion(
-          altWine.find(({ name }) => name === event.target.value)!
-        )
+        setWineVersion(altWine.find(({ name }) => name === event.target.value)!)
       }
       value={wineVersion.name}
       afterSelect={

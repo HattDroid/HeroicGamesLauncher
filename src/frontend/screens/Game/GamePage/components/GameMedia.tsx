@@ -76,10 +76,7 @@ const GameMedia = ({ gameInfo }: Props) => {
       images={images}
       label={t('game.screenshots')}
       placeholder={
-        <HeroicIcon
-          role="img"
-          aria-label={t('game.heroicLogoAlt')}
-        />
+        <HeroicIcon role="img" aria-label={t('game.heroicLogoAlt')} />
       }
       badge={storeBadge}
     />

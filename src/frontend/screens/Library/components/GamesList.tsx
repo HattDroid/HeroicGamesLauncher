@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useRef } from 'react'
-import { GameInfo, supportsCapability } from 'common/types'
+import { GameInfo, canUpdateAndRepair } from 'common/types'
 import cx from 'classnames'
 import GameCard from './GameCard'
 import { handleNonAvailableGames } from 'frontend/hooks/constants'
@@ -96,7 +96,7 @@ const GamesList = ({
             key={`${runner}_${app_name}`}
             hasUpdate={
               is_installed &&
-              supportsCapability(runner, 'update') &&
+              canUpdateAndRepair(runner) &&
               gameUpdates.includes(app_name)
             }
             grid={layout === 'grid'}

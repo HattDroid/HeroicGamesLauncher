@@ -1,4 +1,4 @@
-import { Repositorys, VersionInfo } from 'common/types'
+import type { Type, VersionInfo } from 'common/types'
 import { getAvailableVersions } from '../../main'
 import { test_data_release_list } from '../test_data/github-api-test-data.json'
 import { axiosClient } from 'backend/utils'
@@ -7,9 +7,13 @@ import { logError } from 'backend/logger'
 jest.mock('backend/logger')
 
 const originalArch = Object.getOwnPropertyDescriptor(process, 'arch')!
-const repositories = Object.values(Repositorys).filter(
-  (value): value is Repositorys => typeof value === 'number'
-)
+const repositories: Type[] = [
+  'GE-Proton',
+  'Proton-CachyOS',
+  'Wine-Crossover',
+  'Wine-Staging-macOS',
+  'Game-Porting-Toolkit'
+]
 beforeAll(() => Object.defineProperty(process, 'arch', { value: 'x64' }))
 afterAll(() => Object.defineProperty(process, 'arch', originalArch))
 
@@ -17,7 +21,7 @@ describe('Main - GetAvailableVersions', () => {
   test('fetch releases succesfully', async () => {
     axiosClient.get = jest.fn().mockResolvedValue(test_data_release_list)
 
-    await getAvailableVersions({}).then((releases: VersionInfo[]) => {
+    await getAvailableVersions(['GE-Proton'], 100).then((releases: VersionInfo[]) => {
       expect(releases).not.toBe([])
       expect(releases.length).toBeGreaterThan(0)
       expect(releases[3].version).toContain('6.16-GE-1')
@@ -33,10 +37,8 @@ describe('Main - GetAvailableVersions', () => {
     axiosClient.get = jest.fn().mockResolvedValue(test_data_release_list)
 
     for (const key of repositories) {
-      await getAvailableVersions({
-        repositorys: [key]
-      }).then((releases: VersionInfo[]) => {
-        if (key === Repositorys.WINESTAGINGMACOS) {
+      await getAvailableVersions([key], 100).then((releases: VersionInfo[]) => {
+        if (key === 'Wine-Staging-macOS') {
           // This fixture has no staging archive for this provider.
           expect(releases).toEqual([])
           return
@@ -58,7 +60,7 @@ describe('Main - GetAvailableVersions', () => {
 
     for (const key of repositories) {
       await expect(
-        getAvailableVersions({ repositorys: [key] })
+        getAvailableVersions([key], 100)
       ).resolves.toStrictEqual([])
 
       expect(axiosClient.get).toBeCalledWith(

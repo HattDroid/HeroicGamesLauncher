@@ -26,6 +26,13 @@ export interface CatalogRating {
   ageRating: string
 }
 
+// The feeds published by the deals-listing repo. 'TRL' is GMG's (dated) code
+// for the Turkish lira.
+// prettier-ignore
+export const GMG_CURRENCIES = [
+  'AUD', 'BRL', 'CAD', 'CNY', 'EUR', 'GBP', 'KRW', 'TRL', 'USD'
+]
+
 export type DiscountStore = 'gog' | 'gmg' | 'humble'
 
 export interface CatalogProduct {

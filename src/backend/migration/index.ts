@@ -38,10 +38,7 @@ class UmuSteamRuntimeMigration implements Migration {
 }
 
 const exists = async (path: PathLike) =>
-  access(path).then(
-    () => true,
-    () => false
-  )
+  access(path).then(() => true, () => false)
 
 class LegendaryGlobalConfigFolderMigration implements Migration {
   identifier = 'legendary-move-global-config-folder'

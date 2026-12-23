@@ -248,10 +248,7 @@ const GameActions = ({
       </Tooltip>
 
       {hasUpdate && (
-        <Tooltip
-          content={t('status.hasUpdates')}
-          asChild
-        >
+        <Tooltip content={t('status.hasUpdates')} asChild>
           <Button
             variant="ghost"
             className="gameActions__update"

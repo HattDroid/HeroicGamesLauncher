@@ -205,10 +205,7 @@ export default function ImportExportSettings() {
         )}
       </SettingsCard>
 
-      <SettingsCard
-        glyph={Upload}
-        title={t('import-export.import.title')}
-      >
+      <SettingsCard glyph={Upload} title={t('import-export.import.title')}>
         <SettingRow
           label={t('import-export.import.row')}
           description={t('import-export.import.hint')}

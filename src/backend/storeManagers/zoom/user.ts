@@ -1,10 +1,5 @@
 import axios, { AxiosError } from 'axios'
-import {
-  existsSync,
-  rmSync,
-  writeFileSync,
-  readFileSync
-} from 'graceful-fs'
+import { existsSync, rmSync, writeFileSync, readFileSync } from 'graceful-fs'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { configStore, tokenPath, apiUrl } from './electronStores'
 import { isOnline } from '../../online_monitor'
@@ -39,10 +34,7 @@ export class ZoomUser {
 
   public static async getUserDetails() {
     if (!isOnline()) {
-      logError(
-        'Unable to get login information, Zero offline',
-        LogPrefix.Zoom
-      )
+      logError('Unable to get login information, Zero offline', LogPrefix.Zoom)
       return
     }
     logInfo('Checking if login is valid', LogPrefix.Zoom)

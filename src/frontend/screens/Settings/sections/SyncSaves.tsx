@@ -69,10 +69,7 @@ function SteamSync() {
 
   if (!status) {
     return (
-      <EmptyState
-        glyph={Cloud}
-        title={t('cloudSync.hint.checking')}
-      />
+      <EmptyState glyph={Cloud} title={t('cloudSync.hint.checking')} />
     )
   }
 
@@ -226,10 +223,7 @@ function StoreSync({ runner }: { runner: 'legendary' | 'gog' }) {
         <Alert variant="error">{t('setting.savefolder.detect-failed')}</Alert>
       )}
       {locations.map(({ name, location }, index) => (
-        <div
-          key={`saves-${name}`}
-          className="saveFolderGroup"
-        >
+        <div key={`saves-${name}`} className="saveFolderGroup">
           <PathSelectionBox
             type="directory"
             htmlId="inputSavePath"

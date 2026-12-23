@@ -44,8 +44,6 @@ export type Runner =
   | 'steam'
   | 'humble-bundle'
 
-// NOTE: Do not put enum's in this module or it will break imports
-
 export type DialogType = 'MESSAGE' | 'ERROR'
 
 export type ButtonVariant =
@@ -221,7 +219,7 @@ export interface GameScreenshot {
   thumbnail?: string
 }
 
-export type GOGAchievement = {
+export type GameAchievement = {
   achievement_id: string
   achievement_key: string
   visible: boolean
@@ -234,8 +232,6 @@ export type GOGAchievement = {
   rarity_level_description: string
   rarity_level_slug: string
 }
-
-export type GameAchievement = GOGAchievement
 
 export interface GameInfo {
   runner: Runner
@@ -622,11 +618,6 @@ export interface WrapperVariable {
   args: string
 }
 
-export interface WrapperEnv {
-  appName: string
-  appRunner: Runner
-}
-
 type AntiCheat =
   | 'Arbiter'
   | 'BattlEye'
@@ -939,29 +930,14 @@ export interface WikiInfo {
   scores?: GameScores
 }
 
-/**
- * Defines from where the version comes
- */
+/** The projects whose Wine and Proton builds can be installed */
 export type Type =
-  | 'Wine-GE'
   | 'GE-Proton'
-  | 'Proton'
-  | 'Wine-Lutris'
-  | 'Wine-Kron4ek'
   | 'Wine-Crossover'
   | 'Wine-Staging-macOS'
   | 'Game-Porting-Toolkit'
   | 'Proton-CachyOS'
 
-/**
- * Interface contains information about a version
- * - version
- * - type (wine, proton, lutris, ge ...)
- * - date
- * - download link
- * - checksum link
- * - size (download and disk)
- */
 export interface VersionInfo {
   version: string
   type: Type
@@ -971,19 +947,6 @@ export interface VersionInfo {
   disksize: number
   checksum: string
   release_notes_link: string
-}
-
-/**
- * Enum for the supported repositorys
- */
-export enum Repositorys {
-  PROTONGE,
-  PROTON,
-  WINELUTRIS,
-  WINECROSSOVER,
-  WINESTAGINGMACOS,
-  GPTK,
-  PROTONCACHYOS
 }
 
 export type WineManagerStatus =
@@ -1113,33 +1076,6 @@ export interface ParsedProtonShorctut {
   icon?: string
 }
 
-// What Zero can actually offer per store. The game menu, the update badges,
-// the game page and the download queue read this instead of open-coding runner
-// checks.
-type RunnerCapabilities = {
-  update: boolean
-  repair: boolean
-  // Real support, not just the presence of a syncSaves method: nile and
-  // itchio expose stubs that return reason 'not-supported'. Nothing reads
-  // this yet; it is reserved for the cloud-save UI.
-  cloudSaves: boolean
-}
-
-export const runnerCapabilities: Record<Runner, RunnerCapabilities> = {
-  legendary: { update: true, repair: true, cloudSaves: true },
-  gog: { update: true, repair: true, cloudSaves: true },
-  // Amazon and itch.io only stub syncSaves with 'not-supported'
-  nile: { update: true, repair: true, cloudSaves: false },
-  steam: { update: true, repair: true, cloudSaves: true },
-  itchio: { update: true, repair: true, cloudSaves: false },
-  sideload: { update: false, repair: false, cloudSaves: false },
-  zoom: { update: false, repair: false, cloudSaves: false },
-  'humble-bundle': { update: true, repair: true, cloudSaves: false }
-}
-
-export function supportsCapability(
-  runner: Runner,
-  capability: keyof RunnerCapabilities
-): boolean {
-  return runnerCapabilities[runner]?.[capability] ?? false
-}
+/** The other stores have neither an update nor a repair flow */
+export const canUpdateAndRepair = (runner: Runner) =>
+  runner !== 'sideload' && runner !== 'zoom'

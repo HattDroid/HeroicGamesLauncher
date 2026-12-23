@@ -55,9 +55,7 @@ export default function LogSettings() {
     try {
       const content = await window.api.getLogContent(showLogOf)
       setLogFileExist(!!content)
-      setLogFileContent(
-        content || t('setting.log.no-file')
-      )
+      setLogFileContent(content || t('setting.log.no-file'))
     } catch {
       setLogFileExist(false)
       setLogFileContent(t('setting.log.error'))

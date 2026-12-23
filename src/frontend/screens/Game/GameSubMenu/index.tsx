@@ -1,7 +1,7 @@
 
 import { useContext, useEffect, useState } from 'react'
 
-import { GameInfo, MoveUnify, Runner, supportsCapability } from 'common/types'
+import { canUpdateAndRepair, GameInfo, MoveUnify, Runner } from 'common/types'
 
 import { createNewWindow } from 'frontend/helpers'
 import { repair } from 'frontend/helpers/library'
@@ -89,8 +89,7 @@ export default function GamesSubmenu({
   const { t } = useTranslation('gamepage')
   const isSideloaded = runner === 'sideload'
   const isThirdPartyManaged = !!gameInfo.thirdPartyManagedApp
-  const canUpdate = supportsCapability(runner, 'update')
-  const canRepair = supportsCapability(runner, 'repair')
+  const canUpdate = canUpdateAndRepair(runner)
 
   const notManaged = !isSideloaded && !isThirdPartyManaged
 
@@ -337,34 +336,23 @@ export default function GamesSubmenu({
                 </MenuItem>
               )}
               {notManaged && (
-                <MenuItem
-                  glyph={HardDriveDownload}
-                  onClick={handleMoveInstall}
-                >
+                <MenuItem glyph={HardDriveDownload} onClick={handleMoveInstall}>
                   {t('submenu.move')}
                 </MenuItem>
               )}
               {notManaged && (
-                <MenuItem
-                  glyph={FileSearch}
-                  onClick={handleChangeInstall}
-                >
+                <MenuItem glyph={FileSearch} onClick={handleChangeInstall}>
                   {t('submenu.change')}
                 </MenuItem>
               )}
-              {canRepair && notManaged && (
-                <MenuItem
-                  glyph={CircleCheck}
-                  onClick={handleRepair}
-                >
+              {canUpdate && notManaged && (
+                <MenuItem glyph={CircleCheck} onClick={handleRepair}>
                   {t('submenu.verify')}
                 </MenuItem>
               )}
               {isLinux &&
                 runner === 'legendary' &&
-                (eosOverlayRefresh ? (
-                  refreshCircle
-                ) : (
+                (eosOverlayRefresh ? refreshCircle : (
                   <MenuItem glyph={PictureInPicture} onClick={handleEosOverlay}>
                     {eosOverlayEnabled
                       ? t('submenu.disableEosOverlay')
@@ -375,9 +363,7 @@ export default function GamesSubmenu({
           )}
           {/* Steam games already live in Steam */}
           {runner !== 'steam' &&
-            (steamRefresh ? (
-              refreshCircle
-            ) : (
+            (steamRefresh ? refreshCircle : (
               <MenuItem
                 icon={
                   <BrandIcon name="steam" />
@@ -422,18 +408,12 @@ export default function GamesSubmenu({
             </MenuItem>
           )}
           {onShowRequirements && (
-            <MenuItem
-              glyph={MonitorX}
-              onClick={onShowRequirements}
-            >
+            <MenuItem glyph={MonitorX} onClick={onShowRequirements}>
               {t('game.requirements')}
             </MenuItem>
           )}
           {showModifyItem && (
-            <MenuItem
-              glyph={HardDriveDownload}
-              onClick={onShowModifyInstall}
-            >
+            <MenuItem glyph={HardDriveDownload} onClick={onShowModifyInstall}>
               {t('game.modify')}
             </MenuItem>
           )}

@@ -121,7 +121,11 @@ export const ThemeSelector = () => {
             {t('help.custom_themes_path')}{' '}
             <a
               className="link"
-              onClick={() => window.api.openCustomThemesWiki()}
+              onClick={() =>
+                window.api.openExternalUrl(
+                  'https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/Custom-Themes'
+                )
+              }
             >
               {t('help.custom_themes_wiki')}
             </a>

@@ -1,11 +1,6 @@
 import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type {
-  AntiCheatInfo,
-  GameInfo,
-  Runner,
-  Status
-} from 'common/types'
+import type { AntiCheatInfo, GameInfo, Runner, Status } from 'common/types'
 import { timestampStore } from 'frontend/helpers/electronStores'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { hasProgress } from 'frontend/state/InstallProgress'

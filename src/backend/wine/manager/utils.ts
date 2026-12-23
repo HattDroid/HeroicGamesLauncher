@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, rmSync } from 'graceful-fs'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import {
   WineVersionInfo,
-  Repositorys,
+  Type,
   WineManagerStatus,
   ReleasesInfo
 } from 'common/types'
@@ -39,25 +39,17 @@ type ToolRelease = Exclude<
   'anticheatFiles' | 'knownFixesSha'
 >
 
-/** The releases offered as "latest" and where they come from */
-const latestVersions = (): [string, ToolRelease, Repositorys][] =>
+/** The projects offered here and their names in the releases info */
+const offeredProjects = (): [Type, ToolRelease][] =>
   isLinux
     ? [
-        ['GE-Proton-latest', 'ge-proton', Repositorys.PROTONGE],
-        ['Proton-CachyOS-latest', 'proton-cachyos', Repositorys.PROTONCACHYOS]
+        ['GE-Proton', 'ge-proton'],
+        ['Proton-CachyOS', 'proton-cachyos']
       ]
     : [
-        ['Wine-Crossover-latest', 'wine-crossover', Repositorys.WINECROSSOVER],
-        [
-          'Wine-Staging-macOS-latest',
-          'wine-staging',
-          Repositorys.WINESTAGINGMACOS
-        ],
-        [
-          'Game-Porting-Toolkit-latest',
-          'game-porting-toolkit',
-          Repositorys.GPTK
-        ]
+        ['Wine-Crossover', 'wine-crossover'],
+        ['Wine-Staging-macOS', 'wine-staging'],
+        ['Game-Porting-Toolkit', 'game-porting-toolkit']
       ]
 
 // Refresh incompatible cached assets even if the release date is unchanged.
@@ -83,14 +75,14 @@ export async function updateWineListsIfOutdated(releasesData: ReleasesInfo) {
   if (isWindows) return
 
   const localWines = wineDownloaderInfoStore.get('wine-releases', [])
-  const repositoriesToFetch = latestVersions()
-    .filter(([version, release]) =>
+  const repositoriesToFetch = offeredProjects()
+    .filter(([type, release]) =>
       localVersionNeedsUpdate(
-        localWines.find((wine) => wine.version === version),
+        localWines.find((wine) => wine.version === `${type}-latest`),
         releasesData[release]
       )
     )
-    .map(([, , repository]) => repository)
+    .map(([type]) => type)
 
   if (repositoriesToFetch.length > 0) {
     await updateWineVersionInfos(true, repositoriesToFetch)
@@ -110,7 +102,7 @@ const isSameRelease = (release: WineVersionInfo, old: WineVersionInfo) =>
 
 async function updateWineVersionInfos(
   fetch = false,
-  repositorys: Repositorys[] = latestVersions().map(([, , repo]) => repo),
+  repositories = offeredProjects().map(([type]) => type),
   count = 50
 ): Promise<WineVersionInfo[]> {
   logInfo('Updating wine versions info', LogPrefix.WineDownloader)
@@ -128,10 +120,10 @@ async function updateWineVersionInfos(
   let releases = cached
   if (fetch) {
     logInfo('Fetching upstream information...', LogPrefix.WineDownloader)
-    releases = (await getAvailableVersions({
-      repositorys,
+    releases = (await getAvailableVersions(
+      repositories,
       count
-    })) as WineVersionInfo[]
+    )) as WineVersionInfo[]
 
     for (const old of cached) {
       if (!old.installDir || !existsSync(old.installDir)) continue

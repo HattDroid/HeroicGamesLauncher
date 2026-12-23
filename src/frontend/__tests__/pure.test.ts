@@ -17,7 +17,8 @@ import {
   isGameHidden,
   defaultStoresFilters,
   normalizeStoresFilters,
-  withStoreEnabled
+  withStoreEnabled,
+  formatReleaseDate
 } from '../helpers/games'
 import { mibPerSecondFromKbit } from 'common/format'
 import {
@@ -56,7 +57,6 @@ import {
   resolveSettingsSearchEntries,
   searchSettings
 } from '../screens/Settings/search'
-import { formatReleaseDate } from '../screens/WineManager/formatReleaseDate'
 import { useDisplayUnits } from '../state/DisplayUnits'
 
 const makeLines = (count: number) =>

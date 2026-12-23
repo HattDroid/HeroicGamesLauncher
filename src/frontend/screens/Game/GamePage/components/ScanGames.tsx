@@ -152,10 +152,7 @@ function ScanGamesDialog({
         [...selected]
       )
       if (error) {
-        tell(
-          'ERROR',
-          t('scan-games.error.add', { error })
-        )
+        tell('ERROR', t('scan-games.error.add', { error }))
         return
       }
 
@@ -173,9 +170,7 @@ function ScanGamesDialog({
                 ))}
             </ul>
           </div>
-        ) : (
-          t('scan-games.success.none')
-        )
+        ) : t('scan-games.success.none')
       )
     } catch (error) {
       tell('ERROR', String(error))

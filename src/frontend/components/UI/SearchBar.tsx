@@ -1,9 +1,4 @@
-import {
-  HTMLAttributes,
-  InputHTMLAttributes,
-  useEffect,
-  useRef
-} from 'react'
+import { HTMLAttributes, InputHTMLAttributes, useEffect, useRef } from 'react'
 import { Search, X } from 'lucide-react'
 
 interface Props {

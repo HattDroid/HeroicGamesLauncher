@@ -20,11 +20,7 @@ import { logDebug, LogPrefix, logError, logInfo } from 'backend/logger'
 import { downloadFileIfNeeded, getKnownFixesFor } from './known_fixes/utils'
 import { removeRecentGame } from './recent_games/recent_games'
 import { getWikiGameInfo } from './wiki_game_info/wiki_game_info'
-import {
-  getGame,
-  sendGameStatusUpdate,
-  showItemInFolder
-} from 'backend/utils'
+import { getGame, sendGameStatusUpdate, showItemInFolder } from 'backend/utils'
 import { existsSync } from 'graceful-fs'
 import {
   addNonSteamGame,
@@ -59,10 +55,7 @@ import { hasExecutable } from './utils/os/path'
 import { formatSystemInfo, getSystemInfo } from './utils/systeminfo'
 import { loadProtonShortcutsEntries } from './utils/proton_shortcuts'
 import { getLogFilePath } from './logger/formatter'
-import {
-  uploadLogFile,
-  getUploadedLogFiles
-} from './logger/uploader'
+import { uploadLogFile, getUploadedLogFiles } from './logger/uploader'
 import { readLastBytes } from 'backend/utils/filesystem'
 import { decodeUTF8 } from 'backend/utils/text'
 import {

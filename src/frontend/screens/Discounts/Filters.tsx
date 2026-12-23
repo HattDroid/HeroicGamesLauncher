@@ -51,14 +51,8 @@ export default function DiscountFilters({
     ['discount', t('discounts.sort.discount')],
     ['price-asc', t('discounts.sort.priceAsc')],
     ['price-desc', t('discounts.sort.priceDesc')],
-    [
-      'release-desc',
-      t('discounts.sort.releaseDesc')
-    ],
-    [
-      'release-asc',
-      t('discounts.sort.releaseAsc')
-    ],
+    ['release-desc', t('discounts.sort.releaseDesc')],
+    ['release-asc', t('discounts.sort.releaseAsc')],
     ['rating-desc', t('discounts.sort.ratingDesc')],
     ['rating-asc', t('discounts.sort.ratingAsc')]
   ]
@@ -121,10 +115,7 @@ export default function DiscountFilters({
   )
 
   return (
-    <aside
-      className="discountFilters"
-      aria-label={t('header.filters')}
-    >
+    <aside className="discountFilters" aria-label={t('header.filters')}>
       <div className="discountFilters__sticky">
         <div className="discountFilters__head">
           <h3 className="discountFilters__title">{t('header.filters')}</h3>
@@ -227,9 +218,7 @@ export default function DiscountFilters({
                 maxLabel={RATING_SCALE_MAX.toFixed(1)}
               />
             </FilterSection>
-            <FilterSection
-              label={t('discounts.filters.releaseYear')}
-            >
+            <FilterSection label={t('discounts.filters.releaseYear')}>
               <RangeSlider
                 value={yearRange}
                 onChange={(range) => onChange({ releaseYearRange: range })}
@@ -262,24 +251,12 @@ export default function DiscountFilters({
                   Heart,
                   t('discounts.filters.wishlistOnly')
                 )}
-                {chip(
-                  'hideOwned',
-                  EyeOff,
-                  t('discounts.filters.hideOwned')
-                )}
+                {chip('hideOwned', EyeOff, t('discounts.filters.hideOwned'))}
               </>
             )}
             {isGogOnly &&
-              chip(
-                'hideDlcs',
-                Layers,
-                t('discounts.filters.hideDlcs')
-              )}
-            {chip(
-              'showMature',
-              Eye,
-              t('discounts.filters.showMature')
-            )}
+              chip('hideDlcs', Layers, t('discounts.filters.hideDlcs'))}
+            {chip('showMature', Eye, t('discounts.filters.showMature'))}
           </FilterSection>
         )}
       </div>

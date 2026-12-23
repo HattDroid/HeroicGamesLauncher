@@ -84,10 +84,7 @@ import { wikiGameInfoStore } from './wiki_game_info/electronStore'
 import { clearImagesCache } from './images_cache'
 import EasyDl from 'easydl'
 
-import {
-  deviceNameCache,
-  vendorNameCache
-} from './utils/systeminfo/gpu'
+import { deviceNameCache, vendorNameCache } from './utils/systeminfo/gpu'
 import { isUmuSupported } from './utils/compatibility_layers'
 import { configStore } from './constants/key_value_stores'
 import { GITHUB_API } from './constants/others'
@@ -603,11 +600,7 @@ async function detectVCRedist(mainWindow: BrowserWindow) {
       const { response } = await dialog.showMessageBox(mainWindow, {
         title: t('box.vcruntime.notfound.title'),
         message: t('box.vcruntime.notfound.message'),
-        buttons: [
-          t('box.downloadNow'),
-          t('box.ok'),
-          t('box.dontShowAgain')
-        ]
+        buttons: [t('box.downloadNow'), t('box.ok'), t('box.dontShowAgain')]
       })
 
       if (response === 2) {

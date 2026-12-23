@@ -12,10 +12,7 @@ import classNames from 'classnames'
 import ContextProvider from 'frontend/state/ContextProvider'
 import SearchBar from 'frontend/components/UI/SearchBar'
 import { resolveSettingsSearchEntries, searchSettings } from '../search'
-import type {
-  ResolvedSettingsSearchEntry,
-  SettingsSearchTab
-} from '../search'
+import type { ResolvedSettingsSearchEntry, SettingsSearchTab } from '../search'
 
 const TAB_LABELS: Record<SettingsSearchTab, string> = {
   general: 'settings.navbar.general',

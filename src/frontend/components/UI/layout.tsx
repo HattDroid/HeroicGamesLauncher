@@ -1,9 +1,4 @@
-import {
-  HTMLAttributes,
-  ReactNode,
-  useState,
-  useContext
-} from 'react'
+import { HTMLAttributes, ReactNode, useState, useContext } from 'react'
 import {
   type LucideIcon,
   ArrowLeft,

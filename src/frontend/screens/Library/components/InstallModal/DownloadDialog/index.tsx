@@ -634,14 +634,8 @@ export default function DownloadDialog({
       )}
       {steamRuntime?.installed &&
         steamSignedIn &&
-        steamButton(
-          t('install.steam.open-windows-steam'),
-          signInWindowsSteam
-        )}
-      {steamButton(
-        t('install.steam.open-settings'),
-        openSteamSettings
-      )}
+        steamButton(t('install.steam.open-windows-steam'), signInWindowsSteam)}
+      {steamButton(t('install.steam.open-settings'), openSteamSettings)}
       {!needsWindowsSteam &&
         steamButton(t('install.steam.install-steam'), () =>
           window.api.openExternalUrl('https://store.steampowered.com/about/')
@@ -854,19 +848,11 @@ export default function DownloadDialog({
   const sizeChips = (
     <>
       {downloadSize
-        ? sizeChip(
-            Download,
-            t('game.downloadSize'),
-            downloadSize
-          )
+        ? sizeChip(Download, t('game.downloadSize'), downloadSize)
         : loadingChip(t('game.getting-download-size'))}
       {!isZoom &&
         (downloadSize
-          ? sizeChip(
-              HardDrive,
-              t('game.installSize'),
-              size(diskSize)
-            )
+          ? sizeChip(HardDrive, t('game.installSize'), size(diskSize))
           : loadingChip(t('game.getting-install-size')))}
       {isResuming &&
         sizeChip(
@@ -1053,9 +1039,7 @@ export default function DownloadDialog({
             >
               {installationContent}
             </TabPanel>
-          ) : (
-            installationContent
-          )}
+          ) : (installationContent)}
           {haveSDL && (
             <TabPanel
               value={activeTab}

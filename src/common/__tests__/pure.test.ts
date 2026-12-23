@@ -71,9 +71,7 @@ describe('formatSpeed wrapper', () => {
 
   it('keeps the English catalog free of unit values', () => {
     const { translation: catalog } = JSON.parse(
-      readFileSync(
-        join(process.cwd(), 'public/locales/en.json')
-      ).toString()
+      readFileSync(join(process.cwd(), 'public/locales/en.json')).toString()
     ) as { translation: Record<string, unknown> }
 
     const strings: string[] = []

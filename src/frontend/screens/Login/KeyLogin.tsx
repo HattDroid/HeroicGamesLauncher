@@ -9,7 +9,6 @@ import {
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button, Icon } from 'frontend/components/UI'
-import { loginPage, sidInfoPage } from 'frontend/helpers'
 import ContextProvider from 'frontend/state/ContextProvider'
 
 export function LoginModal({
@@ -52,7 +51,6 @@ export function LoginModal({
 interface KeyLoginProps {
   onClose: () => void
   url: string
-  openUrl: () => void
   minLength: number
   placeholder: string
   pasteLabel: string
@@ -67,7 +65,6 @@ interface KeyLoginProps {
 function KeyLogin({
   onClose,
   url,
-  openUrl,
   minLength,
   placeholder,
   pasteLabel,
@@ -118,7 +115,7 @@ function KeyLogin({
               <Button
                 variant="secondary"
                 size="sm"
-                onClick={openUrl}
+                onClick={() => window.api.openExternalUrl(url)}
                 icon={<Icon glyph={Globe} size="sm" />}
               >
                 {t('button.open')}
@@ -172,6 +169,12 @@ function KeyLogin({
   )
 }
 
+const EPIC_LOGIN_URL = 'https://legendary.gl/epiclogin'
+const openSidInfo = () =>
+  window.api.openExternalUrl(
+    'https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/How-To:-Epic-Alternative-Login'
+  )
+
 export function EpicKeyLogin({ onClose }: { onClose: () => void }) {
   const { epic } = useContext(ContextProvider)
   const { t } = useTranslation('login')
@@ -179,8 +182,7 @@ export function EpicKeyLogin({ onClose }: { onClose: () => void }) {
   return (
     <KeyLogin
       onClose={onClose}
-      url="https://legendary.gl/epiclogin"
-      openUrl={() => loginPage()}
+      url={EPIC_LOGIN_URL}
       minLength={30}
       placeholder={t('sid.placeholder')}
       pasteLabel={t('sid.paste_and_login')}
@@ -197,11 +199,14 @@ export function EpicKeyLogin({ onClose }: { onClose: () => void }) {
           <ol>
             <li>
               {`${t('message.part2')} `}
-              <span onClick={() => loginPage()} className="epicLink">
+              <span
+                onClick={() => window.api.openExternalUrl(EPIC_LOGIN_URL)}
+                className="epicLink"
+              >
                 {t('message.part3')}
               </span>
               {`${t('message.part4')} `}
-              <span onClick={() => sidInfoPage()} className="sid">
+              <span onClick={openSidInfo} className="sid">
                 {t('message.part5')}
                 <Info style={{ marginLeft: '4px' }} />
               </span>
@@ -209,7 +214,7 @@ export function EpicKeyLogin({ onClose }: { onClose: () => void }) {
             </li>
             <li>
               {`${t('message.part6')} `}
-              <span onClick={() => sidInfoPage()} className="sid">
+              <span onClick={openSidInfo} className="sid">
                 {t('message.part7')}
               </span>
               {` ${t('message.part8')}`}
@@ -236,7 +241,6 @@ export function ItchioKeyLogin({ onClose }: { onClose: () => void }) {
     <KeyLogin
       onClose={onClose}
       url={url}
-      openUrl={() => window.api.openExternalUrl(url)}
       minLength={20}
       placeholder={t('itchio.api_key_placeholder')}
       pasteLabel={t('itchio.paste_and_login')}

@@ -77,20 +77,6 @@ export const REGION_OPTIONS: RegionOption[] = [
   { countryCode: 'GB', currencyCode: 'GBP', label: 'United Kingdom' }
 ]
 
-// Keep in sync with GMG_CURRENCIES in src/backend/discounts/gmg.ts.
-// 'TRL' is GMG's (dated) code for the Turkish lira.
-export const GMG_CURRENCIES = [
-  'AUD',
-  'BRL',
-  'CAD',
-  'CNY',
-  'EUR',
-  'GBP',
-  'KRW',
-  'TRL',
-  'USD'
-] as const
-
 /** Reads a choice saved earlier, unless it isn't offered anymore */
 export const getSavedChoice = (key: string, offered: readonly string[]) => {
   const saved = localStorage.getItem(key)

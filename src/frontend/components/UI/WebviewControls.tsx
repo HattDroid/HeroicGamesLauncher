@@ -128,7 +128,7 @@ export default function WebviewControls({
           className="WebviewControls__icon"
           title={t('webview.controls.openInBrowser')}
           disabled={!openInBrowser || !url}
-          onClick={() => window.api.openWebviewPage(url)}
+          onClick={() => window.api.openExternalUrl(url)}
         >
           <Icon glyph={ExternalLink} size="md" />
         </SvgButton>

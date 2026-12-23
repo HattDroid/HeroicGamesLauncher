@@ -349,10 +349,7 @@ export function CategoryFilter() {
         )}
         <FilterOptionList>
           {categoriesList.map((category) => categoryRow(category))}
-          {categoryRow(
-            t('uncategorized'),
-            'preset_uncategorized'
-          )}
+          {categoryRow(t('uncategorized'), 'preset_uncategorized')}
         </FilterOptionList>
       </FilterSection>
 

@@ -88,7 +88,11 @@ export const WinePrefix = () => {
             {t('infobox.wine-repfix.message')}{' '}
             <span
               className="link"
-              onClick={() => window.api.openWinePrefixFAQ()}
+              onClick={() =>
+                window.api.openExternalUrl(
+                  'https://wiki.winehq.org/FAQ#Wineprefixes'
+                )
+              }
             >
               WinePrefix FAQ
             </span>

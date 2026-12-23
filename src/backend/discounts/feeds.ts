@@ -4,7 +4,7 @@ import i18next from 'i18next'
 import CacheStore from 'backend/cache'
 import { addHandler } from 'backend/ipc'
 import { logError, logInfo, LogPrefix } from 'backend/logger'
-import type { CatalogProduct } from 'common/types/discounts'
+import { GMG_CURRENCIES, type CatalogProduct } from 'common/types/discounts'
 
 type FeedStore = 'gmg' | 'humble'
 
@@ -161,19 +161,7 @@ const createFeed = (store: FeedStore, name: string, currencies: string[]) => {
   }
 }
 
-// Keep in sync with GMG_CURRENCIES in frontend/screens/Discounts/helpers.ts
-// and the feeds published by the deals-listing repo.
-const getGmgDiscounts = createFeed('gmg', 'GMG', [
-  'GBP',
-  'USD',
-  'EUR',
-  'CAD',
-  'AUD',
-  'BRL',
-  'CNY',
-  'TRL',
-  'KRW'
-])
+const getGmgDiscounts = createFeed('gmg', 'GMG', GMG_CURRENCIES)
 // Humble's catalog only publishes USD
 const getHumbleDiscounts = createFeed('humble', 'Humble', ['USD'])
 

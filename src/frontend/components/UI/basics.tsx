@@ -582,12 +582,7 @@ export function PlatformIcon({ platform }: { platform: string }) {
   const label = PLATFORM_LABELS[key]
 
   return (
-    <span
-      className="PlatformIcon"
-      role="img"
-      aria-label={label}
-      title={label}
-    >
+    <span className="PlatformIcon" role="img" aria-label={label} title={label}>
       <PlatformGlyph platform={key} />
     </span>
   )

@@ -166,9 +166,7 @@ export const useCloudSaveDetail = (gameInfo: GameInfo): CloudSaveDetail => {
     value: (
       <span className="cloudSaves__unsupported">
         {t('cloud_save_unsupported')}
-        <InfoIcon
-          text={t('help.cloud_save_unsupported')}
-        />
+        <InfoIcon text={t('help.cloud_save_unsupported')} />
       </span>
     )
   }

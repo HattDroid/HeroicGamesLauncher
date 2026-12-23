@@ -646,12 +646,7 @@ export default class ZoomGame implements Game {
       return false
     }
 
-    const prepared = await prepareStoreLaunch(
-      this,
-      this.id,
-      'zoom',
-      logWriter
-    )
+    const prepared = await prepareStoreLaunch(this, this.id, 'zoom', logWriter)
     if (!prepared) return false
     const { rpcClient, env, wrappers, isNative } = prepared
 

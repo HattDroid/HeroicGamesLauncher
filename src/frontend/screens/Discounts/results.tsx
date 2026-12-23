@@ -6,11 +6,7 @@ import GOGLogo from 'frontend/assets/gog-logo.svg?react'
 import GMGLogo from 'frontend/assets/gmg-logo.svg?react'
 import HumbleLogo from 'frontend/assets/humble-logo.svg?react'
 import type { CatalogProduct } from 'common/types/discounts'
-import {
-  getStoreLink,
-  normalizeRating,
-  parseDiscountPercent
-} from './helpers'
+import { getStoreLink, normalizeRating, parseDiscountPercent } from './helpers'
 
 export function DiscountCard({ product }: { product: CatalogProduct }) {
   const { t } = useTranslation()

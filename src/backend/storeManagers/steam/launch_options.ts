@@ -1,5 +1,4 @@
 import { split } from 'shlex'
-import { Repositorys } from 'common/types'
 import type {
   GameSettings,
   WineInstallation,
@@ -301,7 +300,7 @@ export function scheduleSteamWineStop(isBusy: () => boolean): void {
 async function latestWineStaging(): Promise<WineVersionInfo | undefined> {
   const releases = await updateWineVersionInfos(
     true,
-    [Repositorys.WINESTAGINGMACOS],
+    ['Wine-Staging-macOS'],
     10
   )
   return releases

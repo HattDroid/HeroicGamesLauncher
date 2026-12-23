@@ -277,28 +277,19 @@ export default function GamesSettings({ initialTab }: Props = {}) {
       </TabPanel>
 
       <TabPanel value={activeTab} idPrefix="settings-games" index="other">
-        <SettingsCard
-          glyph={Gauge}
-          title={t('settings.section.performance')}
-        >
+        <SettingsCard glyph={Gauge} title={t('settings.section.performance')}>
           {!isNative && <ShowFPS />}
           <Mangohud />
           <GameMode />
           <NvidiaPrime />
         </SettingsCard>
-        <SettingsCard
-          glyph={MonitorCog}
-          title={t('settings.section.runtimes')}
-        >
+        <SettingsCard glyph={MonitorCog} title={t('settings.section.runtimes')}>
           <PreferSystemLibs />
           <SteamRuntime />
           <AureliaLinuxRuntime />
         </SettingsCard>
         {showSteamCard && (
-          <SettingsCard
-            glyph={Gamepad2}
-            title={t('settings.section.steam')}
-          >
+          <SettingsCard glyph={Gamepad2} title={t('settings.section.steam')}>
             <SteamLaunchTarget state={steamTargets} />
           </SettingsCard>
         )}
@@ -320,10 +311,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
           <LaunchOptionSelector />
           <LauncherArgs />
         </SettingsCard>
-        <SettingsCard
-          glyph={ScrollText}
-          title={t('setting.scripts')}
-        >
+        <SettingsCard glyph={ScrollText} title={t('setting.scripts')}>
           <Scripts />
         </SettingsCard>
         <SettingsCard
@@ -347,20 +335,14 @@ export default function GamesSettings({ initialTab }: Props = {}) {
             </SettingsCard>
           )}
         {showPreferredLanguage && (
-          <SettingsCard
-            glyph={Globe}
-            title={t('settings.section.language')}
-          >
+          <SettingsCard glyph={Globe} title={t('settings.section.language')}>
             <PreferedLanguage />
           </SettingsCard>
         )}
       </TabPanel>
 
       <TabPanel value={activeTab} idPrefix="settings-games" index="saves">
-        <SettingsCard
-          glyph={Save}
-          title={t('settings.navbar.sync')}
-        >
+        <SettingsCard glyph={Save} title={t('settings.navbar.sync')}>
           <SyncSaves />
         </SettingsCard>
       </TabPanel>
@@ -372,10 +354,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
       {isLinux && (
         <TabPanel value={activeTab} idPrefix="settings-games" index="legacy">
           <Alert variant="warning">{t('settings.legacy_warning')}</Alert>
-          <SettingsCard
-            glyph={Gauge}
-            title={t('settings.section.legacySync')}
-          >
+          <SettingsCard glyph={Gauge} title={t('settings.section.legacySync')}>
             <EnableEsync />
           </SettingsCard>
           <SettingsCard

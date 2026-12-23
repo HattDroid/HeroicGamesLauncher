@@ -21,7 +21,7 @@ import {
   InstallArgs,
   InstalledInfo,
   LaunchOption,
-  GOGAchievement,
+  GameAchievement,
   CloudSyncReason,
   CloudSyncResult,
   CloudSyncState
@@ -147,7 +147,7 @@ export default class GOGGame implements Game {
     }
   }
 
-  async getAchievements(lang = 'en-US'): Promise<GOGAchievement[]> {
+  async getAchievements(lang = 'en-US'): Promise<GameAchievement[]> {
     const locale = toIntlLocale(lang)
     const cached = achievementStore.get(this.id)
     if (cached?.locale === locale) return cached.achievements
@@ -172,7 +172,7 @@ export default class GOGGame implements Game {
       return []
     }
 
-    const achievements: GOGAchievement[] = response.data.items
+    const achievements: GameAchievement[] = response.data.items
     achievementStore.set(this.id, { locale, achievements })
 
     return achievements
@@ -451,12 +451,7 @@ export default class GOGGame implements Game {
       return false
     }
 
-    const prepared = await prepareStoreLaunch(
-      this,
-      this.id,
-      'gog',
-      logWriter
-    )
+    const prepared = await prepareStoreLaunch(this, this.id, 'gog', logWriter)
     if (!prepared) return false
     const { rpcClient, env, wrappers, isNative } = prepared
 

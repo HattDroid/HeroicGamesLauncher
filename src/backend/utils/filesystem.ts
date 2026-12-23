@@ -37,10 +37,7 @@ interface DiskInfo {
 
 /** The folder itself, or the closest parent which exists */
 async function findFirstExistingPath(path: string): Promise<string> {
-  const exists = await access(path).then(
-    () => true,
-    () => false
-  )
+  const exists = await access(path).then(() => true, () => false)
   const parent = dirname(path)
   return exists || parent === path ? path : findFirstExistingPath(parent)
 }

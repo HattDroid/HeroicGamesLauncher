@@ -1,6 +1,5 @@
 import {
   ChangeEvent,
-  CSSProperties,
   useContext,
   useEffect,
   useMemo,
@@ -64,13 +63,15 @@ function Accessibility() {
   const defaultSecondaryFont = getCssValue('--default-secondary-font-family')
 
   useEffect(() => {
-    void queryLocalFonts().then((systemFonts) =>
-      setFonts([
-        defaultSecondaryFont,
-        defaultPrimaryFont,
-        ...new Set(systemFonts.map((font) => font.family))
-      ])
-    )
+    void queryLocalFonts()
+      .catch(() => [])
+      .then((systemFonts) =>
+        setFonts([
+          defaultSecondaryFont,
+          defaultPrimaryFont,
+          ...new Set(systemFonts.map((font) => font.family))
+        ])
+      )
   }, [])
 
   const handleContentFontFamily = (event: ChangeEvent<HTMLSelectElement>) => {
@@ -84,14 +85,11 @@ function Accessibility() {
   }
 
   const options = useMemo(() => {
-    return fonts.map((font) => {
-      const style: CSSProperties = { fontFamily: font }
-      return (
-        <option key={font} value={font} style={style}>
-          {font}
-        </option>
-      )
-    })
+    return fonts.map((font) => (
+      <option key={font} value={font} style={{ fontFamily: font }}>
+        {font}
+      </option>
+    ))
   }, [fonts])
 
   return (

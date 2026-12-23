@@ -100,8 +100,6 @@ export const {
   getGameSettings,
   kill: sendKill,
   notify,
-  openLoginPage: loginPage,
-  openSidInfoPage: sidInfoPage,
   quit: handleQuit,
   writeConfig
 } = window.api

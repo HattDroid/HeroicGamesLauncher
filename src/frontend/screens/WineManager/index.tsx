@@ -13,7 +13,7 @@ import {
   type TableColumn
 } from 'frontend/components/UI'
 import { VersionActions, VersionSize } from './versions'
-import { formatReleaseDate } from './formatReleaseDate'
+import { formatReleaseDate } from 'frontend/helpers/games'
 
 import { useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -21,11 +21,35 @@ import { wineDownloaderInfoStore } from 'frontend/helpers/electronStores'
 import { RefreshCw, Settings } from 'lucide-react'
 import type { Type, WineVersionInfo } from 'common/types'
 import SearchBar from 'frontend/components/UI/SearchBar'
-import WineManagerSettingsModal from './WineManagerSettingsModal'
+import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
+import { DownloadProtonToSteam } from 'frontend/screens/Settings/components/toggles'
+import { CustomWineProton } from 'frontend/screens/Settings/components/wine'
+import SettingsContext from 'frontend/screens/Settings/SettingsContext'
+import { useSettingsContext } from 'frontend/hooks/useSettingsContext'
 import { hasHelp } from 'frontend/hooks'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 
 const getReleases = () => wineDownloaderInfoStore.get('wine-releases', [])
+
+function SettingsDialog({ onClose }: { onClose: () => void }) {
+  const { t } = useTranslation()
+  const settings = useSettingsContext({ appName: 'default' })
+  if (!settings) return <></>
+
+  return (
+    <SettingsContext.Provider value={settings}>
+      <Modal onClose={onClose} showCloseButton>
+        <ModalHeader>{t('wine.manager.settings')}</ModalHeader>
+        <ModalContent className="wineManagerSettingsContent">
+          <div className="wineSettingsModalWrapper">
+            <CustomWineProton />
+            <DownloadProtonToSteam />
+          </div>
+        </ModalContent>
+      </Modal>
+    </SettingsContext.Provider>
+  )
+}
 
 export default function WineManager() {
   const { t, i18n } = useTranslation()
@@ -45,28 +69,13 @@ export default function WineManager() {
 
   const repositories: [Type, explanation: string][] = isLinux
     ? [
-        [
-          'Proton-CachyOS',
-          t('wineExplanation.proton-cachyos')
-        ],
-        [
-          'GE-Proton',
-          t('wineExplanation.proton-ge')
-        ]
+        ['Proton-CachyOS', t('wineExplanation.proton-cachyos')],
+        ['GE-Proton', t('wineExplanation.proton-ge')]
       ]
     : [
-        [
-          'Game-Porting-Toolkit',
-          t('wineExplanation.gpt')
-        ],
-        [
-          'Wine-Crossover',
-          t('wineExplanation.wine-crossover')
-        ],
-        [
-          'Wine-Staging-macOS',
-          t('wineExplanation.wine-staging-macos')
-        ]
+        ['Game-Porting-Toolkit', t('wineExplanation.gpt')],
+        ['Wine-Crossover', t('wineExplanation.wine-crossover')],
+        ['Wine-Staging-macOS', t('wineExplanation.wine-staging-macos')]
       ]
 
   const [repository, setRepository] = useState<string>(
@@ -100,7 +109,7 @@ export default function WineManager() {
               type="button"
               className="WineManager__version"
               onClick={() =>
-                window.api.openWebviewPage(wineVersion.release_notes_link)
+                window.api.openExternalUrl(wineVersion.release_notes_link)
               }
             >
               {wineVersion.version}
@@ -206,7 +215,7 @@ export default function WineManager() {
       </Panel>
 
       {showSettingsModal && (
-        <WineManagerSettingsModal onClose={() => setShowSettingsModal(false)} />
+        <SettingsDialog onClose={() => setShowSettingsModal(false)} />
       )}
     </div>
   )

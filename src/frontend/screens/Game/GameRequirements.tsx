@@ -32,86 +32,65 @@ function glyphFor(title: string) {
   return GLYPHS.find(({ match }) => match.test(title))?.glyph ?? MonitorPlay
 }
 
-const MISSING_VALUE = '-'
-
 function toItems(reqs: Reqs[], key: 'minimum' | 'recommended'): DetailItem[] {
   return reqs.map((req) => ({
     glyph: glyphFor(req.title),
     label: req.title,
-    value: req[key] || MISSING_VALUE
+    value: req[key] || '-'
   }))
-}
-
-function rowSpan(rows: number): CSSProperties {
-  return { '--requirements-rows': rows + 1 } as CSSProperties
 }
 
 function GameRequirements({ reqs }: Props) {
   const { t } = useTranslation('gamepage')
 
-  if (!reqs || !reqs.length) return null
+  if (!reqs?.length) return null
 
   // Other/Notes render as full-width panels
   const specs = reqs.filter(
-    (e) =>
-      e &&
-      e.title &&
-      !FULL_WIDTH_TITLES.includes(e.title) &&
-      (e.minimum || e.recommended)
+    (req) =>
+      req?.title &&
+      !FULL_WIDTH_TITLES.includes(req.title) &&
+      (req.minimum || req.recommended)
   )
+  const columns = [
+    { key: 'minimum', label: t('specs.minimum') },
+    { key: 'recommended', label: t('specs.recommended') }
+  ] as const
   const sections = [
-    {
-      row: reqs.find((e) => e?.title === REQS_OTHER_TITLE),
-      label: t('specs.other')
-    },
-    {
-      row: reqs.find((e) => e?.title === REQS_NOTES_TITLE),
-      label: t('specs.notes')
-    }
+    { title: REQS_OTHER_TITLE, label: t('specs.other') },
+    { title: REQS_NOTES_TITLE, label: t('specs.notes') }
   ]
-
-  const hasMinimum = specs.some((req) => req.minimum)
-  const hasRecommended = specs.some((req) => req.recommended)
 
   return (
     <div className="gameRequirements">
-      {hasMinimum && (
-        <section
-          className="gameRequirements__column gameRequirements__specs"
-          style={rowSpan(specs.length)}
-        >
-          <h3 className="gameRequirements__title">{t('specs.minimum')}</h3>
-          <DetailList
-            layout="inline"
-            items={toItems(specs, 'minimum')}
-            className="gameRequirements__list"
-          />
-        </section>
-      )}
-      {hasRecommended && (
-        <section
-          className="gameRequirements__column gameRequirements__specs"
-          style={rowSpan(specs.length)}
-        >
-          <h3 className="gameRequirements__title">{t('specs.recommended')}</h3>
-          <DetailList
-            layout="inline"
-            items={toItems(specs, 'recommended')}
-            className="gameRequirements__list"
-          />
-        </section>
-      )}
-      {sections.map(({ row, label }) =>
-        row?.minimum ? (
+      {columns
+        .filter(({ key }) => specs.some((req) => req[key]))
+        .map(({ key, label }) => (
           <section
-            key={row.title}
+            key={key}
+            className="gameRequirements__column gameRequirements__specs"
+            style={{ '--requirements-rows': specs.length + 1 } as CSSProperties}
+          >
+            <h3 className="gameRequirements__title">{label}</h3>
+            <DetailList
+              layout="inline"
+              items={toItems(specs, key)}
+              className="gameRequirements__list"
+            />
+          </section>
+        ))}
+      {sections.map(({ title, label }) => {
+        const text = reqs.find((req) => req?.title === title)?.minimum
+        return text ? (
+          <section
+            key={title}
             className="gameRequirements__column gameRequirements__section"
           >
             <h3 className="gameRequirements__title">{label}</h3>
-            <p className="gameRequirements__text">{row.minimum}</p>
+            <p className="gameRequirements__text">{text}</p>
           </section>
         ) : null
-      )}
+      })}
     </div>
   )
 }
