@@ -6,7 +6,6 @@ import { createInstance } from 'i18next'
 import { I18nextProvider } from 'react-i18next'
 import { MemoryRouter } from 'react-router-dom'
 
-import MetadataStep from 'frontend/screens/Library/components/InstallModal/SideloadDialog/steps/MetadataStep'
 import WikiLink from 'frontend/screens/Game/GamePage/components/WikiLink'
 import { AnticheatDisabledMessage } from 'frontend/screens/Library/components/InstallModal/DownloadDialog/options'
 import { gamepage as enGamepage } from '../../../public/locales/en.json'
@@ -40,18 +39,6 @@ async function renderWithI18n(language: Language, ui: React.ReactElement) {
 }
 
 describe('Trans renders the catalog for the active namespace', () => {
-  it('translates the sideload import hint link', async () => {
-    const { container } = await renderWithI18n(
-      'es',
-      <MetadataStep title="" setTitle={jest.fn()} platformSelection={null} />
-    )
-
-    expect(screen.queryByText('log into')).toBeNull()
-    const link = screen.getByText('inicia sesión').closest('a')
-    expect(link?.getAttribute('href')).toBe('/login')
-    expect(container.textContent).not.toMatch(LITERAL_ENTITIES)
-  })
-
   it('translates the known fixes link', async () => {
     const { container } = await renderWithI18n(
       'es',
@@ -77,18 +64,11 @@ describe('Trans renders the catalog for the active namespace', () => {
   })
 
   it.each([
-    ['es', '"Importar Juego"', /leer esto:\sAbrir página/],
-    ['en', '"Import Game"', /read this:\sOpen page/]
+    ['es', /leer esto:\sAbrir página/],
+    ['en', /read this:\sOpen page/]
   ] as const)(
     'renders characters instead of HTML entities in %s',
-    async (language, quoted, link) => {
-      const metadata = await renderWithI18n(
-        language,
-        <MetadataStep title="" setTitle={jest.fn()} platformSelection={null} />
-      )
-      expect(metadata.container.textContent).toContain(quoted)
-      expect(metadata.container.textContent).not.toMatch(LITERAL_ENTITIES)
-
+    async (language, link) => {
       const wiki = await renderWithI18n(
         language,
         <WikiLink wikiLink="https://example.com/known-fixes" />

@@ -1,5 +1,11 @@
 import { parseFeed } from '../discounts/free_games'
 
+jest.mock('backend/ipc', () => ({
+  addHandler: jest.fn(),
+  addListener: jest.fn(),
+  sendFrontendMessage: jest.fn()
+}))
+
 const entry = `<entry>
   <id>https://feed.eikowagenknecht.com/lootscraper/11129</id>
   <title>Epic Games (Game, PC) - Fortune &amp; Seller</title>
