@@ -15,11 +15,9 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
   const { t } = useTranslation('gamepage')
   const { runner, is, statusContext } = useContext(GameContext)
 
-  function getInstallLabel(
-    is_installed: boolean,
-    notAvailable?: boolean,
-    statusContext?: string
-  ): React.ReactNode {
+  const { is_installed } = gameInfo
+
+  function getInstallLabel(): React.ReactNode {
     const { eta, bytes, percent } = progress
 
     if (runner === 'gog' && is.notInstallable) {
@@ -30,7 +28,7 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
       return t('status.this-game-uses-third-party')
     }
 
-    if (notAvailable) {
+    if (is.notAvailable) {
       return t('status.gameNotAvailable')
     }
 
@@ -105,11 +103,7 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
     return t('status.notinstalled')
   }
 
-  const label = getInstallLabel(
-    gameInfo.is_installed,
-    is.notAvailable,
-    statusContext
-  )
+  const label = getInstallLabel()
   const moveHasProgress = progress.percent !== undefined && !!progress.bytes
   // A Steam move shows the animated "preparing" bar until the copy reports.
   const preparingMove = is.moving && runner === 'steam' && !moveHasProgress

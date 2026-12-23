@@ -8,7 +8,7 @@ import GameContext from '../../GameContext'
 import GameSubMenu from '../../GameSubMenu'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import GameRequirements from '../../GameRequirements'
-import GameChangeLog from '../../GameChangeLog'
+import { RemoteHtml } from 'frontend/components/UI/RemoteHtml'
 import ModifyInstallModal from 'frontend/screens/Game/ModifyInstallModal'
 import {
   SIDELOAD_PRESETS,
@@ -146,13 +146,16 @@ const DotsMenu = ({ gameInfo, handleUpdate }: DotsMenuProps) => {
       )}
 
       {gameExtraInfo?.changelog && showChangelog && (
-        <GameChangeLog
-          title={gameInfo.overrides?.title || gameInfo.title}
-          changelog={gameExtraInfo.changelog}
-          backdropClick={() => {
-            setShowChangelog(false)
-          }}
-        />
+        <Modal showCloseButton onClose={() => setShowChangelog(false)}>
+          <ModalHeader>
+            {t('game.changelogFor', {
+              gameTitle: gameInfo.overrides?.title || gameInfo.title
+            })}
+          </ModalHeader>
+          <ModalContent className="changelogModalContent">
+            <RemoteHtml html={gameExtraInfo.changelog} />
+          </ModalContent>
+        </Modal>
       )}
     </>
   )

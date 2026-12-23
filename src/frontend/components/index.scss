@@ -2888,34 +2888,24 @@ body.gamepad-active
 
 .DetailList__row {
   display: grid;
-  grid-template-areas:
-    'icon label'
-    'icon value';
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: var(--space-sm-fixed);
-  row-gap: var(--space-2xs-fixed);
-  align-items: start;
-  padding: var(--space-md-fixed) 0;
+  grid-template-areas: 'icon label value';
+  grid-template-columns: auto fit-content(50%) minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--space-md-fixed);
+  padding: var(--space-sm-fixed) 0;
   text-align: start;
   border-bottom: 1px solid var(--panel-divider);
   min-width: 0;
 }
 
 .DetailList:not(.DetailList--withIcons) .DetailList__row {
-  grid-template-areas:
-    'label'
-    'value';
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'label value';
+  grid-template-columns: fit-content(50%) minmax(0, 1fr);
 }
 
 .DetailList--cols-1 .DetailList__row:first-child,
 .DetailList--cols-2 .DetailList__row:nth-child(-n + 2) {
   padding-top: 0;
-}
-
-.DetailList--cols-1 .DetailList__row:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
 }
 
 .DetailList__row--clickable {
@@ -2957,29 +2947,8 @@ body.gamepad-active
   font-weight: var(--regular);
   color: var(--on-panel);
   overflow-wrap: anywhere;
-  transition: color 150ms ease;
-}
-
-.DetailList--inline .DetailList__row {
-  grid-template-areas: 'icon label value';
-  grid-template-columns: auto fit-content(50%) minmax(0, 1fr);
-  align-items: baseline;
-  column-gap: var(--space-md-fixed);
-  padding-block: var(--space-sm-fixed);
-}
-
-.DetailList--inline:not(.DetailList--withIcons) .DetailList__row {
-  grid-template-areas: 'label value';
-  grid-template-columns: fit-content(50%) minmax(0, 1fr);
-}
-
-.DetailList--inline .DetailList__value {
   text-align: end;
-}
-
-.DetailList--inline.DetailList--cols-1 .DetailList__row:last-child {
-  border-bottom: 1px solid var(--panel-divider);
-  padding-bottom: var(--space-sm-fixed);
+  transition: color 150ms ease;
 }
 
 .EmptyState {

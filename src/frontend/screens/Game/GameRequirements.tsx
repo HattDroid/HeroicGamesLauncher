@@ -73,7 +73,6 @@ function GameRequirements({ reqs }: Props) {
           >
             <h3 className="gameRequirements__title">{label}</h3>
             <DetailList
-              layout="inline"
               items={toItems(specs, key)}
               className="gameRequirements__list"
             />

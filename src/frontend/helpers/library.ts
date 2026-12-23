@@ -63,9 +63,7 @@ export async function install({
       path: installPath,
       t,
       progress,
-      showDialogModal,
-      api: window.api,
-      storage
+      showDialogModal
     })
   }
 

@@ -114,8 +114,10 @@ export default function SideloadDialog({
   const [launchFullScreen, setLaunchFullScreen] = useState(false)
   const [imageUrl, setImageUrl] = useState('')
   const [heroUrl, setHeroUrl] = useState('')
-  const [app_name, setApp_name] = useState(
-    preset ? getSideloadPresetAppName(preset) : (appName ?? '')
+  const [app_name] = useState(() =>
+    preset
+      ? getSideloadPresetAppName(preset)
+      : appName || crypto.randomUUID().replaceAll('-', '')
   )
   const [runningSetup, setRunningSetup] = useState(false)
   const [gameInfo, setGameInfo] = useState<Partial<GameInfo>>({})
@@ -213,17 +215,11 @@ export default function SideloadDialog({
       return
     }
 
-    if (preset) {
-      setApp_name(getSideloadPresetAppName(preset))
-      if (preset.web) {
-        setGameUrl(preset.web.url)
-        setCustomUserAgent(preset.web.userAgent ?? '')
-        setLaunchFullScreen(preset.web.launchFullScreen ?? false)
-      }
-      return
+    if (preset?.web) {
+      setGameUrl(preset.web.url)
+      setCustomUserAgent(preset.web.userAgent ?? '')
+      setLaunchFullScreen(preset.web.launchFullScreen ?? false)
     }
-
-    setApp_name(crypto.randomUUID().replaceAll('-', ''))
     // Only run on mount: the dialog is remounted for every new app/preset.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

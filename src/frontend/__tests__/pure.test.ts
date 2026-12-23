@@ -53,7 +53,7 @@ import {
   isWineVersionListed,
   repickWineVersion,
   selectDefaultWineVersion
-} from '../screens/Library/components/InstallModal/WineSelector/selectDefaultWineVersion'
+} from '../screens/Library/components/InstallModal/wineVersions'
 import { translation as en } from '../../../public/locales/en.json'
 import {
   resolveSettingsSearchEntries,

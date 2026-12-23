@@ -77,7 +77,6 @@ function ConsoleModeButton() {
       size="md"
       icon={<Tv size={16} strokeWidth={2} aria-hidden />}
       onClick={handleClick}
-      data-tour="library-console-mode"
     >
       {t('sidebar.console')}
     </Button>
@@ -94,7 +93,6 @@ export function AddGameButton() {
       size="md"
       icon={<Plus size={16} strokeWidth={2} aria-hidden />}
       onClick={handleAddGameButtonClick}
-      data-tour="library-add-game"
     >
       {t('add_game')}
     </Button>
@@ -105,8 +103,6 @@ type Props = {
   title?: ReactNode | string
   children: ReactNode
   className?: string
-  buttonClass?: string
-  dataTour?: string
 }
 
 const FOCUSABLE_SELECTOR =
@@ -162,13 +158,7 @@ function findNext(
     .sort((a, b) => a.dx - b.dx)[0]?.item
 }
 
-function Dropdown({
-  title,
-  children,
-  className,
-  buttonClass,
-  dataTour
-}: Props) {
+function Dropdown({ title, children, className }: Props) {
   const [isExpanded, setIsExpanded] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -255,8 +245,7 @@ function Dropdown({
       <button
         ref={buttonRef}
         type="button"
-        className={`dropdownButton ${buttonClass ? buttonClass : ''}`}
-        data-tour={dataTour}
+        className="dropdownButton pill"
         aria-expanded={isExpanded}
         aria-controls={menuId}
         onClick={() => setIsExpanded((expanded) => !expanded)}
@@ -317,9 +306,7 @@ function CategoryFilter() {
 
   return (
     <Dropdown
-      buttonClass="pill"
       className="categoriesFilter"
-      dataTour="library-categories"
       title={
         <>
           <Icon glyph={LayoutGrid} size="md" />
@@ -529,7 +516,6 @@ function LibraryFilters() {
 
   return (
     <Dropdown
-      buttonClass="pill"
       title={
         <>
           <Icon glyph={SlidersHorizontal} size="md" />
@@ -544,7 +530,6 @@ function LibraryFilters() {
         </>
       }
       className="libraryFilters"
-      dataTour="library-filters"
     >
       <FilterSection label={t('stores')}>
         <FilterOptionList>
@@ -691,19 +676,19 @@ const ActionIcons = React.memo(function ActionIcons() {
   const buttons = [
     layout === 'grid'
       ? {
-          tour: 'library-view-toggle',
+          key: 'view-toggle',
           label: t('library.toggleLayout.list'),
           glyph: List,
           onClick: () => handleLayout('list')
         }
       : {
-          tour: 'library-view-toggle',
+          key: 'view-toggle',
           label: t('library.toggleLayout.grid'),
           glyph: LayoutGrid,
           onClick: () => handleLayout('grid')
         },
     {
-      tour: 'library-sort-az',
+      key: 'sort-az',
       label: sortDescending
         ? t('library.sortDescending')
         : t('library.sortAscending'),
@@ -711,7 +696,7 @@ const ActionIcons = React.memo(function ActionIcons() {
       onClick: () => setSortDescending(!sortDescending)
     },
     {
-      tour: 'library-sort-installed',
+      key: 'sort-installed',
       label: t('library.sortByStatus'),
       glyph: HardDrive,
       onClick: () => setSortInstalled(!sortInstalled),
@@ -720,7 +705,7 @@ const ActionIcons = React.memo(function ActionIcons() {
         : { fillOpacity: 0 }
     },
     {
-      tour: 'library-alphabet-toggle',
+      key: 'alphabet-toggle',
       label: showAlphabetFilter
         ? t('library.hideAlphabetFilter')
         : t('library.showAlphabetFilter'),
@@ -728,7 +713,7 @@ const ActionIcons = React.memo(function ActionIcons() {
       onClick: onToggleAlphabetFilter
     },
     {
-      tour: 'library-refresh',
+      key: 'refresh',
       label: t('generic.library.refresh'),
       glyph: RefreshCw,
       onClick: handleRefresh,
@@ -738,12 +723,11 @@ const ActionIcons = React.memo(function ActionIcons() {
 
   return (
     <div className="ActionIcons" data-tour="library-actions">
-      {buttons.map(({ tour, label, glyph, onClick, icon, active }) => (
-        <Tooltip key={tour} content={label} asChild>
+      {buttons.map(({ key, label, glyph, onClick, icon, active }) => (
+        <Tooltip key={key} content={label} asChild>
           <button
             aria-label={label}
             className={classNames({ active })}
-            data-tour={tour}
             onClick={onClick}
           >
             <Icon
@@ -761,7 +745,7 @@ const ActionIcons = React.memo(function ActionIcons() {
 
 export default React.memo(function LibraryHeader() {
   return (
-    <div className="libraryHeader" data-tour="library-header">
+    <div className="libraryHeader">
       <div className="libraryToolbar">
         <div className="Header">
           <div className="Header__search">

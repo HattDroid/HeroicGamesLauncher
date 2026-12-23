@@ -32,30 +32,6 @@ jest.mock('frontend/components/UI/Button', () => ({
     )
 }))
 
-jest.mock('frontend/components/UI/HorizontalSelector', () => ({
-  __esModule: true,
-  default: ({
-    options
-  }: {
-    options: Array<{ title: string; onClick: () => void }>
-  }) =>
-    mockReact.createElement(
-      'div',
-      null,
-      options.map((option) =>
-        mockReact.createElement(
-          'button',
-          {
-            type: 'button',
-            key: option.title,
-            onClick: option.onClick
-          },
-          option.title
-        )
-      )
-    )
-}))
-
 describe('InstallationStep', () => {
   const handleRunExe = jest.fn()
   const onSkip = jest.fn()
@@ -93,7 +69,7 @@ describe('InstallationStep', () => {
   it('runs the installer from the idle state', () => {
     renderStep(false)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Run installer' }))
+    fireEvent.click(screen.getByRole('button', { name: /^Run installer/ }))
     expect(handleRunExe).toHaveBeenCalledTimes(1)
   })
 })

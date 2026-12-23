@@ -16,6 +16,9 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import fallbackImage from 'frontend/assets/fallback_card.jpg'
 import classNames from 'classnames'
+import type { TFunction } from 'i18next'
+import type { ContextType } from 'frontend/types'
+import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
 type Props = {
   gameInfo: GameInfo
@@ -24,13 +27,30 @@ type Props = {
 
 type SgdbTarget = 'cover' | 'square' | null
 
-export default function EditGameDialog({ gameInfo, backdropClick }: Props) {
+/** Tells that images can only be searched with a key, and where it goes */
+export function SgdbKeyHint({ onLeave }: { onLeave: () => void }) {
   const { t } = useTranslation('gamepage')
   const navigate = useNavigate()
-  const goToAdvancedSettings = () => {
-    backdropClick()
-    navigate('/settings/advanced')
-  }
+
+  return (
+    <Alert variant="warning">
+      {t('edit-game.sgdb.no-key-prefix')}{' '}
+      <a
+        {...pressable(() => {
+          onLeave()
+          navigate('/settings/advanced')
+        })}
+        className="sgdbWarningLink"
+      >
+        {t('edit-game.sgdb.no-key-link')}
+      </a>
+      .
+    </Alert>
+  )
+}
+
+function EditGameDialog({ gameInfo, backdropClick }: Props) {
+  const { t } = useTranslation('gamepage')
   const [title, setTitle] = useState(
     gameInfo.overrides?.title || gameInfo.title
   )
@@ -125,20 +145,7 @@ export default function EditGameDialog({ gameInfo, backdropClick }: Props) {
               />
             ))}
           </details>
-          {!hasSgdbKey && (
-            <Alert variant="warning">
-              {t('edit-game.sgdb.no-key-prefix')}{' '}
-              <a
-                role="button"
-                tabIndex={0}
-                onClick={goToAdvancedSettings}
-                className="sgdbWarningLink"
-              >
-                {t('edit-game.sgdb.no-key-link')}
-              </a>
-              .
-            </Alert>
-          )}
+          {!hasSgdbKey && <SgdbKeyHint onLeave={backdropClick} />}
           {sgdbTarget && (
             <SteamGridDBPicker
               initialTitle={title}
@@ -186,4 +193,28 @@ export default function EditGameDialog({ gameInfo, backdropClick }: Props) {
       </ModalFooter>
     </div>
   )
+}
+
+/** Sideloaded games are edited where they were added, the others in a dialog */
+export function openEditGame(
+  gameInfo: GameInfo,
+  showDialogModal: ContextType['showDialogModal'],
+  t: TFunction<'gamepage'>
+) {
+  const { app_name: appName, runner } = gameInfo
+  if (runner === 'sideload') {
+    openInstallGameModal({ appName, runner, gameInfo })
+    return
+  }
+
+  showDialogModal({
+    showDialog: true,
+    title: t('edit-game.title'),
+    message: (
+      <EditGameDialog
+        gameInfo={gameInfo}
+        backdropClick={() => showDialogModal({ showDialog: false })}
+      />
+    )
+  })
 }

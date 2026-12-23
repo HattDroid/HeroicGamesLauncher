@@ -12,9 +12,8 @@ import UninstallModal from 'frontend/components/UI/UninstallModal'
 import SteamMoveModal from './SteamMoveModal'
 import { steamCompatdataPrefix } from 'common/steamPrefix'
 import GameContext from '../GameContext'
-import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 import useGlobalState from 'frontend/state/GlobalStateV2'
-import EditGameDialog from 'frontend/components/UI/EditGameDialog'
+import { openEditGame } from 'frontend/components/UI/EditGameDialog'
 
 import {
   ArrowUpCircle,
@@ -188,24 +187,6 @@ export default function GamesSubmenu({
     setHasShortcuts(!hasShortcuts)
   }
 
-  function handleEdit() {
-    if (isSideloaded) {
-      openInstallGameModal({ appName, runner, gameInfo })
-      return
-    }
-
-    showDialogModal({
-      showDialog: true,
-      title: t('edit-game.title'),
-      message: (
-        <EditGameDialog
-          gameInfo={gameInfo}
-          backdropClick={() => showDialogModal({ showDialog: false })}
-        />
-      )
-    })
-  }
-
   async function handleEosOverlay() {
     setEosOverlayRefresh(true)
     try {
@@ -314,7 +295,10 @@ export default function GamesSubmenu({
       <div className="submenu">
         {isInstalled && (
           <>
-            <MenuItem glyph={Pencil} onClick={handleEdit}>
+            <MenuItem
+              glyph={Pencil}
+              onClick={() => openEditGame(gameInfo, showDialogModal, t)}
+            >
               {isSideloaded ? t('button.sideload.edit') : t('button.edit-game')}
             </MenuItem>
             <MenuItem glyph={ExternalLink} onClick={handleShortcuts}>

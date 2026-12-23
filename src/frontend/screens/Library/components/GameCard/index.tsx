@@ -56,7 +56,7 @@ import fallBackImage from 'frontend/assets/fallback_card.jpg'
 import { formatSize } from 'common/format'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import useGlobalState from 'frontend/state/GlobalStateV2'
-import EditGameDialog from 'frontend/components/UI/EditGameDialog'
+import { openEditGame } from 'frontend/components/UI/EditGameDialog'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
 interface Card {
@@ -366,24 +366,6 @@ const FullGameCard = ({
 
   const isSideloaded = runner === 'sideload'
 
-  const handleEdit = () => {
-    if (isSideloaded) {
-      openInstallGameModal({ appName, runner, gameInfo })
-      return
-    }
-
-    showDialogModal({
-      showDialog: true,
-      title: t('edit-game.title'),
-      message: (
-        <EditGameDialog
-          gameInfo={gameInfo}
-          backdropClick={() => showDialogModal({ showDialog: false })}
-        />
-      )
-    })
-  }
-
   const getItems = (): Item[] => [
     {
       // remove from install queue
@@ -424,7 +406,7 @@ const FullGameCard = ({
       // cancel installation/update
       label: t('button.cancel'),
       onclick: play,
-      show: isInstalling || isUpdating,
+      show: isInstalling,
       icon: <Icon glyph={X} size="md" />
     },
     {
@@ -449,7 +431,7 @@ const FullGameCard = ({
     },
     {
       label: isSideloaded ? t('button.sideload.edit') : t('edit-game.title'),
-      onclick: handleEdit,
+      onclick: () => openEditGame(gameInfo, showDialogModal, t),
       show: true,
       icon: <Icon glyph={Pencil} size="md" />
     },

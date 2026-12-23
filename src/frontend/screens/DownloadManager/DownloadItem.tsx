@@ -129,8 +129,6 @@ export default function DownloadItem({
         t,
         progress,
         showDialogModal,
-        api: window.api,
-        storage: localStorage,
         queued: waitingPaused,
         isUpdate: type === 'update'
       })

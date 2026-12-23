@@ -254,14 +254,12 @@ export interface DetailItem {
 interface DetailListProps {
   items: DetailItem[]
   columns?: 1 | 2
-  layout?: 'stacked' | 'inline'
   className?: string
 }
 
 export function DetailList({
   items,
   columns = 1,
-  layout = 'stacked',
   className
 }: DetailListProps) {
   if (!items.length) {
@@ -275,7 +273,6 @@ export function DetailList({
       className={classNames(
         'DetailList',
         `DetailList--cols-${columns}`,
-        `DetailList--${layout}`,
         className,
         {
           'DetailList--withIcons': hasIcons

@@ -13,7 +13,7 @@ import { removeSpecialcharacters } from 'frontend/helpers'
 import { TriangleAlert } from 'lucide-react'
 import { WineVersionListItem } from 'frontend/screens/Settings/components/WineVersionSelector'
 import { useAwaited } from 'frontend/hooks'
-import { repickWineVersion } from './selectDefaultWineVersion'
+import { repickWineVersion } from './wineVersions'
 
 type Props = {
   setWineVersion: (newVersion: WineInstallation | undefined) => void

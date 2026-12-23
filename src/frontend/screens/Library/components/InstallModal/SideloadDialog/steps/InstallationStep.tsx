@@ -2,7 +2,8 @@ import { useTranslation } from 'react-i18next'
 import { LoaderCircle, MonitorDown, SkipForward } from 'lucide-react'
 import Button from 'frontend/components/UI/Button'
 import { Icon, LogPanel } from 'frontend/components/UI'
-import HorizontalSelector from 'frontend/components/UI/HorizontalSelector'
+import { pressable } from 'frontend/helpers/pressable'
+import { Panel } from 'frontend/components/UI/layout'
 import useInstallerLog from '../useInstallerLog'
 
 type Props = {
@@ -58,24 +59,39 @@ export default function InstallationStep({
     )
   }
 
+  const options = [
+    {
+      glyph: MonitorDown,
+      title: t('button.run-installer.title'),
+      subtitle: t('button.run-installer.subtitle'),
+      onClick: handleRunExe
+    },
+    {
+      glyph: SkipForward,
+      title: t('button.skip-installer.title'),
+      subtitle: t('button.skip-installer.subtitle'),
+      onClick: onSkip
+    }
+  ]
+
   return (
     <div className="sideloadInstallation">
-      <HorizontalSelector
-        options={[
-          {
-            icon: <Icon glyph={MonitorDown} size="xl" />,
-            title: t('button.run-installer.title'),
-            subtitle: t('button.run-installer.subtitle'),
-            onClick: handleRunExe
-          },
-          {
-            icon: <Icon glyph={SkipForward} size="xl" />,
-            title: t('button.skip-installer.title'),
-            subtitle: t('button.skip-installer.subtitle'),
-            onClick: onSkip
-          }
-        ]}
-      />
+      <div className="HorizontalSelector">
+        {options.map(({ glyph, title, subtitle, onClick }) => (
+          <Panel
+            key={title}
+            padding="lg"
+            className="HorizontalSelector__option"
+            {...pressable(onClick)}
+          >
+            <span className="HorizontalSelector__icon">
+              <Icon glyph={glyph} size="xl" />
+            </span>
+            <span className="HorizontalSelector__title">{title}</span>
+            <span className="HorizontalSelector__subtitle">{subtitle}</span>
+          </Panel>
+        ))}
+      </div>
     </div>
   )
 }

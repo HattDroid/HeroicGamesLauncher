@@ -15,7 +15,6 @@ import {
   RefreshOptions,
   WikiInfo,
   ExtraInfo,
-  Status,
   InstallInfo
 } from 'common/types'
 import { NileLoginData, NileRegisterData } from 'common/types/nile'
@@ -298,15 +297,12 @@ export interface GameContextType {
     playing: boolean
     queued: boolean
     reparing: boolean
-    sideloaded: boolean
     syncing: boolean
     uninstalling: boolean
     updating: boolean
     win: boolean
-    notPlayableOffline: boolean
   }
   statusContext?: string
-  status: Status | undefined
   wikiInfo: WikiInfo | null
 }
 

@@ -55,7 +55,6 @@ interface IconProps {
   label?: string
   fill?: string
   fillOpacity?: number
-  'data-tour'?: string
 }
 
 export function Icon({
@@ -65,8 +64,7 @@ export function Icon({
   className,
   label,
   fill = 'none',
-  fillOpacity,
-  'data-tour': dataTour
+  fillOpacity
 }: IconProps) {
   return (
     <Glyph
@@ -75,7 +73,6 @@ export function Icon({
       strokeWidth={strokeWidth ?? DEFAULT_STROKE}
       fill={fill}
       {...(fillOpacity === undefined ? {} : { fillOpacity })}
-      {...(dataTour === undefined ? {} : { 'data-tour': dataTour })}
       aria-hidden={label ? undefined : true}
       aria-label={label}
     />

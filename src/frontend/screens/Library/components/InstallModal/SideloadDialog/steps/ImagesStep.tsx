@@ -1,15 +1,14 @@
+import { SgdbKeyHint } from 'frontend/components/UI/EditGameDialog'
 import { useEffect, useState } from 'react'
 import classNames from 'classnames'
 import {
   CachedImage,
   SteamGridDBPicker,
-  Alert,
   Icon,
   SectionHeader
 } from 'frontend/components/UI'
 import { Folder, LoaderCircle, Search } from 'lucide-react'
 import fallbackImage from 'frontend/assets/fallback_card.jpg'
-import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { TextInputWithIconField } from 'frontend/components/UI/fields'
 import { pressable } from 'frontend/helpers/pressable'
@@ -47,12 +46,6 @@ export default function ImagesStep({
   const [searching, setSearching] = useState(false)
   const [imageLoading, setImageLoading] = useState(false)
   const [sgdbTarget, setSgdbTarget] = useState<'cover' | 'square' | null>(null)
-
-  const navigate = useNavigate()
-  const goToAdvancedSettings = () => {
-    backdropClick()
-    navigate('/settings/advanced')
-  }
 
   useEffect(() => {
     searchImage()
@@ -128,20 +121,7 @@ export default function ImagesStep({
           title={t('sideload.images.heading')}
           subtitle={t('sideload.images.subheading')}
         />
-        {!hasSgdbKey && (
-          <Alert variant="warning">
-            {t('edit-game.sgdb.no-key-prefix')}{' '}
-            <a
-              role="button"
-              tabIndex={0}
-              onClick={goToAdvancedSettings}
-              className="sgdbWarningLink"
-            >
-              {t('edit-game.sgdb.no-key-link')}
-            </a>
-            .
-          </Alert>
-        )}
+        {!hasSgdbKey && <SgdbKeyHint onLeave={backdropClick} />}
         <div className="sideloadImagesForm">
           <TextInputWithIconField
             label={t('sideload.info.image-hint')}

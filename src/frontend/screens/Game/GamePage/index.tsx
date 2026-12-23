@@ -500,15 +500,12 @@ function GamePageContent({
       playing: isPlaying,
       queued: isQueued,
       reparing: status === 'repairing',
-      sideloaded: runner === 'sideload',
       syncing: status === 'syncing-saves',
       uninstalling: status === 'uninstalling',
       updating: isUpdating,
-      win: isWin,
-      notPlayableOffline
+      win: isWin
     },
     statusContext,
-    status,
     wikiInfo
   }
 

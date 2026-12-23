@@ -2,27 +2,6 @@ import type { TFunction } from 'i18next'
 import type { ButtonOptions, InstallProgress, Status } from 'common/types'
 import type { DialogModalOptions } from 'frontend/types'
 
-type StopInstallationCancelApi = {
-  cancelDownload: (removeDownloaded: boolean) => unknown
-  cancelQueuedDownload: (appName: string, removeDownloaded: boolean) => unknown
-}
-
-function getStopInstallationCancel(
-  appName: string,
-  api: StopInstallationCancelApi,
-  queued: boolean
-) {
-  return (removeDownloaded: boolean) =>
-    queued
-      ? api.cancelQueuedDownload(appName, removeDownloaded)
-      : api.cancelDownload(removeDownloaded)
-}
-
-type StopInstallationStorage = {
-  setItem: (key: string, value: string) => void
-  removeItem: (key: string) => void
-}
-
 type StopInstallationActions = {
   cancel: (removeDownloaded: boolean) => void
   keepProgress: () => void
@@ -96,8 +75,6 @@ export function openStopInstallationDialog({
   t,
   progress,
   showDialogModal,
-  api,
-  storage,
   queued = false,
   isUpdate = false
 }: {
@@ -106,8 +83,6 @@ export function openStopInstallationDialog({
   t: TFunction<'gamepage'>
   progress: InstallProgress
   showDialogModal: (options: DialogModalOptions) => void
-  api: StopInstallationCancelApi
-  storage: StopInstallationStorage
   queued?: boolean
   isUpdate?: boolean
 }): void {
@@ -116,13 +91,16 @@ export function openStopInstallationDialog({
       t,
       progress,
       {
-        cancel: getStopInstallationCancel(appName, api, queued),
+        cancel: (removeDownloaded) =>
+          queued
+            ? window.api.cancelQueuedDownload(appName, removeDownloaded)
+            : window.api.cancelDownload(removeDownloaded),
         keepProgress: () =>
-          storage.setItem(
+          localStorage.setItem(
             appName,
             JSON.stringify({ ...progress, folder: path })
           ),
-        removeProgress: () => storage.removeItem(appName)
+        removeProgress: () => localStorage.removeItem(appName)
       },
       queued,
       isUpdate

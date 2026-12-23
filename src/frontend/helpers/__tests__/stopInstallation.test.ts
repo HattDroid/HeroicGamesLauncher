@@ -1,4 +1,5 @@
 import i18next from 'i18next'
+import type { DialogModalOptions } from 'frontend/types'
 import {
   getStopInstallationDialog,
   openStopInstallationDialog,
@@ -91,85 +92,73 @@ describe('getStopInstallationDialog', () => {
 })
 
 describe('openStopInstallationDialog', () => {
-  const makeApi = () => ({
+  const api = {
     cancelDownload: jest.fn(),
     cancelQueuedDownload: jest.fn()
+  }
+
+  beforeEach(() => {
+    jest.clearAllMocks()
+    localStorage.clear()
+    Object.assign(window, { api })
   })
 
-  const makeStorage = () => ({
-    setItem: jest.fn(),
-    removeItem: jest.fn()
-  })
-
-  const open = (
-    queued: boolean,
-    progress: Progress,
-    api = makeApi(),
-    storage = makeStorage()
-  ) => {
-    const dialogs: Array<ReturnType<typeof getStopInstallationDialog>> = []
-
+  const open = (queued: boolean, progress: Progress) => {
+    const showDialogModal = jest.fn<void, [DialogModalOptions]>()
     openStopInstallationDialog({
       appName: 'game',
       path: '/games/game',
       t,
       progress,
-      showDialogModal: (options) => dialogs.push(options),
-      api,
-      storage,
+      showDialogModal,
       queued
     })
-
-    return { dialog: dialogs[0], api, storage }
+    return showDialogModal.mock.calls[0][0]
   }
 
   it('cancels the running download with the matching flag and keeps/removes progress', () => {
     const kept = open(false, baseProgress)
-    kept.dialog.buttons?.[1].onClick?.()
+    kept.buttons?.[1].onClick?.()
 
-    expect(kept.api.cancelDownload).toHaveBeenCalledWith(false)
-    expect(kept.api.cancelQueuedDownload).not.toHaveBeenCalled()
-    expect(kept.storage.setItem).toHaveBeenCalledWith(
-      'game',
-      expect.stringContaining('/games/game')
-    )
+    expect(api.cancelDownload).toHaveBeenLastCalledWith(false)
+    expect(localStorage.getItem('game')).toContain('/games/game')
 
     const deleted = open(false, baseProgress)
-    deleted.dialog.buttons?.[2].onClick?.()
+    deleted.buttons?.[2].onClick?.()
 
-    expect(deleted.api.cancelDownload).toHaveBeenCalledWith(true)
-    expect(deleted.storage.removeItem).toHaveBeenCalledWith('game')
+    expect(api.cancelDownload).toHaveBeenLastCalledWith(true)
+    expect(api.cancelQueuedDownload).not.toHaveBeenCalled()
+    expect(localStorage.getItem('game')).toBeNull()
   })
 
   it('cancels a queued download by name with the matching flag', () => {
     const kept = open(true, baseProgress)
-    kept.dialog.buttons?.[1].onClick?.()
+    kept.buttons?.[1].onClick?.()
 
-    expect(kept.api.cancelQueuedDownload).toHaveBeenCalledWith('game', false)
-    expect(kept.api.cancelDownload).not.toHaveBeenCalled()
+    expect(api.cancelQueuedDownload).toHaveBeenLastCalledWith('game', false)
 
     const deleted = open(true, baseProgress)
-    deleted.dialog.buttons?.[2].onClick?.()
+    deleted.buttons?.[2].onClick?.()
 
-    expect(deleted.api.cancelQueuedDownload).toHaveBeenCalledWith('game', true)
+    expect(api.cancelQueuedDownload).toHaveBeenLastCalledWith('game', true)
+    expect(api.cancelDownload).not.toHaveBeenCalled()
   })
 
   it('removes a queued download without progress without deleting files', () => {
     const noProgress: Progress = { eta: '', percent: 0, bytes: undefined }
-    const result = open(true, noProgress)
+    localStorage.setItem('game', 'kept')
+    const dialog = open(true, noProgress)
 
-    expect(result.dialog.title).toBe('Remove from queue')
-    result.dialog.buttons?.[1].onClick?.()
+    expect(dialog.title).toBe('Remove from queue')
+    dialog.buttons?.[1].onClick?.()
 
-    expect(result.api.cancelQueuedDownload).toHaveBeenCalledWith('game', false)
-    expect(result.api.cancelDownload).not.toHaveBeenCalled()
-    expect(result.storage.setItem).not.toHaveBeenCalled()
-    expect(result.storage.removeItem).not.toHaveBeenCalled()
+    expect(api.cancelQueuedDownload).toHaveBeenCalledWith('game', false)
+    expect(api.cancelDownload).not.toHaveBeenCalled()
+    expect(localStorage.getItem('game')).toBe('kept')
   })
 
   it('tags the dialog with the installing app name', () => {
-    const result = open(false, baseProgress)
-    expect(result.dialog.stopInstallAppName).toBe('game')
+    expect(open(false, baseProgress).stopInstallAppName).toBe('game')
   })
 })
 

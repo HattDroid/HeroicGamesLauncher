@@ -79,7 +79,6 @@ const AlphabetFilter: React.FC = () => {
   return (
     <div
       className="alphabet-filter-container"
-      data-tour="library-alphabet-filter"
       role="toolbar"
       aria-label={t('library.alphabetFilter')}
       onKeyDown={handleKeyDown}

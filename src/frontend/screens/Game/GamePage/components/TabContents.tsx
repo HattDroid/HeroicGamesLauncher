@@ -206,7 +206,7 @@ export const CompatibilityInfo = ({ gameInfo }: CompatibilityInfoProps) => {
 
   return (
     <Panel tone="glass" className="compatibilityInfo">
-      <DetailList layout="inline" items={items} />
+      <DetailList items={items} />
     </Panel>
   )
 }
@@ -330,7 +330,6 @@ export const DownloadSizeInfo = ({ gameInfo }: DownloadSizeInfoProps) => {
     return (
       <div className="downloadSizeInfo">
         <DetailList
-          layout="inline"
           items={[
             {
               glyph: Package,
@@ -367,7 +366,7 @@ export const DownloadSizeInfo = ({ gameInfo }: DownloadSizeInfoProps) => {
 
   return (
     <div className="downloadSizeInfo">
-      <DetailList layout="inline" items={items} columns={2} />
+      <DetailList items={items} columns={2} />
     </div>
   )
 }
@@ -505,7 +504,7 @@ export const Scores = ({ gameInfo }: ScoresProps) => {
   return (
     <section className="gameScores gamePage__infoColumn">
       <h3 className="gamePage__infoTitle">{t('info.game-scores')}</h3>
-      <DetailList layout="inline" items={items.length ? items : emptyItems} />
+      <DetailList items={items.length ? items : emptyItems} />
     </section>
   )
 }
