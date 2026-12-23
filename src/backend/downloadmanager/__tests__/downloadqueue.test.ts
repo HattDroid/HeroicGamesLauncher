@@ -362,34 +362,18 @@ describe('reordering the queue', () => {
     expect(queued()).toEqual(['running', 'a', 'b', 'c'])
   })
 
-  it('moves an item before its target', () => {
-    dm.moveQueueItem('c', 'b', 'before')
+  const order = ['running', 'a', 'b', 'c']
 
-    expect(queued()).toEqual(['running', 'a', 'c', 'b'])
-  })
-
-  it('moves an item after its target', () => {
-    dm.moveQueueItem('a', 'c', 'after')
-
-    expect(queued()).toEqual(['running', 'b', 'c', 'a'])
-  })
-
-  it('never moves the running download', () => {
-    dm.moveQueueItem('running', 'a', 'after')
-
-    expect(queued()).toEqual(['running', 'a', 'b', 'c'])
-  })
-
-  it('never puts a queued item ahead of the running one', () => {
-    dm.moveQueueItem('a', 'running', 'before')
-
-    expect(queued()).toEqual(['running', 'a', 'b', 'c'])
-  })
-
-  it('ignores a target that is no longer queued', () => {
-    dm.moveQueueItem('a', 'missing', 'after')
-
-    expect(queued()).toEqual(['running', 'a', 'b', 'c'])
+  it.each([
+    ['c', 'b', 'before', ['running', 'a', 'c', 'b']],
+    ['a', 'c', 'after', ['running', 'b', 'c', 'a']],
+    // The running download stays first
+    ['running', 'a', 'after', order],
+    ['a', 'running', 'before', order],
+    ['a', 'missing', 'after', order]
+  ] as const)('moves %s to %s (%s)', (item, target, position, result) => {
+    dm.moveQueueItem(item, target, position)
+    expect(queued()).toEqual(result)
   })
 })
 
@@ -445,89 +429,46 @@ describe('cancelling the current download', () => {
   })
 })
 
-describe('queue size bookkeeping', () => {
-  const sizeBytesFor = (appName: string) =>
-    dm
-      .getQueueInformation()
-      .elements.find((entry) => entry.params.appName === appName)?.params
-      .sizeBytes
+describe('the download size of a queued game', () => {
+  const tag_download_size = [
+    { tag: 'FortniteBR', size: 400 },
+    { tag: 'FortniteCreative', size: 600 }
+  ]
 
-  it('stores the numeric download size for the row', async () => {
+  it.each<[string, object | undefined, string[] | undefined, unknown]>([
+    ['is the one of the manifest', { download_size: 1000 }, undefined, 1000],
+    [
+      'is the total without tag sizes',
+      { download_size: 1000, tag_download_size: [] },
+      [],
+      1000
+    ],
+    [
+      'is the total without selected tags',
+      { download_size: 1000, tag_download_size },
+      [],
+      1000
+    ],
+    [
+      'is the sum of the selected tags',
+      { download_size: 1000, tag_download_size },
+      ['FortniteBR'],
+      400
+    ],
+    ['is unknown without install info', undefined, undefined, undefined]
+  ])('%s', async (_name, manifest, sdlList, sizeBytes) => {
     const { libraryManagerMap } = await import('backend/storeManagers')
     jest
       .mocked(libraryManagerMap.steam.getInstallInfo)
-      .mockResolvedValueOnce({ manifest: { download_size: 123456 } } as never)
-
-    await dm.addToQueue(element('sized'))
-    await flush()
-
-    const item = dm
-      .getQueueInformation()
-      .elements.find((entry) => entry.params.appName === 'sized')
-
-    expect(item?.params.sizeBytes).toBe(123456)
-    expect(item?.params.size).toBeUndefined()
-  })
-
-  it('falls back to the total download size when the manifest has no tag sizes', async () => {
-    const { libraryManagerMap } = await import('backend/storeManagers')
-    jest.mocked(libraryManagerMap.steam.getInstallInfo).mockResolvedValueOnce({
-      manifest: { download_size: 8423765675, tag_download_size: [] }
-    } as never)
-    const entry = element('no-tag-sizes')
-    entry.params.sdlList = []
+      .mockResolvedValueOnce((manifest && { manifest }) as never)
+    const entry = element('sized')
+    entry.params.sdlList = sdlList
 
     await dm.addToQueue(entry)
     await flush()
 
-    expect(sizeBytesFor('no-tag-sizes')).toBe(8423765675)
-  })
-
-  it('falls back to the total download size when no SDL tags are selected', async () => {
-    const { libraryManagerMap } = await import('backend/storeManagers')
-    jest.mocked(libraryManagerMap.steam.getInstallInfo).mockResolvedValueOnce({
-      manifest: {
-        download_size: 1000,
-        tag_download_size: [{ tag: 'FortniteBR', size: 400 }]
-      }
-    } as never)
-    const entry = element('no-sdl-selected')
-    entry.params.sdlList = []
-
-    await dm.addToQueue(entry)
-    await flush()
-
-    expect(sizeBytesFor('no-sdl-selected')).toBe(1000)
-  })
-
-  it('uses the summed tag sizes when SDL tags are selected', async () => {
-    const { libraryManagerMap } = await import('backend/storeManagers')
-    jest.mocked(libraryManagerMap.steam.getInstallInfo).mockResolvedValueOnce({
-      manifest: {
-        download_size: 1000,
-        tag_download_size: [
-          { tag: 'FortniteBR', size: 400 },
-          { tag: 'FortniteCreative', size: 600 }
-        ]
-      }
-    } as never)
-    const entry = element('sdl-selected')
-    entry.params.sdlList = ['FortniteBR']
-
-    await dm.addToQueue(entry)
-    await flush()
-
-    expect(sizeBytesFor('sdl-selected')).toBe(400)
-  })
-
-  it('leaves the numeric size undefined when install info is missing', async () => {
-    await dm.addToQueue(element('unsized'))
-    await flush()
-
-    const item = dm
-      .getQueueInformation()
-      .elements.find((entry) => entry.params.appName === 'unsized')
-
-    expect(item?.params.sizeBytes).toBeUndefined()
+    const [{ params }] = dm.getQueueInformation().elements
+    expect(params.sizeBytes).toBe(sizeBytes)
+    expect(params.size).toBeUndefined()
   })
 })

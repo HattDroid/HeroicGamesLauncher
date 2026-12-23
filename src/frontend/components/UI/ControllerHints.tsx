@@ -8,6 +8,7 @@ import {
   getMappedButton
 } from 'frontend/helpers/gamepad'
 import { detectGamepadLayout } from 'frontend/helpers/gamepadLayouts'
+import { detectControllerLayout } from 'frontend/screens/ConsoleMode/controller'
 import {
   GAMEPAD_TABLIST_EVENT,
   hasSwitchableTablist
@@ -34,13 +35,6 @@ interface Hints {
   back?: string // B / Circle
   context?: string // X / Square
   alt?: string // Y / Triangle
-}
-
-const getLayout = (controller: string) => {
-  if (/054c.*0ce6/i.test(controller)) return 'ps5'
-  if (/054c|PS3|0268|2563.*0523/i.test(controller)) return 'ps4'
-  if (/28de.*11ff/.test(controller)) return 'steam-deck'
-  return /microsoft|xbox/i.test(controller) ? 'xbox' : 'steam-deck'
 }
 
 export default function ControllerHints() {
@@ -191,7 +185,7 @@ export default function ControllerHints() {
 
   return (
     <div
-      className={`controller-hints ${getLayout(activeController)}${
+      className={`controller-hints ${detectControllerLayout(activeController)}${
         inWebview ? ' in-webview' : ''
       }`}
     >

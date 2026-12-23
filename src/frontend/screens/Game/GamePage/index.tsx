@@ -98,6 +98,8 @@ type PageLocation = Omit<Location, 'state'> & {
   state: { fromDM?: boolean; gameInfo?: GameInfo } | null
 }
 
+const logRejection = (error: unknown) => window.api.logError(`${error}`)
+
 export default React.memo(function GamePage() {
   const { appName, runner } = useParams() as { appName: string; runner: Runner }
   const { state } = useLocation() as PageLocation
@@ -252,7 +254,7 @@ function GamePageContent({
       )
     }
 
-    updateAchievements()
+    updateAchievements().catch(logRejection)
     previousIsPlaying.current = isPlaying
   }, [isPlaying, appName, i18n.language])
 
@@ -272,7 +274,7 @@ function GamePageContent({
         )
       }
     }
-    updateGameInfo()
+    updateGameInfo().catch(logRejection)
   }, [
     status,
     gog.library,
@@ -352,7 +354,12 @@ function GamePageContent({
   ])
 
   useEffect(() => {
-    window.api.getWikiGameInfo(gameInfo.title, appName, runner).then((info) => {
+    const loadWikiInfo = async () => {
+      const info = await window.api.getWikiGameInfo(
+        gameInfo.title,
+        appName,
+        runner
+      )
       // Scores come from their own providers, so keep the wiki info even when
       // PCGamingWiki/AppleGamingWiki/HowLongToBeat have nothing for the game.
       const hasScores = Boolean(
@@ -368,7 +375,8 @@ function GamePageContent({
       ) {
         setWikiInfo(info)
       }
-    })
+    }
+    loadWikiInfo().catch(logRejection)
   }, [appName])
 
   useEffect(() => {

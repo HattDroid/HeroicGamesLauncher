@@ -41,158 +41,59 @@ describe('buildTextContextMenuTemplate', () => {
   })
 })
 
-describe('main_window', () => {
-  describe('sendFrontendMessage', () => {
-    describe('if no main window', () => {
-      beforeAll(() => {
-        BrowserWindow.setAllWindows([])
-      })
+describe('sendFrontendMessage', () => {
+  afterEach(() => BrowserWindow.setAllWindows([]))
 
-      it('returns false', () => {
-        expect(sendFrontendMessage('message')).toBe(false)
-      })
-    })
-
-    describe('if there is a main window', () => {
-      const window = {
-        webContents: {
-          send: jest.fn()
-        }
-      }
-
-      // stub windows
-      beforeAll(() => {
-        BrowserWindow.setAllWindows([window])
-      })
-
-      // spy the `send` method
-      beforeEach(() => {
-        window.webContents.send = jest.fn()
-      })
-
-      // cleanup stubs
-      afterAll(() => {
-        BrowserWindow.setAllWindows([])
-      })
-
-      it('sends a message to its webContents', () => {
-        sendFrontendMessage('message', 'param1', 'param2')
-
-        expect(window.webContents.send).toBeCalledWith(
-          'message',
-          'param1',
-          'param2'
-        )
-      })
-    })
+  it('returns false without a window', () => {
+    BrowserWindow.setAllWindows([])
+    expect(sendFrontendMessage('message')).toBe(false)
   })
 
-  describe('createMainWindow', () => {
-    describe('with stored window geometry', () => {
-      beforeEach(() => {
-        jest.spyOn(configStore, 'has').mockReturnValue(true)
-        jest.spyOn(configStore, 'get').mockReturnValue({
-          width: 800,
-          height: 600,
-          x: 0,
-          y: 0
-        })
-      })
+  it('sends a message to the window', () => {
+    const send = jest.fn()
+    BrowserWindow.setAllWindows([{ webContents: { send } }])
+    sendFrontendMessage('message', 'param1', 'param2')
+    expect(send).toBeCalledWith('message', 'param1', 'param2')
+  })
+})
 
-      it('creates the new window with the given geometry', () => {
-        const window = createMainWindow()
-        const options = window.options
+describe('createMainWindow', () => {
+  const create = (stored?: object, framelessWindow = false) => {
+    jest.spyOn(configStore, 'has').mockReturnValue(!!stored)
+    jest
+      .spyOn(configStore, 'get')
+      .mockImplementation(((key: string) =>
+        key === 'window-props' ? stored : { framelessWindow }) as never)
+    return createMainWindow().options
+  }
 
-        expect(options.height).toBe(600)
-        expect(options.width).toBe(800)
-        expect(options.x).toBe(0)
-        expect(options.y).toBe(0)
-      })
-    })
+  it('uses the stored geometry', () => {
+    const geometry = { width: 800, height: 600, x: 10, y: 20 }
+    expect(create(geometry)).toMatchObject(geometry)
+  })
 
-    describe('without stored window geometry', () => {
-      beforeAll(() => {
-        jest.spyOn(configStore, 'has').mockReturnValue(false)
-      })
+  it('fits the default geometry on the screen', () => {
+    const geometry = { width: 1200, height: 690, x: 0, y: 0 }
+    expect(create()).toMatchObject(geometry)
 
-      it('creates the new window with the default geometry', () => {
-        const window = createMainWindow()
-        const options = window.options
+    jest.spyOn(screen, 'getPrimaryDisplay').mockReturnValue({
+      workAreaSize: { height: 768, width: 1024 }
+    } as Display)
+    expect(create()).toMatchObject({ ...geometry, width: 1024 * 0.8 })
+  })
 
-        expect(options.height).toBe(690)
-        expect(options.width).toBe(1200)
-        expect(options.x).toBe(0)
-        expect(options.y).toBe(0)
-      })
-
-      it('ensures windows is not bigger than the screen', () => {
-        // mock a smaller screen info
-        jest.spyOn(screen, 'getPrimaryDisplay').mockReturnValue({
-          workAreaSize: {
-            height: 768,
-            width: 1024
-          }
-        } as Display)
-
-        const window = createMainWindow()
-        const options = window.options
-
-        expect(options.height).toBe(690)
-        expect(options.width).toBe(1024 * 0.8) // 80% of the workAreaSize.width
-        expect(options.x).toBe(0)
-        expect(options.y).toBe(0)
-      })
-    })
-
-    describe('with frameless window enabled', () => {
-      beforeEach(() => {
-        jest.spyOn(configStore, 'has').mockReturnValue(false)
-        jest.spyOn(configStore, 'get').mockReturnValue({
-          framelessWindow: true
-        })
-      })
-
-      it('creates a simple frameless window on Linux', () => {
-        const originalPlatform = overrideProcessPlatform('linux')
-        const window = createMainWindow()
-        const options = window.options
-        overrideProcessPlatform(originalPlatform)
-
-        expect(options.frame).toBe(false)
-        expect(options.titleBarStyle).toBeUndefined()
-        expect(options.titleBarOverlay).toBeUndefined()
-      })
-
-      it('creates a frameless window with overlay controls on macOS and Windows', () => {
-        ;['darwin', 'win32'].forEach((platform) => {
-          const originalPlatform = overrideProcessPlatform(platform)
-          const window = createMainWindow()
-          const options = window.options
-          overrideProcessPlatform(originalPlatform)
-
-          expect(options.frame).toBeUndefined()
-          expect(options.titleBarStyle).toBe('hidden')
-          expect(options.titleBarOverlay).toBe(true)
-        })
-      })
-    })
-
-    describe('with frameless window disabled', () => {
-      beforeAll(() => {
-        jest.spyOn(configStore, 'has').mockReturnValue(false)
-        jest.spyOn(configStore, 'get').mockReturnValue({
-          framelessWindow: false
-        })
-      })
-
-      it('creates the new window with default titlebar', () => {
-        const window = createMainWindow()
-        const options = window.options
-
-        expect(options.frame).toBeUndefined()
-        expect(options.titleBarStyle).toBeUndefined()
-        expect(options.titleBarOverlay).toBeUndefined()
-      })
-    })
+  it.each([
+    ['linux', true, { frame: false }],
+    ['darwin', true, { titleBarStyle: 'hidden', titleBarOverlay: true }],
+    ['win32', true, { titleBarStyle: 'hidden', titleBarOverlay: true }],
+    ['win32', false, {}]
+  ])('on %s with frameless %s', (platform, frameless, expected) => {
+    const originalPlatform = overrideProcessPlatform(platform)
+    const { frame, titleBarStyle, titleBarOverlay } = create(
+      undefined,
+      frameless
+    )
+    overrideProcessPlatform(originalPlatform)
+    expect({ frame, titleBarStyle, titleBarOverlay }).toEqual(expected)
   })
 })

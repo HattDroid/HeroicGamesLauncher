@@ -9,7 +9,6 @@ import ContextProvider from 'frontend/state/ContextProvider'
 import Button from './Button'
 import { DetailList } from './layout'
 
-const TITLE = 'Fortnite on Linux (beta)'
 const GUIDE = 'https://www.easy.ac/support/articles#linux-setup'
 
 function FortniteLinuxCopy() {
@@ -50,7 +49,7 @@ function FortniteLinuxNotice() {
     <Alert
       className="anticheatInfo"
       variant="info"
-      title={t('anticheat.fortnite_linux.title', TITLE)}
+      title={t('anticheat.fortnite_linux.title')}
     >
       <FortniteLinuxCopy />
     </Alert>
@@ -62,7 +61,7 @@ export const getFortniteLinuxConfirmOptions = (
   handleInstall: (path?: string, ignoreAnticheat?: boolean) => unknown,
   path?: string
 ) => ({
-  title: t('anticheat.fortnite_linux.title', TITLE),
+  title: t('anticheat.fortnite_linux.title'),
   message: <FortniteLinuxCopy />,
   buttons: [
     {

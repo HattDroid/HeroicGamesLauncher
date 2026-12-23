@@ -60,6 +60,12 @@ function httpError(status: number) {
   )
 }
 
+const playedSession = (appName: string) => ({
+  appName,
+  startTime: '2026-01-02T03:04:05.000Z',
+  endTime: '2026-01-02T04:05:06.000Z'
+})
+
 const auth = { accessToken: 'access-token', accountId: 'account-id' }
 
 beforeEach(() => {
@@ -207,21 +213,11 @@ describe('LegendaryLibraryManager playtime', () => {
     await expect(manager.getEpicPlaytime('PlayedGame')).resolves.toBe(60)
   })
 
-  test('returns undefined for games missing from the response', async () => {
-    mockAxiosGet.mockResolvedValue({
-      data: [{ artifactId: 'OtherGame', totalTime: 600 }]
-    })
-
-    await expect(manager.getEpicPlaytime('UnknownGame')).resolves.toBe(
-      undefined
-    )
-  })
-
-  test('returns undefined when the value rounds to zero', async () => {
-    mockAxiosGet.mockResolvedValue({
-      data: [{ artifactId: 'ShortGame', totalTime: 30 }]
-    })
-
+  test.each([
+    ['missing from the response', 'OtherGame', 600],
+    ['played for less than a minute', 'ShortGame', 30]
+  ])('knows nothing of a game %s', async (_name, artifactId, totalTime) => {
+    mockAxiosGet.mockResolvedValue({ data: [{ artifactId, totalTime }] })
     await expect(manager.getEpicPlaytime('ShortGame')).resolves.toBe(undefined)
   })
 
@@ -261,11 +257,7 @@ describe('LegendaryLibraryManager playtime', () => {
       .mockResolvedValueOnce({ status: 204 })
 
     await expect(
-      manager.postEpicPlaytimeSession({
-        appName: 'PostedGame',
-        startTime: '2026-01-02T03:04:05.000Z',
-        endTime: '2026-01-02T04:05:06.000Z'
-      })
+      manager.postEpicPlaytimeSession(playedSession('PostedGame'))
     ).resolves.toEqual({ status: 204 })
     expect(mockGetAuthToken).toHaveBeenLastCalledWith(true)
   })
@@ -274,11 +266,7 @@ describe('LegendaryLibraryManager playtime', () => {
     mockAxiosPut.mockRejectedValue(new AxiosError('timeout', 'ETIMEDOUT'))
 
     await expect(
-      manager.postEpicPlaytimeSession({
-        appName: 'PostedGame',
-        startTime: '2026-01-02T03:04:05.000Z',
-        endTime: '2026-01-02T04:05:06.000Z'
-      })
+      manager.postEpicPlaytimeSession(playedSession('PostedGame'))
     ).resolves.toBeNull()
   })
 
@@ -286,19 +274,11 @@ describe('LegendaryLibraryManager playtime', () => {
     mockGetAuthToken.mockResolvedValue(auth)
     const queue = [
       {
-        session: {
-          appName: 'Rejected',
-          startTime: '2026-01-02T03:04:05.000Z',
-          endTime: '2026-01-02T04:05:06.000Z'
-        },
+        session: playedSession('Rejected'),
         accountId: auth.accountId
       },
       {
-        session: {
-          appName: 'RetryLater',
-          startTime: '2026-01-02T05:04:05.000Z',
-          endTime: '2026-01-02T06:05:06.000Z'
-        },
+        session: playedSession('RetryLater'),
         accountId: auth.accountId
       }
     ]
@@ -321,11 +301,7 @@ describe('LegendaryLibraryManager playtime', () => {
     })
     epicPlaytimeSyncQueue.set('queue', [
       {
-        session: {
-          appName: 'OtherAccount',
-          startTime: '2026-01-02T03:04:05.000Z',
-          endTime: '2026-01-02T04:05:06.000Z'
-        },
+        session: playedSession('OtherAccount'),
         accountId: 'other-account'
       }
     ])
@@ -345,11 +321,7 @@ describe('LegendaryLibraryManager playtime', () => {
     })
     epicPlaytimeSyncQueue.set('queue', [
       {
-        session: {
-          appName: 'Legacy',
-          startTime: '2026-01-02T03:04:05.000Z',
-          endTime: '2026-01-02T04:05:06.000Z'
-        }
+        session: playedSession('Legacy')
       }
     ])
     mockAxiosPut.mockResolvedValue({ status: 204 })
@@ -367,11 +339,7 @@ describe('LegendaryLibraryManager playtime', () => {
   test('sync keeps the queue untouched while offline', async () => {
     mockIsOnline.mockReturnValue(false)
     const item = {
-      session: {
-        appName: 'Queued',
-        startTime: '2026-01-02T03:04:05.000Z',
-        endTime: '2026-01-02T04:05:06.000Z'
-      }
+      session: playedSession('Queued')
     }
     epicPlaytimeSyncQueue.set('queue', [item])
 

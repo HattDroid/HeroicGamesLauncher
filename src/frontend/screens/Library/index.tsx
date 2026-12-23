@@ -226,8 +226,7 @@ export default React.memo(function Library(): JSX.Element {
   useLayoutEffect(() => {
     const scrollPosition = parseInt(storage?.getItem('scrollPosition') || '0')
 
-    // Not on every scroll event: reading the position and writing it to disk
-    // slow down scrolling
+    // Not while scrolling: reading the position and writing it to disk are slow
     let scrolled = false
     const markScrolled = () => (scrolled = true)
     const storePosition = () => {
@@ -236,12 +235,12 @@ export default React.memo(function Library(): JSX.Element {
     }
 
     document.body.addEventListener('scroll', markScrolled, { passive: true })
-    document.body.addEventListener('scrollend', storePosition)
+    window.addEventListener('pagehide', storePosition)
     document.body.scrollTo(0, scrollPosition || 0)
 
     return () => {
       document.body.removeEventListener('scroll', markScrolled)
-      document.body.removeEventListener('scrollend', storePosition)
+      window.removeEventListener('pagehide', storePosition)
       storePosition()
     }
   }, [])

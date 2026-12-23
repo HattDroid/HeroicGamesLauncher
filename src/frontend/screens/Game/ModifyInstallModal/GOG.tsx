@@ -32,7 +32,9 @@ export default function GOGModifyInstallModal({
   const { t, i18n } = useTranslation('gamepage')
   const { t: tr } = useTranslation()
   const isLinux = gameInfo.install.platform === 'linux'
-  const [gameInstallInfo, setGameInstallInfo] = useState<GogInstallInfo>()
+  const [gameInstallInfo, setGameInstallInfo] = useState<
+    GogInstallInfo | null
+  >()
 
   const [installLanguage, setInstallLanguage] = useState<string>(
     gameInfo.install.language ?? 'en-US'
@@ -124,23 +126,30 @@ export default function GOGModifyInstallModal({
 
   useEffect(() => {
     let isCurrent = true
-    void getInstallInfo(
-      gameInfo.app_name,
-      'gog',
-      gameInfo.install.platform || 'windows',
-      undefined,
-      branch
-    ).then((info) => {
-      if (!info || !isCurrent) return
-      const { manifest } = info as GogInstallInfo
-      setGameInstallInfo(info as GogInstallInfo)
+    const load = async () => {
+      const info = (await getInstallInfo(
+        gameInfo.app_name,
+        'gog',
+        gameInfo.install.platform || 'windows',
+        undefined,
+        branch
+      ).catch(() => null)) as GogInstallInfo | null
+      if (!isCurrent) return
+      if (!info) {
+        // What is known from another branch stays
+        setGameInstallInfo((current) => current ?? null)
+        return
+      }
+      const { languages } = info.manifest
+      setGameInstallInfo(info)
       setInstalledDlcs(gameInfo.install.installedDLCs || [])
-      if (manifest.languages && !manifest.languages.includes(installLanguage)) {
+      if (languages && !languages.includes(installLanguage)) {
         setInstallLanguage(
-          getPreferredInstallLanguage(manifest.languages, i18n.languages)
+          getPreferredInstallLanguage(languages, i18n.languages)
         )
       }
-    })
+    }
+    void load()
     return () => {
       isCurrent = false
     }
@@ -340,7 +349,14 @@ export default function GOGModifyInstallModal({
     </>
   ) : (
     <ModalContent>
-      <UpdateComponent />
+      {gameInstallInfo === null ? (
+        <div className="emptyState">
+          <CircleX />
+          <p>{tr('error.install-info.title')}</p>
+        </div>
+      ) : (
+        <UpdateComponent />
+      )}
     </ModalContent>
   )
 }
