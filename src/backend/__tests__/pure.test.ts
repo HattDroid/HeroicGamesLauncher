@@ -256,6 +256,16 @@ describe('replacePathPrefix', () => {
     ).toBe(json('F:/H/Games/A'))
   })
 
+  it('moves the addresses of pictures', () => {
+    expect(
+      replacePathPrefix(
+        json('file:///E:/My%20Zero/data/a.png'),
+        'E:\\My Zero',
+        'F:\\C#'
+      )
+    ).toBe(json('file:///F:/C%23/data/a.png'))
+  })
+
   it('leaves similar folders alone', () => {
     const other = json('E:\\Heroic Games\\A')
     expect(replacePathPrefix(other, 'E:\\Heroic', 'F:\\H')).toBe(other)

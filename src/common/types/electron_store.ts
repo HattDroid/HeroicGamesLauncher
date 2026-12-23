@@ -22,7 +22,6 @@ import { ItchioUserData } from './itchio'
 import { ZoomCredentials } from './zoom'
 import { BackupRollbackSnapshot } from './importExport'
 import {
-  SteamAccount,
   SteamCloudSyncStatus,
   SteamPendingDlcChange
 } from './steam'
@@ -105,9 +104,7 @@ export interface StoreStructure {
     aureliaIdleTimeoutSeeded?: boolean
     // Daemon exits with Zero
     aureliaExitWithHeroic?: boolean
-    steamId?: string
     username?: string
-    accounts?: SteamAccount[]
     pendingDlc?: SteamPendingDlcChange[]
     // Per-game chosen `aurelia launch-targets` id
     steamLaunchTarget?: Record<string, string>
@@ -129,8 +126,6 @@ export interface StoreStructure {
   }
   sideloadedStore: {
     games: GameInfo[]
-    // FIXME: Not sure if this is correct, seems like this key is only used once
-    installed: InstalledInfo[]
   }
   downloadManager: {
     queue: DMQueueElement[]

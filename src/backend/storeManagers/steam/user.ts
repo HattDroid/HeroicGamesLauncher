@@ -15,6 +15,7 @@ import {
 } from './aurelia'
 import type { AureliaAccount } from './aurelia_types'
 import { configStore } from './electronStores'
+import { describeError } from './utils'
 import { notifyRecentGamesChanged } from 'backend/recent_games/recent_games'
 
 const QR_LOGIN_ABORT_ID = 'steam-qr-login'
@@ -256,10 +257,7 @@ export class SteamUser {
       await runAurelia(['logout'])
     } catch (error) {
       logWarning(
-        [
-          'Steam logout failed',
-          error instanceof AureliaError ? error.message : String(error)
-        ],
+        ['Steam logout failed', describeError(error)],
         LogPrefix.Steam
       )
     }

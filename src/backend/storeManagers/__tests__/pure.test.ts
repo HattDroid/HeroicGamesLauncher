@@ -64,11 +64,7 @@ import { ZoomDownloadFile } from 'common/types/zoom'
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'graceful-fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import {
-  findStartScript,
-  linuxInstallerPath,
-  resolveStartScript
-} from '../zoom/install'
+import { findStartScript, resolveStartScript } from '../zoom/install'
 import { extractZoomScreenshots } from '../zoom/screenshots'
 
 describe('gogLanguageArgs', () => {
@@ -1130,12 +1126,6 @@ describe('zoom linux install paths', () => {
 
   afterEach(() => {
     rmSync(root, { recursive: true, force: true })
-  })
-
-  it('reads the installer from the download root', () => {
-    expect(linuxInstallerPath('/games/.zoom-download', 'game.tar.xz')).toBe(
-      '/games/.zoom-download/game.tar.xz'
-    )
   })
 
   it('finds start.sh in the extracted game folder', () => {

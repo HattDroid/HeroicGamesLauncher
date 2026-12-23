@@ -65,14 +65,9 @@ export function buildReqs(
   collect(minimum, min)
   collect(recommended, rec)
 
-  const labels: string[] = []
-  for (const label of min.keys()) {
-    if (label !== REQS_OTHER_TITLE) labels.push(label)
-  }
-  for (const label of rec.keys()) {
-    if (label !== REQS_OTHER_TITLE && !labels.includes(label))
-      labels.push(label)
-  }
+  const labels = [...new Set([...min.keys(), ...rec.keys()])].filter(
+    (label) => label !== REQS_OTHER_TITLE
+  )
 
   const reqs: Reqs[] = labels.map((title) => ({
     title,

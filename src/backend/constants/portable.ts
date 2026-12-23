@@ -60,7 +60,10 @@ export function replacePathPrefix(text: string, from: string, to: string) {
         /[^\x20-\x7e]/g,
         (char) => '\\u' + char.charCodeAt(0).toString(16).padStart(4, '0')
       ),
-    (path) => path.replaceAll('\\', '/') + '/'
+    (path) => path.replaceAll('\\', '/') + '/',
+    // Pictures are stored as addresses
+    (path) =>
+      `file:///${encodeURI(path.replaceAll('\\', '/')).replaceAll('#', '%23')}/`
   ]
   for (const form of forms) {
     const replacement = `"${form(strip(to))}`

@@ -5,8 +5,9 @@ export interface ZoomFileGroups {
   extras: ZoomDownloadFile[]
 }
 
-function allZoomFiles(files: ZoomFileGroups): ZoomDownloadFile[] {
-  return [...files.game, ...files.extras]
+function withoutUnknownIds(files: ZoomFileGroups, ids: string[]): string[] {
+  const known = new Set([...files.game, ...files.extras].map(({ id }) => id))
+  return ids.filter((id) => known.has(id))
 }
 
 export function zoomFilesBytes(files: ZoomDownloadFile[]): number {
@@ -61,14 +62,9 @@ export function carryZoomSelection(
   previousIds: string[],
   storedIds?: string[]
 ): string[] {
-  const knownIds = new Set(allZoomFiles(files).map((file) => file.id))
-  const carried = previousIds.filter((id) => knownIds.has(id))
-
-  if (hasSelectedGameFile(files, carried)) {
-    return carried
-  }
-
-  return zoomSelectionDefaults(files, storedIds)
+  return hasSelectedGameFile(files, previousIds)
+    ? withoutUnknownIds(files, previousIds)
+    : zoomSelectionDefaults(files, storedIds)
 }
 
 // Stored ids win when at least one of them is still a game file, so a
@@ -76,16 +72,11 @@ export function carryZoomSelection(
 // if none of the stored game files exist anymore, fall back to all game files.
 export function zoomSelectionDefaults(
   files: ZoomFileGroups,
-  storedIds?: string[]
+  storedIds: string[] = []
 ): string[] {
-  const knownIds = new Set(allZoomFiles(files).map((file) => file.id))
-  const stored = (storedIds ?? []).filter((id) => knownIds.has(id))
-
-  if (hasSelectedGameFile(files, stored)) {
-    return stored
-  }
-
-  return files.game.map((file) => file.id)
+  return hasSelectedGameFile(files, storedIds)
+    ? withoutUnknownIds(files, storedIds)
+    : files.game.map((file) => file.id)
 }
 
 // The install modal may keep the previous file list around while a reload

@@ -320,7 +320,7 @@ async function runMsiInstaller(ctx: InstallContext) {
       `INSTALLDIR=${ctx.installPath}`,
       `APPDIR=${ctx.installPath}`
     ]
-    return runWithElevationFallback('msiexec', args)
+    return runOnWindows('msiexec', args)
   }
 
   if (!ctx.gameSettings) {
@@ -346,7 +346,7 @@ async function runMsiInstaller(ctx: InstallContext) {
 
 async function runWindowsInstaller(ctx: InstallContext) {
   if (isWindows) {
-    return runWithElevationFallback(ctx.archivePath, [
+    return runOnWindows(ctx.archivePath, [
       `/DIR=${ctx.installPath}`,
       '/NOICONS'
     ])
@@ -409,18 +409,13 @@ async function runWindowsInstaller(ctx: InstallContext) {
   await moveDirIntoPlace(candidate, ctx.installPath)
 }
 
-async function runWithElevationFallback(exe: string, args: string[]) {
-  try {
-    await runShell(exe, args)
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== 'EACCES') throw error
-    logWarning(
-      `${exe} requires elevation, requesting UAC prompt`,
-      LogPrefix.HumbleBundle
-    )
-    const { code } = await startWindowsProcess(exe, args, { asAdmin: true })
-    if (code !== 0) throw new Error(`${exe} exited with code ${code}`)
-  }
+/** Shows Windows' question for administrator rights where needed */
+async function runOnWindows(exe: string, args: string[]) {
+  logInfo(['Running:', exe, args.join(' ')], LogPrefix.HumbleBundle)
+  const { code } = await startWindowsProcess(exe, args, {
+    ignoreChildren: true
+  })
+  if (code !== 0) throw new Error(`${exe} exited with code ${code}`)
 }
 
 function toWineZPath(posixPath: string): string {
@@ -495,12 +490,8 @@ async function runShell(
   })
   if (code !== 0) {
     logError([cmd, 'exited with code', `${code}`], LogPrefix.HumbleBundle)
-    const error = new Error(
+    throw new Error(
       `${cmd} exited with code ${code}${stderr ? `: ${stderr}` : ''}`
-    ) as NodeJS.ErrnoException
-    if (stderr.includes('EACCES') || stderr.includes('Access is denied')) {
-      error.code = 'EACCES'
-    }
-    throw error
+    )
   }
 }

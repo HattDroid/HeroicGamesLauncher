@@ -217,7 +217,6 @@ export default function SideloadDialog({
 
     if (preset?.web) {
       setGameUrl(preset.web.url)
-      setCustomUserAgent(preset.web.userAgent ?? '')
       setLaunchFullScreen(preset.web.launchFullScreen ?? false)
     }
     // Only run on mount: the dialog is remounted for every new app/preset.

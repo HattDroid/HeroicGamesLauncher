@@ -17,7 +17,7 @@ import {
   killPattern,
   sendGameStatusUpdate,
   shutdownWine,
-  spawnAsync,
+  startWindowsProcess,
   axiosClient,
   moveStoreGame
 } from '../../utils'
@@ -499,8 +499,11 @@ export default class LegendaryGame implements Game {
 
     // On Linux and macOS it runs while the prefix is set up
     if (isWindows) {
-      const { code } = await spawnAsync(installerPath, args)
-      if (code === 3) return { status: 'abort' }
+      // Shows Windows' question for administrator rights where needed
+      const { code } = await startWindowsProcess(installerPath, args, {
+        ignoreChildren: true
+      })
+      if (code === 1 || code === 3) return { status: 'abort' }
     }
 
     await thirdParty.addInstalledGame(this.appName, platformToInstall)

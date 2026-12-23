@@ -360,7 +360,7 @@ const openNewBrowserGameWindow = async ({
     // Electron's own one is refused by some sites
     const [chromeVersion] = process.versions.chrome.split('.')
     const defaultUserAgent = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${chromeVersion}.0.0.0 Safari/537.36`
-    browserGame.webContents.userAgent = customUserAgent ?? defaultUserAgent
+    browserGame.webContents.userAgent = customUserAgent || defaultUserAgent
 
     browserGame.menuBarVisible = false
     browserGame.loadURL(browserUrl).catch((error) => {

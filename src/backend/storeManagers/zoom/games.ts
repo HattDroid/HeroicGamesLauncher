@@ -46,7 +46,6 @@ import {
   resolveZoomInstallSelection
 } from './helpers'
 import {
-  linuxInstallerPath,
   resolveCaseInsensitivePath,
   findBatchLauncher,
   parseBatchLauncher
@@ -277,7 +276,7 @@ export default class ZoomGame implements Game {
         selection.game,
         installPath,
         async (file) => {
-          const downloadPath = linuxInstallerPath(downloadRoot, file.filename)
+          const downloadPath = join(downloadRoot, file.filename)
 
           if (downloadPath.endsWith('.tar.xz')) {
             logInfo(`Extracting ${downloadPath}...`, LogPrefix.Zoom)
