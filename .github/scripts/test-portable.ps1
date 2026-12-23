@@ -55,7 +55,7 @@ $gpu = @($all | Where-Object { $_.CommandLine -match '--type=gpu-process' })
 $size = ($gpu | Measure-Object PrivatePageCount -Sum).Sum / 1MB
 '{0} {1} {2:N0} {3}' -f @($all | Where-Object { $_.CommandLine -match '--type=renderer' }).Count, $gpu.Count, $size, ($gpu.ProcessId -join ',')
 '@ | Set-Content "$game\count.ps1"
-Set-Content "$game\start game.bat" "@echo off`r`npowershell -NoProfile -ExecutionPolicy Bypass -File `"%~dp0count.ps1`" >>`"%~dp0marker.txt`""
+Set-Content "$game\start game.bat" "@echo off`r`npowershell -NoProfile -ExecutionPolicy Bypass -File `"%~dp0count.ps1`" >>`"%~dp0marker.txt`"`r`nif exist `"%~dp0long`" ping -n 65 127.0.0.1 >nul"
 [IO.File]::WriteAllText("$data\location.txt", 'Q:\old place\Zero')
 @{ games = @(@{
   runner = 'sideload'; app_name = 'ci-bat'; title = 'CI bat'
@@ -135,6 +135,7 @@ WaitForInterface 'after minimizing'
 Note 'notice' 'ok  interface comes back after minimizing'
 
 # 4. Play button: both processes end before the game starts, and return after it
+Set-Content "$game\long" ''
 $beforeGame = "$((Graphics).ProcessId)"
 Invoke-Interface "window.api.launch({ appName: 'ci-bat', runner: 'sideload' })"
 if (-not (WaitFor 60 { (Starts) -eq 2 })) { Fail 'the play button did not start the game' }
@@ -142,7 +143,9 @@ $state = @(Get-Content "$game\marker.txt")[1].Trim() -split ' '
 if ($state[0] -ne '0') { Fail "interface processes at game start: $($state[0])" }
 if ($state[3] -and $state[3] -eq $beforeGame) { Fail 'the graphics process was not ended before the game' }
 Note 'notice' "ok  interface and graphics process ended before the game starts. New graphics processes at that moment: $($state[1]), $($state[2]) MB"
+if (-not (WaitFor 90 { (Renderers) -ge 1 })) { Fail 'the interface did not come back after the game' }
 WaitForInterface 'after the game'
+Remove-Item "$game\long"
 Note 'notice' 'ok  interface comes back after the game'
 
 # 5. Launch link that hides the window
@@ -153,12 +156,16 @@ Note 'notice' 'ok  launch link'
 Start-Process $exe
 WaitForInterface 'after the launch link'
 
-# 6. More launches than the number of crashes Chromium normally accepts
-# The last one waits first
+# 6. More launches than the number of crashes Chromium normally accepts. Zero
+# stays away after these short ones, their game could still run. The last one
+# waits first.
 foreach ($start in 4..7) {
   if ($start -eq 7) { Invoke-Interface "window.api.setSetting({ appName: 'ci-bat', key: 'launchDelay', value: 5 })" }
   Invoke-Interface "window.api.launch({ appName: 'ci-bat', runner: 'sideload' })"
   if (-not (WaitFor 60 { (Starts) -eq $start })) { Fail "launch $start did not start the game" }
+  Start-Sleep 5
+  if ((Renderers) -ne 0) { Fail "the interface came back right after launch $start" }
+  Start-Process $exe
   WaitForInterface "after launch $start"
 }
 if (-not (Select-String -Path "$data\logs\heroic.log" -Pattern 'Waiting 5 s before the game starts' -Quiet)) { Fail 'the launch delay was not used' }

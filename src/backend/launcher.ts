@@ -249,6 +249,7 @@ export const launchEventCallback = async ({
   }
 
   let launchErrorMsg: string | undefined = undefined
+  const launchedAt = Date.now()
 
   const launch = async () => {
     await runLaunchScript(gameInfo, gameSettings, 'before', logWriter)
@@ -281,12 +282,16 @@ export const launchEventCallback = async ({
 
       return false
     })
-    .finally(async () => {
-      restoreWindow?.()
+    .then(async (started) => {
+      // Scripts and other launchers can end while their game still runs, and
+      // the window would cover it
+      const isOver = Date.now() - launchedAt > 60_000
+      if (isOver || !started) restoreWindow?.()
       await runLaunchScript(gameInfo, gameSettings, 'after', logWriter).catch(
         (error) => logError(error, LogPrefix.Backend)
       )
       await logWriter.close()
+      return started
     })
 
   if (runner === 'gog') {
