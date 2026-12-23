@@ -68,7 +68,7 @@ jest.mock('backend/online_monitor', () => ({
   runOnceWhenOnline: jest.fn()
 }))
 jest.mock('backend/ipc', () => ({ sendFrontendMessage: jest.fn() }))
-jest.mock('backend/recent_games/recent_games', () => ({
+jest.mock('backend/recent_games', () => ({
   tagRecentGames: (runner: string, ids: Set<string>) =>
     mockTagRecent(runner, ids),
   notifyRecentGamesChanged: () => mockNotifyRecent()

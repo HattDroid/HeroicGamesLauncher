@@ -2,14 +2,14 @@ import { readFileSync, copyFileSync, mkdirSync } from 'graceful-fs'
 import { join } from 'path'
 import { DirResult, dirSync } from 'tmp'
 import { addNonSteamGame, removeNonSteamGame } from '../nonesteamgame'
-import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
+import { showDialogBoxModalAuto } from 'backend/dialog'
 import { GlobalConfig } from 'backend/config'
 import { logInfo, logError, logWarning } from 'backend/logger'
 import type { Game } from 'common/types/game_manager'
 
 jest.mock('electron')
 jest.mock('backend/logger')
-jest.mock('backend/dialog/dialog')
+jest.mock('backend/dialog')
 jest.mock('backend/utils')
 jest.mock('backend/config')
 jest.mock('backend/wiki_game_info/wiki_game_info')

@@ -3,7 +3,7 @@ import { join } from 'path'
 import { z } from 'zod'
 
 import type { ControllerBattery } from 'common/types'
-import { genericSpawnWrapper } from './os/processes'
+import { genericSpawnWrapper } from './processes'
 
 const POWER_SUPPLY_PATH = '/sys/class/power_supply'
 

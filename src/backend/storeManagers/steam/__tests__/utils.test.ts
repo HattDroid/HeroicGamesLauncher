@@ -7,7 +7,7 @@ import {
   reportSteamRunning,
   withoutPlatformFlag
 } from '../utils'
-import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
+import { showDialogBoxModalAuto } from 'backend/dialog'
 
 jest.mock('backend/config')
 jest.mock('backend/launcher', () => ({ callRunner: jest.fn() }))
@@ -22,7 +22,7 @@ jest.mock('backend/logger', () => ({
 }))
 jest.mock('backend/constants/paths', () => ({ appFolder: '/tmp/zero' }))
 jest.mock('backend/ipc', () => ({ sendFrontendMessage: jest.fn() }))
-jest.mock('backend/dialog/dialog', () => ({
+jest.mock('backend/dialog', () => ({
   showDialogBoxModalAuto: jest.fn()
 }))
 

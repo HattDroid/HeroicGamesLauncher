@@ -54,11 +54,11 @@ import nileSetup from './storeManagers/nile/setup'
 import { spawn, spawnSync } from 'child_process'
 import shlex from 'shlex'
 import { isOnline } from './online_monitor'
-import { showDialogBoxModalAuto } from './dialog/dialog'
+import { showDialogBoxModalAuto } from './dialog'
 import { legendarySetup } from './storeManagers/legendary/setup'
 import { libraryManagerMap } from 'backend/storeManagers'
 import { LegendaryCommand } from './storeManagers/legendary/commands'
-import { searchForExecutableOnPath } from './utils/os/path'
+import { searchForExecutableOnPath } from './utils/path'
 import {
   createAbortController,
   deleteAbortController
@@ -71,7 +71,7 @@ import { getUmuPath, isUmuSupported } from './utils/compatibility_layers'
 import { extractWinePath } from './cloud_saves/paths'
 import { app, powerSaveBlocker } from 'electron'
 import gogPresence from './storeManagers/gog/presence'
-import { addRecentGame } from './recent_games/recent_games'
+import { addRecentGame } from './recent_games'
 import { tsStore } from './constants/key_value_stores'
 import {
   defaultUmuPath,

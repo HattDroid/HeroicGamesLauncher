@@ -1,6 +1,6 @@
 import axios from 'axios'
 import { app } from 'electron'
-import { getArtwork, searchGame } from '../utils'
+import { getArtwork, searchGame } from '../steamgrid'
 
 jest.mock('axios')
 const mockedAxios = axios as jest.Mocked<typeof axios>

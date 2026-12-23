@@ -8,7 +8,7 @@ import {
   getLegendaryBin,
   getNileBin
 } from 'backend/utils'
-import { genericSpawnWrapper } from './os/processes'
+import { genericSpawnWrapper } from './processes'
 import { libraryManagerMap } from '../storeManagers'
 
 // Most of these unpack themselves on every start, only to print their version.

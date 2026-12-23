@@ -1,5 +1,5 @@
 import { buildMacOsShortcutLaunchCommand, addShortcuts } from '../shortcuts'
-import { addNonSteamGame } from '../../nonesteamgame/nonesteamgame'
+import { addNonSteamGame } from '../nonesteamgame/nonesteamgame'
 import { GlobalConfig } from 'backend/config'
 import type { Game } from 'common/types/game_manager'
 import type { Runner } from 'common/types'
@@ -8,10 +8,10 @@ jest.mock('electron')
 jest.mock('backend/logger')
 jest.mock('backend/config')
 jest.mock('backend/storeManagers', () => ({ libraryManagerMap: {} }))
-jest.mock('../../nonesteamgame/nonesteamgame', () => ({
+jest.mock('../nonesteamgame/nonesteamgame', () => ({
   addNonSteamGame: jest.fn()
 }))
-jest.mock('../../utils', () => ({
+jest.mock('../utils', () => ({
   getIcon: jest.fn().mockResolvedValue('/tmp/icon.png')
 }))
 

@@ -14,8 +14,8 @@ import { logWarning, LogPrefix } from 'backend/logger'
 import {
   installWineVersion,
   updateWineVersionInfos
-} from 'backend/wine/manager/utils'
-import { notify } from 'backend/dialog/dialog'
+} from 'backend/wine/manager'
+import { notify } from 'backend/dialog'
 import { t } from 'i18next'
 import { getSteamRuntimeStatus, runAurelia } from './aurelia'
 

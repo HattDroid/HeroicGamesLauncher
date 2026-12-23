@@ -31,12 +31,12 @@ import {
   createAbortController,
   deleteAbortController
 } from 'backend/utils/aborthandler'
-import { removeShortcuts } from '../../shortcuts/shortcuts/shortcuts'
+import { removeShortcuts } from '../../shortcuts/shortcuts'
 import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
-import { removeRecentGame } from 'backend/recent_games/recent_games'
+import { removeRecentGame } from 'backend/recent_games'
 import { removePrefix } from 'backend/utils/uninstaller'
 import { sendFrontendMessage } from 'backend/ipc'
-import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
+import { showDialogBoxModalAuto } from 'backend/dialog'
 import { t } from 'i18next'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import {

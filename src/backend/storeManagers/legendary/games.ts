@@ -31,10 +31,7 @@ import {
 } from 'backend/logger'
 import { httpStatus, summarizeError } from 'backend/utils/text'
 import { launchCleanup, getWinePath } from '../../launcher'
-import {
-  addShortcuts,
-  removeShortcuts
-} from '../../shortcuts/shortcuts/shortcuts'
+import { addShortcuts, removeShortcuts } from '../../shortcuts/shortcuts'
 import { basename, join } from 'path'
 import { epicPlaytimeSyncQueue, gameInfoStore } from './electronStores'
 import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'

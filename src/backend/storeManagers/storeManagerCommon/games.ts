@@ -38,7 +38,7 @@ import { isLink, isStoreApp } from 'common/utils'
 import { spawn } from 'child_process'
 import { access, chmod } from 'fs/promises'
 import shlex from 'shlex'
-import { showDialogBoxModalAuto } from '../../dialog/dialog'
+import { showDialogBoxModalAuto } from '../../dialog'
 import {
   createAbortController,
   deleteAbortController

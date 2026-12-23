@@ -61,7 +61,7 @@ const mockWineStore = {
   delete: jest.fn(),
   get_nodefault: jest.fn()
 }
-jest.mock('backend/wine/manager/utils', () => ({
+jest.mock('backend/wine/manager', () => ({
   wineDownloaderInfoStore: mockWineStore,
   updateWineVersionInfos: jest.fn().mockResolvedValue([]),
   installWineVersion: jest.fn().mockResolvedValue('success'),

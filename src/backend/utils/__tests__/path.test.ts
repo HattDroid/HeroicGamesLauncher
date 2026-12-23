@@ -26,7 +26,7 @@ describe('searchForExecutableOnPath', () => {
   })
 
   it('finds Windows executables without their extension', async () => {
-    const { searchForExecutableOnPath } = await import('..')
+    const { searchForExecutableOnPath } = await import('../path')
     expect(await searchForExecutableOnPath('powershell')).toBe(
       join(folder, 'powershell.exe')
     )

@@ -28,7 +28,7 @@ import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import i18next from 'i18next'
 import { dirname, join } from 'path'
 import { isOnline } from '../online_monitor'
-import { showDialogBoxModalAuto } from '../dialog/dialog'
+import { showDialogBoxModalAuto } from '../dialog'
 import {
   runWineCommand,
   setupEnvVars,
@@ -40,7 +40,7 @@ import {
   any_gpu_supports_version,
   get_nvngx_path,
   get_vulkan_instance_version
-} from '../utils/graphics/vulkan'
+} from '../utils/vulkan'
 import { lt as semverLt } from 'semver'
 import { createAbortController } from '../utils/aborthandler'
 import { libraryManagerMap } from '../storeManagers'

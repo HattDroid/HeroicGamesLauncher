@@ -2,7 +2,7 @@ import { quoteIfNecessary, removeQuoteIfNecessary } from '../utils'
 
 jest.mock('electron')
 jest.mock('../logger')
-jest.mock('../dialog/dialog')
+jest.mock('../dialog')
 
 test.each([
   ['path/without/spaces', 'path/without/spaces'],

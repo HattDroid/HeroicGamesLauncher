@@ -36,7 +36,7 @@ import {
   logDebug
 } from 'backend/logger'
 import { launchCleanup, callRunner, runWineCommand } from '../../launcher'
-import { removeShortcuts } from '../../shortcuts/shortcuts/shortcuts'
+import { removeShortcuts } from '../../shortcuts/shortcuts'
 import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'
 import shlex from 'shlex'
 import { ZoomInstallPlatform } from 'common/types/zoom'
@@ -53,7 +53,7 @@ import {
 import { ZoomFileGroups, zoomFilesBytes } from 'common/zoomFiles'
 import { stopNativeGame } from './stop'
 import { t } from 'i18next'
-import { showDialogBoxModalAuto } from '../../dialog/dialog'
+import { showDialogBoxModalAuto } from '../../dialog'
 import { Game, InstallResult } from 'common/types/game_manager'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { libraryManagerMap } from '..'

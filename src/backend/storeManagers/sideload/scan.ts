@@ -11,7 +11,7 @@ import {
 } from 'common/sideload_presets'
 import { GameConfig } from 'backend/game_config'
 import { isWindows } from 'backend/constants/environment'
-import { findCover } from 'backend/steamgrid/utils'
+import { findCover } from 'backend/steamgrid'
 import { writeConfig } from 'backend/utils'
 import { logInfo, logWarning, LogPrefix } from 'backend/logger'
 

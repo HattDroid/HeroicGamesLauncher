@@ -73,7 +73,7 @@ import {
 } from './storeManagers/steam/electronStores'
 import * as fileSize from 'filesize'
 import { Client as discordClient } from '@xhayper/discord-rpc'
-import { showDialogBoxModalAuto } from './dialog/dialog'
+import { showDialogBoxModalAuto } from './dialog'
 import { getMainWindow } from './main_window'
 import { sendFrontendMessage } from './ipc'
 import { GlobalConfig } from './config'
@@ -84,7 +84,7 @@ import {
   installWineVersion,
   updateWineVersionInfos,
   wineDownloaderInfoStore
-} from './wine/manager/utils'
+} from './wine/manager'
 import { readdir, lstat, rm } from 'fs/promises'
 import { getAppVersion, getSystemInfo } from './utils/systeminfo'
 import { backendEvents } from './backend_events'

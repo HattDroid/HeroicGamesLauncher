@@ -5,7 +5,7 @@ import {
   getArtwork,
   isEncryptedValue,
   searchGame
-} from './steamgrid/utils'
+} from './steamgrid'
 import { dirname } from 'path'
 import { backendEvents } from 'backend/backend_events'
 import { addHandler, addListener, sendFrontendMessage } from 'backend/ipc'
@@ -17,7 +17,7 @@ import {
   isLinuxArm
 } from 'backend/constants/environment'
 import { LogPrefix, logError, logInfo } from 'backend/logger'
-import { removeRecentGame } from './recent_games/recent_games'
+import { removeRecentGame } from './recent_games'
 import { getWikiGameInfo } from './wiki_game_info/wiki_game_info'
 import { getGame, sendGameStatusUpdate, showItemInFolder } from 'backend/utils'
 import { existsSync } from 'graceful-fs'
@@ -30,8 +30,8 @@ import {
   addShortcuts,
   removeShortcuts,
   shortcutFiles
-} from './shortcuts/shortcuts/shortcuts'
-import { notify } from 'backend/dialog/dialog'
+} from './shortcuts/shortcuts'
+import { notify } from 'backend/dialog'
 import { GlobalConfig } from 'backend/config'
 import { libraryManagerMap } from 'backend/storeManagers'
 import { Winetricks, runWineCommandOnGame } from './tools'
@@ -54,7 +54,7 @@ import {
   getNileVersion,
   getAureliaVersion
 } from './utils/helperBinaries'
-import { hasExecutable } from './utils/os/path'
+import { hasExecutable } from './utils/path'
 import { formatSystemInfo, getSystemInfo } from './utils/systeminfo'
 import { loadProtonShortcutsEntries } from './utils/proton_shortcuts'
 import { getLogFilePath } from './logger/formatter'
@@ -66,7 +66,7 @@ import {
   removeWineVersion,
   updateWineListsIfOutdated,
   updateWineVersionInfos
-} from './wine/manager/utils'
+} from './wine/manager'
 import { download, isInstalled } from './wine/runtimes'
 import {
   getStatus,

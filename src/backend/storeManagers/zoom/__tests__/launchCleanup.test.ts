@@ -21,7 +21,7 @@ jest.mock('../../../launcher', (): typeof import('../../../launcher') => ({
   prepareWineLaunch: jest.fn(),
   runWineCommand: jest.fn()
 }))
-jest.mock('../../../dialog/dialog', () => ({
+jest.mock('../../../dialog', () => ({
   showDialogBoxModalAuto: jest.fn()
 }))
 jest.mock('backend/logger', () => ({

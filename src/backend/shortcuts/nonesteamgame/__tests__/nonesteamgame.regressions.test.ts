@@ -7,7 +7,7 @@ import {
   isAddedToSteam,
   removeNonSteamGame
 } from '../nonesteamgame'
-import { notify, showDialogBoxModalAuto } from 'backend/dialog/dialog'
+import { notify, showDialogBoxModalAuto } from 'backend/dialog'
 import { GlobalConfig } from 'backend/config'
 import { logError, logInfo } from 'backend/logger'
 import { isSteamRunning } from '../steamProcess'
@@ -23,7 +23,7 @@ import type { Game } from 'common/types/game_manager'
 jest.mock('electron')
 jest.mock('i18next')
 jest.mock('backend/logger')
-jest.mock('backend/dialog/dialog')
+jest.mock('backend/dialog')
 jest.mock('backend/utils')
 jest.mock('backend/config')
 jest.mock('backend/wiki_game_info/wiki_game_info')

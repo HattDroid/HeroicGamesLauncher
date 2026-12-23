@@ -15,7 +15,7 @@ jest.mock('backend/logger', () => ({
 const mockWineStore = {
   get: jest.fn()
 }
-jest.mock('backend/wine/manager/utils', () => ({
+jest.mock('backend/wine/manager', () => ({
   wineDownloaderInfoStore: mockWineStore
 }))
 

@@ -12,7 +12,7 @@ import {
   NonEmptyString
 } from '../storeManagers/legendary/commands'
 import { Path } from 'backend/schemas'
-import { searchForExecutableOnPath } from './os/path'
+import { searchForExecutableOnPath } from './path'
 import {
   configPath,
   defaultUmuPath,

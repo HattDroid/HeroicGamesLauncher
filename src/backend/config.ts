@@ -27,10 +27,7 @@ import {
 } from './constants/paths'
 import { join } from 'path'
 import { spawnSync } from 'child_process'
-import {
-  updateWineVersionInfos,
-  wineDownloaderInfoStore
-} from './wine/manager/utils'
+import { updateWineVersionInfos, wineDownloaderInfoStore } from './wine/manager'
 
 function getSteamCompatFolder() {
   // Paths are from https://savelocation.net/steam-game-folder

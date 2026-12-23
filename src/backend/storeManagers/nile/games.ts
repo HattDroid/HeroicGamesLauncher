@@ -25,10 +25,7 @@ import {
   moveStoreGame
 } from 'backend/utils'
 import { GlobalConfig } from 'backend/config'
-import {
-  addShortcuts,
-  removeShortcuts
-} from '../../shortcuts/shortcuts/shortcuts'
+import { addShortcuts, removeShortcuts } from '../../shortcuts/shortcuts'
 import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
 import { sendFrontendMessage } from '../../ipc'
 import setup from './setup'

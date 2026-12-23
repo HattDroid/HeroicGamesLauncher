@@ -1,7 +1,7 @@
 import { axiosClient } from 'backend/utils'
 import { Type, WineVersionInfo } from 'common/types'
-import { fetchReleases } from '../../utilities'
-import { installVersion } from '../../main'
+import { fetchReleases } from '../downloader_utils'
+import { installVersion } from '../downloader'
 
 jest.mock('backend/logger')
 

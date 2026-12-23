@@ -12,7 +12,7 @@ import type {
   PerGamePathIssue,
   WineVersionIssue
 } from 'common/types/importExport'
-import { wineDownloaderInfoStore } from 'backend/wine/manager/utils'
+import { wineDownloaderInfoStore } from 'backend/wine/manager'
 
 import {
   BACKUP_FORMAT_VERSION,

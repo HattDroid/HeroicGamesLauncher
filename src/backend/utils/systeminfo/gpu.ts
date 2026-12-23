@@ -4,8 +4,8 @@ import { promisify } from 'util'
 import type { GPUInfo } from '.'
 import { app } from 'electron'
 import { z } from 'zod'
-import { hasExecutable } from '../os/path'
-import { genericSpawnWrapper } from '../os/processes'
+import { hasExecutable } from '../path'
+import { genericSpawnWrapper } from '../processes'
 
 /**
  * Contains helper functions to work with the `pci.ids` file

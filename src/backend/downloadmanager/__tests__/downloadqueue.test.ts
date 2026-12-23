@@ -10,7 +10,7 @@ jest.mock('../../utils', () => ({
   sendGameStatusUpdate: jest.fn()
 }))
 jest.mock('../../ipc', () => ({ sendFrontendMessage: jest.fn() }))
-jest.mock('../../dialog/dialog', () => ({ notify: jest.fn() }))
+jest.mock('../../dialog', () => ({ notify: jest.fn() }))
 jest.mock('backend/utils/aborthandler', () => ({
   callAbortController: jest.fn()
 }))

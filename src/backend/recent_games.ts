@@ -1,6 +1,6 @@
 import { GameInfo, RecentGame, Runner } from 'common/types'
-import { backendEvents } from '../backend_events'
-import { sendFrontendMessage } from '../ipc'
+import { backendEvents } from './backend_events'
+import { sendFrontendMessage } from './ipc'
 import { configStore } from 'backend/constants/key_value_stores'
 import { configStore as steamConfigStore } from 'backend/storeManagers/steam/electronStores'
 

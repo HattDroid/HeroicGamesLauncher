@@ -2,16 +2,16 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { ReleasesInfo, WineVersionInfo } from 'common/types'
-import { getAvailableVersions } from '../downloader/main'
+import { getAvailableVersions } from '../downloader'
 import {
   updateWineListsIfOutdated,
   updateWineVersionInfos,
   wineDownloaderInfoStore
-} from '../utils'
+} from '../manager'
 
 jest.mock('backend/logger')
 jest.mock('backend/ipc')
-jest.mock('../downloader/main', () => ({
+jest.mock('../downloader', () => ({
   getAvailableVersions: jest.fn(),
   installVersion: jest.fn()
 }))

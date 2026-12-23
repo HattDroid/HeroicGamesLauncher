@@ -1,7 +1,7 @@
 import type { Type } from 'common/types'
 import { axiosClient } from 'backend/utils'
 import { logError } from 'backend/logger'
-import { getAvailableVersions } from '../../main'
+import { getAvailableVersions } from '../downloader'
 
 jest.mock('backend/logger')
 

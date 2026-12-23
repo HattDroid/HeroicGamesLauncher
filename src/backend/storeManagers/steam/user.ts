@@ -16,7 +16,7 @@ import {
 import type { AureliaAccount } from './aurelia_types'
 import { configStore } from './electronStores'
 import { describeError } from './utils'
-import { notifyRecentGamesChanged } from 'backend/recent_games/recent_games'
+import { notifyRecentGamesChanged } from 'backend/recent_games'
 
 const QR_LOGIN_ABORT_ID = 'steam-qr-login'
 const LOGIN_ABORT_ID = 'steam-login'

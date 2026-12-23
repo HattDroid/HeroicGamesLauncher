@@ -24,7 +24,7 @@ import {
 } from './steamhelper'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import i18next from 'i18next'
-import { notify, showDialogBoxModalAuto } from '../../dialog/dialog'
+import { notify, showDialogBoxModalAuto } from '../../dialog'
 import { GlobalConfig } from '../../config'
 import { getWikiGameInfo } from 'backend/wiki_game_info/wiki_game_info'
 import { tsStore } from 'backend/constants/key_value_stores'

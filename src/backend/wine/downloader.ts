@@ -16,7 +16,7 @@ import {
   isCompatibleDownload,
   getFolderSize,
   unzipFile
-} from './utilities'
+} from './downloader_utils'
 import { axiosClient, calculateEta, downloadFile } from 'backend/utils'
 import type { WineManagerStatus } from 'common/types'
 import { backendEvents } from 'backend/backend_events'

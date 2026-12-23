@@ -14,7 +14,7 @@ import {
   writeFileSync
 } from 'graceful-fs'
 import { toolsPath } from 'backend/constants/paths'
-import { wineDownloaderInfoStore } from 'backend/wine/manager/utils'
+import { wineDownloaderInfoStore } from 'backend/wine/manager'
 
 const DXMT = {
   getLatest: () => {

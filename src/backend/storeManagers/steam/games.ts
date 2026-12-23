@@ -23,10 +23,7 @@ import {
   LogPrefix,
   createGameLogWriter
 } from 'backend/logger'
-import {
-  addShortcuts,
-  removeShortcuts
-} from '../../shortcuts/shortcuts/shortcuts'
+import { addShortcuts, removeShortcuts } from '../../shortcuts/shortcuts'
 import { Game, InstallResult, RemoveArgs } from 'common/types/game_manager'
 import {
   sendGameStatusUpdate,
@@ -47,7 +44,7 @@ import {
   setupWrappers,
   setupWrapperEnvVars
 } from 'backend/launcher'
-import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
+import { showDialogBoxModalAuto } from 'backend/dialog'
 import {
   aureliaPrefixArgs,
   buildAureliaLaunchOptions,

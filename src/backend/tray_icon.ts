@@ -1,16 +1,13 @@
 import { app, BrowserWindow, Menu, nativeImage, Tray } from 'electron'
 import i18next from 'i18next'
 import { RecentGame } from 'common/types'
-import { handleProtocol } from '../protocol'
-import {
-  getRecentGames,
-  visibleRecentGames
-} from '../recent_games/recent_games'
-import { handleExit, showAboutWindow } from '../utils'
-import { GlobalConfig } from '../config'
-import { backendEvents } from '../backend_events'
+import { handleProtocol } from './protocol'
+import { getRecentGames, visibleRecentGames } from './recent_games'
+import { handleExit, showAboutWindow } from './utils'
+import { GlobalConfig } from './config'
+import { backendEvents } from './backend_events'
 import { isMac } from 'backend/constants/environment'
-import { programIcon } from '../program_icon'
+import { programIcon } from './program_icon'
 
 const RECENT_GAMES = 5
 

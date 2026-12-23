@@ -2,7 +2,7 @@ import { GlobalConfig } from 'backend/config'
 import {
   installWineVersion,
   updateWineVersionInfos
-} from 'backend/wine/manager/utils'
+} from 'backend/wine/manager'
 import { getSteamRuntimeStatus, runAurelia } from '../aurelia'
 import {
   cancelSteamWineStop,
@@ -19,12 +19,12 @@ jest.mock('backend/config', () => ({
   GlobalConfig: { get: jest.fn() }
 }))
 
-jest.mock('backend/wine/manager/utils', () => ({
+jest.mock('backend/wine/manager', () => ({
   installWineVersion: jest.fn(),
   updateWineVersionInfos: jest.fn()
 }))
 
-jest.mock('backend/dialog/dialog', () => ({ notify: jest.fn() }))
+jest.mock('backend/dialog', () => ({ notify: jest.fn() }))
 
 jest.mock('backend/logger', () => ({
   logWarning: jest.fn(),

@@ -1,4 +1,4 @@
-import { genericSpawnWrapper } from 'backend/utils/os/processes'
+import { genericSpawnWrapper } from 'backend/utils/processes'
 
 import type { StoreApp } from 'common/types'
 

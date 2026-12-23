@@ -49,10 +49,7 @@ import { join } from 'path'
 import SteamGame from './games'
 import { dryRunLanguages, dryRunDlcs } from './helpers'
 import { withLinuxRuntimeEvents } from './linux_runtime'
-import {
-  notifyRecentGamesChanged,
-  tagRecentGames
-} from 'backend/recent_games/recent_games'
+import { notifyRecentGamesChanged, tagRecentGames } from 'backend/recent_games'
 import type {
   AureliaLibraryGame,
   AureliaDlcResponse,

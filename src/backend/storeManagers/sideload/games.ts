@@ -12,14 +12,14 @@ import { sendFrontendMessage } from '../../ipc'
 import { logWarning } from 'backend/logger'
 import { basename } from 'path'
 import { existsSync } from 'graceful-fs'
-import { removeShortcuts } from '../../shortcuts/shortcuts/shortcuts'
+import { removeShortcuts } from '../../shortcuts/shortcuts'
 import {
   getAppSettings,
   launchGame,
   noCloudSaves
 } from 'backend/storeManagers/storeManagerCommon/games'
 import { Game, InstallResult } from 'common/types/game_manager'
-import { removeRecentGame } from 'backend/recent_games/recent_games'
+import { removeRecentGame } from 'backend/recent_games'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
 import { getSteamScreenshotsByTitle } from 'backend/storeManagers/storeManagerCommon/steam_storefront'

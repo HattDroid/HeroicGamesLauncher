@@ -53,7 +53,7 @@ import {
   removeWineVersion,
   updateWineVersionInfos,
   wineDownloaderInfoStore
-} from 'backend/wine/manager/utils'
+} from 'backend/wine/manager'
 import {
   configStore,
   importExportRollbackStore,

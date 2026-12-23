@@ -13,9 +13,9 @@ import {
   ReleasesInfo
 } from 'common/types'
 
-import { getAvailableVersions, installVersion } from './downloader/main'
-import { isCompatibleDownload } from './downloader/utilities'
-import { sendFrontendMessage } from '../../ipc'
+import { getAvailableVersions, installVersion } from './downloader'
+import { isCompatibleDownload } from './downloader_utils'
+import { sendFrontendMessage } from '../ipc'
 import { TypeCheckedStoreBackend } from 'backend/electron_store'
 import {
   createAbortController,
@@ -23,7 +23,7 @@ import {
 } from 'backend/utils/aborthandler'
 import { toolsPath } from 'backend/constants/paths'
 import { isLinux, isWindows } from 'backend/constants/environment'
-import { GlobalConfig } from '../../config'
+import { GlobalConfig } from '../config'
 import { join } from 'path'
 import { backendEvents } from 'backend/backend_events'
 

@@ -20,7 +20,7 @@ jest.mock('../../utils', () => ({
   sendGameStatusUpdate: jest.fn()
 }))
 jest.mock('../../ipc', () => ({ sendFrontendMessage: jest.fn() }))
-jest.mock('../../dialog/dialog', () => ({
+jest.mock('../../dialog', () => ({
   notify: jest.fn(),
   showDialogBoxModalAuto: jest.fn()
 }))

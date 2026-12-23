@@ -8,7 +8,7 @@ import type { InstallPlatform } from 'common/types'
 import type { SteamDataKind } from 'common/types/steam'
 import type { AureliaLibraryGame } from './aurelia_types'
 import { sendFrontendMessage } from 'backend/ipc'
-import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
+import { showDialogBoxModalAuto } from 'backend/dialog'
 import { t } from 'i18next'
 import { AureliaError } from './aurelia'
 

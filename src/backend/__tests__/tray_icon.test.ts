@@ -1,13 +1,13 @@
 import { BrowserWindow } from 'electron'
 import { initTrayIcon, testingExportsTrayIcon } from '../tray_icon'
-import { backendEvents } from '../../backend_events'
-import { GlobalConfig } from '../../config'
+import { backendEvents } from '../backend_events'
+import { GlobalConfig } from '../config'
 import { RecentGame } from 'common/types'
 import i18next from 'i18next'
 import { configStore } from 'backend/constants/key_value_stores'
 
-jest.mock('../../logger')
-jest.mock('../../config')
+jest.mock('../logger')
+jest.mock('../config')
 
 const separator = { type: 'separator' }
 const game = (label: string) => ({ click: expect.any(Function), label })

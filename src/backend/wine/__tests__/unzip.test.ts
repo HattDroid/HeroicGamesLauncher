@@ -1,12 +1,12 @@
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'graceful-fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
-import { getFolderSize, unzipFile } from '../../utilities'
+import { getFolderSize, unzipFile } from '../downloader_utils'
 
 jest.mock('backend/logger')
 
 const archive = (type: string) =>
-  join(__dirname, `../test_data/test.tar.${type}`)
+  join(__dirname, `test_data/test.tar.${type}`)
 const onProgress = jest.fn()
 const unixTest = process.platform === 'win32' ? test.skip : test
 

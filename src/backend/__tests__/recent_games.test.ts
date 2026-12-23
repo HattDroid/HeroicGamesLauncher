@@ -15,7 +15,7 @@ jest.mock('backend/constants/key_value_stores', () => ({
 jest.mock('backend/storeManagers/steam/electronStores', () => ({
   configStore: { get: () => mockSteamLoggedIn() }
 }))
-jest.mock('../../ipc', () => ({ sendFrontendMessage: jest.fn() }))
+jest.mock('../ipc', () => ({ sendFrontendMessage: jest.fn() }))
 
 const games: RecentGame[] = [
   { appName: '312200', title: 'Chasm', runner: 'steam' },

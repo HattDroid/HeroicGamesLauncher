@@ -1,4 +1,4 @@
-import { findCover } from 'backend/steamgrid/utils'
+import { findCover } from 'backend/steamgrid'
 import { mapLimit } from 'backend/utils/with_timeout'
 import { InstallInfo, GameInfo, InstallPlatform } from 'common/types'
 import {

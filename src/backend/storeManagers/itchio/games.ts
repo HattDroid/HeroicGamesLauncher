@@ -41,10 +41,7 @@ import {
 } from 'backend/storeManagers/storeManagerCommon/games'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { getMainWindow } from 'backend/main_window'
-import {
-  addShortcuts,
-  removeShortcuts
-} from 'backend/shortcuts/shortcuts/shortcuts'
+import { addShortcuts, removeShortcuts } from 'backend/shortcuts/shortcuts'
 import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
 
 import { getClient } from './butlerd'

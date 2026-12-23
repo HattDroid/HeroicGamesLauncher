@@ -106,9 +106,7 @@ import {
   logWarning,
   createGameLogWriter
 } from './logger'
-import {
-  gameInfoStore
-} from 'backend/storeManagers/legendary/electronStores'
+import { gameInfoStore } from 'backend/storeManagers/legendary/electronStores'
 import {
   launchEventCallback,
   runWineCommand,
@@ -121,7 +119,7 @@ import {
   isOnline,
   runOnceWhenOnline
 } from './online_monitor'
-import { notify, showDialogBoxModalAuto } from './dialog/dialog'
+import { notify, showDialogBoxModalAuto } from './dialog'
 import { callAbortController } from './utils/aborthandler'
 import {
   cancelSavePathsDetection,
@@ -134,7 +132,7 @@ import {
   getSaveBackups,
   restoreSaveBackupById
 } from './cloud_saves/backup'
-import { initTrayIcon } from './tray_icon/tray_icon'
+import { initTrayIcon } from './tray_icon'
 import { initProgramIcon } from './program_icon'
 import { createMainWindow, getMainWindow, isFrameless } from './main_window'
 import { initWindowSuspend, onInterfaceReady } from './window_suspend'
@@ -153,7 +151,7 @@ import {
 } from './storeManagers/sideload/presets'
 import { getStoreApps } from './storeManagers/sideload/store_apps'
 import { readGameFiles } from './storeManagers/sideload/game_files'
-import { findCover } from './steamgrid/utils'
+import { findCover } from './steamgrid'
 import { addScannedGames, scanPresetGames } from './storeManagers/sideload/scan'
 import {
   setGameOverrides,

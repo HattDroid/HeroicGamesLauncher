@@ -32,7 +32,7 @@ jest.mock('backend/ipc', () => ({ sendFrontendMessage: jest.fn() }))
 jest.mock('backend/utils/aborthandler', () => ({
   callAbortController: jest.fn()
 }))
-jest.mock('backend/recent_games/recent_games', () => ({
+jest.mock('backend/recent_games', () => ({
   notifyRecentGamesChanged: jest.fn()
 }))
 
