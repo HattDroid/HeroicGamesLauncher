@@ -274,11 +274,15 @@ a {
   border-bottom: 1px solid color-mix(in oklab, var(--on-panel) 7%, transparent);
 }
 
-:is(.Settings, .settingsDialogContent) .SettingsCard__body > *:not(.Alert):first-child {
+:is(.Settings, .settingsDialogContent)
+  .SettingsCard__body
+  > *:not(.Alert):first-child {
   padding-top: 0;
 }
 
-:is(.Settings, .settingsDialogContent) .SettingsCard__body > *:not(.Alert):last-child {
+:is(.Settings, .settingsDialogContent)
+  .SettingsCard__body
+  > *:not(.Alert):last-child {
   padding-bottom: 0;
   border-bottom: none;
 }

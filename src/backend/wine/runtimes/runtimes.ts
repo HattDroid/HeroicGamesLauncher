@@ -1,51 +1,28 @@
-import { axiosClient, extractFiles } from 'backend/utils'
+import { axiosClient, downloadFile, extractFiles } from 'backend/utils'
 import {
   existsSync,
   mkdirSync,
   readFileSync,
-  unlinkSync,
   writeFileSync,
   rmSync
 } from 'graceful-fs'
-import { writeFile } from 'fs/promises'
 import { join } from 'path'
 import { logError, logInfo, LogPrefix } from 'backend/logger'
 import { Runtime, RuntimeName } from 'common/types'
 import { runtimePath } from 'backend/constants/paths'
 
-async function downloadFile(url: string, filePath: string) {
-  const response = await axiosClient
-    .get(url, { responseType: 'arraybuffer' })
-    .catch((error) => {
-      throw new Error(`Failed to download ${url}: ${error.toJSON()}`)
-    })
-  if (response.status !== 200) {
-    throw new Error(
-      `Failed to download ${url}: HTTP error code ${response.status}`
-    )
-  }
-  await writeFile(filePath, response.data).catch((error) => {
-    throw new Error(`Failed to save downloaded data to file: ${error}`)
-  })
-}
-
-export { downloadFile }
-
 async function _get(): Promise<Runtime[]> {
-  mkdirSync(runtimePath, { recursive: true })
-  const allRuntimes = await axiosClient.get('https://lutris.net/api/runtimes')
-  if (!allRuntimes.data) {
-    logError('Failed to fetch runtime list', LogPrefix.Runtime)
-  }
-  return allRuntimes.data || []
+  const { data } = await axiosClient.get<Runtime[] | undefined>(
+    'https://lutris.net/api/runtimes'
+  )
+  if (!data) logError('Failed to fetch runtime list', LogPrefix.Runtime)
+  return data ?? []
 }
 
 async function download(name: RuntimeName): Promise<boolean> {
   try {
     const runtimes = await _get()
-    const runtime = runtimes.find((inst) => {
-      return inst.name === name
-    })
+    const runtime = runtimes.find((inst) => inst.name === name)
     if (!runtime) {
       throw new Error(`Runtime ${name} was not found in runtime list`)
     }
@@ -54,12 +31,11 @@ async function download(name: RuntimeName): Promise<boolean> {
       LogPrefix.Runtime
     )
 
-    const tarFileName = runtime.url.split('/').pop()!
-    const tarFilePath = join(runtimePath, tarFileName)
-    await downloadFile(runtime.url, tarFilePath)
+    mkdirSync(runtimePath, { recursive: true })
+    const tarFilePath = join(runtimePath, runtime.url.split('/').pop()!)
+    await downloadFile({ url: runtime.url, dest: tarFilePath })
 
     const extractedFolderPath = join(runtimePath, name)
-
     rmSync(extractedFolderPath, { recursive: true, force: true })
     mkdirSync(extractedFolderPath, { recursive: true })
     const { error } = await extractFiles({
@@ -67,14 +43,13 @@ async function download(name: RuntimeName): Promise<boolean> {
       destination: extractedFolderPath,
       strip: 1
     })
+    rmSync(tarFilePath, { force: true })
     if (error !== undefined) throw new Error(error)
 
     writeFileSync(
       join(extractedFolderPath, 'current_version'),
       runtime.created_at
     )
-
-    unlinkSync(tarFilePath)
 
     return true
   } catch (error) {
@@ -98,13 +73,11 @@ async function isInstalled(name: RuntimeName) {
     return true
   }
 
-  const version_path = join(runtimePath, name, 'current_version')
-
-  if (!existsSync(version_path)) return false
-
-  const current_version = readFileSync(version_path)
-
-  return runtime.created_at === current_version.toString()
+  const versionFile = join(runtimePath, name, 'current_version')
+  return (
+    existsSync(versionFile) &&
+    readFileSync(versionFile, 'utf-8') === runtime.created_at
+  )
 }
 
 export { download, isInstalled }

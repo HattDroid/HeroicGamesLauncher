@@ -443,9 +443,10 @@ export default class LegendaryLibraryManager implements LibraryManager {
 
     // `legendary list` wrote the newest versions to `assets.json`, one list
     // for each platform
-    const assets = readLegendaryJson<
-      { app_name: string; build_version: string }[]
-    >('assets.json')
+    const assets =
+      readLegendaryJson<{ app_name: string; build_version: string }[]>(
+        'assets.json'
+      )
     const newestVersions = new Map(
       Object.entries(assets).flatMap(([platform, games]) =>
         games.map((game): [string, string] => [
@@ -641,9 +642,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
       },
       is_installed: info !== undefined,
       namespace,
-      is_mac_native: info
-        ? info.platform === 'Mac'
-        : platforms.includes('Mac'),
+      is_mac_native: info ? info.platform === 'Mac' : platforms.includes('Mac'),
       save_folder,
       save_path: info?.save_path,
       title,
@@ -703,7 +702,8 @@ export default class LegendaryLibraryManager implements LibraryManager {
       } = await axiosClient.get<ResponseDataLegendaryAPI>(
         'https://heroic.legendary.gl/v1/version.json'
       )
-      if (game_overrides) gamesOverrideStore.set('gamesOverride', game_overrides)
+      if (game_overrides)
+        gamesOverrideStore.set('gamesOverride', game_overrides)
       return game_overrides
     } catch (error) {
       logWarning(['Error fetching Legendary API:', error], LogPrefix.Legendary)

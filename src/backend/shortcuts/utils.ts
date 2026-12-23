@@ -1,9 +1,4 @@
-import {
-  copyFileSync,
-  existsSync,
-  mkdirSync,
-  writeFileSync
-} from 'graceful-fs'
+import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'graceful-fs'
 import { GameInfo } from 'common/types'
 import { join, parse } from 'path'
 import { fileURLToPath } from 'url'
@@ -73,9 +68,4 @@ async function getIcon(appName: string, gameInfo: GameInfo) {
   return icon
 }
 
-export {
-  createImage,
-  downloadImage,
-  checkImageExistsAlready,
-  getIcon
-}
+export { createImage, downloadImage, checkImageExistsAlready, getIcon }

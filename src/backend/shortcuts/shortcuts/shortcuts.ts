@@ -5,7 +5,6 @@ import {
   mkdirSync,
   readFileSync,
   rm,
-  unlinkSync,
   writeFile,
   writeFileSync
 } from 'graceful-fs'
@@ -226,21 +225,15 @@ async function convertPngToICNS(
 ) {
   try {
     const iconPath = await getIcon(app_name, gameInfo)
-    const iconBuffer = readFileSync(iconPath)
-    const pngTemp = `${dest}/shortcut.png`
-    const temp = nativeImage
-      .createFromBuffer(iconBuffer)
+    const png = nativeImage
+      .createFromBuffer(readFileSync(iconPath))
       .resize({ width: 512 })
       .crop({ x: 0, y: 0, width: 512, height: 512 })
       .toPNG()
 
-    writeFileSync(pngTemp, temp)
-
-    const shortcut = `${dest}/shortcut.icns`
     const icns = new IconIcns()
-    icns.addFromPng(readFileSync(pngTemp), ['ic11'], true)
-    writeFileSync(shortcut, icns.encode())
-    unlinkSync(pngTemp)
+    icns.addFromPng(png, ['ic11'], true)
+    writeFileSync(`${dest}/shortcut.icns`, icns.encode())
 
     return true
   } catch (error) {

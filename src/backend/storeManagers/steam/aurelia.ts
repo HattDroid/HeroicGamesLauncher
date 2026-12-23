@@ -467,7 +467,8 @@ function extractJsonValues(text: string): unknown[] {
 }
 
 /** The last non-empty line of `text`, used to surface plain-text errors. */
-const lastNonEmptyLine = (text: string) => text.trim().split('\n').at(-1)!.trim()
+const lastNonEmptyLine = (text: string) =>
+  text.trim().split('\n').at(-1)!.trim()
 
 export function parseAureliaJson<T>(res: ExecResult): T {
   if (res.abort) {

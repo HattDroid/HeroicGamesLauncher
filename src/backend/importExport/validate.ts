@@ -32,9 +32,7 @@ function safeJsonParse<T>(data: Buffer | undefined | null): T | null {
 }
 
 function getManifest(zip: AdmZip): BackupManifest | null {
-  const entry = zip.getEntry(BACKUP_PATHS.manifest)
-  if (!entry) return null
-  return safeJsonParse<BackupManifest>(entry.getData())
+  return safeJsonParse(zip.getEntry(BACKUP_PATHS.manifest)?.getData())
 }
 
 const BackupManifestSchema = z.object({
@@ -72,9 +70,9 @@ function readLibraryEntry(
   entryPath: string,
   key: 'library' | 'games'
 ): ZipGameInfo[] {
-  const entry = zip.getEntry(entryPath)
-  if (!entry) return []
-  const data = safeJsonParse<Record<string, unknown>>(entry.getData())
+  const data = safeJsonParse<Record<string, unknown>>(
+    zip.getEntry(entryPath)?.getData()
+  )
   const list = data?.[key]
   return Array.isArray(list) ? (list as ZipGameInfo[]) : []
 }
@@ -155,26 +153,19 @@ function buildInstallMap(zip: AdmZip): Record<string, InstallInfo> {
 }
 
 function readPerGamePrefix(zip: AdmZip, appName: string): string | undefined {
-  const entry = zip.getEntry(`${PER_GAME_DIR}${appName}.json`)
-  if (!entry) return undefined
-  const parsed = safeJsonParse<Record<string, unknown>>(entry.getData())
-  if (!parsed) return undefined
-  const gameBlock = parsed[appName]
-  if (!gameBlock || typeof gameBlock !== 'object') return undefined
-  const prefix = (gameBlock as Record<string, unknown>)['winePrefix']
+  const settings = safeJsonParse<Record<string, Json>>(
+    zip.getEntry(`${PER_GAME_DIR}${appName}.json`)?.getData()
+  )
+  const prefix = settings?.[appName]?.['winePrefix']
   return typeof prefix === 'string' ? prefix : undefined
 }
 
 function listPerGameAppNames(zip: AdmZip): string[] {
-  const names: string[] = []
-  for (const entry of zip.getEntries()) {
-    if (!entry.entryName.startsWith(PER_GAME_DIR)) continue
-    if (entry.isDirectory) continue
-    const file = entry.entryName.slice(PER_GAME_DIR.length)
-    if (!file.endsWith('.json')) continue
-    names.push(file.slice(0, -'.json'.length))
-  }
-  return names
+  return zip
+    .getEntries()
+    .map(({ entryName }) => entryName)
+    .filter((name) => name.startsWith(PER_GAME_DIR) && name.endsWith('.json'))
+    .map((name) => name.slice(PER_GAME_DIR.length, -'.json'.length))
 }
 
 type Json = Record<string, unknown> | undefined
@@ -291,10 +282,8 @@ function buildPathIssues(
 }
 
 function buildWineVersionIssues(zip: AdmZip): WineVersionIssue[] {
-  const entry = zip.getEntry(BACKUP_PATHS.wineMetadata.store)
-  if (!entry) return []
   const data = safeJsonParse<{ 'wine-releases'?: WineVersionInfo[] }>(
-    entry.getData()
+    zip.getEntry(BACKUP_PATHS.wineMetadata.store)?.getData()
   )
   const backupVersions = data?.['wine-releases']
   if (!Array.isArray(backupVersions)) return []

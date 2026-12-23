@@ -678,7 +678,6 @@ export default class GOGGame implements Game {
     const backUp = (force?: boolean) =>
       backupSaves({
         appName: this.id,
-        runner: 'gog',
         title,
         locations: gogSaves
           .map(({ location }) => location)

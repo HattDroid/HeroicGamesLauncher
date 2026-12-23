@@ -41,10 +41,7 @@ import {
   deleteAbortController
 } from '../../utils/aborthandler/aborthandler'
 import { BrowserWindow, dialog, Menu, shell } from 'electron'
-import {
-  sendGameStatusUpdate,
-  sendProgressUpdate
-} from 'backend/utils'
+import { sendGameStatusUpdate, sendProgressUpdate } from 'backend/utils'
 import { isUmuSupported } from 'backend/utils/compatibility_layers'
 import { getUmuId } from 'backend/wiki_game_info/umu/utils'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'

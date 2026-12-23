@@ -1,4 +1,4 @@
-import { existsSync, statSync, unlinkSync } from 'graceful-fs'
+import { existsSync, statSync } from 'graceful-fs'
 import { spawnSync } from 'child_process'
 
 import { VersionInfo, Type, type WineManagerStatus } from 'common/types'
@@ -120,22 +120,6 @@ async function fetchReleases({
 }
 
 /**
- * Helper to unlink a file.
- *
- * @param filePath absolute path to file
- * @throws {@link Error}
- */
-function unlinkFile(filePath: string) {
-  try {
-    if (existsSync(filePath)) {
-      unlinkSync(filePath)
-    }
-  } catch {
-    throw new Error(`Couldn't remove ${filePath}!`)
-  }
-}
-
-/**
  * Helper to get disk space of installed version.
  *
  * @param folder absolute path to folder
@@ -153,9 +137,7 @@ function getFolderSize(folder: string): number {
 interface unzipProps {
   filePath: string
   unzipDir: string
-  overwrite?: boolean
   onProgress: (state: WineManagerStatus) => void
-  abortSignal?: AbortSignal
 }
 
 /**
@@ -163,7 +145,6 @@ interface unzipProps {
  *
  * @param filePath url of the file
  * @param unzipDir absolute path to the unzip directory
- * @defaultValue false
  * @param onProgress callback to get unzip progress
  * @returns resolves or rejects with a message
  */
@@ -201,7 +182,6 @@ async function unzipFile({
 export {
   fetchReleases,
   isCompatibleDownload,
-  unlinkFile,
   getFolderSize,
   unzipFile
 }

@@ -81,24 +81,18 @@ addHandler('getAnticheatInfo', async (e, appNamespace) =>
   gameAnticheatInfo(appNamespace)
 )
 
-backendEvents.on('releasesInfoReady', (releasesInfo) => {
-  if (isWindows) return
-
-  logDebug('Releases info ready, checking anticheat data', LogPrefix.Backend)
-  void downloadAntiCheatData(
-    isMac
-      ? releasesInfo.anticheatFiles.shaMac
-      : releasesInfo.anticheatFiles.shaLinux
-  )
-})
-
 addHandler('getKnownFixes', (e, appName, runner) =>
   getKnownFixesFor(appName, runner)
 )
 
 backendEvents.on('releasesInfoReady', (releasesInfo) => {
-  logDebug('Releases info ready, checking known fixes data', LogPrefix.Backend)
+  logDebug('Releases info ready, checking known fixes', LogPrefix.Backend)
   void downloadFileIfNeeded(releasesInfo.knownFixesSha)
+  if (isWindows) return
+
+  const { shaMac, shaLinux } = releasesInfo.anticheatFiles
+  void downloadAntiCheatData(isMac ? shaMac : shaLinux)
+  void updateWineListsIfOutdated(releasesInfo)
 })
 
 addHandler('removeRecent', async (_event, appName) => removeRecentGame(appName))
@@ -107,59 +101,45 @@ addHandler('getWikiGameInfo', async (e, title, appName, runner) =>
   getWikiGameInfo(getGame(appName, runner))
 )
 
+const notifyShortcuts = (body: string) =>
+  notify({ body, title: i18next.t('box.shortcuts.title') })
+
 addListener('addShortcut', async (event, appName, runner, fromMenu) => {
-  getGame(appName, runner).addShortcuts(fromMenu)
-
-  const body = i18next.t('box.shortcuts.message')
-
-  const bodyMac = i18next.t('box.shortcuts.message-mac')
-
-  notify({
-    body: isMac ? bodyMac : body,
-    title: i18next.t('box.shortcuts.title')
-  })
-})
-
-addHandler('shortcutsExists', (event, appName, runner) => {
-  const { title } = getGame(appName, runner).getGameInfo()
-
-  const [desktopFile, menuFile] = shortcutFiles(title)
-
-  return existsSync(desktopFile ?? '') || existsSync(menuFile ?? '')
+  await getGame(appName, runner).addShortcuts(fromMenu)
+  notifyShortcuts(
+    isMac
+      ? i18next.t('box.shortcuts.message-mac')
+      : i18next.t('box.shortcuts.message')
+  )
 })
 
 addListener('removeShortcut', async (event, appName, runner) => {
-  getGame(appName, runner).removeShortcuts()
-
-  const body = i18next.t('box.shortcuts.message-remove')
-
-  const bodyMac = i18next.t('box.shortcuts.message-remove-mac')
-
-  notify({
-    body: isMac ? bodyMac : body,
-    title: i18next.t('box.shortcuts.title')
-  })
+  await getGame(appName, runner).removeShortcuts()
+  notifyShortcuts(
+    isMac
+      ? i18next.t('box.shortcuts.message-remove-mac')
+      : i18next.t('box.shortcuts.message-remove')
+  )
 })
 
-addHandler('addToSteam', async (event, appName, runner) => {
-  const game = getGame(appName, runner)
-  return addNonSteamGame(game)
-})
+addHandler('shortcutsExists', (event, appName, runner) =>
+  shortcutFiles(getGame(appName, runner).getGameInfo().title).some(
+    (file) => !!file && existsSync(file)
+  )
+)
 
-addHandler('removeFromSteam', async (event, appName, runner) => {
-  const game = getGame(appName, runner)
-  return removeNonSteamGame(game)
-})
+addHandler('addToSteam', async (event, appName, runner) =>
+  addNonSteamGame(getGame(appName, runner))
+)
+addHandler('removeFromSteam', async (event, appName, runner) =>
+  removeNonSteamGame(getGame(appName, runner))
+)
+addHandler('isAddedToSteam', async (event, appName, runner) =>
+  isAddedToSteam(getGame(appName, runner))
+)
 
-addHandler('isAddedToSteam', async (event, appName, runner) => {
-  const game = getGame(appName, runner)
-  return isAddedToSteam(game)
-})
-
-function readStoredApiKey(): string {
-  const stored: string = GlobalConfig.get().getSettings().steamGridDbApiKey
-  return stored ?? ''
-}
+const readStoredApiKey = () =>
+  GlobalConfig.get().getSettings().steamGridDbApiKey ?? ''
 
 function getDecryptedApiKey(): string {
   const stored = readStoredApiKey()
@@ -252,60 +232,41 @@ addHandler('winetricksAvailable', async (event, runner, appName) => {
   }
 })
 
-addHandler('winetricksInstalled', async (event, runner, appName) => {
-  const game = getGame(appName, runner)
-  return Winetricks.listInstalled(game)
+addHandler('winetricksInstalled', async (event, runner, appName) =>
+  Winetricks.listInstalled(getGame(appName, runner))
+)
+
+const queueElement = (
+  type: DMQueueElement['type'],
+  params: DMQueueElement['params']
+): DMQueueElement => ({
+  params,
+  type,
+  addToQueueTime: Date.now(),
+  endTime: 0,
+  startTime: 0
 })
 
 addHandler('install', async (_e, args) => {
-  const dmQueueElement: DMQueueElement = {
-    params: args,
-    type: 'install',
-    addToQueueTime: Date.now(),
-    endTime: 0,
-    startTime: 0
-  }
+  await addToQueue(queueElement('install', args), { userStarted: true })
 
-  await addToQueue(dmQueueElement, { userStarted: true })
-
-  // Add Dlcs to the queue
-  if (
-    Array.isArray(args.installDlcs) &&
-    args.installDlcs.length > 0 &&
-    args.runner === 'legendary'
-  ) {
-    for (const dlc of args.installDlcs) {
-      const dlcQueueElement: DMQueueElement = {
-        params: {
-          ...args,
-          appName: dlc
-        },
-        type: 'install',
-        addToQueueTime: Date.now(),
-        endTime: 0,
-        startTime: 0
-      }
-      await addToQueue(dlcQueueElement)
+  if (args.runner === 'legendary' && Array.isArray(args.installDlcs)) {
+    for (const appName of args.installDlcs) {
+      await addToQueue(queueElement('install', { ...args, appName }))
     }
   }
 })
 
 addHandler('updateGame', async (_e, args) => {
-  const {
-    gameInfo: {
-      install: { platform, install_path }
-    }
-  } = args
-
-  const dmQueueElement: DMQueueElement = {
-    params: { ...args, path: install_path!, platformToInstall: platform! },
-    type: 'update',
-    addToQueueTime: Date.now(),
-    endTime: 0,
-    startTime: 0
-  }
-
-  await addToQueue(dmQueueElement, { userStarted: true })
+  const { platform, install_path } = args.gameInfo.install
+  await addToQueue(
+    queueElement('update', {
+      ...args,
+      path: install_path!,
+      platformToInstall: platform!
+    }),
+    { userStarted: true }
+  )
 })
 
 addListener('removeFromDMQueue', (e, appName) => removeFromQueue(appName))
@@ -322,9 +283,7 @@ addListener('cancelQueuedDownload', (e, appName, removeDownloaded) =>
 )
 addHandler('getDMQueueInformation', getQueueInformation)
 
-addListener('abort', (event, id) => {
-  callAbortController(id)
-})
+addListener('abort', (event, id) => callAbortController(id))
 addHandler('getLegendaryVersion', getLegendaryVersion)
 addHandler('getGogdlVersion', getGogdlVersion)
 addHandler('getNileVersion', getNileVersion)
@@ -332,20 +291,13 @@ addHandler('getAureliaVersion', getAureliaVersion)
 addHandler('getSystemInfo', async (e, cache) => getSystemInfo(cache))
 addListener('copySystemInfoToClipboard', async () => {
   const info = await getSystemInfo()
-  const formatted = await formatSystemInfo(info)
-  await clipboard.writeText(formatted)
+  await clipboard.writeText(await formatSystemInfo(info))
 })
-addHandler('hasExecutable', async (event, executable) => {
-  return hasExecutable(executable)
-})
-
-addHandler('isIntelMac', () => {
-  return isIntelMac
-})
-
-addHandler('isLinuxArm', () => {
-  return isLinuxArm
-})
+addHandler('hasExecutable', async (event, executable) =>
+  hasExecutable(executable)
+)
+addHandler('isIntelMac', () => isIntelMac)
+addHandler('isLinuxArm', () => isLinuxArm)
 
 addHandler('getProtonShortcuts', (e, prefix) =>
   loadProtonShortcutsEntries(prefix)
@@ -356,12 +308,9 @@ addListener('logError', (e, message) => logError(message, LogPrefix.Frontend))
 
 addHandler('getLogContent', async (event, appNameOrRunner) => {
   const logPath = getLogFilePath(appNameOrRunner)
-  const MAX_LOG_BYTES = 1024 * 1024 // 1 MB
-  if (existsSync(logPath)) {
-    const buffer = await readLastBytes(logPath, MAX_LOG_BYTES)
-    return decodeUTF8(buffer)
-  }
-  return ''
+  if (!existsSync(logPath)) return ''
+  const maxBytes = 1024 * 1024
+  return decodeUTF8(await readLastBytes(logPath, maxBytes))
 })
 
 addListener('showLogFileInFolder', (e, args) =>
@@ -384,45 +333,25 @@ addHandler('installWineVersion', async (e, release) => {
     eta: '00:00:00'
   })
 
-  const result = await installWineVersion(release, onProgress)
-
-  let notifyBody: string | null = null
-  switch (result) {
-    case 'error':
-      notifyBody = t('notify.install.error')
-      break
-    case 'abort':
-      notifyBody = t('notify.install.canceled')
-      break
-    case 'success':
-      notifyBody = t('notify.install.finished')
+  const messages = {
+    error: t('notify.install.error'),
+    abort: t('notify.install.canceled'),
+    success: t('notify.install.finished')
   }
-  if (notifyBody) notify({ title: release.version, body: notifyBody })
-  onProgress({
-    status: 'idle'
-  })
+  const result = await installWineVersion(release, onProgress)
+  notify({ title: release.version, body: messages[result] })
+  onProgress({ status: 'idle' })
 })
 
 addHandler('refreshWineVersionInfo', async (e, fetch?) => {
-  try {
-    await updateWineVersionInfos(fetch)
-    return
-  } catch (error) {
+  await updateWineVersionInfos(fetch).catch((error) =>
     logError(error, LogPrefix.WineDownloader)
-    return
-  }
+  )
 })
 
 addHandler('removeWineVersion', async (e, release) => {
   const result = await removeWineVersion(release)
   if (result) notify({ title: release.version, body: t('notify.uninstalled') })
-})
-
-backendEvents.on('releasesInfoReady', (releasesInfo) => {
-  if (isWindows) return
-
-  logDebug('Releases info ready, checking wine releases', LogPrefix.Backend)
-  void updateWineListsIfOutdated(releasesInfo)
 })
 
 addHandler('downloadRuntime', async (e, runtime_name) => download(runtime_name))

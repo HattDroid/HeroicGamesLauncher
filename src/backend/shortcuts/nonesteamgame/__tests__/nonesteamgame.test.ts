@@ -106,10 +106,6 @@ describe('NonSteamGame', () => {
       `Prepare Steam images for ${game.getGameInfo().title}`,
       'Shortcuts'
     )
-    expect(logInfo).toBeCalledWith(
-      `Remove Steam images for ${game.getGameInfo().title}`,
-      'Shortcuts'
-    )
   })
 
   test('Remove game even if title changed since it was added', async () => {
@@ -159,10 +155,6 @@ describe('NonSteamGame', () => {
       `Prepare Steam images for ${game.getGameInfo().title}`,
       'Shortcuts'
     )
-    expect(logInfo).toBeCalledWith(
-      `Remove Steam images for ${game.getGameInfo().title}`,
-      'Shortcuts'
-    )
   })
 
   test(
@@ -207,10 +199,6 @@ describe('NonSteamGame', () => {
 
       expect(logInfo).toBeCalledWith(
         `Prepare Steam images for ${game.getGameInfo().title}`,
-        'Shortcuts'
-      )
-      expect(logInfo).toBeCalledWith(
-        `Remove Steam images for ${game.getGameInfo().title}`,
         'Shortcuts'
       )
 

@@ -219,16 +219,13 @@ export default class NileGameManager implements Game {
       status: 'playing'
     })
 
-    const { error } = await this.library.runRunnerCommand(
-      commandParts,
-      {
-        abortId: this.id,
-        env,
-        logMessagePrefix: `Launching ${gameInfo.title}`,
-        logWriters: [logWriter],
-        waitForChildProcesses: true
-      }
-    )
+    const { error } = await this.library.runRunnerCommand(commandParts, {
+      abortId: this.id,
+      env,
+      logMessagePrefix: `Launching ${gameInfo.title}`,
+      logWriters: [logWriter],
+      waitForChildProcesses: true
+    })
 
     if (error) {
       logError(['Error launching game:', error], LogPrefix.Nile)
@@ -243,10 +240,7 @@ export default class NileGameManager implements Game {
     const moveResult = await moveGame(newInstallPath, this.getGameInfo())
     if (moveResult.status === 'error') return moveResult
 
-    await this.library.changeGameInstallPath(
-      this.id,
-      moveResult.installPath
-    )
+    await this.library.changeGameInstallPath(this.id, moveResult.installPath)
     return { status: 'done' }
   }
 

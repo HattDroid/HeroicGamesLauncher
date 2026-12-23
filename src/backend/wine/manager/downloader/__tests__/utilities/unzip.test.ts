@@ -1,126 +1,40 @@
-import { existsSync, mkdirSync, rmSync } from 'graceful-fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'graceful-fs'
+import { tmpdir } from 'os'
+import { join } from 'path'
 import { unzipFile } from '../../utilities'
 
 jest.mock('backend/logger')
 
+const archive = (type: string) => join(__dirname, `../test_data/test.tar.${type}`)
+const onProgress = jest.fn()
+
 describe('Utilities - Unzip', () => {
-  test('unzip file fails because of invalid archive path', async () => {
-    const progress = jest.fn()
+  let folder = ''
+  beforeEach(() => (folder = mkdtempSync(join(tmpdir(), 'zero-'))))
+  afterEach(() => rmSync(folder, { recursive: true, force: true }))
+
+  test.each([
+    ['invalid.tar.xz', __dirname, 'Zip file invalid.tar.xz does not exist!'],
+    [__dirname, __dirname, `Archive path ${__dirname} is not a file!`],
+    [archive('xz'), 'invalid', 'Install path invalid does not exist!']
+  ])('fails for %s into %s', async (filePath, unzipDir, message) => {
     await expect(
-      unzipFile({
-        filePath: 'invalid.tar.xz',
-        unzipDir: __dirname,
-        onProgress: progress
-      })
-    ).rejects.toStrictEqual(
-      new Error('Zip file invalid.tar.xz does not exist!')
-    )
+      unzipFile({ filePath, unzipDir, onProgress })
+    ).rejects.toStrictEqual(new Error(message))
   })
 
-  test('unzip file fails because of archive is not a file', async () => {
-    const progress = jest.fn()
-    await expect(
-      unzipFile({
-        filePath: __dirname,
-        unzipDir: __dirname,
-        onProgress: progress
+  test.each(['xz', 'gz'])('unzips tar.%s, also a second time', async (type) => {
+    for (let i = 0; i < 2; i++) {
+      await unzipFile({
+        filePath: archive(type),
+        unzipDir: folder,
+        onProgress
       })
-    ).rejects.toStrictEqual(
-      new Error(`Archive path ${__dirname} is not a file!`)
-    )
-  })
-
-  test('unzip file fails because of invalid install path', async () => {
-    const progress = jest.fn()
-    await expect(
-      unzipFile({
-        filePath: `${__dirname}/../test_data/test.tar.xz`,
-        unzipDir: 'invalid',
-        onProgress: progress
-      })
-    ).rejects.toStrictEqual(new Error('Install path invalid does not exist!'))
-  })
-
-  test('unzip tar.xz file succeesfully', async () => {
-    const progress = jest.fn()
-    const installDir = __dirname + '/test_unzip'
-
-    if (!existsSync(installDir)) {
-      mkdirSync(installDir)
     }
 
-    await expect(
-      unzipFile({
-        filePath: `${__dirname}/../test_data/test.tar.xz`,
-        unzipDir: installDir,
-        onProgress: progress
-      })
-    ).resolves.toStrictEqual(
-      `Succesfully unzip ${__dirname}/../test_data/test.tar.xz to ${installDir}.`
-    )
-
-    if (existsSync(installDir)) {
-      rmSync(installDir, { recursive: true })
-    }
-  })
-
-  test('unzip tar.gz file succeesfully', async () => {
-    const progress = jest.fn()
-    const installDir = __dirname + '/test_unzip'
-
-    if (!existsSync(installDir)) {
-      mkdirSync(installDir)
-    }
-
-    await expect(
-      unzipFile({
-        filePath: `${__dirname}/../test_data/test.tar.gz`,
-        unzipDir: installDir,
-        onProgress: progress
-      })
-    ).resolves.toStrictEqual(
-      `Succesfully unzip ${__dirname}/../test_data/test.tar.gz to ${installDir}.`
-    )
-
-    if (existsSync(installDir)) {
-      rmSync(installDir, { recursive: true })
-    }
-  })
-
-  test('unzip tar.gz file twice to the same direction succeesfully', async () => {
-    const progress = jest.fn()
-    const installDir = __dirname + '/test_unzip'
-
-    if (!existsSync(installDir)) {
-      mkdirSync(installDir)
-    }
-
-    await expect(
-      unzipFile({
-        filePath: `${__dirname}/../test_data/test.tar.gz`,
-        unzipDir: installDir,
-        onProgress: progress
-      })
-    ).resolves.toStrictEqual(
-      `Succesfully unzip ${__dirname}/../test_data/test.tar.gz to ${installDir}.`
-    )
-
-    await expect(
-      unzipFile({
-        filePath: `${__dirname}/../test_data/test.tar.gz`,
-        unzipDir: installDir,
-        overwrite: true,
-        onProgress: progress
-      })
-    ).resolves.toStrictEqual(
-      `Succesfully unzip ${__dirname}/../test_data/test.tar.gz to ${installDir}.`
-    )
-
-    if (existsSync(installDir)) {
-      rmSync(installDir, { recursive: true })
-    }
-
-    expect(progress).toBeCalledWith({ status: 'unzipping' })
-    expect(progress).toBeCalledWith({ status: 'idle' })
+    expect(existsSync(join(folder, 'tool-1.0'))).toBe(false)
+    expect(readFileSync(join(folder, 'readme.txt'), 'utf-8')).toBe('Hello')
+    expect(onProgress).toBeCalledWith({ status: 'unzipping' })
+    expect(onProgress).toBeCalledWith({ status: 'idle' })
   })
 })

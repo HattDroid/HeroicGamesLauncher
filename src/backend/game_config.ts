@@ -1,8 +1,13 @@
-import { existsSync, rmSync, writeFileSync } from 'graceful-fs'
+import { existsSync, rmSync } from 'graceful-fs'
 import { join } from 'path'
 
 import { AppSettings, GameSettings } from 'common/types'
-import { GlobalConfig, migrateLegacyBooleans, readConfigFile } from './config'
+import {
+  GlobalConfig,
+  migrateLegacyBooleans,
+  readConfigFile,
+  writeConfigFile
+} from './config'
 import { logError, logInfo, LogPrefix } from 'backend/logger'
 import { isMac, isWindows } from './constants/environment'
 import { sharedWinePrefix, gamesConfigPath, userHome } from './constants/paths'
@@ -136,14 +141,11 @@ class GameConfig {
     if (settings.steamRuntime === defaultSteamRuntime) {
       delete settings.steamRuntime
     }
-    writeFileSync(
-      this.path,
-      JSON.stringify(
-        { [this.appName]: settings, version: 'v0', explicit: true },
-        null,
-        2
-      )
-    )
+    writeConfigFile(this.path, {
+      [this.appName]: settings,
+      version: 'v0',
+      explicit: true
+    })
   }
 }
 

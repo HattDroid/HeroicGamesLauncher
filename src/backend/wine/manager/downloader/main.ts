@@ -1,12 +1,13 @@
 import { logWarning, LogPrefix, logError } from 'backend/logger'
-import * as crypto from 'crypto'
+import { createHash } from 'crypto'
+import { join } from 'path'
+import { pipeline } from 'stream/promises'
 import {
+  createReadStream,
   existsSync,
   mkdirSync,
-  readFileSync,
   renameSync,
-  rmSync,
-  statSync
+  rmSync
 } from 'graceful-fs'
 
 import { VersionInfo, Type, WineVersionInfo } from 'common/types'
@@ -14,7 +15,6 @@ import {
   fetchReleases,
   isCompatibleDownload,
   getFolderSize,
-  unlinkFile,
   unzipFile
 } from './utilities'
 import { axiosClient, calculateEta, downloadFile } from 'backend/utils'
@@ -76,9 +76,7 @@ async function installVersion({
   versionInfo,
   installDir,
   overwrite = false,
-  onProgress = () => {
-    return
-  },
+  onProgress = () => {},
   abortSignal
 }: installProps): Promise<{ versionInfo: VersionInfo; installDir: string }> {
   if (!versionInfo.download) {
@@ -90,171 +88,85 @@ async function installVersion({
     )
   }
 
-  /*
-   * VARIABLE DECLARATION
-   */
-
-  const tarFile =
-    installDir + '/' + versionInfo.download.split('/').slice(-1)[0]
-  const installSubDir = versionInfo.installDir
-    ? versionInfo.installDir
-    : installDir + '/' + versionInfo.version
-  const sourceChecksum = versionInfo.checksum
-    ? (
-        await axiosClient.get(versionInfo.checksum, {
-          responseType: 'text'
-        })
-      ).data
-    : undefined
-
+  const archiveName = versionInfo.download.split('/').at(-1)!
+  const archive = join(installDir, archiveName)
+  const installSubDir =
+    versionInfo.installDir || join(installDir, versionInfo.version)
   const backupDir = `${installSubDir}_backup`
-  const restoreOldVersion = () => {
-    if (!existsSync(backupDir)) return
-    rmSync(installSubDir, { recursive: true, force: true })
-    renameSync(backupDir, installSubDir)
-  }
 
-  const abortHandler = () => {
-    const error = new Error(
-      `Installation of ${versionInfo.version} was aborted!`
-    )
-    error.name = 'AbortError'
-    unlinkFile(tarFile)
-    // An aborted update keeps the version which is already installed
-    if (overwrite) restoreOldVersion()
-    else rmSync(installSubDir, { recursive: true, force: true })
-
-    throw error
-  }
-
-  /*
-   * INSTALLATION PROCESS
-   */
-
-  // Check if installDir exist
-  if (!existsSync(installDir)) {
-    mkdirSync(installDir, { recursive: true })
-  } else if (!statSync(installDir).isDirectory()) {
-    throw new Error(`Installation directory ${installDir} is not a directory!`)
-  }
-
-  // Check if it already exist
-  if (existsSync(installSubDir) && !overwrite) {
+  mkdirSync(installDir, { recursive: true })
+  const wasInstalled = existsSync(installSubDir)
+  if (wasInstalled && !overwrite) {
     logWarning(
-      `${versionInfo.version} is already installed. Skip installing! \n
-      Consider using 'override: true if you wan't to override it!'`,
+      `${versionInfo.version} is already installed. Skip installing!`,
       LogPrefix.WineDownloader
     )
-
-    // resolve with disksize
     versionInfo.disksize = getFolderSize(installSubDir)
-    return { versionInfo: versionInfo, installDir: installSubDir }
+    return { versionInfo, installDir: installSubDir }
   }
+  rmSync(archive, { force: true })
 
-  // remove tarFile if still exist
-  unlinkFile(tarFile)
+  let isOldMoved = false
+  try {
+    const checksum = versionInfo.checksum
+      ? (
+          await axiosClient.get<string>(versionInfo.checksum, {
+            responseType: 'text'
+          })
+        ).data
+      : undefined
 
-  const getProgress = (
-    downloadedBytes: number,
-    downloadSpeed: number,
-    percentage: number
-  ) => {
-    const eta = calculateEta(
-      downloadedBytes,
-      downloadSpeed,
-      versionInfo.downsize
-    )
-
-    onProgress({
-      status: 'downloading',
-      percentage,
-      eta: eta!,
-      avgSpeed: downloadSpeed
+    await downloadFile({
+      url: versionInfo.download,
+      dest: installDir,
+      progressCallback: (bytes, speed, percentage) =>
+        onProgress({
+          status: 'downloading',
+          percentage,
+          eta: calculateEta(bytes, speed, versionInfo.downsize)!,
+          avgSpeed: speed
+        }),
+      abortSignal
     })
-  }
 
-  // Download
-  await downloadFile({
-    url: versionInfo.download,
-    dest: installDir,
-    progressCallback: getProgress,
-    abortSignal
-  }).catch((error: unknown) => {
-    if (abortSignal?.aborted) {
-      abortHandler()
-    }
-
-    unlinkFile(tarFile)
-    throw new Error(
-      `Download of ${versionInfo.version} failed with:\n ${error}`
-    )
-  })
-
-  // Check if download checksum is correct
-  const fileBuffer = readFileSync(tarFile)
-  const hashSum = crypto.createHash('sha512')
-  hashSum.update(fileBuffer)
-
-  const downloadChecksum = hashSum.digest('hex')
-  if (sourceChecksum) {
-    if (!sourceChecksum.includes(downloadChecksum)) {
-      unlinkFile(tarFile)
+    if (!checksum) {
+      logWarning(
+        `No checksum provided. Download of ${versionInfo.version} could be invalid!`,
+        LogPrefix.WineDownloader
+      )
+    } else if (!checksum.includes(await sha512(archive))) {
       throw new Error('Checksum verification failed')
     }
-  } else {
-    logWarning(
-      `No checksum provided. Download of ${versionInfo.version} could be invalid!`,
-      LogPrefix.WineDownloader
-    )
-  }
 
-  // backup old folder
-  if (overwrite && existsSync(installSubDir)) {
-    rmSync(backupDir, { recursive: true, force: true })
-    renameSync(installSubDir, backupDir)
-  }
-
-  try {
-    mkdirSync(installSubDir)
-  } catch (error) {
-    unlinkFile(tarFile)
-    throw new Error(`Failed to make folder ${installSubDir} with:\n ${error}`)
-  }
-
-  // Unzip
-  await unzipFile({
-    filePath: tarFile,
-    unzipDir: installSubDir,
-    overwrite: overwrite,
-    onProgress: onProgress,
-    abortSignal: abortSignal
-  }).catch((error: unknown) => {
-    if (abortSignal?.aborted) {
-      abortHandler()
+    if (wasInstalled) {
+      rmSync(backupDir, { recursive: true, force: true })
+      renameSync(installSubDir, backupDir)
+      isOldMoved = true
     }
+    mkdirSync(installSubDir)
+    await unzipFile({ filePath: archive, unzipDir: installSubDir, onProgress })
+    abortSignal?.throwIfAborted()
+  } catch (error) {
+    // A failed or aborted update keeps the version which is already installed
+    if (isOldMoved || !wasInstalled) {
+      rmSync(installSubDir, { recursive: true, force: true })
+    }
+    if (isOldMoved) renameSync(backupDir, installSubDir)
+    throw new Error(`Installation of ${versionInfo.version} failed: ${error}`)
+  } finally {
+    rmSync(archive, { force: true })
+  }
 
-    // remove artefacts
-    rmSync(installSubDir, { recursive: true })
-    unlinkFile(tarFile)
-
-    // restore backup
-    restoreOldVersion()
-
-    throw new Error(
-      `Unzip of ${tarFile.split('/').slice(-1)[0]} failed with:\n ${error}`
-    )
-  })
-
-  // clean up
   rmSync(backupDir, { recursive: true, force: true })
-  unlinkFile(tarFile)
-
-  // resolve with disksize
   versionInfo.disksize = getFolderSize(installSubDir)
-
   backendEvents.emit('wineVersionInstalled', versionInfo, installDir)
+  return { versionInfo, installDir: installSubDir }
+}
 
-  return { versionInfo: versionInfo, installDir: installSubDir }
+async function sha512(file: string) {
+  const hash = createHash('sha512')
+  await pipeline(createReadStream(file), hash)
+  return hash.digest('hex')
 }
 
 export { getAvailableVersions, installVersion }

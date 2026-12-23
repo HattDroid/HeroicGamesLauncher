@@ -3,11 +3,7 @@ import { mkdirSync, rmSync } from 'graceful-fs'
 import { join } from 'path'
 import { GameInfo } from 'common/types'
 import { logError, logInfo, LogPrefix } from 'backend/logger'
-import {
-  checkImageExistsAlready,
-  createImage,
-  downloadImage
-} from '../utils'
+import { checkImageExistsAlready, createImage, downloadImage } from '../utils'
 import { nativeImage } from 'electron'
 import { getMainWindow } from 'backend/main_window'
 
@@ -32,7 +28,10 @@ export type GridAppIDs = {
   otherGridAppID: string
 }
 
-const gridFiles = (steamUserConfigDir: string, { otherGridAppID }: GridAppIDs) => {
+const gridFiles = (
+  steamUserConfigDir: string,
+  { otherGridAppID }: GridAppIDs
+) => {
   const file = join(steamUserConfigDir, 'grid', otherGridAppID)
   return {
     coverArt: file + coverArtSufix,

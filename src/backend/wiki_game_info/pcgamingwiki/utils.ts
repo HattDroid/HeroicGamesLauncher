@@ -1,13 +1,6 @@
-import {
-  logDebug,
-  logError,
-  logInfo,
-  logWarning,
-  LogPrefix
-} from 'backend/logger'
+import { logInfo, LogPrefix } from 'backend/logger'
 import { GameScoreInfo, PCGamingWikiInfo } from 'common/types'
-import { httpStatus, summarizeError } from 'backend/utils/text'
-import { pcgwGet } from './client'
+import { pcgwGet, wikiFailureLogger } from './client'
 
 const metacriticRegEx = /game\/row\/reception\|Metacritic\|(\S+)\|([0-9]+)/m
 const opencriticRegEx = /game\/row\/reception\|OpenCritic\|(\S+)\|([0-9]+)/m
@@ -70,30 +63,24 @@ export async function fetchPCGamingWikiInfo(
     if (!wikitext) {
       return { status: 'notFound' }
     }
-    const metacritic = getGameScore(wikitext, metacriticRegEx)
-    const opencritic = getGameScore(wikitext, opencriticRegEx)
-    const igdb = getGameScore(wikitext, idgbRegEx)
-    const steamID = wikitext.match(steamIDRegEx)?.[1] ?? ''
-    const howLongToBeatID = wikitext.match(howLongToBeatIDRegEx)?.[1] ?? ''
-    const direct3DVersions = wikitext.match(direct3DVersionsRegEx)?.[1] ?? ''
-    const genres = wikitext.match(genresRegEx)?.[1] ?? ''
 
-    const releaseDates = getReleaseDates(wikitext)
-
-    const coverFile = wikitext.match(coverRegEx)?.[1]?.trim()
+    const find = (pattern: RegExp) => wikitext.match(pattern)?.[1] ?? ''
+    const list = (pattern: RegExp) =>
+      find(pattern).replaceAll(' ', '').split(',')
+    const coverFile = find(coverRegEx).trim()
     const cover = coverFile ? await getImageUrl(coverFile) : undefined
 
     return {
       status: 'found',
       info: {
-        steamID,
-        howLongToBeatID,
-        metacritic,
-        opencritic,
-        igdb,
-        direct3DVersions: direct3DVersions.replaceAll(' ', '').split(','),
-        genres: genres.replaceAll(' ', '').split(','),
-        releaseDate: releaseDates,
+        steamID: find(steamIDRegEx),
+        howLongToBeatID: find(howLongToBeatIDRegEx),
+        metacritic: getGameScore(wikitext, metacriticRegEx),
+        opencritic: getGameScore(wikitext, opencriticRegEx),
+        igdb: getGameScore(wikitext, idgbRegEx),
+        direct3DVersions: list(direct3DVersionsRegEx),
+        genres: list(genresRegEx),
+        releaseDate: getReleaseDates(wikitext),
         cover
       }
     }
@@ -103,49 +90,16 @@ export async function fetchPCGamingWikiInfo(
   }
 }
 
-let blockedWarningLogged = false
-
-/**
- * Being blocked or rate limited by PCGamingWiki is an expected condition on
- * some networks and happens for every game, so a full stack trace per lookup
- * only floods the log. Warn once per session and keep the details at debug.
- */
-function logPCGamingWikiFailure(title: string, error: unknown) {
-  const status = httpStatus(error)
-
-  if (status === 403 || status === 429) {
-    if (blockedWarningLogged) {
-      logDebug(
-        `PCGamingWiki still refusing ${title} (HTTP ${status})`,
-        LogPrefix.ExtraGameInfo
-      )
-      return
-    }
-
-    blockedWarningLogged = true
-    logWarning(
-      `PCGamingWiki is refusing requests (HTTP ${status}); its wiki data and scores will be skipped`,
-      LogPrefix.ExtraGameInfo
-    )
-    return
-  }
-
-  logError(
-    [
-      `Was not able to get PCGamingWiki data for ${title}: ${summarizeError(error)}`,
-      error
-    ],
-    LogPrefix.ExtraGameInfo
-  )
-}
+const logPCGamingWikiFailure = wikiFailureLogger(
+  'PCGamingWiki',
+  'wiki data and scores'
+)
 
 function getReleaseDates(wikitext: string) {
-  const releaseDates = []
-  const matches = wikitext.matchAll(releaseDateRegEx)
-  for (const match of matches) {
-    releaseDates.push(`${match[1]}: ${match[2]}`)
-  }
-  return releaseDates
+  return Array.from(
+    wikitext.matchAll(releaseDateRegEx),
+    ([, platform, date]) => `${platform}: ${date}`
+  )
 }
 
 async function resolvePage(
@@ -219,10 +173,7 @@ async function getImageUrl(fileName: string): Promise<string | undefined> {
         `File:${fileName}`
       )}`
     )
-    const pages = data?.query?.pages
-    if (!pages) return undefined
-    const page = pages[Object.keys(pages)[0]]
-    return page?.imageinfo?.[0]?.url ?? undefined
+    return Object.values(data?.query?.pages ?? {})[0]?.imageinfo?.[0]?.url
   } catch {
     return undefined
   }
@@ -238,11 +189,7 @@ async function getWikiText(page: PageRef): Promise<string | null> {
     `${API_URL}?action=parse&format=json&${pageParam}&redirects=true&prop=wikitext`
   )
 
-  if (!data.parse.wikitext || !data.parse.wikitext['*']) {
-    return null
-  }
-
-  return data.parse.wikitext['*']
+  return data.parse.wikitext?.['*'] || null
 }
 
 function getGameScore(text: string, regex: RegExp): GameScoreInfo {

@@ -623,7 +623,6 @@ export default class LegendaryGame implements Game {
     const backUp = (force?: boolean) =>
       backupSaves({
         appName: this.appName,
-        runner: 'legendary',
         title,
         locations: [path],
         force

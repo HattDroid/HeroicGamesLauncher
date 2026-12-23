@@ -86,8 +86,11 @@ const contextMenu = (
   recentGames: RecentGame[],
   platform = process.platform
 ) => {
-  const recentsMenu = recentGames.map(({ appName, title }) => ({
-    click: () => handleProtocol([`heroic://launch?appName=${appName}`]),
+  const recentsMenu = recentGames.map(({ appName, title, runner }) => ({
+    click: () =>
+      handleProtocol([
+        `heroic://launch?appName=${appName}&runner=${runner ?? ''}`
+      ]),
     label: title
   }))
 

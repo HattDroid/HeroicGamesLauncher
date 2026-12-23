@@ -78,6 +78,12 @@ async function lookupVendorString(vendorId: string): Promise<string | false> {
   return result
 }
 
+const KNOWN_VENDORS: Record<string, string | undefined> = {
+  '10de': 'NVIDIA Corporation',
+  '1002': 'Advanced Micro Devices, Inc. [AMD/ATI]',
+  '8086': 'Intel Corporation'
+}
+
 async function populateDeviceAndVendorName(
   partialGpus: PartialGpuInfo[]
 ): Promise<GPUInfo[]> {
@@ -95,12 +101,11 @@ async function populateDeviceAndVendorName(
       subdeviceId
     )
     const vendorString = await lookupVendorString(vendorId)
-    if (!deviceString || !vendorString) continue
-
+    // The names come from the internet, without it there are only the IDs
     fullGpuInfo.push({
       ...gpu,
-      deviceString,
-      vendorString
+      deviceString: deviceString || `Unknown (${deviceId})`,
+      vendorString: vendorString || KNOWN_VENDORS[vendorId]
     })
   }
   return fullGpuInfo
@@ -161,7 +166,6 @@ async function getLspciInfo(
   subdeviceId?: string
   driverVersion?: string
 }> {
-  const { genericSpawnWrapper } = await import('../os/processes')
   const { stdout } = await genericSpawnWrapper('lspci', [
     '-d', // work on the following device:
     `${vendorId.toString(16)}:${deviceId.toString(16)}`,
@@ -227,11 +231,9 @@ async function getGpuInfo_windows(): Promise<PartialGpuInfo[]> {
   try {
     // This is a single object if the user is using one GPU, or an array if they
     // have multiple
-    const parsed = Win32_VideoController.or(
-      Win32_VideoController.array()
-    ).parse(JSON.parse(stdout))
-    if (Array.isArray(parsed)) videoControllers = parsed
-    else videoControllers = [parsed]
+    videoControllers = Win32_VideoController.array().parse(
+      [JSON.parse(stdout)].flat()
+    )
   } catch {
     return []
   }
@@ -265,30 +267,17 @@ async function getGpuInfo_windows(): Promise<PartialGpuInfo[]> {
   return gpus
 }
 
-function getFormattedDriverVersion(
-  driverVersion: string,
-  gpuManufacturer: string
-): string {
-  switch (gpuManufacturer) {
-    // NVIDIA's driver versions are formatted like this: 31.0.15.3713. If we
-    // grab the last 5 numbers from that & add a dot after the 3rd one, we get
-    // the actual driver version (in this case 537.13)
-    case 'NVIDIA': {
-      const driverVersionNoDots = driverVersion.replaceAll('.', '')
-      return `${driverVersionNoDots.slice(-5, -2)}.${driverVersion.slice(-2)}`
-    }
-    // AMD uses completely different version formatting schemas for this vs.
-    // the actual driver version. It's technically possible to convert this
-    // back, but it'd involve using something like a database of IDs
-    // FIXME: Maybe come back to this
-    case 'Advanced Micro Devices, Inc.':
-      return driverVersion
-    // FIXME: *I think* Intel's version numbers are just as-is
-    case 'Intel Corporation':
-      return driverVersion
-    default:
-      return driverVersion
-  }
+/**
+ * NVIDIA's driver versions are formatted like this: 31.0.15.3713. If we grab
+ * the last 5 numbers from that & add a dot after the 3rd one, we get the actual
+ * driver version (in this case 537.13).
+ * FIXME: AMD's are entirely different from the actual version. Converting them
+ *        back would need something like a database of IDs
+ */
+function getFormattedDriverVersion(version: string, manufacturer: string) {
+  if (manufacturer !== 'NVIDIA') return version
+  const digits = version.replaceAll('.', '')
+  return `${digits.slice(-5, -2)}.${digits.slice(-2)}`
 }
 
 export { getGpuInfo_windows }
@@ -299,25 +288,14 @@ type PartialGpuInfo = Omit<GPUInfo, 'deviceString' | 'vendorString'>
  * Gathers information about the GPUs in the system. See {@link GPUInfo}
  */
 async function getGpuInfo(): Promise<GPUInfo[]> {
-  let partialGpus: PartialGpuInfo[]
-  switch (process.platform) {
-    case 'win32': {
-      partialGpus = await getGpuInfo_windows()
-      break
-    }
-    case 'linux': {
-      partialGpus = await getGpuInfo_linux()
-      break
-    }
-    case 'darwin':
-      // FIXME
-      partialGpus = []
-      break
-    default:
-      return []
-  }
-
-  return populateDeviceAndVendorName(partialGpus)
+  // FIXME: Nothing is read on macOS yet
+  const gpus =
+    process.platform === 'win32'
+      ? await getGpuInfo_windows()
+      : process.platform === 'linux'
+        ? await getGpuInfo_linux()
+        : []
+  return populateDeviceAndVendorName(gpus)
 }
 
 export { getGpuInfo }

@@ -80,12 +80,14 @@ const getOverrides = (
   { pathIssues }: BackupValidationReport,
   { downloadMissing, downloads, prefixes }: ImportChoices
 ) =>
-  pathIssues.map(({ appName }): PerGamePathOverride => ({
-    appName,
-    installAfterImport: downloadMissing && downloads.has(appName),
-    prefixPath: prefixes[appName] || undefined,
-    useDefaultPrefix: prefixes[appName] === ''
-  }))
+  pathIssues.map(
+    ({ appName }): PerGamePathOverride => ({
+      appName,
+      installAfterImport: downloadMissing && downloads.has(appName),
+      prefixPath: prefixes[appName] || undefined,
+      useDefaultPrefix: prefixes[appName] === ''
+    })
+  )
 
 /** Undefined once every version of Wine and Proton is installed */
 function useWineProgress(result?: BackupApplyResult): WineProgress | undefined {

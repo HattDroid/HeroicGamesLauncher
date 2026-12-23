@@ -24,12 +24,8 @@ export const extractWinePath = (
     return cleaned
   }
 
-  const candidates = cleaned
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter((line) => Boolean(line) && isValid(line))
-
-  return candidates.length ? candidates[candidates.length - 1] : ''
+  const lines = cleaned.split(/\r?\n/).map((line) => line.trim())
+  return lines.findLast(isValid) ?? ''
 }
 
 const getUserDirs = (winePrefix: string) => [

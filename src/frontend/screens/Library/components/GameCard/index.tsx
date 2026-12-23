@@ -609,9 +609,7 @@ const FullGameCard = ({
             {(itchioBundle || (showItchioStatus && itchioStatusLabel)) && (
               <div className="itchioTags">
                 {itchioBundle && (
-                  <Badge variant="neutral">
-                    {t('itchio.status.bundle')}
-                  </Badge>
+                  <Badge variant="neutral">{t('itchio.status.bundle')}</Badge>
                 )}
                 {showItchioStatus && itchioStatusLabel && (
                   <Badge

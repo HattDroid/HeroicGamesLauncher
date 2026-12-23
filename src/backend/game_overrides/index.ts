@@ -47,22 +47,6 @@ const removeImagesForApp = (appName: string) =>
   removeImagesMatching((file) => file.startsWith(`${appName}-`))
 
 /**
- * Get stored overrides for a specific game
- */
-function getGameOverrides(appName: string): GameMetadataOverride | null {
-  try {
-    const overrides = gameOverridesStore.get('overrides', {}) as Record<
-      string,
-      GameMetadataOverride
-    >
-    return overrides[appName] || null
-  } catch {
-    logError(`Failed to get overrides for ${appName}`, logPrefix)
-    return null
-  }
-}
-
-/**
  * Get all stored overrides
  */
 export function getAllGameOverrides(): Record<string, GameMetadataOverride> {
@@ -85,10 +69,7 @@ export function setGameOverrides(
   override: GameMetadataOverride
 ): boolean {
   try {
-    const currentOverrides = gameOverridesStore.get('overrides', {}) as Record<
-      string,
-      GameMetadataOverride
-    >
+    const currentOverrides = getAllGameOverrides()
 
     // If override is empty, remove it and drop any stored image files.
     if (!override.title && !override.art_cover && !override.art_square) {
@@ -113,7 +94,7 @@ export function setGameOverrides(
  * can choose between the canonical value and the user-edited one.
  */
 export function attachOverrides(gameInfo: GameInfo): GameInfo {
-  const overrides = getGameOverrides(gameInfo.app_name)
+  const overrides = getAllGameOverrides()[gameInfo.app_name]
   if (!overrides) {
     return gameInfo
   }

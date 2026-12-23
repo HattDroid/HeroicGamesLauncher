@@ -35,13 +35,7 @@ import {
   setupWineEnvVars,
   validWine
 } from '../launcher'
-import {
-  chmod,
-  copyFile,
-  readFile,
-  stat,
-  writeFile
-} from 'fs/promises'
+import { chmod, copyFile, readFile, stat, writeFile } from 'fs/promises'
 import {
   any_gpu_supports_version,
   get_nvngx_path,
@@ -295,7 +289,9 @@ export const DXVK = {
     if (action === 'restore') {
       logInfo(`Removing ${tool}`, LogPrefix.ToolInstaller)
       rmSync(installedFile, { force: true })
-      dllNames.forEach((dll) => void setDllOverride(gameSettings, dll, 'delete'))
+      dllNames.forEach(
+        (dll) => void setDllOverride(gameSettings, dll, 'delete')
+      )
       dlls.forEach(({ target }) => {
         try {
           rmSync(target)
@@ -551,9 +547,10 @@ export const Winetricks = {
   listInstalled: async (game: Game) => {
     const gameSettings = await getToolSettings(game)
     const { winePrefix } = await getWineFromProton(gameSettings)
-    const log = await readFile(join(winePrefix, 'winetricks.log'), 'utf8').catch(
-      () => ''
-    )
+    const log = await readFile(
+      join(winePrefix, 'winetricks.log'),
+      'utf8'
+    ).catch(() => '')
     return log.split('\n').filter(Boolean)
   },
   install: async (runner: Runner, appName: string, component: string) => {

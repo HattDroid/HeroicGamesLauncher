@@ -1,13 +1,9 @@
-import {
-  logDebug,
-  logError,
-  logInfo,
-  logWarning,
-  LogPrefix
-} from 'backend/logger'
+import { logInfo, LogPrefix } from 'backend/logger'
 import { AppleGamingWikiInfo } from 'common/types'
-import { httpStatus, summarizeError } from 'backend/utils/text'
-import { agwGet } from 'backend/wiki_game_info/pcgamingwiki/client'
+import {
+  agwGet,
+  wikiFailureLogger
+} from 'backend/wiki_game_info/pcgamingwiki/client'
 
 const crossoverLinkIDRegEx = /codeweavers {2}= (\S+)/m
 const crossoverRatingRegEx = /\|crossover {12}= (\S+)/m
@@ -54,36 +50,10 @@ export async function getInfoFromAppleGamingWiki(
   }
 }
 
-let blockedWarningLogged = false
-
-function logAppleGamingWikiFailure(title: string, error: unknown) {
-  const status = httpStatus(error)
-
-  if (status === 403 || status === 429) {
-    if (blockedWarningLogged) {
-      logDebug(
-        `AppleGamingWiki still refusing ${title} (HTTP ${status})`,
-        LogPrefix.ExtraGameInfo
-      )
-      return
-    }
-
-    blockedWarningLogged = true
-    logWarning(
-      `AppleGamingWiki is refusing requests (HTTP ${status}); its compatibility data will be skipped`,
-      LogPrefix.ExtraGameInfo
-    )
-    return
-  }
-
-  logError(
-    [
-      `Was not able to get AppleGamingWiki data for ${title}: ${summarizeError(error)}`,
-      error
-    ],
-    LogPrefix.ExtraGameInfo
-  )
-}
+const logAppleGamingWikiFailure = wikiFailureLogger(
+  'AppleGamingWiki',
+  'compatibility data'
+)
 
 async function getPageID(title: string): Promise<string> {
   const { data } = await agwGet<AppleGamingWikiSearchResponse>(
@@ -100,9 +70,5 @@ async function getWikiText(id: string): Promise<string | null> {
     `${APPLE_GAMING_WIKI_API}?action=parse&format=json&pageid=${id}&redirects=true&prop=wikitext`
   )
 
-  if (!data.parse.wikitext || !data.parse.wikitext['*']) {
-    return null
-  }
-
-  return data.parse.wikitext['*']
+  return data.parse.wikitext?.['*'] || null
 }

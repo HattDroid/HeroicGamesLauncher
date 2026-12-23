@@ -119,7 +119,9 @@ export function getManifestDependencies(
   return manifest.dependencies ?? []
 }
 
-export async function updateRedist(redistToSync: string[]): Promise<InstallResult> {
+export async function updateRedist(
+  redistToSync: string[]
+): Promise<InstallResult> {
   const { maxWorkers } = GlobalConfig.get().getSettings()
   const workers = maxWorkers ? ['--max-workers', `${maxWorkers}`] : []
   const logPath = path.join(gamesConfigPath, 'gog-redist.log')

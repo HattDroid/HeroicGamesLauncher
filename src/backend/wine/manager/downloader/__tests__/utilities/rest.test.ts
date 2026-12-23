@@ -1,10 +1,7 @@
-import { existsSync, writeFileSync } from 'graceful-fs'
-import { getFolderSize, unlinkFile } from '../../utilities'
+import { getFolderSize } from '../../utilities'
 import { testSkipOnWindows } from 'backend/__tests__/skip'
 
 jest.mock('backend/logger')
-
-const workDir = process.cwd()
 
 // run test
 describe('Utilities - Rest', () => {
@@ -24,21 +21,4 @@ describe('Utilities - Rest', () => {
       expect(size).toBeNaN()
     }
   )
-
-  test('unlink of folder fails', async () => {
-    expect(() => {
-      unlinkFile(__dirname)
-    }).toThrowError(
-      `Couldn't remove ${workDir}/src/backend/wine/manager/downloader/__tests__/utilities!`
-    )
-  })
-
-  test('unlink files succeeds', () => {
-    writeFileSync('newFile.txt', 'Hello new file!')
-
-    expect(() => {
-      unlinkFile('newFile.txt')
-    }).not.toThrow()
-    expect(existsSync('newFile.txt')).toBeFalsy()
-  })
 })

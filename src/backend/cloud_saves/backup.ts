@@ -11,7 +11,7 @@ import {
 } from 'graceful-fs'
 import { dirname, join, relative, sep } from 'path'
 
-import type { Runner, SaveBackupEntry } from 'common/types'
+import type { SaveBackupEntry } from 'common/types'
 import { parseBackupDate } from 'common/utils'
 import { GlobalConfig } from '../config'
 import { logInfo, logWarning, LogPrefix } from 'backend/logger'
@@ -31,6 +31,41 @@ interface BackupManifest {
   createdAt: string
   stateHash?: string
 }
+
+interface SnapshotInfo {
+  createdAt: string
+  location: string
+  changed?: string[]
+  carried?: string[]
+  deleted?: string[]
+  stateHash?: string
+}
+
+type Snapshot = { dir: string; folderName: string; snapshot: SnapshotInfo }
+
+/** Undefined if the file is missing or damaged */
+function readJson<T>(...path: string[]): T | undefined {
+  try {
+    return JSON.parse(readFileSync(join(...path), 'utf-8')) as T
+  } catch {
+    return undefined
+  }
+}
+
+const writeJson = (folder: string, name: string, data: unknown) =>
+  writeFileSync(join(folder, name), JSON.stringify(data, null, 2))
+
+const copy = (source: string, destination: string) => {
+  mkdirSync(dirname(destination), { recursive: true })
+  copyFileSync(source, destination)
+}
+
+const foldersIn = (folder: string) =>
+  existsSync(folder)
+    ? readdirSync(folder, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .map(({ name }) => name)
+    : []
 
 const toPosixPath = (path: string) => path.split(sep).join('/')
 
@@ -86,13 +121,8 @@ const collectFiles = (
   return files
 }
 
-const isDirectory = (path: string): boolean => {
-  try {
-    return existsSync(path) && statSync(path).isDirectory()
-  } catch {
-    return false
-  }
-}
+const isDirectory = (path: string) =>
+  statSync(path, { throwIfNoEntry: false })?.isDirectory() ?? false
 
 const currentStateHashFromManifest = (
   location: string,
@@ -103,23 +133,10 @@ const currentStateHashFromManifest = (
   }
 
   const current = collectFileStats(location)
-  const files = manifest.files
-  const currentPaths = Object.keys(current)
-
-  if (currentPaths.length !== Object.keys(files).length) {
-    return undefined
-  }
-
-  const matches = currentPaths.every((file) => {
-    const previous = files[file]
-    return (
-      !!previous &&
-      previous.size === current[file].size &&
-      previous.mtimeMs === current[file].mtimeMs
-    )
-  })
-
-  return matches ? manifest.stateHash : undefined
+  const isUnchanged =
+    Object.keys(current).length === Object.keys(manifest.files).length &&
+    !getChangedFiles(manifest.files, current).length
+  return isUnchanged ? manifest.stateHash : undefined
 }
 
 const stateHash = (files: Record<string, FileState>): string =>
@@ -142,15 +159,8 @@ const locationStateHash = (
   return stateHash(collectFiles(location, previous))
 }
 
-const readManifest = (dir: string): BackupManifest | undefined => {
-  try {
-    return JSON.parse(
-      readFileSync(join(dir, 'manifest.json'), 'utf-8')
-    ) as BackupManifest
-  } catch {
-    return undefined
-  }
-}
+const readManifest = (dir: string) =>
+  readJson<BackupManifest>(dir, 'manifest.json')
 
 export const getChangedFiles = (
   previous: Record<string, FileState> | undefined,
@@ -186,31 +196,22 @@ const storedFiles = ({ carried = [], changed = [] }: SnapshotInfo) => [
   ...changed
 ]
 
-const appSnapshots = (appBackupRoot: string) => {
-  const snapshots: {
-    locationDir: string
-    dir: string
-    folderName: string
-    snapshot: SnapshotInfo
-  }[] = []
-
-  for (const entry of readdirSync(appBackupRoot, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue
-    const locationDir = join(appBackupRoot, entry.name)
-    for (const snapshot of readSnapshots(locationDir)) {
-      snapshots.push({ locationDir, ...snapshot })
-    }
-  }
-
-  return snapshots.sort((a, b) =>
-    a.snapshot.createdAt.localeCompare(b.snapshot.createdAt)
+const byDate = (a: Snapshot, b: Snapshot) =>
+  (a.snapshot.createdAt ?? a.folderName).localeCompare(
+    b.snapshot.createdAt ?? b.folderName
   )
-}
 
-const carrySnapshot = (
-  source: { dir: string; snapshot: SnapshotInfo },
-  target: { dir: string; snapshot: SnapshotInfo }
-) => {
+const readSnapshots = (locationDir: string): Snapshot[] =>
+  foldersIn(locationDir)
+    .flatMap((folderName) => {
+      const dir = join(locationDir, folderName)
+      const snapshot = readJson<SnapshotInfo>(dir, 'snapshot.json')
+      return snapshot ? [{ dir, folderName, snapshot }] : []
+    })
+    .sort(byDate)
+
+/** Moves what only an old backup has into the one after it */
+const carrySnapshot = (source: Snapshot, target: Snapshot) => {
   const changed = new Set(target.snapshot.changed ?? [])
   const carried = new Set(target.snapshot.carried ?? [])
   const deleted = new Set(target.snapshot.deleted ?? [])
@@ -219,62 +220,39 @@ const carrySnapshot = (
     if (changed.has(file) || carried.has(file)) continue
     const sourceFile = join(source.dir, 'files', file)
     if (!existsSync(sourceFile)) continue
-    const destination = join(target.dir, 'files', file)
-    mkdirSync(dirname(destination), { recursive: true })
-    copyFileSync(sourceFile, destination)
+    copy(sourceFile, join(target.dir, 'files', file))
     carried.add(file)
   }
 
   for (const file of source.snapshot.deleted ?? []) {
-    if (!changed.has(file)) {
-      deleted.add(file)
-    }
+    if (!changed.has(file)) deleted.add(file)
   }
 
   target.snapshot.carried = [...carried]
   target.snapshot.deleted = [...deleted]
-  writeFileSync(
-    join(target.dir, 'snapshot.json'),
-    JSON.stringify(target.snapshot, null, 2)
-  )
+  writeJson(target.dir, 'snapshot.json', target.snapshot)
 }
 
 const pruneBackups = (appBackupRoot: string, maxBytes: number) => {
   if (!existsSync(appBackupRoot)) return
 
   let total = sumStoredSaveSize(appBackupRoot)
-  let snapshots = appSnapshots(appBackupRoot)
+  let snapshots = foldersIn(appBackupRoot)
+    .flatMap((folder) => readSnapshots(join(appBackupRoot, folder)))
+    .sort(byDate)
 
   while (total > maxBytes) {
-    const locationCounts = new Map<string, number>()
-    for (const snapshot of snapshots) {
-      locationCounts.set(
-        snapshot.locationDir,
-        (locationCounts.get(snapshot.locationDir) ?? 0) + 1
-      )
-    }
+    // The newest backup of each location stays
+    const nextOf = ({ dir }: Snapshot, index: number) =>
+      snapshots
+        .slice(index + 1)
+        .find((other) => dirname(other.dir) === dirname(dir))
+    const target = snapshots.find(nextOf)
+    if (!target) break
 
-    const target = snapshots.find(
-      (snapshot) => (locationCounts.get(snapshot.locationDir) ?? 0) > 1
-    )
-    if (!target) {
-      break
-    }
-
-    const locationSnapshots = snapshots.filter(
-      (snapshot) => snapshot.locationDir === target.locationDir
-    )
-    const index = locationSnapshots.findIndex(
-      (snapshot) => snapshot.dir === target.dir
-    )
-    const next = locationSnapshots[index + 1]
-
-    if (next) {
-      carrySnapshot(target, next)
-    }
-
+    carrySnapshot(target, nextOf(target, snapshots.indexOf(target))!)
     rmSync(target.dir, { recursive: true, force: true })
-    snapshots = snapshots.filter((snapshot) => snapshot.dir !== target.dir)
+    snapshots = snapshots.filter((snapshot) => snapshot !== target)
     total = sumStoredSaveSize(appBackupRoot)
     logInfo(
       [
@@ -311,31 +289,22 @@ export const backupSaveLocations = ({
   const folderName = getBackupFolderName(title, appName)
   let appBackupRoot = join(backupRoot, folderName)
 
-  try {
-    const marker = JSON.parse(
-      readFileSync(join(appBackupRoot, 'app.json'), 'utf-8')
-    ) as { appName?: string }
-    if (marker.appName && marker.appName !== appName) {
-      appBackupRoot = join(backupRoot, `${folderName} (${appName})`)
-    }
-  } catch {
-    // No marker yet, the folder name is free.
+  // Another game with the same title
+  const marker = readJson<{ appName?: string }>(appBackupRoot, 'app.json')
+  if (marker?.appName && marker.appName !== appName) {
+    appBackupRoot = join(backupRoot, `${folderName} (${appName})`)
   }
 
   for (const location of locations) {
     try {
-      if (!location || !isDirectory(location)) {
-        continue
-      }
+      if (!location || !isDirectory(location)) continue
 
       const locationKey = createHash('md5')
         .update(location)
         .digest('hex')
         .slice(0, 8)
       const locationDir = join(appBackupRoot, locationKey)
-      if (locationDir.startsWith(location)) {
-        continue
-      }
+      if (locationDir.startsWith(location)) continue
 
       const previous = readManifest(locationDir)
       const current = collectFiles(location, previous?.files)
@@ -345,61 +314,33 @@ export const backupSaveLocations = ({
         ? Object.keys(previous.files).filter((file) => !(file in current))
         : []
 
-      if (!changed.length && !deleted.length) {
-        continue
-      }
+      if (!changed.length && !deleted.length) continue
 
       const createdAt = new Date().toISOString()
-      const folderBase = createdAt.replace(/[:.]/g, '-')
-      let folderName = folderBase
-      let snapshotDir = join(locationDir, folderName)
+      const folderBase = join(locationDir, createdAt.replace(/[:.]/g, '-'))
+      let snapshotDir = folderBase
       for (let suffix = 1; existsSync(snapshotDir); suffix++) {
-        folderName = `${folderBase}-${suffix}`
-        snapshotDir = join(locationDir, folderName)
+        snapshotDir = `${folderBase}-${suffix}`
       }
+      mkdirSync(snapshotDir, { recursive: true })
       for (const file of changed) {
-        const destination = join(snapshotDir, 'files', file)
-        mkdirSync(dirname(destination), { recursive: true })
-        copyFileSync(join(location, file), destination)
+        copy(join(location, file), join(snapshotDir, 'files', file))
       }
 
-      mkdirSync(snapshotDir, { recursive: true })
-      writeFileSync(
-        join(snapshotDir, 'snapshot.json'),
-        JSON.stringify(
-          {
-            createdAt,
-            appName,
-            title,
-            location,
-            changed,
-            deleted,
-            stateHash: currentStateHash
-          },
-          null,
-          2
-        )
-      )
-      writeFileSync(
-        join(locationDir, 'manifest.json'),
-        JSON.stringify(
-          {
-            version: 1,
-            appName,
-            title,
-            location,
-            files: current,
-            createdAt,
-            stateHash: currentStateHash
-          },
-          null,
-          2
-        )
-      )
-      writeFileSync(
-        join(appBackupRoot, 'app.json'),
-        JSON.stringify({ appName, title }, null, 2)
-      )
+      const about = {
+        createdAt,
+        appName,
+        title,
+        location,
+        stateHash: currentStateHash
+      }
+      writeJson(snapshotDir, 'snapshot.json', { ...about, changed, deleted })
+      writeJson(locationDir, 'manifest.json', {
+        version: 1,
+        ...about,
+        files: current
+      })
+      writeJson(appBackupRoot, 'app.json', { appName, title })
       logInfo(
         [
           'Backed up',
@@ -440,7 +381,6 @@ export const backupSaves = ({
 }: {
   appName: string
   title?: string
-  runner: Runner
   locations: string[]
   force?: boolean
 }): boolean => {
@@ -464,15 +404,6 @@ export const backupSaves = ({
   }
 }
 
-interface SnapshotInfo {
-  createdAt: string
-  location: string
-  changed?: string[]
-  carried?: string[]
-  deleted?: string[]
-  stateHash?: string
-}
-
 const getBackupRoot = () =>
   join(GlobalConfig.get().getSettings().defaultInstallPath, 'Saves_Backup')
 
@@ -481,65 +412,13 @@ const getMaxBackupBytes = () => {
   return Math.max(maxSaveBackupSize || 1, 1) * GIGABYTE
 }
 
-const findAppBackupFolders = (
-  appName: string,
-  backupRoot: string
-): string[] => {
-  const folders: string[] = []
-  if (!existsSync(backupRoot)) {
-    return folders
-  }
-
-  for (const entry of readdirSync(backupRoot, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue
-    const appDir = join(backupRoot, entry.name)
-    try {
-      const marker = JSON.parse(
-        readFileSync(join(appDir, 'app.json'), 'utf-8')
-      ) as { appName?: string }
-      if (marker.appName === appName) {
-        folders.push(appDir)
-      }
-    } catch {
-      continue
-    }
-  }
-
-  return folders
-}
-
-const readSnapshots = (
-  locationDir: string
-): { dir: string; folderName: string; snapshot: SnapshotInfo }[] => {
-  const snapshots: {
-    dir: string
-    folderName: string
-    snapshot: SnapshotInfo
-  }[] = []
-
-  if (!existsSync(locationDir)) {
-    return snapshots
-  }
-
-  for (const entry of readdirSync(locationDir, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue
-    const dir = join(locationDir, entry.name)
-    try {
-      const snapshot = JSON.parse(
-        readFileSync(join(dir, 'snapshot.json'), 'utf-8')
-      ) as SnapshotInfo
-      snapshots.push({ dir, folderName: entry.name, snapshot })
-    } catch {
-      continue
-    }
-  }
-
-  return snapshots.sort((a, b) =>
-    (a.snapshot.createdAt ?? a.folderName).localeCompare(
-      b.snapshot.createdAt ?? b.folderName
+const findAppBackupFolders = (appName: string, backupRoot: string): string[] =>
+  foldersIn(backupRoot)
+    .map((folder) => join(backupRoot, folder))
+    .filter(
+      (folder) =>
+        readJson<{ appName?: string }>(folder, 'app.json')?.appName === appName
     )
-  )
-}
 
 export const listSaveBackups = (
   appName: string,
@@ -549,9 +428,8 @@ export const listSaveBackups = (
 
   for (const appDir of findAppBackupFolders(appName, backupRoot)) {
     const appFolder = relative(backupRoot, appDir)
-    for (const entry of readdirSync(appDir, { withFileTypes: true })) {
-      if (!entry.isDirectory()) continue
-      const locationDir = join(appDir, entry.name)
+    for (const locationKey of foldersIn(appDir)) {
+      const locationDir = join(appDir, locationKey)
       const snapshots = readSnapshots(locationDir)
       if (!snapshots.length) continue
 
@@ -561,7 +439,7 @@ export const listSaveBackups = (
 
       for (const { folderName, snapshot } of snapshots) {
         entries.push({
-          id: [appFolder, entry.name, folderName].join('/'),
+          id: [appFolder, locationKey, folderName].join('/'),
           createdAt:
             parseBackupDate(snapshot.createdAt)?.toISOString() ??
             snapshot.createdAt,
@@ -596,42 +474,27 @@ export const restoreSaveBackup = ({
   | (SaveBackupEntry & { alreadyCurrent?: boolean; error?: string })
   | undefined => {
   const parts = backupId.split('/')
-  if (parts.length !== 3) {
-    return undefined
-  }
-
-  const [appFolder, locationKey, targetFolder] = parts
   if (
-    !appFolder ||
-    !locationKey ||
-    !targetFolder ||
-    [appFolder, locationKey, targetFolder].some(
-      (part) => part.includes('\\') || part.includes('..')
-    )
+    parts.length !== 3 ||
+    parts.some((part) => !part || part.includes('\\') || part.includes('..'))
   ) {
     return undefined
   }
+  const [appFolder, locationKey, targetFolder] = parts
 
   const belongsToApp = findAppBackupFolders(appName, backupRoot).some(
     (appDir) => relative(backupRoot, appDir) === appFolder
   )
-  if (!belongsToApp) {
-    return undefined
-  }
+  if (!belongsToApp) return undefined
 
   const locationDir = join(backupRoot, appFolder, locationKey)
   const snapshots = readSnapshots(locationDir)
   const targetIndex = snapshots.findIndex(
     ({ folderName }) => folderName === targetFolder
   )
-  if (targetIndex < 0) {
-    return undefined
-  }
+  const target = snapshots[targetIndex]?.snapshot
+  if (!target?.location) return undefined
 
-  const { snapshot: target } = snapshots[targetIndex]
-  if (!target.location) {
-    return undefined
-  }
   const result = (
     extra: Partial<SaveBackupEntry> & {
       alreadyCurrent?: boolean
@@ -646,32 +509,29 @@ export const restoreSaveBackup = ({
     ...extra
   })
 
-  for (const { dir, snapshot } of snapshots.slice(0, targetIndex + 1)) {
-    for (const file of storedFiles(snapshot)) {
-      if (!existsSync(join(dir, 'files', file))) {
-        logWarning(
-          ['Save backup is missing files, cannot restore', targetFolder],
-          LogPrefix.Backend
-        )
-        return result({ error: 'backup-incomplete' })
-      }
-    }
+  const isIncomplete = snapshots
+    .slice(0, targetIndex + 1)
+    .some(({ dir, snapshot }) =>
+      storedFiles(snapshot).some((file) => !existsSync(join(dir, 'files', file)))
+    )
+  if (isIncomplete) {
+    logWarning(
+      ['Save backup is missing files, cannot restore', targetFolder],
+      LogPrefix.Backend
+    )
+    return result({ error: 'backup-incomplete' })
   }
 
-  const configuredLocations = currentLocations ?? []
   let restoreLocation = target.location
-  if (configuredLocations.length) {
-    if (configuredLocations.includes(target.location)) {
-      restoreLocation = target.location
-    } else if (configuredLocations.length === 1) {
-      restoreLocation = configuredLocations[0]
-      logInfo(
-        ['Restoring backup into the current save location', restoreLocation],
-        LogPrefix.Backend
-      )
-    } else {
+  if (currentLocations?.length && !currentLocations.includes(restoreLocation)) {
+    if (currentLocations.length > 1) {
       return result({ error: 'location-changed' })
     }
+    restoreLocation = currentLocations[0]
+    logInfo(
+      ['Restoring backup into the current save location', restoreLocation],
+      LogPrefix.Backend
+    )
   }
 
   const manifest = readManifest(locationDir)
@@ -714,58 +574,34 @@ export const restoreSaveBackup = ({
     return result({ location: restoreLocation, error: 'backup-removed' })
   }
 
-  const firstSeen = new Map<string, number>()
-  refreshed.forEach(({ snapshot }, index) => {
+  // Where each file comes from in the end, or null if it did not exist then
+  const files = new Map<string, string | null>()
+  refreshed.forEach(({ dir, snapshot }, index) => {
     for (const file of storedFiles(snapshot)) {
-      if (!firstSeen.has(file)) {
-        firstSeen.set(file, index)
-      }
+      if (index <= targetIndexAfter) files.set(file, join(dir, 'files', file))
+      else if (!files.has(file)) files.set(file, null)
     }
+    if (index > targetIndexAfter) return
+    snapshot.deleted?.forEach((file) => files.set(file, null))
   })
 
-  const restoredFiles = new Set<string>()
-  const deletedFiles = new Set<string>()
-
-  for (const { dir, snapshot } of refreshed.slice(0, targetIndexAfter + 1)) {
-    for (const file of storedFiles(snapshot)) {
-      const source = join(dir, 'files', file)
-      if (!existsSync(source)) continue
-      const destination = join(restoreLocation, file)
-      mkdirSync(dirname(destination), { recursive: true })
-      copyFileSync(source, destination)
-      restoredFiles.add(file)
-    }
-    for (const file of snapshot.deleted ?? []) {
-      rmSync(join(restoreLocation, file), { force: true })
-      deletedFiles.add(file)
+  // The manifest describes the folder the backup was made of
+  const known =
+    restoreLocation === target.location ? manifest?.files : undefined
+  for (const [file, source] of files) {
+    const destination = join(restoreLocation, file)
+    if (source) {
+      copy(source, destination)
+      const { size, mtimeMs } = statSync(destination)
+      if (known) known[file] = { size, mtimeMs }
+    } else {
+      rmSync(destination, { force: true })
+      if (known) delete known[file]
     }
   }
-
-  for (const [file, index] of firstSeen) {
-    if (index <= targetIndexAfter) continue
-    const newerFile = join(restoreLocation, file)
-    if (existsSync(newerFile)) {
-      rmSync(newerFile, { force: true })
-      deletedFiles.add(file)
-    }
-  }
-
-  if (manifest) {
-    for (const file of restoredFiles) {
-      if (deletedFiles.has(file)) continue
-      const restored = join(restoreLocation, file)
-      if (!existsSync(restored)) continue
-      const stat = statSync(restored)
-      manifest.files[file] = { size: stat.size, mtimeMs: stat.mtimeMs }
-    }
-    for (const file of deletedFiles) {
-      delete manifest.files[file]
-    }
+  if (manifest && known) {
     manifest.stateHash = target.stateHash
-    writeFileSync(
-      join(locationDir, 'manifest.json'),
-      JSON.stringify(manifest, null, 2)
-    )
+    writeJson(locationDir, 'manifest.json', manifest)
   }
 
   logInfo(
@@ -808,16 +644,9 @@ export const restoreSaveBackupById = ({
       backupRoot: getBackupRoot(),
       currentLocations
     })
-    if (!restored) {
-      return { status: 'error', error: 'Backup not found' }
-    }
-    if (restored.error) {
-      return { status: 'error', error: restored.error }
-    }
-    if (restored.alreadyCurrent) {
-      return { status: 'done', alreadyCurrent: true }
-    }
-    return { status: 'done' }
+    if (!restored) return { status: 'error', error: 'Backup not found' }
+    if (restored.error) return { status: 'error', error: restored.error }
+    return { status: 'done', alreadyCurrent: restored.alreadyCurrent }
   } catch (error) {
     return { status: 'error', error: `${error}` }
   }

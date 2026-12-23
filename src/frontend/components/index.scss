@@ -2676,12 +2676,7 @@ body.gamepad-active
 }
 
 .Badge--gradient {
-  background: linear-gradient(
-    120deg,
-    #4fe6f0 0%,
-    #5f8ef6 52%,
-    #7c5cf6 100%
-  );
+  background: linear-gradient(120deg, #4fe6f0 0%, #5f8ef6 52%, #7c5cf6 100%);
   border-color: transparent;
   color: #0a0e13;
   font-weight: var(--bold);

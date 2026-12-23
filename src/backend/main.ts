@@ -1110,9 +1110,7 @@ addHandler('getLaunchOptions', async (event, appName, runner) => {
 })
 
 addHandler('syncSaves', async (event, { arg = '', path, appName, runner }) => {
-  if (
-    runner === 'legendary' ? await isEpicServiceOffline() : !isOnline()
-  ) {
+  if (runner === 'legendary' ? await isEpicServiceOffline() : !isOnline()) {
     const output = 'Offline right now, cannot sync saves!'
     logWarning(output, LogPrefix.Backend)
     return { appName, runner, state: 'failed', reason: 'offline', output }

@@ -61,31 +61,19 @@ export const getSavePathMigrations = (
   settings: GameSettings,
   newPaths: string | GOGCloudSavesLocation[]
 ): Array<[string, string]> => {
-  const migrations: Array<[string, string]> = []
-
   if (runner === 'gog') {
-    for (const newLocation of newPaths as GOGCloudSavesLocation[]) {
-      const oldLocation = (settings.gogSaves ?? []).find(
-        ({ name }) => name === newLocation.name
-      )
-      if (
-        !oldLocation?.location ||
-        oldLocation.location === newLocation.location
-      ) {
-        continue
+    return (newPaths as GOGCloudSavesLocation[]).flatMap(
+      ({ name, location }): Array<[string, string]> => {
+        const old = settings.gogSaves?.find((save) => save.name === name)
+        return old?.location && old.location !== location
+          ? [[old.location, location]]
+          : []
       }
-      migrations.push([oldLocation.location, newLocation.location])
-    }
-    return migrations
+    )
   }
 
-  if (
-    typeof newPaths === 'string' &&
-    settings.savesPath &&
-    settings.savesPath !== newPaths
-  ) {
-    migrations.push([settings.savesPath, newPaths])
-  }
-
-  return migrations
+  const { savesPath } = settings
+  return typeof newPaths === 'string' && savesPath && savesPath !== newPaths
+    ? [[savesPath, newPaths]]
+    : []
 }

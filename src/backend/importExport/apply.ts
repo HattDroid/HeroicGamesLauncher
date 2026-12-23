@@ -452,14 +452,20 @@ function applyLibraryCache(
     }
   }
   const queue =
-    (runner: Runner, fallback: InstallPlatform, info = (entry: Entry) => entry) =>
+    (
+      runner: Runner,
+      fallback: InstallPlatform,
+      info = (entry: Entry) => entry
+    ) =>
     (appName: string, entry: Entry) => {
       const platform = info(entry)['platform']
       queuedDownloads.push({
         appName,
         runner,
         platform:
-          typeof platform === 'string' ? (platform as InstallPlatform) : fallback
+          typeof platform === 'string'
+            ? (platform as InstallPlatform)
+            : fallback
       })
     }
 

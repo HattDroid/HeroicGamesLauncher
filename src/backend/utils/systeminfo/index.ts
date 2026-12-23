@@ -3,7 +3,7 @@ import pkg_json from 'backend/../../package.json'
 import os, { type CpuInfo, release, version } from 'os'
 import { isSteamDeckGameMode } from 'backend/constants/environment'
 import { genericSpawnWrapper } from '../os/processes'
-import { readFile, stat } from 'fs/promises'
+import { readFile } from 'fs/promises'
 import process from 'process'
 import { filesize } from 'filesize'
 import { getGpuInfo } from './gpu'
@@ -127,15 +127,12 @@ type PartialMemoryInfo = Omit<
 
 async function getMemoryInfo(): Promise<PartialMemoryInfo> {
   switch (process.platform) {
-    case 'linux': {
+    case 'linux':
       return getMemoryInfo_linux()
-    }
-    case 'win32': {
+    case 'win32':
       return getMemoryInfo_windows()
-    }
-    case 'darwin': {
+    case 'darwin':
       return getMemoryInfo_macos()
-    }
     default:
       return { total: 0, used: 0 }
   }
@@ -144,56 +141,25 @@ async function getMemoryInfo(): Promise<PartialMemoryInfo> {
 export { getMemoryInfo }
 export type { PartialMemoryInfo }
 
-/**
- * Strips specifically double quotes ("") from the start and end of a string
- */
-function stripQuotes(stringMaybeWithQuotes: string): string {
-  if (
-    stringMaybeWithQuotes.startsWith('"') &&
-    stringMaybeWithQuotes.endsWith('"')
-  )
-    return stringMaybeWithQuotes.slice(1, -1)
-  return stringMaybeWithQuotes
-}
-
 async function osInfo_linux(): Promise<{ name: string; version?: string }> {
-  let os_release_path: string | null = null
-  for (const potPath of ['/run/host/os-release', '/etc/os-release']) {
-    try {
-      await stat(potPath)
-      os_release_path = potPath
-      break
-    } catch {
-      // We want to ignore errors here, since we're searching for a file that may not exist
-    }
+  let content = ''
+  for (const path of ['/run/host/os-release', '/etc/os-release']) {
+    content ||= await readFile(path, 'utf-8').catch(() => '')
   }
-  if (!os_release_path) return { name: 'Unknown Linux Distribution' }
-
-  const os_release_contents = await readFile(os_release_path, 'utf-8')
+  if (!content) return { name: 'Unknown Linux Distribution' }
 
   // see https://www.freedesktop.org/software/systemd/man/os-release.html
-  const nameMatch = os_release_contents.match(/^NAME=(.*)/m)?.[1]
-  const prettyNameMatch = os_release_contents.match(/^PRETTY_NAME=(.*)/m)?.[1]
-  const versionMatch = os_release_contents.match(/^VERSION=(.*)/m)?.[1]
-  const versionId = os_release_contents.match(/^VERSION_ID=(.*)/m)?.[1]
-  const versionCodename = os_release_contents.match(
-    /^VERSION_CODENAME=(.*)/m
-  )?.[1]
-
   // The spec isn't clear on whether some of these fields can or should include
   // quotes, so we just accept everything and strip them out if they're there
-  const osName = nameMatch
-    ? stripQuotes(nameMatch)
-    : prettyNameMatch
-      ? stripQuotes(prettyNameMatch)
-      : 'Linux'
-  const osVersion = versionMatch
-    ? stripQuotes(versionMatch)
-    : versionId && versionCodename
-      ? `${versionId} ${versionCodename}`
-      : undefined
-  if (osVersion) return { name: osName, version: osVersion }
-  return { name: osName }
+  const valueOf = (key: string) =>
+    content.match(new RegExp(`^${key}=(.*)`, 'm'))?.[1].replace(/^"(.*)"$/, '$1')
+
+  const name = valueOf('NAME') || valueOf('PRETTY_NAME') || 'Linux'
+  const id = valueOf('VERSION_ID')
+  const codename = valueOf('VERSION_CODENAME')
+  const version =
+    valueOf('VERSION') || (id && codename ? `${id} ${codename}` : undefined)
+  return { name, ...(version && { version }) }
 }
 
 export { osInfo_linux }

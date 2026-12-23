@@ -225,10 +225,7 @@ export function StepSummary({
   const { counts, stages } = manifest
 
   const rows: [label: string, value: ReactNode][] = [
-    [
-      t('import-export.created'),
-      new Date(manifest.createdAt).toLocaleString()
-    ],
+    [t('import-export.created'), new Date(manifest.createdAt).toLocaleString()],
     [t('import-export.version'), manifest.heroicVersion],
     [
       t('import-export.platform'),
@@ -416,7 +413,10 @@ export function StepCredentials({ validation, choices, update }: StepProps) {
               disabled={!present}
               handleChange={() =>
                 update({
-                  credentials: { ...credentials, [runner]: !credentials[runner] }
+                  credentials: {
+                    ...credentials,
+                    [runner]: !credentials[runner]
+                  }
                 })
               }
             />
@@ -602,9 +602,7 @@ export function StepLibrarySystem({ validation, choices, update }: StepProps) {
           <SelectButtons
             onSelect={(all) =>
               update({
-                wineVersions: all
-                  ? downloadableVersions(validation)
-                  : new Set()
+                wineVersions: all ? downloadableVersions(validation) : new Set()
               })
             }
           />

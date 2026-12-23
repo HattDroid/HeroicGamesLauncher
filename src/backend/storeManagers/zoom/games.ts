@@ -198,9 +198,7 @@ export default class ZoomGame implements Game {
 
       if (!existsSync(downloadPath)) {
         try {
-          const url =
-            file.url ||
-            (await this.library.getDownloadUrl(file.id))
+          const url = file.url || (await this.library.getDownloadUrl(file.id))
           const response = await axios.get(url, {
             responseType: 'stream',
             signal,
@@ -449,7 +447,8 @@ export default class ZoomGame implements Game {
           const exes = (await findFiles(installPath, '.exe'))
             .map((file) => relative(installPath, file))
             .filter((name) => !/setup|unins|redist/i.test(name))
-          const sizeOf = (exe: string) => fs.statSync(join(installPath, exe)).size
+          const sizeOf = (exe: string) =>
+            fs.statSync(join(installPath, exe)).size
 
           // The one with the name of the game, or else the largest
           finalExecutable =
@@ -477,11 +476,7 @@ export default class ZoomGame implements Game {
       }
     }
 
-    this.library.saveInstalledFileIds(
-      this.id,
-      installPlatform,
-      selectedFileIds
-    )
+    this.library.saveInstalledFileIds(this.id, installPlatform, selectedFileIds)
 
     await rm(downloadRoot, { recursive: true, force: true })
     if (!finalExecutable) {
@@ -585,8 +580,7 @@ export default class ZoomGame implements Game {
           bin: installedExecutable,
           // On Linux and macOS, DOSBox games use the one of the system
           dir:
-            isAbsolute(installedExecutable) ||
-            (install.isDosbox && !isWindows)
+            isAbsolute(installedExecutable) || (install.isDosbox && !isWindows)
               ? undefined
               : installPath
         },
@@ -638,10 +632,7 @@ export default class ZoomGame implements Game {
       // is used as cwd; Linux lookups are case-sensitive.
       if (!isAbsolute(executable)) {
         executable =
-          resolveCaseInsensitivePath(
-            installPath,
-            executable
-          ) ?? executable
+          resolveCaseInsensitivePath(installPath, executable) ?? executable
       }
 
       // Batch launchers contain spaces and quote their own arguments, so
@@ -659,10 +650,8 @@ export default class ZoomGame implements Game {
           if (parsed) {
             executable = isAbsolute(parsed.executable)
               ? parsed.executable
-              : (resolveCaseInsensitivePath(
-                  installPath,
-                  parsed.executable
-                ) ?? parsed.executable)
+              : (resolveCaseInsensitivePath(installPath, parsed.executable) ??
+                parsed.executable)
             batchArgs = parsed.args
           } else {
             logWarning(
@@ -718,10 +707,7 @@ export default class ZoomGame implements Game {
     const moveResult = await moveGame(newInstallPath, this.getGameInfo())
     if (moveResult.status === 'error') return moveResult
 
-    await this.library.changeGameInstallPath(
-      this.id,
-      moveResult.installPath
-    )
+    await this.library.changeGameInstallPath(this.id, moveResult.installPath)
     return { status: 'done' }
   }
 

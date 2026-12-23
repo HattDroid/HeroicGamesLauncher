@@ -1184,6 +1184,8 @@ export async function downloadFile({
   try {
     const { headers } = await axiosClient.head(url)
     const fileSize = Number(headers['content-length'] ?? 0)
+    // The event is not sent again for one that was stopped by now
+    abortSignal?.throwIfAborted()
 
     const dl = new EasyDl(url, dest, {
       existBehavior: 'overwrite',

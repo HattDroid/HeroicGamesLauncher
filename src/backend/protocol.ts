@@ -12,7 +12,8 @@ import { Path } from './schemas'
 import { isCLINoGui } from './constants/environment'
 import { GlobalConfig } from './config'
 
-// Every runner that gets heroic:// shortcuts, which excludes steam
+// In the order they are searched when a link has no runner. Steam only comes
+// from the recent games of the tray, its shortcuts are made by Steam itself.
 const RUNNERS = z.enum([
   'legendary',
   'gog',
@@ -20,7 +21,8 @@ const RUNNERS = z.enum([
   'nile',
   'zoom',
   'itchio',
-  'humble-bundle'
+  'humble-bundle',
+  'steam'
 ])
 
 function parseLaunchUrl(args: string[]): URL | undefined {

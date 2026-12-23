@@ -166,7 +166,7 @@ addHandler('getGogDiscounts', async (_event, locale, hideOwned = false) => {
       } else {
         hideOwned = false
         logWarning(
-          'Failed to get user credentials: User maybe is not looged in',
+          'Not logged into GOG, owned games are shown as well',
           LogPrefix.Backend
         )
       }

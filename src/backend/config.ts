@@ -3,6 +3,7 @@ import {
   existsSync,
   mkdirSync,
   readFileSync,
+  renameSync,
   writeFileSync
 } from 'graceful-fs'
 
@@ -64,6 +65,18 @@ export function readConfigFile(path: string): {
   } catch (error) {
     copyFileSync(path, `${path}.broken`)
     return { data: {}, error }
+  }
+}
+
+/** Replaces the file at once, so a crash cannot leave half of it behind */
+export function writeConfigFile(path: string, data: unknown) {
+  const text = JSON.stringify(data, null, 2)
+  try {
+    writeFileSync(`${path}.tmp`, text)
+    renameSync(`${path}.tmp`, path)
+  } catch {
+    // Windows refuses this while another program has the file open
+    writeFileSync(path, text)
   }
 }
 
@@ -267,10 +280,10 @@ class GlobalConfig {
   }
 
   public flush() {
-    writeFileSync(
-      configPath,
-      JSON.stringify({ defaultSettings: this.config, version: 'v0' }, null, 2)
-    )
+    writeConfigFile(configPath, {
+      defaultSettings: this.config,
+      version: 'v0'
+    })
   }
 }
 

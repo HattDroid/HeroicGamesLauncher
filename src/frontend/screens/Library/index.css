@@ -497,11 +497,7 @@ body:has(.libraryStickyTop) {
 
   .gameListItem:not(:hover, :focus-within)
     > .icons
-    > :is(
-      .settingsIcon,
-      .GameActionButton--play,
-      .GameActionButton--install
-    ) {
+    > :is(.settingsIcon, .GameActionButton--play, .GameActionButton--install) {
     opacity: 0;
     pointer-events: none;
   }

@@ -89,9 +89,7 @@ const formatImageUrl = (url: string | undefined, ext: 'webp' | 'jpg') =>
 
 /** Where the `goggame-*.info` files of a game are */
 const infoFolder = (installPath: string, platform?: InstallPlatform) =>
-  platform === 'osx'
-    ? join(installPath, 'Contents', 'Resources')
-    : installPath
+  platform === 'osx' ? join(installPath, 'Contents', 'Resources') : installPath
 
 const authHeaders = (accessToken?: string): Record<string, string> =>
   accessToken ? { Authorization: `Bearer ${accessToken}` } : {}
@@ -526,10 +524,7 @@ export default class GOGLibraryManager implements LibraryManager {
       access_token
     )
     if (!product) {
-      logError(
-        `Unable to load metadata for GOG game ${appName}`,
-        LogPrefix.Gog
-      )
+      logError(`Unable to load metadata for GOG game ${appName}`, LogPrefix.Gog)
       return
     }
     logWarning(
