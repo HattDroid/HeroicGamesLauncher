@@ -1201,8 +1201,7 @@
     },
     "import-export": {
       "action": {
-        "browse": "Naršyklė",
-        "download": "Atsisiunčiama"
+        "browse": "Naršyklė"
       },
       "back": "Atgal",
       "close": "Uždaryti",

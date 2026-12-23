@@ -63,9 +63,7 @@ export default memo(function RecentlyPlayed({
         className="librarySectionHeader"
         title={t('Recent')}
         subtitle={t('library.gamesCount', {
-          count: countGames(recentGames),
-          defaultValue_one: '{{count}} game',
-          defaultValue_other: '{{count}} games'
+          count: countGames(recentGames)
         })}
       />
       <GamesList

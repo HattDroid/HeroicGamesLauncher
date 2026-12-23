@@ -183,7 +183,7 @@ export default function DownloadItem({
     i18n.language
   )
   const platform = platformToInstall === 'osx' ? 'Mac' : platformToInstall
-  const storeName = getStoreName(runner, t2('Other'))
+  const storeName = getStoreName(runner)
   const hasNumericSize = sizeBytes !== undefined
   const sizeText = hasNumericSize
     ? formatSize(sizeBytes, units)

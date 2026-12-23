@@ -1255,9 +1255,6 @@
       }
     },
     "import-export": {
-      "action": {
-        "download": "Laster ned"
-      },
       "back": "Tilbake",
       "close": "Lukk",
       "installed-games": "Installerte spill",

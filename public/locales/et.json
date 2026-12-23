@@ -334,7 +334,6 @@
       "open-log-folder": "Ava logi kaust",
       "report-copied-no-log": "Veateade kopeeritud ilma Zerou logita (seda ei leitud).",
       "technical-details": "Tehnilised üksikasjad",
-      "unknown-store": "Tundmatu pood",
       "show-full-message": "Näita tervet sõnumit",
       "report-issue": "Teata veast GitHubis"
     },
@@ -1770,11 +1769,9 @@
     },
     "import-export": {
       "action": {
-        "download": "Allalaadimine",
         "browse": "Sirvi",
         "ignore": "Hoia alles",
-        "defaultPrefix": "Kasuta vaikimisi prefiksi",
-        "skip": "Jäta mäng vahele"
+        "defaultPrefix": "Kasuta vaikimisi prefiksi"
       },
       "back": "Tagasi",
       "close": "Sulge",
@@ -1864,7 +1861,6 @@
       "version": "Zerou versioon",
       "wine-versions": "Wine'i versioon",
       "step7": {
-        "applying": "Rakendan varukoopiat...",
         "wine-busy-hint": "Oodake, kuni Wine / Proton paigaldamine on lõpuni viidud",
         "queued_one": "{{count}} mängu lisati allalaadimiste nimekirja.",
         "rollback-hint": "Tagasipöörde tõmmis salvestati. Võite selle impordi hiljem tagasi võtta: Seaded > Import/Eksport.",
@@ -1922,9 +1918,7 @@
       "step2": {
         "title": "Varukoopia kokkuvõte"
       },
-      "sideloaded": "Kõrvalt lisatud",
       "pick-backup": "Valige Zerou varukoopia arhiiv",
-      "unsupported-format": "See varukoopia kasutab uuemat versiooni, mida see Zerou versioon ei toeta.",
       "different-platform": "erineb praegusest ({{current}})"
     },
     "uncategorized": "Pole kategoorias",

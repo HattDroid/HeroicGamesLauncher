@@ -67,7 +67,7 @@ const GameMedia = ({ gameInfo }: Props) => {
       <StoreBadge runner={runner} />
     </button>
   ) : (
-    <StoreBadge runner={runner} title={getStoreName(runner, runner)} />
+    <StoreBadge runner={runner} title={getStoreName(runner)} />
   )
 
   return (

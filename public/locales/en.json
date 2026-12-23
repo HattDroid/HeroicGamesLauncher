@@ -618,7 +618,6 @@
       "show-full-message": "Show full message",
       "technical-details": "Technical details",
       "unknown-error": "Unknown error",
-      "unknown-store": "Unknown store",
       "version-caption": "Zero {{version}}"
     },
     "favourites": "Favourites",
@@ -781,9 +780,7 @@
       "action": {
         "browse": "Browse",
         "defaultPrefix": "Use default prefix",
-        "download": "Download missing",
-        "ignore": "Keep",
-        "skip": "Skip game"
+        "ignore": "Keep"
       },
       "apply": "Apply backup",
       "applying": "Applying...",
@@ -835,7 +832,6 @@
         "running": "Rolling back...",
         "saved": "Saved"
       },
-      "sideloaded": "Sideloaded",
       "stage": {
         "categories": "Custom categories",
         "credentials": "Store logins",
@@ -906,7 +902,6 @@
         "wineSummary_other": "Missing Wine / Proton versions ({{count}})"
       },
       "step7": {
-        "applying": "Applying backup...",
         "failure": "Some steps could not finish",
         "queued_one": "{{count}} game(s) were added to the download queue.",
         "queued_other": "{{count}} game(s) were added to the download queue.",
@@ -930,7 +925,6 @@
       },
       "summaryProperty": "Property",
       "summaryValue": "Value",
-      "unsupported-format": "This backup uses a newer format than this build of Zero supports.",
       "validating": "Validating...",
       "version": "Zero version",
       "wine-versions": "Wine versions",

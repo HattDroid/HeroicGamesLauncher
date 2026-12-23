@@ -8,7 +8,7 @@ import {
   writeFileSync
 } from 'graceful-fs'
 import { app } from 'electron'
-import { dirname, isAbsolute, join, normalize, relative } from 'path'
+import { dirname, isAbsolute, join, normalize } from 'path'
 
 import { logError, logInfo, LogPrefix } from 'backend/logger'
 import { sendFrontendMessage } from 'backend/ipc'
@@ -370,32 +370,14 @@ async function applyCredentials(
   } catch (err) {
     warnings.push(`Could not mirror Nile credentials: ${String(err)}`)
   }
-  if (includeRunner('gog')) {
-    syncElectronStoreFromDisk(
-      gogConfigStore,
-      gogConfigPath,
-      warnings,
-      'GOG',
-      restore
-    )
-  }
-  if (includeRunner('zoom')) {
-    syncElectronStoreFromDisk(
-      zoomConfigStore,
-      zoomConfigPath,
-      warnings,
-      'Zoom',
-      restore
-    )
-  }
-  if (includeRunner('itchio')) {
-    syncElectronStoreFromDisk(
-      itchioConfigStore,
-      itchioStoreConfigPath,
-      warnings,
-      'itch.io',
-      restore
-    )
+  for (const [runner, store, path, label] of [
+    ['gog', gogConfigStore, gogConfigPath, 'GOG'],
+    ['zoom', zoomConfigStore, zoomConfigPath, 'Zoom'],
+    ['itchio', itchioConfigStore, itchioStoreConfigPath, 'itch.io']
+  ] as const) {
+    if (includeRunner(runner)) {
+      syncElectronStoreFromDisk(store, path, warnings, label, restore)
+    }
   }
 
   return {
@@ -409,7 +391,6 @@ interface QueuedGameDownload {
   appName: string
   runner: Runner
   platform: InstallPlatform
-  installPath?: string
 }
 
 type Entry = Record<string, unknown>
@@ -420,29 +401,17 @@ const overridesOf = ({ perGameOverrides }: BackupApplyOptions): Overrides =>
 
 const asString = (value: unknown) => (typeof value === 'string' ? value : '')
 
-/**
- * Applies the chosen install paths to a list of installed games. Skipped games
- * are left out, as are those to download again, which get queued.
- */
-function patchInstalled<T extends Entry>(
+/** Leaves out the games to download again, or changes them, and queues them */
+function takeQueued<T extends Entry>(
   entries: [appName: string, entry: T][],
   overrides: Overrides,
-  queue: (appName: string, entry: T, installPath?: string) => void,
-  withPath: (entry: T, installPath: string) => T,
+  queue: (appName: string, entry: T) => void,
   whenRemoved?: (entry: T) => T
 ): [string, T][] {
   return entries.flatMap(([appName, entry]): [string, T][] => {
-    const override = overrides.get(appName)
-    if (override?.skipInstallPath || override?.installAfterImport) {
-      if (!override.skipInstallPath) queue(appName, entry, override.installPath)
-      return whenRemoved ? [[appName, whenRemoved(entry)]] : []
-    }
-    return [
-      [
-        appName,
-        override?.installPath ? withPath(entry, override.installPath) : entry
-      ]
-    ]
+    if (!overrides.get(appName)?.installAfterImport) return [[appName, entry]]
+    queue(appName, entry)
+    return whenRemoved ? [[appName, whenRemoved(entry)]] : []
   })
 }
 
@@ -450,17 +419,6 @@ const listOf = (entries: unknown, key: string): [string, Entry][] =>
   Array.isArray(entries)
     ? entries.map((entry: Entry) => [asString(entry[key]), entry])
     : []
-
-function patchItchioPath(entry: Entry, installPath: string): Entry {
-  const install = { ...((entry['install'] as Entry | undefined) ?? {}) }
-  const oldPath = asString(install['install_path'])
-  const executable = asString(install['executable'])
-  if (oldPath && executable.startsWith(oldPath)) {
-    install['executable'] = join(installPath, relative(oldPath, executable))
-  }
-  install['install_path'] = installPath
-  return { ...entry, install, folder_name: installPath }
-}
 
 function removeItchioInstall(entry: Entry): Entry {
   const rest = { ...entry }
@@ -494,38 +452,26 @@ function applyLibraryCache(
     }
   }
   const queue =
-    (
-      runner: Runner,
-      fallback: InstallPlatform,
-      info = (entry: Entry) => entry
-    ) =>
-    (appName: string, entry: Entry, installPath?: string) => {
+    (runner: Runner, fallback: InstallPlatform, info = (entry: Entry) => entry) =>
+    (appName: string, entry: Entry) => {
       const platform = info(entry)['platform']
       queuedDownloads.push({
         appName,
         runner,
         platform:
-          typeof platform === 'string'
-            ? (platform as InstallPlatform)
-            : fallback,
-        installPath
+          typeof platform === 'string' ? (platform as InstallPlatform) : fallback
       })
     }
-  const withInstallPath = (entry: Entry, install_path: string): Entry => ({
-    ...entry,
-    install_path
-  })
 
   writePatched<Record<string, Entry>>(
     BACKUP_PATHS.libraryCache.legendaryInstalled,
     legendaryInstalled,
     (raw) =>
       Object.fromEntries(
-        patchInstalled(
+        takeQueued(
           Object.entries(raw),
           overrides,
-          queue('legendary', 'Windows'),
-          withInstallPath
+          queue('legendary', 'Windows')
         )
       )
   )
@@ -534,11 +480,10 @@ function applyLibraryCache(
     gogInstalledConfigPath,
     (raw) => ({
       ...raw,
-      installed: patchInstalled(
+      installed: takeQueued(
         listOf(raw.installed, 'appName'),
         overrides,
-        queue('gog', 'windows'),
-        withInstallPath
+        queue('gog', 'windows')
       ).map(([, entry]) => entry)
     })
   )
@@ -546,11 +491,10 @@ function applyLibraryCache(
     BACKUP_PATHS.libraryCache.nileInstalled,
     nileInstalled,
     (raw) =>
-      patchInstalled(
+      takeQueued(
         listOf(raw, 'id'),
         overrides,
-        queue('nile', 'Windows', () => ({})),
-        (entry, path) => ({ ...entry, path })
+        queue('nile', 'Windows', () => ({}))
       ).map(([, entry]) => entry)
   )
   // Also the list of owned games, so none may be dropped
@@ -559,16 +503,14 @@ function applyLibraryCache(
     itchioLibraryStore.path,
     (raw) => ({
       ...raw,
-      library: patchInstalled(
+      library: takeQueued(
         listOf(raw.library, 'app_name'),
         overrides,
-        (appName, entry) =>
-          queue(
-            'itchio',
-            'Windows',
-            ({ install }) => (install as Entry | undefined) ?? {}
-          )(appName, entry),
-        patchItchioPath,
+        queue(
+          'itchio',
+          'Windows',
+          ({ install }) => (install as Entry | undefined) ?? {}
+        ),
         removeItchioInstall
       ).map(([, entry]) => entry)
     })
@@ -593,44 +535,16 @@ function applyLibraryCache(
 
 function applySideloadLibrary(
   zip: AdmZip,
-  options: BackupApplyOptions,
-  queuedDownloads: QueuedGameDownload[],
   restore = false
 ): BackupApplyStageResult {
-  const raw = safeJsonFromEntry<{ games?: Entry[] }>(
-    zip,
-    BACKUP_PATHS.sideloadLibrary.library
-  )
-  if (!raw) {
-    if (restore) rmSync(sideloadLibraryPath, { force: true })
-    return { stage: 'sideloadLibrary', ok: true, message: 'Not in backup' }
-  }
-
-  const patched = patchInstalled(
-    listOf(raw.games, 'app_name'),
-    overridesOf(options),
-    (appName) =>
-      queuedDownloads.push({
-        appName,
-        runner: 'sideload',
-        platform: 'Windows'
-      }),
-    (game, install_path) => ({
-      ...game,
-      install: { ...(game['install'] as Entry | undefined), install_path }
-    })
-  ).map(([, game]) => game)
-
-  ensureDir(dirname(sideloadLibraryPath))
-  writeFileSync(
-    sideloadLibraryPath,
-    JSON.stringify({ ...raw, games: patched }, null, 2)
-  )
-
+  const path = BACKUP_PATHS.sideloadLibrary.library
+  const raw = safeJsonFromEntry<{ games?: Entry[] }>(zip, path)
+  if (raw) writeEntry(zip, path, sideloadLibraryPath)
+  else if (restore) rmSync(sideloadLibraryPath, { force: true })
   return {
     stage: 'sideloadLibrary',
     ok: true,
-    message: `${patched.length} game(s)`
+    message: raw ? `${raw.games?.length ?? 0} game(s)` : 'Not in backup'
   }
 }
 
@@ -786,16 +700,12 @@ async function applyWineMetadata(
   }
 }
 
-interface ApplyInternalOptions {
-  rollbackMode?: boolean
-}
-
-const failed = (error: string, warnings: string[] = []): BackupApplyResult => ({
+const failed = (error: string): BackupApplyResult => ({
   ok: false,
   stages: [],
   gamesQueuedForDownload: [],
   wineVersionsQueuedForDownload: [],
-  warnings,
+  warnings: [],
   errors: [error]
 })
 
@@ -803,14 +713,14 @@ let applyInProgress = false
 
 export async function applyBackup(
   options: BackupApplyOptions,
-  internalOptions: ApplyInternalOptions = {}
+  restore = false
 ): Promise<BackupApplyResult> {
   if (applyInProgress) {
     return failed('Another backup import is already in progress.')
   }
   applyInProgress = true
   try {
-    return await doApplyBackup(options, internalOptions)
+    return await doApplyBackup(options, restore)
   } finally {
     applyInProgress = false
   }
@@ -818,7 +728,7 @@ export async function applyBackup(
 
 async function doApplyBackup(
   options: BackupApplyOptions,
-  { rollbackMode = false }: ApplyInternalOptions = {}
+  restore: boolean
 ): Promise<BackupApplyResult> {
   const queuedDownloads: QueuedGameDownload[] = []
   const wineVersionsQueuedForDownload: string[] = []
@@ -843,92 +753,57 @@ async function doApplyBackup(
     )
   }
 
-  let snapshot: BackupRollbackSnapshot | null = null
-  if (!rollbackMode) {
-    snapshot = await writePreApplySnapshot(options.stages)
-    if (!snapshot) {
-      return failed(
-        'Could not create a rollback snapshot. Import aborted; nothing was changed.',
-        warnings
-      )
-    }
+  const snapshot = restore ? null : await writePreApplySnapshot(options.stages)
+  if (!restore && !snapshot) {
+    return failed(
+      'Could not create a rollback snapshot. Import aborted; nothing was changed.'
+    )
   }
 
+  const apply: Record<
+    BackupStageId,
+    () => BackupApplyStageResult | Promise<BackupApplyStageResult>
+  > = {
+    globalSettings: () => applyGlobalSettings(zip, options, warnings),
+    perGameSettings: () => applyPerGameSettings(zip, options, restore),
+    playtime: () => applyPlaytime(zip, restore),
+    credentials: () => applyCredentials(zip, options, warnings, restore),
+    libraryCache: () =>
+      applyLibraryCache(zip, options, queuedDownloads, restore),
+    sideloadLibrary: () => applySideloadLibrary(zip, restore),
+    categories: () => applyCategories(zip),
+    wineMetadata: () =>
+      applyWineMetadata(zip, options, warnings, wineVersionsQueuedForDownload)
+  }
   const stages: BackupApplyStageResult[] = []
 
   try {
-    if (options.stages.includes('globalSettings')) {
-      stages.push(applyGlobalSettings(zip, options, warnings))
+    for (const stage of Object.keys(apply) as BackupStageId[]) {
+      if (options.stages.includes(stage)) stages.push(await apply[stage]())
     }
-    if (options.stages.includes('perGameSettings')) {
-      stages.push(applyPerGameSettings(zip, options, rollbackMode))
-    }
-    if (options.stages.includes('playtime')) {
-      stages.push(applyPlaytime(zip, rollbackMode))
-    }
-    if (options.stages.includes('credentials')) {
-      stages.push(await applyCredentials(zip, options, warnings, rollbackMode))
-    }
-    if (options.stages.includes('libraryCache')) {
-      stages.push(
-        applyLibraryCache(zip, options, queuedDownloads, rollbackMode)
-      )
-    }
-    if (options.stages.includes('sideloadLibrary')) {
-      stages.push(
-        applySideloadLibrary(zip, options, queuedDownloads, rollbackMode)
-      )
-    }
-    if (options.stages.includes('categories')) {
-      stages.push(applyCategories(zip))
-    }
-    if (options.stages.includes('wineMetadata')) {
-      stages.push(
-        await applyWineMetadata(
-          zip,
-          options,
-          warnings,
-          wineVersionsQueuedForDownload
-        )
-      )
-    }
+    if (!restore) await queueGameDownloads(queuedDownloads, warnings)
+    logInfo(
+      [
+        'Applied Zero backup from',
+        options.sourcePath,
+        `(${stages.length} stage(s), ${queuedDownloads.length} game(s) queued for download)`
+      ],
+      LogPrefix.ImportExport
+    )
   } catch (err) {
     logError(['Apply failed:', err], LogPrefix.ImportExport)
     errors.push(String(err))
-    return {
-      ok: false,
-      stages,
-      rollbackPath: snapshot?.archivePath,
-      gamesQueuedForDownload: queuedDownloads.map((q) => q.appName),
-      wineVersionsQueuedForDownload,
-      warnings,
-      errors
-    }
-  }
-
-  if (!rollbackMode) {
-    await queueGameDownloads(queuedDownloads, warnings)
   }
 
   if (snapshot && wineVersionsQueuedForDownload.length > 0) {
-    const updated: BackupRollbackSnapshot = {
+    importExportRollbackStore.set('lastSnapshot', {
       ...snapshot,
       wineVersionsInstalled: [...wineVersionsQueuedForDownload]
-    }
-    importExportRollbackStore.set('lastSnapshot', updated)
+    })
   }
 
-  logInfo(
-    [
-      'Applied Zero backup from',
-      options.sourcePath,
-      `(${stages.length} stage(s), ${queuedDownloads.length} game(s) queued for download)`
-    ],
-    LogPrefix.ImportExport
-  )
-
   return {
-    ok: true,
+    ok: errors.length === 0,
     stages,
     rollbackPath: snapshot?.archivePath,
     gamesQueuedForDownload: queuedDownloads.map((q) => q.appName),
@@ -942,18 +817,10 @@ async function queueGameDownloads(
   queued: QueuedGameDownload[],
   warnings: string[]
 ): Promise<void> {
-  if (queued.length === 0) return
-
   const { defaultInstallPath } = GlobalConfig.get().getSettings()
   const refreshed = new Set<Runner>()
 
-  for (const { appName, runner, platform, installPath } of queued) {
-    if (runner === 'sideload') {
-      warnings.push(
-        `${appName} is sideloaded and cannot be downloaded automatically; add it again manually.`
-      )
-      continue
-    }
+  for (const { appName, runner, platform } of queued) {
     try {
       let gameInfo = libraryManagerMap[runner].getGameInfo(appName)
       if (!gameInfo && !refreshed.has(runner)) {
@@ -973,7 +840,7 @@ async function queueGameDownloads(
           appName,
           runner,
           gameInfo,
-          path: installPath ?? defaultInstallPath,
+          path: defaultInstallPath,
           platformToInstall: platform
         },
         addToQueueTime: Date.now(),
@@ -987,8 +854,7 @@ async function queueGameDownloads(
 }
 
 export async function rollbackLastImport(): Promise<BackupApplyResult> {
-  const snapshot =
-    importExportRollbackStore.get_nodefault('lastSnapshot') ?? undefined
+  const snapshot = importExportRollbackStore.get_nodefault('lastSnapshot')
   if (!snapshot || !existsSync(snapshot.archivePath)) {
     return failed('No rollback snapshot available.')
   }
@@ -999,17 +865,11 @@ export async function rollbackLastImport(): Promise<BackupApplyResult> {
       stages: snapshot.stages,
       overwriteGlobalSettings: true,
       includedAppNames: [],
-      includedCredentials: {
-        legendary: true,
-        gog: true,
-        nile: true,
-        zoom: true,
-        itchio: true
-      },
+      includedCredentials: {},
       perGameOverrides: [],
       includedWineVersions: []
     },
-    { rollbackMode: true }
+    true
   )
 
   if (result.ok && snapshot.wineVersionsInstalled?.length) {

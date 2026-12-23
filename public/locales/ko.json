@@ -969,9 +969,6 @@
       "never": "플레이 한 적 없음"
     },
     "import-export": {
-      "action": {
-        "download": "다운로드중"
-      },
       "back": "뒤로",
       "close": "닫기",
       "installed-games": "설치된 게임",

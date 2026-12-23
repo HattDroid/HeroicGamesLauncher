@@ -333,8 +333,7 @@
       },
       "reset-app": {
         "message": "A Zero alaphelyzetbe állítása eltávolítja a Zero beállításait és az egyedi játékbeállításokat, majd újraindítja az alkalmazást. A telepített játékok, a játék-környezetmappák, a letöltött fájlok és az áruházbejelentkezések megmaradnak."
-      },
-      "unknown-store": "Ismeretlen áruház"
+      }
     },
     "favourites": "Kedvencek",
     "game": {
@@ -1763,11 +1762,9 @@
     },
     "import-export": {
       "action": {
-        "download": "Hiányzók letöltése",
         "browse": "Tallózás",
         "ignore": "Megtartás",
-        "defaultPrefix": "Alapértelmezett környezet használata",
-        "skip": "Játék kihagyása"
+        "defaultPrefix": "Alapértelmezett környezet használata"
       },
       "back": "Vissza",
       "close": "Bezárás",
@@ -1857,7 +1854,6 @@
       "version": "Zero verziója",
       "wine-versions": "Wine-verziók",
       "step7": {
-        "applying": "Biztonsági mentés alkalmazása…",
         "wine-busy-hint": "Várd meg, amíg a Wine / Proton telepítése befejeződik",
         "queued_one": "{{count}} játék bekerült a letöltési sorba.",
         "rollback-hint": "A visszaállítási pillanatkép mentése megtörtént. Ezt az importálást később visszavonhatod a Beállítások > Importálás/Exportálás menüpontban.",
@@ -1915,9 +1911,7 @@
       "step2": {
         "title": "Biztonsági mentés összefoglalója"
       },
-      "sideloaded": "Külsőleg hozzáadott",
       "pick-backup": "Válassz egy Zero-biztonságimentés-archívumot",
-      "unsupported-format": "Ez a biztonsági mentés a Zero jelenlegi verziója által nem támogatott, újabb formátumot használ.",
       "different-platform": "eltér a jelenlegitől ({{current}})"
     },
     "carousel": {

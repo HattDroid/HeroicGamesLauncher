@@ -1055,9 +1055,6 @@
       "never": "ஒருபோதும் இல்லை"
     },
     "import-export": {
-      "action": {
-        "download": "பதிவிறக்குகிறது"
-      },
       "back": "பின்னே",
       "close": "மூடு",
       "installed-games": "Installed Games",

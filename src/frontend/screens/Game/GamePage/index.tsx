@@ -396,8 +396,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
   const hasUpdate =
     canUpdateAndRepair(runner) && is_installed && gameUpdates?.includes(appName)
 
-  const unknownStore = tGlobal('translation:error.unknown-store')
-  const installInfoStore = getStoreName(runner, unknownStore)
+  const installInfoStore = getStoreName(runner)
   const gameRoute = `${location.pathname}${location.search}${location.hash}`
   const showInstallInfoError = installInfoUnavailable && !is_installed
 

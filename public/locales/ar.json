@@ -1002,9 +1002,6 @@
       "never": "لم تُلعب مطلقًا"
     },
     "import-export": {
-      "action": {
-        "download": "ينزَّل"
-      },
       "close": "أغلق",
       "installed-games": "الألعاب المثبتة",
       "platform": "منصة",

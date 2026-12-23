@@ -68,19 +68,27 @@ function removeSpecialcharacters(text: string): string {
   return text.replaceAll(regexp, '')
 }
 
-const storeNames: Partial<Record<Runner, string>> = {
+const storeNames: Record<Runner, string> = {
   legendary: 'Epic Games',
   gog: 'GOG',
   nile: 'Amazon Games',
-  itchio: 'itch.io',
   steam: 'Steam',
-  zoom: 'Zoom Platform',
   sideload: 'Sideloaded',
-  'humble-bundle': 'Humble Bundle'
+  zoom: 'Zoom Platform',
+  'humble-bundle': 'Humble Bundle',
+  itchio: 'itch.io'
 }
 
-const getStoreName = (runner: Runner, other: string) =>
-  storeNames[runner] ?? other
+/** Where there is little space */
+const shortStoreNames: Record<Runner, string> = {
+  ...storeNames,
+  legendary: 'Epic',
+  nile: 'Amazon',
+  zoom: 'ZOOM',
+  'humble-bundle': 'Humble'
+}
+
+const getStoreName = (runner: Runner) => storeNames[runner]
 
 /** The first available language, going by the order of the preferred ones */
 function getPreferredInstallLanguage(
@@ -111,6 +119,7 @@ export {
   syncSaves,
   removeSpecialcharacters,
   getStoreName,
+  shortStoreNames,
   getPreferredInstallLanguage,
   getIntlLocale
 }

@@ -1222,9 +1222,6 @@
       "never": "未プレイ"
     },
     "import-export": {
-      "action": {
-        "download": "ダウンロード中"
-      },
       "back": "戻る",
       "close": "閉じる",
       "installed-games": "Installed Games",

@@ -1223,9 +1223,6 @@
       "never": "Nunca"
     },
     "import-export": {
-      "action": {
-        "download": "Descargando"
-      },
       "back": "Volver",
       "close": "Pechar",
       "installed-games": "Xogos instalados",

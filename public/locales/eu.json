@@ -723,9 +723,6 @@
       }
     },
     "import-export": {
-      "action": {
-        "download": "Downloading"
-      },
       "close": "Itxi",
       "platform": "Platform",
       "stage": {

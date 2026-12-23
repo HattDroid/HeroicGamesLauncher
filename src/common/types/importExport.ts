@@ -57,30 +57,24 @@ export interface BackupDiscoveryResult {
   backups: DiscoveredBackup[]
 }
 
-type CredentialStatus = 'valid' | 'expired' | 'missing'
-
 export interface CredentialValidation {
   runner: Runner
   present: boolean
-  status: CredentialStatus
   displayName?: string
 }
-
-type PathIssueKind = 'missing' | 'broken'
 
 export interface PerGamePathIssue {
   appName: string
   title: string
   runner: Runner
   installPath?: string
-  installPathIssue?: PathIssueKind
+  installBroken: boolean
   prefixPath?: string
-  prefixPathIssue?: PathIssueKind
+  prefixBroken: boolean
 }
 
 export interface WineVersionIssue {
-  displayName: string
-  version?: string
+  version: string
   downloadable: boolean
 }
 
@@ -97,7 +91,6 @@ export interface BackupValidationReport {
   perGameAppNames: string[]
   gameTitles: Record<string, { title: string; runner: Runner }>
   platformMatches: boolean
-  formatSupported: boolean
   credentials: CredentialValidation[]
   pathIssues: PerGamePathIssue[]
   installedOK: InstalledGameSummary[]
@@ -108,8 +101,6 @@ export interface BackupValidationReport {
 
 export interface PerGamePathOverride {
   appName: string
-  installPath?: string
-  skipInstallPath?: boolean
   installAfterImport?: boolean
   prefixPath?: string
   useDefaultPrefix?: boolean

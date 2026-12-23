@@ -1507,7 +1507,6 @@
     },
     "import-export": {
       "action": {
-        "download": "İndiriliyor",
         "ignore": "Koru",
         "browse": "Göz at",
         "defaultPrefix": "Varsayılan ön eki kullan"

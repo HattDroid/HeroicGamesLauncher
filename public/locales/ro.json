@@ -846,9 +846,6 @@
       "never": "Niciodată"
     },
     "import-export": {
-      "action": {
-        "download": "Downloading"
-      },
       "back": "Negru",
       "close": "Închide",
       "installed-games": "Jocuri instalate",

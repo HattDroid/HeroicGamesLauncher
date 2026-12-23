@@ -1043,8 +1043,7 @@
     },
     "import-export": {
       "action": {
-        "browse": "Duyệt",
-        "download": "Downloading"
+        "browse": "Duyệt"
       },
       "back": "Back",
       "close": "Đóng",

@@ -323,7 +323,6 @@
       "open-log-folder": "打开日志文件夹",
       "report-copied-no-log": "错误报告已复制，但未包含 Zero 日志（未发现日志）。",
       "technical-details": "技术细节",
-      "unknown-store": "未知游戏商店",
       "show-full-message": "显示完整消息",
       "back-to-library": "返回游戏库",
       "report-issue": "前往 GitHub 反馈",
@@ -1667,11 +1666,9 @@
     },
     "import-export": {
       "action": {
-        "download": "下载文件缺失",
         "browse": "浏览",
         "ignore": "保留",
-        "defaultPrefix": "使用默认前缀",
-        "skip": "跳过游戏"
+        "defaultPrefix": "使用默认前缀"
       },
       "back": "返回",
       "close": "关闭",
@@ -1719,7 +1716,6 @@
       "version": "Zero 版本",
       "wine-versions": "Wine 版本",
       "step7": {
-        "applying": "正在恢复备份数据……",
         "wine-busy-hint": "请等待 Wine/Proton 安装完毕",
         "queued_one": "{{count}} 款游戏已添加到下载队列。",
         "rollback-hint": "已保存回滚快照。稍后您可以从“设置 > 导入/导出”撤销该导入操作。",
@@ -1774,9 +1770,7 @@
       "apply": "从备份中恢复",
       "validating": "正在验证……",
       "wizard-title": "导入 Zero 备份",
-      "sideloaded": "已侧载",
       "pick-backup": "选择一份 Zero 备份存档",
-      "unsupported-format": "该备份使用的格式过新，当前 Zero 版本不支持。",
       "different-platform": "与当前平台（{{current}}）不一致"
     },
     "uncategorized": "未分类",

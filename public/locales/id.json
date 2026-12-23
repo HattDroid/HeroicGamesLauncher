@@ -1221,9 +1221,6 @@
       "never": "Tidak pernah"
     },
     "import-export": {
-      "action": {
-        "download": "Mengunduh"
-      },
       "back": "Kembali",
       "close": "Tutup",
       "installed-games": "Gim Terinstal",

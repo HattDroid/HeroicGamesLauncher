@@ -1205,9 +1205,6 @@
       "never": "Ei koskaan"
     },
     "import-export": {
-      "action": {
-        "download": "Ladataan"
-      },
       "back": "Takaisin",
       "close": "Sulje",
       "installed-games": "Asennetut pelit",

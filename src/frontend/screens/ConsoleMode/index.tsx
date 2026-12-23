@@ -23,7 +23,7 @@ import type { GameInfo, Runner, Status } from 'common/types'
 import fallBackImage from 'frontend/assets/fallback_card.jpg'
 import ZeroIcon from 'frontend/assets/zero-icon.svg?react'
 import { ButtonGlyph, CachedImage, Icon } from 'frontend/components/UI'
-import { getProgress, sendKill } from 'frontend/helpers'
+import { getProgress, sendKill, shortStoreNames } from 'frontend/helpers'
 import { timestampStore } from 'frontend/helpers/electronStores'
 import { updateGame } from 'frontend/helpers/library'
 import { hasProgress } from 'frontend/state/InstallProgress'
@@ -289,20 +289,16 @@ export default function ConsoleMode() {
   }, [shownGames, onlyInstalled, activeStore, sortMode])
 
   const stores = useMemo(() => {
-    const labels: [Runner | 'all', string][] = [
-      ['all', t('console.filter.all')],
-      ['legendary', 'Epic'],
-      ['gog', 'GOG'],
-      ['nile', 'Amazon'],
-      ['steam', 'Steam'],
-      ['sideload', t('console.filter.sideload')],
-      ['zoom', 'ZOOM'],
-      ['humble-bundle', 'Humble'],
-      ['itchio', 'itch.io']
+    if (!shownGames.length) return []
+    const present = new Set(shownGames.map((game) => game.runner))
+    const labels = Object.entries({
+      ...shortStoreNames,
+      sideload: t('console.filter.sideload')
+    }) as [Runner, string][]
+    return [
+      ['all', t('console.filter.all')] as const,
+      ...labels.filter(([runner]) => present.has(runner))
     ]
-    const present = new Set<Runner | 'all'>(shownGames.map((g) => g.runner))
-    if (present.size) present.add('all')
-    return labels.filter(([key]) => present.has(key))
   }, [t, shownGames])
 
   // if the active store runs out of games, fall back to all stores

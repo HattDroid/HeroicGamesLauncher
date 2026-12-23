@@ -895,9 +895,6 @@
       }
     },
     "import-export": {
-      "action": {
-        "download": "下載中"
-      },
       "back": "返回",
       "close": "關閉",
       "installed-games": "已安裝的遊戲",

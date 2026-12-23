@@ -1209,9 +1209,6 @@
       "never": "Nunca"
     },
     "import-export": {
-      "action": {
-        "download": "Baixando"
-      },
       "back": "Voltar",
       "close": "Fechar",
       "installed-games": "Jogos instalados",

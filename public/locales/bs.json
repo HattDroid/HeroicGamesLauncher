@@ -743,9 +743,6 @@
       "never": "Nikada"
     },
     "import-export": {
-      "action": {
-        "download": "Downloading"
-      },
       "platform": "Platform",
       "stage": {
         "globalSettings": "Globalne postavke"

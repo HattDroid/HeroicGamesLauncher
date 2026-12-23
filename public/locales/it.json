@@ -1192,8 +1192,7 @@
     },
     "import-export": {
       "action": {
-        "browse": "Browser",
-        "download": "Scaricamento"
+        "browse": "Browser"
       },
       "back": "Indietro",
       "close": "Chiudi",

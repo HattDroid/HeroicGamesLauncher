@@ -649,7 +649,7 @@ const FullGameCard = ({
                 installed: isInstalled
               })}
             >
-              {getStoreName(runner, t2('Other'))}
+              {getStoreName(runner)}
             </span>
           </div>
           <CloudSyncStatus gameInfo={gameInfo} className="cloud-sync-icon" />

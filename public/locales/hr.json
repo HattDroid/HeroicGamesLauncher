@@ -800,9 +800,6 @@
       "never": "Nikad"
     },
     "import-export": {
-      "action": {
-        "download": "Downloading"
-      },
       "back": "Back",
       "close": "Zatvori",
       "installed-games": "Installed Games",

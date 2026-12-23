@@ -1040,9 +1040,6 @@
       "never": "Nooit"
     },
     "import-export": {
-      "action": {
-        "download": "Downloaden"
-      },
       "back": "Back",
       "close": "sluit",
       "installed-games": "Installed Games",

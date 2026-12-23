@@ -1263,7 +1263,6 @@
     },
     "import-export": {
       "action": {
-        "download": "En cours de téléchargement",
         "ignore": "Garder"
       },
       "back": "Retour",

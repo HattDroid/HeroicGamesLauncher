@@ -40,7 +40,8 @@ import {
 import { defaultStoresFilters } from 'frontend/helpers/games'
 import { pressable } from 'frontend/helpers/pressable'
 import { useNavigate } from 'react-router-dom'
-import { GameInfo, Runner } from 'common/types'
+import type { GameInfo } from 'common/types'
+import { getStoreName, shortStoreNames } from 'frontend/helpers'
 import SearchBar from 'frontend/components/UI/SearchBar'
 import { normalizeTitle } from 'frontend/helpers/library'
 import { useTranslation } from 'react-i18next'
@@ -334,9 +335,7 @@ function CategoryFilter() {
           <CountBadge
             count={currentCustomCategories.length}
             label={t('header.categories_selected', {
-              count: currentCustomCategories.length,
-              defaultValue_one: '{{count}} category selected',
-              defaultValue_other: '{{count}} categories selected'
+              count: currentCustomCategories.length
             })}
           />
           <Icon glyph={ChevronDown} size="sm" />
@@ -370,8 +369,6 @@ function CategoryFilter() {
 }
 
 type StoreKey = keyof StoresFilters
-
-const isShown = ({ show = true }: { show?: boolean }) => show
 
 function LibraryFilters() {
   const { t } = useTranslation()
@@ -421,73 +418,26 @@ function LibraryFilters() {
 
   const onlyLabel = t('header.only')
 
-  type StoreDef = {
-    key: StoreKey
-    label: string
-    show?: boolean
-  }
-  const stores: StoreDef[] = [
-    {
-      key: 'legendary',
-      label: 'Epic Games',
-      show: !!epic.username
-    },
-    { key: 'gog', label: 'GOG', show: !!gog.username },
-    {
-      key: 'steam',
-      label: 'Steam',
-      show: steam.enabled
-    },
-    {
-      key: 'nile',
-      label: 'Amazon Games',
-      show: !!amazon.user_id
-    },
-    {
-      key: 'zoom',
-      label: 'ZOOM',
-      show: !!(zoom.enabled && zoom.username)
-    },
-    {
-      key: 'itchio',
-      label: 'itch.io',
-      show: !!itchio.username
-    },
-    {
-      key: 'humble-bundle',
-      label: 'Humble Bundle',
-      show: !!humbleBundle.email
-    },
-    {
-      key: 'sideload',
-      label: t('Other')
-    }
+  const offered: [store: StoreKey, show: unknown][] = [
+    ['legendary', epic.username],
+    ['gog', gog.username],
+    ['steam', steam.enabled],
+    ['nile', amazon.user_id],
+    ['zoom', zoom.enabled && zoom.username],
+    ['itchio', itchio.username],
+    ['humble-bundle', humbleBundle.email],
+    ['sideload', true]
+  ]
+  const stores = offered.filter(([, show]) => show).map(([store]) => store)
+
+  const platforms: (keyof PlatformsFilters)[] = [
+    'win',
+    ...(platform === 'linux' ? ['linux' as const] : []),
+    ...(platform === 'darwin' ? ['mac' as const] : []),
+    'browser'
   ]
 
-  type PlatformDef = {
-    key: keyof PlatformsFilters
-    label: string
-    show?: boolean
-  }
-  const platforms: PlatformDef[] = [
-    { key: 'win', label: t('platforms.win') },
-    {
-      key: 'linux',
-      label: t('platforms.linux'),
-      show: platform === 'linux'
-    },
-    {
-      key: 'mac',
-      label: t('platforms.mac'),
-      show: platform === 'darwin'
-    },
-    {
-      key: 'browser',
-      label: t('platforms.browser')
-    }
-  ]
-
-  const displayOptions = [
+  const allOptions = [
     {
       key: 'favourites',
       label: t('header.show_favourites_only'),
@@ -569,17 +519,18 @@ function LibraryFilters() {
       defaultChecked: true
     }
   ]
+  const options = allOptions.filter(({ show = true }) => show)
 
   const resetFilters = () => {
     setStoresFilters({ ...defaultStoresFilters })
     setPlatformsFilters({ win: true, linux: true, mac: true, browser: true })
-    displayOptions.forEach((option) => option.set(!!option.defaultChecked))
+    allOptions.forEach((option) => option.set(!!option.defaultChecked))
   }
 
   const activeFilterCount =
-    stores.filter((s) => isShown(s) && !storesFilters[s.key]).length +
-    platforms.filter((p) => isShown(p) && !platformsFilters[p.key]).length +
-    displayOptions.filter((o) => isShown(o) && o.checked !== !!o.defaultChecked)
+    stores.filter((store) => !storesFilters[store]).length +
+    platforms.filter((name) => !platformsFilters[name]).length +
+    options.filter((option) => option.checked !== !!option.defaultChecked)
       .length
 
   return (
@@ -592,9 +543,7 @@ function LibraryFilters() {
           <CountBadge
             count={activeFilterCount}
             label={t('header.filters_applied', {
-              count: activeFilterCount,
-              defaultValue_one: '{{count}} filter applied',
-              defaultValue_other: '{{count}} filters applied'
+              count: activeFilterCount
             })}
           />
           <Icon glyph={ChevronDown} size="sm" />
@@ -605,13 +554,13 @@ function LibraryFilters() {
     >
       <FilterSection label={t('stores')}>
         <FilterOptionList>
-          {stores.filter(isShown).map((s) => (
+          {stores.map((store) => (
             <FilterOption
-              key={s.key}
-              label={s.label}
-              checked={storesFilters[s.key]}
-              onChange={() => setStoresFilters(toggle(storesFilters, s.key))}
-              onOnly={() => setStoresFilters(only(storesFilters, s.key))}
+              key={store}
+              label={store === 'sideload' ? t('Other') : getStoreName(store)}
+              checked={storesFilters[store]}
+              onChange={() => setStoresFilters(toggle(storesFilters, store))}
+              onOnly={() => setStoresFilters(only(storesFilters, store))}
               onlyLabel={onlyLabel}
             />
           ))}
@@ -620,15 +569,15 @@ function LibraryFilters() {
 
       <FilterSection label={t('header.platforms')}>
         <FilterOptionList>
-          {platforms.filter(isShown).map((p) => (
+          {platforms.map((name) => (
             <FilterOption
-              key={p.key}
-              label={capitalize(p.label)}
-              checked={platformsFilters[p.key]}
+              key={name}
+              label={capitalize(t(`platforms.${name}`))}
+              checked={platformsFilters[name]}
               onChange={() =>
-                setPlatformsFilters(toggle(platformsFilters, p.key))
+                setPlatformsFilters(toggle(platformsFilters, name))
               }
-              onOnly={() => setPlatformsFilters(only(platformsFilters, p.key))}
+              onOnly={() => setPlatformsFilters(only(platformsFilters, name))}
               onlyLabel={onlyLabel}
             />
           ))}
@@ -637,7 +586,7 @@ function LibraryFilters() {
 
       <FilterSection label={t('header.display')}>
         <FilterOptionList>
-          {displayOptions.filter(isShown).map((option) => (
+          {options.map((option) => (
             <FilterOption
               key={option.key}
               label={option.label}
@@ -655,16 +604,6 @@ function LibraryFilters() {
       </div>
     </Dropdown>
   )
-}
-
-const RUNNER_TO_STORE: Partial<Record<Runner, string>> = {
-  legendary: 'Epic',
-  gog: 'GOG',
-  nile: 'Amazon',
-  zoom: 'Zoom',
-  itchio: 'itch.io',
-  steam: 'Steam',
-  'humble-bundle': 'Humble Bundle'
 }
 
 function LibrarySearchBar() {
@@ -703,7 +642,7 @@ function LibrarySearchBar() {
       key={game.app_name}
     >
       {game.overrides?.title || game.title}{' '}
-      <span>({RUNNER_TO_STORE[game.runner] || game.runner})</span>
+      <span>({shortStoreNames[game.runner]})</span>
     </li>
   ))
 

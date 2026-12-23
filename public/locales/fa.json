@@ -789,9 +789,6 @@
       "never": "هرگز"
     },
     "import-export": {
-      "action": {
-        "download": "در حال دانلود"
-      },
       "back": "بازگشت",
       "close": "بستن",
       "installed-games": "بازی‌های نصب شده",

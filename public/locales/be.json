@@ -1032,8 +1032,7 @@
     },
     "import-export": {
       "action": {
-        "browse": "Браўзер",
-        "download": "Спампоўванне"
+        "browse": "Браўзер"
       },
       "back": "Назад",
       "close": "Закрыць",

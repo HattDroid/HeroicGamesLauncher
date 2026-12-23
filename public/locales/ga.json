@@ -884,7 +884,6 @@
       "open-log-folder": "Oscail an fillteán logaí",
       "report-copied-no-log": "Tuairisc earráide cóipeáilte, gan logchomhad Zero (níor aimsíodh ceann ar bith).",
       "technical-details": "Sonraí teicniúla",
-      "unknown-store": "Siopa anaithnid",
       "show-full-message": "Taispeáin an teachtaireacht iomlán",
       "report-issue": "Tuairiscigh ar GitHub"
     },
@@ -1762,10 +1761,8 @@
     "import-export": {
       "action": {
         "browse": "Brabhsálaí",
-        "download": "Íoslódáil ar iarraidh",
         "ignore": "Coinnigh",
-        "defaultPrefix": "Úsáid an réimír réamhshocraithe",
-        "skip": "Scipeáil an cluiche"
+        "defaultPrefix": "Úsáid an réimír réamhshocraithe"
       },
       "back": "Ar ais",
       "close": "Dún",
@@ -1854,7 +1851,6 @@
       "version": "Leagan Zero",
       "wine-versions": "Leagan Wine",
       "step7": {
-        "applying": "Ag cur cúltaca i bhfeidhm...",
         "wine-busy-hint": "Fan go gcríochnóidh Wine / Proton an tsuiteáil",
         "queued_one": "Cuireadh {{count}} cluiche leis an scuabaire íoslódála.",
         "rollback-hint": "Sábháladh seat chun filleadh ar staid roimhe seo. Is féidir leat an t-iompórtáil seo a chealú níos déanaí faoi Socruithe > Iompórtáil/Easpórtáil.",
@@ -1913,9 +1909,7 @@
       "step2": {
         "title": "Achoimre ar chúltaca"
       },
-      "sideloaded": "Lódáilte ón taobh",
       "pick-backup": "Roghnaigh cartlann chúltaca Zero",
-      "unsupported-format": "Úsáideann an cúltaca seo formáid atá níos nuaí ná an ceann a thacaíonn an leagan seo de Zero leis.",
       "different-platform": "difriúil ón gceann reatha ({{current}})"
     },
     "uncategorized": "Gan catagóir",

@@ -1181,9 +1181,6 @@
       "never": "Nunca"
     },
     "import-export": {
-      "action": {
-        "download": "Descargando"
-      },
       "back": "Volver",
       "close": "Cerrar",
       "installed-games": "Juegos Instalados",

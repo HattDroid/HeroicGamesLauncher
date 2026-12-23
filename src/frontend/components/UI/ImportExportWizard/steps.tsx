@@ -6,8 +6,9 @@ import type {
 } from 'common/types/importExport'
 import type { TFunction } from 'i18next'
 import {
-  Button,
   Alert,
+  Badge,
+  Button,
   PathSelectionBox,
   Table,
   TextInputField
@@ -16,6 +17,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { formatSize } from 'common/format'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import { ToggleSwitch, Checkbox } from 'frontend/components/UI/fields'
+import { getStoreName } from 'frontend/helpers'
 import type { Runner } from 'common/types'
 import {
   ChevronRight,
@@ -65,102 +67,52 @@ export function timestampedBackupName(now = new Date()): string {
   return `heroic-backup-${y}-${m}-${d}_${hh}-${mm}-${ss}.zip`
 }
 
-type PathAction = 'browse' | 'ignore' | 'skip' | 'download' | 'default-prefix'
-
-export interface PathChoice {
-  installAction: PathAction
-  installOverride?: string
-  prefixAction: PathAction
-  prefixOverride?: string
+/** What to import, as chosen in the steps */
+export interface ImportChoices {
+  globalSettings: boolean
+  overwriteGlobal: boolean
+  categories: boolean
+  playtime: boolean
+  apps: Set<string>
+  credentials: Partial<Record<Runner, boolean>>
+  /** New prefix folders by game. An empty one is the default prefix */
+  prefixes: Record<string, string>
+  downloadMissing: boolean
+  downloads: Set<string>
+  wineVersions: Set<string>
 }
 
-function runnerLabel(runner: Runner, t: TFunction<'translation'>): string {
-  switch (runner) {
-    case 'legendary':
-      return 'Epic Games'
-    case 'gog':
-      return 'GOG'
-    case 'nile':
-      return 'Amazon'
-    case 'itchio':
-      return 'itch.io'
-    case 'zoom':
-      return 'ZOOM'
-    case 'steam':
-      return 'Steam'
-    default:
-      return t('import-export.sideloaded')
-  }
+interface StepProps {
+  validation: BackupValidationReport
+  choices: ImportChoices
+  update: (change: Partial<ImportChoices>) => void
 }
 
-function StatusPill({
-  status,
+function toggled(set: Set<string>, value: string) {
+  const next = new Set(set)
+  if (!next.delete(value)) next.add(value)
+  return next
+}
+
+/** A line of a list which can be ticked */
+function CheckRow({
+  checked,
+  disabled,
+  onChange,
   children
 }: {
-  status: 'info' | 'warning' | 'missing'
-  children: React.ReactNode
+  checked: boolean
+  disabled?: boolean
+  onChange: () => void
+  children: ReactNode
 }) {
   return (
-    <span className={classNames('ImportExportWizard__pill', `is-${status}`)}>
-      {children}
-    </span>
-  )
-}
-
-function PathActionRow({
-  label,
-  currentPath,
-  action,
-  override,
-  actions,
-  onAction
-}: {
-  label: string
-  currentPath: string
-  action: PathAction
-  override?: string
-  actions: PathAction[]
-  onAction: (action: PathAction, path?: string) => void
-}) {
-  const { t } = useTranslation()
-
-  const labels: Record<PathAction, string> = {
-    browse: t('import-export.action.browse'),
-    ignore: t('import-export.action.ignore'),
-    skip: t('import-export.action.skip'),
-    download: t('import-export.action.download'),
-    'default-prefix': t('import-export.action.defaultPrefix')
-  }
-
-  async function pickPath() {
-    const picked = await window.api.openDialog({
-      properties: ['openDirectory'],
-      title: label
-    })
-    if (typeof picked === 'string') {
-      onAction('browse', picked)
-    }
-  }
-
-  return (
-    <div className="ImportExportWizard__pathRow">
-      <div className="ImportExportWizard__pathLabel">{label}</div>
-      <div className="ImportExportWizard__pathValue">
-        <code>{override ?? currentPath}</code>
-      </div>
-      <div className="ImportExportWizard__pathActions">
-        {actions.map((name) => (
-          <Button
-            key={name}
-            variant={action === name ? 'primary' : 'secondary'}
-            size="sm"
-            onClick={() => (name === 'browse' ? pickPath() : onAction(name))}
-          >
-            {labels[name]}
-          </Button>
-        ))}
-      </div>
-    </div>
+    <li className="ImportExportWizard__appRow">
+      <label>
+        <Checkbox checked={checked} disabled={disabled} onChange={onChange} />
+        {children}
+      </label>
+    </li>
   )
 }
 
@@ -168,7 +120,7 @@ interface StepPickFileProps {
   filePath: string
   onPick: (path: string) => void
   validating: boolean
-  error: string | null
+  error?: string
 }
 
 export function StepPickFile({
@@ -179,26 +131,13 @@ export function StepPickFile({
 }: StepPickFileProps) {
   const { t } = useTranslation()
   const units = useDisplayUnits((state) => state.units)
-  const [discovery, setDiscovery] = useState<BackupDiscoveryResult | null>(null)
-  const [scanning, setScanning] = useState(true)
+  const [discovery, setDiscovery] = useState<BackupDiscoveryResult>()
 
   useEffect(() => {
-    let cancelled = false
-    setScanning(true)
     window.api
       .listBackups()
-      .then((result) => {
-        if (!cancelled) setDiscovery(result)
-      })
-      .catch(() => {
-        if (!cancelled) setDiscovery(null)
-      })
-      .finally(() => {
-        if (!cancelled) setScanning(false)
-      })
-    return () => {
-      cancelled = true
-    }
+      .then(setDiscovery)
+      .catch(() => null)
   }, [])
 
   return (
@@ -210,12 +149,10 @@ export function StepPickFile({
         {t('import-export.step1.hint')}
       </p>
 
-      {!scanning && discovery && (
+      {discovery && (
         <div className="ImportExportWizard__discovered">
           <div className="ImportExportWizard__discoveredHeader">
-            <span>
-              {t('import-export.step1.found', { folder: discovery.directory })}
-            </span>
+            {t('import-export.step1.found', { folder: discovery.directory })}
           </div>
           {discovery.backups.length > 0 ? (
             <ul className="ImportExportWizard__backupList">
@@ -273,87 +210,54 @@ export function StepPickFile({
   )
 }
 
-interface StepSummaryProps {
-  validation: BackupValidationReport
-  currentPlatform: string
-}
-
 function platformName(platform: string): string {
   if (platform === 'darwin') return 'macOS'
   if (platform === 'win32') return 'Windows'
   return 'Linux'
 }
 
-export function StepSummary({ validation, currentPlatform }: StepSummaryProps) {
+export function StepSummary({
+  validation,
+  currentPlatform
+}: Pick<StepProps, 'validation'> & { currentPlatform: string }) {
   const { t } = useTranslation()
-  const { manifest, platformMatches, formatSupported, warnings, errors } =
-    validation
-  const created = new Date(manifest.createdAt).toLocaleString()
+  const { manifest, platformMatches, warnings } = validation
+  const { counts, stages } = manifest
 
-  const rows: { key: string; label: string; value: ReactNode }[] = [
-    {
-      key: 'created',
-      label: t('import-export.created'),
-      value: created
-    },
-    {
-      key: 'version',
-      label: t('import-export.version'),
-      value: manifest.heroicVersion
-    },
-    {
-      key: 'platform',
-      label: t('import-export.platform'),
-      value: (
-        <>
-          {platformName(manifest.platform)}
-          {!platformMatches && (
-            <span className="ImportExportWizard__summaryWarning">
-              <TriangleAlert size="1em" />
-              {t('import-export.different-platform', {
-                current: platformName(currentPlatform)
-              })}
-            </span>
-          )}
-        </>
-      )
-    },
-    {
-      key: 'perGame',
-      label: t('import-export.per-game'),
-      value: manifest.counts.perGameSettings
-    },
-    {
-      key: 'installedGames',
-      label: t('import-export.installed-games'),
-      value:
-        Object.entries(manifest.counts.installedGames)
-          .map(
-            ([runner, count]) => `${runnerLabel(runner as Runner, t)}: ${count}`
-          )
-          .join(', ') || '0'
-    },
-    {
-      key: 'wineVersions',
-      label: t('import-export.wine-versions'),
-      value: manifest.counts.wineVersions
-    }
+  const rows: [label: string, value: ReactNode][] = [
+    [
+      t('import-export.created'),
+      new Date(manifest.createdAt).toLocaleString()
+    ],
+    [t('import-export.version'), manifest.heroicVersion],
+    [
+      t('import-export.platform'),
+      <>
+        {platformName(manifest.platform)}
+        {!platformMatches && (
+          <span className="ImportExportWizard__summaryWarning">
+            <TriangleAlert size="1em" />
+            {t('import-export.different-platform', {
+              current: platformName(currentPlatform)
+            })}
+          </span>
+        )}
+      </>
+    ],
+    [t('import-export.per-game'), counts.perGameSettings],
+    [
+      t('import-export.installed-games'),
+      Object.entries(counts.installedGames)
+        .map(([runner, count]) => `${getStoreName(runner as Runner)}: ${count}`)
+        .join(', ') || '0'
+    ],
+    [t('import-export.wine-versions'), counts.wineVersions]
   ]
-
-  if (manifest.stages.includes('categories')) {
-    rows.push({
-      key: 'categories',
-      label: t('import-export.categories'),
-      value: manifest.counts.categories ?? 0
-    })
+  if (stages.includes('categories')) {
+    rows.push([t('import-export.categories'), counts.categories ?? 0])
   }
-
-  if (manifest.stages.includes('playtime')) {
-    rows.push({
-      key: 'playtime',
-      label: t('import-export.stage.playtime'),
-      value: manifest.counts.playtimeGames ?? 0
-    })
+  if (stages.includes('playtime')) {
+    rows.push([t('import-export.stage.playtime'), counts.playtimeGames ?? 0])
   }
 
   return (
@@ -366,85 +270,66 @@ export function StepSummary({ validation, currentPlatform }: StepSummaryProps) {
           {
             key: 'label',
             header: t('import-export.summaryProperty'),
-            render: (row) => row.label,
+            render: ([label]) => label,
             width: '40%'
           },
           {
             key: 'value',
             header: t('import-export.summaryValue'),
-            render: (row) => row.value,
+            render: ([, value]) => value,
             align: 'end'
           }
         ]}
         rows={rows}
-        rowKey={(row) => row.key}
+        rowKey={([label]) => label}
         density="compact"
         stickyHeader={false}
       />
       {!platformMatches && (
-        <div className="ImportExportWizard__warningCard">
-          <TriangleAlert />
-          <div>
-            <strong>{t('import-export.platform-limitations.title')}</strong>
-            <ul className="ImportExportWizard__limitationsList">
-              <li>{t('import-export.platform-limitations.works')}</li>
-              <li>{t('import-export.platform-limitations.wine')}</li>
-              <li>{t('import-export.platform-limitations.paths')}</li>
-              <li>{t('import-export.platform-limitations.settings')}</li>
-            </ul>
-          </div>
-        </div>
-      )}
-      {warnings.map((w) => (
-        <Alert key={w} variant="warning">
-          {w}
+        <Alert
+          variant="warning"
+          title={t('import-export.platform-limitations.title')}
+        >
+          <ul className="ImportExportWizard__limitationsList">
+            <li>{t('import-export.platform-limitations.works')}</li>
+            <li>{t('import-export.platform-limitations.wine')}</li>
+            <li>{t('import-export.platform-limitations.paths')}</li>
+            <li>{t('import-export.platform-limitations.settings')}</li>
+          </ul>
         </Alert>
-      ))}
-      {errors.map((e) => (
-        <Alert key={e} variant="error">
-          {e}
-        </Alert>
-      ))}
-      {!formatSupported && (
-        <Alert variant="error">{t('import-export.unsupported-format')}</Alert>
       )}
+      <Alerts variant="warning" texts={warnings} />
     </section>
   )
 }
 
-interface StepGlobalSettingsProps {
-  validation: BackupValidationReport
-  includeGlobal: boolean
-  setIncludeGlobal: (v: boolean) => void
-  overwriteGlobal: boolean
-  setOverwriteGlobal: (v: boolean) => void
-  includeCategories: boolean
-  setIncludeCategories: (v: boolean) => void
-  includePlaytime: boolean
-  setIncludePlaytime: (v: boolean) => void
+function Alerts({
+  variant,
+  texts
+}: {
+  variant: 'warning' | 'error'
+  texts: string[]
+}) {
+  return (
+    <>
+      {texts.map((text) => (
+        <Alert key={text} variant={variant}>
+          {text}
+        </Alert>
+      ))}
+    </>
+  )
 }
 
-export function StepGlobalSettings({
-  validation,
-  includeGlobal,
-  setIncludeGlobal,
-  overwriteGlobal,
-  setOverwriteGlobal,
-  includeCategories,
-  setIncludeCategories,
-  includePlaytime,
-  setIncludePlaytime
-}: StepGlobalSettingsProps) {
+export function StepGlobalSettings({ validation, choices, update }: StepProps) {
   const { t } = useTranslation()
-  const { manifest } = validation
-  const hasGlobal = manifest.stages.includes('globalSettings')
-  const hasCategories = manifest.stages.includes('categories')
+  const { counts, stages } = validation.manifest
   return (
     <section>
       <h3 className="ImportExportWizard__heading">
         {t('import-export.step3.title')}
       </h3>
-      {!hasGlobal ? (
+      {!stages.includes('globalSettings') ? (
         <p className="ImportExportWizard__hint">
           {t('import-export.step3.none')}
         </p>
@@ -453,66 +338,53 @@ export function StepGlobalSettings({
           <ToggleSwitch
             htmlId="ie-include-global"
             title={t('import-export.step3.toggle')}
-            value={includeGlobal}
-            handleChange={() => setIncludeGlobal(!includeGlobal)}
+            value={choices.globalSettings}
+            handleChange={() =>
+              update({ globalSettings: !choices.globalSettings })
+            }
           />
-          {includeGlobal && (
+          {choices.globalSettings && (
             <ToggleSwitch
               htmlId="ie-overwrite-global"
               title={t('import-export.step3.overwrite')}
               description={t('import-export.step3.overwriteBody')}
-              value={overwriteGlobal}
-              handleChange={() => setOverwriteGlobal(!overwriteGlobal)}
+              value={choices.overwriteGlobal}
+              handleChange={() =>
+                update({ overwriteGlobal: !choices.overwriteGlobal })
+              }
             />
           )}
         </>
       )}
-      {hasCategories && (
-        <div className="ImportExportWizard__categoriesToggle">
-          <ToggleSwitch
-            htmlId="ie-include-categories"
-            title={t('import-export.step3.categories', {
-              count: manifest.counts.categories ?? 0
-            })}
-            value={includeCategories}
-            handleChange={() => setIncludeCategories(!includeCategories)}
-          />
-          <p className="ImportExportWizard__hint">
-            {t('import-export.step3.categoriesHint')}
-          </p>
-        </div>
+      {stages.includes('categories') && (
+        <ToggleSwitch
+          htmlId="ie-include-categories"
+          title={t('import-export.step3.categories', {
+            count: counts.categories ?? 0
+          })}
+          description={t('import-export.step3.categoriesHint')}
+          value={choices.categories}
+          handleChange={() => update({ categories: !choices.categories })}
+        />
       )}
-      {manifest.stages.includes('playtime') && (
-        <div className="ImportExportWizard__categoriesToggle">
-          <ToggleSwitch
-            htmlId="ie-include-playtime"
-            title={t('import-export.step3.playtime', {
-              count: manifest.counts.playtimeGames ?? 0
-            })}
-            value={includePlaytime}
-            handleChange={() => setIncludePlaytime(!includePlaytime)}
-          />
-          <p className="ImportExportWizard__hint">
-            {t('import-export.step3.playtimeHint')}
-          </p>
-        </div>
+      {stages.includes('playtime') && (
+        <ToggleSwitch
+          htmlId="ie-include-playtime"
+          title={t('import-export.step3.playtime', {
+            count: counts.playtimeGames ?? 0
+          })}
+          description={t('import-export.step3.playtimeHint')}
+          value={choices.playtime}
+          handleChange={() => update({ playtime: !choices.playtime })}
+        />
       )}
     </section>
   )
 }
 
-interface StepCredentialsProps {
-  validation: BackupValidationReport
-  included: Partial<Record<Runner, boolean>>
-  setIncluded: (v: Partial<Record<Runner, boolean>>) => void
-}
-
-export function StepCredentials({
-  validation,
-  included,
-  setIncluded
-}: StepCredentialsProps) {
+export function StepCredentials({ validation, choices, update }: StepProps) {
   const { t } = useTranslation()
+  const { credentials } = choices
   return (
     <section>
       <h3 className="ImportExportWizard__heading">
@@ -522,37 +394,31 @@ export function StepCredentials({
         {t('import-export.step5.hint')}
       </p>
       <ul className="ImportExportWizard__credList">
-        {validation.credentials.map((cred) => (
-          <li key={cred.runner} className="ImportExportWizard__credRow">
-            <div className="ImportExportWizard__credLeft">
-              <div>
-                <div className="ImportExportWizard__credName">
-                  {runnerLabel(cred.runner, t)}
+        {validation.credentials.map(({ runner, present, displayName }) => (
+          <li key={runner} className="ImportExportWizard__credRow">
+            <div>
+              <strong>{getStoreName(runner)}</strong>
+              {displayName && (
+                <div className="ImportExportWizard__credUser">
+                  {displayName}
                 </div>
-                {cred.displayName && (
-                  <div className="ImportExportWizard__credUser">
-                    {cred.displayName}
-                  </div>
-                )}
-              </div>
+              )}
             </div>
-            <StatusPill status={cred.present ? 'info' : 'missing'}>
-              {cred.present
+            <Badge variant={present ? 'accent' : 'error'}>
+              {present
                 ? t('import-export.step5.found')
                 : t('import-export.step5.missing')}
-            </StatusPill>
+            </Badge>
             <ToggleSwitch
-              htmlId={`ie-cred-${cred.runner}`}
+              htmlId={`ie-cred-${runner}`}
               title={t('import-export.step5.include')}
-              value={cred.present && !!included[cred.runner]}
-              disabled={!cred.present}
-              handleChange={() => {
-                if (!cred.present) return
-                setIncluded({
-                  ...included,
-                  [cred.runner]: !included[cred.runner]
+              value={!!credentials[runner]}
+              disabled={!present}
+              handleChange={() =>
+                update({
+                  credentials: { ...credentials, [runner]: !credentials[runner] }
                 })
-              }}
+              }
             />
           </li>
         ))}
@@ -561,82 +427,60 @@ export function StepCredentials({
   )
 }
 
-interface StepPerGameProps {
-  validation: BackupValidationReport
-  includedApps: Set<string>
-  toggleApp: (appName: string) => void
-  setAllApps: (include: boolean) => void
-  appFilter: string
-  setAppFilter: (v: string) => void
-}
-
-export function StepPerGame({
-  validation,
-  includedApps,
-  toggleApp,
-  setAllApps,
-  appFilter,
-  setAppFilter
-}: StepPerGameProps) {
+export function StepPerGame({ validation, choices, update }: StepProps) {
   const { t } = useTranslation()
-  const filter = appFilter.trim().toLowerCase()
+  const [filter, setFilter] = useState('')
+  const { perGameAppNames, gameTitles } = validation
+  const { apps } = choices
   const allSelected =
-    validation.perGameAppNames.length > 0 &&
-    includedApps.size === validation.perGameAppNames.length
-  const visible = validation.perGameAppNames.filter((appName) => {
-    if (!filter) return true
-    const info = validation.gameTitles[appName]
-    const title = info?.title ?? appName
-    return (
-      title.toLowerCase().includes(filter) ||
-      appName.toLowerCase().includes(filter)
+    perGameAppNames.length > 0 && apps.size === perGameAppNames.length
+  const text = filter.trim().toLowerCase()
+  const visible = perGameAppNames
+    .map((appName) => ({
+      appName,
+      ...(gameTitles[appName] ?? { title: appName, runner: 'sideload' })
+    }))
+    .filter(({ appName, title }) =>
+      [appName, title].some((name) => name.toLowerCase().includes(text))
     )
-  })
   return (
     <section>
       <h3 className="ImportExportWizard__heading">
         {t('import-export.step4.title')}
       </h3>
-      <div className="ImportExportWizard__toolbar">
-        <TextInputField
-          htmlId="ie-app-filter"
-          placeholder={t('import-export.step4.filter')}
-          value={appFilter}
-          onChange={setAppFilter}
-        />
-      </div>
+      <TextInputField
+        htmlId="ie-app-filter"
+        placeholder={t('import-export.step4.filter')}
+        value={filter}
+        onChange={setFilter}
+      />
       <div className="ImportExportWizard__listControls">
         <label className="ImportExportWizard__selectAll">
           <Checkbox
             checked={allSelected}
-            onChange={() => setAllApps(!allSelected)}
+            onChange={() =>
+              update({ apps: new Set(allSelected ? [] : perGameAppNames) })
+            }
           />
           {t('import-export.step4.selectAllGames')}
         </label>
         <span className="ImportExportWizard__meta">
           {t('import-export.step4.selected', {
-            selected: includedApps.size,
-            total: validation.perGameAppNames.length
+            selected: apps.size,
+            total: perGameAppNames.length
           })}
         </span>
       </div>
       <ul className="ImportExportWizard__appList">
-        {visible.map((appName) => {
-          const info = validation.gameTitles[appName]
-          const title = info?.title ?? appName
-          const runner = info?.runner ?? 'sideload'
-          return (
-            <li key={appName} className="ImportExportWizard__appRow">
-              <label>
-                <Checkbox
-                  checked={includedApps.has(appName)}
-                  onChange={() => toggleApp(appName)}
-                />
-                <GameTitle title={title} runner={runner} />
-              </label>
-            </li>
-          )
-        })}
+        {visible.map(({ appName, title, runner }) => (
+          <CheckRow
+            key={appName}
+            checked={apps.has(appName)}
+            onChange={() => update({ apps: toggled(apps, appName) })}
+          >
+            <GameTitle title={title} runner={runner} />
+          </CheckRow>
+        ))}
         {visible.length === 0 && (
           <li className="ImportExportWizard__meta">
             {t('import-export.step4.none')}
@@ -707,12 +551,11 @@ function GameTitle({
   runner: Runner
   path?: string
 }) {
-  const { t } = useTranslation()
   return (
     <span className="ImportExportWizard__appTitle">
       {title}{' '}
       <span className="ImportExportWizard__appStore">
-        ({runnerLabel(runner, t)})
+        ({getStoreName(runner)})
       </span>
       {path !== undefined && (
         <span className="ImportExportWizard__appBrokenPath">{path}</span>
@@ -721,75 +564,26 @@ function GameTitle({
   )
 }
 
-const KEEP_PATHS: PathChoice = {
-  installAction: 'ignore',
-  prefixAction: 'ignore'
-}
-
-interface StepLibrarySystemProps {
-  validation: BackupValidationReport
-  pathChoices: Record<string, PathChoice>
-  setPathChoices: (v: Record<string, PathChoice>) => void
-  includedWineVersions: Set<string>
-  setIncludedWineVersions: (v: Set<string>) => void
-  downloadMissingGames: boolean
-  setDownloadMissingGames: (v: boolean) => void
-}
-
-export function StepLibrarySystem({
-  validation,
-  pathChoices,
-  setPathChoices,
-  includedWineVersions,
-  setIncludedWineVersions,
-  downloadMissingGames,
-  setDownloadMissingGames
-}: StepLibrarySystemProps) {
+export function StepLibrarySystem({ validation, choices, update }: StepProps) {
   const { t } = useTranslation()
-  const updateChoice = (appName: string, patch: Partial<PathChoice>) => {
-    setPathChoices({
-      ...pathChoices,
-      [appName]: {
-        ...(pathChoices[appName] ?? KEEP_PATHS),
-        ...patch
-      }
+  const { missingWineVersions, pathIssues, installedOK } = validation
+  const { downloadMissing, downloads, wineVersions, prefixes } = choices
+  const installIssues = pathIssues.filter((issue) => issue.installBroken)
+  const prefixIssues = pathIssues.filter((issue) => issue.prefixBroken)
+
+  function setPrefix(appName: string, prefix?: string) {
+    const next = { ...prefixes }
+    delete next[appName]
+    if (prefix !== undefined) next[appName] = prefix
+    update({ prefixes: next })
+  }
+
+  async function pickPrefix(appName: string) {
+    const picked = await window.api.openDialog({
+      properties: ['openDirectory'],
+      title: t('import-export.step6.prefixPath')
     })
-  }
-
-  const { missingWineVersions, pathIssues } = validation
-  const installIssues = pathIssues.filter((i) => i.installPathIssue)
-  const prefixIssues = pathIssues.filter((i) => i.prefixPathIssue)
-
-  const selectAllInstall = (include: boolean) => {
-    const next = { ...pathChoices }
-    for (const issue of installIssues) {
-      next[issue.appName] = {
-        ...(next[issue.appName] ?? KEEP_PATHS),
-        installAction: include ? 'download' : 'ignore'
-      }
-    }
-    setPathChoices(next)
-  }
-
-  const toggleWineVersion = (version: string) => {
-    const next = new Set(includedWineVersions)
-    if (next.has(version)) next.delete(version)
-    else next.add(version)
-    setIncludedWineVersions(next)
-  }
-
-  const selectAllWine = (include: boolean) => {
-    if (!include) {
-      setIncludedWineVersions(new Set())
-      return
-    }
-    setIncludedWineVersions(
-      new Set(
-        missingWineVersions
-          .filter((v) => v.downloadable)
-          .map((v) => v.version ?? v.displayName)
-      )
-    )
+    if (typeof picked === 'string') setPrefix(appName, picked)
   }
 
   return (
@@ -805,31 +599,35 @@ export function StepLibrarySystem({
           })}
           hint={t('import-export.step6.wineHint')}
         >
-          <SelectButtons onSelect={selectAllWine} />
+          <SelectButtons
+            onSelect={(all) =>
+              update({
+                wineVersions: all
+                  ? downloadableVersions(validation)
+                  : new Set()
+              })
+            }
+          />
           <ul className="ImportExportWizard__appList">
-            {missingWineVersions.map((v) => {
-              const versionKey = v.version ?? v.displayName
-              const checked = includedWineVersions.has(versionKey)
-              return (
-                <li key={v.displayName} className="ImportExportWizard__appRow">
-                  <label>
-                    <Checkbox
-                      checked={checked}
-                      disabled={!v.downloadable}
-                      onChange={() => toggleWineVersion(versionKey)}
-                    />
-                    <span className="ImportExportWizard__appTitle">
-                      {v.displayName}
-                      <StatusPill status={v.downloadable ? 'info' : 'warning'}>
-                        {v.downloadable
-                          ? t('import-export.step6.wine-downloadable')
-                          : t('import-export.step6.wine-unavailable')}
-                      </StatusPill>
-                    </span>
-                  </label>
-                </li>
-              )
-            })}
+            {missingWineVersions.map(({ version, downloadable }) => (
+              <CheckRow
+                key={version}
+                checked={wineVersions.has(version)}
+                disabled={!downloadable}
+                onChange={() =>
+                  update({ wineVersions: toggled(wineVersions, version) })
+                }
+              >
+                <span className="ImportExportWizard__appTitle">
+                  {version}
+                  <Badge variant={downloadable ? 'accent' : 'warning'}>
+                    {downloadable
+                      ? t('import-export.step6.wine-downloadable')
+                      : t('import-export.step6.wine-unavailable')}
+                  </Badge>
+                </span>
+              </CheckRow>
+            ))}
           </ul>
         </Section>
       )}
@@ -844,38 +642,32 @@ export function StepLibrarySystem({
           <ToggleSwitch
             htmlId="ie-download-missing"
             title={t('import-export.step6.downloadMissing')}
-            value={downloadMissingGames}
-            handleChange={() => setDownloadMissingGames(!downloadMissingGames)}
+            value={downloadMissing}
+            handleChange={() => update({ downloadMissing: !downloadMissing })}
           />
           <SelectButtons
-            onSelect={selectAllInstall}
-            disabled={!downloadMissingGames}
+            onSelect={(all) =>
+              update({
+                downloads: new Set(
+                  all ? installIssues.map(({ appName }) => appName) : []
+                )
+              })
+            }
+            disabled={!downloadMissing}
           />
           <ul className="ImportExportWizard__appList">
-            {installIssues.map((issue) => {
-              const checked =
-                pathChoices[issue.appName]?.installAction === 'download'
-              return (
-                <li key={issue.appName} className="ImportExportWizard__appRow">
-                  <label>
-                    <Checkbox
-                      checked={checked}
-                      disabled={!downloadMissingGames}
-                      onChange={() =>
-                        updateChoice(issue.appName, {
-                          installAction: checked ? 'ignore' : 'download'
-                        })
-                      }
-                    />
-                    <GameTitle
-                      title={issue.title}
-                      runner={issue.runner}
-                      path={issue.installPath}
-                    />
-                  </label>
-                </li>
-              )
-            })}
+            {installIssues.map(({ appName, title, runner, installPath }) => (
+              <CheckRow
+                key={appName}
+                checked={downloads.has(appName)}
+                disabled={!downloadMissing}
+                onChange={() =>
+                  update({ downloads: toggled(downloads, appName) })
+                }
+              >
+                <GameTitle title={title} runner={runner} path={installPath} />
+              </CheckRow>
+            ))}
           </ul>
         </Section>
       )}
@@ -887,59 +679,65 @@ export function StepLibrarySystem({
           })}
           hint={t('import-export.step6.prefixPathsHint')}
         >
-          <ul className="ImportExportWizard__issueList">
-            {prefixIssues.map((issue) => (
-              <li key={issue.appName} className="ImportExportWizard__issueCard">
-                <div className="ImportExportWizard__issueHeader">
-                  <div>
-                    <strong>{issue.title}</strong>
-                    <span className="ImportExportWizard__issueRunner">
-                      {runnerLabel(issue.runner, t)}
-                    </span>
+          <ul className="ImportExportWizard__appList">
+            {prefixIssues.map(({ appName, title, runner, prefixPath }) => {
+              const prefix = prefixes[appName]
+              const actions = [
+                [
+                  !!prefix,
+                  t('import-export.action.browse'),
+                  () => void pickPrefix(appName)
+                ],
+                [
+                  prefix === undefined,
+                  t('import-export.action.ignore'),
+                  () => setPrefix(appName)
+                ],
+                [
+                  prefix === '',
+                  t('import-export.action.defaultPrefix'),
+                  () => setPrefix(appName, '')
+                ]
+              ] as const
+              return (
+                <li key={appName} className="ImportExportWizard__issueCard">
+                  <GameTitle
+                    title={title}
+                    runner={runner}
+                    path={prefix || prefixPath}
+                  />
+                  <div className="ImportExportWizard__toolbar">
+                    {actions.map(([active, label, onClick]) => (
+                      <Button
+                        key={label}
+                        variant={active ? 'primary' : 'secondary'}
+                        size="sm"
+                        onClick={onClick}
+                      >
+                        {label}
+                      </Button>
+                    ))}
                   </div>
-                  <TriangleAlert className="ImportExportWizard__issueWarn" />
-                </div>
-                <PathActionRow
-                  label={t('import-export.step6.prefixPath')}
-                  currentPath={issue.prefixPath ?? ''}
-                  action={pathChoices[issue.appName]?.prefixAction ?? 'ignore'}
-                  override={pathChoices[issue.appName]?.prefixOverride}
-                  actions={['browse', 'ignore', 'default-prefix']}
-                  onAction={(a, path) =>
-                    updateChoice(issue.appName, {
-                      prefixAction: a,
-                      prefixOverride: path
-                    })
-                  }
-                />
-              </li>
-            ))}
+                </li>
+              )
+            })}
           </ul>
         </Section>
       )}
 
-      {validation.installedOK.length > 0 && (
+      {installedOK.length > 0 && (
         <Section
           title={t('import-export.step6.installedOKSummary', {
-            count: validation.installedOK.length
+            count: installedOK.length
           })}
           hint={t('import-export.step6.installedOKHint')}
           open={false}
         >
           <ul className="ImportExportWizard__appList">
-            {validation.installedOK.map((game) => (
-              <li key={game.appName} className="ImportExportWizard__appRow">
-                <div className="ImportExportWizard__okRow">
-                  <CircleCheck
-                    className="ImportExportWizard__okIcon"
-                    size={20}
-                  />
-                  <GameTitle
-                    title={game.title}
-                    runner={game.runner}
-                    path={game.installPath}
-                  />
-                </div>
+            {installedOK.map(({ appName, title, runner, installPath }) => (
+              <li key={appName} className="ImportExportWizard__okRow">
+                <CircleCheck className="ImportExportWizard__okIcon" size={20} />
+                <GameTitle title={title} runner={runner} path={installPath} />
               </li>
             ))}
           </ul>
@@ -953,160 +751,100 @@ export function StepLibrarySystem({
   )
 }
 
-interface StepDoneProps {
-  applyResult: BackupApplyResult | null
-  applying: boolean
-  rollbackHintPath?: string
-  onWineBusyChange?: (busy: boolean) => void
+export const downloadableVersions = (validation: BackupValidationReport) =>
+  new Set(
+    validation.missingWineVersions
+      .filter(({ downloadable }) => downloadable)
+      .map(({ version }) => version)
+  )
+
+export interface WineProgress {
+  total: number
+  completed: number
 }
 
-export function StepDone({
-  applyResult,
-  applying,
-  rollbackHintPath,
-  onWineBusyChange
-}: StepDoneProps) {
+interface StepDoneProps {
+  result: BackupApplyResult
+  /** Only while versions of Wine or Proton are installed */
+  wineProgress?: WineProgress
+}
+
+export function StepDone({ result, wineProgress }: StepDoneProps) {
   const { t } = useTranslation()
-
-  const queued = applyResult?.wineVersionsQueuedForDownload ?? []
-  const queuedTotal = queued.length
-
-  const [wineProgress, setWineProgress] = useState({
-    total: queuedTotal,
-    completed: 0
-  })
-
-  useEffect(() => {
-    if (queuedTotal === 0) return undefined
-
-    let cancelled = false
-    let gotEvent = false
-
-    void window.api.getWineImportProgress().then((snap) => {
-      if (cancelled || gotEvent) return
-      setWineProgress({ total: snap.total, completed: snap.completed })
-    })
-
-    const off = window.api.onWineImportProgress((_e, snap) => {
-      gotEvent = true
-      setWineProgress({ total: snap.total, completed: snap.completed })
-    })
-
-    return () => {
-      cancelled = true
-      off()
-    }
-  }, [queuedTotal])
-
-  const wineBusy =
-    wineProgress.total > 0 && wineProgress.completed < wineProgress.total
-
-  useEffect(() => {
-    onWineBusyChange?.(wineBusy)
-  }, [wineBusy, onWineBusyChange])
-
-  function restart() {
-    void window.api.restartApp().catch(() => null)
-  }
-
-  if (applying || !applyResult) {
-    return (
-      <section className="ImportExportWizard__done">
-        <h3 className="ImportExportWizard__heading">
-          {t('import-export.step7.applying')}
-        </h3>
-      </section>
-    )
-  }
-
   return (
-    <section className="ImportExportWizard__done">
-      <div
-        className={classNames('ImportExportWizard__hero', {
-          'is-ok': applyResult.ok,
-          'is-error': !applyResult.ok
-        })}
-      >
-        {applyResult.ok ? (
-          <CircleCheck size={35} />
-        ) : (
-          <TriangleAlert size={35} />
-        )}
-        <h3>
-          {applyResult.ok
+    <section>
+      <Alert variant={result.ok ? 'success' : 'error'}>
+        <strong>
+          {result.ok
             ? t('import-export.step7.success')
             : t('import-export.step7.failure')}
-        </h3>
-      </div>
+        </strong>
+      </Alert>
 
-      {wineBusy && (
-        <div className="ImportExportWizard__wineProgress" role="status">
-          <Download
-            className="ImportExportWizard__wineProgressIcon"
-            size="1em"
-          />
-          <div>
-            <strong>
-              {t('import-export.step7.wine-progress-title', {
-                current: wineProgress.completed + 1,
-                total: wineProgress.total
-              })}
-            </strong>
-            <p>{t('import-export.step7.wine-progress-body')}</p>
-          </div>
-        </div>
+      {wineProgress && (
+        <Alert
+          variant="warning"
+          glyph={Download}
+          title={t('import-export.step7.wine-progress-title', {
+            current: wineProgress.completed + 1,
+            total: wineProgress.total
+          })}
+        >
+          {t('import-export.step7.wine-progress-body')}
+        </Alert>
       )}
 
       <ul className="ImportExportWizard__stageList">
-        {applyResult.stages.map((s) => (
-          <li key={s.stage}>
-            <span className="ImportExportWizard__stageDot" data-ok={s.ok} />
+        {result.stages.map((stage) => (
+          <li key={stage.stage}>
+            <span className="ImportExportWizard__stageDot" data-ok={stage.ok} />
             <div>
-              <div>{stageLabels(t)[s.stage]}</div>
-              {s.message && (
-                <div className="ImportExportWizard__stageMsg">{s.message}</div>
+              {stageLabels(t)[stage.stage]}
+              {stage.message && (
+                <div className="ImportExportWizard__stageMsg">
+                  {stage.message}
+                </div>
               )}
             </div>
           </li>
         ))}
       </ul>
 
-      {applyResult.errors.map((e) => (
-        <Alert key={e} variant="error">
-          {e}
-        </Alert>
-      ))}
-      {applyResult.warnings.map((w) => (
-        <Alert key={w} variant="warning">
-          {w}
-        </Alert>
-      ))}
+      <Alerts variant="error" texts={result.errors} />
+      <Alerts variant="warning" texts={result.warnings} />
 
-      {applyResult.gamesQueuedForDownload.length > 0 && (
+      {result.gamesQueuedForDownload.length > 0 && (
         <Alert variant="success">
           {t('import-export.step7.queued', {
-            count: applyResult.gamesQueuedForDownload.length
+            count: result.gamesQueuedForDownload.length
           })}
         </Alert>
       )}
 
-      {rollbackHintPath && (
+      {result.rollbackPath && (
         <p className="ImportExportWizard__hint">
           {t('import-export.step7.rollback-hint')}
         </p>
       )}
 
-      {applyResult.ok && (
-        <div className="ImportExportWizard__restartBanner">
-          <RotateCcw />
-          <div>
-            <strong>{t('import-export.step7.restart-title')}</strong>
-            <p>{t('import-export.step7.restart-body')}</p>
-            <Button variant="primary" onClick={restart} disabled={wineBusy}>
+      {result.ok && (
+        <Alert
+          variant="info"
+          glyph={RotateCcw}
+          title={t('import-export.step7.restart-title')}
+          actions={
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => void window.api.restartApp().catch(() => null)}
+              disabled={!!wineProgress}
+            >
               {t('import-export.step7.restart-btn')}
             </Button>
-          </div>
-        </div>
+          }
+        >
+          {t('import-export.step7.restart-body')}
+        </Alert>
       )}
     </section>
   )

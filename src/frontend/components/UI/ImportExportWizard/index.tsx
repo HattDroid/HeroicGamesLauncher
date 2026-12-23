@@ -1,6 +1,5 @@
-import { useContext, useEffect, useMemo, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import classNames from 'classnames'
 
 import {
   Modal,
@@ -8,7 +7,7 @@ import {
   ModalFooter,
   ModalHeader
 } from 'frontend/components/UI/Modal'
-import { Button } from 'frontend/components/UI'
+import { Button, Stepper } from 'frontend/components/UI'
 import ContextProvider from 'frontend/state/ContextProvider'
 
 import type {
@@ -17,9 +16,9 @@ import type {
   BackupValidationReport,
   PerGamePathOverride
 } from 'common/types/importExport'
-import type { Runner } from 'common/types'
 
 import {
+  downloadableVersions,
   StepCredentials,
   StepDone,
   StepGlobalSettings,
@@ -27,18 +26,11 @@ import {
   StepPerGame,
   StepPickFile,
   StepSummary,
-  type PathChoice
+  type ImportChoices,
+  type WineProgress
 } from './steps'
 
-type WizardStep = 0 | 1 | 2 | 3 | 4 | 5 | 6
-
-const DEFAULT_CREDENTIALS: Partial<Record<Runner, boolean>> = {
-  legendary: true,
-  gog: true,
-  nile: true,
-  zoom: true,
-  itchio: true
-}
+const LAST_STEP = 6
 
 interface Props {
   open: boolean
@@ -50,106 +42,97 @@ export default function ImportExportWizard({ open, onClose }: Props) {
   return open ? <Wizard onClose={onClose} /> : null
 }
 
+const defaultChoices = (validation: BackupValidationReport): ImportChoices => ({
+  globalSettings: true,
+  overwriteGlobal: false,
+  categories: true,
+  playtime: true,
+  apps: new Set(validation.perGameAppNames),
+  credentials: Object.fromEntries(
+    validation.credentials.map(({ runner, present }) => [runner, present])
+  ),
+  prefixes: {},
+  downloadMissing: true,
+  downloads: new Set(
+    validation.pathIssues
+      .filter(({ installBroken }) => installBroken)
+      .map(({ appName }) => appName)
+  ),
+  wineVersions: downloadableVersions(validation)
+})
+
+function isIncluded(stage: BackupStageId, choices: ImportChoices) {
+  switch (stage) {
+    case 'globalSettings':
+    case 'categories':
+    case 'playtime':
+      return choices[stage]
+    case 'credentials':
+      return Object.values(choices.credentials).some(Boolean)
+    case 'perGameSettings':
+      return choices.apps.size > 0
+    default:
+      return true
+  }
+}
+
+const getOverrides = (
+  { pathIssues }: BackupValidationReport,
+  { downloadMissing, downloads, prefixes }: ImportChoices
+) =>
+  pathIssues.map(({ appName }): PerGamePathOverride => ({
+    appName,
+    installAfterImport: downloadMissing && downloads.has(appName),
+    prefixPath: prefixes[appName] || undefined,
+    useDefaultPrefix: prefixes[appName] === ''
+  }))
+
+/** Undefined once every version of Wine and Proton is installed */
+function useWineProgress(result?: BackupApplyResult): WineProgress | undefined {
+  const [progress, setProgress] = useState<WineProgress>()
+  const total = result?.wineVersionsQueuedForDownload.length ?? 0
+
+  useEffect(() => {
+    if (!total) return undefined
+    const off = window.api.onWineImportProgress((_e, now) => setProgress(now))
+    // It may have finished before this listened
+    void window.api
+      .getWineImportProgress()
+      .then((now) => setProgress((known) => known ?? now))
+    return off
+  }, [total])
+
+  const current = progress ?? { total, completed: 0 }
+  return current.completed < current.total ? current : undefined
+}
+
 function Wizard({ onClose }: Pick<Props, 'onClose'>) {
   const { t } = useTranslation()
   const { platform } = useContext(ContextProvider)
 
-  const stepTitles = [
-    t('import-export.steps.pick-file'),
-    t('import-export.steps.summary'),
-    t('import-export.steps.global-settings'),
-    t('import-export.steps.per-game'),
-    t('import-export.steps.credentials'),
-    t('import-export.steps.library-system'),
-    t('import-export.steps.done')
-  ]
-
-  const [step, setStep] = useState<WizardStep>(0)
+  const [step, setStep] = useState(0)
   const [filePath, setFilePath] = useState('')
-  const [validation, setValidation] = useState<BackupValidationReport | null>(
-    null
-  )
+  const [validation, setValidation] = useState<BackupValidationReport>()
+  const [choices, setChoices] = useState<ImportChoices>()
   const [validating, setValidating] = useState(false)
-  const [validateError, setValidateError] = useState<string | null>(null)
-
-  const [overwriteGlobal, setOverwriteGlobal] = useState(false)
-  const [includeGlobal, setIncludeGlobal] = useState(true)
-  const [includeCategories, setIncludeCategories] = useState(true)
-  const [includePlaytime, setIncludePlaytime] = useState(true)
-  const [includedApps, setIncludedApps] = useState<Set<string>>(new Set())
-  const [appFilter, setAppFilter] = useState('')
-  const [includedCredentials, setIncludedCredentials] =
-    useState<Partial<Record<Runner, boolean>>>(DEFAULT_CREDENTIALS)
-  const [pathChoices, setPathChoices] = useState<Record<string, PathChoice>>({})
-  const [includedWineVersions, setIncludedWineVersions] = useState<Set<string>>(
-    new Set()
-  )
-  const [downloadMissingGames, setDownloadMissingGames] = useState(true)
+  const [validateError, setValidateError] = useState<string>()
 
   const [applying, setApplying] = useState(false)
-  const [applyResult, setApplyResult] = useState<BackupApplyResult | null>(null)
-  const [wineBusy, setWineBusy] = useState(false)
-
-  useEffect(() => {
-    if (!validation) return
-    setIncludedApps(new Set(validation.perGameAppNames))
-
-    setIncludedCredentials(
-      Object.fromEntries(
-        validation.credentials.map(({ runner, present }) => [runner, present])
-      )
-    )
-
-    const initial: Record<string, PathChoice> = {}
-    for (const issue of validation.pathIssues) {
-      initial[issue.appName] = {
-        installAction: issue.installPathIssue ? 'download' : 'ignore',
-        prefixAction: 'ignore'
-      }
-    }
-    setPathChoices(initial)
-
-    setIncludedWineVersions(
-      new Set(
-        validation.missingWineVersions
-          .filter((v) => v.downloadable)
-          .map((v) => v.version ?? v.displayName)
-      )
-    )
-  }, [validation])
-
-  const includedStages: BackupStageId[] = useMemo(() => {
-    if (!validation) return []
-    return validation.manifest.stages.filter((s) => {
-      if (s === 'globalSettings') return includeGlobal
-      if (s === 'categories') return includeCategories
-      if (s === 'playtime') return includePlaytime
-      if (s === 'credentials') {
-        return Object.values(includedCredentials).some(Boolean)
-      }
-      if (s === 'perGameSettings') return includedApps.size > 0
-      return true
-    })
-  }, [
-    validation,
-    includeGlobal,
-    includeCategories,
-    includePlaytime,
-    includedApps,
-    includedCredentials
-  ])
+  const [result, setResult] = useState<BackupApplyResult>()
+  const wineProgress = useWineProgress(result)
 
   async function pickBackupFile(path: string) {
     setFilePath(path)
     setValidating(true)
-    setValidateError(null)
+    setValidateError(undefined)
+    setValidation(undefined)
     try {
       const report = await window.api.validateBackup(path)
       if (report.ok) {
         setValidation(report)
+        setChoices(defaultChoices(report))
         setStep(1)
       } else {
-        setValidation(null)
         setValidateError(
           report.errors.join('; ') || t('import-export.invalid-backup')
         )
@@ -161,71 +144,31 @@ function Wizard({ onClose }: Pick<Props, 'onClose'>) {
     }
   }
 
-  function toggleApp(appName: string) {
-    setIncludedApps((prev) => {
-      const next = new Set(prev)
-      if (next.has(appName)) next.delete(appName)
-      else next.add(appName)
-      return next
-    })
-  }
+  // Once applied there is no way back, unless it failed
+  const isLocked = applying || (step === LAST_STEP && result?.ok !== false)
 
-  function setAllApps(include: boolean) {
-    if (!validation) return
-    setIncludedApps(include ? new Set(validation.perGameAppNames) : new Set())
-  }
-
-  function stepIsReachable(target: WizardStep): boolean {
-    if (applying) return target === step
-    if (step === 6 && applyResult?.ok !== false) return target === step
-    if (!validation) return target === 0
-    return target <= step
-  }
-
-  function goToStep(target: WizardStep) {
-    if (stepIsReachable(target)) setStep(target)
-  }
-
-  function nextStep() {
-    setStep((s) => Math.min(6, s + 1) as WizardStep)
-  }
-
-  function prevStep() {
-    setStep((s) => Math.max(0, s - 1) as WizardStep)
-  }
+  const canSelect = (target: number) =>
+    !isLocked && target <= step && (!!validation || target === 0)
 
   async function applyBackup() {
-    if (!validation) return
+    if (!validation || !choices) return
     setApplying(true)
     try {
-      const overrides: PerGamePathOverride[] = []
-      for (const issue of validation.pathIssues) {
-        const choice = pathChoices[issue.appName]
-        if (!choice) continue
-        const o: PerGamePathOverride = { appName: issue.appName }
-        if (choice.installAction === 'browse' && choice.installOverride)
-          o.installPath = choice.installOverride
-        if (choice.installAction === 'skip') o.skipInstallPath = true
-        if (choice.installAction === 'download' && downloadMissingGames)
-          o.installAfterImport = true
-        if (choice.prefixAction === 'browse' && choice.prefixOverride)
-          o.prefixPath = choice.prefixOverride
-        if (choice.prefixAction === 'default-prefix') o.useDefaultPrefix = true
-        if (Object.keys(o).length > 1) overrides.push(o)
-      }
-
-      const result = await window.api.applyBackup({
-        sourcePath: filePath,
-        stages: includedStages,
-        overwriteGlobalSettings: overwriteGlobal,
-        includedAppNames: Array.from(includedApps),
-        includedCredentials,
-        perGameOverrides: overrides,
-        includedWineVersions: Array.from(includedWineVersions)
-      })
-      setApplyResult(result)
+      setResult(
+        await window.api.applyBackup({
+          sourcePath: filePath,
+          stages: validation.manifest.stages.filter((stage) =>
+            isIncluded(stage, choices)
+          ),
+          overwriteGlobalSettings: choices.overwriteGlobal,
+          includedAppNames: [...choices.apps],
+          includedCredentials: choices.credentials,
+          perGameOverrides: getOverrides(validation, choices),
+          includedWineVersions: [...choices.wineVersions]
+        })
+      )
     } catch (err) {
-      setApplyResult({
+      setResult({
         ok: false,
         stages: [],
         gamesQueuedForDownload: [],
@@ -234,49 +177,46 @@ function Wizard({ onClose }: Pick<Props, 'onClose'>) {
         errors: [String(err)]
       })
     } finally {
-      setStep(6)
+      setStep(LAST_STEP)
       setApplying(false)
     }
   }
 
-  const guardedClose = () => {
-    if (wineBusy || applying) return
-    onClose()
-  }
+  const isBusy = !!wineProgress || applying
+  const props = validation &&
+    choices && {
+      validation,
+      choices,
+      update: (change: Partial<ImportChoices>) =>
+        setChoices({ ...choices, ...change })
+    }
 
   return (
     <Modal
       className="ImportExportWizard"
       size="lg"
-      onClose={guardedClose}
-      showCloseButton={!wineBusy && !applying}
+      onClose={() => !isBusy && onClose()}
+      showCloseButton={!isBusy}
       disableBackdropClose
     >
       <ModalHeader>{t('import-export.wizard-title')}</ModalHeader>
 
-      <div className="ImportExportWizard__stepper" role="tablist">
-        {stepTitles.map((title, idx) => (
-          <button
-            key={idx}
-            type="button"
-            role="tab"
-            aria-selected={idx === step}
-            className={classNames('ImportExportWizard__stepperItem', {
-              'is-active': idx === step,
-              'is-done': idx < step,
-              'is-disabled': !stepIsReachable(idx as WizardStep)
-            })}
-            onClick={() => goToStep(idx as WizardStep)}
-            disabled={!stepIsReachable(idx as WizardStep)}
-          >
-            <span className="ImportExportWizard__stepperNumber">{idx + 1}</span>
-            <span className="ImportExportWizard__stepperLabel">{title}</span>
-          </button>
-        ))}
-      </div>
-
       <ModalContent className="ImportExportWizard__body">
-        <div key={step} className="ImportExportWizard__stepContent fadeIn">
+        <Stepper
+          activeStep={step}
+          steps={[
+            { title: t('import-export.steps.pick-file') },
+            { title: t('import-export.steps.summary') },
+            { title: t('import-export.steps.global-settings') },
+            { title: t('import-export.steps.per-game') },
+            { title: t('import-export.steps.credentials') },
+            { title: t('import-export.steps.library-system') },
+            { title: t('import-export.steps.done') }
+          ]}
+          canSelect={canSelect}
+          onSelect={setStep}
+        />
+        <div key={step} className="ImportExportWizard__stepContent">
           {step === 0 && (
             <StepPickFile
               filePath={filePath}
@@ -285,57 +225,15 @@ function Wizard({ onClose }: Pick<Props, 'onClose'>) {
               error={validateError}
             />
           )}
-          {step === 1 && validation && (
-            <StepSummary validation={validation} currentPlatform={platform} />
+          {props && step === 1 && (
+            <StepSummary {...props} currentPlatform={platform} />
           )}
-          {step === 2 && validation && (
-            <StepGlobalSettings
-              validation={validation}
-              includeGlobal={includeGlobal}
-              setIncludeGlobal={setIncludeGlobal}
-              overwriteGlobal={overwriteGlobal}
-              setOverwriteGlobal={setOverwriteGlobal}
-              includeCategories={includeCategories}
-              setIncludeCategories={setIncludeCategories}
-              includePlaytime={includePlaytime}
-              setIncludePlaytime={setIncludePlaytime}
-            />
-          )}
-          {step === 3 && validation && (
-            <StepPerGame
-              validation={validation}
-              includedApps={includedApps}
-              toggleApp={toggleApp}
-              setAllApps={setAllApps}
-              appFilter={appFilter}
-              setAppFilter={setAppFilter}
-            />
-          )}
-          {step === 4 && validation && (
-            <StepCredentials
-              validation={validation}
-              included={includedCredentials}
-              setIncluded={setIncludedCredentials}
-            />
-          )}
-          {step === 5 && validation && (
-            <StepLibrarySystem
-              validation={validation}
-              pathChoices={pathChoices}
-              setPathChoices={setPathChoices}
-              includedWineVersions={includedWineVersions}
-              setIncludedWineVersions={setIncludedWineVersions}
-              downloadMissingGames={downloadMissingGames}
-              setDownloadMissingGames={setDownloadMissingGames}
-            />
-          )}
-          {step === 6 && (
-            <StepDone
-              applyResult={applyResult}
-              applying={applying}
-              rollbackHintPath={applyResult?.rollbackPath}
-              onWineBusyChange={setWineBusy}
-            />
+          {props && step === 2 && <StepGlobalSettings {...props} />}
+          {props && step === 3 && <StepPerGame {...props} />}
+          {props && step === 4 && <StepCredentials {...props} />}
+          {props && step === 5 && <StepLibrarySystem {...props} />}
+          {step === LAST_STEP && result && (
+            <StepDone result={result} wineProgress={wineProgress} />
           )}
         </div>
       </ModalContent>
@@ -344,38 +242,36 @@ function Wizard({ onClose }: Pick<Props, 'onClose'>) {
         <div className="ImportExportWizard__footer">
           <Button
             variant="secondary"
-            onClick={prevStep}
-            disabled={
-              step === 0 ||
-              applying ||
-              (step === 6 && applyResult?.ok !== false)
-            }
+            onClick={() => setStep(step - 1)}
+            disabled={step === 0 || isLocked}
           >
             {t('import-export.back')}
           </Button>
-          {step < 5 && (
+          {step < LAST_STEP - 1 && (
             <Button
               variant="primary"
               disabled={!validation || validating}
-              onClick={nextStep}
+              onClick={() => setStep(step + 1)}
             >
               {t('import-export.next')}
             </Button>
           )}
-          {step === 5 && (
+          {step === LAST_STEP - 1 && (
             <Button variant="primary" onClick={applyBackup} disabled={applying}>
               {applying
                 ? t('import-export.applying')
                 : t('import-export.apply')}
             </Button>
           )}
-          {step === 6 && (
+          {step === LAST_STEP && (
             <Button
               variant="primary"
               onClick={onClose}
-              disabled={wineBusy}
+              disabled={!!wineProgress}
               title={
-                wineBusy ? t('import-export.step7.wine-busy-hint') : undefined
+                wineProgress
+                  ? t('import-export.step7.wine-busy-hint')
+                  : undefined
               }
             >
               {t('import-export.close')}

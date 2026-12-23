@@ -233,15 +233,13 @@ describe('applyBackup patch semantics', () => {
     expect(written.version).toBe('v0.1')
   })
 
-  it('legendary installed: skipInstallPath removes the game; installAfterImport queues it', async () => {
+  it('legendary installed: games to download again are queued, others stay', async () => {
     const src = join(tmpRoot, 'installed.zip')
     const zip = new AdmZip()
     addJson(zip, BACKUP_PATHS.manifest, manifest)
     addJson(zip, BACKUP_PATHS.libraryCache.legendaryInstalled, {
       keepMe: { app_name: 'keepMe', install_path: '/games/keep' },
-      skipMe: { app_name: 'skipMe', install_path: '/games/skip' },
-      queueMe: { app_name: 'queueMe', install_path: '/games/queue' },
-      patchMe: { app_name: 'patchMe', install_path: '/games/old' }
+      queueMe: { app_name: 'queueMe', install_path: '/games/queue' }
     })
     zip.writeZip(src)
 
@@ -251,11 +249,7 @@ describe('applyBackup patch semantics', () => {
       overwriteGlobalSettings: false,
       includedAppNames: [],
       includedCredentials: {},
-      perGameOverrides: [
-        { appName: 'skipMe', skipInstallPath: true },
-        { appName: 'queueMe', installAfterImport: true },
-        { appName: 'patchMe', installPath: '/games/new' }
-      ],
+      perGameOverrides: [{ appName: 'queueMe', installAfterImport: true }],
       includedWineVersions: []
     })
 
@@ -271,9 +265,7 @@ describe('applyBackup patch semantics', () => {
       readFileSync(installedJsonPath, 'utf-8')
     ) as Record<string, { install_path?: string }>
     expect(written.keepMe?.install_path).toBe('/games/keep')
-    expect(written.skipMe).toBeUndefined()
     expect(written.queueMe).toBeUndefined()
-    expect(written.patchMe?.install_path).toBe('/games/new')
   })
 
   it('records a rollback snapshot on successful apply', async () => {
@@ -483,7 +475,7 @@ describe('applyBackup patch semantics', () => {
     expect(mockTsStore.raw_store).toEqual({})
   })
 
-  it('patches itch.io library paths and queues missing installs', async () => {
+  it('keeps installed itch.io games and queues missing installs', async () => {
     const src = join(tmpRoot, 'itchio.zip')
     const zip = new AdmZip()
     addJson(zip, BACKUP_PATHS.manifest, {
@@ -529,10 +521,7 @@ describe('applyBackup patch semantics', () => {
       overwriteGlobalSettings: false,
       includedAppNames: [],
       includedCredentials: {},
-      perGameOverrides: [
-        { appName: 'itchio-1', installPath: '/new' },
-        { appName: 'itchio-2', installAfterImport: true }
-      ],
+      perGameOverrides: [{ appName: 'itchio-2', installAfterImport: true }],
       includedWineVersions: []
     })
 
@@ -545,12 +534,8 @@ describe('applyBackup patch semantics', () => {
       library: Array<Record<string, unknown>>
       __timestamp: Record<string, unknown>
     }
-    const [moved, queued, untouched] = written.library
-    expect((moved.install as Record<string, unknown>).install_path).toBe('/new')
-    expect((moved.install as Record<string, unknown>).executable).toBe(
-      join('/new', 'game.exe')
-    )
-    expect(moved.folder_name).toBe('/new')
+    const [kept, queued, untouched] = written.library
+    expect(kept.install).toMatchObject({ install_path: '/old' })
     expect(queued.is_installed).toBe(false)
     expect(queued.install).toBeUndefined()
     expect(queued.caveId).toBeUndefined()

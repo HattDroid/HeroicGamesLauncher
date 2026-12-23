@@ -516,11 +516,20 @@ interface StepperProps {
   steps: StepperStep[]
   activeStep: number
   className?: string
+  /** Makes the steps which can be selected clickable */
+  onSelect?: (step: number) => void
+  canSelect?: (step: number) => boolean
 }
 
 type StepStatus = 'completed' | 'active' | 'upcoming'
 
-export function Stepper({ steps, activeStep, className }: StepperProps) {
+export function Stepper({
+  steps,
+  activeStep,
+  className,
+  onSelect,
+  canSelect
+}: StepperProps) {
   return (
     <ol className={classNames('Stepper', className)}>
       {steps.map((step, idx) => {
@@ -537,6 +546,15 @@ export function Stepper({ steps, activeStep, className }: StepperProps) {
             className={classNames('Stepper__step', `Stepper__step--${status}`)}
             aria-current={status === 'active' ? 'step' : undefined}
           >
+            {onSelect && (
+              <button
+                type="button"
+                className="Stepper__select"
+                aria-label={step.title}
+                disabled={!canSelect?.(idx)}
+                onClick={() => onSelect(idx)}
+              />
+            )}
             <div className="Stepper__indicator">
               <span
                 className="Stepper__connector Stepper__connector--before"

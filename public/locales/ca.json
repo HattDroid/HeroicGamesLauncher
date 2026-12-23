@@ -1221,9 +1221,6 @@
       "never": "Mai"
     },
     "import-export": {
-      "action": {
-        "download": "S'està baixant"
-      },
       "back": "Enrere",
       "close": "Tanca",
       "installed-games": "Jocs instal·lats",

@@ -332,7 +332,6 @@
       "open-log-folder": "Otevřít složku s protokoly",
       "report-copied-no-log": "Zpráva o chybě byla zkopírována, bez protokolu Zero (nebyl nalezen).",
       "technical-details": "Technické údaje",
-      "unknown-store": "Neznámý obchod",
       "show-full-message": "Zobrazit celou zprávu",
       "report-issue": "Nahlásit na GitHubu"
     },
@@ -1763,10 +1762,8 @@
     "import-export": {
       "action": {
         "browse": "Procházet",
-        "download": "Stahování",
         "defaultPrefix": "Použít výchozí předponu",
-        "ignore": "Uchovat",
-        "skip": "Přeskočit hru"
+        "ignore": "Uchovat"
       },
       "back": "Zpět",
       "close": "Zavřít",
@@ -1889,7 +1886,6 @@
         "wine": "Verze Wine/Proton, předpony a související nastavení platí pouze v systémech Linux a macOS – ve Windows jsou vynechány.",
         "works": "Přihlašovací údaje k obchodu, knihovna her, položky nainstalované z jiných zdrojů a vlastní kategorie fungují na jakékoli platformě."
       },
-      "sideloaded": "Nainstalováno z externího zdroje",
       "step1": {
         "found": "V {{folder}} byly nalezeny zálohy",
         "hint": "Vyberte záložní archiv (.zip) z Zero, který jste dříve exportovali. Zálohy ve vaší výchozí složce jsou uvedeny níže.",
@@ -1901,7 +1897,6 @@
         "title": "Přehled zálohování"
       },
       "step7": {
-        "applying": "Probíhá zálohování...",
         "failure": "Některé kroky se nepodařilo dokončit",
         "queued_one": "Do fronty ke stažení bylo přidáno {{count}} her.",
         "queued_other": "Do fronty ke stažení bylo přidáno {{count}} her.",
@@ -1915,7 +1910,6 @@
         "wine-progress-title": "Instalace Wine / verze Proton ({{current}}/{{total}})"
       },
       "summaryProperty": "Možnosti",
-      "unsupported-format": "Tato záloha využívá novější formát, než jaký podporuje tato verze programu Zero.",
       "validating": "Ověřování...",
       "wizard-title": "Načíst zálohu Zero"
     },

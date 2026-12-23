@@ -688,9 +688,6 @@
       }
     },
     "import-export": {
-      "action": {
-        "download": "Downloading"
-      },
       "close": "Bağla",
       "platform": "Platform",
       "step6": {

@@ -411,9 +411,7 @@ export default React.memo(function Library(): JSX.Element {
   const isLoading = refreshing && !refreshingInTheBackground
   const gamesCount = (games: GameInfo[]) =>
     t('library.gamesCount', {
-      count: countGames(games),
-      defaultValue_one: '{{count}} game',
-      defaultValue_other: '{{count}} games'
+      count: countGames(games)
     })
 
   const context: LibraryContextType = {

@@ -335,8 +335,7 @@
       },
       "reset-app": {
         "message": "Opcja \"Zresetuj Zero\" usuwa ustawienia Zero i konfiguracje gier, a następnie ponownie uruchamia aplikację. Zainstalowane gry, ich prefiksy, pobrane pliki i dane logowania pozostaną zachowane."
-      },
-      "unknown-store": "Nieznany sklep"
+      }
     },
     "favourites": "Ulubione",
     "game": {
@@ -1767,11 +1766,9 @@
     },
     "import-export": {
       "action": {
-        "download": "Pobierz brakujące",
         "ignore": "Zachowaj",
         "browse": "Przeglądaj",
-        "defaultPrefix": "Użyj domyślnego prefiksu",
-        "skip": "Pomiń grę"
+        "defaultPrefix": "Użyj domyślnego prefiksu"
       },
       "back": "Wróć",
       "close": "Zamknij",
@@ -1894,7 +1891,6 @@
         "wine": "Wersje Wine/Protona, ich prefiksy i powiązane ustawienia odnoszą się tylko do Linuksa i macOS-a — są one pomijane na Windowsie.",
         "works": "Dane logowania sklepów, biblioteka gier, elementy dodawane ręcznie i własne kategorie działają na każdej platformie."
       },
-      "sideloaded": "Dodane ręcznie",
       "step1": {
         "found": "Kopie znalezione w {{folder}}",
         "hint": "Wybierz archiwum z kopią Zero (.zip) uprzednio wyeksportowaną z Zero. Poniżej widzisz kopie znajdujące się w Twoim domyślnym folderze.",
@@ -1906,7 +1902,6 @@
         "title": "Podsumowanie kopii zapasowej"
       },
       "step7": {
-        "applying": "Stosowanie kopii zapasowej...",
         "failure": "Nie ukończono niektórych kroków",
         "queued_one": "Do kolejki pobierania dodano {{count}} grę.",
         "queued_other": "Do kolejki pobierania dodano {{count}} gry(-ier).",
@@ -1920,7 +1915,6 @@
         "wine-progress-title": "Instalowanie wersji Wine / Proton ({{current}}/{{total}})"
       },
       "summaryProperty": "Właściwość",
-      "unsupported-format": "Ta kopia zapasowa używa nowszego formatu od tego wspieranego przez tę wersję Zero.",
       "validating": "Sprawdzanie poprawności...",
       "wizard-title": "Importuj kopię zapasową Zero"
     },

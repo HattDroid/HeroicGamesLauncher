@@ -225,7 +225,6 @@ function buildCredentialsReport(
     return {
       runner,
       present: !!entry || !!manifest.counts.credentials?.[runner],
-      status: entry ? 'valid' : 'missing',
       displayName: typeof displayName === 'string' ? displayName : undefined
     }
   })
@@ -269,9 +268,12 @@ function buildPathIssues(
     const title = titleMap[appName]?.title ?? appName
     const runner = titleMap[appName]?.runner ?? install?.runner ?? 'sideload'
 
+    // Sideloaded games can't be downloaded again, so they stay as they are
     const installBroken =
-      install?.installPath && !existsSync(install.installPath)
-    const prefixBroken = prefix && !existsSync(prefix)
+      runner !== 'sideload' &&
+      !!install?.installPath &&
+      !existsSync(install.installPath)
+    const prefixBroken = !!prefix && !existsSync(prefix)
     if (!installBroken && !prefixBroken) continue
 
     issues.push({
@@ -279,9 +281,9 @@ function buildPathIssues(
       title,
       runner,
       installPath: install?.installPath,
-      installPathIssue: installBroken ? 'broken' : undefined,
+      installBroken,
       prefixPath: prefix,
-      prefixPathIssue: prefixBroken ? 'broken' : undefined
+      prefixBroken
     })
   }
 
@@ -308,7 +310,6 @@ function buildWineVersionIssues(zip: AdmZip): WineVersionIssue[] {
     if (!v?.isInstalled) continue
     if (installedLocally.has(v.version)) continue
     issues.push({
-      displayName: v.version,
       version: v.version,
       downloadable: availableLocally.has(v.version)
     })
@@ -337,8 +338,7 @@ export function validateBackup(sourcePath: string): BackupValidationReport {
   }
 
   const manifest = rawManifest
-  const formatSupported = manifest.formatVersion <= BACKUP_FORMAT_VERSION
-  if (!formatSupported) {
+  if (manifest.formatVersion > BACKUP_FORMAT_VERSION) {
     errors.push(
       `Backup format version ${manifest.formatVersion} is newer than this Zero build supports (${BACKUP_FORMAT_VERSION}).`
     )
@@ -365,7 +365,6 @@ export function validateBackup(sourcePath: string): BackupValidationReport {
     perGameAppNames,
     gameTitles: titleMap,
     platformMatches,
-    formatSupported,
     credentials,
     pathIssues,
     installedOK,
@@ -403,7 +402,6 @@ function emptyReport(errors: string[]): BackupValidationReport {
     perGameAppNames: [],
     gameTitles: {},
     platformMatches: false,
-    formatSupported: false,
     credentials: [],
     pathIssues: [],
     installedOK: [],

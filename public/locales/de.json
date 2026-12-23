@@ -1360,11 +1360,9 @@
     },
     "import-export": {
       "action": {
-        "download": "Wird heruntergeladen …",
         "ignore": "Behalten",
         "browse": "Stöbern",
-        "defaultPrefix": "Standardpräfix verwenden",
-        "skip": "Spiel überspringen"
+        "defaultPrefix": "Standardpräfix verwenden"
       },
       "back": "Zurück",
       "close": "Schließen",

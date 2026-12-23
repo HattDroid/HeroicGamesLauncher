@@ -808,8 +808,7 @@
     },
     "import-export": {
       "action": {
-        "browse": "דפדפן",
-        "download": "מוריד"
+        "browse": "דפדפן"
       },
       "back": "חזור",
       "close": "לסגור",

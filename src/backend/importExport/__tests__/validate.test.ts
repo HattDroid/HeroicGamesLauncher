@@ -117,7 +117,6 @@ describe('validateBackup', () => {
     const report = validateBackup(path)
 
     expect(report.ok).toBe(true)
-    expect(report.formatSupported).toBe(true)
     expect(report.manifest.heroicVersion).toBe('9.9.9')
     expect(report.perGameAppNames).toContain('game1')
     expect(report.gameTitles['game1'].title).toBe('Game One')
@@ -125,8 +124,8 @@ describe('validateBackup', () => {
 
     const game1 = report.pathIssues.find((i) => i.appName === 'game1')
     expect(game1).toBeDefined()
-    expect(game1!.installPathIssue).toBe('broken')
-    expect(game1!.prefixPathIssue).toBe('broken')
+    expect(game1!.installBroken).toBe(true)
+    expect(game1!.prefixBroken).toBe(true)
 
     const legendaryCred = report.credentials.find(
       (c) => c.runner === 'legendary'
@@ -163,7 +162,6 @@ describe('validateBackup', () => {
 
     const report = validateBackup(path)
     expect(report.ok).toBe(false)
-    expect(report.formatSupported).toBe(false)
   })
 
   it('lists games whose install paths exist on disk under installedOK', () => {
