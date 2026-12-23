@@ -370,7 +370,9 @@
         "change_store": "Change store",
         "hold_quit": "Hold to quit",
         "launch": "Launch",
-        "navigate": "Navigate"
+        "navigate": "Navigate",
+        "sort": "Sort",
+        "toggle_installed": "Toggle Installed"
       },
       "install": {
         "path": "Install to",

@@ -13,6 +13,8 @@ export const BTN_R1 = 5
 export const BTN_L2 = 6
 export const BTN_R2 = 7
 export const BTN_SELECT = 8
+export const BTN_L3 = 10
+export const BTN_R3 = 11
 
 export const getActionButtonLabel = (layout: ControllerLayout) =>
   layout.startsWith('ps') ? '✕' : 'A'

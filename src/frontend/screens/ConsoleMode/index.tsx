@@ -34,8 +34,10 @@ import ContextProvider from 'frontend/state/ContextProvider'
 import {
   BTN_L1,
   BTN_L2,
+  BTN_L3,
   BTN_R1,
   BTN_R2,
+  BTN_R3,
   BTN_SELECT,
   type ControllerLayout
 } from './controller'
@@ -156,6 +158,8 @@ function ControllerHints({ layout }: { layout: ControllerLayout }) {
     [t('console.hints.hold_quit'), 8, 7],
     [t('console.hints.change_store'), 4, 5],
     [t('console.hints.change_page'), 6, 7],
+    [t('console.hints.toggle_installed'), 10],
+    [t('console.hints.sort'), 11],
     [t('console.hints.navigate'), 12, 13]
   ]
 
@@ -448,6 +452,8 @@ export default function ConsoleMode() {
 
   useGamepadButtonPress(BTN_L1, () => cycleStore(-1), idle)
   useGamepadButtonPress(BTN_R1, () => cycleStore(1), idle)
+  useGamepadButtonPress(BTN_L3, toggleInstalled, idle)
+  useGamepadButtonPress(BTN_R3, cycleSort, idle)
   useGamepadButtonRepeat(BTN_L2, () => turnPage(-1), idle)
   // Not during the quit combo
   useGamepadButtonRepeat(

@@ -1107,6 +1107,7 @@
       "quit": "Keluar dari Mode Konsol",
       "hints": {
         "launch": "Jalankan",
+        "sort": "Urutkan",
         "navigate": "Navigasi",
         "change_store": "Ganti toko"
       },

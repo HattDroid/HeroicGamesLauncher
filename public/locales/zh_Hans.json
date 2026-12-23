@@ -1497,9 +1497,11 @@
       "quit": "退出全屏模式",
       "hints": {
         "launch": "启动",
+        "sort": "排序",
         "navigate": "导航",
         "change_store": "切换商店",
-        "hold_quit": "长按退出"
+        "hold_quit": "长按退出",
+        "toggle_installed": "勾选已安装"
       },
       "launching": "启动中",
       "card": {

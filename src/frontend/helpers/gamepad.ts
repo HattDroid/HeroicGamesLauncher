@@ -349,6 +349,11 @@ export const initGamepad = () => {
         return
       }
 
+      // Console Mode uses this button (L3) for its filter, A is enough there
+      if (action === 'enter' && window.location.hash.startsWith('#/console')) {
+        return
+      }
+
       // Back must not leave Console Mode
       if (
         action === 'back' &&

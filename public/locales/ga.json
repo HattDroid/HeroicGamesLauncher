@@ -1574,9 +1574,11 @@
       "games": "Cluichí suiteáilte",
       "hints": {
         "launch": "Seoladh",
+        "sort": "Sórtáil",
         "navigate": "Loingseoireacht",
         "change_store": "Athraigh siopa",
-        "hold_quit": "Coinnigh chun scor"
+        "hold_quit": "Coinnigh chun scor",
+        "toggle_installed": "Scoránaigh an Stádas Suiteála"
       },
       "launching": "Ag lainseáil",
       "sort": {

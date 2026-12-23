@@ -1583,9 +1583,11 @@
       "quit": "Lahku Konsoolist",
       "hints": {
         "launch": "Käivita",
+        "sort": "Sorteeri",
         "navigate": "Navigeeri",
         "change_store": "Vaheta poodi",
-        "hold_quit": "Hoia all, et lahkuda"
+        "hold_quit": "Hoia all, et lahkuda",
+        "toggle_installed": "Paigaldatud jah/ei"
       },
       "launching": "Käivitamas",
       "card": {

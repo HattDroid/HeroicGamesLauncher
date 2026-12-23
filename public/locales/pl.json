@@ -1586,9 +1586,11 @@
       "quit": "Opuść tryb konsolowy",
       "hints": {
         "launch": "Uruchom",
+        "sort": "Sortuj",
         "navigate": "Nawiguj",
         "change_store": "Zmiana sklepu",
-        "hold_quit": "Przytrzymaj, aby wyjść"
+        "hold_quit": "Przytrzymaj, aby wyjść",
+        "toggle_installed": "Przełącznik Zainstalowane"
       },
       "launching": "Uruchamianie",
       "card": {

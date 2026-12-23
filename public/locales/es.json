@@ -1081,6 +1081,7 @@
       "quit": "Salir de la consola",
       "hints": {
         "launch": "Ejecutar",
+        "sort": "Ordenar",
         "navigate": "Navegar",
         "change_store": "Cambiar tienda"
       },

@@ -104,7 +104,7 @@ to keep it open next to the page.
 - The battery of your controller is shown at the top left. Bluetooth controllers
 	report the exact percentage, Xbox controllers on the wireless adapter an estimate (~).
 - LT and RT move through the library page by page, in console mode as well. Hold them to
-	keep going. Sorting and the Installed filter are in the top bar of console mode.
+	keep going. In console mode, L3 shows only installed games and R3 changes the sorting.
 - Turn on **Remember console mode** in the settings, and Zero starts in console mode
 	if it was open when you quit.
 

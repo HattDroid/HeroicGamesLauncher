@@ -1309,6 +1309,7 @@
       "quit": "Avsluta konsolläget",
       "hints": {
         "launch": "Starta",
+        "sort": "Sortera",
         "navigate": "Navigera",
         "change_store": "Byt butik"
       },

@@ -1555,9 +1555,11 @@
       "quit": "Zavřít Konzoli",
       "hints": {
         "launch": "Spustit",
+        "sort": "Seřadit",
         "navigate": "Vyhledat",
         "change_store": "Změnit obchod",
-        "hold_quit": "Podržte pro ukončení"
+        "hold_quit": "Podržte pro ukončení",
+        "toggle_installed": "Přepnout – Nainstalováno"
       },
       "launching": "Spouštění",
       "card": {

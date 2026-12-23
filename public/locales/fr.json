@@ -1130,6 +1130,7 @@
       "quit": "Quitter mode Console",
       "hints": {
         "launch": "Lancer",
+        "sort": "Trier",
         "navigate": "Navigation",
         "change_store": "Changer de boutique"
       },

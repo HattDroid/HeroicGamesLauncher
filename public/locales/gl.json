@@ -1101,6 +1101,7 @@
       "games": "Xogos instalados",
       "hints": {
         "launch": "Lanzando",
+        "sort": "Ordenar",
         "navigate": "Navegar",
         "change_store": "Cambiar de tenda"
       },
