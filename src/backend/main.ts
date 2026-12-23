@@ -154,6 +154,7 @@ import {
 import { backendEvents } from './backend_events'
 import { configStore } from './constants/key_value_stores'
 import {
+  appId,
   isCLIConsoleMode,
   isCLIFullscreen,
   isCLINoGui,
