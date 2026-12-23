@@ -22,25 +22,13 @@ export default function SteamLogin(props: Props) {
 
   if (agreed) return <SteamLoginForm {...props} />
 
-  // Only "I Agree" closes this
   return (
-    <div className="SIDLoginModal">
-      <span className="backdrop"></span>
-      <div
-        className="sid-modal steam-notice-modal"
-        role="alertdialog"
-        aria-modal="true"
-        aria-labelledby="steam-notice-title"
-      >
-        <div className="loginInstructions">
-          <strong id="steam-notice-title">{t('steam.notice.title')}</strong>
-          <p>{t('steam.notice.text')}</p>
-        </div>
-        <Button variant="primary" autoFocus onClick={() => setAgreed(true)}>
-          {t('steam.notice.agree')}
-        </Button>
-      </div>
-    </div>
+    <LoginModal title={t('steam.notice.title')} {...props}>
+      <p className="steam-notice">{t('steam.notice.text')}</p>
+      <Button variant="primary" autoFocus onClick={() => setAgreed(true)}>
+        {t('steam.notice.agree')}
+      </Button>
+    </LoginModal>
   )
 }
 
@@ -208,11 +196,7 @@ function SteamLoginForm({ onClose }: Props) {
   const spinner = <Icon glyph={RefreshCw} size="sm" className="lucide-spin" />
 
   return (
-    <LoginModal onClose={onClose} className="steam-login-modal">
-      <div className="loginInstructions">
-        <strong>{t('steam.welcome')}</strong>
-      </div>
-
+    <LoginModal title={t('steam.welcome')} onClose={onClose}>
       <div className="steam-login-body">
         {authenticated && (
           <div className="steam-login-success" role="status">

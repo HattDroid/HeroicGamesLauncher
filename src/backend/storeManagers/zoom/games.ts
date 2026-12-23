@@ -6,7 +6,8 @@ import {
   sendGameStatusUpdate,
   sendProgressUpdate,
   shutdownWine,
-  startWindowsProcess
+  startWindowsProcess,
+  moveGame
 } from '../../utils'
 import {
   createAbortController,
@@ -71,7 +72,6 @@ import { getZoomScreenshots } from './screenshots'
 import {
   getAppSettings,
   missingGameInfo,
-  moveGameFiles,
   prepareStoreLaunch
 } from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
@@ -815,11 +815,7 @@ export default class ZoomGame implements Game {
     newInstallPath: string
   ): Promise<{ status: 'done' } | { status: 'error'; error: string }> {
     const gameInfo = this.getGameInfo()
-    const moveResult = await moveGameFiles(
-      gameInfo,
-      newInstallPath,
-      LogPrefix.Zoom
-    )
+    const moveResult = await moveGame(newInstallPath, gameInfo)
     if (moveResult.status === 'error') return moveResult
 
     await libraryManagerMap['zoom'].changeGameInstallPath(

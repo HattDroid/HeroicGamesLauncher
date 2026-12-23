@@ -369,7 +369,9 @@ export const initGamepad = () => {
             const isInstalled = card?.classList.contains('installed')
             card
               ?.querySelector<HTMLButtonElement>(
-                isInstalled ? '.playIcon' : '.downIcon'
+                isInstalled
+                  ? '.GameActionButton--play'
+                  : '.GameActionButton--install'
               )
               ?.click()
           } else if (VirtualKeyboardController.isActive()) {

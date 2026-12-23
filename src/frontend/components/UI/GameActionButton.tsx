@@ -22,25 +22,15 @@ type GameAction =
   | 'unavailable'
   | 'busy'
 
-type ActionStyle = {
-  glyph: LucideIcon | null
-  variant: ButtonVariant
-  legacyClass: string
-}
-
-const ACTIONS: Record<GameAction, ActionStyle> = {
-  play: { glyph: Play, variant: 'primary', legacyClass: 'playIcon' },
-  install: { glyph: Download, variant: 'secondary', legacyClass: 'downIcon' },
-  update: { glyph: RefreshCw, variant: 'ghost', legacyClass: 'updateIcon' },
-  stop: { glyph: Square, variant: 'dangerSubtle', legacyClass: 'cancelIcon' },
-  cancel: { glyph: X, variant: 'dangerSubtle', legacyClass: 'cancelIcon' },
-  queue: { glyph: CircleMinus, variant: 'danger', legacyClass: 'queueIcon' },
-  unavailable: {
-    glyph: Ban,
-    variant: 'ghost',
-    legacyClass: 'notAvailableIcon'
-  },
-  busy: { glyph: null, variant: 'ghost', legacyClass: 'iconDisabled' }
+const ACTIONS: Record<GameAction, [LucideIcon | null, ButtonVariant]> = {
+  play: [Play, 'primary'],
+  install: [Download, 'secondary'],
+  update: [RefreshCw, 'ghost'],
+  stop: [Square, 'dangerSubtle'],
+  cancel: [X, 'dangerSubtle'],
+  queue: [CircleMinus, 'danger'],
+  unavailable: [Ban, 'ghost'],
+  busy: [null, 'ghost']
 }
 
 interface GameActionButtonProps {
@@ -64,7 +54,7 @@ export default function GameActionButton({
   className,
   onClick
 }: GameActionButtonProps) {
-  const { glyph, variant: defaultVariant, legacyClass } = ACTIONS[action]
+  const [glyph, defaultVariant] = ACTIONS[action]
   const isDisabled = disabled || !onClick
   const showTooltip = iconOnly && !isDisabled
 
@@ -74,7 +64,11 @@ export default function GameActionButton({
       title={showTooltip ? undefined : (title ?? label)}
       disabled={isDisabled}
       onClick={onClick}
-      className={classNames('GameActionButton', legacyClass, className)}
+      className={classNames(
+        'GameActionButton',
+        `GameActionButton--${action}`,
+        className
+      )}
       icon={glyph ? <Icon glyph={glyph} size="sm" strokeWidth={2} /> : null}
       aria-label={iconOnly ? label : undefined}
     >

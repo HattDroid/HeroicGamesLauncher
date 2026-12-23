@@ -1094,11 +1094,13 @@ export default class SteamGame implements Game {
       ['import', this.id, path, '--json'],
       { abortId: this.id, logWriters: [importLogWriter] }
     )
-    if (res.error) {
-      logError(['Failed to import', this.id, res.error], LogPrefix.Steam)
-      // Error JSON may name it.
-      reportSteamRunning(`${res.error}\n${res.stdout}\n${res.stderr}`)
-      return { stdout: '', stderr: res.error }
+    try {
+      parseAureliaJson(res)
+    } catch (error) {
+      const message = describeError(error)
+      logError(['Failed to import', this.id, message], LogPrefix.Steam)
+      reportSteamRunning(message)
+      return { stdout: '', stderr: message, error: message }
     }
     await refreshLibrary()
     return { stdout: res.stdout, stderr: res.stderr }
@@ -1190,44 +1192,70 @@ export default class SteamGame implements Game {
   }
 
   /**
-   * Runs a Steam Cloud sync.
+   * Runs a Steam Cloud sync and records its outcome.
    *
    * Aurelia never overwrites a save by timestamp alone: it compares content
    * hashes and, when the cloud and local copies have *diverged* (each changed
    * independently since they last agreed), leaves both untouched and reports a
    * conflict instead. When that happens we ask the user which side to keep and
    * re-run the sync with `--resolve`, so no progress is silently lost.
-   *
-   * Incomplete syncs are reported, never swallowed.
    */
+  private async cloudSync(args: string[], logWriter?: LogWriter) {
+    const sync = async (...extra: string[]) =>
+      runAurelia<AureliaCloudSyncResponse>(
+        ['cloud', 'sync', this.id, ...args, ...extra],
+        {
+          abortId: `${this.id}-cloud`,
+          logWriters: logWriter ? [logWriter] : []
+        }
+      )
+    markCloudSyncing(this.id)
+    try {
+      let result = await sync()
+      if (result?.status === 'conflicts' && result.conflicts?.length) {
+        const keep = await this.askWhichSaveToKeep(result.conflicts, logWriter)
+        if (keep) result = await sync('--resolve', keep)
+      }
+      const status = recordCloudSyncResult(this.id, result)
+      return { ...status, prefix: result?.wine_prefix }
+    } catch (error) {
+      recordCloudSyncError(this.id, describeError(error))
+      throw error
+    }
+  }
+
+  /** The sync before and after a game. A failure never stops the launch. */
   private async syncCloudSaves(
     direction: 'up' | 'down',
     logWriter: LogWriter
   ): Promise<void> {
     const action = direction === 'down' ? 'download' : 'upload'
-    markCloudSyncing(this.id)
     try {
       await logWriter.logInfo(`Steam Cloud sync (${action})`)
-      let result = await runAurelia<AureliaCloudSyncResponse>(
-        ['cloud', 'sync', this.id, `--${direction}`],
-        {
-          abortId: `${this.id}-cloud-${direction}`,
-          logWriters: [logWriter]
-        }
-      )
-      if (result?.status === 'conflicts' && result.conflicts?.length) {
-        // Reflect the post-resolution state, not the conflict we just cleared.
-        result =
-          (await this.resolveCloudConflicts(
-            result.conflicts,
-            logWriter,
-            direction
-          )) ?? result
-      }
-      recordCloudSyncResult(this.id, result)
-      await this.reportIncompleteCloudSync(result, direction, logWriter)
+      const status = await this.cloudSync([`--${direction}`], logWriter)
+      if (!status.failed && !status.skipped) return
+
+      const details = [
+        status.message,
+        status.prefix && `Save prefix: ${status.prefix}`
+      ]
+        .filter(Boolean)
+        .join('\n')
+      warn(`Steam Cloud sync for ${this.id} was incomplete`, details)
+      await logWriter.logWarning(`Steam Cloud sync incomplete\n${details}`)
+
+      // Only a download precedes play
+      if (direction !== 'down') return
+      await dialog.showMessageBox({
+        type: 'warning',
+        title: t('box.steam.cloudIncomplete.title'),
+        message: t('box.steam.cloudIncomplete.message', {
+          game: this.getGameInfo().title || this.id,
+          details
+        }),
+        buttons: [t('box.ok')]
+      })
     } catch (error) {
-      recordCloudSyncError(this.id, describeError(error))
       warn(`Failed to ${action} Steam Cloud saves for ${this.id}`, error)
     }
   }
@@ -1318,24 +1346,26 @@ export default class SteamGame implements Game {
     }
   }
 
-  /** Show Aurelia's reason for a refusal. */
-  private async showLaunchFailure(
+  /** Whether the launch failed, which shows Aurelia's reason for it */
+  private async hasLaunchFailed(
     res: ExecResult,
     logWriter: LogWriter
-  ): Promise<void> {
-    let message = res.error ?? ''
+  ): Promise<boolean> {
+    // A game ended from outside did start
+    let message = res.error?.includes('signal') ? '' : res.error
     try {
       parseAureliaJson(res)
     } catch (error) {
-      if (error instanceof AureliaError) {
-        if (error.aborted) return
-        message = error.hint
-          ? `${error.message}\n\n${error.hint}`
-          : error.message
+      // Untyped errors are only missing output, which is fine for a game
+      if (error instanceof AureliaError && error.kind) {
+        message = [error.message, error.hint].filter(Boolean).join('\n\n')
       }
     }
+    if (!message) return false
+    logError([`Failed to launch ${this.id}:`, message], LogPrefix.Steam)
     await logWriter.logError(['Launch failed:', message])
     showLaunchAborted(message)
+    return true
   }
 
   /** Tells the user when Aurelia started Steam anyway. */
@@ -1456,80 +1486,20 @@ export default class SteamGame implements Game {
     }
   }
 
-  /** Warn when synced saves are missing. */
-  private async reportIncompleteCloudSync(
-    result: AureliaCloudSyncResponse | undefined,
-    direction: 'up' | 'down',
-    logWriter: LogWriter
-  ): Promise<void> {
-    if (!result) return
-    const failed = result.failed ?? []
-    const skipped = result.skipped ?? []
-    if (!failed.length && !skipped.length) return
-
-    const title = this.getGameInfo().title || this.id
-    const details: string[] = []
-    if (failed.length) {
-      details.push(
-        `${failed.length} file(s) failed to transfer: ${failed
-          .slice(0, 3)
-          .map((f) => `${f.filename} (${f.error})`)
-          .join('; ')}`
-      )
-    }
-    if (skipped.length) {
-      const tokens = result.skipped_root_tokens ?? []
-      details.push(
-        `${skipped.length} file(s) could not be placed on disk${
-          tokens.length ? ` (unmapped root: ${tokens.join(', ')})` : ''
-        }`
-      )
-    }
-    if (result.wine_prefix) {
-      details.push(`Save prefix: ${result.wine_prefix}`)
-    }
-    const summary = details.join('\n')
-
-    logWarning(
-      [`Steam Cloud sync for ${this.id} was incomplete`, summary],
-      LogPrefix.Steam
-    )
-    await logWriter.logWarning(`Steam Cloud sync incomplete\n${summary}`)
-
-    // Only a download precedes play
-    if (direction !== 'down') return
-
-    await dialog.showMessageBox({
-      type: 'warning',
-      title: t('box.steam.cloudIncomplete.title'),
-      message: t('box.steam.cloudIncomplete.message', {
-        game: title,
-        details: summary
-      }),
-      buttons: [t('box.ok')]
-    })
-  }
-
   /**
-   * Prompt the user to keep either the Steam Cloud copy or the on-disk copy of
-   * the diverged save(s), then re-run the sync with that choice. Dismissing the
-   * prompt leaves both copies as-is (nothing is lost; it can be resolved later).
-   *
-   * Without `direction` Aurelia syncs both ways.
+   * Asks for the side of the diverged save(s) to keep. Dismissing it leaves both
+   * copies as they are, so it can still be resolved later.
    */
-  private async resolveCloudConflicts(
+  private async askWhichSaveToKeep(
     conflicts: AureliaCloudConflict[],
-    logWriter?: LogWriter,
-    direction?: 'up' | 'down'
-  ): Promise<AureliaCloudSyncResponse | undefined> {
-    const title = this.getGameInfo().title || this.id
-    const fileList = conflicts.map((c) => `• ${c.filename}`).join('\n')
+    logWriter?: LogWriter
+  ): Promise<'cloud' | 'local' | undefined> {
     const { response } = await dialog.showMessageBox({
       type: 'warning',
       title: t('box.steam.cloudConflict.title'),
       message: t('box.steam.cloudConflict.message', {
-        game: title,
-        files: fileList
+        game: this.getGameInfo().title || this.id,
+        files: conflicts.map((c) => `• ${c.filename}`).join('\n')
       }),
       buttons: [
         t('box.steam.cloudConflict.keepCloud'),
@@ -1539,40 +1509,11 @@ export default class SteamGame implements Game {
       cancelId: 2,
       defaultId: 0
     })
-
-    const resolve =
-      response === 0 ? 'cloud' : response === 1 ? 'local' : undefined
-    if (!resolve) {
-      logWarning(
-        `Steam Cloud conflict for ${this.id} left unresolved by the user`,
-        LogPrefix.Steam
-      )
-      await logWriter?.logWarning('Steam Cloud conflict left unresolved')
-      return undefined
-    }
-
-    await logWriter?.logInfo(
-      `Resolving Steam Cloud conflict: keeping ${resolve}`
-    )
-    try {
-      return await runAurelia<AureliaCloudSyncResponse>(
-        [
-          'cloud',
-          'sync',
-          this.id,
-          ...(direction ? [`--${direction}`] : []),
-          '--resolve',
-          resolve
-        ],
-        {
-          abortId: `${this.id}-cloud-resolve`,
-          logWriters: logWriter ? [logWriter] : []
-        }
-      )
-    } catch (error) {
-      warn(`Failed to resolve Steam Cloud conflict for ${this.id}`, error)
-      return undefined
-    }
+    const keep = (['cloud', 'local'] as const)[response]
+    const outcome = keep ? `resolved, keeping ${keep}` : 'left unresolved'
+    logInfo(`Steam Cloud conflict of ${this.id} ${outcome}`, LogPrefix.Steam)
+    await logWriter?.logInfo(`Steam Cloud conflict ${outcome}`)
+    return keep
   }
 
   async launch(
@@ -1630,6 +1571,9 @@ export default class SteamGame implements Game {
 
     const target = await this.resolveLaunchTarget(logWriter)
     const useWindowsSteam = isMacWindows && target?.steam_mode === 'wine'
+    const usesProton =
+      isLinux &&
+      (target ? target.platform === 'windows' : !gameInfo.is_linux_native)
     macSteamRuntimeLaunches.delete(this.id)
 
     if (useWindowsSteam) {
@@ -1646,9 +1590,6 @@ export default class SteamGame implements Game {
         )
       }
     } else {
-      const usesProton =
-        isLinux &&
-        (target ? target.platform === 'windows' : !gameInfo.is_linux_native)
       await this.applyLaunchOptions(
         gameSettings,
         wrappers,
@@ -1711,15 +1652,7 @@ export default class SteamGame implements Game {
 
         launchCleanup(prep.rpcClient)
 
-        if (res.error && !res.error.includes('signal')) {
-          logError(
-            [
-              `Failed to launch ${this.id} through the Windows Steam runtime`,
-              res.error
-            ],
-            LogPrefix.Steam
-          )
-          await this.showLaunchFailure(res, logWriter)
+        if (await this.hasLaunchFailed(res, logWriter)) {
           macSteamRuntimeLaunches.delete(this.id)
           scheduleSteamWineStop(() => macSteamRuntimeLaunches.size > 0)
           return false
@@ -1746,20 +1679,14 @@ export default class SteamGame implements Game {
         if (!launched) return false
       } else {
         const playCommand = ['play', this.id, '--json']
-        const usesProton = target
-          ? target.platform === 'windows'
-          : !gameInfo.is_linux_native
-
         if (target) {
           // Target flags pick build and Steam mode
           await logWriter.logInfo(`Launch target: ${target.id}`)
           playCommand.push(...(await this.applyPlatformPin(target, logWriter)))
         }
-        if (isLinux && usesProton) {
-          const { wineVersion } = await this.getSettings()
-          if (wineVersion?.type === 'proton' && wineVersion.bin) {
-            playCommand.push('--proton', dirname(wineVersion.bin))
-          }
+        const { wineVersion } = gameSettings
+        if (usesProton && wineVersion?.type === 'proton' && wineVersion.bin) {
+          playCommand.push('--proton', dirname(wineVersion.bin))
         }
 
         const launchOptionId = await this.resolveLaunchOptionId(
@@ -1789,14 +1716,7 @@ export default class SteamGame implements Game {
 
         launchCleanup(prep.rpcClient)
 
-        if (res.error && !res.error.includes('signal')) {
-          logError(
-            [`Failed to launch ${this.id} through Aurelia`, res.error],
-            LogPrefix.Steam
-          )
-          await this.showLaunchFailure(res, logWriter)
-          return false
-        }
+        if (await this.hasLaunchFailed(res, logWriter)) return false
         await this.reportForcedSteam(res.stdout, logWriter)
       }
     } finally {
@@ -1927,52 +1847,20 @@ export default class SteamGame implements Game {
       }
     }
     const direction = syncDirectionFromArg(arg)
-    const directionFlag = direction ? [`--${direction}`] : []
-    const pathArg = path ? ['--path', path] : []
     // Saves live in the chosen prefix
     await this.applyPrefix(await this.getSettings())
-    markCloudSyncing(this.id)
     try {
-      let syncResult = await runAurelia<AureliaCloudSyncResponse>([
-        'cloud',
-        'sync',
-        this.id,
-        ...directionFlag,
-        ...pathArg
+      const { state, message } = await this.cloudSync([
+        ...(direction ? [`--${direction}`] : []),
+        ...(path ? ['--path', path] : [])
       ])
-      if (syncResult?.status === 'conflicts' && syncResult.conflicts?.length) {
-        // Never widen the requested direction
-        syncResult =
-          (await this.resolveCloudConflicts(
-            syncResult.conflicts,
-            undefined,
-            direction
-          )) ?? syncResult
-        recordCloudSyncResult(this.id, syncResult)
-        return {
-          ...result,
-          state: 'ok',
-          output: 'Steam Cloud conflict resolved'
-        }
+      return {
+        ...result,
+        state: state === 'ok' ? 'ok' : 'incomplete',
+        output: message ?? 'Steam Cloud sync finished'
       }
-      recordCloudSyncResult(this.id, syncResult)
-      if (syncResult?.failed?.length || syncResult?.skipped?.length) {
-        const failed = syncResult.failed?.length ?? 0
-        const skipped = syncResult.skipped?.length ?? 0
-        logWarning(
-          `Steam Cloud sync for ${this.id} was incomplete: ${failed} failed, ${skipped} unplaceable`,
-          LogPrefix.Steam
-        )
-        return {
-          ...result,
-          state: 'incomplete',
-          output: 'Steam Cloud sync incomplete, some saves are missing'
-        }
-      }
-      return { ...result, state: 'ok', output: 'Steam Cloud sync finished' }
     } catch (error) {
       const message = describeError(error)
-      recordCloudSyncError(this.id, message)
       logError(
         [`Failed to sync Steam Cloud saves for ${this.id}`, message],
         LogPrefix.Steam

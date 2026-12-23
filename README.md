@@ -121,6 +121,11 @@ to keep it open next to the page.
 - The screen stays awake until the last running game ends, not the first one.
 - Two controllers no longer repeat each other's buttons, and controllers are not read
 	at all while a game has the focus.
+- When Steam refuses to start a game, the reason is shown instead of nothing.
+- A Steam cloud save conflict you dismiss stays marked as open, and is no longer
+	reported as solved.
+- Importing a backup keeps sideloaded games in the library.
+- The Epic, itch.io and Steam login windows can be used with a controller.
 - Store pages open logged in.
 - Several settings described something else than what they do. All of their texts can be
 	translated now.

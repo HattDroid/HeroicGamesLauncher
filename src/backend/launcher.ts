@@ -16,7 +16,13 @@ import {
 // This handles launching games, prefix creation etc..
 
 import i18next from 'i18next'
-import { existsSync, mkdirSync } from 'graceful-fs'
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync
+} from 'graceful-fs'
 import { join, dirname, isAbsolute } from 'path'
 
 import {
@@ -53,7 +59,6 @@ import { isOnline } from './online_monitor'
 import { showDialogBoxModalAuto } from './dialog/dialog'
 import { legendarySetup } from './storeManagers/legendary/setup'
 import { libraryManagerMap } from 'backend/storeManagers'
-import { readFileSync, writeFileSync } from 'fs'
 import { LegendaryCommand } from './storeManagers/legendary/commands'
 import { searchForExecutableOnPath } from './utils/os/path'
 import {
@@ -66,7 +71,6 @@ import { releaseForGame } from './window_suspend'
 import { sendFrontendMessage } from './ipc'
 import { getUmuPath, isUmuSupported } from './utils/compatibility_layers'
 import { extractWinePath } from './cloud_saves/paths'
-import { copyFile } from 'fs/promises'
 import { app, powerSaveBlocker } from 'electron'
 import gogPresence from './storeManagers/gog/presence'
 import { addRecentGame } from './recent_games/recent_games'
@@ -840,7 +844,7 @@ async function prepareWineLaunch(
 
       if (!existsSync(communicationDest)) {
         mkdirSync(dirname(communicationDest), { recursive: true })
-        await copyFile(galaxyCommunicationExePath, communicationDest)
+        copyFileSync(galaxyCommunicationExePath, communicationDest)
         await runWineCommand({
           commandParts: [
             'sc',
@@ -889,20 +893,13 @@ async function prepareWineLaunch(
     }
   }
 
-  if (
-    gameSettings.eacRuntime &&
-    isOnline() &&
-    !(await isInstalled('eac_runtime'))
-  ) {
-    await download('eac_runtime')
-  }
-
-  if (
-    gameSettings.battlEyeRuntime &&
-    isOnline() &&
-    !(await isInstalled('battleye_runtime'))
-  ) {
-    await download('battleye_runtime')
+  for (const [enabled, runtime] of [
+    [gameSettings.eacRuntime, 'eac_runtime'],
+    [gameSettings.battlEyeRuntime, 'battleye_runtime']
+  ] as const) {
+    if (enabled && isOnline() && !(await isInstalled(runtime))) {
+      await download(runtime)
+    }
   }
 
   const envVars = setupWineEnvVars(gameSettings, gameInfo.folder_name)
@@ -1562,9 +1559,9 @@ async function runWineCommand({
       res(response)
     })
 
-    child.on('error', (error) => {
-      console.log(error)
-    })
+    child.on('error', (error) =>
+      logError(['Could not start', bin, error], LogPrefix.Backend)
+    )
   })
 }
 
@@ -1580,46 +1577,27 @@ const commandsRunning: Record<string, Promise<ExecResult>> = {}
 let hasPowerShell: boolean | undefined
 
 function appNameFromCommandParts(commandParts: string[], runner: Runner) {
-  let appNameIndex = -1
-  let idx = -1
+  const after = (commands: string[], distance = 1) => {
+    const index = commandParts.findIndex((part) => commands.includes(part))
+    return index < 0 ? undefined : commandParts[index + distance]
+  }
 
   switch (runner) {
     case 'gog':
-      idx = commandParts.findIndex((value) => value === 'launch')
-      if (idx > -1) {
-        // for GOGdl, between `launch` and the app name there's another element
-        appNameIndex = idx + 2
-      } else {
-        // for the `download`, `repair` and `update` command it's right after
-        idx = commandParts.findIndex((value) =>
-          ['download', 'repair', 'update'].includes(value)
-        )
-        if (idx > -1) {
-          appNameIndex = idx + 1
-        }
-      }
-      break
+      // Between `launch` and the app name there's another element
+      return (
+        after(['launch'], 2) ?? after(['download', 'repair', 'update']) ?? ''
+      )
     case 'legendary':
-      // for legendary, the appName comes right after the commands
-      idx = commandParts.findIndex((value) =>
-        ['launch', 'install', 'repair', 'update'].includes(value)
-      )
-      if (idx > -1) {
-        appNameIndex = idx + 1
-      }
-      break
+      return after(['launch', 'install', 'repair', 'update']) ?? ''
     case 'nile':
-      // for nile, we pass the appName as the last command part
-      idx = commandParts.findIndex((value) =>
-        ['launch', 'install', 'update', 'verify'].includes(value)
-      )
-      if (idx > -1) {
-        appNameIndex = commandParts.length - 1
-      }
-      break
+      // The last part is the app name
+      return after(['launch', 'install', 'update', 'verify'])
+        ? commandParts.at(-1)!
+        : ''
+    default:
+      return ''
   }
-
-  return appNameIndex > -1 ? commandParts[appNameIndex] : ''
 }
 
 function buildPowerShellCommand(
@@ -1756,19 +1734,15 @@ async function callRunner(
       res({
         stdout: stdout.join(),
         stderr: stderr.join('\n'),
+        fullCommand: safeCommand,
         exitCode: code ?? undefined
       })
     })
 
-    child.on('error', (error) => {
-      rej(error)
-    })
+    child.on('error', rej)
   })
 
   promise = promise
-    .then(({ stdout, stderr, exitCode }) => {
-      return { stdout, stderr, fullCommand: safeCommand, exitCode }
-    })
     .catch((error) => {
       if (abortController.signal.aborted) {
         logInfo(['Abort command', `"${safeCommand}"`], runner.logPrefix)
@@ -1788,7 +1762,12 @@ async function callRunner(
         runner.logPrefix
       )
 
-      return { stdout: '', stderr: `${error}`, fullCommand: safeCommand, error }
+      return {
+        stdout: '',
+        stderr: `${error}`,
+        fullCommand: safeCommand,
+        error: String(error.message ?? error)
+      }
     })
     .finally(() => {
       // remove from list when done

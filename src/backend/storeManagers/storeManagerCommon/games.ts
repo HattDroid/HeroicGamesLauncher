@@ -35,8 +35,6 @@ import {
 } from '../../utils/aborthandler/aborthandler'
 import { BrowserWindow, dialog, Menu, shell } from 'electron'
 import {
-  moveOnUnix,
-  moveOnWindows,
   sendGameStatusUpdate,
   sendProgressUpdate
 } from 'backend/utils'
@@ -94,23 +92,6 @@ export function logGamesList(
   void getRunnerLogWriter(runner).logInfo(
     `Games List:\n${lines.join('\n')}\n\nTotal: ${lines.length}\n`
   )
-}
-
-export async function moveGameFiles(
-  gameInfo: GameInfo,
-  newInstallPath: string,
-  logPrefix: LogPrefix
-) {
-  logInfo(`Moving ${gameInfo.title} to ${newInstallPath}`, logPrefix)
-  const move = isWindows ? moveOnWindows : moveOnUnix
-  const result = await move(newInstallPath, gameInfo)
-  if (result.status === 'error') {
-    logError(
-      ['Error moving', gameInfo.title, 'to', newInstallPath, result.error],
-      logPrefix
-    )
-  }
-  return result
 }
 
 const readNumber = (data: string, pattern: RegExp) => {

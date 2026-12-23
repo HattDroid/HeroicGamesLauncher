@@ -4,47 +4,29 @@ import {
   Globe,
   Info,
   Link as LinkIcon,
-  RefreshCw,
-  X
+  RefreshCw
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button, Icon } from 'frontend/components/UI'
+import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import ContextProvider from 'frontend/state/ContextProvider'
 
 export function LoginModal({
+  title,
   onClose,
-  className = '',
+  className,
   children
 }: {
+  title: string
   onClose: () => void
   className?: string
   children: ReactNode
 }) {
-  const { t } = useTranslation('login')
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [onClose])
-
   return (
-    <div className="SIDLoginModal" role="dialog" aria-modal="true">
-      <span className="backdrop" onClick={onClose}></span>
-      <div className={`sid-modal ${className}`}>
-        <button
-          className="sid-modal__close"
-          onClick={onClose}
-          aria-label={t('button.close')}
-          type="button"
-        >
-          <Icon glyph={X} size="sm" />
-        </button>
-        {children}
-      </div>
-    </div>
+    <Modal onClose={onClose} showCloseButton className={className}>
+      <ModalHeader>{title}</ModalHeader>
+      <ModalContent className="loginDialog">{children}</ModalContent>
+    </Modal>
   )
 }
 
@@ -94,9 +76,8 @@ function KeyLogin({
   }
 
   return (
-    <LoginModal onClose={onClose}>
+    <LoginModal title={t('welcome')} onClose={onClose}>
       <div className="loginInstructions">
-        <strong>{t('welcome')}</strong>
         {children(
           <div className="login-link">
             <span className="login-link__url">{url}</span>

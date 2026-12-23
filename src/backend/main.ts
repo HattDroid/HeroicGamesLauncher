@@ -11,6 +11,7 @@ import {
   DiskSpaceData,
   GameStatus,
   MoveGameOutcome,
+  Runner,
   StatusPromise,
   ToolArgs,
   ValidGamepadAction,
@@ -688,8 +689,6 @@ addHandler('runWineCommand', async (e, args) => {
   return runWineCommand(rest)
 })
 
-/// IPC handlers begin here.
-
 addHandler('checkGameUpdates', async (): Promise<string[]> => {
   let oldGames: string[] = []
   const { autoUpdateGames } = GlobalConfig.get().getSettings()
@@ -771,18 +770,16 @@ addListener('createNewWindow', (e, url) => {
 
 addHandler('isGameAvailable', async (e, args) => {
   const { appName, runner } = args
-  return libraryManagerMap[runner].getGame(appName).isGameAvailable()
+  return getGame(appName, runner).isGameAvailable()
 })
 
+// A GOG game can be asked for as an Epic one, before it is known to be from GOG
+const isMissingEpicGame = (appName: string, runner: Runner) =>
+  runner === 'legendary' && !libraryManagerMap[runner].hasGame(appName)
+
 addHandler('getGameInfo', async (event, appName, runner) => {
-  // Fastpath since we sometimes have to request info for a GOG game as Legendary because we don't know it's a GOG game yet
-  if (
-    runner === 'legendary' &&
-    !libraryManagerMap['legendary'].hasGame(appName)
-  ) {
-    return null
-  }
-  const tempGameInfo = libraryManagerMap[runner].getGame(appName).getGameInfo()
+  if (isMissingEpicGame(appName, runner)) return null
+  const tempGameInfo = getGame(appName, runner).getGameInfo()
   // The game managers return an empty object if they couldn't fetch the game
   // info, since most of the backend assumes getting it can never fail (and
   // an empty object is a little easier to work with than `null`)
@@ -800,19 +797,13 @@ addHandler(
 )
 
 addHandler('getExtraInfo', async (event, appName, runner, lang) => {
-  // Fastpath since we sometimes have to request info for a GOG game as Legendary because we don't know it's a GOG game yet
-  if (
-    runner === 'legendary' &&
-    !libraryManagerMap['legendary'].hasGame(appName)
-  ) {
-    return null
-  }
-  return libraryManagerMap[runner].getGame(appName).getExtraInfo(lang)
+  if (isMissingEpicGame(appName, runner)) return null
+  return getGame(appName, runner).getExtraInfo(lang)
 })
 
 addHandler('getGameSettings', async (event, appName, runner) => {
   try {
-    return await libraryManagerMap[runner].getGame(appName).getSettings()
+    return await getGame(appName, runner).getSettings()
   } catch (error) {
     logError(error, LogPrefix.Backend)
     return null
@@ -904,13 +895,10 @@ addHandler('loginSteamQr', async () => {
   return login
 })
 
-addListener('cancelSteamQrLogin', () => {
-  SteamUser.cancelQrLogin()
-})
-
-addListener('submitSteamGuardCode', (_e, code) => {
+addListener('cancelSteamQrLogin', () => SteamUser.cancelQrLogin())
+addListener('submitSteamGuardCode', (_e, code) =>
   SteamUser.submitGuardCode(code)
-})
+)
 
 addHandler('getSteamUserInfo', async () => SteamUser.getUserDetails())
 
@@ -987,18 +975,15 @@ addHandler('repair', async (event, appName, runner) => {
     return
   }
 
-  sendGameStatusUpdate({
-    appName,
-    runner,
-    status: 'repairing'
-  })
+  sendGameStatusUpdate({ appName, runner, status: 'repairing' })
 
-  const { title } = libraryManagerMap[runner].getGame(appName).getGameInfo()
+  const { title } = getGame(appName, runner).getGameInfo()
 
   try {
-    const { error, stderr, stdout, abort } = await libraryManagerMap[runner]
-      .getGame(appName)
-      .repair()
+    const { error, stderr, stdout, abort } = await getGame(
+      appName,
+      runner
+    ).repair()
     if (error) throw new Error(error)
     // Some stores only tell what went wrong
     if (!abort && !stdout && stderr) throw new Error(stderr)
@@ -1007,18 +992,11 @@ addHandler('repair', async (event, appName, runner) => {
       logInfo('Finished repairing', LogPrefix.Backend)
     }
   } catch (error) {
-    notify({
-      title,
-      body: i18next.t('notify.error.reparing')
-    })
+    notify({ title, body: i18next.t('notify.error.reparing') })
     logError(error, LogPrefix.Backend)
   }
 
-  sendGameStatusUpdate({
-    appName,
-    runner,
-    status: 'done'
-  })
+  sendGameStatusUpdate({ appName, runner, status: 'done' })
 })
 
 const isInside = (folder: string, parent: string) => {
@@ -1032,74 +1010,56 @@ addHandler(
     event,
     { appName, path, runner, restartSteam, unify }
   ): Promise<MoveGameOutcome> => {
-    sendGameStatusUpdate({
-      appName,
-      runner,
-      status: 'moving'
-    })
+    sendGameStatusUpdate({ appName, runner, status: 'moving' })
 
-    const { title, install } = libraryManagerMap[runner]
-      .getGame(appName)
-      .getGameInfo()
+    const game = getGame(appName, runner)
+    const { title, install } = game.getGameInfo()
     notify({ title, body: i18next.t('notify.moving') })
 
     const outcome: MoveGameOutcome = {}
-
-    const onMoveError = (error: string) => {
-      notify({
-        title,
-        body: i18next.t('notify.error.move')
+    try {
+      // Moving into the current folder would delete all files with it
+      if (install.install_path && isInside(path, install.install_path)) {
+        throw new Error(
+          `New install path (${path}) cannot be inside the current install path (${install.install_path}).`
+        )
+      }
+      const result: InstallResult = await game.moveInstall(path, {
+        restartSteam,
+        unify
       })
-
+      if (result.status === 'done') {
+        outcome.warnings = result.warnings
+        notify({ title, body: i18next.t('notify.moved') })
+        logInfo(`Finished moving ${appName} to ${path}.`, LogPrefix.Backend)
+      } else if (
+        result.status === 'error' &&
+        runner === 'steam' &&
+        // A retry already chose; fail then.
+        !unify &&
+        isDuplicateInstallError(result.error, result.kind)
+      ) {
+        // Not a failure: the frontend asks which copy to keep.
+        outcome.duplicate = true
+      } else if (result.status === 'error') {
+        throw new Error(result.error)
+      }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      notify({ title, body: i18next.t('notify.error.move') })
       logError(
-        `Error while moving ${appName} to ${path}: ${error}`,
+        `Error while moving ${appName} to ${path}: ${message}`,
         LogPrefix.Backend
       )
-
       showDialogBoxModalAuto({
         event,
         title: i18next.t('box.error.title'),
-        message: i18next.t('box.error.moving', { error }),
+        message: i18next.t('box.error.moving', { error: message }),
         type: 'ERROR'
       })
     }
 
-    if (install.install_path && isInside(path, install.install_path)) {
-      // we don't want to move a game in a subfolder of the current install directory
-      // it will cause all game files to be deleted since moving moves all files to the
-      // new directory and deletes the old one
-      onMoveError(
-        `New install path (${path}) cannot be inside the current install path (${install.install_path}).`
-      )
-    } else {
-      const moveRes: InstallResult = await libraryManagerMap[runner]
-        .getGame(appName)
-        .moveInstall(path, { restartSteam, unify })
-      if (
-        moveRes.status === 'error' &&
-        runner === 'steam' &&
-        // A retry already chose; fail then.
-        !unify &&
-        isDuplicateInstallError(moveRes.error, moveRes.kind)
-      ) {
-        // Not a failure: the frontend asks which copy to keep.
-        outcome.duplicate = true
-      } else if (moveRes.status === 'error') {
-        onMoveError(moveRes.error!)
-      }
-
-      if (moveRes.status === 'done') {
-        outcome.warnings = moveRes.warnings
-        notify({ title, body: i18next.t('notify.moved') })
-        logInfo(`Finished moving ${appName} to ${path}.`, LogPrefix.Backend)
-      }
-    }
-
-    sendGameStatusUpdate({
-      appName,
-      runner,
-      status: 'done'
-    })
+    sendGameStatusUpdate({ appName, runner, status: 'done' })
     return outcome
   }
 )
@@ -1131,28 +1091,16 @@ addHandler(
       }
     }
 
-    const { title } = libraryManagerMap[runner].getGame(appName).getGameInfo()
-    sendGameStatusUpdate({
-      appName,
-      runner,
-      status: 'importing'
-    })
+    const { title } = getGame(appName, runner).getGameInfo()
+    sendGameStatusUpdate({ appName, runner, status: 'importing' })
 
     const abortMessage = () => {
-      notify({
-        title,
-        body: i18next.t('notify.import.failed')
-      })
-      sendGameStatusUpdate({
-        appName,
-        runner,
-        status: 'done'
-      })
+      notify({ title, body: i18next.t('notify.import.failed') })
+      sendGameStatusUpdate({ appName, runner, status: 'done' })
     }
 
     try {
-      const { abort, error } = await libraryManagerMap[runner]
-        .getGame(appName)
+      const { abort, error } = await getGame(appName, runner)
         .importGame(path, platform)
       if (abort || error) {
         abortMessage()
@@ -1174,15 +1122,8 @@ addHandler(
       })
     }
 
-    notify({
-      title,
-      body: i18next.t('notify.install.imported')
-    })
-    sendGameStatusUpdate({
-      appName,
-      runner,
-      status: 'done'
-    })
+    notify({ title, body: i18next.t('notify.install.imported') })
+    sendGameStatusUpdate({ appName, runner, status: 'done' })
     logInfo(`imported ${title}`, LogPrefix.Backend)
     return { status: 'done' }
   }
@@ -1190,7 +1131,7 @@ addHandler(
 
 addHandler('kill', async (event, appName, runner) => {
   callAbortController(appName)
-  return libraryManagerMap[runner].getGame(appName).stop()
+  return getGame(appName, runner).stop()
 })
 
 addHandler('changeInstallPath', async (event, { appName, path, runner }) => {
@@ -1271,12 +1212,11 @@ addHandler('syncSaves', async (event, { arg = '', path, appName, runner }) => {
   await refreshSavePathsIfConfigurationChanged(appName, runner)
   if (runner === 'legendary') {
     path =
-      (await libraryManagerMap[runner].getGame(appName).getSettings())
+      (await getGame(appName, runner).getSettings())
         .savesPath || path
   }
 
-  const result = await libraryManagerMap[runner]
-    .getGame(appName)
+  const result = await getGame(appName, runner)
     .syncSaves(arg, path)
   logInfo(result.output, LogPrefix.Backend)
   return result
@@ -1289,7 +1229,7 @@ addHandler('getSaveBackupPath', async (event, appName) =>
 )
 
 addHandler('restoreSaveBackup', async (event, appName, runner, backupId) => {
-  const game = libraryManagerMap[runner].getGame(appName)
+  const game = getGame(appName, runner)
   const { title } = game.getGameInfo()
   const settings = await game.getSettings()
   const currentLocations =
@@ -1451,64 +1391,36 @@ addListener('setGameMetadataOverride', (e, args) => {
 })
 
 addHandler('isNative', (e, { appName, runner }) => {
-  return libraryManagerMap[runner].getGame(appName).isNative()
+  return getGame(appName, runner).isNative()
 })
 
 addHandler('pathExists', async (e, path: string) => {
   return existsSync(path)
 })
 
-addListener('processShortcut', async (e, combination: string) => {
-  const mainWindow = getMainWindow()
+const shortcuts: Record<string, () => void> = {
+  'ctrl+r': () => getMainWindow()?.reload(),
+  'ctrl+q': () => void handleExit(),
+  'ctrl+k': () => sendFrontendMessage('openScreen', '/settings/general'),
+  'ctrl+j': () => sendFrontendMessage('openScreen', '/download-manager'),
+  'ctrl+l': () => sendFrontendMessage('openScreen', '/library'),
+  'ctrl+shift+i': () => getMainWindow()?.webContents.openDevTools()
+}
+addListener('processShortcut', (e, combination) => shortcuts[combination]?.())
 
-  switch (combination) {
-    // hotkey to reload the app
-    case 'ctrl+r':
-      mainWindow?.reload()
-      break
-    // hotkey to quit the app
-    case 'ctrl+q':
-      handleExit()
-      break
-    // hotkey to open the settings on frontend
-    case 'ctrl+k':
-      sendFrontendMessage('openScreen', '/settings/general')
-      break
-    // hotkey to open the downloads screen on frontend
-    case 'ctrl+j':
-      sendFrontendMessage('openScreen', '/download-manager')
-      break
-    // hotkey to open the library screen on frontend
-    case 'ctrl+l':
-      sendFrontendMessage('openScreen', '/library')
-      break
-    case 'ctrl+shift+i':
-      mainWindow?.webContents?.openDevTools()
-      break
+addHandler('getPlaytimeFromRunner', async (e, runner, appName) => {
+  if (GlobalConfig.get().getSettings().disablePlaytimeSync) return
+  switch (runner) {
+    case 'gog':
+      return libraryManagerMap[runner].getGame(appName).getGOGPlaytime()
+    case 'itchio':
+      return libraryManagerMap[runner].getItchioPlaytime(appName)
+    case 'legendary':
+      return libraryManagerMap[runner].getEpicPlaytime(appName)
+    default:
+      return
   }
 })
-
-addHandler(
-  'getPlaytimeFromRunner',
-  async (e, runner, appName): Promise<number | undefined> => {
-    const { disablePlaytimeSync } = GlobalConfig.get().getSettings()
-    if (disablePlaytimeSync) {
-      return
-    }
-    if (runner === 'gog') {
-      return libraryManagerMap[runner].getGame(appName).getGOGPlaytime()
-    }
-    if (runner === 'itchio') {
-      return libraryManagerMap['itchio'].getItchioPlaytime(appName)
-    }
-
-    if (runner === 'legendary') {
-      return libraryManagerMap[runner].getEpicPlaytime(appName)
-    }
-
-    return
-  }
-)
 
 addHandler('getPrivateBranchPassword', (e, appName) =>
   libraryManagerMap['gog'].getGame(appName).getBranchPassword()
@@ -1538,9 +1450,6 @@ addHandler('wine.isValidVersion', async (e, wineVersion: WineInstallation) =>
   t('box.error.generic.message')
  */
 
-/*
- * INSERT OTHER IPC HANDLERS HERE
- */
 import './ipc_handlers'
 import './progress_bar'
 import './storeManagers/steam/ipc_handler'

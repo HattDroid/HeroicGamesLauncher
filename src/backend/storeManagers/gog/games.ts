@@ -11,7 +11,8 @@ import {
   sendGameStatusUpdate,
   getPathDiskSize,
   getCometBin,
-  axiosClient
+  axiosClient,
+  moveGame
 } from '../../utils'
 import {
   ExtraInfo,
@@ -81,7 +82,6 @@ import {
   DownloadProgress,
   getAppSettings,
   missingGameInfo,
-  moveGameFiles,
   prepareStoreLaunch
 } from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
@@ -634,11 +634,7 @@ export default class GOGGame implements Game {
   ): Promise<{ status: 'done' } | { status: 'error'; error: string }> {
     const gameInfo = this.getGameInfo()
     const gameConfig = await this.getSettings()
-    const moveResult = await moveGameFiles(
-      gameInfo,
-      newInstallPath,
-      LogPrefix.Gog
-    )
+    const moveResult = await moveGame(newInstallPath, gameInfo)
     if (moveResult.status === 'error') return moveResult
 
     await libraryManagerMap['gog'].changeGameInstallPath(

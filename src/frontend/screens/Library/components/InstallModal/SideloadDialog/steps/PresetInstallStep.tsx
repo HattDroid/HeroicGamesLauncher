@@ -151,7 +151,7 @@ export default function PresetInstallStep({
         {status(
           LoaderCircle,
           t('sideload.presets.running.title', { title: presetTitle }),
-          'spinner'
+          'lucide-spin'
         )}
         <p className="sideloadPresetInstall__hint">
           {t('sideload.presets.running.description', { title: presetTitle })}

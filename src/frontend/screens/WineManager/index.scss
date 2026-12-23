@@ -25,8 +25,12 @@
   margin-bottom: var(--space-2xl-fixed);
 }
 
-.WineManager__panel .Table {
-  --table-radius: var(--radius-sm);
+.WineManager__panel .Table__headCell:first-child {
+  border-start-start-radius: var(--radius-sm);
+}
+
+.WineManager__panel .Table__headCell:last-child {
+  border-start-end-radius: var(--radius-sm);
 }
 
 .WineManager__version {

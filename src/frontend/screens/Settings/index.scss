@@ -1,31 +1,22 @@
 .Settings {
   display: flex;
-  flex-wrap: nowrap;
-  justify-content: flex-start;
-  grid-template-columns: 1fr 5fr;
-  width: 100%;
-  border-radius: var(--radius-sm);
+  align-items: flex-start;
   grid-area: content;
   position: relative;
-  padding: var(--space-3xl-fixed) clamp(16px, 4vw, 48px);
+  width: 100%;
   padding-block: var(--space-lg) var(--space-5xl-fixed);
   padding-inline: clamp(16px, 2.5vw, 32px);
-  margin-bottom: 0;
-  align-items: flex-start;
 }
 
-.Settings .Field,
-.Accessibility .Field,
-.InstallModal__dialog .Field,
-.ModifyInstall__dialog .Field {
-  padding: var(--space-md) 0px;
+:is(.Settings, .Accessibility, .InstallModal__dialog, .ModifyInstall__dialog)
+  .Field {
+  padding: var(--space-md) 0;
   width: 100%;
 }
 
-.Settings .Field label,
-.Accessibility .Field label,
-.InstallModal__dialog .Field label,
-.ModifyInstall__dialog .Field label {
+:is(.Settings, .Accessibility, .InstallModal__dialog, .ModifyInstall__dialog)
+  .Field
+  label {
   cursor: default;
   margin-bottom: var(--space-md);
   font-size: var(--text-md);
@@ -75,26 +66,6 @@ body:has(.settingsWrapper) {
   color: var(--text-secondary);
 }
 
-.warning {
-  color: var(--status-warning);
-  font-size: var(--text-md);
-  width: 100%;
-  max-width: 513px;
-  white-space: break-spaces;
-  padding-top: var(--space-3xs);
-  font-weight: bold;
-}
-
-.error {
-  color: var(--danger);
-  font-size: var(--text-md);
-  width: 100%;
-  max-width: 513px;
-  white-space: break-spaces;
-  padding-top: var(--space-3xs);
-  font-weight: bold;
-}
-
 a {
   cursor: pointer;
 }
@@ -108,8 +79,6 @@ a {
 }
 
 .addRemoveSvgButtons button {
-  min-width: none;
-  max-width: none;
   margin: 0;
 }
 
@@ -261,7 +230,6 @@ a {
   }
 
   .settingsSidebar {
-    top: var(--settings-sticky-header, var(--settings-header-block));
     background: var(--body-background);
     padding-block-end: var(--space-2xs-fixed);
   }
@@ -275,11 +243,6 @@ a {
     padding-inline: var(--space-sm-fixed);
     font-size: var(--body-md);
   }
-}
-
-.Settings .settingsWrapper > .BackButton {
-  position: static;
-  align-self: flex-start;
 }
 
 .Settings .headerTitle {
@@ -303,8 +266,7 @@ a {
    the vertical rhythm and a very subtle, theme-adaptive divider (a low-alpha
    mix of the panel text colour). Components that already draw their own box,
    like Alert, keep their own padding and border. */
-.Settings .SettingsCard__body > *:not(.Alert),
-.settingsDialogContent .SettingsCard__body > *:not(.Alert) {
+:is(.Settings, .settingsDialogContent) .SettingsCard__body > *:not(.Alert) {
   padding-block: 20px;
   margin: 0;
   width: 100%;
@@ -312,24 +274,20 @@ a {
   border-bottom: 1px solid color-mix(in oklab, var(--on-panel) 7%, transparent);
 }
 
-.Settings .SettingsCard__body > *:not(.Alert):first-child,
-.settingsDialogContent .SettingsCard__body > *:not(.Alert):first-child {
+:is(.Settings, .settingsDialogContent) .SettingsCard__body > *:not(.Alert):first-child {
   padding-top: 0;
 }
 
-.Settings .SettingsCard__body > *:not(.Alert):last-child,
-.settingsDialogContent .SettingsCard__body > *:not(.Alert):last-child {
+:is(.Settings, .settingsDialogContent) .SettingsCard__body > *:not(.Alert):last-child {
   padding-bottom: 0;
   border-bottom: none;
 }
 
-.Settings .SettingsCard__body > .Alert,
-.settingsDialogContent .SettingsCard__body > .Alert {
+:is(.Settings, .settingsDialogContent) .SettingsCard__body > .Alert {
   margin-block-end: var(--space-md-fixed);
 }
 
-.Settings .SettingsCard__body > .Alert:last-child,
-.settingsDialogContent .SettingsCard__body > .Alert:last-child {
+:is(.Settings, .settingsDialogContent) .SettingsCard__body > .Alert:last-child {
   margin-block-end: 0;
 }
 
@@ -366,16 +324,8 @@ a {
   color: var(--on-panel);
 }
 
-.SettingsCard .Field.selectFieldWrapper > label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.SettingsCard .Field.selectFieldWrapper > label:not(.SettingRow__label) {
   margin: 0;
-  font-family: var(--primary-font-family);
-  font-size: var(--body-md);
-  font-weight: var(--regular);
-  line-height: var(--leading-snug);
-  color: var(--on-panel);
 }
 
 .SettingsCard label.settingsSectionTitle {
@@ -404,10 +354,7 @@ a {
 
 /* --- settings tabs: consistent width and rhythm --- */
 
-.Settings .settingsWrapper > div,
-.Settings .settingsWrapper > section,
-.Settings .settingsPane > div,
-.Settings .settingsPane > section {
+.Settings :is(.settingsWrapper, .settingsPane) > :is(div, section) {
   width: 100%;
 }
 
@@ -430,52 +377,12 @@ a {
   background: var(--body-background);
 }
 
-.Settings .systeminfo h3,
-.Settings .systeminfo h5 {
-  margin: 0 0 var(--space-xs);
-  color: var(--on-panel);
-}
-
-.Settings .systeminfo {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-}
-
 .Settings [role='tabpanel'] {
   margin-block-start: var(--space-xs);
 }
 
 .Settings [role='tabpanel']:empty {
   display: none;
-}
-
-.Settings .systeminfo hr {
-  border: none;
-  border-top: 1px solid var(--panel-divider);
-  margin-block: var(--space-md);
-}
-
-.Settings .systeminfo .infoBox h3,
-.Settings .systeminfo .infoBox h4,
-.Settings .systeminfo .infoBox h5 {
-  margin: 0 0 var(--space-xs);
-  font-size: var(--text-lg);
-  font-weight: var(--semibold);
-  color: var(--on-panel);
-}
-
-.Settings .systeminfo .infoBox p,
-.Settings .systeminfo .infoBox span {
-  color: var(--on-panel-muted);
-  line-height: 1.6;
-}
-
-/* --- log page --- */
-
-.Settings .settingsWrapper > p,
-.Settings .settingsPane > p {
-  max-width: none;
 }
 
 /* --- sliders --- */
@@ -750,8 +657,6 @@ details {
 }
 
 .systeminfo {
-  width: 100%;
-
   .systeminfo__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -770,20 +675,14 @@ details {
     align-items: center;
   }
 
-  .logo {
-    height: 48px;
-    width: auto;
-  }
-
+  .logo,
   .zero-icon {
     height: 48px;
     width: auto;
   }
 
-  .fillWithThemeColor {
-    path {
-      fill: currentColor !important;
-    }
+  .fillWithThemeColor path {
+    fill: currentColor !important;
   }
 }
 
@@ -845,7 +744,6 @@ details {
   justify-content: space-between;
   align-items: center;
   gap: var(--space-md-fixed);
-  margin-bottom: 0;
 }
 
 .env-vars-title {
@@ -942,7 +840,6 @@ details {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm-fixed);
-  margin-top: 0;
   padding: var(--space-md-fixed);
   border-radius: var(--radius-sm);
   background: var(--panel-background);
@@ -1006,8 +903,6 @@ details {
   display: flex;
   flex-direction: column;
 }
-
-/* rows are direct children of the settings card, so it draws the dividers */
 
 .detectedControllers__id {
   font-family: monospace;

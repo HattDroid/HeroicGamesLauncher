@@ -38,7 +38,7 @@ const SettingsButton = ({ gameInfo }: SettingsButtonProps) => {
     <Tooltip content={label}>
       <Button
         variant="ghost"
-        className="settings-icon settingsIcon"
+        className="settings-icon"
         aria-label={label}
         onClick={() => openGameSettingsModal(gameInfo)}
         icon={<Icon glyph={Settings} size="lg" />}

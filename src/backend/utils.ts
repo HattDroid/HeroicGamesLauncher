@@ -896,198 +896,117 @@ function findMoveProblem(source: string, destination: string) {
   return
 }
 
-export async function moveOnWindows(
+/** Moves the folder of a game into another one, keeping its name */
+export async function moveGame(
   newInstallPath: string,
   gameInfo: GameInfo
 ): Promise<MoveResult> {
-  const {
-    install: { install_path },
-    title
-  } = gameInfo
-
-  if (!install_path) {
-    return { status: 'error', error: 'No install path found' }
-  }
+  const { install_path } = gameInfo.install
+  if (!install_path) return { status: 'error', error: 'No install path found' }
+  logInfo(`Moving ${gameInfo.title} to ${newInstallPath}`, LogPrefix.Backend)
 
   const destination = join(newInstallPath, basename(install_path))
-  const problem = findMoveProblem(install_path, destination)
-  if (problem) return { status: 'error', error: problem }
-
-  let currentFile = ''
-
-  // move using robocopy and show progress of the current file being copied
-  const { code, stderr } = await spawnAsync(
-    'robocopy',
-    [install_path, destination, '/MOVE', '/E', '/NJH', '/NJS', '/NDL'],
-    { stdio: 'pipe' },
-    (data) => {
-      let percent = 0
-      const percentMatch = data.match(/(\d+)(?:\.\d+)?%/)?.[1]
-      if (percentMatch) percent = Number(percentMatch)
-
-      const filenameMatch = data.match(/([\w.:\\]+)$/)?.[1]
-      if (filenameMatch) currentFile = filenameMatch
-
-      sendFrontendMessage('progressUpdate', {
-        appName: gameInfo.app_name,
-        runner: gameInfo.runner,
-        status: 'moving',
-        progress: {
-          percent,
-          file: currentFile,
-          // FIXME: Robocopy does not report bytes moved / an ETA, so we have to
-          //        leave these blank for now
-          bytes: undefined,
-          eta: ''
-        }
-      })
-    }
-  )
-  // Robocopy uses the codes below 8 to tell what it did, all of them are fine
-  if (code === null || code >= 8) {
-    const reason = stderr.trim() || `robocopy exited with ${code ?? 'a signal'}`
-    logError([`Error moving ${title}`, reason], LogPrefix.Backend)
-    return {
-      status: 'error',
-      error: `${reason}. Some files may already be in ${destination}`
-    }
-  }
-  logInfo(`Finished Moving ${title}`, LogPrefix.Backend)
-  return { status: 'done', installPath: destination }
-}
-
-export async function moveOnUnix(
-  newInstallPath: string,
-  gameInfo: GameInfo
-): Promise<MoveResult> {
-  const {
-    install: { install_path },
-    title
-  } = gameInfo
-  if (!install_path) {
-    return { status: 'error', error: 'No install path found' }
-  }
-
-  const destination = join(newInstallPath, basename(install_path))
-
-  const problem = findMoveProblem(install_path, destination)
-  if (problem) return { status: 'error', error: problem }
-
-  let currentFile = ''
-
-  let rsyncExists = false
-  try {
-    await execAsync('which rsync')
-    rsyncExists = true
-  } catch (error) {
-    logError(error, LogPrefix.Gog)
-  }
-  if (rsyncExists) {
-    const origin = install_path + '/'
-    logInfo(
-      `moving command: rsync --archive --compress --no-human-readable --info=name,progress ${origin} ${destination} `,
-      LogPrefix.Backend
-    )
-    const { code, stderr } = await spawnAsync(
-      'rsync',
-      [
-        '--archive',
-        '--compress',
-        '--no-human-readable',
-        '--info=name,progress',
-        origin,
-        destination
-      ],
-      { stdio: 'pipe' },
-      (data) => {
-        let percent = 0
-        let eta = ''
-        let bytes = 0
-
-        // Multiple output lines might be buffered into a single `data`, so
-        // we have to iterate over every line (we can't just look at the last
-        // one since that might skip new files)
-        for (const outLine of data.trim().split('\n')) {
-          // Rsync outputs either the file currently being transferred or a
-          // progress report. To know which one of those `outLine` is, we check
-          // if it includes a %, :, and starts with a space
-          // If all of these aren't the case, it's *most likely* a filename
-          // FIXME: This is pretty hacky, but I don't see an obvious way to
-          //        "divide" the two output types other than that
-          const isFilenameOutput =
-            !outLine.includes('%') &&
-            !outLine.includes(':') &&
-            !outLine.startsWith(' ')
-
-          if (isFilenameOutput) {
-            // If we have a filename output, set `lastFile` and reset all
-            // other metrics. Either there'll be a progress update in the next
-            // line of `data`, or we've just started copying and thus start at 0
-            currentFile = outLine
-            percent = 0
-            eta = ''
-            bytes = 0
-          } else {
-            // If we got the progress update, try to read out the bytes, ETA and
-            // percent
-            const bytesMatch = outLine.match(/^\s+(\d+)/)?.[1]
-            const etaMatch = outLine.match(/(\d+:\d{2}:\d{2})/)?.[1]
-            const percentMatch = outLine.match(/(\d+)%/)?.[1]
-            if (bytesMatch) bytes = Number(bytesMatch) / 1024 ** 2
-            if (etaMatch) eta = etaMatch
-            if (percentMatch) percent = Number(percentMatch)
-          }
-        }
-
+  const problem =
+    findMoveProblem(install_path, destination) ??
+    (await (isWindows ? moveOnWindows : moveOnUnix)(
+      install_path,
+      destination,
+      (progress) =>
         sendFrontendMessage('progressUpdate', {
           appName: gameInfo.app_name,
           runner: gameInfo.runner,
           status: 'moving',
-          progress: {
-            percent,
-            eta,
-            bytes,
-            file: currentFile
-          }
+          progress
         })
-      }
-    )
-    // The copy leaves the source untouched, so a failure can return here with
-    // the game still installed and playable. Only a zero exit code with a
-    // destination on disk may reach the rm below.
-    if (code !== 0) {
-      const reason = (
-        stderr || `rsync exited with ${code ?? 'a signal'}`
-      ).trim()
-      logError([`Error moving ${title}`, reason], LogPrefix.Backend)
-      return {
-        status: 'error',
-        error: `${reason}. A partial copy may be in ${destination}`
-      }
-    }
-
-    if (!existsSync(destination)) {
-      const reason = `rsync finished but ${destination} is missing`
-      logError([`Error moving ${title}`, reason], LogPrefix.Backend)
-      return { status: 'error', error: reason }
-    }
-
-    logInfo(`Finished Moving ${title}`, LogPrefix.Backend)
-    // remove the old install path
-    await spawnAsync('rm', ['-rf', install_path])
-  } else {
-    const { code, stderr } = await spawnAsync('mv', [
-      '-f',
-      install_path,
-      destination
-    ])
-    if (code !== 0 || !existsSync(destination)) {
-      const reason = stderr || `mv exited with ${code ?? 'a signal'}`
-      logError([`Error moving ${title}`, reason], LogPrefix.Backend)
-      return { status: 'error', error: reason }
-    }
+    ))
+  if (problem) {
+    logError([`Error moving ${gameInfo.title}:`, problem], LogPrefix.Backend)
+    return { status: 'error', error: problem }
   }
+  logInfo(`Finished Moving ${gameInfo.title}`, LogPrefix.Backend)
   return { status: 'done', installPath: destination }
+}
+
+type MoveFunction = (
+  source: string,
+  destination: string,
+  onProgress: (progress: NonNullable<GameStatus['progress']>) => void
+) => Promise<string | undefined>
+
+const moveOnWindows: MoveFunction = async (source, destination, onProgress) => {
+  let file = ''
+  const { code, stderr } = await spawnAsync(
+    'robocopy',
+    [source, destination, '/MOVE', '/E', '/NJH', '/NJS', '/NDL'],
+    { stdio: 'pipe' },
+    (data) => {
+      file = data.match(/([\w.:\\]+)$/)?.[1] ?? file
+      // Robocopy does not report the bytes moved or an ETA
+      const percent = Number(data.match(/(\d+)(?:\.\d+)?%/)?.[1] ?? 0)
+      onProgress({ percent, file, bytes: undefined, eta: '' })
+    }
+  )
+  // Robocopy uses the codes below 8 to tell what it did, all of them are fine
+  if (code !== null && code < 8) return
+  const reason = stderr.trim() || `robocopy exited with ${code ?? 'a signal'}`
+  return `${reason}. Some files may already be in ${destination}`
+}
+
+const moveOnUnix: MoveFunction = async (source, destination, onProgress) => {
+  const hasRsync = await execAsync('which rsync').then(
+    () => true,
+    () => false
+  )
+  if (!hasRsync) {
+    const { code, stderr } = await spawnAsync('mv', ['-f', source, destination])
+    return code === 0 && existsSync(destination)
+      ? undefined
+      : stderr || `mv exited with ${code ?? 'a signal'}`
+  }
+
+  let file = ''
+  const { code, stderr } = await spawnAsync(
+    'rsync',
+    [
+      '--archive',
+      '--no-human-readable',
+      '--info=name,progress',
+      source + '/',
+      destination
+    ],
+    { stdio: 'pipe' },
+    (data) => {
+      let progress = { percent: 0, eta: '', bytes: 0 }
+      // One `data` can have several lines: names of the files being copied and
+      // the progress of the last one, which starts with a space
+      for (const line of data.trimEnd().split('\n')) {
+        if (/^[^\s%:][^%:]*$/.test(line)) {
+          file = line
+          progress = { percent: 0, eta: '', bytes: 0 }
+          continue
+        }
+        const bytes = line.match(/^\s+(\d+)/)?.[1]
+        const eta = line.match(/(\d+:\d{2}:\d{2})/)?.[1]
+        const percent = line.match(/(\d+)%/)?.[1]
+        if (bytes) progress.bytes = Number(bytes) / 1024 ** 2
+        if (eta) progress.eta = eta
+        if (percent) progress.percent = Number(percent)
+      }
+      onProgress({ ...progress, file })
+    }
+  )
+  // The copy leaves the source untouched, so a failure can return here with
+  // the game still installed and playable. Only a zero exit code with a
+  // destination on disk may reach the rm below.
+  if (code !== 0) {
+    const reason = stderr.trim() || `rsync exited with ${code ?? 'a signal'}`
+    return `${reason}. A partial copy may be in ${destination}`
+  }
+  if (!existsSync(destination)) {
+    return `rsync finished but ${destination} is missing`
+  }
+  await spawnAsync('rm', ['-rf', source])
+  return
 }
 
 // helper object for an array with a length limit
@@ -1099,14 +1018,10 @@ const memoryLog = (limit = 50) => {
 
   return {
     push: (newLine: string) => {
-      lines.unshift(newLine)
-      if (lines.length > limit) {
-        lines.length = limit
-      }
+      lines.push(newLine)
+      if (lines.length > limit) lines.shift()
     },
-    join: (separator = '') => {
-      return lines.toReversed().join(separator)
-    }
+    join: (separator = '') => lines.join(separator)
   }
 }
 
@@ -1319,42 +1234,22 @@ export async function downloadFile({
 }: DownloadArgs): Promise<void> {
   let lastProgressUpdateTime = Date.now()
   let lastBytesWritten = 0
-  let fileSize = 0
-
-  const connections = 5
-  try {
-    const response = await axiosClient.head(url)
-    fileSize = Number(response.headers['content-length'] ?? 0)
-  } catch (err) {
-    if (!ignoreFailure) {
-      logError(
-        `Downloader: Failed to get headers for ${url}. \nError: ${err}`,
-        LogPrefix.DownloadManager
-      )
-      throw new Error('Failed to get headers')
-    } else {
-      return
-    }
-  }
 
   try {
+    const { headers } = await axiosClient.head(url)
+    const fileSize = Number(headers['content-length'] ?? 0)
+
     const dl = new EasyDl(url, dest, {
       existBehavior: 'overwrite',
-      connections
+      connections: 5
     }).start()
 
-    abortSignal?.addEventListener('abort', () => {
-      dl.destroy()
-    })
+    abortSignal?.addEventListener('abort', () => dl.destroy())
 
-    dl.on('error', (error) => {
-      logError(error, LogPrefix.Backend)
-    })
-
-    dl.on('retry', (retry) => {
+    dl.on('error', (error) => logError(error, LogPrefix.Backend))
+    dl.on('retry', (retry) =>
       logInfo(`Retrying download: ${retry}`, LogPrefix.Backend)
-    })
-
+    )
     dl.on('progress', ({ total }) => {
       const { bytes = 0, speed = 0, percentage = 0 } = total
       const currentTime = Date.now()
@@ -1374,30 +1269,19 @@ export async function downloadFile({
       lastBytesWritten = bytes
     })
 
-    const downloaded = await dl.wait()
-
-    if (!downloaded) {
-      logWarning(
-        `Downloader: Download stopped or paused`,
-        LogPrefix.DownloadManager
-      )
-      throw new Error('Download stopped or paused')
-    }
+    if (!(await dl.wait())) throw new Error('Download stopped or paused')
 
     logInfo(
       `Downloader: Finished downloading ${url}`,
       LogPrefix.DownloadManager
     )
-  } catch (err) {
-    if (!ignoreFailure) {
-      logError(
-        `Downloader: Download Failed with: ${err}`,
-        LogPrefix.DownloadManager
-      )
-      throw new Error(`Download failed with ${err}`)
-    } else {
-      return
-    }
+  } catch (error) {
+    if (ignoreFailure) return
+    logError(
+      `Downloader: Could not download ${url}: ${error}`,
+      LogPrefix.DownloadManager
+    )
+    throw new Error(`Download failed with ${error}`)
   }
 }
 
@@ -1451,21 +1335,18 @@ function calculateEta(
 interface ExtractOptions {
   path: string
   destination: string
-  strip: number
+  strip?: number
 }
 
-async function extractFiles({ path, destination, strip = 0 }: ExtractOptions) {
-  if (path.includes('.tar')) return extractTarFile({ path, destination, strip })
-
-  logError(['extractFiles: Unsupported file', path], LogPrefix.Backend)
-  return { status: 'error', error: 'Unsupported file type' }
-}
-
-async function extractTarFile({
+async function extractFiles({
   path,
   destination,
   strip = 0
-}: ExtractOptions) {
+}: ExtractOptions): Promise<{ error?: string }> {
+  if (!path.includes('.tar')) {
+    logError(['extractFiles: Unsupported file', path], LogPrefix.Backend)
+    return { error: 'Unsupported file type' }
+  }
   const { code, stderr } = await spawnAsync('tar', [
     '-xf',
     path,
@@ -1473,11 +1354,9 @@ async function extractTarFile({
     destination,
     `--strip-components=${strip}`
   ])
-  if (code !== 0) {
-    logError(`Extracting Error: ${stderr}`, LogPrefix.Backend)
-    return { status: 'error', error: stderr }
-  }
-  return { status: 'done', installPath: destination }
+  if (code === 0) return {}
+  logError(`Extracting Error: ${stderr}`, LogPrefix.Backend)
+  return { error: stderr || `tar exited with ${code ?? 'a signal'}` }
 }
 
 const axiosClient = axios.create({

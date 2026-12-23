@@ -188,7 +188,7 @@ export default function ImagesStep({
             />
             {(searching || imageLoading) && (
               <div className="imageLoadingOverlay">
-                <Icon glyph={LoaderCircle} size="xl" className="spinner" />
+                <Icon glyph={LoaderCircle} size="xl" className="lucide-spin" />
               </div>
             )}
             {hasSgdbKey && !searching && !imageLoading && (

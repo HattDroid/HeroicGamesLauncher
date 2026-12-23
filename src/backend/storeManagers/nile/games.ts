@@ -19,7 +19,12 @@ import { launchCleanup } from 'backend/launcher'
 import { existsSync } from 'graceful-fs'
 import { getWineFlagsArray } from 'backend/utils/compatibility_layers'
 import shlex from 'shlex'
-import { killPattern, sendGameStatusUpdate, shutdownWine } from 'backend/utils'
+import {
+  killPattern,
+  sendGameStatusUpdate,
+  shutdownWine,
+  moveGame
+} from 'backend/utils'
 import { GlobalConfig } from 'backend/config'
 import {
   addShortcuts as addShortcutsUtil,
@@ -34,7 +39,6 @@ import {
   DownloadProgress,
   getAppSettings,
   missingGameInfo,
-  moveGameFiles,
   prepareStoreLaunch
 } from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
@@ -261,11 +265,7 @@ export default class NileGameManager implements Game {
 
   async moveInstall(newInstallPath: string): Promise<InstallResult> {
     const gameInfo = this.getGameInfo()
-    const moveResult = await moveGameFiles(
-      gameInfo,
-      newInstallPath,
-      LogPrefix.Nile
-    )
+    const moveResult = await moveGame(newInstallPath, gameInfo)
     if (moveResult.status === 'error') return moveResult
 
     await libraryManagerMap['nile'].changeGameInstallPath(

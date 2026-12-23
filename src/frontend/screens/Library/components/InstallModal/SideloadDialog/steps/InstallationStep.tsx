@@ -27,7 +27,7 @@ export default function InstallationStep({
     return (
       <div className="sideloadInstallation sideloadInstallation--running">
         <div className="sideloadInstallation__status">
-          <Icon glyph={LoaderCircle} size="lg" className="spinner" />
+          <Icon glyph={LoaderCircle} size="lg" className="lucide-spin" />
           <span>
             {title
               ? t('sideload.install.installing', { title })

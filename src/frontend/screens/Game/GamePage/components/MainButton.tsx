@@ -13,7 +13,6 @@ import {
   X,
   type LucideIcon
 } from 'lucide-react'
-import classNames from 'classnames'
 import { GameInfo } from 'common/types'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 import { Button, Icon } from 'frontend/components/UI'
@@ -33,7 +32,6 @@ interface ButtonContent {
   glyph: LucideIcon | null
   label: string
   variant: ButtonVariant
-  legacyClass: string
 }
 
 const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
@@ -62,7 +60,7 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
     is.importing
 
   const busy = (label: string, glyph: LucideIcon | null = null) =>
-    ({ glyph, label, variant: 'ghost', legacyClass: 'playIcon' }) as const
+    ({ glyph, label, variant: 'ghost' }) as const
 
   function getPlayContent(): ButtonContent {
     if (is.syncing) return busy(t('label.saves.syncing'), CloudCog)
@@ -77,23 +75,20 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
       return {
         glyph: Square,
         label: t('label.playing.stop'),
-        variant: 'danger',
-        legacyClass: 'cancelIcon'
+        variant: 'danger'
       }
     }
     if (is.notAvailable) {
       return {
         glyph: Ban,
         label: t('status.gameNotAvailable'),
-        variant: 'ghost',
-        legacyClass: 'notAvailableIcon'
+        variant: 'ghost'
       }
     }
     return {
       glyph: Play,
       label: t('label.playing.start'),
-      variant: 'primary',
-      legacyClass: 'playIcon'
+      variant: 'primary'
     }
   }
 
@@ -102,39 +97,34 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
       return {
         glyph: CircleAlert,
         label: t('status.goodie'),
-        variant: 'ghost',
-        legacyClass: 'notAvailableIcon'
+        variant: 'ghost'
       }
     }
     if (is.notSupportedGame) {
       return {
         glyph: TriangleAlert,
         label: t('status.notSupported'),
-        variant: 'ghost',
-        legacyClass: 'notAvailableIcon'
+        variant: 'ghost'
       }
     }
     if (is.queued) {
       return {
         glyph: X,
         label: t('button.queue.remove'),
-        variant: 'dangerSubtle',
-        legacyClass: 'queueIcon'
+        variant: 'dangerSubtle'
       }
     }
     if (is.installing) {
       return {
         glyph: Pause,
         label: t('button.cancel'),
-        variant: 'dangerSubtle',
-        legacyClass: 'cancelIcon'
+        variant: 'dangerSubtle'
       }
     }
     return {
       glyph: Download,
       label: t('button.install'),
-      variant: 'primary',
-      legacyClass: 'downIcon'
+      variant: 'primary'
     }
   }
 
@@ -154,13 +144,13 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
   }
 
   function renderButton(
-    { glyph, label, variant, legacyClass }: ButtonContent,
+    { glyph, label, variant }: ButtonContent,
     props: React.ComponentProps<typeof Button>
   ) {
     return (
       <Button
         variant={variant}
-        className={classNames('mainBtn', legacyClass)}
+        className="mainBtn"
         icon={glyph ? <Icon glyph={glyph} size="lg" strokeWidth={2} /> : null}
         {...props}
       >

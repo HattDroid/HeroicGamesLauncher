@@ -64,7 +64,7 @@ export default function ControllerHints() {
     if (card) {
       // focusing a card/list item or an icon inside a card/list item
       const context = t('controller.hints.options')
-      if (classes.contains('updateIcon')) {
+      if (classes.contains('GameActionButton--update')) {
         return {
           main: t('controller.hints.update_game'),
           context
@@ -78,8 +78,12 @@ export default function ControllerHints() {
       }
       const play = t('controller.hints.play_game')
       const install = t('controller.hints.install_game')
-      if (classes.contains('playIcon')) return { main: play, context }
-      if (classes.contains('downIcon')) return { main: install, context }
+      if (classes.contains('GameActionButton--play')) {
+        return { main: play, context }
+      }
+      if (classes.contains('GameActionButton--install')) {
+        return { main: install, context }
+      }
       return {
         main: t('controller.hints.game_details'),
         context,

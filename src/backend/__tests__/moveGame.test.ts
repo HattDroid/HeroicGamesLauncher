@@ -1,7 +1,7 @@
 import { exec, spawn } from 'child_process'
 import { existsSync, realpathSync } from 'graceful-fs'
 import { EventEmitter } from 'events'
-import { moveOnUnix } from '../utils'
+import { moveGame } from '../utils'
 
 jest.mock('child_process', () => ({ spawn: jest.fn(), exec: jest.fn() }))
 jest.mock('backend/logger', () => ({
@@ -42,7 +42,7 @@ const gameInfo = {
   install: { install_path: '/games/Test' }
 } as never
 
-describe('moveOnUnix', () => {
+describe('moveGame', () => {
   beforeEach(() => {
     jest.clearAllMocks()
     ;(exec as unknown as jest.Mock).mockImplementation(
@@ -56,7 +56,7 @@ describe('moveOnUnix', () => {
   })
 
   it('refuses to move a game into its own folder', async () => {
-    const result = await moveOnUnix('/games', gameInfo)
+    const result = await moveGame('/games', gameInfo)
 
     expect(result.status).toBe('error')
     expect(spawnCalls().some(([command]) => command === 'rm')).toBe(false)
@@ -73,7 +73,7 @@ describe('moveOnUnix', () => {
           : value
     )
 
-    const result = await moveOnUnix('/var/home/user/games', {
+    const result = await moveGame('/var/home/user/games', {
       app_name: 'test',
       title: 'Test',
       runner: 'gog',
@@ -88,7 +88,7 @@ describe('moveOnUnix', () => {
   it('does not delete the install when the copy fails', async () => {
     mockRun(11)
 
-    const result = await moveOnUnix('/new-place', gameInfo)
+    const result = await moveGame('/new-place', gameInfo)
 
     expect(result.status).toBe('error')
     expect(spawnCalls().some(([command]) => command === 'rsync')).toBe(true)
@@ -98,7 +98,7 @@ describe('moveOnUnix', () => {
   it('removes the old folder only after a successful copy', async () => {
     mockRun(0)
 
-    const result = await moveOnUnix('/new-place', gameInfo)
+    const result = await moveGame('/new-place', gameInfo)
 
     expect(result.status).toBe('done')
     expect(spawnCalls().some(([command]) => command === 'rm')).toBe(true)

@@ -227,7 +227,7 @@ function ScanGamesDialog({
 
         {loading && (
           <div className="scanGamesDialog__status">
-            <Icon glyph={LoaderCircle} size="lg" className="spinner" />
+            <Icon glyph={LoaderCircle} size="lg" className="lucide-spin" />
             {t('scan-games.loading')}
           </div>
         )}

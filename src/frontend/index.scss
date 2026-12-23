@@ -270,7 +270,6 @@ xl	23.04	1.44
   --color-hexa-yellow-200: #fbd97a;
   --color-hexa-yellow-300: #f7c948;
   --color-hexa-yellow-400: #f0b429;
-  --color-hexa-yellow-500: #de9b12;
   --color-hexa-yellow-700: #8f5b0a;
   --color-hexa-yellow-800: #66400a;
 
@@ -278,7 +277,6 @@ xl	23.04	1.44
   --color-hexa-warm-100: #f1eee8;
   --color-hexa-warm-200: #dfdbd4;
   --color-hexa-warm-300: #c0bdb7;
-  --color-hexa-warm-400: #95928d;
   --color-hexa-warm-500: #6c6a64;
   --color-hexa-warm-600: #4b4945;
   --color-hexa-warm-700: #312f2a;
@@ -293,10 +291,8 @@ xl	23.04	1.44
   --color-hexa-error-500: #d93f2b;
   --color-hexa-error-700: #9e2a1b;
 
-  --color-hexa-warning-50: #fdf0e6;
   --color-hexa-warning-300: #fda766;
   --color-hexa-warning-500: #ea6c0a;
-  --color-hexa-warning-700: #a84a06;
 
   --color-hexa-success-50: #e8f6ee;
   --color-hexa-success-300: #6fcf97;
@@ -308,7 +304,6 @@ xl	23.04	1.44
   --color-christmas-gold-300: #f2cc6d;
   --color-christmas-gold-400: #e8b94a;
 
-  --color-christmas-holly-300: #6fd093;
   --color-christmas-holly-400: #4fbf7a;
   --color-christmas-holly-500: #3fa66a;
   --color-christmas-holly-600: #2f8f55;
@@ -372,13 +367,11 @@ xl	23.04	1.44
   --status-danger: var(--color-error-300);
   --status-info: #2ceac7;
   --primary-hover: #0db4be;
-  --primary-active: #88ebf1;
 
   /* Base */
 
   /* Status Hover */
   --status-success-hover: #39fab6;
-  --status-warning-hover: #ffbd8e;
   --status-danger-hover: #fc9ba1;
 
   /* Other */
@@ -533,7 +526,6 @@ body {
   --text-neutral-faint: var(--on-panel-faint);
   --text-brand: color-mix(in oklab, var(--role-brand) 55%, var(--on-panel));
   --text-accent: color-mix(in oklab, var(--role-accent) 55%, var(--on-panel));
-  --text-warning: color-mix(in oklab, var(--role-warning) 48%, var(--on-panel));
   --text-destructive: color-mix(
     in oklab,
     var(--role-destructive) 58%,
@@ -553,26 +545,12 @@ body {
   );
   --bg-brand: var(--role-brand);
   --bg-brand-subtle: color-mix(in oklab, var(--role-brand) 16%, transparent);
-  --bg-warning: var(--role-warning);
-  --bg-warning-subtle: color-mix(
-    in oklab,
-    var(--role-warning) 16%,
-    transparent
-  );
   --bg-destructive: var(--role-destructive);
   --bg-destructive-subtle: color-mix(
     in oklab,
     var(--role-destructive) 16%,
     transparent
   );
-  --bg-success: var(--role-success);
-  --bg-success-subtle: color-mix(
-    in oklab,
-    var(--role-success) 16%,
-    transparent
-  );
-  --bg-info: var(--role-info);
-  --bg-info-subtle: color-mix(in oklab, var(--role-info) 16%, transparent);
   --bg-disabled: color-mix(in oklab, var(--on-panel) 12%, var(--panel-base));
 
   --icon-brand: var(--text-brand);
@@ -581,14 +559,11 @@ body {
 
   --border-subtle: var(--panel-border);
   --border-brand: color-mix(in oklab, var(--role-brand) 46%, transparent);
-  --border-warning: color-mix(in oklab, var(--role-warning) 46%, transparent);
   --border-destructive: color-mix(
     in oklab,
     var(--role-destructive) 46%,
     transparent
   );
-  --border-success: color-mix(in oklab, var(--role-success) 46%, transparent);
-  --border-info: color-mix(in oklab, var(--role-info) 46%, transparent);
 
   --scrollbar-size: 10px;
   --scrollbar-radius: 999px;
@@ -746,6 +721,15 @@ select:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  *:not(.lucide-spin),
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
   .ProgressBar--indeterminate .ProgressBar__fill {
     inset-inline-start: 0;
     width: 100%;

@@ -513,9 +513,6 @@ const FullGameCard = ({
     justPlayed
   })
 
-  const imgClasses = classNames('gameImg', { installed: isInstalled })
-  const logoClasses = classNames('gameLogo', { installed: isInstalled })
-
   const showStatus = haveStatus && !notAvailable
   const showUpdateButton =
     hasUpdate && !isUpdating && !isQueued && !notAvailable
@@ -572,7 +569,7 @@ const FullGameCard = ({
             }
           >
             {!(grid && showStatus) && <StoreBadge runner={runner} />}
-            {gameInfo.isFamilyShare && (
+            {grid && gameInfo.isFamilyShare && (
               <Tooltip content={t('label.steam-family-share')} asChild>
                 <span className="family-share-icon">
                   <Users />
@@ -582,7 +579,7 @@ const FullGameCard = ({
             {justPlayed ? (
               <CachedImage
                 src={art_cover || fallBackImage}
-                className="justPlayedImg"
+                className="gameImg installed"
                 alt={title}
               />
             ) : (
@@ -593,95 +590,70 @@ const FullGameCard = ({
                     : art_cover || getImageFormatting(cover, runner)
                 }
                 fallback={art_cover}
-                className={imgClasses}
+                className={classNames('gameImg', { installed: isInstalled })}
                 alt={title}
                 onError={handleCoverError}
                 onFinalError={handleCoverGone}
               />
             )}
-            {(justPlayed || runner !== 'nile') && logo && (
+            {grid && logo && (justPlayed || runner !== 'nile') && (
               <CachedImage
                 alt=""
                 src={`${logo}?h=400&resize=1&w=300`}
-                className={logoClasses}
+                className="gameLogo"
               />
-            )}
-            {haveStatus && (
-              <span
-                className={classNames('gameListInfo', {
-                  active: haveStatus,
-                  installed: isInstalled
-                })}
-              >
-                {label}
-              </span>
             )}
           </Link>
           <div className="gameCardCaption">
-            <span
-              className={classNames('gameTitle', {
-                active: haveStatus,
-                installed: isInstalled
-              })}
-            >
-              <span>{title}</span>
-            </span>
+            <span className="gameTitle">{title}</span>
             {(itchioBundle || (showItchioStatus && itchioStatusLabel)) && (
               <div className="itchioTags">
                 {itchioBundle && (
-                  <Badge variant="neutral" className="itchioStatus">
+                  <Badge variant="neutral">
                     {t('itchio.status.bundle')}
                   </Badge>
                 )}
                 {showItchioStatus && itchioStatusLabel && (
                   <Badge
                     variant={itchioStatus === 'unowned' ? 'warning' : 'info'}
-                    className="itchioStatus"
                   >
                     {itchioStatusLabel}
                   </Badge>
                 )}
               </div>
             )}
-            <span
-              className={classNames('runner', {
-                active: haveStatus,
-                installed: isInstalled
-              })}
-            >
-              {getStoreName(runner)}
-            </span>
+            {!grid && <span className="runner">{getStoreName(runner)}</span>}
           </div>
-          <CloudSyncStatus gameInfo={gameInfo} className="cloud-sync-icon" />
-          <>
-            <span className="icons">
-              {showUpdateButton && (
-                <GameActionButton
-                  action="update"
-                  label={t('button.update')}
-                  title={`${t('button.update')} (${title})`}
-                  iconOnly
-                  onClick={handleUpdate}
-                />
-              )}
-              <SvgButton
-                title={`${t('submenu.settings')} (${title})`}
-                className="settingsIcon"
-                onClick={(event) =>
-                  event.currentTarget.dispatchEvent(
-                    new MouseEvent('contextmenu', {
-                      bubbles: true,
-                      clientX: event.clientX,
-                      clientY: event.clientY
-                    })
-                  )
-                }
-              >
-                <Icon glyph={MoreVertical} strokeWidth={2} />
-              </SvgButton>
-              <GameActionButton iconOnly={grid} {...getAction()} />
-            </span>
-          </>
+          {grid && !activeController && (
+            <CloudSyncStatus gameInfo={gameInfo} className="cloud-sync-icon" />
+          )}
+          <span className="icons">
+            {showUpdateButton && (
+              <GameActionButton
+                action="update"
+                label={t('button.update')}
+                title={`${t('button.update')} (${title})`}
+                iconOnly
+                onClick={handleUpdate}
+              />
+            )}
+            <SvgButton
+              title={`${t('submenu.settings')} (${title})`}
+              className="settingsIcon"
+              onClick={(event) =>
+                event.currentTarget.dispatchEvent(
+                  new MouseEvent('contextmenu', {
+                    bubbles: true,
+                    clientX: event.clientX,
+                    clientY: event.clientY
+                  })
+                )
+              }
+            >
+              <Icon glyph={MoreVertical} strokeWidth={2} />
+            </SvgButton>
+            <GameActionButton iconOnly={grid} {...getAction()} />
+          </span>
         </div>
       </ContextMenu>
     </>

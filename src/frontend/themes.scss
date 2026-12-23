@@ -15,21 +15,17 @@ body {
   --osk-button-background: var(--input-background);
   --osk-button-border: var(--navbar-background);
   --action-icon: var(--text-default);
-  --icon-disabled: var(--on-panel-faint);
   --primary: var(--brand-primary);
   --danger: var(--status-danger);
   --danger-hover: var(--status-danger-hover);
   --action-icon-hover: var(--accent);
   --action-icon-active: var(--accent);
   --navbar-accent: var(--accent);
-  --success-hover: var(--status-success-hover);
 
   --text-default: var(--on-panel);
   --text-secondary: var(--on-panel-muted);
   --text-tertiary: var(--ink-on-accent);
   --cancel-button: var(--status-danger);
-  --cancel-button-overlay: var(--status-danger-hover);
-  --background-darker-80: var(--eighty-percent-black);
 
   --anticheat-denied: #a25d21;
   --anticheat-supported: var(--status-success);
@@ -55,13 +51,11 @@ body.midnightMirage {
   --action-icon-hover: var(--on-panel);
   --action-icon-active: var(--neutral-06);
   --modal-backdrop: var(--eighty-percent-black);
-  --icon-disabled: var(--disabled-button);
 
   --brand-primary: #1becde;
 
   /* Buttons */
   --primary-button: var(--brand-primary);
-  --disabled-button: var(--neutral-03);
   --secondary-button: var(--brand-primary);
 
   /* Sidebar */
@@ -120,12 +114,10 @@ body.heroicHexa {
   --accent-overlay: var(--color-hexa-yellow-300);
   --primary: var(--color-hexa-yellow-400);
   --primary-hover: var(--color-hexa-yellow-300);
-  --primary-active: var(--color-hexa-yellow-200);
   --secondary: var(--brand-secondary);
 
   --primary-button: var(--color-hexa-yellow-400);
   --secondary-button: var(--bg-brand-subtle);
-  --disabled-button: var(--color-hexa-warm-700);
 
   --status-success: var(--color-hexa-success-300);
   --status-success-hover: color-mix(
@@ -134,11 +126,6 @@ body.heroicHexa {
     var(--color-hexa-success-50)
   );
   --status-warning: var(--color-hexa-warning-300);
-  --status-warning-hover: color-mix(
-    in oklab,
-    var(--color-hexa-warning-300) 70%,
-    var(--color-hexa-warning-50)
-  );
   --status-danger: var(--color-hexa-error-300);
   --status-danger-hover: color-mix(
     in oklab,
@@ -150,7 +137,6 @@ body.heroicHexa {
 
   --action-icon: var(--color-hexa-warm-300);
   --action-icon-active: var(--accent-overlay);
-  --icon-disabled: var(--color-hexa-warm-500);
 
   --osk-button-border: var(--color-hexa-warm-600);
 
@@ -223,7 +209,6 @@ body.heroicHexaLight {
   --accent-overlay: var(--color-hexa-yellow-300);
   --primary: var(--color-hexa-yellow-400);
   --primary-hover: var(--color-hexa-yellow-300);
-  --primary-active: var(--color-hexa-yellow-500);
   --secondary: var(--brand-secondary);
 
   --text-brand: var(--color-hexa-yellow-700);
@@ -233,12 +218,10 @@ body.heroicHexaLight {
 
   --primary-button: var(--color-hexa-yellow-400);
   --secondary-button: var(--bg-brand-subtle);
-  --disabled-button: var(--color-hexa-warm-200);
 
   --status-success: var(--color-hexa-success-500);
   --status-success-hover: var(--color-hexa-success-700);
   --status-warning: var(--color-hexa-warning-500);
-  --status-warning-hover: var(--color-hexa-warning-700);
   --status-danger: var(--color-hexa-error-500);
   --status-danger-hover: var(--color-hexa-error-700);
   --status-info: var(--color-hexa-navy-600);
@@ -247,7 +230,6 @@ body.heroicHexaLight {
   --action-icon: var(--color-hexa-warm-600);
   --action-icon-hover: var(--color-hexa-yellow-700);
   --action-icon-active: var(--color-hexa-yellow-800);
-  --icon-disabled: var(--color-hexa-warm-400);
 
   --osk-button-border: var(--color-hexa-warm-300);
 
@@ -303,7 +285,6 @@ body.heroicHexaLight {
 body.cyberSpaceOasis {
   --background: #151f3d;
   --background-darker: #0d0f1c;
-  --background-darker-80: #0d0f1ce0;
   --background-lighter: #152f6d;
 
   /* Colours */
@@ -317,8 +298,6 @@ body.cyberSpaceOasis {
   --accent: #e0ab40;
   --accent-overlay: #ffbb33;
   --success: #12e195;
-  --success-hover: #5cefb9;
-  --icon-disabled: #625e69;
   --controller-hints-background: transparent;
 
   --anticheat-denied: #8a2020;
@@ -332,7 +311,6 @@ body.cyberSpaceOasis {
     var(--gamecard-title-color) 45%
   );
   /* Text colours */
-  --text-warning: var(--status-warning-hover);
 
   /*Action Icons*/
   --action-icon-hover: var(--brand-primary-tint-01);
@@ -352,19 +330,16 @@ body.gruvbox_dark {
   --navbar-background: #32302f;
   --input-background: #32302f;
   --success: #97b72d;
-  --success-hover: #b2cf52;
   --primary: #db7b51;
   --primary-hover: #e89a77;
   --danger: #9e2c28;
   --danger-hover: #f05d4d;
   --status-warning: #d1b24a;
-  --status-warning-hover: #e0c76a;
   --anticheat-denied: #9e2c28;
   --anticheat-supported: #79740e;
   --action-icon: #f9f5d7;
   --action-icon-hover: #db7b51;
   --action-icon-active: #85b09a;
-  --icon-disabled: #928374;
   --secondary-button: #db7b51;
 }
 
@@ -381,7 +356,6 @@ body.high-contrast {
   --modal-background: var(--background);
   --modal-border: #ffffffff;
   --success: #00ff40;
-  --success-hover: #2dff61;
   --primary: #ff0090;
   --primary-hover: #ff36a8;
   --danger: #ff0000;
@@ -395,9 +369,7 @@ body.high-contrast {
   --panel-divider: rgba(255, 255, 255, 0.5);
   --border-subtle: #ffffff;
   --border-brand: var(--accent);
-  --border-warning: var(--status-warning);
   --border-destructive: var(--danger);
-  --border-success: var(--success);
   --field-border: #ffffff;
   --field-border-hover: #ffffff;
   --select-border: var(--field-border);
@@ -425,13 +397,11 @@ body.dracula {
   --input-background: #343746;
   --modal-border: #44475a;
   --success: #50fa7b;
-  --success-hover: #69fb90;
   --primary: #ff79c6;
   --primary-hover: #ff92d0;
   --danger: #ff5555;
   --danger-hover: #ff7878;
   --status-warning: #f1fa8c;
-  --status-warning-hover: #f6fcaa;
   --primary-button: #bd93f9;
   --secondary-button: #8be9fd;
   .appVersion {
@@ -470,7 +440,6 @@ body.nord-light {
   --navbar-background: #4c566a;
   --input-background: #d8dee9;
   --success: #3e532d;
-  --success-hover: #617550;
   --action-icon: #748aa0;
   --status-warning: #a85f00;
   --gamecard-title-color: #ccdaf8cc;
@@ -480,14 +449,6 @@ body.nord-light {
   .Modal {
     background-color: var(--background-light);
     color: var(--text-default);
-  }
-
-  .playIcon circle {
-    fill: var(--status-success);
-  }
-
-  .downIcon circle {
-    fill: var(--primary-active);
   }
 
   .currentDownload {
@@ -539,13 +500,11 @@ body.nord-dark {
   --navbar-background: #2e3440;
   --input-background: #3b4252;
   --success: #a3be8c;
-  --success-hover: #b7cda6;
   --primary: #88c0d0;
   --primary-hover: #a3d0dc;
   --danger: #b0505a;
   --danger-hover: #d08088;
   --status-warning: #ebcb8b;
-  --status-warning-hover: #f0d7a5;
   --action-icon: #8491a8;
   --action-icon-hover: var(--accent-overlay);
   --action-icon-active: var(--text-default);
@@ -561,9 +520,7 @@ body.marine {
   --navbar-background: #0b3e4b;
   --input-background: #063442;
   --success: #80d8d0;
-  --success-hover: #9ae3dc;
   --status-warning: #f4a261;
-  --status-warning-hover: #f6b580;
   --primary: #336699;
   --primary-hover: #4a7eb0;
   --primary-button: #336699;
@@ -579,7 +536,6 @@ body.zombie {
   --primary: #5ef83b;
   --primary-hover: #84ff64;
   --success: #5ef83b;
-  --success-hover: #84ff64;
   --osk-button-border: #413726;
   --primary-button: #5ef83b;
   --secondary-button: #a39382;
@@ -587,10 +543,7 @@ body.zombie {
 
 body.zombie .alphabet-filter-button--active {
   --alphabet-filter-accent-color: var(--primary-button);
-  --alphabet-filter-accent-hover: var(
-    --primary-button-hover,
-    var(--primary-button)
-  );
+  --alphabet-filter-accent-hover: var(--primary-button);
 }
 
 body.old-school {
@@ -604,9 +557,7 @@ body.old-school {
   --navbar-background: #323232;
   --input-background: #323232;
   --success: #0bd48c;
-  --success-hover: #28f028;
   --status-warning: #ffcf3f;
-  --status-warning-hover: #ffde73;
   --osk-button-border: #434343;
   --primary-button: var(--status-success);
   --secondary-button: #ffcf3f;
@@ -631,7 +582,6 @@ body.sweet {
   --navbar-background: #220422;
   --input-background: #360a36;
   --success: #8f93e0;
-  --success-hover: #a7abeb;
   --primary: #d774c6;
   --primary-hover: #e49ad8;
   --danger: #d85fb0;
@@ -653,9 +603,7 @@ body.candy {
   --primary: #d0e4f6;
   --primary-hover: #e4f0fb;
   --success: #cbecda;
-  --success-hover: #ddf2e7;
   --status-warning: #fbefca;
-  --status-warning-hover: #fdf6e0;
   --danger: #f1a0b4;
   --osk-button-border: #473640;
   --primary-button: #d0e4f6;
@@ -681,9 +629,7 @@ body.candy-light {
   --primary-hover: #6a9bce;
   --status-success: #10b981;
   --success: #6ec199;
-  --success-hover: #5bb189;
   --status-warning: #e0b44e;
-  --status-warning-hover: #d1a63c;
   --danger: #e07a8f;
   --osk-button-border: #ead3dd;
   --action-icon: #a98b99;
@@ -703,7 +649,6 @@ body.vampyria {
   --primary: #fc425b;
   --primary-hover: #ff4d6e;
   --success: #5fcf84;
-  --success-hover: #7ddc9b;
   --danger: #ff4d4d;
   --danger-hover: #ff7a7a;
   --osk-button-border: #3a0c14;
@@ -722,7 +667,6 @@ body.forest {
   --primary: #4fc97e;
   --primary-hover: #6fd996;
   --success: #4fc97e;
-  --success-hover: #6fd996;
   --osk-button-border: #1d2b22;
   --primary-button: #2a7e3c;
   --secondary-button: #a8d5ba;
@@ -753,11 +697,9 @@ body.cyberpunk {
   --primary: #ff00ff;
   --primary-hover: #ff33ff;
   --success: #00ff9f;
-  --success-hover: #33ffb2;
   --danger: #ff003c;
   --danger-hover: #ff3366;
   --status-warning: #f8f006;
-  --status-warning-hover: #faf633;
   --osk-button-border: #3a3080;
   --action-icon: #f8f006;
   --primary-button: #f8f006;
@@ -819,13 +761,11 @@ body.onePiece {
   --primary: #1f6fb2;
   --primary-hover: #2a84cf;
   --success: #238558;
-  --success-hover: #2c9f68;
   --status-success: #238558;
   --status-success-hover: #2c9f68;
   --danger: #d62828;
   --danger-hover: #e94444;
   --status-warning: #e0a800;
-  --status-warning-hover: #f0bb20;
   --osk-button-border: #ece2c8;
   --action-icon: #7a7158;
   --primary-button: #d62828;
@@ -888,7 +828,6 @@ body.christmas {
   --accent-overlay: var(--color-christmas-gold-300);
   --border-brand: var(--color-christmas-gold-400);
   --status-warning: var(--color-christmas-gold-400);
-  --status-warning-hover: var(--color-christmas-gold-300);
 
   /* Greens: pine, fir, moss, holly */
   --background: var(--color-christmas-pine-900);
@@ -901,7 +840,6 @@ body.christmas {
   --modal-border: var(--color-christmas-pine-500);
   --brand-secondary: var(--color-christmas-holly-500);
   --success: var(--color-christmas-holly-400);
-  --success-hover: var(--color-christmas-holly-300);
   --secondary-button: var(--color-christmas-holly-600);
 
   /* Red sidebar, buttons */
@@ -993,12 +931,6 @@ body.christmas {
   .libraryStickyTop {
     background: color-mix(in srgb, var(--body-background) 72%, transparent);
     backdrop-filter: blur(14px);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .App .content::before {
-      animation: none;
-    }
   }
 }
 

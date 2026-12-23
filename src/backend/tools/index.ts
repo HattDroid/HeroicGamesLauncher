@@ -144,14 +144,14 @@ export async function installOrUpdateTool(tool: Tool) {
 
   const extractDestination = join(toolsPath, tool.name, latestVersion)
   mkdirSync(extractDestination, { recursive: true })
-  const extractResult = await extractFiles({
+  const { error } = await extractFiles({
     path: latestVersionArchivePath,
     destination: extractDestination,
     strip: tool.strip ?? 1
   })
   rmSync(latestVersionArchivePath)
 
-  if (extractResult.status === 'done') {
+  if (!error) {
     writeFileSync(installedVersionStorage, latestVersion)
     logInfo(`${tool.name} updated!`, LogPrefix.ToolInstaller)
   }

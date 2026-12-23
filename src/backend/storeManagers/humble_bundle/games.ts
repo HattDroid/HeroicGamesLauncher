@@ -23,7 +23,8 @@ import {
   killPattern,
   sendGameStatusUpdate,
   sendProgressUpdate,
-  shutdownWine
+  shutdownWine,
+  moveGame
 } from 'backend/utils'
 import {
   createAbortController,
@@ -43,8 +44,7 @@ import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import {
   getAppSettings,
   launchGame,
-  missingGameInfo,
-  moveGameFiles
+  missingGameInfo
 } from '../storeManagerCommon/games'
 import { getSteamScreenshotsByTitle } from '../storeManagerCommon/steam_storefront'
 import { cleanDownloadDir, downloadToFile, runInstaller } from './installers'
@@ -366,11 +366,7 @@ export default class HumbleBundleGame implements Game {
   }
 
   async moveInstall(newInstallPath: string): Promise<InstallResult> {
-    const result = await moveGameFiles(
-      this.getGameInfo(),
-      newInstallPath,
-      LogPrefix.HumbleBundle
-    )
+    const result = await moveGame(newInstallPath, this.getGameInfo())
     if (result.status === 'error') return result
     changeInstallPath(this.appName, result.installPath)
     return { status: 'done' }

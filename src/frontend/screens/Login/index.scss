@@ -82,12 +82,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .storeCard:hover {
-    transform: none;
-  }
-}
-
 .storeCard .storeCard__card.Panel {
   flex: 1;
   background: transparent;
@@ -147,77 +141,15 @@
   transform: scale(0.97);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .storeCard__actions .Button:active:not(:disabled) {
-    transform: none;
-  }
-}
-
 .storeCard.disabled {
   opacity: 0.5;
   pointer-events: none;
 }
 
-.SIDLoginModal {
-  display: grid;
-  place-items: center;
-  inset: 0px;
-  position: absolute;
-  z-index: 8;
-}
-
-.backdrop {
-  inset: 0px;
-  position: absolute;
-  background: var(--background-darker-80);
-  backdrop-filter: blur(var(--blur-light));
-  z-index: 6;
-}
-
-.sid-modal {
-  position: relative;
+.loginDialog {
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
-  background: var(--background-darker);
-  border-radius: var(--radius-sm);
-  z-index: 7;
-  padding: var(--space-xl) var(--space-lg) var(--space-lg);
-  width: min(560px, calc(100vw - 4rem));
-  max-height: calc(100vh - 4rem);
-  overflow: auto;
-  border: solid 1px var(--background);
-  font-size: var(--body-md);
-  box-shadow: 0 24px 48px rgb(0 0 0 / 40%);
-  margin: 2rem;
-}
-
-.sid-modal__close {
-  position: absolute;
-  top: var(--space-md);
-  right: var(--space-md);
-  border: none;
-  background: none;
-  color: var(--text-secondary);
-  cursor: pointer;
-  padding: var(--space-2xs);
-  border-radius: var(--radius-xs);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition:
-    150ms color,
-    150ms background-color;
-}
-
-.sid-modal__close:hover {
-  color: var(--on-panel);
-  background: var(--background);
-}
-
-.sid-modal__close:focus-visible {
-  outline: none;
-  box-shadow: var(--accent) 0 0 0 2px inset;
 }
 
 .loginInstructions {
@@ -226,18 +158,10 @@
   gap: var(--space-sm);
 }
 
-.loginInstructions > strong {
-  color: var(--on-panel);
-  font-size: var(--title-lg);
-  font-weight: var(--semibold);
-  text-align: center;
-}
-
 .loginInstructions > p {
   color: var(--text-secondary);
   margin: 0;
   line-height: var(--leading-normal);
-  text-align: center;
 }
 
 .loginInstructions ol {
@@ -266,7 +190,7 @@
   color: var(--on-panel-link);
 }
 
-.sid-modal .login-link {
+.loginDialog .login-link {
   display: flex;
   align-items: center;
   background-color: var(--input-background);
@@ -279,19 +203,18 @@
   justify-content: space-between;
   user-select: text;
   flex-wrap: wrap;
-  box-sizing: border-box;
 }
 
 .loginInstructions .login-link {
   margin-top: var(--space-xs);
 }
 
-.sid-modal .login-link__actions {
+.loginDialog .login-link__actions {
   display: flex;
   gap: 8px;
 }
 
-.sid-modal .login-link__url {
+.loginDialog .login-link__url {
   font-size: var(--body-sm);
   color: var(--text-secondary);
   word-break: break-all;
@@ -307,7 +230,7 @@
   width: 100%;
 }
 
-.sid-modal .sid-input {
+.loginDialog .sid-input {
   color: var(--text-default);
   font-size: var(--body-md);
   padding: 0 var(--space-md);
@@ -321,7 +244,6 @@
   transition:
     border-color 150ms ease,
     box-shadow 150ms ease;
-  box-sizing: border-box;
 }
 
 .sid-input-wrapper > .sid-input {
@@ -333,25 +255,20 @@
   right: var(--space-2xs);
   top: 50%;
   transform: translateY(-50%);
-  width: 32px;
-  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
   border: none;
-  background: transparent;
-  color: var(--accent);
   border-radius: var(--radius-xs);
+  background: none;
+  color: var(--accent);
   cursor: pointer;
   transition:
     150ms color,
     150ms background-color;
-  padding: 0;
-}
-
-.sid-input-action:hover:not(:disabled) {
-  color: var(--accent-overlay);
-  background: var(--background);
 }
 
 .sid-input-action:focus-visible {
@@ -359,33 +276,31 @@
   box-shadow: var(--accent) 0 0 0 2px inset;
 }
 
+.sid-input-action:hover:not(:disabled) {
+  color: var(--accent-overlay);
+  background: var(--background);
+}
+
 .sid-input-action:disabled {
   color: var(--text-secondary);
   cursor: not-allowed;
 }
 
-.sid-modal .sid-input::placeholder {
+.loginDialog .sid-input::placeholder {
   color: var(--text-secondary);
 }
 
-.sid-modal .sid-input:focus {
+.loginDialog .sid-input:focus {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 2px rgb(139 255 255 / 15%);
 }
 
-.sid-modal .message {
+.loginDialog .message {
   margin: 0;
   display: flex;
   justify-content: center;
   min-height: 24px;
-}
-
-/* Wider modal so the credentials and QR columns sit side by side*/
-.steam-login-modal {
-  place-items: stretch;
-  min-width: min(640px, 90vw);
-  gap: var(--space-lg);
 }
 
 .steam-login-columns {
@@ -472,9 +387,9 @@
   font-size: var(--body-sm);
 }
 
-/* Notice text matches the heading */
-.steam-notice-modal .loginInstructions > p {
-  color: var(--on-panel);
+.steam-notice {
+  margin: 0;
+  line-height: var(--leading-normal);
   white-space: pre-line;
 }
 
@@ -483,10 +398,6 @@
   .steam-login-columns {
     flex-direction: column;
     align-items: stretch;
-  }
-
-  .steam-qr-column {
-    align-items: center;
   }
 
   .steam-login-divider {

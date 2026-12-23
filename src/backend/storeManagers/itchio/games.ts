@@ -26,8 +26,7 @@ import {
 import {
   getPathDiskSize,
   killPattern,
-  moveOnUnix,
-  moveOnWindows,
+  moveGame,
   removeSpecialcharacters,
   sendProgressUpdate,
   shutdownWine
@@ -864,15 +863,8 @@ async function moveInstall(
     cached.title,
     appName
   )
-  const moveImpl = isWindows ? moveOnWindows : moveOnUnix
-  const moveResult = await moveImpl(wrapperFolder, cached)
-  if (moveResult.status === 'error') {
-    logError(
-      ['itch.io moveInstall failed:', moveResult.error],
-      LogPrefix.Itchio
-    )
-    return moveResult
-  }
+  const moveResult = await moveGame(wrapperFolder, cached)
+  if (moveResult.status === 'error') return moveResult
   const movedPath = moveResult.installPath
 
   // Clean up the old wrapper folder

@@ -1190,12 +1190,6 @@ body.gamepad-active
   transform: scale(0.97);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .Button:active:not(:disabled) {
-    transform: none;
-  }
-}
-
 .Button--md {
   height: 44px;
 }
@@ -1316,11 +1310,11 @@ body.gamepad-active
 
 @each $role in warning, success, info {
   .Button--#{$role} {
-    --button-surface: var(--bg-#{$role});
+    --button-surface: var(--role-#{$role});
 
-    background: var(--bg-#{$role}-subtle);
-    border-color: var(--border-#{$role});
-    color: var(--text-#{$role});
+    background: color-mix(in oklab, var(--button-surface) 16%, transparent);
+    border-color: color-mix(in oklab, var(--button-surface) 46%, transparent);
+    color: color-mix(in oklab, var(--button-surface) 50%, var(--on-panel));
 
     &:hover:not(:disabled),
     &:focus-visible:not(:disabled) {
@@ -1521,18 +1515,6 @@ body.gamepad-active
 @keyframes Carousel-spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .Carousel__slide,
-  .CarouselFullscreen__image,
-  .CarouselFullscreen__spinner {
-    animation: none;
-  }
-
-  .Carousel__thumbnails {
-    scroll-behavior: auto;
   }
 }
 
@@ -2474,12 +2456,7 @@ body.gamepad-active
   border-radius: var(--radius-sm);
 }
 
-.Button.GameActionButton svg,
-.Button.GameActionButton svg * {
-  fill: none;
-}
-
-.GameActionButton.updateIcon svg {
+.GameActionButton--update svg {
   color: var(--success, var(--status-success));
 }
 
@@ -2701,17 +2678,17 @@ body.gamepad-active
 .Badge--gradient {
   background: linear-gradient(
     120deg,
-    var(--badge-gradient-from, #4fe6f0) 0%,
-    var(--badge-gradient-via, #5f8ef6) 52%,
-    var(--badge-gradient-to, #7c5cf6) 100%
+    #4fe6f0 0%,
+    #5f8ef6 52%,
+    #7c5cf6 100%
   );
   border-color: transparent;
-  color: var(--badge-gradient-ink, #0a0e13);
+  color: #0a0e13;
   font-weight: var(--bold);
 }
 
 .Badge--gradient svg {
-  color: var(--badge-gradient-ink, #0a0e13);
+  color: #0a0e13;
 }
 
 .Badge--onOverlay {
@@ -3380,12 +3357,6 @@ body.gamepad-active
   }
   100% {
     background-position: 0 50%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .Skeleton {
-    animation: none;
   }
 }
 
@@ -4673,13 +4644,6 @@ body.high-contrast .AppError__icon {
 
 .cloudSyncPanel .cloudSyncFileName {
   overflow-wrap: anywhere;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cloudSyncStatusButton.state-syncing > svg,
-  .cloudSyncPanel .cloudSyncSummary.state-syncing .Alert__icon {
-    animation: none;
-  }
 }
 
 .uninstall-modal {
@@ -6001,12 +5965,6 @@ body.controllerLayout label:focus + .InfoIcon > span {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ImportExportWizard__stepContent {
-    animation: none;
   }
 }
 

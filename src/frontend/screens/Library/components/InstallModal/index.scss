@@ -1,6 +1,6 @@
 .InstallModal__dialog {
   .infoBox {
-    max-width: 630px; // kidna magic number, TODO: find a better way to limit this width
+    max-width: 630px;
     svg {
       margin-inline-end: 0.5rem;
     }
@@ -283,7 +283,7 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding: var(--space-md) var(--modal-padding-inline) var(--space-md);
+  padding: var(--space-md) var(--modal-padding-inline);
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
@@ -340,13 +340,12 @@
   font-weight: var(--bold);
 }
 
-.presetCustomEntry__description {
-  font-size: var(--body-sm);
-  color: var(--text-secondary);
-}
-
 .presetCustomEntry__hint {
   margin-top: var(--space-xs);
+}
+
+.presetCustomEntry__description,
+.presetCustomEntry__hint {
   font-size: var(--body-sm);
   color: var(--text-secondary);
 }
@@ -386,8 +385,7 @@
 }
 
 .presetCard:hover,
-.presetCard:focus-within,
-.presetCard:focus-visible {
+.presetCard:focus-within {
   box-shadow:
     inset 0 0 0 1px var(--navbar-accent),
     0 8px 24px -12px var(--navbar-accent);
@@ -442,15 +440,6 @@
   }
 }
 
-@keyframes sideloadSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 .sideloadDialog {
   width: 100%;
   max-width: 100%;
@@ -458,10 +447,6 @@
   display: flex;
   flex-direction: column;
   padding-inline: 0;
-
-  .spinner {
-    animation: sideloadSpin 1s linear infinite;
-  }
 
   .stepContentRenderer {
     flex: 1 1 auto;
@@ -472,7 +457,7 @@
   }
 
   .sideloadStepper {
-    margin: var(--space-lg) 0 var(--space-lg);
+    margin: var(--space-lg) 0;
     padding-inline: var(--modal-padding-inline);
   }
 
@@ -623,17 +608,14 @@
   }
 }
 
-.sideloadInstallation {
-  height: 100%;
+.sideloadInstallation,
+.sideloadPresetInstall {
   display: flex;
-  align-items: center;
-  justify-content: center;
   padding: var(--space-md);
 
   &--running {
+    height: 100%;
     flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
     gap: var(--space-md);
   }
 
@@ -644,15 +626,11 @@
     font-size: var(--text-lg);
     font-weight: var(--semibold);
     color: var(--text-default);
-
-    .spinner {
-      animation: sideloadSpin 1s linear infinite;
-    }
   }
 
   &__log {
     width: 100%;
-    height: 220px;
+    height: 200px;
     display: flex;
   }
 
@@ -670,9 +648,16 @@
 
   &__actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--space-sm);
   }
+}
+
+.sideloadInstallation:not(.sideloadInstallation--running) {
+  height: 100%;
+  align-items: center;
+  justify-content: center;
 }
 
 .sideloadFinish {
@@ -805,27 +790,8 @@
 }
 
 .sideloadPresetInstall {
-  display: flex;
   flex-direction: column;
   gap: var(--space-md);
-  padding: var(--space-md);
-
-  &--running {
-    height: 100%;
-  }
-
-  &__status {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    font-size: var(--text-lg);
-    font-weight: var(--semibold);
-    color: var(--text-default);
-
-    .spinner {
-      animation: sideloadSpin 1s linear infinite;
-    }
-  }
 
   &__hint {
     margin: 0;
@@ -841,31 +807,6 @@
     font-size: var(--text-xs);
     color: var(--text-secondary);
     word-break: break-word;
-  }
-
-  &__log {
-    width: 100%;
-    height: 180px;
-    display: flex;
-  }
-
-  &__logPlaceholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    border-radius: var(--radius-sm);
-    background: #1e1e1e;
-    color: var(--text-secondary);
-    font-style: italic;
-  }
-
-  &__actions {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    flex-wrap: wrap;
   }
 }
 

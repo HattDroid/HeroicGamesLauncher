@@ -4,7 +4,6 @@ import { GameInfo, InstallProgress } from 'common/types'
 import { getProgress } from 'frontend/helpers'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import classNames from 'classnames'
 import { ProgressBar } from 'frontend/components/UI'
 
 interface Props {
@@ -141,11 +140,7 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
           }
         />
       )}
-      <p
-        className={classNames('gameStatus__label', {
-          'gameStatus__label--busy': is.installing
-        })}
-      >
+      <p className="gameStatus__label">
         {is.installing ? <Link to={'/download-manager'}>{label}</Link> : label}
       </p>
     </div>

@@ -17,7 +17,6 @@
 
 * {
   box-sizing: border-box;
-  /* Measurements */
 }
 
 body {
@@ -64,7 +63,6 @@ body {
   *:after {
     animation: none !important;
     transition: none !important;
-    transition-duration: 0ms !important;
   }
 }
 
@@ -108,13 +106,22 @@ to another page but still use the elements of the current page */
   color: var(--danger);
 }
 
-.warning {
+.warning,
+.error {
+  width: 100%;
+  max-width: 513px;
+  padding-top: var(--space-3xs);
+  font-size: var(--text-md);
   font-weight: var(--bold);
-  color: var(--text-warning);
+  white-space: break-spaces;
 }
 
-.icons > * {
-  cursor: pointer;
+.warning {
+  color: var(--status-warning);
+}
+
+.error {
+  color: var(--danger);
 }
 
 svg.disabled {

@@ -1,9 +1,6 @@
 .gameConfigContainer {
   --game-page-gutter: clamp(16px, 4vw, 48px);
   --game-page-max-width: 1280px;
-  --game-panel-opacity-dark: 0.55;
-  --game-panel-opacity-light: 0.8;
-  --game-panel-blur: var(--blur-light);
 
   position: relative;
   height: 100vh;
@@ -19,10 +16,6 @@
   padding: var(--game-page-gutter);
   overflow-y: auto;
   overflow-x: hidden;
-}
-
-.gameConfigContainer:has(.UpdateComponent) {
-  justify-content: center;
 }
 
 .gameConfigContainer .backgroundImage {
@@ -85,13 +78,9 @@
 .gameConfigContainer .gamePage__tabs {
   background: oklch(
     from var(--panel-surface) l c h /
-      clamp(
-        var(--game-panel-opacity-dark),
-        calc(var(--game-panel-opacity-dark) + (l - 0.5) * 0.9),
-        var(--game-panel-opacity-light)
-      )
+      clamp(0.55, calc(0.55 + (l - 0.5) * 0.9), 0.8)
   );
-  backdrop-filter: blur(var(--game-panel-blur));
+  backdrop-filter: blur(var(--blur-light));
 }
 
 .gamePage__hero {
@@ -250,10 +239,6 @@
   color: var(--hero-ink-muted);
 }
 
-.gameStatus__label--busy {
-  color: var(--hero-ink-muted);
-}
-
 .gameStatus__label a {
   color: inherit;
 }
@@ -400,6 +385,7 @@
   height: 56px;
   width: 56px;
   flex-shrink: 0;
+  border-radius: 8px;
 }
 
 .achievementsTab .achievement-icon img {
@@ -409,14 +395,12 @@
   object-fit: cover;
 }
 
-.achievementsTab .achievement-icon.rarity-epic {
+.achievementsTab .rarity-epic {
   box-shadow: 0 0 6px gold;
-  border-radius: 8px;
 }
 
-.achievementsTab .achievement-icon.rarity-legendary {
+.achievementsTab .rarity-legendary {
   box-shadow: 0 0 8px orangered;
-  border-radius: 8px;
 }
 
 .achievementsTab .achievement-text {
@@ -749,8 +733,6 @@
   white-space: nowrap;
 }
 
-/* Library paths can be long. */
-
 .SteamMoveModal__text {
   margin: 0;
   color: var(--text-secondary);
@@ -823,16 +805,20 @@
   font-size: var(--body-md);
 }
 
-.scanGamesDialog__missing {
+.scanGamesDialog__missing,
+.scanGamesDialog__confirm {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
   gap: var(--space-md);
   margin-bottom: var(--space-md);
   padding: var(--space-md);
   background: var(--background-darker);
   border: 1px solid var(--status-warning);
   border-radius: var(--radius-sm);
+}
+
+.scanGamesDialog__missing {
+  align-items: center;
+  justify-content: space-between;
 }
 
 .scanGamesDialog__missing strong {
@@ -854,14 +840,8 @@
 }
 
 .scanGamesDialog__confirm {
-  display: flex;
   flex-direction: column;
   gap: var(--space-sm);
-  margin-bottom: var(--space-md);
-  padding: var(--space-md);
-  background: var(--background-darker);
-  border: 1px solid var(--status-warning);
-  border-radius: var(--radius-sm);
 }
 
 .scanGamesDialog__confirm p {
@@ -885,19 +865,6 @@
   align-items: center;
   gap: var(--space-sm);
   color: var(--text-secondary);
-}
-
-.scanGamesDialog__status .spinner {
-  animation: scanGamesSpin 1s linear infinite;
-}
-
-@keyframes scanGamesSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 .scanGamesDialog__list {

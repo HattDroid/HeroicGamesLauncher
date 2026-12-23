@@ -52,10 +52,7 @@ export class AureliaError extends Error {
   }
 }
 
-/**
- * Runs an `aurelia` command and returns the raw {@link ExecResult}.
- * Keeps Aurelia's session/config/cache under Zero's own config folder
- */
+/** Keeps Aurelia's session, config and cache under Zero's own config folder */
 const aureliaConfigDir = join(appFolder, 'aurelia')
 
 /**
@@ -86,13 +83,6 @@ interface AureliaDaemonInfo {
   owner_pid?: number
 }
 
-/** Binary a daemon started from. */
-interface AureliaDaemonStamp {
-  binary: string
-  size: number
-  mtimeMs: number
-}
-
 /** Elsewhere it sits beside the socket. */
 const aureliaDaemonInfoPath =
   process.platform === 'win32'
@@ -110,24 +100,29 @@ function readJsonFile<T>(path: string): T | undefined {
   }
 }
 
-/** Current binary's size and mtime. */
-function currentDaemonStamp(): AureliaDaemonStamp | undefined {
+function getAureliaPath(): string {
   const { dir, bin } = getAureliaBin()
-  const binary = dir ? join(dir, bin) : bin
+  return dir ? join(dir, bin) : bin
+}
+
+/**
+ * Identifies the Aurelia binary in use, so its daemon and cached results can be
+ * dropped after it changes.
+ */
+export function aureliaBinaryStamp(): string {
+  const path = getAureliaPath()
   try {
-    const stats = statSync(binary)
-    return { binary, size: stats.size, mtimeMs: stats.mtimeMs }
+    const { size, mtimeMs } = statSync(path)
+    return `${path}:${size}:${mtimeMs}`
   } catch {
-    return undefined
+    // Found on PATH only
+    return path
   }
 }
 
-function stampsMatch(
-  a: AureliaDaemonStamp | undefined,
-  b: AureliaDaemonStamp | undefined
-): boolean {
-  if (!a || !b) return false
-  return a.binary === b.binary && a.size === b.size && a.mtimeMs === b.mtimeMs
+const aureliaEnv = {
+  AURELIA_CONFIG_DIR: aureliaConfigDir,
+  AURELIA_DAEMON_SOCKET: aureliaDaemonSocket
 }
 
 function isProcessAlive(pid: number): boolean {
@@ -139,23 +134,23 @@ function isProcessAlive(pid: number): boolean {
   }
 }
 
+/** The daemon we know of, while it runs */
+function runningDaemon(): AureliaDaemonInfo | undefined {
+  const info = readJsonFile<AureliaDaemonInfo>(aureliaDaemonInfoPath)
+  return info?.pid && isProcessAlive(info.pid) ? info : undefined
+}
+
 /** Run an aurelia subcommand to completion. */
 function runAureliaDirect(
   args: string[],
   extraEnv: NodeJS.ProcessEnv = {}
 ): Promise<void> {
-  const { dir, bin } = getAureliaBin()
   return new Promise((resolve) => {
     try {
-      const child = spawn(dir ? join(dir, bin) : bin, args, {
+      const child = spawn(getAureliaPath(), args, {
         stdio: 'ignore',
         windowsHide: true,
-        env: {
-          ...process.env,
-          AURELIA_CONFIG_DIR: aureliaConfigDir,
-          AURELIA_DAEMON_SOCKET: aureliaDaemonSocket,
-          ...extraEnv
-        }
+        env: { ...process.env, ...aureliaEnv, ...extraEnv }
       })
       child.on('error', () => resolve())
       child.on('close', () => resolve())
@@ -166,14 +161,11 @@ function runAureliaDirect(
 }
 
 /** Stop a daemon from another build. */
-async function stopStaleAureliaDaemon(
-  current: AureliaDaemonStamp | undefined
-): Promise<void> {
-  const recorded = readJsonFile<AureliaDaemonStamp>(aureliaDaemonStampPath)
-  if (stampsMatch(recorded, current)) return
+async function stopStaleAureliaDaemon(stamp: string): Promise<void> {
+  if (readJsonFile<string>(aureliaDaemonStampPath) === stamp) return
 
-  const info = readJsonFile<AureliaDaemonInfo>(aureliaDaemonInfoPath)
-  if (!info?.pid || !isProcessAlive(info.pid)) return
+  const info = runningDaemon()
+  if (!info) return
 
   logInfo(
     [
@@ -191,15 +183,9 @@ async function stopStaleAureliaDaemon(
   }
 }
 
-/** Whether the daemon we know of is still running. */
-function isAureliaDaemonAlive(): boolean {
-  const info = readJsonFile<AureliaDaemonInfo>(aureliaDaemonInfoPath)
-  return !!info?.pid && isProcessAlive(info.pid)
-}
-
 function ensureAureliaDaemon(): Promise<void> {
   const pastGrace = Date.now() - daemonSpawnedAt > DAEMON_STARTUP_GRACE_MS
-  if (daemonReady && pastGrace && !isAureliaDaemonAlive()) {
+  if (daemonReady && pastGrace && !runningDaemon()) {
     logWarning(
       'Aurelia daemon is no longer running; starting a new one',
       LogPrefix.Steam
@@ -215,24 +201,19 @@ async function startAureliaDaemon(): Promise<void> {
   // Orphan daemons break Playwright's app teardown.
   if (process.env.CI === 'e2e') return
 
-  const stamp = currentDaemonStamp()
+  const stamp = aureliaBinaryStamp()
   await stopStaleAureliaDaemon(stamp)
   await seedAureliaIdleTimeout()
-  const { dir, bin } = getAureliaBin()
   daemonSpawnedAt = Date.now()
   try {
     const ownerArgs = (await exitsWithApp())
       ? ['--owner-pid', String(process.pid)]
       : []
-    const child = spawn(dir ? join(dir, bin) : bin, ['daemon', ...ownerArgs], {
+    const child = spawn(getAureliaPath(), ['daemon', ...ownerArgs], {
       detached: true,
       stdio: 'ignore',
       windowsHide: true,
-      env: {
-        ...process.env,
-        AURELIA_CONFIG_DIR: aureliaConfigDir,
-        AURELIA_DAEMON_SOCKET: aureliaDaemonSocket
-      }
+      env: { ...process.env, ...aureliaEnv }
     })
     spawnedDaemonPid = child.pid
     child.on('error', (error) =>
@@ -243,15 +224,13 @@ async function startAureliaDaemon(): Promise<void> {
     )
     child.unref()
     // Record only after a successful spawn
-    if (stamp) {
-      try {
-        writeFileSync(aureliaDaemonStampPath, JSON.stringify(stamp))
-      } catch (error) {
-        logWarning(
-          ['Could not record the Aurelia daemon binary', String(error)],
-          LogPrefix.Steam
-        )
-      }
+    try {
+      writeFileSync(aureliaDaemonStampPath, JSON.stringify(stamp))
+    } catch (error) {
+      logWarning(
+        ['Could not record the Aurelia daemon binary', String(error)],
+        LogPrefix.Steam
+      )
     }
   } catch (error) {
     logError(
@@ -261,21 +240,24 @@ async function startAureliaDaemon(): Promise<void> {
   }
 }
 
+function callAurelia(
+  commandParts: string[],
+  options: CallRunnerOptions
+): Promise<ExecResult> {
+  const { dir, bin } = getAureliaBin()
+  return callRunner(
+    commandParts,
+    { name: 'steam', logPrefix: LogPrefix.Steam, bin, dir },
+    { ...options, env: { ...aureliaEnv, ...options.env } }
+  )
+}
+
 /** Local commands only: skips the daemon. */
 async function runAureliaLocal<T>(commandParts: string[]): Promise<T> {
-  const { dir, bin } = getAureliaBin()
-  const res = await callRunner(
-    [...commandParts, '--json'],
-    { name: 'steam', logPrefix: LogPrefix.Steam, bin, dir },
-    {
-      fullOutput: true,
-      env: {
-        AURELIA_CONFIG_DIR: aureliaConfigDir,
-        AURELIA_DAEMON_SOCKET: aureliaDaemonSocket,
-        AURELIA_NO_DAEMON: '1'
-      }
-    }
-  )
+  const res = await callAurelia([...commandParts, '--json'], {
+    fullOutput: true,
+    env: { AURELIA_NO_DAEMON: '1' }
+  })
   return parseAureliaJson<T>(res)
 }
 
@@ -387,8 +369,8 @@ function runAureliaIfSession<T>(commandParts: string[]): Promise<T> {
 
 /** Safely stop an unneeded daemon. */
 export async function stopAureliaDaemonOnExit(): Promise<void> {
-  const info = readJsonFile<AureliaDaemonInfo>(aureliaDaemonInfoPath)
-  if (!info?.pid || !isProcessAlive(info.pid)) return
+  const info = runningDaemon()
+  if (!info) return
   // Linked daemon exits by itself
   if (info.owner_pid === process.pid) return
   const startedHere = info.pid === spawnedDaemonPid
@@ -410,41 +392,15 @@ export async function stopAureliaDaemonOnExit(): Promise<void> {
   ])
 }
 
-/**
- * Identifies the Aurelia binary in use, so
- * cached results can be dropped after it changes.
- */
-export function aureliaBinaryStamp(): string {
-  const { dir, bin } = getAureliaBin()
-  const path = dir ? join(dir, bin) : bin
-  try {
-    const { size, mtimeMs } = statSync(path)
-    return `${path}:${size}:${mtimeMs}`
-  } catch {
-    // Found on PATH only
-    return path
-  }
-}
-
 export async function runAureliaCommand(
   commandParts: string[],
   options: CallRunnerOptions = {}
 ): Promise<ExecResult> {
   await ensureAureliaDaemon()
-  const { dir, bin } = getAureliaBin()
-  return callRunner(
-    commandParts,
-    { name: 'steam', logPrefix: LogPrefix.Steam, bin, dir },
-    {
-      ...options,
-      env: {
-        AURELIA_CONFIG_DIR: aureliaConfigDir,
-        AURELIA_DAEMON_SOCKET: aureliaDaemonSocket,
-        AURELIA_NO_SPAWN: '1',
-        ...options.env
-      }
-    }
-  )
+  return callAurelia(commandParts, {
+    ...options,
+    env: { AURELIA_NO_SPAWN: '1', ...options.env }
+  })
 }
 
 /**
@@ -511,13 +467,7 @@ function extractJsonValues(text: string): unknown[] {
 }
 
 /** The last non-empty line of `text`, used to surface plain-text errors. */
-function lastNonEmptyLine(text: string): string {
-  const lines = text
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean)
-  return lines[lines.length - 1] ?? ''
-}
+const lastNonEmptyLine = (text: string) => text.trim().split('\n').at(-1)!.trim()
 
 export function parseAureliaJson<T>(res: ExecResult): T {
   if (res.abort) {

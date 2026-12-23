@@ -63,21 +63,8 @@ interface SteamLine {
 
 /** Split a Steam launch line around `%command%`. */
 export function parseSteamLaunchLine(line: string): SteamLine | undefined {
-  if (!line.includes(COMMAND_MARKER)) return undefined
-  return splitSteamLine(line)
-}
-
-/** `NAME=value` with a shell name. */
-function envAssignment(token: string): [string, string] | undefined {
-  const eq = token.indexOf('=')
-  if (eq < 0) return undefined
-  const name = token.slice(0, eq)
-  return ENV_NAME.test(name) ? [name, token.slice(eq + 1)] : undefined
-}
-
-/** Split a line around `%command%`. */
-function splitSteamLine(line: string): SteamLine | undefined {
   const at = line.indexOf(COMMAND_MARKER)
+  if (at < 0) return undefined
   try {
     const before = split(line.slice(0, at))
     const args = split(line.slice(at + COMMAND_MARKER.length))
@@ -92,6 +79,14 @@ function splitSteamLine(line: string): SteamLine | undefined {
   } catch {
     return undefined
   }
+}
+
+/** `NAME=value` with a shell name. */
+function envAssignment(token: string): [string, string] | undefined {
+  const eq = token.indexOf('=')
+  if (eq < 0) return undefined
+  const name = token.slice(0, eq)
+  return ENV_NAME.test(name) ? [name, token.slice(eq + 1)] : undefined
 }
 
 /** Steam-style launch line for Aurelia. */
@@ -111,7 +106,7 @@ export function buildAureliaLaunchOptions({
   }
 
   const args = launcherArgs.trim()
-  const user = args.includes(COMMAND_MARKER) ? splitSteamLine(args) : undefined
+  const user = parseSteamLaunchLine(args)
   if (args.includes(COMMAND_MARKER) && !user) {
     // Unparsable; Aurelia reports it.
     const prefix = [...envWords(merged), ...wrappers.map(quoteToken)]
