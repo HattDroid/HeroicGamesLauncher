@@ -52,7 +52,6 @@ const wine = (name: string, type: 'wine' | 'crossover' | 'toolkit') => ({
 const getWines = jest.fn()
 
 beforeEach(() => {
-  jest.clearAllMocks()
   jest.mocked(runAurelia).mockResolvedValue(undefined)
   jest.mocked(GlobalConfig.get).mockReturnValue({
     getAlternativeWine: getWines

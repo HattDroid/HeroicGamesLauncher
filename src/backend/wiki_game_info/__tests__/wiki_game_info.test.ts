@@ -49,10 +49,6 @@ const pcgwInfo = {
 } as PCGamingWikiInfo
 
 describe('getWikiGameInfo cache', () => {
-  beforeEach(() => {
-    jest.clearAllMocks()
-  })
-
   test('caches the result when PCGamingWiki answers', async () => {
     mockedFetch.mockResolvedValueOnce({ status: 'found', info: pcgwInfo })
 

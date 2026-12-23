@@ -48,7 +48,6 @@ describe('InstallationStep', () => {
     )
 
   beforeEach(() => {
-    jest.clearAllMocks()
     Object.defineProperty(window, 'api', {
       configurable: true,
       value: {

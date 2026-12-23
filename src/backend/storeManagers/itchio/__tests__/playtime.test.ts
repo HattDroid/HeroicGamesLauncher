@@ -44,9 +44,6 @@ function mockSecondsRun(secondsRun: number): void {
 }
 
 beforeEach(() => {
-  mockCall.mockReset()
-  mockGetClient.mockReset()
-  mockGetNodefault.mockReset()
   mockGetNodefault.mockReturnValue(42)
   mockGetClient.mockResolvedValue({ call: mockCall })
 })

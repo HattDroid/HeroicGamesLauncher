@@ -101,7 +101,6 @@ describe('AppErrorPanel inline', () => {
 
   beforeEach(() => {
     mockLogTooLarge = false
-    writeText.mockClear()
 
     global.ResizeObserver = class {
       observe() {}

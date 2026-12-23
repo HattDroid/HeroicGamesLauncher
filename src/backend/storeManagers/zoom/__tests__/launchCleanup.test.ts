@@ -80,7 +80,6 @@ const rpcClient = { destroy: jest.fn() }
 
 describe('ZoomGame.launch Discord RPC cleanup', () => {
   beforeEach(() => {
-    rpcClient.destroy.mockClear()
     prepareLaunchMock.mockResolvedValue({ success: true, rpcClient })
     callRunnerMock.mockResolvedValue({
       error: undefined,

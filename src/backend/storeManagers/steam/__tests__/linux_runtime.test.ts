@@ -35,8 +35,6 @@ describe('parseLinuxRuntimeEvent', () => {
 })
 
 describe('linuxRuntimeOutputHandler', () => {
-  beforeEach(() => jest.mocked(sendGameStatusUpdate).mockClear())
-
   it('logs the runtime across split chunks', () => {
     const log = writer()
     const handle = linuxRuntimeOutputHandler('70', log as unknown as LogWriter)

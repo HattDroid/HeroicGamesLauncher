@@ -53,7 +53,6 @@ beforeEach(() => {
   mockStore.clear()
   // Owner link off for these
   mockStore.set('aureliaExitWithHeroic', false)
-  run.mockReset()
 })
 
 describe('Aurelia idle timeout', () => {

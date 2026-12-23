@@ -44,7 +44,6 @@ const gameInfo = {
 
 describe('moveGame', () => {
   beforeEach(() => {
-    jest.clearAllMocks()
     ;(exec as unknown as jest.Mock).mockImplementation(
       (_command: string, callback: (err: null, out: string) => void) =>
         callback(null, '/usr/bin/rsync')

@@ -529,6 +529,8 @@ export interface InstallParams extends InstallArgs {
   appName: string
   gameInfo: GameInfo
   runner: Runner
+  /** Only in the history of older versions */
+  size?: string
   sizeBytes?: number
 }
 

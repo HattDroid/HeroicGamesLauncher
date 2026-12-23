@@ -103,7 +103,6 @@ function storeGame(is_installed: boolean) {
 
 describe('SteamLibraryManager.getLaunchOptions', () => {
   beforeEach(() => {
-    jest.clearAllMocks()
     jest.mocked(runAurelia).mockResolvedValue(chasmOptions)
   })
 
@@ -148,7 +147,6 @@ describe('SteamLibraryManager.getLaunchOptions', () => {
 
 describe('SteamLibraryManager.refresh', () => {
   beforeEach(() => {
-    jest.clearAllMocks()
     jest.mocked(runAurelia).mockResolvedValue([])
     mockLibraryGames.mockReturnValue([])
     mockLoggedIn.mockReturnValue(true)
@@ -336,7 +334,6 @@ describe('SteamLibraryManager.getInstallInfo', () => {
   }
 
   beforeEach(() => {
-    jest.clearAllMocks()
     jest.mocked(platformArgs).mockReturnValue([])
     storeGame(false)
   })

@@ -40,7 +40,6 @@ describe('disableAureliaCloudSync', () => {
     process.env.CI = ci
   })
   beforeEach(() => {
-    jest.clearAllMocks()
     jest.mocked(getAureliaBin).mockReturnValue({ dir: '', bin: 'aurelia' })
   })
 

@@ -698,9 +698,7 @@ describe('repickWineVersion', () => {
         ?.bin
     ).toBe(picked.bin)
   })
-})
 
-describe('repickWineVersion rebin', () => {
   it('returns the list entry, not the caller object, when the name changed', () => {
     const stale = wine('/opt/wine/bin/wine', 'wine-8.0', 'wine')
     const renamed = wine('/opt/wine/bin/wine', 'wine-9.0', 'wine')
@@ -710,11 +708,6 @@ describe('repickWineVersion rebin', () => {
     expect(result).toBe(renamed)
     expect(result?.name).toBe('wine-9.0')
   })
-})
-
-describe('repickWineVersion dropped picks', () => {
-  const configured = wine('/proton/GE-Proton11-14/proton', 'GE-Proton11-14')
-  const alias = wine('/proton/GE-Proton-latest/proton', 'GE-Proton-latest')
 
   it('clears a dropped user pick instead of swapping to the default', () => {
     const picked = wine('/gone/wine/bin/wine', 'wine-9', 'wine')

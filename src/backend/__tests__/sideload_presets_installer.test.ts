@@ -45,7 +45,6 @@ const gameSettings = {
 
 describe('runPresetInstaller', () => {
   beforeEach(() => {
-    jest.clearAllMocks()
     existsSyncMock.mockReturnValue(true)
     gameConfigMock.mockReturnValue({
       config: gameSettings

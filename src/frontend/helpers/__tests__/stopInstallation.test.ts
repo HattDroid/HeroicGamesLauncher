@@ -101,7 +101,6 @@ describe('openStopInstallationDialog', () => {
   }
 
   beforeEach(() => {
-    jest.clearAllMocks()
     localStorage.clear()
     Object.assign(window, { api })
   })

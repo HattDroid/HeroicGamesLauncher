@@ -64,8 +64,6 @@ describe('isDuplicateInstallError', () => {
 })
 
 describe('reportSteamRunning', () => {
-  beforeEach(() => jest.mocked(showDialogBoxModalAuto).mockClear())
-
   it('shows a dialog for the refusal', () => {
     reportSteamRunning(new AureliaError(REFUSAL))
     expect(showDialogBoxModalAuto).toHaveBeenCalledTimes(1)

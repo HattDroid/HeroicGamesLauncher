@@ -41,7 +41,6 @@ const LIST = [
 ]
 
 beforeEach(() => {
-  run.mockReset()
   jest.useRealTimers()
 })
 

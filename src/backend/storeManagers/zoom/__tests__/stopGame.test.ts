@@ -55,10 +55,6 @@ function mockGame(platform: string) {
 }
 
 describe('ZoomGame.stop', () => {
-  beforeEach(() => {
-    jest.clearAllMocks()
-  })
-
   it('kills the native process tree on Linux without shutting Wine down', async () => {
     stopNativeGameMock.mockReturnValue([100, 101])
 

@@ -85,7 +85,7 @@ export default function DownloadItem({
   const units = useDisplayUnits((state) => state.units)
 
   const { params, addToQueueTime, endTime, type, startTime, status } = element
-  const { appName, runner, path, sizeBytes, platformToInstall } = params
+  const { appName, runner, path, size, sizeBytes, platformToInstall } = params
   const progress = hasProgress(appName, runner)
   const hasStarted = useInstallProgress((state) => {
     const live = state[`${appName}_${runner}`]
@@ -184,6 +184,8 @@ export default function DownloadItem({
   )
   const platform = platformToInstall === 'osx' ? 'Mac' : platformToInstall
   const storeName = getStoreName(runner)
+  const hasNumericSize = sizeBytes !== undefined
+  const sizeText = (!hasNumericSize && size) || formatSize(sizeBytes, units)
   const openProps = isDlc ? {} : pressable(openGamePage)
 
   const actionButtons = (
@@ -314,7 +316,7 @@ export default function DownloadItem({
                   ? `${t2('queue.label.preparing')}…`
                   : `${sizeText} ${getProgressSummary(
                       progress,
-                      rowAmountUnits(sizeBytes !== undefined, units)
+                      rowAmountUnits(hasNumericSize, units)
                     )}`}
               </span>
               <ProgressBar

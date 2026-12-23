@@ -41,7 +41,6 @@ async function load() {
 
 beforeEach(() => {
   store.clear()
-  jest.clearAllMocks()
   mockGetPresence.mockResolvedValue('online')
 })
 
