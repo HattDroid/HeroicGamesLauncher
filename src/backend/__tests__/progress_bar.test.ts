@@ -84,6 +84,16 @@ describe('progress_bar', () => {
     })
   })
 
+  describe('on gameStatusUpdate with status="playing" or "error"', () => {
+    it.each(['playing', 'error'] as const)('stops for %s', (status) => {
+      sendGameStatusUpdate({ appName: 'Test', status: 'launching' })
+      sendGameStatusUpdate({ appName: 'Test', status })
+
+      expect(window.setProgressBar).toHaveBeenLastCalledWith(-1)
+      expect(backendEvents.listenerCount('progressUpdate-Test')).toBe(0)
+    })
+  })
+
   describe('on gameStatusUpdate with a paused context', () => {
     it('resets the progress bar and stops listening', () => {
       sendGameStatusUpdate({
