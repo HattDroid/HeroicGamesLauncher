@@ -2156,6 +2156,7 @@
     "game": {
       "about": "About",
       "achievements": "Achievements",
+      "appLogoAlt": "Zero Game Launcher logo",
       "backgroundAlt": "{{title}} artwork",
       "branch": {
         "disabled": "Disabled",
@@ -2177,7 +2178,7 @@
       "firstPlayed": "First played",
       "getting-download-size": "Getting download size",
       "getting-install-size": "Getting install size",
-      "appLogoAlt": "Zero Game Launcher logo",
+      "hiddenAchievement": "Hidden achievement",
       "hoursPlayedShort": "{{hours}} hours",
       "info": "Info",
       "installation": "Installation",
@@ -2356,7 +2357,13 @@
       "redMod": {
         "collapsible": "REDmod Integration",
         "enable": "Enable mods",
-        "move": "Move {{mod}}"
+        "move": "Move {{mod}}",
+        "help": {
+          "detected": "The list below contains all mods detected by REDmod.",
+          "enable": "\"Enable mods\" decides whether the game is launched with mods. The log of the mod deployment is part of the game log.",
+          "one": "At least one mod has to be enabled.",
+          "order": "Mods can be reordered, which changes the load order. If two mods change the same file, the one lower in the list wins."
+        }
       },
       "steam": {
         "noInfo": "Aurelia could not list the languages of this game. Check that you are logged in to Steam.",

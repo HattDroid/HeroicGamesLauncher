@@ -19,8 +19,7 @@ import {
 } from 'common/types'
 import { isDuplicateInstallError } from 'backend/storeManagers/steam/utils'
 import type { InstallResult, LibraryManager } from 'common/types/game_manager'
-import * as path from 'path'
-import { join } from 'path'
+import path, { join } from 'path'
 import {
   BrowserWindow,
   Menu,
@@ -107,7 +106,6 @@ import {
   createGameLogWriter
 } from './logger'
 import {
-  epicPlaytimeSyncQueue,
   gameInfoStore
 } from 'backend/storeManagers/legendary/electronStores'
 import { launchEventCallback, runWineCommand, validWine } from './launcher'
@@ -134,7 +132,6 @@ import { initTrayIcon } from './tray_icon/tray_icon'
 import { createMainWindow, getMainWindow, isFrameless } from './main_window'
 import { initWindowSuspend, onInterfaceReady } from './window_suspend'
 
-import { playtimeSyncQueue } from './storeManagers/gog/electronStores'
 import {
   autoUpdate,
   initStoreManagers,
@@ -175,7 +172,7 @@ import {
 } from './constants/paths'
 import { supportedLanguages } from 'common/languages'
 import { translationsFrom } from 'common/translations'
-import MigrationSystem from './migration'
+import { applyMigrations } from './migration'
 
 if (isLinux) app.commandLine?.appendSwitch('--gtk-version', '3')
 
@@ -363,7 +360,7 @@ if (!gotTheLock) {
   app.whenReady().then(async () => {
     initLogger()
 
-    await MigrationSystem.get().applyMigrations()
+    await applyMigrations()
 
     initOnlineMonitor()
     initStoreManagers()
@@ -405,9 +402,6 @@ if (!gotTheLock) {
       app.commandLine.appendSwitch('disable-smooth-scrolling')
     }
 
-    // Make sure lock is not present when starting up
-    playtimeSyncQueue.delete('lock')
-    epicPlaytimeSyncQueue.delete('lock')
     if (!settings.disablePlaytimeSync) {
       runOnceWhenOnline(() => libraryManagerMap['gog'].syncQueuedPlaytime())
       runOnceWhenOnline(() =>
@@ -869,7 +863,7 @@ addHandler('getAlternativeWine', async () =>
 addHandler('requestAppSettings', () => GlobalConfig.get().getSettings())
 addHandler(
   'requestGameSettings',
-  async (_e, appName) => await GameConfig.get(appName).getSettings()
+  async (_e, appName) => GameConfig.get(appName).getSettings()
 )
 
 const toggleTool =
@@ -950,7 +944,7 @@ addHandler('repair', async (event, appName, runner) => {
 
 const isInside = (folder: string, parent: string) => {
   const relative = path.relative(parent, folder)
-  return !relative.startsWith('..') && !path.isAbsolute(relative)
+  return relative.split(path.sep)[0] !== '..' && !path.isAbsolute(relative)
 }
 
 addHandler(
@@ -1312,9 +1306,8 @@ addHandler('getPlaytimeFromRunner', async (e, runner, appName) => {
       return libraryManagerMap[runner].getItchioPlaytime(appName)
     case 'legendary':
       return libraryManagerMap[runner].getEpicPlaytime(appName)
-    default:
-      return
   }
+  return
 })
 
 addHandler('getPrivateBranchPassword', (e, appName) =>

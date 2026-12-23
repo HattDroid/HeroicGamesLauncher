@@ -283,11 +283,14 @@ export interface GameInfo {
   storeGameId?: string
   /** Protocol URL used to launch a game through its store client. */
   launchUrl?: string
-  overrides?: {
-    title?: string
-    art_cover?: string
-    art_square?: string
-  }
+  overrides?: GameMetadataOverride
+}
+
+/** Title and images the user picked instead of the ones of the store */
+export interface GameMetadataOverride {
+  title?: string
+  art_cover?: string
+  art_square?: string
 }
 
 export type HDRMode = 'auto' | 'force' | 'off'
@@ -526,7 +529,6 @@ export interface InstallParams extends InstallArgs {
   appName: string
   gameInfo: GameInfo
   runner: Runner
-  size?: string
   sizeBytes?: number
 }
 
@@ -541,7 +543,6 @@ export interface UpdateParams {
 }
 
 export interface GOGLoginData {
-  expires_in: number
   access_token: string
   refresh_token: string
   user_id: string

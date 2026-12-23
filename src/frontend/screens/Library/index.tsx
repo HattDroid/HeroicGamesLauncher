@@ -40,7 +40,7 @@ const storage = window.localStorage
 // Cached games can lack a title
 function sortTitle(game: GameInfo): string {
   const title = game.overrides?.title || game.title || game.app_name || ''
-  return title.toUpperCase().replace('THE ', '')
+  return title.toUpperCase().replace(/^THE /, '')
 }
 
 const collator = new Intl.Collator()
@@ -113,7 +113,7 @@ function filterByPlatform(
 
 function searchByTitle(games: GameInfo[], text: string) {
   const searchable = games.map((game) => {
-    const title = game.overrides?.title || game.title
+    const title = game.overrides?.title || game.title || ''
     return { game, title, normalizedTitle: normalizeTitle(title) }
   })
   return new Fuse(searchable, {

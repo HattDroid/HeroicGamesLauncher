@@ -9,8 +9,9 @@ import SettingsContext from '../SettingsContext'
 import { defaultWineVersion } from '../util'
 import { Link } from 'react-router-dom'
 import ProtonLogo from 'frontend/assets/proton_logo.svg?react'
-import CodeweaversLogo from 'frontend/assets/codeweavers_icon.svg?react'
-import GELogo from 'frontend/assets/ge-logo.svg?react'
+// As images, these two have hundreds of elements each
+import codeweaversLogo from 'frontend/assets/codeweavers_icon.svg'
+import geLogo from 'frontend/assets/ge-logo.svg'
 import CachyOSLogo from 'frontend/assets/cachyos-logo.svg?react'
 
 /** Where installed Wine and Proton versions are looked for */
@@ -43,11 +44,11 @@ export const WineVersionListItem = React.memo(function WineVersionListItem({
       case 'wine':
         return <Wine />
       case 'proton':
-        if (name.includes('GE')) return <GELogo />
+        if (name.includes('GE')) return <img src={geLogo} alt="" />
         if (name.includes('CachyOS')) return <CachyOSLogo />
         return <ProtonLogo />
       case 'crossover':
-        return <CodeweaversLogo />
+        return <img src={codeweaversLogo} alt="" />
       case 'toolkit':
         return <PlatformGlyph platform="mac" />
     }

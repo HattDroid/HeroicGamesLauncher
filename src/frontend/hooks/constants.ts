@@ -41,7 +41,9 @@ export function getStatusLabel({
     moving: () => t('gamepage:gamecard.moving'),
     repairing: () => t('gamepage:gamecard.repairing'),
     installed: () =>
-      `${t('gamepage:status.installed')} ${runner === 'sideload' ? '' : size}`,
+      [t('gamepage:status.installed'), runner !== 'sideload' && size]
+        .filter(Boolean)
+        .join(' '),
     launching: () => t('gamepage:status.launching'),
     winetricks: () => t('gamepage:status.winetricks'),
     redist: () => t('gamepage:status.redist', { redist: statusContext || '' })

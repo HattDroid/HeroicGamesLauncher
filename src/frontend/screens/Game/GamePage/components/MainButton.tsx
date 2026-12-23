@@ -202,7 +202,7 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
         <Button
           variant="ghost"
           className="mainBtn"
-          disabled={disabledInstallButtons || is.installing || is.importing}
+          disabled={disabledInstallButtons || is.installing}
           onClick={() => void openInstall('import')}
         >
           {t('button.import')}

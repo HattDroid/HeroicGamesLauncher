@@ -1,7 +1,7 @@
 import { extname, join } from 'path'
 import { stat } from 'fs/promises'
+import { isWindows } from 'backend/constants/environment'
 
-const isWindows = process.platform === 'win32'
 const separator = isWindows ? ';' : ':'
 
 /**

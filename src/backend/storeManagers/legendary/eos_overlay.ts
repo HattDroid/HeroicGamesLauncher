@@ -119,14 +119,13 @@ export async function install() {
     onOutput: (output: string) => {
       const size = output.match(/Download size: ([\d.]+) MiB/)?.[1]
       if (size) {
-        downloadSize = parseFloat(size) * 1024 ** 2
+        downloadSize = parseFloat(size)
         callAbortController(EOS_OVERLAY)
       }
     }
   })
 
   const game = libraryManagerMap['legendary'].getGame(EOS_OVERLAY)
-  // The EOS Overlay doesn't support Ctrl-C-pausing, so it's fine to just do this
   game.setCurrentDownloadSize(downloadSize)
 
   // And now actually install it
@@ -135,7 +134,11 @@ export async function install() {
     {
       logMessagePrefix: 'Installing EOS Overlay',
       onOutput: (output: string) => {
-        game.onInstallOrUpdateOutput('installing', output, downloadSize)
+        game.onInstallOrUpdateOutput(
+          'installing',
+          output,
+          downloadSize * 1024 ** 2
+        )
       }
     }
   )

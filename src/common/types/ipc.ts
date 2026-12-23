@@ -19,6 +19,7 @@ import {
   type ExtraInfo,
   type GameAchievement,
   type GameInfo,
+  type GameMetadataOverride,
   type GamepadActionArgs,
   type GameSettings,
   type GameStatus,
@@ -94,6 +95,9 @@ import type {
 } from './steam'
 import { HumbleBundleUserInfo } from './humble_bundle'
 
+/** Of an action which reports what went wrong */
+type ActionResult = Promise<{ status: 'done' | 'error'; error?: string }>
+
 export interface SyncIPCFunctions {
   cancelSavePathsDetection: (appName: string, runner: Runner) => void
   setZoomFactor: (zoomFactor: string) => void
@@ -162,12 +166,9 @@ export interface SyncIPCFunctions {
   cancelSteamQrLogin: () => void
   submitSteamGuardCode: (code: string) => void
   logoutSteamAccount: (steamId: string) => void
-  setGameMetadataOverride: (args: {
-    appName: string
-    title?: string
-    art_cover?: string
-    art_square?: string
-  }) => void
+  setGameMetadataOverride: (
+    args: GameMetadataOverride & { appName: string }
+  ) => void
 }
 
 export interface AsyncIPCFunctions {
@@ -263,22 +264,10 @@ export interface AsyncIPCFunctions {
   setSteamLaunchTarget: (appName: string, targetId: string) => void
   applySteamLaunchTarget: (appName: string) => void
   getSteamRuntimeStatus: () => Promise<SteamWindowsRuntimeStatus>
-  installSteamWineRuntime: () => Promise<{
-    status: 'done' | 'error'
-    error?: string
-  }>
-  loginSteamWineRuntime: () => Promise<{
-    status: 'done' | 'error'
-    error?: string
-  }>
-  setSteamWineRunner: (bin: string) => Promise<{
-    status: 'done' | 'error'
-    error?: string
-  }>
-  stopSteamWineRuntime: () => Promise<{
-    status: 'done' | 'error'
-    error?: string
-  }>
+  installSteamWineRuntime: () => ActionResult
+  loginSteamWineRuntime: () => ActionResult
+  setSteamWineRunner: (bin: string) => ActionResult
+  stopSteamWineRuntime: () => ActionResult
   getHumbleBundleUserInfo: () => Promise<HumbleBundleUserInfo | undefined>
   login: (sid: string) => Promise<{
     status: 'done' | 'failed'
@@ -310,11 +299,8 @@ export interface AsyncIPCFunctions {
     user: ItchioUserData | undefined
   }>
   authZoom: (url: string) => Promise<{ status: 'done' | 'error' }>
-  loginSteam: (credentials: SteamLoginData) => Promise<{
-    status: 'done' | 'error'
-    error?: string
-  }>
-  loginSteamQr: () => Promise<{ status: 'done' | 'error'; error?: string }>
+  loginSteam: (credentials: SteamLoginData) => ActionResult
+  loginSteamQr: () => ActionResult
   logoutLegendary: () => Promise<void>
   logoutAmazon: () => Promise<void>
   logoutItchio: () => Promise<void>
@@ -507,7 +493,7 @@ export interface AsyncIPCFunctions {
   runSideloadPresetInstaller: (
     presetId: string,
     silent?: boolean
-  ) => Promise<{ status: 'done' | 'error'; error?: string }>
+  ) => ActionResult
   detectSideloadPresetExecutable: (presetId: string) => Promise<string | null>
   getSideloadPresetStatuses: () => Promise<
     Record<
@@ -571,12 +557,7 @@ export interface FrontendMessages {
   steamLoginStatus: (status: { state: string; message?: string }) => void
   steamCloudSyncStatusChanged: (status: SteamCloudSyncStatus) => void
   steamDataFetchFailed: (failure: SteamDataFetchFailure) => void
-  metadataChanged: (
-    overrides: Record<
-      string,
-      { title?: string; art_cover?: string; art_square?: string }
-    >
-  ) => void
+  metadataChanged: (overrides: Record<string, GameMetadataOverride>) => void
   itchioOAuthCallback: (url: string) => void
   presetDownloadProgress: (progress: {
     presetId: string

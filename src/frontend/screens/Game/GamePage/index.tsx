@@ -263,7 +263,12 @@ function GamePageContent({
       if (status) {
         const newInfo = await getGameInfo(appName, runner)
         if (newInfo) {
-          setGameInfo(newInfo)
+          // The same one again would only load the install info twice
+          setGameInfo((current) =>
+            JSON.stringify(current) === JSON.stringify(newInfo)
+              ? current
+              : newInfo
+          )
         }
         setExtraInfo(
           await window.api.getExtraInfo(

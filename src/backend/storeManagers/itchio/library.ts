@@ -214,7 +214,7 @@ async function fetchAllPages<T>(
     cursor = result.nextCursor
     fresh = false
     pages += 1
-    if (pages > MAX_PAGES) {
+    if (pages >= MAX_PAGES && cursor) {
       logError(
         `${method} bailed out after ${MAX_PAGES} pages`,
         LogPrefix.Itchio
@@ -524,7 +524,7 @@ function pickUploadForPlatform(
   strict: boolean
 ): ItchioUpload | undefined {
   const key = butlerdPlatformKey(platform)
-  const bySize = uploads.slice().sort((a, b) => b.size - a.size)
+  const bySize = uploads.slice().sort((a, b) => (b.size ?? 0) - (a.size ?? 0))
   const matching = key && bySize.find((upload) => upload.platforms?.[key])
   return matching ?? (strict ? undefined : bySize[0])
 }

@@ -15,8 +15,6 @@ interface GameInstallInfo {
   version: string
   path: string
   app_name: string
-  cloud_save_folder?: string
-  cloud_save_folder_mac?: string
   cloud_saves_supported: boolean
   external_activation: string
   is_dlc: boolean
@@ -66,7 +64,6 @@ interface NileGameProductDetails {
     releaseDate: string
     screenshots: string[]
     shortDescription: string
-    videos: string[]
   }
 }
 

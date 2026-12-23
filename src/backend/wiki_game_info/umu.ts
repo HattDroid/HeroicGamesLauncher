@@ -1,5 +1,5 @@
-import axios from 'axios'
 import { Runner } from 'common/types'
+import { axiosClient } from 'backend/utils'
 import { umuStore } from './electronStore'
 
 interface GameObject {
@@ -32,7 +32,7 @@ export async function getUmuId(
   if (cachedValue !== undefined) {
     return cachedValue
   }
-  const response = await axios
+  const response = await axiosClient
     .get<GameObject[]>('https://umu.openwinecomponents.org/umu_api.php', {
       params: { codename: appName.toLowerCase(), store }
     })

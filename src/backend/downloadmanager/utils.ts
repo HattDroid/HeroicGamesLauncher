@@ -8,6 +8,7 @@ import { isOnline } from '../online_monitor'
 import pathModule from 'path'
 import { existsSync, rmSync } from 'graceful-fs'
 import { gogdlConfigPath } from 'backend/storeManagers/gog/constants'
+import { unquotePath } from 'common/utils'
 
 type QueueResult = { status: DMStatus; error?: string }
 
@@ -75,7 +76,7 @@ async function runQueueElement(
     const { build, branch, installLanguage, installDlcs } = params
     const result: QueueResult = isInstall
       ? await game.install({
-          path: path.replaceAll("'", ''),
+          path: unquotePath(path),
           installDlcs,
           skippedDlcs: params.skippedDlcs,
           sdlList: (params.sdlList ?? []).filter((el) => el !== ''),

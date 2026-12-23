@@ -420,7 +420,7 @@ export async function runAurelia<T = unknown>(
 }
 
 // eslint-disable-next-line no-control-regex
-const ANSI_PATTERN = /\[[0-9;]*[A-Za-z]/g
+const ANSI_PATTERN = /\u001b\[[0-9;]*[A-Za-z]/g
 
 /** Strips ANSI escape sequences (Aurelia's tracing logger colourises output). */
 function stripAnsi(text: string): string {

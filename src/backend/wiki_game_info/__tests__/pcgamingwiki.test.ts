@@ -14,7 +14,7 @@ const wikitext = `{{Infobox game/row/reception|Metacritic|the-witcher-3-wild-hun
 const info = {
   steamID: '100',
   metacritic: { score: '10', urlid: 'the-witcher-3-wild-hunt' },
-  genres: [''],
+  genres: [],
   opencritic: { score: '22', urlid: '463/the-witcher-3-wild-hunt' },
   releaseDate: [],
   igdb: { score: '40', urlid: 'the-witcher-3-wild-hunt' },

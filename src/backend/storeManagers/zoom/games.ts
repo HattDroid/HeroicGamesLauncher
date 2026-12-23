@@ -14,9 +14,7 @@ import {
   deleteAbortController
 } from '../../utils/aborthandler'
 import { join, relative, dirname, basename, isAbsolute, sep } from 'node:path'
-import * as fs from 'fs'
 import axios from 'axios'
-import { createWriteStream } from 'node:fs'
 import { pipeline } from 'node:stream/promises'
 import {
   ExtraInfo,
@@ -28,7 +26,7 @@ import {
   LaunchOption,
   CloudSyncResult
 } from 'common/types'
-import { existsSync, rmSync } from 'graceful-fs'
+import { createWriteStream, existsSync, statSync } from 'graceful-fs'
 import {
   logError,
   logInfo,
@@ -72,7 +70,17 @@ import {
   prepareStoreLaunch
 } from '../storeManagerCommon/games'
 import type LogWriter from 'backend/logger/log_writer'
-import { readdir, rm, writeFile } from 'node:fs/promises'
+import {
+  chmod,
+  copyFile,
+  cp,
+  mkdir,
+  readFile,
+  readdir,
+  rename,
+  rm,
+  writeFile
+} from 'node:fs/promises'
 
 /** All files with this ending in a folder and its subfolders, absolute */
 async function findFiles(folder: string, ending: string): Promise<string[]> {
@@ -183,7 +191,7 @@ export default class ZoomGame implements Game {
     let totalSize = zoomFilesBytes(selectedFiles)
     let downloaded = 0
     const { signal } = createAbortController(this.id)
-    fs.mkdirSync(downloadRoot, { recursive: true })
+    await mkdir(downloadRoot, { recursive: true })
 
     for (const file of selectedFiles) {
       const downloadPath = join(downloadRoot, file.filename)
@@ -222,16 +230,14 @@ export default class ZoomGame implements Game {
           await pipeline(response.data, createWriteStream(partialPath), {
             signal
           })
-          await fs.promises.rename(partialPath, downloadPath)
+          await rename(partialPath, downloadPath)
           logInfo(`Downloaded ${file.name} to ${downloadPath}`, LogPrefix.Zoom)
 
           downloaded = downloaded + file.total_size
         } catch (error) {
-          await fs.promises
-            .rm(`${downloadPath}.partial`, { force: true })
-            .catch(() => {
-              // The original failure is the one worth reporting.
-            })
+          await rm(`${downloadPath}.partial`, { force: true }).catch(() => {
+            // The original failure is the one worth reporting.
+          })
           if (signal.aborted) {
             deleteAbortController(this.id)
             return { status: 'abort' }
@@ -266,7 +272,7 @@ export default class ZoomGame implements Game {
     let executable: string = ''
 
     if (installPlatform === 'linux') {
-      fs.mkdirSync(installPath, { recursive: true })
+      await mkdir(installPath, { recursive: true })
       const linuxResult = await applyLinuxGameFiles(
         selection.game,
         installPath,
@@ -278,7 +284,7 @@ export default class ZoomGame implements Game {
             return spawnAsync('tar', ['-xf', downloadPath, '-C', installPath])
           }
 
-          await fs.promises.chmod(downloadPath, '755')
+          await chmod(downloadPath, '755')
           return spawnAsync(downloadPath, [], { cwd: installPath })
         },
         (message) => logInfo(message, LogPrefix.Zoom)
@@ -308,10 +314,10 @@ export default class ZoomGame implements Game {
         { encoding: 'utf8' }
       )
 
-      if (fs.existsSync(installPath)) {
+      if (existsSync(installPath)) {
         confFilesBefore = await findFiles(installPath, '.conf')
       } else {
-        fs.mkdirSync(installPath, { recursive: true })
+        await mkdir(installPath, { recursive: true })
       }
 
       for (const file of selection.game) {
@@ -408,9 +414,7 @@ export default class ZoomGame implements Game {
                 `Copying DOSBox game files from ${gameDirectory} to ${installPath}`,
                 LogPrefix.Zoom
               )
-              await fs.promises.cp(gameDirectory, installPath, {
-                recursive: true
-              })
+              await cp(gameDirectory, installPath, { recursive: true })
             }
             dosboxConf = newConfFiles.map((file) =>
               join(installPath, basename(file))
@@ -442,8 +446,7 @@ export default class ZoomGame implements Game {
           const exes = (await findFiles(installPath, '.exe'))
             .map((file) => relative(installPath, file))
             .filter((name) => !/setup|unins|redist/i.test(name))
-          const sizeOf = (exe: string) =>
-            fs.statSync(join(installPath, exe)).size
+          const sizeOf = (exe: string) => statSync(join(installPath, exe)).size
 
           // The one with the name of the game, or else the largest
           finalExecutable =
@@ -461,12 +464,12 @@ export default class ZoomGame implements Game {
     // Extras are not installers: keep them next to the game files
     if (selection.extras.length) {
       const extrasDir = join(installPath, 'extras')
-      await fs.promises.mkdir(extrasDir, { recursive: true })
+      await mkdir(extrasDir, { recursive: true })
 
       for (const extra of selection.extras) {
         const source = join(downloadRoot, extra.filename)
         if (existsSync(source)) {
-          await fs.promises.copyFile(source, join(extrasDir, extra.filename))
+          await copyFile(source, join(extrasDir, extra.filename))
         }
       }
     }
@@ -632,7 +635,7 @@ export default class ZoomGame implements Game {
           : join(installPath, executable)
         batchFolder = dirname(launcherPath)
         try {
-          const content = await fs.promises.readFile(launcherPath, 'utf8')
+          const content = await readFile(launcherPath, 'utf8')
           const parsed = parseBatchLauncher(content)
           if (parsed) {
             executable = isAbsolute(parsed.executable)
@@ -713,7 +716,11 @@ export default class ZoomGame implements Game {
     logInfo(['Removing', install.install_path], LogPrefix.Zoom)
 
     if (install.install_path) {
-      rmSync(install.install_path, { recursive: true, force: true })
+      await rm(install.install_path, {
+        recursive: true,
+        force: true,
+        maxRetries: 5
+      })
     }
     await removeShortcuts(this)
     await removeNonSteamGame(this)

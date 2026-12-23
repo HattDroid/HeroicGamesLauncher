@@ -324,7 +324,10 @@ export function InstallOverlay({ game, onDismiss }: OverlayProps) {
   const stepWine = (delta: number) =>
     setWineIndex(step(wineIndex, delta, wineList?.length ?? 0))
 
+  const canInstall = !hasWine || !!wineVersion
+
   const installGame = async () => {
+    if (!canInstall) return
     try {
       if (wineVersion) {
         const config = await window.api.requestGameSettings(game.app_name)
@@ -449,7 +452,7 @@ export function InstallOverlay({ game, onDismiss }: OverlayProps) {
             'install',
             t('generic.install'),
             () => void installGame(),
-            hasWine && !wineVersion
+            !canInstall
           )}
         </div>
       </div>

@@ -45,22 +45,24 @@ export async function uploadLogFile(
   getLogFileArgs: Parameters<typeof getLogFilePath>[0]
 ): Promise<false | [string, UploadedLogData]> {
   const fileLocation = getLogFilePath(getLogFileArgs)
-  const fileContents = await readPartOfFile(fileLocation, MAX_UPLOAD_SIZE)
-
-  const formData = `content=${encodeURIComponent(fileContents.toString())}&expiry_days=${EXPIRY_DAYS}`
-
-  const response = await fetch('https://dpaste.com/api/v2/', {
-    body: formData,
-    method: 'post',
-    headers: {
-      'User-Agent': `ZeroGameLauncher/${app.getVersion()}`,
-      'Content-Type': 'application/x-www-form-urlencoded'
-    }
-  }).catch((err) => {
-    logError([`Failed to send data to dpaste.com:`, err], LogPrefix.LogUploader)
-    return null
-  })
-  if (!response) return false
+  let response: Response
+  try {
+    const content = await readPartOfFile(fileLocation, MAX_UPLOAD_SIZE)
+    response = await fetch('https://dpaste.com/api/v2/', {
+      body: new URLSearchParams({
+        content: content.toString(),
+        expiry_days: `${EXPIRY_DAYS}`
+      }),
+      method: 'post',
+      headers: { 'User-Agent': `ZeroGameLauncher/${app.getVersion()}` }
+    })
+  } catch (error) {
+    logError(
+      ['Failed to send the log to dpaste.com:', error],
+      LogPrefix.LogUploader
+    )
+    return false
+  }
 
   const responseText = (await response.text()).trim()
   const maybeUrl = z.string().url().safeParse(responseText)

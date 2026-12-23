@@ -77,19 +77,23 @@ export class ButlerdClient {
       logInfo(['Spawning butlerd:', this.butlerBin], LogPrefix.Itchio)
       runnerLog.logInfo(`Spawning butlerd: ${this.butlerBin}`)
 
-      const daemon = spawn(this.butlerBin, [
-        'daemon',
-        '--json',
-        '--transport',
-        'tcp',
-        '--keep-alive',
-        '--dbpath',
-        this.dbPath,
-        '--destiny-pid',
-        process.pid.toString(),
-        '--user-agent',
-        this.userAgent
-      ])
+      const daemon = spawn(
+        this.butlerBin,
+        [
+          'daemon',
+          '--json',
+          '--transport',
+          'tcp',
+          '--keep-alive',
+          '--dbpath',
+          this.dbPath,
+          '--destiny-pid',
+          process.pid.toString(),
+          '--user-agent',
+          this.userAgent
+        ],
+        { windowsHide: true }
+      )
       this.daemon = daemon
 
       let handshakeBuffer = ''

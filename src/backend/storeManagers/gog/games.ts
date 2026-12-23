@@ -28,7 +28,7 @@ import {
   CloudSyncResult,
   CloudSyncState
 } from 'common/types'
-import { existsSync, rmSync } from 'graceful-fs'
+import { existsSync } from 'graceful-fs'
 import {
   achievementStore,
   configStore,
@@ -65,9 +65,9 @@ import { sendFrontendMessage } from '../../ipc'
 import { getGogScreenshots } from '../storeManagerCommon/screenshots'
 import { Game, InstallResult, RemoveArgs } from 'common/types/game_manager'
 import { getWineFlagsArray } from 'backend/utils/compatibility_layers'
-import axios, { AxiosError, AxiosResponse } from 'axios'
+import type { AxiosError, AxiosResponse } from 'axios'
 import { isOnline, runOnceWhenOnline } from 'backend/online_monitor'
-import { readdir, readFile } from 'fs/promises'
+import { readdir, readFile, rm } from 'fs/promises'
 import ini from 'ini'
 import { getRequiredRedistList, updateRedist } from './redist'
 import { spawn } from 'child_process'
@@ -514,7 +514,7 @@ export default class GOGGame implements Game {
         ]
 
         const [bin, ...redModArgs] = redModCommand
-        const { stdout, stderr } = isWindows
+        const { stdout, stderr, code } = isWindows
           ? await spawnAsync(bin, redModArgs, { cwd: startFolder })
           : await runWineCommand({
               commandParts: redModCommand,
@@ -527,7 +527,7 @@ export default class GOGGame implements Game {
         logWriter.writeString(
           `\nMods deploy log:\n${stdout}\n\n${stderr}\n\n\n`
         )
-        if (stderr.includes('deploy has succeeded')) {
+        if (code && !`${stdout}${stderr}`.includes('deploy has succeeded')) {
           showDialogBoxModalAuto({
             title: 'Mod deploy failed',
             message: `Following logs are also available in game log\n\nredMod log:\n ${stdout}\n\n\n${stderr}`,
@@ -577,12 +577,11 @@ export default class GOGGame implements Game {
 
     logInfo(`Launching Comet!`, LogPrefix.Gog)
     const { dir, bin } = getCometBin()
-    const comet = spawn(join(dir, bin), [
-      '--from-heroic',
-      '--username',
-      username,
-      '--quit'
-    ])
+    const comet = spawn(
+      join(dir, bin),
+      ['--from-heroic', '--username', username, '--quit'],
+      { windowsHide: true }
+    )
     // The game runs without it, only achievements are missing then
     comet.on('error', (error) =>
       logError(['Unable to run Comet:', error], LogPrefix.Gog)
@@ -790,7 +789,7 @@ export default class GOGGame implements Game {
       join(gogdlConfigPath, 'manifests', this.id),
       join(gogSupportPath, this.id)
     ]) {
-      rmSync(path, { recursive: true, force: true })
+      await rm(path, { recursive: true, force: true, maxRetries: 5 })
     }
     this.saveInstalled()
     await removeShortcuts(this)
@@ -994,7 +993,7 @@ export default class GOGGame implements Game {
     if (!credentials) {
       return
     }
-    const response = await axios
+    const response = await axiosClient
       .get(
         `https://gameplay.gog.com/games/${this.id}/users/${credentials.user_id}/sessions`,
         {

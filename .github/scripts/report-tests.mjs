@@ -11,7 +11,6 @@ const failed = testResults
       .filter(({ status }) => status === 'failed')
       .map(({ fullName }) => `  ${fullName}`)
     const file = name.replace(`${process.cwd()}/`, '')
-    // eslint-disable-next-line no-control-regex
     const reason = message.replace(/\u001b\[[0-9;]*m/g, '').slice(0, 700)
     return [file, ...names, reason].join('\n')
   })

@@ -1,4 +1,5 @@
-import { readdir, access, cp, mkdir } from 'fs/promises'
+import { readdir, cp, mkdir } from 'fs/promises'
+import { existsSync } from 'graceful-fs'
 import { parse, join } from 'path'
 import { gamesConfigPath, userHome } from 'backend/constants/paths'
 import { GameConfig } from 'backend/game_config'
@@ -7,136 +8,67 @@ import { app } from 'electron'
 import { isLinux } from 'backend/constants/environment'
 import { portableRoot } from 'backend/constants/portable'
 import { legendaryConfigPath } from 'backend/storeManagers/legendary/constants'
-import type { PathLike } from 'fs'
 import { TypeCheckedStoreBackend } from './electron_store'
-import type { TypeCheckedStore } from 'common/types/electron_store'
 
-class UmuSteamRuntimeMigration implements Migration {
-  identifier = 'umu-steam-runtime'
-  async run() {
-    if (!isLinux) return true
+async function moveGlobalLegendaryConfig() {
+  // Never pick up accounts of the computer the portable folder is used on, and
+  // don't overwrite an existing configuration
+  if (portableRoot || existsSync(legendaryConfigPath)) return
 
-    for (const entry of await readdir(gamesConfigPath, {
-      withFileTypes: true
-    })) {
-      const filename = entry.name
-      if (!entry.isFile() || !filename.endsWith('.json')) continue
-      const appName = parse(filename).name
-      const config = GameConfig.get(appName)
-      const settings = (await config.getSettings()) as {
-        useSteamRuntime?: boolean
-      }
-      // NOTE: This will also set the option for non-native games, but the
-      //       option is not actually used for them, so it should be fine
-      if (settings.useSteamRuntime) {
-        config.setSetting('steamRuntime', 'umu-scout')
-        logDebug(['Enabled new Steam Runtime option for', appName])
-      }
+  const globalConfig = isLinux
+    ? join(app.getPath('appData'), 'legendary')
+    : join(userHome, '.config', 'legendary')
+  if (!existsSync(globalConfig)) return
+
+  await mkdir(legendaryConfigPath, { recursive: true })
+  await cp(globalConfig, legendaryConfigPath, { recursive: true })
+}
+
+async function useUmuSteamRuntime() {
+  if (!isLinux) return
+
+  for (const entry of await readdir(gamesConfigPath, { withFileTypes: true })) {
+    const { name: appName, ext } = parse(entry.name)
+    if (!entry.isFile() || ext !== '.json') continue
+    const config = GameConfig.get(appName)
+    const settings = (await config.getSettings()) as {
+      useSteamRuntime?: boolean
     }
-    return true
+    // NOTE: This will also set the option for non-native games, but the
+    //       option is not actually used for them, so it should be fine
+    if (settings.useSteamRuntime) {
+      config.setSetting('steamRuntime', 'umu-scout')
+      logDebug(['Enabled new Steam Runtime option for', appName])
+    }
   }
 }
 
-const exists = async (path: PathLike) =>
-  access(path).then(
-    () => true,
-    () => false
+/** The names are stored, so they have to stay */
+const migrations: Record<string, () => Promise<void>> = {
+  'legendary-move-global-config-folder': moveGlobalLegendaryConfig,
+  'umu-steam-runtime': useUmuSteamRuntime
+}
+
+export async function applyMigrations() {
+  const store = new TypeCheckedStoreBackend('migrationsStore', {
+    cwd: 'store',
+    name: 'migrations'
+  })
+  const applied = store.get('appliedMigrations', [])
+  const missing = Object.keys(migrations).filter(
+    (name) => !applied.includes(name)
   )
+  if (!missing.length) return
 
-class LegendaryGlobalConfigFolderMigration implements Migration {
-  identifier = 'legendary-move-global-config-folder'
-  async run(): Promise<boolean> {
-    // Never pick up accounts of the computer the portable folder is used on
-    if (portableRoot) return true
-
-    const hasOwnConfig = await exists(legendaryConfigPath)
-    // Don't overwrite existing configuration
-    if (hasOwnConfig) return true
-
-    const globalLegendaryConfig = isLinux
-      ? join(app.getPath('appData'), 'legendary')
-      : join(userHome, '.config', 'legendary')
-
-    const hasGlobalConfig = await exists(globalLegendaryConfig)
-    // Nothing to migrate
-    if (!hasGlobalConfig) return true
-
-    await mkdir(legendaryConfigPath, { recursive: true })
-    await cp(globalLegendaryConfig, legendaryConfigPath, { recursive: true })
-    return true
-  }
-}
-
-interface Migration {
-  identifier: string
-  run(): Promise<boolean>
-}
-
-export default class MigrationSystem {
-  static #instance: MigrationSystem
-
-  constructor() {
-    this.migrationsStore = new TypeCheckedStoreBackend('migrationsStore', {
-      cwd: 'store',
-      name: 'migrations'
-    })
-  }
-
-  public static get(): MigrationSystem {
-    this.#instance ??= new MigrationSystem()
-    return this.#instance
-  }
-
-  async applyMigrations() {
-    const appliedMigrations = this.migrationsStore.get('appliedMigrations', [])
-
-    // NOTE: This intentionally runs migrations sequentially to avoid race conditions
-    for (const migration of this.getAllMigrations()) {
-      if (appliedMigrations.includes(migration.identifier)) continue
-
-      const wasApplied = await this.applyMigration(migration)
-      if (wasApplied) appliedMigrations.push(migration.identifier)
+  // One after the other, to avoid race conditions
+  for (const name of missing) {
+    logInfo(['Applying migration', `"${name}"`])
+    try {
+      await migrations[name]()
+      applied.push(name)
+    } catch (error) {
+      logError(['Migration', `"${name}"`, 'failed:', error])
     }
-
-    this.migrationsStore.set('appliedMigrations', appliedMigrations)
   }
-
-  private async applyMigration(migration: Migration): Promise<boolean> {
-    logInfo(['Applying migration', `"${migration.identifier}"`])
-    const result = await migration.run().catch((e: Error) => e)
-
-    if (!result) {
-      // The idea here is that the migration failed, but did so gracefully.
-      // It thus (hopefully) printed out some of its own logging on why it
-      // failed
-      logError([
-        'Migration',
-        `"${migration.identifier}"`,
-        'failed. More details will be available above this message'
-      ])
-      return false
-    }
-
-    if (result instanceof Error) {
-      logError([
-        'Migration',
-        `"${migration.identifier}"`,
-        'encountered error while applying:',
-        result
-      ])
-      return false
-    }
-
-    logInfo(['Migration', `"${migration.identifier}"`, 'successfully applied'])
-    return true
-  }
-
-  private getAllMigrations(): Migration[] {
-    return [
-      new LegendaryGlobalConfigFolderMigration(),
-      new UmuSteamRuntimeMigration()
-    ]
-  }
-
-  private readonly migrationsStore: TypeCheckedStore<'migrationsStore'>
+  store.set('appliedMigrations', applied)
 }

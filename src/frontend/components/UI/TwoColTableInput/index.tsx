@@ -60,10 +60,12 @@ export function TableInput({
       return
     }
 
-    const exists = rowData.some(({ key }) => key === input.key)
+    const has = (name: string) => rowData.some(({ key }) => key === name)
+    // A row whose key was changed keeps its place
+    const replaced = has(input.key) ? input.key : original.key
     saveRows(
-      exists
-        ? rowData.map((row) => (row.key === input.key ? input : row))
+      has(replaced)
+        ? rowData.map((row) => (row.key === replaced ? input : row))
         : [...rowData, input]
     )
     setInput(EMPTY_INPUTS)

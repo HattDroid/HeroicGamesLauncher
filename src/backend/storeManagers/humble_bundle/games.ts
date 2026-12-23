@@ -15,7 +15,8 @@ import {
   HumbleInstalledInfo,
   HumbleInstallPlatform
 } from 'common/types/humble_bundle'
-import { existsSync, mkdirSync, rmSync } from 'graceful-fs'
+import { existsSync, mkdirSync } from 'graceful-fs'
+import { rm } from 'fs/promises'
 import { basename, dirname, join } from 'path'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import {
@@ -95,6 +96,9 @@ function saveInstall(
   updateLibraryEntry(appName)
   sendFrontendMessage('refreshLibrary', 'humble-bundle')
 }
+
+const removeFiles = async (folder: string) =>
+  rm(folder, { recursive: true, force: true, maxRetries: 5 })
 
 function showLaunchAborted(log: string, message: string) {
   logError(log, LogPrefix.HumbleBundle)
@@ -181,9 +185,7 @@ async function runDownloadAndInstall(
       }
     })
 
-    if (action === 'updating' && existsSync(installPath)) {
-      rmSync(installPath, { recursive: true, force: true })
-    }
+    if (action === 'updating') await removeFiles(installPath)
     mkdirSync(installPath, { recursive: true })
 
     await runInstaller({
@@ -408,7 +410,7 @@ export default class HumbleBundleGame implements Game {
     const { install_path } = installed
     if (install_path && install_path !== '/') {
       await attempt(`remove install folder ${install_path}`, () =>
-        rmSync(install_path, { recursive: true, force: true })
+        removeFiles(install_path)
       )
     }
 

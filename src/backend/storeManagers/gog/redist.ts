@@ -75,10 +75,9 @@ export function createRedistDMQueueElement(): DMQueueElement {
       runner: 'gog',
       path: gogRedistPath,
       platformToInstall: 'windows',
-      gameInfo,
-      size: '\u2014'
+      gameInfo
     },
-    addToQueueTime: new Date().getTime(),
+    addToQueueTime: Date.now(),
     startTime: 0,
     endTime: 0,
     type: 'update'

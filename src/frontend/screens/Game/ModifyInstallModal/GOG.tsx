@@ -278,18 +278,10 @@ export default function GOGModifyInstallModal({
 
             <div className="modsHelpWrapper">
               <InfoBox text={tr('infobox.help')}>
-                <p>The list below contains all mods detected by REDmod.</p>
-                <p>
-                  Mods can be reordered, which will alter the load order. E.g if
-                  two mods modify same file, the mod that is lower in the list
-                  will overwrite the changes of the other one.
-                </p>
-                <p>At least one mod has to be enabled</p>
-                <p>
-                  Checkbox &quot;Enable mods&quot; decides whether the game
-                  should be launched with mods. Mod deployment log can be found
-                  within the game log
-                </p>
+                <p>{t('modifyInstall.redMod.help.detected')}</p>
+                <p>{t('modifyInstall.redMod.help.order')}</p>
+                <p>{t('modifyInstall.redMod.help.one')}</p>
+                <p>{t('modifyInstall.redMod.help.enable')}</p>
               </InfoBox>
             </div>
 

@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next'
 import type { ContextType } from 'frontend/types'
-import { useContext, useEffect, useMemo, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 import { CircleCheck, Globe, Layers, Plus } from 'lucide-react'
@@ -8,9 +8,7 @@ import { CircleCheck, Globe, Layers, Plus } from 'lucide-react'
 import {
   SIDELOAD_PRESETS,
   getSideloadPresetText,
-  type SideloadPreset,
-  type SideloadPresetPlatform,
-  isSideloadPresetAvailableOn
+  type SideloadPreset
 } from 'common/sideload_presets'
 import {
   Badge,
@@ -26,7 +24,6 @@ import ContextProvider from 'frontend/state/ContextProvider'
 import fallbackImage from 'frontend/assets/fallback_card.jpg'
 
 type Props = {
-  platform: SideloadPresetPlatform
   onSelectPreset: (preset: SideloadPreset) => void
   onCustom: () => void
 }
@@ -169,28 +166,16 @@ function CustomEntry({ onSelect }: { onSelect: () => void }) {
   )
 }
 
-export default function PresetPicker({
-  platform,
-  onSelectPreset,
-  onCustom
-}: Props) {
+export default function PresetPicker({ onSelectPreset, onCustom }: Props) {
   const { t } = useTranslation('gamepage')
   const { showDialogModal } = useContext(ContextProvider)
   const [artwork, setArtwork] = useState<Record<string, string>>({})
   const [statuses, setStatuses] = useState<Record<string, PresetStatus>>({})
 
-  const availablePresets = useMemo(
-    () =>
-      SIDELOAD_PRESETS.filter((preset) =>
-        isSideloadPresetAvailableOn(preset, platform)
-      ),
-    [platform]
-  )
-
   useEffect(() => {
     let cancelled = false
 
-    for (const { id } of availablePresets) {
+    for (const { id } of SIDELOAD_PRESETS) {
       window.api
         .getSideloadPresetArtwork(id)
         .then(({ square }) => {
@@ -201,7 +186,7 @@ export default function PresetPicker({
     return () => {
       cancelled = true
     }
-  }, [availablePresets])
+  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -270,7 +255,7 @@ export default function PresetPicker({
       </div>
 
       <div className="presetPicker__grid">
-        {availablePresets.map((preset) => (
+        {SIDELOAD_PRESETS.map((preset) => (
           <PresetCard
             key={preset.id}
             preset={preset}

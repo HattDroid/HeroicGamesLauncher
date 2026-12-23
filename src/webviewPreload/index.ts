@@ -57,13 +57,8 @@ if (document.readyState === 'loading') {
   injectCursorStyle()
 }
 
-function clearCursor() {
-  if (cursorEl) cursorEl.removeAttribute(CURSOR_ATTR)
-  cursorEl = null
-}
-
 function setCursor(el: HTMLElement | null) {
-  if (cursorEl && cursorEl !== el) cursorEl.removeAttribute(CURSOR_ATTR)
+  if (cursorEl !== el) cursorEl?.removeAttribute(CURSOR_ATTR)
   cursorEl = el
   if (el) {
     el.setAttribute(CURSOR_ATTR, '')
@@ -78,8 +73,7 @@ function setCursor(el: HTMLElement | null) {
 // The cursor element, but only if it's still in the DOM and visible. Store
 // pages swap content out from under us, so we can't trust a stale reference.
 function currentCursor(): HTMLElement | null {
-  if (cursorEl && cursorEl.isConnected && isVisible(cursorEl)) return cursorEl
-  return null
+  return cursorEl?.isConnected && isVisible(cursorEl) ? cursorEl : null
 }
 
 // --- Spatial navigation helpers ---
@@ -111,13 +105,10 @@ function getFocusables(): HTMLElement[] {
 }
 
 function pickInitialFocus(): HTMLElement | null {
-  const list = getFocusables()
-  list.sort((a, b) => {
-    const ra = a.getBoundingClientRect()
-    const rb = b.getBoundingClientRect()
-    return ra.top - rb.top || ra.left - rb.left
-  })
-  return list[0] ?? null
+  const [first] = getFocusables()
+    .map((el) => ({ el, rect: el.getBoundingClientRect() }))
+    .sort((a, b) => a.rect.top - b.rect.top || a.rect.left - b.rect.left)
+  return first?.el ?? null
 }
 
 function navigate(direction: NavigateDirection) {
@@ -196,7 +187,7 @@ function handleCommand(cmd: WebviewCommand) {
       setCursor(currentCursor() ?? pickInitialFocus())
       break
     case 'exit':
-      clearCursor()
+      setCursor(null)
       break
     case 'click':
       activateCursor()

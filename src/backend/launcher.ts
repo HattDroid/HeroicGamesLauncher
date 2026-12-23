@@ -100,6 +100,7 @@ import type LogWriter from './logger/log_writer'
 import { isEnabled } from './storeManagers/legendary/eos_overlay'
 import { stopAureliaDaemonOnExit } from './storeManagers/steam/aurelia'
 import { Game } from 'common/types/game_manager'
+import { unquotePath } from 'common/utils'
 
 export const launchEventCallback = async ({
   appName,
@@ -1470,7 +1471,7 @@ export async function runWineCommand({
     delete env_vars['PROTON_LOG']
   }
 
-  const wineBin = wineVersion.bin.replaceAll("'", '')
+  const wineBin = unquotePath(wineVersion.bin)
   const umuSupported = await isUmuSupported(settings)
   const runnerBin = umuSupported ? await getUmuPath() : wineBin
 
@@ -1529,18 +1530,19 @@ export async function runWineCommand({
             cwd: startFolder
           })
 
-          wait_child.on('close', () => {
-            res_wait()
-          })
+          wait_child.on('close', () => res_wait())
+          wait_child.on('error', () => res_wait())
         })
       }
 
       res(response)
     })
 
-    child.on('error', (error) =>
+    child.on('error', (error) => {
       logError(['Could not start', bin, error], LogPrefix.Backend)
-    )
+      // It may never close, and nobody should wait for that
+      res({ stdout: '', stderr: `${error}` })
+    })
   })
 }
 
@@ -1725,6 +1727,7 @@ export async function callRunner(
 
       if (signal && !child.killed) {
         rej(new Error(`Process terminated with signal ${signal}`))
+        return
       }
 
       res({

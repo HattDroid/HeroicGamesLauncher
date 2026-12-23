@@ -11,7 +11,7 @@
   "license": "GPL-3.0-only",
   "description": "An Open Source Launcher for GOG, Epic Games and Amazon Games",
   "repository": {
-    "type": "Github",
+    "type": "git",
     "url": "https://github.com/HattDroid/ZeroGameLauncher"
   },
   "author": {
@@ -25,11 +25,11 @@
     "start": "electron-vite dev --watch",
     "codecheck": "tsc --noEmit",
     "test": "jest",
-    "prebuild": "rm -rf build",
+    "prebuild": "node -e \"fs.rmSync('build', { recursive: true, force: true })\"",
     "build": "electron-vite build",
     "dist:win": "pnpm run build && electron-builder --win dir --x64 -p never",
     "lint": "eslint --cache .",
-    "lint-fix": "eslint --fix --ext .tsx,ts ./src",
+    "lint-fix": "eslint --fix src",
     "prettier": "prettier --check .",
     "prettier-fix": "prettier --write .",
     "download-helper-binaries": "node meta/downloadHelperBinaries.mjs"

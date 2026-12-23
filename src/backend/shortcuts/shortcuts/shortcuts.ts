@@ -5,7 +5,6 @@ import {
   mkdirSync,
   readFileSync,
   rm,
-  writeFile,
   writeFileSync
 } from 'graceful-fs'
 import { IconIcns } from '@shockpkg/icon-encoder'
@@ -19,6 +18,15 @@ import { libraryManagerMap } from 'backend/storeManagers'
 import { isMac } from 'backend/constants/environment'
 import { userHome } from 'backend/constants/paths'
 import type { Game } from 'common/types/game_manager'
+
+function saveShortcut(file: string, content: string, mode?: number) {
+  try {
+    writeFileSync(file, content, { mode })
+    logInfo(`Shortcut saved on ${file}`, LogPrefix.Backend)
+  } catch (error) {
+    logError([`Could not save the shortcut ${file}:`, error], LogPrefix.Backend)
+  }
+}
 
 /**
  * Adds a desktop shortcut to $HOME/Desktop and to /usr/share/applications
@@ -52,7 +60,7 @@ export async function addShortcuts(game: Game, fromMenu?: boolean) {
       const icon = await getIcon(gameInfo.app_name, gameInfo)
       const shortcut = `[Desktop Entry]
 Name=${gameInfo.title}
-Exec=xdg-open ${launchWithProtocol}
+Exec=xdg-open "${launchWithProtocol}"
 Terminal=false
 Type=Application
 Icon=${icon}
@@ -61,14 +69,10 @@ Categories=Game;
 
       if (addDesktopShortcuts || fromMenu) {
         //777 = -rwxrwxrwx
-        writeFile(desktopFile, shortcut, { mode: 0o777 }, () => {
-          logInfo(`Shortcut saved on ${desktopFile}`, LogPrefix.Backend)
-        })
+        saveShortcut(desktopFile, shortcut, 0o777)
       }
       if (addStartMenuShortcuts || fromMenu) {
-        writeFile(menuFile, shortcut, () => {
-          logInfo(`Shortcut saved on ${menuFile}`, LogPrefix.Backend)
-        })
+        saveShortcut(menuFile, shortcut)
       }
       break
     }

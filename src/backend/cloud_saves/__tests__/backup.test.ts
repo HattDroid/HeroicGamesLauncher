@@ -208,6 +208,23 @@ describe('backupSaveLocations with game titles', () => {
     expect(snapshots(backupRoot, folder).dirs).toHaveLength(1)
   })
 
+  test('backs up a folder whose name starts like the one of the backups', () => {
+    const parent = makeDir()
+    const saves = join(parent, 'Saves')
+    mkdirSync(saves)
+    writeFileSync(join(saves, 'a.sav'), 'a')
+    const root = join(parent, 'Saves_Backup')
+
+    backupSaveLocations({
+      appName: 'app',
+      title: 'Game',
+      locations: [saves],
+      backupRoot: root
+    })
+
+    expect(existsSync(join(root, 'Game'))).toBe(true)
+  })
+
   test('avoids colliding when two games share the same title', () => {
     const saveA = makeDir()
     const saveB = makeDir()

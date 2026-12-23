@@ -100,7 +100,7 @@ export function AddGameButton() {
 }
 
 type Props = {
-  title?: ReactNode | string
+  title?: ReactNode
   children: ReactNode
   className?: string
 }
@@ -596,7 +596,8 @@ function LibrarySearchBar() {
     if (!filterText) return []
     const text = normalizeTitle(filterText)
     if (!text) return []
-    const titleOf = (game: GameInfo) => game.overrides?.title || game.title
+    const titleOf = (game: GameInfo) =>
+      game.overrides?.title || game.title || ''
     return allGames
       .filter(
         (game) =>

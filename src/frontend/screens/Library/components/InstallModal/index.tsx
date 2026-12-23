@@ -284,7 +284,6 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
     if (showPresetPicker) {
       return (
         <PresetPicker
-          platform={platform as SideloadPresetPlatform}
           onSelectPreset={handlePresetSelect}
           onCustom={() => setCustomFlow(true)}
         />

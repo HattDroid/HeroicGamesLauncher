@@ -12,6 +12,7 @@ import {
   CloudSyncResult
 } from 'common/types'
 import { Game, InstallResult } from 'common/types/game_manager'
+import { removeSpecialcharacters } from 'common/utils'
 import type LogWriter from 'backend/logger/log_writer'
 import { dialog } from 'electron'
 import i18next from 'i18next'
@@ -27,7 +28,6 @@ import {
   getPathDiskSize,
   killPattern,
   moveGame,
-  removeSpecialcharacters,
   sendProgressUpdate,
   shutdownWine
 } from 'backend/utils'
@@ -781,7 +781,10 @@ async function launch(
   // Detect that case, warn the user, and try a silent install into the
   // already-chosen install folder. If the installer flags don't apply, the
   // user can override the executable via Settings > Advanced > Alternative exe.
-  const launchArgs = await maybePrepareInstallerLaunch(cached, args)
+  // An executable chosen by the user is never second-guessed.
+  const launchArgs = targetExe
+    ? args
+    : await maybePrepareInstallerLaunch(cached, args)
   if (launchArgs === null) return false
 
   return launchGame(new ItchioGame(appName), logWriter, launchArgs)
@@ -791,10 +794,6 @@ async function maybePrepareInstallerLaunch(
   cached: GameInfo,
   args: string[]
 ): Promise<string[] | null> {
-  const settings = await getAppSettings(cached.app_name)
-  // User-overridden target wins, don't second-guess it.
-  if (settings.targetExe) return args
-
   const executable = cached.install?.executable
   const installPath = cached.install?.install_path
   const platform = cached.install?.platform
@@ -1063,7 +1062,7 @@ async function stop(appName: string): Promise<void> {
     return
   }
   killPattern(basename(executable))
-  if (!isNative(appName)) shutdownWine(await getAppSettings(appName))
+  if (!isNative(appName)) await shutdownWine(await getAppSettings(appName))
 }
 
 async function isGameAvailable(appName: string): Promise<boolean> {

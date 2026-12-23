@@ -4,10 +4,8 @@ export type ButtonMapping = Partial<
   Record<RemappableGamepadAction, number | null>
 >
 
-export const DEFAULT_GAMEPAD_BUTTONS: Record<
-  RemappableGamepadAction,
-  number | null
-> = {
+// Xbox: A B X Y, PS: cross circle square triangle
+export const DEFAULT_GAMEPAD_BUTTONS = {
   mainAction: 0,
   back: 1,
   rightClick: 2,
@@ -18,7 +16,7 @@ export const DEFAULT_GAMEPAD_BUTTONS: Record<
   nextTab: 7,
   enter: 10,
   guide: 16
-}
+} satisfies Record<RemappableGamepadAction, number>
 
 /** `null` means the action is disabled */
 export const getMappedButtonFrom = (
@@ -43,21 +41,8 @@ interface Layout {
 const padButtons = { padUp: 12, padDown: 13, padLeft: 14, padRight: 15 }
 
 const layouts = {
-  // Xbox: A B X Y, PS: cross circle square triangle
   standard: {
-    buttons: {
-      ...padButtons,
-      mainAction: 0,
-      back: 1,
-      rightClick: 2,
-      altAction: 3,
-      prevPage: 4,
-      nextPage: 5,
-      prevTab: 6,
-      nextTab: 7,
-      enter: 10,
-      guide: 16
-    },
+    buttons: { ...padButtons, ...DEFAULT_GAMEPAD_BUTTONS },
     mapped: true,
     rightStick: [2, 3]
   },

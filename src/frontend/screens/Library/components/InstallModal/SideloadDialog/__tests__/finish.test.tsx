@@ -209,7 +209,6 @@ describe('SideloadDialog Finish', () => {
       id: 'test-launcher',
       kind: 'launcher',
       title: 'Test Launcher',
-      platforms: ['darwin'],
       artwork: { square: '', hero: '' },
       launcher: {
         installer: {

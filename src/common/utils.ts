@@ -25,6 +25,14 @@ export const availablePlatforms = (
   'Windows'
 ]
 
+/** Older settings have paths in single quotes. The others belong to the path */
+export const unquotePath = (path: string) => path.replace(/^'(.*)'$/, '$1')
+
+// The folders of games are named with it. Nile does the same in its own source,
+// so both have to be changed together
+export const removeSpecialcharacters = (text: string) =>
+  text.replace(/[:|/*?<>\\&{}%$@`!™+'"®]/g, '')
+
 // Sentinel `Reqs.title` values for rows that aren't a Minimum/Recommended spec
 export const REQS_OTHER_TITLE = '__other__'
 export const REQS_NOTES_TITLE = '__notes__'

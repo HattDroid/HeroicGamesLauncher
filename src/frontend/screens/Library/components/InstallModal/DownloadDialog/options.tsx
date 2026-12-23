@@ -156,7 +156,7 @@ export function BranchSelector({
       <SelectField
         label={t('game.branch.select')}
         htmlId="modify-branches"
-        value={String(branch)}
+        value={branch ?? 'null'}
         onChange={(e) => {
           const value = e.target.value
           if (value === 'null') {

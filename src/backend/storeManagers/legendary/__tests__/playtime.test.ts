@@ -70,7 +70,6 @@ const auth = { accessToken: 'access-token', accountId: 'account-id' }
 
 beforeEach(() => {
   epicPlaytimeSyncQueue.delete('queue')
-  epicPlaytimeSyncQueue.delete('lock')
   epicPlaytimeMachineId.delete('machineId')
 })
 
@@ -291,7 +290,6 @@ describe('LegendaryLibraryManager playtime', () => {
     await manager.syncQueuedEpicPlaytime()
 
     expect(epicPlaytimeSyncQueue.get('queue', [])).toEqual([queue[1]])
-    expect(epicPlaytimeSyncQueue.has('lock')).toBe(false)
   })
 
   test('sync drops sessions queued for another account', async () => {

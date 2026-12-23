@@ -123,6 +123,7 @@ const redistGameInfo: GameInfo = {
 
 const CYBERPUNK_ID = '1423049311'
 
+let isSyncingPlaytime = false
 const saveSyncClientIds = new Map<string, string>()
 const saveSyncLastKnown = new Map<string, GOGCloudSavesInfo>()
 const remoteConfigCache = new Map<
@@ -209,7 +210,7 @@ export default class GOGLibraryManager implements LibraryManager {
   }
 
   async syncQueuedPlaytime() {
-    if (playtimeSyncQueue.has('lock')) return
+    if (isSyncingPlaytime) return
     const credentials = await GOGUser.getCredentials()
     if (!credentials) {
       logError(
@@ -219,21 +220,22 @@ export default class GOGLibraryManager implements LibraryManager {
       return
     }
     const queue = playtimeSyncQueue.get(credentials.user_id, [])
-    if (!queue.length) return
-    playtimeSyncQueue.set('lock', [])
+    if (!queue.length || isSyncingPlaytime) return
+    isSyncingPlaytime = true
 
     const failed: GOGSessionSyncQueueItem[] = []
     for (const session of queue) {
-      if (!isOnline() || !(await this.postPlaytimeSession(session))) {
-        failed.push(session)
-      }
+      const posted =
+        isOnline() &&
+        (await this.postPlaytimeSession(session).catch(() => false))
+      if (!posted) failed.push(session)
     }
     // Sessions which ended in the meantime were added after the ones above
     const added = playtimeSyncQueue
       .get(credentials.user_id, [])
       .slice(queue.length)
     playtimeSyncQueue.set(credentials.user_id, [...failed, ...added])
-    playtimeSyncQueue.delete('lock')
+    isSyncingPlaytime = false
     logInfo(
       [
         'Finished posting sessions to gameplay.gog.com',

@@ -189,8 +189,7 @@ const FullGameCard = ({
     }
   }
 
-  const isInstallable =
-    gameInfo.installable === undefined || gameInfo.installable // If it's undefined we assume it's installable
+  const isInstallable = gameInfo.installable ?? true
 
   const itchioStatus = gameInfo.itchio_status
   // Owned games need no tag; only hint when the game is free or not owned.

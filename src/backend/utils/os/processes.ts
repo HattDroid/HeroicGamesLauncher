@@ -1,10 +1,4 @@
-import { ChildProcess, spawn } from 'child_process'
-
-type SpawnWrapperOptions = Partial<{
-  onStdout: (data: string, child: ChildProcess) => unknown
-  onStderr: (data: string, child: ChildProcess) => unknown
-  env: Record<string, string | undefined>
-}>
+import { spawn } from 'child_process'
 
 interface SpawnWrapperReturn {
   stdout: string
@@ -15,10 +9,10 @@ interface SpawnWrapperReturn {
 
 export async function genericSpawnWrapper(
   command: string,
-  args: string[] = [],
-  options: SpawnWrapperOptions = {}
+  args: string[] = []
 ): Promise<SpawnWrapperReturn> {
-  const child = spawn(command, args, { env: options?.env })
+  // Only console programs are started with this
+  const child = spawn(command, args, { windowsHide: true })
   child.stdout.setEncoding('utf-8')
   child.stderr.setEncoding('utf-8')
 
@@ -26,11 +20,9 @@ export async function genericSpawnWrapper(
   let stderr = ''
   child.stdout.on('data', (data: string) => {
     stdout += data
-    if (options.onStdout) options.onStdout(data, child)
   })
   child.stderr.on('data', (data: string) => {
     stderr += data
-    if (options.onStderr) options.onStderr(data, child)
   })
 
   return new Promise<SpawnWrapperReturn>((resolve) => {

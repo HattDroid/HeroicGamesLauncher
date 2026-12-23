@@ -15,7 +15,6 @@ export interface ZoomGameInfo {
   store_url: string
   operating_systems: string[]
   developers: string[]
-  publishers: string[]
 }
 
 export interface ZoomInstalledInfo {
@@ -57,7 +56,6 @@ export interface ZoomDownloadFile {
 }
 
 export interface ZoomLibraryResponse {
-  current_page: number
   total_pages: number
   games: ZoomGameInfo[]
 }

@@ -87,6 +87,7 @@ const rarityFormatter = new Intl.NumberFormat(undefined, {
 })
 
 export const Achievements = ({ achievements }: AchievementsProps) => {
+  const { t } = useTranslation('gamepage')
   const sortedAchievements = useMemo(() => {
     const unlocked = achievements
       .filter((x) => x.date_unlocked !== null)
@@ -106,6 +107,7 @@ export const Achievements = ({ achievements }: AchievementsProps) => {
     <div className="achievement-container">
       {sortedAchievements.map((x: GameAchievement) => {
         const isHiddenAchievement = !x.date_unlocked && !x.visible
+        const name = isHiddenAchievement ? t('game.hiddenAchievement') : x.name
         return (
           <div
             className={`achievement-item ${x.date_unlocked ? 'unlocked' : 'locked'} ${isHiddenAchievement ? 'hidden-achievement' : ''}`}
@@ -116,13 +118,12 @@ export const Achievements = ({ achievements }: AchievementsProps) => {
                 src={
                   x.date_unlocked ? x.image_url_unlocked : x.image_url_locked
                 }
-                alt={isHiddenAchievement ? 'Hidden Achievement' : x.name}
+                alt={name}
+                loading="lazy"
               />
             </div>
             <div className="achievement-text">
-              <span className="achievement-title">
-                {isHiddenAchievement ? 'Hidden Achievement' : x.name}
-              </span>
+              <span className="achievement-title">{name}</span>
               <span className="achievement-desc">
                 {isHiddenAchievement ? '' : x.description}
               </span>

@@ -87,6 +87,7 @@ function readLegendaryJson<T>(name: string): Record<string, T> {
 
 const fallBackImage = 'fallback'
 
+let isSyncingPlaytime = false
 const allGames: Set<string> = new Set()
 let installedGames: Map<string, InstalledJsonMetadata> = new Map()
 const library: Map<string, GameInfo> = new Map()
@@ -252,7 +253,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
   }
 
   async syncQueuedEpicPlaytime() {
-    if (epicPlaytimeSyncQueue.has('lock') || !isOnline()) return
+    if (isSyncingPlaytime || !isOnline()) return
 
     const auth = await LegendaryUser.getAuthToken()
     if (!auth) {
@@ -264,9 +265,10 @@ export default class LegendaryLibraryManager implements LibraryManager {
     }
 
     const queue = epicPlaytimeSyncQueue.get('queue', [])
-    if (!queue.length) return
+    // Another sync may have started while the token was read
+    if (!queue.length || isSyncingPlaytime) return
 
-    epicPlaytimeSyncQueue.set('lock', [])
+    isSyncingPlaytime = true
     const failed: EpicPlaytimeQueueItem[] = []
 
     try {
@@ -308,7 +310,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
       // Sessions which ended in the meantime were added after the ones above
       const added = epicPlaytimeSyncQueue.get('queue', []).slice(queue.length)
       epicPlaytimeSyncQueue.set('queue', [...failed, ...added])
-      epicPlaytimeSyncQueue.delete('lock')
+      isSyncingPlaytime = false
     }
 
     logInfo(

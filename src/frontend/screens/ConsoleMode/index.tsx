@@ -106,10 +106,7 @@ const ConsoleCard = memo(function ConsoleCard({
       ref={(el) => {
         if (cards.current) cards.current[index] = el
       }}
-      className={classNames('consoleCard', {
-        focused,
-        progressing: isProgressing
-      })}
+      className={classNames('consoleCard', { focused })}
       tabIndex={focused ? 0 : -1}
       onClick={() => (focused ? onActivate(game) : onFocus(index))}
       onMouseMove={() => {

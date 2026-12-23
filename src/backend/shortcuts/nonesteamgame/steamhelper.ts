@@ -13,8 +13,8 @@ const generateImage = async (
   height: number
 ): Promise<string> => {
   const window = getMainWindow()
-
-  if (!window) return ''
+  // A hidden window has no interface running, it would never answer
+  if (!window || window.webContents.isCrashed()) return ''
 
   return window.webContents.executeJavaScript(
     `window.imageData(${JSON.stringify(src)}, ${width}, ${height})`

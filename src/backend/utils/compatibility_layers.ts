@@ -20,6 +20,7 @@ import {
   userHome
 } from 'backend/constants/paths'
 import { isLinux } from 'backend/constants/environment'
+import { unquotePath } from 'common/utils'
 
 const firstLine = (text: string) => text.split('\n')[0]
 
@@ -295,7 +296,7 @@ export async function getWineFlags(
   // Fix for people with old config
   const wineBin =
     wineExec.startsWith("'") && wineExec.endsWith("'")
-      ? wineExec.replaceAll("'", '')
+      ? unquotePath(wineExec)
       : wineExec
 
   if (wineType === 'proton') {

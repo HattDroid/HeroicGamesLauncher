@@ -66,7 +66,10 @@ export async function fetchPCGamingWikiInfo(
 
     const find = (pattern: RegExp) => wikitext.match(pattern)?.[1] ?? ''
     const list = (pattern: RegExp) =>
-      find(pattern).replaceAll(' ', '').split(',')
+      find(pattern)
+        .split(',')
+        .map((entry) => entry.trim())
+        .filter(Boolean)
     const coverFile = find(coverRegEx).trim()
     const cover = coverFile ? await getImageUrl(coverFile) : undefined
 

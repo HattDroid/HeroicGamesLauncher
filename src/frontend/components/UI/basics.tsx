@@ -450,13 +450,6 @@ const logos: Partial<Record<Runner, typeof EpicLogo>> = {
   'humble-bundle': HumbleBundleLogo
 }
 
-type StoreLogosProps = { runner: Runner; className?: string }
-
-function StoreLogos({ runner, className = 'store-icon' }: StoreLogosProps) {
-  const Logo = logos[runner] ?? SideLoad
-  return <Logo className={className} />
-}
-
 interface StoreBadgeProps {
   runner: Runner
   title?: string
@@ -464,6 +457,8 @@ interface StoreBadgeProps {
 }
 
 export function StoreBadge({ runner, title, className }: StoreBadgeProps) {
+  const Logo = logos[runner] ?? SideLoad
+
   return (
     <span
       className={classNames('StoreBadge', className)}
@@ -473,7 +468,7 @@ export function StoreBadge({ runner, title, className }: StoreBadgeProps) {
       aria-hidden={title ? undefined : true}
     >
       <span className="StoreBadge__mark" aria-hidden="true">
-        <StoreLogos runner={runner} className="StoreBadge__logo" />
+        <Logo className="StoreBadge__logo" />
       </span>
     </span>
   )

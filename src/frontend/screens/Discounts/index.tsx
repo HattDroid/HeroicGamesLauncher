@@ -296,7 +296,14 @@ export default function Discounts() {
                 totalPages={totalPages}
                 onChange={(newPage) => {
                   setPage(newPage)
-                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                  // Which of them scrolls depends on the width
+                  document
+                    .querySelectorAll(
+                      '.discountsScreen__main, .discountsScreen__body'
+                    )
+                    .forEach((element) => {
+                      element.scrollTop = 0
+                    })
                 }}
               />
             </>

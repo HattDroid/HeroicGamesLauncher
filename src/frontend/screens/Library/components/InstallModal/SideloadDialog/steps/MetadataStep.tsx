@@ -1,7 +1,7 @@
 import { Alert, TextInputField } from 'frontend/components/UI'
 import { Trans, useTranslation } from 'react-i18next'
 import { NavLink } from 'react-router-dom'
-import { removeSpecialcharacters } from 'frontend/helpers'
+import { removeSpecialcharacters } from 'common/utils'
 
 type Props = {
   title: string

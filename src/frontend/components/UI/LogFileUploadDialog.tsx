@@ -7,25 +7,21 @@ import Button from './Button'
 import { Icon } from './basics'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 
-export default function LogUploadDialog() {
+type UploadLogFileProps = Exclude<
+  ReturnType<typeof useGlobalState.getState>['uploadLogFileProps'],
+  false
+>
+
+function UploadDialog({ name, logFileArgs }: UploadLogFileProps) {
   const { t } = useTranslation()
-  const { uploadLogFileProps, setUploadLogFileProps } = useGlobalState.keys(
-    'uploadLogFileProps',
-    'setUploadLogFileProps'
-  )
+  const { setUploadLogFileProps } = useGlobalState.keys('setUploadLogFileProps')
 
   const [state, setState] = useState<
     'confirm' | 'uploading' | 'failed' | 'done'
   >('confirm')
   const [uploadUrl, setUploadUrl] = useState('')
 
-  if (!uploadLogFileProps) return <></>
-  const { name, logFileArgs } = uploadLogFileProps
-
-  const onClose = () => {
-    setState('confirm')
-    setUploadLogFileProps(false)
-  }
+  const onClose = () => setUploadLogFileProps(false)
 
   const doUpload = async () => {
     setState('uploading')
@@ -96,4 +92,9 @@ export default function LogUploadDialog() {
       <ModalFooter>{footer}</ModalFooter>
     </Modal>
   )
+}
+
+export default function LogFileUploadDialog() {
+  const { uploadLogFileProps } = useGlobalState.keys('uploadLogFileProps')
+  return uploadLogFileProps ? <UploadDialog {...uploadLogFileProps} /> : null
 }

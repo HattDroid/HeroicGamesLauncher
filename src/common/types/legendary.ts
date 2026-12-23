@@ -40,11 +40,9 @@ export type LegendaryInstallPlatform =
 // Metadata in `~/.config/legendary/installed.json`
 export interface InstalledJsonMetadata {
   app_name: string
-  base_urls: string[]
   executable: string
   install_path: string
   install_size: number
-  install_tags: string[]
   is_dlc: boolean
   platform: LegendaryInstallPlatform
   save_path?: string
@@ -55,7 +53,6 @@ export interface InstalledJsonMetadata {
 // Metadata in `~/.config/legendary/metadata/AppName.json`
 export interface GameMetadata {
   app_name: string
-  base_urls: string[]
   metadata: GameMetadataInner
 }
 
@@ -123,8 +120,6 @@ export interface LegendaryInstallInfo {
 
 interface GameInstallInfo {
   app_name: string
-  cloud_save_folder?: string
-  cloud_save_folder_mac?: string
   cloud_saves_supported: boolean
   external_activation: string
   is_dlc: boolean
@@ -147,7 +142,6 @@ interface GameManifest {
   build_version: string
   disk_size: number
   download_size: number
-  install_tags: Array<string>
   prerequisites?: Prerequisite
   size: number
   tag_disk_size: TagInfo[]

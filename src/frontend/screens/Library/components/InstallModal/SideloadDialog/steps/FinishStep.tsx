@@ -59,7 +59,9 @@ export default function FinishStep({
 
   const showSideloadExe = appPlatform !== 'Browser'
   function handleGameUrl(url: string) {
-    setGameUrl(url.startsWith('https://') ? url : `https://${url}`)
+    const [, scheme = 'https:', address] =
+      /^(?:(https?:)\/*)?(.*)$/i.exec(url.trim()) ?? []
+    setGameUrl(address ? `${scheme}//${address}` : '')
   }
 
   useEffect(() => {

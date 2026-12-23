@@ -95,8 +95,9 @@ const emptyExtraInfo: ExtraInfo = {
 const slugFromTitle = (title: string) =>
   title
     .toLowerCase()
-    .replace(/[^a-z ]/g, '')
-    .replaceAll(' ', '-')
+    .replace(/[^a-z0-9 ]/g, '')
+    .trim()
+    .replace(/ +/g, '-')
 
 const queryEpicStore = async <T>(query: string): Promise<T> => {
   const { data } = await axiosClient.post<{ data: T }>(

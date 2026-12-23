@@ -113,10 +113,8 @@ export function platformArgs(platform: string): string[] {
 
 /** Apps shown in the library and search. */
 export function isLibraryApp(game: Pick<AureliaLibraryGame, 'type'>): boolean {
-  // Soundtracks aren't games
-  if (game.type === 'Soundtrack') return false
-  // Betas may be unowned
-  return game.type !== 'Beta'
+  // Soundtracks aren't games, and betas may be unowned
+  return game.type !== 'Soundtrack' && game.type !== 'Beta'
 }
 
 /**

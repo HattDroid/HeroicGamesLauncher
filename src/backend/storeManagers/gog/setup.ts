@@ -27,6 +27,17 @@ import { gogdlConfigPath, gogRedistPath, gogSupportPath } from './constants'
 import { getManifestDependencies } from './redist'
 import { isWindows } from 'backend/constants/environment'
 
+/** Older manifests have names like `English` in place of codes like `en-US` */
+function languageName(language?: string): string {
+  if (!language) return 'English'
+  try {
+    const names = new Intl.DisplayNames(['en'], { type: 'language' })
+    return names.of(language.split('-')[0]) ?? language
+  } catch {
+    return language
+  }
+}
+
 /** Asks for administrator rights on Windows, uses Wine elsewhere */
 async function runSetupCommand(wineArgs: WineCommandArgs) {
   if (isWindows) {
@@ -106,10 +117,7 @@ async function setup(
   }
 
   const { install } = gameInfo
-  const installLanguage = install.language?.split('-')[0]
-  const lang =
-    installLanguage &&
-    new Intl.DisplayNames(['en'], { type: 'language' }).of(installLanguage)
+  const lang = languageName(install.language)
 
   const dependencies = new Set(getManifestDependencies(manifestData))
 
@@ -172,6 +180,7 @@ async function setup(
     for (const { languages, gameID, executable } of commands) {
       if (
         !languages.includes(install.language ?? 'English') &&
+        !languages.includes(lang) &&
         !languages.includes('Neutral')
       ) {
         continue
@@ -179,7 +188,7 @@ async function setup(
       await runInstallScript(
         path.join(supportDir, gameID, executable),
         gameID,
-        (lang || 'English').toLowerCase(),
+        lang.toLowerCase(),
         timestamp
       )
     }
@@ -199,7 +208,7 @@ async function setup(
         await runInstallScript(
           path.join(supportDir, productId, temp_executable),
           productId,
-          (lang || 'English').toLowerCase(),
+          lang.toLowerCase(),
           install.buildId,
           [langCode]
         )
@@ -210,7 +219,7 @@ async function setup(
         await runInstallScript(
           isiPath,
           productId,
-          lang || 'English',
+          lang,
           install.buildId,
           [langCode, `/supportDir=${gameSupportDir}`]
         )

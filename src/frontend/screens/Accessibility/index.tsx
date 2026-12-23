@@ -61,9 +61,11 @@ function Accessibility() {
       .catch(() => [])
       .then((systemFonts) =>
         setFonts([
-          defaultSecondaryFont,
-          defaultPrimaryFont,
-          ...new Set(systemFonts.map((font) => font.family))
+          ...new Set([
+            defaultSecondaryFont,
+            defaultPrimaryFont,
+            ...systemFonts.map((font) => font.family)
+          ])
         ])
       )
   }, [])

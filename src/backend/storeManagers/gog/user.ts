@@ -1,13 +1,11 @@
-import axios from 'axios'
-import { existsSync, unlinkSync } from 'graceful-fs'
+import { rmSync } from 'graceful-fs'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { GOGLoginData } from 'common/types'
 import { configStore } from './electronStores'
 import { isOnline } from '../../online_monitor'
 import { GOGCredentials, UserData } from 'common/types/gog'
 import { libraryManagerMap } from '../index'
-import { clearCache, clearStoreSession } from 'backend/utils'
-import { app } from 'electron'
+import { axiosClient, clearCache, clearStoreSession } from 'backend/utils'
 import { redactJson } from 'backend/utils/text'
 import { gogdlAuthConfig } from './constants'
 
@@ -71,11 +69,10 @@ export class GOGUser {
       logError("No credentials, can't get login information", LogPrefix.Gog)
       return
     }
-    const response = await axios
+    const response = await axiosClient
       .get(`https://users.gog.com/users/${user.user_id}`, {
         headers: {
-          Authorization: `Bearer ${user.access_token}`,
-          'User-Agent': `ZeroGameLauncher/${app.getVersion()}`
+          Authorization: `Bearer ${user.access_token}`
         }
       })
       .catch((error) => {
@@ -144,9 +141,7 @@ export class GOGUser {
     this.credentials = undefined
     clearCache('gog')
     configStore.clear()
-    if (existsSync(gogdlAuthConfig)) {
-      unlinkSync(gogdlAuthConfig)
-    }
+    rmSync(gogdlAuthConfig, { force: true })
     void clearStoreSession('gog')
     logInfo('Logging user out', LogPrefix.Gog)
   }

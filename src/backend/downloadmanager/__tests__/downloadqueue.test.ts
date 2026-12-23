@@ -469,6 +469,5 @@ describe('the download size of a queued game', () => {
 
     const [{ params }] = dm.getQueueInformation().elements
     expect(params.sizeBytes).toBe(sizeBytes)
-    expect(params.size).toBeUndefined()
   })
 })

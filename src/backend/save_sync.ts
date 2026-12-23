@@ -7,7 +7,6 @@ import {
 import { GOGCloudSavesLocation, SaveFolderVariable } from 'common/types/gog'
 import { getWinePath, setupWineEnvVars, verifyWinePrefix } from './launcher'
 import { logDebug, LogPrefix, logInfo, logError, logWarning } from './logger'
-import { getShellPath } from './utils'
 import { GameConfig } from './game_config'
 import { getSavePathFingerprint } from 'common/utils'
 import {
@@ -19,7 +18,7 @@ import { resolveEpicSavePath } from './cloud_saves/epic_resolver'
 import { resolveWindowsPathInPrefix } from './cloud_saves/paths'
 import { LegendaryUser } from './storeManagers/legendary/user'
 import { parseLegendaryOutput } from './cloud_saves/parse'
-import { isAbsolute } from 'path'
+import { isAbsolute, normalize } from 'path'
 import {
   existsSync,
   readFileSync,
@@ -266,7 +265,7 @@ async function resolveGogSaveLocations(
     const absolutePath = hasUnknownVariables
       ? ''
       : game.isNative()
-        ? await resolveNativePath(path)
+        ? resolveNativePath(path)
         : await resolveWinePath(path, gameSettings)
 
     if (isUsablePath(absolutePath)) {
@@ -285,8 +284,15 @@ async function resolveGogSaveLocations(
   return { locations: resolvedLocations, complete }
 }
 
-async function resolveNativePath(path: string): Promise<string> {
-  const absolutePath = await getShellPath(path)
+/** Fills in the variables of a path: %NAME% on Windows, $NAME elsewhere */
+const fillInVariables = (path: string) =>
+  path.replace(
+    process.platform === 'win32' ? /%([^%]+)%/g : /\$(\w+)/g,
+    (match, name: string) => process.env[name] ?? match
+  )
+
+function resolveNativePath(path: string): string {
+  const absolutePath = normalize(fillInVariables(path))
   try {
     return existsSync(absolutePath) ? realpathSync(absolutePath) : absolutePath
   } catch {

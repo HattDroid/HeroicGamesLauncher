@@ -18,9 +18,8 @@ export const getMainWindow = () => {
 
 let windowProps: WindowProps | null = null
 
-export const isFrameless = () => {
-  return windowProps?.frame === false || windowProps?.titleBarStyle === 'hidden'
-}
+export const isFrameless = () =>
+  windowProps?.frame === false || windowProps?.titleBarStyle === 'hidden'
 
 export const buildTextContextMenuTemplate = (
   params: Pick<ContextMenuParams, 'isEditable' | 'selectionText'>
@@ -50,7 +49,7 @@ export const createMainWindow = () => {
     x: 0,
     y: 0,
     maximized: false
-  } as WindowProps
+  }
 
   if (configStore.has('window-props')) {
     windowProps = configStore.get('window-props', windowProps)
@@ -88,8 +87,8 @@ export const createMainWindow = () => {
     webPreferences: {
       webviewTag: true,
       contextIsolation: true,
-      nodeIntegration: true,
-      // sandbox: false,
+      // The preload script reads the stores
+      sandbox: false,
       preload: mainPreloadPath
     }
   })

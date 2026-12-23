@@ -43,7 +43,7 @@ import {
   logWarning,
   logDebug
 } from 'backend/logger'
-import { basename, dirname, join, normalize, resolve, sep } from 'path'
+import { basename, dirname, join, resolve, sep } from 'path'
 import {
   gameInfoStore,
   installStore,
@@ -99,7 +99,7 @@ import { deviceNameCache, vendorNameCache } from './utils/systeminfo/gpu'
 import { isUmuSupported } from './utils/compatibility_layers'
 import { configStore } from './constants/key_value_stores'
 import { GITHUB_API } from './constants/others'
-import { REPO_URL } from 'common/utils'
+import { REPO_URL, unquotePath } from 'common/utils'
 import { isLinux, isMac, isIntelMac, isWindows } from './constants/environment'
 import {
   configPath,
@@ -284,13 +284,6 @@ export async function errorHandler(
   })
 }
 
-// If you ever modify this range of characters, please also add them to nile
-// source as this function is used to determine how game directory will be named
-export function removeSpecialcharacters(text: string): string {
-  const regexp = new RegExp(/[:|/|*|?|<|>|\\|&|{|}|%|$|@|`|!|™|+|'|"|®]/, 'gi')
-  return text.replaceAll(regexp, '')
-}
-
 export async function openUrlOrFile(url: string): Promise<string | void> {
   if (url.includes('://') && URL.canParse(url)) {
     return shell.openExternal(url)
@@ -449,7 +442,7 @@ function getFormattedOsName(): string {
 
 export async function getSteamLibraries(): Promise<string[]> {
   const { defaultSteamPath } = GlobalConfig.get().getSettings()
-  const root = defaultSteamPath.replaceAll("'", '')
+  const root = unquotePath(defaultSteamPath)
   const libraries = new Set<string>()
   if (root) libraries.add(root)
   if (isLinux) libraries.add('/usr/share/steam')
@@ -643,9 +636,6 @@ export async function shutdownWine(gameSettings: GameSettings) {
     })
   }
 }
-
-export const getShellPath = async (path: string): Promise<string> =>
-  normalize((await execAsync(`echo ${path}`)).stdout.trim())
 
 export const spawnAsync = async (
   command: string,
@@ -915,8 +905,10 @@ const moveOnWindows: MoveFunction = async (source, destination, onProgress) => {
   let file = ''
   const { code, stderr } = await spawnAsync(
     'robocopy',
-    [source, destination, '/MOVE', '/E', '/NJH', '/NJS', '/NDL'],
-    { stdio: 'pipe' },
+    // Without /R and /W it tries a file in use for almost a year
+    // prettier-ignore
+    [source, destination, '/MOVE', '/E', '/NJH', '/NJS', '/NDL', '/R:5', '/W:3'],
+    { windowsHide: true },
     (data) => {
       file = data.match(/([\w.:\\]+)$/)?.[1] ?? file
       // Robocopy does not report the bytes moved or an ETA
@@ -952,7 +944,7 @@ const moveOnUnix: MoveFunction = async (source, destination, onProgress) => {
       source + '/',
       destination
     ],
-    { stdio: 'pipe' },
+    {},
     (data) => {
       let progress = { percent: 0, eta: '', bytes: 0 }
       // One `data` can have several lines: names of the files being copied and
@@ -1011,7 +1003,7 @@ export function removeFolder(path: string, folderName: string) {
     path === 'default'
       ? GlobalConfig.get().getSettings().defaultInstallPath
       : path
-  const folder = `${parent}/${folderName}`.replaceAll("'", '')
+  const folder = join(unquotePath(parent), folderName)
   setTimeout(() => {
     rm(folder, { recursive: true, force: true, maxRetries: 5 }).catch((error) =>
       logError([`Failed to remove ${folder}:`, error], LogPrefix.Backend)
@@ -1114,7 +1106,8 @@ function focusGameWindow() {
         ]
   activeFocusProcess = spawn(command, args, {
     timeout: isWindows ? 15000 : 3000,
-    stdio: 'ignore'
+    stdio: 'ignore',
+    windowsHide: true
   })
   // The game also runs without it
   activeFocusProcess.on('error', () => undefined)

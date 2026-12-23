@@ -104,7 +104,6 @@ export function logGamesList(
   )
 }
 
-/** The result of a command that could not do its work */
 /** For stores which don't keep saves */
 export const noCloudSaves = (
   appName: string,
@@ -118,6 +117,7 @@ export const noCloudSaves = (
   output
 })
 
+/** The result of a command that could not do its work */
 export const execFailure = (error: string): ExecResult => ({
   stdout: '',
   stderr: error,
@@ -355,12 +355,16 @@ const openNewBrowserGameWindow = async ({
       ])
     )
 
-    const defaultUserAgent =
-      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/118.0.0.0 Safari/537.36'
+    // Electron's own one is refused by some sites
+    const [chromeVersion] = process.versions.chrome.split('.')
+    const defaultUserAgent = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${chromeVersion}.0.0.0 Safari/537.36`
     browserGame.webContents.userAgent = customUserAgent ?? defaultUserAgent
 
     browserGame.menuBarVisible = false
-    browserGame.loadURL(browserUrl)
+    browserGame.loadURL(browserUrl).catch((error) => {
+      // The window shows the error itself
+      logWarning([`Could not load ${browserUrl}:`, error], LogPrefix.Backend)
+    })
     browserGame.on('ready-to-show', () => browserGame.show())
 
     const abortController = createAbortController(abortId)

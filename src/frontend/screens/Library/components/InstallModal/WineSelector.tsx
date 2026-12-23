@@ -9,7 +9,7 @@ import {
 import React, { useEffect, useMemo } from 'react'
 import { WineInstallation } from 'common/types'
 import { Trans, useTranslation } from 'react-i18next'
-import { removeSpecialcharacters } from 'frontend/helpers'
+import { removeSpecialcharacters } from 'common/utils'
 import { TriangleAlert } from 'lucide-react'
 import { WineVersionListItem } from 'frontend/screens/Settings/components/WineVersionSelector'
 import { useAwaited } from 'frontend/hooks'

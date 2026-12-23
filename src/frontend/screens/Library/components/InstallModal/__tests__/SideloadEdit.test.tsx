@@ -25,8 +25,7 @@ jest.mock('frontend/state/InstallGameModal', () => ({
 jest.mock('frontend/helpers', () => ({
   getGameInfo: jest.fn(),
   getGameSettings: jest.fn(),
-  writeConfig: jest.fn(),
-  removeSpecialcharacters: (value: string) => value
+  writeConfig: jest.fn()
 }))
 
 jest.mock('frontend/components/UI/Modal', () => {

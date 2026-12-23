@@ -46,7 +46,6 @@ export interface GOGDLInstallInfo {
   available_branches: Array<string>
   builds: {
     items: Array<BuildItem>
-    total_count: number
     count: number
   }
 }
@@ -165,10 +164,6 @@ interface GamesDBDataBase {
   title: LanguageMapper<string>
   type: 'game' | 'dlc' | 'spam' | 'mod'
   summary: LanguageMapper<string>
-  videos: {
-    provider: 'youtube'
-    name: string | null
-  }[]
   logo: {
     url_format: string
   }
@@ -185,7 +180,6 @@ export interface GamesDBData extends GamesDBDataBase {
 interface GamesDBDataInner extends GamesDBDataBase {
   releases: Release[]
   developers: SingleLanguageDataObject[]
-  publishers: SingleLanguageDataObject[]
   genres: MultiLanguageDataObject[]
   themes: MultiLanguageDataObject[]
   screenshots: {
@@ -224,8 +218,6 @@ interface MultiLanguageDataObject {
   name: LanguageMapper<string>
   slug: string
 }
-// Might need this later
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 type LanguageMapper<T> = {
   '*': T
   'en-US': T
@@ -240,7 +232,6 @@ interface Release {
 
 // Data returned from https://galaxy-library.gog.com/users/${credentials.user_id}/releases
 export interface Library {
-  total_count: number
   next_page_token?: string
   page_token?: string
   limit: number
@@ -271,7 +262,6 @@ export interface BuildItem {
     url: string
     url_format: string
     parameters: string
-    priority: number
   }[]
 }
 
@@ -293,7 +283,6 @@ interface ProductsEndpointInstaller {
 export interface ProductsEndpointData {
   id: number
   title: string
-  purchase_link: string
   slug: string
   content_system_compatibility: {
     windows: boolean
@@ -302,7 +291,6 @@ export interface ProductsEndpointData {
   }
   languages: { [key: string]: string }
   links: {
-    purchase_link: string
     support: string
   }
   is_installable: boolean
@@ -329,7 +317,6 @@ export interface ProductsEndpointData {
   // Requires downloads
   downloads?: {
     installers: Array<ProductsEndpointInstaller>
-    patches: Array<ProductsEndpointInstaller>
   }
   changelog?: string
 }
@@ -344,7 +331,6 @@ export interface GOGv1Manifest {
       | {
           languages: string[]
           size: string
-          gameIDs: string[]
           systems: string[]
           manifest: string
         }
@@ -374,7 +360,6 @@ export interface GOGv2Manifest {
   clientId?: string
   dependencies?: string[]
   depots: Array<{
-    compressedSize: number
     languages: string[]
     manifest: string
     productId: string
@@ -393,7 +378,6 @@ export interface GOGv2Manifest {
 
 export interface GOGRedistManifest {
   depots: Array<{
-    compressedSize: number
     dependencyId: string
     executable: { arguments: string; path: string }
     readableName: string
@@ -407,7 +391,6 @@ export interface GOGRedistManifest {
 
 export interface GOGCredentials {
   access_token: string
-  expires_in: number
   scope: string
   session_id: string
   refresh_token: string

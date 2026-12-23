@@ -3,7 +3,6 @@ import { app } from 'electron'
 import { TypeCheckedStoreBackend } from 'backend/electron_store'
 import CacheStore from 'backend/cache'
 import { GameInfo } from 'common/types'
-import { ZoomInstallInfo } from 'common/types/zoom'
 
 const zoomStorePath = join(app.getPath('userData'), 'zoom_store')
 export const zoomConfigPath = join(zoomStorePath, 'config.json')
@@ -25,8 +24,4 @@ export const configStore = new TypeCheckedStoreBackend('zoomConfigStore', {
 export const libraryStore = new CacheStore<GameInfo[], 'games'>(
   'zoom_library',
   null
-)
-
-export const installInfoStore = new CacheStore<ZoomInstallInfo>(
-  'zoom_install_info'
 )

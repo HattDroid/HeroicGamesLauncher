@@ -109,17 +109,10 @@ export interface SideloadPreset {
    * build. Free Wine builds may install it but cannot display its window.
    */
   requiresCrossover?: SideloadPresetPlatform[]
-  platforms: SideloadPresetPlatform[]
   artwork: SideloadPresetArtwork
   web?: SideloadPresetWebApp
   launcher?: SideloadPresetLauncher
 }
-
-const ALL_DESKTOP_PLATFORMS: SideloadPresetPlatform[] = [
-  'linux',
-  'win32',
-  'darwin'
-]
 
 const CHROME_USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36'
@@ -133,7 +126,6 @@ export const SIDELOAD_PRESETS: SideloadPreset[] = [
     kind: 'launcher',
     title: 'Battle.net',
     installerOpensApp: ['darwin'],
-    platforms: ALL_DESKTOP_PLATFORMS,
     artwork: {
       square: 'battlenet-square.jpg',
       hero: 'battlenet-hero.jpg'
@@ -185,7 +177,6 @@ export const SIDELOAD_PRESETS: SideloadPreset[] = [
     id: 'ea-app',
     kind: 'launcher',
     title: 'EA app',
-    platforms: ALL_DESKTOP_PLATFORMS,
     artwork: {
       square: 'ea-square.jpg',
       hero: 'ea-hero.jpg'
@@ -216,7 +207,6 @@ export const SIDELOAD_PRESETS: SideloadPreset[] = [
     kind: 'launcher',
     title: 'Ubisoft Connect',
     requiresCrossover: ['darwin'],
-    platforms: ALL_DESKTOP_PLATFORMS,
     artwork: {
       square: 'ubisoft-square.jpg',
       hero: 'ubisoft-hero.jpg'
@@ -240,7 +230,6 @@ export const SIDELOAD_PRESETS: SideloadPreset[] = [
     id: 'xbox-cloud',
     kind: 'web',
     title: 'Xbox Cloud Gaming',
-    platforms: ALL_DESKTOP_PLATFORMS,
     artwork: {
       square: 'xbox-square.jpg',
       hero: 'xbox-hero.jpg'
@@ -299,13 +288,6 @@ export function getPresetInstallerArgs(
 
   const { args = [], silentArgs } = preset.launcher.installer
   return silent && silentArgs?.length ? silentArgs : args
-}
-
-export function isSideloadPresetAvailableOn(
-  preset: SideloadPreset,
-  platform: SideloadPresetPlatform
-): boolean {
-  return preset.platforms.includes(platform)
 }
 
 export function getSideloadPresetText(

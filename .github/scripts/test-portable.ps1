@@ -78,9 +78,9 @@ function WaitFor($seconds, [scriptblock]$condition) {
   return $false
 }
 function Starts { if (Test-Path "$game\marker.txt") { @(Get-Content "$game\marker.txt").Count } else { 0 } }
-function Renderers {
-  @(Get-CimInstance Win32_Process -Filter "Name='Zero.exe'" | Where-Object CommandLine -Match '--type=renderer').Count
-}
+function Processes($type) { @(Get-CimInstance Win32_Process -Filter "Name='Zero.exe'" | Where-Object CommandLine -Match "--type=$type") }
+function Renderers { @(Processes 'renderer').Count }
+function Graphics { Processes 'gpu-process' }
 function Memory { '{0:N0} MB' -f ((Get-Process Zero | Measure-Object PrivateMemorySize64 -Sum).Sum / 1MB) }
 
 # 1. Launch without interface: works after a move, then exits by itself
@@ -89,7 +89,6 @@ if (-not (WaitFor 90 { (Starts) -eq 1 })) { Fail 'the bat file did not start' }
 if (-not $p.WaitForExit(60000)) { Fail 'the app did not exit after the game' }
 Note 'notice' 'ok  bat file starts after the folder moved'
 
-function Graphics { @(Get-CimInstance Win32_Process -Filter "Name='Zero.exe'" | Where-Object CommandLine -Match '--type=gpu-process') }
 function GraphicsMode { ((Graphics).CommandLine | Select-String '--use-(gl|angle)=\S+' -AllMatches).Matches.Value -join ' ' }
 
 # Runs code inside the interface, like a click would
@@ -159,7 +158,7 @@ foreach ($start in 4..7) {
   if (-not (WaitFor 60 { (Starts) -eq $start })) { Fail "launch $start did not start the game" }
   WaitForInterface "after launch $start"
 }
-if (-not (WaitFor 20 { (Graphics).Count -ge 1 })) { Fail 'no graphics process after many launches' }
+if (-not (WaitFor 20 { @(Graphics).Count -ge 1 })) { Fail 'no graphics process after many launches' }
 $accel = @(Select-String -Path "$data\logs\heroic.log" -Pattern 'Hardware acceleration:.*' | ForEach-Object { $_.Matches[0].Value })
 $history = "$($modes -join "`n")`nlog:`n$($accel -join "`n")"
 # Chromium gives up on acceleration once this counter gets too high. The mode

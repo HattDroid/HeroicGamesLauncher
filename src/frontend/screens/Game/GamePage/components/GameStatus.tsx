@@ -93,7 +93,7 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
     }
 
     if (is.queued) {
-      return `${t('status.queued')}`
+      return t('status.queued')
     }
 
     if (is_installed) {

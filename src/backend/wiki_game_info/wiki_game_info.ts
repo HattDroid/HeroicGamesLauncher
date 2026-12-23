@@ -1,7 +1,7 @@
 import { getInfoFromGamesDB } from 'backend/wiki_game_info/gamesdb'
 import { getInfoFromProtonDB, getSteamDeckComp } from './steamRatings'
 import { wikiGameInfoStore } from './electronStore'
-import { removeSpecialcharacters } from '../utils'
+import { removeSpecialcharacters } from 'common/utils'
 import { PCGamingWikiInfo, SteamInfo, WikiInfo } from 'common/types'
 import { logError, logInfo, LogPrefix } from 'backend/logger'
 import { getInfoFromAppleGamingWiki } from './applegamingwiki'

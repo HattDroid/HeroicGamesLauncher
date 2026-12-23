@@ -3,7 +3,8 @@
  *        tool releases.
  */
 
-import { existsSync, mkdirSync, rmSync } from 'graceful-fs'
+import { rm } from 'fs/promises'
+import { existsSync, mkdirSync } from 'graceful-fs'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import {
   WineVersionInfo,
@@ -271,7 +272,7 @@ export async function removeWineVersion(
   // remove folder if exist
   if (release.installDir !== undefined && existsSync(release.installDir)) {
     try {
-      rmSync(release.installDir, { recursive: true })
+      await rm(release.installDir, { recursive: true })
       backendEvents.emit('wineVersionUninstalled', release)
     } catch (error) {
       logError(error, LogPrefix.WineDownloader)

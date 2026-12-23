@@ -23,7 +23,6 @@ import { parseSize } from '../../utils'
 import {
   libraryStore,
   installedGamesStore,
-  installInfoStore,
   configStore,
   apiUrl,
   tokenPath,
@@ -183,7 +182,7 @@ export default class ZoomLibraryManager implements LibraryManager {
       )
       const storedIds = this.getInstalledFileIds(appName, installPlatform)
 
-      const info: ZoomInstallInfo = {
+      return {
         game: {
           app_name: appName,
           title: gameData.title,
@@ -207,8 +206,6 @@ export default class ZoomLibraryManager implements LibraryManager {
         files,
         installedFileIds: storedIds?.filter((id) => knownIds.has(id))
       }
-      installInfoStore.set(appName, info)
-      return info
     } catch (error) {
       logError(['Error fetching Zoom install info:', error], LogPrefix.Zoom)
       return

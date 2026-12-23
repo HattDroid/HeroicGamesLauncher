@@ -7,7 +7,8 @@ import { libraryManagerMap } from 'backend/storeManagers'
 import { sendGameStatusUpdate } from 'backend/utils'
 import { Runner } from 'common/types'
 import { Event } from 'electron'
-import { existsSync, readdirSync, rmSync } from 'graceful-fs'
+import { readdir, rm } from 'fs/promises'
+import { existsSync } from 'graceful-fs'
 import i18next from 'i18next'
 import { dirname } from 'path'
 
@@ -37,7 +38,7 @@ export const removePrefix = async (appName: string, runner: Runner) => {
     return
   }
 
-  const content = readdirSync(winePrefix)
+  const content = await readdir(winePrefix)
   const isPrefix = content.includes('drive_c') || content.includes('pfx')
   if (content.length && !isPrefix) {
     logInfo(
@@ -47,13 +48,13 @@ export const removePrefix = async (appName: string, runner: Runner) => {
   }
 
   // if we got here, we are safe to delete this folder
-  rmSync(winePrefix, { recursive: true })
+  await rm(winePrefix, { recursive: true, maxRetries: 5 })
 }
 
-const removeSettingsAndLogs = (appName: string, runner: Runner) => {
+const removeSettingsAndLogs = async (appName: string, runner: Runner) => {
   logInfo(`Removing settings and logs of ${appName}`, LogPrefix.Backend)
   GameConfig.remove(appName)
-  rmSync(dirname(getLogFilePath({ appName, runner })), {
+  await rm(dirname(getLogFilePath({ appName, runner })), {
     recursive: true,
     force: true
   })
@@ -75,7 +76,7 @@ export const uninstallGameCallback = async (
     const { error } = await game.uninstall({ shouldRemovePrefix })
     if (error) throw new Error(error)
     if (shouldRemovePrefix) await removePrefix(appName, runner)
-    if (shouldRemoveSetting) removeSettingsAndLogs(appName, runner)
+    if (shouldRemoveSetting) await removeSettingsAndLogs(appName, runner)
 
     notify({ title, body: i18next.t('notify.uninstalled') })
     logInfo('Finished uninstalling', LogPrefix.Backend)

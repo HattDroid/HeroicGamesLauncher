@@ -7,8 +7,6 @@ export interface HowLongToBeatInfo {
   mainStory: number
   mainExtra: number
   gameId?: number
-  gameName?: string
-  gameImageUrl?: string
   gameWebLink?: string
 }
 
@@ -53,10 +51,6 @@ async function getGameDataById(
     mainExtra: toHours(game.comp_plus),
     completionist: toHours(game.comp_100),
     gameId: game.game_id,
-    gameName: game.game_name || undefined,
-    gameImageUrl: game.game_image
-      ? `${HLTB_BASE_URL}/games/${game.game_image}`
-      : undefined,
     gameWebLink: `${HLTB_BASE_URL}/game/${game.game_id}`
   }
 }
@@ -86,7 +80,6 @@ async function getGogHLTBGameData(
     mainExtra: times['Main + Sides'] ?? 0,
     completionist: times['Completionist'] ?? 0,
     gameId: Number(id),
-    gameName: game.getGameInfo().title,
     gameWebLink: `${HLTB_BASE_URL}/game/${id}`
   }
 }

@@ -1,20 +1,10 @@
 import { TypeCheckedStoreBackend } from './electron_store'
-import { GameInfo } from 'common/types'
+import { GameInfo, GameMetadataOverride } from 'common/types'
 import { logInfo, logError, LogPrefix } from 'backend/logger'
 import { userDataPath } from 'backend/constants/paths'
-import { existsSync, readdirSync, unlinkSync } from 'graceful-fs'
 import { join } from 'node:path'
 
-/**
- * Store for custom game metadata overrides (title, images)
- * These overrides are applied on top of the game info from the store
- */
-interface GameMetadataOverride {
-  title?: string
-  art_cover?: string
-  art_square?: string
-}
-
+/** Changes of the user, shown instead of the title and images of the store */
 export const gameOverridesStore = new TypeCheckedStoreBackend(
   'gameOverridesStore',
   {
@@ -26,35 +16,12 @@ export const gameOverridesStore = new TypeCheckedStoreBackend(
 
 const logPrefix: LogPrefix = 'GameOverrides'
 
-const overridesImagesDir = join(userDataPath, 'game_overrides_images')
-
-const removeImagesMatching = (predicate: (file: string) => boolean) => {
-  if (!existsSync(overridesImagesDir)) return
-  for (const file of readdirSync(overridesImagesDir)) {
-    if (!predicate(file)) continue
-    try {
-      unlinkSync(join(overridesImagesDir, file))
-    } catch (error) {
-      logError(
-        `Failed to delete override image ${file}: ${String(error)}`,
-        logPrefix
-      )
-    }
-  }
-}
-
-const removeImagesForApp = (appName: string) =>
-  removeImagesMatching((file) => file.startsWith(`${appName}-`))
-
 /**
  * Get all stored overrides
  */
 export function getAllGameOverrides(): Record<string, GameMetadataOverride> {
   try {
-    return gameOverridesStore.get('overrides', {}) as Record<
-      string,
-      GameMetadataOverride
-    >
+    return gameOverridesStore.get('overrides', {})
   } catch {
     logError('Failed to get all overrides', logPrefix)
     return {}
@@ -67,24 +34,20 @@ export function getAllGameOverrides(): Record<string, GameMetadataOverride> {
 export function setGameOverrides(
   appName: string,
   override: GameMetadataOverride
-): boolean {
+) {
   try {
     const currentOverrides = getAllGameOverrides()
 
-    // If override is empty, remove it and drop any stored image files.
-    if (!override.title && !override.art_cover && !override.art_square) {
-      delete currentOverrides[appName]
-      removeImagesForApp(appName)
-    } else {
+    if (override.title || override.art_cover || override.art_square) {
       currentOverrides[appName] = override
+    } else {
+      delete currentOverrides[appName]
     }
 
     gameOverridesStore.set('overrides', currentOverrides)
     logInfo(`Saved overrides for ${appName}`, logPrefix)
-    return true
   } catch {
     logError(`Failed to save overrides for ${appName}`, logPrefix)
-    return false
   }
 }
 

@@ -52,11 +52,10 @@ import {
 } from './steamClient'
 import type { GameInfo } from 'common/types'
 import type { Game } from 'common/types/game_manager'
+import { unquotePath } from 'common/utils'
 
-const getSteamPath = async () => {
-  const { defaultSteamPath } = GlobalConfig.get().getSettings()
-  return defaultSteamPath.replaceAll("'", '')
-}
+const getSteamPath = () =>
+  unquotePath(GlobalConfig.get().getSettings().defaultSteamPath)
 
 function showErrorInFrontend(game: string, error: string, adding: boolean) {
   const options = {
@@ -273,12 +272,9 @@ function buildShortcutEntryConfig(gameInfo: GameInfo) {
   if (isFlatpak) {
     exe = `"flatpak"`
     startDir = `"${userHome}"`
-  } else if (!isWindows && isAppImage) {
+  } else if (isAppImage) {
     exe = `"${process.env.APPIMAGE}"`
     startDir = `"${dirname(process.env.APPIMAGE!)}"`
-  } else if (isWindows && process.env.PORTABLE_EXECUTABLE_FILE) {
-    exe = `"${process.env.PORTABLE_EXECUTABLE_FILE}"`
-    startDir = `"${process.env.PORTABLE_EXECUTABLE_DIR}"`
   }
 
   const launchOptions = [
@@ -563,7 +559,7 @@ async function addNonSteamGameViaSteamClient(props: {
  */
 export async function addNonSteamGame(game: Game): Promise<boolean> {
   const gameInfo = game.getGameInfo()
-  const steamPath = await getSteamPath()
+  const steamPath = getSteamPath()
   const steamUserdataDir = join(steamPath, 'userdata')
 
   if (isSteamRunning(steamPath)) {
@@ -789,7 +785,7 @@ export async function removeNonSteamGame(game: Game): Promise<boolean> {
 
 async function removeFromSteam(game: Game): Promise<boolean> {
   const gameInfo = game.getGameInfo()
-  const steamPath = await getSteamPath()
+  const steamPath = getSteamPath()
   const steamUserdataDir = join(steamPath, 'userdata')
 
   if (isSteamRunning(steamPath)) {
@@ -896,7 +892,7 @@ async function removeFromSteam(game: Game): Promise<boolean> {
  */
 export async function isAddedToSteam(game: Game): Promise<boolean> {
   const gameInfo = game.getGameInfo()
-  const steamPath = await getSteamPath()
+  const steamPath = getSteamPath()
   const steamUserdataDir = join(steamPath, 'userdata')
 
   if (isSteamRunning(steamPath) && (await isSteamClientApiAvailable())) {

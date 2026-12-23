@@ -133,7 +133,9 @@ to keep it open next to the page.
 - Environment variables work for GOG, Amazon and Zoom games on Windows.
 - Importing a backup keeps sideloaded games in the library, and restoring a save backup
 	works.
-- Humble games stay in the library when Humble can't be reached for a moment.
+- Humble and itch.io games stay in the library when the store can't be reached for a
+	moment.
+- You choose which of your itch.io collections are shown in the library.
 - Quitting during a download only ends Zero's own download, no longer the one of a
 	Heroic running next to it.
 - The Modify window of a GOG game says when its info can't be loaded, instead of

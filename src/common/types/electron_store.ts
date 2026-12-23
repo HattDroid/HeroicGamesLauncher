@@ -12,6 +12,7 @@ import {
   AppSettings,
   WikiInfo,
   GameInfo,
+  GameMetadataOverride,
   WindowProps,
   UploadedLogData
 } from 'common/types'
@@ -154,14 +155,7 @@ export interface StoreStructure {
     lastSnapshot?: BackupRollbackSnapshot
   }
   gameOverridesStore: {
-    overrides: Record<
-      string,
-      {
-        title?: string
-        art_cover?: string
-        art_square?: string
-      }
-    >
+    overrides: Record<string, GameMetadataOverride>
   }
 }
 

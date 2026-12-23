@@ -294,7 +294,8 @@ export const backupSaveLocations = ({
         .digest('hex')
         .slice(0, 8)
       const locationDir = join(appBackupRoot, locationKey)
-      if (locationDir.startsWith(location)) continue
+      // A backup of the backups
+      if (locationDir.startsWith(join(location, sep))) continue
 
       const previous = readManifest(locationDir)
       const current = collectFiles(location, previous?.files)

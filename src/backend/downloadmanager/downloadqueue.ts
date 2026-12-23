@@ -307,11 +307,16 @@ export async function addToQueue(
       const { appName, runner, platformToInstall, branch, build } =
         element.params
       const manager: LibraryManager = libraryManagerMap[runner]
-      const installInfo = await manager.getInstallInfo(
-        appName,
-        platformToInstall,
-        { branch, build }
-      )
+      // Only tells the size and dependencies, the download works without it
+      const installInfo = await manager
+        .getInstallInfo(appName, platformToInstall, { branch, build })
+        .catch((error: unknown) => {
+          logWarning(
+            ['No install info for', appName, error],
+            LogPrefix.DownloadManager
+          )
+          return undefined
+        })
 
       const manifest = installInfo?.manifest
       const tagSizes =

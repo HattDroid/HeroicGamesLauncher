@@ -45,7 +45,7 @@ const Description = () => {
   )
 
   const paragraphs = visibleDescription
-    .split(/\n{2,}|\r\n{2,}/)
+    .split(/(?:\r?\n){2,}/)
     .map((paragraph) => paragraph.trim())
     .filter(Boolean)
 
