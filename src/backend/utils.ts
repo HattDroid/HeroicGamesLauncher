@@ -113,7 +113,10 @@ import {
 import { parse } from '@node-steam/vdf'
 
 import type LogWriter from 'backend/logger/log_writer'
-import { isRunning } from './downloadmanager/downloadqueue'
+import {
+  isRunning,
+  pauseCurrentDownload
+} from './downloadmanager/downloadqueue'
 import { isOnline } from './online_monitor'
 import type { Game } from 'common/types/game_manager'
 
@@ -220,6 +223,8 @@ async function handleExit(relaunch = false) {
 
     if (response === 0) return
 
+    // A paused download stays in the queue and goes on with the next start
+    if (isRunning()) pauseCurrentDownload()
     endStoreCommands()
   }
 

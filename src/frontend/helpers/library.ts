@@ -125,12 +125,12 @@ const launch = async (options: LaunchOptions): Promise<LaunchResult> => {
   const { appName, t, runner, hasUpdate, showDialogModal } = options
 
   /** Answer of the clicked button, undefined if the dialog was closed */
-  const ask = (
+  const ask = async (
     title: string,
     message: string,
     answers: [text: string, answer: boolean][]
-  ) =>
-    new Promise<boolean | undefined>((resolve) =>
+  ) => {
+    const answer = await new Promise<boolean | undefined>((resolve) =>
       showDialogModal({
         title,
         message,
@@ -142,6 +142,10 @@ const launch = async (options: LaunchOptions): Promise<LaunchResult> => {
         onClose: () => queueMicrotask(() => resolve(undefined))
       })
     )
+    // With its own onClose, the dialog does not disappear by itself
+    showDialogModal({ showDialog: false })
+    return answer
+  }
 
   // Only Steam reports store status
   if (

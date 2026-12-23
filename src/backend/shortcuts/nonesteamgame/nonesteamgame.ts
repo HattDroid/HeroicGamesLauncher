@@ -775,6 +775,19 @@ async function removeNonSteamGameViaSteamClient(props: {
  * @returns true if the game is no longer added to Steam
  */
 async function removeNonSteamGame(game: Game): Promise<boolean> {
+  try {
+    return await removeFromSteam(game)
+  } catch (error) {
+    // Stores call this while uninstalling, which has to go on
+    logError(
+      ['Failed to remove the game from Steam:', error],
+      LogPrefix.Shortcuts
+    )
+    return false
+  }
+}
+
+async function removeFromSteam(game: Game): Promise<boolean> {
   const gameInfo = game.getGameInfo()
   const steamPath = await getSteamPath()
   const steamUserdataDir = join(steamPath, 'userdata')

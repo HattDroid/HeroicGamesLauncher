@@ -127,7 +127,8 @@ export const useSetting = <T extends keyof AppSettings>(
   return [currentValue, setSettingF]
 }
 
-const POLL_INTERVAL = 60_000
+// Batteries last for hours, and Windows has to start a program to read them
+const POLL_INTERVAL = 5 * 60_000
 
 /** Batteries of connected controllers as reported by the system */
 export const useControllerBattery = (enabled = true) => {
@@ -138,6 +139,7 @@ export const useControllerBattery = (enabled = true) => {
     let cancelled = false
 
     const load = async () => {
+      if (document.hidden) return
       const list = await window.api.getControllerBatteries()
       if (!cancelled) setBatteries(list)
     }
