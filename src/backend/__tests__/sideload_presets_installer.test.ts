@@ -27,10 +27,10 @@ jest.mock('backend/utils', () => ({
 }))
 jest.mock('backend/constants/environment', () => ({ isWindows: false }))
 jest.mock('backend/constants/paths', () => ({
-  gamesConfigPath: '/tmp/heroic/gamesConfig',
-  publicDir: '/tmp/heroic/public',
-  toolsPath: '/tmp/heroic/tools',
-  userDataPath: '/tmp/heroic/userData'
+  gamesConfigPath: '/tmp/zero/gamesConfig',
+  publicDir: '/tmp/zero/public',
+  toolsPath: '/tmp/zero/tools',
+  userDataPath: '/tmp/zero/userData'
 }))
 
 const runWineCommandMock = jest.mocked(runWineCommand)

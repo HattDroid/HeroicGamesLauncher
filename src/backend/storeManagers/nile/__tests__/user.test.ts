@@ -25,7 +25,7 @@ jest.mock('../electronStores', () => ({
 }))
 
 jest.mock('../constants', () => ({
-  nileUserData: '/tmp/heroic-nile-test-current_user.json'
+  nileUserData: '/tmp/zero-nile-test-current_user.json'
 }))
 
 jest.mock('../..', () => ({

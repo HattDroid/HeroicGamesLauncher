@@ -64,7 +64,7 @@ export function timestampedBackupName(now = new Date()): string {
   const hh = pad(now.getHours())
   const mm = pad(now.getMinutes())
   const ss = pad(now.getSeconds())
-  return `heroic-backup-${y}-${m}-${d}_${hh}-${mm}-${ss}.zip`
+  return `zero-backup-${y}-${m}-${d}_${hh}-${mm}-${ss}.zip`
 }
 
 /** What to import, as chosen in the steps */

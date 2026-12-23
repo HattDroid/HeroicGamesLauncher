@@ -60,7 +60,7 @@ describe('sideload registry adapters', () => {
   let root: string
 
   beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), 'heroic-scan-'))
+    root = mkdtempSync(join(tmpdir(), 'zero-scan-'))
   })
 
   afterEach(() => {

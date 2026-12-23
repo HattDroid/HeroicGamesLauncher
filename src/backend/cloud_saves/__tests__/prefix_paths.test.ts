@@ -7,7 +7,7 @@ import { findPrefixUserDir, resolveWindowsPathInPrefix } from '../paths'
 const directories: string[] = []
 
 const makePrefix = () => {
-  const prefix = mkdtempSync(join(tmpdir(), 'heroic-prefix-'))
+  const prefix = mkdtempSync(join(tmpdir(), 'zero-prefix-'))
   directories.push(prefix)
   return prefix
 }

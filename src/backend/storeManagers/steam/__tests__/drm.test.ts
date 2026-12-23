@@ -23,7 +23,7 @@ describe('Steam DRM detection', () => {
   let directory: string
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), 'heroic-drm-'))
+    directory = mkdtempSync(join(tmpdir(), 'zero-drm-'))
   })
 
   afterEach(() => {

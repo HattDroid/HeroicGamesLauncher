@@ -17,7 +17,7 @@ import {
 const directories: string[] = []
 
 const makeDir = () => {
-  const dir = mkdtempSync(join(tmpdir(), 'heroic-migrate-'))
+  const dir = mkdtempSync(join(tmpdir(), 'zero-migrate-'))
   directories.push(dir)
   return dir
 }

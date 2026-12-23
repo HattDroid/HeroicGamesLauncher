@@ -2359,8 +2359,7 @@
         "done": "Aimsíodh an comhad inrite; is féidir leat an socrú a chríochnú.",
         "preparing": "Ag ullmhú an tsuiteálaí…",
         "ubisoft-connect": {
-          "description": "Tosaitheoir Ubisoft do Assassin's Creed, Far Cry agus tuilleadh.",
-          "note": "Is féidir le Ubisoft Connect a bheith roghnach maidir le leaganacha de Wine. Mura dtosaíonn sé, féach ar leathanach vicí Heroic do Ubisoft Connect."
+          "description": "Tosaitheoir Ubisoft do Assassin's Creed, Far Cry agus tuilleadh."
         },
         "prefix-warning": {
           "message": "D’aimsigh Zero réimír atá ann cheana ag {{prefix}}. Má leanann tú ar aghaidh, úsáidfear an réimír sin arís. Is féidir leat í a athrú sa chéad chéim eile.",

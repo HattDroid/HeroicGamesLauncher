@@ -34,7 +34,7 @@ jest.mock('backend/logger', () => ({
 const directories: string[] = []
 
 const makeDir = () => {
-  const dir = mkdtempSync(join(tmpdir(), 'heroic-saves-'))
+  const dir = mkdtempSync(join(tmpdir(), 'zero-saves-'))
   directories.push(dir)
   return dir
 }

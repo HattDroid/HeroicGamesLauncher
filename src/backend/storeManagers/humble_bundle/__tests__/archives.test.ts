@@ -36,7 +36,7 @@ describe('humble archives', () => {
   let root: string
 
   beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), 'heroic-humble-archives-'))
+    root = mkdtempSync(join(tmpdir(), 'zero-humble-archives-'))
   })
 
   afterEach(() => {

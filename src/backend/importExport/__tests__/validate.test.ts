@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 
-const tmpRoot = mkdtempSync(join(tmpdir(), 'heroic-validate-test-'))
+const tmpRoot = mkdtempSync(join(tmpdir(), 'zero-validate-test-'))
 
 jest.mock('backend/logger', () => ({
   logInfo: jest.fn(),

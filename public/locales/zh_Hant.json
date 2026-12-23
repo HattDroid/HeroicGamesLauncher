@@ -611,7 +611,7 @@
           "clearCache": "清理快取"
         },
         "resetApp": {
-          "help": "這會移除所有設定和快取但不會移除您已安裝的遊戲或 Epic 憑證。免安裝版的 heroic（AppImage, WinPortable, ...）需要手動重新啟動。"
+          "help": "這會移除所有設定和快取但不會移除您已安裝的遊戲或 Epic 憑證。免安裝版的 Zero（AppImage, WinPortable, ...）需要手動重新啟動。"
         }
       },
       "systemInformation": {

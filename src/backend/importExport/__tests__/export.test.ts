@@ -18,7 +18,7 @@ jest.mock('backend/config', () => ({
   }
 }))
 
-const tmpRoot = mkdtempSync(join(tmpdir(), 'heroic-export-test-'))
+const tmpRoot = mkdtempSync(join(tmpdir(), 'zero-export-test-'))
 const appFolder = join(tmpRoot, 'heroic')
 const userData = join(tmpRoot, 'userData')
 

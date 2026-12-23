@@ -159,7 +159,7 @@ New-Item -Force 'HKCU:\Software\Classes\zerotest\shell\open\command' -Value "`"$
 New-ItemProperty 'HKCU:\Software\Classes\zerotest' 'URL Protocol' -Value '' | Out-Null
 Invoke-Interface "window.api.launch({ appName: 'ci-link', runner: 'sideload' })"
 if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the link did not start the game' }
-if (-not (WaitFor 40 { Select-String -Path "$data\logs\heroic.log" -Pattern 'Waiting for the game: \d+ linked game.exe' -Quiet })) { Fail 'the game of the link was not found' }
+if (-not (WaitFor 40 { Select-String -Path "$data\logs\zero.log" -Pattern 'Waiting for the game: \d+ linked game.exe' -Quiet })) { Fail 'the game of the link was not found' }
 if ((Renderers) -ne 0) { Fail 'the interface runs next to the game of the link' }
 Start-Process $exe
 WaitForInterface 'while the game of the link runs'
@@ -187,10 +187,10 @@ foreach ($start in 4..7) {
   Start-Process $exe
   WaitForInterface "after launch $start"
 }
-if (-not (Select-String -Path "$data\logs\heroic.log" -Pattern 'Waiting 5 s before the game starts' -Quiet)) { Fail 'the launch delay was not used' }
+if (-not (Select-String -Path "$data\logs\zero.log" -Pattern 'Waiting 5 s before the game starts' -Quiet)) { Fail 'the launch delay was not used' }
 Note 'notice' 'ok  launch delay'
 if (-not (WaitFor 20 { @(Graphics).Count -ge 1 })) { Fail 'no graphics process after many launches' }
-$accel = @(Select-String -Path "$data\logs\heroic.log" -Pattern 'Hardware acceleration:.*' | ForEach-Object { $_.Matches[0].Value })
+$accel = @(Select-String -Path "$data\logs\zero.log" -Pattern 'Hardware acceleration:.*' | ForEach-Object { $_.Matches[0].Value })
 $history = "$($modes -join "`n")`nlog:`n$($accel -join "`n")"
 # Chromium gives up on acceleration once this counter gets too high. The mode
 # itself says nothing here, since the build machine has no graphics card.

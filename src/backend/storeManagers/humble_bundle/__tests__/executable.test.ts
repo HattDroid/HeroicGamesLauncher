@@ -26,7 +26,7 @@ import {
 } from '../executable'
 
 function createGameDirs(files: string[]): string {
-  const root = mkdtempSync(join(tmpdir(), 'heroic-humble-test-'))
+  const root = mkdtempSync(join(tmpdir(), 'zero-humble-test-'))
   for (const file of files) {
     const full = join(root, file)
     mkdirSync(join(full, '..'), { recursive: true })

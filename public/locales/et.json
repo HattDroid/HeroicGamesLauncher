@@ -2300,8 +2300,7 @@
         "done": "Programmifail leitud. Võite ülesseadmise lõpuni viia.",
         "preparing": "Paigaldaja ettevalmistamine…",
         "ubisoft-connect": {
-          "description": "Ubisofti käivitaja Assassin's Creedi, Far Cry ja muu jaoks.",
-          "note": "Ubisoft Connect võib olla Wine'i versioonidega tõrges. Kui see ei käivitu, kontrollige Heroicu viki lehekülge Ubisoft Connecti teemal."
+          "description": "Ubisofti käivitaja Assassin's Creedi, Far Cry ja muu jaoks."
         },
         "prefix-warning": {
           "message": "Zero leidis olemasoleva prefiksi asukohas {{prefix}}. Kui jätkate, kasutatakse seda uuesti. Võite seda järgmisel sammul muuta.",

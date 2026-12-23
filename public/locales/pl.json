@@ -2348,8 +2348,7 @@
         },
         "title": "Dodaj grę lub aplikację",
         "ubisoft-connect": {
-          "description": "Launcher Ubisoftu dla Assassin's Creed, Far Cry i innych pozycji.",
-          "note": "Ubisoft Connect w kwestii wersji Wine może być kapryśny. Jeśli się nie uruchomi, sprawdź stronę wiki Heroic poświęconą Ubisoft Connect."
+          "description": "Launcher Ubisoftu dla Assassin's Creed, Far Cry i innych pozycji."
         },
         "xbox-cloud": {
           "description": "Strumieniuj gry Xbox z chmury w oddzielnym, pełnoekranowym oknie.",

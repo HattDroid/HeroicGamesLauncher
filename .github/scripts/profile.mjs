@@ -167,7 +167,7 @@ times.push(`scrolled in ${((Date.now() - before) / 1000).toFixed(1)} s`)
 await stop('backend, scrolling', backend)
 await stop('interface, scrolling', page)
 const log = readFileSync(
-  join(root, 'data', 'logs', 'heroic.log'),
+  join(root, 'data', 'logs', 'zero.log'),
   'utf8'
 ).split(/\r?\n/)
 note('timeline', [

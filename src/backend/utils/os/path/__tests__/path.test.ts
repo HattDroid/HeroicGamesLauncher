@@ -9,7 +9,7 @@ describe('searchForExecutableOnPath', () => {
   let folder: string
 
   beforeEach(() => {
-    folder = mkdtempSync(join(tmpdir(), 'heroic-path-'))
+    folder = mkdtempSync(join(tmpdir(), 'zero-path-'))
     writeFileSync(join(folder, 'powershell.exe'), '')
     process.env.PATH = folder
     process.env.PATHEXT = '.com;.exe'

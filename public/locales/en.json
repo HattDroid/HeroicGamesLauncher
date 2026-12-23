@@ -2608,7 +2608,7 @@
         "title": "Add a game or app",
         "ubisoft-connect": {
           "description": "Ubisoft's launcher for Assassin's Creed, Far Cry and more.",
-          "note": "Ubisoft Connect can be picky about Wine versions. If it does not start, check Heroic's wiki page for Ubisoft Connect."
+          "note": "Ubisoft Connect can be picky about Wine versions. If it does not start, try another version."
         },
         "warning": {
           "cancel": "Cancel",

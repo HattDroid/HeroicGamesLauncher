@@ -5,7 +5,7 @@ import { spawn } from 'child_process'
 import { callRunner } from 'backend/launcher'
 import { windowsDaemonInfoPath } from '../helpers'
 
-const mockAppFolder = mkdtempSync(join(tmpdir(), 'heroic-aurelia-'))
+const mockAppFolder = mkdtempSync(join(tmpdir(), 'zero-aurelia-'))
 const mockEnv = { noGui: false }
 const mockStore = new Map<string, unknown>()
 

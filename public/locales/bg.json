@@ -2314,8 +2314,7 @@
         "done": "Изпълнимият файл е намерен. Може да завършите установката.",
         "preparing": "Подготвяне на инсталатора…",
         "ubisoft-connect": {
-          "description": "Стартиращата програма на Ubisoft да Assassin's Creed, Far Cry и други.",
-          "note": "Ubisoft Connect понякога има проблеми с някои версии на Wine. Ако не се стартира, проверете страницата в уикито на Heroic относно Ubisoft Connect."
+          "description": "Стартиращата програма на Ubisoft да Assassin's Creed, Far Cry и други."
         },
         "prefix-warning": {
           "message": "Zero откри съществуващ префикс в {{prefix}}. Ако продължите, той ще бъде използван. Може да го промените на следващата стъпка.",

@@ -2253,8 +2253,7 @@
         "done": "Spustitelný soubor byl nalezen, můžete dokončit instalaci.",
         "preparing": "Příprava instalačního programu…",
         "ubisoft-connect": {
-          "description": "Spouštěč od Ubisoftu pro hry Assassin's Creed, Far Cry a další.",
-          "note": "Ubisoft Connect může být náročný na verzi Wine. Pokud se nespustí, podívejte se na stránku Heroic na Wikipedii věnovanou Ubisoft Connect."
+          "description": "Spouštěč od Ubisoftu pro hry Assassin's Creed, Far Cry a další."
         },
         "prefix-warning": {
           "message": "Zero našel existující předponu na {{prefix}}. Pokud budete pokračovat, bude tato předpona znovu použita. V dalším kroku ji můžete změnit.",

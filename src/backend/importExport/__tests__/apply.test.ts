@@ -10,7 +10,7 @@ import {
 import { tmpdir } from 'os'
 import { join } from 'path'
 
-const tmpRoot = mkdtempSync(join(tmpdir(), 'heroic-apply-test-'))
+const tmpRoot = mkdtempSync(join(tmpdir(), 'zero-apply-test-'))
 const appFolder = join(tmpRoot, 'heroic')
 const userData = join(tmpRoot, 'userData')
 

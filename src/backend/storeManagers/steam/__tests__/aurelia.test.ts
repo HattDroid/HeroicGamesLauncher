@@ -24,7 +24,7 @@ jest.mock('backend/logger', () => ({
   logWarning: jest.fn(),
   LogPrefix: { Steam: 'Steam' }
 }))
-jest.mock('backend/constants/paths', () => ({ appFolder: '/tmp/heroic' }))
+jest.mock('backend/constants/paths', () => ({ appFolder: '/tmp/zero' }))
 // Idle default already written
 jest.mock('../electronStores', () => ({
   configStore: {

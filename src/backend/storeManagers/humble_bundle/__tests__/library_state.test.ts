@@ -60,7 +60,7 @@ describe('humble move', () => {
   let newInstall: string
 
   beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), 'heroic-humble-move-'))
+    root = mkdtempSync(join(tmpdir(), 'zero-humble-move-'))
     oldInstall = join(root, 'old', '140')
     newInstall = join(root, 'new', '140')
   })

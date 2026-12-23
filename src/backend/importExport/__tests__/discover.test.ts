@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 
-const tmpRoot = mkdtempSync(join(tmpdir(), 'heroic-discover-test-'))
+const tmpRoot = mkdtempSync(join(tmpdir(), 'zero-discover-test-'))
 
 jest.mock('electron', () => ({
   app: {
@@ -32,7 +32,7 @@ describe('discoverBackups', () => {
     mkdirSync(dir, { recursive: true })
 
     const older = join(dir, 'heroic-backup-2026-01-01_10-00-00.zip')
-    const newer = join(dir, 'heroic-backup-2026-02-01_10-00-00.zip')
+    const newer = join(dir, 'zero-backup-2026-02-01_10-00-00.zip')
     touch(older, 'older', Date.now() - 60_000)
     touch(newer, 'newer', Date.now())
     writeFileSync(join(dir, 'notes.zip'), 'not a backup')
@@ -43,7 +43,7 @@ describe('discoverBackups', () => {
 
     expect(result.directory).toBe(dir)
     expect(result.backups.map((b) => b.fileName)).toEqual([
-      'heroic-backup-2026-02-01_10-00-00.zip',
+      'zero-backup-2026-02-01_10-00-00.zip',
       'heroic-backup-2026-01-01_10-00-00.zip'
     ])
     expect(result.backups[0]).toMatchObject({
