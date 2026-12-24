@@ -308,6 +308,8 @@ the games that are new since you last looked and not in your library yet.
 	`Zero-Windows-Portable` or `Zero-Linux-Portable`, macOS will follow.
 2. Unpack it into a folder of its own, anywhere writable, a USB drive included. On Linux
 	the drive needs a Linux file system such as ext4, for the games that run with Wine.
+	Epic and GOG need Python 3 there, and Steam and GOG Galaxy need Ubuntu 24.04 or a
+	system that is as new (glibc 2.39).
 3. Start Zero from that folder, with `Zero.exe` on Windows and `Zero` on Linux. It is
 	not signed, so Windows may show a warning the first time.
 

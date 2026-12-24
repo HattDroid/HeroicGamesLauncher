@@ -3,11 +3,15 @@ import { mkdtempSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 
-import * as environment from 'backend/constants/environment'
 import { readGameFiles } from '../storeManagers/sideload/game_files'
 
 jest.mock('electron', () => ({ shell: { readShortcutLink: jest.fn() } }))
-jest.mock('backend/constants/environment', () => ({ isWindows: true }))
+const mockEnvironment = { isWindows: true }
+jest.mock('backend/constants/environment', () => ({
+  get isWindows() {
+    return mockEnvironment.isWindows
+  }
+}))
 
 const folder = mkdtempSync(join(tmpdir(), 'zero-files-'))
 afterAll(() => rmSync(folder, { recursive: true }))
@@ -29,9 +33,9 @@ describe('readGameFiles', () => {
     const targets = async () =>
       (await readGameFiles(paths)).map(({ title }) => title).join('')
     expect(await targets()).toBe('ab')
-    Object.assign(environment, { isWindows: false })
+    mockEnvironment.isWindows = false
     expect(await targets()).toBe('acd')
-    Object.assign(environment, { isWindows: true })
+    mockEnvironment.isWindows = true
   })
 
   it('reads the address of a link', async () => {
