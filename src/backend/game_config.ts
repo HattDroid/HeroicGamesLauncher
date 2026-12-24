@@ -126,7 +126,10 @@ export class GameConfig {
         defaults.wineCrossoverBottle = globalSettings.wineCrossoverBottle
       }
       if (gameSettings.winePrefix) {
-        gameSettings.winePrefix = gameSettings.winePrefix.replace('~', userHome)
+        gameSettings.winePrefix = gameSettings.winePrefix.replace(
+          /^~/,
+          userHome
+        )
       }
     }
 

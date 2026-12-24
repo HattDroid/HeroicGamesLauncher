@@ -244,7 +244,7 @@ export const DXVK = {
 
     if (isMac && tool !== 'dxvk') return true
 
-    const winePrefix = gameSettings.winePrefix.replace('~', userHome)
+    const winePrefix = gameSettings.winePrefix.replace(/^~/, userHome)
     if (!existsSync(join(winePrefix, '.update-timestamp'))) {
       logWarning(
         'DXVK cannot be installed on a Proton or a invalid prefix!',

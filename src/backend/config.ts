@@ -174,7 +174,7 @@ export class GlobalConfig {
       winePrefix: isWindows
         ? ''
         : (stored.winePrefix ?? factoryDefaults.winePrefix).replace(
-            '~',
+            /^~/,
             userHome
           ),
       defaultSteamPath
