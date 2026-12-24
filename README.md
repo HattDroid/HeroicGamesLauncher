@@ -339,11 +339,19 @@ Coming from a version without `zero_files`? Delete everything in the folder exce
 **It is fully automated: run one script, once, and you are done.** Nothing to copy,
 edit or set up by hand.
 
-Quit Heroic from the tray icon, then double-click `import-from-heroic.bat` in
-the `zero_files` folder. It shows what it copies, from where and to where.
+Quit Heroic from the tray icon, then run the script for your system. Both are made for
+the `zero_files` folder:
 
-The script copies your Heroic logins, settings, library and playtime from
-`%APPDATA%\heroic` into Zero's `data` folder, and corrects the saved paths.
+| System | Script | How to run it | Copies from |
+|---|---|---|---|
+| Windows | `import-from-heroic.bat` | Double-click it | `%APPDATA%\heroic` |
+| Linux | `import-from-heroic.sh` | `sh import-from-heroic.sh` | `~/.config/heroic`, or the Flatpak's folder |
+| macOS | `import-from-heroic.sh` | `sh import-from-heroic.sh` | `~/Library/Application Support/heroic` |
+
+The Linux and macOS script is ready for when Zero is available there.
+
+It copies your Heroic logins, settings, library and playtime into Zero's `data` folder,
+and corrects the saved paths. It shows what it copies, from where and to where.
 
 - Your Heroic setup is only read. Heroic keeps working as before.
 - If Zero already has data, it is renamed to `data\heroic.backup-<date>` first, so
