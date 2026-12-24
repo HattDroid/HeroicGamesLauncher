@@ -166,13 +166,13 @@ export const launchEventCallback = async ({
 
   const syncSaves = async (direction: 'download' | 'upload') => {
     if (!autoSyncSaves || !isOnline()) return
-    await refreshSavePaths()
 
     // The game is over, uploading its saves is a separate step
     if (direction === 'upload') sendStatus('done')
     sendStatus('syncing-saves')
     logInfo(`Starting to ${direction} saves for ${title}`, LogPrefix.Backend)
     try {
+      await refreshSavePaths()
       const { state, reason } = await game.syncSaves(
         direction === 'download' ? '--skip-upload' : '--skip-download',
         savesPath,
