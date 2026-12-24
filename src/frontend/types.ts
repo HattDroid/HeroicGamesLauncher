@@ -18,10 +18,7 @@ import {
   InstallInfo
 } from 'common/types'
 import { NileRegisterData } from 'common/types/nile'
-import {
-  ItchioOAuthCodeData,
-  ItchioRegisterData
-} from 'common/types/itchio'
+import { ItchioOAuthCodeData, ItchioRegisterData } from 'common/types/itchio'
 import { SteamAccount, SteamLoginData } from 'common/types/steam'
 
 export interface ContextType {
