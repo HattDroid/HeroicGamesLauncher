@@ -3,7 +3,7 @@ import { GameInfo } from 'common/types'
 import { formatRelative } from 'common/format'
 import { type DetailItem } from 'frontend/components/UI/layout'
 import { hasPlaytime } from 'frontend/hooks/game'
-import { getIntlLocale } from 'frontend/helpers'
+import { toIntlLocale } from 'common/utils'
 import { useContext } from 'react'
 import { DetailList } from 'frontend/components/UI'
 import { getReleaseDate } from 'frontend/helpers/games'
@@ -15,7 +15,7 @@ function usePlayStats(
 ): DetailItem[] {
   const { t, i18n } = useTranslation('gamepage')
   const { totalPlayed, firstPlayed, lastPlayed } = hasPlaytime(gameInfo)
-  const locale = getIntlLocale(i18n.language)
+  const locale = toIntlLocale(i18n.language)
 
   const hours = totalPlayed ? Math.round((totalPlayed / 60) * 10) / 10 : 0
   // NaN when unknown
@@ -77,7 +77,7 @@ const GameDetails = ({
     wikiInfo?.pcgamingwiki?.releaseDate,
     gameExtraInfo?.releaseDate,
     is,
-    getIntlLocale(i18n.language)
+    toIntlLocale(i18n.language)
   )
   const installPlatform = gameInfo.install.platform
 

@@ -4,7 +4,8 @@ import {
   ToggleSwitch,
   TextInputField
 } from 'frontend/components/UI'
-import { getIntlLocale, size } from 'frontend/helpers'
+import { toIntlLocale } from 'common/utils'
+import { size } from 'frontend/helpers'
 import { BuildItem } from 'common/types/gog'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Modal, ModalContent, ModalFooter } from 'frontend/components/UI/Modal'
@@ -52,7 +53,7 @@ export function BuildSelector({
   const { t, i18n } = useTranslation('gamepage')
 
   const formatDate = (date: string) =>
-    new Date(date).toLocaleDateString(getIntlLocale(i18n.language))
+    new Date(date).toLocaleDateString(toIntlLocale(i18n.language))
 
   return (
     <>

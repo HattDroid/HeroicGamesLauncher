@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 
 import { formatSize } from 'common/format'
+import { toIntlLocale } from 'common/utils'
 import type { DMQueueElement, DownloadManagerState } from 'common/types'
 import {
   Badge,
@@ -28,7 +29,7 @@ import {
   StoreBadge,
   Tooltip
 } from 'frontend/components/UI'
-import { getIntlLocale, getStoreName } from 'frontend/helpers'
+import { getStoreName } from 'frontend/helpers'
 import { openStopInstallationDialog } from 'frontend/helpers/stopInstallation'
 import { pressable } from 'frontend/helpers/pressable'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -55,7 +56,7 @@ interface Props {
 
 function convertToTime(time: number, language: string) {
   const date = time ? new Date(time) : new Date()
-  const locale = getIntlLocale(language)
+  const locale = toIntlLocale(language)
   return {
     hour: date.toLocaleTimeString(locale, {
       hour: 'numeric',

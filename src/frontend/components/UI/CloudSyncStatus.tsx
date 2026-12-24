@@ -31,7 +31,7 @@ import {
   Table,
   type TableColumn
 } from './layout'
-import { getIntlLocale } from 'frontend/helpers'
+import { toIntlLocale } from 'common/utils'
 import type { GameInfo } from 'common/types'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 
@@ -174,7 +174,7 @@ export function SteamCloudSyncPanel({
     }
   }, [files])
 
-  const language = getIntlLocale(i18n.language)
+  const language = toIntlLocale(i18n.language)
   const lastSyncExact = current.lastSync
     ? new Date(current.lastSync).toLocaleString()
     : undefined
