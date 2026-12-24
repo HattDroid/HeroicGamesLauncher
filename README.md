@@ -344,9 +344,9 @@ the `zero_files` folder:
 
 | System | Script | How to run it | Copies from |
 |---|---|---|---|
-| Windows | `import-from-heroic.bat` | Double-click it | `%APPDATA%\heroic` |
-| Linux | `import-from-heroic.sh` | `sh import-from-heroic.sh` | `~/.config/heroic`, or the Flatpak's folder |
-| macOS | `import-from-heroic.sh` | `sh import-from-heroic.sh` | `~/Library/Application Support/heroic` |
+| Windows | `import-from-heroic_windows.bat` | Double-click it | `%APPDATA%\heroic` |
+| Linux | `import-from-heroic_linux_macos.sh` | `sh import-from-heroic_linux_macos.sh` | `~/.config/heroic`, or the Flatpak's folder |
+| macOS | `import-from-heroic_linux_macos.sh` | `sh import-from-heroic_linux_macos.sh` | `~/Library/Application Support/heroic` |
 
 The Linux and macOS script is ready for when Zero is available there.
 

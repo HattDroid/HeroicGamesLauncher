@@ -1,7 +1,7 @@
 #!/bin/sh
 # Copies your data from an installed Heroic into this Zero folder, on Linux and
 # macOS. Heroic itself is only read. Run it in a terminal:
-#   sh import-from-heroic.sh [folder with the Heroic data]
+#   sh import-from-heroic_linux_macos.sh [folder with the Heroic data]
 set -u
 export LC_ALL=C
 backup=
