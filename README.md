@@ -13,7 +13,7 @@ Same interface, same stores, same cloud save, cover art and Galaxy code.
 
 Less memory in use while you play, TRULY portable with nothing to install and extra fixes.
 
-<img src="https://github.com/user-attachments/assets/474e4592-af99-4ccc-b466-b2d6ebee2deb" alt="The library of Zero Game Launcher">
+<img src="docs/screenshot.jpg" alt="The library of Zero Game Launcher">
 
 **[Download the latest release](https://github.com/HattDroid/ZeroGameLauncher/releases/latest)**
 
