@@ -180,8 +180,6 @@ if ($Part -eq 'play') {
 
 if ($Part -eq 'launch') {
   # A link whose game Zero did not start: it is found, waited for and stopped.
-  # The setup of Windows 11 covers the desktop of the ARM machines.
-  Get-Process WWAHost -ErrorAction Ignore | Stop-Process -Force
   Set-Content "$game\form.cs" @'
 using System;
 using System.Runtime.InteropServices;
@@ -210,7 +208,12 @@ class P {
   New-ItemProperty 'HKCU:\Software\Classes\zerotest' 'URL Protocol' -Value '' | Out-Null
   Invoke-Interface "window.api.launch({ appName: 'ci-link', runner: 'sideload' })"
   if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the link did not start the game' }
-  if (-not (WaitFor 40 { Select-String -Path "$data\logs\zero.log" -Pattern 'Waiting for the game: \d+ linked game.exe' -Quiet })) {
+  # The setup of Windows 11 and its search stay in front on the ARM machines
+  $found = WaitFor 60 {
+    Get-Process WWAHost, SearchHost, StartMenuExperienceHost -ErrorAction Ignore | Stop-Process -Force -ErrorAction Ignore
+    Select-String -Path "$data\logs\zero.log" -Pattern 'Waiting for the game: \d+ linked game.exe' -Quiet
+  }
+  if (-not $found) {
     Add-Type -Namespace Test -Name Front -MemberDefinition '[DllImport("user32")] public static extern IntPtr GetForegroundWindow(); [DllImport("user32")] public static extern uint GetWindowThreadProcessId(IntPtr window, out uint id);'
     $front = 0
     [Test.Front]::GetWindowThreadProcessId([Test.Front]::GetForegroundWindow(), [ref]$front) | Out-Null

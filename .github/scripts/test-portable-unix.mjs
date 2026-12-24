@@ -22,10 +22,11 @@ const root = join(realpathSync(tmpdir()), 'moved here (1)', 'Zero')
 const data = join(root, 'data')
 const zero = join(root, isMac ? 'Zero.app/Contents/MacOS/Zero' : 'Zero')
 
-// Annotations are readable on the run page without opening the log
+// Annotations are readable on the run page without opening the log. They hold
+// about 4000 characters.
 const note = (kind, text) =>
   console.log(
-    `::${kind}::${text.replaceAll('%', '%25').replaceAll('\r', '').replaceAll('\n', '%0A')}`
+    `::${kind}::${text.slice(-3800).replaceAll('%', '%25').replaceAll('\r', '').replaceAll('\n', '%0A')}`
   )
 
 /** Every process of this copy, with its command line */
@@ -71,7 +72,8 @@ function fail(text) {
     for (const name of readdirSync(logs, { recursive: true })) {
       if (!name.endsWith('.log')) continue
       const lines = readFileSync(join(logs, name), 'utf-8').split('\n')
-      note('warning', `${name}\n${lines.slice(-45).join('\n')}`)
+      const end = lines.slice(-45).map((line) => line.slice(0, 200))
+      note('warning', `${name}\n${end.join('\n')}`)
     }
   }
   note('warning', `output:\n${output.slice(-3000)}`)
@@ -118,12 +120,18 @@ async function inInterface(expression) {
   socket.close()
   return message && JSON.parse(message.data).result?.result?.value
 }
-const showsGames = (what) =>
-  waitFor(60, `the interface shows no games: ${what}`, () =>
-    inInterface("document.querySelectorAll('.gameCard').length > 0").catch(
-      () => false
-    )
-  )
+async function showsGames(what) {
+  let shown
+  const end = Date.now() + 60_000
+  while (Date.now() < end) {
+    shown = await inInterface(
+      "document.querySelector('.gameCard') ? true : document.body.innerHTML"
+    ).catch(String)
+    if (shown === true) return
+    await sleep(300)
+  }
+  fail(`the interface shows no games: ${what}\n${String(shown).slice(0, 1500)}`)
+}
 
 async function stop() {
   killAll()
