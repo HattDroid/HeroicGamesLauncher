@@ -124,6 +124,7 @@ export interface AppSettings extends GameSettings {
   altButlerBin: string
   altAureliaBin: string
   autoUpdateGames: boolean
+  checkForAppUpdates: boolean
   backupSaves: boolean
   maxSaveBackupSize: number
   customCSS: string
@@ -389,6 +390,12 @@ export type Status =
   | 'redist'
   | 'extracting'
   | 'winetricks'
+
+/** A newer Zero */
+export interface AppUpdate {
+  status: 'available' | 'downloading' | 'ready'
+  percent?: number
+}
 
 export interface GameStatus {
   appName: string

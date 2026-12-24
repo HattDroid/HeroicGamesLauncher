@@ -16,6 +16,7 @@ import {
   DesktopShortcuts,
   DiscordRPC,
   ExitToTray,
+  CheckForAppUpdates,
   HideChangelogOnStartup,
   MenuShortcuts,
   MinimizeOnGameLaunch,
@@ -222,6 +223,7 @@ export function GeneralSettings() {
         <StartInTray />
         <StartInConsoleMode />
         <RememberConsoleMode />
+        <CheckForAppUpdates />
         <HideChangelogOnStartup />
         <FreeGameNotifications />
       </SettingsCard>

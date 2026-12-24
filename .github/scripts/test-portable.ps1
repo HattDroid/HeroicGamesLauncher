@@ -219,7 +219,27 @@ Get-Process Zero | Stop-Process -Force
 Start-Sleep 2
 Note 'notice' 'ok  Zero.exe takes the icon from the settings and still starts'
 
-# 8. Nothing written outside the folder
+# 8. A downloaded version is put in place, but not while Zero runs
+$ready = "$data\update\ready"
+Start-Process $exe
+if (-not (WaitFor 60 { (Renderers) -ge 1 })) { Fail 'Zero does not start before the update' }
+New-Item -ItemType Directory -Force $ready | Out-Null
+Copy-Item -Recurse "$App\*" $ready
+Set-Content "$ready\zero_files\updated.txt" ''
+Start-Process $exe
+Start-Sleep 5
+if ((Test-Path "$root\zero_files\updated.txt") -or -not (Test-Path "$ready\zero_files\updated.txt")) { Fail 'the update did not wait for Zero to end' }
+Start-Process $exe '--update'
+Start-Sleep 2
+Get-Process Zero | Where-Object Path -Like '*\zero_files\*' | Stop-Process -Force
+if (-not (WaitFor 30 { (Test-Path "$root\zero_files\updated.txt") -and -not (Test-Path $ready) })) { Fail 'the update was not put in place' }
+if (-not (WaitFor 60 { (Renderers) -ge 1 })) { Fail 'Zero does not start after the update' }
+if (-not (Test-Path $settings)) { Fail 'the update lost the settings' }
+Get-Process Zero | Stop-Process -Force
+Start-Sleep 2
+Note 'notice' 'ok  an update waits for Zero to end, replaces the program and keeps the data'
+
+# 9. Nothing written outside the folder
 $leaks = @("$env:APPDATA\heroic", "$env:APPDATA\Heroic Games Launcher", "$env:LOCALAPPDATA\Heroic", "$env:APPDATA\Zero*", "$env:LOCALAPPDATA\Zero*",
   "$env:USERPROFILE\Games\Heroic", 'HKCU:\Software\Classes\heroic') | Where-Object { Test-Path $_ }
 if ($leaks) { Get-ChildItem -Recurse $leaks -ErrorAction Ignore | Select-Object -First 20 | Out-String | Write-Host; Fail "written outside the app folder: $leaks" }

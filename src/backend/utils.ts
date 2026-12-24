@@ -210,7 +210,8 @@ export const showAboutWindow = () => {
   return app.showAboutPanel()
 }
 
-export async function handleExit(relaunch = false) {
+/** @param relaunch What to start afterwards, `{}` for Zero itself */
+export async function handleExit(relaunch?: Electron.RelaunchOptions) {
   const mainWindow = getMainWindow()
 
   if (isRunning() && mainWindow) {
@@ -231,7 +232,7 @@ export async function handleExit(relaunch = false) {
   await gogPresence.deletePresence()
   await stopAureliaDaemonOnExit()
 
-  if (relaunch) app.relaunch()
+  if (relaunch) app.relaunch(relaunch)
   app.exit()
 }
 

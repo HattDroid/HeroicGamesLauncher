@@ -36,6 +36,12 @@
       "status": "Status",
       "title": "This game includes anticheat software"
     },
+    "app-update": {
+      "available": "Update Zero",
+      "downloading": "Downloading",
+      "failed": "Zero could not be updated",
+      "restart": "Restart to update"
+    },
     "box": {
       "apply": "Apply",
       "cache-cleared": {
@@ -1263,6 +1269,8 @@
       "backupSaves-description": "Store a backup of changed save files on every sync",
       "before-launch-script-path": "Select a script to run before the game is launched",
       "change-target-exe": "Select an alternative EXE to run",
+      "check-for-app-updates": "Check for new versions of Zero",
+      "check-for-app-updates-description": "Asks GitHub at startup. Nothing is downloaded before you click Update Zero in the sidebar.",
       "crossover-version": "Crossover/Wine version",
       "custom_css": {
         "warning": "Warning: this applies to the whole frontend. That means the wrong style can render Zero unusable. If needed, the setting can be changed by hand in `config.json`. Do NOT copy styles from sources you don't trust."

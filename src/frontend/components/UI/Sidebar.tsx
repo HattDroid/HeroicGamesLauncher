@@ -8,6 +8,7 @@ import React, {
 } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import {
+  CircleArrowUp,
   Download,
   Power,
   Gamepad2,
@@ -23,6 +24,7 @@ import { pressable } from 'frontend/helpers/pressable'
 import { useNewFreeGames } from 'frontend/state/FreeGames'
 import { hasProgress, useInstallProgress } from 'frontend/state/InstallProgress'
 import type {
+  AppUpdate,
   DownloadManagerState,
   Runner,
   DMQueueElement,
@@ -250,6 +252,42 @@ const AppVersion = React.memo(function AppVersion() {
   )
 })
 
+/** Shown while there is a newer Zero: a click gets it, another one restarts */
+function UpdateButton() {
+  const { t } = useTranslation()
+  const [update, setUpdate] = useState<AppUpdate>()
+
+  useEffect(() => {
+    void window.api.getAppUpdate().then(setUpdate)
+    return window.api.onAppUpdate((e, changed) => setUpdate(changed))
+  }, [])
+
+  if (!update) return null
+  const { status, percent } = update
+
+  return (
+    <button
+      className="Sidebar__item"
+      disabled={status === 'downloading'}
+      onClick={() => window.api.installAppUpdate()}
+    >
+      <div className="Sidebar__itemIcon">
+        <Icon glyph={CircleArrowUp} />
+      </div>
+      <span>
+        {status === 'available'
+          ? t('app-update.available')
+          : status === 'ready'
+            ? t('app-update.restart')
+            : t('app-update.downloading')}
+      </span>
+      <span className="Sidebar__itemBadge">
+        {status === 'downloading' ? `${percent}%` : '!'}
+      </span>
+    </button>
+  )
+}
+
 function QuitButton() {
   const { t } = useTranslation()
   const { showDialogModal } = useContext(ContextProvider)
@@ -373,6 +411,7 @@ function SidebarLinks() {
         url="/settings/general"
       />
 
+      <UpdateButton />
       <QuitButton />
     </div>
   )

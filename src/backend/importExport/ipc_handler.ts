@@ -31,4 +31,4 @@ addHandler('getRollbackSnapshot', () => {
 
 addHandler('rollbackBackup', () => rollbackLastImport())
 
-addHandler('restartApp', async () => handleExit(true))
+addHandler('restartApp', async () => handleExit({}))

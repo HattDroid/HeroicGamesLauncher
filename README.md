@@ -257,11 +257,11 @@ the games that are new since you last looked and not in your library yet.
 </details>
 
 <details>
-	<summary><b>Removed: installer, auto updater and usage statistics</b></summary>
+	<summary><b>Removed: installer and usage statistics</b></summary>
 
 <dl><dd>
 
-- Installer and auto updater
+- Installer
 - `heroic://` links. New game shortcuts open `Zero.exe` directly.
 - The Community section of the sidebar: documentation, Discord and donations
 - Usage statistics, and the GOG affiliate link. The Free Games & Deals page still uses Heroic's
@@ -311,6 +311,12 @@ and library. Delete it and they are gone.
 | `zero_files` | The launcher itself | Replace |
 | `data` | Your logins, settings and library | **Keep** |
 | `Games` | Your installed games | **Keep** |
+
+**From inside Zero:** when there is a new version, **Update Zero** appears in the sidebar.
+Click it, then **Restart to update**. Your `data` and `Games` stay as they are, and only
+builds signed by this project are installed. You can turn the check off in the settings.
+
+**By hand:**
 
 1. Download the new version from the
 	[releases page](https://github.com/HattDroid/ZeroGameLauncher/releases).

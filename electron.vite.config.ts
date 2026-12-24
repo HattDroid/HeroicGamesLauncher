@@ -13,7 +13,13 @@ export default defineConfig(({ mode }) => ({
     // Keeps names readable in logged errors
     esbuild: { minifyIdentifiers: false },
     // Windows only: lets the bundler drop code for other platforms
-    define: mode === 'development' ? {} : { 'process.platform': '"win32"' },
+    define:
+      mode === 'development'
+        ? {}
+        : {
+            'process.platform': '"win32"',
+            'process.env.BUILT': JSON.stringify(process.env.BUILT ?? '0')
+          },
     build: {
       rollupOptions: {
         input: 'src/backend/main.ts',

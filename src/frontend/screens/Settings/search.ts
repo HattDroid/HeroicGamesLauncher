@@ -106,6 +106,7 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     ['setting.start-in-tray', 'startInTray'],
     ['setting.start-in-console-mode', 'startInConsoleMode'],
     ['setting.remember-console-mode', 'rememberConsoleMode'],
+    ['setting.check-for-app-updates', 'checkForAppUpdates'],
     ['setting.hideChangelogsOnStartup', 'hideChangelogsOnStartup'],
     ['setting.free-games.title', 'freeGameNotifications']
   ),

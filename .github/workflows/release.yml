@@ -62,7 +62,11 @@ jobs:
         if: github.ref_type == 'tag'
         run: pnpm codecheck
       - name: Build
-        run: pnpm dist:win
+        shell: pwsh
+        run: |
+          $env:BUILT = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+          "BUILT=$env:BUILT" >> $env:GITHUB_ENV
+          pnpm dist:win
       - name: Put the program files in their own folder
         shell: pwsh
         run: ./.github/scripts/layout.ps1 -App dist/win-unpacked -To dist/Zero
@@ -97,6 +101,11 @@ jobs:
           path: dist/Zero-Windows-Portable.7z*
           compression-level: 0
           if-no-files-found: error
+      - name: Sign for the updater
+        if: github.ref_type == 'tag'
+        env:
+          UPDATE_KEY: ${{ secrets.UPDATE_KEY }}
+        run: node .github/scripts/sign-update.mjs
       - name: Publish release
         if: github.ref_type == 'tag'
         shell: pwsh
@@ -104,7 +113,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag, $repo = $env:GITHUB_REF_NAME, $env:GITHUB_REPOSITORY
-          $files = (Get-Item dist/Zero-Windows-Portable.*).FullName
+          $files = (Get-Item dist/Zero-Windows-Portable.*, dist/update.jso[n]).FullName
           gh release view $tag --repo $repo *> $null
           if ($LASTEXITCODE) {
             gh release create $tag $files --repo $repo --title $tag --notes "Portable Windows x64 build. Unzip anywhere and run Zero.exe. The 7z has the same content and is smaller."

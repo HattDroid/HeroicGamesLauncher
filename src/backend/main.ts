@@ -39,6 +39,7 @@ import {
 } from 'backend/ipc'
 import 'backend/discounts'
 import { initFreeGames } from 'backend/discounts/free_games'
+import { initUpdater } from 'backend/updater'
 import 'backend/importExport/ipc_handler'
 import { cpus } from 'os'
 import { existsSync, readdirSync, readFileSync } from 'graceful-fs'
@@ -530,6 +531,7 @@ addOneTimeListener('frontendReady', () => {
   if (isCLINoGui) return
 
   initFreeGames()
+  initUpdater()
   setTimeout(() => {
     logInfo('Starting the Download Queue', LogPrefix.Backend)
     initQueue()

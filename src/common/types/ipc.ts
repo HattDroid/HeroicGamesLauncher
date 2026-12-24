@@ -3,6 +3,7 @@ import type { OpenDialogOptions, TitleBarOverlay } from 'electron'
 import type { SystemInformation } from 'backend/utils/systeminfo'
 
 import {
+  type AppUpdate,
   ParsedProtonShorctut,
   type AntiCheatInfo,
   type AppSettings,
@@ -101,6 +102,7 @@ import { HumbleBundleUserInfo } from './humble_bundle'
 type ActionResult = Promise<{ status: 'done' | 'error'; error?: string }>
 
 export interface SyncIPCFunctions {
+  installAppUpdate: () => void
   cancelSavePathsDetection: (appName: string, runner: Runner) => void
   setZoomFactor: (zoomFactor: string) => void
   changeLanguage: (language: string) => void
@@ -186,6 +188,7 @@ export interface AsyncIPCFunctions {
   checkGameUpdates: () => Promise<string[]>
   getMaxCpus: () => number
   getAppVersion: () => string
+  getAppUpdate: () => AppUpdate | undefined
   getControllerBatteries: () => Promise<ControllerBattery[]>
   getLegendaryVersion: () => Promise<string>
   getGogdlVersion: () => Promise<string>
@@ -519,6 +522,7 @@ export interface AsyncIPCFunctions {
 }
 
 export interface FrontendMessages {
+  appUpdate: (update: AppUpdate) => void
   gameStatusUpdate: (status: GameStatus) => void
   wineVersionsUpdated: () => void
   showDialog: (

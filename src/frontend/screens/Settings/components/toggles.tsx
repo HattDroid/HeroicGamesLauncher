@@ -327,6 +327,15 @@ export const RememberConsoleMode = toggle(
   { off: ({ isOn }) => isOn('startInConsoleMode') }
 )
 
+export const CheckForAppUpdates = toggle(
+  'checkForAppUpdates',
+  'checkForAppUpdates',
+  (t) => ({
+    title: t('setting.check-for-app-updates'),
+    description: t('setting.check-for-app-updates-description')
+  })
+)
+
 export const HideChangelogOnStartup = toggle(
   'hideChangelogsOnStartup',
   'hideChangelogsOnStartup',

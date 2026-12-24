@@ -1,0 +1,137 @@
+import { createHash, verify } from 'crypto'
+import { existsSync, mkdirSync, renameSync } from 'graceful-fs'
+import { readFile, rm } from 'fs/promises'
+import i18next from 'i18next'
+import { join } from 'path'
+
+import type { AppUpdate } from 'common/types'
+import { REPO_URL } from 'common/utils'
+import { GlobalConfig } from './config'
+import { portableData, zeroExe } from './constants/portable'
+import { showDialogBoxModalAuto } from './dialog'
+import { addHandler, addListener, sendFrontendMessage } from './ipc'
+import { logError, logInfo, LogPrefix, logWarning } from './logger'
+import { axiosClient, downloadFile, handleExit, spawnAsync } from './utils'
+
+/** Only builds signed with the private part of this key are installed */
+const PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEATSyagoNjE6Znl3aUL9atcA2i5XlsVb7QbamXzfbG3Ps=
+-----END PUBLIC KEY-----
+`
+const DOWNLOADS = `${REPO_URL}/releases/latest/download`
+const CHECK_MS = 12 * 60 * 60_000
+
+/** When this program was built, in seconds. The bundler fills it in. */
+const built = Number(process.env.BUILT ?? 0)
+
+interface Build {
+  version: string
+  /** Several builds can have the same version, the latest one is the newest */
+  built: number
+  sha256: string
+}
+
+interface SignedBuild {
+  /** A `Build` as text, exactly as it was signed */
+  info: string
+  signature: string
+}
+
+export function readBuild({ info, signature }: SignedBuild, key = PUBLIC_KEY) {
+  const isValid = verify(
+    null,
+    Buffer.from(info),
+    key,
+    Buffer.from(signature, 'base64')
+  )
+  if (!isValid) throw new Error('The signature of the update is wrong')
+  return JSON.parse(info) as Build
+}
+
+let update: AppUpdate | undefined
+
+function setUpdate(changed: AppUpdate) {
+  update = changed
+  sendFrontendMessage('appUpdate', changed)
+}
+
+const fetchBuild = async () => {
+  const { data } = await axiosClient.get<SignedBuild>(
+    `${DOWNLOADS}/update.json`
+  )
+  return readBuild(data)
+}
+
+async function check() {
+  if (update || !GlobalConfig.get().getSettings().checkForAppUpdates) return
+  try {
+    const latest = await fetchBuild()
+    if (latest.built > built) setUpdate({ status: 'available' })
+  } catch (error) {
+    logWarning(['Could not check for a new Zero:', error], LogPrefix.Backend)
+  }
+}
+
+/** Zero.exe puts the files in `ready` in place, before it starts the program */
+async function download(folder: string) {
+  const zip = join(folder, 'Zero.zip')
+  const unpacked = join(folder, 'unpacked')
+  setUpdate({ status: 'downloading', percent: 0 })
+  try {
+    const { version, sha256 } = await fetchBuild()
+    await rm(folder, { recursive: true, force: true })
+    mkdirSync(unpacked, { recursive: true })
+    await downloadFile({
+      url: `${DOWNLOADS}/Zero-Windows-Portable.zip`,
+      dest: zip,
+      progressCallback: (bytes, speed, percent) =>
+        setUpdate({ status: 'downloading', percent: Math.floor(percent) })
+    })
+    const hash = createHash('sha256').update(await readFile(zip))
+    if (hash.digest('hex') !== sha256) {
+      throw new Error('The downloaded file is not the signed one')
+    }
+
+    // Other programs named tar cannot read zip files
+    const tar = join(process.env.SystemRoot ?? '', 'System32', 'tar.exe')
+    const { code, stderr } = await spawnAsync(
+      tar,
+      ['-xf', zip, '-C', unpacked],
+      { windowsHide: true }
+    )
+    if (code) throw new Error(stderr)
+    await rm(zip)
+    renameSync(unpacked, join(folder, 'ready'))
+    logInfo(`Zero ${version} is ready to be installed`, LogPrefix.Backend)
+    setUpdate({ status: 'ready' })
+  } catch (error) {
+    logError(['Could not download the new Zero:', error], LogPrefix.Backend)
+    setUpdate({ status: 'available' })
+    showDialogBoxModalAuto({
+      title: i18next.t('app-update.failed'),
+      message: String(error),
+      type: 'ERROR'
+    })
+  }
+}
+
+addHandler('getAppUpdate', () => update)
+
+export function initUpdater() {
+  if (!portableData || !built) return
+  const folder = join(portableData, 'update')
+
+  addListener('installAppUpdate', () => {
+    if (update?.status === 'available') void download(folder)
+    if (update?.status === 'ready') {
+      void handleExit({ execPath: zeroExe(), args: ['--update'] })
+    }
+  })
+
+  // Files that were in use are put in place at another start
+  if (existsSync(join(folder, 'ready'))) return setUpdate({ status: 'ready' })
+  // The version before this one
+  rm(folder, { recursive: true, force: true }).catch(() => undefined)
+  void check()
+  setInterval(() => void check(), CHECK_MS)
+}
