@@ -1268,7 +1268,7 @@ addListener('addNewApp', (e, args) =>
   libraryManagerMap['sideload'].addNewApp(args)
 )
 
-addHandler('getStoreApps', async () => getStoreApps())
+addHandler('getStoreApps', async () => (isWindows ? getStoreApps() : []))
 
 addHandler('readGameFiles', async (e, paths) => readGameFiles(paths))
 
