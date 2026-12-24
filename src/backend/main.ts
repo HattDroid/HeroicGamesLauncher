@@ -605,6 +605,9 @@ app.on('window-all-closed', () => {
   }
 })
 
+// The dock icon on macOS brings back a hidden window
+app.on('activate', () => getMainWindow()?.show())
+
 app.on('open-url', (event, url) => {
   event.preventDefault()
   const mainWindow = getMainWindow()
