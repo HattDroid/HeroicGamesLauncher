@@ -4,12 +4,14 @@ import { homedir } from 'os'
 import { join, resolve } from 'path'
 import { env } from 'process'
 
+import { isFlatpak } from './environment'
 import { portableData, portableRoot } from './portable'
 
 const configFolder = portableData ?? app.getPath('appData')
 
-export const flatpakHome = env.XDG_DATA_HOME?.replace('/data', '') || homedir()
 export const userHome = homedir()
+export const flatpakHome =
+  (isFlatpak && env.XDG_DATA_HOME?.replace('/data', '')) || userHome
 
 export const appFolder = join(configFolder, 'heroic')
 export const userDataPath = app.getPath('userData')

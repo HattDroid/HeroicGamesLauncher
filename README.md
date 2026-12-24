@@ -306,7 +306,8 @@ the games that are new since you last looked and not in your library yet.
 1. Download the file for your system from the
 	[releases page](https://github.com/HattDroid/ZeroGameLauncher/releases). It is
 	`Zero-Windows-Portable` or `Zero-Linux-Portable`, macOS will follow.
-2. Unpack it into a folder of its own, anywhere writable, a USB drive included.
+2. Unpack it into a folder of its own, anywhere writable, a USB drive included. On Linux
+	the drive needs a Linux file system such as ext4, for the games that run with Wine.
 3. Start Zero from that folder, with `Zero.exe` on Windows and `Zero` on Linux. It is
 	not signed, so Windows may show a warning the first time.
 
