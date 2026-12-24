@@ -1,10 +1,17 @@
 import { withTimeout } from 'backend/utils/with_timeout'
-import { join } from 'path'
-import { userInfo } from 'os'
+import { createHash } from 'crypto'
+import { dirname, join } from 'path'
+import { tmpdir, userInfo } from 'os'
 import { spawn } from 'child_process'
-import { existsSync, readFileSync, statSync, writeFileSync } from 'graceful-fs'
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync
+} from 'graceful-fs'
 import { callRunner } from 'backend/launcher'
-import { isCLINoGui, isMac } from 'backend/constants/environment'
+import { isCLINoGui, isMac, isWindows } from 'backend/constants/environment'
 import {
   getAureliaBin,
   getSteamLibraries,
@@ -56,13 +63,20 @@ export class AureliaError extends Error {
 /** Keeps Aurelia's session, config and cache under Zero's own config folder */
 const aureliaConfigDir = join(appFolder, 'aurelia')
 
+/** Sockets can't have long paths, which a portable folder may well have */
+function socketFolder(): string {
+  if (Buffer.byteLength(aureliaConfigDir) < 85) return aureliaConfigDir
+  const id = createHash('md5').update(aureliaConfigDir).digest('hex')
+  return join(process.env.XDG_RUNTIME_DIR ?? tmpdir(), `zero-${id.slice(0, 8)}`)
+}
+
 /**
  * Isolated daemon endpoint for Zero's aurelia commands.
  */
 const aureliaDaemonSocket =
   process.platform === 'win32'
     ? `\\\\.\\pipe\\aurelia-zero-${userInfo().username}`
-    : join(aureliaConfigDir, 'daemon.sock')
+    : join(socketFolder(), 'daemon.sock')
 
 let daemonReady: Promise<void> | undefined
 /** When the current daemon was spawned (ms). */
@@ -88,7 +102,7 @@ interface AureliaDaemonInfo {
 const aureliaDaemonInfoPath =
   process.platform === 'win32'
     ? windowsDaemonInfoPath(aureliaDaemonSocket)
-    : join(aureliaConfigDir, 'daemon.info')
+    : join(dirname(aureliaDaemonSocket), 'daemon.info')
 
 /** Zero's record of the daemon's binary. */
 const aureliaDaemonStampPath = join(aureliaConfigDir, 'daemon.zero.json')
@@ -207,6 +221,9 @@ async function startAureliaDaemon(): Promise<void> {
   await seedAureliaIdleTimeout()
   daemonSpawnedAt = Date.now()
   try {
+    if (!isWindows) {
+      mkdirSync(dirname(aureliaDaemonSocket), { recursive: true, mode: 0o700 })
+    }
     const ownerArgs = (await exitsWithApp())
       ? ['--owner-pid', String(process.pid)]
       : []
