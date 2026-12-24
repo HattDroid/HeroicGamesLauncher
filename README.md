@@ -92,7 +92,7 @@ write their own saves and settings to the Windows profile.
 </details>
 
 <details>
-	<summary><b>Launch Microsoft Store games, Ubisoft games, .bat files, literally any shortcuts and links</b></summary>
+	<summary><b>Launch Microsoft Store games, Ubisoft games, .bat files, literally any shortcut or link</b></summary>
 
 <dl><dd>
 
