@@ -76,7 +76,8 @@ function fail(text) {
       note('warning', `${name}\n${end.join('\n')}`)
     }
   }
-  note('warning', `output:\n${output.slice(-3000)}`)
+  const ports = output.match(/.*devtools.*/gi) ?? []
+  note('warning', `output:\n${output.slice(-3000)}\n${ports.join('\n')}`)
   killAll()
   process.exit(1)
 }
@@ -99,9 +100,10 @@ function start(...args) {
   return child
 }
 
+let port = 9333
 /** Runs code inside the interface, like a click would */
 async function inInterface(expression) {
-  const pages = await (await fetch('http://127.0.0.1:9333/json')).json()
+  const pages = await (await fetch(`http://127.0.0.1:${port}/json`)).json()
   const page = pages.find(({ type }) => type === 'page')
   const socket = new WebSocket(page.webSocketDebuggerUrl)
   await new Promise((resolve, reject) => {
@@ -200,7 +202,7 @@ await waitFor(
 note('notice', 'ok  a game starts after the folder moved')
 
 // 2. Interface, with the programs for the stores
-start('--remote-debugging-port=9333')
+start(`--remote-debugging-port=${port}`)
 await showsGames('first start')
 const sandbox = processes().some(({ command }) =>
   command.includes('--no-sandbox')
@@ -263,14 +265,16 @@ const updated = join(root, mark)
 if (isMac) {
   // Zero has to find the new version when it starts
   await stop()
-  start('--remote-debugging-port=9333')
+  start(`--remote-debugging-port=${port}`)
   await showsGames('before the update')
   await inInterface('window.api.installAppUpdate()')
 } else {
   start()
   await sleep(4000)
   if (existsSync(updated)) fail('the update did not wait for Zero to end')
-  start('--update', '--remote-debugging-port=9333')
+  // The one that is killed below may hold on to its port for a moment
+  port++
+  start('--update', `--remote-debugging-port=${port}`)
   await sleep(1500)
   killAll()
 }

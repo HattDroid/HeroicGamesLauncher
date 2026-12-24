@@ -167,6 +167,7 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
       <li><b>A dismissed Steam cloud conflict stays open</b><span>Heroic reported it as solved.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/ff75b2dd">ff75b2d</a></small></li>
       <li><b>The reason for missing cloud saves is shown</b><span>It was there, but not visible.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/4fe29f92">4fe29f9</a></small></li>
       <li><b>Pasted variables keep their full value</b><span><code>NAME=a=b</code> lost everything after the second equals sign.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a203c611">a203c61</a></small></li>
+      <li><b>Names in other languages are right</b><span>In over 25 languages the field for the Steam helper was labelled as the one for Epic or Amazon. Some login hints named the wrong store.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9dbd1b4a">9dbd1b4</a></small></li>
       <li><b>Descriptions match the settings</b><span>Several described something else.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a2e679e2">a2e679e</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/965ddd1f">965ddd1</a></small></li>
       <li><b>The path of another store program is checked</b><span>Zero shows the version of the program you picked. If you change the path meanwhile, it shows the right one.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/ce9c13cf">ce9c13c</a></small></li>
       <li><b>Logs keep their order</b><span>Messages no longer overtake each other. Steam logs show the name of the game.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a97d993a">a97d993</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/b31b14a1">b31b14a</a></small></li>
@@ -207,6 +208,8 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
       <li><b>Shared Wine folders are kept</b><span>They could be deleted with a game. Failed Wine downloads keep the version you have.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/292df608">292df60</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a97d993a">a97d993</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a0ffc1c3">a0ffc1c</a></small></li>
       <li><b>Zero says why it cannot start</b><span>If the folder is read-only or on a drive without support for links. Left over files of another computer no longer stop it.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9fc85f5f">9fc85f5</a></small></li>
       <li><b>The Steam helper works from long folder paths</b><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/265d5abe">265d5ab</a></small></li>
+      <li><b>Programs found after an install start</b><span>With Proton, Zero looked for them in the wrong folder.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9dbd1b4a">9dbd1b4</a></small></li>
+      <li><b>Winetricks lines appear once</b><span>The install log repeated them.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9dbd1b4a">9dbd1b4</a></small></li>
     </ul>
   </section>
   <section class="band" id="lean">
@@ -267,7 +270,7 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
   <section class="band" id="commits">
     <h2>Every commit</h2>
     <details>
-      <summary>All 271 commits, oldest first</summary>
+      <summary>All 276 commits, oldest first</summary>
       <ul>
         <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/888c00fe">888c00f</a> Replace with a portable native Windows launcher</li>
         <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/6899369b">6899369</a> Revert "Replace with a portable native Windows launcher"</li>
@@ -540,6 +543,11 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
         <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/7e2434c5">7e2434c</a> Test Linux also when GitHub has no Mac, and close the setup screen of the ARM machine</li>
         <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/aa666df0">aa666df</a> Build Windows and Linux only for now, and click the test game to the front</li>
         <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/454797f5">454797f</a> Build main only</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/85b2a314">85b2a31</a> Update the changelog page</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/8b2e20ba">8b2e20b</a> Make the builds and their tests faster and more reliable</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/daf88502">daf8850</a> Test: close the search of Windows, report what the interface shows</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/0bb13b81">0bb13b8</a> Website: close the gap above the memory section</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9dbd1b4a">9dbd1b4</a> Correct wrong names and outdated texts in every language, find Proton shortcuts, no repeated Winetricks lines</li>
       </ul>
     </details>
   </section>
