@@ -1,8 +1,8 @@
-name: Release Windows portable
+name: Release portable builds
 
 on:
   push:
-    branches: [main, night]
+    branches: [main, linux]
     tags: ['v*']
   workflow_dispatch:
 
@@ -77,6 +77,50 @@ jobs:
           path: dist/Zero
           if-no-files-found: error
 
+  linux:
+    needs: windows
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/install-deps
+      - name: Build
+        env:
+          BUILT: ${{ needs.windows.outputs.built }}
+        run: pnpm dist:linux
+      # A tar file keeps what may be run, the artifacts of GitHub do not
+      - name: Put the program files in their own folder and package them
+        run: |
+          .github/scripts/layout.sh dist/linux-unpacked dist/Zero
+          file=Zero-Linux-Portable.tar.gz
+          tar -C dist/Zero --owner=0 --group=0 -c Zero zero_files | gzip -9 > $file
+          sha256sum $file > $file.sha256
+          echo "::notice::$(du -m $file | cut -f1) MB $file"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: release-linux
+          path: Zero-Linux-Portable.*
+          compression-level: 0
+          if-no-files-found: error
+
+  test-linux:
+    needs: linux
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # The newer one does not allow Chromium's sandbox to every program
+        system: [ubuntu-22.04, ubuntu-24.04]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          name: release-linux
+      - run: sudo apt-get install -y --no-install-recommends xvfb openbox || (sudo apt-get update && sudo apt-get install -y --no-install-recommends xvfb openbox)
+      - name: Test the packaged app
+        run: xvfb-run -a sh -c 'openbox & exec node .github/scripts/test-portable-linux.mjs Zero-Linux-Portable.tar.gz'
+
   test-app:
     needs: windows
     runs-on: windows-2025
@@ -145,7 +189,7 @@ jobs:
   # Runs none of the installed packages, since it can read the signing key
   publish:
     if: github.ref_type == 'tag'
-    needs: [tests, code, windows, test-app, package]
+    needs: [tests, code, windows, test-app, package, linux, test-linux]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: release
@@ -167,10 +211,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag, $repo = $env:GITHUB_REF_NAME, $env:GITHUB_REPOSITORY
-          $files = (Get-Item dist/Zero-Windows-Portable.*, dist/update.jso[n]).FullName
+          $files = (Get-Item dist/Zero-*, dist/update*.json).FullName
           gh release view $tag --repo $repo *> $null
           if ($LASTEXITCODE) {
-            gh release create $tag $files --repo $repo --title $tag --notes "Portable Windows x64 build. Unzip anywhere and run Zero.exe. The 7z has the same content and is smaller."
+            gh release create $tag $files --repo $repo --title $tag --notes "Portable x64 builds. Unpack one anywhere and run Zero.exe on Windows, Zero on Linux. The 7z has the same content as the zip and is smaller."
           } else {
             # The same version again, with newer files
             gh release upload $tag $files --repo $repo --clobber

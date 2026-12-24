@@ -26,7 +26,10 @@ export const defaultInstallFolder = portableRoot
 const heroicPrefixDir = join(userHome, 'Games', 'Heroic', 'Prefixes')
 export const defaultWinePrefixDir = existsSync(heroicPrefixDir)
   ? heroicPrefixDir
-  : join(userHome, 'Games', 'Zero', 'Prefixes')
+  : join(
+      portableRoot ? defaultInstallFolder : join(userHome, 'Games', 'Zero'),
+      'Prefixes'
+    )
 export const sharedWinePrefix = join(defaultWinePrefixDir, 'shared')
 export const defaultWinePrefix = join(defaultWinePrefixDir, 'default')
 

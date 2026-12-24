@@ -16,7 +16,7 @@ import { getIcon } from './utils'
 import { addNonSteamGame } from './nonesteamgame/nonesteamgame'
 import { libraryManagerMap } from 'backend/storeManagers'
 import { isMac } from 'backend/constants/environment'
-import { zeroExe } from 'backend/constants/portable'
+import { portableRoot, zeroExe } from 'backend/constants/portable'
 import { userHome } from 'backend/constants/paths'
 import type { Game } from 'common/types/game_manager'
 
@@ -59,9 +59,13 @@ export async function addShortcuts(game: Game, fromMenu?: boolean) {
   switch (process.platform) {
     case 'linux': {
       const icon = await getIcon(gameInfo.app_name, gameInfo)
+      // No protocol registration needed on this computer
+      const opener = portableRoot
+        ? `"${zeroExe().replace(/["`$\\]/g, '\\\\$&').replaceAll('%', '%%')}"`
+        : 'xdg-open'
       const shortcut = `[Desktop Entry]
 Name=${gameInfo.title}
-Exec=xdg-open "${launchWithProtocol}"
+Exec=${opener} "${launchWithProtocol}"
 Terminal=false
 Type=Application
 Icon=${icon}

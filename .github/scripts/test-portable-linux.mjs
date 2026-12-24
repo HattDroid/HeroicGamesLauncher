@@ -1,0 +1,277 @@
+// Runs the packaged app the way a user would, from a folder that was "moved".
+// Usage: node test-portable-linux.mjs <tar.gz>
+import { execFileSync, spawn } from 'node:child_process'
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  readlinkSync,
+  rmSync,
+  writeFileSync
+} from 'node:fs'
+import { homedir, tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { setTimeout as sleep } from 'node:timers/promises'
+
+const packed = process.argv[2]
+const root = join(tmpdir(), 'moved here (1)', 'Zero')
+const data = join(root, 'data')
+const zero = join(root, 'Zero')
+
+// Annotations are readable on the run page without opening the log
+const note = (kind, text) =>
+  console.log(
+    `::${kind}::${text.replaceAll('%', '%25').replaceAll('\r', '').replaceAll('\n', '%0A')}`
+  )
+
+/** Every process of this copy, with its command line */
+function processes(type = '') {
+  return readdirSync('/proc')
+    .filter((name) => /^\d+$/.test(name))
+    .flatMap((pid) => {
+      try {
+        if (!readlinkSync(`/proc/${pid}/exe`).startsWith(root)) return []
+        const command = readFileSync(`/proc/${pid}/cmdline`, 'utf-8')
+        return [{ pid: Number(pid), command: command.replaceAll('\0', ' ') }]
+      } catch {
+        return []
+      }
+    })
+    .filter(({ command }) => command.includes(type))
+}
+function killAll() {
+  for (const { pid } of processes()) {
+    try {
+      process.kill(pid, 'SIGKILL')
+    } catch {
+      // It ended together with another one
+    }
+  }
+}
+const renderers = () => processes('--type=renderer').length
+
+function fail(text) {
+  const running = processes().map(({ command }) => command.slice(0, 300))
+  note('error', `${text}\nrunning:\n${running.join('\n')}`)
+  const logs = join(data, 'logs')
+  if (existsSync(logs)) {
+    for (const name of readdirSync(logs, { recursive: true })) {
+      if (!name.endsWith('.log')) continue
+      const lines = readFileSync(join(logs, name), 'utf-8').split('\n')
+      note('warning', `${name}\n${lines.slice(-45).join('\n')}`)
+    }
+  }
+  note('warning', `output:\n${output.slice(-3000)}`)
+  killAll()
+  process.exit(1)
+}
+process.on('uncaughtException', (error) => fail(String(error.stack)))
+
+async function waitFor(seconds, what, condition) {
+  const end = Date.now() + seconds * 1000
+  while (Date.now() < end) {
+    if (await condition()) return
+    await sleep(300)
+  }
+  fail(what)
+}
+
+let output = ''
+function start(...args) {
+  const child = spawn(zero, args, { cwd: '/' })
+  child.stdout.on('data', (text) => (output += text))
+  child.stderr.on('data', (text) => (output += text))
+  return child
+}
+
+/** Runs code inside the interface, like a click would */
+async function inInterface(expression) {
+  const pages = await (await fetch('http://127.0.0.1:9333/json')).json()
+  const page = pages.find(({ type }) => type === 'page')
+  const socket = new WebSocket(page.webSocketDebuggerUrl)
+  await new Promise((resolve, reject) => {
+    socket.onopen = resolve
+    socket.onerror = reject
+  })
+  const answer = new Promise((resolve) => (socket.onmessage = resolve))
+  socket.send(
+    JSON.stringify({
+      id: 1,
+      method: 'Runtime.evaluate',
+      params: { expression, awaitPromise: true, returnByValue: true }
+    })
+  )
+  const message = await Promise.race([answer, sleep(10_000)])
+  socket.close()
+  return message && JSON.parse(message.data).result?.result?.value
+}
+const showsGames = (what) =>
+  waitFor(60, `the interface shows no games: ${what}`, () =>
+    inInterface("document.querySelectorAll('.gameCard').length > 0").catch(
+      () => false
+    )
+  )
+
+async function stop() {
+  killAll()
+  await waitFor(20, 'Zero could not be stopped', () => !processes().length)
+}
+
+mkdirSync(root, { recursive: true })
+execFileSync('tar', ['-xf', packed, '-C', root])
+if (readdirSync(root).join() !== 'Zero,zero_files') {
+  fail(`Not only Zero and zero_files: ${readdirSync(root)}`)
+}
+const size = execFileSync('du', ['-sm', root], { encoding: 'utf-8' })
+note('notice', `${size.split('\t')[0]} MB unpacked`)
+
+// A game without Wine, stored with the path of a folder that is gone
+const game = join(root, 'Games', 'my game (test)')
+const marker = join(game, 'marker.txt')
+mkdirSync(game, { recursive: true })
+mkdirSync(join(data, 'heroic', 'sideload_apps'), { recursive: true })
+mkdirSync(join(data, 'heroic', 'store'), { recursive: true })
+writeFileSync(
+  join(game, 'start game.sh'),
+  `#!/bin/sh
+cd "$(dirname "$0")"
+ps -eo args | grep -c '[-]-type=renderer' >> marker.txt
+[ -e long ] && sleep 65
+exit 0
+`
+)
+writeFileSync(join(data, 'location.txt'), '/old place/Zero')
+writeFileSync(
+  join(data, 'heroic', 'sideload_apps', 'library.json'),
+  JSON.stringify({
+    games: [
+      {
+        runner: 'sideload',
+        app_name: 'ci-sh',
+        title: 'CI sh',
+        install: {
+          executable: '/old place/Zero/Games/my game (test)/start game.sh',
+          platform: 'linux',
+          is_dlc: false
+        },
+        art_cover: '',
+        art_square: '',
+        is_installed: true,
+        canRunOffline: true
+      }
+    ]
+  })
+)
+/** Every start adds a line with the number of interface processes */
+const starts = () =>
+  existsSync(marker) ? readFileSync(marker, 'utf-8').trim().split('\n') : []
+
+// 1. Launch without interface: works after a move, then exits by itself
+start('--no-gui', 'heroic://launch?appName=ci-sh&runner=sideload')
+await waitFor(90, 'the game did not start', () => starts().length === 1)
+await waitFor(
+  180,
+  'Zero did not exit after the game',
+  () => !processes().length
+)
+note('notice', 'ok  a game starts after the folder moved')
+
+// 2. Interface, with the programs for the stores
+start('--remote-debugging-port=9333')
+await showsGames('first start')
+const sandbox = processes().some(({ command }) =>
+  command.includes('--no-sandbox')
+)
+note(
+  'notice',
+  `ok  interface runs, sandbox: ${sandbox ? 'not allowed here' : 'on'}`
+)
+const unpacked = join(root, 'zero_files/resources/app.asar.unpacked')
+const tools = join(unpacked, 'build/bin/x64/linux')
+const names = ['legendary', 'gogdl', 'nile', 'comet', 'aurelia', 'butler']
+for (const name of names) {
+  const flag = name === 'butler' ? '-V' : '--version'
+  const text = execFileSync(join(tools, name), [flag], { encoding: 'utf-8' })
+  note('notice', `ok  ${name}: ${text.trim().split('\n')[0]}`)
+}
+
+// 3. Minimizing ends the interface, opening Zero brings it back
+await inInterface('window.api.minimizeWindow()')
+await waitFor(25, 'the minimized interface kept running', () => !renderers())
+start()
+await showsGames('after minimizing')
+note('notice', 'ok  interface unloads while minimized and comes back')
+
+// 4. Play button: the interface ends before the game and returns after it
+writeFileSync(join(game, 'long'), '')
+await inInterface(
+  "void window.api.launch({ appName: 'ci-sh', runner: 'sideload' })"
+)
+await waitFor(
+  60,
+  'the play button did not start the game',
+  () => starts().length === 2
+)
+if (starts()[1] !== '0') fail('the interface runs next to the game')
+await waitFor(100, 'the interface did not come back', () => renderers() > 0)
+await showsGames('after the game')
+rmSync(join(game, 'long'))
+note('notice', 'ok  interface ends before the game and comes back after it')
+
+// 5. A downloaded version is put in place, but not while Zero runs
+const ready = join(data, 'update', 'ready')
+mkdirSync(ready, { recursive: true })
+execFileSync('tar', ['-xf', packed, '-C', ready])
+writeFileSync(join(ready, 'zero_files', 'updated.txt'), '')
+const updated = join(root, 'zero_files', 'updated.txt')
+start()
+await sleep(4000)
+if (existsSync(updated)) fail('the update did not wait for Zero to end')
+start('--update', '--remote-debugging-port=9333')
+await sleep(1500)
+killAll()
+await waitFor(30, 'the update was not put in place', () => existsSync(updated))
+await showsGames('after the update')
+await stop()
+note('notice', 'ok  an update waits for Zero to end and keeps the data')
+
+// 6. The import script, with a made up home folder
+const home = join(tmpdir(), 'fake home')
+const store = join(home, '.config/heroic/store')
+mkdirSync(store, { recursive: true })
+writeFileSync(
+  join(store, 'config.json'),
+  JSON.stringify({ icon: `${home}/.config/heroic/icons/a.png` })
+)
+const copy = join(tmpdir(), 'import (1)')
+mkdirSync(copy)
+cpSync(zero, join(copy, 'Zero'))
+mkdirSync(join(copy, 'zero_files'))
+const script = join(copy, 'zero_files', 'import-from-heroic_linux_macos.sh')
+cpSync(join(root, 'zero_files', 'import-from-heroic_linux_macos.sh'), script)
+execFileSync('sh', [script], {
+  env: { ...process.env, HOME: home, XDG_CONFIG_HOME: '' },
+  input: '\n'
+})
+const imported = readFileSync(
+  join(copy, 'data/heroic/store/config.json'),
+  'utf-8'
+)
+if (JSON.parse(imported).icon !== join(copy, 'data/heroic/icons/a.png')) {
+  fail(`the import wrote wrong paths: ${imported}`)
+}
+note('notice', 'ok  settings of Heroic are imported')
+
+// 7. Nothing written outside the folder
+const leaks = ['.config', '.cache', '.local/share', '.local/state', '.']
+  .map((folder) => join(homedir(), folder))
+  .filter((folder) => existsSync(folder))
+  .flatMap((folder) => readdirSync(folder).map((name) => join(folder, name)))
+  .concat(join(homedir(), 'Games'))
+  .filter((path) => /\/(heroic|zero|legendary|games)[^/]*$/i.test(path))
+  .filter((path) => existsSync(path))
+if (leaks.length) fail(`written outside the folder: ${leaks}`)
+note('notice', 'ok  nothing written outside the folder')
+process.exit(0)

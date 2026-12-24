@@ -11,7 +11,9 @@ import { basename, dirname, join, parse } from 'path'
 // This module has to run before anything reads a path or opens a store, so
 // every module doing that imports it.
 
-const isPortable = process.platform === 'win32' && Boolean(app?.isPackaged)
+const isWindows = process.platform === 'win32'
+const isPortable =
+  (isWindows || process.platform === 'linux') && Boolean(app?.isPackaged)
 
 /** The folder people see. The program itself is in `zero_files` inside it */
 export const rootOf = (programFolder: string) =>
@@ -19,14 +21,16 @@ export const rootOf = (programFolder: string) =>
     ? dirname(programFolder)
     : programFolder
 
-/** Folder containing Zero.exe, or null in development and tests */
+/** Folder containing the starter, or null in development and tests */
 export const portableRoot = isPortable
   ? rootOf(dirname(app.getPath('exe')))
   : null
 
 /** The program for shortcuts to start, which an update keeps in its place */
 export const zeroExe = () =>
-  portableRoot ? join(portableRoot, 'Zero.exe') : app.getPath('exe')
+  portableRoot
+    ? join(portableRoot, isWindows ? 'Zero.exe' : 'Zero')
+    : app.getPath('exe')
 
 /** Folder holding everything Zero itself writes */
 export const portableData = portableRoot ? join(portableRoot, 'data') : null
