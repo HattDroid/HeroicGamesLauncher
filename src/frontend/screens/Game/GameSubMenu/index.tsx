@@ -225,11 +225,6 @@ export default function GamesSubmenu({
     void window.api.shortcutsExists(appName, runner).then(setHasShortcuts)
 
     if (isLinux && runner === 'legendary') {
-      setEosOverlayRefresh(
-        libraryStatus.some(
-          (game) => game.appName === EOS_OVERLAY && game.status === 'installing'
-        )
-      )
       void window.api.isEosOverlayEnabled(appName).then(setEosOverlayEnabled)
     }
   }, [isInstalled])
@@ -244,6 +239,10 @@ export default function GamesSubmenu({
       }
     })
   }, [title, appName])
+
+  const isOverlayInstalling = libraryStatus.some(
+    (game) => game.appName === EOS_OVERLAY
+  )
 
   const refreshCircle = (
     <Icon glyph={LoaderCircle} size="md" className="lucide-spin" />
@@ -338,7 +337,7 @@ export default function GamesSubmenu({
             )}
             {isLinux &&
               runner === 'legendary' &&
-              (eosOverlayRefresh ? (
+              (eosOverlayRefresh || isOverlayInstalling ? (
                 refreshCircle
               ) : (
                 <MenuItem glyph={PictureInPicture} onClick={handleEosOverlay}>
