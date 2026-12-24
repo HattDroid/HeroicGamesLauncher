@@ -94,7 +94,7 @@
       "reset-app": {
         "question": {
           "message": "Sigur doriți să resetați Zero? Acest lucru va elimina toate setările și stocarea în cache, dar nu va elimina jocurile dvs. instalate sau acreditările Epic. Versiunile portabile (AppImage, WinPortable, ...) ale Zero trebuiesc restartate manual după aceea.",
-          "title": "Resetează eroic"
+          "title": "Resetează Zero"
         }
       },
       "runexe": {
@@ -274,7 +274,7 @@
     },
     "info": {
       "app": {
-        "version": "Versiune eroică"
+        "version": "Versiune Zero"
       },
       "settings": "Setările sunt salvate automat",
       "version": "Versiune Wine"
@@ -429,7 +429,7 @@
       "default-install-path": "Calea de instalare implicită",
       "default-steam-path": "Calea Steam implicită",
       "defaultWinePrefix": "Setați folderul pentru noile prefixe de vin",
-      "disable_controller": "Dezactivați navigarea eroică folosind controlerul",
+      "disable_controller": "Dezactivați navigarea în Zero folosind controlerul",
       "discordRPC": "Activați Discord Rich Presence",
       "download-no-https": "Descărcați jocuri fără HTTPS (util pentru CDN-uri, de exemplu, LanCache)",
       "egs-sync": "Sincronizare cu Epic Games instalat",
@@ -489,7 +489,7 @@
         "upload": "Încărcați"
       },
       "maxworkers": "Numărul maxim de lucrători la descărcare",
-      "minimize-on-launch": "Minimizați eroicul după lansarea jocului",
+      "minimize-on-launch": "Minimizați Zero după lansarea jocului",
       "offlinemode": "Rulați jocul offline",
       "prefered_language": "Limba preferată (Codul de limbă)",
       "preferSystemLibs": "Preferați bibliotecile de sistem",
@@ -521,7 +521,7 @@
       "battlEyeRuntime": {
         "installing": "Se instalează BattlEye Runtime..."
       },
-      "clear-cache": "Goliți memoria cache eroică",
+      "clear-cache": "Goliți memoria cache Zero",
       "copiedToClipboard": "Copiat în Clipboard!",
       "copyToClipboard": "Copiați toate setările în Clipboard",
       "eacRuntime": {
@@ -548,7 +548,7 @@
         "categories": "Categorii"
       },
       "open-config-file": "Deschideți fișierul de configurare",
-      "reset-app": "Resetează eroic",
+      "reset-app": "Resetează Zero",
       "advanced": {
         "clearCache": {
           "help8": "Jocuri instalate"
