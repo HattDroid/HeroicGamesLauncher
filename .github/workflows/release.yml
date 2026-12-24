@@ -2,7 +2,7 @@ name: Release Windows portable
 
 on:
   push:
-    branches: [main]
+    branches: [main, night]
     tags: ['v*']
   workflow_dispatch:
 
@@ -54,15 +54,12 @@ jobs:
 
   windows:
     runs-on: windows-2025
-    timeout-minutes: 45
+    timeout-minutes: 15
     outputs:
       built: ${{ steps.build.outputs.built }}
     steps:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/install-deps
-      - name: Check types
-        if: github.ref_type == 'tag'
-        run: pnpm codecheck
       - name: Build
         id: build
         shell: pwsh
@@ -73,42 +70,82 @@ jobs:
       - name: Put the program files in their own folder
         shell: pwsh
         run: ./.github/scripts/layout.ps1 -App dist/win-unpacked -To dist/Zero
-      - name: Test the packaged app
-        shell: pwsh
-        run: ./.github/scripts/test-portable.ps1 -App dist/Zero
-      - name: Measure with a large library
-        shell: pwsh
-        continue-on-error: true
-        run: ./.github/scripts/benchmark.ps1 -App dist/Zero -Name new
-      - name: Package
-        shell: pwsh
-        run: |
-          Set-Location dist/Zero
-          foreach ($type in 'zip', '7z') {
-            $file = "Zero-Windows-Portable.$type"
-            7z a "-t$type" -mx=9 "../$file" Zero.exe zero_files | Select-Object -Last 3
-            if ($LASTEXITCODE) { exit $LASTEXITCODE }
-            $hash = (Get-FileHash "../$file").Hash.ToLower()
-            "$hash  $file" | Set-Content "../$file.sha256"
-            '::notice::{0:N0} MB {1}' -f ((Get-Item "../$file").Length / 1MB), $type
-          }
+      # Its download is a zip with Zero.exe and zero_files, ready to unpack
       - uses: actions/upload-artifact@v6
         with:
           name: Zero-Windows-Portable
-          path: dist/Zero-Windows-Portable.zip*
-          compression-level: 0
+          path: dist/Zero
           if-no-files-found: error
+
+  test-app:
+    needs: windows
+    runs-on: windows-2025
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [start, launch, update]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          name: Zero-Windows-Portable
+          path: dist/Zero
+      - name: Test the packaged app
+        shell: pwsh
+        run: ./.github/scripts/test-portable.ps1 -App dist/Zero -Part ${{ matrix.part }}
+
+  measure:
+    if: github.ref_type != 'tag'
+    needs: windows
+    runs-on: windows-2025
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          name: Zero-Windows-Portable
+          path: dist/Zero
+      - name: Measure with a large library
+        shell: pwsh
+        run: ./.github/scripts/benchmark.ps1 -App dist/Zero -Name new
+
+  # The smallest possible files take minutes, only a release needs them
+  package:
+    if: github.ref_type == 'tag'
+    needs: windows
+    runs-on: windows-2025
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        type: [zip, 7z]
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: Zero-Windows-Portable
+          path: Zero
+      - name: Package
+        shell: pwsh
+        run: |
+          $file = 'Zero-Windows-Portable.${{ matrix.type }}'
+          Set-Location Zero
+          7z a -t${{ matrix.type }} -mx=9 "../$file" Zero.exe zero_files | Select-Object -Last 3
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $hash = (Get-FileHash "../$file").Hash.ToLower()
+          "$hash  $file" | Set-Content "../$file.sha256"
+          '::notice::{0:N0} MB {1}' -f ((Get-Item "../$file").Length / 1MB), $file
       - uses: actions/upload-artifact@v6
         with:
-          name: Zero-Windows-Portable-7z
-          path: dist/Zero-Windows-Portable.7z*
+          name: release-${{ matrix.type }}
+          path: Zero-Windows-Portable.*
           compression-level: 0
           if-no-files-found: error
 
   # Runs none of the installed packages, since it can read the signing key
   publish:
     if: github.ref_type == 'tag'
-    needs: [tests, code, windows]
+    needs: [tests, code, windows, test-app, package]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: release
@@ -116,6 +153,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v7
         with:
+          pattern: release-*
           path: dist
           merge-multiple: true
       - name: Sign for the updater
