@@ -80,6 +80,7 @@ import {
   galaxyCommunicationExePath,
   gamesConfigPath,
   runtimePath,
+  toolsCachePath,
   toolsPath,
   userHome
 } from './constants/paths'
@@ -1098,6 +1099,11 @@ export function setupWineEnvVars(gameSettings: GameSettings, gameId = '0') {
       ret.WINEPREFIX = winePrefix
       ret.STEAM_COMPAT_DATA_PATH = winePrefix
       ret.PROTONPATH = dirname(gameSettings.wineVersion.bin)
+      if (portableRoot) {
+        // umu downloads the Steam Runtime into these
+        ret.UMU_FOLDERS_PATH = toolsPath
+        ret.XDG_CACHE_HOME = toolsCachePath
+      }
       break
     case 'crossover':
       ret.CX_BOTTLE = wineCrossoverBottle
@@ -1749,8 +1755,7 @@ export async function callRunner(
       env: {
         ...process.env,
         // legendary and gogdl unpack a part of themselves into this folder
-        ...(isLinux &&
-          portableRoot && { XDG_CACHE_HOME: join(toolsPath, 'cache') }),
+        ...(isLinux && portableRoot && { XDG_CACHE_HOME: toolsCachePath }),
         ...options?.env
       },
       signal: abortController.signal

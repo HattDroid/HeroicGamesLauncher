@@ -8,7 +8,7 @@ import {
   writeFileSync
 } from 'graceful-fs'
 import { IconIcns } from '@shockpkg/icon-encoder'
-import { isAbsolute, join } from 'path'
+import { dirname, isAbsolute, join } from 'path'
 import { logError, logInfo, LogPrefix } from 'backend/logger'
 import { GlobalConfig } from '../config'
 import { GameInfo } from 'common/types'
@@ -22,6 +22,7 @@ import type { Game } from 'common/types/game_manager'
 
 function saveShortcut(file: string, content: string, mode?: number) {
   try {
+    mkdirSync(dirname(file), { recursive: true })
     writeFileSync(file, content, { mode })
     logInfo(`Shortcut saved on ${file}`, LogPrefix.Backend)
   } catch (error) {
