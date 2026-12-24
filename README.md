@@ -205,6 +205,8 @@ the games that are new since you last looked and not in your library yet.
 
 <dl><dd>
 
+**[Every change since Heroic, with links to the commits](https://hattdroid.github.io/ZeroGameLauncher/changelog.html)**
+
 <details>
 	<summary><b>Fixes: .bat games, the Stop button, moving games and more</b></summary>
 
@@ -236,8 +238,7 @@ the games that are new since you last looked and not in your library yet.
 - Uninstalling a game no longer complains about Steam running when the game was
 	never added to it, and a failed uninstall is no longer reported as done.
 - Environment variables work for GOG, Amazon and Zoom games on Windows.
-- Importing a backup keeps sideloaded games in the library, and restoring a save backup
-	works.
+- Importing a backup keeps sideloaded games in the library.
 - Humble and itch.io games stay in the library when the store can't be reached for a
 	moment.
 - You choose which of your itch.io collections are shown in the library.

@@ -35,7 +35,7 @@ code { font-size: 0.92em; color: var(--text); overflow-wrap: anywhere; }
 .soft { color: var(--soft); }
 .band { padding: clamp(48px, 7vw, 96px) var(--side); }
 .lead { max-width: 62ch; margin-bottom: 36px; }
-#zero { padding-bottom: 0; }
+#zero, #new { padding-bottom: 0; }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 40px 72px; align-items: center; }
 
 nav { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; padding: 14px var(--side); }
@@ -103,6 +103,7 @@ footer p { margin-bottom: 8px; }
   <a href="#portable">Portable</a>
   <a href="#new">What's new</a>
   <a href="#heroic">Coming from Heroic</a>
+  <a href="changelog.html">Changelog</a>
   <a href="https://github.com/HattDroid/ZeroGameLauncher">GitHub</a>
 </nav>
 
@@ -172,13 +173,28 @@ footer p { margin-bottom: 8px; }
     <h2>Same stores, and more</h2>
     <p class="lead soft">Epic, GOG, Amazon, Steam, Humble, itch.io and Zoom in one library, with the cloud saves, cover art and GOG Galaxy support that Heroic has.</p>
     <dl class="list">
-      <div><dt>Starts anything Windows can</dt><dd>Programs, scripts, shortcuts, links such as <code>uplay://</code>, and Microsoft Store apps. Zero finds the running game and counts the playtime.</dd></div>
+      <div><dt>Xbox, Ubisoft and your own games</dt><dd>Pick Xbox app games from a list. Paste a Ubisoft or Steam link. Add any program, shortcut or <code>.bat</code> file. Playtime and the Stop button work for all of them.</dd></div>
       <div><dt>Add many games at once</dt><dd>Drop shortcuts, programs or scripts on the window. Zero looks for the covers.</dd></div>
       <div><dt>Free games</dt><dd>What Epic, GOG, Humble and Steam give away right now, with a notification for new ones if you want it.</dd></div>
       <div><dt>Made for the couch</dt><dd>Console mode fills the screen, turns pages with LT and RT, and shows the battery of your controller.</dd></div>
       <div><dt>More room for your games</dt><dd>The menu on the left only shows icons, so more covers fit on the screen. Move the mouse over it to see the names.</dd></div>
-      <div><dt>Heroic bugs, fixed</dt><dd><code>.bat</code> games start. Stop closes the game, not just its launcher. Search ignores accents. Offline playtime is kept. Canceled installs leave nothing behind. Two controllers no longer mix up their buttons. <a href="https://github.com/HattDroid/ZeroGameLauncher#heroic-fixed-leaner-and-trimmed-down-from-the-extra-weight">And many more fixes</a></dd></div>
     </dl>
+  </section>
+
+  <section class="band" id="fixed">
+    <h2>What Heroic gets wrong, fixed</h2>
+    <dl class="list">
+      <div><dt><code>.bat</code> games start</dt><dd>Heroic can't start them since version 2.22.2.</dd></div>
+      <div><dt>Stop closes the game</dt><dd>Heroic often closes only the program that started it, and the game keeps running.</dd></div>
+      <div><dt>A failed move is reported</dt><dd>When copying a game to another drive fails, Heroic still says it was moved.</dd></div>
+      <div><dt>A damaged settings file can't lock you out</dt><dd>Zero keeps a copy of it and starts with the default settings. Heroic does not start at all.</dd></div>
+      <div><dt>Playtime without internet counts</dt><dd>Heroic drops GOG and Epic playtime that it can't send within 6 hours.</dd></div>
+      <div><dt>A paused update stays unfinished</dt><dd>Heroic reports a paused GOG or Epic update as finished.</dd></div>
+      <div><dt>Environment variables work</dt><dd>On Windows, Heroic ignores the ones you set for GOG, Amazon and Zoom games.</dd></div>
+      <div><dt>GOG beta versions stay</dt><dd>Heroic forgets the beta branch you chose after an update.</dd></div>
+      <div><dt>GOG achievements refresh</dt><dd>Heroic keeps showing the list it loaded first, also after you unlock new ones.</dd></div>
+    </dl>
+    <a class="button" href="changelog.html">See every change since Heroic</a>
   </section>
 
   <section class="band dark">
