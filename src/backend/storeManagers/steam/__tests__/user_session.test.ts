@@ -2,6 +2,7 @@ import { SteamUser } from '../user'
 import { hasAureliaSession, runAurelia } from '../aurelia'
 
 const mockForget = jest.fn<void, [string]>()
+const mockUsername = jest.fn<string | undefined, []>()
 
 jest.mock('../aurelia', () => ({
   AureliaError: class extends Error {},
@@ -14,7 +15,7 @@ jest.mock('../aurelia', () => ({
 }))
 jest.mock('../electronStores', () => ({
   configStore: {
-    get: jest.fn(),
+    get_nodefault: () => mockUsername(),
     set: jest.fn(),
     delete: (key: string) => {
       mockForget(key)
@@ -61,5 +62,27 @@ describe('Steam account checks', () => {
       { steamId: '7', username: 'gabe' }
     ])
     expect(run).toHaveBeenCalledWith(['account'])
+  })
+
+  it('keeps the account when Aurelia does not answer', async () => {
+    session.mockReturnValue(true)
+    mockUsername.mockReturnValue('gabe')
+    run.mockRejectedValue(new Error('daemon not ready'))
+
+    await expect(SteamUser.getAccounts()).resolves.toEqual([
+      { steamId: '', username: 'gabe' }
+    ])
+    expect(mockForget).not.toHaveBeenCalled()
+  })
+
+  it('forgets the account once Steam signed it out', async () => {
+    session.mockReturnValue(true)
+    mockUsername.mockReturnValue('gabe')
+    run
+      .mockRejectedValueOnce(new Error('not signed in'))
+      .mockResolvedValueOnce({ logged_in: false, account: null })
+
+    await expect(SteamUser.getAccounts()).resolves.toEqual([])
+    expect(mockForget).toHaveBeenCalledWith('isLoggedIn')
   })
 })

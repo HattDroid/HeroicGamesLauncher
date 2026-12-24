@@ -221,7 +221,9 @@ export class SteamUser {
           }
         }
       } catch {
-        // No session information at all.
+        // Aurelia can't be asked, which says nothing about the session
+        const username = configStore.get_nodefault('username')
+        if (username) return { steam_id: '', account_name: username }
       }
       return undefined
     }
