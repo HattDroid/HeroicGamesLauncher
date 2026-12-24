@@ -2,8 +2,7 @@
 
 From hero to Zero: the launcher that aims to take nothing from your games.
 
-A portable game launcher, currently for Windows, that gets out of the way when you
-play.
+A portable game launcher for Windows and Linux that gets out of the way when you play.
 
 It started as a fork of
 [Heroic Games Launcher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher)
@@ -280,11 +279,11 @@ the games that are new since you last looked and not in your library yet.
 <dl><dd>
 
 - Installer
-- `heroic://` links. New game shortcuts open `Zero.exe` directly.
+- `heroic://` links. New game shortcuts open Zero directly.
 - The Community section of the sidebar: documentation, Discord and donations
 - Usage statistics, and the GOG affiliate link. The Free Games & Deals page still uses Heroic's
 	affiliate links to Humble and Green Man Gaming, and says so.
-- Linux, macOS and Windows ARM builds. They are not built right now, but will be
+- macOS, Windows ARM and Linux ARM builds. They are not built right now, but will be
 	eventually.
 
 </dd></dl>
@@ -305,11 +304,11 @@ the games that are new since you last looked and not in your library yet.
 <dl><dd>
 
 1. Download the file for your system from the
-	[releases page](https://github.com/HattDroid/ZeroGameLauncher/releases). Only Windows
-	is available right now, macOS and Linux will follow.
+	[releases page](https://github.com/HattDroid/ZeroGameLauncher/releases). It is
+	`Zero-Windows-Portable` or `Zero-Linux-Portable`, macOS will follow.
 2. Unpack it into a folder of its own, anywhere writable, a USB drive included.
-3. Start Zero from that folder, on Windows with `Zero.exe`. It is not signed, so your
-	system may show a warning the first time.
+3. Start Zero from that folder, with `Zero.exe` on Windows and `Zero` on Linux. It is
+	not signed, so Windows may show a warning the first time.
 
 </dd></dl>
 
@@ -335,7 +334,7 @@ and library. Delete it and they are gone.
 
 | In your folder | What it is | When you update |
 |---|---|---|
-| `Zero.exe` on Windows | Starts the launcher | Replace |
+| `Zero.exe`, or `Zero` on Linux | Starts the launcher | Replace |
 | `zero_files` | The launcher itself | Replace |
 | `data` | Your logins, settings and library | **Keep** |
 | `Games` | Your installed games | **Keep** |
@@ -376,13 +375,13 @@ the `zero_files` folder:
 | Linux | `import-from-heroic_linux_macos.sh` | `sh import-from-heroic_linux_macos.sh` | `~/.config/heroic`, or the Flatpak's folder |
 | macOS | `import-from-heroic_linux_macos.sh` | `sh import-from-heroic_linux_macos.sh` | `~/Library/Application Support/heroic` |
 
-The Linux and macOS script is ready for when Zero is available there.
+The macOS part is ready for when Zero is available there.
 
 It copies your Heroic logins, settings, library and playtime into Zero's `data` folder,
 and corrects the saved paths. It shows what it copies, from where and to where.
 
 - Your Heroic setup is only read. Heroic keeps working as before.
-- If Zero already has data, it is renamed to `data\heroic.backup-<date>` first, so
+- If Zero already has data, it is renamed to `heroic.backup-<date>` first, so
 	you can go back to it.
 - Your games are not moved or downloaded again. Zero starts them from the folder
 	they are already in.
