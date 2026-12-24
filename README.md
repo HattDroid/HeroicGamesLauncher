@@ -92,7 +92,7 @@ write their own saves and settings to the Windows profile.
 </details>
 
 <details>
-	<summary><b>Launch Microsoft Store games, Ubisoft games, .bat files, shortcuts and links</b></summary>
+	<summary><b>Launch Microsoft Store games, Ubisoft games, .bat files, literally any shortcuts and links</b></summary>
 
 <dl><dd>
 
@@ -105,6 +105,7 @@ write their own saves and settings to the Windows profile.
 - If Zero waits for the wrong program, enter the right one in the settings of the game,
 	under **Advanced**.
 - A launch delay in seconds, for all games or for a single one.
+- You can also simply drag and drop the icon of your game in Zero interface and it will attempt to add it to your game library automatically.
 
 </dd></dl>
 
