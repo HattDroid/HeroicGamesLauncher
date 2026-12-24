@@ -1,4 +1,10 @@
-import { existsSync, mkdirSync, readdirSync, rmdirSync } from 'graceful-fs'
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  realpathSync,
+  rmdirSync
+} from 'graceful-fs'
 import { basename, dirname, join, resolve } from 'path'
 
 import {
@@ -341,6 +347,16 @@ interface InstallLocationsScanResult {
   numImportedItems?: number
 }
 
+function isSameFolder(known: string | undefined, folder: string) {
+  if (!known) return false
+  if (resolve(known) === resolve(folder)) return true
+  return (
+    existsSync(known) &&
+    existsSync(folder) &&
+    realpathSync(known) === realpathSync(folder)
+  )
+}
+
 // A folder installed by the itch.io app carries a butlerd receipt at
 // `.itch/receipt.json.gz`. For those we register the folder's parent as a
 // butlerd install location and run Install.Locations.Scan, which re-creates
@@ -383,13 +399,9 @@ async function adoptCaveFromScan(
     const caves = await client.call<FetchCavesResult>('Fetch.Caves', {
       filters: { gameId }
     })
-    const items = caves.items ?? []
-    const cave =
-      items.find(
-        (c) =>
-          c.installInfo?.installFolder &&
-          resolve(c.installInfo.installFolder) === resolve(path)
-      ) ?? (items.length === 1 ? items[0] : undefined)
+    const cave = caves.items?.find(({ installInfo }) =>
+      isSameFolder(installInfo?.installFolder, path)
+    )
     if (!cave) return false
 
     const upload = cave.upload ?? installInfo?.upload
@@ -869,27 +881,43 @@ async function moveInstall(
 
   await changeGameInstallPath(appName, movedPath)
 
-  // The butlerd cave still references the old folder. The moved folder
-  // keeps its `.itch/receipt.json.gz`, so drop the stale cave record (its
-  // files are gone from the old path, nothing gets deleted) and re-adopt
-  // via a location scan so updates keep working at the new path.
-  const caveId = getCaveId(appName)
-  if (caveId) {
-    try {
-      const client = await getClient()
-      await client.call('Uninstall.Perform', { caveId, hard: true })
-    } catch (err) {
-      warn(`itch.io moveInstall(${appName}): failed to drop stale cave:`, err)
-    }
-    delete cached.caveId
-    setLibraryInstallState(appName, true)
-    if (existsSync(join(movedPath, '.itch', 'receipt.json.gz'))) {
-      const platform =
-        (cached.install?.platform as InstallPlatform) ?? 'Windows'
-      await adoptCaveFromScan(appName, movedPath, platform, undefined)
-    }
-  }
+  // Offline it happens before the next update
+  await findCave(appName).catch((err) =>
+    warn(`itch.io moveInstall(${appName}): could not follow the move:`, err)
+  )
   return { status: 'done' }
+}
+
+/**
+ * butlerd remembers absolute folders and would change the old one after the
+ * game, or Zero's own folder with it, was moved. The game keeps its receipt,
+ * so a scan registers it again where it is now.
+ */
+async function findCave(appName: string): Promise<string | undefined> {
+  const info = getItchioLibraryGameInfo(appName)
+  const folder = info?.install?.install_path
+  if (!info?.caveId || !folder) return info?.caveId
+
+  const client = await getClient()
+  const { cave } = await client.call<FetchCaveResult>('Fetch.Cave', {
+    caveId: info.caveId
+  })
+  const known = cave?.installInfo?.installFolder
+  if (!known || isSameFolder(known, folder)) return info.caveId
+  if (!existsSync(join(folder, '.itch', 'receipt.json.gz'))) return undefined
+
+  const oldCaveId = info.caveId
+  const platform = info.install.platform ?? 'Windows'
+  if (!(await adoptCaveFromScan(appName, folder, platform, undefined))) {
+    throw new Error(`butler could not find ${info.title} in ${folder}`)
+  }
+  // Removes the folder too, which can belong to another copy of Zero
+  if (!existsSync(known)) {
+    await client
+      .call('Uninstall.Perform', { caveId: oldCaveId, hard: true })
+      .catch((err) => warn('itch.io: failed to drop a stale cave:', err))
+  }
+  return getCaveId(appName)
 }
 
 // Queue a butlerd operation against the EXISTING cave only, passing a
@@ -899,7 +927,6 @@ async function moveInstall(
 // was installed from, and reinstalls/updates into the same folder.
 async function performCaveOperation(
   appName: string,
-  caveId: string,
   reason: 'update' | 'reinstall',
   action: 'updating' | 'installing'
 ): Promise<InstallResult> {
@@ -922,6 +949,13 @@ async function performCaveOperation(
     logInfo(headline, LogPrefix.Itchio)
     logWriter.logInfo(headline)
 
+    const caveId = await findCave(appName)
+    if (!caveId) {
+      return {
+        status: 'error',
+        error: `butler did not install ${appName}; reinstall it instead`
+      }
+    }
     const client = await getClient()
     const { cave } = await client.call<FetchCaveResult>('Fetch.Cave', {
       caveId
@@ -963,18 +997,7 @@ async function repair(appName: string): Promise<ExecResult> {
   if (!cached?.is_installed) {
     return execFailure(`${appName} is not installed`)
   }
-  const caveId = getCaveId(appName)
-  if (!caveId) {
-    return execFailure(
-      `${appName} has no butlerd cave to repair from; reinstall instead`
-    )
-  }
-  const result = await performCaveOperation(
-    appName,
-    caveId,
-    'reinstall',
-    'installing'
-  )
+  const result = await performCaveOperation(appName, 'reinstall', 'installing')
   return result.status === 'error'
     ? execFailure(result.error ?? 'Repair failed')
     : { stdout: '', stderr: '', abort: result.status === 'abort' }
@@ -1001,15 +1024,10 @@ function removeEmptyWrapper(folder: string) {
 }
 
 async function uninstall(appName: string): Promise<ExecResult> {
-  const caveId = getCaveId(appName)
   const removeFromLibrary = async () => {
     await removeShortcuts(new ItchioGame(appName))
     await removeNonSteamGame(new ItchioGame(appName))
     forceUninstall(appName)
-  }
-  if (!caveId) {
-    await removeFromLibrary()
-    return { stdout: 'no cave', stderr: '' }
   }
   // butlerd installed into `<wrapper>/game-<id>/` and removes the slug
   // folder on hard uninstall, but leaves the wrapper directory behind.
@@ -1017,6 +1035,11 @@ async function uninstall(appName: string): Promise<ExecResult> {
   // ourselves after butlerd is done.
   const installPath = getItchioLibraryGameInfo(appName)?.install?.install_path
   try {
+    const caveId = await findCave(appName)
+    if (!caveId) {
+      await removeFromLibrary()
+      return { stdout: 'no cave', stderr: '' }
+    }
     const client = await getClient()
     await client.call('Uninstall.Perform', { caveId, hard: true })
     if (installPath) removeEmptyWrapper(dirname(installPath))
@@ -1032,15 +1055,11 @@ async function uninstall(appName: string): Promise<ExecResult> {
 }
 
 async function update(appName: string): Promise<InstallResult> {
-  const caveId = getCaveId(appName)
-  if (!caveId) {
-    return { status: 'error', error: `no cave for ${appName}` }
-  }
   const cached = getItchioLibraryGameInfo(appName)
   if (!cached?.is_installed) {
     return { status: 'error', error: `${appName} is not installed` }
   }
-  return performCaveOperation(appName, caveId, 'update', 'updating')
+  return performCaveOperation(appName, 'update', 'updating')
 }
 
 function forceUninstall(appName: string): void {
