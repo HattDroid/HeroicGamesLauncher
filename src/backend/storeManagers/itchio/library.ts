@@ -151,10 +151,10 @@ function gameToGameInfo(game: ItchioGame): ItchioGameInfo {
   }
 }
 
-function loadFromCache(): GameInfo[] {
-  const cached = libraryStore.get('library', [])
-  for (const g of cached) inMemoryLibrary.set(g.app_name, g)
-  return cached
+function loadFromCache() {
+  for (const game of libraryStore.get('library', [])) {
+    inMemoryLibrary.set(game.app_name, game)
+  }
 }
 
 /** After signing out only the installed games stay, they still work */
