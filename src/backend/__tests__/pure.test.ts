@@ -14,7 +14,11 @@ import {
   getPresetSearchRoots,
   getPresetWinePrefix
 } from 'backend/storeManagers/sideload/presets'
-import { replacePathPrefix, rootOf } from '../constants/portable'
+import {
+  macRootOf,
+  replacePathPrefix,
+  rootOf
+} from '../constants/portable'
 import {
   httpStatus,
   summarizeError,
@@ -36,6 +40,13 @@ describe('rootOf', () => {
     ['/zero_files/Zero', '/zero_files/Zero']
   ])('finds the folder of the data for %s', (program, root) => {
     expect(rootOf(program)).toBe(root)
+  })
+
+  it.each([
+    ['/Volumes/USB/Zero/Zero.app/Contents/MacOS', '/Volumes/USB/Zero'],
+    ['/Applications/Zero.app/Contents/MacOS', '/Users/me/data/Zero']
+  ])('finds the folder of the data on macOS for %s', (program, root) => {
+    expect(macRootOf(program, '/Users/me/data')).toBe(root)
   })
 })
 

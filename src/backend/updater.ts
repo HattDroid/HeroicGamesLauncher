@@ -1,15 +1,16 @@
 import { isAxiosError } from 'axios'
 import { createHash, verify } from 'crypto'
+import { app } from 'electron'
 import { existsSync, mkdirSync, renameSync } from 'graceful-fs'
 import { readFile, rm } from 'fs/promises'
 import i18next from 'i18next'
-import { join } from 'path'
+import { dirname, join } from 'path'
 
 import type { AppUpdate } from 'common/types'
 import { built } from 'common/build'
 import { REPO_URL } from 'common/utils'
 import { GlobalConfig } from './config'
-import { isWindows } from './constants/environment'
+import { isMac, isWindows } from './constants/environment'
 import { portableData, zeroExe } from './constants/portable'
 import { showDialogBoxModalAuto } from './dialog'
 import { addHandler, addListener, sendFrontendMessage } from './ipc'
@@ -23,10 +24,20 @@ MCowBQYDK2VwAyEATSyagoNjE6Znl3aUL9atcA2i5XlsVb7QbamXzfbG3Ps=
 `
 const DOWNLOADS = `${REPO_URL}/releases/latest/download`
 /** The signed description of a build, and the build itself */
-const [INFO_FILE, PROGRAM_FILE] = isWindows
-  ? ['update.json', 'Zero-Windows-Portable.zip']
-  : ['update-linux.json', 'Zero-Linux-Portable.tar.gz']
+const system =
+  (isWindows ? 'Windows' : isMac ? 'macOS' : 'Linux') +
+  (process.arch === 'arm64' ? '-ARM64' : isMac ? '-Intel' : '')
+const PROGRAM_FILE = `Zero-${system}-Portable.${isWindows ? 'zip' : 'tar.gz'}`
+// Without the system for Windows
+const INFO_FILE = `update-${system}.json`.toLowerCase().replace('-windows', '')
 const CHECK_MS = 12 * 60 * 60_000
+/**
+ * Puts the new Zero.app in place of the old one, which is given with the update
+ * folder. macOS has no starter that does this, so it runs once Zero has ended.
+ */
+const MAC_INSTALL = `cd "$1" && rm -rf old && mkdir old && mv "$2" old &&
+if mv ready/Zero.app "$2"; then rm -rf ready; else mv old/* "$2"; fi
+open "$2"`
 
 interface Build {
   version: string
@@ -157,7 +168,15 @@ export function initUpdater() {
   addListener('installAppUpdate', () => {
     if (update?.status === 'available') void download(folder)
     if (update?.status === 'ready') {
-      void handleExit({ execPath: zeroExe(), args: ['--update'] })
+      const bundle = join(dirname(app.getPath('exe')), '..', '..')
+      void handleExit(
+        isMac
+          ? {
+              execPath: '/bin/sh',
+              args: ['-c', MAC_INSTALL, 'sh', folder, bundle]
+            }
+          : { execPath: zeroExe(), args: ['--update'] }
+      )
     }
   })
 

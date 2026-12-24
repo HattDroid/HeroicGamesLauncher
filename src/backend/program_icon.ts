@@ -194,7 +194,8 @@ function toPng(image: Buffer, size: number) {
 }
 
 export function initProgramIcon(mainWindow: BrowserWindow) {
-  if (isMac) return mainWindow.setIcon(windowIcon)
+  // The icon belongs to the program there
+  if (isMac) return
 
   const update = () => {
     const { ico, images } = drawIcon(GlobalConfig.get().getSettings())

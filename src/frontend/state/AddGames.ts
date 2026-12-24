@@ -37,7 +37,6 @@ export const addFiles = async (paths: string[]) => {
 /** Opens the window for files that are dropped anywhere on Zero */
 export function useGameDrop() {
   useEffect(() => {
-    if (window.platform === 'darwin') return
     const onDrag = (event: DragEvent) => {
       const { types, files } = event.dataTransfer!
       if (!types.includes('Files')) return

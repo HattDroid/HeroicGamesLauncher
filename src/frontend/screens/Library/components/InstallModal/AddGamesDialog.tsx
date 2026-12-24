@@ -26,9 +26,10 @@ import {
   StoreAppField
 } from './SideloadDialog/steps/WindowsTarget'
 
-/** Whether it is a program or script made for Linux */
+/** Whether it is a program or script made for Linux or macOS */
 const isNative = (target: string) =>
-  /\.(sh|appimage|x86_64|x86)$/i.test(target) && !isLink(target)
+  /\.(app|sh|appimage|x86_64|x86)$/i.test(target) && !isLink(target)
+const nativePlatform = window.platform === 'darwin' ? 'Mac' : 'linux'
 
 /** Adds several games at once */
 export default function AddGamesDialog() {
@@ -74,7 +75,7 @@ export default function AddGamesDialog() {
         title: title.trim(),
         install: {
           executable: isLink(target) ? undefined : target,
-          platform: isNative(target) ? 'linux' : 'Windows'
+          platform: isNative(target) ? nativePlatform : 'Windows'
         },
         launchUrl: isLink(target) ? target : undefined,
         art_cover: cover,

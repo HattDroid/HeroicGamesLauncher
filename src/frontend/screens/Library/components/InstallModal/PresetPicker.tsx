@@ -233,17 +233,15 @@ export default function PresetPicker({ onSelectPreset, onCustom }: Props) {
       />
 
       <CustomEntry onSelect={onCustom} />
-      {window.platform !== 'darwin' && (
-        <Button
-          variant="secondary"
-          onClick={() => {
-            closeInstallGameModal()
-            addTargets([])
-          }}
-        >
-          {t('add-games.title')}
-        </Button>
-      )}
+      <Button
+        variant="secondary"
+        onClick={() => {
+          closeInstallGameModal()
+          addTargets([])
+        }}
+      >
+        {t('add-games.title')}
+      </Button>
 
       <div className="presetPicker__sectionHeader">
         <span>{t('sideload.presets.or-use-presets')}</span>

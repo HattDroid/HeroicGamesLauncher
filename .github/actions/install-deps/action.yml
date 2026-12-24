@@ -7,6 +7,10 @@ runs:
       with:
         runtime: node
         cache: true
+    # The updater compares it, so it is the same for every system
+    - name: Note the date of this version
+      run: echo "BUILT=$(git log -1 --format=%ct)" >> $GITHUB_ENV
+      shell: bash
     # A download can fail once in a while
     - name: Install packages
       run: pnpm install || pnpm install

@@ -17,6 +17,11 @@ here=$(cd "$(dirname "$0")" && pwd -P) || exit 1
 [ "$(basename "$here")" = zero_files ] ||
   fail "Put this file back in the zero_files folder of Zero and run it again."
 data=$(dirname "$here")/data
+
+# In the Applications folder Zero.app keeps its data in the user's folder
+if [ "$(uname)" = Darwin ] && [ ! -d "$(dirname "$here")/Zero.app" ]; then
+  data=$HOME/Library/Application\ Support/Zero/data
+fi
 dst=$data/heroic
 
 if [ $# -gt 0 ]; then

@@ -1760,7 +1760,7 @@ export async function callRunner(
       env: {
         ...process.env,
         // legendary and gogdl unpack a part of themselves into this folder
-        ...(isLinux && portableRoot && { XDG_CACHE_HOME: toolsCachePath }),
+        ...(!isWindows && portableRoot && { XDG_CACHE_HOME: toolsCachePath }),
         ...options?.env
       },
       signal: abortController.signal

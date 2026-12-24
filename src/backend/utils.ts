@@ -400,22 +400,14 @@ const splitPathAndName = (path: string) => ({
   bin: basename(path)
 })
 
-function archSpecificBinary(binaryName: string) {
-  // On Windows the helper binaries have .exe extension
-  if (process.platform === 'win32') binaryName += '.exe'
-
-  // Try to use the arch-native binary first, if that doesn't exist fall back to
-  // the x64 version (assume a compatibility layer like box64 is installed)
-  const archSpecificPath = join(
+const archSpecificBinary = (name: string) =>
+  join(
     publicDir,
     'bin',
     process.arch,
     process.platform,
-    binaryName
+    isWindows ? `${name}.exe` : name
   )
-  if (existsSync(archSpecificPath)) return archSpecificPath
-  return join(publicDir, 'bin', 'x64', process.platform, binaryName)
-}
 
 type HelperBinary = { dir: string; bin: string }
 

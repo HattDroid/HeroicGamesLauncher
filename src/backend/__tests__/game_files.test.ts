@@ -6,10 +6,13 @@ import { join } from 'path'
 import { readGameFiles } from '../storeManagers/sideload/game_files'
 
 jest.mock('electron', () => ({ shell: { readShortcutLink: jest.fn() } }))
-const mockEnvironment = { isWindows: true }
+const mockEnvironment = { isWindows: true, isMac: false }
 jest.mock('backend/constants/environment', () => ({
   get isWindows() {
     return mockEnvironment.isWindows
+  },
+  get isMac() {
+    return mockEnvironment.isMac
   }
 }))
 
@@ -29,13 +32,21 @@ describe('readGameFiles', () => {
   })
 
   it('knows the programs of each system', async () => {
-    const paths = ['/a/a.exe', '/a/b.lnk', '/a/c.sh', '/a/d.AppImage']
+    const paths = [
+      '/a/a.exe',
+      '/a/b.lnk',
+      '/a/c.sh',
+      '/a/d.AppImage',
+      '/a/e.app'
+    ]
     const targets = async () =>
       (await readGameFiles(paths)).map(({ title }) => title).join('')
     expect(await targets()).toBe('ab')
     mockEnvironment.isWindows = false
     expect(await targets()).toBe('acd')
-    mockEnvironment.isWindows = true
+    mockEnvironment.isMac = true
+    expect(await targets()).toBe('ace')
+    Object.assign(mockEnvironment, { isWindows: true, isMac: false })
   })
 
   it('reads the address of a link', async () => {

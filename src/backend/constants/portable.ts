@@ -12,8 +12,7 @@ import { basename, dirname, join, parse } from 'path'
 // every module doing that imports it.
 
 const isWindows = process.platform === 'win32'
-const isPortable =
-  (isWindows || process.platform === 'linux') && Boolean(app?.isPackaged)
+const isMac = process.platform === 'darwin'
 
 /** The folder people see. The program itself is in `zero_files` inside it */
 export const rootOf = (programFolder: string) =>
@@ -21,14 +20,26 @@ export const rootOf = (programFolder: string) =>
     ? dirname(programFolder)
     : programFolder
 
+/** The same for `Zero.app/Contents/MacOS`. Programs keep no data next to them
+ * in the Applications folder, so there it is the usual one of the user. */
+export function macRootOf(programFolder: string, userFolder: string) {
+  const folder = join(programFolder, '..', '..', '..')
+  return basename(folder) === 'Applications' ? join(userFolder, 'Zero') : folder
+}
+
+function findRoot() {
+  const programFolder = dirname(app.getPath('exe'))
+  return isMac
+    ? macRootOf(programFolder, app.getPath('appData'))
+    : rootOf(programFolder)
+}
+
 /** Folder containing the starter, or null in development and tests */
-export const portableRoot = isPortable
-  ? rootOf(dirname(app.getPath('exe')))
-  : null
+export const portableRoot = app?.isPackaged ? findRoot() : null
 
 /** The program for shortcuts to start, which an update keeps in its place */
 export const zeroExe = () =>
-  portableRoot
+  portableRoot && !isMac
     ? join(portableRoot, isWindows ? 'Zero.exe' : 'Zero')
     : app.getPath('exe')
 
@@ -120,6 +131,12 @@ function followMovedRoot(root: string, data: string) {
 
 if (portableRoot && portableData) {
   try {
+    // macOS runs downloaded programs from a random folder that is read-only
+    if (portableRoot.includes('/AppTranslocation/')) {
+      throw new Error(
+        'macOS blocks downloaded programs. Open Terminal and enter this, with the folder of Zero at the end:\n\nxattr -dr com.apple.quarantine '
+      )
+    }
     const userData = join(portableData, 'heroic')
     mkdirSync(userData, { recursive: true })
     followMovedRoot(portableRoot, portableData)

@@ -16,7 +16,7 @@ export const flatpakHome =
 export const appFolder = join(configFolder, 'heroic')
 export const userDataPath = app.getPath('userData')
 export const toolsPath = join(appFolder, 'tools')
-/** For programs on Linux, which use the home folder otherwise */
+/** For programs on Linux and macOS, which use the home folder otherwise */
 export const toolsCachePath = join(toolsPath, 'cache')
 export const runtimePath = join(toolsPath, 'runtimes')
 export const defaultUmuPath = join(runtimePath, 'umu', 'umu_run.py')

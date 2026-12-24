@@ -1,5 +1,5 @@
 // Runs the packaged app the way a user would, from a folder that was "moved".
-// Usage: node test-portable-linux.mjs <tar.gz>
+// For Linux and macOS. Usage: node test-portable-unix.mjs <tar.gz>
 import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import {
   cpSync,
@@ -8,7 +8,9 @@ import {
   readdirSync,
   readFileSync,
   readlinkSync,
+  realpathSync,
   rmSync,
+  symlinkSync,
   writeFileSync
 } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
@@ -16,9 +18,10 @@ import { join } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 
 const packed = process.argv[2]
-const root = join(tmpdir(), 'moved here (1)', 'Zero')
+const isMac = process.platform === 'darwin'
+const root = join(realpathSync(tmpdir()), 'moved here (1)', 'Zero')
 const data = join(root, 'data')
-const zero = join(root, 'Zero')
+const zero = join(root, isMac ? 'Zero.app/Contents/MacOS/Zero' : 'Zero')
 
 // Annotations are readable on the run page without opening the log
 const note = (kind, text) =>
@@ -28,6 +31,15 @@ const note = (kind, text) =>
 
 /** Every process of this copy, with its command line */
 function processes(type = '') {
+  if (isMac) {
+    const list = execFileSync('ps', ['-axwwo', 'pid=,args='], {
+      encoding: 'utf-8'
+    })
+    return [...list.matchAll(/^ *(\d+) (.*)$/gm)]
+      .map(([, pid, command]) => ({ pid: Number(pid), command }))
+      .filter(({ command }) => command.startsWith(root))
+      .filter(({ command }) => command.includes(type))
+  }
   return readdirSync('/proc')
     .filter((name) => /^\d+$/.test(name))
     .flatMap((pid) => {
@@ -121,8 +133,9 @@ async function stop() {
 
 mkdirSync(root, { recursive: true })
 execFileSync('tar', ['-xf', packed, '-C', root])
-if (readdirSync(root).join() !== 'Zero,zero_files') {
-  fail(`Not only Zero and zero_files: ${readdirSync(root)}`)
+const parts = `${isMac ? 'Zero.app' : 'Zero'},zero_files`
+if (readdirSync(root).join() !== parts) {
+  fail(`Not only ${parts}: ${readdirSync(root)}`)
 }
 const size = execFileSync('du', ['-sm', root], { encoding: 'utf-8' })
 note('notice', `${size.split('\t')[0]} MB unpacked`)
@@ -153,7 +166,7 @@ writeFileSync(
         title: 'CI sh',
         install: {
           executable: '/old place/Zero/Games/my game (test)/start game.sh',
-          platform: 'linux',
+          platform: isMac ? 'Mac' : 'linux',
           is_dlc: false
         },
         art_cover: '',
@@ -164,6 +177,8 @@ writeFileSync(
     ]
   })
 )
+// What a crash on another computer leaves behind
+symlinkSync('another-computer-1', join(data, 'heroic', 'SingletonLock'))
 /** Every start adds a line with the number of interface processes */
 const starts = () =>
   existsSync(marker) ? readFileSync(marker, 'utf-8').trim().split('\n') : []
@@ -188,8 +203,13 @@ note(
   'notice',
   `ok  interface runs, sandbox: ${sandbox ? 'not allowed here' : 'on'}`
 )
-const unpacked = join(root, 'zero_files/resources/app.asar.unpacked')
-const tools = join(unpacked, 'build/bin/x64/linux')
+const tools = join(
+  root,
+  isMac ? 'Zero.app/Contents/Resources' : 'zero_files/resources',
+  'app.asar.unpacked/build/bin',
+  process.arch,
+  process.platform
+)
 const names = ['legendary', 'gogdl', 'nile', 'comet', 'aurelia', 'butler']
 for (const name of names) {
   const flag = name === 'butler' ? '-V' : '--version'
@@ -233,33 +253,50 @@ note('notice', 'ok  interface ends before the game and comes back after it')
 const ready = join(data, 'update', 'ready')
 mkdirSync(ready, { recursive: true })
 execFileSync('tar', ['-xf', packed, '-C', ready])
-writeFileSync(join(ready, 'zero_files', 'updated.txt'), '')
-const updated = join(root, 'zero_files', 'updated.txt')
-start()
-await sleep(4000)
-if (existsSync(updated)) fail('the update did not wait for Zero to end')
-start('--update', '--remote-debugging-port=9333')
-await sleep(1500)
-killAll()
+const mark = isMac ? 'Zero.app/updated.txt' : 'zero_files/updated.txt'
+writeFileSync(join(ready, mark), '')
+const updated = join(root, mark)
+if (isMac) {
+  // Zero has to find the new version when it starts
+  await stop()
+  start('--remote-debugging-port=9333')
+  await showsGames('before the update')
+  await inInterface('window.api.installAppUpdate()')
+} else {
+  start()
+  await sleep(4000)
+  if (existsSync(updated)) fail('the update did not wait for Zero to end')
+  start('--update', '--remote-debugging-port=9333')
+  await sleep(1500)
+  killAll()
+}
 await waitFor(30, 'the update was not put in place', () => existsSync(updated))
-await showsGames('after the update')
+if (isMac) {
+  await waitFor(60, 'Zero does not start after it', () => renderers() > 0)
+} else {
+  await showsGames('after the update')
+}
 await stop()
 note('notice', 'ok  an update waits for Zero to end and keeps the data')
 
 // 6. The import script, with a made up home folder
 const home = join(tmpdir(), 'fake home')
-const store = join(home, '.config/heroic/store')
+const heroic = isMac ? 'Library/Application Support/heroic' : '.config/heroic'
+const store = join(home, heroic, 'store')
 mkdirSync(store, { recursive: true })
 writeFileSync(
   join(store, 'config.json'),
-  JSON.stringify({ icon: `${home}/.config/heroic/icons/a.png` })
+  JSON.stringify({ icon: `${home}/${heroic}/icons/a.png` })
 )
 const copy = join(tmpdir(), 'import (1)')
 mkdirSync(copy)
-cpSync(zero, join(copy, 'Zero'))
+mkdirSync(join(copy, isMac ? 'Zero.app' : 'Zero'))
 mkdirSync(join(copy, 'zero_files'))
-const script = join(copy, 'zero_files', 'import-from-heroic_linux_macos.sh')
-cpSync(join(root, 'zero_files', 'import-from-heroic_linux_macos.sh'), script)
+const scriptName = isMac
+  ? 'import-from-heroic_macos.command'
+  : 'import-from-heroic_linux_macos.sh'
+const script = join(copy, 'zero_files', scriptName)
+cpSync(join(root, 'zero_files', scriptName), script)
 // An ended process stays in the list until this script has noticed its end
 await waitFor(
   20,
@@ -279,8 +316,31 @@ if (JSON.parse(imported).icon !== join(copy, 'data/heroic/icons/a.png')) {
 }
 note('notice', 'ok  settings of Heroic are imported')
 
-// 7. Nothing written outside the folder
-const leaks = ['.config', '.cache', '.local/share', '.local/state', '.']
+// 7. A folder that cannot be used gives a message
+if (!isMac) {
+  const broken = join(tmpdir(), 'broken')
+  mkdirSync(broken)
+  cpSync(zero, join(broken, 'Zero'))
+  writeFileSync(join(broken, 'data'), '')
+  const { stderr } = spawnSync(join(broken, 'Zero'), {
+    encoding: 'utf-8',
+    timeout: 5000
+  })
+  if (!stderr.includes('cannot use this folder')) fail(`no message: ${stderr}`)
+  note('notice', 'ok  a folder that cannot be used gives a message')
+}
+
+// 8. Nothing written outside the folder
+const leaks = [
+  '.config',
+  '.cache',
+  '.local/share',
+  '.local/state',
+  'Library/Application Support',
+  'Library/Caches',
+  'Library/Logs',
+  '.'
+]
   .map((folder) => join(homedir(), folder))
   .filter((folder) => existsSync(folder))
   .flatMap((folder) => readdirSync(folder).map((name) => join(folder, name)))

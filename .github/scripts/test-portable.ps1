@@ -175,7 +175,7 @@ if ($Part -eq 'start') {
 if ($Part -eq 'launch') {
   # A link whose game Zero did not start: it is found, waited for and stopped
   Add-Content "$game\form.cs" 'using System.Windows.Forms; class P { static void Main() { var f = new Form { TopMost = true, Text = "game" }; f.Shown += (s, e) => f.Activate(); Application.Run(f); } }'
-  & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /reference:System.Windows.Forms.dll "/out:$game\linked game.exe" "$game\form.cs"
+  & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe /reference:System.Windows.Forms.dll "/out:$game\linked game.exe" "$game\form.cs"
   New-Item -Force 'HKCU:\Software\Classes\zerotest\shell\open\command' -Value "`"$game\linked game.exe`"" | Out-Null
   New-ItemProperty 'HKCU:\Software\Classes\zerotest' 'URL Protocol' -Value '' | Out-Null
   Invoke-Interface "window.api.launch({ appName: 'ci-link', runner: 'sideload' })"

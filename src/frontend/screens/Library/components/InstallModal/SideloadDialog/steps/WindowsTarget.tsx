@@ -6,11 +6,16 @@ import { TextInputWithIconField } from 'frontend/components/UI/fields'
 
 import type { StoreApp } from 'common/types'
 
+const NATIVE_FILES: Partial<Record<NodeJS.Platform, string[]>> = {
+  win32: ['lnk'],
+  darwin: ['app', 'sh']
+}
+
 export const GAME_FILTERS = [
   {
     name: 'Programs, scripts and shortcuts',
     extensions: ['exe', 'bat', 'cmd', 'url', 'msi'].concat(
-      window.platform === 'win32' ? 'lnk' : ['sh', 'AppImage', 'x86_64', 'x86']
+      NATIVE_FILES[window.platform] ?? ['sh', 'AppImage', 'x86_64', 'x86']
     )
   },
   { name: 'All', extensions: ['*'] }

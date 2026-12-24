@@ -1,23 +1,26 @@
 // Writes the files that tell installed versions about this build. They only
 // accept them with a signature of the private key in UPDATE_KEY.
+import { execFileSync } from 'child_process'
 import { createHash, createPublicKey, sign } from 'crypto'
-import { readFileSync, writeFileSync } from 'fs'
+import { readdirSync, readFileSync, writeFileSync } from 'fs'
 
-const { UPDATE_KEY, BUILT } = process.env
+const { UPDATE_KEY } = process.env
 if (UPDATE_KEY) {
   const key = createPublicKey(UPDATE_KEY).export({ type: 'spki', format: 'pem' })
   if (!readFileSync('src/backend/updater.ts', 'utf-8').includes(key)) {
     throw new Error('UPDATE_KEY does not belong to the key in updater.ts')
   }
   const { version } = JSON.parse(readFileSync('package.json', 'utf-8'))
-  const builds = {
-    'update.json': 'Zero-Windows-Portable.zip',
-    'update-linux.json': 'Zero-Linux-Portable.tar.gz'
-  }
-  for (const [name, file] of Object.entries(builds)) {
+  // The date that install-deps gave to the builds
+  const built = Number(execFileSync('git', ['log', '-1', '--format=%ct']))
+  for (const file of readdirSync('dist')) {
+    const system = /^Zero-(.+)-Portable\.(zip|tar\.gz)$/.exec(file)?.[1]
+    if (!system) continue
+    // The same name as in updater.ts
+    const name = `update-${system}.json`.toLowerCase().replace('-windows', '')
     const hash = createHash('sha256').update(readFileSync(`dist/${file}`))
     const sha256 = hash.digest('hex')
-    const info = JSON.stringify({ version, built: Number(BUILT), sha256 })
+    const info = JSON.stringify({ version, built, sha256 })
     const signature = sign(null, Buffer.from(info), UPDATE_KEY)
     writeFileSync(
       `dist/${name}`,
