@@ -35,9 +35,21 @@ build it. The website in `docs` is not counted.
 
 </dd></dl>
 
-## Differences from Heroic
+## New in Zero
 
 <dl><dd>
+
+- **Frees its memory before your game starts.** Minimized, it uses 85% less than Heroic.
+- **Truly portable.** One folder, nothing to install, and it can move to another drive.
+- **Starts anything Windows can start:** programs, scripts, shortcuts, links and Microsoft
+	Store apps.
+- **Knows when the real game ends,** also behind a script or another launcher, so the
+	playtime and the Stop button work.
+- **Shows the games you can keep for free right now,** and can tell you about new ones.
+- **Adds many games at once.** Drop them on the window, and Zero looks for the covers.
+- **Turns pages with a controller,** in the library and in console mode.
+- Controller battery in console mode, a launch delay, three logos, a program icon in any
+	colour, and a sidebar that stays out of the way
 
 <details>
 	<summary><b>Performance: memory and video memory are freed before your game starts</b></summary>
@@ -92,20 +104,41 @@ write their own saves and settings to the Windows profile.
 </details>
 
 <details>
-	<summary><b>More room: the sidebar floats</b></summary>
+	<summary><b>Start anything Windows can start</b></summary>
 
 <dl><dd>
 
-Only a slim strip of icons takes up space. The sidebar opens over the page when you
-point at it, or reach it with the keyboard or a controller. Click the pin at its top
-to keep it open next to the page.
+- Add a game by its program, script, shortcut or link, such as
+	`uplay://launch/16232/1`, or pick an installed Microsoft Store app from a list. It all
+	fits on one page.
+- Drop shortcuts, programs or scripts anywhere on Zero to add many games at once. Zero
+	looks for their covers.
+- When a link, script or launcher starts the game, Zero finds the running game, stays
+	out of the way until it ends, counts the playtime, and Stop ends it.
+- If Zero waits for the wrong program, enter the right one in the settings of the game,
+	under **Advanced**.
+- A launch delay in seconds, for all games or for a single one.
 
 </dd></dl>
 
 </details>
 
 <details>
-	<summary><b>Console mode: controller battery, and it can remember where you were</b></summary>
+	<summary><b>Free games from Epic, GOG, Humble and Steam</b></summary>
+
+<dl><dd>
+
+The Free Games & Deals page lists the games you can keep for free right now. Zero can
+also tell you when there is a new one: choose the stores in the general settings. The
+list comes from [GamerPower](https://www.gamerpower.com). The number in the sidebar counts
+the games that are new since you last looked and not in your library yet.
+
+</dd></dl>
+
+</details>
+
+<details>
+	<summary><b>Console mode and controllers</b></summary>
 
 <dl><dd>
 
@@ -121,37 +154,27 @@ to keep it open next to the page.
 </details>
 
 <details>
-	<summary><b>Starts anything Windows can start, and knows when the game ends</b></summary>
+	<summary><b>Your own look, and more room</b></summary>
 
 <dl><dd>
 
-- Add a game by its program, script, shortcut or link, such as
-	`uplay://launch/16232/1`, or pick an installed Microsoft Store app from a list. It all
-	fits on one page.
-- Drop shortcuts, programs or scripts anywhere on Zero to add many games at once. Zero
-	looks for their covers.
-- When a link, script or launcher starts the game, Zero finds the running game, stays
-	out of the way until it ends, counts the playtime, and Stop ends it.
-- If Zero waits for the wrong program, enter the right one in the settings of the game,
-	under **Advanced**.
+- Three logos to choose from: worn, clean and cut.
+- The program icon in any colour, on a dark or a light tile. The window, the taskbar and
+	the tray follow at once, `Zero.exe` at the next start.
+- The Zero Red theme, next to the ones from Heroic.
+- The sidebar is only a slim strip of icons. It opens over the page when you point at it,
+	or reach it with the keyboard or a controller. Click the pin at its top to keep it
+	open next to the page.
 
 </dd></dl>
 
 </details>
 
-<details>
-	<summary><b>Free games: Epic, GOG, Humble and Steam</b></summary>
-
-<dl><dd>
-
-The Free Games & Deals page lists the games you can keep for free right now. Zero can
-also tell you when there is a new one: choose the stores in the general settings. The
-list comes from [GamerPower](https://www.gamerpower.com). The number in the sidebar counts
-the games that are new since you last looked and not in your library yet.
-
 </dd></dl>
 
-</details>
+## Fixed, leaner and removed
+
+<dl><dd>
 
 <details>
 	<summary><b>Fixes: .bat games, the Stop button, moving games and more</b></summary>
