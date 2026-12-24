@@ -1,6 +1,5 @@
 import {
   KeyboardEvent,
-  useCallback,
   useContext,
   useEffect,
   useMemo,
@@ -58,10 +57,10 @@ export default function SettingsSearch({ onSelect }: Props) {
     setActiveIndex(0)
   }
 
-  const handleInputChanged = useCallback((value: string) => {
+  const handleInputChanged = (value: string) => {
     setQuery(value)
     setActiveIndex(0)
-  }, [])
+  }
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (!query) return
