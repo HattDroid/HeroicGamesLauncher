@@ -183,9 +183,7 @@ the games that are new since you last looked and not in your library yet.
 
 </details>
 
-</dd></dl>
-
-## Heroic fixed, leaner and trimmed down from the extra weight
+### Heroic fixed, leaner and trimmed down from the extra weight
 
 <dl><dd>
 
@@ -274,6 +272,8 @@ the games that are new since you last looked and not in your library yet.
 </dd></dl>
 
 </details>
+
+</dd></dl>
 
 </dd></dl>
 
