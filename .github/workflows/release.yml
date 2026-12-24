@@ -55,6 +55,8 @@ jobs:
   windows:
     runs-on: windows-2025
     timeout-minutes: 45
+    outputs:
+      built: ${{ steps.build.outputs.built }}
     steps:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/install-deps
@@ -62,10 +64,11 @@ jobs:
         if: github.ref_type == 'tag'
         run: pnpm codecheck
       - name: Build
+        id: build
         shell: pwsh
         run: |
           $env:BUILT = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
-          "BUILT=$env:BUILT" >> $env:GITHUB_ENV
+          "built=$env:BUILT" >> $env:GITHUB_OUTPUT
           pnpm dist:win
       - name: Put the program files in their own folder
         shell: pwsh
@@ -101,13 +104,26 @@ jobs:
           path: dist/Zero-Windows-Portable.7z*
           compression-level: 0
           if-no-files-found: error
+
+  # Runs none of the installed packages, since it can read the signing key
+  publish:
+    if: github.ref_type == 'tag'
+    needs: [tests, code, windows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          path: dist
+          merge-multiple: true
       - name: Sign for the updater
-        if: github.ref_type == 'tag'
         env:
           UPDATE_KEY: ${{ secrets.UPDATE_KEY }}
+          BUILT: ${{ needs.windows.outputs.built }}
         run: node .github/scripts/sign-update.mjs
       - name: Publish release
-        if: github.ref_type == 'tag'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
