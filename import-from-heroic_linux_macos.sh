@@ -1,6 +1,7 @@
 #!/bin/sh
 # Copies your data from an installed Heroic into this Zero folder, on Linux and
-# macOS. Heroic itself is only read. Run it in a terminal:
+# macOS. Heroic itself is only read. Double-click it on macOS, or run it in a
+# terminal:
 #   sh import-from-heroic_linux_macos.sh [folder with the Heroic data]
 set -u
 export LC_ALL=C

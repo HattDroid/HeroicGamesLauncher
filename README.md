@@ -2,7 +2,7 @@
 
 From hero to Zero: the launcher that aims to take nothing from your games.
 
-A portable game launcher for Windows and Linux that gets out of the way when you play.
+A portable game launcher for Windows, Linux and macOS that gets out of the way when you play.
 
 It started as a fork of
 [Heroic Games Launcher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher)
@@ -284,8 +284,6 @@ the games that are new since you last looked and not in your library yet.
 - The Community section of the sidebar: documentation, Discord and donations
 - Usage statistics, and the GOG affiliate link. The Free Games & Deals page still uses Heroic's
 	affiliate links to Humble and Green Man Gaming, and says so.
-- macOS, Windows ARM and Linux ARM builds. They are not built right now, but will be
-	eventually.
 
 </dd></dl>
 
@@ -305,14 +303,29 @@ the games that are new since you last looked and not in your library yet.
 <dl><dd>
 
 1. Download the file for your system from the
-	[releases page](https://github.com/HattDroid/ZeroGameLauncher/releases). It is
-	`Zero-Windows-Portable` or `Zero-Linux-Portable`, macOS will follow.
+	[releases page](https://github.com/HattDroid/ZeroGameLauncher/releases):
+
+	| System | File |
+	|---|---|
+	| Windows | `Zero-Windows-Portable` |
+	| Windows on ARM, such as Snapdragon | `Zero-Windows-ARM64-Portable` |
+	| Linux | `Zero-Linux-Portable` |
+	| Linux on ARM | `Zero-Linux-ARM64-Portable` |
+	| Mac with an Apple chip (M1 or newer) | `Zero-macOS-ARM64-Portable` |
+	| Mac with an Intel chip | `Zero-macOS-Intel-Portable` |
+
 2. Unpack it into a folder of its own, anywhere writable, a USB drive included. On Linux
 	the drive needs a Linux file system such as ext4, for the games that run with Wine.
 	Epic and GOG need Python 3 there, and Steam and GOG Galaxy need Ubuntu 24.04 or a
 	system that is as new (glibc 2.39).
-3. Start Zero from that folder, with `Zero.exe` on Windows and `Zero` on Linux. It is
-	not signed, so Windows may show a warning the first time.
+3. Only on macOS: open Terminal, enter `xattr -dr com.apple.quarantine ` with a space at
+	the end, drag the folder of Zero into the window and press Enter. Apple blocks programs
+	that did not pay for its certificate, and this allows Zero.
+4. Start Zero from that folder: `Zero.exe` on Windows, `Zero` on Linux, `Zero.app` on
+	macOS. It is not signed, so Windows may show a warning the first time.
+
+The macOS and ARM builds are new. They pass the automatic tests, but nobody has played
+real games with them yet.
 
 </dd></dl>
 
@@ -338,7 +351,7 @@ and library. Delete it and they are gone.
 
 | In your folder | What it is | When you update |
 |---|---|---|
-| `Zero.exe`, or `Zero` on Linux | Starts the launcher | Replace |
+| `Zero.exe`, `Zero` on Linux, `Zero.app` on macOS | Starts the launcher | Replace |
 | `zero_files` | The launcher itself | Replace |
 | `data` | Your logins, settings and library | **Keep** |
 | `Games` | Your installed games | **Keep** |
@@ -351,6 +364,9 @@ and library. Delete it and they are gone.
 
 Coming from a version without `zero_files`? Delete everything in the folder except
 `data`, `Games` and your own files first.
+
+If you put `Zero.app` into the Applications folder of macOS, `data` and `Games` are in
+`~/Library/Application Support/Zero` instead.
 
 </dd></dl>
 
@@ -370,16 +386,14 @@ Coming from a version without `zero_files`? Delete everything in the folder exce
 **It is fully automated: run one script, once, and you are done.** Nothing to copy,
 edit or set up by hand.
 
-Quit Heroic from the tray icon, then run the script for your system. Both are made for
+Quit Heroic from the tray icon, then run the script for your system. It is in
 the `zero_files` folder:
 
 | System | Script | How to run it | Copies from |
 |---|---|---|---|
 | Windows | `import-from-heroic_windows.bat` | Double-click it | `%APPDATA%\heroic` |
 | Linux | `import-from-heroic_linux_macos.sh` | `sh import-from-heroic_linux_macos.sh` | `~/.config/heroic`, or the Flatpak's folder |
-| macOS | `import-from-heroic_linux_macos.sh` | `sh import-from-heroic_linux_macos.sh` | `~/Library/Application Support/heroic` |
-
-The macOS part is ready for when Zero is available there.
+| macOS | `import-from-heroic_macos.command` | Double-click it | `~/Library/Application Support/heroic` |
 
 It copies your Heroic logins, settings, library and playtime into Zero's `data` folder,
 and corrects the saved paths. It shows what it copies, from where and to where.
