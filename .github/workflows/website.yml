@@ -1,0 +1,30 @@
+# Puts page.zip from the release "website" online, the page is not in the repo
+name: Website
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  website:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Get the page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download website --pattern page.zip --repo "$GITHUB_REPOSITORY"
+          unzip page.zip -d page
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: page
+      - uses: actions/deploy-pages@v5
+        id: deploy
