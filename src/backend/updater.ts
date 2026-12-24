@@ -55,9 +55,28 @@ function setUpdate(changed: AppUpdate) {
   sendFrontendMessage('appUpdate', changed)
 }
 
+/** A slow connection gets more than one chance */
+export async function keepTrying<T>(
+  action: () => Promise<T>,
+  tries = 6,
+  pauseMs = 5000
+): Promise<T> {
+  for (; ; tries--) {
+    try {
+      return await action()
+    } catch (error) {
+      if (tries <= 1) throw error
+      logWarning(['Trying again:', error], LogPrefix.Backend)
+      await new Promise((resolve) => setTimeout(resolve, pauseMs))
+    }
+  }
+}
+
 const fetchBuild = async () => {
-  const { data } = await axiosClient.get<SignedBuild>(
-    `${DOWNLOADS}/update.json`
+  const { data } = await keepTrying(() =>
+    axiosClient.get<SignedBuild>(`${DOWNLOADS}/update.json`, {
+      timeout: 30_000
+    })
   )
   return readBuild(data)
 }
@@ -81,12 +100,14 @@ async function download(folder: string) {
     const { version, sha256 } = await fetchBuild()
     await rm(folder, { recursive: true, force: true })
     mkdirSync(unpacked, { recursive: true })
-    await downloadFile({
-      url: `${DOWNLOADS}/Zero-Windows-Portable.zip`,
-      dest: zip,
-      progressCallback: (bytes, speed, percent) =>
-        setUpdate({ status: 'downloading', percent: Math.floor(percent) })
-    })
+    await keepTrying(() =>
+      downloadFile({
+        url: `${DOWNLOADS}/Zero-Windows-Portable.zip`,
+        dest: zip,
+        progressCallback: (bytes, speed, percent) =>
+          setUpdate({ status: 'downloading', percent: Math.floor(percent) })
+      })
+    )
     const hash = createHash('sha256').update(await readFile(zip))
     if (hash.digest('hex') !== sha256) {
       throw new Error('The downloaded file is not the signed one')
@@ -109,7 +130,7 @@ async function download(folder: string) {
     setUpdate({ status: 'available' })
     showDialogBoxModalAuto({
       title: i18next.t('app-update.failed'),
-      message: String(error),
+      message: i18next.t('app-update.failed-message'),
       type: 'ERROR'
     })
   }

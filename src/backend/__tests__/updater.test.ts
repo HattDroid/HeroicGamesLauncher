@@ -1,5 +1,5 @@
 import { generateKeyPairSync, sign } from 'crypto'
-import { readBuild } from '../updater'
+import { keepTrying, readBuild } from '../updater'
 
 jest.mock('../logger')
 jest.mock('../config')
@@ -12,6 +12,18 @@ const newKeys = () =>
   })
 
 describe('updater', () => {
+  it('tries again when the connection fails', async () => {
+    const action = jest
+      .fn()
+      .mockRejectedValueOnce(new Error('timeout'))
+      .mockResolvedValueOnce('done')
+    await expect(keepTrying(action, 2, 0)).resolves.toBe('done')
+
+    action.mockReset().mockRejectedValue(new Error('timeout'))
+    await expect(keepTrying(action, 3, 0)).rejects.toThrow('timeout')
+    expect(action).toHaveBeenCalledTimes(3)
+  })
+
   const { publicKey, privateKey } = newKeys()
   const build = { version: '0.5.0', built: 1, sha256: 'abc' }
   const info = JSON.stringify(build)
