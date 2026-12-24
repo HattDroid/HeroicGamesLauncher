@@ -266,6 +266,24 @@ describe('replacePathPrefix', () => {
     ).toBe(json('file:///F:/C%23/data/a.png'))
   })
 
+  it('moves into a folder inside the old one', () => {
+    expect(
+      replacePathPrefix(json('E:\\Games\\A'), 'E:\\Games', 'E:\\Games\\Zero')
+    ).toBe(json('E:\\Games\\Zero\\A'))
+  })
+
+  it('moves paths on Linux', () => {
+    expect(
+      replacePathPrefix(json('/home/zoé/Zero/A'), '/home/zoé', '/mnt/usb')
+    ).toBe(json('/mnt/usb/Zero/A'))
+    expect(
+      replacePathPrefix('"/home/zo\\u00e9/Zero/A"', '/home/zoé', '/mnt/usb')
+    ).toBe('"/mnt/usb/Zero/A"')
+    expect(
+      replacePathPrefix(json('file:///home/a/b.png'), '/home/a', '/mnt')
+    ).toBe(json('file:///mnt/b.png'))
+  })
+
   it('leaves similar folders alone', () => {
     const other = json('E:\\Heroic Games\\A')
     expect(replacePathPrefix(other, 'E:\\Heroic', 'F:\\H')).toBe(other)

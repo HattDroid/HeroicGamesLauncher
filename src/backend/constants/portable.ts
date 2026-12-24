@@ -51,24 +51,31 @@ const skippedFolders = new Set([
  * @param from Folder to replace, `E:` for a whole drive
  */
 export function replacePathPrefix(text: string, from: string, to: string) {
-  const strip = (path: string) => path.replace(/[\\/]+$/, '')
-  const escaped = (path: string) => path.replaceAll('\\', '\\\\') + '\\\\'
+  const slashes = (path: string) => path.replaceAll('\\', '/')
   const forms: ((path: string) => string)[] = [
-    escaped,
-    // The Python helpers write non-ASCII characters as \uXXXX
-    (path) =>
-      escaped(path).replace(
-        /[^\x20-\x7e]/g,
-        (char) => '\\u' + char.charCodeAt(0).toString(16).padStart(4, '0')
-      ),
-    (path) => path.replaceAll('\\', '/') + '/',
+    (path) => `${path.replaceAll('\\', '\\\\')}\\\\`,
+    (path) => `${slashes(path)}/`,
     // Pictures are stored as addresses
     (path) =>
-      `file:///${encodeURI(path.replaceAll('\\', '/')).replaceAll('#', '%23')}/`
+      `file:///${encodeURI(slashes(path).replace(/^\//, '')).replaceAll('#', '%23')}/`
   ]
+  // The Python helpers write non-ASCII characters as \uXXXX
+  const asciiOnly = (path: string) =>
+    path.replace(
+      /[^\x20-\x7e]/g,
+      (char) => '\\u' + char.charCodeAt(0).toString(16).padStart(4, '0')
+    )
+
+  // Most forms are the same for both ways, and `to` can be inside of `from`
+  const replacements = new Map<string, string>()
   for (const form of forms) {
-    const replacement = `"${form(strip(to))}`
-    text = text.replaceAll(`"${form(strip(from))}`, () => replacement)
+    const [old, moved] = [from, to].map((path) =>
+      form(path.replace(/[\\/]+$/, ''))
+    )
+    replacements.set(asciiOnly(old), asciiOnly(moved)).set(old, moved)
+  }
+  for (const [old, moved] of replacements) {
+    text = text.replaceAll(`"${old}`, () => `"${moved}`)
   }
   return text
 }
