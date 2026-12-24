@@ -15,7 +15,7 @@ Less memory in use while you play, TRULY portable with nothing to install and ex
 
 <img src="docs/screenshot.jpg" alt="The library of Zero Game Launcher">
 
-**[Download the latest release](https://github.com/HattDroid/ZeroGameLauncher/releases/latest)**
+**[Download the latest release](https://github.com/HattDroid/ZeroGameLauncher/releases/latest)** | **[Visit the website](https://hattdroid.github.io/ZeroGameLauncher/)**
 
 Please test it and report any issue you find. Updates come at least every two weeks.
 
