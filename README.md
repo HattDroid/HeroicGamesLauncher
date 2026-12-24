@@ -192,9 +192,8 @@ the games that are new since you last looked and not in your library yet.
 - The program icon in any colour, on a dark or a light tile. The window, the taskbar and
 	the tray follow at once, `Zero.exe` at the next start.
 - The Zero Red theme, next to the ones from Heroic.
-- The sidebar is only a slim strip of icons. It opens over the page when you point at it,
-	or reach it with the keyboard or a controller. Click the pin at its top to keep it
-	open next to the page.
+- The menu on the left only shows icons, so more covers fit on the screen. Move the mouse
+	over it to see the names. Click the pin at its top to keep it open.
 
 </dd></dl>
 
