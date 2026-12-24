@@ -1,3 +1,4 @@
+import { isAxiosError } from 'axios'
 import { createHash, verify } from 'crypto'
 import { existsSync, mkdirSync, renameSync } from 'graceful-fs'
 import { readFile, rm } from 'fs/promises'
@@ -63,27 +64,29 @@ export async function keepTrying<T>(
     try {
       return await action()
     } catch (error) {
-      if (tries <= 1) throw error
+      const hasAnswer = isAxiosError(error) && error.response
+      if (tries <= 1 || hasAnswer) throw error
       logWarning(['Trying again:', error], LogPrefix.Backend)
       await new Promise((resolve) => setTimeout(resolve, pauseMs))
     }
   }
 }
 
-const fetchBuild = async () => {
+/** The latest build, unless this one is newer or the same */
+async function fetchNewerBuild() {
   const { data } = await keepTrying(() =>
     axiosClient.get<SignedBuild>(`${DOWNLOADS}/update.json`, {
       timeout: 30_000
     })
   )
-  return readBuild(data)
+  const latest = readBuild(data)
+  return latest.built > built ? latest : undefined
 }
 
 async function check() {
   if (update || !GlobalConfig.get().getSettings().checkForAppUpdates) return
   try {
-    const latest = await fetchBuild()
-    if (latest.built > built) setUpdate({ status: 'available' })
+    if (await fetchNewerBuild()) setUpdate({ status: 'available' })
   } catch (error) {
     logWarning(['Could not check for a new Zero:', error], LogPrefix.Backend)
   }
@@ -95,7 +98,8 @@ async function download(folder: string) {
   const unpacked = join(folder, 'unpacked')
   setUpdate({ status: 'downloading', percent: 0 })
   try {
-    const { version, sha256 } = await fetchBuild()
+    const latest = await fetchNewerBuild()
+    if (!latest) throw new Error('The new version is gone')
     await rm(folder, { recursive: true, force: true })
     mkdirSync(unpacked, { recursive: true })
     await keepTrying(() =>
@@ -107,7 +111,7 @@ async function download(folder: string) {
       })
     )
     const hash = createHash('sha256').update(await readFile(zip))
-    if (hash.digest('hex') !== sha256) {
+    if (hash.digest('hex') !== latest.sha256) {
       throw new Error('The downloaded file is not the signed one')
     }
 
@@ -121,7 +125,10 @@ async function download(folder: string) {
     if (code) throw new Error(stderr)
     await rm(zip)
     renameSync(unpacked, join(folder, 'ready'))
-    logInfo(`Zero ${version} is ready to be installed`, LogPrefix.Backend)
+    logInfo(
+      `Zero ${latest.version} is ready to be installed`,
+      LogPrefix.Backend
+    )
     setUpdate({ status: 'ready' })
   } catch (error) {
     logError(['Could not download the new Zero:', error], LogPrefix.Backend)
