@@ -836,8 +836,17 @@ export default class GOGLibraryManager implements LibraryManager {
     etag?: string,
     access_token?: string
   ) {
-    const { data } = await this.getBuilds(appName!, platform, access_token)
-    const builds: BuildItem[] = data?.items ?? []
+    const response = await this.getBuilds(
+      appName!,
+      platform,
+      access_token
+    ).catch((error) => {
+      logWarning([`Could not get the builds of ${appName}:`, error], {
+        prefix: LogPrefix.Gog
+      })
+      return undefined
+    })
+    const builds: BuildItem[] = response?.data?.items ?? []
     const build =
       builds.find((item) => (item.branch || undefined) === branch) ?? builds[0]
 
