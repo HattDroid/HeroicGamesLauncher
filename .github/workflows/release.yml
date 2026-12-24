@@ -85,7 +85,7 @@ jobs:
         include:
           - { machine: ubuntu-22.04, system: Linux }
           - { machine: ubuntu-22.04-arm, system: Linux-ARM64 }
-          - { machine: macos-15, system: macOS-ARM64 }
+          - { machine: macos-latest, system: macOS-ARM64 }
           - { machine: macos-15-intel, system: macOS-Intel }
     steps:
       - uses: actions/checkout@v6
@@ -111,6 +111,8 @@ jobs:
 
   test-unix:
     needs: unix
+    # GitHub sometimes has no Mac, the others are tested anyway
+    if: ${{ !cancelled() }}
     runs-on: ${{ matrix.machine }}
     timeout-minutes: 15
     strategy:
@@ -121,7 +123,7 @@ jobs:
           # The newer one does not allow Chromium's sandbox to every program
           - { machine: ubuntu-24.04, system: Linux }
           - { machine: ubuntu-24.04-arm, system: Linux-ARM64 }
-          - { machine: macos-15, system: macOS-ARM64 }
+          - { machine: macos-latest, system: macOS-ARM64 }
           - { machine: macos-15-intel, system: macOS-Intel }
     env:
       TEST: node .github/scripts/test-portable-unix.mjs Zero-${{ matrix.system }}-Portable.tar.gz
