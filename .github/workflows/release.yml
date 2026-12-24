@@ -102,4 +102,13 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create $env:GITHUB_REF_NAME (Get-Item dist/Zero-Windows-Portable.*).FullName --repo $env:GITHUB_REPOSITORY --title $env:GITHUB_REF_NAME --notes "Portable Windows x64 build. Unzip anywhere and run Zero.exe. The 7z has the same content and is smaller."
+        run: |
+          $tag, $repo = $env:GITHUB_REF_NAME, $env:GITHUB_REPOSITORY
+          $files = (Get-Item dist/Zero-Windows-Portable.*).FullName
+          gh release view $tag --repo $repo *> $null
+          if ($LASTEXITCODE) {
+            gh release create $tag $files --repo $repo --title $tag --notes "Portable Windows x64 build. Unzip anywhere and run Zero.exe. The 7z has the same content and is smaller."
+          } else {
+            # The same version again, with newer files
+            gh release upload $tag $files --repo $repo --clobber
+          }

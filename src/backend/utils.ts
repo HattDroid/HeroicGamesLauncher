@@ -87,7 +87,7 @@ import {
   wineDownloaderInfoStore
 } from './wine/manager'
 import { readdir, lstat, rm } from 'fs/promises'
-import { getAppVersion, getSystemInfo } from './utils/systeminfo'
+import { getSystemInfo } from './utils/systeminfo'
 import { backendEvents } from './backend_events'
 import { wikiGameInfoStore } from './wiki_game_info/electronStore'
 import { clearImagesCache } from './images_cache'
@@ -202,7 +202,7 @@ export async function isEpicServiceOffline(
 export const showAboutWindow = () => {
   app.setAboutPanelOptions({
     applicationName: 'Zero Game Launcher',
-    applicationVersion: getAppVersion(),
+    applicationVersion: app.getVersion(),
     copyright: 'GPL V3',
     iconPath: windowIcon,
     website: REPO_URL
