@@ -35,21 +35,9 @@ build it. The website in `docs` is not counted.
 
 </dd></dl>
 
-## New in Zero
+## Zero Game Launcher Main Features
 
 <dl><dd>
-
-- **Frees its memory before your game starts.** Minimized, it uses 85% less than Heroic.
-- **Truly portable.** One folder, nothing to install, and it can move to another drive.
-- **Starts anything Windows can start:** programs, scripts, shortcuts, links and Microsoft
-	Store apps.
-- **Knows when the real game ends,** also behind a script or another launcher, so the
-	playtime and the Stop button work.
-- **Shows the games you can keep for free right now,** and can tell you about new ones.
-- **Adds many games at once.** Drop them on the window, and Zero looks for the covers.
-- **Turns pages with a controller,** in the library and in console mode.
-- Controller battery in console mode, a launch delay, three logos, a program icon in any
-	colour, and a sidebar that stays out of the way
 
 <details>
 	<summary><b>Performance: memory and video memory are freed before your game starts</b></summary>
@@ -86,7 +74,7 @@ Browser games run inside the launcher, so nothing is unloaded when you start one
 </details>
 
 <details>
-	<summary><b>Really portable: everything stays in one folder</b></summary>
+	<summary><b>Truly portable: one folder, nothing to install</b></summary>
 
 <dl><dd>
 
@@ -104,17 +92,16 @@ write their own saves and settings to the Windows profile.
 </details>
 
 <details>
-	<summary><b>Start anything Windows can start</b></summary>
+	<summary><b>Launch Microsoft Store games, Ubisoft games, .bat files, shortcuts and links</b></summary>
 
 <dl><dd>
 
-- Add a game by its program, script, shortcut or link, such as
-	`uplay://launch/16232/1`, or pick an installed Microsoft Store app from a list. It all
-	fits on one page.
-- Drop shortcuts, programs or scripts anywhere on Zero to add many games at once. Zero
-	looks for their covers.
-- When a link, script or launcher starts the game, Zero finds the running game, stays
-	out of the way until it ends, counts the playtime, and Stop ends it.
+- Microsoft Store and Xbox app games: pick them from a list of what is installed.
+- Ubisoft, Steam and other launchers: paste the link of the game, such as
+	`uplay://launch/16232/1`.
+- Programs, scripts (`.bat`) and shortcuts (`.lnk`): pick the file.
+- Playtime and the Stop button work for all of them. Zero finds the running game, even
+	when a script or another launcher started it.
 - If Zero waits for the wrong program, enter the right one in the settings of the game,
 	under **Advanced**.
 - A launch delay in seconds, for all games or for a single one.
@@ -124,7 +111,19 @@ write their own saves and settings to the Windows profile.
 </details>
 
 <details>
-	<summary><b>Free games from Epic, GOG, Humble and Steam</b></summary>
+	<summary><b>Add games in batch: drop them all in one go</b></summary>
+
+<dl><dd>
+
+Select as many shortcuts, programs or scripts as you like and drop them on the Zero window.
+They are all added at once, and Zero looks for their covers.
+
+</dd></dl>
+
+</details>
+
+<details>
+	<summary><b>Free games: see what Epic, GOG, Humble and Steam are giving away</b></summary>
 
 <dl><dd>
 
@@ -138,7 +137,7 @@ the games that are new since you last looked and not in your library yet.
 </details>
 
 <details>
-	<summary><b>Console mode and controllers</b></summary>
+	<summary>Controller: scroll the library page by page with LT and RT, see the battery level</summary>
 
 <dl><dd>
 
@@ -154,7 +153,7 @@ the games that are new since you last looked and not in your library yet.
 </details>
 
 <details>
-	<summary><b>Your own look, and more room</b></summary>
+	<summary>Customize it: logo, icon colour, theme and a sidebar that hides itself</summary>
 
 <dl><dd>
 
