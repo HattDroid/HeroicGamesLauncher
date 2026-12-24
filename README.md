@@ -31,7 +31,7 @@ Please test it and report any issue you find. Updates come at least every two we
 | Dependencies | 111 | **66** | **41% fewer** |
 
 Lines of code include styles and tests. Dependencies include the ones only used to
-build it.
+build it. The website in `docs` is not counted.
 
 </dd></dl>
 
