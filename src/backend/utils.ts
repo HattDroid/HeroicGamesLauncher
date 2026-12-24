@@ -1108,31 +1108,22 @@ const FOCUS_NEWEST_WINDOW = [
 ].join('')
 
 /**
- * Brings the window of the game which just started to the foreground, once.
- * On Windows it waits up to 10 seconds for that window. Programs which were
- * running before are left alone.
+ * Brings the window of the game which just started to the foreground, once. It
+ * waits up to 10 seconds for that window. Programs which were running before
+ * are left alone. Linux and macOS do this by themselves.
  *
  * Only one polling loop runs at a time, starting a new one cancels any
  * in-progress focus attempt to prevent overlapping loops from activating the
  * wrong window.
  */
 function focusGameWindow() {
+  if (!isWindows) return
   activeFocusProcess?.kill()
-
-  const [command, ...args] = isWindows
-    ? ['powershell', '-NoProfile', '-Command', FOCUS_NEWEST_WINDOW]
-    : isLinux
-      ? ['xdotool', 'search', '--onlyvisible', '--class', '.', 'windowactivate']
-      : [
-          'osascript',
-          '-e',
-          'tell application "System Events" to set frontmost of (first process whose visible is true and name is not "Zero") to true'
-        ]
-  activeFocusProcess = spawn(command, args, {
-    timeout: isWindows ? 15000 : 3000,
-    stdio: 'ignore',
-    windowsHide: true
-  })
+  activeFocusProcess = spawn(
+    'powershell',
+    ['-NoProfile', '-Command', FOCUS_NEWEST_WINDOW],
+    { timeout: 15000, stdio: 'ignore', windowsHide: true }
+  )
   // The game also runs without it
   activeFocusProcess.on('error', () => undefined)
 }
