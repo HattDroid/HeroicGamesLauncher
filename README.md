@@ -172,7 +172,7 @@ the games that are new since you last looked and not in your library yet.
 
 </dd></dl>
 
-## Fixed, leaner and removed
+## Heroic fixed, leaner and trimmed down from the extra weight
 
 <dl><dd>
 
