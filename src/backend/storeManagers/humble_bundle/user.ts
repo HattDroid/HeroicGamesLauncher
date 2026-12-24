@@ -50,7 +50,16 @@ export class HumbleBundleUser {
     status: 'done' | 'error'
     data?: HumbleBundleUserInfo
   }> {
-    const email = await this.getSessionEmail()
+    let email: string | undefined
+    try {
+      email = await this.getSessionEmail()
+    } catch (error) {
+      logWarning(
+        ['Could not check Humble session:', error],
+        LogPrefix.HumbleBundle
+      )
+      return { status: 'error', data: configStore.get_nodefault('userData') }
+    }
     if (!email) {
       configStore.set('isLoggedIn', false)
       configStore.delete('userData')
@@ -111,30 +120,23 @@ export class HumbleBundleUser {
     return (await this.login()).data
   }
 
-  // Email of the active session
+  /**
+   * Email of the active session, `undefined` without one
+   * @throws If Humble can't be asked, which says nothing about the session
+   */
   private static async getSessionEmail(): Promise<string | undefined> {
-    try {
-      const response = await humbleSession().fetch(
-        `${AUTH_URL}/sessions/whoami`,
-        {
-          headers: { Accept: 'application/json' },
-          credentials: 'include'
-        }
-      )
-      if (!response.ok) {
-        return undefined
+    const response = await humbleSession().fetch(
+      `${AUTH_URL}/sessions/whoami`,
+      {
+        headers: { Accept: 'application/json' },
+        credentials: 'include'
       }
-      const whoami = (await response.json()) as WhoamiResponse
-      if (whoami.active === false) {
-        return undefined
-      }
-      return whoami.identity?.traits?.email || undefined
-    } catch (error) {
-      logWarning(
-        ['Could not check Humble session:', error],
-        LogPrefix.HumbleBundle
-      )
-      return undefined
-    }
+    )
+    if (response.status === 401 || response.status === 403) return undefined
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+
+    const whoami = (await response.json()) as WhoamiResponse
+    if (whoami.active === false) return undefined
+    return whoami.identity?.traits?.email || undefined
   }
 }
