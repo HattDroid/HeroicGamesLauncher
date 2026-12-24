@@ -763,7 +763,6 @@
         "log": "Rexistro",
         "other": "Outro",
         "sync": "Sincronización dos xogos gardados na nube",
-        "systemInformation": "Información do sistema",
         "legacy": "Obsoleto",
         "categories": "Categorías"
       },
@@ -803,7 +802,6 @@
         "os": "Sistema operativo:",
         "osNameFlatpak": "{{osName}} (dentro de Flatpak)",
         "osVersion": "Versión {{versionNumber}}",
-        "software": "Software:",
         "systemModel": "Modelo do sistema:"
       },
       "gamescope": {

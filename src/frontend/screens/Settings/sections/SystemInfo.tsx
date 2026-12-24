@@ -8,7 +8,11 @@ import {
   PlatformGlyph
 } from 'frontend/components/UI'
 import type { SystemInformation } from 'backend/utils/systeminfo'
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { built, commit } from 'common/build'
+import { REPO_URL } from 'common/utils'
+import { Link } from 'frontend/components/UI/basics'
 import ZeroIcon from 'frontend/components/UI/ZeroIcon'
 import { useAwaited } from 'frontend/hooks'
 import SteamDeckLogo from 'frontend/assets/steam-deck-logo.svg?react'
@@ -130,35 +134,120 @@ function OSInfo({ os, isFlatpak }: OSInfoProps) {
   )
 }
 
-function SoftwareInfo({
-  software
-}: {
+function Rows({ rows }: { rows: [name: ReactNode, value: ReactNode][] }) {
+  return (
+    <ul className="SpecCard__list">
+      {rows.map(([name, value], index) => (
+        <li key={index} className="SpecCard__listRow">
+          <span className="SpecCard__listKey">{name}</span>
+          <span className="SpecCard__listValue">{value}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+interface SoftwareProps {
   software: SystemInformation['softwareInUse']
-}) {
+}
+
+function AboutZero({ software }: SoftwareProps) {
   const { t } = useTranslation()
 
-  const rows = {
-    Zero: software.appVersion,
-    Legendary: software.legendaryVersion,
-    Gogdl: software.gogdlVersion,
-    Comet: software.cometVersion,
-    Nile: software.nileVersion,
-    Aurelia: software.aureliaVersion
+  const rows: [string, ReactNode][] = [
+    [t('info.app.version'), software.appVersion]
+  ]
+  if (commit) {
+    const date = new Date(built * 1000)
+    rows.push(
+      [
+        t('settings.about.commit'),
+        <Link key="commit" href={`${REPO_URL}/commit/${commit}`} external>
+          {commit}
+        </Link>
+      ],
+      [t('settings.about.built'), date.toLocaleString()]
+    )
   }
+  rows.push(
+    [t('settings.about.license'), 'GPL-3.0'],
+    [
+      t('settings.about.source'),
+      <Link key="source" href={REPO_URL} external>
+        GitHub
+      </Link>
+    ]
+  )
 
   return (
     <SpecCard
-      title={t('settings.systemInformation.software')}
+      title="Zero Game Launcher"
       media={<ZeroIcon className="zero-icon" />}
     >
-      <ul className="SpecCard__list">
-        {Object.entries(rows).map(([key, value]) => (
-          <li key={key} className="SpecCard__listRow">
-            <span className="SpecCard__listKey">{key}</span>
-            <span className="SpecCard__listValue">{value}</span>
-          </li>
-        ))}
-      </ul>
+      <Rows rows={rows} />
+    </SpecCard>
+  )
+}
+
+function Tools({ software }: SoftwareProps) {
+  const { t } = useTranslation()
+
+  const tools: [name: string, version: string, usedFor: string, url: string][] =
+    [
+      [
+        'Legendary',
+        software.legendaryVersion,
+        'Epic Games',
+        'https://github.com/legendary-gl/legendary'
+      ],
+      [
+        'gogdl',
+        software.gogdlVersion,
+        'GOG',
+        'https://github.com/Heroic-Games-Launcher/heroic-gogdl'
+      ],
+      [
+        'comet',
+        software.cometVersion,
+        'GOG Galaxy',
+        'https://github.com/imLinguin/comet'
+      ],
+      [
+        'Nile',
+        software.nileVersion,
+        'Amazon Games',
+        'https://github.com/imLinguin/nile'
+      ],
+      [
+        'Aurelia',
+        software.aureliaVersion,
+        'Steam',
+        'https://github.com/Drackrath/Aurelia'
+      ],
+      [
+        'butler',
+        software.butlerVersion,
+        'itch.io',
+        'https://github.com/itchio/butler'
+      ],
+      [
+        'Electron',
+        software.electronVersion,
+        `Chromium ${software.chromiumVersion}, Node.js ${software.nodeVersion}`,
+        'https://www.electronjs.org'
+      ]
+    ]
+
+  return (
+    <SpecCard title={t('settings.about.tools')}>
+      <Rows
+        rows={tools.map(([name, version, usedFor, url]) => [
+          <Link key={name} href={url} external>
+            {name}
+          </Link>,
+          `${version} (${usedFor})`
+        ])}
+      />
     </SpecCard>
   )
 }
@@ -185,7 +274,8 @@ export default function SystemInfo() {
           [0, 1, 2, 3].map((i) => <SpecCardSkeleton key={i} />)
         ) : (
           <>
-            <SoftwareInfo software={info.softwareInUse} />
+            <AboutZero software={info.softwareInUse} />
+            <Tools software={info.softwareInUse} />
             {info.steamDeckInfo.isDeck && (
               <SpecCard
                 title={t('settings.systemInformation.systemModel')}

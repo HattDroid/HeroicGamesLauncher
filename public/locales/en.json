@@ -1655,6 +1655,13 @@
       }
     },
     "settings": {
+      "about": {
+        "built": "Built",
+        "commit": "Commit",
+        "license": "License",
+        "source": "Source code",
+        "tools": "Tools used by Zero"
+      },
       "advanced": {
         "clearCache": {
           "description": "Drops the cached game, store and browser data so Zero fetches it again. Your games, logins and settings are kept.",
@@ -1757,6 +1764,7 @@
         "long-log-hint": "Log truncated, last 1000 lines are shown!"
       },
       "navbar": {
+        "about": "About",
         "advanced": "Advanced",
         "categories": "Categories",
         "gamepad": "Gamepad",
@@ -1769,7 +1777,6 @@
         "other": "Other",
         "runners": "Runners",
         "sync": "Cloud saves sync",
-        "systemInformation": "System information",
         "tabs": "Settings sections"
       },
       "offline": {
@@ -1785,7 +1792,7 @@
         "importExport": "Back up or restore your Zero setup",
         "log": "Read and share Zero logs",
         "runners": "Store integrations and runner-specific options",
-        "systeminfo": "Your hardware and the versions Zero runs"
+        "systeminfo": "This build of Zero, the tools it uses and your hardware"
       },
       "reset-app": "Reset Zero",
       "saves": {
@@ -1856,7 +1863,6 @@
         "os": "Operating system",
         "osNameFlatpak": "{{osName}} (inside Flatpak)",
         "osVersion": "Version {{versionNumber}}",
-        "software": "Software",
         "steamDeck": "Steam Deck {{model}}",
         "systemModel": "System model"
       }

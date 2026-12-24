@@ -30,6 +30,7 @@ import type {
   DMQueueElement,
   Release
 } from 'common/types'
+import { commit } from 'common/build'
 import { EOS_OVERLAY } from 'common/utils'
 import { Icon, Link as ExternalLink } from 'frontend/components/UI/basics'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
@@ -200,17 +201,6 @@ function ChangelogModal({ onClose }: { onClose: () => void }) {
 const storage = window.localStorage
 const lastVersion = storage.getItem('last_version')?.replaceAll('"', '')
 
-// Several builds can have the same version
-const built = Number(process.env.BUILT ?? 0)
-const buildDate =
-  built &&
-  new Date(built * 1000).toLocaleString(undefined, {
-    day: 'numeric',
-    month: 'short',
-    hour: '2-digit',
-    minute: '2-digit'
-  })
-
 const AppVersion = React.memo(function AppVersion() {
   const { t } = useTranslation()
   const [appVersion, setAppVersion] = useState('')
@@ -256,7 +246,7 @@ const AppVersion = React.memo(function AppVersion() {
             <span>{t('info.app.version')}: </span>
           </span>
           <strong>{appVersion}</strong>
-          {buildDate && <span>({buildDate})</span>}
+          {commit && <span>({commit})</span>}
         </span>
         <TourButton tourId={SIDEBAR_TOUR_ID} className="sidebar-tour-button" />
       </div>

@@ -763,7 +763,6 @@
         "log": "Registo de Eventos",
         "other": "Outro",
         "sync": "Sincronização de Jogos Guardados (Saves) na Nuvem",
-        "systemInformation": "Informações do Sistema",
         "legacy": "Antigo",
         "categories": "Categorias"
       },
@@ -781,7 +780,6 @@
         "os": "Sistema Operativo",
         "osVersion": "Versão {{versionNumber}}",
         "osNameFlatpak": "{{osName}} (dentro do Flatpak)",
-        "software": "Software:",
         "systemModel": "Modelo do Sistema:",
         "memory": "Memória:"
       },

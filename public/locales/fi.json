@@ -764,7 +764,6 @@
         "log": "Loki",
         "other": "Muut",
         "sync": "Pilven tallennusten yhdennys",
-        "systemInformation": "Järjestelmätiedot",
         "legacy": "Vanhentuneet",
         "categories": "Kategoriat"
       },
@@ -782,7 +781,6 @@
         "gpu": "Näytönohjain:",
         "osVersion": "Julkaisu {{versionNumber}}",
         "osNameFlatpak": "{{osName}} (Flatpak:in sisällä)",
-        "software": "Ohjelmisto:",
         "systemModel": "Järjestelmämalli:",
         "memory": "Muistia:",
         "copyToClipboard": "Kopioi leikepöydälle"

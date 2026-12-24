@@ -1132,7 +1132,6 @@
         "log": "Logi",
         "other": "Muu",
         "sync": "Pilvesalvestuste sünkroonimine",
-        "systemInformation": "Süsteemi teave",
         "legacy": "Igand",
         "categories": "Kategooriad",
         "tabs": "Seadete sektsioonid",
@@ -1175,7 +1174,6 @@
       },
       "systemInformation": {
         "osVersion": "Versioon {{versionNumber}}",
-        "software": "Tarkvara",
         "gpuDriver": "Draiver: {{driverVersion}}",
         "gpuWithNumber": "Graafikaprotsessor {{number}}",
         "systemModel": "Süsteemi mudel",
@@ -1245,7 +1243,6 @@
         "games_settings_defaults": "Vaikimisi seaded, mis rakenduvad äsja paigaldatud mängudele",
         "general": "Seadista oma käivitaja eelistused",
         "log": "Loe ja jaga Zerou logisid",
-        "systeminfo": "Teie riistvara ja versioonid, mida Zero kasutab",
         "gamepad": "Kontrolleri navigatsioon, deadzone ja nuppude määramine",
         "importExport": "Tee varukoopia või taasta Zerou seaded",
         "runners": "Poe integratsioonid ja jooksutajatele spetsiifilised valikud"

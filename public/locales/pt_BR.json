@@ -745,7 +745,6 @@
         "general": "Config. Gerais",
         "other": "Outros",
         "sync": "Sincronização de saves na Nuvem",
-        "systemInformation": "Informações do sistema",
         "legacy": "Legado",
         "categories": "Categorias"
       },
@@ -761,7 +760,6 @@
         "gpu": "GPU:",
         "osVersion": "Versão {{versionNumber}}",
         "osNameFlatpak": "{{osName}} (dentro do Flatpak)",
-        "software": "Software:",
         "systemModel": "Modelo do sistema:",
         "memory": "Memória:",
         "copyToClipboard": "Copiar para área de transferência"

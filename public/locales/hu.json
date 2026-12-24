@@ -1133,7 +1133,6 @@
         "log": "Napló",
         "other": "Egyéb",
         "sync": "Felhőmentések szinkronizálása",
-        "systemInformation": "Rendszer-információk",
         "legacy": "Örökölt",
         "categories": "Kategóriák",
         "tabs": "Beállítási kategóriák",
@@ -1153,7 +1152,6 @@
         "os": "Operációs rendszer",
         "osVersion": "Verzió: {{versionNumber}}",
         "osNameFlatpak": "{{osName}} (Flatpaken belül)",
-        "software": "Szoftver",
         "systemModel": "Rendszermodell",
         "memory": "Memória",
         "copyToClipboard": "Vágólapra másolás",
@@ -1244,7 +1242,6 @@
         "games_settings_defaults": "Az újonnan telepített játékokra alkalmazott alapértelmezett beállítások",
         "general": "Az indítóprogram beállításainak testreszabása",
         "log": "A Zero naplóinak megtekintése és megosztása",
-        "systeminfo": "A hardvered és a Zero által használt verziók",
         "gamepad": "Kontrolleres navigáció, holtzóna és gombkiosztás",
         "importExport": "A Zero-beállítások biztonsági mentése vagy visszaállítása",
         "runners": "Áruházintegrációk és futtatóspecifikus beállítások"

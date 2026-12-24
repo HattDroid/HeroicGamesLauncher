@@ -1215,7 +1215,6 @@
         "log": "Logáil",
         "other": "Eile",
         "sync": "Sioncrónú Sábhálacha Néil",
-        "systemInformation": "Faisnéis Córais",
         "legacy": "Oidhreacht",
         "categories": "Catagóirí",
         "tabs": "Rannáin socruithe",
@@ -1240,7 +1239,6 @@
         "os": "Córas oibriúcháin",
         "osNameFlatpak": "{{osName}} (taobh istigh de Flatpak)",
         "osVersion": "Leagan {{versionNumber}}",
-        "software": "Bogearraí",
         "systemModel": "Samhail Chórais",
         "cpuCores": "{{numOfCores}} croí",
         "memoryPercent": "Úsáideadh {{percentUsed}}%",
@@ -1294,7 +1292,6 @@
         "games_settings_defaults": "Réamhshocruithe a chuirtear i bhfeidhm ar chluichí nua-shuiteáilte",
         "general": "Cumraigh do shainroghanna seolta",
         "log": "Léigh agus roinn logaí laochúla",
-        "systeminfo": "Do chrua-earraí agus na leaganacha a ritheann Zero",
         "gamepad": "Nascleanúint rialtóra, crios marbh agus mapáil cnaipí",
         "importExport": "Cúltaca a dhéanamh de do chumraíocht Zero nó í a athchóiriú",
         "runners": "Comhtháthaithe siopa agus roghanna a bhaineann go sonrach le rithneoirí"

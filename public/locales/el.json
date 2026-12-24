@@ -729,7 +729,6 @@
         "log": "Αρχεία καταγραφής",
         "other": "Άλλα",
         "sync": "Συγχρονισμός αρχείων αποθήκευσης στο cloud",
-        "systemInformation": "Πληροφορίες Συστήματος",
         "categories": "Κατηγορίες"
       },
       "open-config-file": "Άνοιγμα αρχείου παραμετροποίησης",
@@ -769,7 +768,6 @@
         "os": "Λειτουργικό σύστημα:",
         "osNameFlatpak": "{{osName}} (εντός Flatpak)",
         "osVersion": "Έκδοση {{versionNumber}}",
-        "software": "Λογισμικό:",
         "systemModel": "Μοντέλο συστήματος:"
       },
       "launchOptions": "Ρυθμίσεις Εκκίνησης",

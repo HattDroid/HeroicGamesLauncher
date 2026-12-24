@@ -5,8 +5,10 @@ import { genericSpawnWrapper } from '../processes'
 import { readFile } from 'fs/promises'
 import process from 'process'
 import { filesize } from 'filesize'
+import { commit } from 'common/build'
 import { getGpuInfo } from './gpu'
 import {
+  getButlerVersion,
   getCometVersion,
   getGogdlVersion,
   getLegendaryVersion,
@@ -211,6 +213,10 @@ export interface SystemInformation {
     cometVersion: string
     nileVersion: string
     aureliaVersion: string
+    butlerVersion: string
+    electronVersion: string
+    chromiumVersion: string
+    nodeVersion: string
   }
 }
 
@@ -238,7 +244,8 @@ async function readSystemInfo(): Promise<SystemInformation> {
     gogdlVersion,
     cometVersion,
     nileVersion,
-    aureliaVersion
+    aureliaVersion,
+    butlerVersion
   ] = await Promise.all([
     getMemoryInfo(),
     getGpuInfo(),
@@ -247,7 +254,8 @@ async function readSystemInfo(): Promise<SystemInformation> {
     getGogdlVersion(),
     getCometVersion(),
     getNileVersion(),
-    getAureliaVersion()
+    getAureliaVersion(),
+    getButlerVersion()
   ])
   const deckInfo = getSteamDeckInfo(cpus, gpus)
 
@@ -279,7 +287,11 @@ async function readSystemInfo(): Promise<SystemInformation> {
       gogdlVersion,
       cometVersion,
       nileVersion,
-      aureliaVersion
+      aureliaVersion,
+      butlerVersion,
+      electronVersion: process.versions.electron,
+      chromiumVersion: process.versions.chrome,
+      nodeVersion: process.versions.node
     }
   }
 }
@@ -312,10 +324,12 @@ We are${info.isAppImage ? '' : ' not'} running from an AppImage
     : ''
 }
 Software Versions:
-  Zero: ${info.softwareInUse.appVersion}
+  Zero: ${info.softwareInUse.appVersion} ${commit}
   Legendary: ${info.softwareInUse.legendaryVersion}
   gogdl: ${info.softwareInUse.gogdlVersion}
   comet: ${info.softwareInUse.cometVersion}
   Nile: ${info.softwareInUse.nileVersion}
-  Aurelia: ${info.softwareInUse.aureliaVersion}`
+  Aurelia: ${info.softwareInUse.aureliaVersion}
+  butler: ${info.softwareInUse.butlerVersion}
+  Electron: ${info.softwareInUse.electronVersion}`
 }

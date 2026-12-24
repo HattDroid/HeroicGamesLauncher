@@ -622,7 +622,6 @@
         "log": "Žurnalas",
         "other": "Kita/-s/-i",
         "games_settings_defaults": "Žaidimo numatytieji",
-        "systemInformation": "Sistemos informacija",
         "sync": "Sinchronizavimas debesijos išsaugojimų",
         "advanced": "Pažangūs",
         "general": "Bendri",
@@ -638,7 +637,6 @@
         "gpu": "„GPU“:",
         "cpu": "„CPU“:",
         "memory": "Atmintis:",
-        "software": "Taikomoji programa:",
         "copyToClipboard": "Kopijuoti į iškarpinę/mainų sritį",
         "osNameFlatpak": "{{osName}} („Flatpak“ viduje)",
         "steamDeck": "„Steam Deck {{model}}“"

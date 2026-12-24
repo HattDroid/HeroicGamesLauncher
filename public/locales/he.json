@@ -572,8 +572,7 @@
         "general": "כללי",
         "log": "לוג",
         "other": "אחר",
-        "sync": "סנכרן שמירות בענן",
-        "systemInformation": "מידע מערכת"
+        "sync": "סנכרן שמירות בענן"
       },
       "open-config-file": "פתח את קובץ התצורה",
       "reset-app": "אפס את Zero",
@@ -589,7 +588,6 @@
         "gpu": "מעבד גרפי:",
         "osVersion": "גרסה {{versionNumber}}",
         "osNameFlatpak": "{{osName}} (בתוך Flatpak)",
-        "software": "תוכנה:",
         "systemModel": "מודל מערכת:",
         "memory": "זיכרון:",
         "copyToClipboard": "העתק ללוח הגזירים"

@@ -735,7 +735,6 @@
         "log": "Журнал",
         "other": "Іншае",
         "sync": "Сінхранізацыя захаванняў з воблакам",
-        "systemInformation": "Інфармацыя аб сістэме",
         "categories": "Катэгорыі"
       },
       "open-config-file": "Адкрыйце файл канфігурацыі",
@@ -752,7 +751,6 @@
         "gpu": "ГП:",
         "osVersion": "Версія {{versionNumber}}",
         "osNameFlatpak": "{{osName}} (унутры Flatpak)",
-        "software": "ПЗ:",
         "systemModel": "Мадэль сістэмы:",
         "memory": "Аб'ём памяці:",
         "copyToClipboard": "Скапіяваць у буфер абмену"

@@ -1135,7 +1135,6 @@
         "general": "Główne",
         "other": "Inne",
         "sync": "Synchronizuj zapisy w chmurze",
-        "systemInformation": "Informacje o systemie",
         "legacy": "Przestarzałe",
         "categories": "Kategorie",
         "tabs": "Sekcje ustawień",
@@ -1157,7 +1156,6 @@
         "gpu": "Karta graficzna",
         "osVersion": "Wersja {{versionNumber}}",
         "osNameFlatpak": "{{osName}} (wewnątrz Flatpak)",
-        "software": "Oprogramowanie",
         "systemModel": "Model",
         "memory": "Pamięć",
         "copyToClipboard": "Skopiuj do schowka",
@@ -1247,7 +1245,6 @@
         "games_settings_defaults": "Ustawienia stosowane dla nowo instalowanych gier",
         "general": "Skonfiguruj swoje preferencje launchera",
         "log": "Czytaj i udostępnij logi Zero",
-        "systeminfo": "Twój sprzęt i wersje, na których działa Zero",
         "importExport": "Skopiuj lub przywróć swoją konfigurację Zero",
         "runners": "Integracje ze sklepami i opcje dot. konkretnych środowisk",
         "gamepad": "Nawigacja kontrolerem, martwa strefa i mapowanie przycisków"

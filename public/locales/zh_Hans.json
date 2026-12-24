@@ -1081,7 +1081,6 @@
         "log": "日志",
         "other": "其他",
         "sync": "云存档同步",
-        "systemInformation": "系统信息",
         "legacy": "老古董",
         "categories": "分类",
         "gamepad": "游戏控制",
@@ -1100,7 +1099,6 @@
         "os": "操作系统：",
         "gpu": "GPU：",
         "osVersion": "版本 {{versionNumber}}",
-        "software": "软件：",
         "systemModel": "系统型号",
         "memory": "内存：",
         "copyToClipboard": "复制到剪贴板"

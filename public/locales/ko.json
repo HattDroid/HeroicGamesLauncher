@@ -706,7 +706,6 @@
         "log": "로그",
         "other": "기타",
         "sync": "클라우드 저장 동기화",
-        "systemInformation": "시스템 정보",
         "categories": "범주"
       },
       "open-config-file": "구성 파일 열기",
@@ -738,7 +737,6 @@
         "osVersion": "버전 {{versionNumber}}",
         "cpu": "CPU:",
         "memory": "메모리:",
-        "software": "소프트웨어:",
         "steamDeck": "스팀 덱 {{model}}",
         "gpuDriver": "드라이버: {{driverVersion}}",
         "osNameFlatpak": "{{osName}} (Flatpak 내부)",

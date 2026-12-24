@@ -753,7 +753,6 @@
         "log": "Registro",
         "other": "Otro",
         "sync": "Sincronización de los juegos guardados en la nube",
-        "systemInformation": "Información del sistema",
         "legacy": "Obsoleto",
         "categories": "Categorías"
       },
@@ -770,7 +769,6 @@
         "gpu": "GPU:",
         "osVersion": "Versión {{versionNumber}}",
         "osNameFlatpak": "{{osName}} (en Flatpak)",
-        "software": "Software:",
         "systemModel": "Modelo del sistema:",
         "memory": "Memoria:",
         "copyToClipboard": "Copiar al portapapeles"

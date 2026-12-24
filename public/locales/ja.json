@@ -775,7 +775,6 @@
         "log": "ログ",
         "other": "その他",
         "sync": "クラウドセーブ同期",
-        "systemInformation": "システム情報",
         "legacy": "レガシー設定",
         "categories": "カテゴリー"
       },
@@ -792,7 +791,6 @@
         "gpu": "GPU:",
         "osVersion": "バージョン {{versionNumber}}",
         "osNameFlatpak": "{{osName}} （Flatpak内）",
-        "software": "ソフトウェア：",
         "systemModel": "システムモデル:",
         "memory": "メモリー:",
         "copyToClipboard": "クリップボードにコピー"

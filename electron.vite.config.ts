@@ -8,8 +8,11 @@ const srcAliases = ['backend', 'frontend', 'common'].map((aliasName) => ({
   replacement: path.join(__dirname, 'src', aliasName)
 }))
 
-// When this was built, in seconds
-const built = {
+// For src/common/build.ts
+const buildInfo = {
+  'process.env.COMMIT': JSON.stringify(
+    (process.env.GITHUB_SHA ?? '').slice(0, 7)
+  ),
   'process.env.BUILT': JSON.stringify(process.env.BUILT ?? '0')
 }
 
@@ -23,7 +26,7 @@ export default defineConfig(({ mode }) => ({
         ? {}
         : {
             'process.platform': '"win32"',
-            ...built
+            ...buildInfo
           },
     build: {
       rollupOptions: {
@@ -61,7 +64,7 @@ export default defineConfig(({ mode }) => ({
   },
   renderer: {
     esbuild: { minifyIdentifiers: !process.env.READABLE_NAMES },
-    define: built,
+    define: buildInfo,
     root: '.',
     build: {
       rollupOptions: {

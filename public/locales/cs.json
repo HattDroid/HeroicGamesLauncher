@@ -1109,7 +1109,6 @@
         "log": "Protokol",
         "other": "Ostatní",
         "sync": "Synchronizace uložených dat v cloudu",
-        "systemInformation": "Systémové informace",
         "legacy": "Zastaralé",
         "categories": "Kategorie",
         "tabs": "Sekce nastavení",
@@ -1217,7 +1216,6 @@
         "games_settings_defaults": "Výchozí nastavení pro nově nainstalované hry",
         "general": "Nastavte si předvolby spouštěče",
         "log": "Přečtěte si a sdílejte logy z Zero",
-        "systeminfo": "Váš hardware a verze, na které běží Zero",
         "importExport": "Zálohujte nebo obnovte nastavení Zero",
         "runners": "Integrace obchodů a možnosti specifické pro běžce",
         "gamepad": "Ovládání, mrtvá zóna a přiřazení tlačítek"

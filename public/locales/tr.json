@@ -954,7 +954,6 @@
         "log": "Günlük",
         "other": "Diğer",
         "sync": "Bulut Kayıt Senkronizasyonu",
-        "systemInformation": "Sistem bilgisi",
         "legacy": "Klasik",
         "categories": "Kategoriler",
         "tabs": "Ayar bölümleri"
@@ -970,7 +969,6 @@
         "os": "İşletim sistemi",
         "osVersion": "Sürüm {{versionNumber}}",
         "osNameFlatpak": "{{osName}} (Flatpak'ın içinde)",
-        "software": "Yazılım",
         "systemModel": "Sistem modeli",
         "memory": "Hafıza",
         "copyToClipboard": "Panoya kopyala",
@@ -1054,7 +1052,6 @@
         "log": "Zero günlüklerini okuyun ve paylaşın",
         "games_settings_defaults": "Yeni kurulan oyunlara uygulanan varsayılanlar",
         "general": "Başlatıcı tercihlerinizi yapılandırın",
-        "systeminfo": "Donanımınız ve Zero'in çalıştırdığı sürümler",
         "advanced": "Çalıştırılabilir dosyalar, deneysel özellikler ve bakım"
       },
       "clear-images-cache": "Görsel önbelleğini temizle",

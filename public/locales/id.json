@@ -769,7 +769,6 @@
         "general": "Umum",
         "other": "Lainnya",
         "sync": "Sinkronisasi Penyimpanan",
-        "systemInformation": "Informasi Sistem",
         "legacy": "Warisan",
         "categories": "Kategori"
       },
@@ -806,7 +805,6 @@
         "os": "Sistem Operasi:",
         "osNameFlatpak": "{{osName}} (di dalam Flatpak)",
         "osVersion": "Versi {{versionNumber}}",
-        "software": "Perangkat Lunak:",
         "systemModel": "Model Sistem:"
       },
       "custom_css": {

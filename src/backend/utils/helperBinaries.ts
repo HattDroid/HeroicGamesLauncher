@@ -3,6 +3,7 @@ import { join } from 'path'
 import CacheStore from 'backend/cache'
 import {
   getAureliaBin,
+  getButlerBin,
   getCometBin,
   getGOGdlBin,
   getLegendaryBin,
@@ -77,5 +78,17 @@ export const getCometVersion = async () => {
       '--version'
     ])
     return stdout.trimEnd() || 'invalid'
+  })
+}
+
+export const getButlerVersion = async () => {
+  const binary = getButlerBin()
+  return cachedVersion('butler', binary, async () => {
+    const { stdout, stderr } = await genericSpawnWrapper(
+      join(binary.dir, binary.bin),
+      ['--version']
+    )
+    // "v15.32.0, built on ..."
+    return `${stdout}${stderr}`.split(',')[0].trim() || 'invalid'
   })
 }

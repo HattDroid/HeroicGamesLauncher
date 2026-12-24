@@ -595,7 +595,6 @@
         "log": "日誌",
         "other": "其它",
         "sync": "同步雲端存檔",
-        "systemInformation": "系統資訊",
         "categories": "分類"
       },
       "open-config-file": "開啟配置檔案",
@@ -616,7 +615,6 @@
       },
       "systemInformation": {
         "gpu": "顯示卡：",
-        "software": "軟體：",
         "os": "作業系統：",
         "copyToClipboard": "複製到剪貼簿",
         "osVersion": "版本 {{versionNumber}}",

@@ -789,7 +789,6 @@
         "log": "Rapport d'événements",
         "other": "Autre",
         "sync": "Synchronisation des sauvegardes distantes",
-        "systemInformation": "Caractéristiques du système",
         "legacy": "Obsolète",
         "categories": "Catégories"
       },
@@ -806,7 +805,6 @@
         "os": "Système d'exploitation :",
         "gpu": "Processeur graphique :",
         "osNameFlatpak": "{{osName}} (à l'intérieur de Flatpak)",
-        "software": "Logiciel :",
         "memory": "Mémoire vive :",
         "copyToClipboard": "Copier dans le presse-papier",
         "systemModel": "Modèle du système :"

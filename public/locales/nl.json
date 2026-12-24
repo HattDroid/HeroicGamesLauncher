@@ -516,7 +516,6 @@
         "log": "Logboek",
         "other": "Overig",
         "sync": "Cloud Opslag Synchronisatie",
-        "systemInformation": "Systeeminformatie",
         "categories": "Categorieën"
       },
       "open-config-file": "Open Config Bestand",
@@ -554,8 +553,7 @@
         "gpu": "GPU:",
         "cpu": "CPU:",
         "osVersion": "Versie {{versionNumber}}",
-        "osNameFlatpak": "{{osName}} (in Flatpak)",
-        "software": "Software:"
+        "osNameFlatpak": "{{osName}} (in Flatpak)"
       },
       "offline": {
         "warning": "Dit spel staat offline modus niet expiciet toe, zet dit aan op eigen risico. Het spel werkt mogelijk niet."

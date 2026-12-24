@@ -780,7 +780,6 @@
         "log": "Registre",
         "other": "Altres",
         "sync": "Sincronització de desades al núvol",
-        "systemInformation": "Informació del sistema",
         "legacy": "Obsolets"
       },
       "open-config-file": "Obre el fitxer de configuració",
@@ -796,7 +795,6 @@
         "gpu": "GPU:",
         "osVersion": "Versió {{versionNumber}}",
         "osNameFlatpak": "{{osName}} (dins del Flatpak)",
-        "software": "Maquinari:",
         "systemModel": "Model del sistema:",
         "memory": "Memòria:",
         "copyToClipboard": "Copia al porta-retalls"

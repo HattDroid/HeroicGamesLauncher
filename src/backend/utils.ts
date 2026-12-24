@@ -97,6 +97,7 @@ import { deviceNameCache, vendorNameCache } from './utils/systeminfo/gpu'
 import { isUmuSupported } from './utils/compatibility_layers'
 import { configStore } from './constants/key_value_stores'
 import { GITHUB_API } from './constants/others'
+import { commit } from 'common/build'
 import { REPO_URL, unquotePath } from 'common/utils'
 import { isLinux, isMac, isIntelMac, isWindows } from './constants/environment'
 import {
@@ -202,7 +203,7 @@ export async function isEpicServiceOffline(
 export const showAboutWindow = () => {
   app.setAboutPanelOptions({
     applicationName: 'Zero Game Launcher',
-    applicationVersion: app.getVersion(),
+    applicationVersion: `${app.getVersion()} ${commit}`,
     copyright: 'GPL V3',
     iconPath: windowIcon,
     website: REPO_URL

@@ -5,6 +5,7 @@ import i18next from 'i18next'
 import { join } from 'path'
 
 import type { AppUpdate } from 'common/types'
+import { built } from 'common/build'
 import { REPO_URL } from 'common/utils'
 import { GlobalConfig } from './config'
 import { portableData, zeroExe } from './constants/portable'
@@ -20,9 +21,6 @@ MCowBQYDK2VwAyEATSyagoNjE6Znl3aUL9atcA2i5XlsVb7QbamXzfbG3Ps=
 `
 const DOWNLOADS = `${REPO_URL}/releases/latest/download`
 const CHECK_MS = 12 * 60 * 60_000
-
-/** When this program was built, in seconds. The bundler fills it in. */
-const built = Number(process.env.BUILT ?? 0)
 
 interface Build {
   version: string

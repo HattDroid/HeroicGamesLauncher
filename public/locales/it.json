@@ -733,7 +733,6 @@
         "general": "Generale",
         "other": "Altro",
         "sync": "Sincronizzazione salvataggi in cloud",
-        "systemInformation": "Informazioni di Sistema",
         "categories": "Categorie"
       },
       "open-config-file": "Apri File di Configurazione",
@@ -747,7 +746,6 @@
         "gpu": "GPU:",
         "osVersion": "Versione {{versionNumber}}",
         "osNameFlatpak": "{{osName}} (in Flatpak)",
-        "software": "Software:",
         "systemModel": "Modello di Sistema:",
         "memory": "Memoria:",
         "copyToClipboard": "Copia negli appunti"

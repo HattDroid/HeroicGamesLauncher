@@ -792,7 +792,6 @@
         "log": "Журнал",
         "other": "Другие",
         "sync": "Синхронизация облачных сохранений",
-        "systemInformation": "Информация о системе",
         "legacy": "Старые",
         "categories": "Категории"
       },
@@ -810,7 +809,6 @@
         "gpu": "ГП:",
         "osVersion": "Версия {{versionNumber}}",
         "osNameFlatpak": "{{osName}} (внутри Flatpak)",
-        "software": "Программное обеспечение:",
         "systemModel": "Модель системы:",
         "memory": "Объём памяти:",
         "copyToClipboard": "Копировать в буфер обмена"

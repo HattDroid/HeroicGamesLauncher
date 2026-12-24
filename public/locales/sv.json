@@ -923,7 +923,6 @@
         "log": "Logg",
         "other": "Övrigt",
         "sync": "Synkronisering av sparfiler i molnet",
-        "systemInformation": "Systeminformation",
         "legacy": "Äldre",
         "categories": "Kategorier",
         "tabs": "Inställningsavsnitt"
@@ -941,7 +940,6 @@
         "os": "Operativsystem",
         "gpu": "Grafikprocessor",
         "osNameFlatpak": "{{osName}} (i Flatpak)",
-        "software": "Programvara",
         "systemModel": "Systemmodell",
         "memory": "Minne",
         "copyToClipboard": "Kopiera till urklipp",
@@ -1024,7 +1022,6 @@
         "log": "Läs och dela Zero-loggar",
         "games_settings_defaults": "Standardvärden som tillämpas på nyinstallerade spel",
         "general": "Anpassa inställningarna för startprogrammet",
-        "systeminfo": "Din maskinvara och versionerna av Zero och dess komponenter",
         "advanced": "Beteende, experimentella funktioner och underhåll"
       },
       "clear-images-cache": "Rensa bildcache",

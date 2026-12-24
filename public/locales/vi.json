@@ -734,7 +734,6 @@
         "log": "Nhật Ký",
         "other": "Khác",
         "sync": "Đồng Bộ Hóa Lưu Trữ Đám Mây",
-        "systemInformation": "Thông Tin Hệ Thống",
         "categories": "Phân Loại"
       },
       "open-config-file": "Mở Tệp Cấu Hình",
@@ -772,7 +771,6 @@
         "os": "Hệ Điều Hành:",
         "osNameFlatpak": "{{osName}} (bên trong Flatpak)",
         "osVersion": "Phiên bản {{versionNumber}}",
-        "software": "Phần mềm:",
         "systemModel": "Mô Hình Hệ Thống:"
       },
       "custom_css": {

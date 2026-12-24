@@ -708,7 +708,6 @@
         "log": "السجل",
         "other": "آخر",
         "sync": "مزامنة ملفَّات التخزين من السحابة",
-        "systemInformation": "معلومات النظام",
         "categories": "الفئات"
       },
       "open-config-file": "افتح ملف التكوين",
@@ -722,7 +721,6 @@
         "gpu": "معالج الرسوميات:",
         "osVersion": "الإصدار {{versionNumber}}",
         "osNameFlatpak": "{{osName}} (في فلاتباك)",
-        "software": "البرمجية:",
         "systemModel": "طراز النظام:",
         "memory": "الذاكرة:",
         "copyToClipboard": "انسخه"

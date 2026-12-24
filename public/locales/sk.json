@@ -352,7 +352,6 @@
     "settings": {
       "navbar": {
         "general": "generál",
-        "systemInformation": "Informácie o Systéme",
         "categories": "Kategórie"
       },
       "advanced": {
@@ -379,7 +378,6 @@
         "copyToClipboard": "Skopírovať do schránky",
         "cpu": "CPU:",
         "gpu": "GPU:",
-        "software": "Softvér:",
         "memory": "Pamäť:"
       },
       "offline": {

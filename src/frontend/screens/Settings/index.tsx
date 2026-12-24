@@ -262,7 +262,7 @@ function Settings() {
     },
     {
       value: 'systeminfo',
-      label: t('settings.navbar.systemInformation'),
+      label: t('settings.navbar.about'),
       description: t('settings.pageSubtitle.systeminfo'),
       glyph: MonitorCog
     },

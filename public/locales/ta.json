@@ -753,7 +753,6 @@
         "other": "மற்றவை",
         "sync": "கிளவுட் சேமிப்பு ஒத்திசைவு",
         "gamescope": "கேம்ஸ்கோப்",
-        "systemInformation": "கணினி தகவல்",
         "legacy": "மரபு",
         "categories": "வகைகள்"
       },
@@ -771,7 +770,6 @@
         "gpu": "சி.பீ.யூ:",
         "osVersion": "பதிப்பு {{versionNumber}}",
         "osNameFlatpak": "{{osName}} (Flatpak உள்ளே)",
-        "software": "மென்பொருள்:",
         "systemModel": "கணினி மாதிரி:",
         "memory": "நினைவு:",
         "copyToClipboard": "கிளிப்போர்டுக்கு நகலெடுக்கவும்"
