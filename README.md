@@ -112,6 +112,19 @@ write their own saves and settings to the Windows profile.
 </details>
 
 <details>
+	<summary><b>Drag and drop: drop a game on Zero and it's added, no details to fill in</b></summary>
+
+<dl><dd>
+
+Drag the icon of a game from your desktop or a folder onto the Zero window and confirm.
+Zero fills in the name and the path, and looks for the cover. No more pressing Add game
+and entering everything by hand.
+
+</dd></dl>
+
+</details>
+
+<details>
 	<summary><b>Add games in batch: drop them all in one go</b></summary>
 
 <dl><dd>
