@@ -45,22 +45,16 @@ function EosOverlay() {
   const [isChecking, setIsChecking] = useState(false)
   const [isEnabled, setIsEnabled] = useState(false)
   // Installing or updating
-  const [isBusy, setIsBusy] = useState(() =>
-    libraryStatus.some(
-      ({ appName, status }) =>
-        appName === EOS_OVERLAY &&
-        (status === 'installing' || status === 'updating')
-    )
-  )
-
-  const loadStatus = async () => {
-    const status = await window.api.getEosOverlayStatus()
-    setInstalled(status.isInstalled)
-    setVersion(status.version ?? '')
-  }
+  const isBusy = libraryStatus.some(({ appName }) => appName === EOS_OVERLAY)
 
   useEffect(() => {
-    void loadStatus()
+    void window.api.getEosOverlayStatus().then((status) => {
+      setInstalled(status.isInstalled)
+      setVersion(status.version ?? '')
+    })
+  }, [isBusy])
+
+  useEffect(() => {
     void window.api.getLatestEosOverlayVersion().then(setLatestVersion)
     if (isWindows) void window.api.isEosOverlayEnabled().then(setIsEnabled)
   }, [])
@@ -76,25 +70,14 @@ function EosOverlay() {
   }
 
   const install = async () => {
-    setIsBusy(true)
-    try {
-      const error = await window.api.installEosOverlay()
-      await loadStatus()
-      if (installed || error) return
-    } finally {
-      setIsBusy(false)
-    }
+    const error = await window.api.installEosOverlay()
+    if (installed || error) return
     setIsEnabled(isWindows)
     await checkForUpdates()
   }
 
   const remove = async () => {
     setInstalled(!(await window.api.removeEosOverlay()))
-  }
-
-  const cancel = () => {
-    window.api.abort(EOS_OVERLAY)
-    setIsBusy(false)
   }
 
   const toggle = async () => {
@@ -197,7 +180,7 @@ function EosOverlay() {
           <Button
             variant="dangerSubtle"
             icon={<Icon glyph={X} size="md" />}
-            onClick={cancel}
+            onClick={() => window.api.abort(EOS_OVERLAY)}
           >
             {t('setting.eosOverlay.cancelInstall')}
           </Button>
