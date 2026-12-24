@@ -1,7 +1,7 @@
 {
   "translation": {
     "accessibility": {
-      "all_tiles_in_color": "Mostrar todas as mosaicos de jogos a cores",
+      "all_tiles_in_color": "Mostrar todos os mosaicos de jogos a cores",
       "fonts": "Fontes",
       "title": "Acessibilidade",
       "disable_dialog_backdrop_close": "Desativar o fechar de janelas de diálogos ao clicar fora destas",
@@ -55,7 +55,7 @@
           "title": "Erro do DXVK/VKD3D"
         },
         "folder-not-found": {
-          "title": "Pasta do jogo parece ter sido eliminada , pretende eliminar o jogo da lista dos jogos instalados?"
+          "title": "A pasta do jogo parece ter sido eliminada, pretende remover o jogo da lista dos jogos instalados?"
         },
         "launchAborted": "O arranque foi abortado",
         "title": "Erro",
@@ -198,13 +198,13 @@
       "title": "Transferências"
     },
     "epic": {
-      "offline-notification-body": "Os serviços online podem não estar a funcionar corretamente, enquanto os servidores da Epic Games estiverem offline!"
+      "offline-notification-body": "Os serviços online podem não funcionar completamente, pois os servidores da Epic Games estão offline!"
     },
     "error": {
       "back-to-library": "Voltar à Biblioteca",
       "context": {
         "error": "Erro",
-        "game": "Games",
+        "game": "Jogo",
         "store": "Loja"
       },
       "unknown-error": "Erro desconhecido"
@@ -216,7 +216,7 @@
       "modify": "Modificar instalação",
       "settings": "Configurações do jogo",
       "drm": {
-        "none": "Nenhuma DLC encontrada"
+        "none": "Nenhum DRM encontrado"
       }
     },
     "generic": {
@@ -234,13 +234,13 @@
       "select_all": "Selecionar Todos",
       "categories": "Categorias",
       "only": "só",
-      "reset": "Reiniciar",
+      "reset": "Redefinir",
       "show_installed_only": "Mostrar apenas Instalados",
       "no_categories": "Não existem categorias personalizadas. Adicione categorias a partir do menu de cada jogo.",
       "show_support_offline_only": "Mostrar apenas com Suporte Offline",
       "show_third_party_managed_only": "Mostrar apenas Geridos por Terceiros",
       "show_updates_only": "Mostrar apenas Com Atualizações",
-      "platforms": "Platform"
+      "platforms": "Plataformas"
     },
     "help": {
       "amdfsr": "O FSR da AMD ajuda a impulsionar os fotogramas por segundo (FPS) ao aumentar a escala de resoluções mais baixas (upscaling) no modo de Ecrã Inteiro. A qualidade da imagem aumenta de 5 a 1 com um pequeno custo a nível do desempenho. O desempenho pode aumentar se ativar esta opção.",
@@ -288,7 +288,7 @@
         "upscaleHeight": "A resolução de altura usada pelo gamescope. É assumida uma relação de aspeto 16:9 pelo mesmo.",
         "fpsLimiter": "A quantidade de 'FPS' que o 'gamescope' deve limitar. Exemplo: 60",
         "additionalOptions": "Configurações adicionais da linha de comandos a passar ao gamescope.",
-        "forceGrabCursor": "Use sempre o modo de movimento relativo do rato em vez de inverter, dependendo da visibilidade do cursor. (Torna-se útil em situações em que as aplicações perdem o foco)"
+        "forceGrabCursor": "Usar sempre o modo relativo do rato em vez de alternar consoante a visibilidade do cursor. (Útil quando as aplicações perdem constantemente o foco)"
       },
       "title": {
         "login": "Iniciar Sessão",
@@ -316,7 +316,7 @@
       "wine-wayland": "O controlador experimental Wine-Wayland permite que os jogos executem de forma nativa sob o protocolo de janelas de ecrã Wayland. Poderão ocorrer problemas em alguns jogos se ativar esta opção.",
       "WoW64": "O modo Wine WoW64 permite que os jogos do Windows, na versão 32 bits, sejam executados no Wine de 64 bits. O desempenho pode aumentar se ativar esta opção mas também poderá causar problemas em jogos de 32 bits mais antigos.",
       "nvidiaprime": {
-        "details": "Usar a placa gráfica dedicada para renderizar o jogo em sistemas multi-GPU. Necessário apenas em portáteis ou desktops que usam um GPU integrado para renderização (NVIDIA Optimus, AMD CrossFire)",
+        "details": "Usar a placa gráfica dedicada para renderizar o jogo em sistemas multi-GPU. Necessário apenas em portáteis ou desktops que usam um GPU separada para renderização (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
         "link": "Consulte mais detalhes na nossa wiki"
       },
       "hide-window-on-protocol-launch": "Mantém a janela da Zero oculta quando um jogo é iniciado por um atalho externo, como a funcionalidade ‘Adicionar a Steam’."
@@ -330,13 +330,13 @@
         "searching": "A tentar detetar a pasta de jogos guardados (saves) correta (clique para cancelar)"
       },
       "settings": "As definições são guardadas automaticamente",
-      "version": "Versão do  Wine"
+      "version": "Versão do Wine"
     },
     "infobox": {
       "help": "Ajuda",
       "wine-path": "Caminho do Wine",
       "wine-repfix": {
-        "message": "O Wine usa o que se chama 'Prefixo do Wine', que serve para encapsular as aplicações do Windows. Este prefixo contem os ficheiros de configuração do Wine e uma replica da hierarquia de ficheiros do C: (o disco principal no Sistema Operativo Windows). É nesta replica do disco C: onde se encontram armazenados os seus jogos gravados (saves) e as dependências instaladas a partir do winetricks."
+        "message": "O Wine usa o que se chama 'Prefixo do Wine', que serve para encapsular as aplicações do Windows. Este prefixo contém os ficheiros de configuração do Wine e uma réplica da hierarquia de ficheiros do C: (o disco principal no Sistema Operativo Windows). É nesta réplica do disco C: onde se encontram armazenados os seus jogos gravados (saves) e as dependências instaladas a partir do winetricks."
       },
       "wine-path-invalid": "O caminho do Wine é inválido, selecione outro, por favor.",
       "wine-path-none-found": "Não foi encontrada nenhuma versão do Wine, transfira uma a partir do 'Gestor do Wine'"
@@ -371,8 +371,8 @@
       "old-mac": "A sua versão do macOS é {{version}}. É necessária a versão macOS 12 ou mais recente para iniciar sessão.",
       "button": "Iniciar sessão",
       "logout_confirm": {
-        "message": "Logout?",
-        "title": "Logout"
+        "message": "Tem a certeza de que quer terminar a sessão em {{store}}?",
+        "title": "Terminar sessão?"
       },
       "title_amazon": "Jogos da Amazon"
     },
@@ -454,7 +454,7 @@
         "placeholder": "Coloque aqui os argumentos do Lançador do jogo",
         "title": "Argumentos do Jogo (Para executar depois do comando):",
         "error": {
-          "command": "A %command% syntax da Steam não é válida como argumento para o jogo.",
+          "command": "A sintaxe %command% do Steam não é válida como argumento para o jogo.",
           "env": "As variáveis de ambiente devem ser configuradas na tabela em baixo."
         }
       },
@@ -577,7 +577,7 @@
         "show-in-folder": "Mostrar o ficheiro de registo de eventos na pasta",
         "upload": {
           "actions": "Ações",
-          "minutes-ago": "Enviado há {{minutesAgo, relativetime(minutes)}}",
+          "minutes-ago": "Enviado {{minutesAgo, relativetime(minutes)}}",
           "button": "Enviar o ficheiro de registo de eventos",
           "done": {
             "content": "Enviado para {{url}} (o URL foi copiado para a área de transferência)",
@@ -589,7 +589,7 @@
             "manual_upload": "Clicar no botão \"MOSTRAR FICHEIRO DE REGISTOS NA PASTA\" e fazer upload manualmente do ficheiro \"launch.log\" para o Discord ou outro serviço online de partilha de ficheiros."
           },
           "header": "Ficheiros de registo de eventos enviados",
-          "hours-ago": "Enviado há {{hoursAgo, relativetime(hours)}}",
+          "hours-ago": "Enviado {{hoursAgo, relativetime(hours)}}",
           "no-files": "Não foram enviados ficheiros de registo de eventos",
           "open": "Abrir o ficheiro enviado do registo de eventos",
           "title": "Título do registo de eventos",
@@ -641,7 +641,7 @@
       "start-in-tray": "Iniciar Minimizado",
       "winecrossoverbottle": "Garrafa do CrossOver",
       "wineprefix": "Pasta do Prefixo Wine",
-      "wineversion": "Versão do  Wine",
+      "wineversion": "Versão do Wine",
       "autoUpdateGames": "Atualizar automaticamente os jogos",
       "ignoreGameUpdates": "Ignorar as atualizações do jogo",
       "disable_logs": "Desativar Registos de Eventos",
@@ -687,36 +687,33 @@
       "download-proton-steam": "Transferir GE-Proton para o diretório do Steam",
       "show_valve_proton": {
         "confirmation": {
-          "show": "Eu compreendo, mostre-me",
+          "show": "Compreendo, mostrar",
           "title": "Tem a certeza?",
           "dont_show": "Não os mostrar",
-          "message": "É recomendado que use versões personalizadas do Proton (GE-Proton, Proton-CachyOS, etc.) para usar no Zero, porque as versões do Proton fornecidas pela Valve não vêm com o winetricks e o protonfixes. Pode usar as versões fornecidas pela Valve na mesma, se quiser."
+          "message": "É recomendado que use versões personalizadas do Proton (GE-Proton, Proton-CachyOS, etc.) para usar no Zero, porque as versões do Proton fornecidas pela Valve não vêm com o winetricks e o protofixes. Pode usar as versões fornecidas pela Valve na mesma, se quiser."
         },
         "label": "Permitir usar versões do Proton da Valve para executar jogos",
         "info_label": "Versões do Proton da Valve ignoradas",
-        "wine_selector_warning": "As versões do Proton da Valve são ignoradas por predefinição, pode ativa-las nas Definições Globais Avançadas"
+        "wine_selector_warning": "As versões do Proton da Valve são ignoradas por predefinição, pode ativá-las nas Definições Globais Avançadas"
       },
       "advertiseAvxForRosetta": "Anunciar AVX para Rosetta",
       "no-tray-icon": "Ocultar o Ícone do Tabuleiro do Sistema (é necessário reiniciar a aplicação)",
       "wineWayland": "Ativar o Wine-Wayland (Experimental) (a versão do Wine precisa de o suportar)",
       "WoW64": "Ativar o WoW64 (Experimental)",
-      "scripts": "Scripts:",
-      "disable_gog_presence": "Desativar atualizações presentes do GOG",
+      "scripts": "Scripts",
+      "disable_gog_presence": "Desativar atualizações de presença do GOG",
       "start-in-console-mode": "Iniciar em Modo de Consola",
       "hide-window-on-protocol-launch": "Ocultar o Zero quando um atalho inicia um jogo",
       "nvidiaprime": {
         "description": "Força o uso da GPU dedicada do NVIDIA Optimus ou do AMD Dynamic Switchable Graphics. APENAS use isto para jogos OpenGL e Vulkan."
       },
-      "steamRuntime": {
-        "noRuntimeOption": "None"
-      },
       "tools": {
-        "open": "Abra",
+        "open": "Abrir",
         "selectExe": "Selecionar EXE"
       },
-      "alt-aurelia-bin": "Selecione o binário alternativo Aurelia (Percisa reiniciar)",
+      "alt-aurelia-bin": "Escolha um binário alternativo do Aurelia",
       "steamLaunchTarget": {
-        "downloadBuild": "Descarregar"
+        "downloadBuild": "Transferir"
       },
       "aurelia-idle-timeout-never": "Nunca"
     },
@@ -728,10 +725,10 @@
       "clear-cache": "Limpar o Cache do Zero",
       "copiedToClipboard": "Copiado para a Área de Transferência!",
       "copyToClipboard": "Copiar Todas as Definições para a Área de Transferência",
-      "default_hint": "As alterações nesta secção só vão ser aplicadas como valores padrão quando fizer um nova instalação de um jogo. Se pretende fazer alterações ás definições de um jogo já instalado, use o botão 'Definições' na página do mesmo.",
+      "default_hint": "As alterações nesta secção só vão ser aplicadas como valores padrão quando fizer uma nova instalação de um jogo. Se pretende fazer alterações às definições de um jogo já instalado, use o botão 'Definições' na página do mesmo.",
       "eacRuntime": {
         "gameModeRequired": {
-          "message": "Para que o tempo de execução do EAC funcione no Flatpak, é necessário o GameMode. Pretende ativa-lo agora?",
+          "message": "Para que o tempo de execução do EAC funcione no Flatpak, é necessário o GameMode. Pretende ativá-lo agora?",
           "title": "É necessário o GameMode"
         },
         "installing": "A Instalar o Tempo de Execução EAC...",
@@ -751,7 +748,7 @@
         "games_settings_defaults": "Predefinições do Jogo",
         "general": "Geral",
         "log": "Registo de Eventos",
-        "other": "Outro",
+        "other": "Outros",
         "sync": "Sincronização de Jogos Guardados (Saves) na Nuvem",
         "legacy": "Antigo",
         "categories": "Categorias"
@@ -763,15 +760,15 @@
         "not_supported": "Este jogo não suporta Jogos Guardados (Saves) na Nuvem."
       },
       "systemInformation": {
-        "cpu": "CPU:",
+        "cpu": "CPU",
         "gpuDriver": "Controlador: {{driverVersion}}",
-        "gpu": "GPU:",
+        "gpu": "GPU",
         "copyToClipboard": "Copiar para a área de transferência",
         "os": "Sistema Operativo",
         "osVersion": "Versão {{versionNumber}}",
         "osNameFlatpak": "{{osName}} (dentro do Flatpak)",
-        "systemModel": "Modelo do Sistema:",
-        "memory": "Memória:"
+        "systemModel": "Modelo do Sistema",
+        "memory": "Memória"
       },
       "gamescope": {
         "searchMsg": "À procura do executável do gamescope."
@@ -782,7 +779,7 @@
           "help9": "Definições de jogos",
           "help10": "Configuração do Zero",
           "help6": "Isto NÃO vai eliminar:",
-          "help2": "Informação sobre jogos de terceiros (pontuações, compatibilidade com o Steam, howlongtobeat, pcgamingwiki, applegamingwiki)",
+          "help2": "Informação de terceiros sobre jogos (pontuações, compatibilidade com o Steam, howlongtobeat, pcgamingwiki, applegamingwiki)",
           "help1": "Esta ação vai limpar os caches seguintes:",
           "help3": "Informação da biblioteca Legendary (lista de jogos, informação da janela de diálogo de instalação, informação do jogo)",
           "help5": "Informação da biblioteca Amazon (lista de jogos, informação da janela de diálogo de instalação)",
@@ -794,7 +791,7 @@
           "clearCache": "Limpar Cache"
         },
         "resetApp": {
-          "help": "Isto vai remover todas as definições e o cache, mas não vai remover os jogos que tem instalados ou as suas credenciais da Epic."
+          "help": "Isto vai remover todas as definições e o cache, mas não os jogos instalados nem as sessões iniciadas nas lojas. Depois, o Zero reinicia."
         }
       },
       "offline": {
@@ -809,7 +806,7 @@
         "apikey": {
           "title": "Chave API da SteamGridDB",
           "placeholder": "Introduza aqui a sua chave API da SteamGridDB",
-          "placeholder_saved": "Chave guardada — escreva para a substituir, apague para a remover"
+          "placeholder_saved": "Chave guardada. Escreva para a substituir, apague para a remover"
         },
         "help": {
           "description": "Forneça a sua própria chave API do SteamGridDB para ativar a pesquisa de capas do jogo. A chave é armazenada encriptada caso o seu sistema o suporte. Pode obter uma em {{url}}"
@@ -819,7 +816,6 @@
         "experimental": "Funcionalidades Experimentais",
         "launch": "Opções de execução",
         "wineTools": "Ferramentas",
-        "amazon": "Jogos da Amazon",
         "gamescopeAdditionalOptions": "Opções adicionais"
       },
       "copySettings": {
@@ -829,13 +825,13 @@
         "button": {
           "reset": "Restaurar predefinições",
           "back": "Atrás",
-          "guide": "Mode de Consola"
+          "guide": "Modo de Consola"
         }
       }
     },
     "Settings": "Definições",
     "sidebar": {
-      "console": "Mode de Consola"
+      "console": "Modo de Consola"
     },
     "status": {
       "installing": "A Instalar",
@@ -868,8 +864,8 @@
       "add": "Adicionar"
     },
     "userselector": {
-      "logging_out": "A sair",
-      "logout": "Sair",
+      "logging_out": "A terminar sessão",
+      "logout": "Terminar sessão",
       "quit": "Sair",
       "cancel": "Cancelar",
       "quitMessage": "Tem a certeza de que pretende sair?"
@@ -885,14 +881,14 @@
     "wine": {
       "actions": "Ação",
       "manager": {
-        "link": "Gerenciador Wine",
+        "link": "Gestor do Wine",
         "not-found": "Não foi encontrada nenhuma versão do Wine. Clique, por favor, no ícone de recarregar para tentar novamente.",
-        "title": "Gerenciador Wine",
+        "title": "Gestor do Wine",
         "unzipping": "A descomprimir",
         "search": "Procurar versões...",
         "open_folder": "Abrir Pasta",
-        "update": "Atualização",
-        "settings": "Configurações",
+        "update": "Atualizar",
+        "settings": "Definições",
         "no-results": "Nenhuma versão do Wine corresponde à sua pesquisa."
       },
       "release": "Data de Lançamento",
@@ -934,7 +930,7 @@
     "categories-manager": {
       "add-placeholder": "Adicionar uma nova categoria",
       "cancel-remove": "Cancelar a eliminação de \"{{name}}\"",
-      "remove": "Eliminar o\"{{name}}\"",
+      "remove": "Eliminar \"{{name}}\"",
       "cancel-rename": "Cancelar a alteração do nome de \"{{name}}\"",
       "confirm-remove": "Confirmar a eliminação de \"{{name}}\"",
       "confirm-rename": "Confirmar alteração do nome de \"{{oldName}}\" para \"{{newName}}\"",
@@ -959,7 +955,7 @@
         "end": {
           "intro": "É isso! Desfrute dos seus jogos e divirta-se!"
         },
-        "gameCard": "Clique com o botão esquerdo do rato na capa do jogo para aceder a página do mesmo, assim pode ver detalhes e ajustar definições. Por outro lado, pode usar o botão direito do rato na capa do jogo para abrir o menu contextual.",
+        "gameCard": "Clique com o botão esquerdo do rato na capa do jogo para aceder à página do mesmo, assim pode ver detalhes e ajustar definições. Por outro lado, pode usar o botão direito do rato na capa do jogo para abrir o menu contextual.",
         "welcome": {
           "intro": "Bem-vindo à Biblioteca do Zero! Aqui pode ver todos os seus jogos a partir de lojas diferentes."
         },
@@ -993,7 +989,7 @@
           "KR": "Coreia do Sul",
           "US": "Estados Unidos",
           "HU": "Hungria",
-          "NL": "Paises Baixos",
+          "NL": "Países Baixos",
           "AU": "Austrália",
           "JP": "Japão",
           "DK": "Dinamarca",
@@ -1030,7 +1026,7 @@
         "hideOwned": "Ocultar possuídos",
         "wishlistOnly": "Apenas lista de desejos"
       },
-      "sidebar": "Promoções",
+      "sidebar": "Jogos grátis e promoções",
       "sort": {
         "priceDesc": "Preço: maior para o menor",
         "trending": "Populares",
@@ -1048,21 +1044,21 @@
       },
       "error": "Não foi possível carregar descontos. Por favor, volte a tentar mais tarde.",
       "empty": "Não há jogos com desconto disponíveis neste momento.",
-      "loading": "A carregar jogos com disconto...",
+      "loading": "A carregar jogos com desconto...",
       "pagination": {
         "prev": "Anterior"
       },
       "tabs": {
         "label": "Loja"
       },
-      "titleMulti": "Promoções"
+      "titleMulti": "Jogos grátis e promoções"
     },
     "steamgriddb": {
       "error": {
         "no-games": "Nenhum Jogo encontrado.",
         "no-grids": "Não foram encontradas capas para este jogo.",
         "search": "A pesquisa de jogos falhou, por favor verifique a sua chave API da SteamGridDB e volte a tentar",
-        "grids": "Falhou ao obter grelhas"
+        "grids": "Falha ao obter as capas"
       },
       "picker": {
         "search": "Procurar Jogo",
@@ -1128,7 +1124,7 @@
         "download": "Descarregar"
       },
       "column": {
-        "file": "Filtro",
+        "file": "Ficheiro",
         "size": "Tamanho"
       },
       "never": "Nunca"
@@ -1155,8 +1151,8 @@
         "title": "Login da loja"
       },
       "step6": {
-        "wine-downloadable": "Descarregar",
-        "wine-unavailable": "Não existem DLCs disponíveis"
+        "wine-downloadable": "Descarregável",
+        "wine-unavailable": "Não disponível"
       },
       "steps": {
         "credentials": "Login da loja",
@@ -1164,12 +1160,12 @@
         "global-settings": "Configurações Globais",
         "per-game": "Configurações do jogo"
       },
-      "wine-versions": "Versão do  Wine"
+      "wine-versions": "Versões do Wine"
     },
     "uncategorized": "Sem Categoria",
     "zoom": {
       "collections": {
-        "gameGroup": "Título do Jogo",
+        "gameGroup": "Ficheiros do jogo",
         "close": "Fechar"
       }
     }
@@ -1181,7 +1177,7 @@
         "path": "Escolher um novo caminho de instalação",
         "title": "Alterar o Caminho de Instalação dos Jogos"
       },
-      "choose": "Escolha",
+      "choose": "Escolher",
       "importpath": "Escolher Pasta do Jogo para importar",
       "move": {
         "message": "Isto pode levar bastante tempo, tem a certeza?",
@@ -1195,7 +1191,7 @@
         "steam-source": "Localização atual",
         "steam-confirm": "Mover",
         "steam-destination": "Destino",
-        "steam-close": "Feche o Steam se estiver em execução. Só volta a iniciar se estiver em execução.",
+        "steam-close": "Fechar o Steam se estiver em execução. Só volta a iniciar se estava em execução.",
         "steam-no-destination": "Não existe nenhuma outra pasta da biblioteca Steam para a qual mover este jogo. Adicione primeiro uma unidade no Steam."
       },
       "no": "NÃO",
@@ -1212,25 +1208,25 @@
       },
       "sideload": {
         "exe": "Selecionar Executável",
-        "launcher-exe": "Selecione o executável do Launcher"
+        "launcher-exe": "Selecione o executável do launcher"
       },
       "stopInstall": {
         "keepInstalling": "Continuar a instalação",
-        "message": "Manter os ficheiros transferidos transferidos para resumir mais tarde, ou elimine-os para libertar espaço no disco.",
+        "message": "Mantenha os ficheiros já transferidos para retomar mais tarde, ou elimine-os para libertar espaço no disco.",
         "title": "Parar instalação?",
         "removeFromQueue": "Remover da Fila",
-        "titleQueued": "Remover da fila",
+        "titleQueued": "Remover da fila?",
         "stopKeepFiles": "Parar e manter os ficheiros",
         "stopDeleteFiles": "Parar e eliminar os ficheiros"
       },
       "uninstall": {
         "checkbox": "Remover prefixo: {{prefix}}{{newLine}}Nota: Esta ação não pode ser anulada e também irá remover os ficheiros de gravação que não tenham cópia de segurança.",
         "message": "Pretende desinstalar o \"{{title}}\"?",
-        "settingcheckbox": "Limpa as definições e remove o registo {{newLine}}Nota: Isto não pode ser anulado. Quaisquer definições modificadas serão esquecidas e o registo será eliminado.",
+        "settingcheckbox": "Limpar as definições e remover o registo {{newLine}}Nota: Isto não pode ser anulado. Quaisquer definições modificadas serão esquecidas e o registo será eliminado.",
         "title": "Desinstalar",
         "prefix_warning": "O prefixo do Wine para este jogo é o prefixo predefinido. Se quer realmente eliminá-lo, deverá fazê-lo manualmente.",
-        "dlc": "Pretende desinstalar o (DLC) do \"{{title}}\"?",
-        "cannotUninstallEpic": "Os jogos de Epic não podem ser desinstalados enquanto tem outro jogo de Epic a ser instalado.",
+        "dlc": "Pretende desinstalar \"{{title}}\" (DLC)?",
+        "cannotUninstallEpic": "Os jogos da Epic não podem ser desinstalados enquanto tem outro jogo da Epic a ser instalado.",
         "gameIsRunning": "O {{title}} está em execução. Feche o jogo para o desinstalar."
       },
       "update": {
@@ -1260,7 +1256,7 @@
     },
     "button": {
       "add_to_favourites": "Adicionar aos Favoritos",
-      "cancel": "Pausar/Cancelar",
+      "cancel": "Cancelar",
       "continue": "Continuar a Transferência",
       "finish": "Terminar",
       "force_update": "Forçar a atualização se disponível",
@@ -1285,7 +1281,7 @@
       "changelog": "Mostrar Registo de Alterações",
       "browse_files": "Explorar Ficheiros",
       "browse_wine_prefix": "Explorar o prefixo Wine",
-      "play": "JOGAR",
+      "play": "Jogar",
       "edit-game": "Editar Jogo",
       "favourite": "Adicionar aos Favoritos",
       "unfavourite": "Remover dos Favoritos",
@@ -1294,11 +1290,11 @@
       "back": "Voltar",
       "next": "Próximo",
       "skip-installer": {
-        "title": "Ignorar",
-        "subtitle": "Eu já tenho um executável do jogo que eu posso executar para jogar o jogo"
+        "title": "Saltar",
+        "subtitle": "Eu já tenho um executável do jogo que posso usar para jogar"
       },
       "run-installer": {
-        "subtitle": "Este jogo vem com um instalador que eu preciso de executar antes de o poder jogar",
+        "subtitle": "Este jogo vem com um instalador que preciso de executar antes de o poder jogar",
         "title": "Executar instalador"
       },
       "skip-waiting": "Ignorar espera"
@@ -1320,26 +1316,26 @@
       "totalPlayed": "Tempo Jogado",
       "branch": {
         "disabled": "Desativado",
-        "password": "Defina uma palavra-passe para o canal privado",
+        "password": "Definir palavra-passe do canal privado",
         "select": "Selecionar o canal beta",
-        "setPrivateBranchPassword": "Defina uma palavra-passe para o canal privado"
+        "setPrivateBranchPassword": "Definir palavra-passe do canal privado"
       },
       "builds": {
         "version": "Versão",
         "buildsSelector": "Selecione a versão do jogo",
-        "toggle": "Deixar o jogo numa versão especifica"
+        "toggle": "Manter o jogo numa versão específica"
       },
       "changelogFor": "Registo de Alterações do {{gameTitle}}",
       "modify": "Modificar instalação",
       "extra_info": "Informação extra",
       "achievements": "Conquistas",
       "tabs": "Informação do Jogo",
-      "hoursPlayedShort": "{{hours}} hora(s)",
+      "hoursPlayedShort": "{{hours}} horas",
       "about": "Sobre",
       "detailsSection": "Detalhes",
       "appLogoAlt": "Lançador de Jogos Zero",
       "info": "Informações",
-      "installation": "Cancelar a Instalação"
+      "installation": "Instalação"
     },
     "gamecard": {
       "moving": "A mover",
@@ -1354,17 +1350,17 @@
       "main-plus-extras": "Principal + Extras",
       "main-story": "História Principal"
     },
-    "howLongToBeat": "Quanto Tempo Demora a Vencer",
+    "howLongToBeat": "Tempo para terminar",
     "info": {
-      "canRunOffline": "On-line Obrigatório",
+      "canRunOffline": "Requer ligação à Internet",
       "installedPlatform": "Plataforma Instalada",
       "path": "Caminho da Instalação",
       "size": "Tamanho",
       "syncsaves": "Sincronizar Jogos Guardados",
       "version": "Versão",
       "clickToOpen": "Clique para abrir",
-      "game-scores": "Pontuações do Jogo",
-      "protondb-compatibility-info": "Níveis de Compatibilidade com o Proton",
+      "game-scores": "Avaliações do jogo",
+      "protondb-compatibility-info": "Nível de compatibilidade com o Proton",
       "steamdeck-compatibility-info": "Compatibilidade com SteamDeck",
       "third-party-app": "Gestor de Terceiros",
       "steamdeck": {
@@ -1375,11 +1371,11 @@
       },
       "developer": "Programador",
       "dlc": {
-        "enabled": "Ativado — clique para desativar",
-        "notBought": "Não tenho",
-        "disabled": "Desativado — clique para ativar"
+        "enabled": "Ativado. Clique para desativar",
+        "notBought": "Não adquirido",
+        "disabled": "Desativado. Clique para ativar"
       },
-      "scoreNotAvailable": "Não existem DLCs disponíveis"
+      "scoreNotAvailable": "Não disponível"
     },
     "install": {
       "disk-space-left": "Espaço Disponível",
@@ -1396,28 +1392,28 @@
         "multiplayer_message": "O suporte anti-batota está danificado ou recusado. O jogo poderá abrir mas as funcionalidades de multijogador não vão funcionar. Mesmo assim, pretende instalar?",
         "disabled_installation": "Este jogo utiliza programas anti-batota que não são compatíveis com o seu sistema operativo ou cujo suporte não foi ativado pelos programadores do jogo. Isto significa que as funcionalidades multijogador não vão funcionar, e não há nada que o utilizador (ou a equipa do Zero) possa fazer quanto a isso.<br /><br />Para instalar este jogo e tentar mesmo assim, aceda a 'Definições -> Avançadas', e selecione a opção que permite a instalação de jogos com anti-batota danificado ou recusado.<br /><br />Tenha em atenção que não existe solução para isto e que corre o risco de ser banido do jogo."
       },
-      "flatpak-path-not-writtable": "Erro: o acesso à ''sandbox'' não foi concedido para esta localização; ocorrerá perda de dados.",
-      "free": "grátis",
-      "steam-no-libraries": "Não foram encontradas pastas da biblioteca do Steam — adicione primeiro uma unidade no Steam.",
-      "steam-path": "Caminho de Instalação (Biblioteca do Steam)",
+      "flatpak-path-not-writtable": "Erro: a sandbox não tem acesso a este caminho, ocorrerá perda de dados.",
+      "free": "livre",
+      "steam-no-libraries": "Não foram encontradas pastas da biblioteca do Steam. Adicione primeiro uma unidade no Steam.",
+      "steam-path": "Caminho de instalação (biblioteca do Steam)",
       "linux-arm-native-warning": "Os jogos nativos para Linux são criados para x86_64 e precisam de um emulador como o FEX para funcionar em ARM. Recomenda-se a instalação da versão para Windows.",
       "tabs": {
-        "installation": "Cancelar a Instalação"
+        "installation": "Instalação"
       }
     },
     "label": {
       "game": {
-        "third-party-game": "Este Jogo de Terceiros NÃO é Suportado",
-        "not-installable-game": "Este jogo NÃO pode ser Instalado"
+        "third-party-game": "Jogo de terceiros NÃO suportado",
+        "not-installable-game": "O jogo NÃO pode ser instalado"
       },
       "playing": {
-        "start": "JOGAR",
+        "start": "Jogar",
         "stop": "A jogar (Parar)",
-        "start_with_logs": "Jogar com registos de eventos",
-        "start_with_logs_hint": "Inicia o jogo e regista um registo detalhado, útil quando precisa de comunicar um problema"
+        "start_with_logs": "Jogar (com registos)",
+        "start_with_logs_hint": "Inicia o jogo e grava um registo detalhado, útil quando precisa de comunicar um problema"
       },
       "saves": {
-        "syncing": "Sincronizar Progressos Guardados"
+        "syncing": "A sincronizar jogos guardados"
       },
       "launching": "A iniciar",
       "winetricks": "A Instalar os Pacotes do Winetricks",
@@ -1451,34 +1447,34 @@
         "title": "Título"
       },
       "info": {
-        "exe": "Selecionar Executável",
-        "title": "Titulo do Jogo/Aplicação",
-        "broser": "URL do Browser",
+        "exe": "Selecionar executável",
+        "title": "Título do jogo/aplicação",
+        "broser": "URL do navegador",
         "useragent": "Agente de Utilizador Personalizado",
         "fullscreen": "Iniciar em Ecrã Inteiro (F11 para sair)",
-        "cover-hint": "Arte de Capa/Herói (clique na imagem para pesquisar em SteamGridDB)",
-        "image-hint": "Arte quadrada (clique na imagem para pesquisar em SteamGridDB)"
+        "cover-hint": "Capa/imagem principal (clique na imagem para pesquisar no SteamGridDB)",
+        "image-hint": "Imagem quadrada (clique na imagem para pesquisar no SteamGridDB)"
       },
       "placeholder": {
         "image": "Cole um URL de uma Imagem aqui ou selecione a partir do seu computador",
         "title": "Adicionar um título ao Jogo/Aplicação",
-        "url": "Colar a URL do Jogo aqui",
+        "url": "Cole aqui o URL do jogo",
         "useragent": "Escreva aqui um agente de utilizador personalizado para ser usado nesta aplicação/jogo do browser"
       },
       "step": {
-        "compat": "Verificar Compatibilidade",
+        "compat": "Compatibilidade",
         "finish": "Terminar",
         "images": "Imagens",
-        "install": "Cancelar a Instalação",
+        "install": "Instalação",
         "install-desc": "Executar instalador"
       },
       "presets": {
         "step": {
-          "install": "Cancelar a Instalação",
-          "options": "Preferencias"
+          "install": "Instalação",
+          "options": "Opções"
         },
         "closing": {
-          "cancel": "Continuar a Instalação"
+          "cancel": "Continuar a instalação"
         },
         "warning": {
           "cancel": "Cancelar"
@@ -1486,7 +1482,7 @@
         "cancel": "Cancelar",
         "installed": "Instalado",
         "add": "Adicionar",
-        "badge-launcher": "Lançar"
+        "badge-launcher": "Lançador"
       },
       "advanced": {
         "title": "Avançado"
@@ -1504,8 +1500,8 @@
       "installing": "A Instalar",
       "moving": "A Mover Instalação, aguarde por favor",
       "notinstalled": "Este jogo não está instalado",
-      "notSupported": "Não é suportado",
-      "notSupportedGame": "Não é Suportado",
+      "notSupported": "Não suportado",
+      "notSupportedGame": "Não suportado",
       "processing": "A processar os ficheiros, aguarde por favor",
       "queued": "Na Fila",
       "reparing": "A Reparar o Jogo, aguarde por favor",
@@ -1514,7 +1510,7 @@
       "uninstalling": "A Desinstalar",
       "updating": "A Atualizar Jogo",
       "playing": "A Jogar",
-      "syncingSaves": "A Sincronizar os Progressos Guardados (Saves)",
+      "syncingSaves": "A sincronizar jogos guardados",
       "launching": "A Iniciar",
       "downloading": "A Transferir",
       "extracting": "A Extrair",
@@ -1523,16 +1519,16 @@
       "redist": "A Instalar os Redistribuíveis ({{redist}})",
       "winetricks": "A aplicar as correções do Winetricks",
       "importing": "A importar",
-      "unavailable": "Não existem DLCs disponíveis",
+      "unavailable": "Não disponível",
       "moving-short": "A mover"
     },
     "submenu": {
       "addShortcut": "Adicionar atalho",
       "addToSteam": "Adicionar ao Steam",
       "change": "Alterar o caminho de instalação",
-      "disableEosOverlay": "Desativar a Janela de Sobreposição EOS",
-      "enableEosOverlay": "Ativar a Janela de Sobreposição EOS",
-      "move": "Mover Jogo",
+      "disableEosOverlay": "Desativar a sobreposição EOS",
+      "enableEosOverlay": "Ativar a sobreposição EOS",
+      "move": "Mover jogo",
       "protondb": "Verificar Compatibilidade",
       "removeFromSteam": "Remover do Steam",
       "removeShortcut": "Remover atalhos",
@@ -1546,7 +1542,7 @@
     "help": {
       "cloud_save_unsupported": "Este jogo não suporta o guardar na nuvem. Esta informação é fornecida pelos programadores do jogo. Alguns jogos implementam o seu próprio sistema de guardar na nuvem.",
       "title": {
-        "gamePage": "Página do Jogo"
+        "gamePage": "Página do jogo"
       },
       "content": {
         "gamePage": "Mostrar todos os detalhes e ações do jogo. Utilize o menu com os 3 pontos para obter mais opções."
@@ -1555,7 +1551,7 @@
     "modifyInstall": {
       "nodlcs": "Não há DLC disponível",
       "redMod": {
-        "enable": "Ativar Mods",
+        "enable": "Ativar mods",
         "collapsible": "Integração REDmod"
       },
       "versionCollapsable": "Versão do Jogo",
@@ -1573,75 +1569,75 @@
       "label": {
         "canceled": "Cancelado",
         "remove": "Remover das Transferências",
-        "resume": "Resumir a transferência",
+        "resume": "Retomar a transferência",
         "pause": "Pausar transferência"
       }
     },
-    "wikiLink": "Informação importante sobre este jogo, leia isto:&nbsp;<1>Abrir pagina</1>",
+    "wikiLink": "Informação importante sobre este jogo, leia isto:&nbsp;<1>Abrir página</1>",
     "open-saves-folder": "Abrir pasta de jogos guardados",
     "edit-game": {
       "advanced": "Avançado",
       "placeholder": {
-        "image": "Colar um URL da imagem"
+        "image": "Cole o URL de uma imagem"
       },
       "reset": "Restaurar predefinições",
       "sgdb": {
         "no-key-link": "Definições → Avançadas",
-        "no-key-prefix": "Para procurar capas em SteamGridDB, adicione uma chave da API em"
+        "no-key-prefix": "Para procurar capas no SteamGridDB, adicione uma chave da API em"
       },
       "title": "Editar Jogo",
-      "cover": "Arte da Capa",
+      "cover": "Capa",
       "info": {
         "cover": "Imagen da Capa",
         "square": "Imagem quadrada"
       },
-      "square": "Arte quadrada"
+      "square": "Imagem quadrada"
     },
     "itchio": {
       "import": {
         "warning": "As pastas instaladas pela aplicação itch.io são totalmente importadas, incluindo as atualizações. Para qualquer outra pasta, o Zero não consegue verificar se existem atualizações e a desinstalação não eliminará os ficheiros do jogo."
       },
       "status": {
-        "unowned": "Não tenho"
+        "unowned": "Não adquirido"
       }
     },
     "steam": {
       "data": {
         "achievements": "Conquistas",
-        "dlc": "DLC (Conteúdos Descarregáveis)",
-        "installInfo": "Tamanho do Descarregamento",
+        "dlc": "DLC",
+        "installInfo": "Tamanho da transferência",
         "launchOptions": "Opções de execução",
-        "storeInfo": "Informações do Sistema"
+        "storeInfo": "Informações da loja"
       }
     },
     "store_status_warning": {
       "cancel": "Cancelar"
     },
     "scan-games": {
-      "button": "Jogos Instalados",
+      "button": "Procurar jogos instalados",
       "cancel": "Cancelar",
-      "title": "Jogos Instalados"
+      "title": "Procurar jogos instalados"
     }
   },
   "login": {
     "button": {
       "login": "Iniciar sessão",
-      "open": "Abrir Ligação",
+      "open": "Abrir ligação",
       "copy": "Copiar",
       "copied": "Copiado!",
       "error": "Erro, tente usar um código diferente",
       "loading": "A Carregar",
       "close": "Fechar",
-      "itchio_error": "Erro, tente usar um código diferente"
+      "itchio_error": "Erro, tente uma chave API diferente"
     },
     "message": {
       "part1": "Para que possa iniciar a sessão e instalar os seus jogos, é necessário seguir os seguintes passos:",
-      "part2": "Abrir a",
+      "part2": "Abra a",
       "part3": "Loja da Epic aqui",
-      "part4": ", inicie sessão na sua conta e copie os seus",
-      "part5": "informação do número do código de autorização",
-      "part6": "Colar o seu",
-      "part7": "número do código de autorização",
+      "part4": ", inicie sessão na sua conta e copie o seu",
+      "part5": "código de autorização",
+      "part6": "Cole o seu",
+      "part7": "código de autorização",
       "part8": "na caixa de entrada em baixo e clique no botão de iniciar sessão."
     },
     "welcome": "Bem-vindo!"

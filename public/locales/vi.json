@@ -21,7 +21,7 @@
       "reference": "Tham Khảo",
       "source": "Nguồn",
       "status": "Trạng Thái",
-      "title": "Trò chơi này bao gồm phần mềm phần mềm chống gian lận",
+      "title": "Trò chơi này bao gồm phần mềm chống gian lận",
       "multiplayer_may_not_work": "Các tính năng nhiều người chơi có thể không hoạt động do hỗ trợ chống gian lận bị từ chối hoặc bị hỏng."
     },
     "box": {
@@ -41,7 +41,7 @@
         "add": {
           "steam": {
             "body": "Thêm {{game}} vào Steam không thành công do:{{newLine}} {{error}}",
-            "title": "Thêm Lỗi"
+            "title": "Không thể thêm trò chơi vào Steam"
           }
         },
         "credentials": {
@@ -141,7 +141,7 @@
           }
         },
         "rosetta": {
-          "message": "Zero yêu cầu Rosetta chạy chính xác trên macOS với chip Apple Silicon. Vui lòng cài đặt nó từ thiết bị đầu cuối macOS bằng lệnh sau: \"softwareupdate --install-rosetta\" và khởi động lại Zero.",
+          "message": "Zero cần Rosetta để chạy đúng trên macOS với chip Apple Silicon. Vui lòng cài đặt nó từ thiết bị đầu cuối macOS bằng lệnh sau: \"softwareupdate --install-rosetta\" và khởi động lại Zero.",
           "title": "Không tìm thấy Rosetta"
         }
       },
@@ -213,7 +213,7 @@
       "library": {
         "refresh": "Làm Mới Thư Viện"
       },
-      "abort": "Giới thiệu"
+      "abort": "Hủy bỏ"
     },
     "globalSettings": "Cài Đặt Chung",
     "header": {
@@ -228,7 +228,7 @@
       "show_support_offline_only": "Chỉ hiển thị được hỗ trợ ngoại tuyến",
       "show_third_party_managed_only": "Chỉ hiển thị do bên thứ ba quản lý",
       "show_updates_only": "Chỉ hiển thị các trò chơi có bản cập nhật",
-      "platforms": "Platform"
+      "platforms": "Nền tảng"
     },
     "help": {
       "amdfsr": "FSR của AMD giúp tăng tốc độ khung hình bằng cách nâng cấp độ phân giải thấp hơn ở Chế độ toàn màn hình. Chất lượng hình ảnh tăng từ 5 lên 1 với cái giá phải trả là hiệu suất bị giảm nhẹ. Việc kích hoạt có thể cải thiện hiệu suất.",
@@ -267,12 +267,12 @@
       "disable_logs": "BẬT hộp kiểm này để vô hiệu hóa hầu hết việc ghi vào tệp nhật ký (thông tin quan trọng luôn được ghi lại). Đảm bảo TẮT cài đặt này trước khi báo cáo bất kỳ sự cố nào.",
       "title": {
         "settings": "Cài Đặt",
-        "downloadManager": "Trình Quản Lý Tải Xuốn",
+        "downloadManager": "Trình Quản Lý Tải Xuống",
         "wineManager": "Trình Quản Lý Wine",
         "library": "Thư Viện",
         "login": "Đăng Nhập"
       },
-      "dxfpslimit": "Đặt giới hạn tốc độ khung hình cho Trò chơi DirectX (12-9)",
+      "dxfpslimit": "Đặt giới hạn tốc độ khung hình cho trò chơi DirectX (9-12)",
       "advertiseAvxForRosetta": "Bật hỗ trợ tập lệnh AVX khi chạy trò chơi Windows thông qua Rosetta trên máy Mac Apple Silicon. Điều này có thể được yêu cầu đối với một số trò chơi như Death Stranding cần hỗ trợ AVX.",
       "button": {
         "close": "Đóng Trợ Giúp",
@@ -292,9 +292,9 @@
       "dxvknvapi": "DXVK-NVAPI là một triển khai NVAPI được xây dựng dựa trên DXVK và NVAPI gốc linux, nó cho phép sử dụng DLSS trên GPU Nvidia.",
       "gamescope": {
         "additionalOptions": "Cờ dòng lệnh bổ sung để chuyển vào gamescope.",
-        "forceGrabCursor": "Luôn sử dụng chế độ chuột tương đối thay vì lật phụ thuộc vào khả năng hiển thị của con trỏ. (Hữu ích khi ứng dụng liên tục mất tập trung)",
-        "fpsLimiter": "Số lượng khung hình gamescope nên giới hạn ở mức. Ví dụ. 60",
-        "fpsLimiterNoFocus": "Gamescope giới hạn tốc độ khung hình sẽ giới hạn mỗi giây nếu trò chơi không được tập trung.",
+        "forceGrabCursor": "Luôn dùng chế độ chuột tương đối thay vì chuyển đổi theo việc con trỏ có hiển thị hay không. (Hữu ích khi ứng dụng liên tục mất tiêu điểm)",
+        "fpsLimiter": "Số khung hình mà gamescope sẽ giới hạn. Ví dụ: 60",
+        "fpsLimiterNoFocus": "Giới hạn số khung hình mỗi giây mà gamescope áp dụng khi trò chơi không ở tiền cảnh.",
         "gameHeight": "Độ phân giải chiều cao được trò chơi sử dụng. Tỷ lệ khung hình 16:9 được giả định bởi gamescope.",
         "gameWidth": "Độ phân giải chiều rộng được trò chơi sử dụng. Tỷ lệ khung hình 16:9 được giả định bởi gamescope.",
         "upscaleHeight": "Độ phân giải chiều cao được sử dụng bởi gamescope. Tỷ lệ khung hình 16:9 được giả định.",
@@ -353,11 +353,10 @@
       "message": "Đăng nhập với nền tảng của bạn. Bạn có thể đăng nhập vào nhiều nền tảng cùng một lúc.",
       "old-mac": "Phiên bản macOS của bạn là {{version}}. Cần có macOS 12 hoặc mới hơn để đăng nhập.",
       "logout_confirm": {
-        "message": "Xác nhận đăng xuất?",
+        "message": "Xác nhận đăng xuất khỏi {{store}}?",
         "title": "Đăng xuất"
       },
-      "title_amazon": "Trò Chơi Amazon",
-      "title_epic": "Epic Game"
+      "title_amazon": "Trò Chơi Amazon"
     },
     "message": {
       "sync": "Đồng Bộ Hóa Hoàn Tất",
@@ -366,7 +365,7 @@
     "notify": {
       "error": {
         "move": "Lỗi Di Chuyển Trò Chơi",
-        "reparing": "Đang Sửa"
+        "reparing": "Lỗi khi sửa"
       },
       "finished": {
         "add": {
@@ -399,7 +398,7 @@
       "refresh": {
         "error": "Không thể tìm nạp các bản phát hành từ thượng nguồn, có thể do các hạn chế của API Github! Hãy thử lại sau."
       },
-      "uninstalled": "Gỡ cài đặt",
+      "uninstalled": "Đã gỡ cài đặt",
       "update": {
         "canceled": "Đã Hủy Cập Nhật",
         "finished": "Cập Nhật Đã Hoàn Tất",
@@ -431,7 +430,7 @@
           "equal_sign_in_key": "Tên biến không được chứa dấu \"=\"",
           "space_in_key": "Tên biến không được chứa dấu cách"
         },
-        "example": "KHÔNG bao gồm dấu \"=\", ví dụ: đối với cài đặt như \"MY_FLAG=123\", hãy đặt MY_FLAG trong NAME và 123 trong VALUE.",
+        "example": "KHÔNG bao gồm dấu \"=\", ví dụ: đối với cài đặt như \"MY_FLAG=123\", hãy đặt MY_FLAG trong TÊN và 123 trong VALUE.",
         "info": "Đặt các biến môi trường để thêm vào lệnh."
       },
       "gameargs": {
@@ -442,7 +441,7 @@
           "env": "Các biến môi trường phải được cấu hình trong bảng bên dưới."
         }
       },
-      "quote-args-with-spaces": "Cảnh báo: Đảm bảo trích dẫn các đối số có dấu cách! Ví dụ: \"đường dẫn/có dấu cách/\"",
+      "quote-args-with-spaces": "Cảnh báo: Hãy đặt các đối số có dấu cách trong dấu ngoặc kép! Ví dụ: \"đường dẫn/có dấu cách/\"",
       "wrapper": {
         "args": "Đối Số",
         "arguments_example": "Ví dụ về đối số: --arg; --extra-file=\"đường dẫn tập tin/với/dấu cách\"",
@@ -454,21 +453,21 @@
         "additionalOptions": "Tùy Chọn Bổ Sung",
         "borderless": "Không Có Viền",
         "fpsLimiter": "Giới Hạn FPS",
-        "fpsLimiterNoFocus": "Giới Hạn FPS (Không Lấy Nét)",
+        "fpsLimiterNoFocus": "Giới Hạn FPS (Khi Chạy Nền)",
         "fullscreen": "Toàn Màn Hình",
         "gameHeight": "Chiều Cao Trò Chơi",
         "gameWidth": "Chiều Rộng Trò Chơi",
-        "interger": "Số Nguyên Tăng Cường Hình Ảnh",
+        "interger": "Phóng To Theo Số Nguyên",
         "nis": "Thang Hình Ảnh NVIDIA (NIS)",
         "stretch": "Kéo Dài Hình Ảnh",
-        "upscaleHeight": "Chiều Cao Tăng Cường Hình Ảnh",
-        "upscaleWidth": "Chiều Rộng Tăng Cường Hình Ảnh",
+        "upscaleHeight": "Chiều Cao Phóng To",
+        "upscaleWidth": "Chiều Rộng Phóng To",
         "windowed": "Có Cửa Sổ"
       }
     },
     "other": {
       "gogdl-version": "Phiên Bản GOGDL: ",
-      "legendary-version": "Phiên Bản Legendary ",
+      "legendary-version": "Phiên Bản Legendary: ",
       "nile-version": "Phiên bản Nile: "
     },
     "Other": "Khác",
@@ -483,10 +482,10 @@
       "alt-aurelia-bin": "Sử dụng Aurelia binary tích hợp sẵn..."
     },
     "platforms": {
-      "linux": "LInux",
+      "linux": "Linux",
       "mac": "Mac",
       "win": "Windows",
-      "browser": "Duyệt"
+      "browser": "Trình duyệt"
     },
     "please-wait": "Vui lòng chờ...",
     "progress": "Tiến Trình",
@@ -508,7 +507,7 @@
       "alt-gogdl-bin": "Chọn một GOGDL Binary thay thế để sử dụng",
       "alt-legendary-bin": "Chọn một Legendary Binary thay thế",
       "autodxvk": "Tự Động Cài Đặt/Cập Nhật DXVK trên Tiền Tố",
-      "autosync": "Tự Động Lưu",
+      "autosync": "Tự Động Đồng Bộ Tệp Lưu",
       "autovkd3d": "Tự Động Cài Đặt/Cập Nhật VKD3D trên Tiền Tố",
       "change-target-exe": "Chọn một EXE thay thế để chạy",
       "crossover-version": "Phiên Bản Crossover/Wine",
@@ -591,8 +590,8 @@
           "app": "Tổng Quan Nhật Ký Zero",
           "game-log": "Nhật ký trò chơi của {{gameTitle}}",
           "gog": "Nhật ký GOG",
-          "legendary": "Nhật ký",
-          "nile": "Nhật ký",
+          "legendary": "Nhật ký Epic Games / Legendary",
+          "nile": "Nhật ký Amazon / Nile",
           "zoom": "Nhật ký Zoom"
         },
         "show-uploads": "Hiển thị tệp nhật ký đã tải lên"
@@ -604,10 +603,10 @@
         "forceupload": "Buộc Tải Lên",
         "sync": "Đồng Bộ",
         "syncing": "Đang Đồng Bộ",
-        "title": "Lưu Đồng Bộ Hóa Thủ Công",
+        "title": "Đồng Bộ Tệp Lưu Thủ Công",
         "upload": "Tải Lên"
       },
-      "maxworkers": "Số Lượng Công Nhân Tối Đa khi tải xuống",
+      "maxworkers": "Số Luồng Tối Đa khi tải xuống",
       "minimize-on-launch": "Thu Nhỏ Zero Sau Khi Khởi Chạy Trò Chơi",
       "offlinemode": "Chạy Trò Chơi Ngoại Tuyến",
       "prefered_language": "Ngôn Ngữ Ưa Thích (Mã Ngôn Ngữ)",
@@ -633,7 +632,7 @@
       "alt-nile-bin": "Chọn một Nile Binary Thay Thế",
       "autodxvknvapi": "Tự Động Cài Đặt/Cập Nhật DXVK-NVAPI trên Tiền Tố",
       "msync": "Bật Msync",
-      "advertiseAvxForRosetta": "Quảng cáo AVX cho Rosetta",
+      "advertiseAvxForRosetta": "Thông báo hỗ trợ AVX cho Rosetta",
       "after-launch-script-path": "Chọn kịch bản để chạy sau khi thoát trò chơi",
       "allow_installation_broken_anticheat": {
         "confirmation": {
@@ -655,7 +654,7 @@
       "frameless-window": {
         "confirmation": {
           "message": "Tính năng này vẫn đang thử nghiệm. Vui lòng báo cáo bất kỳ vấn đề nào bạn gặp phải với nó trên GitHub.",
-          "title": "Tính năng thử nghiệm phía trước"
+          "title": "Tính năng thử nghiệm"
         },
         "description": "Sử dụng cửa sổ không khung (yêu cầu khởi động lại)"
       },
@@ -671,7 +670,7 @@
       "show_valve_proton": {
         "confirmation": {
           "dont_show": "Đừng hiện chúng",
-          "message": "Chúng tôi khuyên bạn nên sử dụng các nhánh Proton tùy chỉnh (GE-Proton, Proton-CachyOS, v.v.) với Zero vì các bản dựng Proton của Valve thiếu winetricks và protofix. Bạn vẫn có thể sử dụng sau đó nếu muốn.",
+          "message": "Chúng tôi khuyên bạn nên sử dụng các nhánh Proton tùy chỉnh (GE-Proton, Proton-CachyOS, v.v.) với Zero vì các bản dựng Proton của Valve thiếu winetricks và protofix. Bạn vẫn có thể sử dụng chúng nếu muốn.",
           "show": "Tôi hiểu, hãy hiện chúng",
           "title": "Bạn có chắc không?"
         },
@@ -684,10 +683,9 @@
       },
       "wineWayland": "Kích hoạt Wine-Wayland (Thử nghiệm) (Phiên bản Wine cần hỗ trợ)",
       "WoW64": "Kích hoạt WoW64 (Thử nghiệm)",
-      "scripts": "Kịch bản:",
+      "scripts": "Kịch bản",
       "steamRuntime": {
-        "label": "Sử dụng Steam Runtime",
-        "noRuntimeOption": "None"
+        "label": "Sử dụng Steam Runtime"
       },
       "tools": {
         "open": "Mở",
@@ -738,7 +736,7 @@
       "advanced": {
         "clearCache": {
           "help8": "Trò chơi đã cài",
-          "help9": "Cài đặt trò chơi",
+          "help9": "Cài đặt các trò chơi",
           "help1": "Hành động này sẽ xóa các bộ đệm sau:",
           "help10": "Cấu hình Zero",
           "help2": "Thông tin trò chơi của bên thứ ba (điểm số, khả năng tương thích Steam, howlongtobeat, pcgamingwiki, applegamingwiki)",
@@ -753,24 +751,24 @@
           "clearCache": "Xóa Bộ Nhớ Đệm"
         },
         "resetApp": {
-          "help": "Thao tác này sẽ xóa tất cả Cài Đặt và Bộ Nhớ Đệm nhưng sẽ không xóa Trò chơi đã cài đặt hoặc thông tin xác thực Epic của bạn."
+          "help": "Thao tác này sẽ xóa tất cả cài đặt và bộ nhớ đệm nhưng không xóa trò chơi đã cài đặt hoặc đăng nhập cửa hàng. Sau đó Zero sẽ khởi động lại."
         }
       },
       "systemInformation": {
         "copyToClipboard": "Sao chép vào bộ nhớ tạm",
-        "cpu": "CPU:",
-        "gpu": "GPU:",
-        "memory": "Bộ Nhớ:",
-        "os": "Hệ Điều Hành:",
+        "cpu": "CPU",
+        "gpu": "GPU",
+        "memory": "Bộ Nhớ",
+        "os": "Hệ Điều Hành",
         "osNameFlatpak": "{{osName}} (bên trong Flatpak)",
         "osVersion": "Phiên bản {{versionNumber}}",
-        "systemModel": "Mô Hình Hệ Thống:"
+        "systemModel": "Mẫu Hệ Thống"
       },
       "custom_css": {
         "title": "Kiểu CSS Tùy Chỉnh"
       },
       "gamescope": {
-        "searchMsg": "Đang tìm kiếm gamescope có thể thực thi được."
+        "searchMsg": "Đang tìm tệp thực thi gamescope."
       },
       "offline": {
         "warning": "Trò chơi này không cho phép chế độ ngoại tuyến một cách rõ ràng, hãy tự chịu rủi ro khi bật chế độ này. Trò chơi có thể không hoạt động."
@@ -780,8 +778,6 @@
         "experimental": "Tính Năng Thử Nghiệm",
         "launch": "Tùy chọn khởi chạy",
         "wineTools": "Công cụ",
-        "amazon": "Trò Chơi Amazon",
-        "epic": "Epic Game",
         "gamescopeAdditionalOptions": "Tùy Chọn Bổ Sung"
       }
     },
@@ -817,7 +813,7 @@
       "add": "Thêm"
     },
     "userselector": {
-      "logging_out": "Đăng xuất",
+      "logging_out": "Đang đăng xuất",
       "logout": "Đăng xuất",
       "quit": "Thoát",
       "cancel": "Hủy",
@@ -834,9 +830,9 @@
     "wine": {
       "actions": "Hành Động",
       "manager": {
-        "link": "Quản lý Wine (thử nghiệm)",
+        "link": "Quản lý Wine",
         "not-found": "Không tìm thấy phiên bản Wine nào. Vui lòng nhấp vào biểu tượng làm mới để thử lại.",
-        "title": "Trình Quản Lý Wine (thử nghiệm)",
+        "title": "Quản lý Wine",
         "unzipping": "Đang Giải Nén",
         "settings": "Cài đặt"
       },
@@ -876,16 +872,16 @@
       "restore": "Khôi phục cửa sổ"
     },
     "tour": {
-      "back": "Lui",
+      "back": "Quay lại",
       "done": "Xong",
       "library": {
         "end": {
           "intro": "Thế thôi! Thưởng thức trò chơi của bạn và vui vẻ nha!"
         },
-        "gameCard": "Nhấp chuột trái vào thẻ trò chơi để điều hướng đến trang trò chơi và xem chi tiết và điều chỉnh cài đặt hoặc Nhấp chuột phải để mở menu ngữ cảnh.",
+        "gameCard": "Nhấp chuột trái vào thẻ trò chơi để mở trang trò chơi, xem chi tiết và điều chỉnh cài đặt, hoặc nhấp chuột phải để mở menu ngữ cảnh.",
         "search": "Sử dụng thanh Tìm Kiếm để tìm kiếm trò chơi của bạn.",
         "welcome": {
-          "intro": "Chào mừng đến với Thư viện anh hùng! Đây là nơi bạn có thể xem tất cả các trò chơi của mình trên các cửa hàng khác nhau."
+          "intro": "Chào mừng đến với Thư viện Zero! Đây là nơi bạn có thể xem tất cả các trò chơi của mình trên các cửa hàng khác nhau."
         }
       },
       "next": "Tiếp",
@@ -895,7 +891,7 @@
           "intro": "Chào mừng đến với Zero! Thanh bên này chứa tất cả các tùy chọn điều hướng để khám phá ứng dụng."
         },
         "welcomeTitle": "Chào mừng đến Zero!",
-        "generalTitle": "Tổng quan"
+        "generalTitle": "Chung"
       },
       "skip": "Bỏ Qua",
       "startTour": "Bắt Đầu Chuyến Tham Quan"
@@ -920,17 +916,17 @@
       "proton-ge": "GE-Proton là một biến thể Proton được tạo ra bởi Glorious Eggroll. Nó được sử dụng cùng với trình khởi chạy umu (mặc định trong Zero)."
     },
     "launch": {
-      "options": "Khởi Chạy Tuỳ Chọn ..."
+      "options": "Tùy Chọn Khởi Chạy..."
     },
     "discounts": {
       "filters": {
         "ageRatingAll": "Tất cả"
       },
-      "sidebar": "Chi tiết",
+      "sidebar": "Trò chơi miễn phí & ưu đãi",
       "tabs": {
         "label": "Cửa hàng"
       },
-      "titleMulti": "Chi tiết"
+      "titleMulti": "Trò chơi miễn phí & ưu đãi"
     },
     "steamgriddb": {
       "error": {
@@ -944,15 +940,15 @@
       "sort": {
         "last_played": "Lần chơi trước"
       },
-      "launching": "Ra Mắt",
+      "launching": "Đang khởi chạy",
       "filter": {
         "all": "Tất cả"
       },
       "games": "Game đã cài",
       "install": {
-        "wineLoading": "Loading",
-        "path": "Install",
-        "wineMissing": "Chưa chọn thư mục"
+        "wineLoading": "Đang tải…",
+        "path": "Cài đặt vào",
+        "wineMissing": "Chưa chọn"
       }
     },
     "next": "Tiếp",
@@ -966,7 +962,7 @@
         "upload": "Tải lên"
       },
       "column": {
-        "file": "Lọc",
+        "file": "Tệp",
         "size": "Kích thước"
       },
       "never": "Không bao giờ"
@@ -992,7 +988,7 @@
         "title": "Đăng nhập cửa hàng"
       },
       "step6": {
-        "wine-downloadable": "Download"
+        "wine-downloadable": "Có thể tải xuống"
       },
       "steps": {
         "credentials": "Đăng nhập cửa hàng",
@@ -1005,7 +1001,7 @@
     "uncategorized": "Chưa được phân loại",
     "zoom": {
       "collections": {
-        "gameGroup": "Tựa game",
+        "gameGroup": "Tệp trò chơi",
         "close": "Đóng"
       }
     }
@@ -1037,14 +1033,14 @@
         "image": "Chọn Hình Ảnh"
       },
       "sideload": {
-        "exe": "Chọn Có Thể Thực Thi"
+        "exe": "Chọn tệp thực thi"
       },
       "stopInstall": {
         "keepInstalling": "Tiếp Tục Cài Đặt",
         "message": "Bạn có muốn GIỮ các tệp đã tải xuống không?",
-        "title": "Dừng Cài Đặt",
+        "title": "Dừng cài đặt?",
         "removeFromQueue": "Xóa khỏi hàng chờ",
-        "titleQueued": "Xóa khỏi hàng chờ",
+        "titleQueued": "Xóa khỏi hàng chờ?",
         "messageQueued": "Chưa có gì được tải xuống cả, vì vậy việc xóa nó khỏi hàng đợi sẽ không xóa bất cứ thứ gì."
       },
       "uninstall": {
@@ -1082,7 +1078,7 @@
     },
     "button": {
       "add_to_favourites": "Thêm vào Ưa Thích",
-      "cancel": "Tạm Dừng/Huỷ",
+      "cancel": "Hủy",
       "continue": "Tiếp Tục Tải Xuống",
       "finish": "Hoàn Thành",
       "force_update": "Buộc Cập Nhật nếu Có",
@@ -1096,7 +1092,7 @@
       },
       "remove_from_favourites": "Xóa Khỏi Ưa Thích",
       "remove_from_recent": "Xóa Khỏi Gần Đây",
-      "running-setup": "Đang Chạy Thiết Lập",
+      "running-setup": "Đang chạy trình cài đặt...",
       "sideload": {
         "edit": "Chỉnh Sửa Ứng Dụng/Trò Chơi"
       },
@@ -1107,8 +1103,8 @@
       "changelog": "Hiện Nhật Ký Thay Đổi",
       "browse_files": "Duyệt Tệp",
       "browse_wine_prefix": "Duyệt Wine Prefix",
-      "play": "CHƠI",
-      "edit-game": "Sửa đổi App/Game",
+      "play": "Chơi",
+      "edit-game": "Chỉnh sửa trò chơi",
       "favourite": "Thêm vào mục ưa thích",
       "unfavourite": "Xóa khỏi mục ưa thích",
       "backToLibrary": "Trở lại thư viện",
@@ -1123,8 +1119,8 @@
     "game": {
       "downloadSize": "Kích Thước Tải Xuống",
       "firstPlayed": "Chơi Lần Đầu",
-      "getting-download-size": "Lấy kích thước tải xuống",
-      "getting-install-size": "Lấy kích thước cài đặt",
+      "getting-download-size": "Đang lấy kích thước tải xuống",
+      "getting-install-size": "Đang lấy kích thước cài đặt",
       "installSize": "Kích Thước Cài Đặt",
       "language": "Ngôn Ngữ",
       "lastPlayed": "Chơi Lần Cuối",
@@ -1149,8 +1145,7 @@
       "modify": "Sửa Đổi Cài Đặt",
       "about": "Giới thiệu",
       "detailsSection": "Chi Tiết",
-      "appLogoAlt": "Zero Game Launcher",
-      "installation": "Dừng quá trình cài đặt"
+      "installation": "Cài đặt"
     },
     "gamecard": {
       "moving": "Đang Chuyển",
@@ -1161,11 +1156,11 @@
     },
     "hours": "Giờ",
     "how-long-to-beat": {
-      "completionist": "Người Theo Chủ Nghĩa Hoàn Thiện",
+      "completionist": "Hoàn thành 100%",
       "main-plus-extras": "Chính + Phụ",
       "main-story": "Cốt Truyện Chính"
     },
-    "howLongToBeat": "Mất Bao Lâu Để Chinh Phục",
+    "howLongToBeat": "Thời gian hoàn thành",
     "info": {
       "canRunOffline": "Yêu Cầu Trực Tuyến",
       "installedPlatform": "Nền Tảng Đã Cài Đặt",
@@ -1199,7 +1194,7 @@
       "flatpak-path-not-writtable": "Lỗi: Quyền truy cập sandbox không được cấp cho đường dẫn này, mất dữ liệu sẽ xảy ra.",
       "tabs": {
         "dlcs": "Bản mở rộng",
-        "installation": "Dừng quá trình cài đặt"
+        "installation": "Cài đặt"
       }
     },
     "label": {
@@ -1215,9 +1210,9 @@
       "saves": {
         "syncing": "Đang Đồng Bộ Bản Lưu"
       },
-      "launching": "Ra Mắt",
-      "redist": "Cài Đặt Bản Phân Phối Lại",
-      "winetricks": "Cài Đặt Gói Winetricks",
+      "launching": "Đang khởi chạy",
+      "redist": "Đang cài đặt các gói phân phối lại",
+      "winetricks": "Đang cài đặt gói Winetricks",
       "releaseDate": "Ngày Phát Hành"
     },
     "launch": {
@@ -1234,7 +1229,7 @@
       "title": "Chọn các thành phần cần Cài Đặt"
     },
     "setting": {
-      "winecrossoverbottle": "Chai chéo",
+      "winecrossoverbottle": "Chai CrossOver",
       "show-wine-settings": "Hiển thị cài đặt Wine",
       "use-shared-wine-config": "Sử dụng tiền tố Wine được chia sẻ",
       "warn-use-shared-wine-config": "Chỉ sử dụng tùy chọn này nếu bạn biết mình đang làm gì.<br />Việc chia sẻ cùng một tiền tố cho nhiều trò chơi có thể gây ra sự cố nếu phần phụ thuộc của chúng không tương thích."
@@ -1244,11 +1239,11 @@
         "title": "Tiêu Đề"
       },
       "info": {
-        "exe": "Chọn Có Thể Thực Thi",
+        "exe": "Chọn tệp thực thi",
         "title": "Tiêu Đề Trò Chơi/Ứng Dụng",
-        "broser": "TrìnhDuyệtURL",
+        "broser": "URL trình duyệt",
         "fullscreen": "Khởi Chạy Toàn Màn Hình (F11 để thoát)",
-        "useragent": "Tác Nhân Người Dùng Tùy Chỉnh"
+        "useragent": "User Agent tùy chỉnh"
       },
       "placeholder": {
         "image": "Dán URL của Hình ảnh hoặc chọn một hình ảnh từ máy tính của bạn",
@@ -1257,9 +1252,9 @@
         "useragent": "Viết tác nhân người dùng tùy chỉnh tại đây để sử dụng trên ứng dụng/trò chơi trình duyệt này"
       },
       "step": {
-        "compat": "Kiểm tra độ tương thích",
+        "compat": "Khả năng tương thích",
         "finish": "Hoàn thành",
-        "install": "Dừng quá trình cài đặt"
+        "install": "Cài đặt"
       },
       "advanced": {
         "title": "Nâng Cao"
@@ -1272,7 +1267,7 @@
         },
         "installed": "Đã Cài Đặt",
         "step": {
-          "install": "Dừng quá trình cài đặt",
+          "install": "Cài đặt",
           "options": "Tùy Chọn"
         },
         "warning": {
@@ -1281,7 +1276,7 @@
       }
     },
     "specs": {
-      "minimum": "Thu Nhỏ",
+      "minimum": "Tối thiểu",
       "recommended": "Đề Xuất",
       "notes": "Ghi chú"
     },
@@ -1303,14 +1298,14 @@
       "updating": "Đang Cập Nhật Trò Chơi",
       "playing": "Đang chơi",
       "syncingSaves": "Đang Đồng Bộ Bản Lưu",
-      "launching": "Ra Mắt",
+      "launching": "Đang khởi chạy",
       "downloading": "Đang Tải",
-      "extracting": "Giải Nén",
+      "extracting": "Đang giải nén",
       "gog-goodie": "Trò chơi này dường như không thể cài đặt được. Kiểm tra nội dung có thể tải xuống trên https://gog.com/account",
       "goodie": "Không thể cài đặt",
-      "importing": "Đang Nhập",
-      "redist": "Cài Đặt Bản Phân Phối Lại ({{redist}})",
-      "winetricks": "Áp dụng bản sửa lỗi Winetricks",
+      "importing": "Đang nhập",
+      "redist": "Đang cài đặt các gói phân phối lại ({{redist}})",
+      "winetricks": "Đang áp dụng bản sửa lỗi Winetricks",
       "moving-short": "Đang Chuyển"
     },
     "submenu": {
@@ -1360,11 +1355,11 @@
       "notice1": "Trò chơi này được quản lý bởi ứng dụng của bên thứ ba: \"{{application_name}}\"",
       "notice2": "Sau khi nhấn Cài Đặt, Zero sẽ chạy ứng dụng để hoàn tất quá trình cài đặt"
     },
-    "wikiLink": "Thông tin quan trọng về trò chơi này, hãy đọc phần này: <1>Mở trang</1>",
+    "wikiLink": "Thông tin quan trọng về trò chơi này, hãy đọc:&nbsp;<1>Mở trang</1>",
     "open-saves-folder": "Mở thư mục lưu",
     "edit-game": {
       "advanced": "Nâng cao",
-      "title": "Sửa đổi App/Game"
+      "title": "Chỉnh sửa trò chơi"
     },
     "steam": {
       "data": {
@@ -1376,9 +1371,9 @@
       "cancel": "Hủy"
     },
     "scan-games": {
-      "button": "Game đã cài",
+      "button": "Quét game đã cài",
       "cancel": "Hủy",
-      "title": "Game đã cài"
+      "title": "Quét game đã cài"
     }
   },
   "login": {
@@ -1395,10 +1390,10 @@
       "part1": "Để đăng nhập và cài đặt game, làm theo hướng dẫn sau:",
       "part2": "Mở",
       "part3": "Cửa hàng Epic",
-      "part4": ",Đăng nhập vào tài khoản rồi sao chép",
-      "part5": "thông tin mã đăng nhập",
+      "part4": ", đăng nhập vào tài khoản rồi sao chép",
+      "part5": "mã ủy quyền của bạn",
       "part6": "Dán",
-      "part7": "mã xác minh",
+      "part7": "mã ủy quyền",
       "part8": "trong ô bên dưới và nhấp vào nút đăng nhập."
     },
     "welcome": "Chào mừng!"

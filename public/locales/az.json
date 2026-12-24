@@ -20,14 +20,14 @@
       "choose": "Seçin",
       "choose-egs-prefix": "EGS-nin quraşdırıldığı Prefiksi seçin",
       "choose-gogdl-binary": "GOGDL Binary seçin (yenidən başlamalıdır)",
-      "customWine": "Şərab və ya Proton binarını seçin",
+      "customWine": "Wine və ya Proton ikili faylını seçin",
       "default-install-path": "Defolt quraşdırma yolunu seçin",
-      "default-steam-path": "Buxar yolu.",
+      "default-steam-path": "Steam yolu",
       "downloadNow": "İndi yüklə",
       "error": {
         "add": {
           "steam": {
-            "body": "Buxara {{game}} əlavə etmək uğursuz oldu:{{newLine}} {{error}}",
+            "body": "{{game}} oyununu Steam-ə əlavə etmək alınmadı:{{newLine}} {{error}}",
             "title": "Əlavə etmə xətası"
           }
         },
@@ -71,7 +71,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Zero'i sıfırlamaq istədiyinizə əminsiniz? Bu, bütün Parametrləri və Keşləməni siləcək, lakin Quraşdırılmış oyunları və ya Epic etimadnaməsini silməyəcək",
+          "message": "Zero-nu sıfırlamaq istədiyinizə əminsiniz? Bu, bütün Parametrləri və Keşləməni siləcək, lakin Quraşdırılmış oyunları və ya Epic etimadnaməsini silməyəcək",
           "title": "Zero-nu sıfırlayın"
         }
       },
@@ -105,11 +105,11 @@
         },
         "title": "Xəbərdarlıq",
         "wine-change": {
-          "message": "Bu başlığı işə salmaq üçün seçilmiş şərab versiyasını tapa bilmədik ({{selectedWine}}). {{newline}} Başqasını tapdıq, {{foundWine}} istifadə edərək işə davam etmək istəyirsiniz?",
-          "title": "Şərab tapılmadı!"
+          "message": "Bu başlığı işə salmaq üçün seçilmiş Wine versiyasını tapa bilmədik ({{selectedWine}}). {{newline}} Başqasını tapdıq, {{foundWine}} istifadə edərək işə davam etmək istəyirsiniz?",
+          "title": "Wine tapılmadı!"
         }
       },
-      "wineprefix": "Şərab Prefiks Qovluğu seçin",
+      "wineprefix": "Wine prefiks qovluğunu seçin",
       "yes": "HƏ",
       "dontShowAgain": "Bir daha göstərmə"
     },
@@ -129,7 +129,7 @@
         "open_virtual_keyboard": "Virtual klaviaturanı açın",
         "play_game": "Oyun oynamaq",
         "scroll": "Sürüşdürün",
-        "space": "Kosmos",
+        "space": "Boşluq",
         "update_game": "Oyunu yeniləyin"
       }
     },
@@ -152,24 +152,24 @@
       "library": {
         "refresh": "Kitabxananı yeniləyin"
       },
-      "uninstall": "Uninstalling"
+      "uninstall": "Sil"
     },
     "globalSettings": "Qlobal Parametrlər",
     "header": {
       "show_favourites_only": "Yalnız Sevimliləri göstərin",
       "categories": "Kateqoriyalar",
-      "platforms": "Platform"
+      "platforms": "Platformalar"
     },
     "help": {
       "amdfsr": "AMD-nin FSR tam ekran rejimində daha aşağı təsvir ölçüsünü artırmaqla kadr sürətini artırmağa kömək edir. Şəkil keyfiyyəti cüzi performans zərbəsi hesabına 5-dən 1-ə yüksəlir. Aktivləşdirmək performansı yaxşılaşdıra bilər.",
       "dxvk": "DXVK DirectX 9, 10 və 11 oyunları üçün Vulkan əsaslı tərcümə qatıdır. Aktivləşdirmə uyğunluğu yaxşılaşdıra bilər. Xüsusilə köhnə DirectX oyunları üçün problemlər yarada bilər.",
-      "esync": "Esync, intensiv CPU tələb edən oyunlarda şərab serverinin yükünü azaltmağı hədəfləyir. Aktivləşdirmək performansı yaxşılaşdıra bilər.",
+      "esync": "Esync, intensiv CPU tələb edən oyunlarda wineserver-in yükünü azaltmağı hədəfləyir. Aktivləşdirmək performansı yaxşılaşdıra bilər.",
       "game_language": {
         "fallback": "Zero dilindən istifadə etmək üçün boş buraxın.",
         "in_game_config": "Bütün oyunlar bu konfiqurasiyanı dəstəkləmir, bəzilərində oyundaxili dil parametrləri var.",
         "valid_codes": "Etibarlı dil kodları oyundan asılıdır."
       },
-      "gamemode": "Feral GameMode oyunları oynayarkən sistemə avtomatik və müvəqqəti çimdiklər tətbiq edir. Aktivləşdirmək performansı yaxşılaşdıra bilər.",
+      "gamemode": "Feral GameMode oyunları oynayarkən sistemə avtomatik və müvəqqəti düzəlişlər tətbiq edir. Aktivləşdirmək performansı yaxşılaşdıra bilər.",
       "general": "Epic Games Launcher-ın başqa yerdə işlək quraşdırması varsa və onları yenidən yükləməmək üçün oyunlarınızı idxal etmək istəyirsinizsə, EGL ilə sinxronlaşdırın.",
       "mangohud": "MangoHUD FPS, temperatur, CPU/GPU yükü və digər sistem resurslarını göstərən və izləyən bir örtükdür.",
       "other": {
@@ -178,10 +178,10 @@
         "part6": " işə salma əmrindən sonra çağırılacaq, məsələn: ",
         "part7": " bəzi oyunlarda başlatma qurğusundan keçmək və s."
       },
-      "preferSystemLibs": "Fərdi Şərab versiyaları (Wine-GE, Wine-Lutris) kitabxana asılılıqları ilə göndərilir. Bu seçimi aktiv etməklə, bu göndərilmiş kitabxanalar nəzərə alınmayacaq və Wine əvəzinə sistem kitabxanalarını yükləyəcək. Xəbərdarlıq! Asılılıqlar təmin edilmədikdə problemlər yarana bilər.",
+      "preferSystemLibs": "Fərdi Wine versiyaları (Wine-GE, Wine-Lutris) kitabxana asılılıqları ilə göndərilir. Bu seçimi aktiv etməklə, bu göndərilmiş kitabxanalar nəzərə alınmayacaq və Wine əvəzinə sistem kitabxanalarını yükləyəcək. Xəbərdarlıq! Asılılıqlar təmin edilmədikdə problemlər yarana bilər.",
       "sync": {
         "part1": "Zero düzgün saxlama qovluğunu təxmin etməyə çalışır və bu, əksər hallarda işləyəcək. Qovluq səhv olarsa, onu dəyişdirmək üçün dəyişdirmə qutusundan istifadə edin.",
-        "part2": "Şərab və ya Proton üçün prefiks qovluğunu dəyişdirdiyiniz halda, Proton fərqli prefiks (/pfx) və istifadəçi adından (buxarlayıcı) istifadə etdiyi üçün yolu yenidən yoxlamalı olacaqsınız. Beləliklə, siz sinxronizasiya parametrləri səhifəsindən sadəcə olaraq cari yolu silə və Zero üçün düzgün prefikslə qovluğu bir daha təxmin etmək üçün yenidən geri qayıda bilərsiniz.",
+        "part2": "Wine və ya Proton üçün prefiks qovluğunu dəyişsəniz, yolu yenidən yoxlamalı olacaqsınız, çünki Proton fərqli prefiks (/pfx) və istifadəçi adı (steamuser) istifadə edir. Cari yolu silin, sinxronizasiya parametrləri səhifəsindən çıxıb geri qayıdın, Zero qovluğu düzgün prefikslə yenidən axtaracaq.",
         "part3": "Manual Sync: Buludda saxlanan oyunları yükləmək üçün Download seçin. Yerliləri buludlara yükləmək üçün yükləyin. Məcburi Endirmə və Məcburi Yükləmə yerli və ya buludda olan versiyaya məhəl qoymayacaq.",
         "part4": "Sync Saves Avtomatik olaraq hər dəfə Oyuna Başladığınız zaman və oyunu bitirdikdən sonra yadda saxlamaları sinxronlaşdıracaq."
       },
@@ -190,15 +190,15 @@
         "part1": "Zero aşağıdakı qovluqlarda Wine, Proton və CrossOver versiyalarını axtarır:",
         "part2": "Digər yerlər üçün bu qovluqlardan birinə simvolik keçiddən istifadə edin"
       },
-      "disable_logs": "Giriş fayllarına yazılanların əksəriyyətini söndürmək üçün bu qeyd qutusunu AKTİV vəziyyətinə qoyun (kritik məlumatlar həmişə qeyd olunur). Hər hansı problemi bildirməzdən əvvəl bu ayarı SÖNDÜRLƏNDİYƏ əmin olun.",
+      "disable_logs": "Giriş fayllarına yazılanların əksəriyyətini söndürmək üçün bu qeyd qutusunu AKTİV vəziyyətinə qoyun (kritik məlumatlar həmişə qeyd olunur). Hər hansı problemi bildirməzdən əvvəl bu ayarı SÖNDÜRDÜYÜNÜZƏ əmin olun.",
       "title": {
         "login": "Daxil ol"
       },
       "button": {
-        "open": "Açın"
+        "open": "Köməyi açın"
       },
       "nvidiaprime": {
-        "details": "Multi-GPU sistemlərində oyunu göstərmək üçün xüsusi qrafik kartdan istifadə edin. Yalnız göstərmə üçün başsız GPU istifadə edən oyun noutbukları və ya stolüstü kompüterlərdə lazımdır (NVIDIA Optimus, AMD CrossFire)"
+        "details": "Multi-GPU sistemlərində oyunu göstərmək üçün xüsusi qrafik kartdan istifadə edin. Yalnız göstərmə üçün ayrıca GPU istifadə edən oyun noutbukları və ya stolüstü kompüterlərdə lazımdır (NVIDIA Optimus, AMD Dynamic Switchable Graphics)"
       }
     },
     "info": {
@@ -206,16 +206,16 @@
         "version": "Zero versiyası"
       },
       "settings": "Parametrlər avtomatik olaraq saxlanılır",
-      "version": "Şərab versiyası"
+      "version": "Wine versiyası"
     },
     "infobox": {
-      "help": "Kömək edin",
-      "wine-path": "Şərab yolu",
+      "help": "Kömək",
+      "wine-path": "Wine yolu",
       "wine-repfix": {
-        "message": "Wine, Windows proqramlarını əhatə etmək üçün WINEPREFIX adlanandan istifadə edir. Bu prefiks Şərab konfiqurasiya fayllarını və C: fayl iyerarxiyasının reproduksiyasını ehtiva edir (Windows OS-də əsas disk). C: sürücüsünün bu reproduksiyasında oyun saxlama faylları və winetricks vasitəsilə quraşdırılmış asılılıqlar saxlanılır."
+        "message": "Wine, Windows proqramlarını əhatə etmək üçün WINEPREFIX adlanandan istifadə edir. Bu prefiks Wine konfiqurasiya fayllarını və C: fayl iyerarxiyasının reproduksiyasını ehtiva edir (Windows OS-də əsas disk). C: sürücüsünün bu reproduksiyasında oyun saxlama faylları və winetricks vasitəsilə quraşdırılmış asılılıqlar saxlanılır."
       },
-      "wine-path-invalid": "Şərab Yolu yanlışdır, lütfən, başqa birini seçin.",
-      "wine-path-none-found": "Şərab versiyası tapılmadı, Wine Manager-dən birini endirin"
+      "wine-path-invalid": "Wine Yolu yanlışdır, lütfən, başqa birini seçin.",
+      "wine-path-none-found": "Wine versiyası tapılmadı, Wine Manager-dən birini endirin"
     },
     "install": {
       "anticheat": {
@@ -241,12 +241,12 @@
     },
     "message": {
       "sync": "Sinxronizasiya tamamlandı",
-      "unsync": "Sinxronizasiya tamamlandı"
+      "unsync": "Sinxronizasiya ləğv edildi"
     },
     "notify": {
       "error": {
         "move": "Oyunu köçürərkən xəta",
-        "reparing": "Xəta Təmiri"
+        "reparing": "Təmir xətası"
       },
       "finished": {
         "add": {
@@ -269,19 +269,19 @@
         "canceled": "Quraşdırma Ləğv edildi",
         "error": "Quraşdırma uğursuz oldu",
         "finished": "Quraşdırma tamamlandı",
-        "imported": "Oyun İdxal",
+        "imported": "Oyun idxal edildi",
         "startInstall": "Quraşdırma Başladı",
         "paused": "Quraşdırma dayandırıldı",
         "failed": "Quraşdırma uğursuz oldu"
       },
-      "moved": "Hərəkət tamamlandı",
-      "moving": "Hərəkətli Oyun",
+      "moved": "Köçürmə tamamlandı",
+      "moving": "Oyun köçürülür",
       "refresh": {
         "error": "Github API məhdudiyyətlərinə görə ola bilsin ki, yuxarıdan buraxılışları əldə etmək mümkün olmadı! Biraz sonra yenidən cəhd edin."
       },
       "uninstalled": "Silindi",
       "update": {
-        "canceled": "Yeniləndi Ləğv edildi",
+        "canceled": "Yeniləmə ləğv edildi",
         "finished": "Yeniləmə Tamamlandı",
         "started": "Yeniləmə Başladı",
         "failed": "Yeniləmə alınmadı",
@@ -291,7 +291,7 @@
     "options": {
       "advanced": {
         "key": "Dəyişən adı",
-        "title": "Qabaqcıl Seçimlər (Ətraf Mühit Dəyişənləri):",
+        "title": "Mühit dəyişənləri",
         "value": "Dəyər"
       },
       "env_variables": {
@@ -307,12 +307,12 @@
         "placeholder": "Launcher Arqumentlərini bura qoyun",
         "title": "Oyun Arqumentləri (Əmrdən sonra işləmək üçün):"
       },
-      "quote-args-with-spaces": "Xəbərdarlıq: Arqları boşluqlarla gətirdiyinizə əmin olun! Məsələn: \"yol/boşluqlarla/\"",
+      "quote-args-with-spaces": "Xəbərdarlıq: Boşluqlu arqumentləri dırnaq içinə alın! Məsələn: \"yol/boşluqlarla/\"",
       "wrapper": {
         "args": "Arqumentlər",
         "arguments_example": "Arqumentlərə misal: --arg; --extra-file=\"file-path/ with/spaces\"",
         "exe": "Sarğı",
-        "placeHolderKey": "Yeni Qapaq",
+        "placeHolderKey": "Yeni sarğı",
         "placeHolderValue": "Sarmalayıcı Arqumentlər",
         "title": "Sarma əmri:"
       }
@@ -327,7 +327,7 @@
     },
     "platforms": {
       "linux": "Linux",
-      "mac": "Makintoş",
+      "mac": "Mac",
       "win": "Windows",
       "browser": "Brauzer"
     },
@@ -336,22 +336,22 @@
     "search": "Oyunlar axtarın",
     "setting": {
       "adddesktopshortcuts": "İş masası qısayollarını avtomatik əlavə edin",
-      "addgamestostartmenu": "Menyuya avtomatik başlamaq üçün oyunlar əlavə edin",
+      "addgamestostartmenu": "Oyunları Başlat menyusuna avtomatik əlavə edin",
       "alt-gogdl-bin": "İstifadə etmək üçün Alternativ GOGDL Binary seçin",
       "autodxvk": "Prefiksdə DXVK-nı Avtomatik Quraşdırın/Yeniləyin",
-      "autosync": "Avtosinxronizasiya Saxlayır",
+      "autosync": "Saxlama fayllarını avtomatik sinxronizasiya et",
       "autovkd3d": "Prefiksdə VKD3D-ni Avtomatik Quraşdırın/Yeniləyin",
-      "change-target-exe": "Çalıştırmaq üçün alternativ EXE seçin",
-      "crossover-version": "Krossover versiyası",
-      "customWineProton": "Xüsusi Şərab/Proton Yolları",
+      "change-target-exe": "İşə salmaq üçün alternativ EXE seçin",
+      "crossover-version": "Crossover/Wine versiyası",
+      "customWineProton": "Xüsusi Wine/Proton Yolları",
       "default-install-path": "Defolt Quraşdırma Yolu",
-      "default-steam-path": "Defolt Buxar yolu",
-      "defaultWinePrefix": "Yeni Şərab Prefiksləri üçün Qovluq qurun",
+      "default-steam-path": "Defolt Steam yolu",
+      "defaultWinePrefix": "Yeni Wine Prefiksləri üçün Qovluq qurun",
       "disable_controller": "Nəzarətçidən istifadə edərək Zero naviqasiyasını söndürün",
       "discordRPC": "Discord Rich Presence-i aktivləşdirin",
       "download-no-https": "HTTPS olmadan oyunları endirin (CDN-lər üçün faydalıdır, məsələn, LanCache)",
       "egs-sync": "Quraşdırılmış Epic Games ilə sinxronizasiya edin",
-      "enableFSRHack": "FSR Hack'i aktivləşdirin (Şərab versiyası onu dəstəkləməlidir)",
+      "enableFSRHack": "FSR Hack'i aktivləşdirin (Wine versiyası onu dəstəkləməlidir)",
       "eosOverlay": {
         "cancelInstall": "Ləğv et",
         "checkForUpdates": "Yeniləmələri yoxlayın",
@@ -359,7 +359,7 @@
         "currentVersion": "Cari versiya: {{version}}",
         "disable": "Deaktiv edin",
         "enable": "Aktivləşdirin",
-        "install": "Yüklemek",
+        "install": "Quraşdır",
         "installed": "EOS Overlay quraşdırılıb",
         "installing": "EOS Overlay quraşdırılır...",
         "latestVersion": "Ən son versiya: {{version}}",
@@ -379,10 +379,10 @@
       "gamemode": "GameMode istifadə edin (Feral Game Mode quraşdırılmalıdır)",
       "language": "Tətbiq dilini seçin",
       "library_top_option": {
-        "disabled": "Əlil",
+        "disabled": "Deaktiv",
         "favourites": "Sevimli Oyunlar",
         "recently_played": "Son Oynanan Oyunlar",
-        "recently_played_installed": "Son Oynanan Oyunlar (Yalnız Quraşdırılıb)"
+        "recently_played_installed": "Son Oynanan Oyunlar (yalnız quraşdırılmış)"
       },
       "library_top_section": "Kitabxananın yuxarı bölməsi",
       "log": {
@@ -393,14 +393,14 @@
           "actions": "Action"
         },
         "descriptiveNames": {
-          "game-log": "{{gameTitle}} üçün dəyişiklik jurnalı"
+          "game-log": "{{gameTitle}} oyununun jurnalı"
         }
       },
       "mangohud": "Mangohudu aktivləşdirin (Mangohud quraşdırılmalıdır)",
       "manualsync": {
         "download": "Yüklə",
         "forcedownload": "Yükləməyə məcbur edin",
-        "forceupload": "Yükləməyə məcbur edin",
+        "forceupload": "Göndərməyə məcbur edin",
         "sync": "Sinxronizasiya",
         "syncing": "Sinxronizasiya",
         "upload": "Yükləmək"
@@ -419,9 +419,9 @@
       "select_theme": "Mövzu seçin",
       "showfps": "FPS göstərin (DX9, 10 və 11)",
       "start-in-tray": "Minimallaşdırılmış başlayın",
-      "winecrossoverbottle": "Krossover şüşə",
+      "winecrossoverbottle": "CrossOver butulkası",
       "wineprefix": "WinePrefix qovluğu",
-      "wineversion": "Şərab versiyası",
+      "wineversion": "Wine versiyası",
       "autoUpdateGames": "Oyunları avtomatik yeniləyin",
       "ignoreGameUpdates": "Oyun yeniləmələrinə məhəl qoymayın",
       "disable_logs": "Qeydləri deaktiv edin",
@@ -441,29 +441,29 @@
           "title": "GameMode tələb olunur"
         },
         "installing": "EAC Runtime quraşdırılır...",
-        "name": "EasyAntiCheat İş vaxtı"
+        "name": "EasyAntiCheat Runtime"
       },
       "gameMode": {
         "eacRuntimeEnabled": {
-          "message": "GameMode olmadan düzgün işləməyəcək EAC işləmə vaxtı işə salınıb. EAC Runtime və GameMode-u deaktiv etmək istəyirsiniz?",
-          "title": "EAC işləmə vaxtı aktivləşdirildi"
+          "message": "GameMode olmadan düzgün işləməyəcək EAC Runtime işə salınıb. EAC Runtime və GameMode-u deaktiv etmək istəyirsiniz?",
+          "title": "EAC Runtime aktivdir"
         }
       },
       "log": {
-        "long-log-hint": "Giriş kəsildi, son 1000 sətir göstərilir!"
+        "long-log-hint": "Jurnal kəsildi, son 1000 sətir göstərilir!"
       },
       "navbar": {
         "advanced": "Qabaqcıl",
-        "log": "Giriş",
+        "log": "Jurnal",
         "other": "Digər",
-        "sync": "Saxla-Sinxronizasiya",
+        "sync": "Bulud saxlamalarının sinxronizasiyası",
         "categories": "Kateqoriyalar"
       },
       "open-config-file": "Konfiqurasiya faylını açın",
       "reset-app": "Zero-nu sıfırlayın",
-      "launchOptions": "Başlama Seçimləri...",
+      "launchOptions": "Başlama Seçimləri",
       "section": {
-        "launch": "Başlama Seçimləri..."
+        "launch": "Başlama Seçimləri"
       }
     },
     "Settings": "Parametrlər",
@@ -472,7 +472,7 @@
       "logging": "Daxil olur...",
       "processing": "Fayllar emal olunur, gözləyin",
       "preparing_login": "Giriş hazırlanır...",
-      "installed": "Install"
+      "installed": "Quraşdırılıb"
     },
     "stores": "Mağazalar",
     "title": {
@@ -480,7 +480,7 @@
     },
     "toolbox": {
       "settings": {
-        "wineprefix": "Yeni Şərab Prefiksləri üçün Qovluq seçin"
+        "wineprefix": "Yeni Wine Prefiksləri üçün Qovluq seçin"
       }
     },
     "tooltip": {
@@ -503,7 +503,7 @@
     },
     "webview": {
       "controls": {
-        "back": "Qeri gayıt",
+        "back": "Geri qayıt",
         "forward": "İrəli get",
         "openInBrowser": "Brauzerdə açın",
         "reload": "Səhifəni yenidən yükləyin"
@@ -512,9 +512,9 @@
     "wine": {
       "actions": "Fəaliyyət",
       "manager": {
-        "link": "Şərab meneceri",
-        "title": "Şərab meneceri",
-        "unzipping": "Açma"
+        "link": "Wine meneceri",
+        "title": "Wine meneceri",
+        "unzipping": "Arxivdən çıxarılır"
       },
       "release": "Buraxılış tarixi",
       "size": "Ölçü"
@@ -532,21 +532,21 @@
       "options": "Başlama Seçimləri..."
     },
     "discounts": {
-      "sidebar": "Təfərrüatlar",
-      "titleMulti": "Təfərrüatlar"
+      "sidebar": "Pulsuz oyunlar və endirimlər",
+      "titleMulti": "Pulsuz oyunlar və endirimlər"
     },
     "console": {
       "install": {
         "wineLoading": "Yüklənir",
-        "path": "Install"
+        "path": "Quraşdırma yeri"
       }
     },
     "import-export": {
       "close": "Bağla",
       "step6": {
-        "prefixPath": "Şərab prefiksi",
-        "wine-downloadable": "Download",
-        "wine-unavailable": "DLC-Əlavə Genişləmə Paketləri yoxdur və ya əlçatan deyil"
+        "prefixPath": "Wine prefiksi",
+        "wine-downloadable": "Endirilə bilər",
+        "wine-unavailable": "Əlçatan deyil"
       }
     },
     "zoom": {
@@ -567,7 +567,7 @@
       "move": {
         "message": "Bu uzun müddət çəkə bilər, əminsinizmi?",
         "path": "Hara köçmək istədiyinizi seçin",
-        "title": "Move Oyun Quraşdırması"
+        "title": "Oyunun quraşdırılmasını köçürün"
       },
       "no": "XEYR",
       "repair": {
@@ -577,14 +577,14 @@
       "stopInstall": {
         "keepInstalling": "Quraşdırmağa davam edin",
         "message": "Endirilmiş faylları SAXLAMAQ istəyirsiniz?",
-        "title": "Quraşdırmanı dayandırın"
+        "title": "Quraşdırma dayandırılsın?"
       },
       "uninstall": {
-        "message": "{{title}}-i⁴ silmək istəyirsiniz?",
+        "message": "\"{{title}}\" silinsin?",
         "title": "Silin",
-        "prefix_warning": "Bu oyun üçün Şərab prefiksi standart prefiksdir. Əgər həqiqətən silmək istəyirsinizsə, bunu əl ilə etməlisiniz.",
+        "prefix_warning": "Bu oyun üçün Wine prefiksi standart prefiksdir. Əgər həqiqətən silmək istəyirsinizsə, bunu əl ilə etməlisiniz.",
         "dlc": "{{title}} DLC-ni silmək istəyirsiniz?",
-        "cannotUninstallEpic": "Başqa Epic oyunu quraşdırılarkən Epic gamesi silmək mümkün deyil.",
+        "cannotUninstallEpic": "Başqa Epic oyunu quraşdırılarkən Epic oyunlarını silmək mümkün deyil.",
         "gameIsRunning": "{{title}} işləyir. Bunu silmek üçün oyunu bağlayın."
       },
       "update": {
@@ -597,21 +597,21 @@
     },
     "button": {
       "add_to_favourites": "Sevimlilərə əlavə edin",
-      "cancel": "Pauza/Ləğv et",
+      "cancel": "Ləğv et",
       "continue": "Yükləməyə davam edin",
       "force_update": "Mövcuddursa Yeniləməni məcbur edin",
       "hide_game": "Oyunu Gizlət",
-      "import": "İdxal Oyunu",
-      "install": "Yüklemek",
+      "import": "Oyunu idxal et",
+      "install": "Quraşdır",
       "remove_from_favourites": "Sevimlilərdən Sil",
-      "unhide_game": "Oyunu Gizlət",
+      "unhide_game": "Oyunu göstər",
       "uninstall": "Silin",
       "update": "Yeniləyin",
       "details": "Təfərrüatlar",
       "changelog": "Dəyişikliklər jurnalını göstərin"
     },
     "cloud_save_unsupported": "Dəstəklənmir",
-    "disabled": "Əlil",
+    "disabled": "Deaktiv",
     "enabled": "Aktivdir",
     "game": {
       "downloadSize": "Yükləmə ölçüsü",
@@ -641,8 +641,8 @@
       "detailsSection": "Təfərrüatlar"
     },
     "gamecard": {
-      "moving": "Hərəkət edir",
-      "repairing": "Təmir"
+      "moving": "Köçürülür",
+      "repairing": "Təmir edilir"
     },
     "generic": {
       "noDescription": "Təsvir mövcud deyil"
@@ -658,7 +658,7 @@
       "protondb-compatibility-info": "Proton Uyğunluq Səviyyəsi",
       "steamdeck-compatibility-info": "SteamDeck Uyğunluğu",
       "third-party-app": "Üçüncü-Tərəf İdarəedici",
-      "scoreNotAvailable": "DLC-Əlavə Genişləmə Paketləri yoxdur və ya əlçatan deyil"
+      "scoreNotAvailable": "Mövcud deyil"
     },
     "install": {
       "disk-space-left": "Yer Mövcuddur",
@@ -667,17 +667,17 @@
       "path-not-writtable": "Xəbərdarlıq: yol yazıla bilən olmaya bilər.",
       "space-after-install": "Quraşdırıldıqdan sonra",
       "wineprefix": "WinePrefiks",
-      "wineversion": "Şərab versiyası",
+      "wineversion": "Wine versiyası",
       "anticheat-warning": {
         "ok": "Yaxşı",
-        "cancel": "yox",
+        "cancel": "Xeyr",
         "install_anyway": "Bəli (Mən başa düşürəm ki, çoxoyunçu funksiyaları işləməyəcək)",
-        "title": "Antiçit İşləmir/Danır",
+        "title": "Antiçit işləmir/rədd edilib",
         "multiplayer_message": "Antiçit dəstəyi ya işləmir, ya da danır. Oyun açıla bilər ancaq, çoxoyunçu funksiyaları işləməyəcək. Buna baxmayaraq oyunu quraşdırmaq istəyirsiniz?"
       },
-      "flatpak-path-not-writtable": "Xəta: Səndboks girişi bu \"fayl məkanına-path\" verilməyib, məlumat itkiləri baş verəcək.",
+      "flatpak-path-not-writtable": "Xəta: Sandbox-un bu yola girişi yoxdur, məlumat itkisi baş verəcək.",
       "tabs": {
-        "dlcs": "DLC-Əlavə Genişləmə Paketləri"
+        "dlcs": "DLC-lər"
       }
     },
     "label": {
@@ -689,36 +689,36 @@
         "stop": "Oynanır (Dayandır)"
       },
       "saves": {
-        "syncing": "Sinxronizasiya Saxlamalar"
+        "syncing": "Saxlamalar sinxronlaşdırılır"
       },
       "launching": "Başlanır",
-      "winetricks": "Vayntriks Paketləri Quraşdırılır",
-      "redist": "Redistributables-Lazımi Fayllar Quraşdırılır"
+      "winetricks": "Winetricks paketləri quraşdırılır",
+      "redist": "Lazımi komponentlər quraşdırılır"
     },
-    "report_problem": "Bu oyunu idarə edən problemi bildirin",
+    "report_problem": "Bu oyunun işləməsi ilə bağlı problemi bildirin",
     "sdl": {
       "title": "Quraşdırılacaq komponentləri seçin"
     },
     "setting": {
-      "winecrossoverbottle": "Krossover şüşə",
-      "show-wine-settings": "Vine Ayarlarını Göstər",
-      "warn-use-shared-wine-config": "Bu ayarı yalnız nə etdiyini bilirsənsə, istifadə et. <br/>Birdən çox oyun üçün eyni prefiksin paylaşılması, onların \"dependencies\"- asılılıqları ilə uyğun gəlmirsə, problemlər yarada bilər."
+      "winecrossoverbottle": "CrossOver Bottle",
+      "show-wine-settings": "Wine ayarlarını göstər",
+      "warn-use-shared-wine-config": "Bu seçimdən yalnız nə etdiyinizi bilirsinizsə istifadə edin.<br />Bir neçə oyun üçün eyni prefiksin paylaşılması, asılılıqları uyğun gəlmirsə, problemlər yarada bilər."
     },
     "sideload": {
       "info": {
         "fullscreen": "Tam Ekranda Başlat (çıxmaq üçün F11-ə basın)",
-        "useragent": "Özəl İstifadəçi Agenti"
+        "useragent": "Fərdi User Agent"
       },
       "placeholder": {
         "url": "Oyun URL-ni bura yerləşdirin",
         "useragent": "Bu brauzer proqramında/oyununda istifadə etmək üçün özəl istifadəçi agenti yazın"
       },
       "presets": {
-        "installed": "Install"
+        "installed": "Quraşdırılıb"
       }
     },
     "specs": {
-      "recommended": "Tövsiyə"
+      "recommended": "Tövsiyə olunur"
     },
     "status": {
       "hasUpdates": "Yeni Versiya mövcuddur!",
@@ -728,27 +728,27 @@
       "notinstalled": "Bu oyun quraşdırılmayıb",
       "processing": "Fayllar emal olunur, gözləyin",
       "reparing": "Oyun Təmir edilir, zəhmət olmasa gözləyin",
-      "totalDownloaded": "Toplam Endirilib",
+      "totalDownloaded": "Cəmi endirilib",
       "updating": "Oyun Yenilənir",
-      "playing": "Oynayan",
-      "syncingSaves": "Sinxronizasiya Saxlamalar",
+      "playing": "Oynanılır",
+      "syncingSaves": "Saxlamalar sinxronlaşdırılır",
       "launching": "Başlanır",
-      "extracting": "Çıxarma",
+      "extracting": "Çıxarılır",
       "gog-goodie": "Bu oyun quraşdırmaq mümkün deyil. Yüklənə bilən məzmunu https://gog.com/account saytında yoxlayın",
       "goodie": "Quraşdırıla bilməz",
-      "winetricks": "Vayntriks Problem Həlletmə Ayarları Tətbiq olunur",
-      "redist": "\"Redistributables\"-Lazımi Fayllar Quraşdırılır {{redist}}",
-      "unavailable": "DLC-Əlavə Genişləmə Paketləri yoxdur və ya əlçatan deyil"
+      "winetricks": "Winetricks düzəlişləri tətbiq olunur",
+      "redist": "Lazımi komponentlər quraşdırılır ({{redist}})",
+      "unavailable": "Mövcud deyil"
     },
     "submenu": {
       "addShortcut": "Qısayol əlavə edin",
       "addToSteam": "Steam-ə əlavə edin",
       "change": "Quraşdırma yolunu dəyişdirin",
-      "disableEosOverlay": "EOS Overlay'ı söndürün",
-      "enableEosOverlay": "EOS Overlay-ı aktivləşdirin",
-      "move": "Hərəkət Oyunu",
+      "disableEosOverlay": "EOS Overlay-i söndür",
+      "enableEosOverlay": "EOS Overlay-i aktivləşdir",
+      "move": "Oyunu köçür",
       "protondb": "Uyğunluğu yoxlayın",
-      "removeFromSteam": "Buxardan çıxarın",
+      "removeFromSteam": "Steam-dən silin",
       "removeShortcut": "Qısayolları silin",
       "settings": "Parametrlər",
       "store": "Mağaza Səhifəsi",
@@ -768,7 +768,7 @@
     "third-party-managed": {
       "notice1": "Bu oyun üçüncü tərəf proqram tərəfindən idarə olunur: {{application_name}}",
       "header": "Bu oyun üçüncü tərəf proqram tərəfindən idarə olunur",
-      "notice2": "Quraşdıra basdıqdan sonra, Zero quraşdırma prosessini tamamlamaq üçün proqram çalışdıracaq"
+      "notice2": "Quraşdır düyməsinə basdıqdan sonra, Zero quraşdırma prosessini tamamlamaq üçün proqram çalışdıracaq"
     },
     "modifyInstall": {
       "redMod": {
@@ -776,12 +776,12 @@
         "collapsible": "REDmod İntegrasiyası"
       },
       "versionCollapsable": "Oyun Versiyası",
-      "dlcsCollapsible": "DLC-Əlavə Genişləmə Paketləri",
-      "nodlcs": "DLC-Əlavə Genişləmə Paketləri yoxdur və ya əlçatan deyil"
+      "dlcsCollapsible": "DLC",
+      "nodlcs": "Mövcud DLC yoxdur"
     },
     "steam": {
       "data": {
-        "dlc": "DLC-Əlavə Genişləmə Paketləri"
+        "dlc": "DLC"
       }
     }
   },
@@ -789,7 +789,7 @@
     "button": {
       "login": "Daxil ol",
       "open": "Linki açın",
-      "copy": "Kopyalayın",
+      "copy": "Kopyala",
       "copied": "Kopyalandı!",
       "error": "Xəta, başqa kodu sınayın",
       "loading": "Yüklənir",
@@ -800,9 +800,9 @@
       "part2": "Açın",
       "part3": "Epic Store burada",
       "part4": ", hesabınıza daxil olun və kopyalayın",
-      "part5": "icazə kodu məlumat nömrəsi",
+      "part5": "avtorizasiya kodunuzu",
       "part6": "Özünüz yapışdırın",
-      "part7": "səlahiyyət kod nömrəsi",
+      "part7": "avtorizasiya kodunu",
       "part8": "aşağıdakı giriş qutusuna daxil edin və giriş edin düyməsini basın."
     },
     "welcome": "Xoş gəldiniz!"

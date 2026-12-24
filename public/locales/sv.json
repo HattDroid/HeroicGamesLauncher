@@ -259,7 +259,7 @@
       "preparing-report": "Förbereder…",
       "context": {
         "error": "Fel",
-        "game": "Games"
+        "game": "Spel"
       },
       "unknown-error": "Okänt fel"
     },
@@ -334,7 +334,7 @@
       },
       "disable_logs": "Markera kryssrutan för att stänga av det mesta av loggningen. Kritisk information loggas alltid. Avmarkera kryssrutan innan du rapporterar ett problem.",
       "dxvknvapi": "DXVK-NVAPI bygger på DXVK och Linux inbyggda NVAPI-stöd och gör det möjligt att använda DLSS på Nvidias grafikprocessorer.",
-      "disablePlaytimeSync": "Stänger av synkroniseringen av speltid med spelbutikens servrar. För närvarande stöds bara GOG.",
+      "disablePlaytimeSync": "Stänger av synkroniseringen av speltid med butikens servrar",
       "gamescope": {
         "upscaleMethod": "Uppskalningsmetoden som gamescope ska använda.",
         "upscaleWidth": "Bredden som gamescope använder vid uppskalning. Bildförhållandet 16:9 förutsätts.",
@@ -372,7 +372,7 @@
       "wine-wayland": "Med Wines experimentella Wayland-drivrutin kan spel köras direkt under Wayland. Vissa spel kan sluta fungera om du aktiverar drivrutinen.",
       "WoW64": "Med WoW64 kan du köra 32-bitars Windows-spel med 64-bitars Wine. Det kan förbättra prestandan, men vissa äldre 32-bitarsspel kan sluta fungera.",
       "nvidiaprime": {
-        "details": "Använd det dedikerade grafikkortet för att rendera spel på datorer med flera grafikprocessorer. Behövs bara på speldatorer där grafikkortet som renderar bilden inte är anslutet direkt till skärmen (NVIDIA Optimus, AMD CrossFire).",
+        "details": "Använd det dedikerade grafikkortet för att rendera spel på datorer med flera grafikprocessorer. Behövs bara på speldatorer där grafikkortet som renderar bilden inte är anslutet direkt till skärmen (NVIDIA Optimus, AMD Dynamic Switchable Graphics).",
         "link": "Läs mer i vår wiki"
       },
       "hide-window-on-protocol-launch": "Håller Zero-fönstret dolt när ett spel startas från en extern genväg, till exempel med funktionen ”Lägg till i Steam”."
@@ -844,7 +844,7 @@
         "description": "Tvinga spelet att använda det separata grafikkortet med NVIDIA Optimus eller AMD:s växlingsbara grafik. Använd ENDAST detta för OpenGL- och Vulkan-spel."
       },
       "autodxvknvapi-description": "Gör NVIDIA-funktioner som DLSS tillgängliga för spel som körs med DXVK",
-      "disableDiscounts": "Inaktivera erbjudandesidan",
+      "disableDiscounts": "Inaktivera sidan Gratisspel och erbjudanden",
       "exit-to-tray-description": "Låt Zero fortsätta att köras i systemfältet när du stänger fönstret",
       "dxfpslimit-description": "Begränsa bildfrekvensen för DirectX-spel för att minska värmeutveckling och strömförbrukning",
       "gamepad-initial-repeat-delay": "Fördröjning före första upprepningen av ett knapptryck på handkontrollen",
@@ -868,24 +868,24 @@
         "info": {
           "host": "Värdsystemets Steam: startar den installerade Steam-klienten i bakgrunden utan att visa något fönster. Detta krävs för onlinespel, flerspelarläge och DRM.",
           "none": "Utan Steam: startar spelet utan Steam. Onlinefunktioner och DRM-skyddade spel kanske inte fungerar.",
-          "runtime": "Steam i Wine: kör en separat Steam-klient i Wine när Steam inte är installerat på systemet."
+          "runtime": "Steam för Windows: kör en separat Steam-klient i Wine när Steam inte är installerat på systemet."
         },
-        "installRuntime": "Installera körmiljön för Steam",
-        "native": "Inbyggd",
+        "installRuntime": "Installera Steam för Windows",
+        "native": "Inbyggd version",
         "none": "Utan Steam",
-        "runtime": "Steam i Wine",
+        "runtime": "Steam för Windows",
         "title": "Spelversion att starta"
       },
       "addgamestoapplications-description": "Skapa en programgenväg varje gång ett spel installeras.",
       "addgamestosteam-real-description": "Lägg till varje installerat spel som en genväg i Steam-biblioteket.",
       "maxworkers-description": "Fler parallella processer kan ge snabbare hämtningar, men ökar processorbelastningen och tar mer bandbredd i anspråk. Med Max används alla processorkärnor.",
-      "aurelia-idle-timeout-never": "Aldrig spelat"
+      "aurelia-idle-timeout-never": "Aldrig"
     },
     "settings": {
       "battlEyeRuntime": {
         "installing": "Installerar BattlEye-körmiljön...",
         "name": "BattlEye AntiCheat-körmiljö",
-        "hint": "Installera körmiljön som krävs för spel med BattlEye"
+        "hint": "Äldre körmiljö för spel som skyddas av BattlEye"
       },
       "clear-cache": "Rensa Zeros cache",
       "copiedToClipboard": "Kopierat till urklipp!",
@@ -898,7 +898,7 @@
         },
         "installing": "Installerar EAC-körmiljön...",
         "name": "EasyAntiCheat-körmiljö",
-        "hint": "Installera den körtidsmiljö som krävs av spel som skyddas av EasyAntiCheat"
+        "hint": "Äldre körmiljö för spel som skyddas av EasyAntiCheat"
       },
       "gameMode": {
         "eacRuntimeEnabled": {
@@ -966,7 +966,7 @@
           "clearImagesCache": "Rensa bildcache"
         },
         "resetApp": {
-          "help": "Alla inställningar och cachedata tas bort, men installerade spel och dina Epic-inloggningsuppgifter behålls.",
+          "help": "Alla inställningar och cachen tas bort, men installerade spel och butiksinloggningar behålls. Zero startar sedan om.",
           "description": "Återställer Zero till standardinställningarna. Installerade spel och butiksinloggningar behålls."
         },
         "clearImagesCache": {
@@ -1074,7 +1074,7 @@
       "controls": {
         "back": "Gå tillbaka",
         "forward": "Gå framåt",
-        "openInBrowser": "Öppna i webbläsare",
+        "openInBrowser": "Öppna i webbläsaren",
         "reload": "Läs in sidan igen",
         "enableGameInput": "Låt sidan ta emot inmatning från tangentbordet och handkontrollen",
         "home": "Gå till spelbutikens startsida",
@@ -1236,7 +1236,7 @@
         "wishlistOnly": "Visa endast spel på önskelistan",
         "platformAny": "Valfri plattform"
       },
-      "sidebar": "Erbjudanden",
+      "sidebar": "Gratisspel och erbjudanden",
       "sort": {
         "priceDesc": "Pris: högst till lägst",
         "trending": "Populärt just nu",
@@ -1262,7 +1262,7 @@
         "label": "Butik",
         "all": "Alla butiker"
       },
-      "titleMulti": "Erbjudanden",
+      "titleMulti": "Gratisspel och erbjudanden",
       "currency": {
         "label": "Valuta"
       },
@@ -1462,16 +1462,16 @@
     "uncategorized": "Okategoriserad",
     "zoom": {
       "collections": {
-        "extrasGroup": "Ytterligare information",
-        "extrasSummary_one": "{{count}} filer · {{size}}",
+        "extrasGroup": "Extramaterial",
+        "extrasSummary_one": "{{count}} fil · {{size}}",
         "extrasSummary_other": "{{count}} filer · {{size}}",
-        "gameGroup": "Speltitel",
+        "gameGroup": "Spelfiler",
         "close": "Stäng"
       }
     },
     "carousel": {
-      "next": "Nästa sida",
-      "previous": "Föregående sida"
+      "next": "Nästa bild",
+      "previous": "Föregående bild"
     }
   },
   "gamepage": {
@@ -1488,7 +1488,7 @@
         "path": "Välj vart spelet ska flyttas",
         "title": "Flytta spelinstallationen"
       },
-      "no": "Nej",
+      "no": "NEJ",
       "repair": {
         "message": "Vill du försöka reparera spelet? Detta kan ta lång tid.",
         "title": "Verifiera och reparera"
@@ -1501,7 +1501,7 @@
         "image": "Välj bild"
       },
       "sideload": {
-        "exe": "Välj spelets körbara fil"
+        "exe": "Välj körbar fil"
       },
       "stopInstall": {
         "keepInstalling": "Fortsätt installationen",
@@ -1528,7 +1528,7 @@
         "title": "Spelet behöver uppdateras"
       },
       "wineprefix": "Välj mapp för Wine-prefix",
-      "yes": "Ja",
+      "yes": "JA",
       "close": "Stäng",
       "selectLaunchOption": {
         "body": "Välj hur spelet ska startas. Du kan ändra valet senare i spelinställningarna:",
@@ -1550,7 +1550,7 @@
     },
     "button": {
       "add_to_favourites": "Lägg till i favoriter",
-      "cancel": "Pausa eller avbryt",
+      "cancel": "Avbryt",
       "continue": "Fortsätt hämtningen",
       "finish": "Slutför",
       "force_update": "Tvinga fram en uppdatering om en finns",
@@ -1599,8 +1599,8 @@
     "game": {
       "downloadSize": "Hämtningsstorlek",
       "firstPlayed": "Spelades första gången",
-      "getting-download-size": "Kontrollerar hur mycket som ska hämtas",
-      "getting-install-size": "Kontrollerar hur mycket utrymme installationen kräver",
+      "getting-download-size": "Hämtar hämtningsstorleken",
+      "getting-install-size": "Hämtar installationsstorleken",
       "installSize": "Installationsstorlek",
       "language": "Språk",
       "lastPlayed": "Spelades senast",
@@ -1608,7 +1608,7 @@
       "platform": "Välj vilken plattformsversion som ska installeras",
       "requirements": "Systemkrav",
       "totalPlayed": "Speltid",
-      "dlcs": "Speltillägg",
+      "dlcs": "Tillägg",
       "branch": {
         "disabled": "Inaktiverad",
         "password": "Ange lösenordet för den privata kanalen",
@@ -1631,7 +1631,7 @@
       "backgroundAlt": "Bakgrundsbild för {{title}}",
       "coverAlt": "Omslag till {{title}}",
       "logoAlt": "Logotyp för {{title}}",
-      "openStorePage": "Öppna spelets butikssida",
+      "openStorePage": "Öppna spelsidan",
       "screenshotAlt": "Skärmbild {{index}} från {{title}}",
       "screenshots": "Skärmbilder",
       "showLess": "Visa mindre",
@@ -1647,13 +1647,13 @@
     "hours": "Timmar",
     "how-long-to-beat": {
       "completionist": "100 %",
-      "main-plus-extras": "Huvudberättelse + extrainnehåll",
+      "main-plus-extras": "Huvudberättelse + extra",
       "main-story": "Huvudberättelse"
     },
     "howLongToBeat": "Tid för att klara spelet",
     "info": {
       "canRunOffline": "Internetanslutning krävs",
-      "installedPlatform": "Plattform för den installerade versionen",
+      "installedPlatform": "Installerad plattform",
       "path": "Installationssökväg",
       "size": "Storlek",
       "syncsaves": "Synkronisera sparfiler",
@@ -1670,11 +1670,11 @@
       },
       "developer": "Utvecklare",
       "dlc": {
-        "disabled": "Inaktiverat – klicka för att aktivera",
-        "enabled": "Aktiverat – klicka för att inaktivera",
-        "notBought": "Du äger inte tillägget"
+        "disabled": "Inaktiverat. Klicka för att aktivera",
+        "enabled": "Aktiverat. Klicka för att inaktivera",
+        "notBought": "Ägs inte"
       },
-      "scoreNotAvailable": "Betyg saknas"
+      "scoreNotAvailable": "Saknas"
     },
     "install": {
       "disk-space-left": "Tillgängligt utrymme",
@@ -1694,11 +1694,11 @@
       },
       "flatpak-path-not-writtable": "Fel: Flatpak saknar åtkomst till den här sökvägen. Data kommer att gå förlorade.",
       "free": "ledigt",
-      "steam-no-libraries": "Inga Steam-biblioteksmappar hittades – lägg först till en enhet i Steam.",
+      "steam-no-libraries": "Inga Steam-biblioteksmappar hittades. Lägg först till en enhet i Steam.",
       "steam-path": "Installationssökväg (Steam-bibliotek)",
       "linux-arm-native-warning": "Linuxversionen är byggd för x86_64 och behöver en emulator som FEX för att kunna köras på ARM. Vi rekommenderar att du installerar Windowsversionen.",
       "tabs": {
-        "dlcs": "Speltillägg",
+        "dlcs": "Tillägg",
         "ariaLabel": "Installationsflikar",
         "components": "Komponenter"
       },
@@ -1754,8 +1754,8 @@
       "info": {
         "exe": "Välj körbar fil",
         "title": "Spelets eller programmets titel",
-        "broser": "Webbadress",
-        "useragent": "Anpassad användaragent",
+        "broser": "Webbläsarens URL",
+        "useragent": "Anpassad User Agent",
         "fullscreen": "Starta i helskärmsläge (tryck på F11 för att lämna helskärmsläget)",
         "image-hint": "Kvadratisk bild (klicka på bilden för att söka på SteamGridDB)",
         "cover-hint": "Omslagsbild eller bannerbild (klicka på bilden för att söka på SteamGridDB)",
@@ -1774,7 +1774,7 @@
       "images": {
         "preview": "Förhandsvisning",
         "heading": "Välj spelomslag",
-        "subheading": "Välj en kvadratisk omslagsbild och en bannerbild, eller sök efter bilder på SteamGridDB."
+        "subheading": "Välj en kvadratisk omslagsbild och en stor bannerbild, eller sök på SteamGridDB"
       },
       "step": {
         "compat": "Kompatibilitet",
@@ -1788,15 +1788,15 @@
       },
       "install": {
         "installing": "Installerar {{title}}…",
-        "waiting-log": "Väntar på meddelanden från installationsprogrammet …"
+        "waiting-log": "Väntar på utdata från installationsprogrammet…"
       },
       "presets": {
         "step": {
           "options": "Alternativ",
-          "options-desc": "Körbar fil och inställningar"
+          "options-desc": "Körbar fil och startalternativ"
         },
         "running": {
-          "waiting-log": "Väntar på meddelanden från installationsprogrammet …"
+          "waiting-log": "Väntar på utdata från installationsprogrammet…"
         },
         "closing": {
           "cancel": "Fortsätt installationen"
@@ -1807,7 +1807,7 @@
         "cancel": "Avbryt",
         "installed": "Installerad",
         "add": "Lägg till",
-        "badge-launcher": "Starta"
+        "badge-launcher": "Startprogram"
       },
       "advanced": {
         "title": "Avancerat"
@@ -1824,13 +1824,13 @@
       "hasUpdates": "Ny version tillgänglig!",
       "installed": "Installerat",
       "installing": "Installerar",
-      "moving": "Flyttar installationen …",
+      "moving": "Flyttar installationen, vänta",
       "notinstalled": "Spelet är inte installerat",
       "notSupported": "Stöds inte",
       "notSupportedGame": "Stöds inte",
-      "processing": "Bearbetar filer …",
+      "processing": "Bearbetar filer, vänta",
       "queued": "I kö",
-      "reparing": "Reparerar spelet …",
+      "reparing": "Reparerar spelet, vänta",
       "this-game-uses-third-party": "Spelet använder ett tredjepartsstartprogram och stöds inte ännu",
       "totalDownloaded": "Totalt hämtat",
       "uninstalling": "Avinstallerar",
@@ -1848,7 +1848,7 @@
       "removed": "Borttaget",
       "unavailable": "Inte tillgängligt",
       "delisted": "Säljs inte längre",
-      "moving-preparing": "Förbereder…",
+      "moving-preparing": "Förbereder",
       "moving-short": "Flyttar",
       "paused": "Pausad"
     },
@@ -1870,7 +1870,7 @@
       "options": "Alternativ"
     },
     "help": {
-      "cloud_save_unsupported": "Spelet stöder inte sparfiler i molnet enligt spelutvecklarna. Vissa spel har ett eget system för att spara i molnet.",
+      "cloud_save_unsupported": "Det här spelet stöder inte sparfiler i molnet. Informationen kommer från spelutvecklarna. Vissa spel har ett eget system för att spara i molnet.",
       "content": {
         "gamePage": "Här visas information om spelet och vad du kan göra med det. Öppna menyn med tre punkter för fler alternativ."
       },
@@ -1883,9 +1883,9 @@
         "collapsible": "REDmod-integrering",
         "enable": "Aktivera moddar"
       },
-      "dlcsCollapsible": "Speltillägg",
+      "dlcsCollapsible": "Tillägg",
       "versionCollapsable": "Spelversion",
-      "nodlcs": "Inga speltillägg är tillgängliga",
+      "nodlcs": "Inga tillägg tillgängliga",
       "steam": {
         "oneLanguage": "Spelet finns bara på ett språk.",
         "noInfo": "Aurelia kunde inte visa vilka språk spelet stöder. Kontrollera att du är inloggad på Steam.",
@@ -1906,7 +1906,7 @@
         "pause": "Pausa hämtningen"
       }
     },
-    "wikiLink": "Viktig information om spelet: <1>Öppna sidan</1>",
+    "wikiLink": "Viktig information om spelet, läs detta:&nbsp;<1>Öppna sidan</1>",
     "open-saves-folder": "Öppna mappen med sparfiler",
     "edit-game": {
       "advanced": "Avancerat",
@@ -1924,7 +1924,7 @@
         "square": "Kvadratisk bild"
       },
       "reset": "Återställ till standard",
-      "cover": "Omslagsbild"
+      "cover": "Omslag"
     },
     "itchio": {
       "import": {
@@ -1932,7 +1932,7 @@
       },
       "status": {
         "bundle": "Paket",
-        "unowned": "Du äger inte spelet",
+        "unowned": "Ägs inte",
         "free": "Gratis"
       },
       "catalog": {
@@ -1954,15 +1954,15 @@
     "steam": {
       "data": {
         "achievements": "prestationer",
-        "dlc": "speltillägg",
-        "installInfo": "information om hämtningens storlek",
+        "dlc": "Tillägg",
+        "installInfo": "hämtningsstorlek",
         "launchOptions": "startalternativ",
         "storeInfo": "butiksinformation"
       },
       "loggedOut": {
         "failed": "Det gick inte att hämta {{data}}.",
         "message": "Onlinefunktioner kanske inte fungerar.",
-        "title": "Steam-kontot är inte inloggat i Zero"
+        "title": "Inget Steam-konto är inloggat i Zero"
       }
     },
     "store_status_warning": {
@@ -1973,9 +1973,9 @@
       "removed": "{{title}} har tagits bort från Steam.\n\nOnlinefunktionerna kanske inte fungerar och det är möjligt att spelet inte går att starta."
     },
     "scan-games": {
-      "button": "Installerade spel",
+      "button": "Sök efter installerade spel",
       "cancel": "Avbryt",
-      "title": "Installerade spel"
+      "title": "Sök efter installerade spel"
     }
   },
   "login": {
@@ -2030,7 +2030,7 @@
         "error": "QR-inloggningen misslyckades. Försök igen.",
         "expired": "QR-koden gick ut innan den godkändes. Försök igen.",
         "offline": "Det gick inte att nå Steam. Kontrollera internetanslutningen.",
-        "scanned": "Skannad – godkänn inloggningen i Steam Mobile-appen.",
+        "scanned": "Skannad. Godkänn inloggningen i Steam Mobile-appen.",
         "title": "Eller logga in med QR"
       },
       "signingIn": "Loggar in…",

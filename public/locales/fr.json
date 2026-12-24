@@ -25,7 +25,7 @@
     },
     "box": {
       "cache-cleared": {
-        "message": "Le cache d'Zero a été supprimé.",
+        "message": "Le cache de Zero a été supprimé.",
         "title": "Cache supprimé"
       },
       "choose": "Choisir",
@@ -47,7 +47,7 @@
           "message": "Vos informations d'identification ont expiré, veuillez vous reconnecter."
         },
         "cx-bottle-not-found": {
-          "message": "Le Pont-Bouteille \"{{bottle_name}}\" n'existe pas, impossible de lancer !",
+          "message": "La bouteille CrossOver \"{{bottle_name}}\" n'existe pas, impossible de lancer !",
           "title": "Bouteille CrossOver non trouvée"
         },
         "dxvk": {
@@ -106,7 +106,7 @@
         }
       },
       "runexe": {
-        "title": "Sélectionner l’EXÉcutable à démarrer"
+        "title": "Sélectionner le fichier EXE à démarrer"
       },
       "select": {
         "button": "Sélectionner",
@@ -203,8 +203,8 @@
       },
       "link": "Téléchargements",
       "queue": {
-        "end-time": "Achevé le",
-        "queue-time": "Ajouté le",
+        "end-time": "Achevé à",
+        "queue-time": "Ajouté à",
         "status": "État"
       },
       "title": "Téléchargements"
@@ -216,7 +216,7 @@
     "error": {
       "context": {
         "error": "Erreur",
-        "game": "Jeux",
+        "game": "Jeu",
         "store": "Boutique"
       },
       "unknown-error": "Erreur inconnue",
@@ -229,16 +229,16 @@
       "store": "Boutique",
       "title": "Titre du jeu",
       "modify": "Modifier l’installation",
-      "settings": "Paramètres",
+      "settings": "Paramètres du jeu",
       "drm": {
-        "none": "Aucune Extension trouvée"
+        "none": "Aucun DRM trouvé"
       }
     },
     "generic": {
       "library": {
         "refresh": "Rafraîchir la bibliothèque"
       },
-      "abort": "À propos",
+      "abort": "Interrompre",
       "install": "Installation",
       "uninstall": "Désinstaller"
     },
@@ -255,7 +255,7 @@
       "show_support_offline_only": "N'afficher que les jeux hors-ligne",
       "show_third_party_managed_only": "N'afficher que les jeux dépendant d'une application tierce",
       "show_updates_only": "N'afficher que les jeux pouvant être mis à jour",
-      "platforms": "Système",
+      "platforms": "Plateformes",
       "show_free_only": "Gratuit"
     },
     "help": {
@@ -270,12 +270,12 @@
         "valid_codes": "Les codes de langue valides dépendent du jeu."
       },
       "gamemode": "Le procédé « Feral GameMode » applique des modifications automatiques et temporaires au système pendant l'exécution des jeux. L'activer pourrait améliorer les performances.",
-      "general": "Synchroniser avec le lanceur EG si vous avez un dossier d'installation de l'Epic Games Store ailleurs et que vous voulez importer vos jeux afin d'éviter de les télécharger à nouveau.",
+      "general": "Synchroniser avec le lanceur EG si vous avez une installation fonctionnelle de l'Epic Games Launcher ailleurs et que vous voulez importer vos jeux afin d'éviter de les télécharger à nouveau.",
       "mangohud": "MangoHUD est une interface permettant d'afficher et de surveiller en cours de jeu le nombre d'images par seconde, la température des composants, la charge du CPU/GPU et l'utilisation d'autres ressources du système.",
       "other": {
-        "part4": "Utilise les ",
+        "part4": "Utilisez les ",
         "part5": "Arguments de Jeu",
-        "part6": " pour être averti après la commande, par exemple : ",
+        "part6": " à ajouter après la commande de lancement, par exemple : ",
         "part7": " pour passer le launcher dans certains jeux, etc."
       },
       "preferSystemLibs": "Des versions personnalisées de Wine (Wine-GE, Wine-Lutris) sont fournies avec les bibliothèques dont elles dépendent. En activant cette option, ces bibliothèques seront ignorées et Wine utilisera celles du système à leur place. Attention ! Des problèmes peuvent apparaître si certaines dépendances sont introuvables.",
@@ -284,8 +284,8 @@
       },
       "steamruntime": "Lancer des jeux Linux natifs dans un conteneur Steam Linux Runtime. La valeur par défaut globale s'applique aux jeux sans sélection explicite; les jeux Proton sont lancés via umu automatiquement.",
       "sync": {
-        "part1": "Zero essaie de déterminer quel est le bon dossier de sauvegarde et cela fonctionne dans la plus part des cas. Si le dossier choisi n'est pas le bon, utilisez le champ ci-dessus pour le changer.",
-        "part2": "Fussiez-vous amené à changer le répertoire des préfixes pour Wine ou Proton, ce chemin devra être revérifié, car Proton utilise un préfixe (/pfx) et un nom d'utilisateur (steamuser) différents. Afin qu'Zero puisse tenter une fois de plus de déterminer quel dossier comporte le bon préfixe, il vous suffira simplement d'effacer le chemin actuel, de quitter la page des options et d'y revenir.",
+        "part1": "Zero essaie de déterminer quel est le bon dossier de sauvegarde et cela fonctionne dans la plupart des cas. Si le dossier choisi n'est pas le bon, utilisez le champ ci-dessus pour le changer.",
+        "part2": "Si vous changez le dossier du préfixe de Wine ou Proton, ce chemin devra être revérifié, car Proton utilise un préfixe (/pfx) et un nom d'utilisateur (steamuser) différents. Effacez le chemin actuel, quittez la page des paramètres de synchronisation puis revenez-y : Zero cherchera de nouveau le dossier avec le bon préfixe.",
         "part3": "Synchronisation manuelle : Choisissez « Télécharger » pour télécharger les sauvegardes des jeux enregistrées dans le Cloud et « Téléverser » pour transférer les fichiers locaux vers le Cloud. « Forcer le téléchargement » et « Forcer le téléversement » ignoreront la version locale ou celle du Cloud.",
         "part4": "« Synchroniser automatiquement » active la synchronisation de vos sauvegardes à chaque fois que vous lancez un jeu et que vous l'arrêtez."
       },
@@ -294,7 +294,7 @@
         "part1": "Zero recherche des versions de Wine, Proton et CrossOver dans ces dossiers :",
         "part2": "Pour d'autres emplacements, utilisez un lien symbolique vers un de ces dossiers"
       },
-      "disable_logs": "COCHEZ cette case pour désactiver la consignation de la plupart des opérations dans les rapports d'événements (les informations critiques sont toujours enregistrées). Assurez-vous de DÉSACTIVER ce paramètre avant de signaler un problème.",
+      "disable_logs": "COCHEZ cette case pour désactiver la consignation de la plupart des opérations dans les fichiers journaux (les informations critiques sont toujours enregistrées). Assurez-vous de DÉSACTIVER ce paramètre avant de signaler un problème.",
       "dxvknvapi": "DXVK-NVAPI est une implémentation de NVAPI construite par dessus DXVK et la version native de NVAPI. Elle permet d'utiliser le DLSS sur les cartes graphiques Nvidia.",
       "disablePlaytimeSync": "Désactive la synchronisation du temps de jeu avec les serveurs d'une boutique donnée",
       "gamescope": {
@@ -310,14 +310,14 @@
       },
       "title": {
         "login": "Connexion",
-        "settings": "Options",
+        "settings": "Paramètres",
         "downloadManager": "Gestionnaire de téléchargements",
         "wineManager": "Gestion de Wine",
         "library": "Bibliothèque"
       },
       "content": {
         "defaultInstallPath": "C'est le répertoire présélectionné par défaut pour l'installation des jeux.",
-        "settingsDefault": "Affiche tous les paramètres d'Zero et les configurations par défaut des jeux.",
+        "settingsDefault": "Affiche tous les paramètres de Zero et les configurations par défaut des jeux.",
         "downloadManager": "Affiche les téléchargement actuels et passés.",
         "wineManager": "Installe différentes versions de Wine, Proton, Crossover, etc...",
         "library": "Affiche tous les jeux possédés.",
@@ -328,13 +328,13 @@
         "open": "Afficher l'aide",
         "close": "Fermer la fenêtre d'aide"
       },
-      "download_proton_steam": "Lorsque ce paramètre est activé, GE-Proton est téléchargé directement dans le dossier des outils de compatibilité de Steam et non dans le répertoire par défaut d'Zero. Celui-ci utilisera le répertoire Steam définit dans le champ 'Répertoire Steam par défaut' ci-dessus.",
+      "download_proton_steam": "Lorsque ce paramètre est activé, GE-Proton est téléchargé directement dans le dossier des outils de compatibilité de Steam et non dans le répertoire par défaut de Zero. Celui-ci utilisera le répertoire Steam défini dans le champ 'Répertoire Steam par défaut' ci-dessus.",
       "dxfpslimit": "Définit un plafond de fréquence d'images pour les jeux DirectX (9-12)",
       "advertiseAvxForRosetta": "Active la compatibilité avec l'ensemble d'instructions AVX lors de l'exécution de jeux Windows via Rosetta sur les Macs Apple Silicon. Cela peut être nécessaire pour certains jeux comme Death Stranding, qui requièrent une compatibilité avec AVX.",
       "wine-wayland": "Le pilote Wine-Wayland permet aux jeux de s'exécuter nativement sous le protocole d'affichage Wayland. Il est encore expérimental et peut casser certains jeux. Sur GE-Proton et Proton-CachyOS cela utilise PROTON_ENABLE_WAYLAND; Proton Valve pourrait l'ignorer.",
-      "WoW64": "Le nouveau mode WoW64 exécute les jeux Windows 32 bits avec un préfixe 64 bits de Wine sans les bibliothèques hôtes 32 bits. C'est entièrement pris en charge dans Wine 11, mais reste optionel dans Proton.",
+      "WoW64": "Le nouveau mode WoW64 exécute les jeux Windows 32 bits avec un préfixe 64 bits de Wine sans les bibliothèques hôtes 32 bits. C'est entièrement pris en charge dans Wine 11, mais reste optionnel dans Proton.",
       "nvidiaprime": {
-        "details": "Utiliser la carte graphique dédiée pour le rendu sur les systèmes à multiples processeurs graphiques. Utile seulement sur les ordinateurs ayant un processeur graphique intégré et une carte graphique dédiée (NVIDIA Optimus, AMD CrossFire)",
+        "details": "Utiliser la carte graphique dédiée pour le rendu sur les systèmes à multiples processeurs graphiques. Utile seulement sur les ordinateurs ayant un processeur graphique intégré et une carte graphique dédiée (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
         "link": "Voir plus de détails dans notre wiki"
       },
       "hide-window-on-protocol-launch": "Garder la fenêtre Zero cachée lorsqu'un jeu est lancé à partir d'un raccourci externe, comme la fonction 'Ajouter à Steam'."
@@ -342,7 +342,7 @@
     "info": {
       "app": {
         "click-to-see-changelog": "Cliquer ici pour consulter les changements",
-        "version": "Version d'Zero"
+        "version": "Version de Zero"
       },
       "save-sync": {
         "searching": "Tentative de détection du répertoire de sauvegarde adéquat (cliquer ici pour annuler)"
@@ -356,7 +356,7 @@
       "wine-repfix": {
         "message": "Wine utilise ce que l'on appelle un WINEPREFIX afin d'encapsuler les programmes destinés à Windows. Ce préfixe comporte les fichiers de configuration de Wine, ainsi qu'une reproduction du système de fichiers de la partition C : (la partition principale d'un système Windows). On y trouve aussi les dépendances et les fichiers de sauvegardes des jeux installés via Winetricks."
       },
-      "wine-path-invalid": "Ce répertoire devrait inclure Wine mais son chemin est invalide, veuillez donc en sélectionner un autre.",
+      "wine-path-invalid": "Le chemin de Wine est invalide, veuillez en sélectionner un autre.",
       "wine-path-none-found": "Aucune version de Wine n'a été trouvée, téléchargez-en une depuis l'onglet Wine"
     },
     "install": {
@@ -469,7 +469,7 @@
           "space_in_key": "Les noms de variables ne peuvent contenir d'espaces",
           "duplicate_key": "Une variable avec ce nom existe déjà"
         },
-        "example": "Ne PAS inclure le symbole « = » : par exemple, pour le paramètre « MY_FLAG=123 », indiquer MY_FLAG dans NAME et 123 dans VALUE.",
+        "example": "Ne PAS inclure le symbole « = » : par exemple, pour le paramètre « MY_FLAG=123 », indiquer MY_FLAG dans NOM et 123 dans VALEUR.",
         "info": "Définir des variables d'environnement à ajouter à la commande.",
         "add_new": "Ajouter une nouvelle variable",
         "bulk_edit": "Modification de masse",
@@ -487,7 +487,7 @@
       "quote-args-with-spaces": "Attention : assurez-vous d'ajouter des guillemets aux arguments qui comportent des espaces ! Par exemple : \"chemin/avec espaces/\"",
       "wrapper": {
         "args": "Paramètres",
-        "arguments_example": "Exemples d'arguments : --arg --extra-file=\"file-path/ with/spaces\"",
+        "arguments_example": "Exemples d'arguments : --arg; --extra-file=\"file-path/ with/spaces\"",
         "placeHolderKey": "Nouveau Wrapper",
         "placeHolderValue": "Arguments du Wrapper",
         "title": "Commande du Wrapper :"
@@ -566,7 +566,7 @@
       "eosOverlay": {
         "cancelInstall": "Annuler",
         "checkForUpdates": "Vérifier l'existence de mises à jour",
-        "checkingForUpdates": "Vérification de l'existence de mise à jour....",
+        "checkingForUpdates": "Vérification de l'existence de mises à jour...",
         "currentVersion": "Version actuelle : {{version}}",
         "disable": "Désactiver",
         "enable": "Activer",
@@ -584,7 +584,7 @@
         "updating": "Mise à jour en cours..."
       },
       "esync": "Activer Esync (ancien)",
-      "exit-to-tray": "Minimiser dans la barre des tâches",
+      "exit-to-tray": "Réduire dans la zone de notification",
       "FsrSharpnessStrenght": "Niveau de netteté pour FSR",
       "fsync": "Fsync en cas d'échec",
       "gamemode": "Utiliser GameMode (Feral GameMode doit être installé)",
@@ -707,13 +707,13 @@
         "label": "Permettre l'installation de jeux dont les systèmes anti-triche seront inopérants"
       },
       "verboseLogs": {
-        "description": "Rendre les rapports d'événements verbeux"
+        "description": "Activer les rapports d'événements détaillés"
       },
       "disableUMU": "Désactiver UMU",
       "download-proton-steam": "Télécharger GE-Proton dans le répertoire de Steam",
-      "advertiseAvxForRosetta": "Promouvoir AVX pour Rosetta",
+      "advertiseAvxForRosetta": "Annoncer AVX pour Rosetta",
       "dxfpslimit": "Limiter les FPS des jeux DirectX",
-      "no-tray-icon": "Ne pas afficher d'icône dans la barre des tâches (requiert un redémarrage)",
+      "no-tray-icon": "Masquer l'icône de la zone de notification (requiert un redémarrage)",
       "wineWayland": "Forcer Wine-Wayland (expérimental)",
       "show_valve_proton": {
         "confirmation": {
@@ -727,13 +727,13 @@
         "wine_selector_warning": "Les versions de Proton distribuées par Valve sont ignorées par défaut ; activez-les dans le menu des options globales avancées"
       },
       "WoW64": "Forcer le nouveau mode WoW64",
-      "scripts": "Scripts :",
+      "scripts": "Scripts",
       "disable_gog_presence": "Désactiver la mise à jour de GOG Présence",
       "start-in-console-mode": "Démarrer en mode Console",
       "steamRuntime": {
         "label": "Runtime Steam (jeux Linux natifs)",
         "noRuntimeOption": "Aucun (exécuté sur l'hôte)",
-        "defaultLabel": "Runtime Steam (jeux Linux natifs)"
+        "defaultLabel": "Runtime Steam par défaut (jeux Linux natifs)"
       },
       "hide-window-on-protocol-launch": "Masquer Zero lorsqu'un raccourci lance un jeu",
       "nvidiaprime": {
@@ -745,7 +745,7 @@
       },
       "alt-aurelia-bin": "Choisissez un binaire alternatif pour Aurelia",
       "steamLaunchTarget": {
-        "downloadBuild": "Téléchargement"
+        "downloadBuild": "Télécharger"
       },
       "aureliaLinuxRuntime": {
         "none": "Aucun (exécuté sur l'hôte)"
@@ -783,7 +783,7 @@
         "general": "Général",
         "log": "Rapport d'événements",
         "other": "Autre",
-        "sync": "Synchronisation des sauvegardes distantes",
+        "sync": "Synchronisation des sauvegardes dans le cloud",
         "legacy": "Obsolète",
         "categories": "Catégories"
       },
@@ -794,15 +794,15 @@
         "not_supported": "Ce jeu n'est pas compatible avec la synchronisation des sauvegardes."
       },
       "systemInformation": {
-        "cpu": "Processeurs :",
-        "gpuWithNumber": "Processeur graphique {{number}} :",
+        "cpu": "Processeur",
+        "gpuWithNumber": "Processeur graphique {{number}}",
         "gpuDriver": "Pilote : {{driverVersion}}",
-        "os": "Système d'exploitation :",
-        "gpu": "Processeur graphique :",
+        "os": "Système d'exploitation",
+        "gpu": "Processeur graphique",
         "osNameFlatpak": "{{osName}} (à l'intérieur de Flatpak)",
-        "memory": "Mémoire vive :",
+        "memory": "Mémoire vive",
         "copyToClipboard": "Copier dans le presse-papier",
-        "systemModel": "Modèle du système :"
+        "systemModel": "Modèle du système"
       },
       "gamescope": {
         "searchMsg": "Recherche de l'exécutable Gamescope."
@@ -817,33 +817,33 @@
           "help2": "Informations sur le jeu tierces (scores, compatibilité Steam, howlongtobeat, pcgamingwiki, applegamingwiki)",
           "help6": "Cela ne supprimera PAS :",
           "help9": "Paramètres de jeux",
-          "help10": "Configuration d'Zero",
+          "help10": "Configuration de Zero",
           "help3": "Données de la bibliothèque Legendary (liste des jeux, données des fenêtres d'installation, données de jeu)",
           "help4": "Données de la bibliothèque GOG (liste des jeux, données des fenêtres d'installation, données de l'interface de programmation - ex : configuration requise-)",
           "help5": "Données de la bibliothèque Amazon (liste des jeux, données des fenêtres d'installation)",
           "help7": "Connexion à la boutique"
         },
         "title": {
-          "resetApp": "Redémarrer Zero",
+          "resetApp": "Réinitialiser Zero",
           "clearCache": "Effacer le cache"
         },
         "resetApp": {
-          "help": "Cette action supprimera tous les paramètres et les données en cache, mais ne supprimera ni vos jeux installés, ni vos identifiants Epic."
+          "help": "Cette action supprimera tous les paramètres et les données en cache, mais pas vos jeux installés ni vos connexions aux boutiques. Zero redémarre ensuite."
         }
       },
       "custom_css": {
         "title": "Style CSS personnalisé"
       },
       "launchOptions": "Options de lancement",
-      "legacy_warning": "Avertissement: ces paramètres sont obsolètes ou s'applique uniquement à des anciens builds Proton/Wine. Ils sont gardés pour la recherche d'erreurs.",
+      "legacy_warning": "Avertissement : ces paramètres sont obsolètes ou ne s'appliquent qu'à d'anciennes versions de Proton/Wine. Ils sont conservés pour le dépannage.",
       "steamgriddb": {
         "apikey": {
           "title": "Clé API SteamGridDB",
           "placeholder": "Saisissez votre clé API SteamGridDB ici",
-          "placeholder_saved": "Clé sauvegardée — taper pour la remplacer, effacer-la pour la supprimer"
+          "placeholder_saved": "Clé enregistrée. Saisissez-en une autre pour la remplacer, videz le champ pour la supprimer"
         },
         "help": {
-          "description": "Vous devez fournir votre propre clé API SteamGridDB pour activer la recherche d'image d'arrière plan. La clé est stockée encryptée si votre système le permet. Vous pouvez en obtenir une à {{url}}"
+          "description": "Vous devez fournir votre propre clé API SteamGridDB pour activer la recherche de jaquettes. La clé est stockée chiffrée si votre système le permet. Vous pouvez en obtenir une à {{url}}"
         }
       },
       "open-game-settings-file-hint": "Cliquez pour ouvrir le fichier de paramètres du jeu",
@@ -859,21 +859,21 @@
       },
       "gamepad": {
         "button": {
-          "reset": "Réinitialisation",
+          "reset": "Réinitialiser les valeurs par défaut",
           "back": "Retour",
           "guide": "Mode Console"
         }
       }
     },
-    "Settings": "Options",
+    "Settings": "Paramètres",
     "sidebar": {
-      "console": "Mode Console"
+      "console": "Mode console"
     },
     "status": {
       "installing": "Installation",
       "logging": "Connexion en cours...",
-      "processing": "Préparation des fichiers, veuillez patienter",
-      "preparing_login": "Préparation de la connexion....",
+      "processing": "Traitement des fichiers, veuillez patienter",
+      "preparing_login": "Préparation de la connexion...",
       "installed": "Installé"
     },
     "stores": "Boutiques",
@@ -919,9 +919,9 @@
     },
     "wine": {
       "manager": {
-        "link": "Gestion de Wine",
+        "link": "Gestionnaire Wine",
         "not-found": "Aucune version de Wine trouvée. Cliquez sur l'icône de rafraîchissement pour réessayer.",
-        "title": "Gestion de Wine",
+        "title": "Gestionnaire Wine",
         "unzipping": "Décompression",
         "search": "Rechercher parmi les versions...",
         "open_folder": "Ouvrir le dossier",
@@ -939,14 +939,14 @@
       "title": "Titre"
     },
     "winetricks": {
-      "install": "Installation",
+      "install": "Installer",
       "loading": "Chargement",
       "installing": "Installation en cours : {{component}}",
       "openGUI": "Ouvrir l'interface de Winetricks",
       "search": "Rechercher des polices de caractères ou des composants",
       "nothingYet": "Rien n'a pour l'instant été installé avec Winetricks",
       "installed": "Composants installés :",
-      "no-components": "Aucun élément n'est disponible",
+      "no-components": "Aucun composant disponible",
       "loading-available": "Chargement des composants disponibles..."
     },
     "category-settings": {
@@ -964,7 +964,7 @@
       "restore": "Restaurer la fenêtre"
     },
     "wineExplanation": {
-      "proton-ge": "GE-Proton est une variante de Proton créée par Glorious Eggroll. Elle a été conçue pour être utilisée avec le lanceur UMU (activé par défaut dans Zero).",
+      "proton-ge": "GE-Proton est une variante de Proton créée par Glorious Eggroll. Elle a été conçue pour être utilisée avec le lanceur umu (par défaut dans Zero).",
       "gpt": "Game Porting Toolkit est développé par Apple et il est recommandé pour Apple Silicon Macs avec les puces M1+ et fonctionne mieux pour les nouveaux jeux qui utilisent DX12.",
       "wine-crossover": "Wine-Crossover est basé sur le projet Crossover OpenSource Wine et est recommandé pour les Mac Intel et pour les jeux DX11 ou plus anciens.",
       "wine-staging-macos": "Wine-Staging-macOS est basé sur le projet Wine principal et est recommandé pour les Mac Intel et pour les jeux DX11 ou plus anciens, surtout lorsqu'il est associé à l'outil DXMT.",
@@ -989,7 +989,7 @@
     "tour": {
       "library": {
         "end": {
-          "intro": "Voilà! Votre bibliothèque est prête, profitez de vos jeux!"
+          "intro": "Voilà ! Votre bibliothèque est prête, profitez de vos jeux !"
         },
         "search": "La recherche filtre votre bibliothèque selon votre saisie et propose des jeux en fonction de leur nom. Appuyez sur / n'importe où dans la bibliothèque pour focaliser sur le champ de texte et Esc pour le quitter.",
         "welcome": {
@@ -999,13 +999,13 @@
         "searchTitle": "Rechercher"
       },
       "back": "Retour",
-      "done": "Compris",
+      "done": "Terminé",
       "next": "Suivant",
       "sidebar": {
         "welcome": {
           "intro": "Bienvenue dans Zero ! Cette barre latérale est votre outil principal de navigation sur toutes les pages."
         },
-        "version": "Cliquer sur la version pour lire les notes de mise à jour, le bouton d'aide à coté relance cette visite guidée.",
+        "version": "Cliquez sur la version pour lire les notes de mise à jour, le bouton d'aide à côté relance cette visite guidée.",
         "welcomeTitle": "Bienvenue dans Zero",
         "generalTitle": "Général"
       },
@@ -1053,7 +1053,7 @@
         "ageRatingOption": "PEGI {{age}} ou inférieur",
         "rating": "Note",
         "sort": "Trier par",
-        "genresPlaceholder": "Tout les genres",
+        "genresPlaceholder": "Tous les genres",
         "features": "Caractéristiques",
         "featuresPlaceholder": "Toute caractéristique",
         "ageRatingAll": "Tout",
@@ -1063,7 +1063,7 @@
         "hideOwned": "Cacher les articles possédés",
         "wishlistOnly": "Liste de souhaits uniquement"
       },
-      "sidebar": "Détails",
+      "sidebar": "Jeux gratuits et promos",
       "sort": {
         "priceDesc": "Prix : décroissant",
         "trending": "Tendances",
@@ -1088,26 +1088,26 @@
         "label": "Boutique",
         "all": "Toutes les boutiques"
       },
-      "titleMulti": "Détails",
+      "titleMulti": "Jeux gratuits et promos",
       "currency": {
         "label": "Devise"
       },
       "storeBadge": {
-        "gmgDrmHint": "Green Man Gaming — {{drm}} clé, obtenue en dehors d'Zero",
-        "gmgHint": "Green Man Gaming — clé d'une boutique externe, non installable via Zero",
-        "humbleHint": "Humble Bundle — clé d'une boutique externe, non installable via Zero"
+        "gmgDrmHint": "Green Man Gaming : clé {{drm}}, à activer en dehors de Zero",
+        "gmgHint": "Green Man Gaming: clé d'une boutique externe, non installable via Zero",
+        "humbleHint": "Humble Bundle: clé d'une boutique externe, non installable via Zero"
       }
     },
     "steamgriddb": {
       "error": {
         "no-games": "Aucun jeu trouvé.",
-        "no-grids": "Aucune image n'a été trouvée pour ce jeu.",
+        "no-grids": "Aucune jaquette trouvée pour ce jeu.",
         "search": "Erreur de la recherche, veuillez vérifier votre clé API SteamGridDB et réessayer",
-        "grids": "Échec de la recherche d'image"
+        "grids": "Échec de la récupération des jaquettes"
       },
       "picker": {
         "search": "Rechercher un jeu",
-        "title": "Images SteamGridDB",
+        "title": "Jaquettes SteamGridDB",
         "select-game": "Sélectionner un jeu :"
       }
     },
@@ -1151,7 +1151,7 @@
         "title": "Installer le jeu",
         "wineLoading": "Chargement…",
         "path": "Installer sur",
-        "wineMissing": "Aucun chemin sélectionné"
+        "wineMissing": "Non sélectionné"
       },
       "removeFromQueue": {
         "message": "Ce jeu est dans la file d'attente des téléchargements. Le retirer de la file d'attente ?"
@@ -1221,15 +1221,15 @@
       "close": "Fermer",
       "installed-games": "Jeux installés",
       "next": "Suivant",
-      "per-game": "Paramètres",
+      "per-game": "Paramètres par jeu",
       "platform": "Système",
       "rollback": {
-        "saved": "Enregistrer"
+        "saved": "Enregistré"
       },
       "stage": {
         "credentials": "Connexion à la boutique",
         "globalSettings": "Paramètres généraux",
-        "perGameSettings": "Paramètres"
+        "perGameSettings": "Paramètres par jeu"
       },
       "step3": {
         "title": "Paramètres généraux"
@@ -1243,32 +1243,32 @@
       },
       "step6": {
         "prefixPath": "Dossier de préfixe Wine",
-        "wine-downloadable": "Téléchargement",
-        "wine-unavailable": "Aucune extension n'est disponible"
+        "wine-downloadable": "Téléchargeable",
+        "wine-unavailable": "Non disponible"
       },
       "steps": {
         "credentials": "Connexion à la boutique",
-        "done": "Compris",
+        "done": "Terminé",
         "global-settings": "Paramètres généraux",
-        "per-game": "Paramètres"
+        "per-game": "Paramètres par jeu"
       },
       "summaryValue": "Valeur",
-      "version": "Version d'Zero",
-      "wine-versions": "Version de Wine"
+      "version": "Version de Zero",
+      "wine-versions": "Versions de Wine"
     },
     "uncategorized": "Sans catégorie",
     "zoom": {
       "collections": {
-        "extrasGroup": "Plus",
-        "extrasSummary_one": "{{count}} fichiers · {{size}}",
+        "extrasGroup": "Bonus",
+        "extrasSummary_one": "{{count}} fichier · {{size}}",
         "extrasSummary_other": "{{count}} fichiers · {{size}}",
-        "gameGroup": "Titre du jeu",
+        "gameGroup": "Fichiers du jeu",
         "close": "Fermer"
       }
     },
     "carousel": {
-      "next": "Page suivante",
-      "previous": "Page précédente"
+      "next": "Image suivante",
+      "previous": "Image précédente"
     }
   },
   "gamepage": {
@@ -1279,10 +1279,10 @@
         "title": "Changer le répertoire d’installation des jeux"
       },
       "choose": "Choisir",
-      "importpath": "Sélectionner le répertoire comportant les fichiers du jeu à importer",
+      "importpath": "Choisir le dossier du jeu à importer",
       "move": {
         "message": "Cette opération peut prendre beaucoup de temps. Êtes-vous certain(e) de vouloir continuer ?",
-        "path": "Choisir où vous voulez le déplacer",
+        "path": "Choisissez où vous voulez le déplacer",
         "title": "Déplacer le répertoire du jeu",
         "steam-warning": "Soyez conscient que cette action pourrait nécessiter beaucoup de temps. Steam doit être fermé durant le déplacement.",
         "steam-duplicate": {
@@ -1297,10 +1297,10 @@
       "no": "NON",
       "repair": {
         "message": "Voulez-vous essayer de réparer ce jeu ? Cette opération peut être longue.",
-        "title": "Vérifier et réparer la structure des fichiers"
+        "title": "Vérifier et réparer"
       },
       "runexe": {
-        "title": "Sélectionner l’EXÉcutable à démarrer"
+        "title": "Sélectionner l'EXE à exécuter"
       },
       "select": {
         "button": "Sélectionner",
@@ -1311,18 +1311,18 @@
       },
       "stopInstall": {
         "keepInstalling": "Poursuivre l’installation",
-        "message": "Garder les fichiers déjà téléchargés pour recommencer plus tard, ou les supprimer pour libérer de l'espace disque.",
-        "title": "Interrompre l’installation?",
+        "message": "Gardez les fichiers déjà téléchargés pour reprendre plus tard, ou supprimez-les pour libérer de l'espace disque.",
+        "title": "Interrompre l'installation ?",
         "removeFromQueue": "Retirer de la file",
-        "titleQueued": "Retirer de la file",
+        "titleQueued": "Retirer de la file ?",
         "stopKeepFiles": "Interrompre et conserver les fichiers",
         "stopDeleteFiles": "Interrompre et supprimer les fichiers",
         "messageQueued": "Rien n'a encore été téléchargé ; le retirer de la file ne supprimera aucune donnée."
       },
       "uninstall": {
-        "checkbox": "Supprimer la bouteille : {{prefix}}{{newLine}}Avertissement : cette opération est irréversible et supprimera également les fichiers de sauvegarde du jeu.",
+        "checkbox": "Supprimer le préfixe : {{prefix}}{{newLine}}Avertissement : cette opération est irréversible et supprimera également les sauvegardes non synchronisées.",
         "message": "Voulez-vous désinstaller « {{title}} » ?",
-        "settingcheckbox": "Effacer les paramètres et supprimer le rapport d’événements{{newLine}}Attention : cette opération ne peut pas être annulée. Tout paramètre modifié sera réinitialisé et le rapport d'événements sera définitivement supprimé .",
+        "settingcheckbox": "Effacer les paramètres et supprimer le rapport d’événements{{newLine}}Attention : cette opération ne peut pas être annulée. Tout paramètre modifié sera réinitialisé et le rapport d'événements sera définitivement supprimé.",
         "title": "Désinstaller",
         "prefix_warning": "Le préfixe utilisé par Wine pour ce jeu est le préfixe par défaut. Si vous voulez vraiment le supprimer, il vous faudra y procéder manuellement.",
         "dlc": "Voulez-vous désinstaller « {{title}} » (extension) ?",
@@ -1349,16 +1349,16 @@
         "force_upload_warning": "Les sauvegardes présentes sur le serveur distant seront écrasées. Voulez-vous continuer ?"
       },
       "offline_warning": {
-        "message": "Ce jeu pourrait ne pas bien fonctionner en mode hors-ligne. Voulez-vous continuer ?",
+        "message": "Ce jeu pourrait ne pas bien fonctionner en mode hors-ligne. Voulez-vous jouer quand même ?",
         "playAnyway": "Jouer quand même",
-        "title": "Avertissement hors-ligne"
+        "title": "Avertissement hors ligne"
       },
       "ok": "D'accord",
       "cancel": "Annuler"
     },
     "button": {
       "add_to_favourites": "Ajouter aux favoris",
-      "cancel": "Suspendre/Annuler",
+      "cancel": "Annuler",
       "continue": "Poursuivre le téléchargement",
       "finish": "Terminer",
       "force_update": "Forcer la mise à jour si disponible",
@@ -1372,23 +1372,23 @@
       },
       "remove_from_favourites": "Retirer des favoris",
       "remove_from_recent": "Retirer de la liste des jeux récents",
-      "running-setup": "Installation en cours...",
+      "running-setup": "Exécution de l'installeur...",
       "sideload": {
         "edit": "Modifier l’application/le jeu"
       },
-      "unhide_game": "Dé-masquer le jeu",
+      "unhide_game": "Réafficher le jeu",
       "uninstall": "Désinstaller",
       "update": "Mettre à jour",
       "details": "Détails",
       "changelog": "Afficher l'historique des mises à jour",
       "browse_files": "Parcourir les fichiers",
-      "browse_wine_prefix": "Parcourir le préfixe utilisé par Wine",
+      "browse_wine_prefix": "Parcourir le préfixe Wine",
       "play": "Jouer",
       "edit-game": "Modifier le jeu",
       "favourite": "Ajouter aux favoris",
       "unfavourite": "Retirer des favoris",
       "backToLibrary": "Retour à la bibliothèque",
-      "steamStore": "Consulter la page Steam",
+      "steamStore": "Ouvrir la page Steam",
       "back": "Retour",
       "next": "Suivant",
       "skip-installer": {
@@ -1406,14 +1406,14 @@
     "enabled": "Activé",
     "game": {
       "downloadSize": "Taille du téléchargement",
-      "firstPlayed": "Lancé pour la première fois le",
+      "firstPlayed": "Première session",
       "getting-download-size": "Récupération de la taille du téléchargement",
       "getting-install-size": "Récupération de la taille de l'installation",
       "installSize": "Taille de l’installation",
       "language": "Langue",
-      "lastPlayed": "Dernière session le",
+      "lastPlayed": "Dernière session",
       "neverPlayed": "Jamais",
-      "platform": "Choisissez la version à installer",
+      "platform": "Choisissez la version de plateforme à installer",
       "requirements": "Configuration requise",
       "totalPlayed": "Temps de jeu",
       "dlcs": "DLC",
@@ -1429,17 +1429,16 @@
       },
       "changelogFor": "Changements effectués dans {{gameTitle}}",
       "modify": "Modifier l’installation",
-      "extra_info": "Plus",
+      "extra_info": "Informations supplémentaires",
       "achievements": "Accomplissements",
       "tabs": "Informations sur le jeu",
       "hoursPlayedShort": "{{hours}} heures",
       "about": "À propos",
       "detailsSection": "Détails",
-      "appLogoAlt": "Zero Game Launcher",
       "showMore": "Afficher plus",
       "showLess": "Afficher moins",
       "openStorePage": "Ouvrir la page du jeu",
-      "screenshotAlt": "{{title}} capture d'écran {{index}}",
+      "screenshotAlt": "Capture d'écran {{index}} de {{title}}",
       "screenshots": "Captures d'écran"
     },
     "gamecard": {
@@ -1447,7 +1446,7 @@
       "repairing": "Réparation"
     },
     "generic": {
-      "noDescription": "Aucune description n’est disponible"
+      "noDescription": "Aucune description disponible"
     },
     "hours": "Heures",
     "how-long-to-beat": {
@@ -1458,28 +1457,28 @@
     "howLongToBeat": "Durée pour finir le jeu",
     "info": {
       "canRunOffline": "Connexion à internet requise",
-      "installedPlatform": "Plateforme",
+      "installedPlatform": "Plateforme installée",
       "path": "Répertoire d’installation",
       "size": "Taille",
       "syncsaves": "Synchroniser les sauvegardes",
       "clickToOpen": "Cliquez pour ouvrir",
-      "game-scores": "Scores",
+      "game-scores": "Notes du jeu",
       "protondb-compatibility-info": "Niveau de compatibilité Proton",
       "steamdeck-compatibility-info": "Compatibilité avec le SteamDeck",
       "third-party-app": "Gestionnaire tiers",
       "steamdeck": {
-        "unsupported": "Non-supporté",
+        "unsupported": "Non pris en charge",
         "verified": "Vérifié",
         "unknown": "Inconnu",
         "playable": "Jouable"
       },
       "developer": "Développeur",
       "dlc": {
-        "enabled": "Activé — cliquez pour désactiver",
+        "enabled": "Activé. Cliquez pour désactiver",
         "notBought": "Non possédé",
-        "disabled": "Désactivé — cliquez pour activer"
+        "disabled": "Désactivé. Cliquez pour activer"
       },
-      "scoreNotAvailable": "Aucune extension n'est disponible"
+      "scoreNotAvailable": "Non disponible"
     },
     "install": {
       "disk-space-left": "Espace disponible",
@@ -1487,18 +1486,18 @@
       "path": "Sélectionner un répertoire pour l’installation",
       "path-not-writtable": "Attention : ce répertoire n’est peut-être pas accessible en écriture.",
       "space-after-install": "Après l’installation",
-      "wineprefix": "Préfixe",
+      "wineprefix": "Préfixe Wine",
       "wineversion": "Version de Wine",
       "anticheat-warning": {
         "cancel": "Non",
-        "title": "Système anti-triche non fonctionnel",
+        "title": "Système anti-triche cassé/refusé",
         "install_anyway": "Oui (je comprends que les éléments multijoueurs ne fonctionneront pas)",
         "multiplayer_message": "La compatibilité avec l’anti-triche est cassée ou refusée par les développeurs. Le jeu peut être exécuté mais les éléments multijoueurs ne fonctionneront pas. Voulez-vous l’installer quand même ?",
         "ok": "Entendu",
-        "disabled_installation": "Ce jeu utilise un logiciel anti-triche qui n’est pas compatible avec votre système d’exploitation ou n’a pas été activé par ses développeurs. Cela signifie que les éléments multijoueurs ne fonctionneront pas et qu’il n'y a rien que vous puissiez faire pour y remédier (les membres de l’équipe d’Zero non plus). <br /><br />Pour installer ce jeu et l’essayer quand même, rendez-vous sur la page des paramètres avancés puis cochez l’option permettant d’autoriser l’installation de jeux comportant un dispositif anti-triche incompatible ou délaissé par ses développeurs. <br /><br />Veuillez noter qu’il n'existe pas de solution à ce problème et que vous risquez d’être banni du jeu."
+        "disabled_installation": "Ce jeu utilise un logiciel anti-triche qui n’est pas compatible avec votre système d’exploitation ou n’a pas été activé par ses développeurs. Cela signifie que les éléments multijoueurs ne fonctionneront pas et qu’il n'y a rien que vous puissiez faire pour y remédier (les membres de l’équipe de Zero non plus). <br /><br />Pour installer ce jeu et l’essayer quand même, rendez-vous sur la page des paramètres avancés puis cochez l’option permettant d’autoriser l’installation de jeux comportant un dispositif anti-triche incompatible ou délaissé par ses développeurs. <br /><br />Veuillez noter qu’il n'existe pas de solution à ce problème et que vous risquez d’être banni du jeu."
       },
-      "flatpak-path-not-writtable": "Erreur : ce répertoire n’est pas accessible en mode bac-à-sable en raison d'un risque de perte de données.",
-      "steam-no-libraries": "Aucun répertoire de bibliothèque Steam n'a été trouvé — commencez par ajouter un support de stockage dans Steam.",
+      "flatpak-path-not-writtable": "Erreur : le bac à sable n'a pas accès à ce répertoire, des données seront perdues.",
+      "steam-no-libraries": "Aucun dossier de bibliothèque Steam trouvé. Ajoutez d'abord un lecteur dans Steam.",
       "steam-path": "Répertoire d'installation (bibliothèque Steam)",
       "linux-arm-native-warning": "Les jeux Linux natifs sont compilés pour l'architecture x86_64 et nécessitent un émulateur tel que FEX pour fonctionner sur ARM. Installer la version Windows est recommandé.",
       "tabs": {
@@ -1511,13 +1510,13 @@
     },
     "label": {
       "game": {
-        "third-party-game": "Les jeux nécessitant un lanceur tiers ne sont PAS compatibles",
+        "third-party-game": "Jeu tiers NON pris en charge",
         "not-installable-game": "Le jeu n’est PAS installable"
       },
       "playing": {
         "start": "Jouer",
         "stop": "En cours d’exécution (arrêter)",
-        "start_with_logs": "Jouer (en consignant les événements)"
+        "start_with_logs": "Jouer (avec journaux)"
       },
       "saves": {
         "syncing": "Synchronisation des sauvegardes"
@@ -1525,7 +1524,7 @@
       "launching": "Lancement",
       "redist": "Installation des paquets redistribuables",
       "winetricks": "Installation des paquets Winetricks",
-      "releaseDate": "Date de publication",
+      "releaseDate": "Date de sortie",
       "steam-family-share": "Partage familial Steam"
     },
     "launch": {
@@ -1537,11 +1536,11 @@
       "login": "Connexion",
       "title": "Vous n'êtes PAS connecté(e)",
       "amazon": "Vous n'êtes pas connecté(e) avec un compte Amazon dans Zero. N'utilisez pas la page de la boutique pour vous connecter, cliquez plutôt sur ce bouton :",
-      "zoom": "Aucun compte Zoom n'est connecté. N'employez pas la page de la boutique pour vous connecter, mais cliquez sur le bouton suivant :"
+      "zoom": "Vous n'êtes pas connecté(e) avec un compte Zoom dans Zero. N'utilisez pas la page de la boutique pour vous connecter, cliquez plutôt sur ce bouton :"
     },
-    "report_problem": "Signaler un problème de fonctionnement du jeu",
+    "report_problem": "Signaler un problème avec l'exécution de ce jeu",
     "sdl": {
-      "title": "Sélectionner les éléments à installer"
+      "title": "Sélectionner les composants à installer"
     },
     "setting": {
       "winecrossoverbottle": "Bouteille CrossOver",
@@ -1555,23 +1554,23 @@
       },
       "info": {
         "exe": "Sélectionner l'exécutable",
-        "title": "Titre du Jeu/de l'Application",
+        "title": "Titre du jeu/de l'application",
         "broser": "URL du navigateur",
-        "useragent": "Compte Utilisateur Personnalisé",
+        "useragent": "User Agent personnalisé",
         "fullscreen": "Exécuter en plein écran (F11 pour quitter)",
-        "cover-hint": "Image d'arrière-plan (cliquer sur l'image pour rechercher sur SteamGridDB)",
-        "image-hint": "Image de jaquette (cliquer sur l'image pour rechercher sur SteamGridDB)"
+        "cover-hint": "Jaquette/bannière (cliquez sur l'image pour rechercher sur SteamGridDB)",
+        "image-hint": "Image carrée (cliquez sur l'image pour rechercher sur SteamGridDB)"
       },
       "placeholder": {
-        "image": "Coller ici l'URL d'une image ou sélectionnez-en une provenant de votre ordinateur",
-        "title": "Ajouter un titre à votre Jeu/Application",
+        "image": "Collez l'URL d'une image ou sélectionnez-en une sur votre ordinateur",
+        "title": "Ajoutez un titre à votre jeu/application",
         "url": "Coller l'URL du jeu ici",
-        "useragent": "Créer un compte utilisateur personnalisé qui sera utilisé dans ce navigateur d'application/jeu"
+        "useragent": "Saisissez ici un User Agent personnalisé à utiliser pour cette application/ce jeu de navigateur"
       },
       "step": {
-        "compat": "Vérifier la compatibilité",
+        "compat": "Compatibilité",
         "finish": "Terminer",
-        "install": "Arrêter l'installation"
+        "install": "Installation"
       },
       "presets": {
         "error": {
@@ -1582,15 +1581,15 @@
           "note": "L'app EA requiert une version récente de Wine. Si l'installeur échoue, essayez une version de Wine ou Proton différente lors du processus de configuration."
         },
         "custom": {
-          "store-hint": "Les jeux GOG, Epic et Amazon seront importés depuis votre bibliothèque lorsque vous serez connecté(e), et ne doivent pas être ajoutés ici.",
+          "store-hint": "Les jeux Epic, GOG et Amazon doivent être importés depuis votre bibliothèque après connexion, et non ajoutés ici.",
           "title": "Ajouter une application, un jeu ou un script personnalisé",
-          "description": "Utilisez n'importe quel exécutable, script ou URL internet."
+          "description": "Utilisez n'importe quel exécutable, script ou URL web."
         },
         "done": "Exécutable détecté, vous pouvez achever la configuration.",
         "closing": {
           "cancel": "Continuer l'installation"
         },
-        "downloading-hint": "Zero télécharge {{title}} directement depuis la source du vendeur officiel. Rien n'est empaqueté avec l'app.",
+        "downloading-hint": "Zero télécharge {{title}} directement depuis le serveur officiel de l'éditeur. Rien n'est inclus avec l'application.",
         "detecting": "Recherche de l'application installée…",
         "warning": {
           "cancel": "Annuler"
@@ -1599,7 +1598,7 @@
         "cancel": "Annuler",
         "installed": "Installé",
         "add": "Ajouter",
-        "badge-launcher": "Lancer"
+        "badge-launcher": "Lanceur"
       },
       "advanced": {
         "title": "Avancé"
@@ -1616,11 +1615,11 @@
       "moving": "Déplacement de l'installation, veuillez patienter",
       "notinstalled": "Ce jeu n'est pas installé",
       "notSupported": "Non compatible",
-      "notSupportedGame": "non compatible",
-      "processing": "Préparation des fichiers, veuillez patienter",
+      "notSupportedGame": "Non compatible",
+      "processing": "Traitement des fichiers, veuillez patienter",
       "queued": "En file d'attente",
       "reparing": "Réparation du jeu, veuillez patienter",
-      "this-game-uses-third-party": "Ce jeu nécessite un lanceur tiers et n'est donc pas supporté pour le moment",
+      "this-game-uses-third-party": "Ce jeu utilise un lanceur tiers et n'est pas encore pris en charge",
       "totalDownloaded": "Téléchargé au total",
       "uninstalling": "Désinstallation",
       "updating": "Mise à jour du jeu",
@@ -1630,12 +1629,12 @@
       "downloading": "Téléchargement",
       "extracting": "Extraction",
       "goodie": "Non installable",
-      "gog-goodie": "Ce jeu ne semble pas être installable. Consultez les contenus téléchargeable sur https://gog.com/account",
+      "gog-goodie": "Ce jeu ne semble pas être installable. Consultez les contenus téléchargeables sur https://gog.com/account",
       "winetricks": "Mise en œuvre des correctifs Winetricks",
-      "redist": "Installation du paquet redistribuable {{redist}}",
+      "redist": "Installation des paquets redistribuables ({{redist}})",
       "importing": "Importation",
-      "removed": "Supprimer",
-      "unavailable": "Aucune extension n'est disponible",
+      "removed": "Supprimé",
+      "unavailable": "Non disponible",
       "moving-short": "Déplacement"
     },
     "submenu": {
@@ -1645,13 +1644,13 @@
       "disableEosOverlay": "Désactiver l'overlay EOS",
       "enableEosOverlay": "Activer l'overlay EOS",
       "move": "Déplacer le jeu",
-      "protondb": "Consulter l'état de la compatibilité",
+      "protondb": "Vérifier la compatibilité",
       "removeFromSteam": "Retirer de Steam",
       "removeShortcut": "Retirer les raccourcis",
-      "settings": "Options",
+      "settings": "Paramètres",
       "store": "Page de la boutique",
-      "verify": "Vérifier et réparer la structure des fichiers",
-      "logs": "Journaux d'événements",
+      "verify": "Vérifier et réparer",
+      "logs": "Journaux",
       "categories": "Catégories"
     },
     "help": {
@@ -1660,7 +1659,7 @@
         "gamePage": "Page du jeu"
       },
       "content": {
-        "gamePage": "Affiche toutes les actions possibles et les détails du jeu. Déplacez votre curseur sur les trois points pour accéder à plus d’options."
+        "gamePage": "Affiche toutes les actions possibles et les détails du jeu. Utilisez le menu à trois points pour accéder à plus d’options."
       }
     },
     "modifyInstall": {
@@ -1670,7 +1669,7 @@
         "collapsible": "Intégration REDmod"
       },
       "versionCollapsable": "Version du jeu",
-      "nodlcs": "Aucune extension n’est disponible",
+      "nodlcs": "Aucun DLC disponible",
       "steam": {
         "noLanguages": "Changer la langue d'un jeu Steam nécessite une version plus récente d'Aurelia.",
         "oneLanguage": "Ce jeu n'est disponible que dans une seule langue.",
@@ -1686,69 +1685,69 @@
     "queue": {
       "label": {
         "canceled": "Annulé",
-        "pause": "Interrompre le téléchargement",
-        "remove": "Retirer de la liste des téléchargements",
+        "pause": "Mettre le téléchargement en pause",
+        "remove": "Retirer des téléchargements",
         "resume": "Reprendre le téléchargement"
       }
     },
-    "wikiLink": "Information importante au sujet de ce jeu, lisez ceci : &nbsp ;<1>Open page</1>",
+    "wikiLink": "Informations importantes sur ce jeu, à lire :&nbsp;<1>Ouvrir la page</1>",
     "open-saves-folder": "Ouvrir le dossier des sauvegardes",
     "edit-game": {
       "advanced": "Avancé",
       "placeholder": {
         "image": "Collez ici l'URL d'une image"
       },
-      "title": "Modifier l'application/le jeu",
-      "reset": "Réinitialisation",
-      "cover": "Image d'arrière-plan",
+      "title": "Modifier le jeu",
+      "reset": "Réinitialiser",
+      "cover": "Jaquette",
       "info": {
-        "cover": "Image d'arrière-plan",
-        "square": "Image de jaquette"
+        "cover": "Image de couverture",
+        "square": "Image carrée"
       },
       "sgdb": {
-        "no-key-link": "Options → Avancé",
-        "no-key-prefix": "Pour rechercher une image d'illustration dans SteamGridDB, ajouter une clé API dans"
+        "no-key-link": "Paramètres → Avancé",
+        "no-key-prefix": "Pour rechercher une jaquette dans SteamGridDB, ajoutez une clé API dans"
       },
-      "square": "Image de jaquette"
+      "square": "Image carrée"
     },
     "itchio": {
       "catalog": {
         "failed": {
-          "title": "N'a pu être ajouté à votre catalogue"
+          "title": "Impossible de l'ajouter à votre catalogue"
         },
         "added": {
           "title": "Ajouté à votre catalogue",
-          "message": "Le jeu a été ajouté à la collection de votre compte itch.io."
+          "message": "Le jeu a été ajouté à votre collection sur itch.io."
         }
       },
       "locked": {
-        "open": "Consulter sur itch.io.",
+        "open": "Ouvrir sur itch.io",
         "title": "Indisponible dans Zero",
-        "message": "Zero ne peut installer ce jeu parce que vous ne le possédez pas et qu'il n'est pas disponible gratuitement sur itch.io. Vous pouvez l'ajouter à votre catalogue itch.io afin de le conserver dans cette bibliothèque.",
+        "message": "Zero ne peut pas installer ce jeu parce que vous ne le possédez pas et qu'il n'est pas disponible gratuitement sur itch.io. Vous pouvez l'ajouter à votre catalogue itch.io afin de le conserver dans cette bibliothèque.",
         "add": "Ajouter au catalogue"
       },
       "status": {
         "free": "Gratuit",
-        "bundle": "Paquet",
+        "bundle": "Bundle",
         "unowned": "Non possédé"
       }
     },
     "steam": {
       "data": {
         "achievements": "Accomplissements",
-        "dlc": "Extension",
+        "dlc": "DLC",
         "installInfo": "Taille du téléchargement",
         "launchOptions": "Options de lancement",
-        "storeInfo": "Informations Système"
+        "storeInfo": "Informations de la boutique"
       }
     },
     "store_status_warning": {
       "cancel": "Annuler"
     },
     "scan-games": {
-      "empty": "Aucun jeu installé n'a été trouvé. Installez un jeu via {{launcher}}, puis réessayez.",
+      "empty": "Aucun jeu installé n'a été trouvé. Installez un jeu via {{launcher}}, puis relancez la recherche.",
       "error": {
-        "generic": "Le préfixe du lanceur n'a pas pu être parcouru : {{error}}",
+        "generic": "Impossible d'analyser le préfixe du lanceur : {{error}}",
         "prefix-not-found": "Le préfixe Wine utilisé par {{launcher}} n'a pas été trouvé.",
         "add": "Les jeux sélectionnés n'ont pas pu être ajoutés : {{error}}"
       },
@@ -1756,31 +1755,31 @@
       "button-short": "Détecter des jeux",
       "adding": "En cours d'ajout…",
       "add-selected": "Ajouter la sélection",
-      "button": "Jeux installés",
+      "button": "Détecter les jeux installés",
       "cancel": "Annuler",
-      "title": "Jeux installés"
+      "title": "Détecter les jeux installés"
     }
   },
   "login": {
     "button": {
       "login": "Se connecter",
-      "open": "Suivre le lien",
+      "open": "Ouvrir le lien",
       "copy": "Copier",
       "copied": "Copié !",
       "error": "Erreur, essayez avec un code différent",
       "loading": "Chargement",
       "close": "Fermer",
-      "itchio_error": "Erreur, essayez avec un code différent"
+      "itchio_error": "Erreur, essayez une autre clé API"
     },
     "message": {
       "part1": "Pour vous connecter et installer vos jeux, vous devez d’abord suivre les étapes ci-dessous :",
-      "part2": "Accédez à la",
+      "part2": "Ouvrez la",
       "part3": "boutique Epic en cliquant ici",
       "part4": ", connectez-vous à votre compte et copiez votre",
       "part5": "code d'autorisation",
-      "part6": "Collez ce",
-      "part7": "code",
-      "part8": "dans la boîte de dialogue ci-dessous et cliquez sur le bouton « Connexion »."
+      "part6": "Collez votre",
+      "part7": "code d'autorisation",
+      "part8": "dans le champ ci-dessous et cliquez sur le bouton de connexion."
     },
     "welcome": "Bienvenue !",
     "itchio": {
@@ -1791,7 +1790,7 @@
       "signingIn": "Connexion…",
       "password": "Mot de passe",
       "qr": {
-        "title": "Ou se connecter avec un QR Code"
+        "title": "Ou connectez-vous avec un code QR"
       }
     }
   }

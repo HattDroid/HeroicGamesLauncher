@@ -16,7 +16,7 @@
         "motion": "Hareket ve etkileşim",
         "appearance": "Görünüm"
       },
-      "subtitle": "Zero'in görünümünü ve davranışını ayarlayın"
+      "subtitle": "Zero'nun görünümünü ve davranışını ayarlayın"
     },
     "add_game": "Oyun Ekle",
     "anticheat": {
@@ -77,8 +77,8 @@
           "generic": "Bir hata oluştu! Epic hesabınızda oturumu kapatıp yeniden açmayı deneyin. {{newline}}  {{error}}"
         },
         "steam": {
-          "running": "Steam çalışıyor. Steam'i kapatıp tekrar deneyin, ya da Steam çalışırken Zero'in kısayolları yönetebilmesi için Steam'i bir kez yeniden başlatın.",
-          "running-gamemode": "Zero'in bu cihazdaki kısayolları yönetebilmesi için tek seferliğine Steam'in yeniden başlatılması gerekiyor. Steam'i yeniden başlatıp tekrar deneyin.",
+          "running": "Steam çalışıyor. Steam'i kapatıp tekrar deneyin, ya da Steam çalışırken Zero'nun kısayolları yönetebilmesi için Steam'i bir kez yeniden başlatın.",
+          "running-gamemode": "Zero'nun bu cihazdaki kısayolları yönetebilmesi için tek seferliğine Steam'in yeniden başlatılması gerekiyor. Steam'i yeniden başlatıp tekrar deneyin.",
           "language-change": "{{game}} dili değiştirilemedi",
           "language-change-unknown": "Aurelia neden sunmadı. Steam kayıtlarında detaylar var."
         },
@@ -109,8 +109,8 @@
       },
       "reset-app": {
         "question": {
-          "message": "Zero'i sıfırlamak istediğinizden emin misiniz? Bu işlem tüm ayarları ve önbelleği kaldıracak ancak kurulu oyunlarınızı veya Epic kimlik bilgilerinizi kaldırmayacaktır.",
-          "title": "Zero'i Sıfırla"
+          "message": "Zero'yu sıfırlamak istediğinizden emin misiniz? Bu işlem tüm ayarları ve önbelleği kaldıracak ancak kurulu oyunlarınızı veya Epic kimlik bilgilerinizi kaldırmayacaktır.",
+          "title": "Zero'yu Sıfırla"
         }
       },
       "runexe": {
@@ -159,7 +159,7 @@
           }
         },
         "rosetta": {
-          "message": "Zero'in Apple Silicon yongalı macOS'ta düzgün çalışması için Rosetta gerekir. Lütfen macOS terminalinde şu komutla kurun: \"softwareupdate --install-rosetta\" ve ardından Zero'i yeniden başlatın.",
+          "message": "Zero'nun Apple Silicon yongalı macOS'ta düzgün çalışması için Rosetta gerekir. Lütfen macOS terminalinde şu komutla kurun: \"softwareupdate --install-rosetta\" ve ardından Zero'yu yeniden başlatın.",
           "title": "Rosetta bulunamadı"
         },
         "itchio": {
@@ -191,7 +191,7 @@
         "cancel": "İptal",
         "keepCloud": "Bulut kaydını kullan",
         "message": "{{game}} için Bulut ve Yerel kayıtlar birbirinden farklılaştı, hangi kopyanın tutulacağını seçin.",
-        "title": "Çakışmayı kaydet",
+        "title": "Kayıt çakışması",
         "keepLocal": "Bu bilgisayarın kayıtlarını kullan",
         "detail": "Bu bilgisayardaki kayıtları kullanmak, bulut kopyasını kalıcı olarak değiştirecektir. Bulut kayıtları, yerel yedeklemelere dahil edilmez."
       }
@@ -261,12 +261,12 @@
       "offline-notification-title": "Çevrim dışı"
     },
     "error": {
-      "recovery": "Kütüphaneyi yenilemek genellikle sorunu çözer. Çözmezse sonraki adımlar önbelleği temizlemek veya Zero'i sıfırlamaktır.",
+      "recovery": "Kütüphaneyi yenilemek genellikle sorunu çözer. Çözmezse sonraki adımlar önbelleği temizlemek veya Zero'yu sıfırlamaktır.",
       "back-to-library": "Kütüphaneye Dön",
       "preparing-report": "Hazırlanıyor…",
       "context": {
         "error": "Hata",
-        "game": "Oyunlar",
+        "game": "Oyun",
         "store": "Mağaza"
       },
       "unknown-error": "Bilinmeyen hata"
@@ -316,7 +316,7 @@
       "esync": "Esync yalnızca Proton 10 ve daha eski yamalı Wine sürümleri için geçerlidir. Proton 11’de bu kaldırılmıştır ve ana dal Wine tarafından göz ardı edilmektedir.",
       "fsync": "Fsync, yalnızca NTSync kullanılamadığında (örneğin, 6.14'ten önceki çekirdeklerde veya /dev/ntsync dosyasının mevcut olmadığı durumlarda) yedek çözüm olarak kullanılır.",
       "game_language": {
-        "fallback": "Zero'in dilini kullanmak için boş bırakın.",
+        "fallback": "Zero'nun dilini kullanmak için boş bırakın.",
         "in_game_config": "Tüm oyunlar bu yapılandırmayı desteklemez, bazılarının oyun içi dil ayarı vardır.",
         "valid_codes": "Geçerli dil kodları oyuna bağlıdır."
       },
@@ -331,12 +331,12 @@
       },
       "preferSystemLibs": "Özel Wine sürümleri (Wine-GE, Wine-Lutris) kitaplık bağımlılıklarıyla birlikte gelir. Bu seçeneği etkinleştirdiğinizde gelen bu kitaplıklar yok sayılacak ve Wine bunun yerine sistem kitaplıklarını yükleyecektir. Uyarı! Bağımlılıklar karşılanmazsa sorunlar ortaya çıkabilir.",
       "steam_path": {
-        "info": "Bu yol, Steam dışı oyunları Steam'e eklerken Zero'in Steam'in hangi Proton sürümünü kullandığını belirlemesini sağlar."
+        "info": "Bu yol, Steam dışı oyunları Steam'e eklerken Zero'nun Steam'in hangi Proton sürümünü kullandığını belirlemesini sağlar."
       },
       "steamruntime": "Steam Linux Runtime kapsayıcısı içinde yerel Linux oyunlarını çalıştır. Oyun başına açık bir seçim yapılmamış oyunlarda genel varsayılan ayar geçerlidir; Proton oyunları otomatik olarak umu aracılığıyla başlatılır.",
       "sync": {
         "part1": "Zero doğru kayıt klasörünü tahmin etmeye çalışır ve bu çoğu durumda işe yarar. Klasör yanlışsa değiştirmek için geçersiz kılma kutusunu kullanın.",
-        "part2": "Wine veya Proton için prefix klasörünü değiştirmeniz durumunda, yolu tekrar kontrol etmeniz gerekecektir. Çünkü Proton farklı bir prefix (/pfx) ve kullanıcı adı (steamuser) kullanır. Bu yüzden mevcut yolu silip senkronizasyon ayarları sayfasından çıkarak ve tekrar geri dönerek Zero'in klasörü doğru prefix ile bir kez daha tahmin etmesini sağlayabilirsiniz.",
+        "part2": "Wine veya Proton için prefix klasörünü değiştirmeniz durumunda, yolu tekrar kontrol etmeniz gerekecektir. Çünkü Proton farklı bir prefix (/pfx) ve kullanıcı adı (steamuser) kullanır. Bu yüzden mevcut yolu silip senkronizasyon ayarları sayfasından çıkarak ve tekrar geri dönerek Zero'nun klasörü doğru prefix ile bir kez daha tahmin etmesini sağlayabilirsiniz.",
         "part3": "Elle eşitleme: Buluttaki oyun kayıtlarını indirmek için İndir'i, yerel kayıtları buluta yüklemek için Yükle'yi seçin. Zorla İndir ve Zorla Yükle, yerel ya da buluttaki sürümü yok sayar.",
         "part4": "Kayıtları Otomatik Eşitle seçeneği, oyunu her başlattığınızda ve oynamayı bitirdiğinizde kayıtları eşitler."
       },
@@ -388,13 +388,13 @@
       "wine-wayland": "Wine-Wayland sürücüsü, oyunların Wayland ekran protokolü altında yerel olarak çalışmasını sağlar. Bu sürücü hâlâ deneysel aşamadadır ve bazı oyunlarda hatalara neden olabilir. GE-Proton ve Proton-CachyOS'ta bu özellik PROTON_ENABLE_WAYLAND ayarını kullanır; Valve Proton ise bunu göz ardı edebilir.",
       "WoW64": "Yeni WoW64 modu, 32 bit ana bilgisayar kütüphaneleri olmadan 64 bit Wine ön ekinde 32 bit Windows oyunlarını çalıştırır. Bu mod, Wine 11’de tam olarak desteklenmektedir ancak Proton’da hâlâ isteğe bağlı olarak etkinleştirilebilir.",
       "nvidiaprime": {
-        "details": "Çoklu GPU’lu sistemlerde oyunu ayrık ekran kartıyla işler. Yalnızca oyun dizüstü bilgisayarlarında veya işleme için ekransız GPU kullanan masaüstlerinde gereklidir (NVIDIA Optimus, AMD CrossFire)",
+        "details": "Çoklu GPU’lu sistemlerde oyunu ayrık ekran kartıyla işler. Yalnızca oyun dizüstü bilgisayarlarında veya işleme için ayrı bir GPU kullanan masaüstlerinde gereklidir (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
         "link": "Daha fazla ayrıntı için wiki sayfamıza göz atın"
       },
       "hide-window-on-protocol-launch": "Oyun, \"Steam'e Ekle\" özelliği gibi harici bir kısayol aracılığıyla başlatıldığında Zero penceresini gizli tutar.",
       "dlssUpgrade": "GE-Proton veya Proton-CachyOS ile bir NVIDIA RTX GPU gerektirir. Valve Proton bu değişkenleri görmezden gelir.",
       "disableProtonFixes": "Bir Proton düzeltmesi oyunun çalışmamasına neden olduğunda bunu kullanın. Bu, yalnızca umu tarafından uygulanan düzeltmeleri etkiler; Proton’un kendisini etkilemez.",
-      "fsr4Upgrade": "GE-Proton, Proton-CachyOS veya umu-protonfixes gereklidir. Valve Proton, güncellenmiş DLL dosyasını halihazırdakiyle birlikte sunuyor olabilir.",
+      "fsr4Upgrade": "GE-Proton, Proton-CachyOS veya umu-protonfixes gerektirir. Valve Proton güncel DLL dosyasını zaten içeriyor olabilir.",
       "nvapiMode": "Proton, NVAPI'yi varsayılan olarak etkinleştirir. NVIDIA dışındaki bir GPU'da bir oyun çökerse veya donarsa bunu devre dışı bırakın; ya da DLSS'i otomatik olarak etkinleştirmeyen oyunlar için bu özelliği zorla etkinleştirin.",
       "backupSaves": "Yedeklemeler artımlı olarak alınır ve varsayılan kurulum yolunuzun içindeki Saves_Backup klasöründe saklanır",
       "useOptiScaler": "GE-Proton, Proton-CachyOS veya umu-protonfixes gerektirir. Yalnızca DLSS desteği sunan oyunlarda FSR 4’ü çalıştırmak için AMD GPU’larda kullanışlıdır.",
@@ -645,7 +645,7 @@
         "checkForUpdates": "Güncellemeleri kontrol et",
         "checkingForUpdates": "Güncellemeler kontrol ediliyor...",
         "currentVersion": "Mevcut Sürüm: {{version}}",
-        "disable": "Devre Dışı",
+        "disable": "Devre dışı bırak",
         "enable": "Etkinleştir",
         "install": "Kur",
         "installed": "EOS Arayüzü kuruldu",
@@ -691,7 +691,7 @@
             "title": "Yükleme tamamlandı"
           },
           "error": {
-            "content": "Kayıt dosyası yüklenemedi. Ayrıntılar için Zero'in genel kayıtlarını kontrol edin",
+            "content": "Kayıt dosyası yüklenemedi. Ayrıntılar için Zero'nun genel kayıtlarını kontrol edin",
             "title": "Yükleme başarısız",
             "manual_upload": "\"GÜNLÜK DOSYASINI KLASÖRDE GÖSTER\"e tıklayın ve \"launch.log\" dosyasını elle Discord'a ya da herhangi bir dosya paylaşım sitesine yükleyin."
           },
@@ -733,7 +733,7 @@
         "upload": "Yükle"
       },
       "maxworkers": "İndirme sırasında azami işçi sayısı",
-      "minimize-on-launch": "Oyun Başlatıldıktan Sonra Zero'i Simge Durumuna Küçült",
+      "minimize-on-launch": "Oyun Başlatıldıktan Sonra Zero'yu Simge Durumuna Küçült",
       "offlinemode": "Oyunu Çevrim Dışı Çalıştır",
       "prefered_language": "Tercih Edilen Dil (Dil Kodu)",
       "preferSystemLibs": "Sistem kitaplıklarını tercih et",
@@ -749,7 +749,7 @@
         "title": "Kayıt klasörü"
       },
       "select_theme": "Tema Seç",
-      "showfps": "FPS Göster (DX9, 10 and 11)",
+      "showfps": "FPS Göster (DX9, 10 ve 11)",
       "start-in-tray": "Simge Durumunda Başlat",
       "winecrossoverbottle": "CrossOver Şişesi",
       "wineprefix": "WinePrefix klasörü",
@@ -769,16 +769,16 @@
       "frameless-window": {
         "confirmation": {
           "message": "Bu özellik hala deneyseldir. Lütfen karşılaştığınız sorunları GitHub'da bildirin.",
-          "title": "Deneysel özellik önde"
+          "title": "Deneysel özellik"
         },
         "description": "Çerçevesiz pencere kullan (yeniden başlatma gerektirir)"
       },
       "gamescope": {
         "enableLimiter": "FPS Sınırlayıcıyı Etkinleştir",
-        "enableUpscaling": "Çözünürlük Artırmayı Etkinleştirir",
+        "enableUpscaling": "Çözünürlük artırmayı etkinleştir",
         "missingMsg": "PATH üzerinde gamescope bulunamadı. Kurun veya PATH'e ekleyin.",
-        "enableForceGrabCursor": "Kuvvet Yakalama İmlecini Etkinleştir",
-        "warningFlatpak": "Uyumlu bir Gamescope sürümü bulunamadı. {{runtimeVersion}} çalışma zamanı sürümüne sahip Gamescope'un flatpak paketini kurun ve ardından Zero'i yeniden başlatın.",
+        "enableForceGrabCursor": "İmleci zorla yakalamayı etkinleştir",
+        "warningFlatpak": "Uyumlu bir Gamescope sürümü bulunamadı. {{runtimeVersion}} çalışma zamanı sürümüne sahip Gamescope'un flatpak paketini kurun ve ardından Zero'yu yeniden başlatın.",
         "enableHDR": "HDR'ı Etkinleştir"
       },
       "after-launch-script-path": "Oyun kapandıktan sonra çalıştırılacak betiği seçin",
@@ -833,13 +833,13 @@
         "running": "Çalışıyor..."
       },
       "minimizeOnLaunch": {
-        "description": "Bir oyun başladığında Zero'i arka plana al"
+        "description": "Bir oyun başladığında Zero'yu arka plana al"
       },
       "autodxvk-description": "Daha iyi performans için DirectX 9, 10 ve 11 çağrılarını Vulkan'a çevir",
       "framelessWindow": {
-        "description": "Sistemin başlık çubuğunu gizle ve Zero'in kendi pencere denetimlerini kullan"
+        "description": "Sistemin başlık çubuğunu gizle ve Zero'nun kendi pencere denetimlerini kullan"
       },
-      "start-in-console-mode-description": "Zero'i oyun kumandaları için tasarlanmış büyük ekran arayüzünde aç",
+      "start-in-console-mode-description": "Zero'yu oyun kumandaları için tasarlanmış büyük ekran arayüzünde aç",
       "msync-description": "macOS eşzamanlama temel öğelerini kullanarak çok iş parçacıklı oyunları hızlandır",
       "winecfg": {
         "description": "Bu prefix için Wine yapılandırma panelini aç"
@@ -866,14 +866,14 @@
       },
       "autovkd3d-description": "DirectX 12 çağrılarını Vulkan'a çevir",
       "disableController": {
-        "description": "Zero'in oyun kumandası girdilerine yanıt vermesini engelle"
+        "description": "Zero'nun oyun kumandası girdilerine yanıt vermesini engelle"
       },
       "mangohud-description": "Kare hızı, sıcaklıklar ve sistem yükünü gösteren bir katman göster",
       "advertiseAvxForRosetta-description": "Oyunlara AVX'in kullanılabilir olduğunu bildir; Rosetta altında bazı oyunlar için gereklidir",
       "ignoreGameUpdates-description": "Yeni bir sürüm çıksa bile bu oyunu asla güncelleme",
       "autodxvknvapi-description": "DXVK üzerinden çalışan oyunlara DLSS gibi NVIDIA özelliklerini sun",
-      "disableDiscounts": "Fırsatlar sayfasını devre dışı bırak",
-      "exit-to-tray-description": "Zero'i kapatmak yerine sistem tepsisinde çalışmaya devam ettir",
+      "disableDiscounts": "Ücretsiz Oyunlar ve Fırsatlar sayfasını devre dışı bırak",
+      "exit-to-tray-description": "Zero'yu kapatmak yerine sistem tepsisinde çalışmaya devam ettir",
       "dxfpslimit-description": "Isıyı ve güç tüketimini azaltmak için DirectX oyunlarının kare hızını sınırla",
       "download-no-https-description": "Oyun dosyalarını alırken HTTPS'i atla; yerel bir CDN önbelleğiyle kullanışlıdır",
       "discordRPC-description": "Oynadığınız oyunu Discord profilinizde göster",
@@ -888,19 +888,19 @@
       "gamemode-description": "Oyun çalışırken sistemden oyuna öncelik vermesini iste",
       "alt-aurelia-bin": "Alternatif bir Aurelia çalıştırılabilir dosyası seçin",
       "steamLaunchTarget": {
-        "downloadBuild": "İndirme",
+        "downloadBuild": "İndir",
         "automatic": "Otomatik",
         "fallback": "O zamana kadar Oyna şunu kullanır",
         "host": "Sistem Steam'i",
         "info": {
           "host": "Sistem Steam'i: Kurulu Steam istemcinizi arka planda sessizce başlatır. Çevrim içi oyun, çok oyunculu mod ve DRM için gereklidir.",
           "none": "Steam yok: Oyunu Steam olmadan başlatır. Çevrim içi özellikler ve DRM korumalı oyunlar çalışmayabilir.",
-          "runtime": "Wine içi Steam çalışma ortamı: Sisteminizde Steam kurulu olmadığında Wine içinde ayrı bir Steam istemcisi çalıştırır."
+          "runtime": "Windows Steam: Sisteminizde Steam kurulu olmadığında Wine içinde ayrı bir Steam istemcisi çalıştırır."
         },
-        "installRuntime": "Steam çalışma ortamını kur",
+        "installRuntime": "Windows Steam'i kur",
         "native": "Yerel",
         "none": "Steam yok",
-        "runtime": "Wine içi Steam çalışma ortamı",
+        "runtime": "Windows Steam",
         "title": "Başlatılacak oyun sürümü"
       },
       "addgamestoapplications-description": "Bir oyun kurulduğunda uygulama kısayolu oluştur.",
@@ -918,7 +918,7 @@
       "battlEyeRuntime": {
         "installing": "BattlEye Çalışma Zamanı Kuruluyor...",
         "name": "BattlEye AntiCheat Çalışma Zamanı",
-        "hint": "BattlEye ile korunan oyunların gerektirdiği çalışma ortamını kur"
+        "hint": "BattlEye ile korunan oyunlar için eski çalışma ortamı"
       },
       "clear-cache": "Zero Önbelleğini Temizle",
       "copiedToClipboard": "Panoya kopyalandı!",
@@ -931,7 +931,7 @@
         },
         "installing": "EAC Çalışma Zamanı Kuruluyor...",
         "name": "EasyAntiCheat Çalışma Zamanı",
-        "hint": "EasyAntiCheat ile korunan oyunların gerektirdiği çalışma ortamını kur"
+        "hint": "EasyAntiCheat ile korunan oyunlar için eski çalışma ortamı"
       },
       "gameMode": {
         "eacRuntimeEnabled": {
@@ -949,12 +949,12 @@
         "log": "Günlük",
         "other": "Diğer",
         "sync": "Bulut Kayıt Senkronizasyonu",
-        "legacy": "Klasik",
+        "legacy": "Eski",
         "categories": "Kategoriler",
         "tabs": "Ayar bölümleri"
       },
       "open-config-file": "Yapılandırma Dosyasını Aç",
-      "reset-app": "Zero'i Sıfırla",
+      "reset-app": "Zero'yu Sıfırla",
       "saves": {
         "not_supported": "Bu oyun Bulut Kayıtlarını desteklememektedir.",
         "gog_linux_native_warning": "Linux tabanlı oyunlar GOG'un Buluta Kaydetme özelliğini desteklemez. Bunun yerine Windows sürümünü kullanın."
@@ -992,13 +992,13 @@
           "description": "Önbelleğe alınmış oyun ve mağaza verilerini siler, böylece Zero bunları yeniden alır. Oyunlarınız, oturumlarınız ve ayarlarınız korunur."
         },
         "title": {
-          "resetApp": "Zero'i Sıfırla",
+          "resetApp": "Zero'yu Sıfırla",
           "clearCache": "Ön Belleği Temizle",
           "clearImagesCache": "Görsel önbelleğini temizle"
         },
         "resetApp": {
-          "help": "Bu, tüm Ayarları ve Önbelleği kaldıracak ancak Kurulu oyunlarınızı veya Epic kimlik bilgilerinizi kaldırmayacaktır.",
-          "description": "Zero'i varsayılan ayarlarına döndürür. Kurulu oyunlar ve mağaza oturumları korunur."
+          "help": "Bu, tüm ayarları ve önbelleği kaldırır ancak kurulu oyunlarınızı ve mağaza oturumlarınızı kaldırmaz. Ardından Zero yeniden başlar.",
+          "description": "Zero'yu varsayılan ayarlarına döndürür. Kurulu oyunlar ve mağaza oturumları korunur."
         },
         "clearImagesCache": {
           "description": "Yalnızca indirilmiş kapak görsellerini siler, böylece hız sınırlamasıyla yeniden indirilirler."
@@ -1013,7 +1013,7 @@
         "apikey": {
           "title": "SteamGridDB API Anahtarı",
           "placeholder": "SteamGridDB API Anahtarınızı buraya girin",
-          "placeholder_saved": "Anahtar kaydedildi — değiştirmek için yazın, silmek için temizleyin"
+          "placeholder_saved": "Anahtar kaydedildi. Değiştirmek için yazın, silmek için temizleyin"
         },
         "help": {
           "description": "Oyun kapağı aramasını etkinleştirmek için kendi SteamGridDB API anahtarınızı girin. Sisteminiz destekliyorsa, anahtar şifrelenmiş olarak saklanır. Anahtarı {{url}} adresinden alabilirsiniz"
@@ -1021,7 +1021,7 @@
       },
       "open-game-settings-file-hint": "Oyun ayarları dosyasını açmak için tıkla",
       "section": {
-        "downloads": "İndirilenler",
+        "downloads": "İndirmeler",
         "experimental": "Deneysel Özellikler",
         "launch": "Başlatma Seçenekleri",
         "wineTools": "Araçlar",
@@ -1029,7 +1029,7 @@
         "system": "Sistem",
         "maintenance": "Özelleştirme ve bakım",
         "behaviour": "Davranış",
-        "graphics": "Grafikler ve çeviri",
+        "graphics": "Grafik ve çeviri katmanları",
         "runtimes": "Çalışma ortamları",
         "gameplay": "Oynanış",
         "appearance": "Görünüm",
@@ -1047,7 +1047,7 @@
         "log": "Zero günlüklerini okuyun ve paylaşın",
         "games_settings_defaults": "Yeni kurulan oyunlara uygulanan varsayılanlar",
         "general": "Başlatıcı tercihlerinizi yapılandırın",
-        "advanced": "Çalıştırılabilir dosyalar, deneysel özellikler ve bakım"
+        "advanced": "Davranış, deneysel özellikler ve bakım"
       },
       "clear-images-cache": "Görsel önbelleğini temizle",
       "gamepad": {
@@ -1125,7 +1125,7 @@
         "search": "Sürümleri ara…",
         "open_folder": "Klasör Aç",
         "no-results": "Aramanızla eşleşen bir wine sürümü bulunamadı.",
-        "subtitle": "Zero'in kullanabileceği Wine, Proton ve CrossOver sürümlerini indirin ve yönetin"
+        "subtitle": "Zero'nun kullanabileceği Wine, Proton ve CrossOver sürümlerini indirin ve yönetin"
       },
       "release": "Çıkış Tarihi",
       "size": "Boyut",
@@ -1171,10 +1171,10 @@
       "backupHint": "Zero yedeğiniz var mı? <2>Yedeği geri yükleyerek kaldığınız yerden devam edin</2>."
     },
     "wineExplanation": {
-      "proton-ge": "GE-Proton, Glorious Eggroll tarafından oluşturulmuş bir Proton varyantıdır. umu başlatıcısıyla (Zero'te varsayılan) birlikte kullanılmak üzere tasarlanmıştır.",
+      "proton-ge": "GE-Proton, Glorious Eggroll tarafından oluşturulmuş bir Proton varyantıdır. umu başlatıcısıyla (Zero'da varsayılan) birlikte kullanılmak üzere tasarlanmıştır.",
       "gpt": "Game Porting Toolkit, Apple tarafından geliştirilmiştir; M1+ yongalarına sahip Apple Silicon Mac'ler için önerilir ve DX12 kullanan yeni oyunlarda en iyi performansı gösterir.",
-      "wine-crossover": "Wine-Crossover, Crossover OpenSource Wine projesine dayanmaktadır ve İntel tabanlı Mac'ler ile DX11 veya daha eski sürümdeki oyunlar için önerilmektedir.",
-      "wine-staging-macos": "Wine-Staging-macOS, ana Wine projesine dayanmaktadır ve İntel Mac'ler ile DX11 veya daha eski sürümdeki oyunlar için, özellikle de DXMT aracıyla birlikte kullanıldığında tavsiye edilmektedir.",
+      "wine-crossover": "Wine-Crossover, Crossover OpenSource Wine projesine dayanmaktadır ve Intel tabanlı Mac'ler ile DX11 veya daha eski sürümdeki oyunlar için önerilmektedir.",
+      "wine-staging-macos": "Wine-Staging-macOS, ana Wine projesine dayanmaktadır ve Intel Mac'ler ile DX11 veya daha eski sürümdeki oyunlar için, özellikle de DXMT aracıyla birlikte kullanıldığında tavsiye edilmektedir.",
       "proton-cachyos": "Proton-CachyOS, CachyOS ekibi tarafından geliştirilen bir Proton türevidir. DXVK-Sarek ve D7VK gibi ek araçlar içerir."
     },
     "categories-manager": {
@@ -1206,9 +1206,9 @@
       "sidebar": {
         "version": "Mevcut Zero sürümünüzü kontrol edin, en son değişiklik günlüğünü görmek için tıklayın ve yardım simgesinden bu tura erişin.",
         "welcome": {
-          "intro": "Zero'e Hoşgeldiniz! Bu kenar çubuğu, uygulamayı keşfetmek için tüm gezinme seçeneklerini içerir."
+          "intro": "Zero'ya hoş geldiniz! Bu kenar çubuğu, uygulamayı keşfetmek için tüm gezinme seçeneklerini içerir."
         },
-        "welcomeTitle": "Zero'e hoşgeldiniz!",
+        "welcomeTitle": "Zero'ya hoş geldiniz",
         "generalTitle": "Genel"
       },
       "skip": "Atla",
@@ -1287,7 +1287,7 @@
         "auto": "Otomatik ({{code}})",
         "label": "Mağaza bölgesi"
       },
-      "sidebar": "Fırsatlar",
+      "sidebar": "Ücretsiz Oyunlar ve Fırsatlar",
       "sort": {
         "priceDesc": "Fiyat: yüksekten düşüğe",
         "trending": "Popüler",
@@ -1313,13 +1313,13 @@
         "label": "Mağaza",
         "all": "Tüm mağazalar"
       },
-      "titleMulti": "Fırsatlar",
+      "titleMulti": "Ücretsiz Oyunlar ve Fırsatlar",
       "currency": {
         "label": "Para birimi"
       },
       "storeBadge": {
         "gmgDrmHint": "Green Man Gaming - {{drm}} anahtarı, Zero dışında etkinleştirilir",
-        "gmgHint": "Green Man Gaming — harici bir mağaza için anahtar, Zero aracılığıyla yüklenemez",
+        "gmgHint": "Green Man Gaming: harici bir mağaza için anahtar, Zero aracılığıyla yüklenemez",
         "humbleHint": "Humble Bundle - harici bir mağaza için anahtar, Zero aracılığıyla yüklenemez"
       }
     },
@@ -1343,8 +1343,8 @@
         "last_played": "Son Oynanan"
       },
       "cancel": {
-        "hintSuffix": "tuşunu 3 sn basılı tutun",
-        "hintPrefix": "İptal etmek için"
+        "hintSuffix": "(iptal için 3 sn)",
+        "hintPrefix": "Basılı tutun:"
       },
       "quit": "Konsoldan Çık",
       "card": {
@@ -1378,12 +1378,12 @@
       "launchError": "Oyun başlatılamadı. Ayrıntılar için günlüklere bakın.",
       "launchErrorNotLoggedIn": "Oyun başlatılamadı. Önce Steam'de oturum açmanız gerekiyor.",
       "launchErrorPrefix": "Oyun başlatılamadı:",
-      "quitting": "Uçbirimden çıkılıyor",
+      "quitting": "Konsoldan çıkılıyor",
       "close": {
-        "hintSuffix": "oyunu kapatmaya için 3 saniye"
+        "hintSuffix": "(oyunu kapatmak için 3 sn)"
       },
       "quitHold": {
-        "hintSuffix": "çıkmaya 3 saniye"
+        "hintSuffix": "(çıkmak için 3 sn)"
       }
     },
     "common": {
@@ -1471,7 +1471,7 @@
       "next": "Sonraki",
       "per-game": "Oyun ayarları",
       "rollback": {
-        "saved": "Kaydet"
+        "saved": "Kaydedildi"
       },
       "stage": {
         "credentials": "Mağaza oturum açma",
@@ -1490,8 +1490,8 @@
       },
       "step6": {
         "prefixPath": "Wine Ön Ek",
-        "wine-downloadable": "İndirme",
-        "wine-unavailable": "DLC yok"
+        "wine-downloadable": "İndirilebilir",
+        "wine-unavailable": "Mevcut değil"
       },
       "steps": {
         "credentials": "Mağaza oturum açma",
@@ -1501,21 +1501,21 @@
       },
       "summaryValue": "Değer",
       "version": "Zero Sürümü",
-      "wine-versions": "Wine sürümü"
+      "wine-versions": "Wine sürümleri"
     },
     "uncategorized": "Sınıflandırılmamış",
     "zoom": {
       "collections": {
-        "extrasGroup": "Daha fazla",
+        "extrasGroup": "Ekstralar",
         "extrasSummary_one": "{{count}} dosya · {{size}}",
         "extrasSummary_other": "{{count}} dosya · {{size}}",
-        "gameGroup": "Oyun Adı",
+        "gameGroup": "Oyun dosyaları",
         "close": "Kapat"
       }
     },
     "carousel": {
-      "next": "Sonraki sayfa",
-      "previous": "Önceki sayfa"
+      "next": "Sonraki resim",
+      "previous": "Önceki resim"
     }
   },
   "gamepage": {
@@ -1550,9 +1550,9 @@
       "stopInstall": {
         "keepInstalling": "Kuruluma Devam Et",
         "message": "İndirilen dosyaları SAKLAMAK ister misiniz?",
-        "title": "Kurulumu Durdur",
+        "title": "Kurulum durdurulsun mu?",
         "removeFromQueue": "Kuyruktan Çıkar",
-        "titleQueued": "Kuyruktan Çıkar"
+        "titleQueued": "Kuyruktan çıkarılsın mı?"
       },
       "uninstall": {
         "checkbox": "Prefix'i Kaldır: {{prefix}}{{newLine}}Not: Bu işlem geri alınamaz ve yedeklenmemiş kayıt dosyalarını da kaldırır.",
@@ -1576,7 +1576,7 @@
       },
       "selectLaunchOption": {
         "body": "Lütfen bu oyun için bir başlangıç seçeneği seçin (bu daha sonra oyun ayarlarında değiştirilebilir):",
-        "title": "Başlatma Seçeneği Seç ({{seconds}})"
+        "title": "Başlatma Seçeneği Seç ({{seconds}}sn)"
       },
       "sync": {
         "force_download_warning": "Yerel kayıtlar silinecek. Devam etmek istiyor musunuz?",
@@ -1586,13 +1586,13 @@
       "offline_warning": {
         "message": "Bu oyun çevrim dışı iken düzgün çalışmayabilir. Yine de oynamak ister misin?",
         "playAnyway": "Yine De Oyna",
-        "title": "İnternet Bağlantısı Yok"
+        "title": "Çevrim Dışı Uyarısı"
       },
       "cancel": "İptal"
     },
     "button": {
       "add_to_favourites": "Favorilere Ekle",
-      "cancel": "Duraklat/İptal",
+      "cancel": "İptal",
       "continue": "İndirmeye Devam Et",
       "finish": "Bitir",
       "force_update": "Varsa Güncellemeyi Zorunlu Kur",
@@ -1605,8 +1605,8 @@
         "remove": "Kuyruktan Çıkar"
       },
       "remove_from_favourites": "Favorilerden Kaldır",
-      "remove_from_recent": "Son Kullanılanlardan Kaldır",
-      "running-setup": "Kurulum çalıştırılıyor...",
+      "remove_from_recent": "Son Oynananlardan Kaldır",
+      "running-setup": "Kurucu çalıştırılıyor...",
       "sideload": {
         "edit": "Uygulamayı/Oyunu Düzenle"
       },
@@ -1664,14 +1664,14 @@
       },
       "changelogFor": "{{gameTitle}} değişiklik günlükleri",
       "modify": "Kurulumu düzenle",
-      "extra_info": "Daha fazla",
+      "extra_info": "Ek bilgiler",
       "achievements": "Başarımlar",
       "about": "Hakkında",
       "hoursPlayedShort": "{{hours}} saat",
       "tabs": "Oyun bilgisi",
       "detailsSection": "Ayrıntılar",
-      "appLogoAlt": "Zero Games Başlatıcısı",
-      "installation": "Kurulumu Durdur"
+      "appLogoAlt": "Zero Game Launcher logosu",
+      "installation": "Kurulum"
     },
     "gamecard": {
       "moving": "Taşınıyor",
@@ -1686,7 +1686,7 @@
       "main-plus-extras": "Ana + Ekstralar",
       "main-story": "Ana Hikaye"
     },
-    "howLongToBeat": "Yenmek Ne Kadar Uzun Sürdü",
+    "howLongToBeat": "Bitirme Süresi",
     "info": {
       "canRunOffline": "Çevrim İçi Gerekli",
       "installedPlatform": "Kurulu Platform",
@@ -1694,9 +1694,9 @@
       "size": "Boyut",
       "syncsaves": "Kayıtları Eşzamanla",
       "version": "Sürüm",
-      "clickToOpen": "açmak için tıklayın",
-      "game-scores": "Oyun Skorları",
-      "protondb-compatibility-info": "Proton Uyumluluk Katmanı",
+      "clickToOpen": "Açmak için tıklayın",
+      "game-scores": "Oyun Puanları",
+      "protondb-compatibility-info": "Proton Uyumluluk Seviyesi",
       "steamdeck-compatibility-info": "SteamDeck Uyumluluğu",
       "third-party-app": "Üçüncü Parti Yönetici",
       "steamdeck": {
@@ -1707,11 +1707,11 @@
       },
       "developer": "Geliştirici",
       "dlc": {
-        "disabled": "Devre dışı, etkinleştirmek için tıklayın",
-        "enabled": "Etkin, devre dışı bırakmak için tıklayın",
+        "disabled": "Devre dışı. Etkinleştirmek için tıklayın",
+        "enabled": "Etkin. Devre dışı bırakmak için tıklayın",
         "notBought": "Satın alınmadı"
       },
-      "scoreNotAvailable": "DLC yok"
+      "scoreNotAvailable": "Mevcut değil"
     },
     "install": {
       "disk-space-left": "Kullanılabilir Alan",
@@ -1722,8 +1722,8 @@
       "wineversion": "Wine sürümü",
       "anticheat-warning": {
         "cancel": "Hayır",
-        "title": "Anti Hile Bozuldu/Reddedildi",
-        "install_anyway": "Evet (çoklu oyuncu özelliklerinin çalışmayabileceğini anlıyorum)",
+        "title": "Anti hile bozuk/reddedildi",
+        "install_anyway": "Evet (çoklu oyuncu özelliklerinin çalışmayacağını anlıyorum)",
         "multiplayer_message": "Hile koruması desteği bozuk veya engellenmiş. Oyun açılabilir ancak çok oyunculu özellikler çalışmayacaktır. Yine de yüklemek istiyor musunuz?",
         "ok": "Tamam",
         "disabled_installation": "Bu oyun, işletim sisteminizle uyumlu olmayan ya da oyun geliştiricileri tarafından desteği etkinleştirilmemiş bir anti-hile yazılımı kullanıyor. Bu, çok oyunculu özelliklerin çalışmayacağı ve sizin (ya da Zero ekibinin) bu konuda yapabileceği hiçbir şey olmadığı anlamına gelir.<br /><br />Bu oyunu yine de kurup denemek için Ayarlar > Gelişmiş bölümüne gidin ve “Hile engelleme özelliği bozuk olan veya reddedilen oyunların kurulmasına izin ver” seçeneğini işaretleyin.<br /><br />Bunun bir çözümü olmadığını ve oyunda yasaklanma riskine gireceğinizi unutmayın."
@@ -1735,7 +1735,7 @@
       "linux-arm-native-warning": "Linux için geliştirilmiş oyunlar x86_64 için tasarlanmıştır ve ARM üzerinde çalışabilmeleri için FEX gibi bir emülatöre ihtiyaç duyar. Windows sürümünün yüklenmesi tavsiye edilir.",
       "tabs": {
         "dlcs": "DLC'ler",
-        "installation": "Kurulumu Durdur"
+        "installation": "Kurulum"
       },
       "steam": {
         "install-steam": "Steam'i Yükle"
@@ -1768,13 +1768,13 @@
       "default": "Varsayılan"
     },
     "not_logged_in": {
-      "epic": "Zero'te Epic hesabıyla giriş yapmadınız. Giriş yapmak için mağaza sayfasını kullanmayın, bunun yerine aşağıdaki düğmeye tıklayın:",
-      "gog": "Zero'te GOG hesabıyla giriş yapmadınız. Giriş yapmak için mağaza sayfasını kullanmayın, bunun yerine aşağıdaki düğmeye tıklayın:",
+      "epic": "Zero'da Epic hesabıyla giriş yapmadınız. Giriş yapmak için mağaza sayfasını kullanmayın, bunun yerine aşağıdaki düğmeye tıklayın:",
+      "gog": "Zero'da GOG hesabıyla giriş yapmadınız. Giriş yapmak için mağaza sayfasını kullanmayın, bunun yerine aşağıdaki düğmeye tıklayın:",
       "login": "Giriş Yap",
       "title": "Giriş yapmadınız",
-      "amazon": "Zero'te Amazon hesabıyla oturum açmadınız. Giriş yapmak için mağaza sayfasını kullanmayın. Bunun yerine aşağıdaki düğmeye tıklayın:",
-      "zoom": "Zero'e Zoom hesabıyla giriş yapmadınız. Giriş yapmak için mağaza sayfasını kullanmayın, bunun yerine şu düğmeye tıklayın:",
-      "humble-bundle": "Zero'te Humble Bundle hesabıyla oturum açmadınız. Giriş yapmak için mağaza sayfasını kullanmayın. Bunun yerine aşağıdaki düğmeye tıklayın:"
+      "amazon": "Zero'da Amazon hesabıyla oturum açmadınız. Giriş yapmak için mağaza sayfasını kullanmayın. Bunun yerine aşağıdaki düğmeye tıklayın:",
+      "zoom": "Zero'da Zoom hesabıyla giriş yapmadınız. Giriş yapmak için mağaza sayfasını kullanmayın, bunun yerine şu düğmeye tıklayın:",
+      "humble-bundle": "Zero'da Humble Bundle hesabıyla oturum açmadınız. Giriş yapmak için mağaza sayfasını kullanmayın. Bunun yerine aşağıdaki düğmeye tıklayın:"
     },
     "report_problem": "Bu oyunun çalışmasıyla ilgili bir sorun bildir",
     "sdl": {
@@ -1797,7 +1797,7 @@
         "fullscreen": "Tam Ekran Başlat (Çıkmak için F11)",
         "cover-hint": "Kapak/Ana Görsel (SteamGridDB'de aramak için resme tıklayın)",
         "image-hint": "Kare Görsel (SteamGridDB'de aramak için resme tıklayın)",
-        "proton-shortcuts": "Yazılım tespit edildi",
+        "proton-shortcuts": "Tespit edilen yazılımlar",
         "no-proton-shortcuts": {
           "title": "Kısayol bulunamadı",
           "subtitle": "Zero, yüklü herhangi bir yazılım tespit edemedi. Lütfen yürütülebilir dosyayı manuel olarak seçin."
@@ -1812,13 +1812,13 @@
       "images": {
         "preview": "Ön izleme",
         "heading": "Oyun kapak resmi seç",
-        "subheading": "Bir kare kapak resmi ve bir kahraman afişi seçin ya da SteamGridDB’de arama yapın"
+        "subheading": "Bir kare kapak ve büyük bir afiş seçin ya da SteamGridDB'de arama yapın"
       },
       "step": {
-        "compat": "Uyumluluğu Denetle",
+        "compat": "Uyumluluk",
         "finish": "Bitir",
         "images": "Görseller",
-        "install": "Kurulumu Durdur",
+        "install": "Kurulum",
         "install-desc": "Kurucuyu çalıştır",
         "finish-desc": "Çalıştırılabilir dosya ve seçenekler",
         "meta": "Üstveri",
@@ -1832,9 +1832,9 @@
       },
       "presets": {
         "step": {
-          "install": "Kurulumu Durdur",
+          "install": "Kurulum",
           "options": "Seçenekler",
-          "options-desc": "Çalıştırılabilir dosya ve seçenekler"
+          "options-desc": "Çalıştırılabilir dosya ve başlatma seçenekleri"
         },
         "running": {
           "waiting-log": "Kurucu çıktısı bekleniyor…"
@@ -1848,7 +1848,7 @@
         "cancel": "İptal",
         "installed": "Kurulu",
         "add": "Ekle",
-        "badge-launcher": "Başlat"
+        "badge-launcher": "Başlatıcı"
       },
       "advanced": {
         "title": "Gelişmiş"
@@ -1884,11 +1884,11 @@
       "gog-goodie": "Bu oyun kurulabilir görünmüyor. İndirilebilir içeriği https://gog.com/account adresinden kontrol edin",
       "goodie": "Kurulamaz",
       "winetricks": "Winetricks düzeltmeleri uygulanıyor",
-      "redist": "Yeniden Dağıtılabilir ({{redist}}) Kuruluyor",
+      "redist": "Dağıtılabilirler kuruluyor ({{redist}})",
       "importing": "İçe Aktarılıyor",
-      "removed": "Kaldır",
-      "unavailable": "DLC yok",
-      "moving-preparing": "Hazırlanıyor…",
+      "removed": "Kaldırıldı",
+      "unavailable": "Mevcut değil",
+      "moving-preparing": "Hazırlanıyor",
       "moving-short": "Taşınıyor",
       "paused": "Duraklatıldı"
     },
@@ -1932,7 +1932,7 @@
       }
     },
     "third-party-managed": {
-      "header": "Oyun üçüncü parti bir uygulama tarafından yönetiliyor",
+      "header": "Bu oyun üçüncü parti bir uygulama tarafından yönetiliyor",
       "notice1": "Bu oyun üçüncü parti {{application_name}} uygulaması tarafından yönetiliyor",
       "notice2": "Kur'a bastıktan sonra, Zero kurulum işlemini bitirmek için uygulamayı çalıştıracak"
     },
@@ -1940,8 +1940,8 @@
     "queue": {
       "label": {
         "canceled": "İptal Edildi",
-        "remove": "İndirilenler'den Kaldır",
-        "pause": "İndirmeyi durdur",
+        "remove": "İndirmelerden kaldır",
+        "pause": "İndirmeyi duraklat",
         "resume": "İndirmeye devam et"
       }
     },
@@ -1949,7 +1949,7 @@
     "open-saves-folder": "Kayıtlar Klasörünü Aç",
     "edit-game": {
       "advanced": "Gelişmiş",
-      "cover": "Kapak Resmi",
+      "cover": "Kapak",
       "info": {
         "square": "Kare Resim",
         "cover": "Kapak Resmi"
@@ -1970,7 +1970,7 @@
         "warning": "itch.io uygulamasıyla kurulan klasörler, güncellemeler dahil tamamen içe aktarılır. Diğer klasörlerde Zero güncellemeleri denetleyemez ve oyunu kaldırmak oyun dosyalarını silmez."
       },
       "status": {
-        "bundle": "Paketler",
+        "bundle": "Paket",
         "unowned": "Satın alınmadı"
       }
     },
@@ -1984,7 +1984,7 @@
       "loggedOut": {
         "failed": "{{data}} alınamadı.",
         "message": "Çevrim içi özellikler çalışmayabilir.",
-        "title": "Steam hesabı Zero'te oturum açmamış"
+        "title": "Zero'da Steam hesabıyla oturum açılmamış"
       }
     },
     "store_status_warning": {
@@ -1993,9 +1993,9 @@
       "title": "Dikkat"
     },
     "scan-games": {
-      "button": "Kurulu oyunlar",
+      "button": "Kurulu oyunları tara",
       "cancel": "İptal",
-      "title": "Kurulu oyunlar"
+      "title": "Kurulu oyunları tara"
     }
   },
   "login": {

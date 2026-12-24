@@ -64,7 +64,7 @@
         },
         "remove": {
           "steam": {
-            "body": "{{game}} Steam-era gehitzeak huts egin du honekin:{{newLine}} {{error}}"
+            "body": "{{game}} Steam-etik kentzeak huts egin du:{{newLine}} {{error}}"
           }
         }
       },
@@ -120,8 +120,8 @@
         },
         "title": "Oharra",
         "wine-change": {
-          "message": "Ezin izan dugu hautatutako ardoaren bertsioa aurkitu izenburu hau abiarazteko ({{selectedWine}}). {{newline}} Beste bat aurkitu dugu, {{foundWine}} erabiliz abiarazten jarraitu nahi duzu?",
-          "title": "Ez da ardorik aurkitu!"
+          "message": "Ezin izan dugu hautatutako Wine bertsioa aurkitu izenburu hau abiarazteko ({{selectedWine}}). {{newline}} Beste bat aurkitu dugu, {{foundWine}} erabiliz abiarazten jarraitu nahi duzu?",
+          "title": "Ez da Wine aurkitu!"
         }
       },
       "wineprefix": "Hautatu WinePrefix karpeta",
@@ -141,7 +141,7 @@
     "controller": {
       "hints": {
         "back": "Itzuli",
-        "backspace": "Atzera atzera",
+        "backspace": "Atzera tekla",
         "close_dialog": "Itxi elkarrizketa-koadroa",
         "close_keyboard": "Itxi teklatua",
         "close_options": "Itxi ezarpenak",
@@ -183,18 +183,18 @@
       "library": {
         "refresh": "Freskatu liburutegia"
       },
-      "uninstall": "Uninstalling"
+      "uninstall": "Desinstalatu"
     },
     "globalSettings": "Ezarpen globalak",
     "header": {
       "show_favourites_only": "Erakutsi gogokoenak soilik",
       "filters": "Iragazkiarekin",
-      "platforms": "Platform"
+      "platforms": "Plataformak"
     },
     "help": {
       "amdfsr": "AMD-ren FSR-k fotograma-tasa areagotzen laguntzen du pantaila osoko moduan bereizmen baxuagoak igoz. Irudiaren kalitatea 5etik 1era igotzen da errendimendu txiki baten truke. Gaitzeak errendimendua hobetu dezake.",
       "dxvk": "DXVK DirectX 9, 10 eta 11 jokoetarako Vulkan-en oinarritutako translazio-geruza da. Gaitzeak bateragarritasuna hobetu dezake. Arazoak sor ditzake bereziki DirectX joko zaharretan.",
-      "esync": "Esync-ek ardo-zerbitzariaren gainkostua murriztea du helburu PUZa duten jokoetan. Gaitzeak errendimendua hobe dezake.",
+      "esync": "Esync-ek wineserver-aren gainkostua murriztea du helburu PUZa asko erabiltzen duten jokoetan. Gaitzeak errendimendua hobe dezake.",
       "game_language": {
         "fallback": "Utzi hutsik Zero-en hizkuntza erabiltzeko.",
         "in_game_config": "Joko guztiek ez dute konfigurazio hau onartzen, batzuek jokoaren hizkuntza ezarpena dute.",
@@ -213,7 +213,7 @@
       "sync": {
         "part1": "Zero ondo gordetzeko karpeta asmatzen saiatzen da, eta honek kasu gehienetan funtzionatuko du. Karpeta okerra bada, erabili baliogabetze-koadroa karpeta aldatzeko.",
         "part2": "Prefix karpeta Wine edo Proton karpeta erabiliz gero, berriro egiaztatu beharko duzu ibilbidea, Proton-ek Prefix (/pfx) bat eta erabiltzaile-izen (steamuser) bat erabiltzen baititu. Beraz, uneko ibilbidea ezaba dezakezu, sinkronizazioko konfigurazio-orritik irten eta itzuli Zero-ek karpeta berriro ere Prefix zuzenarekin asma dezan.",
-        "part3": "Eskuzko sinkronizazioa: Aukeratu «Deskargatu» hodeian gordetako jokoak deskargatzeko. «Igo» Igo lokalak hodeira igotzeko. «Behartu deskarga» eta «Karga behartua» ez dute kontuan hartuko tokiko bertsioa edo hodeiko bertsioa.",
+        "part3": "Eskuzko sinkronizazioa: Aukeratu «Deskargatu» hodeian gordetako jokoak deskargatzeko. «Igo» lokalak hodeira igotzeko. «Behartu deskarga» eta «Karga behartua» ez dute kontuan hartuko tokiko bertsioa edo hodeiko bertsioa.",
         "part4": "Automatikoki gordetako sinkronizatzeak gordeak sinkronizatuko ditu joko bat hasten den bakoitzean eta jolasten amaitu ondoren."
       },
       "vkd3d": "VKD3D DirectX 12 jokoetarako Vulkan-en oinarritutako translazio-geruza bat da. Gaitzeak bateragarritasuna nabarmen hobetu dezake. Ez du eraginik DirectX joko zaharretan.",
@@ -222,12 +222,11 @@
         "part2": "Beste leku batzuetarako, erabili karpeta horietako batera esteka sinboliko bat"
       },
       "disable_logs": "Aktibatu kontrol-lauki hau erregistro-fitxategietako idazketa gehienak desgaitzeko (informazio kritikoa beti erregistratzen da). Ziurtatu ezarpen hau desaktibatu duzula edozein arazoren berri eman aurretik.",
-      "title": {},
       "button": {
-        "open": "Ireki"
+        "open": "Ireki laguntza"
       },
       "nvidiaprime": {
-        "details": "Erabili txartel grafiko dedikatua jokoa errendatzeko GPU anitzeko sistemetan. Errendatzeko bururik gabeko GPU bat erabiltzen duten joko-ordenagailu eramangarrietan edo mahaigainetan bakarrik behar da (NVIDIA Optimus, AMD CrossFire)"
+        "details": "Erabili txartel grafiko dedikatua jokoa errendatzeko GPU anitzeko sistemetan. Errendatzeko GPU bereizi bat erabiltzen duten joko-ordenagailu eramangarrietan edo mahaigainetan bakarrik behar da (NVIDIA Optimus, AMD Dynamic Switchable Graphics)"
       }
     },
     "info": {
@@ -236,15 +235,15 @@
         "version": "Zero bertsioa"
       },
       "settings": "Ezarpenak automatikoki gordetzen dira",
-      "version": "Ardoaren Bertsioa"
+      "version": "Wine Bertsioa"
     },
     "infobox": {
       "help": "Laguntza",
-      "wine-path": "Ardoaren Bidea",
+      "wine-path": "Wine Bidea",
       "wine-repfix": {
         "message": "Wine-k WINEPREFIX deritzona erabiltzen du Windows aplikazioak kapsulatzeko. Aurrizki honek Wine konfigurazio-fitxategiak eta C:-ren fitxategi-hierarkiaren erreprodukzioa ditu (Windows OS bateko disko nagusia). C: diskoaren erreprodukzio honetan, zure jokoa gordetzeko fitxategiak eta winetricks bidez instalatutako mendekotasunak gordetzen dira."
       },
-      "wine-path-invalid": "Ardoaren bidea baliogabea da, hautatu beste bat.",
+      "wine-path-invalid": "Wine bidea baliogabea da, hautatu beste bat.",
       "wine-path-none-found": "Ez da Wine bertsiorik aurkitu, deskargatu bat Wine Manager-etik"
     },
     "install": {
@@ -271,7 +270,7 @@
     },
     "message": {
       "sync": "Sinkronizazioa amaituta",
-      "unsync": "Sinkronizazioa amaituta"
+      "unsync": "Desinkronizazioa amaituta"
     },
     "notify": {
       "error": {
@@ -290,13 +289,13 @@
           "steam": {
             "corrupt": "Ezin izan da {{game}} kendu aurkitutako Steam-eko erabiltzaile guztietatik. Ikusi erregistroak informazio gehiago lortzeko. Steam berrabiarazi behar da aldaketak indarrean jartzeko.",
             "success": "{{game}} behar bezala kendu da Steam-etik. Steam berrabiarazi behar da aldaketak eragina izateko.",
-            "title": "Lurrunetik kendu da"
+            "title": "Steam-etik kendu da"
           }
         },
         "reparing": "Konponketa amaituta"
       },
       "install": {
-        "canceled": "Instalatu bertan behera",
+        "canceled": "Instalazioa bertan behera utzi da",
         "error": "Instalazioak huts egin du",
         "finished": "Amaitu da instalatzea",
         "imported": "Jokoa inportatua",
@@ -305,13 +304,13 @@
         "paused": "Instalazioa pausatu da"
       },
       "moved": "Mugitzen amaitu",
-      "moving": "Mugimendu Jokoa",
+      "moving": "Jokoa mugitzen",
       "refresh": {
         "error": "Ezin izan dira igoko bertsioak eskuratu, agian Github APIaren murrizketak direla eta! Saiatu berriro geroago."
       },
       "uninstalled": "Desinstalatua",
       "update": {
-        "canceled": "Eguneratua Ezeztatuta",
+        "canceled": "Eguneraketa bertan behera utzi da",
         "finished": "Eguneraketa bukatu da",
         "started": "Eguneratzea hasi da",
         "failed": "Eguneratzea huts egin du",
@@ -325,7 +324,7 @@
       "advanced": {
         "key": "Aldagaiaren izena",
         "placeHolderKey": "IZENA",
-        "title": "Aukera aurreratuak (inguruko aldagaiak):",
+        "title": "Ingurune-aldagaiak",
         "value": "Balioa"
       },
       "env_variables": {
@@ -334,20 +333,20 @@
           "equal_sign_in_key": "Aldagaien izenek ezin dute \"=\" zeinua izan",
           "space_in_key": "Aldagaien izenek ezin dute zuriunerik izan"
         },
-        "example": "EZ sartu \"=\" ikurra, adibidez: \"MY_FLAG=123\" bezalako ezarpen baterako, ezarri NIRE_FLAG NAME eta 123 VALUE atalean.",
+        "example": "EZ sartu \"=\" ikurra, adibidez: \"MY_FLAG=123\" bezalako ezarpen baterako, ezarri MY_FLAG IZENA atalean eta 123 VALUE atalean.",
         "info": "Ezarri ingurune-aldagaiak komandoari eransteko."
       },
       "gameargs": {
         "placeholder": "Jarri hemen abiarazlearen argudioak",
         "title": "Jokoaren argudioak (komandoaren ondoren exekutatzeko):"
       },
-      "quote-args-with-spaces": "Abisua: ziurtatu argudioak zuriuneekin aipatzea! Adib.: \"bidea/espazioekin/\"",
+      "quote-args-with-spaces": "Abisua: jarri zuriuneak dituzten argudioak komatxo artean! Adib.: \"bidea/espazioekin/\"",
       "wrapper": {
         "args": "Argudioak",
         "arguments_example": "Argumentuen adibidea: --arg; --extra-file=\"fitxategi-bidea/-rekin/espazioekin\"",
         "exe": "Bilgarri",
         "placeHolderKey": "Bilgarri berria",
-        "placeHolderValue": "Biltzeko argudioak",
+        "placeHolderValue": "Bilgarriaren argudioak",
         "title": "Wrapper komandoa:"
       }
     },
@@ -364,7 +363,7 @@
     "platforms": {
       "linux": "Linux",
       "mac": "Mac",
-      "win": "Leihoak",
+      "win": "Windows",
       "browser": "Arakatzailea"
     },
     "progress": "Aurrerapena",
@@ -372,17 +371,17 @@
     "search": "Bilatu jokoak",
     "setting": {
       "adddesktopshortcuts": "Gehitu mahaigaineko lasterbideak automatikoki",
-      "addgamestostartmenu": "Gehitu jokoak menua automatikoki hasteko",
+      "addgamestostartmenu": "Gehitu jokoak Hasi menuan automatikoki",
       "alt-gogdl-bin": "Aukeratu GOGDL Binario alternatibo bat erabiltzeko",
       "autodxvk": "Instalatu/Eguneratu automatikoki DXVK aurrizkian",
-      "autosync": "Sinkronizazio automatikoa gordetzen du",
+      "autosync": "Sinkronizatu gordetako partidak automatikoki",
       "autovkd3d": "Instalatu/Eguneratu automatikoki VKD3D aurrizkian",
       "change-target-exe": "Hautatu exekutatzeko EXE alternatibo bat",
       "crossover-version": "Crossover/Wine bertsioa",
-      "customWineProton": "Ardo/Protoien bideak pertsonalizatuak",
+      "customWineProton": "Wine/Proton bide pertsonalizatuak",
       "default-install-path": "Instalazio-bide lehenetsia",
       "default-steam-path": "Steam bide lehenetsia",
-      "defaultWinePrefix": "Ezarri Karpeta Ardo-aurrizki berrietarako",
+      "defaultWinePrefix": "Ezarri Karpeta Wine aurrizki berrietarako",
       "disable_controller": "Desgaitu Zeroren nabigazioa kontrolagailua erabiliz",
       "discordRPC": "Gaitu Discord presentzia aberatsa",
       "download-no-https": "Deskargatu jokoak HTTPS gabe (CDNetarako erabilgarria, adibidez, LanCache)",
@@ -416,9 +415,9 @@
       "language": "Aukeratu aplikazioaren hizkuntza",
       "library_top_option": {
         "disabled": "Desgaituta",
-        "favourites": "Gogokoenak",
+        "favourites": "Joko gogokoenak",
         "recently_played": "Duela gutxi jokatutako jokoak",
-        "recently_played_installed": "Duela gutxi jokatutako jokoak (bakarrik instalatuta)"
+        "recently_played_installed": "Duela gutxi jokatutako jokoak (instalatutakoak bakarrik)"
       },
       "library_top_section": "Liburutegiaren Goiko Atala",
       "log": {
@@ -429,7 +428,7 @@
           "actions": "Action"
         },
         "descriptiveNames": {
-          "game-log": "{{gameTitle}}-(r)en aldaketak"
+          "game-log": "{{gameTitle}} jokoaren erregistroa"
         }
       },
       "mangohud": "Gaitu Mangohud (Mangohud instalatu behar da)",
@@ -439,7 +438,7 @@
         "forceupload": "Behartu kargatzea",
         "sync": "Sinkronizatu",
         "syncing": "Sinkronizatzen",
-        "title": "Eskuzko sinkronizazioa gordetzen du",
+        "title": "Sinkronizatu gordetako partidak eskuz",
         "upload": "Kargatu"
       },
       "maxworkers": "Gehienezko Langile kopurua deskargatzerakoan",
@@ -458,7 +457,7 @@
       "start-in-tray": "Hasi minimizatua",
       "winecrossoverbottle": "CrossOver botila",
       "wineprefix": "WinePrefix karpeta",
-      "wineversion": "Ardoaren Bertsioa",
+      "wineversion": "Wine Bertsioa",
       "autoUpdateGames": "Eguneratu jokoak automatikoki",
       "ignoreGameUpdates": "Ez ikusi jokoaren eguneraketak",
       "disable_logs": "Desgaitu erregistroak",
@@ -496,7 +495,7 @@
         "advanced": "Aurreratua",
         "general": "Orokorra",
         "log": "Erregistroa",
-        "other": "Bestela",
+        "other": "Bestelakoak",
         "sync": "Hodeiko gordetzeen sinkronizazioa"
       },
       "open-config-file": "Ireki Konfigurazio fitxategia",
@@ -506,22 +505,22 @@
           "resetApp": "Berrezarri Zero"
         },
         "resetApp": {
-          "help": "Ziur zaude Zero berrabiarazi nahi duzula? Horrek ezarpen guztiak eta cacheko biltegiratzea ezabatuko ditu, baina ez ditu zure instalatutako jokoak edo Epic-eko kredentzialak ezabatuko."
+          "help": "Honek ezarpen guztiak eta cachea ezabatuko ditu, baina ez instalatutako jokoak edo dendetako saioak. Ondoren, Zero berrabiaraziko da."
         }
       },
-      "launchOptions": "Jaurtiketa-aukerak...",
+      "launchOptions": "Abiarazte-aukerak",
       "section": {
-        "launch": "Jaurtiketa-aukerak...",
+        "launch": "Abiarazte-aukerak",
         "wineTools": "Tresnak"
       }
     },
     "Settings": "Ezarpenak",
     "status": {
       "installing": "Instalatzen",
-      "logging": "Saioa hasi...",
+      "logging": "Saioa hasten...",
       "processing": "Fitxategiak prozesatzen, itxaron mesedez",
       "preparing_login": "Saioa hasteko prestatzen...",
-      "installed": "Install"
+      "installed": "Instalatuta"
     },
     "stores": "Dendak",
     "title": {
@@ -529,7 +528,7 @@
     },
     "toolbox": {
       "settings": {
-        "wineprefix": "Hautatu Karpeta bat Ardo-aurrizki berrietarako"
+        "wineprefix": "Hautatu Karpeta bat Wine aurrizki berrietarako"
       }
     },
     "tooltip": {
@@ -549,7 +548,7 @@
       "logout": "Saioa amaitu",
       "quit": "Irten",
       "cancel": "Ezeztatu",
-      "quitMessage": "Ziur utzi nahi duzula?"
+      "quitMessage": "Ziur irten nahi duzula?"
     },
     "webview": {
       "controls": {
@@ -562,8 +561,8 @@
     "wine": {
       "actions": "Ekintza",
       "manager": {
-        "link": "Ardo kudeatzailea",
-        "title": "Ardo kudeatzailea",
+        "link": "Wine kudeatzailea",
+        "title": "Wine kudeatzailea",
         "unzipping": "Deskonprimitzea"
       },
       "release": "Argitaratze data",
@@ -585,18 +584,18 @@
       "close": "Itxi"
     },
     "launch": {
-      "options": "Jaurtiketa-aukerak..."
+      "options": "Abiarazteko aukerak..."
     },
     "discounts": {
       "filters": {
         "ageRatingAll": "Dena"
       },
-      "sidebar": "Xehetasunak",
-      "titleMulti": "Xehetasunak"
+      "sidebar": "Doako jokoak eta eskaintzak",
+      "titleMulti": "Doako jokoak eta eskaintzak"
     },
     "steamgriddb": {
       "error": {
-        "no-grids": "Ez zen aurkitu joko honetarako erregistroa"
+        "no-grids": "Ez da azalik aurkitu joko honentzat."
       }
     },
     "console": {
@@ -605,7 +604,7 @@
       },
       "install": {
         "wineLoading": "Kargatzen",
-        "path": "Install"
+        "path": "Instalatu hemen"
       }
     },
     "common": {
@@ -616,7 +615,7 @@
         "sync": "Sinkronizatu"
       },
       "column": {
-        "file": "Iragazkiarekin"
+        "file": "Fitxategia"
       }
     },
     "import-export": {
@@ -628,8 +627,8 @@
         "title": "Ezarpen globalak"
       },
       "step6": {
-        "prefixPath": "Ardoaren aurrizkia",
-        "wine-downloadable": "Download"
+        "prefixPath": "Wine aurrizkia",
+        "wine-downloadable": "Deskargagarria"
       },
       "steps": {
         "global-settings": "Ezarpen globalak"
@@ -638,7 +637,7 @@
     },
     "zoom": {
       "collections": {
-        "gameGroup": "Jokoaren izenburua",
+        "gameGroup": "Jokoaren fitxategiak",
         "close": "Itxi"
       }
     }
@@ -668,15 +667,15 @@
       "stopInstall": {
         "keepInstalling": "Instalatzen jarraitu",
         "message": "Fitxategiak deskargatuta MANTENDU nahi dituzu?",
-        "title": "Instalazioa gelditu"
+        "title": "Instalazioa gelditu?"
       },
       "uninstall": {
         "checkbox": "Kendu aurrizkia: {{prefix}}{{newLine}}Oharra: Hau ezin da desegin eta babeskopiarik ez duten gordetze fitxategiak kenduko ditu ere.",
-        "message": "Joko hau desinstatu nahi duzu?",
-        "title": "Desinslalatu",
+        "message": "\"{{title}}\" desinstalatu nahi duzu?",
+        "title": "Desinstalatu",
         "prefix_warning": "Joko honen Wine aurrizkia lehenetsitako aurrizkia da. Benetan ezabatu nahi baduzu, eskuz egin behar duzu.",
-        "dlc": "DLC hau desinstalatu nahi duzu?",
-        "cannotUninstallEpic": "Epic games ezin da desinstalatu beste Epic joku bat instalatzen ari den bitartean."
+        "dlc": "\"{{title}}\" (DLC) desinstalatu nahi duzu?",
+        "cannotUninstallEpic": "Epic jokoak ezin dira desinstalatu beste Epic joko bat instalatzen ari den bitartean."
       },
       "update": {
         "message": "Joko honek eguneraketa bat du, orain eguneratu?",
@@ -690,15 +689,15 @@
     },
     "button": {
       "add_to_favourites": "Gehitu gogokoetara",
-      "cancel": "Gelditu/Utzi",
+      "cancel": "Ezeztatu",
       "continue": "Jarraitu deskarga",
-      "force_update": "Eguneratu eguneraketarik badago",
+      "force_update": "Behartu eguneratzea erabilgarri badago",
       "hide_game": "Ezkutatu jokoa",
       "import": "Inportatu jokoa",
       "install": "Instalatu",
       "remove_from_favourites": "Kendu gogokoenetik",
       "unhide_game": "Erakutsi jokoa",
-      "uninstall": "Desinslalatu",
+      "uninstall": "Desinstalatu",
       "update": "Eguneratu",
       "details": "Xehetasunak",
       "changelog": "Aldaketak erakutsi",
@@ -732,8 +731,7 @@
       },
       "modify": "Aldatu Instalazioa",
       "changelogFor": "{{gameTitle}}-(r)en aldaketak",
-      "detailsSection": "Xehetasunak",
-      "appLogoAlt": "Zero Game Launcher"
+      "detailsSection": "Xehetasunak"
     },
     "gamecard": {
       "moving": "Mugitzen",
@@ -751,20 +749,20 @@
       "version": "Bertsioa",
       "clickToOpen": "Egin klik irekitzeko",
       "game-scores": "Joko puntuazioak",
-      "protondb-compatibility-info": "Protoien bateragarritasun maila",
+      "protondb-compatibility-info": "Proton bateragarritasun-maila",
       "steamdeck-compatibility-info": "SteamDeck bateragarritasuna"
     },
     "install": {
       "disk-space-left": "Espazio erabilgarria",
-      "not-enough-disk-space": "Ez nahikoa leku diskoan",
+      "not-enough-disk-space": "Ez dago nahikoa leku diskoan",
       "path": "Aukeratu instalazio-ibilbidea",
-      "path-not-writtable": "Ohartarazpena: sarbide-ibilbidea ezin da idatzi.",
+      "path-not-writtable": "Abisua: baliteke bide-izenean ezin idaztea.",
       "space-after-install": "Instalazioaren ondoren",
-      "wineversion": "Ardoaren bertsioa",
+      "wineversion": "Wine bertsioa",
       "anticheat-warning": {
         "cancel": "Ez",
         "title": "Antiiruzurra hautsita/ukatua",
-        "multiplayer_message": "Anticheat-a hautsita edo ukatu egiten da. Jokoak ez du funtzionatuko. Instalatu nahi duzu hala ere?"
+        "multiplayer_message": "Anticheat euskarria hautsita dago edo ukatu egin da. Jokoa ireki daiteke, baina jokalari anitzeko funtzioek ez dute funtzionatuko. Instalatu nahi duzu hala ere?"
       },
       "tabs": {
         "dlcs": "DLCak"
@@ -775,27 +773,27 @@
     },
     "label": {
       "game": {
-        "not-installable-game": "Jokoa EZ DA Instalagarria"
+        "not-installable-game": "Jokoa EZIN DA instalatu"
       },
       "playing": {
         "start": "Jokatu orain",
-        "stop": "Ugalketa (Detener)"
+        "stop": "Jolasten (Gelditu)"
       },
       "saves": {
-        "syncing": "Zaintza-zaindegien sinkronizazioa"
+        "syncing": "Gordetakoak sinkronizatzen"
       },
       "launching": "Abian jartzea"
     },
-    "report_problem": "Joko hau gauzatzean arazo baten berri ematea",
+    "report_problem": "Joko hau exekutatzean izandako arazo baten berri eman",
     "sdl": {
-      "title": "Instalatzeko osagaiak hautatzea"
+      "title": "Hautatu instalatzeko osagaiak"
     },
     "setting": {
       "winecrossoverbottle": "CrossOver botila"
     },
     "sideload": {
       "info": {
-        "broser": "ArakatzailearenURLa"
+        "broser": "Nabigatzailearen URLa"
       },
       "placeholder": {
         "url": "Itsatsi jokoaren URLa hemen"
@@ -805,7 +803,7 @@
           "cancel": "Ezeztatu"
         },
         "cancel": "Ezeztatu",
-        "installed": "Install"
+        "installed": "Instalatuta"
       }
     },
     "specs": {
@@ -813,32 +811,32 @@
       "recommended": "Gomendatua"
     },
     "status": {
-      "hasUpdates": "Bertsio berria!",
+      "hasUpdates": "Bertsio berria eskuragarri!",
       "installed": "Instalatuta",
-      "installing": "Instalatu",
-      "moving": "Instalazio mugikorra, itxaron",
-      "notinstalled": "Joko hau ez instalatuta",
-      "processing": "Artxiboak prozesatzen, mesedez itxaron",
-      "reparing": "Jokoaren konponketa, mesedez",
+      "installing": "Instalatzen",
+      "moving": "Instalazioa mugitzen, itxaron mesedez",
+      "notinstalled": "Joko hau ez dago instalatuta",
+      "processing": "Fitxategiak prozesatzen, itxaron mesedez",
+      "reparing": "Jokoa konpontzen, itxaron mesedez",
       "totalDownloaded": "Deskargatutakoa, guztira",
-      "updating": "Jokoa eguneratzea",
-      "playing": "Jolasean",
-      "syncingSaves": "Gordeak sinkronizatzea",
+      "updating": "Jokoa eguneratzen",
+      "playing": "Jolasten",
+      "syncingSaves": "Gordetakoak sinkronizatzen",
       "launching": "Abian jartzea",
-      "extracting": "Erauzketa",
+      "extracting": "Erauzten",
       "gog-goodie": "Joko hau ez dirudi instalagarria denik. Egiaztatu deskarga daitekeen edukia https://gog.com/account helbidean",
       "goodie": "Ez da instalagarria",
       "moving-short": "Mugitzen"
     },
     "submenu": {
       "addShortcut": "Sarbide zuzena gehitu",
-      "addToSteam": "Gehitu Steam-i",
+      "addToSteam": "Gehitu Steamera",
       "change": "Instalazio-ibilbidea aldatu",
-      "disableEosOverlay": "OS-en gainjartzea desgaitzea",
-      "enableEosOverlay": "OS-en gainjartzea gaitzea",
-      "move": "Mugimendu jokoa",
+      "disableEosOverlay": "Desgaitu EOS gainjartzea",
+      "enableEosOverlay": "Gaitu EOS gainjartzea",
+      "move": "Mugitu jokoa",
       "protondb": "Bateragarritasuna egiaztatu",
-      "removeFromSteam": "Steam-en ezabatzea",
+      "removeFromSteam": "Kendu Steametik",
       "removeShortcut": "Sarbide zuzenak kendu",
       "settings": "Konfigurazioa",
       "store": "Dendaren orrialdea",
@@ -870,16 +868,16 @@
       "error": "Errore bat gertatu da, saiatu beste kode batekin",
       "loading": "Kargatzen",
       "close": "Itxi",
-      "itchio_error": "Errore bat gertatu da, saiatu beste kode batekin"
+      "itchio_error": "Errorea, saiatu beste API gako batekin"
     },
     "message": {
       "part1": "Saioa hasteko eta jolasak instalatzeko, lehenik eta behin, jarraitu beharreko pausoak:",
       "part2": "Ireki",
       "part3": "Epic Store hemen",
       "part4": ", saioa hasi zure kontuan eta kopiatu",
-      "part5": "zure autentikatzeko kodearen informazio zenbakia",
+      "part5": "zure baimen-kodea",
       "part6": "Itsatsi zure",
-      "part7": "authorization code zenbakia",
+      "part7": "baimen-kodea",
       "part8": "azpiko sarrera eremuan, eta klik egin saio hasierako botoian."
     },
     "welcome": "Ongi etorri!"

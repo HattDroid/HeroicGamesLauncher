@@ -49,7 +49,7 @@
         "add": {
           "steam": {
             "body": "添加游戏 {{game}} 到 Steam 失败。错误信息：{{newLine}} {{error}}",
-            "title": "添加错误"
+            "title": "无法将游戏添加到 Steam"
           }
         },
         "credentials": {
@@ -107,7 +107,7 @@
         "steam-move-no-library": "选择一个 Steam 库文件夹以迁移游戏。"
       },
       "no": "否",
-      "ok": "是",
+      "ok": "确定",
       "protocol": {
         "install": {
           "not_installed": "当前未安装，确认安装？"
@@ -170,7 +170,7 @@
         },
         "rosetta": {
           "title": "未找到 Rosetta",
-          "message": "Zero 需要 Rosetta 在配备 Apple Silicon 芯片的 macOS 上正确运行。请用以下命令从 macOS 终端安装它：\"softwareupdate --install-rosetta\"，并重启 Zero。"
+          "message": "在配备 Apple Silicon 芯片的 macOS 上，Zero 需要 Rosetta 才能正常运行。请用以下命令从 macOS 终端安装它：\"softwareupdate --install-rosetta\"，并重启 Zero。"
         },
         "itchio": {
           "installer": {
@@ -331,7 +331,7 @@
         "none": "未发现 DRM",
         "noSteamHint": "未发现 Steam DRM 封装。未检测第三方 DRM。",
         "thirdParty": "第三方 DRM",
-        "steamworksHint": "检测到 Steam 创意工坊 API。此游戏可能需要 Steam 客户端才能运行。",
+        "steamworksHint": "检测到 Steamworks API。此游戏可能需要 Steam 客户端才能运行。",
         "steamworks": "需要 Steam",
         "steamHint": "检测到 Steam DRM 封装。此游戏需要 Steam 客户端才能运行。",
         "noSteam": "未发现 Steam DRM",
@@ -342,7 +342,7 @@
       "library": {
         "refresh": "刷新游戏库"
       },
-      "abort": "关于",
+      "abort": "中止",
       "install": "安装",
       "uninstall": "卸载"
     },
@@ -361,7 +361,7 @@
       "show_updates_only": "有更新",
       "platforms": "平台",
       "display": "筛选",
-      "hidden": "隐藏的游戏",
+      "hidden": "已隐藏",
       "non_available": "不可用",
       "show_steam_owned_only": "Steam 拥有的游戏",
       "categories_selected_other": "{{count}} 个分类已选中",
@@ -390,7 +390,7 @@
         "part6": " 在执行启动命令后调用，例如： ",
         "part7": " 在某些游戏中跳过启动器等。"
       },
-      "preferSystemLibs": "自定义 Wine 版本(Wine- ge、Wine- lutris)随它们的库依赖项一起发布。启用此选项，这些附带的库将被忽略，Wine 将加载系统库。警告！如果不满足依赖关系，可能会出现问题。",
+      "preferSystemLibs": "自定义 Wine 版本（Wine-GE、Wine-Lutris）随它们的库依赖项一起发布。启用此选项，这些附带的库将被忽略，Wine 将改为加载系统库。警告！如果不满足依赖关系，可能会出现问题。",
       "steam_path": {
         "info": "此路径让 Zero 确定 Steam 所用的 Proton 版本，用于添加非 Steam 游戏到 Steam。"
       },
@@ -411,14 +411,14 @@
       "disablePlaytimeSync": "不再与指定游戏商店服务器同步游戏时长",
       "gamescope": {
         "fpsLimiterNoFocus": "游戏失去焦点时，Gamescope 的帧率限制。",
-        "upscaleMethod": "Gamescope 采用的超采样方式。",
+        "upscaleMethod": "Gamescope 采用的画面放大方式。",
         "gameWidth": "游戏所设分辨率的宽度。Gamescope 假定长宽比为 16:9。",
         "upscaleWidth": "Gamescope 所设分辨率的宽度。假定长宽比为 16:9。",
         "gameHeight": "游戏所设分辨率的高度。Gamescope 假定长宽比为 16:9。",
         "upscaleHeight": "Gamescope 所设分辨率的高度。假定长宽比为 16:9。",
         "fpsLimiter": "Gamescope 帧率限制（比如 60）",
         "additionalOptions": "传递给 Gamescope 时附加的命令行标志。",
-        "forceGrabCursor": "总是使用相对鼠标模式而不是取决于指针可见性的翻转。（当程序一直失去焦点时有用）",
+        "forceGrabCursor": "始终使用相对鼠标模式，而不是根据光标是否可见来切换。（在应用程序不断失去焦点时很有用）",
         "hdr": "启用 Gamescope 的 HDR 输出。显示器、合成器与游戏都必须支持 HDR。",
         "windowType": "Gamescope 如何显示游戏窗口。",
         "adaptiveSync": "若显示器支持，请启用游戏窗口的可变刷新率（VRR）。"
@@ -449,7 +449,7 @@
       "wine-wayland": "Wine-Wayland 驱动支持在 Wayland 显示协议下原生运行游戏。该功能仍处于实验阶段，可能会导致部分游戏无法正常运行。对于 GE-Proton / Proton-CachyOS 版本，使用 `PROTON_ENABLE_WAYLAND` 变量开启功能；Valve 版 Proton 可能会忽略该变量。",
       "WoW64": "新版 WoW64 模式允许在 64 位 Wine 前缀下运行 32 位 Windows 游戏，而无需 32 位主机库。Wine 11 完全支持此功能，但 Proton 仍需手动启用。",
       "nvidiaprime": {
-        "details": "在多 GPU 系统上使用独立显卡渲染游戏。仅适用于使用无头 GPU 进行渲染的游戏笔记本或台式机 (NVIDIA Optimus, AMD CrossFire)",
+        "details": "在多 GPU 系统上使用独立显卡渲染游戏。仅适用于使用独立 GPU 进行渲染的游戏笔记本或台式机 (NVIDIA Optimus, AMD Dynamic Switchable Graphics)",
         "link": "前往 wiki 获取更多详情"
       },
       "hide-window-on-protocol-launch": "从外部启动游戏时，保持 Zero 窗口隐藏（比如从 Steam 启动被“添加到 Steam”的游戏）。",
@@ -574,7 +574,7 @@
         "finished": "安装成功",
         "imported": "游戏导入成功",
         "startInstall": "安装已开始",
-        "paused": "安装失败",
+        "paused": "安装已暂停",
         "failed": "安装失败"
       },
       "moved": "迁移成功",
@@ -616,7 +616,7 @@
           "equal_sign_in_key": "变量名不能包含“=”符号",
           "space_in_key": "变量名不能包含空格"
         },
-        "example": "不要包含“=”符号，例如：对于像“MY_FLAG=123”这样的设置，在 NAME 中设置 MY_FLAG，在 VALUE 中设置 123。",
+        "example": "不要包含“=”符号，例如：对于像“MY_FLAG=123”这样的设置，在“名称”中设置 MY_FLAG，在“值”中设置 123。",
         "info": "设置要附加到命令的环境变量。",
         "clear_all_confirm": "确认清除所有环境变量？"
       },
@@ -628,7 +628,7 @@
           "env": "必须在下方表格中配置环境变量。"
         }
       },
-      "quote-args-with-spaces": "警告:请确保引用参数时使用空格！ 例：\"path/with spaces/\"",
+      "quote-args-with-spaces": "警告：包含空格的参数请务必用引号括起来！例：\"path/with spaces/\"",
       "wrapper": {
         "args": "参数",
         "arguments_example": "参数例子： --arg; --extra-file=\"file-path/ with/spaces\"",
@@ -774,8 +774,8 @@
             "manual_upload": "单击 “在文件夹中显示日志文件”按钮并手动上传“launch.log”文件到 Discord 或任何在线文件分享服务。"
           },
           "header": "已上传的日志文件",
-          "minutes-ago": "上传于 {{minutesAgo, relativetime(minutes)}} 分钟前",
-          "hours-ago": "上传于 {{hoursAgo, relativetime(hours)}} 小时前",
+          "minutes-ago": "上传于 {{minutesAgo, relativetime(minutes)}}",
+          "hours-ago": "上传于 {{hoursAgo, relativetime(hours)}}",
           "actions": "操作"
         },
         "descriptiveNames": {
@@ -809,7 +809,7 @@
       "prefered_language": "首选语言 (语言代码)",
       "preferSystemLibs": "首选系统库",
       "runexe": {
-        "title": "允许运行前缀中的 EXE 程序",
+        "title": "在前缀中运行 EXE",
         "description": "允许运行该前缀中的任何可执行文件，例如安装程序"
       },
       "savefolder": {
@@ -879,7 +879,7 @@
       "no-tray-icon": "隐藏系统托盘图标（需要重启）",
       "show_valve_proton": {
         "confirmation": {
-          "dont_show": "不再显示",
+          "dont_show": "不显示",
           "message": "建议在 Zero 中使用 Proton 定制版（例如 GE-Proton、Proton-CachyOS 等），因为 Valve 版 Proton 缺少 winetricks 和 protofixes。当然，您仍可以按需使用 Valve 版本。",
           "show": "我明白了，显示它们",
           "title": "是否继续？"
@@ -899,7 +899,7 @@
       "steamRuntime": {
         "label": "Steam 运行时库（原生 Linux 游戏）",
         "noRuntimeOption": "无（在主机运行）",
-        "defaultLabel": "Steam 运行时库（原生 Linux 游戏）"
+        "defaultLabel": "默认 Steam 运行时库（原生 Linux 游戏）"
       },
       "tools": {
         "open": "打开",
@@ -933,19 +933,19 @@
       "wow64": {
         "description": "在 64 位前缀中运行 32 位游戏，无需单独的前缀"
       },
-      "showfps-description": "游戏顶部显示帧率",
+      "showfps-description": "在游戏画面上显示帧率",
       "hideChangelogsOnStartup-description": "Zero 更新后不显示发行日志",
       "disableController": {
         "description": "禁用 Zero 游戏手柄输入支持"
       },
-      "disableDiscounts": "停用“优惠”页",
+      "disableDiscounts": "停用“免费游戏与优惠”页面",
       "dxfpslimit-description": "限制 DirectX 游戏帧率，以减少发热量和功耗",
       "gamepad-initial-repeat-delay": "手柄输入初始重复延迟",
       "download-no-https-description": "获取游戏文件时不使用 HTTPS 加密传输。这在通过本地网络传输 CDN 缓存的游戏文件时很有用",
       "discordRPC-description": "在 Discord 个人资料中展示你正在玩的游戏",
       "preferSystemLibs-description": "请使用系统上已安装的库，而不是捆绑的库。",
       "disable-gog-presence": {
-        "description": "停止分享你正在和朋友游玩的 GOG 游戏"
+        "description": "停止向好友分享你正在玩的 GOG 游戏"
       },
       "enableFSRHack-description": "适用于 DirectX 游戏（仅支持 X11）的传统全屏超分功能",
       "offlinemode-description": "无需连接商店即可启动此游戏",
@@ -963,7 +963,7 @@
         "installRuntime": "安装 Windows Steam",
         "none": "无 Steam",
         "automatic": "自动",
-        "fallback": "备选方式",
+        "fallback": "在此之前，“开始游戏”将使用",
         "title": "希望启动的目标游戏版本",
         "host": "主机 Steam",
         "installDone": "Windows Steam 已安装。启动前请先登录。",
@@ -1007,20 +1007,20 @@
       "backupSaves-description": "每次同步时都备份已更改的存档文件",
       "disable_guide_button": "禁用全屏模式的快捷方式",
       "steam_linux_runtime": {
-        "enabled-description": "类 Steam：原生游戏使用 Steam 为其选择的运行时环境，而 Proton 则使用所需的运行时环境。优先使用针对各个游戏的启动设置。",
+        "enabled-description": "类 Steam：原生游戏使用 Steam 为其选择的运行时环境，而 Proton 则使用所需的运行时环境。可在各游戏的设置中单独更改。",
         "enabled": "基于 Steam Linux 运行时环境运行 Steam 游戏",
-        "auto-install-description": "若关闭，缺少运行时环境的游戏将无法运行。",
+        "auto-install-description": "若关闭，缺少运行时环境的游戏将在没有该环境的情况下运行。",
         "auto-install": "启动前自动下载缺失的 Steam Linux 运行时环境"
       },
       "windowsSteamRuntime": {
         "openFailed": "Windows Steam 启动失败。",
         "checking": "检查中……",
-        "loginOpened": "请先在 Windows Steam 窗口中登录，然后刷新此页面。",
+        "loginOpened": "请在 Windows Steam 窗口中进行登录。页面将自动更新。",
         "notInstalled": "Windows Steam 尚未安装。请先完成安装，从而在 macOS 上畅玩 Steam-DRM 保护的 Windows 游戏。",
         "running": "Windows Steam 已启动。请在对应窗口中进行登录。",
         "notSignedIn": "Windows Steam 已安装，但尚未登录。",
         "install": "安装 Windows Steam",
-        "opening": "正在启动 Steam……",
+        "opening": "正在启动 Windows Steam……",
         "signIn": "登录 Windows Steam",
         "ready": "Windows Steam 已准备就绪。",
         "unsupported": "当前版本的 Aurelia 不支持 Windows Steam。",
@@ -1041,12 +1041,12 @@
       "units-option-mib": "{{unit}}（二进制）",
       "units-info": "1 {{mib}} = 1,048,576 字节，而 1 {{mb}} = 1,000,000 字节。因此在相同大小或速度下，以 {{mb}} 显示的数值会高出约 5%。",
       "steamPlatformSwitchInstall": "平台切换时，立即下载 Steam 游戏版本",
-      "aurelia-idle-timeout-never": "从未同步过"
+      "aurelia-idle-timeout-never": "从不"
     },
     "settings": {
       "battlEyeRuntime": {
         "installing": "安装 BattlEye 运行时中...",
-        "name": "BattlEye 反作弊运行时库（legacy）"
+        "name": "BattlEye 反作弊运行时库（旧版）"
       },
       "clear-cache": "清理 Zero 缓存",
       "copiedToClipboard": "已复制到剪贴板！",
@@ -1058,7 +1058,7 @@
           "title": "必须启用 GameMode"
         },
         "installing": "安装 EAC 运行时中...",
-        "name": "EasyAntiCheat 运行时库（legacy）"
+        "name": "EasyAntiCheat 运行时库（旧版）"
       },
       "gameMode": {
         "eacRuntimeEnabled": {
@@ -1076,9 +1076,9 @@
         "log": "日志",
         "other": "其他",
         "sync": "云存档同步",
-        "legacy": "老古董",
+        "legacy": "旧版",
         "categories": "分类",
-        "gamepad": "游戏控制",
+        "gamepad": "游戏手柄",
         "importExport": "导入 / 导出"
       },
       "open-config-file": "打开配置文件",
@@ -1088,14 +1088,14 @@
         "not_supported": "这款游戏不支持云存档功能。"
       },
       "systemInformation": {
-        "cpu": "CPU：",
-        "gpuWithNumber": "GPU {{number}}：",
+        "cpu": "CPU",
+        "gpuWithNumber": "GPU {{number}}",
         "gpuDriver": "驱动：{{driverVersion}}",
-        "os": "操作系统：",
-        "gpu": "GPU：",
+        "os": "操作系统",
+        "gpu": "GPU",
         "osVersion": "版本 {{versionNumber}}",
         "systemModel": "系统型号",
-        "memory": "内存：",
+        "memory": "内存",
         "copyToClipboard": "复制到剪贴板"
       },
       "gamescope": {
@@ -1111,15 +1111,15 @@
           "help4": "GOG 库信息（游戏列表、安装对话框信息、API 信息（例如系统要求）等）",
           "help1": "此操作将清理以下缓存：",
           "help2": "第三方游戏信息（游戏评分、Steam 兼容性、howlongtobeat、pcgamingwiki、applegamingwiki 等）",
-          "help7": "存储登录信息",
+          "help7": "商店登录信息",
           "help5": "Amazon 库信息（游戏列表、安装对话框信息）",
-          "help6": "这**不会**删除：",
+          "help6": "这不会删除：",
           "help9": "游戏设置",
           "help8": "已安装游戏",
           "description": "清理游戏缓存和商店缓存数据，后续 Zero 会重新获取。您的游戏信息、登录信息和设置将被保留。"
         },
         "resetApp": {
-          "help": "这将清除所有设置和缓存，但不会删除您已安装的游戏或您的 Epic 账号信息。",
+          "help": "这将清除所有设置和缓存，但不会删除已安装的游戏或商店登录信息。随后 Zero 会重新启动。",
           "description": "恢复 Zero 默认设置。已安装的游戏和商店登录信息将被保留。"
         },
         "title": {
@@ -1161,12 +1161,11 @@
         "controller": "控制器",
         "language": "语言与地区",
         "privacy": "隐私",
-        "amazon": "Amazon 游戏",
         "gamescopeAdditionalOptions": "额外选项",
-        "gamescopeDisplay": "筛选",
+        "gamescopeDisplay": "显示",
         "legacyGraphics": "图形",
         "anticheat": "反作弊运行时库",
-        "gamescopeUpscaling": "正在超采样",
+        "gamescopeUpscaling": "超采样",
         "gamescopeLimiter": "帧率限制",
         "legacySync": "同步"
       },
@@ -1192,7 +1191,7 @@
         "detected": {
           "empty": "未检测到控制器。请按下控制器上的按钮，以便系统报告控制器状态。",
           "description": "系统对每个已连接控制器的报告信息。这对于映射错误的第三方手柄非常有用。",
-          "title": "控制器检测"
+          "title": "检测到的控制器"
         },
         "buttonMapping": {
           "title": "按键映射",
@@ -1214,7 +1213,7 @@
     },
     "status": {
       "installing": "安装中",
-      "logging": "正在登录..……",
+      "logging": "正在登录……",
       "processing": "处理文件中，请稍等",
       "preparing_login": "正在准备登录……",
       "installed": "已安装",
@@ -1265,9 +1264,9 @@
       "actions": "动作",
       "manager": {
         "link": "Wine 管理器",
-        "not-found": "未找到匹配的 Wine 版本，请点击刷新图标重试。",
+        "not-found": "未找到 Wine 版本，请点击刷新图标重试。",
         "title": "Wine 管理器",
-        "unzipping": "解压",
+        "unzipping": "正在解压",
         "search": "搜索版本……",
         "open_folder": "打开文件夹",
         "update": "更新",
@@ -1289,7 +1288,7 @@
     "winetricks": {
       "install": "安装",
       "loading": "加载中",
-      "installing": "正在安装组件：{{component}}",
+      "installing": "正在安装：{{component}}",
       "openGUI": "打开 Winetricks 界面",
       "search": "搜索字体或组件",
       "nothingYet": "Winetricks 尚未安装任何内容",
@@ -1340,7 +1339,7 @@
       "back": "返回",
       "library": {
         "end": {
-          "intro": "搞定！游戏库已准备就绪——开始游戏吧！"
+          "intro": "搞定！游戏库已准备就绪，开始游戏吧！"
         },
         "search": "搜索功能会在您输入时筛选游戏库，并按名称给出游戏建议。在游戏库的任意位置按 / 键即可激活，按 Esc 键即可退出。",
         "welcome": {
@@ -1351,7 +1350,7 @@
         "sectionActionsTitle": "全屏模式与添加游戏",
         "welcomeTitle": "您的游戏库",
         "endTitle": "玩得开心！",
-        "sectionActions": "选择“全屏模式”会进入全屏界面（支持游戏控制器）。选择“添加游戏”会启动向导，可以添加侧载应用程序、可执行文件、脚本文件或网页 URL 等。",
+        "sectionActions": "选择“全屏模式”会进入全屏界面（支持游戏控制器）。选择“添加游戏”会启动向导，可以添加应用程序、可执行文件、脚本文件或网页 URL。",
         "actions": "该功能区可以：切换游戏库布局（网格/列表），切换首字母排序，优先显示已安装的游戏，启用首字母筛选，刷新你的游戏库，以及重新开始入门指南。",
         "empty": "您的游戏库目前为空。请使用侧边栏的“商店”进行登录，或者使用“添加游戏”加载任何您想读取的本地游戏，或者从“设置”里恢复 Zero 备份数据。",
         "emptyTitle": "让我们把游戏库填满"
@@ -1363,8 +1362,8 @@
         },
         "generalTitle": "常规",
         "welcomeTitle": "欢迎来到 Zero",
-        "general": "在“常规”分组可以查看游戏库、游戏商店、优惠信息、下载界面、辅助功能以及 Zero 设置，底部有“退出”按钮。",
-        "versionTitle": "版本更新与帮助"
+        "general": "在“常规”分组可以查看游戏库、游戏商店（包括登录）、免费游戏与优惠、下载界面以及 Zero 设置，底部有“退出”按钮。",
+        "versionTitle": "版本与帮助"
       },
       "skip": "跳过",
       "startTour": "开始入门指南",
@@ -1431,7 +1430,7 @@
         "platformAny": "不限平台",
         "showMature": "显示 NSFW 内容"
       },
-      "sidebar": "优惠",
+      "sidebar": "免费游戏与优惠",
       "sort": {
         "priceDesc": "价格（从高到低）",
         "trending": "人气蹿升",
@@ -1454,7 +1453,7 @@
         "label": "商店",
         "all": "所有商店"
       },
-      "titleMulti": "优惠",
+      "titleMulti": "免费游戏与优惠",
       "currency": {
         "label": "货币"
       },
@@ -1474,7 +1473,7 @@
       "picker": {
         "search": "搜索游戏",
         "title": "SteamGridDB 游戏封面",
-        "select-game": "选择一款游戏："
+        "select-game": "选择游戏："
       }
     },
     "console": {
@@ -1483,7 +1482,7 @@
         "last_played": "最近游玩"
       },
       "cancel": {
-        "hintSuffix": "持续 3 秒后退出",
+        "hintSuffix": "持续 3 秒后取消",
         "hintPrefix": "长按"
       },
       "quit": "退出全屏模式",
@@ -1520,7 +1519,7 @@
         "title": "安装游戏",
         "wineLoading": "加载中……",
         "path": "安装到",
-        "wineMissing": "未选择路径"
+        "wineMissing": "未选择"
       },
       "removeFromQueue": {
         "message": "这款游戏已在下载队列中。是否从队列里移除？"
@@ -1564,7 +1563,7 @@
         "keep": "保留"
       },
       "column": {
-        "file": "筛选",
+        "file": "文件",
         "size": "大小",
         "modified": "修改日期"
       },
@@ -1628,7 +1627,7 @@
       "per-game": "游戏设置",
       "platform": "平台",
       "stage": {
-        "credentials": "存储登录信息",
+        "credentials": "商店登录信息",
         "globalSettings": "全局设置",
         "perGameSettings": "游戏设置",
         "categories": "自定义类别",
@@ -1643,10 +1642,10 @@
       },
       "step4": {
         "selectAll": "全选",
-        "selectAllGames": "选择一款游戏："
+        "selectAllGames": "选择所有游戏"
       },
       "step5": {
-        "title": "存储登录信息"
+        "title": "商店登录信息"
       },
       "step6": {
         "prefixPath": "Wine 前缀",
@@ -1655,7 +1654,7 @@
         "title": "库与系统"
       },
       "steps": {
-        "credentials": "存储登录信息",
+        "credentials": "商店登录信息",
         "done": "完成",
         "global-settings": "全局设置",
         "per-game": "游戏设置",
@@ -1727,13 +1726,13 @@
     "uncategorized": "未分类",
     "zoom": {
       "collections": {
-        "gameGroup": "游戏标题",
+        "gameGroup": "游戏文件",
         "close": "关闭",
         "extrasSummary_other": "{{count}} 个文件 · {{size}}",
         "noBuild": "该平台没有可用的游戏文件。",
         "noBuildHint": "选择其他平台查看相应文件。",
         "title": "选择要安装的文件",
-        "extrasGroup": "额外信息",
+        "extrasGroup": "附加内容",
         "loading": "加载中……",
         "extrasSummary_one": "{{count}} 个文件 · {{size}}",
         "selectedTotal": "已选中：{{size}}",
@@ -1787,18 +1786,18 @@
         "exe": "选择可执行文件"
       },
       "stopInstall": {
-        "keepInstalling": "保留安装",
+        "keepInstalling": "继续安装",
         "message": "保留目前已下载的文件以便稍后继续下载，或删除它们以释放磁盘空间。",
-        "title": "现在停止安装？",
+        "title": "停止安装？",
         "removeFromQueue": "从队列中删除",
-        "titleQueued": "从队列中删除",
+        "titleQueued": "从队列中删除？",
         "messageQueued": "目前尚未下载任何内容，因此将其从队列中移除并不会删除任何内容。",
         "stopDeleteFiles": "停止并删除文件",
         "stopKeepFiles": "停止并保留文件"
       },
       "uninstall": {
         "checkbox": "移除前缀：{{prefix}}{{newLine}}注：此操作无法撤销，并且会删除没有备份的保存文件。",
-        "message": "你想要卸载 \"{{title}}\"吗？",
+        "message": "你想要卸载 \"{{title}}\" 吗？",
         "settingcheckbox": "擦除设置并删除日志{{newLine}}注意：此操作无法撤消。 任何修改的设置都将被遗忘，日志也将被删除。",
         "title": "卸载",
         "prefix_warning": "此游戏的 Wine 前缀是默认前缀。如果你真的想删除它，你必须手动进行。",
@@ -1815,16 +1814,16 @@
       "close": "关闭",
       "selectLaunchOption": {
         "body": "请为该游戏选择一个启动选项（稍后可在游戏设置中更改）：",
-        "title": "选择启动选项（{{seconds}}s）"
+        "title": "选择启动选项（{{seconds}} 秒）"
       },
       "warning": {
         "title": "警告"
       },
       "sync": {
-        "force_download_warning": "本地保存将被擦除。要继续吗？",
-        "force_upload_warning": "云保存将被覆盖。要继续吗？"
+        "force_download_warning": "本地存档将被清除。要继续吗？",
+        "force_upload_warning": "云存档将被覆盖。要继续吗？"
       },
-      "ok": "是",
+      "ok": "确定",
       "offline_warning": {
         "message": "这款游戏可能无法在离线状态下正常运行。还是要玩吗？",
         "playAnyway": "仍然运行",
@@ -1834,10 +1833,10 @@
     },
     "button": {
       "add_to_favourites": "添加到收藏",
-      "cancel": "暂停/取消",
+      "cancel": "取消",
       "continue": "继续下载",
       "finish": "完成",
-      "force_update": "如可用则强制更新",
+      "force_update": "如有可用更新则强制更新",
       "force-innstall": "强制安装",
       "hide_game": "隐藏游戏",
       "import": "导入游戏",
@@ -1848,7 +1847,7 @@
       },
       "remove_from_favourites": "从收藏夹移除",
       "remove_from_recent": "从最近删除",
-      "running-setup": "正在运行安装程序。..",
+      "running-setup": "正在运行安装程序...",
       "sideload": {
         "edit": "编辑应用/游戏"
       },
@@ -1859,7 +1858,7 @@
       "changelog": "显示更新日志",
       "browse_files": "浏览文件",
       "browse_wine_prefix": "浏览 Wine Prefix",
-      "play": "开始",
+      "play": "开始游戏",
       "edit-game": "编辑游戏",
       "favourite": "添加到收藏",
       "unfavourite": "从收藏夹移除",
@@ -1881,11 +1880,11 @@
     "game": {
       "downloadSize": "下载大小",
       "firstPlayed": "首次游玩",
-      "getting-download-size": "获取下载大小",
-      "getting-install-size": "获取安装大小",
+      "getting-download-size": "正在获取下载大小",
+      "getting-install-size": "正在获取安装大小",
       "installSize": "安装大小",
       "language": "语言",
-      "lastPlayed": "上次玩",
+      "lastPlayed": "上次游玩",
       "neverPlayed": "从未玩过",
       "platform": "选择要安装的平台版本",
       "requirements": "系统要求",
@@ -1910,7 +1909,7 @@
       "detailsSection": "详情",
       "appLogoAlt": "Zero 游戏启动器",
       "info": "信息",
-      "installation": "停止安装"
+      "installation": "安装"
     },
     "gamecard": {
       "moving": "移动中",
@@ -1934,14 +1933,14 @@
       "syncsaves": "同步存档",
       "version": "版本",
       "clickToOpen": "单击打开",
-      "game-scores": "游戏分数",
+      "game-scores": "游戏评分",
       "protondb-compatibility-info": "Proton 兼容性级别",
       "steamdeck-compatibility-info": "SteamDeck 兼容性",
       "third-party-app": "第三方管理器",
       "steamdeck": {
         "unsupported": "不支持"
       },
-      "scoreNotAvailable": "无 DLC 可用"
+      "scoreNotAvailable": "不可用"
     },
     "install": {
       "disk-space-left": "可用空间",
@@ -1958,10 +1957,10 @@
         "ok": "确定",
         "disabled_installation": "此游戏使用的反作弊软件与你的操作系统不兼容，或者游戏开发者未启用支持。这意味着多人游戏功能将无法使用，你（或 Zero 团队）对此无能为力。<br /><br />要安装此游戏并尝试运行，请前往设置、高级，并勾选允许安装反作弊损坏或被拒绝的游戏选项。<br /><br />请注意，目前没有解决方案，你可能会在游戏中面临被封禁的风险。"
       },
-      "flatpak-path-not-writtable": "错误：未授予此路径沙盒访问权限，可能发生数据丢失。",
+      "flatpak-path-not-writtable": "错误：沙盒无权访问此路径，将发生数据丢失。",
       "tabs": {
         "dlcs": "DLC",
-        "installation": "停止安装"
+        "installation": "安装"
       }
     },
     "label": {
@@ -1970,7 +1969,7 @@
         "not-installable-game": "游戏不可安装"
       },
       "playing": {
-        "start": "开始",
+        "start": "开始游戏",
         "stop": "游戏中（停止）",
         "start_with_logs": "开始游戏（带日志）"
       },
@@ -1979,7 +1978,7 @@
       },
       "launching": "启动中",
       "winetricks": "正在安装 Winetricks 包",
-      "redist": "正在安装 Redistributables",
+      "redist": "正在安装可再发行组件",
       "releaseDate": "发行日期"
     },
     "launch": {
@@ -2001,7 +2000,7 @@
       "winecrossoverbottle": "CrossOver 容器",
       "show-wine-settings": "显示 Wine 设置",
       "warn-use-shared-wine-config": "请只在你清楚选项的含义时才使用此选项。<br/>多个游戏共享相同的前缀可能带来问题，如果这些游戏的依赖项彼此不兼容的话。",
-      "use-shared-wine-config": "使用共享 Wine 前置"
+      "use-shared-wine-config": "使用共享的 Wine 前缀"
     },
     "sideload": {
       "field": {
@@ -2012,31 +2011,31 @@
         "title": "游戏/应用标题",
         "broser": "浏览器网址",
         "useragent": "自定义 User Agent",
-        "fullscreen": "启动全屏（按 F11 退出）"
+        "fullscreen": "全屏启动（按 F11 退出）"
       },
       "placeholder": {
-        "image": "粘贴图片 URL 计算机中选择一张",
-        "title": "添加标题到你的“游戏/应用”",
+        "image": "粘贴图片 URL 或从计算机中选择一张",
+        "title": "为你的游戏/应用添加标题",
         "url": "在此处粘贴游戏网址",
         "useragent": "在这里写一个定制的 user agent，将用于此浏览器应用/游戏"
       },
       "step": {
-        "compat": "检查兼容性",
+        "compat": "兼容性",
         "finish": "完成",
         "images": "图片",
-        "install": "停止安装",
+        "install": "安装",
         "install-desc": "运行安装程序"
       },
       "presets": {
         "step": {
-          "install": "停止安装",
+          "install": "安装",
           "options": "选项"
         },
         "closing": {
-          "cancel": "保留安装"
+          "cancel": "继续安装"
         },
         "retry": "重试",
-        "badge-launcher": "启动",
+        "badge-launcher": "启动器",
         "warning": {
           "cancel": "取消"
         },
@@ -2056,7 +2055,7 @@
     },
     "status": {
       "gameNotAvailable": "游戏不可用",
-      "hasUpdates": "新版本可用！",
+      "hasUpdates": "有新版本可用！",
       "installed": "已安装",
       "installing": "安装中",
       "moving": "正在移动安装，请稍等",
@@ -2067,23 +2066,23 @@
       "queued": "已加入队列",
       "reparing": "正在修复游戏，请稍等",
       "this-game-uses-third-party": "该游戏使用第三方启动器，尚不支持",
-      "totalDownloaded": "下载总计",
+      "totalDownloaded": "总计已下载",
       "uninstalling": "卸载中",
       "updating": "游戏更新中",
       "playing": "游戏中",
       "syncingSaves": "存档同步中",
       "launching": "启动中",
       "downloading": "下载中",
-      "extracting": "提取中",
+      "extracting": "正在解压",
       "gog-goodie": "该游戏似乎无法安装。在 https://gog.com/account 上查看可下载内容",
       "goodie": "不可安装",
-      "winetricks": "正在应用 Wintricks 修复",
-      "redist": "正在安装 Redistributables 包 ({{redist}})",
+      "winetricks": "正在应用 Winetricks 修复",
+      "redist": "正在安装可再发行组件 ({{redist}})",
       "importing": "导入中",
-      "unavailable": "无 DLC 可用",
-      "moving-preparing": "准备中……",
+      "unavailable": "不可用",
+      "moving-preparing": "准备中",
       "moving-short": "移动中",
-      "removed": "移除"
+      "removed": "已移除"
     },
     "submenu": {
       "addShortcut": "添加快捷方式",
@@ -2115,14 +2114,14 @@
       "nodlcs": "无 DLC 可用",
       "redMod": {
         "collapsible": "REDmod 集成",
-        "enable": "启用 mods"
+        "enable": "启用模组"
       },
       "versionCollapsable": "游戏版本"
     },
     "third-party-managed": {
       "header": "此游戏由第三方程序管理",
-      "notice2": "单击“安装”后，Zero 为了完成安装过程将运行程序",
-      "notice1": "此游戏由下列第三方程序程序管理： \"{{application_name}}\""
+      "notice2": "单击“安装”后，Zero 将运行该程序以完成安装",
+      "notice1": "此游戏由第三方程序管理：\"{{application_name}}\""
     },
     "wikiLink": "关于此游戏的重要信息，请阅读：&nbsp;<1>打开页面</1>",
     "Open": "打开",
@@ -2134,24 +2133,24 @@
         "canceled": "已取消"
       }
     },
-    "open-saves-folder": "打开保存文件夹",
+    "open-saves-folder": "打开存档文件夹",
     "edit-game": {
       "advanced": "高级",
       "sgdb": {
         "no-key-link": "设置 → 高级",
-        "no-key-prefix": "要在 SteamGridDB 中搜索封面，请添加 API 密钥"
+        "no-key-prefix": "要在 SteamGridDB 中搜索封面，请在此处添加 API 密钥："
       },
       "placeholder": {
-        "image": "在此粘贴映像 URL"
+        "image": "在此粘贴图片 URL"
       },
-      "title": "编辑应用/游戏",
-      "cover": "封面艺术",
+      "title": "编辑游戏",
+      "cover": "封面",
       "info": {
         "cover": "封面图片",
         "square": "方形图片"
       },
       "reset": "重设为默认",
-      "square": "方形艺术"
+      "square": "方形图片"
     },
     "itchio": {
       "status": {
@@ -2163,16 +2162,16 @@
         "achievements": "成就",
         "installInfo": "下载大小",
         "launchOptions": "启动选项",
-        "storeInfo": "系统信息"
+        "storeInfo": "商店信息"
       }
     },
     "store_status_warning": {
       "cancel": "取消"
     },
     "scan-games": {
-      "button": "已安装的游戏",
+      "button": "扫描已安装的游戏",
       "cancel": "取消",
-      "title": "已安装的游戏"
+      "title": "扫描已安装的游戏"
     }
   },
   "login": {
@@ -2181,7 +2180,7 @@
       "open": "打开链接",
       "copy": "复制",
       "copied": "已复制！",
-      "error": "错误，尝试不同的代码",
+      "error": "错误，请尝试其他代码",
       "loading": "加载中",
       "close": "关闭"
     },
@@ -2190,9 +2189,9 @@
       "part2": "打开",
       "part3": "Epic 游戏商城",
       "part4": "，登录你的账号，复制你的",
-      "part5": "authorization code 信息号码",
+      "part5": "授权码",
       "part6": "粘贴你的",
-      "part7": "authorization code 号码",
+      "part7": "授权码",
       "part8": "到下面的输入框中并单击登录按钮。"
     },
     "welcome": "欢迎你！"

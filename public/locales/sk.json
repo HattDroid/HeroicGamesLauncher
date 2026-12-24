@@ -6,8 +6,8 @@
       "title": "Prístupnosť",
       "disable_dialog_backdrop_close": "Zakázať zatváranie dialógových okien kliknutím mimo",
       "titles_always_visible": "Vždy zobrazovať tituly hier v knižnici",
-      "content_font_family_default": "Obsah Font Family (Default: {{fontFamily}})",
-      "actions_font_family_default": "Akcie Font Family (Default: {{fontFamily}})",
+      "content_font_family_default": "Písmo obsahu (predvolené: {{fontFamily}})",
+      "actions_font_family_default": "Písmo akcií (predvolené: {{fontFamily}})",
       "disable_smooth_scrolling": "Vypnúť smooth scrolling (vyžaduje reštart)",
       "section": {
         "library": "Knižnica"
@@ -30,7 +30,7 @@
       "default-install-path": "Vyberte predvolenú cestu inštalácie",
       "error": {
         "credentials": {
-          "message": "Vaše poverenia vypršali, prosím, prihláste sa a prihláste sa znova."
+          "message": "Vaše prihlasovacie údaje vypršali, prosím, odhláste sa a prihláste sa znova."
         },
         "moving": "Chyba pri presúvaní hry {{error}}",
         "legendary": {
@@ -51,12 +51,12 @@
       },
       "warning": {
         "wine-change": {
-          "message": "Nepodarilo sa nájsť vybranú verziu vína na spustenie tohto titulu ({{selectedWine}}). {{newline}} Našli sme ďalšiu, chcete pokračovať v spúšťaní pomocou {{foundWine}}?",
-          "title": "Víno sa nenašlo!"
+          "message": "Nepodarilo sa nájsť vybranú verziu Wine na spustenie tohto titulu ({{selectedWine}}). {{newline}} Našli sme ďalšiu, chcete pokračovať v spúšťaní pomocou {{foundWine}}?",
+          "title": "Wine sa nenašiel!"
         },
         "sideload": {
           "confirmExit": {
-            "title": "Naozaj sa chcete odhlásiť?",
+            "title": "Naozaj chcete skončiť?",
             "message": "Akýkoľvek neuložený postup sa môže stratiť"
           }
         }
@@ -79,8 +79,8 @@
       "library": {
         "refresh": "Obnoviť Knižnicu"
       },
-      "abort": "About",
-      "install": "Inštalácia",
+      "abort": "Prerušiť",
+      "install": "Inštalovať",
       "uninstall": "Odinštalovať"
     },
     "header": {
@@ -93,15 +93,15 @@
       "show_support_offline_only": "Zobraziť iba podporované offline",
       "categories": "Kategórie",
       "show_third_party_managed_only": "Zobraziť iba spravované tretími stranami",
-      "platforms": "Platform"
+      "platforms": "Platformy"
     },
     "help": {
       "general": "Synchronizujte s EGL, ak máte funkčnú inštaláciu Epic Games Launcher inde a chcete importovať svoje hry, aby ste sa vyhli ich opätovnému sťahovaniu.",
       "other": {
         "part4": "Použi ",
         "part5": "Argumenty hry",
-        "part6": " zavolať po príkaze na spustenie, napríklad: ",
-        "part7": " preskočenie spúšťača v niektorých hrách atď."
+        "part6": " ktoré sa pridajú za príkaz na spustenie, napríklad: ",
+        "part7": " na preskočenie spúšťača v niektorých hrách atď."
       },
       "sync": {
         "part1": "Zero sa snaží uhádnuť správny priečinok na uloženie a to bude fungovať vo väčšine prípadov. Ak je priečinok nesprávny, zmeňte ho pomocou poľa prepísať.",
@@ -116,7 +116,7 @@
       },
       "disable_logs": "Zapnite toto začiarkavacie políčko, ak chcete zakázať väčšinu zápisov do protokolových súborov (kritické informácie sú vždy protokolované). Pred nahlásením akéhokoľvek problému nezabudnite toto nastavenie VYPNÚŤ.",
       "title": {
-        "settings": "nastavenie",
+        "settings": "Nastavenia",
         "library": "Knižnica",
         "login": "Prihlásiť sa"
       },
@@ -124,7 +124,7 @@
         "customThemesPath": "Pozrite si našu wiki.",
         "defaultInstallPath": "Toto je predvolená cesta predvybraná keď inštalujete hry.",
         "downloadManager": "Zobrazuje aktuálne a minulé stiahnuté súbory.",
-        "login": "Prihlásiť sa do iných obchodov.",
+        "login": "Prihlásiť sa do rôznych obchodov.",
         "settingsDefault": "Zobrazuje všetky nastavenia Zero a predvolené hodnoty pre hry.",
         "library": "Ukáže všetky vlastnené hry.",
         "wineManager": "Nainštalujte rôzne verzie Wine, Proton, Crossover, atď."
@@ -132,10 +132,10 @@
       "disablePlaytimeSync": "Zakáže synchronizáciu času hrania s danými servermi obchodu",
       "gamescope": {
         "gameHeight": "Rozlíšenie výšky používané hrou. Gamescope predpokladá pomer strán 16:9.",
-        "fpsLimiterNoFocus": "Na koľko by mal Limit FPS obmedziť, ak okno hry nie je vybrané.",
+        "fpsLimiterNoFocus": "Limit FPS, ktorý gamescope použije, keď okno hry nie je aktívne.",
         "upscaleHeight": "Rozlíšenie výšky používané gamescope. Predpokladá sa pomer strán 16:9.",
         "additionalOptions": "Dodatočné príznaky príkazového riadku na prechod do gamescope.",
-        "fpsLimiter": "Počet FPS gamescope by mal limitovať na. napr. 60",
+        "fpsLimiter": "Počet snímok, na ktorý má gamescope obmedziť hru, napr. 60",
         "gameWidth": "Rozlíšenie šírky používané hrou. Gamescope predpokladá pomer strán 16:9.",
         "upscaleMethod": "Spôsob upscalingu, Ktorý by mal používať Gamescope.",
         "upscaleWidth": "Rozlíšenie šírky používané gamescope. Predpokladá sa pomer strán 16:9."
@@ -147,12 +147,12 @@
       }
     },
     "info": {
-      "settings": "Nastavenia sa uložia automaticky",
-      "version": "Verzia Winu"
+      "settings": "Nastavenia sa ukladajú automaticky",
+      "version": "Verzia Wine"
     },
     "infobox": {
       "help": "Pomoc",
-      "wine-path-invalid": "Vínna cesta je neplatná, vyberte si inú.",
+      "wine-path-invalid": "Cesta k Wine je neplatná, vyberte inú.",
       "wine-path-none-found": "Nebola nájdená žiadna verzia Wine, stiahnite si ju z Wine Managera"
     },
     "install": {
@@ -168,8 +168,8 @@
       "old-mac": "Vaša verzia systému macOS je {{version}}. Na prihlásenie je potrebný macOS 12 alebo novší.",
       "button": "Prihlásiť sa",
       "logout_confirm": {
-        "message": "Naozaj sa chcete odhlásiť?",
-        "title": "Logout"
+        "message": "Naozaj sa chcete odhlásiť z {{store}}?",
+        "title": "Odhlásiť sa?"
       }
     },
     "message": {
@@ -181,11 +181,11 @@
         "reparing": "Dokončená oprava"
       },
       "install": {
-        "canceled": "Inštalácia zlyhala",
+        "canceled": "Inštalácia zrušená",
         "error": "Inštalácia zlyhala",
         "finished": "Inštalácia je dokončená",
         "failed": "Inštalácia zlyhala",
-        "paused": "Inštalácia zlyhala"
+        "paused": "Inštalácia pozastavená"
       },
       "moved": "Dokončené sťahovanie",
       "uninstalled": "Odinštalované",
@@ -215,7 +215,7 @@
         "upscaleHeight": "Upscale výška",
         "upscaleWidth": "Upscale šírka",
         "fpsLimiter": "Limiter FPS",
-        "fpsLimiterNoFocus": "Limiter FPS (bez zaostrenia)",
+        "fpsLimiterNoFocus": "Limiter FPS (na pozadí)",
         "additionalOptions": "Ďalšie možnosti",
         "borderless": "Bez Okrajov",
         "windowed": "Režim v okne"
@@ -232,11 +232,11 @@
     },
     "search": "Vyhľadajte hry",
     "setting": {
-      "autosync": "Automatická synchronizácia Uloží",
+      "autosync": "Automaticky synchronizovať uložené pozície",
       "default-install-path": "Predvolená inštalačná cesta",
-      "egs-sync": "Synchronizácia s nainštalovanými epickými hrami",
+      "egs-sync": "Synchronizácia s nainštalovaným Epic Games",
       "exit-to-tray": "Výstup do systémovej lišty",
-      "gamemode": "Použite GameMode (je potrebné nainštalovať režim Feral Game)",
+      "gamemode": "Použiť GameMode (je potrebné nainštalovať Feral Game Mode)",
       "log": {
         "no-file": "Nebol nájdený žiadny súbor denníka",
         "upload": {
@@ -248,42 +248,42 @@
           },
           "done": {
             "content": "Nahrané na {{url}} (URL skopírovaný do schránky)",
-            "title": "Nahrať kompletnú"
+            "title": "Nahrávanie dokončené"
           },
           "error": {
-            "content": "Nahrať súbor denníka. Skontrolujte všeobecné logo Zero pre podrobnosti",
-            "title": "Nahrať zlyhal"
+            "content": "Nepodarilo sa nahrať súbor denníka. Podrobnosti nájdete vo všeobecnom denníku Zero",
+            "title": "Nahrávanie zlyhalo"
           },
           "header": "Nahrané protokolové súbory",
           "hours-ago": "Nahrané {{hoursAgo, relativetime(hours)}}",
           "minutes-ago": "Nahrané {{minutesAgo, relativetime(minutes)}}",
           "no-files": "Žiadne záznamy neboli nahrané",
           "uploading": {
-            "title": "Nahrať",
-            "content": "Nahrať súbor denníka..."
+            "title": "Nahráva sa",
+            "content": "Nahráva sa súbor denníka..."
           },
-          "title": "Prihlásiť titul",
-          "open": "Otvoriť záznam súborov",
-          "upload-date": "dátum nahrania"
+          "title": "Názov denníka",
+          "open": "Otvoriť nahraný súbor denníka",
+          "upload-date": "Dátum nahrania"
         },
         "descriptiveNames": {
           "app": "Všeobecný denník Zero",
-          "game-log": "Archív hry {{gameTitle}}",
-          "gog": "GOG protokol",
-          "legendary": "Epic hry / Legendárny denník"
+          "game-log": "Denník hry {{gameTitle}}",
+          "gog": "Denník GOG",
+          "legendary": "Denník Epic Games / Legendary"
         },
         "show-uploads": "Zobraziť nahrané protokolové súbory"
       },
       "mangohud": "Povoliť Mangohud (musí byť nainštalovaný Mangohud)",
       "manualsync": {
-        "download": "Stiahnuť ▼",
+        "download": "Stiahnuť",
         "forcedownload": "Vynútiť stiahnutie",
         "forceupload": "Vynútiť nahrávanie",
         "sync": "Synchronizovať",
         "syncing": "Prebieha synchronizácia",
         "upload": "Nahrať"
       },
-      "maxworkers": "Maximálny počet pracovníkov pri sťahovaní",
+      "maxworkers": "Maximálny počet vlákien pri sťahovaní",
       "offlinemode": "Spustite hru offline",
       "savefolder": {
         "placeholder": "Vyberte presný priečinok na uloženie hier"
@@ -291,7 +291,7 @@
       "showfps": "Zobraziť FPS (DX9, 10 a 11)",
       "winecrossoverbottle": "Fľaša CrossOver",
       "wineprefix": "Priečinok WinePrefix",
-      "wineversion": "Verzia Winu",
+      "wineversion": "Verzia Wine",
       "autoUpdateGames": "Automaticky aktualizovať hry",
       "ignoreGameUpdates": "Ignorovať aktualizácie hry",
       "disable_logs": "Zakázať denníky",
@@ -299,17 +299,17 @@
       "showMetalOverlay": "Zobraziť prekrytie štatistík",
       "gamescope": {
         "missingMsg": "Na PATH sa nám nepodarilo nájsť gamescope. Nainštalujte ho alebo pridajte do PATH.",
-        "enableUpscaling": "Zapne Upscalovanie",
+        "enableUpscaling": "Zapnúť upscaling",
         "enableLimiter": "Zapnúť Limiter FPS"
       },
       "experimental_features": {
         "enableHelp": "Komponent pomoci",
-        "cometSupport": "Podpora"
+        "cometSupport": "Podpora Comet"
       },
       "frameless-window": {
         "confirmation": {
           "message": "Táto funkcia je zatiaľ experimentálna. Nahláste akékoľvek problémy, s ktorými sa stretnete, na GitHube.",
-          "title": "Experimentálna funkcia pred vami"
+          "title": "Experimentálna funkcia"
         },
         "description": "Použiť bezrámové okno (vyžaduje reštart)"
       },
@@ -317,20 +317,17 @@
         "confirmation": {
           "message": "Hry s nefunkčným alebo odmietnutým anticheatom sa môžu spustiť, ale funkcie pre viacerých hráčov nebudú fungovať. Ak ich inštalujete s vedomím, nežiadajte o podporu.",
           "title": "Ste si istý?",
-          "understand": "Ja Rozumiem"
+          "understand": "Rozumiem"
         },
         "label": "Povoliť inštaláciu hier s nefunkčným alebo odmietnutým anticheatom"
       },
       "before-launch-script-path": "Vyberte skript, ktorý sa má spustiť pred spustením hry",
-      "disablePlaytimeSync": "Vypnúť Synchronizáciu Hrania",
+      "disablePlaytimeSync": "Vypnúť synchronizáciu herného času",
       "after-launch-script-path": "Vyberte skript, ktorý sa má spustiť po ukončení hry",
       "show_valve_proton": {
         "confirmation": {
           "title": "Ste si istý?"
         }
-      },
-      "steamRuntime": {
-        "noRuntimeOption": "None"
       },
       "tools": {
         "selectExe": "Vyberte EXE"
@@ -339,7 +336,7 @@
     },
     "settings": {
       "navbar": {
-        "general": "generál",
+        "general": "Všeobecné",
         "categories": "Kategórie"
       },
       "advanced": {
@@ -347,26 +344,26 @@
           "clearCache": "Vymazať Cache"
         },
         "clearCache": {
-          "help1": "Táto akcia vymaže nasledujúci cache:",
+          "help1": "Táto akcia vymaže nasledujúce cache:",
           "help7": "Prihlásenie do obchodu",
           "help8": "Nainštalované hry",
           "help6": "Toto NEVYMAŽE:",
           "help10": "Konfigurácia Zero",
-          "help2": "Informácie o hrách tretích strán (skóre, Kompatibilita so službou Steam, Howlongtobeat, PCgamingwiki, Applegamingwiki)",
+          "help2": "Informácie o hrách od tretích strán (skóre, Kompatibilita so službou Steam, Howlongtobeat, PCgamingwiki, Applegamingwiki)",
           "help3": "Informácie o knižnici Legendary (zoznam hier, informácie o dialógovom okne inštalácie, informácie o hre)",
           "help4": "Informácie o knižnici GOG (zoznam hier, informácie o dialógovom okne inštalácie, informácie o api -t.j.: požiadavky-)",
           "help5": "Informácie o knižnici Amazon (zoznam hier, informácie o dialógovom okne inštalácie)"
         }
       },
       "systemInformation": {
-        "os": "Operačný Systém:",
-        "systemModel": "Model Systému:",
+        "os": "Operačný Systém",
+        "systemModel": "Model Systému",
         "osNameFlatpak": "{{osName}} (vo vnútri Flatpaku)",
-        "osVersion": "Verzia systému {{versionNumber}}",
+        "osVersion": "Verzia {{versionNumber}}",
         "copyToClipboard": "Skopírovať do schránky",
-        "cpu": "CPU:",
-        "gpu": "GPU:",
-        "memory": "Pamäť:"
+        "cpu": "CPU",
+        "gpu": "GPU",
+        "memory": "Pamäť"
       },
       "offline": {
         "warning": "Táto hra výslovne neumožňuje offline režim, zapnite ho na vlastné riziko. Hra nemusí fungovať."
@@ -374,15 +371,15 @@
       "gamescope": {
         "searchMsg": "Hľadá sa spustiteľný súbor pre gamescope."
       },
-      "launchOptions": "Možnosti spustenia...",
+      "launchOptions": "Možnosti spustenia",
       "section": {
         "experimental": "Experimentálne Funkcie",
-        "launch": "Možnosti spustenia...",
+        "launch": "Možnosti spustenia",
         "wineTools": "Nástroje",
         "gamescopeAdditionalOptions": "Ďalšie možnosti"
       }
     },
-    "Settings": "nastavenie",
+    "Settings": "Nastavenia",
     "status": {
       "installing": "Inštaluje sa",
       "processing": "Prebieha spracovanie súborov, čakajte",
@@ -390,19 +387,19 @@
       "installed": "Nainštalované"
     },
     "tray": {
-      "show": "Šou"
+      "show": "Zobraziť"
     },
     "two_col_table": {
       "add": "Pridať"
     },
     "userselector": {
-      "logout": "Logout",
-      "quitMessage": "Si si isty ze chces skoncit?"
+      "logout": "Odhlásiť sa",
+      "quitMessage": "Naozaj chcete skončiť?"
     },
     "webview": {
       "controls": {
-        "back": "Vráť sa",
-        "forward": "Choď dopredu",
+        "back": "Späť",
+        "forward": "Dopredu",
         "openInBrowser": "Otvoriť v prehliadači",
         "reload": "Znovu načítať stránku"
       }
@@ -421,7 +418,7 @@
       "size": "Veľkosť"
     },
     "winetricks": {
-      "install": "Inštalácia",
+      "install": "Inštalovať",
       "installing": "Prebieha inštalácia komponentu: {{component}}",
       "openGUI": "Otvoriť GUI Winetricks",
       "installed": "Nainštalované Komponenty:",
@@ -455,11 +452,11 @@
       "title": "Spravovať Kategórie"
     },
     "emptyLibrary": {
-      "noResults": "Tieto filtre nemajú žiadne výsledky."
+      "noResults": "Aktuálne filtre nepriniesli žiadne výsledky."
     },
     "tour": {
       "sidebar": {
-        "generalTitle": "generál"
+        "generalTitle": "Všeobecné"
       }
     },
     "launch": {
@@ -469,8 +466,8 @@
       "filters": {
         "ageRatingAll": "Všetky"
       },
-      "sidebar": "Podrobnosti",
-      "titleMulti": "Podrobnosti"
+      "sidebar": "Hry zadarmo a zľavy",
+      "titleMulti": "Hry zadarmo a zľavy"
     },
     "steamgriddb": {
       "picker": {
@@ -482,7 +479,7 @@
         "last_played": "Naposledy hrané"
       },
       "hints": {
-        "launch": "Spúšťam"
+        "launch": "Spustiť"
       },
       "launching": "Spúšťam",
       "filter": {
@@ -492,13 +489,13 @@
       "install": {
         "wineLoading": "Načítavam…",
         "path": "Inštalácia",
-        "wineMissing": "Žiadna cesta nie je vybraná"
+        "wineMissing": "Nevybrané"
       }
     },
     "common": {
       "add": "Pridať"
     },
-    "General": "generál",
+    "General": "Všeobecné",
     "cloudSync": {
       "button": {
         "sync": "Synchronizovať",
@@ -522,13 +519,13 @@
         "title": "Prihlásenie do obchodu"
       },
       "step6": {
-        "wine-downloadable": "Download",
-        "wine-unavailable": "Žiadne DLC dostupné"
+        "wine-downloadable": "Dá sa stiahnuť",
+        "wine-unavailable": "Nedostupné"
       },
       "steps": {
         "credentials": "Prihlásenie do obchodu"
       },
-      "wine-versions": "Verzia Winu"
+      "wine-versions": "Verzie Wine"
     },
     "uncategorized": "Nekategorizované",
     "zoom": {
@@ -544,7 +541,7 @@
         "path": "Vyberte novú cestu inštalácie",
         "title": "Zmeniť cestu inštalácie hier"
       },
-      "choose": "Vyberte si",
+      "choose": "Vybrať",
       "importpath": "Vyberte priečinok hry, ktorý chcete importovať",
       "move": {
         "message": "Môže to trvať dlho, ste si istý?",
@@ -557,7 +554,7 @@
         "title": "Overiť a opraviť"
       },
       "runexe": {
-        "title": "Vybrať EXE na Spustenie"
+        "title": "Vybrať EXE na spustenie"
       },
       "select": {
         "button": "Vybrať",
@@ -569,18 +566,18 @@
       "stopInstall": {
         "keepInstalling": "Pokračujte v inštalácii",
         "message": "Prajete si PONECHAŤ stiahnuté súbory?",
-        "title": "Zastaviť inštaláciu",
-        "removeFromQueue": "Vymazať z rady",
-        "titleQueued": "Vymazať z rady"
+        "title": "Zastaviť inštaláciu?",
+        "removeFromQueue": "Odstrániť z frontu",
+        "titleQueued": "Odstrániť z frontu?"
       },
       "uninstall": {
-        "checkbox": "Odstrániť predponu: {{prefix}}{{newLine}}Poznámka: Túto akciu nie je možné vrátiť späť a odstránia sa tým aj nezálohované uložené súbory.",
+        "checkbox": "Odstrániť prefix: {{prefix}}{{newLine}}Poznámka: Túto akciu nie je možné vrátiť späť a odstránia sa tým aj nezálohované uložené súbory.",
         "message": "Chcete odinštalovať {{title}}?",
         "settingcheckbox": "Vymažte nastavenia a odstráňte log {{newLine}}Poznámka: Toto sa nedá vrátiť späť. Akékoľvek zmenené nastavenia budú stratené a log bude vymazaný.",
         "title": "Odinštalovať",
-        "prefix_warning": "Predpona Wine pre túto hru je predvolená predpona. Ak to naozaj chcete odstrániť, musíte to urobiť ručne.",
-        "dlc": "Chcete odinštalovať toto DLC?",
-        "cannotUninstallEpic": "Epic games nemôže byť odinštalovaný keď Epic hra sa inštaluje.",
+        "prefix_warning": "Prefix Wine pre túto hru je predvolený prefix. Ak ho naozaj chcete odstrániť, musíte to urobiť ručne.",
+        "dlc": "Chcete odinštalovať „{{title}}“ (DLC)?",
+        "cannotUninstallEpic": "Hry z Epic nemožno odinštalovať, keď sa inštaluje iná hra z Epic.",
         "gameIsRunning": "{{title}} beží. Zatvorte hru na odinštalovanie."
       },
       "update": {
@@ -593,35 +590,35 @@
       "offline_warning": {
         "message": "Táto hra nemusí fungovať správne bez internetového pripojenia. Prajete si pokračovať?",
         "playAnyway": "Aj tak hrať",
-        "title": "Pozor, ste offline"
+        "title": "Upozornenie: ste offline"
       }
     },
     "button": {
       "add_to_favourites": "Pridať do obľúbených",
-      "cancel": "Pozastaviť/Zrušiť",
+      "cancel": "Zrušiť",
       "continue": "Pokračovať v sťahovaní",
       "finish": "Dokončiť",
       "force_update": "Vynútiť aktualizáciu, ak je k dispozícii",
-      "force-innstall": "Natvrdo Inštalovať",
+      "force-innstall": "Vynútiť inštaláciu",
       "hide_game": "Skryť hru",
       "import": "Importovať hru",
-      "install": "Inštalácia",
+      "install": "Inštalovať",
       "no-path-selected": "Žiadna cesta nie je vybraná",
       "queue": {
-        "remove": "Vymazať z rady"
+        "remove": "Odstrániť z frontu"
       },
       "remove_from_favourites": "Odstrániť z obľúbených",
       "remove_from_recent": "Vymazať z posledných",
-      "running-setup": "Beží Inštalátor",
+      "running-setup": "Spúšťa sa inštalátor...",
       "sideload": {
-        "edit": "Upraviť nastavenie App/Game"
+        "edit": "Upraviť aplikáciu/hru"
       },
       "unhide_game": "Odkryť hru",
       "uninstall": "Odinštalovať",
       "update": "Aktualizovať",
       "details": "Podrobnosti",
-      "changelog": "Zobraziť Changelog",
-      "edit-game": "Upraviť nastavenie App/Game",
+      "changelog": "Zobraziť zoznam zmien",
+      "edit-game": "Upraviť hru",
       "favourite": "Pridať do obľúbených",
       "unfavourite": "Odstrániť z obľúbených"
     },
@@ -631,33 +628,32 @@
     "game": {
       "downloadSize": "Veľkosť na stiahnutie",
       "firstPlayed": "Prvýkrát hrané",
-      "getting-download-size": "Získanie veľkosti sťahovania",
+      "getting-download-size": "Zisťovanie veľkosti sťahovania",
       "getting-install-size": "Zisťovanie veľkosti inštalácie",
       "installSize": "Veľkosť inštalácie",
       "language": "Jazyk",
       "lastPlayed": "Naposledy hrané",
       "neverPlayed": "Nikdy",
       "platform": "Vyberte Verziu platformy na inštaláciu",
-      "requirements": "Systémové Požiadavky",
-      "totalPlayed": "Čas Hrania",
+      "requirements": "Systémové požiadavky",
+      "totalPlayed": "Odohraný čas",
       "dlcs": "DLC",
       "branch": {
         "disabled": "Zakázané",
-        "select": "Vybrať betaverziu",
-        "password": "Nastavte heslo súkromnej verzie",
-        "setPrivateBranchPassword": "Nastavte heslo súkromnej verzie"
+        "select": "Vybrať beta kanál",
+        "password": "Nastaviť heslo súkromného kanála",
+        "setPrivateBranchPassword": "Nastaviť heslo súkromného kanála"
       },
       "builds": {
         "version": "Verzia",
         "buildsSelector": "Vybrať verziu hry",
-        "toggle": "Nechať hru v tejto verzii"
+        "toggle": "Nechať hru na konkrétnej verzii"
       },
       "changelogFor": "Zoznam zmien pre {{gameTitle}}",
       "modify": "Zmeniť Inštaláciu",
-      "extra_info": "Extra Informácie",
+      "extra_info": "Ďalšie informácie",
       "detailsSection": "Podrobnosti",
-      "appLogoAlt": "Zero Game Launcher",
-      "installation": "Zastaviť inštaláciu"
+      "installation": "Inštalácia"
     },
     "gamecard": {
       "moving": "Presúvanie",
@@ -666,13 +662,13 @@
     "generic": {
       "noDescription": "Popis nie je k dispozícii"
     },
-    "hours": "Hodín",
+    "hours": "Hodiny",
     "how-long-to-beat": {
       "completionist": "Kompletionista",
       "main-plus-extras": "Hlavné + doplnky",
       "main-story": "Hlavný Príbeh"
     },
-    "howLongToBeat": "Ako dlho na prejdenie hry",
+    "howLongToBeat": "Čas na dohranie",
     "info": {
       "canRunOffline": "Vyžaduje sa internet",
       "installedPlatform": "Nainštalovaná platforma",
@@ -681,50 +677,50 @@
       "syncsaves": "Synchronizovať uloženia",
       "version": "Verzia",
       "clickToOpen": "Kliknutím otvoríte",
-      "game-scores": "Skóre hry",
+      "game-scores": "Hodnotenia hry",
       "protondb-compatibility-info": "Úroveň kompatibility Proton",
       "steamdeck-compatibility-info": "Kompatibilita so Steam Deck",
       "third-party-app": "Správca z Tretej Strany",
       "steamdeck": {
         "unsupported": "Nepodporované"
       },
-      "scoreNotAvailable": "Žiadne DLC dostupné"
+      "scoreNotAvailable": "Nedostupné"
     },
     "install": {
-      "disk-space-left": "Uložisko k dispozícii",
+      "disk-space-left": "Dostupné miesto",
       "not-enough-disk-space": "Nedostatočný priestor na disku",
       "path": "Vyberte Cestu Inštalácie",
       "path-not-writtable": "Upozornenie: Cesta nemusí byť zapisovateľná.",
       "space-after-install": "Po inštalácii",
-      "wineversion": "Verzia Winu",
+      "wineversion": "Verzia Wine",
       "anticheat-warning": {
         "ok": "OK",
-        "install_anyway": "Áno (Rozumiem že online funkcie hry nebudú fungovať)",
+        "install_anyway": "Áno (Rozumiem že funkcie pre viacerých hráčov nebudú fungovať)",
         "multiplayer_message": "Anticheat podpora je prerušená alebo odmietnutá. Hra sa môže otvoriť, ale funkcie pre viacerých hráčov nebudú fungovať. Chcete ho napriek tomu nainštalovať?",
         "cancel": "Nie",
-        "title": "Anticheat Nefunguje/Nepovolený"
+        "title": "Anticheat nefunguje/nepovolený"
       },
-      "flatpak-path-not-writtable": "Chyba: Tejto ceste nebol udelený prístup do Sandboxu, dôjde k strate údajov.",
+      "flatpak-path-not-writtable": "Chyba: sandbox nemá prístup k tejto ceste, dôjde k strate údajov.",
       "tabs": {
         "dlcs": "DLC",
-        "installation": "Zastaviť inštaláciu"
+        "installation": "Inštalácia"
       }
     },
     "label": {
       "game": {
         "third-party-game": "Hra z Tretej Strany NEPODPOROVANÁ",
-        "not-installable-game": "Hra NIE JE INŠTALOVATEĽNÁ"
+        "not-installable-game": "Hru NEMOŽNO nainštalovať"
       },
       "playing": {
         "start": "Hrať teraz",
-        "stop": "Hráš (Stop)"
+        "stop": "Hrá sa (Zastaviť)"
       },
       "saves": {
-        "syncing": "Synchronizácia uloženia"
+        "syncing": "Synchronizujú sa uloženia"
       },
       "launching": "Spúšťam",
-      "redist": "Inštalujem Redistributables",
-      "winetricks": "Inštalujem Balíky Winetricks"
+      "redist": "Inštalujú sa redistribuovateľné komponenty",
+      "winetricks": "Inštalujú sa balíky Winetricks"
     },
     "not_logged_in": {
       "epic": "Nie ste prihlásený s účtom Epic v Zero. Na prihlásenie nepoužívajte stránku obchodu, namiesto toho kliknite na nasledujúce tlačidlo:",
@@ -740,7 +736,7 @@
     },
     "setting": {
       "winecrossoverbottle": "Fľaša CrossOver",
-      "show-wine-settings": "Zobraziť nastavenia Winu",
+      "show-wine-settings": "Zobraziť nastavenia Wine",
       "warn-use-shared-wine-config": "Túto možnosť použite iba vtedy, ak viete, čo robíte.<br/>Zdieľanie rovnakého prefixu pre viacero hier môže spôsobiť problémy, ak sú ich závislosti nekompatibilné."
     },
     "sideload": {
@@ -749,28 +745,28 @@
       },
       "info": {
         "exe": "Vybrať spustiteľný súbor",
-        "title": "Game/App Názov",
-        "broser": "Adresa URL prehliadača",
-        "fullscreen": "Spustiť na celú obrazovku (ukončiť z F11)",
-        "useragent": "Vlastný Useragent"
+        "title": "Názov hry/aplikácie",
+        "broser": "URL prehliadača",
+        "fullscreen": "Spustiť na celú obrazovku (F11 pre ukončenie)",
+        "useragent": "Vlastný User Agent"
       },
       "placeholder": {
-        "image": "Sem prilepte adresu URL obrázka",
-        "title": "Pridať názov k vašej Game/App",
+        "image": "Vložte URL obrázka alebo vyberte obrázok z počítača",
+        "title": "Pridajte názov hry/aplikácie",
         "url": "Sem prilepte webovú adresu hry",
-        "useragent": "Sem napíšte vlastného useragenta, ktorý sa bude používať v tejto aplikácii/hre prehliadača"
+        "useragent": "Sem napíšte vlastný User Agent, ktorý sa použije v tejto aplikácii/hre v prehliadači"
       },
       "step": {
-        "compat": "Skontrolujte kompatibilitu",
+        "compat": "Kompatibilita",
         "finish": "Dokončiť",
-        "install": "Zastaviť inštaláciu"
+        "install": "Inštalácia"
       },
       "presets": {
         "step": {
-          "install": "Zastaviť inštaláciu"
+          "install": "Inštalácia"
         },
         "closing": {
-          "cancel": "Pokračujte v inštalácii"
+          "cancel": "Pokračovať v inštalácii"
         },
         "installed": "Nainštalované",
         "add": "Pridať"
@@ -780,46 +776,46 @@
       "recommended": "Odporúčané"
     },
     "status": {
-      "gameNotAvailable": "Hra Nedostupná",
+      "gameNotAvailable": "Hra nie je dostupná",
       "hasUpdates": "K dispozícii je nová verzia!",
       "installed": "Nainštalované",
       "installing": "Inštaluje sa",
-      "moving": "Prebieha inštalácia, čakajte",
+      "moving": "Presúva sa inštalácia, čakajte prosím",
       "notinstalled": "Táto hra nie je nainštalovaná",
       "notSupported": "Nepodporované",
       "notSupportedGame": "Nepodporované",
       "processing": "Prebieha spracovanie súborov, čakajte",
-      "queued": "V rade",
+      "queued": "Vo fronte",
       "reparing": "Oprava hry, čakajte prosím",
-      "this-game-uses-third-party": "Táto hra používa spúšťač tretej strany a zatiaľ nie je podporovaný",
-      "totalDownloaded": "Celkom stiahnutých hier",
-      "uninstalling": "Odinštalujem",
-      "updating": "Aktualizujem hru",
-      "playing": "Hráš",
-      "syncingSaves": "Synchronizácia uloženia",
+      "this-game-uses-third-party": "Táto hra používa spúšťač tretej strany a zatiaľ nie je podporovaná",
+      "totalDownloaded": "Celkom stiahnuté",
+      "uninstalling": "Odinštaluje sa",
+      "updating": "Hra sa aktualizuje",
+      "playing": "Hrá sa",
+      "syncingSaves": "Synchronizujú sa uloženia",
       "launching": "Spúšťam",
-      "downloading": "Sťahujem",
-      "extracting": "Extrakcia",
+      "downloading": "Sťahuje sa",
+      "extracting": "Rozbaľuje sa",
       "gog-goodie": "Zdá sa, že túto hru nie je možné nainštalovať. Skontrolujte obsah na stiahnutie na https://gog.com/account",
       "goodie": "Nedá sa nainštalovať",
-      "redist": "Inštalujem Redistributables ({{redist}})",
-      "winetricks": "Aplikujem opravy Winetricks",
-      "unavailable": "Žiadne DLC dostupné",
+      "redist": "Inštalujú sa redistribuovateľné komponenty ({{redist}})",
+      "winetricks": "Používajú sa opravy Winetricks",
+      "unavailable": "Nedostupné",
       "moving-short": "Presúvanie"
     },
     "submenu": {
-      "addShortcut": "Pridať skratku",
-      "addToSteam": "Pridať do služby Steam",
+      "addShortcut": "Pridať odkaz",
+      "addToSteam": "Pridať do Steamu",
       "change": "Zmeňte cestu inštalácie",
       "disableEosOverlay": "Zakázať prekrytie EOS",
       "enableEosOverlay": "Povoliť prekrytie EOS",
       "move": "Presunúť hru",
       "protondb": "Skontrolujte kompatibilitu",
-      "removeFromSteam": "Odstrániť zo služby Steam",
-      "removeShortcut": "Odstrániť skratky",
+      "removeFromSteam": "Odstrániť zo Steamu",
+      "removeShortcut": "Odstrániť odkazy",
       "settings": "Nastavenia",
       "store": "Stránka Obchodu",
-      "verify": "Overiť a opraviť súbory",
+      "verify": "Overiť a opraviť",
       "logs": "Denníky",
       "categories": "Kategórie"
     },
@@ -836,7 +832,7 @@
       "versionCollapsable": "Verzia Hry",
       "nodlcs": "Žiadne DLC dostupné",
       "redMod": {
-        "enable": "Zapnúť Mody",
+        "enable": "Zapnúť mody",
         "collapsible": "Integrácia REDmod"
       }
     },
@@ -847,20 +843,20 @@
     },
     "edit-game": {
       "placeholder": {
-        "image": "Sem prilepte adresu URL obrázka"
+        "image": "Vložte URL obrázka"
       },
-      "title": "Upraviť nastavenie App/Game"
+      "title": "Upraviť hru"
     },
     "steam": {
       "data": {
         "installInfo": "Veľkosť na stiahnutie",
-        "launchOptions": "Možnosti spustenia...",
-        "storeInfo": "Informácie o Systéme"
+        "launchOptions": "Možnosti spustenia",
+        "storeInfo": "Informácie z obchodu"
       }
     },
     "scan-games": {
-      "button": "Nainštalované hry",
-      "title": "Nainštalované hry"
+      "button": "Vyhľadať nainštalované hry",
+      "title": "Vyhľadať nainštalované hry"
     }
   },
   "login": {
@@ -869,7 +865,7 @@
       "open": "Otvoriť odkaz",
       "copy": "Kopírovať",
       "copied": "Skopírované!",
-      "loading": "Načítavam",
+      "loading": "Načítava sa",
       "error": "Chyba, skúste iný kód",
       "close": "Zavrieť"
     },
@@ -877,9 +873,9 @@
       "part2": "Otvor",
       "part3": "Epic Store tu",
       "part4": ", prihláste sa do svojho účtu a skopírujte svoj",
-      "part5": "informačné číslo autorizačného kódu",
-      "part6": "Prilepte svoje",
-      "part7": "číslo autorizačného kódu",
+      "part5": "autorizačný kód",
+      "part6": "Prilepte svoj",
+      "part7": "autorizačný kód",
       "part8": "do vstupného poľa nižšie a kliknite na tlačidlo prihlásenia."
     },
     "welcome": "Vitajte!"

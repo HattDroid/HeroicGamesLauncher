@@ -6,7 +6,7 @@
       "disable_dialog_backdrop_close": "Zet vensters sluiten bij het klikken buiten deze vensters uit",
       "titles_always_visible": "Laat altijd titels in mijn bibliotheek zien",
       "actions_font_family_default": "Acties lettertype (standaard: {{fontFamily}})",
-      "content_font_family_default": "Acties Lettertypefamilie (Standaard: {{fontFamily}})",
+      "content_font_family_default": "Lettertype voor inhoud (standaard: {{fontFamily}})",
       "disable_animations": "UI animaties uitschakelen",
       "disable_smooth_scrolling": "Glad scrollen uitschakelen (vereist herstart)",
       "section": {
@@ -40,7 +40,7 @@
           "message": "Uw inloggegevens zijn verlopen, gelieven uit te loggen en weer inloggen."
         },
         "dxvk": {
-          "message": "Error bij de installatie van DXVK/VKD3D! Controleer uw verbinding of als u zstd/libzstd1 heeft geïnstalleerd!"
+          "message": "Fout bij de installatie van DXVK/VKD3D! Controleer uw verbinding!"
         },
         "moving": "Fout bij verplaatsen van spel {{error}}",
         "legendary": {
@@ -76,12 +76,12 @@
           "install": "Epic Servers hebben momenteel een grote storing, de game kan niet worden geïnstalleerd!"
         },
         "wine-change": {
-          "message": "We konden de geselecteerde wijnversie niet vinden om deze titel te lanceren ({{selectedWine}}). {{newline}} We hebben er nog een gevonden, wil je doorgaan met opstarten met {{foundWine}} ?",
-          "title": "Wijn niet gevonden!"
+          "message": "We konden de geselecteerde Wine-versie niet vinden om deze titel te starten ({{selectedWine}}). {{newline}} We hebben er nog een gevonden, wil je doorgaan met opstarten met {{foundWine}} ?",
+          "title": "Wine niet gevonden!"
         },
         "sideload": {
           "confirmExit": {
-            "title": "weet u zeker dat u wil uitloggen?",
+            "title": "Weet u zeker dat u wilt afsluiten?",
             "message": "Elke niet opgeslagen aanpassingen kunnen verloren gaan"
           }
         },
@@ -106,12 +106,12 @@
       }
     },
     "epic": {
-      "offline-notification-body": "Online services werken mogelijk niet, sinds Epic Games servers offline zijn!"
+      "offline-notification-body": "Online services werken mogelijk niet volledig, omdat de servers van Epic Games offline zijn!"
     },
     "error": {
       "context": {
         "error": "Fout",
-        "game": "Spellen",
+        "game": "Spel",
         "store": "Winkel"
       },
       "back-to-library": "Terug naar Bibliotheek"
@@ -120,7 +120,7 @@
       "modify": "Pas installatie aan"
     },
     "generic": {
-      "abort": "Over"
+      "abort": "Afbreken"
     },
     "globalSettings": "Algemene instellingen",
     "header": {
@@ -133,7 +133,7 @@
       "select_all": "Selecteer Alles",
       "only": "slechts",
       "show_updates_only": "Toon slechts spelletjes met updates",
-      "platforms": "Platform",
+      "platforms": "Platformen",
       "non_available": "Niet beschikbaar"
     },
     "help": {
@@ -141,19 +141,19 @@
       "other": {
         "part4": "Gebruik de ",
         "part5": "Spel Argumenten",
-        "part6": " om opgeroept te worden na het lanceer commando, bijvoorbeeld: ",
+        "part6": " die na het startcommando worden toegevoegd, bijvoorbeeld: ",
         "part7": " om de launcher in sommige spellen over te slaan."
       },
       "sync": {
-        "part1": "Zero probeert de juiste opslagmap te raden en dit zal over het algemeen werken. wanneer dit niet werkt, gebruik de overschijf-box om het te wijzigen.",
-        "part2": "Als je de prefix map voor Wine of Proton wijzigt, moet u het pad opnieuw controleren sinds Proton een ander prefix (/pfx) en gebruikersnaam (steamuser) gebruikt. u kunt dus het huidige pad wissen dat u uitkomt uit de pagina Synchronisatie-instellingen en weer terug te gaan voor Zero om de map alweer met het juiste voorvoegsel te raden.",
+        "part1": "Zero probeert de juiste opslagmap te raden en dit zal over het algemeen werken. Wanneer dit niet werkt, gebruik de overschrijfbox om het te wijzigen.",
+        "part2": "Als je de prefixmap voor Wine of Proton wijzigt, moet je het pad opnieuw controleren, omdat Proton een andere prefix (/pfx) en gebruikersnaam (steamuser) gebruikt. Wis het huidige pad, verlaat de pagina met synchronisatie-instellingen en kom terug, dan zoekt Zero de map opnieuw met de juiste prefix.",
         "part3": "Handmatige synchronisatie: Kies 'Downloaden' om de spel saves te downloaden die zijn opgeslagen in de cloud. 'Upload' om de lokale saves te uploaden naar de cloud. 'Force Download' en 'Force Upload' negeert de versie die lokaal of in de cloud is.",
-        "part4": "Automatishe synchronisatie van saves synchroniseerd elke keer wanneer u een spel start of afsluit."
+        "part4": "Automatische synchronisatie synchroniseert de saves elke keer dat je een spel start of afsluit."
       },
-      "vkd3d": "VKD3D is een Vulkan-gebasseerde vertalingslaag voor DirectX 12 spellen. Het inschakelen ervan kan de compatibiliteit aanzienlijk verbeteren. Het heeft geen effect op oudere DirectX spelletjes, het vereist DXVK.",
+      "vkd3d": "VKD3D is een Vulkan-gebaseerde vertalingslaag voor DirectX 12 spellen. Het inschakelen ervan kan de compatibiliteit aanzienlijk verbeteren. Het heeft geen effect op oudere DirectX spelletjes, het vereist DXVK.",
       "wine": {
-        "part1": "Zero zoekt naar versies van Wine, Proton en CrossOver op de volgende mappen:",
-        "part2": "Voor andere locaties moet je een symbolische link begruiken naar een van deze mappen"
+        "part1": "Zero zoekt naar versies van Wine, Proton en CrossOver in de volgende mappen:",
+        "part2": "Voor andere locaties moet je een symbolische link gebruiken naar een van deze mappen"
       },
       "disable_logs": "Schakel dit selectievakje in om de meeste schrijfbewerkingen naar logbestanden uit te schakelen (kritieke informatie wordt altijd geregistreerd). Zorg ervoor dat u deze instelling uitschakelt voordat u een probleem meldt.",
       "title": {
@@ -175,7 +175,7 @@
       },
       "dxvknvapi": "DXVK-NVAPI is een implementatie van NVAPI gebouwd bovenop DXVK en het linux native NVAPI, het staat toe dat DLSS werkt met Nvidia GPUs.",
       "gamescope": {
-        "fpsLimiter": "Het aantal frames gamescope moet naar limiteren. Bijvb. 60",
+        "fpsLimiter": "Het aantal frames waartoe gamescope moet beperken. Bijv. 60",
         "fpsLimiterNoFocus": "De framelimiet gamescope moet aanhouden als de game niet is gefocused.",
         "additionalOptions": "Extra commandlijn-flags om toe te passen in gamescope.",
         "forceGrabCursor": "Gebruik altijd de relatieve muismodus in plaats van de focus te laten wisselen afhankelijk van de zichtbaarheid van de cursor. (Handig voor wanneer applicaties steeds focus verliezen)",
@@ -185,16 +185,16 @@
         "upscaleMethod": "De opschalingsmethode die gamescope moet gebruiken.",
         "upscaleWidth": "De breedte-resolutie die gamescope gebruikt. Een beeldverhouding van 16:9 wordt aangenomen."
       },
-      "download_proton_steam": "Wanneer ingeschakeld, GE-Proton zal direct naar de Steam compatibilieitshulpmiddelenmap worden gedownload i.p.v. Zero's standaard pad. Het zal Steam's pad gebruiken die vaststaat in de'Standaard Steam pad' instelling hierboven.",
-      "wine-wayland": "Het experimentele stuurprogramma van Wine-Wayland staat toe dat spelletjes van nature werken onder het Wayland weergave protocol. Het inschakelen hiervan kan kritieke fouten veroorzaken in sommige spelletjes.",
+      "download_proton_steam": "Wanneer ingeschakeld wordt GE-Proton direct gedownload naar de map met compatibiliteitstools van Steam in plaats van het standaardpad van Zero. Hiervoor wordt het pad gebruikt dat hierboven bij 'Standaard Steam pad' is ingesteld.",
+      "wine-wayland": "Het experimentele stuurprogramma van Wine-Wayland staat toe dat spelletjes rechtstreeks werken onder het Wayland weergave protocol. Het inschakelen hiervan kan kritieke fouten veroorzaken in sommige spelletjes.",
       "WoW64": "De Wine WoW64 modus staat toe dat 32-bit Windows spellen kunnen werken op 64-bit Wine. Het inschakelen ervan kan de prestatie verbeteren, maar kan ook kritieke fouten veroorzaken bij oudere 32-bit spelletjes."
     },
     "info": {
       "settings": "Instellingen worden automatisch opgeslagen",
-      "version": "Wine Versie"
+      "version": "Wine-versie"
     },
     "infobox": {
-      "wine-path-invalid": "Wine Path is ongeldig, selecteer een andere.",
+      "wine-path-invalid": "Het Wine-pad is ongeldig, selecteer een ander.",
       "wine-path-none-found": "Er is geen Wine-versie gevonden, download er een van de Wine Manager"
     },
     "library": {
@@ -209,7 +209,7 @@
       "old-mac": "Uw macOS versie is {{version}}. macOS 12 of nieuwer is nodig om in te loggen.",
       "button": "Inloggen",
       "logout_confirm": {
-        "message": "Weet u zeker dat u wilt uitloggen?",
+        "message": "Weet u zeker dat u wilt uitloggen bij {{store}}?",
         "title": "Uitloggen"
       }
     },
@@ -223,9 +223,9 @@
       },
       "install": {
         "canceled": "Installatie geannuleerd",
-        "error": "Installatie geannuleerd",
+        "error": "Installatie mislukt",
         "finished": "Installatie is voltooid",
-        "failed": "Installatie geannuleerd"
+        "failed": "Installatie mislukt"
       },
       "moved": "Klaar met verplaatsing",
       "uninstalled": "Verwijderd",
@@ -260,7 +260,7 @@
         "windowed": "In venster",
         "additionalOptions": "Additionele opties",
         "fpsLimiter": "FPS limiet",
-        "borderless": "Grensloos",
+        "borderless": "Randloos",
         "stretch": "Afbeelding Uitrekken"
       }
     },
@@ -268,10 +268,10 @@
       "legendary-version": "Legendary Versie: "
     },
     "placeholder": {
-      "alt-legendary-bin": "Gebruik built-in Legendary binary...",
+      "alt-legendary-bin": "Ingebouwde Legendary-binary wordt gebruikt...",
       "egs-prefix": "Prefix waar EGS is geïnstalleerd",
-      "prefered_language": "2-char of 4-char code (i.e.: \"fr\" of \"pt-BR\")",
-      "alt-aurelia-bin": "Gebruik built-in Aurelia binary..."
+      "prefered_language": "Code van 2 of 4 tekens (bijv. \"fr\" of \"pt-BR\")",
+      "alt-aurelia-bin": "Ingebouwde Aurelia-binary wordt gebruikt..."
     },
     "platforms": {
       "linux": "Linux",
@@ -279,8 +279,8 @@
       "win": "Windows",
       "browser": "Browser"
     },
-    "please-wait": "Een ogenblik geduld aub....",
-    "progress": "Bezig",
+    "please-wait": "Een ogenblik geduld aub...",
+    "progress": "Voortgang",
     "queue": {
       "label": {
         "downloading": "Aan het Downloaden",
@@ -292,16 +292,16 @@
     "Recent": "Recentelijk Gespeeld",
     "search": "Zoeken naar Spelletjes",
     "setting": {
-      "adddesktopshortcuts": "Bureaublad snelkoppelingen automatish toevoegen",
-      "addgamestostartmenu": "Spellen automatish toevoegen aan startmenu",
-      "addgamestosteam": "Automatisch Steam spelletjes toevoegen",
+      "adddesktopshortcuts": "Bureaublad snelkoppelingen automatisch toevoegen",
+      "addgamestostartmenu": "Spellen automatisch toevoegen aan startmenu",
+      "addgamestosteam": "Spellen automatisch aan Steam toevoegen",
       "alt-gogdl-bin": "Kies een Alternatief GOGDL Binary om te gebruiken",
       "alt-legendary-bin": "Kies een Alternatief Legendary Binary",
-      "autodxvk": "Automatisch installeren/updated van DXVK op Prefix",
+      "autodxvk": "Automatisch installeren/updaten van DXVK op Prefix",
       "autosync": "Automatisch Synchroniseren van saves",
-      "autovkd3d": "Automatisch installeren/updated van VKD3D op Prefix",
+      "autovkd3d": "Automatisch installeren/updaten van VKD3D op Prefix",
       "change-target-exe": "Selecteer een alternatieve EXE om uit te voeren",
-      "customWineProton": "Aangepaste wijn- of protonpaden",
+      "customWineProton": "Aangepaste Wine- of Proton-paden",
       "default-install-path": "Standaard installatie pad",
       "discordRPC": "\"Discord Rich Presence\" inschakelen",
       "download-no-https": "Download spelletjes zonder HTTPS (handig voor CDNs bijv. LanCache)",
@@ -354,11 +354,11 @@
           },
           "done": {
             "content": "Geüploadt naar {{url}} (URL gekopieerd naar jouw klembord)",
-            "title": "Upload voldaan"
+            "title": "Upload voltooid"
           },
           "error": {
             "content": "Logboek-bestand uploaden gefaald. Bekijk Zero's algemene logboeken voor details",
-            "title": "Upload gefaald"
+            "title": "Upload mislukt"
           },
           "header": "Geüploadde logboek-bestanden",
           "hours-ago": "Geüpload {{hoursAgo, relativetime(hours)}}",
@@ -376,7 +376,7 @@
           "app": "Algemene Zero logboek",
           "game-log": "Game logboek van {{gameTitle}}",
           "gog": "GOG logboek",
-          "legendary": "Epic Games / Legendarisch logboek",
+          "legendary": "Epic Games / Legendary logboek",
           "nile": "Amazon / Nile logboek",
           "zoom": "Zoom logboek"
         },
@@ -398,7 +398,7 @@
         "title": "Voer EXE uit op Prefix"
       },
       "savefolder": {
-        "not-found": "Save mapje niet gevonden, selecteer het handmatig a.u.b. (klik om opnieuw te proberen)",
+        "not-found": "Save-map niet gevonden, selecteer deze handmatig a.u.b. (klik om opnieuw te proberen)",
         "placeholder": "Selecteer de exacte spel-opslagmap",
         "warning": "Dubbelcheck of het pad correct is a.u.b. (klik om opnieuw te proberen)"
       },
@@ -412,13 +412,13 @@
       "disable_logs": "Logboeken Uitschakelen",
       "addgamestoapplications": "Voeg spellen automatisch toe aan applicaties",
       "showMetalOverlay": "Statistieken-overlay Weergeven",
-      "autodxvknvapi": "Automatisch installeren/updated van DXVK-NVAPI op Prefix",
+      "autodxvknvapi": "Automatisch installeren/updaten van DXVK-NVAPI op Prefix",
       "msync": "Msync inschakelen",
       "gamescope": {
         "enableUpscaling": "Zet Upscaling aan",
         "enableLimiter": "Zet FPS limiteerder aan",
         "enableForceGrabCursor": "Schakel Force Grab Cursor in",
-        "missingMsg": "We konden gamescope niet vinden op het PAD. Installeer het of voeg het toe aan het PAD.",
+        "missingMsg": "We konden gamescope niet vinden in PATH. Installeer het of voeg het toe aan PATH.",
         "warningFlatpak": "We konden geen compatibele versie vinden van Gamescope. Installeer Gamescope's flatpak-pakketje met runtime  {{runtimeVersion}} en herstart Zero.",
         "enableHDR": "HDR inschakelen"
       },
@@ -441,7 +441,7 @@
       },
       "disablePlaytimeSync": "Schakel speeltijd synchronisatie uit",
       "experimental_features": {
-        "cometSupport": "Ondersteunt door Comet",
+        "cometSupport": "Ondersteuning voor Comet",
         "enableHelp": "Hulpcomponent"
       },
       "show_valve_proton": {
@@ -456,22 +456,19 @@
         "wine_selector_warning": "Valve versies van Proton worden standaard genegeerd, schakel ze in onder Geavanceerde globale instellingen"
       },
       "no-tray-icon": "Systeemvak Icoontje verbergen (vereist herstart)",
-      "scripts": "Scripts:",
+      "scripts": "Scripts",
       "verboseLogs": {
-        "description": "Breedsprakige logboeken inschakelen"
+        "description": "Uitgebreide logboeken inschakelen"
       },
       "wineWayland": "Schakel Wine-Wayland in (Experimenteel) (Wine versie moet het ondersteunen)",
       "WoW64": "Schakel WoW64 in (Experimenteel)",
-      "advertiseAvxForRosetta": "Adverteer AVX voor Rosetta",
+      "advertiseAvxForRosetta": "Meld AVX voor Rosetta",
       "disableUMU": "Umu uitschakelen",
       "download-proton-steam": "Download GE-Proton naar de Steam map",
       "dxfpslimit": "Limiteer DirectX Games FPS",
       "disable_gog_presence": "Schakel GOG Presence updates uit",
-      "steamRuntime": {
-        "noRuntimeOption": "None"
-      },
       "tools": {
-        "open": "Open de",
+        "open": "Openen",
         "selectExe": "Selecteer EXE"
       },
       "alt-aurelia-bin": "Kies een Alternatief Aurelia Binary",
@@ -494,7 +491,7 @@
       },
       "gameMode": {
         "eacRuntimeEnabled": {
-          "message": "The EAC runtime is ingeschakeld, maar zal niet correct funtioneren zonder GameMode. Wil je de EAC Runtime en GameMode uitschakelen?",
+          "message": "De EAC runtime is ingeschakeld, maar zal niet correct functioneren zonder GameMode. Wil je de EAC Runtime en GameMode uitschakelen?",
           "title": "EAC runtime ingeschakeld"
         }
       },
@@ -512,7 +509,7 @@
       },
       "open-config-file": "Open Config Bestand",
       "saves": {
-        "gog_linux_native_warning": "Linux-inheemse spellen ondersteunen GOG's Cloudopslag functie niet. Gebruik de Windows versie in plaats daarvan.",
+        "gog_linux_native_warning": "Native Linux-spellen ondersteunen GOG's Cloudopslag functie niet. Gebruik de Windows versie in plaats daarvan.",
         "not_supported": "Dit spel ondersteunt Cloudopslag niet."
       },
       "advanced": {
@@ -522,7 +519,7 @@
           "help10": "Zero configuratie",
           "help3": "Legendary bibliotheekinfo (lijst van spellen, installatieinfo, spelinformatie)",
           "help2": "Spelinformatie van derde partijen (scores, steam compatibiliteit, howlongtobeat, pcgamingwiki, applegamingwiki)",
-          "help4": "GOG bibliotheekinformatie (lijst van spellen, installatiedialoog info, Api info -bijvb: benodigdheden-)",
+          "help4": "GOG bibliotheekinformatie (lijst van spellen, installatiedialoog info, API-info zoals systeemvereisten)",
           "help5": "Amazon bibliotheek info (lijst van spellen, installatiedialoog info)",
           "help6": "Dit zal NIET verwijderen:",
           "help7": "Winkellogin",
@@ -533,22 +530,22 @@
           "clearCache": "Cache Leegmaken"
         },
         "resetApp": {
-          "help": "Dit zal alle Instellingen en Cache verwijderen, maar niet je Geïnstalleerde spellen of Epic-gegevens."
+          "help": "Dit verwijdert alle instellingen en de cache, maar niet je geïnstalleerde spellen of winkellogins. Zero start daarna opnieuw op."
         }
       },
       "systemInformation": {
-        "systemModel": "Systeemmodel:",
+        "systemModel": "Systeemmodel",
         "copyToClipboard": "Kopiëren naar klembord",
         "gpuDriver": "Stuurprogramma: {{driverVersion}}",
         "os": "Besturingssysteem",
-        "memory": "Geheugen:",
-        "gpu": "GPU:",
-        "cpu": "CPU:",
+        "memory": "Geheugen",
+        "gpu": "GPU",
+        "cpu": "CPU",
         "osVersion": "Versie {{versionNumber}}",
         "osNameFlatpak": "{{osName}} (in Flatpak)"
       },
       "offline": {
-        "warning": "Dit spel staat offline modus niet expiciet toe, zet dit aan op eigen risico. Het spel werkt mogelijk niet."
+        "warning": "Dit spel staat offline modus niet expliciet toe, zet dit aan op eigen risico. Het spel werkt mogelijk niet."
       },
       "custom_css": {
         "title": "Aangepaste CSS Stijl"
@@ -573,7 +570,7 @@
       "installing": "Installeren",
       "logging": "Aan het inloggen...",
       "processing": "Bestanden aan het verwerken, een ogenblik geduld a.u.b.",
-      "preparing_login": "Inloggen Voorbereiden...",
+      "preparing_login": "Inloggen voorbereiden...",
       "installed": "Geïnstalleerd"
     },
     "stores": "Winkels",
@@ -600,25 +597,25 @@
       "add": "Voeg toe"
     },
     "userselector": {
-      "logging_out": "Uit aan het loggen",
+      "logging_out": "Bezig met uitloggen",
       "logout": "Uitloggen",
       "quit": "Sluiten",
       "cancel": "Annuleer",
-      "quitMessage": "weet u zeker dat u wil uitloggen?"
+      "quitMessage": "Weet je zeker dat je wilt afsluiten?"
     },
     "webview": {
       "controls": {
         "back": "Ga terug",
         "forward": "Ga voorwaards",
         "openInBrowser": "Openen in de browser",
-        "reload": "Herlaad pagina"
+        "reload": "Pagina herladen"
       }
     },
     "wine": {
       "actions": "Actie",
       "manager": {
         "not-found": "Geen Wine versies gevonden. Klik a.u.b. op het ververs-icoontje om het opnieuw te proberen.",
-        "unzipping": "Aan het uitpakken",
+        "unzipping": "Uitpakken",
         "settings": "Instellingen"
       },
       "release": "Datum van Uitgave",
@@ -647,7 +644,7 @@
       "delete-question": "Als u doorgaat zal u deze categorie permanent verwijderen en het ontkoppelen van alle games. Wilt u doorgaan?"
     },
     "window": {
-      "close": "Sluit",
+      "close": "Sluiten",
       "restore": "Herstel venster",
       "maximize": "Maximaliseer venster",
       "minimize": "Minimaliseer venster"
@@ -676,9 +673,9 @@
           "intro": "Dat was 't! Geniet van je spellen en veel plezier!"
         },
         "gameCard": "Linker-Klik op het spel om te navigeren naar de game-pagina om details weer te geven en instellingen te wijzigen of Rechter-Klik om het context-menu te openen.",
-        "search": "Gebruik de Zoekbalk om te zoeken naar jouw spelletjes.",
+        "search": "Gebruik de Zoekbalk om te zoeken naar jouw spellen.",
         "welcome": {
-          "intro": "Welkom bij de Zero Bibliotheek! Dit is waar je al je spelletjes van verschillende winkels kan zien."
+          "intro": "Welkom bij de Zero Bibliotheek! Dit is waar je al je spellen van verschillende winkels kan zien."
         }
       },
       "next": "Volgende",
@@ -694,7 +691,7 @@
       "startTour": "Begin de Tour"
     },
     "wineExplanation": {
-      "proton-ge": "GE-Proton is een Proton variant gemaakt door Glorious Eggrol. Het is bedoelt in gebruikt te worden met de umu launcher (standaard in Zero)."
+      "proton-ge": "GE-Proton is een Proton variant gemaakt door Glorious Eggroll. Het is bedoeld om gebruikt te worden met de umu launcher (standaard in Zero)."
     },
     "launch": {
       "options": "Opstartopties..."
@@ -703,19 +700,19 @@
       "filters": {
         "ageRatingAll": "Allemaal"
       },
-      "sidebar": "Details",
+      "sidebar": "Gratis games & aanbiedingen",
       "tabs": {
         "label": "Winkel"
       },
-      "titleMulti": "Details"
+      "titleMulti": "Gratis games & aanbiedingen"
     },
     "steamgriddb": {
       "error": {
         "no-games": "Geen spellen gevonden",
-        "no-grids": "Geen Log was gevonden voor dit spel"
+        "no-grids": "Geen covers gevonden voor dit spel."
       },
       "picker": {
-        "search": "Spelen zoeken"
+        "search": "Spel zoeken"
       }
     },
     "console": {
@@ -729,9 +726,9 @@
         "title": "Update annuleren"
       },
       "install": {
-        "wineLoading": "Loading",
+        "wineLoading": "Laden…",
         "path": "Installeer op",
-        "wineMissing": "Geen pad geselecteerd"
+        "wineMissing": "Niet geselecteerd"
       }
     },
     "next": "Volgende",
@@ -744,12 +741,12 @@
         "sync": "Synchroniseren"
       },
       "column": {
-        "file": "Filter"
+        "file": "File"
       },
       "never": "Nooit"
     },
     "import-export": {
-      "close": "sluit",
+      "close": "Sluiten",
       "next": "Volgende",
       "stage": {
         "credentials": "Winkellogin",
@@ -765,20 +762,20 @@
         "title": "Winkellogin"
       },
       "step6": {
-        "wine-downloadable": "Download",
-        "wine-unavailable": "Geen DLC beschikbaar"
+        "wine-downloadable": "Te downloaden",
+        "wine-unavailable": "Niet beschikbaar"
       },
       "steps": {
         "credentials": "Winkellogin",
         "done": "Klaar",
         "global-settings": "Algemene instellingen"
       },
-      "wine-versions": "Wine Versie"
+      "wine-versions": "Wine-versies"
     },
-    "uncategorized": "Niet Gecategoriseerd",
+    "uncategorized": "Zonder categorie",
     "zoom": {
       "collections": {
-        "close": "Sluit",
+        "close": "Sluiten",
         "extrasGroup": "Extra"
       }
     }
@@ -795,18 +792,18 @@
       "move": {
         "message": "Dit kan lang duren, weet u het zeker?",
         "path": "Selecteer de locatie waarnaar u het wilt verplaatsen",
-        "title": "Spel installatie verplaatsen",
+        "title": "Spelinstallatie verplaatsen",
         "steam-warning": "Weet dat dit lang kan duren. Steam moet gesloten zijn tijdens de verplaatsing.",
         "steam-duplicate": {
           "keep-destination": "Behoud kopie van de bestemming",
           "keep-source": "Behoud huidige kopie",
-          "message": "{{game}} is al geïnstalleerd in de bestemmingbibliotheek:\n{{destination}}\n\nWelke kopie wil je behouden? De andere zal worden verwijderd.",
+          "message": "{{game}} is al geïnstalleerd in de doelbibliotheek:\n{{destination}}\n\nWelke kopie wil je behouden? De andere zal worden verwijderd.",
           "title": "Game is al geïnstalleerd"
         },
         "steam-source": "Huidige locatie",
         "steam-confirm": "Verplaatsen",
         "steam-destination": "Bestemming",
-        "steam-close": "Sluit Steam als het actief is. Het start alleen opnieuw op als het al open was.",
+        "steam-close": "Sluit Steam als het actief is. Het start alleen opnieuw op als het actief was.",
         "steam-no-destination": "Er is geen andere Steambibliotheek om deze game naar te verplaatsen. Voeg eerst een schijf in Steam toe."
       },
       "no": "NEE",
@@ -827,21 +824,21 @@
       "stopInstall": {
         "keepInstalling": "Doorgaan met installeren",
         "message": "Bewaar de bestanden die zijn gedownload om later te hervatten, of verwijder ze voor meer opslagruimte.",
-        "title": "Installeren stoppen?",
-        "removeFromQueue": "Verwijder van wachtrij",
-        "titleQueued": "Verwijder van wachtrij",
-        "messageQueued": "Er is nog niks gedownload, dus het verwijderen uit de wachtrij zal niks verwijderen.",
+        "title": "Installatie stoppen?",
+        "removeFromQueue": "Uit wachtrij verwijderen",
+        "titleQueued": "Uit wachtrij verwijderen?",
+        "messageQueued": "Er is nog niets gedownload, dus het verwijderen uit de wachtrij zal niets verwijderen.",
         "stopDeleteFiles": "Stop en verwijder bestanden",
         "stopKeepFiles": "Stop en behoud bestanden"
       },
       "uninstall": {
         "message": "Wilt u {{title}} verwijderen?",
-        "settingcheckbox": "Herstel instellingen en verwijder log{{newLine}}Let op: Dit kan niet ongedaan gemaakt worden. Elke aangepaste instelling wordt vergeten en logboek zal verwijderd worden.",
+        "settingcheckbox": "Wis instellingen en verwijder log{{newLine}}Let op: Dit kan niet ongedaan gemaakt worden. Elke aangepaste instelling wordt vergeten en logboek zal verwijderd worden.",
         "title": "Verwijderen",
-        "prefix_warning": "Het Wine-voorvoegsel voor dit spel is het standaardvoorvoegsel. Als u het echt wilt verwijderen, moet u dit handmatig doen.",
-        "dlc": "Wilt u deze \"{{title}}\" DLC verwijderen?",
-        "cannotUninstallEpic": "Epic Games kan niet verwijderd worden wanneer een ander Epic spel wordt geïnstalleerd.",
-        "gameIsRunning": "{{title}} draait. Sluit het programma om het te verwijderen."
+        "prefix_warning": "De Wine-prefix voor dit spel is de standaardprefix. Als u deze echt wilt verwijderen, moet u dit handmatig doen.",
+        "dlc": "Wilt u de DLC \"{{title}}\" verwijderen?",
+        "cannotUninstallEpic": "Epic-spellen kunnen niet verwijderd worden terwijl een ander Epic-spel wordt geïnstalleerd.",
+        "gameIsRunning": "{{title}} is actief. Sluit het spel om het te verwijderen."
       },
       "update": {
         "message": "Dit spel heeft een update, update nu toepassen?",
@@ -849,25 +846,25 @@
       },
       "wineprefix": "Selecteer de map WinePrefix",
       "yes": "JA",
-      "close": "Sluit",
+      "close": "Sluiten",
       "offline_warning": {
-        "message": "Dit spel zal waarschijnlijk niet werken zonder internetverbinding. Wil je toch proberen te spelen ?",
-        "playAnyway": "Toch spelen?",
-        "title": "Geen Internetverbinding"
+        "message": "Dit spel werkt mogelijk niet goed zonder internetverbinding. Wil je toch spelen?",
+        "playAnyway": "Toch spelen",
+        "title": "Waarschuwing: offline"
       },
       "selectLaunchOption": {
-        "title": "Selecteer lanceeroptie ({{seconds}})",
+        "title": "Selecteer startoptie ({{seconds}}s)",
         "body": "Selecteer een startoptie voor dit spel (dit kan later aangepast worden bij de spelinstellingen):"
       },
       "sync": {
-        "force_download_warning": "Lokale spelbestanden worden verwijderd. Wilt u doorgaan?",
-        "force_upload_warning": "Cloudbestanden zullen overschreven worden. Wilt u doorgaan?"
+        "force_download_warning": "Lokale opgeslagen spellen worden verwijderd. Wilt u doorgaan?",
+        "force_upload_warning": "Opgeslagen spellen in de cloud worden overschreven. Wilt u doorgaan?"
       },
       "cancel": "Annuleren"
     },
     "button": {
       "add_to_favourites": "Voeg toe aan favorieten",
-      "cancel": "Pauzeren/Annuleren",
+      "cancel": "Annuleren",
       "continue": "Ga verder met downloaden",
       "finish": "Gereed",
       "force_update": "Forceer update indien beschikbaar",
@@ -877,33 +874,33 @@
       "install": "Installeren",
       "no-path-selected": "Geen pad geselecteerd",
       "queue": {
-        "remove": "Verwijder van wachtrij"
+        "remove": "Uit wachtrij verwijderen"
       },
       "remove_from_favourites": "Verwijder uit favorieten",
       "remove_from_recent": "Verwijder uit recent",
-      "running-setup": "Installeerder uit aan het voeren...",
+      "running-setup": "Installatieprogramma wordt uitgevoerd...",
       "sideload": {
         "edit": "Bewerk app/game"
       },
-      "unhide_game": "Zet Game terug",
+      "unhide_game": "Spel weer tonen",
       "uninstall": "Verwijderen",
       "changelog": "Toon Changelog",
       "browse_files": "Blader door Bestanden",
-      "browse_wine_prefix": "Blader Wineprefix",
+      "browse_wine_prefix": "Blader door Wine-prefix",
       "play": "Spelen",
       "edit-game": "Bewerk game",
       "favourite": "Voeg toe aan favorieten",
       "unfavourite": "Verwijder uit favorieten",
       "backToLibrary": "Terug naar Bibliotheek",
-      "steamStore": "Open de Steampagina",
+      "steamStore": "Steam-pagina openen",
       "next": "Volgende",
       "skip-installer": {
         "title": "Overslaan",
-        "subtitle": "Ik heb al een uitvoerbaar gamebestand die ik uit kan voeren om de game te spelen"
+        "subtitle": "Ik heb al een uitvoerbaar bestand waarmee ik het spel kan starten"
       },
       "run-installer": {
-        "subtitle": "De game bevat een installeerder die eerst uitgevoerd moet worden voor het spelen",
-        "title": "Voer installeerder uit"
+        "subtitle": "Het spel bevat een installatieprogramma dat ik eerst moet uitvoeren voordat ik kan spelen",
+        "title": "Installatieprogramma uitvoeren"
       },
       "skip-waiting": "Sla het wachten over"
     },
@@ -912,60 +909,59 @@
     "enabled": "Ingeschakeld",
     "game": {
       "downloadSize": "Downloadgrootte",
-      "firstPlayed": "Eerst gespeeld",
-      "installSize": "Installatie grootte",
+      "firstPlayed": "Voor het eerst gespeeld",
+      "installSize": "Installatiegrootte",
       "language": "Taal",
       "lastPlayed": "Laatst gespeeld",
       "neverPlayed": "Nooit",
-      "platform": "Selecteer platformversie om te installeren",
-      "requirements": "Systeembenodigdheden",
-      "totalPlayed": "Tijd gespeeld",
+      "platform": "Selecteer de platformversie om te installeren",
+      "requirements": "Systeemvereisten",
+      "totalPlayed": "Speeltijd",
       "branch": {
         "select": "Selecteer bètakanaal",
-        "password": "Ze wachtwoord voor privékanaal",
-        "setPrivateBranchPassword": "Zet wachtwoord voor privékanaal"
+        "password": "Stel wachtwoord in voor privékanaal",
+        "setPrivateBranchPassword": "Stel wachtwoord in voor privékanaal"
       },
       "builds": {
         "version": "Versie",
-        "toggle": "Behoud het spel op de specifieke versie",
+        "toggle": "Behoud het spel op een specifieke versie",
         "buildsSelector": "Selecteer spelversie"
       },
-      "modify": "Pas installatie aan",
+      "modify": "Installatie aanpassen",
       "changelogFor": "Changelog van {{gameTitle}}",
-      "tabs": "Game-informatie",
+      "tabs": "Spelinformatie",
       "hoursPlayedShort": "{{hours}} uren",
       "about": "Over",
-      "appLogoAlt": "Zero Game Launcher",
-      "installation": "Installatie stoppen",
-      "backgroundAlt": "{{title}} kunstwerk",
-      "openStorePage": "Open de gamepagina",
-      "screenshotAlt": "{{title}} schermafbeelding {{index}}",
+      "installation": "Installatie",
+      "backgroundAlt": "Achtergrond van {{title}}",
+      "openStorePage": "Open de spelpagina",
+      "screenshotAlt": "Schermafbeelding {{index}} van {{title}}",
       "screenshots": "Schermafbeeldingen",
       "showLess": "Laat minder zien",
       "showMore": "Laat meer zien"
     },
     "gamecard": {
-      "moving": "Aan het verplaatsen",
-      "repairing": "Aan het repareren"
+      "moving": "Verplaatsen",
+      "repairing": "Repareren"
     },
     "generic": {
-      "noDescription": "geen beschrijving beschikbaar"
+      "noDescription": "Geen beschrijving beschikbaar"
     },
     "hours": "Uren",
     "how-long-to-beat": {
-      "main-plus-extras": "Hoofd + Extra's",
+      "main-plus-extras": "Hoofdverhaal + extra's",
       "main-story": "Hoofdverhaal"
     },
     "info": {
-      "canRunOffline": "Internetverbinding Verplicht",
+      "canRunOffline": "Internetverbinding vereist",
       "installedPlatform": "Geïnstalleerd platform",
       "path": "Installatie pad",
       "size": "Grootte",
-      "syncsaves": "Synchroniseer saves",
+      "syncsaves": "Opgeslagen spellen synchroniseren",
       "version": "Versie",
       "clickToOpen": "Klik om te openen",
-      "game-scores": "Spelscores",
-      "protondb-compatibility-info": "Proton-compatibiliteitslaag",
+      "game-scores": "Spelbeoordelingen",
+      "protondb-compatibility-info": "Proton-compatibiliteitsniveau",
       "steamdeck-compatibility-info": "SteamDeck-compatibiliteit",
       "third-party-app": "Beheerder van derden",
       "steamdeck": {
@@ -976,11 +972,11 @@
       },
       "developer": "Ontwikkelaar",
       "dlc": {
-        "enabled": "Ingeschakeld — klik om het uit te schakelen",
-        "notBought": "Geen eigenaar",
-        "disabled": "Uitgeschakeld — klik om het in te schakelen"
+        "enabled": "Ingeschakeld. Klik om uit te schakelen",
+        "notBought": "Niet in bezit",
+        "disabled": "Uitgeschakeld. Klik om in te schakelen"
       },
-      "scoreNotAvailable": "Geen DLC beschikbaar"
+      "scoreNotAvailable": "Niet beschikbaar"
     },
     "install": {
       "disk-space-left": "Beschikbare ruimte",
@@ -988,20 +984,20 @@
       "path": "Selecteer installatiepad",
       "path-not-writtable": "Waarschuwing: pad mogelijk niet schrijfbaar.",
       "space-after-install": "Na installatie",
-      "wineversion": "Wine versie",
+      "wineversion": "Wine-versie",
       "anticheat-warning": {
         "cancel": "Nee",
-        "title": "Anticheat geblokkeerd/stuk",
+        "title": "Anticheat werkt niet/geweigerd",
         "install_anyway": "Ja (Ik begrijp dat de multiplayeronderdelen niet zullen werken)",
-        "multiplayer_message": "De anticheatondersteuning is kapot of verworpen. Het spel opent mogelijks wel, maal multiplayeronderdelen werken niet. Toch installeren?"
+        "multiplayer_message": "De anticheat-ondersteuning werkt niet of is geweigerd. Het spel start mogelijk wel, maar de multiplayerfuncties werken niet. Toch installeren?"
       },
-      "flatpak-path-not-writtable": "Fout: Sandboxtoegang werd niet toegestaan naar dit pad, er zal data verloren gaan.",
-      "free": "gratis",
-      "steam-no-libraries": "Geen Steambibliotheek mappen gevonden — voeg eerst een schijf toe in Steam.",
-      "steam-path": "Installeerpad (Steambibliotheek)",
-      "linux-arm-native-warning": "Native Linux games zijn gemaakt voor x86_64 en vereisen een emulator, zoals FEX, om te spelen op ARM-architectuur. De Windows versie installeren wordt aangeraden.",
+      "flatpak-path-not-writtable": "Fout: de sandbox heeft geen toegang tot dit pad, er gaan gegevens verloren.",
+      "free": "vrij",
+      "steam-no-libraries": "Geen mappen van de Steam-bibliotheek gevonden. Voeg eerst een schijf toe in Steam.",
+      "steam-path": "Installatiepad (Steam-bibliotheek)",
+      "linux-arm-native-warning": "Native Linux-spellen zijn gemaakt voor x86_64 en hebben een emulator zoals FEX nodig om op ARM te draaien. De Windows-versie installeren wordt aangeraden.",
       "tabs": {
-        "installation": "Installatie stoppen",
+        "installation": "Installatie",
         "ariaLabel": "Installatieonderdelen",
         "components": "Componenten"
       },
@@ -1019,25 +1015,25 @@
         "stop": "Aan het spelen (Stoppen)"
       },
       "saves": {
-        "syncing": "Saves synchroniseren"
+        "syncing": "Opgeslagen spellen synchroniseren"
       },
-      "launching": "Lancering",
-      "winetricks": "Winetricks Paketten aan het installeren",
-      "redist": "Herverdelers installeren"
+      "launching": "Wordt gestart",
+      "winetricks": "Winetricks-pakketten installeren",
+      "redist": "Herdistribueerbare onderdelen installeren"
     },
     "not_logged_in": {
-      "epic": "Je bent niet ingelogd met een Epic account in Zero. Gebruik de winkel pagina NIET om in te loggen, maar druk op de volgende knop:",
-      "gog": "Je bent niet ingelogd met een GOG account in Zero. Gebruik de winkel pagina NIET om in te loggen, maar druk op de volgende knop:",
+      "epic": "Je bent niet ingelogd met een Epic-account in Zero. Gebruik niet de winkelpagina om in te loggen, maar klik op de volgende knop:",
+      "gog": "Je bent niet ingelogd met een GOG-account in Zero. Gebruik niet de winkelpagina om in te loggen, maar klik op de volgende knop:",
       "title": "Je bent NIET ingelogd",
-      "zoom": "Je bent niet ingelogd met een Zoom account in Zero. Gebruik de winkelpagina NIET om in te loggen, maar druk op deze knop:"
+      "zoom": "Je bent niet ingelogd met een Zoom-account in Zero. Gebruik niet de winkelpagina om in te loggen, maar klik op de volgende knop:"
     },
-    "report_problem": "Rapporteer een probleem met deze game",
+    "report_problem": "Meld een probleem met het uitvoeren van dit spel",
     "sdl": {
       "title": "Selecteer componenten om te installeren"
     },
     "setting": {
       "warn-use-shared-wine-config": "Gebruik deze optie alleen als je weet wat je doet.<br/>Dezelfde prefix gebruiken voor meerdere games kan problemen veroorzaken als afhankelijkheden niet compatibel zijn.",
-      "show-wine-settings": "Bekijk Wine instellingen"
+      "show-wine-settings": "Wine-instellingen tonen"
     },
     "sideload": {
       "field": {
@@ -1045,25 +1041,25 @@
       },
       "info": {
         "exe": "Selecteer uitvoerbaar bestand",
-        "title": "Game/App Titel",
-        "fullscreen": "Start volledig scherm (F11 om af te sluiten)",
+        "title": "Titel van spel/app",
+        "fullscreen": "Starten op volledig scherm (F11 om af te sluiten)",
         "useragent": "Aangepaste User Agent"
       },
       "placeholder": {
-        "image": "Plak een foto URL hier",
-        "title": "Voeg een titel toe aan jouw Game/App",
-        "url": "Plak hier de game-URL",
-        "useragent": "Schrijf een aangepaste user agent hier om te gebruiken in deze browser applicatie/game"
+        "image": "Plak de URL van een afbeelding of kies er een op je computer",
+        "title": "Voeg een titel toe aan je spel/app",
+        "url": "Plak hier de URL van het spel",
+        "useragent": "Schrijf hier een aangepaste user agent voor deze browser-app of dit browserspel"
       },
       "step": {
-        "compat": "Compatibiliteit controleren",
-        "finish": "Gereed",
-        "install": "Installatie stoppen",
-        "install-desc": "Voer installeerder uit"
+        "compat": "Compatibiliteit",
+        "finish": "Voltooien",
+        "install": "Installatie",
+        "install-desc": "Installatieprogramma uitvoeren"
       },
       "presets": {
         "step": {
-          "install": "Installatie stoppen"
+          "install": "Installatie"
         },
         "closing": {
           "cancel": "Doorgaan met installeren"
@@ -1073,7 +1069,7 @@
         },
         "cancel": "Annuleren",
         "installed": "Geïnstalleerd",
-        "add": "Voeg toe"
+        "add": "Toevoegen"
       },
       "advanced": {
         "title": "Geavanceerd"
@@ -1083,7 +1079,7 @@
       "recommended": "Aanbevolen"
     },
     "status": {
-      "gameNotAvailable": "Game niet beschikbaar",
+      "gameNotAvailable": "Spel niet beschikbaar",
       "hasUpdates": "Nieuwe versie beschikbaar!",
       "installed": "Geïnstalleerd",
       "installing": "Installeren",
@@ -1094,35 +1090,35 @@
       "processing": "Bestanden aan het verwerken, een ogenblik geduld a.u.b.",
       "queued": "In wachtrij",
       "reparing": "Spel aan het repareren, even geduld",
-      "this-game-uses-third-party": "Deze game gebruikt een launcher van een derde partij en is nog niet beschikbaar",
+      "this-game-uses-third-party": "Dit spel gebruikt een launcher van een derde partij en wordt nog niet ondersteund",
       "totalDownloaded": "Totaal gedownload",
-      "uninstalling": "Aan het verwijderen",
-      "updating": "Spel aan het updaten",
-      "playing": "Spelen",
-      "syncingSaves": "Saves synchroniseren",
-      "launching": "Lancering",
+      "uninstalling": "Verwijderen",
+      "updating": "Spel bijwerken",
+      "playing": "Aan het spelen",
+      "syncingSaves": "Opgeslagen spellen synchroniseren",
+      "launching": "Wordt gestart",
       "downloading": "Downloaden",
-      "extracting": "Extraheren",
-      "gog-goodie": "Deze game lijkt niet te kunnen worden geïnstalleerd. Controleer downloadbare inhoud op https://gog.com/account",
+      "extracting": "Uitpakken",
+      "gog-goodie": "Dit spel lijkt niet te kunnen worden geïnstalleerd. Controleer downloadbare inhoud op https://gog.com/account",
       "goodie": "Niet installeerbaar",
-      "redist": "Herverdelers installeren {{redist}}",
-      "winetricks": "Winetricks verbeteringen toepassen",
+      "redist": "Herdistribueerbare onderdelen installeren ({{redist}})",
+      "winetricks": "Winetricks-oplossingen toepassen",
       "importing": "Importeren",
       "unavailable": "Niet beschikbaar",
-      "moving-short": "Aan het verplaatsen"
+      "moving-short": "Verplaatsen"
     },
     "submenu": {
       "addShortcut": "Snelkoppeling toevoegen",
-      "addToSteam": "Voeg toe aan Steam",
+      "addToSteam": "Toevoegen aan Steam",
       "change": "Wijzig installatiepad",
       "disableEosOverlay": "Schakel EOS Overlay uit",
       "enableEosOverlay": "Schakel EOS Overlay in",
       "move": "Spel verplaatsen",
       "protondb": "Compatibiliteit controleren",
-      "removeFromSteam": "Verwijder uit Steam",
+      "removeFromSteam": "Verwijderen uit Steam",
       "removeShortcut": "Verwijder snelkoppelingen",
       "settings": "Instellingen",
-      "store": "Winkel",
+      "store": "Winkelpagina",
       "verify": "Verifiëren en repareren",
       "logs": "Logboeken",
       "categories": "Categorieën"
@@ -1130,7 +1126,7 @@
     "help": {
       "cloud_save_unsupported": "Deze game ondersteunt geen opslag in de cloud. Deze informatie wordt verstrekt door de game-ontwikkelaars. Sommige games implementeren hun eigen cloudopslagsysteem.",
       "content": {
-        "gamePage": "Toon alle game details en acties. Gebruik het \"3 dot\" menu voor meer opties."
+        "gamePage": "Toon alle speldetails en acties. Gebruik het menu met de 3 puntjes voor meer opties."
       },
       "title": {
         "gamePage": "Gamepagina"
@@ -1138,76 +1134,76 @@
     },
     "modifyInstall": {
       "redMod": {
-        "collapsible": "REDmod Intergratie",
+        "collapsible": "REDmod-integratie",
         "enable": "Mods inschakelen"
       },
-      "versionCollapsable": "Game Versie",
-      "nodlcs": "Geen DLC beschikbaar"
+      "versionCollapsable": "Spelversie",
+      "nodlcs": "Geen DLC's beschikbaar"
     },
     "third-party-managed": {
-      "header": "Dit spel wordt beheerd door een third-party applicatie",
-      "notice1": "Het volgende spel wordt beheerd door een third-party applicatie: \"{{application_name}}\"",
-      "notice2": "Nadat je op installeren hebt geklikt zal Zero de applicatie starten om het installatieproces te voltooien"
+      "header": "Dit spel wordt beheerd door een applicatie van derden",
+      "notice1": "Dit spel wordt beheerd door een applicatie van derden: \"{{application_name}}\"",
+      "notice2": "Nadat je op Installeren hebt geklikt zal Zero de applicatie starten om het installatieproces te voltooien"
     },
-    "Open": "Open de",
+    "Open": "Openen",
     "queue": {
       "label": {
-        "pause": "Downloaden pauzeren",
-        "resume": "Downloaden hervatten"
+        "pause": "Download pauzeren",
+        "resume": "Download hervatten"
       }
     },
-    "wikiLink": "Belangrijke informatie over dit spel, lees dit:&nbsp;<1>Open pagina</1>",
+    "wikiLink": "Belangrijke informatie over dit spel, lees dit:&nbsp;<1>Pagina openen</1>",
     "edit-game": {
       "placeholder": {
-        "image": "Plak een foto URL hier"
+        "image": "Plak de URL van een afbeelding"
       },
-      "title": "Bewerk game",
+      "title": "Spel bewerken",
       "sgdb": {
-        "no-key-prefix": "Om SteamGridDB te zoeken voor cover art, voeg hier een API-sleutel toe",
+        "no-key-prefix": "Voeg een API-sleutel toe om covers te zoeken op SteamGridDB, via",
         "no-key-link": "Instellingen → Geavanceerd"
       },
-      "square": "Vierkante cover art",
+      "square": "Vierkante afbeelding",
       "info": {
         "cover": "Cover afbeelding",
         "square": "Vierkante afbeelding"
       },
       "reset": "Reset naar standaard",
-      "cover": "Cover art"
+      "cover": "Cover"
     },
     "itchio": {
       "import": {
-        "warning": "Mappen geïnstalleerd door de itch.io app zijn volledig geïmporteerd. Zero kan voor andere mappen niet controleren voor updates en het verwijderen van games zal de bijbehorende gamebestanden niet verwijderen."
+        "warning": "Mappen die door de itch.io-app zijn geïnstalleerd, worden volledig geïmporteerd, inclusief updates. Bij andere mappen kan Zero niet controleren op updates en worden de spelbestanden niet verwijderd als je het spel verwijdert."
       },
       "catalog": {
         "added": {
-          "message": "De game was toegevoegd aan je collectie op itch.io.",
+          "message": "Het spel is toegevoegd aan je collectie op itch.io.",
           "title": "Toegevoegd aan je catalogus"
         },
         "failed": {
-          "title": "Kon het niet toevoegen aan je catalogus"
+          "title": "Kon niet worden toegevoegd aan je catalogus"
         }
       },
       "locked": {
         "add": "Voeg toe aan catalogus"
       },
       "status": {
-        "unowned": "Geen eigenaar"
+        "unowned": "Niet in bezit"
       }
     },
     "steam": {
       "data": {
         "installInfo": "Downloadgrootte",
-        "launchOptions": "Opstartopties",
-        "storeInfo": "Systeeminformatie"
+        "launchOptions": "Startopties",
+        "storeInfo": "Winkelinformatie"
       }
     },
     "store_status_warning": {
       "cancel": "Annuleren"
     },
     "scan-games": {
-      "button": "Zoek voor geïnstalleerde games",
+      "button": "Geïnstalleerde spellen zoeken",
       "cancel": "Annuleren",
-      "title": "Zoek voor geïnstalleerde games"
+      "title": "Geïnstalleerde spellen zoeken"
     }
   },
   "login": {
@@ -1217,17 +1213,17 @@
       "copy": "Kopiëren",
       "copied": "Gekopieerd!",
       "error": "Fout, probeer een andere code",
-      "close": "sluit"
+      "close": "Sluiten"
     },
     "message": {
       "part1": "Om in te loggen en je spellen te installeren, moet je de volgende stappen volgen:",
       "part2": "Open de",
       "part3": "Epic Store hier",
-      "part4": ", Log in met je account en kopieer je",
-      "part5": "authorization code informatie nummer",
-      "part6": "Plak uw",
-      "part7": "authorization code nummer",
-      "part8": "in het invoervak hier onder, en klik op de login knop."
+      "part4": ", log in met je account en kopieer je",
+      "part5": "autorisatiecode",
+      "part6": "Plak je",
+      "part7": "autorisatiecode",
+      "part8": "in het invoerveld hieronder en klik op de inlogknop."
     },
     "welcome": "Welkom!"
   }

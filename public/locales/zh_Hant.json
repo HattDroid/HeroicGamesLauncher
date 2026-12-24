@@ -24,7 +24,7 @@
     "box": {
       "cache-cleared": {
         "message": "Zero 快取已清理。",
-        "title": "清理快取"
+        "title": "快取已清理"
       },
       "choose": "請選擇",
       "choose-egs-prefix": "選擇已安裝 EGS 的 Prefix",
@@ -38,7 +38,7 @@
         "add": {
           "steam": {
             "body": "新增 {{game}} 到 Steam 失敗，錯誤：{{newLine}} {{error}}",
-            "title": "新增錯誤"
+            "title": "無法將遊戲新增至 Steam"
           }
         },
         "credentials": {
@@ -60,7 +60,7 @@
         "winetricks": {
           "title": "Winetricks 錯誤"
         },
-        "moving": "錯誤移動遊戲 {{error}}",
+        "moving": "移動遊戲時發生錯誤 {{error}}",
         "legendary": {
           "generic": "發生錯誤！嘗試登出並登入您的 Epic 帳戶。{{newline}} {{error}}"
         },
@@ -71,7 +71,7 @@
         }
       },
       "no": "否",
-      "ok": "是",
+      "ok": "確定",
       "protocol": {
         "install": {
           "not_installed": "未安裝，要安裝嗎？"
@@ -127,7 +127,7 @@
         },
         "sideload": {
           "confirmExit": {
-            "title": "您確定要登出嗎？",
+            "title": "您確定要退出嗎？",
             "message": "任何未儲存進度將遺失"
           }
         }
@@ -215,7 +215,7 @@
       "select_all": "全選",
       "reset": "重置",
       "only": "僅",
-      "platforms": "Platform"
+      "platforms": "平台"
     },
     "help": {
       "amdfsr": "AMD FSR 通過在全螢幕模式下提高較低解析度來提高畫面幀率。影像品質從 5 提高到 1，但代價是效能稍有下降。啟用可能會提高效能。",
@@ -235,7 +235,7 @@
         "part6": " 在執行啟動命令後調用，例如： ",
         "part7": " 在某些遊戲中跳過啟動器等。"
       },
-      "preferSystemLibs": "自訂 Wine 版本(Wine- ge、Wine- lutris)隨它們的庫依賴項一起發布。啟用此選項，這些附帶的庫將被忽略，Wine 將載入系統庫。警告！如果不滿足依賴關系，可能會出現問題。",
+      "preferSystemLibs": "自訂 Wine 版本（Wine-GE、Wine-Lutris）隨它們的庫依賴項一起發布。啟用此選項，這些附帶的庫將被忽略，Wine 將載入系統庫。警告！如果不滿足依賴關係，可能會出現問題。",
       "sync": {
         "part1": "大多數情況下，Zero 啟動器會正確猜測存檔的位置。但如果位置是錯誤的，請使用覆蓋框更改。",
         "part2": "如果您改變了 Wine 或 Proton 的資料夾，將需要再次檢查路徑，因為 Proton 使用不同的前綴（/pfx）和使用者名稱（steamuser）。很簡單，您可以直接刪除目前的路徑，離開同步設定頁面再回來，Zero 會去重新猜測正確 Prefix 的資料夾。",
@@ -271,7 +271,7 @@
     "infobox": {
       "help": "幫助",
       "wine-path": "Wine 路徑",
-      "wine-path-invalid": "Wine Path 無效，請選擇另一個。",
+      "wine-path-invalid": "Wine 路徑無效，請選擇另一個。",
       "wine-path-none-found": "沒有找到 Wine 版本，從 Wine Manager 下載一個"
     },
     "install": {
@@ -302,11 +302,10 @@
       "old-mac": "您的 macOS 版本是 {{version}}。需要 macOS 12 或以上版本才能登入。",
       "button": "登入",
       "logout_confirm": {
-        "message": "您確定要登出嗎？",
+        "message": "您確定要登出 {{store}} 嗎？",
         "title": "登出"
       },
-      "title_amazon": "Amazon 遊戲",
-      "title_epic": "Epic Games1"
+      "title_amazon": "Amazon 遊戲"
     },
     "message": {
       "sync": "同步完成",
@@ -337,7 +336,7 @@
         "imported": "遊戲已導入",
         "startInstall": "安裝開始",
         "failed": "安裝失敗",
-        "paused": "安裝失敗"
+        "paused": "安裝已暫停"
       },
       "moved": "移動完成",
       "moving": "移動遊戲中",
@@ -368,7 +367,7 @@
         "placeholder": "將啟動參數放在這裡",
         "title": "遊戲參數（在命令後執行）："
       },
-      "quote-args-with-spaces": "警告：請確保引用參數時使用空格！例：\"path/with spaces/\"",
+      "quote-args-with-spaces": "警告：包含空格的參數請務必用引號括起來！例：\"path/with spaces/\"",
       "wrapper": {
         "args": "引數",
         "arguments_example": "引數例子： --arg; --extra-file=\"file-path/ with/spaces\"",
@@ -481,15 +480,15 @@
         "upload": {
           "actions": "操作",
           "done": {
-            "title": "上載完成"
+            "title": "上傳完成"
           },
           "uploading": {
-            "title": "上載中"
+            "title": "上傳中"
           },
-          "upload-date": "上載日期"
+          "upload-date": "上傳日期"
         },
         "descriptiveNames": {
-          "game-log": "{{gameTitle}} 更新日誌"
+          "game-log": "{{gameTitle}} 遊戲日誌"
         }
       },
       "mangohud": "啟用 MangoHud（需要已安裝 Mangohud）",
@@ -546,8 +545,7 @@
         }
       },
       "steamRuntime": {
-        "label": "使用 Steam 執行環境",
-        "noRuntimeOption": "None"
+        "label": "使用 Steam 執行環境"
       },
       "tools": {
         "open": "開啟",
@@ -596,35 +594,33 @@
         "clearCache": {
           "help8": "已安裝的遊戲",
           "help9": "遊戲設定",
-          "help7": "儲存登入訊息"
+          "help7": "商店登入資訊"
         },
         "title": {
           "resetApp": "重置 Zero",
           "clearCache": "清理快取"
         },
         "resetApp": {
-          "help": "這會移除所有設定和快取但不會移除您已安裝的遊戲或 Epic 憑證。"
+          "help": "這會移除所有設定和快取，但不會移除已安裝的遊戲或商店登入資訊。之後 Zero 會重新啟動。"
         }
       },
       "systemInformation": {
-        "gpu": "顯示卡：",
-        "os": "作業系統：",
+        "gpu": "顯示卡",
+        "os": "作業系統",
         "copyToClipboard": "複製到剪貼簿",
         "osVersion": "版本 {{versionNumber}}",
-        "cpu": "處理器：",
+        "cpu": "處理器",
         "gpuDriver": "驅動程式：{{driverVersion}}",
-        "memory": "記憶體：",
-        "systemModel": "系統型號：",
-        "gpuWithNumber": "GPU {{number}}："
+        "memory": "記憶體",
+        "systemModel": "系統型號",
+        "gpuWithNumber": "GPU {{number}}"
       },
-      "launchOptions": "啟動選項…",
+      "launchOptions": "啟動選項",
       "section": {
         "downloads": "下載",
         "experimental": "實驗性功能",
-        "launch": "啟動選項…",
+        "launch": "啟動選項",
         "wineTools": "工具",
-        "amazon": "Amazon 遊戲",
-        "epic": "Epic Games1",
         "gamescopeAdditionalOptions": "額外選項"
       },
       "gamepad": {
@@ -639,7 +635,7 @@
       "logging": "正在登入...",
       "processing": "檔案處理中，請等待",
       "preparing_login": "正在準備登入...",
-      "installed": "下載"
+      "installed": "已安裝"
     },
     "stores": "商店",
     "title": {
@@ -672,7 +668,7 @@
     "webview": {
       "controls": {
         "back": "返回",
-        "forward": "下一頁",
+        "forward": "前進",
         "openInBrowser": "在瀏覽器中開啟",
         "reload": "重新載入頁面"
       }
@@ -682,7 +678,7 @@
       "manager": {
         "link": "Wine 管理員",
         "title": "Wine 管理員",
-        "unzipping": "解壓縮",
+        "unzipping": "正在解壓縮",
         "settings": "設定"
       },
       "release": "發行日期",
@@ -722,7 +718,7 @@
       "cancel-rename": "取消重新命名\"{{name}}\"",
       "confirm-remove": "確認移除\"{{name}}\"",
       "confirm-rename": "確認將\"{{oldName}}\"重新命名為\"{{newName}}\"",
-      "rename": "移除\"{{name}}\"",
+      "rename": "重新命名\"{{name}}\"",
       "no-categories": "尚未分類。",
       "remove": "移除\"{{name}}\""
     },
@@ -772,15 +768,15 @@
         "auto": "自動 ({{code}})",
         "label": "商店區域"
       },
-      "sidebar": "內容",
+      "sidebar": "免費遊戲與優惠",
       "tabs": {
         "label": "商店"
       },
-      "titleMulti": "內容"
+      "titleMulti": "免費遊戲與優惠"
     },
     "steamgriddb": {
       "error": {
-        "no-grids": "未找到此遊戲的日誌"
+        "no-grids": "未找到此遊戲的封面。"
       },
       "picker": {
         "search": "搜尋遊戲"
@@ -788,7 +784,7 @@
     },
     "console": {
       "hints": {
-        "launch": "啟動中"
+        "launch": "啟動"
       },
       "launching": "啟動中",
       "filter": {
@@ -796,9 +792,9 @@
       },
       "games": "已安裝的遊戲",
       "install": {
-        "wineLoading": "Loading",
-        "path": "下載",
-        "wineMissing": "未選擇路徑"
+        "wineLoading": "載入中…",
+        "path": "安裝到",
+        "wineMissing": "未選擇"
       }
     },
     "common": {
@@ -811,7 +807,7 @@
       "back": "返回",
       "button": {
         "download": "下載",
-        "upload": "上載中"
+        "upload": "上傳"
       },
       "column": {
         "size": "大小"
@@ -823,7 +819,7 @@
       "installed-games": "已安裝的遊戲",
       "per-game": "遊戲設定",
       "stage": {
-        "credentials": "儲存登入訊息",
+        "credentials": "商店登入資訊",
         "globalSettings": "全域設定",
         "perGameSettings": "遊戲設定"
       },
@@ -834,13 +830,13 @@
         "selectAll": "全選"
       },
       "step5": {
-        "title": "儲存登入訊息"
+        "title": "商店登入資訊"
       },
       "step6": {
-        "wine-downloadable": "下載"
+        "wine-downloadable": "可下載"
       },
       "steps": {
-        "credentials": "儲存登入訊息",
+        "credentials": "商店登入資訊",
         "global-settings": "全域設定",
         "per-game": "遊戲設定"
       },
@@ -851,7 +847,7 @@
     "uncategorized": "未分類",
     "zoom": {
       "collections": {
-        "gameGroup": "遊戲名稱",
+        "gameGroup": "遊戲檔案",
         "close": "關閉"
       }
     }
@@ -863,7 +859,7 @@
         "path": "選擇新的安裝路徑",
         "title": "更改遊戲安裝路徑"
       },
-      "choose": "請選擇",
+      "choose": "選擇",
       "importpath": "選擇要導入的遊戲資料夾",
       "move": {
         "message": "這可能需要很長的時間，確定？",
@@ -873,7 +869,7 @@
       "no": "否",
       "repair": {
         "message": "您想嘗試修復這個遊戲的檔案嗎？這可能需要很長的時間。",
-        "title": "驗證並修復遊戲檔案"
+        "title": "驗證並修復"
       },
       "runexe": {
         "title": "選擇要執行的 EXE 檔案"
@@ -887,9 +883,9 @@
       "stopInstall": {
         "keepInstalling": "繼續安裝",
         "message": "要保留已下載的檔案嗎？",
-        "title": "停止安裝",
+        "title": "停止安裝？",
         "removeFromQueue": "從佇列中移除",
-        "titleQueued": "從佇列中移除"
+        "titleQueued": "從佇列中移除？"
       },
       "uninstall": {
         "message": "您要解除安裝「{{title}}」嗎？",
@@ -909,17 +905,17 @@
       "warning": {
         "title": "警告"
       },
-      "ok": "是",
+      "ok": "確定",
       "cancel": "取消"
     },
     "button": {
       "add_to_favourites": "加入我的最愛",
-      "cancel": "暫停/取消",
+      "cancel": "取消",
       "continue": "繼續下載",
       "finish": "完成",
       "force-innstall": "強制安裝",
       "hide_game": "隱藏遊戲",
-      "import": "導入",
+      "import": "匯入遊戲",
       "install": "安裝",
       "no-path-selected": "未選擇路徑",
       "queue": {
@@ -927,17 +923,17 @@
       },
       "remove_from_favourites": "自我的最愛移除",
       "remove_from_recent": "從最近移除",
-      "running-setup": "執行安裝",
+      "running-setup": "正在執行安裝程式...",
       "sideload": {
         "edit": "編輯應用程式/遊戲"
       },
       "unhide_game": "取消隱藏遊戲",
       "uninstall": "解除安裝",
       "update": "更新",
-      "details": "內容",
+      "details": "詳細資料",
       "changelog": "顯示更新日誌",
-      "play": "開始游戲",
-      "edit-game": "編輯應用程式/遊戲",
+      "play": "開始遊戲",
+      "edit-game": "編輯遊戲",
       "favourite": "加入我的最愛",
       "unfavourite": "自我的最愛移除",
       "back": "返回"
@@ -968,10 +964,9 @@
       },
       "modify": "修改安裝",
       "changelogFor": "{{gameTitle}} 更新日誌",
-      "detailsSection": "內容",
-      "appLogoAlt": "Zero Game Launcher",
+      "detailsSection": "詳細資料",
       "info": "資訊",
-      "installation": "正在安裝"
+      "installation": "安裝"
     },
     "gamecard": {
       "moving": "移動中",
@@ -995,7 +990,7 @@
       "syncsaves": "同步存檔",
       "version": "版本",
       "clickToOpen": "點擊開啟",
-      "game-scores": "遊戲分數",
+      "game-scores": "遊戲評分",
       "protondb-compatibility-info": "Proton 相容性等級",
       "steamdeck-compatibility-info": "SteamDeck 相容性",
       "third-party-app": "第三方管理器",
@@ -1005,7 +1000,7 @@
     },
     "install": {
       "disk-space-left": "可用空間",
-      "not-enough-disk-space": "空間不足",
+      "not-enough-disk-space": "磁碟空間不足",
       "path": "選擇安裝路徑",
       "path-not-writtable": "警告：路徑可能不可寫入。",
       "space-after-install": "安裝後",
@@ -1015,7 +1010,7 @@
         "cancel": "否"
       },
       "tabs": {
-        "installation": "正在安裝"
+        "installation": "安裝"
       }
     },
     "label": {
@@ -1025,7 +1020,7 @@
       },
       "playing": {
         "start": "開始遊戲",
-        "stop": "停止遊戲"
+        "stop": "遊玩中（停止）"
       },
       "saves": {
         "syncing": "存檔同步中"
@@ -1057,20 +1052,20 @@
         "url": "在此處貼上遊戲網址"
       },
       "step": {
-        "compat": "檢查相容性",
+        "compat": "相容性",
         "finish": "完成",
-        "install": "正在安裝"
+        "install": "安裝"
       },
       "presets": {
         "step": {
-          "install": "正在安裝",
+          "install": "安裝",
           "options": "選項"
         },
         "warning": {
           "cancel": "取消"
         },
         "cancel": "取消",
-        "installed": "下載",
+        "installed": "已安裝",
         "add": "新增"
       },
       "advanced": {
@@ -1083,30 +1078,30 @@
       "other": "其它"
     },
     "status": {
-      "hasUpdates": "新版本可用！",
+      "hasUpdates": "有新版本可用！",
       "installed": "已安裝",
       "installing": "正在安裝",
-      "moving": "正在移動，請稍等",
+      "moving": "正在移動安裝，請稍等",
       "notinstalled": "未安裝此遊戲",
       "notSupported": "不支援",
       "notSupportedGame": "不支援",
-      "processing": "檔案處理中，請等待",
+      "processing": "檔案處理中，請稍等",
       "queued": "佇列中",
       "reparing": "遊戲修復中，請稍等",
       "totalDownloaded": "總共已下載",
       "uninstalling": "解除安裝中",
       "updating": "遊戲更新中",
       "playing": "遊戲中",
-      "syncingSaves": "同步保存",
+      "syncingSaves": "存檔同步中",
       "launching": "啟動中",
       "downloading": "下載中",
-      "extracting": "提取",
+      "extracting": "正在解壓縮",
       "goodie": "不可安裝",
       "gog-goodie": "該遊戲似乎無法安裝。在 https://gog.com/account 上查看可下載內容"
     },
     "submenu": {
       "addShortcut": "新增捷徑",
-      "addToSteam": "加入到 Steam",
+      "addToSteam": "新增到 Steam",
       "change": "更改安裝路徑",
       "disableEosOverlay": "停用 EOS 內嵌介面",
       "enableEosOverlay": "啟用 EOS 內嵌介面",
@@ -1116,7 +1111,7 @@
       "removeShortcut": "移除捷徑",
       "settings": "設定",
       "store": "商店頁面",
-      "verify": "驗證並修復遊戲文件",
+      "verify": "驗證並修復",
       "logs": "日誌",
       "categories": "分類",
       "options": "選項"
@@ -1143,21 +1138,21 @@
     },
     "edit-game": {
       "advanced": "進階",
-      "title": "編輯應用程式/遊戲"
+      "title": "編輯遊戲"
     },
     "steam": {
       "data": {
         "installInfo": "下載大小",
-        "storeInfo": "系統資訊"
+        "storeInfo": "商店資訊"
       }
     },
     "store_status_warning": {
       "cancel": "取消"
     },
     "scan-games": {
-      "button": "已安裝的遊戲",
+      "button": "掃描已安裝的遊戲",
       "cancel": "取消",
-      "title": "已安裝的遊戲"
+      "title": "掃描已安裝的遊戲"
     }
   },
   "login": {
@@ -1166,7 +1161,7 @@
       "open": "開啟連結",
       "copy": "複製",
       "copied": "已複製！",
-      "error": "錯誤，嘗試不同的代碼",
+      "error": "錯誤，請嘗試其他代碼",
       "loading": "載入中",
       "close": "關閉"
     },
@@ -1175,10 +1170,10 @@
       "part2": "開啟",
       "part3": "Epic Games 商店",
       "part4": "，登入您的帳號，複製您的",
-      "part5": "資訊號碼",
+      "part5": "授權碼",
       "part6": "貼上您的",
       "part7": "授權碼",
-      "part8": "到下面的輸入框中，點擊登入並稍等。"
+      "part8": "到下面的輸入框中，然後點擊登入按鈕。"
     },
     "welcome": "歡迎您！"
   }
