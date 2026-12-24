@@ -23,16 +23,6 @@ export default function SearchBar({
 }: Props) {
   const input = useRef<HTMLInputElement>(null)
 
-  // we have to use an event listener instead of the react
-  // onChange callback so it works with the virtual keyboard
-  useEffect(() => {
-    const element = input.current!
-    if (element.value !== value) element.value = value
-    const handler = () => onInputChanged(element.value)
-    element.addEventListener('input', handler)
-    return () => element.removeEventListener('input', handler)
-  }, [value, onInputChanged])
-
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null
@@ -76,6 +66,8 @@ export default function SearchBar({
         id="search"
         className="searchBarInput"
         {...inputProps}
+        value={value}
+        onChange={(event) => onInputChanged(event.target.value)}
       />
       {value.length > 0 && (
         <>

@@ -36,21 +36,26 @@ function applyModifiers(char: string) {
   return upper ? char.toUpperCase() : char.toLowerCase()
 }
 
+// React only notices a change made with the setter of the browser itself
+const setValue = Object.getOwnPropertyDescriptor(
+  HTMLInputElement.prototype,
+  'value'
+)!.set!
+
 function typeInInput(button: string) {
   if (!targetInput) return
+  const { value } = targetInput
 
   if (button.length === 1) {
-    targetInput.value = targetInput.value + applyModifiers(button)
+    setValue.call(targetInput, value + applyModifiers(button))
     if (shiftActive) {
       shiftActive = false
       updateModifierIndicators()
     }
   } else if (button === '{bksp}') {
-    if (targetInput.value.length > 0) {
-      targetInput.value = targetInput.value.slice(0, -1)
-    }
+    setValue.call(targetInput, value.slice(0, -1))
   } else if (button === '{space}') {
-    targetInput.value = targetInput.value + ' '
+    setValue.call(targetInput, `${value} `)
   } else if (button === '{enter}') {
     // let the focused field's own handler decide what "submit" means
     // (e.g. selecting a settings search result)
@@ -71,7 +76,7 @@ function typeInInput(button: string) {
     updateModifierIndicators()
     return
   }
-  targetInput.dispatchEvent(new Event('input'))
+  targetInput.dispatchEvent(new Event('input', { bubbles: true }))
 }
 
 function makeKeyboardTopLayer() {

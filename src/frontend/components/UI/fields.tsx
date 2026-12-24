@@ -421,17 +421,6 @@ export const TextInputField = ({
   ...inputProps
 }: TextInputFieldProps) => {
   const { isRTL } = useContext(ContextProvider)
-  const input = useRef<HTMLInputElement>(null)
-
-  // we have to use an event listener instead of the react
-  // onChange callback so it works with the virtual keyboard
-  useEffect(() => {
-    const element = input.current!
-    element.value = value
-    const handler = () => onChange(element.value)
-    element.addEventListener('input', handler)
-    return () => element.removeEventListener('input', handler)
-  }, [onChange])
 
   return (
     <div
@@ -450,11 +439,8 @@ export const TextInputField = ({
         type="text"
         id={htmlId}
         value={value}
-        ref={input}
         {...inputProps}
-        // passing this dummy onChange function to avoid a React warning
-        // we are handling the change with the eventListener above
-        onChange={() => {}}
+        onChange={(event) => onChange(event.target.value)}
       />
       {afterInput}
     </div>
