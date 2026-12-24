@@ -92,6 +92,24 @@ write their own saves and settings to the Windows profile.
 </details>
 
 <details>
+	<summary><b>Signed and secure updates: one click, and only genuine builds get in</b></summary>
+
+<dl><dd>
+
+- **Update Zero** appears in the sidebar when there is a new version. One click downloads
+	it, another one restarts into it.
+- Every update carries a digital signature (Ed25519) and a fingerprint (SHA-256). Zero
+	checks both and refuses anything that was changed or doesn't come from this project.
+- It never goes back to an older build, and never replaces files while you play.
+- If the new version can't be put in place, Zero keeps running the one you have.
+- Your `data` and `Games` folders are never touched.
+- It asks first, always. The check sends nothing about you and can be turned off.
+
+</dd></dl>
+
+</details>
+
+<details>
 	<summary><b>Launch Microsoft Store games, Ubisoft games, .bat files, literally any shortcut or link</b></summary>
 
 <dl><dd>
@@ -302,6 +320,16 @@ the games that are new since you last looked and not in your library yet.
 
 <dl><dd>
 
+**From inside Zero, the easy way:**
+
+1. Click **Update Zero** in the sidebar. It appears when there is a new version.
+2. Click **Restart to update** when the download is done.
+
+Zero checks the signature of every update and only installs genuine ones. Your `data` and
+`Games` stay as they are. The check for updates can be turned off in the settings.
+
+**By hand:**
+
 **Only replace the program, never the `data` folder.** It holds your logins, settings
 and library. Delete it and they are gone.
 
@@ -311,12 +339,6 @@ and library. Delete it and they are gone.
 | `zero_files` | The launcher itself | Replace |
 | `data` | Your logins, settings and library | **Keep** |
 | `Games` | Your installed games | **Keep** |
-
-**From inside Zero:** when there is a new version, **Update Zero** appears in the sidebar.
-Click it, then **Restart to update**. Your `data` and `Games` stay as they are, and only
-builds signed by this project are installed. You can turn the check off in the settings.
-
-**By hand:**
 
 1. Download the new version from the
 	[releases page](https://github.com/HattDroid/ZeroGameLauncher/releases).
