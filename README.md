@@ -286,32 +286,37 @@ the games that are new since you last looked and not in your library yet.
 
 <dl><dd>
 
-1. Download `Zero-Windows-Portable.zip`.
-2. Unzip it into a folder of its own, anywhere writable, a USB drive included.
-3. Run `Zero.exe`. It is not signed, so Windows may show a warning.
+1. Download the file for your system from the
+	[releases page](https://github.com/HattDroid/ZeroGameLauncher/releases). Only Windows
+	is available right now, macOS and Linux will follow.
+2. Unpack it into a folder of its own, anywhere writable, a USB drive included.
+3. Start Zero from that folder, on Windows with `Zero.exe`. It is not signed, so your
+	system may show a warning the first time.
 
 </dd></dl>
 
 </details>
 
 <details>
-	<summary>How to update on Windows</summary>
+	<summary>How to update Zero Game Launcher</summary>
 
 <dl><dd>
 
-**Only replace `Zero.exe` and `zero_files`.** The `data` folder holds your logins,
-settings and library. Delete it and they are gone.
+**Only replace the program, never the `data` folder.** It holds your logins, settings
+and library. Delete it and they are gone.
 
 | In your folder | What it is | When you update |
 |---|---|---|
-| `Zero.exe` | Starts the launcher | Replace |
+| `Zero.exe` on Windows | Starts the launcher | Replace |
 | `zero_files` | The launcher itself | Replace |
 | `data` | Your logins, settings and library | **Keep** |
 | `Games` | Your installed games | **Keep** |
 
-1. Quit the launcher from the tray icon.
-2. Delete `Zero.exe` and `zero_files`.
-3. Unpack the new version into the same folder. The zip and the 7z only have those two.
+1. Download the new version from the
+	[releases page](https://github.com/HattDroid/ZeroGameLauncher/releases).
+2. Quit the launcher from the tray icon.
+3. Delete the items marked "Replace" above.
+4. Unpack the new version into the same folder. It only has those items in it.
 
 Coming from a version without `zero_files`? Delete everything in the folder except
 `data`, `Games` and your own files first.
