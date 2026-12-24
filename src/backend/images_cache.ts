@@ -6,15 +6,22 @@ import {
   rmSync
 } from 'graceful-fs'
 import { createHash } from 'crypto'
-import { readFile, rename, writeFile } from 'fs/promises'
+import { mkdir, readdir, readFile, rename, rm, writeFile } from 'fs/promises'
 import { pipeline } from 'stream/promises'
-import { extname, join } from 'path'
+import { dirname, extname, join } from 'path'
 import { fileURLToPath } from 'url'
 import axios from 'axios'
 import { protocol } from 'electron'
 import { appFolder } from './constants/paths'
 
 const imagesCachePath = join(appFolder, 'images-cache')
+
+/**
+ * Images are in one folder per 30 days and move to the newest one when they are
+ * shown. What stays behind was not seen for a while, and goes with its folder.
+ */
+const periodFolder = (ago = 0) =>
+  join(imagesCachePath, `${Math.floor(Date.now() / (30 * 86_400_000)) - ago}`)
 
 const localImageMimeTypes: Record<string, string> = {
   '.avif': 'image/avif',
@@ -70,6 +77,16 @@ export const initImagesCache = () => {
 
   // use a fake protocol for images we want to cache
   protocol.handle('imagecache', ({ url }) => getImageFromCache(url))
+  void removeUnseenImages()
+}
+
+export async function removeUnseenImages() {
+  const kept = [periodFolder(), periodFolder(1)]
+  for (const name of await readdir(imagesCachePath)) {
+    const path = join(imagesCachePath, name)
+    if (kept.includes(path)) continue
+    await rm(path, { recursive: true, force: true }).catch(() => undefined)
+  }
 }
 
 const pending = new Map<string, Promise<boolean>>()
@@ -88,8 +105,11 @@ function releaseSlot(): void {
   else activeDownloads--
 }
 
-const cachePathOf = (url: string) =>
-  join(imagesCachePath, createHash('sha256').update(url).digest('hex'))
+const cachePathOf = (url: string, periodsAgo = 0) =>
+  join(
+    periodFolder(periodsAgo),
+    createHash('sha256').update(url).digest('hex')
+  )
 
 const failedMarker = (cachePath: string) => `${cachePath}.err`
 
@@ -129,7 +149,7 @@ async function downloadImage(
   }
 }
 
-const getImageFromCache = async (url: string): Promise<Response> => {
+export const getImageFromCache = async (url: string): Promise<Response> => {
   const realUrl = decodeURIComponent(url.replace('imagecache://', ''))
 
   // Local images can't be loaded directly by the renderer while it's served
@@ -143,6 +163,10 @@ const getImageFromCache = async (url: string): Promise<Response> => {
   }
 
   const cachePath = cachePathOf(realUrl)
+  if (!existsSync(cachePath)) {
+    await mkdir(dirname(cachePath), { recursive: true })
+    await rename(cachePathOf(realUrl, 1), cachePath).catch(() => undefined)
+  }
   if (existsSync(cachePath)) return responseFromFile(cachePath)
   if (!realUrl.startsWith('http') || isRecentlyFailed(cachePath)) {
     return notFound()
@@ -174,7 +198,8 @@ export function clearImagesCache(): void {
 
 // Purge one cached image
 export function removeImageFromCache(url: string): void {
-  const cachePath = cachePathOf(url)
-  rmSync(cachePath, { force: true })
-  rmSync(failedMarker(cachePath), { force: true })
+  for (const cachePath of [cachePathOf(url), cachePathOf(url, 1)]) {
+    rmSync(cachePath, { force: true })
+    rmSync(failedMarker(cachePath), { force: true })
+  }
 }

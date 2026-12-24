@@ -275,9 +275,11 @@ export async function errorHandler(
   if (!isLegendaryCrash && !error.includes('No saved credentials')) return
   showDialogBoxModalAuto({
     title: runner === 'legendary' ? 'Legendary (Epic Games)' : runner,
-    message: isLegendaryCrash
-      ? i18next.t('box.error.legendary.generic', { error, newline: '\n' })
-      : i18next.t('box.error.credentials.message'),
+    message: !isLegendaryCrash
+      ? i18next.t('box.error.credentials.message')
+      : /requests\.exceptions\.\w*(Timeout|ConnectionError)/.test(error)
+        ? i18next.t('box.error.legendary.unreachable')
+        : i18next.t('box.error.legendary.generic', { error, newline: '\n' }),
     type: 'ERROR'
   })
 }

@@ -93,7 +93,8 @@
         },
         "launchAborted": "Launch aborted",
         "legendary": {
-          "generic": "An error has occurred! Try to logout and login on your Epic account. {{newline}} {{error}}"
+          "generic": "An error has occurred! Try to logout and login on your Epic account. {{newline}} {{error}}",
+          "unreachable": "Epic's servers can't be reached. Check your internet connection and try again later. The details are in the log."
         },
         "moving": "Error moving game {{error}}",
         "remove": {
