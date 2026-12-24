@@ -29,12 +29,11 @@ import { GlobalConfig } from '../../config'
 import { getWikiGameInfo } from 'backend/wiki_game_info/wiki_game_info'
 import { tsStore } from 'backend/constants/key_value_stores'
 import { userHome } from 'backend/constants/paths'
-import { zeroExe } from 'backend/constants/portable'
+import { portableRoot, zeroExe } from 'backend/constants/portable'
 import {
   isAppImage,
   isFlatpak,
-  isSteamDeckGameMode,
-  isWindows
+  isSteamDeckGameMode
 } from 'backend/constants/environment'
 import { isSteamRunning } from './steamProcess'
 import {
@@ -284,7 +283,8 @@ function buildShortcutEntryConfig(gameInfo: GameInfo) {
   const launchOptions = [
     ...(isFlatpak ? ['run', process.env.FLATPAK_ID] : []),
     '--no-gui',
-    ...(isWindows ? [] : ['--no-sandbox']),
+    // The starter adds this itself where it is needed
+    ...(portableRoot ? [] : ['--no-sandbox']),
     `"heroic://launch?appName=${gameInfo.app_name}&runner=${gameInfo.runner}"`
   ].join(' ')
 
