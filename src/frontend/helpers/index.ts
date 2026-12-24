@@ -96,8 +96,6 @@ export function getPreferredInstallLanguage(
   return available[0]
 }
 
-export { getIntlLocale } from './games'
-
 export const {
   createNewWindow,
   getGameInfo,

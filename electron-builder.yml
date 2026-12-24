@@ -25,3 +25,14 @@ win:
     - dir
   files:
     - build/bin/x64/win32/*
+
+linux:
+  executableName: zero
+  icon: public/icon.png
+  target:
+    - dir
+  files:
+    - build/bin/x64/linux/*
+    # Games use these two through Wine
+    - build/bin/x64/win32/GalaxyCommunication.exe
+    - build/bin/x64/win32/EpicGamesLauncher.exe

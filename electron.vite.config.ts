@@ -20,12 +20,12 @@ export default defineConfig(({ mode }) => ({
   main: {
     // Keeps names readable in logged errors
     esbuild: { minifyIdentifiers: false },
-    // Windows only: lets the bundler drop code for other platforms
+    // Lets the bundler drop the code for other platforms
     define:
       mode === 'development'
         ? {}
         : {
-            'process.platform': '"win32"',
+            'process.platform': JSON.stringify(process.platform),
             ...buildInfo
           },
     build: {

@@ -9,7 +9,9 @@ import type { StoreApp } from 'common/types'
 export const GAME_FILTERS = [
   {
     name: 'Programs, scripts and shortcuts',
-    extensions: ['exe', 'bat', 'cmd', 'lnk', 'url', 'msi']
+    extensions: ['exe', 'bat', 'cmd', 'url', 'msi'].concat(
+      window.platform === 'win32' ? 'lnk' : ['sh', 'AppImage', 'x86_64', 'x86']
+    )
   },
   { name: 'All', extensions: ['*'] }
 ]

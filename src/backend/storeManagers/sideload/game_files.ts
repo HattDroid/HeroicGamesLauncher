@@ -2,7 +2,13 @@ import { shell } from 'electron'
 import { readFile } from 'fs/promises'
 import { basename, dirname, extname, relative } from 'path'
 
+import { isWindows } from 'backend/constants/environment'
 import type { GameTarget } from 'common/types'
+
+const isGameFile = (path: string) =>
+  isWindows
+    ? /\.(exe|bat|cmd|msi|lnk|url)$/i.test(path)
+    : /\.(exe|bat|cmd|msi|url|sh|appimage|x86_64|x86)$/i.test(path)
 
 /** Shortcuts often get deleted, so Zero keeps what they start if it can */
 async function readTarget(path: string): Promise<string> {
@@ -26,7 +32,7 @@ async function readTarget(path: string): Promise<string> {
 export const readGameFiles = async (paths: string[]): Promise<GameTarget[]> =>
   Promise.all(
     paths
-      .filter((path) => /\.(exe|bat|cmd|msi|lnk|url)$/i.test(path))
+      .filter(isGameFile)
       .map(async (path) => ({
         target: await readTarget(path),
         title: basename(path, extname(path)).replace(/ - Shortcut$/, '')

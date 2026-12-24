@@ -1,11 +1,7 @@
 // eslint-disable-next-line no-restricted-imports
 import { ipcRenderer, webUtils, type IpcRendererEvent } from 'electron'
 
-import type {
-  AsyncIPCFunctions,
-  SyncIPCFunctions,
-  FrontendMessages
-} from 'common/types/ipc'
+import type { AsyncIPCFunctions, SyncIPCFunctions, FrontendMessages } from 'common/types/ipc'
 
 /** The path of a file which was dropped on the window */
 export const getFilePath = (file: File) => webUtils.getPathForFile(file)

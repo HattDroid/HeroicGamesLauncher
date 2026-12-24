@@ -6,6 +6,12 @@ import { join } from 'path'
 import { readGameFiles } from '../storeManagers/sideload/game_files'
 
 jest.mock('electron', () => ({ shell: { readShortcutLink: jest.fn() } }))
+const mockEnvironment = { isWindows: true }
+jest.mock('backend/constants/environment', () => ({
+  get isWindows() {
+    return mockEnvironment.isWindows
+  }
+}))
 
 const folder = mkdtempSync(join(tmpdir(), 'zero-files-'))
 afterAll(() => rmSync(folder, { recursive: true }))
@@ -20,6 +26,16 @@ const readShortcut = (shortcut: Partial<Electron.ShortcutDetails>) => {
 describe('readGameFiles', () => {
   it('leaves out files that start nothing', async () => {
     expect(await readGameFiles(['/a/readme.txt', '/a/folder'])).toEqual([])
+  })
+
+  it('knows the programs of each system', async () => {
+    const paths = ['/a/a.exe', '/a/b.lnk', '/a/c.sh', '/a/d.AppImage']
+    const targets = async () =>
+      (await readGameFiles(paths)).map(({ title }) => title).join('')
+    expect(await targets()).toBe('ab')
+    mockEnvironment.isWindows = false
+    expect(await targets()).toBe('acd')
+    mockEnvironment.isWindows = true
   })
 
   it('reads the address of a link', async () => {

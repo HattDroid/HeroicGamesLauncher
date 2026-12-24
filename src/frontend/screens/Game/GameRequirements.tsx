@@ -81,10 +81,7 @@ function GameRequirements({ reqs }: Props) {
       {sections.map(({ title, label }) => {
         const text = reqs.find((req) => req?.title === title)?.minimum
         return text ? (
-          <section
-            key={title}
-            className="gameRequirements__section"
-          >
+          <section key={title} className="gameRequirements__section">
             <h3 className="gameRequirements__title">{label}</h3>
             <p className="gameRequirements__text">{text}</p>
           </section>

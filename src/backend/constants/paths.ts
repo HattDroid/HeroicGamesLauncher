@@ -4,16 +4,20 @@ import { homedir } from 'os'
 import { join, resolve } from 'path'
 import { env } from 'process'
 
+import { isFlatpak } from './environment'
 import { portableData, portableRoot } from './portable'
 
 const configFolder = portableData ?? app.getPath('appData')
 
-export const flatpakHome = env.XDG_DATA_HOME?.replace('/data', '') || homedir()
 export const userHome = homedir()
+export const flatpakHome =
+  (isFlatpak && env.XDG_DATA_HOME?.replace('/data', '')) || userHome
 
 export const appFolder = join(configFolder, 'heroic')
 export const userDataPath = app.getPath('userData')
 export const toolsPath = join(appFolder, 'tools')
+/** For programs on Linux, which use the home folder otherwise */
+export const toolsCachePath = join(toolsPath, 'cache')
 export const runtimePath = join(toolsPath, 'runtimes')
 export const defaultUmuPath = join(runtimePath, 'umu', 'umu_run.py')
 export const configPath = join(appFolder, 'config.json')
@@ -26,7 +30,10 @@ export const defaultInstallFolder = portableRoot
 const heroicPrefixDir = join(userHome, 'Games', 'Heroic', 'Prefixes')
 export const defaultWinePrefixDir = existsSync(heroicPrefixDir)
   ? heroicPrefixDir
-  : join(userHome, 'Games', 'Zero', 'Prefixes')
+  : join(
+      portableRoot ? defaultInstallFolder : join(userHome, 'Games', 'Zero'),
+      'Prefixes'
+    )
 export const sharedWinePrefix = join(defaultWinePrefixDir, 'shared')
 export const defaultWinePrefix = join(defaultWinePrefixDir, 'default')
 

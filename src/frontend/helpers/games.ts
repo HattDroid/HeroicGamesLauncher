@@ -1,5 +1,6 @@
 import fallbackImage from 'frontend/assets/fallback_card.png'
 import type { GameInfo, HiddenGame, Runner, AntiCheatInfo } from 'common/types'
+import { toIntlLocale } from 'common/utils'
 import type { ContextType, StoresFilters } from 'frontend/types'
 
 type GameOverride = NonNullable<GameInfo['overrides']>
@@ -161,30 +162,16 @@ export function anticheatConfirmationFor(
   return isUnsafe ? 'generic' : null
 }
 
-export function getIntlLocale(language: string | undefined) {
-  const tag = language?.replace('_', '-')
-  if (!tag) {
-    return 'en'
-  }
-  try {
-    return Intl.getCanonicalLocales(tag)[0] ?? 'en'
-  } catch {
-    return 'en'
-  }
-}
-
 export function formatReleaseDate(date: string, locale: string) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date)
   if (!match) return date
 
   const [, year, month, day] = match
-  const safeLocale = getIntlLocale(locale)
-
   return new Date(
     Number(year),
     Number(month) - 1,
     Number(day)
-  ).toLocaleDateString(safeLocale, {
+  ).toLocaleDateString(toIntlLocale(locale), {
     year: 'numeric',
     month: 'short',
     day: 'numeric'

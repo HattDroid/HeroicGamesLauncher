@@ -59,8 +59,8 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     undefined,
     ['setting.select_theme', 'theme_selector'],
     ['setting.logo.title', 'logo_selector'],
-    ['setting.program-icon.title', 'programIconColor', 'win32'],
-    ['setting.program-icon.light', 'lightIcon', 'win32'],
+    ['setting.program-icon.title', 'programIconColor', 'linux', 'win32'],
+    ['setting.program-icon.light', 'lightIcon', 'linux', 'win32'],
     ['setting.custom_themes_path', 'custom_themes_path'],
     ['setting.frameless-window.description', 'framelessWindow'],
     ['setting.library_top_section', 'library_top_section_selector']

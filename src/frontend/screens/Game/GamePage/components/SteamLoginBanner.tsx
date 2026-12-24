@@ -2,7 +2,7 @@ import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { DismissibleBanner } from 'frontend/components/UI'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { getIntlLocale } from 'frontend/helpers'
+import { toIntlLocale } from 'common/utils'
 import type { Runner } from 'common/types'
 import type { SteamDataFetchFailure, SteamDataKind } from 'common/types/steam'
 
@@ -52,7 +52,7 @@ const SteamLoginBanner = ({ appName, failures }: Props) => {
     launchOptions: t('steam.data.launchOptions')
   }
   // pt_BR breaks Intl
-  const failed = new Intl.ListFormat(getIntlLocale(i18n.language), {
+  const failed = new Intl.ListFormat(toIntlLocale(i18n.language), {
     type: 'conjunction'
   }).format(failures.map((failure) => labels[failure.data]))
 

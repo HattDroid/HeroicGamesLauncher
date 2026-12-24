@@ -174,13 +174,18 @@ export const ProgramIcon = () => {
     return () => clearTimeout(timer)
   }, [color, savedColor])
 
-  if (platform !== 'win32') return <></>
+  if (platform === 'darwin') return <></>
+  const isWindows = platform === 'win32'
 
   return (
     <>
       <SettingRow
         label={t('setting.program-icon.title')}
-        description={t('setting.program-icon.description')}
+        description={
+          isWindows
+            ? t('setting.program-icon.description')
+            : t('setting.program-icon.description-linux')
+        }
         htmlFor="programIconColor"
         className="ProgramIcon"
       >
@@ -205,7 +210,7 @@ export const ProgramIcon = () => {
         </Button>
       </SettingRow>
       <LightIcon />
-      {firstIcon.current && icon !== firstIcon.current && (
+      {isWindows && firstIcon.current && icon !== firstIcon.current && (
         <Alert variant="warning">{t('setting.program-icon.restart')}</Alert>
       )}
     </>

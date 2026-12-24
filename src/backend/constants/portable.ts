@@ -11,7 +11,9 @@ import { basename, dirname, join, parse } from 'path'
 // This module has to run before anything reads a path or opens a store, so
 // every module doing that imports it.
 
-const isPortable = process.platform === 'win32' && Boolean(app?.isPackaged)
+const isWindows = process.platform === 'win32'
+const isPortable =
+  (isWindows || process.platform === 'linux') && Boolean(app?.isPackaged)
 
 /** The folder people see. The program itself is in `zero_files` inside it */
 export const rootOf = (programFolder: string) =>
@@ -19,14 +21,16 @@ export const rootOf = (programFolder: string) =>
     ? dirname(programFolder)
     : programFolder
 
-/** Folder containing Zero.exe, or null in development and tests */
+/** Folder containing the starter, or null in development and tests */
 export const portableRoot = isPortable
   ? rootOf(dirname(app.getPath('exe')))
   : null
 
 /** The program for shortcuts to start, which an update keeps in its place */
 export const zeroExe = () =>
-  portableRoot ? join(portableRoot, 'Zero.exe') : app.getPath('exe')
+  portableRoot
+    ? join(portableRoot, isWindows ? 'Zero.exe' : 'Zero')
+    : app.getPath('exe')
 
 /** Folder holding everything Zero itself writes */
 export const portableData = portableRoot ? join(portableRoot, 'data') : null
@@ -51,24 +55,31 @@ const skippedFolders = new Set([
  * @param from Folder to replace, `E:` for a whole drive
  */
 export function replacePathPrefix(text: string, from: string, to: string) {
-  const strip = (path: string) => path.replace(/[\\/]+$/, '')
-  const escaped = (path: string) => path.replaceAll('\\', '\\\\') + '\\\\'
+  const slashes = (path: string) => path.replaceAll('\\', '/')
   const forms: ((path: string) => string)[] = [
-    escaped,
-    // The Python helpers write non-ASCII characters as \uXXXX
-    (path) =>
-      escaped(path).replace(
-        /[^\x20-\x7e]/g,
-        (char) => '\\u' + char.charCodeAt(0).toString(16).padStart(4, '0')
-      ),
-    (path) => path.replaceAll('\\', '/') + '/',
+    (path) => `${path.replaceAll('\\', '\\\\')}\\\\`,
+    (path) => `${slashes(path)}/`,
     // Pictures are stored as addresses
     (path) =>
-      `file:///${encodeURI(path.replaceAll('\\', '/')).replaceAll('#', '%23')}/`
+      `file:///${encodeURI(slashes(path).replace(/^\//, '')).replaceAll('#', '%23')}/`
   ]
+  // The Python helpers write non-ASCII characters as \uXXXX
+  const asciiOnly = (path: string) =>
+    path.replace(
+      /[^\x20-\x7e]/g,
+      (char) => '\\u' + char.charCodeAt(0).toString(16).padStart(4, '0')
+    )
+
+  // Most forms are the same for both ways, and `to` can be inside of `from`
+  const replacements = new Map<string, string>()
   for (const form of forms) {
-    const replacement = `"${form(strip(to))}`
-    text = text.replaceAll(`"${form(strip(from))}`, () => replacement)
+    const [old, moved] = [from, to].map((path) =>
+      form(path.replace(/[\\/]+$/, ''))
+    )
+    replacements.set(asciiOnly(old), asciiOnly(moved)).set(old, moved)
+  }
+  for (const [old, moved] of replacements) {
+    text = text.replaceAll(`"${old}`, () => `"${moved}`)
   }
   return text
 }

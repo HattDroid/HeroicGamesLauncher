@@ -80,8 +80,11 @@ import {
   galaxyCommunicationExePath,
   gamesConfigPath,
   runtimePath,
+  toolsCachePath,
+  toolsPath,
   userHome
 } from './constants/paths'
+import { portableRoot } from './constants/portable'
 import {
   isCLINoGui,
   isLinux,
@@ -982,6 +985,12 @@ export function getKnownFixesEnvVariables(appName: string, runner: Runner) {
   return knownFixes?.envVariables || {}
 }
 
+/** umu downloads the Steam Runtime into these */
+const umuFolders = portableRoot && {
+  UMU_FOLDERS_PATH: toolsPath,
+  XDG_CACHE_HOME: toolsCachePath
+}
+
 /**
  * Maps general settings to environment variables
  * @param gameSettings The GameSettings to get the environment variables for
@@ -1007,6 +1016,7 @@ export function setupEnvVars(gameSettings: GameSettings, installPath?: string) {
   if (isLinux && gameSettings.steamRuntime) {
     // Umu uses "PROTONPATH" to dictate the runtime to use
     ret.PROTONPATH = gameSettings.steamRuntime
+    Object.assign(ret, umuFolders)
   }
 
   gameSettings.enviromentOptions?.forEach(({ key, value }) => {
@@ -1096,6 +1106,7 @@ export function setupWineEnvVars(gameSettings: GameSettings, gameId = '0') {
       ret.WINEPREFIX = winePrefix
       ret.STEAM_COMPAT_DATA_PATH = winePrefix
       ret.PROTONPATH = dirname(gameSettings.wineVersion.bin)
+      Object.assign(ret, umuFolders)
       break
     case 'crossover':
       ret.CX_BOTTLE = wineCrossoverBottle
@@ -1312,6 +1323,8 @@ const PROTON_LAUNCH_KEYS = [
   'WINEPREFIX',
   'STEAM_COMPAT_DATA_PATH',
   'PROTONPATH',
+  'UMU_FOLDERS_PATH',
+  'XDG_CACHE_HOME',
   'STEAM_COMPAT_APP_ID',
   'SteamAppId',
   'SteamGameId',
@@ -1744,7 +1757,12 @@ export async function callRunner(
 
     const child = spawn(bin, commandParts, {
       cwd: options?.cwd || runner.dir,
-      env: { ...process.env, ...options?.env },
+      env: {
+        ...process.env,
+        // legendary and gogdl unpack a part of themselves into this folder
+        ...(isLinux && portableRoot && { XDG_CACHE_HOME: toolsCachePath }),
+        ...options?.env
+      },
       signal: abortController.signal
     })
 

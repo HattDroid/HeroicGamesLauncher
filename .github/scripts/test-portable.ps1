@@ -1,5 +1,7 @@
 # Runs the packaged app the way a user would, from a copy that was "moved".
-param([Parameter(Mandatory)][string]$App)
+# The parts don't depend on each other and run on different machines:
+# start, launch and update.
+param([Parameter(Mandatory)][string]$App, [Parameter(Mandatory)][string]$Part)
 $ErrorActionPreference = 'Stop'
 
 # Annotations are readable on the run page without opening the log
@@ -18,31 +20,34 @@ Copy-Item -Recurse $App $root
 $exe = "$root\Zero.exe"
 if (@(Get-ChildItem $root).Count -ne 2) { Note 'error' "Not only Zero.exe and zero_files: $((Get-ChildItem $root).Name)"; exit 1 }
 $data = "$root\data"
-Note 'notice' ('{0:N0} MB unpacked' -f ((Get-ChildItem -Recurse $root | Measure-Object Length -Sum).Sum / 1MB))
-$largest = Get-ChildItem -Recurse -File $root | Sort-Object Length -Descending | Select-Object -First 22 |
-  ForEach-Object { '{0,6:N1} MB  {1}' -f ($_.Length / 1MB), $_.FullName.Substring($root.Length + 1) }
-Note 'notice' ("Largest files`n" + ($largest -join "`n"))
 
-# import-from-heroic_windows.bat, with a made up AppData and an existing portable config
-$import = Join-Path $env:RUNNER_TEMP 'import (1)'
-$fake = Join-Path $env:RUNNER_TEMP 'fake appdata'
-New-Item -ItemType Directory -Force "$fake\heroic\store", "$fake\heroic\Cache", "$import\data\heroic", "$import\zero_files" | Out-Null
-Set-Content "$import\Zero.exe" ''
-Set-Content "$import\data\heroic\old.txt" 'old'
-Set-Content "$fake\heroic\Cache\junk" 'junk'
-@{ inside = "$fake\heroic\icons\a.png"; outside = 'D:\Games\b' } | ConvertTo-Json | Set-Content "$fake\heroic\store\config.json"
-Copy-Item import-from-heroic_windows.bat "$import\zero_files"
-$realAppData = $env:APPDATA
-$env:APPDATA = $fake
-$output = '' | & "$import\zero_files\import-from-heroic_windows.bat" | Out-String
-$code = $LASTEXITCODE
-$env:APPDATA = $realAppData
-if ($code) { Note 'error' "import-from-heroic_windows.bat failed: $output"; exit 1 }
-$config = Get-Content -Raw "$import\data\heroic\store\config.json" | ConvertFrom-Json
-if ($config.inside -ne "$import\data\heroic\icons\a.png" -or $config.outside -ne 'D:\Games\b') { Note 'error' "import-from-heroic_windows.bat wrote wrong paths: $config"; exit 1 }
-if (Test-Path "$import\data\heroic\Cache") { Note 'error' 'import-from-heroic_windows.bat copied a cache'; exit 1 }
-if (-not (Test-Path "$import\data\heroic.backup-*\old.txt")) { Note 'error' 'import-from-heroic_windows.bat lost the existing config'; exit 1 }
-Note 'notice' "ok  import-from-heroic_windows.bat prints:`n$output"
+if ($Part -eq 'start') {
+  Note 'notice' ('{0:N0} MB unpacked' -f ((Get-ChildItem -Recurse $root | Measure-Object Length -Sum).Sum / 1MB))
+  $largest = Get-ChildItem -Recurse -File $root | Sort-Object Length -Descending | Select-Object -First 22 |
+    ForEach-Object { '{0,6:N1} MB  {1}' -f ($_.Length / 1MB), $_.FullName.Substring($root.Length + 1) }
+  Note 'notice' ("Largest files`n" + ($largest -join "`n"))
+
+  # import-from-heroic_windows.bat, with a made up AppData and an existing portable config
+  $import = Join-Path $env:RUNNER_TEMP 'import (1)'
+  $fake = Join-Path $env:RUNNER_TEMP 'fake appdata'
+  New-Item -ItemType Directory -Force "$fake\heroic\store", "$fake\heroic\Cache", "$import\data\heroic", "$import\zero_files" | Out-Null
+  Set-Content "$import\Zero.exe" ''
+  Set-Content "$import\data\heroic\old.txt" 'old'
+  Set-Content "$fake\heroic\Cache\junk" 'junk'
+  @{ inside = "$fake\heroic\icons\a.png"; outside = 'D:\Games\b' } | ConvertTo-Json | Set-Content "$fake\heroic\store\config.json"
+  Copy-Item import-from-heroic_windows.bat "$import\zero_files"
+  $realAppData = $env:APPDATA
+  $env:APPDATA = $fake
+  $output = '' | & "$import\zero_files\import-from-heroic_windows.bat" | Out-String
+  $code = $LASTEXITCODE
+  $env:APPDATA = $realAppData
+  if ($code) { Note 'error' "import-from-heroic_windows.bat failed: $output"; exit 1 }
+  $config = Get-Content -Raw "$import\data\heroic\store\config.json" | ConvertFrom-Json
+  if ($config.inside -ne "$import\data\heroic\icons\a.png" -or $config.outside -ne 'D:\Games\b') { Note 'error' "import-from-heroic_windows.bat wrote wrong paths: $config"; exit 1 }
+  if (Test-Path "$import\data\heroic\Cache") { Note 'error' 'import-from-heroic_windows.bat copied a cache'; exit 1 }
+  if (-not (Test-Path "$import\data\heroic.backup-*\old.txt")) { Note 'error' 'import-from-heroic_windows.bat lost the existing config'; exit 1 }
+  Note 'notice' "ok  import-from-heroic_windows.bat prints:`n$output"
+}
 
 # A sideloaded .bat, stored with the path of a folder that no longer exists
 $game = "$root\Games\my game (test)"
@@ -86,23 +91,29 @@ function Starts { if (Test-Path "$game\marker.txt") { @(Get-Content "$game\marke
 function Processes($type) { @(Get-CimInstance Win32_Process -Filter "Name='Zero.exe'" | Where-Object CommandLine -Match "--type=$type") }
 function Renderers { @(Processes 'renderer').Count }
 function Graphics { Processes 'gpu-process' }
+function Stop-Zero {
+  Get-Process Zero -ErrorAction Ignore | Stop-Process -Force
+  if (-not (WaitFor 20 { -not (Get-Process Zero -ErrorAction Ignore) })) { Fail 'Zero could not be stopped' }
+}
 function Memory { '{0:N0} MB' -f ((Get-Process Zero | Measure-Object PrivateMemorySize64 -Sum).Sum / 1MB) }
 
-# 1. Launch without interface: works after a move, then exits by itself
-$p = Start-Process $exe '--no-gui', '"heroic://launch?appName=ci-bat&runner=sideload"' -PassThru
-if (-not (WaitFor 90 { (Starts) -eq 1 })) { Fail 'the bat file did not start' }
-if (-not $p.WaitForExit(180000)) { Fail 'the app did not exit after the game' }
-Note 'notice' 'ok  bat file starts after the folder moved'
+if ($Part -eq 'start') {
+  # 1. Launch without interface: works after a move, then exits by itself
+  $p = Start-Process $exe '--no-gui', '"heroic://launch?appName=ci-bat&runner=sideload"' -PassThru
+  if (-not (WaitFor 90 { (Starts) -eq 1 })) { Fail 'the bat file did not start' }
+  if (-not $p.WaitForExit(180000)) { Fail 'the app did not exit after the game' }
+  Note 'notice' 'ok  bat file starts after the folder moved'
+}
 
 function GraphicsMode { ((Graphics).CommandLine | Select-String '--use-(gl|angle)=\S+' -AllMatches).Matches.Value -join ' ' }
 
-# Runs code inside the interface, like a click would
+# Runs code inside the interface, like a click would, and returns the result
 function Invoke-Interface($code) {
   $page = (Invoke-RestMethod http://127.0.0.1:9333/json) | Where-Object type -EQ 'page' | Select-Object -First 1
   $socket = [Net.WebSockets.ClientWebSocket]::new()
   $none = [Threading.CancellationToken]::None
   $socket.ConnectAsync($page.webSocketDebuggerUrl, $none).Wait()
-  $body = @{ id = 1; method = 'Runtime.evaluate'; params = @{ expression = "$code; 1" } } | ConvertTo-Json -Compress
+  $body = @{ id = 1; method = 'Runtime.evaluate'; params = @{ expression = $code } } | ConvertTo-Json -Compress
   $bytes = [ArraySegment[byte]]::new([Text.Encoding]::UTF8.GetBytes($body))
   $socket.SendAsync($bytes, [Net.WebSockets.WebSocketMessageType]::Text, $true, $none).Wait()
   $buffer = [byte[]]::new(65536)
@@ -110,134 +121,143 @@ function Invoke-Interface($code) {
   if ($answer.Wait(10000)) {
     $text = [Text.Encoding]::UTF8.GetString($buffer, 0, $answer.Result.Count)
     if ($text -match 'exceptionDetails|"error"') { Fail "interface code failed: $text" }
+    ($text | ConvertFrom-Json).result.result.value
   }
   $socket.Dispose()
 }
-function WaitForInterface($what) {
+# The games are on the screen
+function IsReady { try { Invoke-Interface "document.querySelectorAll('.gameCard').length > 0" } catch { $false } }
+function WaitForInterface($what, $staysFor = 0) {
   if (-not (WaitFor 60 { (Renderers) -ge 1 })) { Fail "the interface did not start: $what" }
-  Start-Sleep 12
+  if (-not (WaitFor 30 { IsReady })) { Fail "the interface shows no games: $what" }
+  Start-Sleep $staysFor
   if ((Renderers) -lt 1) { Fail "the interface stopped: $what" }
   $script:modes += "$what [$(GraphicsMode)]"
 }
 $modes = @()
 
-# 2. Interface starts
-Start-Process $exe '--remote-debugging-port=9333'
-WaitForInterface 'first start'
-Note 'notice' "ok  interface runs, memory: $(Memory)"
-$firstMode = GraphicsMode
-$firstGraphics = (Graphics).ProcessId
-Note 'notice' "graphics process $firstGraphics, $('{0:N0}' -f ((Graphics | Measure-Object PrivatePageCount -Sum).Sum / 1MB)) MB, mode: $(if ($firstMode) { $firstMode } else { 'default' })"
-
-# 3. Minimizing ends the interface, opening the app brings it back
-Invoke-Interface 'window.api.minimizeWindow()'
-if (-not (WaitFor 25 { (Renderers) -eq 0 })) { Fail 'the minimized interface kept running' }
-Start-Sleep 3
-Note 'notice' "ok  interface unloaded while minimized, memory: $(Memory)"
-Start-Process $exe
-WaitForInterface 'after minimizing'
-Note 'notice' 'ok  interface comes back after minimizing'
-
-# 4. Play button: both processes end before the game starts, and return after it
-Set-Content "$game\long" ''
-$beforeGame = "$((Graphics).ProcessId)"
-Invoke-Interface "window.api.launch({ appName: 'ci-bat', runner: 'sideload' })"
-if (-not (WaitFor 60 { (Starts) -eq 2 })) { Fail 'the play button did not start the game' }
-$state = @(Get-Content "$game\marker.txt")[1].Trim() -split ' '
-if ($state[0] -ne '0') { Fail "interface processes at game start: $($state[0])" }
-if ($state[3] -and $state[3] -eq $beforeGame) { Fail 'the graphics process was not ended before the game' }
-Note 'notice' "ok  interface and graphics process ended before the game starts. New graphics processes at that moment: $($state[1]), $($state[2]) MB"
-if (-not (WaitFor 90 { (Renderers) -ge 1 })) { Fail 'the interface did not come back after the game' }
-WaitForInterface 'after the game'
-Remove-Item "$game\long"
-Note 'notice' 'ok  interface comes back after the game'
-
-# A link whose game Zero did not start: it is found, waited for and stopped
-Add-Content "$game\form.cs" 'using System.Windows.Forms; class P { static void Main() { var f = new Form { TopMost = true, Text = "game" }; f.Shown += (s, e) => f.Activate(); Application.Run(f); } }'
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /reference:System.Windows.Forms.dll "/out:$game\linked game.exe" "$game\form.cs"
-New-Item -Force 'HKCU:\Software\Classes\zerotest\shell\open\command' -Value "`"$game\linked game.exe`"" | Out-Null
-New-ItemProperty 'HKCU:\Software\Classes\zerotest' 'URL Protocol' -Value '' | Out-Null
-Invoke-Interface "window.api.launch({ appName: 'ci-link', runner: 'sideload' })"
-if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the link did not start the game' }
-if (-not (WaitFor 40 { Select-String -Path "$data\logs\zero.log" -Pattern 'Waiting for the game: \d+ linked game.exe' -Quiet })) { Fail 'the game of the link was not found' }
-if ((Renderers) -ne 0) { Fail 'the interface runs next to the game of the link' }
-Start-Process $exe
-WaitForInterface 'while the game of the link runs'
-Invoke-Interface "window.api.kill('ci-link', 'sideload')"
-if (-not (WaitFor 20 { -not (Get-Process 'linked game' -ErrorAction Ignore) })) { Fail 'the game of the link was not stopped' }
-Note 'notice' 'ok  the game behind a link is found and stopped'
-
-# 5. Launch link that hides the window
-Start-Process $exe '"heroic://launch?appName=ci-bat&runner=sideload&gui=false"'
-if (-not (WaitFor 60 { (Starts) -eq 3 })) { Fail 'the launch link did not start the game' }
-if (-not (WaitFor 25 { (Renderers) -eq 0 })) { Fail 'the hidden interface kept running' }
-Note 'notice' 'ok  launch link'
-Start-Process $exe
-WaitForInterface 'after the launch link'
-
-# 6. More launches than the number of crashes Chromium normally accepts. Zero
-# stays away after these short ones, their game could still run. The last one
-# waits first.
-foreach ($start in 4..7) {
-  if ($start -eq 7) { Invoke-Interface "window.api.setSetting({ appName: 'ci-bat', key: 'launchDelay', value: 5 })" }
-  Invoke-Interface "window.api.launch({ appName: 'ci-bat', runner: 'sideload' })"
-  if (-not (WaitFor 60 { (Starts) -eq $start })) { Fail "launch $start did not start the game" }
-  Start-Sleep 5
-  if ((Renderers) -ne 0) { Fail "the interface came back right after launch $start" }
-  Start-Process $exe
-  WaitForInterface "after launch $start"
+if ($Part -ne 'update') {
+  Start-Process $exe '--remote-debugging-port=9333'
+  WaitForInterface 'first start' 12
 }
-if (-not (Select-String -Path "$data\logs\zero.log" -Pattern 'Waiting 5 s before the game starts' -Quiet)) { Fail 'the launch delay was not used' }
-Note 'notice' 'ok  launch delay'
-if (-not (WaitFor 20 { @(Graphics).Count -ge 1 })) { Fail 'no graphics process after many launches' }
-$accel = @(Select-String -Path "$data\logs\zero.log" -Pattern 'Hardware acceleration:.*' | ForEach-Object { $_.Matches[0].Value })
-$history = "$($modes -join "`n")`nlog:`n$($accel -join "`n")"
-# Chromium gives up on acceleration once this counter gets too high. The mode
-# itself says nothing here, since the build machine has no graphics card.
-$crashes = ((Graphics).CommandLine | Select-String '--gpu-recent-crash-count=(\d+)').Matches[0].Groups[1].Value
-if ($crashes -ne '0') { Fail "Chromium counted $crashes graphics crashes`n$history" }
-if (@($accel | Sort-Object -Unique).Count -ne 1) { Fail "hardware acceleration changed while running`n$history" }
-Note 'notice' "ok  no graphics crashes counted after 7 launches`n$history"
 
-Get-Process Zero | Stop-Process -Force
-Start-Sleep 2
+if ($Part -eq 'start') {
+  # 2. Interface starts
+  Note 'notice' "ok  interface runs, memory: $(Memory)"
+  $firstMode = GraphicsMode
+  $firstGraphics = (Graphics).ProcessId
+  Note 'notice' "graphics process $firstGraphics, $('{0:N0}' -f ((Graphics | Measure-Object PrivatePageCount -Sum).Sum / 1MB)) MB, mode: $(if ($firstMode) { $firstMode } else { 'default' })"
 
-# 7. The icon from the settings ends up in Zero.exe, which still works
-$before = (Get-FileHash $exe).Hash
-$settings = "$data\heroic\config.json"
-$config = if (Test-Path $settings) { Get-Content -Raw $settings | ConvertFrom-Json -AsHashtable } else { @{ version = 'v0'; defaultSettings = @{} } }
-$config.defaultSettings.iconColor = '#2f7fe0'
-$config | ConvertTo-Json -Depth 20 | Set-Content $settings
-# With arguments Zero.exe keeps running, and has to change anyway
-Start-Process $exe '--remote-debugging-port=9333'
-if (-not (WaitFor 60 { (Get-FileHash $exe -ErrorAction Ignore).Hash -notin $before, $null })) { Fail 'Zero.exe did not get the icon from the settings' }
-Get-Process Zero | Stop-Process -Force
-Start-Sleep 2
-Start-Process $exe
-if (-not (WaitFor 60 { (Renderers) -ge 1 })) { Fail 'Zero.exe does not start with another icon' }
-Get-Process Zero | Stop-Process -Force
-Start-Sleep 2
-Note 'notice' 'ok  Zero.exe takes the icon from the settings and still starts'
+  # 3. Minimizing ends the interface, opening the app brings it back
+  Invoke-Interface 'window.api.minimizeWindow()'
+  if (-not (WaitFor 25 { (Renderers) -eq 0 })) { Fail 'the minimized interface kept running' }
+  Start-Sleep 3
+  Note 'notice' "ok  interface unloaded while minimized, memory: $(Memory)"
+  Start-Process $exe
+  WaitForInterface 'after minimizing' 12
+  Note 'notice' 'ok  interface comes back after minimizing'
 
-# 8. A downloaded version is put in place, but not while Zero runs
-$ready = "$data\update\ready"
-Start-Process $exe
-if (-not (WaitFor 60 { (Renderers) -ge 1 })) { Fail 'Zero does not start before the update' }
-New-Item -ItemType Directory -Force $ready | Out-Null
-Copy-Item -Recurse "$App\*" $ready
-Set-Content "$ready\zero_files\updated.txt" ''
-Start-Process $exe
-Start-Sleep 5
-if ((Test-Path "$root\zero_files\updated.txt") -or -not (Test-Path "$ready\zero_files\updated.txt")) { Fail 'the update did not wait for Zero to end' }
-Start-Process $exe '--update'
-Start-Sleep 2
-Get-Process Zero | Where-Object Path -Like '*\zero_files\*' | Stop-Process -Force
-if (-not (WaitFor 30 { (Test-Path "$root\zero_files\updated.txt") -and -not (Test-Path $ready) })) { Fail 'the update was not put in place' }
-if (-not (WaitFor 60 { (Renderers) -ge 1 })) { Fail 'Zero does not start after the update' }
-if (-not (Test-Path $settings)) { Fail 'the update lost the settings' }
-Get-Process Zero | Stop-Process -Force
-Start-Sleep 2
-Note 'notice' 'ok  an update waits for Zero to end, replaces the program and keeps the data'
+  # 4. Play button: both processes end before the game starts, and return after it
+  Set-Content "$game\long" ''
+  $beforeGame = "$((Graphics).ProcessId)"
+  Invoke-Interface "window.api.launch({ appName: 'ci-bat', runner: 'sideload' })"
+  if (-not (WaitFor 60 { (Starts) -eq 2 })) { Fail 'the play button did not start the game' }
+  $state = @(Get-Content "$game\marker.txt")[1].Trim() -split ' '
+  if ($state[0] -ne '0') { Fail "interface processes at game start: $($state[0])" }
+  if ($state[3] -and $state[3] -eq $beforeGame) { Fail 'the graphics process was not ended before the game' }
+  Note 'notice' "ok  interface and graphics process ended before the game starts. New graphics processes at that moment: $($state[1]), $($state[2]) MB"
+  if (-not (WaitFor 90 { (Renderers) -ge 1 })) { Fail 'the interface did not come back after the game' }
+  WaitForInterface 'after the game' 12
+  Remove-Item "$game\long"
+  Note 'notice' 'ok  interface comes back after the game'
+}
+
+if ($Part -eq 'launch') {
+  # A link whose game Zero did not start: it is found, waited for and stopped
+  Add-Content "$game\form.cs" 'using System.Windows.Forms; class P { static void Main() { var f = new Form { TopMost = true, Text = "game" }; f.Shown += (s, e) => f.Activate(); Application.Run(f); } }'
+  & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /reference:System.Windows.Forms.dll "/out:$game\linked game.exe" "$game\form.cs"
+  New-Item -Force 'HKCU:\Software\Classes\zerotest\shell\open\command' -Value "`"$game\linked game.exe`"" | Out-Null
+  New-ItemProperty 'HKCU:\Software\Classes\zerotest' 'URL Protocol' -Value '' | Out-Null
+  Invoke-Interface "window.api.launch({ appName: 'ci-link', runner: 'sideload' })"
+  if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the link did not start the game' }
+  if (-not (WaitFor 40 { Select-String -Path "$data\logs\zero.log" -Pattern 'Waiting for the game: \d+ linked game.exe' -Quiet })) { Fail 'the game of the link was not found' }
+  if ((Renderers) -ne 0) { Fail 'the interface runs next to the game of the link' }
+  Start-Process $exe
+  WaitForInterface 'while the game of the link runs'
+  Invoke-Interface "window.api.kill('ci-link', 'sideload')"
+  if (-not (WaitFor 20 { -not (Get-Process 'linked game' -ErrorAction Ignore) })) { Fail 'the game of the link was not stopped' }
+  Note 'notice' 'ok  the game behind a link is found and stopped'
+
+  # 5. Launch link that hides the window
+  Start-Process $exe '"heroic://launch?appName=ci-bat&runner=sideload&gui=false"'
+  if (-not (WaitFor 60 { (Starts) -eq 1 })) { Fail 'the launch link did not start the game' }
+  if (-not (WaitFor 25 { (Renderers) -eq 0 })) { Fail 'the hidden interface kept running' }
+  Note 'notice' 'ok  launch link'
+  Start-Process $exe
+  WaitForInterface 'after the launch link'
+
+  # 6. More launches than the number of crashes Chromium normally accepts. Zero
+  # stays away after these short ones, their game could still run. The last one
+  # waits first.
+  foreach ($start in 2..7) {
+    if ($start -eq 7) { Invoke-Interface "window.api.setSetting({ appName: 'ci-bat', key: 'launchDelay', value: 5 })" }
+    Invoke-Interface "window.api.launch({ appName: 'ci-bat', runner: 'sideload' })"
+    if (-not (WaitFor 60 { (Starts) -eq $start })) { Fail "launch $start did not start the game" }
+    Start-Sleep 5
+    if ((Renderers) -ne 0) { Fail "the interface came back right after launch $start" }
+    Start-Process $exe
+    WaitForInterface "after launch $start"
+  }
+  if (-not (Select-String -Path "$data\logs\zero.log" -Pattern 'Waiting 5 s before the game starts' -Quiet)) { Fail 'the launch delay was not used' }
+  Note 'notice' 'ok  launch delay'
+  if (-not (WaitFor 20 { @(Graphics).Count -ge 1 })) { Fail 'no graphics process after many launches' }
+  $accel = @(Select-String -Path "$data\logs\zero.log" -Pattern 'Hardware acceleration:.*' | ForEach-Object { $_.Matches[0].Value })
+  $history = "$($modes -join "`n")`nlog:`n$($accel -join "`n")"
+  # Chromium gives up on acceleration once this counter gets too high. The mode
+  # itself says nothing here, since the build machine has no graphics card.
+  $crashes = ((Graphics).CommandLine | Select-String '--gpu-recent-crash-count=(\d+)').Matches[0].Groups[1].Value
+  if ($crashes -ne '0') { Fail "Chromium counted $crashes graphics crashes`n$history" }
+  if (@($accel | Sort-Object -Unique).Count -ne 1) { Fail "hardware acceleration changed while running`n$history" }
+  Note 'notice' "ok  no graphics crashes counted after 7 launches`n$history"
+}
+
+Stop-Zero
+
+if ($Part -eq 'update') {
+  # 7. The icon from the settings ends up in Zero.exe, which still works
+  $before = (Get-FileHash $exe).Hash
+  $settings = "$data\heroic\config.json"
+  $config = if (Test-Path $settings) { Get-Content -Raw $settings | ConvertFrom-Json -AsHashtable } else { @{ version = 'v0'; defaultSettings = @{} } }
+  $config.defaultSettings.iconColor = '#2f7fe0'
+  $config | ConvertTo-Json -Depth 20 | Set-Content $settings
+  # With arguments Zero.exe keeps running, and has to change anyway
+  Start-Process $exe '--remote-debugging-port=9333'
+  if (-not (WaitFor 60 { (Get-FileHash $exe -ErrorAction Ignore).Hash -notin $before, $null })) { Fail 'Zero.exe did not get the icon from the settings' }
+  Stop-Zero
+  Start-Process $exe
+  if (-not (WaitFor 60 { (Renderers) -ge 1 })) { Fail 'Zero.exe does not start with another icon' }
+  Stop-Zero
+  Note 'notice' 'ok  Zero.exe takes the icon from the settings and still starts'
+
+  # 8. A downloaded version is put in place, but not while Zero runs
+  $ready = "$data\update\ready"
+  Start-Process $exe
+  if (-not (WaitFor 60 { (Renderers) -ge 1 })) { Fail 'Zero does not start before the update' }
+  New-Item -ItemType Directory -Force $ready | Out-Null
+  Copy-Item -Recurse "$App\*" $ready
+  Set-Content "$ready\zero_files\updated.txt" ''
+  Start-Process $exe
+  Start-Sleep 5
+  if ((Test-Path "$root\zero_files\updated.txt") -or -not (Test-Path "$ready\zero_files\updated.txt")) { Fail 'the update did not wait for Zero to end' }
+  Start-Process $exe '--update'
+  Start-Sleep 2
+  Get-Process Zero | Where-Object Path -Like '*\zero_files\*' | Stop-Process -Force
+  if (-not (WaitFor 30 { (Test-Path "$root\zero_files\updated.txt") -and -not (Test-Path $ready) })) { Fail 'the update was not put in place' }
+  if (-not (WaitFor 60 { (Renderers) -ge 1 })) { Fail 'Zero does not start after the update' }
+  if (-not (Test-Path $settings)) { Fail 'the update lost the settings' }
+  Stop-Zero
+  Note 'notice' 'ok  an update waits for Zero to end, replaces the program and keeps the data'
+}
 
 # 9. Nothing written outside the folder
 $leaks = @("$env:APPDATA\heroic", "$env:APPDATA\Heroic Games Launcher", "$env:LOCALAPPDATA\Heroic", "$env:APPDATA\Zero*", "$env:LOCALAPPDATA\Zero*",

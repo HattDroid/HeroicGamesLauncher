@@ -1,5 +1,5 @@
 import { execFile } from 'child_process'
-import { app, BrowserWindow } from 'electron'
+import { app, BrowserWindow, nativeImage } from 'electron'
 import {
   readFileSync,
   renameSync,
@@ -12,7 +12,7 @@ import { defaultIconColor, logoParts, logoShapes } from 'common/logo'
 import type { AppSettings } from 'common/types'
 import { backendEvents } from './backend_events'
 import { GlobalConfig } from './config'
-import { appId, isWindows } from './constants/environment'
+import { appId, isMac, isWindows } from './constants/environment'
 import { configStore } from './constants/key_value_stores'
 import { appFolder, windowIcon } from './constants/paths'
 import { portableData, zeroExe } from './constants/portable'
@@ -172,18 +172,39 @@ function redrawIcon() {
   execFile('ie4uinit.exe', ['-show'], () => undefined)
 }
 
-const iconFile = join(portableData ?? appFolder, 'icon.ico')
+const iconFile = join(
+  portableData ?? appFolder,
+  isWindows ? 'icon.ico' : 'icon.png'
+)
 
 /** The icon for the window and the tray */
-export const programIcon = () => (isWindows ? iconFile : windowIcon)
+export const programIcon = () => (isMac ? windowIcon : iconFile)
+
+/** Everything except Windows starts with the highest row */
+function toPng(image: Buffer, size: number) {
+  const rows = Array.from({ length: size }, (_, y) =>
+    image.subarray(HEADER + y * size * 4, HEADER + (y + 1) * size * 4)
+  )
+  return nativeImage
+    .createFromBitmap(Buffer.concat(rows.reverse()), {
+      width: size,
+      height: size
+    })
+    .toPNG()
+}
 
 export function initProgramIcon(mainWindow: BrowserWindow) {
-  if (!isWindows) return mainWindow.setIcon(windowIcon)
+  if (isMac) return mainWindow.setIcon(windowIcon)
 
   const update = () => {
     const { ico, images } = drawIcon(GlobalConfig.get().getSettings())
-    writeFileSync(iconFile, ico)
+    const size = SIZES[SIZES.length - 1]
+    writeFileSync(
+      iconFile,
+      isWindows ? ico : toPng(images[images.length - 1], size)
+    )
     mainWindow.setIcon(iconFile)
+    if (!isWindows) return images
     // What Windows uses when Zero gets pinned to the taskbar
     mainWindow.setAppDetails({
       appId,
@@ -196,8 +217,11 @@ export function initProgramIcon(mainWindow: BrowserWindow) {
   }
 
   // Zero.exe follows at the next start, the settings say so
-  colorStarter(update())
-  redrawIcon()
+  const images = update()
+  if (isWindows) {
+    colorStarter(images)
+    redrawIcon()
+  }
   backendEvents.on('settingChanged', ({ key }) => {
     if (!['logo', 'iconColor', 'lightIcon'].includes(key)) return
     update()

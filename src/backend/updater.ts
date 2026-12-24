@@ -9,6 +9,7 @@ import type { AppUpdate } from 'common/types'
 import { built } from 'common/build'
 import { REPO_URL } from 'common/utils'
 import { GlobalConfig } from './config'
+import { isWindows } from './constants/environment'
 import { portableData, zeroExe } from './constants/portable'
 import { showDialogBoxModalAuto } from './dialog'
 import { addHandler, addListener, sendFrontendMessage } from './ipc'
@@ -21,6 +22,10 @@ MCowBQYDK2VwAyEATSyagoNjE6Znl3aUL9atcA2i5XlsVb7QbamXzfbG3Ps=
 -----END PUBLIC KEY-----
 `
 const DOWNLOADS = `${REPO_URL}/releases/latest/download`
+/** The signed description of a build, and the build itself */
+const [INFO_FILE, PROGRAM_FILE] = isWindows
+  ? ['update.json', 'Zero-Windows-Portable.zip']
+  : ['update-linux.json', 'Zero-Linux-Portable.tar.gz']
 const CHECK_MS = 12 * 60 * 60_000
 
 interface Build {
@@ -75,7 +80,7 @@ export async function keepTrying<T>(
 /** The latest build, unless this one is newer or the same */
 async function fetchNewerBuild() {
   const { data } = await keepTrying(() =>
-    axiosClient.get<SignedBuild>(`${DOWNLOADS}/update.json`, {
+    axiosClient.get<SignedBuild>(`${DOWNLOADS}/${INFO_FILE}`, {
       timeout: 30_000
     })
   )
@@ -92,9 +97,9 @@ async function check() {
   }
 }
 
-/** Zero.exe puts the files in `ready` in place, before it starts the program */
+/** The starter puts the files in `ready` in place, before it starts the program */
 async function download(folder: string) {
-  const zip = join(folder, 'Zero.zip')
+  const packed = join(folder, PROGRAM_FILE)
   const unpacked = join(folder, 'unpacked')
   setUpdate({ status: 'downloading', percent: 0 })
   try {
@@ -104,26 +109,28 @@ async function download(folder: string) {
     mkdirSync(unpacked, { recursive: true })
     await keepTrying(() =>
       downloadFile({
-        url: `${DOWNLOADS}/Zero-Windows-Portable.zip`,
-        dest: zip,
+        url: `${DOWNLOADS}/${PROGRAM_FILE}`,
+        dest: packed,
         progressCallback: (bytes, speed, percent) =>
           setUpdate({ status: 'downloading', percent: Math.floor(percent) })
       })
     )
-    const hash = createHash('sha256').update(await readFile(zip))
+    const hash = createHash('sha256').update(await readFile(packed))
     if (hash.digest('hex') !== latest.sha256) {
       throw new Error('The downloaded file is not the signed one')
     }
 
-    // Other programs named tar cannot read zip files
-    const tar = join(process.env.SystemRoot ?? '', 'System32', 'tar.exe')
+    // Other programs named tar cannot read zip files on Windows
+    const tar = isWindows
+      ? join(process.env.SystemRoot ?? '', 'System32', 'tar.exe')
+      : 'tar'
     const { code, stderr } = await spawnAsync(
       tar,
-      ['-xf', zip, '-C', unpacked],
+      ['-xf', packed, '-C', unpacked],
       { windowsHide: true }
     )
     if (code) throw new Error(stderr)
-    await rm(zip)
+    await rm(packed)
     renameSync(unpacked, join(folder, 'ready'))
     logInfo(
       `Zero ${latest.version} is ready to be installed`,

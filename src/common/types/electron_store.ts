@@ -21,10 +21,7 @@ import { NileUserData } from './nile'
 import { ItchioUserData } from './itchio'
 import { ZoomCredentials } from './zoom'
 import { BackupRollbackSnapshot } from './importExport'
-import {
-  SteamCloudSyncStatus,
-  SteamPendingDlcChange
-} from './steam'
+import { SteamCloudSyncStatus, SteamPendingDlcChange } from './steam'
 import {
   HumbleActionIds,
   HumbleBundleUserInfo,

@@ -233,7 +233,7 @@ export default function PresetPicker({ onSelectPreset, onCustom }: Props) {
       />
 
       <CustomEntry onSelect={onCustom} />
-      {window.platform === 'win32' && (
+      {window.platform !== 'darwin' && (
         <Button
           variant="secondary"
           onClick={() => {

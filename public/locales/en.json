@@ -1641,6 +1641,7 @@
       "WoW64": "Force new WoW64 mode",
       "program-icon": {
         "description": "For the window, the taskbar, the icon next to the clock and Zero.exe. If Zero is already pinned to the taskbar, unpin it and pin it again.",
+        "description-linux": "For the window, the taskbar and the icon next to the clock.",
         "light": "Light background for the program icon",
         "reset": "Back to red",
         "restart": "Restart Zero to give Zero.exe the new icon. The window and the taskbar already have it.",
