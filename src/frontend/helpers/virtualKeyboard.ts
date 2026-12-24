@@ -37,25 +37,23 @@ function applyModifiers(char: string) {
 }
 
 // React only notices a change made with the setter of the browser itself
-const setValue = Object.getOwnPropertyDescriptor(
-  HTMLInputElement.prototype,
-  'value'
-)!.set!
+const setValue = (input: HTMLInputElement, value: string) =>
+  Reflect.set(HTMLInputElement.prototype, 'value', value, input)
 
 function typeInInput(button: string) {
   if (!targetInput) return
   const { value } = targetInput
 
   if (button.length === 1) {
-    setValue.call(targetInput, value + applyModifiers(button))
+    setValue(targetInput, value + applyModifiers(button))
     if (shiftActive) {
       shiftActive = false
       updateModifierIndicators()
     }
   } else if (button === '{bksp}') {
-    setValue.call(targetInput, value.slice(0, -1))
+    setValue(targetInput, value.slice(0, -1))
   } else if (button === '{space}') {
-    setValue.call(targetInput, `${value} `)
+    setValue(targetInput, `${value} `)
   } else if (button === '{enter}') {
     // let the focused field's own handler decide what "submit" means
     // (e.g. selecting a settings search result)
