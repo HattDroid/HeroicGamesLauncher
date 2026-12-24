@@ -1,6 +1,6 @@
 // Runs the packaged app the way a user would, from a folder that was "moved".
 // Usage: node test-portable-linux.mjs <tar.gz>
-import { execFileSync, spawn } from 'node:child_process'
+import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import {
   cpSync,
   existsSync,
@@ -260,6 +260,12 @@ cpSync(zero, join(copy, 'Zero'))
 mkdirSync(join(copy, 'zero_files'))
 const script = join(copy, 'zero_files', 'import-from-heroic_linux_macos.sh')
 cpSync(join(root, 'zero_files', 'import-from-heroic_linux_macos.sh'), script)
+// An ended process stays in the list until this script has noticed its end
+await waitFor(
+  20,
+  'Zero is still in the process list',
+  () => spawnSync('pgrep', ['-xi', 'zero']).status === 1
+)
 execFileSync('sh', [script], {
   env: { ...process.env, HOME: home, XDG_CONFIG_HOME: '' },
   input: '\n'
