@@ -71,8 +71,9 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
       <li><b>One folder, nothing to install</b><span>Settings, logins, library and logs are in <code>data</code>, new games in <code>Games</code>, both next to <code>Zero.exe</code>. This is what <a href="https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/issues/4053">Heroic #4053</a> asks for.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/064e8f33">064e8f3</a></small></li>
       <li><b>The folder can move</b><span>When the path or the drive letter changes, Zero corrects its saved paths at the next start. itch.io games follow too.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/064e8f33">064e8f3</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/b42192f5">b42192f</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/d903338b">d903338</a></small></li>
       <li><b>Portable build for Linux</b><span>One folder as well, tested on Ubuntu 22.04 and 24.04. It has not been tried with real games yet.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/635aa341">635aa34</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/fe7e3743">fe7e374</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/b8395f0a">b8395f0</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/606df29d">606df29</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/d74c168d">d74c168</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/61959638">6195963</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/4b62dccd">4b62dcc</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/b0f64046">b0f6404</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/aaa5976f">aaa5976</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/e0e35602">e0e3560</a></small></li>
+      <li><b>macOS and ARM builds</b><span>For Macs with Apple or Intel chips, Windows on ARM and Linux on ARM. Tested automatically, not with real games yet.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/8251f928">8251f92</a></small></li>
       <li><b>Updates never touch your data</b><span>The program is <code>Zero.exe</code> and <code>zero_files</code>. Only these two are replaced.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/18437ca6">18437ca</a></small></li>
-      <li><b>Import scripts</b><span>They copy logins, settings, library and playtime from Heroic, and only read from it. One for Windows, one for Linux, which is also ready for macOS.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/027124e9">027124e</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/017c87e9">017c87e</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/e04457b1">e04457b</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/acde25b6">acde25b</a></small></li>
+      <li><b>Import scripts</b><span>They copy logins, settings, library and playtime from Heroic, and only read from it. For Windows, Linux and macOS.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/027124e9">027124e</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/017c87e9">017c87e</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/e04457b1">e04457b</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/acde25b6">acde25b</a></small></li>
       <li><b>Signed updates from inside Zero</b><span>One click downloads an update, another restarts into it. Zero checks the signature and never installs an older build.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/d0eae982">d0eae98</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/cacac592">cacac59</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/0c8a4217">0c8a421</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/e77fb041">e77fb04</a></small></li>
     </ul>
     <h3>Memory</h3>
@@ -182,6 +183,8 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
       <li><b>Failed requests no longer leave dialogs stuck</b><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/f352f848">f352f84</a></small></li>
       <li><b>SteamGridDB and Zoom requests end</b><span>They could hang forever.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/15a95d25">15a95d2</a></small></li>
       <li><b>The window opens on a screen that exists</b><span>It could open on one that is no longer connected.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/129111de">129111d</a></small></li>
+      <li><b>Quit really quits on macOS</b><span>With "close to tray" on, Quit in the dock and turning off the Mac only hid the window. Resetting the settings had the same problem on every system.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/ff026cfe">ff026cf</a></small></li>
+      <li><b>The dock icon opens the window again</b><span>On macOS, after it was closed to the tray.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9722fd74">9722fd7</a></small></li>
       <li><b>Scrollbars start below the window buttons</b><span>The buttons covered the top of them.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a9469811">a946981</a></small></li>
       <li><b>Changing the theme keeps the layout</b><span>Controller mode, console mode and right to left languages broke until the next restart.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/b31b14a1">b31b14a</a></small></li>
       <li><b>A clear message when Epic cannot be reached</b><span>Instead of an unreadable error.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/2957f88b">2957f88</a></small></li>
@@ -196,11 +199,14 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
       <li><b>PlayStation 5 buttons are shown</b><span>Also for the DualSense Edge.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/f352f848">f352f84</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/7888003a">7888003</a></small></li>
       <li><b>A no longer confirms twice in console mode</b><span>B closes only the dialog, not console mode with it.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/71a0d1c2">71a0d1c</a></small></li>
       <li><b>The focus no longer gets lost in console mode</b><span>It did after picking a store without games. Hidden games are also hidden there now.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/5a4e5478">5a4e547</a></small></li>
+      <li><b>The on-screen keyboard types into every field</b><span>Text never reached the login fields.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/b4d85bce">b4d85bc</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/b9d95856">b9d9585</a></small></li>
       <li><b>Epic, itch.io and Steam logins</b><span>Their windows can be used with a controller.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/ff75b2dd">ff75b2d</a></small></li>
     </ul>
     <h3>Only for Linux and macOS</h3>
     <ul>
       <li><b>Shared Wine folders are kept</b><span>They could be deleted with a game. Failed Wine downloads keep the version you have.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/292df608">292df60</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a97d993a">a97d993</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/a0ffc1c3">a0ffc1c</a></small></li>
+      <li><b>Zero says why it cannot start</b><span>If the folder is read-only or on a drive without support for links. Left over files of another computer no longer stop it.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9fc85f5f">9fc85f5</a></small></li>
+      <li><b>The Steam helper works from long folder paths</b><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/265d5abe">265d5ab</a></small></li>
     </ul>
   </section>
   <section class="band" id="lean">
@@ -253,7 +259,7 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
       <li><b>Community section</b><span>Documentation, Discord and donations.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/017c87e9">017c87e</a></small></li>
       <li><b>Usage statistics</b><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/0c9ef1c5">0c9ef1c</a></small></li>
       <li><b>GOG affiliate link</b><span>And the settings for affiliate links.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/0c9ef1c5">0c9ef1c</a> <a href="https://github.com/HattDroid/ZeroGameLauncher/commit/6f4fa776">6f4fa77</a></small></li>
-      <li><b>macOS, Windows ARM and Linux ARM builds, AppImage, Flatpak and other Linux packages</b><span>macOS and ARM will come back.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/064e8f33">064e8f3</a></small></li>
+      <li><b>AppImage, Flatpak and other Linux packages</b><span>One portable folder replaces them.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/064e8f33">064e8f3</a></small></li>
       <li><b>Nine languages that could not be chosen</b><span>Their files were in Heroic, but not in its language list.</span><small><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/f07a9bc8">f07a9bc</a></small></li>
     </ul>
   </section>
@@ -261,7 +267,7 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
   <section class="band" id="commits">
     <h2>Every commit</h2>
     <details>
-      <summary>All 253 commits, oldest first</summary>
+      <summary>All 265 commits, oldest first</summary>
       <ul>
         <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/888c00fe">888c00f</a> Replace with a portable native Windows launcher</li>
         <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/6899369b">6899369</a> Revert "Replace with a portable native Windows launcher"</li>
@@ -516,6 +522,18 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95r
         <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/626d3d0a">626d3d0</a> Website: name the fixes</li>
         <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/b30df951">b30df95</a> Website: every change since Heroic, with links to the commits</li>
         <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/ce34f33a">ce34f33</a> Website: the fixes are back with the features, one per line</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9722fd74">9722fd7</a> Bring the window back from the dock icon on macOS</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/265d5abe">265d5ab</a> Keep the Steam helper working from folders with a long path</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/f7b4a5d3">f7b4a5d</a> Only bring game windows to the front on Windows</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/96d5c512">96d5c51</a> Build the next branch</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/b4d85bce">b4d85bc</a> Let the on-screen keyboard type into every field</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/86939cd9">86939cd</a> Drop a callback the settings search no longer needs</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/82d4bfaa">82d4bfa</a> Name Zero in the Romanian texts</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/b9d95856">b9d9585</a> Set the value of a field without an unbound method</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/9fc85f5f">9fc85f5</a> Say why Zero cannot start on Linux, and ignore the lock of another computer</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/ff026cfe">ff026cf</a> Quit from the dock and the reset also when closing hides the window</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/8251f928">8251f92</a> Build for macOS, Windows ARM and Linux ARM</li>
+        <li><a href="https://github.com/HattDroid/ZeroGameLauncher/commit/0b818300">0b81830</a> Describe the macOS and ARM builds</li>
       </ul>
     </details>
   </section>
