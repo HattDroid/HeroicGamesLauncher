@@ -187,6 +187,11 @@ if (isLinux) app.commandLine?.appendSwitch('--gtk-version', '3')
 // Every store page has its own browser cache, each may have 50 MB
 app.commandLine?.appendSwitch('disk-cache-size', `${50 * 1024 * 1024}`)
 
+// Closing the window may only hide it. The dock, a shutdown of macOS and the
+// reset of the settings really want to end Zero.
+let isQuitting = false
+app.on('before-quit', () => (isQuitting = true))
+
 async function initializeWindow(): Promise<BrowserWindow> {
   createNecessaryFolders()
   configStore.set('defaultInstallFolder', defaultInstallFolder)
@@ -251,7 +256,9 @@ async function initializeWindow(): Promise<BrowserWindow> {
 
     const { exitToTray, noTrayIcon } = GlobalConfig.get().getSettings()
 
-    if (exitToTray && !noTrayIcon) {
+    const wasQuit = isQuitting
+    isQuitting = false
+    if (exitToTray && !noTrayIcon && !wasQuit) {
       logInfo('Exiting to tray instead of quitting', LogPrefix.Backend)
       return mainWindow.hide()
     }
