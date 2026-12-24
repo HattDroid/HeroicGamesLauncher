@@ -8,6 +8,11 @@ const srcAliases = ['backend', 'frontend', 'common'].map((aliasName) => ({
   replacement: path.join(__dirname, 'src', aliasName)
 }))
 
+// When this was built, in seconds
+const built = {
+  'process.env.BUILT': JSON.stringify(process.env.BUILT ?? '0')
+}
+
 export default defineConfig(({ mode }) => ({
   main: {
     // Keeps names readable in logged errors
@@ -18,7 +23,7 @@ export default defineConfig(({ mode }) => ({
         ? {}
         : {
             'process.platform': '"win32"',
-            'process.env.BUILT': JSON.stringify(process.env.BUILT ?? '0')
+            ...built
           },
     build: {
       rollupOptions: {
@@ -56,6 +61,7 @@ export default defineConfig(({ mode }) => ({
   },
   renderer: {
     esbuild: { minifyIdentifiers: !process.env.READABLE_NAMES },
+    define: built,
     root: '.',
     build: {
       rollupOptions: {
