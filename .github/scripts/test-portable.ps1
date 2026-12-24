@@ -176,8 +176,29 @@ if ($Part -eq 'launch') {
   # A link whose game Zero did not start: it is found, waited for and stopped.
   # The setup of Windows 11 covers the desktop of the ARM machines.
   Get-Process WWAHost -ErrorAction Ignore | Stop-Process -Force
-  Add-Content "$game\form.cs" 'using System.Windows.Forms; class P { static void Main() { var f = new Form { TopMost = true, Text = "game" }; f.Shown += (s, e) => f.Activate(); Application.Run(f); } }'
-  & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe /reference:System.Windows.Forms.dll "/out:$game\linked game.exe" "$game\form.cs"
+  Set-Content "$game\form.cs" @'
+using System;
+using System.Drawing;
+using System.Runtime.InteropServices;
+using System.Windows.Forms;
+class P {
+  [DllImport("user32")] static extern IntPtr GetForegroundWindow();
+  [DllImport("user32")] static extern void mouse_event(int flags, int x, int y, int data, IntPtr extra);
+  static void Main() {
+    var form = new Form { TopMost = true, Text = "game", StartPosition = FormStartPosition.CenterScreen };
+    // Something else may be in front on the build machine. A player clicks then.
+    var timer = new Timer { Interval = 1000, Enabled = true };
+    timer.Tick += (s, e) => {
+      if (GetForegroundWindow() == form.Handle) return;
+      Cursor.Position = form.PointToScreen(new Point(100, 100));
+      mouse_event(2, 0, 0, 0, IntPtr.Zero);
+      mouse_event(4, 0, 0, 0, IntPtr.Zero);
+    };
+    Application.Run(form);
+  }
+}
+'@
+  & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll "/out:$game\linked game.exe" "$game\form.cs"
   New-Item -Force 'HKCU:\Software\Classes\zerotest\shell\open\command' -Value "`"$game\linked game.exe`"" | Out-Null
   New-ItemProperty 'HKCU:\Software\Classes\zerotest' 'URL Protocol' -Value '' | Out-Null
   Invoke-Interface "window.api.launch({ appName: 'ci-link', runner: 'sideload' })"

@@ -75,7 +75,8 @@ jobs:
           path: dist/Zero
           if-no-files-found: error
 
-  # Linux and macOS. The oldest Ubuntu, for the widest range of systems.
+  # The oldest Ubuntu, for the widest range of systems. The scripts also work on
+  # macOS: add macos-latest as macOS-ARM64 and macos-15-intel as macOS-Intel.
   unix:
     runs-on: ${{ matrix.machine }}
     timeout-minutes: 20
@@ -85,8 +86,6 @@ jobs:
         include:
           - { machine: ubuntu-22.04, system: Linux }
           - { machine: ubuntu-22.04-arm, system: Linux-ARM64 }
-          - { machine: macos-latest, system: macOS-ARM64 }
-          - { machine: macos-15-intel, system: macOS-Intel }
     steps:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/install-deps
@@ -111,8 +110,6 @@ jobs:
 
   test-unix:
     needs: unix
-    # GitHub sometimes has no Mac, the others are tested anyway
-    if: ${{ !cancelled() }}
     runs-on: ${{ matrix.machine }}
     timeout-minutes: 15
     strategy:
@@ -123,8 +120,6 @@ jobs:
           # The newer one does not allow Chromium's sandbox to every program
           - { machine: ubuntu-24.04, system: Linux }
           - { machine: ubuntu-24.04-arm, system: Linux-ARM64 }
-          - { machine: macos-latest, system: macOS-ARM64 }
-          - { machine: macos-15-intel, system: macOS-Intel }
     env:
       TEST: node .github/scripts/test-portable-unix.mjs Zero-${{ matrix.system }}-Portable.tar.gz
     steps:
@@ -132,15 +127,11 @@ jobs:
       - uses: actions/download-artifact@v7
         with:
           name: release-${{ matrix.system }}
-      - name: Test the packaged app on Linux
-        if: runner.os == 'Linux'
+      - name: Test the packaged app
         run: |
           install='sudo apt-get install -y --no-install-recommends xvfb openbox'
           $install || (sudo apt-get update && $install)
           xvfb-run -a sh -c "openbox & exec $TEST"
-      - name: Test the packaged app on macOS
-        if: runner.os == 'macOS'
-        run: $TEST
 
   test-app:
     needs: windows
@@ -240,7 +231,7 @@ jobs:
           $files = (Get-Item dist/Zero-*, dist/update*.json).FullName
           gh release view $tag --repo $repo *> $null
           if ($LASTEXITCODE) {
-            gh release create $tag $files --repo $repo --title $tag --notes "Unpack it anywhere and run Zero.exe on Windows, Zero on Linux or Zero.app on macOS. ARM64 is for Apple Silicon, Snapdragon and other ARM computers. The 7z has the same content as the zip and is smaller."
+            gh release create $tag $files --repo $repo --title $tag --notes "Unpack it anywhere and run Zero.exe on Windows, Zero on Linux. ARM64 is for Snapdragon and other ARM computers. The 7z has the same content as the zip and is smaller."
           } else {
             # The same version again, with newer files
             gh release upload $tag $files --repo $repo --clobber
