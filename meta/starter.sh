@@ -6,7 +6,27 @@ cd "$root" || exit 1
 next=data/update/ready
 old=data/update/old
 
-# Zero keeps a link named after its process while it runs
+# Zero needs links there, and ends without a word when it cannot make them
+if ! { mkdir -p data/heroic && ln -sfn . data/heroic/test && rm data/heroic/test; } 2>/dev/null; then
+  text="Zero cannot use this folder:
+$root
+
+It has to be writable and on a Linux file system such as ext4."
+  echo "$text" >&2
+  if command -v zenity >/dev/null; then
+    zenity --error --no-markup --text "$text"
+  elif command -v kdialog >/dev/null; then
+    kdialog --error "$text"
+  elif command -v xmessage >/dev/null; then
+    xmessage "$text"
+  fi
+  exit 1
+fi
+
+# While it runs there is a link to the names of its computer and process. One
+# from another computer was left behind, and would keep Zero from starting.
+lock=$(readlink data/heroic/SingletonLock)
+[ "${lock%-*}" = "$(uname -n)" ] || rm -f data/heroic/Singleton*
 is_running() {
   lock=$(readlink data/heroic/SingletonLock) && kill -0 "${lock##*-}" 2>/dev/null
 }
