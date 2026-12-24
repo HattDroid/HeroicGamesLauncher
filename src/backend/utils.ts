@@ -634,7 +634,15 @@ export function killPattern(pattern: string) {
     const image = /\.exe$/i.test(pattern) ? pattern : `${pattern}.exe`
     spawnSync('taskkill', ['/F', '/IM', image])
   } else {
-    spawnSync('pkill', ['-f', pattern])
+    const name = pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const { stdout } = spawnSync('pgrep', ['-f', '--', name], {
+      encoding: 'utf-8'
+    })
+    // Zero has the game in its own command when a shortcut started it
+    const pids = (stdout ?? '')
+      .split('\n')
+      .filter((pid) => pid && Number(pid) !== process.pid)
+    if (pids.length) spawnSync('kill', pids)
   }
 }
 
