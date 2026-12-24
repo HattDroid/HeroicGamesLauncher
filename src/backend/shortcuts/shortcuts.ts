@@ -9,7 +9,7 @@ import {
 } from 'graceful-fs'
 import { IconIcns } from '@shockpkg/icon-encoder'
 import { dirname, isAbsolute, join } from 'path'
-import { logError, logInfo, LogPrefix } from 'backend/logger'
+import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { GlobalConfig } from '../config'
 import { GameInfo } from 'common/types'
 import { getIcon } from './utils'
@@ -90,7 +90,13 @@ Categories=Game;
       }
       let executable = gameInfo.install.executable
       if (gameInfo.runner === 'gog') {
-        executable = libraryManagerMap['gog'].getExecutable(gameInfo.app_name)
+        try {
+          executable = libraryManagerMap['gog'].getExecutable(app_name)
+        } catch (error) {
+          // The shortcut works without the icon of the game
+          executable = undefined
+          logWarning([`No icon for ${title}:`, error], LogPrefix.Backend)
+        }
       }
       if (executable) {
         shortcutOptions.icon = isAbsolute(executable)
