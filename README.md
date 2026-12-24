@@ -259,7 +259,7 @@ the games that are new since you last looked and not in your library yet.
 </details>
 
 <details>
-	<summary><b>Removed: installer, usage statistics, the Community section</b></summary>
+	<summary><b>Removed: installer, auto updater and usage statistics</b></summary>
 
 <dl><dd>
 
