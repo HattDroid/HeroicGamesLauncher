@@ -35,7 +35,7 @@ code { font-size: 0.92em; color: var(--text); overflow-wrap: anywhere; }
 .soft { color: var(--soft); }
 .band { padding: clamp(48px, 7vw, 96px) var(--side); }
 .lead { max-width: 62ch; margin-bottom: 36px; }
-#zero, #new { padding-bottom: 0; }
+#zero { padding-bottom: 0; }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 40px 72px; align-items: center; }
 
 nav { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; padding: 14px var(--side); }
@@ -78,6 +78,8 @@ nav svg { height: 30px; }
 .list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 56px; }
 .list div { border-top: 1px solid var(--line); padding: 20px 0 26px; }
 .list dt { font-size: 1.2rem; margin-bottom: 4px; }
+.list ul { padding-left: 1.1em; }
+.list li { margin-bottom: 6px; }
 
 .dark { background: var(--panel); }
 .lean { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 28px; }
@@ -178,23 +180,16 @@ footer p { margin-bottom: 8px; }
       <div><dt>Free games</dt><dd>What Epic, GOG, Humble and Steam give away right now, with a notification for new ones if you want it.</dd></div>
       <div><dt>Made for the couch</dt><dd>Console mode fills the screen, turns pages with LT and RT, and shows the battery of your controller.</dd></div>
       <div><dt>More room for your games</dt><dd>The menu on the left only shows icons, so more covers fit on the screen. Move the mouse over it to see the names.</dd></div>
+      <div><dt>Heroic bugs, fixed</dt><dd><ul>
+        <li>Games that start from a <code>.bat</code> file work again.</li>
+        <li>The Stop button closes the game, not only its launcher.</li>
+        <li>You are told when moving a game failed.</li>
+        <li>A damaged settings file no longer stops the launcher from opening.</li>
+        <li>GOG and Epic playtime is kept when you play offline.</li>
+        <li>A paused update is no longer shown as finished.</li>
+        <li><a href="changelog.html#fixed">And many more fixes</a></li>
+      </ul></dd></div>
     </dl>
-  </section>
-
-  <section class="band" id="fixed">
-    <h2>What Heroic gets wrong, fixed</h2>
-    <dl class="list">
-      <div><dt><code>.bat</code> games start</dt><dd>Heroic can't start them since version 2.22.2.</dd></div>
-      <div><dt>Stop closes the game</dt><dd>Heroic often closes only the program that started it, and the game keeps running.</dd></div>
-      <div><dt>A failed move is reported</dt><dd>When copying a game to another drive fails, Heroic still says it was moved.</dd></div>
-      <div><dt>A damaged settings file can't lock you out</dt><dd>Zero keeps a copy of it and starts with the default settings. Heroic does not start at all.</dd></div>
-      <div><dt>Playtime without internet counts</dt><dd>Heroic drops GOG and Epic playtime that it can't send within 6 hours.</dd></div>
-      <div><dt>A paused update stays unfinished</dt><dd>Heroic reports a paused GOG or Epic update as finished.</dd></div>
-      <div><dt>Environment variables work</dt><dd>On Windows, Heroic ignores the ones you set for GOG, Amazon and Zoom games.</dd></div>
-      <div><dt>GOG beta versions stay</dt><dd>Heroic forgets the beta branch you chose after an update.</dd></div>
-      <div><dt>GOG achievements refresh</dt><dd>Heroic keeps showing the list it loaded first, also after you unlock new ones.</dd></div>
-    </dl>
-    <a class="button" href="changelog.html">See every change since Heroic</a>
   </section>
 
   <section class="band dark">
