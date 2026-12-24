@@ -618,7 +618,7 @@ export interface EnviromentVariable {
   value: string
 }
 
-export interface WrapperVariable {
+interface WrapperVariable {
   exe: string
   args: string
 }

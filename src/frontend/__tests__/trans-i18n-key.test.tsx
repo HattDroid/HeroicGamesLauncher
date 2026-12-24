@@ -64,7 +64,7 @@ describe('Trans renders the catalog for the active namespace', () => {
   })
 
   it.each([
-    ['es', /leer esto:\sAbrir página/],
+    ['es', /lee esto:\sAbrir página/],
     ['en', /read this:\sOpen page/]
   ] as const)(
     'renders characters instead of HTML entities in %s',

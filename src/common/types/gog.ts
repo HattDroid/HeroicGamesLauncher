@@ -2,7 +2,7 @@ import { LaunchOption } from 'common/types'
 
 export type GogInstallPlatform = 'windows' | 'osx' | 'linux'
 
-// Output of `legendary info AppName --json`
+// What Zero makes of the `info` command of gogdl
 export interface GogInstallInfo {
   game: GameInstallInfo
   manifest: GameManifest
