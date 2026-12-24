@@ -1,6 +1,6 @@
 # Runs the packaged app the way a user would, from a copy that was "moved".
 # The parts don't depend on each other and run on different machines:
-# start, launch and update.
+# start, play, launch and update.
 param([Parameter(Mandatory)][string]$App, [Parameter(Mandatory)][string]$Part)
 $ErrorActionPreference = 'Stop'
 
@@ -26,7 +26,9 @@ if ($Part -eq 'start') {
   $largest = Get-ChildItem -Recurse -File $root | Sort-Object Length -Descending | Select-Object -First 22 |
     ForEach-Object { '{0,6:N1} MB  {1}' -f ($_.Length / 1MB), $_.FullName.Substring($root.Length + 1) }
   Note 'notice' ("Largest files`n" + ($largest -join "`n"))
+}
 
+if ($Part -eq 'update') {
   # import-from-heroic_windows.bat, with a made up AppData and an existing portable config
   $import = Join-Path $env:RUNNER_TEMP 'import (1)'
   $fake = Join-Path $env:RUNNER_TEMP 'fake appdata'
@@ -60,7 +62,7 @@ $gpu = @($all | Where-Object { $_.CommandLine -match '--type=gpu-process' })
 $size = ($gpu | Measure-Object PrivatePageCount -Sum).Sum / 1MB
 '{0} {1} {2:N0} {3}' -f @($all | Where-Object { $_.CommandLine -match '--type=renderer' }).Count, $gpu.Count, $size, ($gpu.ProcessId -join ',')
 '@ | Set-Content "$game\count.ps1"
-Set-Content "$game\start game.bat" "@echo off`r`npowershell -NoProfile -ExecutionPolicy Bypass -File `"%~dp0count.ps1`" >>`"%~dp0marker.txt`"`r`nif exist `"%~dp0long`" ping -n 65 127.0.0.1 >nul"
+Set-Content "$game\start game.bat" "@echo off`r`npowershell -NoProfile -ExecutionPolicy Bypass -File `"%~dp0count.ps1`" >>`"%~dp0marker.txt`"`r`nif exist `"%~dp0long`" ping -n 62 127.0.0.1 >nul"
 [IO.File]::WriteAllText("$data\location.txt", 'Q:\old place\Zero')
 @{ games = @(@{
   runner = 'sideload'; app_name = 'ci-bat'; title = 'CI bat'
@@ -98,10 +100,13 @@ function Stop-Zero {
 function Memory { '{0:N0} MB' -f ((Get-Process Zero | Measure-Object PrivateMemorySize64 -Sum).Sum / 1MB) }
 
 if ($Part -eq 'start') {
-  # 1. Launch without interface: works after a move, then exits by itself
+  # 1. Launch without interface: works after a move, then exits by itself.
+  # After a game shorter than a minute Zero would look for another program.
+  Set-Content "$game\long" ''
   $p = Start-Process $exe '--no-gui', '"heroic://launch?appName=ci-bat&runner=sideload"' -PassThru
   if (-not (WaitFor 90 { (Starts) -eq 1 })) { Fail 'the bat file did not start' }
   if (-not $p.WaitForExit(180000)) { Fail 'the app did not exit after the game' }
+  Remove-Item "$game\long"
   Note 'notice' 'ok  bat file starts after the folder moved'
 }
 
@@ -138,7 +143,7 @@ $modes = @()
 
 if ($Part -ne 'update') {
   Start-Process $exe '--remote-debugging-port=9333'
-  WaitForInterface 'first start' 12
+  WaitForInterface 'first start' 5
 }
 
 if ($Part -eq 'start') {
@@ -156,19 +161,20 @@ if ($Part -eq 'start') {
   Start-Process $exe
   WaitForInterface 'after minimizing' 12
   Note 'notice' 'ok  interface comes back after minimizing'
+}
 
+if ($Part -eq 'play') {
   # 4. Play button: both processes end before the game starts, and return after it
   Set-Content "$game\long" ''
   $beforeGame = "$((Graphics).ProcessId)"
   Invoke-Interface "window.api.launch({ appName: 'ci-bat', runner: 'sideload' })"
-  if (-not (WaitFor 60 { (Starts) -eq 2 })) { Fail 'the play button did not start the game' }
-  $state = @(Get-Content "$game\marker.txt")[1].Trim() -split ' '
+  if (-not (WaitFor 60 { (Starts) -eq 1 })) { Fail 'the play button did not start the game' }
+  $state = @(Get-Content "$game\marker.txt")[0].Trim() -split ' '
   if ($state[0] -ne '0') { Fail "interface processes at game start: $($state[0])" }
   if ($state[3] -and $state[3] -eq $beforeGame) { Fail 'the graphics process was not ended before the game' }
   Note 'notice' "ok  interface and graphics process ended before the game starts. New graphics processes at that moment: $($state[1]), $($state[2]) MB"
   if (-not (WaitFor 90 { (Renderers) -ge 1 })) { Fail 'the interface did not come back after the game' }
   WaitForInterface 'after the game' 12
-  Remove-Item "$game\long"
   Note 'notice' 'ok  interface comes back after the game'
 }
 
@@ -178,27 +184,28 @@ if ($Part -eq 'launch') {
   Get-Process WWAHost -ErrorAction Ignore | Stop-Process -Force
   Set-Content "$game\form.cs" @'
 using System;
-using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 class P {
   [DllImport("user32")] static extern IntPtr GetForegroundWindow();
-  [DllImport("user32")] static extern void mouse_event(int flags, int x, int y, int data, IntPtr extra);
+  [DllImport("user32")] static extern bool SetForegroundWindow(IntPtr window);
+  [DllImport("user32")] static extern void keybd_event(byte key, byte scan, int flags, IntPtr extra);
   static void Main() {
     var form = new Form { TopMost = true, Text = "game", StartPosition = FormStartPosition.CenterScreen };
-    // Something else may be in front on the build machine. A player clicks then.
+    // Something else may be in front on the build machine. Windows only lets a
+    // program come to the front after a key press, here Alt.
     var timer = new Timer { Interval = 1000, Enabled = true };
     timer.Tick += (s, e) => {
       if (GetForegroundWindow() == form.Handle) return;
-      Cursor.Position = form.PointToScreen(new Point(100, 100));
-      mouse_event(2, 0, 0, 0, IntPtr.Zero);
-      mouse_event(4, 0, 0, 0, IntPtr.Zero);
+      keybd_event(0x12, 0, 0, IntPtr.Zero);
+      SetForegroundWindow(form.Handle);
+      keybd_event(0x12, 0, 2, IntPtr.Zero);
     };
     Application.Run(form);
   }
 }
 '@
-  & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll "/out:$game\linked game.exe" "$game\form.cs"
+  & "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" /nologo /target:winexe /reference:System.Windows.Forms.dll "/out:$game\linked game.exe" "$game\form.cs"
   New-Item -Force 'HKCU:\Software\Classes\zerotest\shell\open\command' -Value "`"$game\linked game.exe`"" | Out-Null
   New-ItemProperty 'HKCU:\Software\Classes\zerotest' 'URL Protocol' -Value '' | Out-Null
   Invoke-Interface "window.api.launch({ appName: 'ci-link', runner: 'sideload' })"
@@ -208,7 +215,8 @@ class P {
     $front = 0
     [Test.Front]::GetWindowThreadProcessId([Test.Front]::GetForegroundWindow(), [ref]$front) | Out-Null
     $windows = Get-Process | Where-Object MainWindowTitle | ForEach-Object { "$($_.Id) $($_.Name): $($_.MainWindowTitle)" }
-    Fail "the game of the link was not found. In front: $front $((Get-Process -Id $front).Name)`n$($windows -join "`n")"
+    $followed = (Select-String -Path "$data\logs\zero.log" -Pattern 'Waiting for the game: .*').Matches.Value -join ', '
+    Fail "the game of the link was not found. Zero: $followed. In front: $front $((Get-Process -Id $front).Name)`n$($windows -join "`n")"
   }
   if ((Renderers) -ne 0) { Fail 'the interface runs next to the game of the link' }
   Start-Process $exe

@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+    # Not part of the program. A tag always builds.
+    paths-ignore: ['docs/**', '*.md']
   workflow_dispatch:
 
 permissions:
@@ -17,16 +19,12 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [1, 2, 3]
     steps:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/install-deps
-      - name: Unit tests, part ${{ matrix.part }} of 3
+      - name: Unit tests
         run: |
-          pnpm exec jest --shard=${{ matrix.part }}/3 --silent --json --outputFile=jest.json > jest.log 2>&1 || true
+          pnpm exec jest --silent --json --outputFile=jest.json > jest.log 2>&1 || true
           node .github/scripts/report-tests.mjs
 
   code:
@@ -143,7 +141,7 @@ jobs:
         windows:
           - { machine: windows-2025, system: Windows }
           - { machine: windows-11-arm, system: Windows-ARM64 }
-        part: [start, launch, update]
+        part: [start, play, launch, update]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v7
@@ -170,18 +168,17 @@ jobs:
         shell: pwsh
         run: ./.github/scripts/benchmark.ps1 -App dist/Zero -Name new
 
-  # The smallest possible files take minutes, only a release needs them
+  # The files of a release. More than level 7 takes minutes for a zip.
   package:
-    if: github.ref_type == 'tag'
     needs: windows
     runs-on: windows-2025
     timeout-minutes: 15
     strategy:
       matrix:
         include:
-          - { system: Windows, type: zip }
-          - { system: Windows, type: 7z }
-          - { system: Windows-ARM64, type: zip }
+          - { system: Windows, type: zip, level: 7 }
+          - { system: Windows, type: 7z, level: 9 }
+          - { system: Windows-ARM64, type: zip, level: 7 }
     steps:
       - uses: actions/download-artifact@v7
         with:
@@ -192,7 +189,7 @@ jobs:
         run: |
           $file = 'Zero-${{ matrix.system }}-Portable.${{ matrix.type }}'
           Set-Location Zero
-          7z a -t${{ matrix.type }} -mx=9 "../$file" Zero.exe zero_files | Select-Object -Last 3
+          7z a -t${{ matrix.type }} -mx=${{ matrix.level }} "../$file" Zero.exe zero_files | Select-Object -Last 3
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           $hash = (Get-FileHash "../$file").Hash.ToLower()
           "$hash  $file" | Set-Content "../$file.sha256"

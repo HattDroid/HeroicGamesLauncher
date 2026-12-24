@@ -9,7 +9,6 @@ import {
   readFileSync,
   readlinkSync,
   realpathSync,
-  rmSync,
   symlinkSync,
   writeFileSync
 } from 'node:fs'
@@ -151,8 +150,7 @@ writeFileSync(
   `#!/bin/sh
 cd "$(dirname "$0")"
 ps -eo args | grep -c '[-]-type=renderer' >> marker.txt
-[ -e long ] && sleep 65
-exit 0
+sleep 3
 `
 )
 writeFileSync(join(data, 'location.txt'), '/old place/Zero')
@@ -234,7 +232,6 @@ await showsGames('after minimizing')
 note('notice', 'ok  interface unloads while minimized and comes back')
 
 // 4. Play button: the interface ends before the game and returns after it
-writeFileSync(join(game, 'long'), '')
 await inInterface(
   "void window.api.launch({ appName: 'ci-sh', runner: 'sideload' })"
 )
@@ -244,9 +241,8 @@ await waitFor(
   () => starts().length === 2
 )
 if (starts()[1] !== '0') fail('the interface runs next to the game')
-await waitFor(100, 'the interface did not come back', () => renderers() > 0)
+await waitFor(30, 'the interface did not come back', () => renderers() > 0)
 await showsGames('after the game')
-rmSync(join(game, 'long'))
 note('notice', 'ok  interface ends before the game and comes back after it')
 
 // 5. A downloaded version is put in place, but not while Zero runs
