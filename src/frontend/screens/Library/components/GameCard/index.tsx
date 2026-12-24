@@ -171,7 +171,7 @@ const FullGameCard = ({
       void window.api.removeImageFromCache(cover)
     }
     window.api
-      .getWikiGameInfo(gameInfo.title, appName, runner)
+      .getWikiGameInfo(appName, runner)
       .then((info) => {
         // No art anywhere: Zero's card
         setSteamCover(info?.pcgamingwiki?.cover || fallBackImage)

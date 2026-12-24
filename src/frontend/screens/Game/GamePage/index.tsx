@@ -359,11 +359,7 @@ function GamePageContent({
 
   useEffect(() => {
     const loadWikiInfo = async () => {
-      const info = await window.api.getWikiGameInfo(
-        gameInfo.title,
-        appName,
-        runner
-      )
+      const info = await window.api.getWikiGameInfo(appName, runner)
       // Scores come from their own providers, so keep the wiki info even when
       // PCGamingWiki/AppleGamingWiki/HowLongToBeat have nothing for the game.
       const hasScores = Boolean(

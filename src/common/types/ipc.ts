@@ -399,11 +399,7 @@ export interface AsyncIPCFunctions {
   }
   getSystemInfo: (cache?: boolean) => Promise<SystemInformation>
   removeRecent: (appName: string) => Promise<void>
-  getWikiGameInfo: (
-    title: string,
-    appName: string,
-    runner: Runner
-  ) => Promise<WikiInfo | null>
+  getWikiGameInfo: (appName: string, runner: Runner) => Promise<WikiInfo | null>
   getDefaultSavePath: (
     appName: string,
     runner: Runner,

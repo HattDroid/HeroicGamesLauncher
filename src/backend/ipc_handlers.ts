@@ -94,7 +94,7 @@ backendEvents.on('releasesInfoReady', (releasesInfo) => {
 
 addHandler('removeRecent', (_event, appName) => removeRecentGame(appName))
 
-addHandler('getWikiGameInfo', async (e, title, appName, runner) =>
+addHandler('getWikiGameInfo', async (e, appName, runner) =>
   getWikiGameInfo(getGame(appName, runner))
 )
 

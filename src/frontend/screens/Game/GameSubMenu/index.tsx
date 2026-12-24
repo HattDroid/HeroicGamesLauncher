@@ -232,7 +232,7 @@ export default function GamesSubmenu({
   useEffect(() => {
     if (!isLinux) return
     // Get steam id and set direct proton db link
-    void window.api.getWikiGameInfo(title, appName, runner).then((info) => {
+    void window.api.getWikiGameInfo(appName, runner).then((info) => {
       const steamID = info?.pcgamingwiki?.steamID ?? info?.gamesdb?.steamID
       if (steamID) {
         setProtonDBurl(`https://www.protondb.com/app/${steamID}`)
