@@ -14,7 +14,7 @@ import { useAwaited } from '.'
 export function hasStatus(gameInfo: GameInfo, gameSize?: string) {
   const { app_name: appName, runner, is_installed } = gameInfo
   const { thirdPartyManagedApp, isEAManaged, isUbisoftManaged } = gameInfo
-  const { libraryStatus, epic, gog, humbleBundle } = useContext(ContextProvider)
+  const { libraryStatus, allGames } = useContext(ContextProvider)
   const { percent } = hasProgress(appName, runner)
   const { t } = useTranslation('gamepage')
   const [isAvailable, setIsAvailable] = useState(
@@ -35,14 +35,7 @@ export function hasStatus(gameInfo: GameInfo, gameSize?: string) {
     return () => {
       isCurrent = false
     }
-  }, [
-    needsCheck,
-    appName,
-    runner,
-    epic.library,
-    gog.library,
-    humbleBundle.library
-  ])
+  }, [needsCheck, appName, runner, allGames])
 
   const getStatus = (): Status => {
     if (isActive) return status

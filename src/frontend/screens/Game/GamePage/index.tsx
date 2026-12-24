@@ -137,12 +137,10 @@ function GamePageContent({
   const [wikiInfo, setWikiInfo] = useState<WikiInfo | null>(null)
 
   const {
-    epic,
-    gog,
+    allGames,
     gameUpdates,
     platform,
     refreshLibrary,
-    humbleBundle,
     showDialogModal,
     connectivity
   } = useContext(ContextProvider)
@@ -279,14 +277,7 @@ function GamePageContent({
       }
     }
     updateGameInfo().catch(logRejection)
-  }, [
-    status,
-    gog.library,
-    epic.library,
-    humbleBundle.library,
-    isMoving,
-    i18n.language
-  ])
+  }, [status, allGames, isMoving, i18n.language])
 
   const loadInstallInfo = async () => {
     const { install, is_mac_native } = gameInfo
@@ -349,9 +340,7 @@ function GamePageContent({
       })
   }, [
     status,
-    epic.library,
-    gog.library,
-    humbleBundle.library,
+    allGames,
     gameInfo,
     settingsModalProps.isOpen,
     isOffline
