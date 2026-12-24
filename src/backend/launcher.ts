@@ -985,6 +985,12 @@ export function getKnownFixesEnvVariables(appName: string, runner: Runner) {
   return knownFixes?.envVariables || {}
 }
 
+/** umu downloads the Steam Runtime into these */
+const umuFolders = portableRoot && {
+  UMU_FOLDERS_PATH: toolsPath,
+  XDG_CACHE_HOME: toolsCachePath
+}
+
 /**
  * Maps general settings to environment variables
  * @param gameSettings The GameSettings to get the environment variables for
@@ -1010,6 +1016,7 @@ export function setupEnvVars(gameSettings: GameSettings, installPath?: string) {
   if (isLinux && gameSettings.steamRuntime) {
     // Umu uses "PROTONPATH" to dictate the runtime to use
     ret.PROTONPATH = gameSettings.steamRuntime
+    Object.assign(ret, umuFolders)
   }
 
   gameSettings.enviromentOptions?.forEach(({ key, value }) => {
@@ -1099,11 +1106,7 @@ export function setupWineEnvVars(gameSettings: GameSettings, gameId = '0') {
       ret.WINEPREFIX = winePrefix
       ret.STEAM_COMPAT_DATA_PATH = winePrefix
       ret.PROTONPATH = dirname(gameSettings.wineVersion.bin)
-      if (portableRoot) {
-        // umu downloads the Steam Runtime into these
-        ret.UMU_FOLDERS_PATH = toolsPath
-        ret.XDG_CACHE_HOME = toolsCachePath
-      }
+      Object.assign(ret, umuFolders)
       break
     case 'crossover':
       ret.CX_BOTTLE = wineCrossoverBottle
