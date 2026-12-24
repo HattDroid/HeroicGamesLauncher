@@ -194,12 +194,15 @@ const names = ['legendary', 'gogdl', 'nile', 'comet', 'aurelia', 'butler']
 for (const name of names) {
   const flag = name === 'butler' ? '-V' : '--version'
   try {
-    const text = execFileSync(join(tools, name), [flag], { encoding: 'utf-8' })
+    const text = execFileSync(join(tools, name), [flag], {
+      encoding: 'utf-8',
+      env: { ...process.env, XDG_CACHE_HOME: join(tmpdir(), 'cache') }
+    })
     note('notice', `ok  ${name}: ${text.trim().split('\n')[0]}`)
   } catch (error) {
-    // Its own builds need a newer system than Zero does
-    if (name !== 'comet' || !/GLIBC_/.test(error.message)) throw error
-    note('notice', 'comet (GOG Galaxy) needs a newer system than this one')
+    // Some of them need a newer system than Zero does
+    if (!/GLIBC_/.test(error.message)) throw error
+    note('notice', `${name} needs a newer system than this one`)
   }
 }
 
@@ -276,7 +279,7 @@ const leaks = ['.config', '.cache', '.local/share', '.local/state', '.']
   .filter((folder) => existsSync(folder))
   .flatMap((folder) => readdirSync(folder).map((name) => join(folder, name)))
   .concat(join(homedir(), 'Games'))
-  .filter((path) => /\/(heroic|zero|legendary|games)[^/]*$/i.test(path))
+  .filter((path) => /\/\.?(heroic|zero|legendary|nile|comet|aurelia|butler|itch|games)[^/]*$/i.test(path))
   .filter((path) => existsSync(path))
 if (leaks.length) fail(`written outside the folder: ${leaks}`)
 note('notice', 'ok  nothing written outside the folder')

@@ -80,8 +80,10 @@ import {
   galaxyCommunicationExePath,
   gamesConfigPath,
   runtimePath,
+  toolsPath,
   userHome
 } from './constants/paths'
+import { portableRoot } from './constants/portable'
 import {
   isCLINoGui,
   isLinux,
@@ -1744,7 +1746,13 @@ export async function callRunner(
 
     const child = spawn(bin, commandParts, {
       cwd: options?.cwd || runner.dir,
-      env: { ...process.env, ...options?.env },
+      env: {
+        ...process.env,
+        // legendary and gogdl unpack a part of themselves into this folder
+        ...(isLinux &&
+          portableRoot && { XDG_CACHE_HOME: join(toolsPath, 'cache') }),
+        ...options?.env
+      },
       signal: abortController.signal
     })
 
