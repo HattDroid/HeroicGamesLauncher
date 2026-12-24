@@ -193,8 +193,14 @@ const tools = join(unpacked, 'build/bin/x64/linux')
 const names = ['legendary', 'gogdl', 'nile', 'comet', 'aurelia', 'butler']
 for (const name of names) {
   const flag = name === 'butler' ? '-V' : '--version'
-  const text = execFileSync(join(tools, name), [flag], { encoding: 'utf-8' })
-  note('notice', `ok  ${name}: ${text.trim().split('\n')[0]}`)
+  try {
+    const text = execFileSync(join(tools, name), [flag], { encoding: 'utf-8' })
+    note('notice', `ok  ${name}: ${text.trim().split('\n')[0]}`)
+  } catch (error) {
+    // Its own builds need a newer system than Zero does
+    if (name !== 'comet' || !/GLIBC_/.test(error.message)) throw error
+    note('notice', 'comet (GOG Galaxy) needs a newer system than this one')
+  }
 }
 
 // 3. Minimizing ends the interface, opening Zero brings it back

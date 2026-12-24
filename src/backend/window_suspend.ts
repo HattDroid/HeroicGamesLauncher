@@ -1,7 +1,10 @@
 import { execFile } from 'child_process'
 import { app, BrowserWindow } from 'electron'
+import { setTimeout as sleep } from 'timers/promises'
 import { setFlagsFromString } from 'v8'
 import { runInNewContext } from 'vm'
+
+import { isWindows } from './constants/environment'
 
 // The interface is the largest part of Zero's memory use and is not needed
 // while nobody looks at it: launches, downloads and save syncs all run in the
@@ -58,6 +61,8 @@ function releaseBackendMemory() {
  * acceleration.
  */
 async function endGraphicsProcess(): Promise<void> {
+  // Elsewhere there is no way to end it that does not count as a crash
+  if (!isWindows) return
   // Browser games have their own window and are still drawing
   if (BrowserWindow.getAllWindows().length > 1) return
   const pids = app
@@ -87,6 +92,13 @@ function resume() {
   window.webContents.reload()
 }
 
+/** Linux minimizes a moment later, and Wayland never tells that it did */
+async function putAway(gameWindow: BrowserWindow) {
+  gameWindow.minimize()
+  for (let i = 0; i < 20 && !isHidden(); i++) await sleep(50)
+  if (!isHidden()) gameWindow.hide()
+}
+
 /**
  * Gives memory back before a game starts, since some games choose their
  * settings from what is free at that moment. Minimizes the window and ends
@@ -98,7 +110,8 @@ export async function releaseForGame(): Promise<() => void> {
   if (!gameWindow || gameWindow.isDestroyed()) return () => undefined
 
   const wasOpen = !isHidden()
-  if (wasOpen) gameWindow.minimize()
+  if (wasOpen) await putAway(gameWindow)
+  const wasMinimized = gameWindow.isMinimized()
 
   if (!suspended && isHidden()) {
     const ended = new Promise<void>((resolve) => {
@@ -110,14 +123,15 @@ export async function releaseForGame(): Promise<() => void> {
       await ended
       await graphicsEnded
       // Lets the driver finish handing the video memory back
-      await new Promise((resolve) => setTimeout(resolve, 500))
+      await sleep(500)
     }
   }
 
   return () => {
-    if (wasOpen && !gameWindow.isDestroyed() && gameWindow.isMinimized()) {
-      gameWindow.restore()
-    }
+    if (!wasOpen || gameWindow.isDestroyed()) return
+    if (gameWindow.isMinimized()) gameWindow.restore()
+    // Not when the user moved it to the tray during the game
+    else if (!wasMinimized && !gameWindow.isVisible()) gameWindow.show()
   }
 }
 
