@@ -512,8 +512,11 @@ export function constructAndUpdateRPC(gameInfo: GameInfo): RpcClient {
     })
   })
 
-  client.login()
-  logInfo('Started Discord Rich Presence', LogPrefix.Backend)
+  client.login().then(
+    () => logInfo('Started Discord Rich Presence', LogPrefix.Backend),
+    (error) =>
+      logWarning(['Discord did not answer:', error], LogPrefix.Backend)
+  )
   return client
 }
 
