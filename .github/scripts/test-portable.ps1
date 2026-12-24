@@ -180,7 +180,13 @@ if ($Part -eq 'launch') {
   New-ItemProperty 'HKCU:\Software\Classes\zerotest' 'URL Protocol' -Value '' | Out-Null
   Invoke-Interface "window.api.launch({ appName: 'ci-link', runner: 'sideload' })"
   if (-not (WaitFor 60 { Get-Process 'linked game' -ErrorAction Ignore })) { Fail 'the link did not start the game' }
-  if (-not (WaitFor 40 { Select-String -Path "$data\logs\zero.log" -Pattern 'Waiting for the game: \d+ linked game.exe' -Quiet })) { Fail 'the game of the link was not found' }
+  if (-not (WaitFor 40 { Select-String -Path "$data\logs\zero.log" -Pattern 'Waiting for the game: \d+ linked game.exe' -Quiet })) {
+    Add-Type -Namespace Test -Name Front -MemberDefinition '[DllImport("user32")] public static extern IntPtr GetForegroundWindow(); [DllImport("user32")] public static extern uint GetWindowThreadProcessId(IntPtr window, out uint id);'
+    $front = 0
+    [Test.Front]::GetWindowThreadProcessId([Test.Front]::GetForegroundWindow(), [ref]$front) | Out-Null
+    $windows = Get-Process | Where-Object MainWindowTitle | ForEach-Object { "$($_.Id) $($_.Name): $($_.MainWindowTitle)" }
+    Fail "the game of the link was not found. In front: $front $((Get-Process -Id $front).Name)`n$($windows -join "`n")"
+  }
   if ((Renderers) -ne 0) { Fail 'the interface runs next to the game of the link' }
   Start-Process $exe
   WaitForInterface 'while the game of the link runs'
