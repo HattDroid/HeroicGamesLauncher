@@ -16,11 +16,11 @@ async function evalDosDevicePath(
 ): Promise<string> {
   if (!/^[a-zA-Z]:/.test(path)) return path
   const driveLetter = path.slice(0, 2).toLowerCase()
-  const normalizedPath = path.replaceAll('\\', '/')
+  const devices = join(prefix, 'dosdevices')
   try {
-    const symlinkPath = await readlink(join(prefix, 'dosdevices', driveLetter))
-    const resolvedRoot = resolve(prefix, symlinkPath)
-    return resolvedRoot + normalizedPath.slice(2)
+    // Relative to the folder of the link, `c:` is `../drive_c`
+    const target = await readlink(join(devices, driveLetter))
+    return join(resolve(devices, target), path.slice(2).replaceAll('\\', '/'))
   } catch (error) {
     logError(`Failed to evaluate dos path for ${prefix} - ${path} : ${error}`)
     return path

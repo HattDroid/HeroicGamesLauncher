@@ -42,10 +42,6 @@
         "folder-not-found": {
           "title": "Čini se da je mapa igre izbrisana. Želiš li ukloniti igru s popisa instaliranih?"
         },
-        "generic": {
-          "message": "generička poruka o pogrešci",
-          "title": "Odaberi EXE datoteku za pokretanje"
-        },
         "launchAborted": "Pokretanje je prekinuto",
         "title": "Greška",
         "moving": "Pogreška pri premještanju igre {{error}}",
@@ -248,7 +244,7 @@
         "arguments_example": "Primjer argumenata: --arg; --extra-file=\"staza-do-datoteke/ s/razmacima\""
       },
       "gamescope": {
-        "windowed": "Windows"
+        "windowed": "U prozoru"
       }
     },
     "other": {
@@ -259,7 +255,7 @@
       "custom_themes_path": "Odaberi stazu za traženje prilagođenih CSS datoteka",
       "egs-prefix": "Put gdje je EGS instaliran",
       "alt-nile-bin": "Korištenje ugrađenog Nile binarnog...",
-      "alt-aurelia-bin": "Koristi ugrađenu Legendary verziju..."
+      "alt-aurelia-bin": "Koristi ugrađenu Aurelia verziju..."
     },
     "platforms": {
       "linux": "Linux",
@@ -320,7 +316,7 @@
       "addgamestoapplications": "Automatski dodajte igre u aplikacije",
       "showMetalOverlay": "Prikaži preklapanje statistike",
       "alt-nile-bin": "Odaberite alternativni Nile Binary",
-      "msync": "Omoguči Esync",
+      "msync": "Omoguči Msync",
       "steamRuntime": {
         "label": "Koristi radno vrijeme Steama",
         "noRuntimeOption": "None"
@@ -329,7 +325,7 @@
         "open": "Otvori",
         "selectExe": "Odaberi EXE"
       },
-      "alt-aurelia-bin": "Odaberi drugu verziju Legendary programa",
+      "alt-aurelia-bin": "Odaberi drugu verziju Aurelia programa",
       "aurelia-idle-timeout-never": "Nikad"
     },
     "settings": {
@@ -358,7 +354,7 @@
     "status": {
       "installing": "Instaliranje u tijeku",
       "processing": "Obrada datoteka, pričekaj",
-      "preparing_login": "Priprema prijave... ",
+      "preparing_login": "Priprema prijave...",
       "installed": "Instalirano"
     },
     "tooltip": {

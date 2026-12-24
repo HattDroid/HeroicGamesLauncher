@@ -55,10 +55,6 @@
         "folder-not-found": {
           "title": "遊戲資料夾似乎已被刪除，您是否要從安裝列表中移除遊戲？"
         },
-        "generic": {
-          "message": "一般錯誤訊息",
-          "title": "選擇要執行的 EXE 檔案"
-        },
         "launchAborted": "啟動已中止",
         "title": "錯誤",
         "winetricks": {
@@ -225,7 +221,6 @@
       "amdfsr": "AMD FSR 通過在全螢幕模式下提高較低解析度來提高畫面幀率。影像品質從 5 提高到 1，但代價是效能稍有下降。啟用可能會提高效能。",
       "dxvk": "DXVK 是一個基於 Vulkan 的轉譯層，用於 DirectX 9、10 和 11 遊戲。啟用也許會提高相容性。但可能會導致問題，特別是對老舊的 DirectX 遊戲。",
       "esync": "Esync 的目標是在 CPU 消耗很大的遊戲中減少 wineserver 的開銷。啟用可能會提高效能。",
-      "fsync": "Fsync 的目標是在 CPU 消耗很大的遊戲中減少 wineserver 的開銷。啟用可能會提高受支援的 Linux 內核的效能。",
       "game_language": {
         "fallback": "留空使用 Zero 的語言。",
         "in_game_config": "不是所有遊戲都支援此設定，一些遊戲內有語言設定。",
@@ -241,7 +236,6 @@
         "part7": " 在某些遊戲中跳過啟動器等。"
       },
       "preferSystemLibs": "自訂 Wine 版本(Wine- ge、Wine- lutris)隨它們的庫依賴項一起發布。啟用此選項，這些附帶的庫將被忽略，Wine 將載入系統庫。警告！如果不滿足依賴關系，可能會出現問題。",
-      "steamruntime": "Steam 提供的用於幫助執行 Linux 和 Windows（Proton）遊戲的自訂庫。啟用可能會提高相容性。",
       "sync": {
         "part1": "大多數情況下，Zero 啟動器會正確猜測存檔的位置。但如果位置是錯誤的，請使用覆蓋框更改。",
         "part2": "如果您改變了 Wine 或 Proton 的資料夾，將需要再次檢查路徑，因為 Proton 使用不同的前綴（/pfx）和使用者名稱（steamuser）。很簡單，您可以直接刪除目前的路徑，離開同步設定頁面再回來，Zero 會去重新猜測正確 Prefix 的資料夾。",
@@ -261,7 +255,6 @@
         "wineManager": "Wine 管理員",
         "library": "遊戲庫"
       },
-      "msync": "Fsync 的目標是在 CPU 消耗很大的遊戲中減少 wineserver 的開銷。啟用可能會提高受支援的 Linux 內核的效能。",
       "button": {
         "open": "開啟幫助",
         "close": "關閉幫助"
@@ -406,7 +399,7 @@
       "egs-prefix": "EGS 安裝位置",
       "prefered_language": "雙字元代碼（如：\"en\" 或 \"fr\"）",
       "alt-nile-bin": "使用內建 Nile 二進位檔案…",
-      "alt-aurelia-bin": "使用內建 Nile 二進位檔案…"
+      "alt-aurelia-bin": "使用內建 Aurelia 二進位檔案…"
     },
     "platforms": {
       "linux": "Linux",
@@ -533,7 +526,7 @@
       "showMetalOverlay": "顯示統計數據疊加",
       "alt-nile-bin": "選擇替代的 Nile 二進位檔案",
       "autodxvknvapi": "自動在 Prefix 中安裝/更新 DXVK-NVAPI",
-      "msync": "啟用 Esync",
+      "msync": "啟用 Msync",
       "before-launch-script-path": "選擇遊戲啟動前要執行的指令碼",
       "disablePlaytimeSync": "停用遊戲時數同步",
       "gamescope": {
@@ -560,7 +553,7 @@
         "open": "開啟",
         "selectExe": "選擇 EXE"
       },
-      "alt-aurelia-bin": "選擇替代的 Nile 二進位檔案",
+      "alt-aurelia-bin": "選擇替代的 Aurelia 二進位檔案",
       "steamLaunchTarget": {
         "downloadBuild": "下載"
       }
@@ -610,7 +603,7 @@
           "clearCache": "清理快取"
         },
         "resetApp": {
-          "help": "這會移除所有設定和快取但不會移除您已安裝的遊戲或 Epic 憑證。免安裝版的 Zero（AppImage, WinPortable, ...）需要手動重新啟動。"
+          "help": "這會移除所有設定和快取但不會移除您已安裝的遊戲或 Epic 憑證。"
         }
       },
       "systemInformation": {
@@ -645,7 +638,7 @@
       "installing": "正在安裝",
       "logging": "正在登入...",
       "processing": "檔案處理中，請等待",
-      "preparing_login": "正在準備登入... ",
+      "preparing_login": "正在準備登入...",
       "installed": "下載"
     },
     "stores": "商店",

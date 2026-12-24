@@ -62,10 +62,6 @@
         "folder-not-found": {
           "title": "Oyun klasörü silinmiş görünüyor, kurulu oyunlar listesinden kaldırmak ister misiniz?"
         },
-        "generic": {
-          "message": "genel hata mesajı",
-          "title": "Çalıştırılacak EXE dosyasını seçin"
-        },
         "launchAborted": "Başlatma iptal edildi",
         "title": "Hata",
         "uncaught-exception": {
@@ -113,7 +109,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Zero'i sıfırlamak istediğinizden emin misiniz? Bu işlem tüm ayarları ve önbelleği kaldıracak ancak kurulu oyunlarınızı veya Epic kimlik bilgilerinizi kaldırmayacaktır. Zero'in taşınabilir sürümlerinin (AppImage, WinPortable, ...) daha sonra el ile yeniden başlatılması gerekir.",
+          "message": "Zero'i sıfırlamak istediğinizden emin misiniz? Bu işlem tüm ayarları ve önbelleği kaldıracak ancak kurulu oyunlarınızı veya Epic kimlik bilgilerinizi kaldırmayacaktır.",
           "title": "Zero'i Sıfırla"
         }
       },
@@ -163,7 +159,7 @@
           }
         },
         "rosetta": {
-          "message": "Zero'in Apple Silicon yongalı macOS'ta düzgün çalışması için Rosetta gerekir. Lütfen macOS terminalinde şu komutla kurun: \"softwareupdate --install-rosetta\" ve ardından Zero'i yeniden başlatın. ",
+          "message": "Zero'in Apple Silicon yongalı macOS'ta düzgün çalışması için Rosetta gerekir. Lütfen macOS terminalinde şu komutla kurun: \"softwareupdate --install-rosetta\" ve ardından Zero'i yeniden başlatın.",
           "title": "Rosetta bulunamadı"
         },
         "itchio": {
@@ -351,7 +347,7 @@
       },
       "disable_logs": "Günlük dosyalarına yazma işlemlerinin çoğunu devre dışı bırakmak için bu onay kutusunu AÇIK konuma getirin (kritik bilgiler her zaman günlüğe kaydedilir). Herhangi bir sorunu bildirmeden önce bu ayarı KAPALI konuma getirdiğinizden emin olun.",
       "dxvknvapi": "DXVK-NVAPI, DXVK ve Linux yerel NVAPI üzerine kurulu bir NVAPI uygulamasıdır. Nvidia GPU'larda DLSS kullanımına izin verir.",
-      "disablePlaytimeSync": "Oynama süresinin ilgili mağazanın sunucularıyla eşitlenmesini devre dışı bırakır (şu anda yalnızca GOG destekleniyor)",
+      "disablePlaytimeSync": "Oynama süresinin ilgili mağazanın sunucularıyla eşitlenmesini devre dışı bırakır",
       "gamescope": {
         "upscaleMethod": "Gamescope'un kullanması gereken görüntü yükseltme yöntemi.",
         "gameWidth": "Oyunun kullanacağı yatay çözünürlük. Gamescope tarafından 16:9 en boy oranı varsayılır.",
@@ -386,7 +382,6 @@
         "wineManager": "Wine Yöneticisi",
         "library": "Kütüphane"
       },
-      "msync": "Msync, CPU ağırlıklı oyunlarda wineserver ek yükünü azaltmayı amaçlar. Etkinleştirmek, desteklenen Linux çekirdeklerinde performansı artırabilir.",
       "dxfpslimit": "DirectX oyunları için kare hızı sınırı belirler (9-12)",
       "advertiseAvxForRosetta": "Rosetta üzerinden Apple Silicon Mac'lerde Windows oyunları çalıştırırken AVX komut seti desteğini etkinleştirir. Bu, AVX desteğine ihtiyaç duyan Death Stranding gibi bazı oyunlar için gerekli olabilir.",
       "download_proton_steam": "Etkinleştirildiğinde GE-Proton, varsayılan Zero yolu yerine doğrudan Steam uyumluluk araçları dizinine indirilir. Yukarıdaki 'Varsayılan Steam Yolu' ayarında belirlenen Steam yolu kullanılır.",
@@ -822,7 +817,7 @@
       "scripts": "Betikler",
       "disable_gog_presence": "GOG Durum güncellemelerini devre dışı bırak",
       "start-in-console-mode": "Konsol Modunda başlat",
-      "hide-window-on-protocol-launch": "heroic://bağlantılardan oyun başlatılırken Zero penceresini gizle",
+      "hide-window-on-protocol-launch": "Bir kısayol oyun başlattığında Zero'yu gizle",
       "nvidiaprime": {
         "description": "NVIDIA Optimus veya AMD Dynamic Switchable Graphics dGPU'nun kullanılmasını zorla. Bunu YALNIZCA OpenGL ve Vulkan oyunları için kullanın."
       },
@@ -1002,7 +997,7 @@
           "clearImagesCache": "Görsel önbelleğini temizle"
         },
         "resetApp": {
-          "help": "Bu, tüm Ayarları ve Önbelleği kaldıracak ancak Kurulu oyunlarınızı veya Epic kimlik bilgilerinizi kaldırmayacaktır. Zero taşınabilir sürümlerinin (AppImage, WinPortable, ...) daha sonra el ile yeniden başlatılması gerekir.",
+          "help": "Bu, tüm Ayarları ve Önbelleği kaldıracak ancak Kurulu oyunlarınızı veya Epic kimlik bilgilerinizi kaldırmayacaktır.",
           "description": "Zero'i varsayılan ayarlarına döndürür. Kurulu oyunlar ve mağaza oturumları korunur."
         },
         "clearImagesCache": {
@@ -1071,7 +1066,7 @@
       "installing": "Kuruluyor",
       "logging": "Oturum Açılıyor…",
       "processing": "Dosyalar işleniyor, lütfen bekleyin",
-      "preparing_login": "Oturum açmaya hazırlanıyor... ",
+      "preparing_login": "Oturum açmaya hazırlanıyor...",
       "installed": "Kurulu",
       "preparing": "Hazırlanıyor…"
     },
@@ -1779,7 +1774,7 @@
       "title": "Giriş yapmadınız",
       "amazon": "Zero'te Amazon hesabıyla oturum açmadınız. Giriş yapmak için mağaza sayfasını kullanmayın. Bunun yerine aşağıdaki düğmeye tıklayın:",
       "zoom": "Zero'e Zoom hesabıyla giriş yapmadınız. Giriş yapmak için mağaza sayfasını kullanmayın, bunun yerine şu düğmeye tıklayın:",
-      "humble-bundle": "Zero'te Amazon hesabıyla oturum açmadınız. Giriş yapmak için mağaza sayfasını kullanmayın. Bunun yerine aşağıdaki düğmeye tıklayın:"
+      "humble-bundle": "Zero'te Humble Bundle hesabıyla oturum açmadınız. Giriş yapmak için mağaza sayfasını kullanmayın. Bunun yerine aşağıdaki düğmeye tıklayın:"
     },
     "report_problem": "Bu oyunun çalışmasıyla ilgili bir sorun bildir",
     "sdl": {

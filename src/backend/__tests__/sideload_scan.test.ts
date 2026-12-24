@@ -14,6 +14,7 @@ import {
   parseWineRegistry,
   scanGamesForPreset
 } from 'backend/storeManagers/sideload/scan'
+import { loadProtonShortcutsEntries } from 'backend/utils/proton_shortcuts'
 
 describe('sideload registry scanning', () => {
   it('decodes Wine registry escapes', () => {
@@ -162,6 +163,28 @@ describe('sideload registry adapters', () => {
 
     expect(games).toHaveLength(1)
     expect(games[0].executable?.endsWith('TS3.exe')).toBe(true)
+  })
+
+  it('finds the program of a shortcut that Proton wrote', async () => {
+    const pfx = join(root, 'pfx')
+    const shortcuts = join(pfx, 'drive_c', 'proton_shortcuts')
+    mkdirSync(shortcuts, { recursive: true })
+    mkdirSync(join(pfx, 'dosdevices'))
+    symlinkSync('../drive_c', join(pfx, 'dosdevices', 'c:'))
+    writeFileSync(
+      join(shortcuts, 'Game.desktop'),
+      String.raw`[Desktop Entry]
+Name=Game
+Exec=C:\\\\Games\\\\game.exe`
+    )
+
+    expect(await loadProtonShortcutsEntries(root)).toEqual([
+      {
+        name: 'Game',
+        executable: join(pfx, 'drive_c', 'Games', 'game.exe'),
+        icon: undefined
+      }
+    ])
   })
 
   it('finds executables inside symlinked directories', async () => {

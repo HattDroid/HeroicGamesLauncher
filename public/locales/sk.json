@@ -32,10 +32,6 @@
         "credentials": {
           "message": "Vaše poverenia vypršali, prosím, prihláste sa a prihláste sa znova."
         },
-        "generic": {
-          "message": "všeobecná chybová správa",
-          "title": "Vybrať EXE na Spustenie"
-        },
         "moving": "Chyba pri presúvaní hry {{error}}",
         "legendary": {
           "generic": "Došlo k chybe! Skúste sa odhlásiť a prihlásiť na svojom účte Epic. {{newline}} {{error}}"
@@ -67,8 +63,7 @@
       },
       "wineprefix": "Vyberte Priečinok WinePrefix",
       "yes": "ÁNO",
-      "dontShowAgain": "Už nezobrazovať",
-      "choose-nile-binary": "Vyberte binárny Níl"
+      "dontShowAgain": "Už nezobrazovať"
     },
     "button": {
       "continue": "ďalej",
@@ -134,7 +129,7 @@
         "library": "Ukáže všetky vlastnené hry.",
         "wineManager": "Nainštalujte rôzne verzie Wine, Proton, Crossover, atď."
       },
-      "disablePlaytimeSync": "Zakáže synchronizáciu času hrania s danými servermi obchodu (momentálne je podporovaný iba s GOG)",
+      "disablePlaytimeSync": "Zakáže synchronizáciu času hrania s danými servermi obchodu",
       "gamescope": {
         "gameHeight": "Rozlíšenie výšky používané hrou. Gamescope predpokladá pomer strán 16:9.",
         "fpsLimiterNoFocus": "Na koľko by mal Limit FPS obmedziť, ak okno hry nie je vybrané.",
@@ -226,12 +221,8 @@
         "windowed": "Režim v okne"
       }
     },
-    "other": {
-      "nile-version": "Nílska verzia: "
-    },
     "placeholder": {
-      "egs-prefix": "Predpona, kde je nainštalovaný EGS",
-      "alt-nile-bin": "Pomocou vstavaného binárneho systému Níl..."
+      "egs-prefix": "Predpona, kde je nainštalovaný EGS"
     },
     "platforms": {
       "linux": "Linux",
@@ -241,7 +232,6 @@
     },
     "search": "Vyhľadajte hry",
     "setting": {
-      "alt-legendary-bin": "Choose an Alternative Legendary Binary (needs restart)to use",
       "autosync": "Automatická synchronizácia Uloží",
       "default-install-path": "Predvolená inštalačná cesta",
       "egs-sync": "Synchronizácia s nainštalovanými epickými hrami",
@@ -277,7 +267,7 @@
           "upload-date": "dátum nahrania"
         },
         "descriptiveNames": {
-          "app": "Všeobecný hrdina denník",
+          "app": "Všeobecný denník Zero",
           "game-log": "Archív hry {{gameTitle}}",
           "gog": "GOG protokol",
           "legendary": "Epic hry / Legendárny denník"
@@ -307,7 +297,6 @@
       "disable_logs": "Zakázať denníky",
       "addgamestoapplications": "Automaticky pridávajte hry do aplikácií",
       "showMetalOverlay": "Zobraziť prekrytie štatistík",
-      "alt-nile-bin": "Vyberte si alternatívny binárny súbor Níl",
       "gamescope": {
         "missingMsg": "Na PATH sa nám nepodarilo nájsť gamescope. Nainštalujte ho alebo pridajte do PATH.",
         "enableUpscaling": "Zapne Upscalovanie",
@@ -346,7 +335,6 @@
       "tools": {
         "selectExe": "Vyberte EXE"
       },
-      "alt-aurelia-bin": "Choose an Alternative Legendary Binary (needs restart)to use",
       "aurelia-idle-timeout-never": "Nikdy"
     },
     "settings": {
@@ -398,7 +386,7 @@
     "status": {
       "installing": "Inštaluje sa",
       "processing": "Prebieha spracovanie súborov, čakajte",
-      "preparing_login": "Pripravuje sa prihlásenie... ",
+      "preparing_login": "Pripravuje sa prihlásenie...",
       "installed": "Nainštalované"
     },
     "tray": {
@@ -453,9 +441,6 @@
       "minimize": "Minimalizovať okno",
       "restore": "Obnoviť okno",
       "maximize": "Maximalizovať okno"
-    },
-    "wineExplanation": {
-      "proton-ge": "GE-Proton je variant Proton vytvorený spoločnosťou Glorious Eggroll. Je určený na použitie v službe Steam, ale niektoré hry mimo služby Steam môžu s týmto variantom fungovať lepšie. Poskytuje väčšinou zbytočné protokoly na riešenie problémov."
     },
     "categories-manager": {
       "rename": "Premenovať \"{{name}}\"",
@@ -747,7 +732,7 @@
       "login": "Prihlásiť sa",
       "title": "NIE STE PRIHLÁSENÝ",
       "amazon": "Nie ste prihlásený s účtom Amazon v Zero. Na prihlásenie nepoužívajte stránku obchodu, namiesto toho kliknite na nasledujúce tlačidlo:",
-      "zoom": "Nie ste prihlásený s účtom GOG v Zero. Na prihlásenie nepoužívajte stránku obchodu, namiesto toho kliknite na nasledujúce tlačidlo:"
+      "zoom": "Nie ste prihlásený s účtom Zoom v Zero. Na prihlásenie nepoužívajte stránku obchodu, namiesto toho kliknite na nasledujúce tlačidlo:"
     },
     "report_problem": "Nahlásiť problém so spustením tejto hry",
     "sdl": {

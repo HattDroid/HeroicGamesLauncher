@@ -57,10 +57,6 @@
         "folder-not-found": {
           "title": "La carpeta del juego parece haber sido borrada. ¿Quieres eliminar el juego de la lista de instalados?"
         },
-        "generic": {
-          "message": "Mensaje de error genérico",
-          "title": "Seleccionar EXE a ejecutar"
-        },
         "launchAborted": "Ejecución abortada",
         "uncaught-exception": {
           "message": "Ocurrió un error:{{newLine}}{{error}}{{newLine}}{{newLine}} Reporte el error en nuestro repositorio de GitHub.",
@@ -99,7 +95,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "¿Estás seguro de que quieres restablecer Zero? Esto eliminará todas las configuraciones y caché, pero no eliminará tus juegos instalados ni las credenciales de Epic. Las versiones portables (AppImage, WinPortable, ...) de Zero tienen que ser reiniciadas manualmente luego de ejecutar esta acción.",
+          "message": "¿Estás seguro de que quieres restablecer Zero? Esto eliminará todas las configuraciones y caché, pero no eliminará tus juegos instalados ni las credenciales de Epic.",
           "title": "Restablecer Zero"
         }
       },
@@ -149,7 +145,7 @@
           }
         },
         "rosetta": {
-          "message": "Zero require Rosetta para funcionar correctamente en macOS con chips Apple Silicon. Por favor, instalar desde una terminal de macOS usando el siguiente comando: \"softwareupdate --install-rosetta\" y reiniciar Zero. ",
+          "message": "Zero require Rosetta para funcionar correctamente en macOS con chips Apple Silicon. Por favor, instalar desde una terminal de macOS usando el siguiente comando: \"softwareupdate --install-rosetta\" y reiniciar Zero.",
           "title": "Rosetta no encontrado"
         }
       },
@@ -244,7 +240,6 @@
       "custom_themes_wiki": "Revise la Wiki para más detalles sobre agregar temas personalizados. Clic aquí.",
       "dxvk": "DXVK es una capa de traducción basada en Vulkan para juegos que usan DirectX 9, 10 y 11. Activarlo puede mejorar la compatibilidad. Puede causar errores especialmente en juegos antiguos que usen DirectX.",
       "esync": "Esync intenta reducir la sobrecarga de wineserver en juegos con intenso uso de CPU. Activarlo puede mejorar el rendimiento.",
-      "fsync": "Fsync intenta reducir la sobrecarga de wineserver en juegos con uso intensivo de CPU. Activarlo puede mejorar el rendimiento en kernels de Linux que lo soporten.",
       "game_language": {
         "fallback": "Dejar en blanco para usar el lenguaje de Zero.",
         "in_game_config": "No todos los juegos soportan esta configuración, algunos tienen configuración del lenguaje dentro del juego.",
@@ -263,7 +258,6 @@
       "steam_path": {
         "info": "Esto ayuda a Zero a encontrar versiones de Proton instaladas en Steam y a identificar a los usuarios para agregar juegos a Steam."
       },
-      "steamruntime": "Librerías provistas por Steam para ayudar a ejecutar juegos de Linux y Windows (Proton). Activarlas puede mejorar la compatibilidad.",
       "sync": {
         "part1": "Zero intenta adivinar la carpeta de guardado correcta y esto funcionará en la mayoría de los casos. En caso de que la carpeta sea incorrecta, use el cuadro de sobreescritura para cambiarla.",
         "part2": "En caso de que cambies la carpeta del prefijo de Wine o Proton, deberás verificar la ruta nuevamente, ya que Proton usa un prefijo (/pfx) y un nombre de usuario (steamuser) diferentes. Por lo tanto, puedes borrar la ruta actual, salir de la página de configuración de sincronización y volver para que Zero adivine la carpeta una vez más con el prefijo correcto.",
@@ -272,12 +266,12 @@
       },
       "vkd3d": "VKD3D es una capa de traslación basada en Vulkan para juegos DirectX 12. Habilitarla puede mejorar significativamente la compatibilidad. No tiene efecto en juegos DirectX anteriores, requiere DXVK.",
       "wine": {
-        "part1": "Búsquedas de versiones de Wine, Proton y CrossOver en las siguientes carpetas:",
+        "part1": "Zero busca versiones de Wine, Proton y CrossOver en las siguientes carpetas:",
         "part2": "Para otros lugares, use un enlace simbólico a una de estas carpetas"
       },
       "disable_logs": "Active esta casilla de verificación para desactivar la mayoría de las escrituras en los archivos de registro (la información crítica siempre se registra). Asegúrese de DESACTIVAR esta configuración antes de informar cualquier problema.",
       "dxvknvapi": "DXVK-NVAPI es una implementación de NVAPI construida sobre DXVK y la NVAPI nativa de Linux, que permite el uso de DLSS en GPUs Nvidia.",
-      "disablePlaytimeSync": "Desactiva la sincronización del tiempo de juego con el servidor de la tienda correspondiente (actualmente solo se admite GOG)",
+      "disablePlaytimeSync": "Desactiva la sincronización del tiempo de juego con el servidor de la tienda correspondiente",
       "gamescope": {
         "fpsLimiterNoFocus": "El límite de velocidad de fotogramas (fps) que debe aplicar gamescope si el juego no está en primer plano.",
         "fpsLimiter": "El número máximo de fotogramas (fps) de gamescope, por ejemplo, es 60",
@@ -309,7 +303,6 @@
         "open": "Abrir la ayuda",
         "close": "Cerrar ayuda"
       },
-      "msync": "Fsync intenta reducir la sobrecarga de wineserver en juegos con uso intensivo de CPU. Activarlo puede mejorar el rendimiento en kernels de Linux que lo soporten.",
       "dxfpslimit": "Establece un límite de velocidad de fotogramas para los juegos DirectX (9-12).",
       "advertiseAvxForRosetta": "Activa el set de soporte de instrucciones AVX cuando se ejecutan juegos de Windows a través de Rosetta en computadoras Apple Sillicon. Esto podría ser requerido por algunos juegos como Death Stranding que necesita soporte AVX.",
       "download_proton_steam": "Si se activa, GE-Proton se descargará directamente en el directorio de herramientas de compatibilidad de Steam en lugar de la ruta por defecto de Zero. Se usará la ruta de Steam de la configuración 'Ruta por defecto de Steam' más arriba.",
@@ -495,7 +488,7 @@
       "egs-prefix": "Prefijo donde está instalado EGS",
       "prefered_language": "Código de 2 o 4 caracteres (ej: \"fr\" o \"pt-BR\")",
       "alt-nile-bin": "Usando el binario integrado Nile...",
-      "alt-aurelia-bin": "Usando el binario incorporado de Legendary…"
+      "alt-aurelia-bin": "Usando el binario incorporado de Aurelia…"
     },
     "platforms": {
       "linux": "Linux",
@@ -668,7 +661,7 @@
         "warningFlatpak": "No se encontró una versión compatible de Gamescope. Instale el paquete de Flatpak de Gamescope con runtime {{runtimeVersion}} y reinicie Zero.",
         "enableHDR": "Activar HDR"
       },
-      "msync": "Habilitar Esync",
+      "msync": "Habilitar Msync",
       "allow_installation_broken_anticheat": {
         "confirmation": {
           "title": "¿Estas seguro/a?",
@@ -703,7 +696,7 @@
       "scripts": "Secuencias de comandos:",
       "disable_gog_presence": "Desactivar actualizaciones de GOG Presence",
       "start-in-console-mode": "Iniciar en modo consola",
-      "hide-window-on-protocol-launch": "Ocultar ventana de Zero cuando un juego es ejecutado desde enlaces heroic://",
+      "hide-window-on-protocol-launch": "Ocultar Zero cuando un acceso directo inicia un juego",
       "nvidiaprime": {
         "description": "Forzar el uso de NVIDIA Optimus o AMD Dynamic Switchable Graphics dGPU . Úsalo ÚNICAMENTE para juegos OpenGL y Vulkan."
       },
@@ -715,7 +708,7 @@
         "open": "Abrir",
         "selectExe": "Seleccione EXE"
       },
-      "alt-aurelia-bin": "Elige un binario alternativo de Nile",
+      "alt-aurelia-bin": "Elige un binario alternativo de Aurelia",
       "steamLaunchTarget": {
         "downloadBuild": "Descargar"
       },
@@ -797,7 +790,7 @@
           "clearCache": "Borrar caché"
         },
         "resetApp": {
-          "help": "Esto eliminará todas las configuraciones y caché, pero no eliminará los juegos instalados ni tus credenciales de Epic. Versiones portables (AppImage, WinPortable, ...) de Zero tienen que ser reiniciadas manualmente luego de ejecutar esta acción."
+          "help": "Esto eliminará todas las configuraciones y caché, pero no eliminará los juegos instalados ni tus credenciales de Epic."
         }
       },
       "custom_css": {
@@ -838,7 +831,7 @@
       "installing": "Instalando",
       "logging": "Iniciando sesión…",
       "processing": "Procesando los archivos, por favor, espera un momento",
-      "preparing_login": "Preparando inicio de sesión... ",
+      "preparing_login": "Preparando inicio de sesión...",
       "installed": "Instalado"
     },
     "stores": "Tiendas",
@@ -945,7 +938,6 @@
       "confirm-remove": "Confirmar remoción de \"{{name}}\""
     },
     "wineExplanation": {
-      "proton-ge": "GE-Proton es una variante de Proton creada por Glorious Eggroll. Está diseñada para usarse en Steam, pero algunos juegos fuera de Steam podrían funcionar mejor con esta variante. Genera registros casi siempre inútiles para solucionar problemas.",
       "gpt": "Game Porting Toolkit es un programa desarrollado por Apple y se recomienda para Macs con procesadores Apple Silicon y chips M1+, funcionando mejor con juegos más recientes que utilizan DX12.",
       "wine-crossover": "Wine-Crossover se basa en el proyecto de código abierto Crossover para Wine y se recomienda para Macs con procesador Intel y para juegos compatibles con DX11 o versiones anteriores.",
       "wine-staging-macos": "Wine-Staging-macOS se basa en el proyecto principal de Wine y se recomienda para Macs con procesador Intel y para juegos con DX11 o versiones anteriores, especialmente cuando se combina con la herramienta DXMT.",

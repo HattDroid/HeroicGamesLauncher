@@ -42,7 +42,7 @@ export class GOGUser {
       }
     } catch (err) {
       logError(
-        `GOG login failed to parse std output from gogdl. stdout: ${stdout.trim()}, error ${err}`,
+        ['GOG login failed to parse the output of gogdl:', err],
         LogPrefix.Gog
       )
       return { status: 'error' }

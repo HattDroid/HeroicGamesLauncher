@@ -57,10 +57,6 @@
         "folder-not-found": {
           "title": "Folder gim tampaknya sudah dihapus, apakah Anda ingin menghapus gim dari daftar?"
         },
-        "generic": {
-          "message": "pesan kesalahan umum",
-          "title": "pilih file EXE untuk dijalankan"
-        },
         "launchAborted": "Peluncuran dibatalkan",
         "title": "Galat",
         "uncaught-exception": {
@@ -104,7 +100,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Anda yakin ingin menyetel ulang Zero? Ini akan menghapus semua Pengaturan dan Tembolok tetapi tidak akan menghapus permainan yang Terpasang atau kredensial Epic Anda. Versi portable (AppImage, WinPortable, ...) dari Zero perlu dijalankan ulang secara manual setelah melakukan proses ini."
+          "message": "Anda yakin ingin menyetel ulang Zero? Ini akan menghapus semua Pengaturan dan Tembolok tetapi tidak akan menghapus permainan yang Terpasang atau kredensial Epic Anda."
         }
       },
       "runexe": {
@@ -153,7 +149,7 @@
           }
         },
         "rosetta": {
-          "message": "Zero memerlukan Rosetta agar dapat berjalan dengan benar di macOS dengan chip Apple Silicon. Harap instal melalui terminal macOS dengan perintah berikut: \"softwareupdate --install-rosetta\" dan mulai ulang Zero. ",
+          "message": "Zero memerlukan Rosetta agar dapat berjalan dengan benar di macOS dengan chip Apple Silicon. Harap instal melalui terminal macOS dengan perintah berikut: \"softwareupdate --install-rosetta\" dan mulai ulang Zero.",
           "title": "Rosetta tidak ditemukan"
         }
       },
@@ -260,7 +256,6 @@
       "custom_themes_wiki": "Cek Wiki untuk detail lebih lanjut tentang kustomisasi tema. Klik disini.",
       "dxvk": "DXVK adalah lapisan translasi berbasis Vulkan untuk gim yang memakai DirectX 9, 10, dan 11. Mengaktifkannya dapat meningkatkan kompatibilitas. Mungkin dapat menyebabkan masalah terutama untuk gim dengan versi DirectX yang lebih lama.",
       "esync": "Esync bertujuan untuk mengurangi overhead server Wine di gim dengan CPU yang intensif. Mengaktifkannya dapat meningkatkan kinerja.",
-      "fsync": "Fsync bertujuan untuk mengurangi overhead server Wine di gim dengan CPU intensif. Mengaktifkannya dapat meningkatkan kinerja pada kernel Linux yang didukung.",
       "game_language": {
         "fallback": "Biarkan kosong untuk menggunakan bahasa Zero.",
         "in_game_config": "Tidak semua gim mendukung konfigurasi ini, sebagian memiliki pengaturan bahasa dalam gim.",
@@ -279,7 +274,6 @@
       "steam_path": {
         "info": "Jalur ini memungkinkan Zero menentukan versi apa yang digunakan oleh Proton Steam, untuk menambahkan game non-Steam ke Steam."
       },
-      "steamruntime": "Pustaka khusus disediakan oleh Steam untuk membantu menjalankan gim Linux dan Windows (Proton). Mengaktifkannya dapat meningkatkan kompatibilitas.",
       "sync": {
         "part1": "Zero mencoba untuk menebak folder penyimpanan yang tepat dan ini biasanya akan berhasil. Jika folder salah, gunakan kotak penimpaan untuk mengubahnya.",
         "part2": "Jika Anda mengubah prefiks folder untuk Wine atau Proton, Anda perlu memeriksa lokasinya lagi karena Proton menggunakan prefiks (/pfx) dan nama pengguna (steamuser) yang berbeda. Jadi Anda dapat dengan mudah menghapus lokasi saat ini, keluar dari halaman pengaturan sinkronisasi, lalu kembali lagi dan biarkan Zero menebak folder dengan prefiks yang tepat sekali lagi.",
@@ -298,7 +292,6 @@
         "wineManager": "Manajer Wine",
         "library": "Pustaka"
       },
-      "msync": "Fsync bertujuan untuk mengurangi overhead server Wine di gim dengan CPU intensif. Mengaktifkannya dapat meningkatkan kinerja pada kernel Linux yang didukung.",
       "dxfpslimit": "Atur batas maksimal frame untuk gim DXVK",
       "advertiseAvxForRosetta": "Mengaktifkan dukungan set instruksi AVX saat menjalankan game Windows melalui Rosetta di Mac dengan Apple Silicon. Ini mungkin diperlukan untuk beberapa game seperti Death Stranding yang membutuhkan dukungan AVX.",
       "button": {
@@ -314,7 +307,7 @@
         "settingsDefault": "Menampilkan semua pengaturan Zero dan pengaturan default untuk game.",
         "wineManager": "Instal berbagai versi Wine, Proton, Crossover, dan lainnya."
       },
-      "disablePlaytimeSync": "Menonaktifkan sinkronisasi waktu bermain dengan server toko yang bersangkutan (saat ini hanya GOG yang didukung).",
+      "disablePlaytimeSync": "Menonaktifkan sinkronisasi waktu bermain dengan server toko yang bersangkutan.",
       "download_proton_steam": "Jika diaktifkan, GE-Proton akan diunduh langsung ke direktori alat kompatibilitas Steam, bukan ke jalur default Zero. Akan menggunakan jalur Steam yang diatur dalam pengaturan 'Jalur Steam Default' di atas.",
       "dxvknvapi": "DXVK-NVAPI adalah implementasi NVAPI yang dibangun di atas DXVK dan NVAPI native Linux, yang memungkinkan penggunaan DLSS pada GPU Nvidia.",
       "gamescope": {
@@ -516,7 +509,7 @@
       "egs-prefix": "Prefiks di mana EGS diinstal",
       "prefered_language": "Kode 2 karakter atau 4 karakter (mis.: \"fr\" atau \"pt-BR\")",
       "alt-nile-bin": "Menggunakan Nile binary bawaan ...",
-      "alt-aurelia-bin": "Menggunakan Nile binary bawaan ..."
+      "alt-aurelia-bin": "Menggunakan Aurelia binary bawaan ..."
     },
     "platforms": {
       "linux": "Linux",
@@ -686,7 +679,7 @@
           "message": "Fitur ini masih bersifat eksperimental. Harap laporkan setiap masalah yang Anda temui di GitHub."
         }
       },
-      "msync": "Aktifkan Esync",
+      "msync": "Aktifkan Msync",
       "advertiseAvxForRosetta": "Iklankan AVX untuk Rosetta",
       "after-launch-script-path": "Pilih skrip untuk dijalankan setelah game keluar",
       "allow_installation_broken_anticheat": {
@@ -722,7 +715,7 @@
       "scripts": "Skrip:",
       "start-in-console-mode": "Mulai dalam Mode Konsol",
       "disable_gog_presence": "Nonaktifkan pembaruan GOG Presence",
-      "hide-window-on-protocol-launch": "Sembunyikan jendela Zero saat meluncurkan game dari tautan heroic://",
+      "hide-window-on-protocol-launch": "Sembunyikan Zero saat pintasan meluncurkan game",
       "nvidiaprime": {
         "description": "Paksa penggunaan NVIDIA Optimus atau AMD Dynamic Switchable Graphics dGPU. HANYA gunakan ini untuk game OpenGL dan Vulkan."
       },
@@ -736,7 +729,7 @@
         "open": "Buka",
         "selectExe": "Pilih EXE"
       },
-      "alt-aurelia-bin": "Pilih Nile Binary Alternatif",
+      "alt-aurelia-bin": "Pilih Aurelia Binary Alternatif",
       "aurelia-idle-timeout-never": "Tidak pernah"
     },
     "settings": {
@@ -794,7 +787,7 @@
           "clearCache": "Hapus Cache"
         },
         "resetApp": {
-          "help": "Ini akan menghapus semua Pengaturan dan Cache, tetapi tidak akan menghapus game yang terinstal atau kredensial Epic Anda. Versi portabel (AppImage, WinPortable, ...) dari Zero perlu dimulai ulang secara manual setelahnya."
+          "help": "Ini akan menghapus semua Pengaturan dan Cache, tetapi tidak akan menghapus game yang terinstal atau kredensial Epic Anda."
         }
       },
       "systemInformation": {
@@ -853,7 +846,7 @@
       "installing": "Menginstal",
       "logging": "Masuk Akun...",
       "processing": "Memproses berkas, harap tunggu",
-      "preparing_login": "Persiapan Masuk Akun... ",
+      "preparing_login": "Persiapan Masuk Akun...",
       "installed": "Terpasang"
     },
     "stores": "Toko",
@@ -1432,8 +1425,8 @@
       "gog": "Anda tidak masuk dengan akun GOG di Zero. Jangan gunakan halaman toko untuk masuk, klik tombol berikut sebagai gantinya:",
       "login": "Masuk",
       "title": "Anda TIDAK masuk",
-      "amazon": "Anda tidak masuk dengan akun Epic di Zero. Jangan gunakan halaman toko untuk masuk, klik tombol berikut sebagai gantinya:",
-      "zoom": "Anda tidak masuk dengan akun GOG di Zero. Jangan gunakan halaman toko untuk masuk, klik tombol berikut sebagai gantinya:"
+      "amazon": "Anda tidak masuk dengan akun Amazon di Zero. Jangan gunakan halaman toko untuk masuk, klik tombol berikut sebagai gantinya:",
+      "zoom": "Anda tidak masuk dengan akun Zoom di Zero. Jangan gunakan halaman toko untuk masuk, klik tombol berikut sebagai gantinya:"
     },
     "report_problem": "Laporkan masalah yang terjadi saat memainkan gim ini",
     "sdl": {

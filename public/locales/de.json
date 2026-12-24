@@ -61,10 +61,6 @@
         "folder-not-found": {
           "title": "Der Spieleordner scheint gelöscht zu sein, möchtest du das Spiel aus der Liste der installierten Spiele entfernen?"
         },
-        "generic": {
-          "message": "Allgemeine Fehlermeldung",
-          "title": "Wähle eine auszuführende EXE"
-        },
         "launchAborted": "Starten abgebrochen",
         "title": "Fehler",
         "uncaught-exception": {
@@ -112,7 +108,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Möchtest du Zero wirklich zurücksetzen? Dadurch werden alle Einstellungen und der Cache gelöscht, deine installierten Spiele und Epic-Anmeldedaten bleiben jedoch erhalten. Portable Versionen (AppImage, WinPortable, …) von Zero müssen anschließend manuell neu gestartet werden.",
+          "message": "Möchtest du Zero wirklich zurücksetzen? Dadurch werden alle Einstellungen und der Cache gelöscht, deine installierten Spiele und Epic-Anmeldedaten bleiben jedoch erhalten.",
           "title": "Zero zurücksetzen"
         }
       },
@@ -163,7 +159,7 @@
         },
         "rosetta": {
           "title": "Rosetta wurde nicht gefunden",
-          "message": "Zero benötigt Rosetta, um auf macOS mit Apple-Silicon-Chips korrekt zu funktionieren. Bitte installiere Rosetta über das Terminal mit folgendem Befehl: „softwareupdate --install-rosetta“ und starte Zero anschließend neu. "
+          "message": "Zero benötigt Rosetta, um auf macOS mit Apple-Silicon-Chips korrekt zu funktionieren. Bitte installiere Rosetta über das Terminal mit folgendem Befehl: „softwareupdate --install-rosetta“ und starte Zero anschließend neu."
         },
         "itchio": {
           "installer": {
@@ -306,7 +302,6 @@
       "custom_themes_wiki": "Weitere Informationen zum Hinzufügen von benutzerdefinierten Designs findest du im Wiki. Hier klicken.",
       "dxvk": "DXVK ist eine Vulkan-basierte Übersetzungsschicht für DirectX 9, 10 und 11 Spiele. Durch Aktivieren kann die Kompatibilität verbessert werden. Allerdings können insbesondere bei älteren DirectX-Spielen Probleme auftreten.",
       "esync": "Esync zielt darauf ab, den Wineserver-Overhead in CPU-intensiven Spielen zu reduzieren. Durch Aktivieren kann die Leistung verbessert werden.",
-      "fsync": "Fsync zielt darauf ab, den Wineserver-Overhead in CPU-intensiven Spielen zu reduzieren. Durch Aktivieren kann die Leistung auf unterstützten Linux-Kerneln verbessert werden.",
       "game_language": {
         "fallback": "Leer lassen, um die Sprache von Zero zu verwenden.",
         "in_game_config": "Nicht alle Spiele unterstützen diese Einstellung – einige haben eine spielinterne Spracheinstellung.",
@@ -325,7 +320,6 @@
       "steam_path": {
         "info": "Dieser Pfad lässt Zero ermitteln, welche Proton-Version Steam verwendet, um Nicht-Steam-Spiele zu Steam hinzuzufügen."
       },
-      "steamruntime": "Benutzerdefinierte Bibliotheken, die von Steam bereitgestellt werden, um die Ausführung von Linux- und Windows-Spielen (Proton) zu unterstützen. Durch Aktivieren kann die Kompatibilität verbessert werden.",
       "sync": {
         "part1": "Zero versucht, den richtigen Spielstände Ordner zu erraten, was in den meisten Fällen auch funktioniert. Falls der richtige Ordner nicht gefunden wurde, verwende das Feld, um den jetzigen Ordner zu überschreiben.",
         "part2": "Falls du den Präfix-Ordner für Wine oder Proton änderst, musst du auch den Pfad erneut überprüfen, da Proton ein anderes Präfix (/pfx) und Benutzernamen (steamuser) verwendet. Du kannst in diesem Fall den jetzigen Ordner löschen, die Synchronisations-Einstellungen verlassen und wieder zurückkehren. Zero wird dann erneut versuchen, den Ordner erneut mit dem richtigen Präfix zu finden.",
@@ -339,7 +333,7 @@
       },
       "disable_logs": "Aktiviere dieses Kontrollkästchen, um die meisten Schreibvorgänge in Logs zu deaktivieren (kritische Informationen werden immer protokolliert). Vergewissere dich, dass diese Einstellung deaktiviert ist, bevor du ein Problem meldest.",
       "dxvknvapi": "DXVK-NVAPI ist eine Implementierung von NVAPI, welche auf DXVK und der Linux-nativen NVAPI basiert, sie ermöglicht die Verwendung von DLSS auf Nvidia-Grafikkarten.",
-      "disablePlaytimeSync": "Deaktiviert Spielzeit-Synchronisation mit entsprechendem Store-Server (Aktuell wird nur GOG unterstützt)",
+      "disablePlaytimeSync": "Deaktiviert Spielzeit-Synchronisation mit entsprechendem Store-Server",
       "gamescope": {
         "fpsLimiterNoFocus": "Die Bildrate auf welche gamescope limitieren soll, wenn das Spiel den Fokus verliert.",
         "upscaleMethod": "Die Upscaling-Methode, die gamescope verwenden soll.",
@@ -373,7 +367,6 @@
         "close": "Hilfe schließen",
         "open": "Hilfe öffnen"
       },
-      "msync": "Msync zielt darauf ab, Winserver Overhead in CPU-intensiven Spielen zu reduzieren. Aktivieren kann die Leistung auf unterstützten Linux-Kernels verbessern.",
       "dxfpslimit": "Legt eine Bildratenbegrenzung für DirectX-Spiele fest (9–12)",
       "advertiseAvxForRosetta": "Aktiviere die Unterstützung des AVX-Befehlssatzes beim Ausführen von Windows-Spielen über Rosetta auf Apple-Silicon-Macs. Dies kann für einige Spiele wie Death Stranding erforderlich sein, die AVX-Unterstützung benötigen.",
       "download_proton_steam": "Wenn aktiviert, wird GE-Proton direkt in das Kompatibilitätstools-Verzeichnis von Steam heruntergeladen, anstatt in den standardmäßigen Zero-Pfad. Es wird den festgelegte Steam-Pfad aus der Einstellung „Standard-Steam-Pfad“ oben verwenden.",
@@ -566,7 +559,7 @@
       "egs-prefix": "Präfix, in dem EGS installiert ist",
       "prefered_language": "Zwei-Zeichen-Code (z.B.: „fr“ oder „pt-BR“)",
       "alt-nile-bin": "Integrierte Nile-Binärdatei wird verwendet …",
-      "alt-aurelia-bin": "Integrierte Legendary-Binärdatei wird verwendet …"
+      "alt-aurelia-bin": "Integrierte Aurelia-Binärdatei wird verwendet …"
     },
     "platforms": {
       "linux": "Linux",
@@ -773,7 +766,7 @@
       "scripts": "Skripte",
       "disable_gog_presence": "Deaktiviere GOG Präsenz Aktualisierungen",
       "start-in-console-mode": "Starte im Konsolen Modus",
-      "hide-window-on-protocol-launch": "Das Zero-Fenster beim Starten von Spielen über „heroic://“-Links ausblenden",
+      "hide-window-on-protocol-launch": "Zero ausblenden, wenn eine Verknüpfung ein Spiel startet",
       "nvidiaprime": {
         "description": "Erzwinge die Verwendung der NVIDIA Optimus- oder AMD Dynamic Switchable Graphics-dGPU. Verwende dies NUR für OpenGL- und Vulkan-Spiele."
       },
@@ -787,7 +780,7 @@
         "open": "Öffnen",
         "selectExe": "EXE auswählen"
       },
-      "alt-aurelia-bin": "Wählen Sie eine alternative Nile-Binärdatei",
+      "alt-aurelia-bin": "Wählen Sie eine alternative Aurelia-Binärdatei",
       "maxworkers-description": "Mehr parallele Downloads laden schneller, aber verwenden Sie mehr CPU und Bandbreite. Max verwendet jeden Kern.",
       "aurelia-idle-timeout-never": "Nie"
     },
@@ -864,7 +857,7 @@
           "clearCache": "Cache löschen"
         },
         "resetApp": {
-          "help": "Dadurch werden alle Einstellungen und der Cache gelöscht, aber deine installierten Spiele und Epic-Anmeldedaten bleiben erhalten. Portable Versionen (AppImage, WinPortable, …) von Zero müssen anschließend manuell neu gestartet werden."
+          "help": "Dadurch werden alle Einstellungen und der Cache gelöscht, aber deine installierten Spiele und Epic-Anmeldedaten bleiben erhalten."
         }
       },
       "custom_css": {
@@ -908,7 +901,7 @@
       "installing": "Wird installiert",
       "logging": "Anmelden …",
       "processing": "Bitte warten. Dateien werden verarbeitet",
-      "preparing_login": "Anmeldung wird vorbereitet … ",
+      "preparing_login": "Anmeldung wird vorbereitet …",
       "installed": "Installiert"
     },
     "stores": "Shops",
@@ -1648,7 +1641,7 @@
       "title": "Du bist NICHT angemeldet",
       "amazon": "Du bist nicht mit einem Amazon-Konto in Zero angemeldet. Verwende zum Anmelden nicht die Store-Seite, sondern klicke stattdessen auf die folgende Schaltfläche:",
       "zoom": "Du bist nicht mit einem Zoom Konto in Zero angemeldet. Benutze nicht die Store Seite, benutze stattessen den folgenden Knopf:",
-      "humble-bundle": "Du bist mit keinem Epic-Account in Zero angemeldet. Verwende nicht die Store-Seite, um dich anzumelden, sondern klicke stattdessen auf die folgende Schaltfläche:"
+      "humble-bundle": "Du bist mit keinem Humble Bundle-Account in Zero angemeldet. Verwende nicht die Store-Seite, um dich anzumelden, sondern klicke stattdessen auf die folgende Schaltfläche:"
     },
     "report_problem": "Ein Problem bei der Ausführung dieses Spiels melden",
     "sdl": {

@@ -66,10 +66,6 @@
         "folder-not-found": {
           "title": "游戏文件夹似乎已被删除，是否从安装列表中移除该游戏？"
         },
-        "generic": {
-          "message": "一般错误信息",
-          "title": "选择要执行的 EXE"
-        },
         "launchAborted": "启动已中断",
         "title": "错误",
         "uncaught-exception": {
@@ -123,7 +119,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "确认要重置 Zero 吗？这会删除所有设置和缓存，但不会影响已安装的游戏或你的 Epic 登录凭据。便携版 Zero (AppImage，WinPortable 等) 需要稍后手动重启。",
+          "message": "确认要重置 Zero 吗？这会删除所有设置和缓存，但不会影响已安装的游戏或你的 Epic 登录凭据。",
           "title": "重置 Zero"
         }
       },
@@ -174,7 +170,7 @@
         },
         "rosetta": {
           "title": "未找到 Rosetta",
-          "message": "Zero 需要 Rosetta 在配备 Apple Silicon 芯片的 macOS 上正确运行。请用以下命令从 macOS 终端安装它：\"softwareupdate --install-rosetta\"，并重启 Zero。 "
+          "message": "Zero 需要 Rosetta 在配备 Apple Silicon 芯片的 macOS 上正确运行。请用以下命令从 macOS 终端安装它：\"softwareupdate --install-rosetta\"，并重启 Zero。"
         },
         "itchio": {
           "installer": {
@@ -447,7 +443,6 @@
         "open": "打开帮助",
         "close": "关闭帮助"
       },
-      "msync": "Msync 旨在减少 wineserver 在 CPU 消耗巨大的游戏中的开销。开启它可能会改善受支持的 Linux 内核上的性能。",
       "download_proton_steam": "启用后，GE-Proton 将被直接下载到 Steam 兼容性工具目录，而非默认 Zero 路径。它会使用上方“默认 Steam 路径”设置中设定的 Steam 路径。",
       "dxfpslimit": "设置基于 DirectX (9-12) 的游戏的帧率上限",
       "advertiseAvxForRosetta": "在 Apple Silicon Mac 机器上通过 Rosetta 运行 Windows 游戏时启用 AVX 指令集支持。这对于一些需要 AVX 支持的游戏如《死亡搁浅》等来说可能是必需的。",
@@ -676,7 +671,7 @@
       "egs-prefix": "Epic 游戏商城的安装前缀",
       "prefered_language": "双字符或四字符代码 (如: \"fr\" 或 \"pt-BR\")",
       "alt-nile-bin": "使用内置 Nile 二进制文件……",
-      "alt-aurelia-bin": "使用内置 Legendary 二进制文件……"
+      "alt-aurelia-bin": "使用内置 Aurelia 二进制文件……"
     },
     "platforms": {
       "linux": "Linux",
@@ -900,7 +895,7 @@
       "nvidiaprime": {
         "description": "PRIME GPU 分载（NVIDIA Optimus / AMD 混合显卡）"
       },
-      "hide-window-on-protocol-launch": "通过 heroic:// 链接启动游戏时隐藏 Zero 窗口",
+      "hide-window-on-protocol-launch": "通过快捷方式启动游戏时隐藏 Zero",
       "steamRuntime": {
         "label": "Steam 运行时库（原生 Linux 游戏）",
         "noRuntimeOption": "无（在主机运行）",
@@ -1124,7 +1119,7 @@
           "description": "清理游戏缓存和商店缓存数据，后续 Zero 会重新获取。您的游戏信息、登录信息和设置将被保留。"
         },
         "resetApp": {
-          "help": "这将清除所有设置和缓存，但不会删除您已安装的游戏或您的 Epic 账号信息。便携版 Zero（AppImage、WinPortable 等）在此之后需要手动重启。",
+          "help": "这将清除所有设置和缓存，但不会删除您已安装的游戏或您的 Epic 账号信息。",
           "description": "恢复 Zero 默认设置。已安装的游戏和商店登录信息将被保留。"
         },
         "title": {
@@ -1221,7 +1216,7 @@
       "installing": "安装中",
       "logging": "正在登录..……",
       "processing": "处理文件中，请稍等",
-      "preparing_login": "正在准备登录…… ",
+      "preparing_login": "正在准备登录……",
       "installed": "已安装",
       "preparing": "准备中……"
     },
@@ -1317,7 +1312,6 @@
       "warning": "警告"
     },
     "wineExplanation": {
-      "proton-ge": "GE-Proton 是 Glorious Eggroll 创建的 Proton 变体。该变体意在用于 Steam 中，但某些 Steam 之外的游戏也许可以和它更好地配合。它提供大多是用于故障排除的无用日志。",
       "gpt": "Game Porting Toolkit 由苹果公司开发，推荐用于搭载 M1+ 芯片的 Apple Silicon Mac，且对于使用 DX12 的新游戏效果最佳。",
       "wine-crossover": "Wine-Crossover 基于 Crossover 开源 Wine 项目，推荐用于 Intel Mac 以及 DX11 或更早版本的游戏。",
       "wine-staging-macos": "Wine-Staging-macOS 基于主线 Wine 项目，推荐用于 Intel Mac 以及 DX11 或更早版本的游戏，尤其是与 DXMT 工具配合使用时效果更佳。",

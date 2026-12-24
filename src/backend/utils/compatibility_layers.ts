@@ -229,8 +229,10 @@ async function getGamePortingToolkitWine(): Promise<WineInstallation[]> {
 }
 
 async function getSystemGamePortingToolkitWine(): Promise<WineInstallation[]> {
-  const bin = (await findMacFiles('wine64')).find((path) =>
-    /^(?!.*heroic\/tools).*game-porting-toolkit.*\/wine64$/.test(path)
+  const bin = (await findMacFiles('wine64')).find(
+    (path) =>
+      !path.startsWith(toolsPath) &&
+      /game-porting-toolkit.*\/wine64$/.test(path)
   )
   if (!bin || !existsSync(bin)) return []
 

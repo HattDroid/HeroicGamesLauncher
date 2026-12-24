@@ -58,10 +58,6 @@
         "folder-not-found": {
           "title": "Pelikansio vaikuttaa olevan poistettu, haluatko poistaa tämän pelin asennettujen luettelosta?"
         },
-        "generic": {
-          "message": "yleinen virhesanoma",
-          "title": "Valitse ajettava EXE -tiedosto"
-        },
         "launchAborted": "Käynnistys keskeytettiin",
         "title": "Virhe",
         "uncaught-exception": {
@@ -96,7 +92,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Oletko varma Zero:in asetusten nollaamisesta? Tämä poistaa kaikki asetukset sekä välimuistin, mutta ei kuitenkaan asentamiasi pelejä eikä Epic -kirjautumisiasi. Portattavat julkaisut (AppImage, WinPortable, ...) Zero:ista vaativat manuaalisen uudelleenkäynnistyksen jälkeenpäin.",
+          "message": "Oletko varma Zero:in asetusten nollaamisesta? Tämä poistaa kaikki asetukset sekä välimuistin, mutta ei kuitenkaan asentamiasi pelejä eikä Epic -kirjautumisiasi.",
           "title": "Nollaa Zero"
         }
       },
@@ -147,7 +143,7 @@
         },
         "rosetta": {
           "title": "Rosettaa ei löytynyt",
-          "message": "Zero vaatii Rosetta:n jotta sitä voidaan ajaa asianmukaisesti macOS:llä Apple Silicon -piireillä. Asenna se macOS:n päätteestä seuraavalla käskyllä: \"softwareupdate --install-rosetta\" ja uudelleenkäynnistä Zero. "
+          "message": "Zero vaatii Rosetta:n jotta sitä voidaan ajaa asianmukaisesti macOS:llä Apple Silicon -piireillä. Asenna se macOS:n päätteestä seuraavalla käskyllä: \"softwareupdate --install-rosetta\" ja uudelleenkäynnistä Zero."
         }
       },
       "wineprefix": "Valitse WinePrefix-kansio",
@@ -255,7 +251,6 @@
       "custom_themes_wiki": "Lue Wiki-tietokantaa saadaksesi lisätietoja räätälöityjen teemojen lisäämiseksi. Napsauta tässä.",
       "dxvk": "DXVK on Vulkan-pohjainen tulkki DirectX 9-, 10- ja 11-peleille. Päällekytkentä voi parantaa yhteensopivuutta. Tämä voi aiheuttaa ongelmia erityisesti vanhemmissa DirectX-peleissä.",
       "esync": "Esync pyrkii vähentämään Wine-palvelimen taakkaa suoritinta kuormittavissa peleissä. Päällekytkentä voi parantaa suorituskykyä.",
-      "fsync": "Fsync pyrkii vähentämään Wine-palvelimen taakkaa suoritinta kuormittavissa peleissä. Päällekytkentä voi parantaa suorituskykyä tuettujen Linux-ydinten kohdalla.",
       "game_language": {
         "fallback": "Jätä tyhjäksi käyttääksesi Zero:in kieltä.",
         "in_game_config": "Kaikki pelit eivät tue tätä asetusta, joissakin peleissä on sisäiset kieliasetusmahdollisuudet.",
@@ -274,7 +269,6 @@
       "steam_path": {
         "info": "Tämä polku määrittää Zero:ille mitä Proton-versiota Steam käyttää, muiden kuin Steam-pelien lisäämiseksi."
       },
-      "steamruntime": "Steam:in toimittamat erilliskirjastot jotka auttavat Linux- ja Windows -pelien ajamisessa. Päällekytkeminen saattaa parantaa yhteensopivuutta.",
       "sync": {
         "part1": "Zero yrittää arvata oikean kansion tallenteita varten. Tämä toimii useimmissa tapauksissa. Jos kansio on väärä, vaihda se ohitusruudun avulla.",
         "part2": "Jos aiot vaihtaa Winen tai Protonin prefix-kansiota, polku tulee tarkistaa uudelleen, koska Proton käyttää toista prefixiä (/pfx) ja käyttäjänimeä (steamuser). Voit poistaa nykyisen polun synkronointiasetuksista ja antaa Zeroin arvata kansio vielä kerran oikealla prefixillä.",
@@ -288,14 +282,13 @@
       },
       "disable_logs": "Ota tämä valintaruutu PÄÄLLE, jos haluat poistaa suurimman osan kirjoituksista lokitiedostoihin (kriittiset tiedot kirjataan aina). Muista poistaa tämä asetus käytöstä ennen kuin ilmoitat ongelmasta.",
       "dxvknvapi": "DXVK-NVAPI on NVAPI:n sulautus joka on rakennettu DXVK:n ja kotoperäisen Linux-NVAPI:n päälle, ja se mahdollistaa DLSS:n käytön Nvidian näytönohjaimilla.",
-      "disablePlaytimeSync": "Kytkee pois päältä peliaikojen synkronisoinnin kauppojen palvelimien kanssa (tällä hetkellä vain GOG on tuettu)",
+      "disablePlaytimeSync": "Kytkee pois päältä peliaikojen synkronisoinnin kauppojen palvelimien kanssa",
       "title": {
         "login": "Kirjaudu",
         "settings": "Asetukset",
         "wineManager": "Wine-hallinta",
         "library": "Kirjasto"
       },
-      "msync": "Fsync pyrkii vähentämään Wine-palvelimen taakkaa suoritinta kuormittavissa peleissä. Päällekytkentä voi parantaa suorituskykyä tuettujen Linux-ydinten kohdalla.",
       "content": {
         "library": "Näyttää kaikki omistetut pelit.",
         "customThemesPath": "Lue Wiki-tietokantamme.",
@@ -508,7 +501,7 @@
       "egs-prefix": "Etuaste johon EGS on asennettu",
       "prefered_language": "2- tai 4-merkkinen kielikoodi (kuten: \"fi\" tai \"pt-BR\")",
       "alt-nile-bin": "Käytetään sisäänrakennettua Nile-binääriä...",
-      "alt-aurelia-bin": "Käytetään sisäänrakennettua Nile-binääriä..."
+      "alt-aurelia-bin": "Käytetään sisäänrakennettua Aurelia-binääriä..."
     },
     "platforms": {
       "linux": "Linux",
@@ -719,7 +712,7 @@
       },
       "gamepad-initial-repeat-delay": "Peliohjaimen painikesyötteen ensimmäinen toistoviive",
       "gamepad-repeat-frequency": "Peliohjaimen painikesyötteen toistamisen tiheys",
-      "hide-window-on-protocol-launch": "Piilota Zero:in ikkuna kun pelejä käynnistetään heroic:// links -osoitteesta",
+      "hide-window-on-protocol-launch": "Piilota Zero, kun pikakuvake käynnistää pelin",
       "steamRuntime": {
         "label": "Käytä Steam Runtimea",
         "noRuntimeOption": "None"
@@ -728,7 +721,7 @@
         "open": "Avaa",
         "selectExe": "Valitse EXE"
       },
-      "alt-aurelia-bin": "Valitse vaihtoehtoinen Nile-binääri",
+      "alt-aurelia-bin": "Valitse vaihtoehtoinen Aurelia-binääri",
       "aurelia-idle-timeout-never": "Ei koskaan"
     },
     "settings": {
@@ -803,7 +796,7 @@
           "clearCache": "Tyhjennä välimuisti"
         },
         "resetApp": {
-          "help": "Haluatko varmasti nollata Zero:in? Tämä poistaa kaikki asetukset sekä välimuistin, mutta ei asentamiasi pelejä eikä Epic-tietojasi. Portattavat julkaisut (AppImage, WinPortable, ...) Zero:istä pitää uudelleenkäynnistää manuaalisesti jälkeenpäin."
+          "help": "Haluatko varmasti nollata Zero:in? Tämä poistaa kaikki asetukset sekä välimuistin, mutta ei asentamiasi pelejä eikä Epic-tietojasi."
         }
       },
       "custom_css": {
@@ -853,7 +846,7 @@
       "installing": "Asennetaan",
       "logging": "Kirjaudutaan sisään...",
       "processing": "Käsitellään tiedostoja, odota hetki",
-      "preparing_login": "Valmistellaan kirjautumista... ",
+      "preparing_login": "Valmistellaan kirjautumista...",
       "installed": "Asennettu"
     },
     "stores": "Kaupat",

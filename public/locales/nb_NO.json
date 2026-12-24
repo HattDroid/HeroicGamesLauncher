@@ -58,10 +58,6 @@
         "folder-not-found": {
           "title": "Spillmappen ser ut til å være slettet, vil du fjerne spillet fra installeringslisten?"
         },
-        "generic": {
-          "message": "generisk feilmelding",
-          "title": "Velg EXE for å kjøre"
-        },
         "launchAborted": "Oppstart avbrutt",
         "title": "Feil",
         "uncaught-exception": {
@@ -105,7 +101,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Er du sikker på at du vil tilbakestille Zero? Dette vil fjerne alle innstillinger og hurtigbufring, men vil ikke fjerne de installerte spillene dine eller Epic-legitimasjonen din. De portable versjonene av Zero (AppImage, WinPortable, osv.) må startes på nytt manuelt i etterkant av dette.",
+          "message": "Er du sikker på at du vil tilbakestille Zero? Dette vil fjerne alle innstillinger og hurtigbufring, men vil ikke fjerne de installerte spillene dine eller Epic-legitimasjonen din.",
           "title": "Tilbakestill Zero"
         }
       },
@@ -155,7 +151,7 @@
           }
         },
         "rosetta": {
-          "message": "Zero krevet at Rosetta er installert for å fungere på Apple Silicon-maskiner. Vennligst installer det fra macOS-terminalen med følgende kommando: «softwareupdate --install-rosetta». Start deretter Zero på nytt. ",
+          "message": "Zero krevet at Rosetta er installert for å fungere på Apple Silicon-maskiner. Vennligst installer det fra macOS-terminalen med følgende kommando: «softwareupdate --install-rosetta». Start deretter Zero på nytt.",
           "title": "Rosetta ble ikke funnet"
         }
       },
@@ -263,7 +259,6 @@
       "custom_themes_wiki": "Sjekk wikien vår for mer info om hvordan man legger til egendefinerte tema. Klikk her.",
       "dxvk": "DXVK er et Vulkan-basert translasjonslag for DirectX 9, 10 og 11-spill. Aktivering kan forbedre kompatibiliteten. Kan forårsake problemer spesielt for eldre DirectX-spill.",
       "esync": "Esync har som mål å redusere wineserver-overhead i CPU-intensive spill. Aktivering kan forbedre ytelsen.",
-      "fsync": "Fsync har som mål å redusere wineserver-overhead i CPU-intensive spill. Aktivering kan forbedre ytelsen på støttede Linux-kjerner.",
       "game_language": {
         "fallback": "La stå tomt for å bruke Zeros språk.",
         "in_game_config": "Ikke alle spill støtter denne konfigurasjonen, noen har språkinnstilling i spillet.",
@@ -282,7 +277,6 @@
       "steam_path": {
         "info": "Denne stien lar Zero se hvilken versjon av Proton Steam bruker, for å legge til spill i Steam."
       },
-      "steamruntime": "Egendefinerte biblioteker levert av Steam for å hjelpe til med å kjøre Linux og Windows (Proton)-spill. Aktivering kan forbedre kompatibiliteten.",
       "sync": {
         "part1": "Zero prøver å gjette riktig lagringsmappe, og dette vil fungere i de fleste tilfeller. I tilfelle mappen er feil, bruk overstyringsboksen for å endre den.",
         "part2": "Hvis du endrer prefiksmappen for Wine eller Proton, må du sjekke banen på nytt siden Proton bruker et annet prefiks (/pfx) og brukernavn (steamuser). Så du kan enkelt slette den gjeldende banen gå ut av siden med synkroniseringsinnstillinger og komme tilbake igjen for Zero å gjette mappen en gang til med riktig prefiks.",
@@ -310,7 +304,7 @@
         "defaultInstallPath": "Dette er standardstien som er forhåndsvalgt når du installerer spill.",
         "wineManager": "Installer forskjellige versjoner av Wine, Proton, Crossover, osv."
       },
-      "disablePlaytimeSync": "Deaktiverer spilletidsynkronisering med gitte butikkservere (for øyeblikket støttes kun GOG)",
+      "disablePlaytimeSync": "Deaktiverer spilletidsynkronisering med gitte butikkservere",
       "button": {
         "close": "Lukk hjelp",
         "open": "Åpne hjelp"
@@ -327,7 +321,6 @@
         "upscaleMethod": "Oppskaleringsmetoden gamescope burde bruke.",
         "forceGrabCursor": "Bruk alltid relativ musemodus i stedet for å veksle avhengig av markørens synlighet. (Nyttig når applikasjoner stadig mister fokus)"
       },
-      "msync": "Msync har som mål å reduserer wineserver-overhead i CPU-intensive spill. Ved å skru på dette kan ytelse på støttede Linux-kjerner forbedres.",
       "dxfpslimit": "Setter en maksgrense for bildehastighet for DirectX-spill (9-12)",
       "advertiseAvxForRosetta": "Skrur på AVX-instruksjoner når Windows-spill kjøres gjennom Rosetta på Apple Silicon Mac-er. Dette kan være nødvendig for enkelte spill som Death Stranding som trenger AVX for å fungere.",
       "download_proton_steam": "Med dette skrudd på vil GE-Proton bli lastet ned direkte til mappen med Steam-kompatibilitetsverktøy fremfor den vanlige for Zero. GE-Proton vil bruke mappen angitt i «Standard Steam-bane»-innstillingen.",
@@ -510,7 +503,6 @@
     },
     "other": {
       "gogdl-version": "GOGDL-versjon: ",
-      "legendary-version": "Legendarisk versjon: ",
       "nile-version": "Nile versjon: "
     },
     "placeholder": {
@@ -547,7 +539,6 @@
       "addgamestostartmenu": "Legg til spill på startmenyen automatisk",
       "addgamestosteam": "Legg spill til Steam automatisk",
       "alt-gogdl-bin": "Velg en alternativ GOGDL-binær du vil bruke",
-      "alt-legendary-bin": "Velg en alternativ legendarisk binær",
       "autodxvk": "Installer/Oppdater DXVK-NVAPI automatisk på Prefix-en",
       "autosync": "Autosynkroniser lagringsfiler",
       "autovkd3d": "Autoinstaller/oppdater VKD3D på prefiks",
@@ -734,7 +725,7 @@
       "scripts": "Skript:",
       "disable_gog_presence": "Deaktiver GOG Presence-oppdateringer",
       "start-in-console-mode": "Start i konsoll-modus",
-      "hide-window-on-protocol-launch": "Skjul Zero-vinduet når du starter spill fra heroic://-lenker",
+      "hide-window-on-protocol-launch": "Skjul Zero når en snarvei starter et spill",
       "nvidiaprime": {
         "description": "Tving bruk av NVIDIA Optimus eller AMD Dynamic Switchable Graphics dGPU. Bruk dette KUN for OpenGL og Vulkan-spill."
       },
@@ -825,7 +816,7 @@
           "resetApp": "Tilbakestill Zero"
         },
         "resetApp": {
-          "help": "Dette vil fjerne alle innstillinger og hurtigbufring, men vil ikke fjerne de installerte spillene dine eller Epic-legitimasjonen din. Bærbare versjoner (AppImage, WinPortable, ...) av Zero må startes på nytt manuelt etterpå."
+          "help": "Dette vil fjerne alle innstillinger og hurtigbufring, men vil ikke fjerne de installerte spillene dine eller Epic-legitimasjonen din."
         }
       },
       "systemInformation": {
@@ -883,7 +874,7 @@
       "installing": "Installerer",
       "logging": "Logger inn...",
       "processing": "Behandler filer, vennligst vent",
-      "preparing_login": "Forbereder pålogging... ",
+      "preparing_login": "Forbereder pålogging...",
       "installed": "Installert"
     },
     "stores": "Butikker",
@@ -982,7 +973,6 @@
       "maximize": "Maksimer vindu"
     },
     "wineExplanation": {
-      "proton-ge": "GE-Proton er en Proton-variant opprettet av Glorious Eggroll. Den er ment for bruk i Steam, men noen spill utenfor Steam kan fungere bedre med denne varianten. Den gir stort sett ubrukelige logger for feilsøking.",
       "gpt": "Game Porting Toolkit er utviklet av Apple og anbefales for Apple Silicon Mac-er med M1+prosessorer, og fungerer best for nyere spill som bruker DX12.",
       "wine-crossover": "Wine-Crossover er basert på Crossover OpenSource Wine-prosjektet og anbefales for Intel Mac-er og for DX11 eller eldre spill.",
       "wine-staging-macos": "Wine-Staging-macOS er basert på det vanlige Wine-prosjektet og anbefales for Intel Mac-er og for DX11 eller eldre spill, spesielt i samarbeid med DXMT-verktøyet.",

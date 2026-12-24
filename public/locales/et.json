@@ -70,10 +70,6 @@
         "folder-not-found": {
           "title": "Mängukaust tundub olevat kustutatud, kas soovite mängu paigaldatute nimekirjast eemaldada?"
         },
-        "generic": {
-          "message": "üldine veateade",
-          "title": "Vali EXE, mida käivitada"
-        },
         "launchAborted": "Käivitamine aborditud",
         "title": "Viga",
         "uncaught-exception": {
@@ -127,7 +123,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Kas olete kindel, et soovite Zerou lähtestada? See eemaldab kõik seaded ja vahemällu salvestamise, kuid ei eemalda teie paigaldatud mänge ega Epicu sisselogimise seisundit. Zerou kompaktsed versioonid (AppImage, WinPortable jne.) peab pärast käsitsi taaskäivitama.",
+          "message": "Kas olete kindel, et soovite Zerou lähtestada? See eemaldab kõik seaded ja vahemällu salvestamise, kuid ei eemalda teie paigaldatud mänge ega Epicu sisselogimise seisundit.",
           "title": "Lähtesta Zero"
         }
       },
@@ -178,7 +174,7 @@
         },
         "rosetta": {
           "title": "Rosettat ei leitud",
-          "message": "Zero nõuab Rosettat, et Apple Siliconi kiipidega macOS süsteemidel korralikult toimida. Palun paigaldage see macOS-i terminalist kasutades järgmist käsku: \"softwareupdate --install-rosetta\" ja taaskäivitage Zero. "
+          "message": "Zero nõuab Rosettat, et Apple Siliconi kiipidega macOS süsteemidel korralikult toimida. Palun paigaldage see macOS-i terminalist kasutades järgmist käsku: \"softwareupdate --install-rosetta\" ja taaskäivitage Zero."
         },
         "itchio": {
           "installer": {
@@ -448,7 +444,6 @@
         "settingsDefault": "Näitab kõiki Zerou seadeid ja mängude vaikimisi sätteid."
       },
       "disablePlaytimeSync": "Keelab mänguajalist sünkroonimist antud poe serveritega",
-      "msync": "Msync üritab vähendada wineserveri töökulu CPU-nõudlikes mängudes. Selle lubamine võib parandada jõudlust toetatud Linuxi kernelite puhul.",
       "button": {
         "close": "Sulge abi",
         "open": "Ava abi"
@@ -683,7 +678,7 @@
       "egs-prefix": "Prefiks, kuhu EGS on paigaldatud",
       "prefered_language": "2-täheline või 4-täheline kood (nt: \"fr\" või \"pt-BR\")",
       "alt-nile-bin": "Sisseehitatud Nile programmi kasutamine...",
-      "alt-aurelia-bin": "Sisseehitatud Nile programmi kasutamine...",
+      "alt-aurelia-bin": "Sisseehitatud Aurelia programmi kasutamine...",
       "umuGameId": "Jätke tühjaks, et kasutada väärtust UMU andmebaasist"
     },
     "platforms": {
@@ -913,7 +908,7 @@
       },
       "gamepad-initial-repeat-delay": "Mängupuldi sisendi algse kordamise viivitus",
       "gamepad-repeat-frequency": "Mängupuldi sisendi kordamise sagedus",
-      "hide-window-on-protocol-launch": "Peida Zerou aken, kui käivitatakse mänge läbi heroic:// linkide",
+      "hide-window-on-protocol-launch": "Peida Zero, kui otsetee käivitab mängu",
       "steamRuntime": {
         "label": "Kasuta Steam Runtime'i (natiivsed Linuxi mängud)",
         "noRuntimeOption": "Puudub (otse juhtmasinal)",
@@ -1165,7 +1160,7 @@
           "clearImagesCache": "Tühjenda piltide vahemälu"
         },
         "resetApp": {
-          "help": "See eemaldab kõik seaded ja vahemälud, aga ei eemalda teie installeeritud mänge ega Epicu sisselogimise seisundit. Zerou kompaktseid versioone (AppImage, WinPortable jne.) peab pärast käsitsi taaskäivitama.",
+          "help": "See eemaldab kõik seaded ja vahemälud, aga ei eemalda teie installeeritud mänge ega Epicu sisselogimise seisundit.",
           "description": "Lähtestab Zerou vaikeseadetele. Paigaldatud mängud ja poodide sisselogimised jäävad alles."
         },
         "clearImagesCache": {
@@ -1300,7 +1295,7 @@
       "installing": "Paigaldamine",
       "logging": "Sisselogimine...",
       "processing": "Failide töötlemine, palun oodake",
-      "preparing_login": "Sisselogimise ettevalmistamine... ",
+      "preparing_login": "Sisselogimise ettevalmistamine...",
       "installed": "Paigaldatud",
       "preparing": "Ette valmistumas…"
     },
@@ -1404,7 +1399,6 @@
       "title": "Halda kategooriaid"
     },
     "wineExplanation": {
-      "proton-ge": "GE-Proton on Protoni variant, mille lõi Glorious Eggroll. See on mõeldud Steami jaoks kasutamiseks, aga mõned Steami-välised mängud võivad sellega paremini töötada. Selle tõrkeotsingu logid on enamasti kasutud.",
       "gpt": "Game Porting Toolkit on arendatud Apple'i poolt ja on soovitatav Apple Siliconi Macidele M1+ kiipidega ja töötab kõige paremini uuemate mängude puhul, mis kasutavad DX12-t.",
       "wine-crossover": "Wine-Crossover põhineb Crossover OpenSource Wine'i projektil ja on soovitatav Inteli Macidele ja DX11 või vanemate mängude puhul.",
       "wine-staging-macos": "Wine-Staging-macOS põhineb peavoolu Wine'i projektil ja on soovitatav Inteli Macidele ja DX11 või vanemate mängude puhul, eriti koos DXMT tööriistaga.",
@@ -2184,7 +2178,7 @@
       "title": "Te EI OLE sisse logitud",
       "amazon": "Te ei ole Zerous Amazoni kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:",
       "zoom": "Te ei ole Zerous Zoomi kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:",
-      "humble-bundle": "Te ei ole Zerous Amazoni kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:"
+      "humble-bundle": "Te ei ole Zerous Humble Bundle'i kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:"
     },
     "report_problem": "Teatage selle mängu töötamise probleemist",
     "sdl": {

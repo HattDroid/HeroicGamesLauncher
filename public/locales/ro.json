@@ -57,10 +57,6 @@
         "folder-not-found": {
           "title": "Dosarul jocului pare să fie șters, doriți să eliminați jocul din lista instalată?"
         },
-        "generic": {
-          "message": "Mesaj de eroare generic",
-          "title": "Selectează EXE-ul pentru rulare"
-        },
         "title": "Eroare",
         "uncaught-exception": {
           "title": "A avut loc o excepție neprinsă!"
@@ -93,7 +89,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Sigur doriți să resetați Zero? Acest lucru va elimina toate setările și stocarea în cache, dar nu va elimina jocurile dvs. instalate sau acreditările Epic. Versiunile portabile (AppImage, WinPortable, ...) ale Zero trebuiesc restartate manual după aceea.",
+          "message": "Sigur doriți să resetați Zero? Acest lucru va elimina toate setările și stocarea în cache, dar nu va elimina jocurile dvs. instalate sau acreditările Epic.",
           "title": "Resetează Zero"
         }
       },
@@ -141,14 +137,13 @@
           }
         },
         "rosetta": {
-          "message": "Zero are nevoie de Rosetta pentru a rula corect pe macOS cu chip-urile Apple Silicon. Te rugăm să-l reinstalezi din terminalul macOS folosing următoarea comandă : \"softwareupdate --install-rosetta\"  și repornește Zero. ",
+          "message": "Zero are nevoie de Rosetta pentru a rula corect pe macOS cu chip-urile Apple Silicon. Te rugăm să-l reinstalezi din terminalul macOS folosing următoarea comandă : \"softwareupdate --install-rosetta\"  și repornește Zero.",
           "title": "Rosetta nu a fost găsit"
         }
       },
       "wineprefix": "Selectați folderul WinePrefix",
       "yes": "DA",
-      "dontShowAgain": "Nu mai arăta",
-      "choose-nile-binary": "Selectați binarul Nil"
+      "dontShowAgain": "Nu mai arăta"
     },
     "button": {
       "continue": "Continua",
@@ -211,7 +206,6 @@
       "amdfsr": "FSR de la AMD ajută la creșterea ratei de cadre prin creșterea rezoluțiilor mai mici în modul Ecran complet. Calitatea imaginii crește de la 5 la 1 cu prețul unei ușoare atingeri de performanță. Activarea poate îmbunătăți performanța.",
       "dxvk": "DXVK este un strat translațional bazat pe Vulkan pentru jocurile DirectX 9, 10 și 11. Activarea poate îmbunătăți compatibilitatea. Poate cauza probleme în special pentru jocurile DirectX mai vechi.",
       "esync": "Esync își propune să reducă supraîncărcarea serverului de vin în jocurile care necesită un proces intensiv. Activarea poate îmbunătăți performanța.",
-      "fsync": "Fsync își propune să reducă supraîncărcarea serverului de vin în jocurile care necesită un proces intensiv. Activarea poate îmbunătăți performanța pe nucleele Linux acceptate.",
       "game_language": {
         "fallback": "Lăsați necompletat pentru a folosi limbajul lui Zero.",
         "in_game_config": "Nu toate jocurile acceptă această configurație, unele au setări de limbă în joc.",
@@ -227,7 +221,6 @@
         "part7": " pentru a sări peste lansatorul în unele jocuri, etc."
       },
       "preferSystemLibs": "Versiunile personalizate de vin (Wine-GE, Wine-Lutris) sunt livrate cu dependențele lor de bibliotecă. Prin activarea acestei opțiuni, aceste biblioteci livrate vor fi ignorate și Wine va încărca biblioteci de sistem. Avertizare! Pot apărea probleme dacă dependențele nu sunt îndeplinite.",
-      "steamruntime": "Biblioteci personalizate furnizate de Steam pentru a ajuta la rularea jocurilor Linux și Windows (Proton). Activarea ar putea îmbunătăți compatibilitatea.",
       "sync": {
         "part1": "Zero încearcă să ghicească folderul de salvare corect și acest lucru va funcționa în majoritatea cazurilor. În cazul în care folderul este greșit, utilizați caseta de înlocuire pentru a-l schimba.",
         "part2": "In case you change the prefix folder for Wine or Proton, you will need to check the path again since Proton uses a different prefix (/pfx) and username (steamuser). Deci, puteți șterge simplu calea curentă, ieșiți din pagina de setări de sincronizare și reveniți din nou pentru ca Zero să ghicească folderul încă o dată cu prefixul corect.",
@@ -259,7 +252,7 @@
         "settingsDefault": "Arată toate setările Zero și cele implicite pentru jocuri.",
         "wineManager": "Instalează diferite versiuni pentru Wine, Proton, Crossover, etc."
       },
-      "disablePlaytimeSync": "Dezactivează sincronizarea timpului de joc cu serverele magazinului implicit (deocamdată doar GOG este suportat)",
+      "disablePlaytimeSync": "Dezactivează sincronizarea timpului de joc cu serverele magazinului implicit",
       "download_proton_steam": "Atunci când este activat, GE-Proton va fi descărcat direct in directorul uneltelor de compatibilitate Steam in locul căii implicite a Zero. Va utiliza calea Steam setată în 'Cale Steam implicită' mai sus.",
       "dxvknvapi": "DXVK-NVAPI este o implementare a NVAPI construită peste DXVK și nativul linux NVAPI, el permite utilizarea DLSS pe plăcile video Nvidia.",
       "gamescope": {
@@ -404,7 +397,7 @@
       "egs-prefix": "Prefixul unde este instalat EGS",
       "prefered_language": "Cod de 2 caractere (adică: „en” sau „fr”)",
       "alt-nile-bin": "Folosind binarul Nile încorporat...",
-      "alt-aurelia-bin": "Folosind binarul Legendary încorporat..."
+      "alt-aurelia-bin": "Folosind binarul Aurelia încorporat..."
     },
     "platforms": {
       "linux": "Linux",
@@ -418,11 +411,11 @@
     "setting": {
       "adddesktopshortcuts": "Adăugați automat comenzi rapide pe desktop",
       "addgamestostartmenu": "Adăugați jocuri în meniul Start automat",
-      "alt-gogdl-bin": "Alegeți un Legendary Binary alternativ pe care să îl utilizați",
+      "alt-gogdl-bin": "Alegeți un GOGDL Binary alternativ pe care să îl utilizați",
       "alt-legendary-bin": "Alegeți un Legendary Binary alternativ pe care să îl utilizați",
       "autodxvk": "Instalare/Actualizare automată DXVK în Prefix",
       "autosync": "Salvări de sincronizare automată",
-      "autovkd3d": "Instalare/Actualizare automată DXVK/VKD3D în Prefix",
+      "autovkd3d": "Instalare/Actualizare automată VKD3D în Prefix",
       "change-target-exe": "Selectați un EXE alternativ pentru a rula",
       "crossover-version": "Versiune crossover",
       "customWineProton": "Căi personalizate pentru Wine/Proton",
@@ -509,9 +502,8 @@
       "disable_logs": "Dezactivați jurnalele",
       "addgamestoapplications": "Adăugați automat jocuri la Aplicații",
       "showMetalOverlay": "Afișați statistici suprapuse",
-      "alt-nile-bin": "Alegeți un binar alternativ pentru Nil",
       "autodxvknvapi": "Instalare/Actualizare automată DXVK-NVAPI în Prefix",
-      "msync": "Activați Esync",
+      "msync": "Activați Msync",
       "tools": {
         "selectExe": "Selectați EXE"
       },
@@ -554,7 +546,7 @@
           "help8": "Jocuri instalate"
         },
         "resetApp": {
-          "help": "Sigur doriți să resetați Zero? Acest lucru va elimina toate setările și stocarea în cache, dar nu va elimina jocurile dvs. instalate sau acreditările Epic. Versiunile portabile (AppImage, WinPortable, ...) ale Zero trebuiesc restartate manual după aceea."
+          "help": "Sigur doriți să resetați Zero? Acest lucru va elimina toate setările și stocarea în cache, dar nu va elimina jocurile dvs. instalate sau acreditările Epic."
         }
       },
       "launchOptions": "Opțiuni de Lansare...",
@@ -573,7 +565,7 @@
       "installing": "Se Instalează",
       "logging": "Autentificare...",
       "processing": "Se procesează fișierele, așteptați",
-      "preparing_login": "Se pregătește autentificare... ",
+      "preparing_login": "Se pregătește autentificare...",
       "installed": "Instalat"
     },
     "stores": "Magazine",

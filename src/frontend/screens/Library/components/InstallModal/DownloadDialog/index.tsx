@@ -454,8 +454,8 @@ export default function DownloadDialog({
         if (!isZoom) {
           showDialogModal({
             type: 'ERROR',
-            title: tr('box.error.generic.title'),
-            message: `${tr('box.error.generic.message')} ${error}`
+            title: tr('box.error.title'),
+            message: String(error)
           })
           backdropClick()
           return

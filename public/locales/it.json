@@ -57,10 +57,6 @@
         "folder-not-found": {
           "title": "La cartella del gioco sembra essere stata eliminata, rimuovere il gioco dall'elenco delle installazioni?"
         },
-        "generic": {
-          "message": "messaggio di errore generico",
-          "title": "Seleziona EXE da eseguire"
-        },
         "launchAborted": "Lancio annullato",
         "title": "Errore",
         "uncaught-exception": {
@@ -99,7 +95,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Sei sicuro di voler resettare Zero? Saranno rimosse tutte le Impostazioni e la Cache ma non saranno rimossi i giochi installati e le credenziali di Epic. Le versioni portatili (AppImage, WinPortable, ...) di Zero devono essere riavviate manualmente in seguito.",
+          "message": "Sei sicuro di voler resettare Zero? Saranno rimosse tutte le Impostazioni e la Cache ma non saranno rimossi i giochi installati e le credenziali di Epic.",
           "title": "Ripristina Zero"
         }
       },
@@ -149,7 +145,7 @@
           }
         },
         "rosetta": {
-          "message": "Zero richiede Rosetta per funzionare correttamente su macOs con i chip Apple Silicon. Installa Rosetta dal terminale usando il seguente comando: \"softwareupdate --install-rosetta\" e riavvia Zero. ",
+          "message": "Zero richiede Rosetta per funzionare correttamente su macOs con i chip Apple Silicon. Installa Rosetta dal terminale usando il seguente comando: \"softwareupdate --install-rosetta\" e riavvia Zero.",
           "title": "Rosetta non trovato"
         }
       },
@@ -236,7 +232,6 @@
       "custom_themes_wiki": "Controlla la Wiki per ulteriori dettagli su come aggiungere temi personalizzati. Clicca qui.",
       "dxvk": "DXVK è uno strato di traduzione basato su Vulkan per giochi DirectX 9, 10 e 11. L'attivazione può migliorare la compatibilità. Potrebbe causare problemi soprattutto per i vecchi giochi DirectX.",
       "esync": "Esync mira a ridurre il sovraccarico del wineserver nei giochi ad alta intensità di CPU. L'abilitazione può migliorare le prestazioni.",
-      "fsync": "Fsync mira a ridurre l'overhead del wineserver nei giochi ad alta intensità di CPU. L'abilitazione può migliorare le prestazioni sui kernel Linux supportati.",
       "game_language": {
         "fallback": "Lascia vuoto per usare la lingua di Zero.",
         "in_game_config": "Non tutti i giochi supportano questa configurazione, alcuni hanno un'impostazione della lingua di gioco.",
@@ -255,7 +250,6 @@
       "steam_path": {
         "info": "Questo percorso permetterà a Zero di determinare quale versione di Proton che Steam utilizza per aggiungere giochi non di Steam a Steam."
       },
-      "steamruntime": "Librerie personalizzate fornite da Steam per aiutare a eseguire giochi Linux e Windows (Proton). L'abilitazione potrebbe migliorare la compatibilità.",
       "sync": {
         "part1": "Zero proverà ad indovinare la giusta cartella di salvataggio e funzionerà nella maggior parte dei casi. Se la cartella dovesse essere sbagliata, usa la casella di override per cambiarla.",
         "part2": "Nel caso tu cambiassi la cartella del prefix per Wine o Proton, dovrai controllare di nuovo il percorso, in quanto Proton utilizza un prefix differente (/pfx) cosi' come il nome utente (steamuser). Basterà cancellare il percorso attuale, uscire dalla pagina delle impostazioni della sincronizzazione e tornarci in modo da permettere ad Zero di indovinare la cartella con il giusto prefisso.",
@@ -275,7 +269,7 @@
         "wineManager": "Gestore di Wine",
         "library": "Libreria"
       },
-      "disablePlaytimeSync": "Disabilita la sincronizzazione della riproduzione con i server di un determinato negozio (attualmente è supportato solo GOG)",
+      "disablePlaytimeSync": "Disabilita la sincronizzazione della riproduzione con i server di un determinato negozio",
       "button": {
         "close": "Chiudi Aiuto",
         "open": "Apri Aiuto"
@@ -300,7 +294,6 @@
         "upscaleWidth": "La larghezza della risoluzione usata dal gioco. 16:9 è l'aspetto predefinito.",
         "forceGrabCursor": "Utilizzare sempre la modalità relativa del mouse invece di ribaltare a seconda della visibilità del cursore. (Utili per quando le applicazioni continuano a perdere fuoco)"
       },
-      "msync": "Msync mira a ridurre l'overhead del wineserver nei giochi ad alta intensità di CPU. L'abilitazione può migliorare le prestazioni sui kernel Linux supportati.",
       "dxfpslimit": "Imposta un limite di frame rate per i giochi DirectX (9-12)",
       "advertiseAvxForRosetta": "Abilita il supporto del set di istruzioni AVX durante l'esecuzione di giochi Windows tramite Rosetta su Mac con Apple Silicon. Potrebbe essere necessario per alcuni giochi, come Death Stranding, che richiedono il supporto AVX.",
       "download_proton_steam": "Se abilitato, GE-Proton verrà scaricato direttamente nella directory degli strumenti di compatibilità di Steam invece che nel percorso Zero predefinito. Utilizzerà il percorso di Steam impostato nell'impostazione 'Percorso Steam predefinito' qui sopra.",
@@ -482,7 +475,7 @@
       "egs-prefix": "Prefix dove è installato EGS",
       "prefered_language": "Codice di 2 o 4 caratteri (es.: \\\"fr\\\" o \\\"pt-BR\\\")",
       "alt-nile-bin": "Usando il binario Nile integrato...",
-      "alt-aurelia-bin": "In uso i binari Legendary integrati..."
+      "alt-aurelia-bin": "In uso i binari Aurelia integrati..."
     },
     "platforms": {
       "linux": "Linux",
@@ -686,7 +679,7 @@
       "scripts": "Script:",
       "disable_gog_presence": "Disattiva gli aggiornamenti di GOG Presence",
       "start-in-console-mode": "Avvia in Modalità Console",
-      "hide-window-on-protocol-launch": "Nascondi la finestra di Zero quando avvii i giochi dai link heroic://",
+      "hide-window-on-protocol-launch": "Nascondi Zero quando un collegamento avvia un gioco",
       "nvidiaprime": {
         "description": "Forza l'uso di NVIDIA Optimus o della GPU dedicata AMD Dynamic Switchable Graphics. Usa questa opzione SOLO per giochi OpenGL e Vulkan."
       },
@@ -698,7 +691,7 @@
         "open": "Apri",
         "selectExe": "Seleziona l'EXE"
       },
-      "alt-aurelia-bin": "Scegli un binario Nile alternativo",
+      "alt-aurelia-bin": "Scegli un binario Aurelia alternativo",
       "aurelia-idle-timeout-never": "Mai"
     },
     "settings": {
@@ -767,7 +760,7 @@
           "clearCache": "Pulisci cache"
         },
         "resetApp": {
-          "help": "Sei sicuro di voler resettare Zero? Saranno rimosse tutte le Impostazioni e la Cache ma non saranno rimossi i giochi installati e le credenziali di Epic. Le versioni portatili (AppImage, WinPortable, ...) di Zero devono essere riavviate manualmente in seguito."
+          "help": "Sei sicuro di voler resettare Zero? Saranno rimosse tutte le Impostazioni e la Cache ma non saranno rimossi i giochi installati e le credenziali di Epic."
         }
       },
       "gamescope": {
@@ -817,7 +810,7 @@
       "installing": "Installazione in corso",
       "logging": "Accesso in corso...",
       "processing": "File in elaborazione, attendere",
-      "preparing_login": "Preparazione dell'accesso... ",
+      "preparing_login": "Preparazione dell'accesso...",
       "installed": "Installata"
     },
     "stores": "Negozi",

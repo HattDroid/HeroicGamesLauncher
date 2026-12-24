@@ -55,10 +55,6 @@
         "folder-not-found": {
           "title": "게임 폴더가 삭제된 것 같으므로, 설치 목록에서 게임을 제거하겠습니까?"
         },
-        "generic": {
-          "message": "일반 오류 메시지",
-          "title": "실행할 EXE 파일 선택"
-        },
         "launchAborted": "실행 중단됨",
         "title": "오류",
         "uncaught-exception": {
@@ -87,7 +83,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Zero을 재설정하겠습니까? 이렇게 하면 모든 설정과 캐시가 제거되지만 설치된 게임이나 에픽 자격 인증은 제거되지 않습니다. Zero의 휴대용 버전(AppImage, WinPortable, ...)은 그 후 수동으로 다시 시작해야 합니다.",
+          "message": "Zero을 재설정하겠습니까? 이렇게 하면 모든 설정과 캐시가 제거되지만 설치된 게임이나 에픽 자격 인증은 제거되지 않습니다.",
           "title": "Zero 재설정"
         }
       },
@@ -236,7 +232,6 @@
       "custom_themes_wiki": "커스텀 테마 추가에 대한 더 상세한 사항은 위키를 확인하세요. 여기를 클릭하세요.",
       "dxvk": "DXVK는 DirectX 9, 10, 11 게임을 위한 Vulkan 기반 변환 레이어입니다. 활성화하면 호환성이 향상될 수 있습니다. 특히 오래된 DirectX 게임의 경우 문제가 발생할 수 있습니다.",
       "esync": "Esync는 CPU 집약적 게임에서 와인서버 오버헤드를 줄이는 것을 목표로 합니다. 활성화하면 성능이 향상될 수 있습니다.",
-      "fsync": "Fsync는 CPU 집약적 게임에서 와인서버 오버헤드를 줄이는 것을 목표로 합니다. 활성화하면 지원되는 리눅스 커널에서 성능이 향상될 수 있습니다.",
       "game_language": {
         "fallback": "Zero의 언어를 사용하려면 비워두세요.",
         "in_game_config": "모든 게임이 이 구성을 지원하는 것은 아니며, 일부 게임에는 게임 내 언어 설정이 있습니다.",
@@ -264,7 +259,7 @@
       },
       "vkd3d": "VKD3D는 DirectX 12 게임을 위한 Vulkan 기반 변환 레이어입니다. 활성화하면 호환성이 상당히 향상될 수 있습니다. 이전 DirectX 게임에는 효과가 없으며 DXVK가 필요합니다.",
       "wine": {
-        "part1": "Heroric은 다음 폴더에서 와인, 프로톤, 크로스오버의 버전을 검색합니다:",
+        "part1": "Zero는 다음 폴더에서 와인, 프로톤, 크로스오버의 버전을 검색합니다:",
         "part2": "다른 경로의 경우에는, 이 폴더 중 하나에 심볼릭 링크를 사용"
       },
       "disable_logs": "이 확인란을 켜면 대부분의 로그 파일(중요한 정보는 항상 기록됨) 쓰기가 비활성화 전환됩니다. 문제를 보고하기 전에 이 설정을 끄세요.",
@@ -299,7 +294,7 @@
         "open": "도움말 열기",
         "close": "도움말 닫기"
       },
-      "disablePlaytimeSync": "지정된 스토어 서버(현재는 GOG만 지원됨)의 플레이타임 동기화를 비활성화",
+      "disablePlaytimeSync": "지정된 스토어 서버의 플레이타임 동기화를 비활성화",
       "dxvknvapi": "DXVK-NVAPI는 DXVK와 리눅스 기본 NVAPI를 기반으로 구축된 NVAPI 구현으로, 엔비디아 GPU에서 DLSS를 사용할 수 있도록 해줍니다.",
       "dxfpslimit": "DXVK 게임에 대한 프레임 속도 제한 설정",
       "nvidiaprime": {
@@ -477,8 +472,7 @@
       "dxvkfpsvalue": "양의 정수 값 (예: 30, 60, ...)",
       "egs-prefix": "에픽 게임즈 스토어 설치 경로",
       "prefered_language": "2 자리 코드 (예: \"en\" 또는 \"fr\")",
-      "alt-nile-bin": "내장 나일 바이너리 사용 중...",
-      "alt-aurelia-bin": "내장 나일 바이너리 사용 중..."
+      "alt-nile-bin": "내장 나일 바이너리 사용 중..."
     },
     "platforms": {
       "linux": "리눅스",
@@ -671,7 +665,6 @@
         "open": "열기",
         "selectExe": "EXE 파일 선택"
       },
-      "alt-aurelia-bin": "다른 나일 바이너리 선택",
       "aurelia-idle-timeout-never": "플레이 한 적 없음"
     },
     "settings": {
@@ -728,7 +721,7 @@
           "clearCache": "캐시 지우기"
         },
         "resetApp": {
-          "help": "이렇게 하면 모든 설정과 캐시가 제거되지만 설치된 게임이나 에픽 자격 인증은 제거되지 않습니다. Zero의 휴대용 버전 (AppImage, WinPortable, ...)은 그 후 수동으로 다시 시작해야 합니다."
+          "help": "이렇게 하면 모든 설정과 캐시가 제거되지만 설치된 게임이나 에픽 자격 인증은 제거되지 않습니다."
         }
       },
       "systemInformation": {
@@ -769,7 +762,7 @@
       "installing": "설치 중",
       "logging": "로그인 중…",
       "processing": "파일 처리 중, 기다려 주세요",
-      "preparing_login": "로그인 준비 중... ",
+      "preparing_login": "로그인 준비 중...",
       "installed": "설치됨"
     },
     "stores": "스토어",
@@ -864,9 +857,6 @@
       "rename": "\"{{name}}\" 이름 바꾸기",
       "confirm-rename": "\"{{oldName}}\"를 \"{{newName}}\"로 이름 바꿈",
       "title": "범주 관리"
-    },
-    "wineExplanation": {
-      "proton-ge": "GE-Proton은 Glorious Eggroll이 만든 프로톤 변형입니다. 스팀에서 사용하도록 만들어졌지만 스팀 외부의 일부 게임은 이 변형에서 더 잘 작동할 수 있습니다. 문제 해결을 위해 대부분 쓸모없는 로그를 제공합니다."
     },
     "emptyLibrary": {
       "noResults": "현재 필터로는 결과가 생성되지 않았습니다.",
@@ -1170,7 +1160,7 @@
       "login": "로그인",
       "title": "로그인하지 않았음",
       "amazon": "Zero에서 아마존 계정으로 로그인하지 않았습니다. 스토어 페이지를 사용하여 로그인하지 말고 대신 다음 버튼을 클릭하세요:",
-      "zoom": "Zero에서 GOG 계정으로 로그인하지 않았습니다. 스토어 페이지를 사용하여 로그인하지 말고 대신 다음 버튼을 클릭하세요:"
+      "zoom": "Zero에서 Zoom 계정으로 로그인하지 않았습니다. 스토어 페이지를 사용하여 로그인하지 말고 대신 다음 버튼을 클릭하세요:"
     },
     "report_problem": "이 게임을 실행 중 문제 있음을 보고하기",
     "sdl": {

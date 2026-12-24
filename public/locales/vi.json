@@ -58,10 +58,6 @@
         "folder-not-found": {
           "title": "Thư mục game dường như bị xóa, bạn có muốn xóa game khỏi danh sách đã cài đặt không?"
         },
-        "generic": {
-          "message": "thông báo lỗi chung",
-          "title": "Chọn EXE để Chạy"
-        },
         "launchAborted": "Việc khởi chạy bị hủy bỏ",
         "title": "Lỗi",
         "uncaught-exception": {
@@ -95,7 +91,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Bạn có chắc chắn muốn thiết lập lại Zero không? Thao tác này sẽ xóa tất cả Cài Đặt và Bộ Nhớ Đệm nhưng sẽ không xóa Trò chơi đã cài đặt hoặc thông tin xác thực Epic của bạn. Các phiên bản di động (AppImage, WinPortable, ...) của Zero cần được khởi động lại theo cách thủ công sau đó.",
+          "message": "Bạn có chắc chắn muốn thiết lập lại Zero không? Thao tác này sẽ xóa tất cả Cài Đặt và Bộ Nhớ Đệm nhưng sẽ không xóa Trò chơi đã cài đặt hoặc thông tin xác thực Epic của bạn.",
           "title": "Đặt Lại Zero"
         }
       },
@@ -145,7 +141,7 @@
           }
         },
         "rosetta": {
-          "message": "Zero yêu cầu Rosetta chạy chính xác trên macOS với chip Apple Silicon. Vui lòng cài đặt nó từ thiết bị đầu cuối macOS bằng lệnh sau: \"softwareupdate --install-rosetta\" và khởi động lại Zero. ",
+          "message": "Zero yêu cầu Rosetta chạy chính xác trên macOS với chip Apple Silicon. Vui lòng cài đặt nó từ thiết bị đầu cuối macOS bằng lệnh sau: \"softwareupdate --install-rosetta\" và khởi động lại Zero.",
           "title": "Không tìm thấy Rosetta"
         }
       },
@@ -239,7 +235,6 @@
       "custom_themes_wiki": "Kiểm tra Wiki để biết thêm chi tiết về cách thêm chủ đề tùy chỉnh. Bấm vào đây.",
       "dxvk": "DXVK là lớp dịch thuật dựa trên Vulkan dành cho các trò chơi DirectX 9, 10 và 11. Việc kích hoạt có thể cải thiện khả năng tương thích. Có thể gây ra sự cố đặc biệt đối với các trò chơi DirectX cũ hơn.",
       "esync": "Esync nhằm mục đích giảm chi phí sử dụng wineserver trong các trò chơi sử dụng nhiều CPU. Việc kích hoạt có thể cải thiện hiệu suất.",
-      "fsync": "Fsync nhằm mục đích giảm chi phí sử dụng máy chủ rượu trong các trò chơi sử dụng nhiều CPU. Việc kích hoạt có thể cải thiện hiệu suất trên các nhân Linux được hỗ trợ.",
       "game_language": {
         "fallback": "Để trống để sử dụng ngôn ngữ của Zero.",
         "in_game_config": "Không phải trò chơi nào cũng hỗ trợ cấu hình này, một số có cài đặt ngôn ngữ trong trò chơi.",
@@ -258,7 +253,6 @@
       "steam_path": {
         "info": "Đường dẫn này cho phép Zero xác định phiên bản Proton Steam sử dụng để thêm các trò chơi không phải Steam vào Steam."
       },
-      "steamruntime": "Thư viện tùy chỉnh do Steam cung cấp để giúp chạy các trò chơi Linux và Windows (Proton). Việc kích hoạt có thể cải thiện khả năng tương thích.",
       "sync": {
         "part1": "Zero cố gắng đoán đúng thư mục lưu và điều này sẽ có tác dụng trong phần lớn các trường hợp. Trong trường hợp thư mục sai, hãy sử dụng hộp ghi đè để thay đổi.",
         "part2": "Trong trường hợp bạn thay đổi thư mục tiền tố cho Wine hoặc Proton, bạn sẽ cần kiểm tra lại đường dẫn vì Proton sử dụng tiền tố (/pfx) và tên người dùng (steamuser) khác. Vì vậy, bạn có thể đơn giản xóa đường dẫn hiện tại ra khỏi trang cài đặt đồng bộ hóa và quay lại để Zero đoán thư mục một lần nữa với tiền tố phù hợp.",
@@ -278,7 +272,6 @@
         "library": "Thư Viện",
         "login": "Đăng Nhập"
       },
-      "msync": "Msync nhằm mục đích giảm chi phí sử dụng wineserver trong các trò chơi sử dụng nhiều CPU. Việc kích hoạt có thể cải thiện hiệu suất trên các nhân Linux được hỗ trợ.",
       "dxfpslimit": "Đặt giới hạn tốc độ khung hình cho Trò chơi DirectX (12-9)",
       "advertiseAvxForRosetta": "Bật hỗ trợ tập lệnh AVX khi chạy trò chơi Windows thông qua Rosetta trên máy Mac Apple Silicon. Điều này có thể được yêu cầu đối với một số trò chơi như Death Stranding cần hỗ trợ AVX.",
       "button": {
@@ -294,7 +287,7 @@
         "settingsDefault": "Hiển thị tất cả các cài đặt của Zero và mặc định cho trò chơi.",
         "wineManager": "Cài đặt các phiên bản khác nhau của Wine, Proton, Crossover, v.v."
       },
-      "disablePlaytimeSync": "Tắt đồng bộ hóa thời gian chơi với máy chủ của cửa hàng nhất định (hiện chỉ hỗ trợ GOG)",
+      "disablePlaytimeSync": "Tắt đồng bộ hóa thời gian chơi với máy chủ của cửa hàng nhất định",
       "download_proton_steam": "Khi được bật, GE-Proton sẽ được tải trực tiếp vào thư mục công cụ tương thích Steam thay vì đường dẫn Zero mặc định. Nó sẽ sử dụng đường dẫn Steam được đặt trong cài đặt 'Đường dẫn Steam mặc định' ở trên.",
       "dxvknvapi": "DXVK-NVAPI là một triển khai NVAPI được xây dựng dựa trên DXVK và NVAPI gốc linux, nó cho phép sử dụng DLSS trên GPU Nvidia.",
       "gamescope": {
@@ -487,7 +480,7 @@
       "egs-prefix": "Tiền tố nơi EGS được cài đặt",
       "prefered_language": "Mã 2 ký tự (tức là: \"en\" hoặc \"fr\")",
       "alt-nile-bin": "Sử dụng Nile binary tích hợp sẵn...",
-      "alt-aurelia-bin": "Sử dụng Legendary binary tích hợp sẵn..."
+      "alt-aurelia-bin": "Sử dụng Aurelia binary tích hợp sẵn..."
     },
     "platforms": {
       "linux": "LInux",
@@ -700,7 +693,7 @@
         "open": "Mở",
         "selectExe": "Chọn file EXE"
       },
-      "alt-aurelia-bin": "Chọn Legendary binary thay thế để sử dụng",
+      "alt-aurelia-bin": "Chọn Aurelia binary thay thế để sử dụng",
       "aurelia-idle-timeout-never": "Không Bao Giờ"
     },
     "settings": {
@@ -760,7 +753,7 @@
           "clearCache": "Xóa Bộ Nhớ Đệm"
         },
         "resetApp": {
-          "help": "Thao tác này sẽ xóa tất cả Cài Đặt và Bộ Nhớ Đệm nhưng sẽ không xóa Trò chơi đã cài đặt hoặc thông tin xác thực Epic của bạn. Các phiên bản di động (AppImage, WinPortable, ...) của Zero cần được khởi động lại theo cách thủ công sau đó."
+          "help": "Thao tác này sẽ xóa tất cả Cài Đặt và Bộ Nhớ Đệm nhưng sẽ không xóa Trò chơi đã cài đặt hoặc thông tin xác thực Epic của bạn."
         }
       },
       "systemInformation": {
@@ -797,7 +790,7 @@
       "installing": "Đang Cài Đặt",
       "logging": "Đang Đăng Nhập...",
       "processing": "Đang xử lý tệp, vui lòng đợi",
-      "preparing_login": "Đang Chuẩn Bị Đăng Nhập... ",
+      "preparing_login": "Đang Chuẩn Bị Đăng Nhập...",
       "installed": "Đã Cài Đặt"
     },
     "stores": "Cửa Hàng",

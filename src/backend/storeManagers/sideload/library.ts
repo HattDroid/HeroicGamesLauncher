@@ -97,7 +97,9 @@ export default class SideloadLibraryManager implements LibraryManager {
   listUpdateableGames = async () => []
   getInstallInfo = async () => undefined
   getGameInfo = (appName: string) =>
-    libraryStore.get('games', []).find((game) => game.app_name === appName)
+    structuredClone(
+      libraryStore.peek('games', []).find((game) => game.app_name === appName)
+    )
   changeGameInstallPath = async () => {}
 
   getBackupPaths(): RunnerBackupPaths {

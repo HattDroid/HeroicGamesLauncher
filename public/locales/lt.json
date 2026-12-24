@@ -3,10 +3,6 @@
     "box": {
       "choose": "Pasirinkti",
       "error": {
-        "generic": {
-          "title": "Pažymėti „.*EXE“, kurį vykdyti",
-          "message": "tipinė klaidos žinutė"
-        },
         "title": "Klaida",
         "dxvk": {
           "title": "„DXVK/VKD3D“ klaida",
@@ -104,7 +100,7 @@
         },
         "rosetta": {
           "title": "„Rotsetta“ nerasta",
-          "message": "„Zero“ reikalauja „Rosetta“, kad veiktų teisingai ant „macOS“ su „Apple Silicon“ lustais. Prašome jį įdiegti iš „macOS“ terminalo su šia komanda: „softwareupdate --install-rosetta“ ir paleiskite iš naujo „Zero“. "
+          "message": "„Zero“ reikalauja „Rosetta“, kad veiktų teisingai ant „macOS“ su „Apple Silicon“ lustais. Prašome jį įdiegti iš „macOS“ terminalo su šia komanda: „softwareupdate --install-rosetta“ ir paleiskite iš naujo „Zero“."
         }
       },
       "downloadNow": "Atsisiųsti dabar",
@@ -136,7 +132,7 @@
       "reset-app": {
         "question": {
           "title": "Atstatyti „Zero“",
-          "message": "Ar Jūs tikrai norite atstatyti „Zero“? Šis pašalins visus/-as nustatymus ir talpyklas/podėlius, bet nepašalins Jūsų įdiegtų žaidimų ar Jūsų „Epic“ kredencialų. Perkeliamos „Zero“ versijos („AppImage“, „WinPortable“ ir t.t.) turi būti paleidžiamos iš naujo rankiniu būdu po vėliau."
+          "message": "Ar Jūs tikrai norite atstatyti „Zero“? Šis pašalins visus/-as nustatymus ir talpyklas/podėlius, bet nepašalins Jūsų įdiegtų žaidimų ar Jūsų „Epic“ kredencialų."
         }
       },
       "cancel": "Atšaukti",
@@ -329,15 +325,12 @@
         "part3": "Rankinis sinchronizavimas: Pasirinkite atsisiuntimą, norint atsisiųsti žaidimo išsaugojimus, kurie laikomi debesijoje. Pasirinkite įkėlimą, norint įkelti vietinius išsaugojimus į debesiją. Priverstinai atsisiųsti ir įkelti nepaisys jos parinkties versiją.",
         "part4": "Automatinis išsaugojimų sinchronizavimas, sinchronizuos išsaugojimus kiekvieną kartą, kada Jūs pradėsite žaidimą ir kai jį baigsite žaisti."
       },
-      "disablePlaytimeSync": "Išjungia/Išgalina žaidimo laikotarpio sinchronizavimą su duotos parduotuvės serveriais (kol kas tik „GOG“ yra palaikomas)",
+      "disablePlaytimeSync": "Išjungia/Išgalina žaidimo laikotarpio sinchronizavimą su duotos parduotuvės serveriais",
       "general": "Sinchronizuoti su „EGL“, jei Jūs turite veikiantį „Epic Games“ paleidiklio įdiegimą kitur ir norite importuoti savo žaidimus, siekiant išvengti jų atsisiuntimą dar kartą.",
       "preferSystemLibs": "Pasirinktinės „Wine“ versijos („Wine-GE“, „Wine-Lutris“) yra įtraukiamos su jų bibliotekų priklausomybėm. Įjungiant/Įgalinant šią parinktį, šios įtraukiamos bibliotekos bus ignoruojamos ir „Wine“ įkraus sistemines bibliotekas vietoj to. Įspėjimas! Problemos gali kilti, jeigu priklausomybės nebus pasiekiamos.",
       "disable_logs": "Perjungiant šį pažymėjimo lauką į – „ON“, išjungia didžiąsias žurnalų failų įrašymus (kritinė informacija visada yra įrašoma). Įsitikinkite, kad išjungėte šį nustatymą prieš pranešant apie bet kokią problemą.",
       "dxvknvapi": "„DXVK-NVAPI“ yra „NVAPI“ realizacija, kuri sukurta ant „DXVK“ ir jo „Linux NVAPI“, jis leidžia „DLSS“ naudojimą, skirtiems „Nvidia GPU“ (dgs.).",
       "esync": "„Esync“ siekia sumažinti „wineserver“ pridėtinių išlaidų procesoriaus apkraunančių žaidimų. Įjungiant/Įgalinant gali pagerinti našumą.",
-      "fsync": "„Fsync“ siekia sumažinti „wineserver“ pridėtinių išlaidų procesoriaus apkraunančių žaidimų. Įjungiant/Įgalinant gali pagerinti našumą ant palaikančių „Linux“ branduolių.",
-      "msync": "„Msync“ siekia sumažinti „wineserver“ pridėtinių išlaidų procesoriaus apkraunančių žaidimų. Įjungiant/Įgalinant gali pagerinti našumą ant palaikomų „Linux“ branduolių.",
-      "steamruntime": "Pasirinktinės bibliotekos, kurios yra telkiamos „Steam“, siekant paleisti „Linux“ ir „Windows“ („Proton“) žaidimus. Įjungiant/Įgalinant gali pagerinti palaikomumą.",
       "vkd3d": "„VKD3D“ yra „Vulkas“ paremtas vertimo sluoksnis, skirtas „DirectX 12“ žaidimams. Įjungiant/Įgalinant gali žymiai pagerinti palaikomumą. Neturi jokio poveikio ant senesnių „DirectX“ žaidimų, jie reikalauja „DXVK“.",
       "gamemode": "„Feral“ žaidimo veiksena pritaiko automatinius ir laikinus pakoregavimus sistemai, kai veikia žaidimai. Įjungiant/Įgalinant gali pagerinti našumą.",
       "amdfsr": "„AMD FSR“ padeda pagerinti kadrų dažnį išplečiant mažesnes skiriamąsias gebas, pilno ekrano veiksenoje. Vaizdo kokybė pasitobulina nuo 5-ių iki 1-erių, tačiau našumas sumažėja. Įjungiant/Įgalinant gali pagerinti našumą.",
@@ -576,7 +569,7 @@
       "advertiseAvxForRosetta": "Pranešti „AVX“ „Rosetta“ palaikymui",
       "start-in-console-mode": "Paleisti konsolės veiksenoje",
       "disable_gog_presence": "Išjungti/Išgalinti „GOG“ matomumo (būsenos) atnaujinimus",
-      "hide-window-on-protocol-launch": "Slėpti „Zero“ langą, kai paleidžiami žaidimai iš – „heroic://“ nuorodų",
+      "hide-window-on-protocol-launch": "Slėpti „Zero“, kai žaidimą paleidžia nuoroda",
       "nvidiaprime": {
         "description": "Priverstinai naudoti „NVIDIA Optimus“ ar „AMD DSG dGPU“. Naudoti šį tik „OpenGL“ ir „Vulkan“ žaidimuose."
       },
@@ -589,7 +582,7 @@
         "open": "Atidaryti",
         "selectExe": "Pasirinkti „.*EXE“"
       },
-      "alt-aurelia-bin": "Pasirinkite kurią pakaitinę „Nile“ dvejetainę naudoti",
+      "alt-aurelia-bin": "Pasirinkite kurią pakaitinę „Aurelia“ dvejetainę naudoti",
       "steamLaunchTarget": {
         "downloadBuild": "Atsisiųsti"
       },
@@ -614,7 +607,7 @@
           "resetApp": "Atstatyti „Zero“"
         },
         "resetApp": {
-          "help": "Šis pašalins visus nustatymus ir talpyklas/podėlius, bet nepašalins Jūsų įdiegtų žaidimų ar „Epic“ kredencialų. Perkeliamos „Zero“ versijos („AppImage“, „WinPortable“ ir t.t.) reikalauja, kad būtų perleisto rankiniu būdo po šio."
+          "help": "Šis pašalins visus nustatymus ir talpyklas/podėlius, bet nepašalins Jūsų įdiegtų žaidimų ar „Epic“ kredencialų."
         }
       },
       "navbar": {
@@ -718,7 +711,7 @@
     "status": {
       "installing": "Įdiegiama",
       "processing": "Apdorojami failai, prašome palaukti",
-      "preparing_login": "Paruošiamas prisijungimas... ",
+      "preparing_login": "Paruošiamas prisijungimas...",
       "logging": "Prisijungiama...",
       "installed": "Įdiegta"
     },
@@ -921,7 +914,7 @@
       "alt-nile-bin": "Naudojama įterpta „Nile“ dvejetaine...",
       "dxvkfpsvalue": "Natūralioji (t.y. teigiamieji) sveikoji reikšmė (pvz.: 30, 60, ...)",
       "egs-prefix": "Prielinksnis/Priešdėlis kuriame „EGS“ yra įdiegtas",
-      "alt-aurelia-bin": "Naudojama įterpta „Nile“ dvejetaine..."
+      "alt-aurelia-bin": "Naudojama įterpta „Aurelia“ dvejetaine..."
     },
     "progress": "Pažanga",
     "search": "Ieškoti žaidimų",
@@ -967,7 +960,6 @@
       "showAlphabetFilter": "Rodyti abėcėlės filtrą"
     },
     "wineExplanation": {
-      "proton-ge": "„GE-Proton“ yra „Proton“ variantas sukurtas „Glorious Eggroll“. Jis yra skirtas, naudojant „Steam“, bet kai kurie žaidimai, neveikiantys „Steam“ gali veikti geriau su šiuo variantu. Jis pateikia daugmaž nereikšmingus žurnalus derinimui.",
       "gpt": "Žaidimų perkėlimo įrankių dėžė yra sukurtas „Apple“ ir yra rekomenduojamas „Apple Silicon Mac (dgs.)“ su „M1+“ lustais ir veikia geriausiai su naujausiais žaidimais, kurie naudoja „DX12“.",
       "wine-crossover": "„Wine-Crossover“ yra paremtas ant „Crossover OpenSource Wine projektas“ ir yra rekomenduojamas su „Intel Mac“, bei „DX11“ ir senesniems žaidimams.",
       "wine-staging-macos": "„Wine-Staging-macOS“ yra paremtas pagrindiniu „Wine“ projektu ir yra rekomenduojamas „Intel Mac“ kompiuteriais „DX11“ ar senesniems žaidimams, ypač kai suporuoti su „DXMT“ įrankiu.",
@@ -1566,7 +1558,7 @@
       "epic": "Jūs nesate prisijungę su „Epic“ paskyrą prie „Zero“. Nenaudokite parduotuvės puslapio, kad prisijungtumėte, vietoj to, paspauskite šį mygtuką:",
       "gog": "Jūs nesate prisijungę su „GOG“ paskyrą prie „Zero“. Nenaudokite parduotuvės puslapio, kad prisijungtumėte, vietoj to, paspauskite šį mygtuką:",
       "zoom": "Jūs nesate prisijungę su „Zoom“ paskyrą prie „Zero“. Nenaudokite parduotuvės puslapio, kad prisijungtumėte, vietoj to, paspauskite šį mygtuką:",
-      "humble-bundle": "Jūs nesate prisijungę su „Amazon“ paskyrą prie „Zero“. Nenaudokite parduotuvės puslapio, kad prisijungtumėte, vietoj to, paspauskite šį mygtuką:"
+      "humble-bundle": "Jūs nesate prisijungę su „Humble Bundle“ paskyrą prie „Zero“. Nenaudokite parduotuvės puslapio, kad prisijungtumėte, vietoj to, paspauskite šį mygtuką:"
     },
     "setting": {
       "show-wine-settings": "Rodyti „Wine“ nustatymus",

@@ -42,10 +42,6 @@
         "dxvk": {
           "message": "Error bij de installatie van DXVK/VKD3D! Controleer uw verbinding of als u zstd/libzstd1 heeft geïnstalleerd!"
         },
-        "generic": {
-          "message": "algemene foutmelding",
-          "title": "Selecteer EXE om uit te voeren"
-        },
         "moving": "Fout bij verplaatsen van spel {{error}}",
         "legendary": {
           "generic": "Er is een fout opgetreden! Probeer uit te loggen en in te loggen op uw Epic-account. {{newline}} {{error}}"
@@ -90,14 +86,13 @@
           }
         },
         "rosetta": {
-          "message": "Zero vereist Rosetta om correct te werken op macOS met Apple Silicon chips. Installeer het alstublieft via de macOS commandlijn met de volgende commando:  \"softwareupdate --install-rosetta\" en herstart Zero. ",
+          "message": "Zero vereist Rosetta om correct te werken op macOS met Apple Silicon chips. Installeer het alstublieft via de macOS commandlijn met de volgende commando:  \"softwareupdate --install-rosetta\" en herstart Zero.",
           "title": "Rosetta niet gevonden"
         }
       },
       "wineprefix": "Selecteer een WinePrefix map",
       "yes": "JA",
       "dontShowAgain": "Niet meer laten zien",
-      "choose-nile-binary": "Selecteer Nijl binair",
       "cancel": "Annuleren"
     },
     "button": {
@@ -168,7 +163,7 @@
       "button": {
         "close": "Sluit Help"
       },
-      "disablePlaytimeSync": "Schakel speeltijd synkronisatie uit met de servers van de winkels (momenteel werkt enkel GOG)",
+      "disablePlaytimeSync": "Schakel speeltijd synkronisatie uit met de servers van de winkels",
       "content": {
         "downloadManager": "Toont huidige en vorige downloads.",
         "library": "Toont alle games in het bezit.",
@@ -270,15 +265,13 @@
       }
     },
     "other": {
-      "legendary-version": "Legendary Versie: ",
-      "nile-version": "Nijlversie: "
+      "legendary-version": "Legendary Versie: "
     },
     "placeholder": {
       "alt-legendary-bin": "Gebruik built-in Legendary binary...",
       "egs-prefix": "Prefix waar EGS is geïnstalleerd",
       "prefered_language": "2-char of 4-char code (i.e.: \"fr\" of \"pt-BR\")",
-      "alt-nile-bin": "Gebruik van ingebouwde Nijl binaire...",
-      "alt-aurelia-bin": "Gebruik built-in Legendary binary..."
+      "alt-aurelia-bin": "Gebruik built-in Aurelia binary..."
     },
     "platforms": {
       "linux": "Linux",
@@ -419,7 +412,6 @@
       "disable_logs": "Logboeken Uitschakelen",
       "addgamestoapplications": "Voeg spellen automatisch toe aan applicaties",
       "showMetalOverlay": "Statistieken-overlay Weergeven",
-      "alt-nile-bin": "Kies een alternatief Nijlbinair getal",
       "autodxvknvapi": "Automatisch installeren/updated van DXVK-NVAPI op Prefix",
       "msync": "Msync inschakelen",
       "gamescope": {
@@ -482,7 +474,7 @@
         "open": "Open de",
         "selectExe": "Selecteer EXE"
       },
-      "alt-aurelia-bin": "Kies een Alternatief Legendary Binary",
+      "alt-aurelia-bin": "Kies een Alternatief Aurelia Binary",
       "aurelia-idle-timeout-never": "Nooit"
     },
     "settings": {
@@ -541,7 +533,7 @@
           "clearCache": "Cache Leegmaken"
         },
         "resetApp": {
-          "help": "Dit zal alle Instellingen en Cache verwijderen, maar niet je Geïnstalleerde spellen of Epic-gegevens. Verplaatsbare versies (AppImage, WinPortable, ...) van Zero moeten achteraf handmatig herstart worden."
+          "help": "Dit zal alle Instellingen en Cache verwijderen, maar niet je Geïnstalleerde spellen of Epic-gegevens."
         }
       },
       "systemInformation": {
@@ -581,7 +573,7 @@
       "installing": "Installeren",
       "logging": "Aan het inloggen...",
       "processing": "Bestanden aan het verwerken, een ogenblik geduld a.u.b.",
-      "preparing_login": "Inloggen Voorbereiden... ",
+      "preparing_login": "Inloggen Voorbereiden...",
       "installed": "Geïnstalleerd"
     },
     "stores": "Winkels",

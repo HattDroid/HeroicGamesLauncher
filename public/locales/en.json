@@ -88,10 +88,6 @@
         "folder-not-found": {
           "title": "Game folder appears to be deleted, do you want to remove the game from the installed list?"
         },
-        "generic": {
-          "message": "generic error message",
-          "title": "Select EXE to run"
-        },
         "launchAborted": "Launch aborted",
         "legendary": {
           "generic": "An error has occurred! Try to logout and login on your Epic account. {{newline}} {{error}}",
@@ -144,7 +140,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Are you sure you want to reset Zero? This will remove all settings and caching but won't remove your installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of Zero need to be restarted manually afterwards.",
+          "message": "Are you sure you want to reset Zero? This will remove all settings and caching but won't remove your installed games or your store logins. Zero restarts afterwards.",
           "title": "Reset Zero"
         }
       },
@@ -209,7 +205,7 @@
           }
         },
         "rosetta": {
-          "message": "Zero requires Rosetta to run correctly on macOS with Apple Silicon chips. Please install it from the macOS terminal using the following command: \"softwareupdate --install-rosetta\" and restart Zero. ",
+          "message": "Zero requires Rosetta to run correctly on macOS with Apple Silicon chips. Please install it from the macOS terminal using the following command: \"softwareupdate --install-rosetta\" and restart Zero.",
           "title": "Rosetta not found"
         },
         "sideload": {
@@ -878,7 +874,7 @@
         "none": "This backup does not contain global settings.",
         "overwrite": "Overwrite current global settings",
         "overwriteBody": "Off by default. Turn this on to replace your current Zero settings with the ones in the backup.",
-        "playtime_one": "Import playtime and play history ({{count}} games)",
+        "playtime_one": "Import playtime and play history ({{count}} game)",
         "playtime_other": "Import playtime and play history ({{count}} games)",
         "playtimeHint": "Updates local play history with the data in the backup; other games are unchanged.",
         "title": "Global settings",
@@ -922,8 +918,8 @@
       },
       "step7": {
         "failure": "Some steps could not finish",
-        "queued_one": "{{count}} game(s) were added to the download queue.",
-        "queued_other": "{{count}} game(s) were added to the download queue.",
+        "queued_one": "{{count}} game was added to the download queue.",
+        "queued_other": "{{count}} games were added to the download queue.",
         "restart-body": "Some settings are cached in memory and only take effect after a restart.",
         "restart-btn": "Restart now",
         "restart-title": "Restart Zero to apply all changes",
@@ -1390,7 +1386,7 @@
         "label": "HDR",
         "off": "Off"
       },
-      "hide-window-on-protocol-launch": "Hide Zero window when launching games from heroic:// links",
+      "hide-window-on-protocol-launch": "Hide Zero when a shortcut starts a game",
       "hideChangelogsOnStartup": "Don't show changelogs on startup",
       "hideChangelogsOnStartup-description": "Skip the release notes shown after Zero updates",
       "ignoreGameUpdates": "Ignore game updates",
@@ -1682,7 +1678,7 @@
         },
         "resetApp": {
           "description": "Restores Zero to its defaults. Installed games and store logins are kept.",
-          "help": "This will remove all settings and caching but won't remove your installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of Zero need to be restarted manually afterwards."
+          "help": "This will remove all settings and caching but won't remove your installed games or your store logins. Zero restarts afterwards."
         },
         "title": {
           "clearCache": "Clear cache",
@@ -2021,7 +2017,7 @@
         "close": "Close",
         "description": "This product includes more than one file. Pick what you want to install.",
         "extrasGroup": "Extras",
-        "extrasSummary_one": "{{count}} files · {{size}}",
+        "extrasSummary_one": "{{count}} file · {{size}}",
         "extrasSummary_other": "{{count}} files · {{size}}",
         "gameGroup": "Game files",
         "loadError": "Could not load the files.",

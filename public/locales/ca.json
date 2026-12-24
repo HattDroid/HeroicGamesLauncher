@@ -58,10 +58,6 @@
         "folder-not-found": {
           "title": "Sembla que s'ha suprimit carpeta del joc. Vols suprimir el joc de la llista de jocs instal·lats?"
         },
-        "generic": {
-          "message": "missatge genèric d'error",
-          "title": "Tria un EXE per executar"
-        },
         "launchAborted": "L'execució ha fallat",
         "uncaught-exception": {
           "message": "S'ha produït un error imprevist: {{newLine}}{{error}}{{newLine}}{{newLine}} Informa'n al nostre repositori de GitHub.",
@@ -105,7 +101,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Segur que vols restablir el Zero? Se suprimirà tota la configuració i la memòria cau, però no suprimirà els jocs instal·lats ni les credencials de l'Epic. Les versions portables (AppImage, WinPortable, ...) del Zero s'hauran de reiniciar manualment després.",
+          "message": "Segur que vols restablir el Zero? Se suprimirà tota la configuració i la memòria cau, però no suprimirà els jocs instal·lats ni les credencials de l'Epic.",
           "title": "Restableix l'Zero"
         }
       },
@@ -156,7 +152,7 @@
         },
         "rosetta": {
           "title": "La Rosetta no s'ha trobat.",
-          "message": "L'Zero necessita la Rosetta per a executar jocs en el macOS amb xips d'Apple Silicon. Instal·la-la des del terminal macOS amb l'ordre: «softwareupdate --install-rosetta» i reinicia l'Zero. "
+          "message": "L'Zero necessita la Rosetta per a executar jocs en el macOS amb xips d'Apple Silicon. Instal·la-la des del terminal macOS amb l'ordre: «softwareupdate --install-rosetta» i reinicia l'Zero."
         }
       },
       "wineprefix": "Tria la carpeta del WinePrefix",
@@ -263,7 +259,6 @@
       "custom_themes_wiki": "Llegeix la Wiki per a més detalls sobre com afegir temes personalitzats. Fes clic aquí.",
       "dxvk": "DXVK és una capa de traducció basada en Vulkan per a jocs que emprin DirectX 9, 10 i 11. Si s'activa, podria millorar la compatibilitat. Pot causar problemes, especialment per als jocs que facin servir versions del DirectX més antigues.",
       "esync": "Esync té com a objectiu reduir sobrecàrregues del Wineserver en jocs intensius en CPU. Si s'activa, podria millorar el rendiment.",
-      "fsync": "Fsync té com a objectiu reduir sobrecàrregues del Wineserver en jocs intensius en CPU. Si s'activa, podria millorar el rendiment en versions de Linux compatibles.",
       "game_language": {
         "fallback": "Deixa-ho en blanc per a utilitzar la llengua de l'Zero.",
         "in_game_config": "No tots els jocs són compatibles amb aquesta configuració. En alguns s'ha de configurar la llengua quan s'executa el programa.",
@@ -282,7 +277,6 @@
       "steam_path": {
         "info": "La ruta permet que l'Zero determini quina versió del Proton fa servir el Steam, per a afegir-hi jocs que no són del Steam."
       },
-      "steamruntime": "Biblioteques personalitzades que proporciona el Steam per a ajudar a executar jocs de Linux i de Windows (Proton). Si s'activa, podria millorar la compatibilitat.",
       "sync": {
         "part1": "L'Zero prova d'endevinar el directori on es desen les partides, i això funcionarà a la majoria de casos. En cas que el directori no sigui el correcte, utilitza la caixa per a canviar-lo.",
         "part2": "Si canvies el directori del prefix del Wine o del Proton, hauràs de comprovar de nou la ruta perquè el Proton empra un prefix (/pfx) i nom d'usuari (steamuser) diferents. Així doncs, pots suprimir la ruta actual, sortir de la configuració de sincronització i tornar-hi de nou perquè l'Zero pugui esbrinar el directori de nou amb el prefix correcte.",
@@ -328,7 +322,6 @@
         "library": "Mostra tots els jocs que tens.",
         "login": "Inicia la sessió en diverses botigues."
       },
-      "msync": "L'Msync vol reduir la sobrecàrrega del wineserver en jocs intensius de CPU. Si s'habilita, pot millorar el rendiment en nuclis Linux compatibles.",
       "dxfpslimit": "Estableix un límit als FPS per als jocs que utilitzin DirectX (9-12)",
       "download_proton_steam": "En activar-ho, el GE-Proton es baixarà directament a la carpeta d'eines de compatibilitat del Steam en compte de la ruta predefinida de l'Zero. S'utilitzarà la ruta del Steam definida al paràmetre «Ruta predefinida del Steam» de sobre.",
       "advertiseAvxForRosetta": "Activa la compatibilitat amb el conjunt d'instruccions AVX en executar jocs de Windows mitjançant Rosetta als Mac amb Apple Silicon. Això podria ser un requisit per a alguns jocs, com ara el Death Stranding, que necessita compatibilitat amb AVX.",
@@ -519,7 +512,7 @@
       "egs-prefix": "Prefix on l'EGS està instal·lat",
       "prefered_language": "Codi de dos o quatre caràcters (p. ex. «fr» o «pt-BR»)",
       "alt-nile-bin": "S'utilitza el binari integrat del Nile...",
-      "alt-aurelia-bin": "S'utilitza el binari integrat del Nile..."
+      "alt-aurelia-bin": "S'utilitza el binari integrat de l'Aurelia..."
     },
     "platforms": {
       "linux": "Linux",
@@ -731,7 +724,7 @@
       "nvidiaprime": {
         "description": "Força l'ús de les GPU NVIDIA Optimus o AMD Dynamic Switchable Graphics. Usa-ho NOMÉS per a jocs OpenGL i Vulkan."
       },
-      "hide-window-on-protocol-launch": "Amaga la finestra de l'Zero en iniciar jocs des d'enllaços heroic://",
+      "hide-window-on-protocol-launch": "Amaga el Zero quan una drecera inicia un joc",
       "gamepad-initial-repeat-delay": "Retard en la repetició de l'entrada inicial del comandament",
       "gamepad-repeat-frequency": "Freqüència de repetició de l'entrada del comandament",
       "steamRuntime": {
@@ -742,7 +735,7 @@
         "open": "Obre",
         "selectExe": "Selecciona l'EXE"
       },
-      "alt-aurelia-bin": "Tria un binari alternatiu del Nile",
+      "alt-aurelia-bin": "Tria un binari alternatiu de l'Aurelia",
       "steamLaunchTarget": {
         "downloadBuild": "Baixada"
       },
@@ -823,7 +816,7 @@
           "help2": "Informació del joc de tercers (puntuació, compatibilitat amb el Steam, howlongtobeat, pcgamingwiki, applegamingwiki)"
         },
         "resetApp": {
-          "help": "Se suprimirà tota la configuració i els continguts de la memòria cau, però no se suprimiran els jocs instal·lats de l'Epic o les seves credencials. Cal reiniciar manualment les versions portables (AppImage, WinPortable...) de l'Zero."
+          "help": "Se suprimirà tota la configuració i els continguts de la memòria cau, però no se suprimiran els jocs instal·lats de l'Epic o les seves credencials."
         }
       },
       "custom_css": {
@@ -868,7 +861,7 @@
       "installing": "S'està instal·lant",
       "logging": "S'està iniciant la sessió...",
       "processing": "S'estan processant els fitxers, espera",
-      "preparing_login": "S'està preparant l'inici de sessió... ",
+      "preparing_login": "S'està preparant l'inici de sessió...",
       "installed": "Instal·lat"
     },
     "stores": "Botigues",
@@ -1456,7 +1449,7 @@
       "title": "No has iniciat sessió",
       "amazon": "No has iniciat sessió amb un compte d'Amazon a l'Zero. No facis servir la pàgina de la botiga per a iniciar-la, fes-ho millor amb aquest botó:",
       "zoom": "No has iniciat sessió amb un compte Zoom a Zero. No utilitzes la pàgina de la botiga per iniciar la sessió, en compte d'això fes clic al botó següent:",
-      "humble-bundle": "No has iniciat sessió amb un compte d'Amazon a l'Zero. No facis servir la pàgina de la botiga per a iniciar-la, fes-ho millor amb aquest botó:"
+      "humble-bundle": "No has iniciat sessió amb un compte d'Humble Bundle a l'Zero. No facis servir la pàgina de la botiga per a iniciar-la, fes-ho millor amb aquest botó:"
     },
     "report_problem": "Informa d'un problema quan s'executa el joc",
     "sdl": {

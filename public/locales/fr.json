@@ -57,10 +57,6 @@
         "folder-not-found": {
           "title": "Le répertoire du jeu semble avoir été supprimé. Voulez-vous supprimer ce jeu de la liste des jeux installés ?"
         },
-        "generic": {
-          "message": "message d'erreur générique",
-          "title": "Selectionner l'EXÉcutable à démarrer"
-        },
         "launchAborted": "Lancement interrompu",
         "title": "Erreur",
         "uncaught-exception": {
@@ -105,7 +101,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Êtes-vous certain(e) de vouloir réinitialiser Zero ? Cette action supprimera tous les paramètres et le cache, mais ne supprimera pas vos jeux installés ou vos identifiants Epic. Les versions portables (AppImage, WinPortable...) d'Zero devront ensuite être redémarrées manuellement.",
+          "message": "Êtes-vous certain(e) de vouloir réinitialiser Zero ? Cette action supprimera tous les paramètres et le cache, mais ne supprimera pas vos jeux installés ou vos identifiants Epic.",
           "title": "Réinitialiser Zero"
         }
       },
@@ -156,7 +152,7 @@
         },
         "rosetta": {
           "title": "Rosetta n'a pas été trouvé",
-          "message": "Zero requiert Rosetta pour s'exécuter correctement sur un appareil macOS comportant des puces Apple Silicon. Veuillez l'installer depuis le terminal macOS en utilisant la commande suivante : « softwareupdate --install-rosetta » et redémarrez Zero. "
+          "message": "Zero requiert Rosetta pour s'exécuter correctement sur un appareil macOS comportant des puces Apple Silicon. Veuillez l'installer depuis le terminal macOS en utilisant la commande suivante : « softwareupdate --install-rosetta » et redémarrez Zero."
         }
       },
       "wineprefix": "Sélectionner le répertoire du préfixe Wine",
@@ -300,7 +296,7 @@
       },
       "disable_logs": "COCHEZ cette case pour désactiver la consignation de la plupart des opérations dans les rapports d'événements (les informations critiques sont toujours enregistrées). Assurez-vous de DÉSACTIVER ce paramètre avant de signaler un problème.",
       "dxvknvapi": "DXVK-NVAPI est une implémentation de NVAPI construite par dessus DXVK et la version native de NVAPI. Elle permet d'utiliser le DLSS sur les cartes graphiques Nvidia.",
-      "disablePlaytimeSync": "Désactive la synchronisation du temps de jeu avec les serveurs d'une boutique donnée (seuls les services proposés par GOG sont actuellement pris en charge)",
+      "disablePlaytimeSync": "Désactive la synchronisation du temps de jeu avec les serveurs d'une boutique donnée",
       "gamescope": {
         "upscaleMethod": "La méthode de mise à l'échelle que Gamescope devrait utiliser.",
         "gameWidth": "La largeur de la résolution utilisée par le jeu. Gamescope présuppose un format d'affichage 16/9.",
@@ -332,7 +328,6 @@
         "open": "Afficher l'aide",
         "close": "Fermer la fenêtre d'aide"
       },
-      "msync": "Msync a pour but de réduire la charge wineserver pour les jeux qui sollicitent beaucoup le CPU. L'activer peut améliorer les performances sur les kernels Linux compatibles.",
       "download_proton_steam": "Lorsque ce paramètre est activé, GE-Proton est téléchargé directement dans le dossier des outils de compatibilité de Steam et non dans le répertoire par défaut d'Zero. Celui-ci utilisera le répertoire Steam définit dans le champ 'Répertoire Steam par défaut' ci-dessus.",
       "dxfpslimit": "Définit un plafond de fréquence d'images pour les jeux DirectX (9-12)",
       "advertiseAvxForRosetta": "Active la compatibilité avec l'ensemble d'instructions AVX lors de l'exécution de jeux Windows via Rosetta sur les Macs Apple Silicon. Cela peut être nécessaire pour certains jeux comme Death Stranding, qui requièrent une compatibilité avec AVX.",
@@ -527,7 +522,7 @@
       "egs-prefix": "Préfixe où l'EGS est installé",
       "prefered_language": "code comportant 2 ou 4 caractères (par exemple : « fr » ou « pt-BR »)",
       "alt-nile-bin": "Utilisation de l'exécutable Nile intégré...",
-      "alt-aurelia-bin": "Utilisation du binaire Legendary intégré..."
+      "alt-aurelia-bin": "Utilisation du binaire Aurelia intégré..."
     },
     "platforms": {
       "linux": "Linux",
@@ -740,7 +735,7 @@
         "noRuntimeOption": "Aucun (exécuté sur l'hôte)",
         "defaultLabel": "Runtime Steam (jeux Linux natifs)"
       },
-      "hide-window-on-protocol-launch": "Cacher la fenêtre Zero lors du lancement de jeux via les liens Zero",
+      "hide-window-on-protocol-launch": "Masquer Zero lorsqu'un raccourci lance un jeu",
       "nvidiaprime": {
         "description": "Renvoi du rendu PRIME (NVIDIA Optimus / AMD switchable graphics)"
       },
@@ -748,7 +743,7 @@
         "open": "Ouvrir",
         "selectExe": "Choisir le fichier EXE"
       },
-      "alt-aurelia-bin": "Choisissez un binaire alternatif pour Nile",
+      "alt-aurelia-bin": "Choisissez un binaire alternatif pour Aurelia",
       "steamLaunchTarget": {
         "downloadBuild": "Téléchargement"
       },
@@ -833,7 +828,7 @@
           "clearCache": "Effacer le cache"
         },
         "resetApp": {
-          "help": "Cette action supprimera tous les paramètres et les données en cache, mais ne supprimera ni vos jeux installés, ni vos identifiants Epic. La version portable (AppImage, WinPortable, ...) d'Zero devra ensuite être redémarrée manuellement."
+          "help": "Cette action supprimera tous les paramètres et les données en cache, mais ne supprimera ni vos jeux installés, ni vos identifiants Epic."
         }
       },
       "custom_css": {
@@ -878,7 +873,7 @@
       "installing": "Installation",
       "logging": "Connexion en cours...",
       "processing": "Préparation des fichiers, veuillez patienter",
-      "preparing_login": "Préparation de la connexion.... ",
+      "preparing_login": "Préparation de la connexion....",
       "installed": "Installé"
     },
     "stores": "Boutiques",

@@ -69,10 +69,6 @@
         "folder-not-found": {
           "title": "Wygląda na to, że folder z grą został usunięty. Czy chcesz usunąć grę z listy zainstalowanych gier?"
         },
-        "generic": {
-          "message": "ogólny komunikat o błędzie",
-          "title": "Wybierz EXE do uruchomienia"
-        },
         "launchAborted": "Uruchamianie przerwane",
         "title": "Błąd",
         "uncaught-exception": {
@@ -126,7 +122,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Czy na pewno chcesz zresetować Zero? Usunie to wszystkie twoje ustawienia i wyczyści pamięć podręczną, lecz nie usunie zainstalowanych gier i danych logowania Epic. Wersje przenośne (AppImage, WinPortable, ...) muszą później zostać uruchomione ponownie ręcznie.",
+          "message": "Czy na pewno chcesz zresetować Zero? Usunie to wszystkie twoje ustawienia i wyczyści pamięć podręczną, lecz nie usunie zainstalowanych gier i danych logowania Epic.",
           "title": "Zresetuj Zero"
         }
       },
@@ -177,7 +173,7 @@
         },
         "rosetta": {
           "title": "Nie znaleziono Rosetta",
-          "message": "Program Zero wymaga programu Rosetta do prawidłowego działania na macOS z procesorami Apple Silicon. Zainstaluj go z terminala macOS za pomocą polecenia: 'softwareupdate --install-rosetta', a następnie uruchom ponownie Zero.• "
+          "message": "Program Zero wymaga programu Rosetta do prawidłowego działania na macOS z procesorami Apple Silicon. Zainstaluj go z terminala macOS za pomocą polecenia: 'softwareupdate --install-rosetta', a następnie uruchom ponownie Zero.•"
         },
         "itchio": {
           "installer": {
@@ -917,7 +913,7 @@
       "nvidiaprime": {
         "description": "Odciążenie renderowania PRIME (technologie zmiany układów graficznych NVIDIA Optimus / AMD)"
       },
-      "hide-window-on-protocol-launch": "Ukryj okno Zero podczas uruchamiania gier przez odnośniki heroic://",
+      "hide-window-on-protocol-launch": "Ukryj Zero, gdy skrót uruchamia grę",
       "steamRuntime": {
         "label": "Środowisko Steam (gry natywne pod Linuksa)",
         "noRuntimeOption": "Brak (uruchom na hoście)",
@@ -1189,7 +1185,7 @@
           "clearImagesCache": "Wyczyść pamięć podręczną obrazów"
         },
         "resetApp": {
-          "help": "Ta akcja usunie wszystkie ustawienia i wyczyści pamięć podręczną, ale nie usunie twoich zainstalowanych gier czy informacji logowania do Epic. Wersje przenośne (AppImage, WinPortable, ...) Zero będą musiały zostać uruchomione ponownie ręcznie.",
+          "help": "Ta akcja usunie wszystkie ustawienia i wyczyści pamięć podręczną, ale nie usunie twoich zainstalowanych gier czy informacji logowania do Epic.",
           "description": "Przywraca Zero do ustawień domyślnych. Nie stracisz zainstalowanych gier ani danych logowania do sklepów."
         },
         "clearImagesCache": {
@@ -1301,7 +1297,7 @@
       "installing": "Instalowanie",
       "logging": "Logowanie...",
       "processing": "Przetwarzanie plików, proszę czekać",
-      "preparing_login": "Przygotowywanie logowania... ",
+      "preparing_login": "Przygotowywanie logowania...",
       "installed": "Zainstalowano",
       "preparing": "Przygotowywanie…"
     },
@@ -2193,7 +2189,7 @@
       "title": "NIE jesteś zalogowany",
       "amazon": "Nie jesteś zalogowany za pomocą konta Amazon w Zero. Nie używaj strony sklepu do zalogowania się, zamiast tego użyj przycisku poniżej:",
       "zoom": "Nie jesteś zalogowany za pomocą konta Zoom w Zero. Nie używaj strony sklepu do zalogowania się, zamiast tego użyj przycisku poniżej:",
-      "humble-bundle": "Nie jesteś zalogowany za pomocą konta Amazon w Zero. Nie używaj strony sklepu do zalogowania się, zamiast tego użyj przycisku poniżej:"
+      "humble-bundle": "Nie jesteś zalogowany za pomocą konta Humble Bundle w Zero. Nie używaj strony sklepu do zalogowania się, zamiast tego użyj przycisku poniżej:"
     },
     "report_problem": "Zgłoś problem z uruchamianiem tej gry",
     "sdl": {

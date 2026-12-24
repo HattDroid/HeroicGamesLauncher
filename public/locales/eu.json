@@ -48,10 +48,6 @@
         "folder-not-found": {
           "title": "Joko karpeta ezabatu egin dela dirudi, jokoa instalatutako zerrendatik kendu nahi duzu?"
         },
-        "generic": {
-          "message": "Errore mezu generikoa",
-          "title": "Hautatu exekutatzeko EXEa"
-        },
         "launchAborted": "Exekuzioa abortatu egin da",
         "title": "Errorea",
         "uncaught-exception": {
@@ -85,7 +81,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Ziur zaude Zero berrabiarazi nahi duzula? Horrek ezarpen guztiak eta cacheko biltegiratzea ezabatuko ditu, baina ez ditu zure instalatutako jokoak edo Epic-eko kredentzialak ezabatuko. Zero-en bertsio eramangarriak (AppImage, WinPortable, ...) berrabiarazi egin behar dira.",
+          "message": "Ziur zaude Zero berrabiarazi nahi duzula? Horrek ezarpen guztiak eta cacheko biltegiratzea ezabatuko ditu, baina ez ditu zure instalatutako jokoak edo Epic-eko kredentzialak ezabatuko.",
           "title": "Berrezarri Zero"
         }
       },
@@ -199,7 +195,6 @@
       "amdfsr": "AMD-ren FSR-k fotograma-tasa areagotzen laguntzen du pantaila osoko moduan bereizmen baxuagoak igoz. Irudiaren kalitatea 5etik 1era igotzen da errendimendu txiki baten truke. Gaitzeak errendimendua hobetu dezake.",
       "dxvk": "DXVK DirectX 9, 10 eta 11 jokoetarako Vulkan-en oinarritutako translazio-geruza da. Gaitzeak bateragarritasuna hobetu dezake. Arazoak sor ditzake bereziki DirectX joko zaharretan.",
       "esync": "Esync-ek ardo-zerbitzariaren gainkostua murriztea du helburu PUZa duten jokoetan. Gaitzeak errendimendua hobe dezake.",
-      "fsync": "Fsync-ek ardo-zerbitzariaren gainkostua murriztea du helburu PUZa duten jokoetan. Gaitzeak errendimendua hobetu dezake onartzen diren Linux nukleoetan.",
       "game_language": {
         "fallback": "Utzi hutsik Zero-en hizkuntza erabiltzeko.",
         "in_game_config": "Joko guztiek ez dute konfigurazio hau onartzen, batzuek jokoaren hizkuntza ezarpena dute.",
@@ -215,7 +210,6 @@
         "part7": " jaurtigailua ez erabiltzea joko batzuetan, etab."
       },
       "preferSystemLibs": "Wine bertsio pertsonalizatuak (Wine-GE, Wine-Lutris) beren liburutegiko mendekotasunekin bidaltzen dira. Aukera hau gaituz gero, bidaltzen diren liburutegi hauek ez ikusi egingo dira eta Wine-k sistemako liburutegiak kargatuko ditu ordez. Kontuz! Arazoak gerta daitezke mendekotasunak betetzen ez badira.",
-      "steamruntime": "Steam-ek eskaintzen dituen liburutegi pertsonalizatuak Linux eta Windows (Proton) jokoak exekutatzen laguntzeko. Gaitzeak bateragarritasuna hobetu dezake.",
       "sync": {
         "part1": "Zero ondo gordetzeko karpeta asmatzen saiatzen da, eta honek kasu gehienetan funtzionatuko du. Karpeta okerra bada, erabili baliogabetze-koadroa karpeta aldatzeko.",
         "part2": "Prefix karpeta Wine edo Proton karpeta erabiliz gero, berriro egiaztatu beharko duzu ibilbidea, Proton-ek Prefix (/pfx) bat eta erabiltzaile-izen (steamuser) bat erabiltzen baititu. Beraz, uneko ibilbidea ezaba dezakezu, sinkronizazioko konfigurazio-orritik irten eta itzuli Zero-ek karpeta berriro ere Prefix zuzenarekin asma dezan.",
@@ -224,7 +218,7 @@
       },
       "vkd3d": "VKD3D DirectX 12 jokoetarako Vulkan-en oinarritutako translazio-geruza bat da. Gaitzeak bateragarritasuna nabarmen hobetu dezake. Ez du eraginik DirectX joko zaharretan.",
       "wine": {
-        "part1": "Heroikoek Wine, Proton eta CrossOver-en bertsioak bilatzen ditu karpeta hauetan:",
+        "part1": "Zerok Wine, Proton eta CrossOver-en bertsioak bilatzen ditu karpeta hauetan:",
         "part2": "Beste leku batzuetarako, erabili karpeta horietako batera esteka sinboliko bat"
       },
       "disable_logs": "Aktibatu kontrol-lauki hau erregistro-fitxategietako idazketa gehienak desgaitzeko (informazio kritikoa beti erregistratzen da). Ziurtatu ezarpen hau desaktibatu duzula edozein arazoren berri eman aurretik.",
@@ -359,12 +353,10 @@
     },
     "other": {
       "gogdl-version": "GOGDL bertsioa: ",
-      "legendary-version": "Bertsio mitikoa: ",
       "nile-version": "Nile bertsioa: "
     },
     "placeholder": {
       "alt-gogdl-bin": "GOGDL bitarra integratua erabiltzen...",
-      "alt-legendary-bin": "Kondairazko bitar integratua erabiltzen...",
       "egs-prefix": "EGS instalatuta dagoen aurrizkia",
       "prefered_language": "2 karaktere kodea (hau da: \"en\" edo \"fr\")",
       "alt-nile-bin": "Nile bitarra integratua erabiltzen..."
@@ -382,7 +374,6 @@
       "adddesktopshortcuts": "Gehitu mahaigaineko lasterbideak automatikoki",
       "addgamestostartmenu": "Gehitu jokoak menua automatikoki hasteko",
       "alt-gogdl-bin": "Aukeratu GOGDL Binario alternatibo bat erabiltzeko",
-      "alt-legendary-bin": "Aukeratu kondairazko bitar alternatibo bat",
       "autodxvk": "Instalatu/Eguneratu automatikoki DXVK aurrizkian",
       "autosync": "Sinkronizazio automatikoa gordetzen du",
       "autovkd3d": "Instalatu/Eguneratu automatikoki VKD3D aurrizkian",
@@ -392,7 +383,7 @@
       "default-install-path": "Instalazio-bide lehenetsia",
       "default-steam-path": "Steam bide lehenetsia",
       "defaultWinePrefix": "Ezarri Karpeta Ardo-aurrizki berrietarako",
-      "disable_controller": "Desgaitu nabigazio heroikoa kontrolagailua erabiliz",
+      "disable_controller": "Desgaitu Zeroren nabigazioa kontrolagailua erabiliz",
       "discordRPC": "Gaitu Discord presentzia aberatsa",
       "download-no-https": "Deskargatu jokoak HTTPS gabe (CDNetarako erabilgarria, adibidez, LanCache)",
       "egs-sync": "Sinkronizatu instalatutako Epic Games-ekin",
@@ -452,7 +443,7 @@
         "upload": "Kargatu"
       },
       "maxworkers": "Gehienezko Langile kopurua deskargatzerakoan",
-      "minimize-on-launch": "Minimizatu Heroikoa Jokoa abiarazi ondoren",
+      "minimize-on-launch": "Minimizatu Zero jokoa abiarazi ondoren",
       "offlinemode": "Exekutatu jokoa lineaz kanpo",
       "prefered_language": "Lehenetsitako hizkuntza (Hizkuntza-kodea)",
       "preferSystemLibs": "Sistemaren liburutegiak hobetsi",
@@ -482,7 +473,7 @@
       "battlEyeRuntime": {
         "installing": "BattlEye Runtime instalatzen..."
       },
-      "clear-cache": "Garbitu Cache heroikoa",
+      "clear-cache": "Garbitu Zeroren cachea",
       "copiedToClipboard": "Arbelean kopiatu da!",
       "copyToClipboard": "Kopiatu ezarpen guztiak arbelean",
       "eacRuntime": {
@@ -515,7 +506,7 @@
           "resetApp": "Berrezarri Zero"
         },
         "resetApp": {
-          "help": "Ziur zaude Zero berrabiarazi nahi duzula? Horrek ezarpen guztiak eta cacheko biltegiratzea ezabatuko ditu, baina ez ditu zure instalatutako jokoak edo Epic-eko kredentzialak ezabatuko. Zero-en bertsio eramangarriak (AppImage, WinPortable, ...) berrabiarazi egin behar dira."
+          "help": "Ziur zaude Zero berrabiarazi nahi duzula? Horrek ezarpen guztiak eta cacheko biltegiratzea ezabatuko ditu, baina ez ditu zure instalatutako jokoak edo Epic-eko kredentzialak ezabatuko."
         }
       },
       "launchOptions": "Jaurtiketa-aukerak...",
@@ -529,7 +520,7 @@
       "installing": "Instalatzen",
       "logging": "Saioa hasi...",
       "processing": "Fitxategiak prozesatzen, itxaron mesedez",
-      "preparing_login": "Saioa hasteko prestatzen... ",
+      "preparing_login": "Saioa hasteko prestatzen...",
       "installed": "Install"
     },
     "stores": "Dendak",

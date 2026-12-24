@@ -57,9 +57,6 @@ export function setGameOverrides(
  * can choose between the canonical value and the user-edited one.
  */
 export function attachOverrides(gameInfo: GameInfo): GameInfo {
-  const overrides = getAllGameOverrides()[gameInfo.app_name]
-  if (!overrides) {
-    return gameInfo
-  }
-  return { ...gameInfo, overrides }
+  const overrides = gameOverridesStore.peek('overrides', {})[gameInfo.app_name]
+  return overrides ? { ...gameInfo, overrides } : gameInfo
 }

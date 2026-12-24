@@ -118,7 +118,7 @@ export default function WineSelector({
         handleChange={() => setUseSharedPrefix(!useSharedPrefix)}
         description={
           globalConfig
-            ? `${globalConfig.wineVersion.name}\n${globalConfig.defaultWinePrefix}`
+            ? `${globalConfig.wineVersion.name}\n${globalConfig.winePrefix}`
             : ''
         }
       />

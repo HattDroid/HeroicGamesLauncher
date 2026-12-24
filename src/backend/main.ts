@@ -1367,12 +1367,6 @@ addHandler('wine.isValidVersion', async (e, wineVersion: WineInstallation) =>
   validWine(wineVersion)
 )
 
-/*
-  Other Keys that should go into translation files:
-  t('box.error.generic.title')
-  t('box.error.generic.message')
- */
-
 import './ipc_handlers'
 import './progress_bar'
 import './storeManagers/steam/ipc_handler'

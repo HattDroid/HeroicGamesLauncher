@@ -61,10 +61,6 @@
         "folder-not-found": {
           "title": "Spelets installationsmapp verkar ha tagits bort. Vill du ta bort spelet från listan över installerade spel?"
         },
-        "generic": {
-          "message": "Allmänt felmeddelande",
-          "title": "Välj EXE-fil att köra"
-        },
         "launchAborted": "Starten avbröts",
         "title": "Fel",
         "uncaught-exception": {
@@ -109,7 +105,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Är du säker på att du vill återställa Zero? Alla inställningar och cachedata tas bort, men installerade spel och dina Epic-inloggningsuppgifter behålls. Portabla versioner (AppImage, WinPortable, ...) av Zero måste startas om manuellt efteråt.",
+          "message": "Är du säker på att du vill återställa Zero? Alla inställningar och cachedata tas bort, men installerade spel och dina Epic-inloggningsuppgifter behålls.",
           "title": "Återställ Zero"
         }
       },
@@ -159,7 +155,7 @@
           }
         },
         "rosetta": {
-          "message": "Zero kräver Rosetta för att fungera korrekt på Mac-datorer med Apple Silicon. Installera Rosetta från macOS-terminalen med följande kommando: \"softwareupdate --install-rosetta\" och starta om Zero. ",
+          "message": "Zero kräver Rosetta för att fungera korrekt på Mac-datorer med Apple Silicon. Installera Rosetta från macOS-terminalen med följande kommando: \"softwareupdate --install-rosetta\" och starta om Zero.",
           "title": "Rosetta hittades inte"
         },
         "itchio": {
@@ -307,7 +303,6 @@
       "custom_themes_wiki": "Läs wikin för mer information om hur du lägger till anpassade teman. Klicka här.",
       "dxvk": "DXVK är ett Vulkan-baserat översättningslager för spel som använder DirectX 9, 10 eller 11. Det kan förbättra kompatibiliteten men också orsaka problem, särskilt i äldre DirectX-spel.",
       "esync": "Esync kan minska den processorbelastning som wineserver orsakar i processorkrävande spel och därmed förbättra prestandan.",
-      "fsync": "Fsync kan minska den processorbelastning som wineserver orsakar i processorkrävande spel. Det kan förbättra prestandan om Linux-kärnan stöder Fsync.",
       "game_language": {
         "fallback": "Lämna fältet tomt för att använda samma språk som Zero.",
         "in_game_config": "Alla spel stöder inte den här inställningen. I vissa spel väljer du språk direkt i spelet.",
@@ -326,7 +321,6 @@
       "steam_path": {
         "info": "Den här sökvägen gör att Zero kan avgöra vilken Proton-version Steam använder när icke-Steam-spel läggs till i Steam."
       },
-      "steamruntime": "Anpassade bibliotek från Steam som hjälper till att köra Linux- och Windows-spel (Proton). Aktivering kan förbättra kompatibiliteten.",
       "sync": {
         "part1": "Zero försöker hitta rätt mapp för sparfiler, vilket fungerar i de flesta fall. Om mappen blir fel kan du ange rätt sökväg manuellt.",
         "part2": "Om du byter prefixmapp för Wine eller Proton behöver du kontrollera sökvägen igen. Proton använder ett annat prefix (/pfx) och ett annat användarnamn (steamuser). Rensa sökvägsfältet, lämna synkroniseringsinställningarna och öppna dem igen. Då söker Zero på nytt efter mappen med sparfiler i rätt prefix.",
@@ -372,7 +366,6 @@
         "open": "Öppna hjälpen",
         "close": "Stäng hjälpen"
       },
-      "msync": "Msync kan minska den processorbelastning som wineserver orsakar i processorkrävande spel. Det kan förbättra prestandan om Linux-kärnan stöder Msync.",
       "dxfpslimit": "Ställer in en gräns för bildfrekvensen i DirectX-spel (9–12).",
       "advertiseAvxForRosetta": "Aktiverar stöd för instruktionsuppsättningen AVX när Windows-spel körs via Rosetta på Mac-datorer med Apple Silicon. Vissa spel, till exempel Death Stranding, behöver AVX.",
       "download_proton_steam": "När alternativet är aktiverat hämtas GE-Proton till Steams mapp för kompatibilitetsverktyg i stället för till Zeros standardmapp. Mappen utgår från ”Standardsökväg för Steam” ovan.",
@@ -828,7 +821,7 @@
       },
       "gamepad-repeat-frequency": "Upprepningsfrekvens för handkontrollens knappar",
       "fsync-description": "Snabba upp flertrådade spel med synkronisering via futex",
-      "hide-window-on-protocol-launch": "Dölj Zero-fönstret när spel startas från heroic://-länkar",
+      "hide-window-on-protocol-launch": "Dölj Zero när en genväg startar ett spel",
       "winetricks": {
         "description": "Installera Windows-bibliotek och komponenter i det här prefixet"
       },
@@ -973,7 +966,7 @@
           "clearImagesCache": "Rensa bildcache"
         },
         "resetApp": {
-          "help": "Alla inställningar och cachedata tas bort, men installerade spel och dina Epic-inloggningsuppgifter behålls. Portabla versioner (AppImage, WinPortable, ...) av Zero måste startas om manuellt efteråt.",
+          "help": "Alla inställningar och cachedata tas bort, men installerade spel och dina Epic-inloggningsuppgifter behålls.",
           "description": "Återställer Zero till standardinställningarna. Installerade spel och butiksinloggningar behålls."
         },
         "clearImagesCache": {
@@ -1041,7 +1034,7 @@
       "installing": "Installerar",
       "logging": "Loggar in...",
       "processing": "Bearbetar filer …",
-      "preparing_login": "Förbereder inloggning... ",
+      "preparing_login": "Förbereder inloggning...",
       "installed": "Installerat",
       "preparing": "Förbereder…"
     },

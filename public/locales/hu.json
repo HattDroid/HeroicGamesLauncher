@@ -70,10 +70,6 @@
         "folder-not-found": {
           "title": "Úgy tűnik, a játék könyvtára törölve lett, eltávolítod a játékot a telepítettek listájáról?"
         },
-        "generic": {
-          "message": "általános hibaüzenet",
-          "title": "Válassz futtatandó EXE-fájlt"
-        },
         "launchAborted": "Indítás megszakítva",
         "title": "Hiba",
         "uncaught-exception": {
@@ -127,7 +123,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Biztos, hogy visszaállítod a Zeroot? Ez törölni fogja a gyorsítótárat és az összes beállítást, de a telepített játékokat vagy az Epic-fiókodat nem. A Zero hordozható verzióit (AppImage, WinPortable, …) ezután kézileg újra kell indítani.",
+          "message": "Biztos, hogy visszaállítod a Zeroot? Ez törölni fogja a gyorsítótárat és az összes beállítást, de a telepített játékokat vagy az Epic-fiókodat nem.",
           "title": "Zero visszaállítása"
         }
       },
@@ -178,7 +174,7 @@
         },
         "rosetta": {
           "title": "A Rosetta nem található",
-          "message": "A Zerohoz jelenleg a Rosetta szükséges macOS-en az Apple Silicon chipek esetén. Telepítsd a macOS terminálból a következő parancs használatával: „softwareupdate --install-rosetta”, majd indítsd újra a Zeroot. "
+          "message": "A Zerohoz jelenleg a Rosetta szükséges macOS-en az Apple Silicon chipek esetén. Telepítsd a macOS terminálból a következő parancs használatával: „softwareupdate --install-rosetta”, majd indítsd újra a Zeroot."
         },
         "itchio": {
           "installer": {
@@ -432,7 +428,7 @@
         "adaptiveSync": "Változó képfrissítési gyakoriság engedélyezése a játékablakhoz, ha a kijelző támogatja."
       },
       "dxvknvapi": "DXVK-NVAPI a NVAPI egy megvalósítása, amely a DXVK-ra és a Linux eredeti NVAPI-jára épül, és lehetővé teszi a DLSS használatát az Nvidia videókártyákon.",
-      "disablePlaytimeSync": "Letiltja a játék közbeni szinkronizációt az adott áruház kiszolgálóival (jelenleg csak a GOG támogatott)",
+      "disablePlaytimeSync": "Letiltja a játék közbeni szinkronizációt az adott áruház kiszolgálóival",
       "title": {
         "login": "Bejelentkezés",
         "settings": "Beállítások",
@@ -453,7 +449,6 @@
         "library": "Megjeleníti az összes birtokolt játékot.",
         "login": "Bejelentkezés a különböző áruházakba."
       },
-      "msync": "Az Msync célja, hogy csökkentse a wineserver többletterhelését a CPU-igényes játékokban. Engedélyezése javíthatja a teljesítményt a támogatott Linux-kerneleken.",
       "dxfpslimit": "Képkockaszámkorlátot állít be a DXVK-s játékokhoz",
       "advertiseAvxForRosetta": "Engedélyezi az AVX utasításkészlet támogatását, amikor windowsos játékokat futtatsz Rosettán keresztül Apple Silicon chippel szerelt Maceken. Erre szükség lehet egyes játékoknál – például a Death Stranding esetében –, amelyek igénylik az AVX támogatását.",
       "download_proton_steam": "Ha engedélyezve van, a GE-Proton közvetlenül a Steam kompatibilitási eszközök könyvtárába lesz letöltve és nem a Zero alapértelmezett elérési útjára. A fenti „Alapértelmezett Steam útvonal” beállításban megadott Steam elérési utat fogja használni.",
@@ -915,7 +910,7 @@
       "nvidiaprime": {
         "description": "PRIME megjelenítés-átadás (NVIDIA Optimus / AMD kapcsolható grafika)"
       },
-      "hide-window-on-protocol-launch": "Zero ablak elrejtése a játékok heroic:// hivatkozással történő indításakor",
+      "hide-window-on-protocol-launch": "Zero elrejtése, amikor egy parancsikon indít játékot",
       "gamepad-initial-repeat-delay": "A játékvezérlő-bemenet kezdeti ismétlési késleltetése",
       "gamepad-repeat-frequency": "A játékvezérlő-bemenet ismétlési gyakorisága",
       "steamRuntime": {
@@ -1182,7 +1177,7 @@
           "clearImagesCache": "Képek gyorsítótárának törlése"
         },
         "resetApp": {
-          "help": "Ez eltávolítja az összes beállítást és gyorsítótárazást, de nem távolítja el a telepített játékokat vagy az Epichez használt hitelesítési adatokat. A Zero hordozható verzióit (AppImage, WinPortable, …) kézileg kell újraindítani.",
+          "help": "Ez eltávolítja az összes beállítást és gyorsítótárazást, de nem távolítja el a telepített játékokat vagy az Epichez használt hitelesítési adatokat.",
           "description": "A Zero visszaállítása az alapértelmezett beállításokra. A telepített játékok és az áruházi bejelentkezések megmaradnak."
         },
         "clearImagesCache": {
@@ -1299,7 +1294,7 @@
       "installing": "Telepítés",
       "logging": "Bejelentkezés…",
       "processing": "Fájlok feldolgozása, kis türelmet",
-      "preparing_login": "Bejelentkezés előkészítése… ",
+      "preparing_login": "Bejelentkezés előkészítése…",
       "installed": "Telepítve",
       "preparing": "Előkészítés…"
     },
@@ -1404,7 +1399,6 @@
       "backupHint": "Van Zero-biztonsági mentésed? <2>Állíts vissza belőle, és folytasd onnan, ahol abbahagytad</2>."
     },
     "wineExplanation": {
-      "proton-ge": "A GE-Proton egy olyan Proton változat, melyet GloriousEggroll készít. Steam melletti használathoz készült, de egyes nem steames játékok is jobban működhetnek ezzel a változattal. Hibakereséshez többnyire haszontalan naplófájlokat biztosít.",
       "gpt": "A Game Porting Toolkitet az Apple fejleszti, és Apple Silicon (M1 vagy újabb) chipekkel rendelkező Maceken ajánlott. Legjobban az újabb, DX12-t használó játékokkal működik.",
       "wine-crossover": "A Wine-Crossover a Crossover nyílt forráskódú Wine-projektjén alapul, és Intel Maceken, valamint DX11 vagy régebbi játékokhoz ajánlott.",
       "wine-staging-macos": "A Wine-Staging-macOS a fő Wine-projekten alapul, és Intel Maceken, valamint DX11 vagy régebbi játékokhoz ajánlott, különösen a DXMT eszközzel együtt használva.",

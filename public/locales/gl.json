@@ -57,10 +57,6 @@
         "folder-not-found": {
           "title": "Parece que o cartafol do xogo foi eliminado. Quere eliminar o xogo da lista de instalados?"
         },
-        "generic": {
-          "message": "mensaxe de erro xenérico",
-          "title": "Selecciona o EXE a executar"
-        },
         "launchAborted": "Lanzamento cancelado",
         "title": "Erro",
         "uncaught-exception": {
@@ -104,7 +100,7 @@
       },
       "reset-app": {
         "question": {
-          "message": "Seguro que queres reiniciar Zero? Isto eliminará todos os axustes e a caché pero non borrará os teus xogos instalados ou as túas credenciais de Epic. As versións portables (AppImage, WinPortable, ...) de Zero deberán ser reiniciadas despois manualmente.",
+          "message": "Seguro que queres reiniciar Zero? Isto eliminará todos os axustes e a caché pero non borrará os teus xogos instalados ou as túas credenciais de Epic.",
           "title": "Restabelecer Zero"
         }
       },
@@ -155,7 +151,7 @@
         },
         "rosetta": {
           "title": "Non se puido atopar Rosetta",
-          "message": "Zero necesita Rosetta para poder funcionar correctamente en macOS con chips de Apple Silicon. Por favor, instáleo dende a terminal empregando o seguinte comando: \"softwareupdate --install-rosetta\" e reinicia Zero. "
+          "message": "Zero necesita Rosetta para poder funcionar correctamente en macOS con chips de Apple Silicon. Por favor, instáleo dende a terminal empregando o seguinte comando: \"softwareupdate --install-rosetta\" e reinicia Zero."
         }
       },
       "wineprefix": "Seleccione o cartafol co Prefixo de Wine",
@@ -250,7 +246,6 @@
       "custom_themes_wiki": "Revisa a Wiki para máis información sobre como engadir temas personalizados. Fai clic aquí.",
       "dxvk": "DXVK é unha capa de tradución baseada en Vulkan para xogos de DirectX 9, 10 e 11. Habilitalo pode mellorar a compatibilidade. Pode causar problemas, especialmente en xogos DirectX máis antigos.",
       "esync": "Esync ten como obxectivo reducir a sobrecarga de wineserver en xogos intensivos na CPU. Activalo pode mellorar o rendemento.",
-      "fsync": "Fsync ten como obxectivo reducir a sobrecarga de wineserver en xogos intensivos na CPU. Activalo pode mellorar o rendemento en versións de Linux compatibles.",
       "game_language": {
         "fallback": "Déixao baleiro para usar a lingua de Zero.",
         "in_game_config": "Non todos os xogos son compatibles con esta configuración, algúns teñen a configuración dentro do xogo.",
@@ -269,7 +264,6 @@
       "steam_path": {
         "info": "Esta ruta permítelle a Zero atopar versións de Proton instaladas en Steam, e engadir xogos de Zero a Steam."
       },
-      "steamruntime": "As librerías personalizadas proporcionadas por Steam axudan a executar xogos de Linux e de Windows (Proton). Activalas pode mellorar a compatibilidade.",
       "sync": {
         "part1": "Zero intenta adiviñar o cartafol de gardado correcto e isto funcionará na maioría dos casos. No caso de que o cartafol sexa incorrecto, use a caixa de sobrescritura para cambialo.",
         "part2": "En caso de que cambie o cartafol de Prefix para Wine ou Proton, deberá verificar a ruta novamente, xa que Proton usa un Prefix (/pfx) e un nome de usuario (steamuser) diferentes. Polo tanto, pode borrar a ruta actual, saír da páxina de configuración de sincronización e volver para que Zero adiviñe o cartafol unha vez máis co Prefix correcto.",
@@ -278,7 +272,7 @@
       },
       "vkd3d": "VKD3D é unha capa de traducción baseada en Vulkan para xogos de DirectX 12. Habilitalo pode mellorar a compatibilidade significativamente. Non fai efecto en xogos DirectX máis antigos, require DXVK.",
       "wine": {
-        "part1": "Búsquedas de versións de Wine, Proton e CrossOver nos seguintes cartafoles:",
+        "part1": "Zero busca versións de Wine, Proton e CrossOver nos seguintes cartafoles:",
         "part2": "Para outros lugares, use unha ligazón simbólica a un destos cartafoles"
       },
       "disable_logs": "Activa esta opción para desactivar a maioría das escrituras nos ficheiros de rexistros (a información crítica sempre se rexistra). Asegúrate de desactivar esta configuración antes de informar de calquera problema.",
@@ -289,7 +283,6 @@
         "wineManager": "Xestor de Wine",
         "library": "Biblioteca"
       },
-      "msync": "Msync ten como obxectivo reducir a sobrecarga de wineserver en xogos intensivos na CPU. Activalo pode mellorar o rendemento en versións de Linux compatibles.",
       "dxfpslimit": "Establece un límite de fotogramas por segundo (fps) para xogos de DirectX (9-12)",
       "button": {
         "open": "Abrir Axuda",
@@ -305,7 +298,7 @@
         "wineManager": "Instala diferentes versións de Wine, Protonm Crossover, etc."
       },
       "advertiseAvxForRosetta": "Activa o soporte do set de instrucións AVX cando se executan xogos de Windows a través de Rosetta en Macs de Apple Silicon. Isto pode ser necesario en algúns xogos como Death Stranding que necesitan soporte de AVX.",
-      "disablePlaytimeSync": "Desactiva a sincronización do tempo de xogo co servidor da tenda correspondente (actualmente só GOG está soportado)",
+      "disablePlaytimeSync": "Desactiva a sincronización do tempo de xogo co servidor da tenda correspondente",
       "download_proton_steam": "Se se activa, GE-Proton descargarase directamente no cartafol das ferramentas de compatibilidade de Steam en lugar do directorio por defecto de Zero. Usará a ruta de Steam da configuración ''Ruta de Steam por defecto\" enriba.",
       "dxvknvapi": "DXVK-NVAPI é unha implementación de NVAPI construída sobre DXVK e a NVAPI nativa de Linux, permitindo o uso de DLSS en GPUs de Nvidia.",
       "gamescope": {
@@ -506,7 +499,7 @@
       "egs-prefix": "Prefixo onde está instalado EGS",
       "prefered_language": "Código de 2 ou 4 caracteres (ex.: \"fr\" ou \"pr-BR\")",
       "alt-nile-bin": "Usando o binario incorporado de Nile...",
-      "alt-aurelia-bin": "Usando o binario incorporado de Nile..."
+      "alt-aurelia-bin": "Usando o binario incorporado de Aurelia..."
     },
     "platforms": {
       "linux": "Linux",
@@ -719,7 +712,7 @@
         "noRuntimeOption": "None"
       },
       "gamepad-repeat-frequency": "Frecuendia de Repetición da Entrada do Gamepad",
-      "hide-window-on-protocol-launch": "Esconder Zero ao lanzar un xogo dende os enlaces heroic://",
+      "hide-window-on-protocol-launch": "Ocultar Zero cando un atallo inicia un xogo",
       "nvidiaprime": {
         "description": "Forzar o uso de NVIDIA Optimus or AMD Dynamic Switchable Graphics dGPU. SÓ usar isto para xogos de OpenGL e Vulkan."
       },
@@ -727,7 +720,7 @@
         "open": "Abrir",
         "selectExe": "Seleccionar EXE"
       },
-      "alt-aurelia-bin": "Escolle un binario alternativo de Nile",
+      "alt-aurelia-bin": "Escolle un binario alternativo de Aurelia",
       "aurelia-idle-timeout-never": "Nunca"
     },
     "settings": {
@@ -790,7 +783,7 @@
           "clearCache": "Limpar caché"
         },
         "resetApp": {
-          "help": "Isto vai eliminar todas as configuracións e a caché pero non eliminará os xogos instalados nin as credenciais de Epic. As versión portables (AppImage, WinPortable, ...) de Zero necesitarán ser reiniciadas manualmente."
+          "help": "Isto vai eliminar todas as configuracións e a caché pero non eliminará os xogos instalados nin as credenciais de Epic."
         }
       },
       "systemInformation": {
@@ -847,7 +840,7 @@
       "installing": "Instalando",
       "logging": "Inciando sesión…",
       "processing": "Procesando os arquivos, por favor, espera",
-      "preparing_login": "Preparando o inicio de sesión... ",
+      "preparing_login": "Preparando o inicio de sesión...",
       "installed": "Instalado"
     },
     "stores": "Tendas",
@@ -1439,8 +1432,8 @@
       "gog": "Non se iniciou sesión cunha conta de GOG en Zero. Non uses a páxina da tenda para iniciar sesión, mellor fai clic no seguinte botón:",
       "title": "NON se iniciou sesión",
       "amazon": "Non se iniciou sesión cunha conta de Amazon en Zero. Non uses a páxina da tenda para iniciar sesión, mellor fai clic no seguinte botón:",
-      "zoom": "Non se iniciou sesión cunha conta de GOG en Zero. Non uses a páxina da tenda para iniciar sesión, mellor fai clic no seguinte botón:",
-      "humble-bundle": "Non se iniciou sesión cunha conta de Amazon en Zero. Non uses a páxina da tenda para iniciar sesión, mellor fai clic no seguinte botón:"
+      "zoom": "Non se iniciou sesión cunha conta de Zoom en Zero. Non uses a páxina da tenda para iniciar sesión, mellor fai clic no seguinte botón:",
+      "humble-bundle": "Non se iniciou sesión cunha conta de Humble Bundle en Zero. Non uses a páxina da tenda para iniciar sesión, mellor fai clic no seguinte botón:"
     },
     "report_problem": "Avisar dun problema executando este xogo",
     "sdl": {

@@ -459,22 +459,20 @@ export const Winetricks = {
       const envs = isMac ? macEnvs : linuxEnvs
 
       const executeMessages: string[] = []
-      let progressUpdated = false
       const appendMessage = (message: string) => {
-        // Don't store more than 100 messages, to not
-        // fill the storage and make render still fast
-        if (executeMessages.length > 100) executeMessages.shift()
+        // Don't send more than 100 messages at once, to keep rendering fast
+        if (executeMessages.length >= 100) executeMessages.shift()
         executeMessages.push(message)
-        progressUpdated = true
       }
-      const sendProgress = setInterval(() => {
-        if (!progressUpdated) return
-        progressUpdated = false
+      // The interface adds them to the ones it already has
+      const sendMessages = () => {
+        if (!executeMessages.length) return
         sendFrontendMessage('progressOfWinetricks', {
-          messages: executeMessages,
+          messages: executeMessages.splice(0),
           installingComponent
         })
-      }, 1000)
+      }
+      const sendProgress = setInterval(sendMessages, 1000)
 
       Winetricks.checkDependencies(envs, appendMessage)
 
@@ -485,6 +483,7 @@ export const Winetricks = {
       let output = ''
       const finish = () => {
         clearInterval(sendProgress)
+        sendMessages()
         resolve(output.split('\n').filter(Boolean))
       }
 
@@ -519,11 +518,11 @@ export const Winetricks = {
 
       // What it started may go on writing, but a list has to be complete
       child.on(returnOutput ? 'close' : 'exit', () => {
+        finish()
         sendFrontendMessage('progressOfWinetricks', {
           messages: ['Done'],
           installingComponent
         })
-        finish()
       })
     })
   },

@@ -14,13 +14,12 @@
     },
     "box": {
       "cache-cleared": {
-        "message": "Qəhrəmanca yaddaş silindi.",
+        "message": "Zero keşi silindi.",
         "title": "Keş təmizləndi"
       },
       "choose": "Seçin",
       "choose-egs-prefix": "EGS-nin quraşdırıldığı Prefiksi seçin",
       "choose-gogdl-binary": "GOGDL Binary seçin (yenidən başlamalıdır)",
-      "choose-legendary-binary": "Əfsanəvi binar seçin",
       "customWine": "Şərab və ya Proton binarını seçin",
       "default-install-path": "Defolt quraşdırma yolunu seçin",
       "default-steam-path": "Buxar yolu.",
@@ -45,9 +44,6 @@
         },
         "folder-not-found": {
           "title": "Oyun qovluğu silinmiş kimi görünür, oyunu quraşdırılmış siyahıdan silmək istəyirsiniz?"
-        },
-        "generic": {
-          "message": "ümumi səhv mesajı"
         },
         "title": "Xəta",
         "uncaught-exception": {
@@ -76,7 +72,7 @@
       "reset-app": {
         "question": {
           "message": "Zero'i sıfırlamaq istədiyinizə əminsiniz? Bu, bütün Parametrləri və Keşləməni siləcək, lakin Quraşdırılmış oyunları və ya Epic etimadnaməsini silməyəcək",
-          "title": "Qəhrəmanı sıfırlayın"
+          "title": "Zero-nu sıfırlayın"
         }
       },
       "select": {
@@ -115,8 +111,7 @@
       },
       "wineprefix": "Şərab Prefiks Qovluğu seçin",
       "yes": "HƏ",
-      "dontShowAgain": "Bir daha göstərmə",
-      "choose-nile-binary": "Nil binarını seçin"
+      "dontShowAgain": "Bir daha göstərmə"
     },
     "button": {
       "continue": "Davam et",
@@ -169,7 +164,6 @@
       "amdfsr": "AMD-nin FSR tam ekran rejimində daha aşağı təsvir ölçüsünü artırmaqla kadr sürətini artırmağa kömək edir. Şəkil keyfiyyəti cüzi performans zərbəsi hesabına 5-dən 1-ə yüksəlir. Aktivləşdirmək performansı yaxşılaşdıra bilər.",
       "dxvk": "DXVK DirectX 9, 10 və 11 oyunları üçün Vulkan əsaslı tərcümə qatıdır. Aktivləşdirmə uyğunluğu yaxşılaşdıra bilər. Xüsusilə köhnə DirectX oyunları üçün problemlər yarada bilər.",
       "esync": "Esync, intensiv CPU tələb edən oyunlarda şərab serverinin yükünü azaltmağı hədəfləyir. Aktivləşdirmək performansı yaxşılaşdıra bilər.",
-      "fsync": "Fsync, intensiv CPU tələb edən oyunlarda şərab serverinin yükünü azaltmağı hədəfləyir. Aktivləşdirilməsi dəstəklənən Linux nüvələrində performansı yaxşılaşdıra bilər.",
       "game_language": {
         "fallback": "Zero dilindən istifadə etmək üçün boş buraxın.",
         "in_game_config": "Bütün oyunlar bu konfiqurasiyanı dəstəkləmir, bəzilərində oyundaxili dil parametrləri var.",
@@ -185,7 +179,6 @@
         "part7": " bəzi oyunlarda başlatma qurğusundan keçmək və s."
       },
       "preferSystemLibs": "Fərdi Şərab versiyaları (Wine-GE, Wine-Lutris) kitabxana asılılıqları ilə göndərilir. Bu seçimi aktiv etməklə, bu göndərilmiş kitabxanalar nəzərə alınmayacaq və Wine əvəzinə sistem kitabxanalarını yükləyəcək. Xəbərdarlıq! Asılılıqlar təmin edilmədikdə problemlər yarana bilər.",
-      "steamruntime": "Linux və Windows (Proton) oyunlarını idarə etməyə kömək etmək üçün Steam tərəfindən təmin edilən xüsusi kitabxanalar. Aktivləşdirmə uyğunluğu yaxşılaşdıra bilər.",
       "sync": {
         "part1": "Zero düzgün saxlama qovluğunu təxmin etməyə çalışır və bu, əksər hallarda işləyəcək. Qovluq səhv olarsa, onu dəyişdirmək üçün dəyişdirmə qutusundan istifadə edin.",
         "part2": "Şərab və ya Proton üçün prefiks qovluğunu dəyişdirdiyiniz halda, Proton fərqli prefiks (/pfx) və istifadəçi adından (buxarlayıcı) istifadə etdiyi üçün yolu yenidən yoxlamalı olacaqsınız. Beləliklə, siz sinxronizasiya parametrləri səhifəsindən sadəcə olaraq cari yolu silə və Zero üçün düzgün prefikslə qovluğu bir daha təxmin etmək üçün yenidən geri qayıda bilərsiniz.",
@@ -194,7 +187,7 @@
       },
       "vkd3d": "VKD3D DirectX 12 oyunları üçün Vulkan əsaslı tərcümə qatıdır. Aktivləşdirmə uyğunluğu əhəmiyyətli dərəcədə yaxşılaşdıra bilər. Köhnə DirectX oyunlarına heç bir təsiri yoxdur.",
       "wine": {
-        "part1": "Qəhrəmanlıq aşağıdakı qovluqlarda Wine, Proton və CrossOver versiyalarını axtarır:",
+        "part1": "Zero aşağıdakı qovluqlarda Wine, Proton və CrossOver versiyalarını axtarır:",
         "part2": "Digər yerlər üçün bu qovluqlardan birinə simvolik keçiddən istifadə edin"
       },
       "disable_logs": "Giriş fayllarına yazılanların əksəriyyətini söndürmək üçün bu qeyd qutusunu AKTİV vəziyyətinə qoyun (kritik məlumatlar həmişə qeyd olunur). Hər hansı problemi bildirməzdən əvvəl bu ayarı SÖNDÜRLƏNDİYƏ əmin olun.",
@@ -210,7 +203,7 @@
     },
     "info": {
       "app": {
-        "version": "Qəhrəmanlıq versiyası"
+        "version": "Zero versiyası"
       },
       "settings": "Parametrlər avtomatik olaraq saxlanılır",
       "version": "Şərab versiyası"
@@ -325,16 +318,12 @@
       }
     },
     "other": {
-      "gogdl-version": "GOGDL versiyası: ",
-      "legendary-version": "Əfsanəvi Versiya: ",
-      "nile-version": "Nil versiyası: "
+      "gogdl-version": "GOGDL versiyası: "
     },
     "placeholder": {
       "alt-gogdl-bin": "Daxili GOGDL ikili proqramından istifadə...",
-      "alt-legendary-bin": "Daxili əfsanəvi ikili proqramdan istifadə...",
       "egs-prefix": "EGS-nin quraşdırıldığı prefiks",
-      "prefered_language": "2 simvollu kod (yəni: \"en\" və ya \"fr\")",
-      "alt-nile-bin": "Daxili Nil binarından istifadə..."
+      "prefered_language": "2 simvollu kod (yəni: \"en\" və ya \"fr\")"
     },
     "platforms": {
       "linux": "Linux",
@@ -349,7 +338,6 @@
       "adddesktopshortcuts": "İş masası qısayollarını avtomatik əlavə edin",
       "addgamestostartmenu": "Menyuya avtomatik başlamaq üçün oyunlar əlavə edin",
       "alt-gogdl-bin": "İstifadə etmək üçün Alternativ GOGDL Binary seçin",
-      "alt-legendary-bin": "Alternativ Əfsanəvi Binary seçin",
       "autodxvk": "Prefiksdə DXVK-nı Avtomatik Quraşdırın/Yeniləyin",
       "autosync": "Avtosinxronizasiya Saxlayır",
       "autovkd3d": "Prefiksdə VKD3D-ni Avtomatik Quraşdırın/Yeniləyin",
@@ -359,7 +347,7 @@
       "default-install-path": "Defolt Quraşdırma Yolu",
       "default-steam-path": "Defolt Buxar yolu",
       "defaultWinePrefix": "Yeni Şərab Prefiksləri üçün Qovluq qurun",
-      "disable_controller": "Nəzarətçidən istifadə edərək Qəhrəman naviqasiyasını söndürün",
+      "disable_controller": "Nəzarətçidən istifadə edərək Zero naviqasiyasını söndürün",
       "discordRPC": "Discord Rich Presence-i aktivləşdirin",
       "download-no-https": "HTTPS olmadan oyunları endirin (CDN-lər üçün faydalıdır, məsələn, LanCache)",
       "egs-sync": "Quraşdırılmış Epic Games ilə sinxronizasiya edin",
@@ -418,7 +406,7 @@
         "upload": "Yükləmək"
       },
       "maxworkers": "Yükləyərkən İşçilərin Maksimum Sayı",
-      "minimize-on-launch": "Oyun Başladıqdan Sonra Qəhrəmanlığı minimuma endirin",
+      "minimize-on-launch": "Oyun başladıqdan sonra Zero-nu kiçildin",
       "offlinemode": "Oyunu Oflayn Çalışın",
       "prefered_language": "Üstünlük Verilən Dil (Dil Kodu)",
       "preferSystemLibs": "Sistem kitabxanalarına üstünlük verin",
@@ -438,14 +426,13 @@
       "ignoreGameUpdates": "Oyun yeniləmələrinə məhəl qoymayın",
       "disable_logs": "Qeydləri deaktiv edin",
       "addgamestoapplications": "Oyunları avtomatik olaraq Proqramlara əlavə edin",
-      "showMetalOverlay": "Statistikanı göstərin",
-      "alt-nile-bin": "Alternativ Nil Binarını seçin"
+      "showMetalOverlay": "Statistikanı göstərin"
     },
     "settings": {
       "battlEyeRuntime": {
         "installing": "BattlEye Runtime quraşdırılır..."
       },
-      "clear-cache": "Qəhrəmanlıq önbelleğini təmizləyin",
+      "clear-cache": "Zero keşini təmizləyin",
       "copiedToClipboard": "Buferə kopyalandı!",
       "copyToClipboard": "Bütün Parametrləri Panoya kopyalayın",
       "eacRuntime": {
@@ -473,7 +460,7 @@
         "categories": "Kateqoriyalar"
       },
       "open-config-file": "Konfiqurasiya faylını açın",
-      "reset-app": "Qəhrəmanı sıfırlayın",
+      "reset-app": "Zero-nu sıfırlayın",
       "launchOptions": "Başlama Seçimləri...",
       "section": {
         "launch": "Başlama Seçimləri..."
@@ -484,7 +471,7 @@
       "installing": "Quraşdırılır",
       "logging": "Daxil olur...",
       "processing": "Fayllar emal olunur, gözləyin",
-      "preparing_login": "Giriş hazırlanır... ",
+      "preparing_login": "Giriş hazırlanır...",
       "installed": "Install"
     },
     "stores": "Mağazalar",
